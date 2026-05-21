@@ -11,7 +11,7 @@ namespace TramiteDiasVencimiento.Tests;
 public sealed class ListaDocumentosRadicadoServiceTests
 {
     [Fact]
-    public async Task Query_IncludeConfigTrue_MapeaFilaYConfiguraAccionVerDocumento()
+    public async Task Query_IncludeConfigTrue_FlatDocuments_ConfiguraColumnaUnicaYMenuDeAcciones()
     {
         var repository = new Mock<IListaDocumentosRadicadosRepository>();
         repository
@@ -54,13 +54,36 @@ public sealed class ListaDocumentosRadicadoServiceTests
         Assert.Equal("DOC 9921", payload.Rows[0].Values["TIPODOCUMENTO"]);
         Assert.Equal("CORRESPO", payload.Rows[0].Values["NOMBRE_GABINETE"]);
 
-        var verDocumento = Assert.Single(payload.RowActions.Where(a => a.ActionId == "ver_documento"));
+        Assert.Equal(2, payload.Columns.Count);
+        Assert.Equal("TIPODOCUMENTO", payload.Columns[0].Key);
+        Assert.Equal("acciones", payload.Columns[1].Key);
+
+        Assert.Empty(payload.RowActions);
+
+        var cellAction = Assert.Single(payload.CellActions);
+        Assert.Equal("acciones", cellAction.ColumnKey);
+        Assert.Equal("documento_menu", cellAction.Action.ActionId);
+        Assert.Equal("client_event", cellAction.Action.Behavior);
+        Assert.NotNull(cellAction.Action.BehaviorConfig);
+        Assert.NotNull(cellAction.Action.BehaviorConfig!["menuItems"]);
+
+        var menuActions = payload.MenuActions.ToDictionary(action => action.ActionId, StringComparer.OrdinalIgnoreCase);
+        Assert.Contains("ver_documento", menuActions.Keys);
+        Assert.Contains("acciones_avanzadas", menuActions.Keys);
+
+        var verDocumento = menuActions["ver_documento"];
         Assert.Equal("client_event", verDocumento.Behavior);
         Assert.NotNull(verDocumento.Request);
         Assert.Equal("ID", verDocumento.Request!.RowIdField);
         Assert.Equal("ID", verDocumento.Request.PayloadFields!["IdDocumento"]);
         Assert.Equal("NOMBRE_GABINETE", verDocumento.Request.PayloadFields["NombreGabinete"]);
         Assert.Equal("/api/gestor-documental/documentos/visualizacion/resolve", verDocumento.BehaviorConfig!["endpoint"]);
+
+        var accionesAvanzadas = menuActions["acciones_avanzadas"];
+        Assert.Equal("menu_group", accionesAvanzadas.Behavior);
+        Assert.NotNull(accionesAvanzadas.Children);
+        Assert.Contains(accionesAvanzadas.Children!, action => action.ActionId == "agregar_item");
+        Assert.Contains(accionesAvanzadas.Children!, action => action.ActionId == "eliminar_item");
     }
 
     [Fact]
@@ -138,5 +161,50 @@ public sealed class ListaDocumentosRadicadoServiceTests
 
         Assert.False(result.success);
         Assert.Equal("validation", result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task Query_IncludeConfigTrue_Hierarchical_MantieneContratoConRowActions()
+    {
+        var repository = new Mock<IListaDocumentosRadicadosRepository>();
+        repository
+            .Setup(r => r.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), "DA"))
+            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<List<ListaDocumentosRadicadosLegacyRowDto>>
+            {
+                success = true,
+                message = "OK",
+                data =
+                [
+                    new ListaDocumentosRadicadosLegacyRowDto
+                    {
+                        ID = 100,
+                        PAG = 3,
+                        TIPODOCUMENTO = "Contrato",
+                        ESTADO_FIRMA_DIGITAL = "FIRMADO",
+                        ENLASE = "2500"
+                    }
+                ],
+                errors = []
+            });
+
+        var service = new ListaDocumentosRadicadoService(repository.Object, Mock.Of<ILogger<ListaDocumentosRadicadoService>>());
+
+        var result = await service.SolicitaListaDocumentosRadicadosTreeAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                IncludeConfig = true,
+                ViewMode = "hierarchical",
+                NombreGabinete = "CORRESPO"
+            },
+            141,
+            "DA");
+
+        Assert.True(result.success);
+        var payload = Assert.IsType<DynamicUiTableDto>(result.data);
+        Assert.Contains(payload.Columns, column => column.Key == "ESTADO_FIRMA_DIGITAL");
+        Assert.Contains(payload.Columns, column => column.Key == "PAG");
+        Assert.Contains(payload.RowActions, action => action.ActionId == "ver_documento");
+        Assert.Contains(payload.RowActions, action => action.ActionId == "agregar_item");
+        Assert.Contains(payload.RowActions, action => action.ActionId == "eliminar_item");
     }
 }
