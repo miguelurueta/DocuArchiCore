@@ -1,23 +1,26 @@
 ## 1. Discovery
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-209 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [ ] 1.1 Confirmar alcance funcional: `hierarchical` sin regresión y `flatDocuments` simplificado.
+- [ ] 1.2 Confirmar contrato actual de `query/action` en Controller, DTOs y Service.
+- [ ] 1.3 Alinear fallback oficial de label (`TIPODOCUMENTO` -> `DOC {ID}`) con equipo frontend.
 
 ## 2. Specs
 
-- [ ] 2.1 Completar specs/jira-scrum-209/spec.md con requisitos finales.
-- [ ] 2.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 2.3 Verificar escenarios testables por requisito.
+- [ ] 2.1 Refinar `spec.md` con requisitos verificables por modo de vista.
+- [ ] 2.2 Definir explícitamente reglas de columnas para `flatDocuments`.
+- [ ] 2.3 Definir escenarios de fallback label y payload `ver_documento`.
 
 ## 3. Application
 
-- [ ] 3.1 Aplicar patron ApiController + Service + AutoMapper + Repository con AppResponses y try/catch.
-- [ ] 3.2 Registrar interfaces en Program.cs (Services L / Repositories R).
-- [ ] 3.3 Integrar cambios de aplicacion y verificar compilacion local.
+- [ ] 3.1 Ajustar `ListaDocumentosRadicadoService` para bifurcar `BuildTable` por `ViewMode`.
+- [ ] 3.2 En `flatDocuments`, exponer solo columna principal documental y acciones necesarias.
+- [ ] 3.3 Implementar helper de label backend con fallback único `DOC {ID}`.
+- [ ] 3.4 Mantener `hierarchical`, claims y `AppResponses` sin romper contratos existentes.
+- [ ] 3.5 Verificar compilación local en repos impactados.
 
 ## 4. Test
 
-- [ ] 4.1 Implementar Unit/Integration/Contract tests y documentar evidencia.
-- [ ] 4.2 Ejecutar dotnet test (o skipped explicito si Docker no disponible).
-- [ ] 4.3 Validar y archivar con OpenSpec.
+- [ ] 4.1 Agregar/actualizar pruebas unitarias de Service para `hierarchical` y `flatDocuments`.
+- [ ] 4.2 Validar pruebas de contrato: columnas `flatDocuments`, fallback label y payload `ver_documento`.
+- [ ] 4.3 Ejecutar `dotnet test` (o dejar evidencia de skip controlado si aplica).
+- [ ] 4.4 Ejecutar validación OpenSpec del cambio (`openspec validate scrum-209-actualiza-api-lista-documentos-radicados --strict`).
