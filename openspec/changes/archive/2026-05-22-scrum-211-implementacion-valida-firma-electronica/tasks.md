@@ -47,4 +47,4 @@
 - [x] 7.1 Revisar diff final para confirmar compatibilidad legacy.
 - [x] 7.2 Actualizar `sync.md` con estado real por repositorio.
 - [x] 7.3 Dejar change listo para PR con evidencia de build/test.
-- [ ] 7.4 Preparar `openspec archive` cuando el cambio este mergeado.
+- [x] 7.4 Preparar `openspec archive` cuando el cambio este mergeado.
