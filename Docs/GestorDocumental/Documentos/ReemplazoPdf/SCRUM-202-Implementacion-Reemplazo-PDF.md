@@ -94,3 +94,16 @@ dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.cspr
 ```
 Resultado:
 - `10/10` pruebas superadas.
+
+## 12. Regla adicional SCRUM-211 (firma electronica)
+- Se agrega validacion obligatoria previa al reemplazo fisico para consultar estado de firma electronica del documento.
+- Punto de validacion en flujo: despues de resolver documento destino en gabinete y antes de backup/`File.Copy`.
+- Si `FirmadoElectronico=true`:
+  - se retorna `AppResponses` de validacion con mensaje `No se permite reemplazar un documento firmado digitalmente`.
+  - no se crea respaldo.
+  - no se sobrescribe archivo final.
+  - no se inserta auditoria de reemplazo.
+- Si la consulta de firma falla, se retorna validacion controlada y se registra error en log.
+- Compatibilidad:
+  - sin cambios de rutas legacy.
+  - sin cambios de contrato JSON del endpoint.

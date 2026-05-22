@@ -159,3 +159,21 @@ Comando de validación aplicado:
 ```powershell
 dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~ReemplazoPdfControllerTests|FullyQualifiedName~StorageDocumentReplacementServiceTests|FullyQualifiedName~WorkflowStorageLogRepositoryTests|FullyQualifiedName~WorkflowStorageLogServiceTests"
 ```
+
+## 14. Ajuste de arquitectura SCRUM-211
+
+Se incorpora una regla de negocio transversal: `ReemplazoPdfService` consulta firma electronica antes de cualquier operacion fisica de reemplazo.
+
+### 14.1 Dependencia agregada
+- `ReemplazoPdfService` depende de `IFirmaElectronicaDocumentoService`.
+
+### 14.2 Secuencia ajustada (tramo nuevo)
+1. Validaciones iniciales de request/claims.
+2. Resolucion de documento destino en gabinete.
+3. Consulta de firma electronica (`idDocumento` + `nombreGabinete` + `alias`).
+4. Si firmado: cortar flujo con validacion.
+5. Si no firmado: continuar con ruta/backup/overwrite/auditoria.
+
+### 14.3 Garantias
+- No hay cambios de ruta en `/api/gestor-documental/documentos/reemplazopdf`.
+- No hay cambios de contrato JSON request/response.
