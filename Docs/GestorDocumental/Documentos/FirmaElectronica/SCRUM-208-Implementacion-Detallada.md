@@ -16,3 +16,12 @@
 Registrado en `DocuArchi.Api/Program.cs`:
 - `IFirmaElectronicaDocumentoService -> FirmaElectronicaDocumentoService`
 - `IFirmaElectronicaDocumentoRepository -> FirmaElectronicaDocumentoRepository`
+
+## Uso por ReemplazoPdf (SCRUM-211)
+- `ReemplazoPdfService` reutiliza `IFirmaElectronicaDocumentoService` para validar si el documento esta firmado antes de reemplazar.
+- Criterio de documento firmado:
+  - existe registro en `ra_cert_registro_certificado_archivo` para `id_archivo + nombre_gabinete`
+  - y `IdCertificado > 0`.
+- Cuando el resultado es firmado:
+  - se bloquea reemplazo con validacion de negocio.
+  - no se ejecutan backup ni overwrite del archivo final.
