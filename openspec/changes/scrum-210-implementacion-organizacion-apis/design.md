@@ -11,11 +11,88 @@
 
 ## Problem Statement
 
-🚀 PROMPT ARQUITECTÓNICO — SCRUM-[ID] Sprint Backend — Organización API Legacy + Swagger Domains (ENTERPRISE FINAL — Sin Impacto Frontend) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ESPERADO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto/Desarrollador Senior .NET del proyecto DocuArchiCore, especialista en: Core Swagger/OpenAPI organización de APIs enterprise arquitectura multi-dominio AppResponses<T> legacy compatibility documentación técnica enterprise observabilidad gobierno de APIs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar sprint backend de: ✔ organización documental APIs ✔ agrupación Swagger por dominio ✔ inventario legacy ✔ definición canónica de rutas ✔ lineamientos API SIN impacto funcional. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLAS INNEGOCIABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ NO cambiar rutas existentes ✔ NO cambiar contratos JSON ✔ NO tocar frontend ✔ NO refactorizar controllers ✔ NO refactorizar services ✔ NO refactorizar repositories ✔ NO modificar lógica de negocio ✔ NO cambiar DTOs ✔ NO cambiar AppResponses ✔ priorizar compatibilidad legacy Ante cualquier duda: ✔ mantener comportamiento legacy actual ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ALCANCE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Incluye: ✔ documentación técnica APIs ✔ inventario endpoints ✔ matriz canónica rutas ✔ agrupación Swagger visual ✔ checklist PR APIs ✔ validación no regresión NO incluye: ❌ cambios funcionales ❌ versionado nuevo ❌ cambios frontend ❌ cambios contratos ❌ cambios claims ❌ cambios payloads ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TAREA 1 — API_GUIDELINES.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: Docs/Architecture/API_GUIDELINES.md Contenido mínimo obligatorio: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Dominios oficiales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Radicacion Workflow GestorDocumental GestionCorrespondencia ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Convención rutas nuevas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ minúsculas ✔ kebab-case ✔ plural consistente ✔ semántica REST coherente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Reglas AppResponses ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ success ✔ message ✔ data ✔ meta ✔ errors ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Seguridad ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ claims ✔ alias ✔ authorization ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Versionado/deprecación ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ reglas de compatibilidad ✔ legacy-stable ✔ estrategia futura ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejemplos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Debe incluir: ✔ ejemplos correctos ✔ ejemplos incorrectos ✔ rutas reales del repo ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TAREA 2 — API_INVENTORY_LEGACY.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: Docs/Architecture/API_INVENTORY_LEGACY.md Tabla obligatoria: | Método | Ruta | Controlador | Dominio | Estado | Claims | Envelope | Documentación | Observaciones | Reglas: ✔ basado en código real ✔ sin suposiciones ✔ incluir Auth requerida ✔ incluir claims usados ✔ incluir AppResponses usado ✔ marcar: legacy-estable pendiente-documentar candidato-futuro ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TAREA 3 — API_ROUTE_CANONICAL_MATRIX.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: Docs/Architecture/API_ROUTE_CANONICAL_MATRIX.md Tabla obligatoria: | Ruta actual | Ruta canónica futura | Prioridad | Impacto frontend | Compatibilidad | IMPORTANTE: ✔ NO implementar cambios ✔ SOLO definir objetivo futuro ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TAREA 4 — SWAGGER DOMAINS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar agrupación Swagger visual/documental. Tags oficiales: Radicacion.Tramites Workflow.RutaTrabajo GestionCorrespondencia.Respuestas GestionCorrespondencia.Firmas GestorDocumental.Editor GestorDocumental.Configuracion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES SWAGGER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROHIBIDO: cambiar [Route] cambiar payloads cambiar DTOs cambiar Produces/Consumes funcionales cambiar lógica negocio cambiar claims Permitido: ✔ tags ✔ agrupación visual ✔ summaries ✔ descriptions ✔ organización documentación ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TAREA 5 — API_PR_CHECKLIST.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: Docs/Architecture/API_PR_CHECKLIST.md Checklist bloqueante obligatorio: ✔ naming ✔ claims ✔ AppResponses ✔ DapperCrudEngine ✔ QueryOptions ✔ pruebas contrato ✔ inventario actualizado ✔ matriz rutas actualizada ✔ no regresión ✔ Swagger actualizado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TAREA 6 — VALIDACIÓN NO REGRESIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: ✔ build host API ✔ smoke tests si existen Obligatorio reportar: comando ejecutado resultado warnings errores evidencia textual Ejemplos: dotnet build dotnet test ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TAREA 7 — API_SPRINT_REPORT.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: Docs/Architecture/API_SPRINT_REPORT.md Debe incluir: ✔ qué se hizo ✔ qué NO se hizo ✔ riesgos abiertos ✔ próximos pasos ✔ lista rutas verificadas sin cambios ✔ evidencia no frontend ✔ evidencia no rutas legacy modificadas Frase obligatoria: "Sin cambios de frontend ni de rutas legacy." ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: swagger agrupado inventario generado matriz creada build ejecutado smoke tests ejecutados Logs Warning: endpoint sin documentación endpoint sin claims definidos inconsistencias naming Logs Error: build falló swagger inválido metadata inconsistente Campos: requestId proyecto dominio endpointCount buildResult duraciónMs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN SOLID ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SRP: Swagger → documentación Inventory → trazabilidad Matrix → roadmap Checklist → gobierno API ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ build solución ✔ smoke tests ✔ swagger genera correctamente ✔ rutas intactas ✔ payloads intactos ✔ frontend intacto Validar: no cambios AppResponses no cambios claims no cambios endpoints ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: API_GUIDELINES.md API_INVENTORY_LEGACY.md API_ROUTE_CANONICAL_MATRIX.md API_PR_CHECKLIST.md API_SPRINT_REPORT.md Debe incluir: ✔ ejemplos reales ✔ rutas reales ✔ claims reales ✔ dominios ✔ compatibilidad legacy ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Archivos creados/modificados: ✔ Swagger tags ✔ API guidelines ✔ Inventory legacy ✔ Route matrix ✔ PR checklist ✔ Sprint report Reporte final: ✔ archivos modificados ✔ resumen por archivo ✔ build/tests ✔ riesgos residuales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ Swagger agrupado por dominio ✔ Inventario legacy completo ✔ Matrix canónica creada ✔ PR checklist creado ✔ Build OK ✔ Smoke tests OK ✔ Sin cambios frontend ✔ Sin cambios rutas ✔ Sin cambios payloads ✔ Compatibilidad legacy intacta ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO frontend NO refactor business logic NO modificar routes NO modificar DTOs NO modificar claims NO romper legacy NO romper AppResponses ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar sprint backend de organización API garantizando: ✔ compatibilidad legacy total ✔ cero impacto frontend ✔ Swagger organizado ✔ documentación enterprise ✔ gobierno API consistente ✔ build estable
+La organizacion actual de APIs presenta heterogeneidad de rutas, convenciones y agrupacion en Swagger, lo que aumenta friccion de mantenimiento y onboarding. El sprint requiere ordenar la capa de documentacion y gobierno de APIs sin modificar comportamiento runtime.
 
-## Approach
+## Goals
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-210-implementacion-organizacion-apis.
+- Definir lineamientos oficiales de diseño y gobierno de API.
+- Inventariar endpoints legacy con trazabilidad tecnica.
+- Establecer matriz de ruta actual vs ruta canonica futura.
+- Mejorar agrupacion visual en Swagger mediante tags y metadatos descriptivos.
+- Dejar checklist de PR API bloqueante para evitar regresiones de convenciones.
+
+## Non-Goals
+
+- No cambiar rutas actuales de endpoints.
+- No cambiar contratos JSON (request/response).
+- No modificar DTOs, AppResponses, claims o logica de negocio.
+- No realizar cambios de frontend.
+- No introducir versionado de APIs en este sprint.
+
+## Scope
+
+Incluye:
+- Documentacion tecnica y de gobierno API en `Docs/Architecture`.
+- Inventario de endpoints con estado documental.
+- Matriz de rutas canonicias futuras (solo definicion, no implementacion).
+- Agrupacion y etiquetado Swagger sin impacto funcional.
+- Validacion de no regresion con build/tests.
+
+Excluye:
+- Refactor de controllers/services/repositories.
+- Cambios de payload, status codes o semantica de errores.
+- Cambios de autenticacion/autorizacion.
+
+## Design Decisions
+
+1. Compatibilidad legacy first
+- Cualquier ambiguedad se resuelve conservando comportamiento actual.
+- Se prioriza trazabilidad y estandar documental sobre refactor tecnico.
+
+2. Canonicalization strategy
+- Las rutas canonicas se definen en una matriz de roadmap.
+- Las rutas legacy permanecen activas e intactas.
+
+3. Swagger-only metadata changes
+- Se permiten tags, summary y description para agrupacion por dominio.
+- No se permite alteracion de atributos que cambien matching de rutas o contrato.
+
+4. Governance by checklist
+- El checklist de PR se vuelve gate documental para evitar dispersion futura.
+
+## Deliverables
+
+- `Docs/Architecture/API_GUIDELINES.md`
+- `Docs/Architecture/API_INVENTORY_LEGACY.md`
+- `Docs/Architecture/API_ROUTE_CANONICAL_MATRIX.md`
+- `Docs/Architecture/API_PR_CHECKLIST.md`
+- `Docs/Architecture/API_SPRINT_REPORT.md`
+
+## Validation Plan
+
+- `dotnet build` de la solucion/proyecto API.
+- `dotnet test` (o evidencia explicita de tests no ejecutables en entorno).
+- Verificacion de que no hubo cambios en:
+  - atributos `[Route]` y templates de endpoints legacy
+  - contratos de DTO/AppResponses
+  - codigo frontend
+
+## Risks and Mitigations
+
+- Riesgo: inventario incompleto por endpoints con rutas no convencionales.
+  - Mitigacion: descubrimiento por grep de atributos `Route`, `HttpGet`, `HttpPost`, `HttpPut`, `HttpDelete`.
+
+- Riesgo: confundir ruta canonica futura con migration inmediata.
+  - Mitigacion: marcar explicitamente "roadmap only" en matriz canonica.
+
+- Riesgo: cambios Swagger que accidentalmente afecten contrato.
+  - Mitigacion: limitar cambios a metadatos descriptivos y validar diff.
+
+## Acceptance Criteria
+
+- Swagger agrupado por dominio mediante tags definidos.
+- Inventario legacy completo y rastreable por controlador/ruta.
+- Matriz canonica creada sin implementar cambios de rutas actuales.
+- Checklist PR API creado y usable.
+- Build estable y evidencia de validacion publicada.
+- Frase en reporte final: `Sin cambios de frontend ni de rutas legacy.`
