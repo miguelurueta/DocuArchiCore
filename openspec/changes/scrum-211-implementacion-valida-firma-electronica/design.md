@@ -11,11 +11,106 @@
 
 ## Problem Statement
 
-🚀 PROMPT ARQUITECTÓNICO — SCRUM-[ID] Validación Firma Electrónica antes de Reemplazo PDF (ENTERPRISE FINAL — ReemplazoPdf + FirmaElectronica + Compatibilidad Legacy) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ESPERADO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto/Desarrollador Senior .NET del proyecto DocuArchiCore, especialista en: Core Clean Architecture Controller → Service → Repository DapperCrudEngine QueryOptions AppResponses<T> validación documental firma electrónica reemplazo seguro de archivos observabilidad pruebas enterprise documentación técnica enterprise ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Repositorios/capas: API: DocuArchi.Api Services: MiApp.Services Repository: MiApp.Repository DTOs/Models actuales Flujo actual: Endpoint: POST /api/gestor-documental/documentos/reemplazopdf Controller: ReemplazoPdfController Servicio principal: ReemplazoPdfService Módulo firma existente: IFirmaElectronicaDocumentoRepository FirmaElectronicaDocumentoRepository IFirmaElectronicaDocumentoService FirmaElectronicaDocumentoService ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO FUNCIONAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar validación obligatoria: ✔ antes del reemplazo físico PDF ✔ antes de File.Copy ✔ antes de crear respaldo para bloquear reemplazo cuando el documento ya esté firmado digitalmente. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso a datos debe usar: ✔ DapperCrudEngine ✔ QueryOptions PROHIBIDO: SQL manual QueryAsync directo ExecuteAsync directo concatenación SQL duplicar queries existentes de firma electrónica ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todas las funciones críticas deben incluir: ✔ try/catch Incluye: Controller Service Repository Reglas: logging estructurado AppResponses controlado no exponer stacktrace ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA DE REUTILIZACIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Debe reutilizar obligatoriamente: ✔ IFirmaElectronicaDocumentoService ✔ FirmaElectronicaDocumentoService SOLO usar repository directamente si: existe razón técnica documentada se evita doble envelope innecesario PROHIBIDO: duplicar query SQL duplicar lógica de firma crear servicio paralelo ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA FUNCIONAL CRÍTICA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Si el documento está firmado electrónicamente: ✔ bloquear reemplazo ✔ retornar validación controlada ✔ NO crear respaldo ✔ NO copiar archivo ✔ NO reemplazar archivo ✔ NO registrar auditoría de reemplazo ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESPUESTA OFICIAL BLOQUEO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ { "success": false, "message": "No se permite reemplazar un documento firmado digitalmente", "data": null, "meta": { "status": "validation" }, "errors": [ { "field": "idDocumento", "type": "Validation", "message": "Documento firmado digitalmente" } ] } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ UBICACIÓN IMPACTADA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Controller: DocuArchi.Api/Controllers/GestorDocumental/Documentos/ReemplazoPdfController.cs Service: MiApp.Services/Service/GestorDocumental/Documentos/ReemplazoPdf/ReemplazoPdfService.cs Firma: MiApp.Services/Service/GestorDocumental/Documentos/FirmaElectronica/ Documentación: Docs/GestorDocumental/Documentos/ReemplazoPdf/ Docs/GestorDocumental/Documentos/FirmaElectronica/ Tests: tests/MiApp.Services.Tests/GestorDocumental/Documentos/ tests/MiApp.IntegrationTests/GestorDocumental/Documentos/ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PUNTO EXACTO DE VALIDACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ La validación debe ejecutarse: ✔ antes de cualquier File.Copy ✔ antes de cualquier reemplazo físico ✔ antes de cualquier backup/versionado Orden obligatorio: Validar request Validar documento destino Consultar FirmaElectronica Si firmado: retornar validation Si NO firmado: continuar flujo actual ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SERVICE — VALIDACIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ReemplazoPdfService debe: ✔ inyectar IFirmaElectronicaDocumentoService ✔ consultar firmadoElectronico ✔ bloquear reemplazo si true Ejemplo esperado: var firmaResult = await _firmaElectronicaDocumentoService .GetFirmaElectronicaDocumentoAsync(...); if ( firmaResult.Success && firmaResult.Data?.FirmadoElectronico == true ) { return Validation( "No se permite reemplazar un documento firmado digitalmente" ); } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SEMÁNTICA OFICIAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Documento firmado: success = false meta.status = validation Documento NO firmado: flujo actual intacto sin regresiones Error consulta firma: error controlado logging error NO excepción no controlada frontend ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: inicio validación firma documento no firmado flujo reemplazo continúa Logs Warning: documento firmado reemplazo bloqueado Logs Error: fallo consulta firma excepción inesperada Campos: requestId usuarioid alias idDocumento nombreGabinete firmadoElectronico idCertificado validationStage = BeforePhysicalReplace duraciónMs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN SOLID ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SRP: Controller → HTTP ReemplazoPdfService → orquestación replace FirmaElectronicaService → validación firma Repository → DB OCP: nuevas reglas bloqueo extensibles LSP: servicios mockeables ISP: interfaces específicas DIP: dependencias por interfaces ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Controller: success validation response error controlado Service: documento firmado: bloquea replace NO File.Copy NO backup NO auditoría replace documento NO firmado: flujo intacto excepción consulta firma: error controlado Integración: replace exitoso replace bloqueado módulo firma integrado QT: no rompe contrato JSON no rompe endpoint no rompe frontend no rompe reemplazo documentos válidos Regresión: StorageDocumentReplacementServiceTests pruebas firma relacionadas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN BUILD/TEST ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build dotnet test Obligatorio reportar: passed failed skipped warnings relevantes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1. Reemplazo PDF ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar: SCRUM-202-Implementacion-Reemplazo-PDF.md Agregar: ✔ validación firma electrónica previa ✔ punto exacto flujo ✔ validation response ✔ sin cambios rutas ✔ sin cambios contratos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2. Arquitectura Reemplazo PDF ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar: SCRUM-202-Arquitectura-Final-ReemplazoPdf.md Agregar: ✔ dependencia FirmaElectronica ✔ diagrama actualizado ✔ flujo validación temprana ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3. Firma Electrónica ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar: SCRUM-208-Implementacion-Detallada.md Agregar: ✔ uso por ReemplazoPdf ✔ criterio documento firmado ✔ impacto replace ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4. Pruebas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar: SCRUM-208-Pruebas.md Agregar: ✔ firmado → bloqueado ✔ no firmado → replace OK ✔ error consulta → error controlado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: ReemplazoPdfService actualizado DI ajustado si aplica Tests actualizados Documentación: ReemplazoPdf Arquitectura FirmaElectronica Pruebas Reporte final: archivos modificados resumen cambios build/tests riesgos residuales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ Documento firmado bloquea replace ✔ Documento no firmado mantiene flujo actual ✔ Sin cambios rutas legacy ✔ Sin cambios contrato JSON ✔ DapperCrudEngine obligatorio ✔ QueryOptions obligatorio ✔ Reutiliza FirmaElectronicaService ✔ No File.Copy si firmado ✔ Tests completos ✔ Documentación completa ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO cambiar endpoint NO cambiar DTOs NO romper frontend NO SQL manual NO duplicar lógica firma NO reemplazar documentos firmados ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar validación temprana de firma electrónica reutilizando: ✔ FirmaElectronicaService ✔ DapperCrudEngine ✔ QueryOptions ✔ AppResponses existentes Garantizando: ✔ bloqueo replace firmado ✔ compatibilidad legacy ✔ observabilidad ✔ pruebas completas ✔ documentación enterprise completa
+El endpoint `POST /api/gestor-documental/documentos/reemplazopdf` permite reemplazar archivos PDF.
+Actualmente no existe una validacion obligatoria previa para bloquear el reemplazo cuando el documento ya tiene firma electronica.
 
-## Approach
+## Goals
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-211-implementacion-valida-firma-electronica.
+- Bloquear reemplazo de PDF cuando el documento este firmado digitalmente.
+- Reutilizar la capacidad existente de FirmaElectronica (service/repository) sin duplicar logica.
+- Mantener compatibilidad legacy (sin cambio de ruta ni contrato JSON).
+- Entregar evidencia de no regresion con build y test.
+- Actualizar documentacion tecnica funcional y de arquitectura.
+
+## Non-Goals
+
+- No cambiar ruta del endpoint de reemplazo.
+- No cambiar request/response DTO de reemplazo.
+- No modificar semantica de negocio para documentos no firmados.
+- No introducir nuevos endpoints para esta validacion.
+
+## Scope
+
+Incluye:
+- `MiApp.Services`: validacion temprana en `ReemplazoPdfService`.
+- `MiApp.Repository` o `MiApp.Services` de FirmaElectronica: reutilizacion de consulta de firmado.
+- `DocuArchi.Api`: solo DI si es necesario.
+- `tests`: casos de firmado/no firmado/error consulta.
+- `Docs/GestorDocumental/Documentos/ReemplazoPdf` y `Docs/GestorDocumental/Documentos/FirmaElectronica`.
+
+Excluye:
+- Cambios de frontend.
+- Cambios de rutas o nuevos contratos.
+- Refactor amplio de almacenamiento/reemplazo fuera de la validacion.
+
+## Architecture Decision
+
+Decision:
+- Implementar la validacion en `ReemplazoPdfService` antes de cualquier `File.Copy` o respaldo.
+- Reutilizar `IFirmaElectronicaDocumentoService` como punto primario de consulta.
+
+Rationale:
+- Centraliza regla de negocio en capa de servicio de reemplazo.
+- Evita acoplar controller a detalles de persistencia de firma.
+- Permite pruebas unitarias claras por mocks de dependencias.
+
+## Runtime Flow
+
+Orden obligatorio en `ReemplazoPdfService.ExecuteAsync`:
+1. Validaciones basicas de request/claims.
+2. Resolucion de documento destino.
+3. Consulta de firma electronica por `idDocumento` + `nombreGabinete`.
+4. Si firmado:
+   - retornar `AppResponses` de validacion
+   - no respaldo
+   - no reemplazo fisico
+   - no auditoria de reemplazo
+5. Si no firmado:
+   - continuar flujo actual sin cambios.
+
+## Error and Response Semantics
+
+Caso documento firmado:
+- `success = false`
+- `meta.status = "validation"`
+- mensaje funcional: `No se permite reemplazar un documento firmado digitalmente`
+- `errors[0].field = "idDocumento"` y `type = "Validation"`.
+
+Caso error de consulta de firma:
+- respuesta de error controlada (sin stacktrace al cliente)
+- logging con severidad error.
+
+## Observability
+
+Logs esperados:
+- `Information`: inicio validacion y continuidad de flujo no firmado.
+- `Warning`: reemplazo bloqueado por firma.
+- `Error`: excepcion en consulta de firma o validacion.
+
+Campos de contexto:
+- `requestId`, `usuario`, `usuarioId`, `defaultDbAlias`, `idDocumento`, `nombreGabinete`.
+
+## Test Strategy
+
+- Unit tests servicio reemplazo:
+  - firmado => bloquea y no ejecuta copia/log de reemplazo.
+  - no firmado => mantiene flujo exitoso.
+  - error consulta firma => respuesta controlada.
+- Tests existentes de controller deben seguir pasando sin cambio de contrato.
+- Ejecutar `dotnet build` y `dotnet test` en suite impactada.
+
+## Documentation Updates
+
+- `Docs/GestorDocumental/Documentos/ReemplazoPdf/SCRUM-202-Implementacion-Reemplazo-PDF.md`
+- `Docs/GestorDocumental/Documentos/ReemplazoPdf/SCRUM-202-Arquitectura-Final-ReemplazoPdf.md`
+- `Docs/GestorDocumental/Documentos/FirmaElectronica/SCRUM-208-Implementacion-Detallada.md`
+- `Docs/GestorDocumental/Documentos/FirmaElectronica/SCRUM-208-Pruebas.md`
+
+## Acceptance Criteria
+
+- Documento firmado bloquea reemplazo.
+- Documento no firmado conserva comportamiento actual.
+- No hay cambios de ruta legacy.
+- No hay cambios de contrato JSON.
+- Validacion y errores mantienen formato `AppResponses`.
+- Build y tests relevantes exitosos.
