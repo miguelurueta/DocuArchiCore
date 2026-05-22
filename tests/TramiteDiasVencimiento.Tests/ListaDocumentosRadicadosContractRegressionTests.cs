@@ -29,7 +29,7 @@ public sealed class ListaDocumentosRadicadosContractRegressionTests
                 message = "OK",
                 data = new DynamicUiRowsOnlyDto
                 {
-                    TableId = "InboxListaRadicados",
+                    TableId = "InboxListaDocumentosRadicado",
                     Rows = []
                 },
                 meta = new AppMeta { Status = "success" },

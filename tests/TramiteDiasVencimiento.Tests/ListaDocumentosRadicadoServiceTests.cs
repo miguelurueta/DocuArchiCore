@@ -49,10 +49,13 @@ public sealed class ListaDocumentosRadicadoServiceTests
 
         Assert.True(result.success);
         var payload = Assert.IsType<DynamicUiTableDto>(result.data);
-        Assert.Equal("InboxListaRadicados", payload.TableId);
+        Assert.Equal("InboxListaDocumentosRadicado", payload.TableId);
         Assert.Single(payload.Rows);
+        Assert.Equal("doc-9921", payload.Rows[0].RowId);
         Assert.Equal("DOC 9921", payload.Rows[0].Values["TIPODOCUMENTO"]);
         Assert.Equal("CORRESPO", payload.Rows[0].Values["NOMBRE_GABINETE"]);
+        Assert.Equal("DOC 9921", payload.Rows[0].Cells["TIPODOCUMENTO"]);
+        Assert.Equal("CORRESPO", payload.Rows[0].Cells["NOMBRE_GABINETE"]);
 
         Assert.Equal(2, payload.Columns.Count);
         Assert.Equal("TIPODOCUMENTO", payload.Columns[0].Key);
@@ -117,6 +120,9 @@ public sealed class ListaDocumentosRadicadoServiceTests
         var payload = Assert.IsType<DynamicUiRowsOnlyDto>(result.data);
         Assert.Null(payload.Pagination);
         Assert.Single(payload.Rows);
+        Assert.Equal("doc-1", payload.Rows[0].RowId);
+        Assert.Equal("Radicado", payload.Rows[0].Values["TIPODOCUMENTO"]);
+        Assert.Equal("Radicado", payload.Rows[0].Cells["TIPODOCUMENTO"]);
     }
 
     [Fact]

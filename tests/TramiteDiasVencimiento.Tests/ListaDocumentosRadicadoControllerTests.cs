@@ -53,7 +53,7 @@ public sealed class ListaDocumentosRadicadoControllerTests
             {
                 success = true,
                 message = "OK",
-                data = new { TableId = "InboxListaRadicados" },
+                data = new { TableId = "InboxListaDocumentosRadicado" },
                 errors = []
             });
 
