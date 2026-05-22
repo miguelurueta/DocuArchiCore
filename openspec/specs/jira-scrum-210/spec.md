@@ -15,16 +15,16 @@ Backend update requests MUST follow repository, architecture and testing constra
 - **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch and test requirements
 
 ### Requirement: API governance documentation package
-The change MUST produce a documentation package for API organization and governance in `Docs/Architecture`.
+The change MUST produce a documentation package for API organization and governance in `Docs/Architecture/ApiOrganizacion`.
 
 #### Scenario: Mandatory governance documents are present
 - **WHEN** the sprint artifacts are reviewed
 - **THEN** the repository contains:
-  - `Docs/Architecture/API_GUIDELINES.md`
-  - `Docs/Architecture/API_INVENTORY_LEGACY.md`
-  - `Docs/Architecture/API_ROUTE_CANONICAL_MATRIX.md`
-  - `Docs/Architecture/API_PR_CHECKLIST.md`
-  - `Docs/Architecture/API_SPRINT_REPORT.md`
+  - `Docs/Architecture/ApiOrganizacion/API_GUIDELINES.md`
+  - `Docs/Architecture/ApiOrganizacion/API_INVENTORY_LEGACY.md`
+  - `Docs/Architecture/ApiOrganizacion/API_ROUTE_CANONICAL_MATRIX.md`
+  - `Docs/Architecture/ApiOrganizacion/API_PR_CHECKLIST.md`
+  - `Docs/Architecture/ApiOrganizacion/API_SPRINT_REPORT.md`
 
 ### Requirement: Legacy compatibility preservation
 This sprint MUST NOT change runtime behavior of existing APIs.

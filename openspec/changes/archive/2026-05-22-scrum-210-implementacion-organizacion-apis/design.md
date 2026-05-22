@@ -32,7 +32,7 @@ La organizacion actual de APIs presenta heterogeneidad de rutas, convenciones y 
 ## Scope
 
 Incluye:
-- Documentacion tecnica y de gobierno API en `Docs/Architecture`.
+- Documentacion tecnica y de gobierno API en `Docs/Architecture/ApiOrganizacion`.
 - Inventario de endpoints con estado documental.
 - Matriz de rutas canonicias futuras (solo definicion, no implementacion).
 - Agrupacion y etiquetado Swagger sin impacto funcional.
@@ -62,11 +62,11 @@ Excluye:
 
 ## Deliverables
 
-- `Docs/Architecture/API_GUIDELINES.md`
-- `Docs/Architecture/API_INVENTORY_LEGACY.md`
-- `Docs/Architecture/API_ROUTE_CANONICAL_MATRIX.md`
-- `Docs/Architecture/API_PR_CHECKLIST.md`
-- `Docs/Architecture/API_SPRINT_REPORT.md`
+- `Docs/Architecture/ApiOrganizacion/API_GUIDELINES.md`
+- `Docs/Architecture/ApiOrganizacion/API_INVENTORY_LEGACY.md`
+- `Docs/Architecture/ApiOrganizacion/API_ROUTE_CANONICAL_MATRIX.md`
+- `Docs/Architecture/ApiOrganizacion/API_PR_CHECKLIST.md`
+- `Docs/Architecture/ApiOrganizacion/API_SPRINT_REPORT.md`
 
 ## Validation Plan
 
