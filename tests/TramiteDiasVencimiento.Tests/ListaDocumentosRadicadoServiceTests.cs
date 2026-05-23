@@ -42,7 +42,9 @@ public sealed class ListaDocumentosRadicadoServiceTests
             {
                 IncludeConfig = true,
                 ViewMode = "flatDocuments",
-                NombreGabinete = "CORRESPO"
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035"
             },
             141,
             "DA");
@@ -111,7 +113,9 @@ public sealed class ListaDocumentosRadicadoServiceTests
                 IncludeConfig = false,
                 EnablePagination = false,
                 ViewMode = "flatDocuments",
-                NombreGabinete = "CORRESPO"
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035"
             },
             141,
             "DA");
@@ -200,7 +204,9 @@ public sealed class ListaDocumentosRadicadoServiceTests
             {
                 IncludeConfig = true,
                 ViewMode = "hierarchical",
-                NombreGabinete = "CORRESPO"
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035"
             },
             141,
             "DA");
@@ -212,5 +218,55 @@ public sealed class ListaDocumentosRadicadoServiceTests
         Assert.Contains(payload.RowActions, action => action.ActionId == "ver_documento");
         Assert.Contains(payload.RowActions, action => action.ActionId == "agregar_item");
         Assert.Contains(payload.RowActions, action => action.ActionId == "eliminar_item");
+    }
+
+    [Fact]
+    public async Task Query_CuandoRadicadoEsVacio_RetornaValidationYSinConsultarRepository()
+    {
+        var repository = new Mock<IListaDocumentosRadicadosRepository>();
+        var service = new ListaDocumentosRadicadoService(repository.Object, Mock.Of<ILogger<ListaDocumentosRadicadoService>>());
+
+        var result = await service.SolicitaListaDocumentosRadicadosTreeAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                ViewMode = "flatDocuments",
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "ENLASE",
+                Radicado = "   "
+            },
+            141,
+            "DA");
+
+        Assert.False(result.success);
+        Assert.Equal("validation", result.meta?.Status);
+        Assert.Equal("Radicado requerido", result.message);
+        repository.Verify(
+            repo => repo.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), It.IsAny<string>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task Query_CuandoCampoRadicadoEsInvalido_RetornaValidationYSinConsultarRepository()
+    {
+        var repository = new Mock<IListaDocumentosRadicadosRepository>();
+        var service = new ListaDocumentosRadicadoService(repository.Object, Mock.Of<ILogger<ListaDocumentosRadicadoService>>());
+
+        var result = await service.SolicitaListaDocumentosRadicadosTreeAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                ViewMode = "flatDocuments",
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "TIPODOCUMENTO",
+                Radicado = "2500466700035"
+            },
+            141,
+            "DA");
+
+        Assert.False(result.success);
+        Assert.Equal("validation", result.meta?.Status);
+        Assert.Equal("CampoRadicado invalido", result.message);
+        repository.Verify(
+            repo => repo.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), It.IsAny<string>()),
+            Times.Never);
     }
 }
