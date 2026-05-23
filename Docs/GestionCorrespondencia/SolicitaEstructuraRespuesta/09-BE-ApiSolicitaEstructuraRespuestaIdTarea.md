@@ -180,3 +180,44 @@ CRITERIOS DE ACEPTACIÓN
 - response mantiene AppResponses<List<RaRespuestaRadicado>>
 - sin resultados retorna data = []
 - no se rompe el patrón arquitectónico actual
+
+## FIX SCRUM-212 / SCRUM-213 - Sincronizacion ID_TAREA_WF por RADICADO
+
+### Problema observado
+
+- En algunos casos, `GET api/GestionCorrespondencia/solicita-estructura-respuesta-id-tarea?idTareaWf={long}` devolvia `data=[]`.
+- La causa era inconsistencia en `ra_respuesta_radicado.ID_TAREA_WF` (`NULL` o `0`) aun existiendo relacion funcional por `RADICADO`.
+
+### Flujo antes
+
+1. Controller valida `defaulalias` e `idTareaWf`.
+2. Service consulta repository por `ID_TAREA_WF`.
+3. Si no hay filas, retorna `success=true`, `message="Sin resultados"`, `data=[]`.
+
+### Flujo despues del FIX
+
+1. Controller mantiene contrato y ruta (sin cambios).
+2. Service ejecuta consulta primaria por `ID_TAREA_WF`.
+3. Si hay datos, responde igual que antes.
+4. Si no hay datos:
+   - Resuelve radicado por tarea workflow usando `ISolicitaGabineteRadicadoWorkflowService`.
+   - Si hay radicado valido, llama sincronizacion tecnica en repository.
+   - Si update afecta filas, reconsulta por `ID_TAREA_WF`.
+5. Si fallback no recupera relacion, se conserva respuesta vacia estandar.
+
+### Reglas de decision
+
+1. No se crea endpoint nuevo de update.
+2. No se cambia contrato `AppResponses<List<RaRespuestaRadicado>>`.
+3. Solo se sincronizan filas con `ID_TAREA_WF IS NULL OR ID_TAREA_WF = 0`.
+4. Reconsulta solo si `RowsAffected > 0`.
+5. Si falla fallback/sync, no se rompe compatibilidad: se mantiene semantica de vacio controlado.
+
+### SQL tecnico de sincronizacion
+
+```sql
+UPDATE ra_respuesta_radicado
+SET ID_TAREA_WF = @idTareaWf
+WHERE RADICADO = @radicado
+  AND (ID_TAREA_WF IS NULL OR ID_TAREA_WF = 0);
+```
