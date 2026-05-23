@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-212`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | no | no_code_change | sin diff funcional para SCRUM-212 | n/a | n/a | n/a | n_a |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/280 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | no | no_code_change | no requiere cambios de contrato para este fix | n/a | n/a | n/a | n_a |
+| MiApp.Services | yes | implementation_required | validacion temprana y bloqueo de fallback en service | done | pending | pending | in_review |
+| MiApp.Repository | yes | implementation_required | hardening defensivo y eliminacion de fallback en repository | done | pending | pending | in_review |
+| MiApp.Models | no | no_code_change | no requiere cambios de modelos para este fix | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
