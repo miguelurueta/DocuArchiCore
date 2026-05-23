@@ -42,7 +42,7 @@ public sealed class ListaDocumentosRadicadosRepositoryTests
         {
             NombreGabinete = "WF_DOCS",
             CampoRadicado = "ENLASE",
-            Search = "2500466700035",
+            Radicado = "2500466700035",
             SortField = "NO_PERMITIDO",
             SortDir = "DESC",
             Page = 2,
@@ -117,7 +117,8 @@ public sealed class ListaDocumentosRadicadosRepositoryTests
             new ListaDocumentosRadicadosTreeQueryRequestDto
             {
                 NombreGabinete = "WF_DOCS",
-                Search = "2500466700035"
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035"
             },
             "DA");
 
@@ -125,6 +126,53 @@ public sealed class ListaDocumentosRadicadosRepositoryTests
         Assert.Equal("Error al consultar documentos relacionados", result.message);
         Assert.Equal("error", result.meta?.Status);
         Assert.Contains(result.errors!.OfType<AppError>(), error => error.Field == "SolicitaDocumentosRelacionadosAsync");
+    }
+
+    [Fact]
+    public async Task SolicitaDocumentosRelacionadosAsync_CuandoCampoRadicadoEsInvalido_RetornaValidationYSinConsultarDapper()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        var repository = new ListaDocumentosRadicadosRepository(dapper.Object);
+
+        var result = await repository.SolicitaDocumentosRelacionadosAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                NombreGabinete = "WF_DOCS",
+                CampoRadicado = "TIPODOCUMENTO",
+                Radicado = "2500466700035"
+            },
+            "DA");
+
+        Assert.False(result.success);
+        Assert.Equal("CampoRadicado invalido", result.message);
+        Assert.Equal("validation", result.meta?.Status);
+        dapper.Verify(
+            engine => engine.GetAllAsync<ListaDocumentosRadicadosLegacyRowDto>(It.IsAny<QueryOptions>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task SolicitaDocumentosRelacionadosAsync_CuandoRadicadoEsVacioYHaySearch_RetornaValidationYSinFallback()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        var repository = new ListaDocumentosRadicadosRepository(dapper.Object);
+
+        var result = await repository.SolicitaDocumentosRelacionadosAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                NombreGabinete = "WF_DOCS",
+                CampoRadicado = "ENLASE",
+                Radicado = " ",
+                Search = "2500466700035"
+            },
+            "DA");
+
+        Assert.False(result.success);
+        Assert.Equal("Radicado requerido", result.message);
+        Assert.Equal("validation", result.meta?.Status);
+        dapper.Verify(
+            engine => engine.GetAllAsync<ListaDocumentosRadicadosLegacyRowDto>(It.IsAny<QueryOptions>()),
+            Times.Never);
     }
 }
 

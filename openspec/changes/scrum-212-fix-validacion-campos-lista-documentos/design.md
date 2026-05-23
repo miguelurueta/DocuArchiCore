@@ -1,21 +1,111 @@
 ## Context
 
-- Jira issue key: SCRUM-212
-- Jira summary: FIX-VALIDACION-CAMPOS-LISTA-DOCUMENTOS
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-212
+- Jira key: `SCRUM-212`
+- Jira summary: `FIX-VALIDACION-CAMPOS-LISTA-DOCUMENTOS`
+- Endpoint: `POST /api/GestorDocumental/Documentos/ListaDocumentosRadicados/query`
+- Context refs:
+  - `openspec/context/multi-repo-context.md`
+  - `openspec/context/OPSXJ_BACKEND_RULES.md`
 
-## Context Reference
+## Problem
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+El flujo actual permite fallback silencioso cuando faltan campos críticos (`CampoRadicado`, `Radicado`) y termina habilitando consultas amplias por gabinete. Eso rompe el principio de validación temprana y eleva riesgo de exposición documental.
 
-## Problem Statement
+## Design Goals
 
-🚀 PROMPT ARQUITECTÓNICO — SCRUM-[ID] FIX Seguridad Validación ListaDocumentosRadicados (ENTERPRISE FINAL — Validation Hardening + No Silent Fallback) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ESPERADO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto/Desarrollador Backend Senior .NET especialista en: Core Clean Architecture AppResponses<T> DapperCrudEngine QueryOptions validación runtime seguridad funcional observabilidad pruebas enterprise hardening backend backend-driven validation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar FIX de validación para: POST /api/GestorDocumental/Documentos/ListaDocumentosRadicados/query Objetivo: ✔ eliminar fallback silencioso ✔ bloquear consultas generales inseguras ✔ endurecer validaciones backend ✔ mantener compatibilidad frontend ✔ mantener contrato JSON actual ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROBLEMA ACTUAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualmente: ❌ CampoRadicado vacío → fallback silencioso a ENLASE ❌ Radicado vacío → fallback silencioso a Search ❌ Radicado + Search vacíos → consulta general gabinete Riesgo: ✔ exposición masiva documental ✔ consultas no controladas ✔ bypass validaciones funcionales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso a datos debe usar: ✔ DapperCrudEngine ✔ QueryOptions PROHIBIDO: SQL manual QueryAsync directo ExecuteAsync directo concatenación SQL fallback silencioso ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todas las funciones críticas deben incluir: ✔ try/catch Incluye: Controller Service Repository Reglas: logging estructurado AppResponses controlado no exponer stacktrace ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ COMPATIBILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ NO cambiar endpoint ✔ NO cambiar DTOs ✔ NO cambiar claims ✔ NO cambiar AppResponses ✔ NO romper frontend ✔ NO romper filtros válidos existentes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ UBICACIÓN IMPACTADA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Repository: MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs Service: MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs Controller: DocuArchi.Api/Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs Tests: tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadosRepositoryTests.cs tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadoServiceTests.cs Documentación: Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CLAIMS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ defaulalias usuarioid Reglas: claims inválidos → validation alias SOLO desde claim ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIONES OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NombreGabinete ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ requerido ✔ trim obligatorio ✔ no null ✔ no empty ✔ no whitespace Regex obligatoria: ^[A-Za-z0-9_]+$ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CampoRadicado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ requerido ✔ trim obligatorio ✔ no null ✔ no empty ✔ no whitespace ✔ whitelist obligatoria Whitelist oficial: RADICADO ENLASE PROHIBIDO: fallback automático valores arbitrarios fallback silencioso ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Radicado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ requerido ✔ trim obligatorio ✔ no null ✔ no empty ✔ no whitespace PROHIBIDO: fallback a Search fallback a ENLASE consulta amplia ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Runtime Contract Validation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar obligatoriamente: ✔ request null ✔ payload parcial ✔ contrato incompleto ✔ metadata requerida ✔ StructuredFilters inválido/null ✔ Page/PageSize inválidos ✔ source-of-truth inconsistente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA CRÍTICA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Si falla cualquier validación: ✔ NO invocar _dapperCrudEngine.GetAllAsync ✔ NO ejecutar QueryOptions ✔ retornar validation inmediatamente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESPUESTA VALIDATION OFICIAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ { "success": false, "message": "CampoRadicado requerido", "meta": { "status": "validation" }, "errors": [ { "type": "Validation", "field": "CampoRadicado", "message": "CampoRadicado requerido" } ] } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MENSAJES OFICIALES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CampoRadicado requerido CampoRadicado invalido Radicado requerido NombreGabinete requerido NombreGabinete invalido ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SERVICE — VALIDACIÓN TEMPRANA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ La validación debe ejecutarse: ✔ antes de cualquier repository call ✔ antes de QueryOptions ✔ antes de DapperCrudEngine Responsabilidad: Service valida Repository también protege defensivamente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REPOSITORY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Responsabilidad: ✔ QueryOptions ✔ DapperCrudEngine ✔ SQL parametrizado PROHIBIDO: fallback automático lógica frontend consultas generales inseguras ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: validación request iniciada query permitida query bloqueada Logs Warning: CampoRadicado inválido Radicado vacío fallback bloqueado Logs Error: error runtime validation error repository error DapperCrudEngine Campos: requestId usuarioid alias nombreGabinete CampoRadicado Radicado validationStage duraciónMs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN SOLID ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SRP: Controller → HTTP Service → validación negocio Repository → DB DTO → contrato OCP: nuevos campos whitelist extensibles LSP: services/repositories mockeables ISP: validaciones específicas DIP: dependencias interfaces ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Controller ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ claims inválidos validation response success response ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Service ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CampoRadicado vacío CampoRadicado inválido Radicado vacío Radicado whitespace request null payload parcial query válida fallback NO permitido ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Repository ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ QueryOptions correcto SQL parametrizado no consulta general no fallback ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Runtime Validation Tests ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ metadata faltante ✔ contrato incompleto ✔ source-of-truth inconsistente ✔ payload inválido ✔ fallback inválido ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ QT / Seguridad ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ Dapper never cuando validation falla ✔ no SQL concatenado ✔ no consultas amplias ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Regresión ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ no rompe endpoint ✔ no rompe frontend ✔ no rompe AppResponses ✔ no rompe casos válidos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN BUILD/TEST ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build dotnet test Obligatorio reportar: passed failed skipped warnings relevantes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ruta: Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1. SCRUM-205-Implementacion-Detallada.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar: ✔ fix validación ✔ eliminación fallback silencioso ✔ bloqueo consulta general ✔ validación temprana ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2. SCRUM-205-Seguridad.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar: ✔ riesgo mitigado ✔ consultas amplias bloqueadas ✔ whitelist CampoRadicado ✔ runtime validation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3. SCRUM-205-Pruebas.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar: ✔ CampoRadicado vacío ✔ CampoRadicado inválido ✔ Radicado vacío ✔ Dapper Never ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4. SCRUM-209-Integracion-Frontend.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar: ✔ mismo endpoint ✔ mismo contrato ✔ responses validation ✔ no fallback automático ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5. SCRUM-[ID]-Observabilidad.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar: ✔ logs validation ✔ fallback blocked ✔ requestId ✔ troubleshooting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6. SCRUM-[ID]-Metadata.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar: ✔ ticket ✔ autor ✔ fecha ✔ fix seguridad funcional ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: Service ajustado Repository ajustado Tests ajustados Documentación: Implementación Seguridad Pruebas Frontend Observabilidad Metadata Reporte final: archivos modificados validaciones agregadas build/tests evidencia Dapper Never ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ CampoRadicado inválido → validation ✔ Radicado vacío → validation ✔ NO fallback ENLASE ✔ NO fallback Search ✔ NO consulta general ✔ Dapper Never ✔ Contrato compatible ✔ Tests completos ✔ Documentación completa ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO cambiar endpoint NO cambiar DTOs NO romper frontend NO fallback silencioso NO SQL manual NO consultas generales inseguras ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar FIX seguridad validación garantizando: ✔ validación temprana ✔ NO fallback silencioso ✔ NO consultas generales ✔ DapperCrudEngine obligatorio ✔ QueryOptions obligatorio ✔ observabilidad ✔ documentación enterprise completa
+- Eliminar fallback silencioso en service y repository.
+- Bloquear consultas generales cuando faltan filtros obligatorios.
+- Mantener contrato JSON actual (`AppResponses`) y compatibilidad frontend.
+- Garantizar validación antes de tocar `QueryOptions`/`DapperCrudEngine`.
+- Mantener trazabilidad y observabilidad con logs estructurados.
 
-## Approach
+## Non-Goals
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-212-fix-validacion-campos-lista-documentos.
+- No cambiar endpoint ni ruta HTTP.
+- No cambiar DTOs ni claims esperados por frontend.
+- No rediseñar arquitectura base (`Controller -> Service -> Repository`).
+- No introducir SQL manual ni concatenación dinámica insegura.
+
+## Impacted Components
+
+- `DocuArchi.Api/Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs`
+- `MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs`
+- `MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs`
+- Tests en `tests/...` para controller/service/repository y contrato.
+
+## Validation Model
+
+### Entry Preconditions
+
+- Claims requeridos: `defaulalias`, `usuarioid`.
+- Request no nulo y contrato completo (payload y metadata mínima).
+- `NombreGabinete` requerido y válido con regex `^[A-Za-z0-9_]+$`.
+- `CampoRadicado` requerido y whitelist estricta: `RADICADO`, `ENLASE`.
+- `Radicado` requerido, no vacío ni whitespace.
+
+### Normalization Rules
+
+- `NombreGabinete`, `CampoRadicado`, `Radicado` se validan sobre `Trim()`.
+- No se aceptan equivalencias implícitas ni reemplazo automático de campo.
+- `alias` de seguridad se toma exclusivamente de claim (`defaulalias`).
+
+### Failure Contract
+
+Si una validación falla:
+- Retornar inmediatamente respuesta `validation`.
+- No invocar `_dapperCrudEngine.GetAllAsync`.
+- No construir ni ejecutar `QueryOptions`.
+- Mensajes canónicos:
+  - `CampoRadicado requerido`
+  - `CampoRadicado invalido`
+  - `Radicado requerido`
+  - `NombreGabinete requerido`
+  - `NombreGabinete invalido`
+
+## Query Gating and Data Access
+
+- Repository sólo ejecuta consulta si recibe request ya validado.
+- Repository mantiene validación defensiva para evitar bypass desde otros callers.
+- Acceso a datos: `QueryOptions` + `DapperCrudEngine` + SQL parametrizado.
+- Prohibido:
+  - fallback a `Search`
+  - fallback a `ENLASE`
+  - query amplia por gabinete con filtros vacíos
+  - SQL manual con `QueryAsync/ExecuteAsync` directo para este flujo
+
+## Error Handling and Observability
+
+- `try/catch` en controller, service y repository.
+- No exponer stacktrace en respuesta.
+- Logging estructurado por etapa:
+  - `Information`: inicio validación, query permitida, query bloqueada
+  - `Warning`: validaciones fallidas/fallback bloqueado
+  - `Error`: excepciones runtime en validación o acceso a datos
+- Campos mínimos de log:
+  - `requestId`, `usuarioid`, `alias`, `nombreGabinete`, `campoRadicado`, `radicado`, `validationStage`, `duracionMs`
+
+## Testing Strategy
+
+- Unit (Service):
+  - `CampoRadicado` vacío/inválido.
+  - `Radicado` vacío/whitespace.
+  - request nulo o contrato parcial.
+  - caso válido sin fallback.
+  - evidencia `Dapper never` cuando hay `validation`.
+- Unit (Controller):
+  - claims inválidos.
+  - respuesta `validation` y respuesta de éxito.
+- Integration/Repository:
+  - `QueryOptions` correcto con parámetros seguros.
+  - no consulta general con filtros inválidos.
+- Contract:
+  - forma `AppResponses` sin cambios (`success/message/meta/errors/data` según flujo).
+
+## Documentation Outputs
+
+Actualizar en `Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/`:
+- implementación del fix
+- seguridad y mitigación de consultas amplias
+- matriz de pruebas y evidencia
+- integración frontend (compatibilidad de contrato)
+- observabilidad y metadata de ticket
