@@ -1,23 +1,156 @@
 ## Context
 
-- Jira issue key: SCRUM-213
-- Jira summary: ACTUALIZA-INCONSISTENCIA-API-SOLICITA-ESTRUCTURA-RESPUESTA
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-213
+- Jira issue key: `SCRUM-213`
+- Jira summary: `ACTUALIZA-INCONSISTENCIA-API-SOLICITA-ESTRUCTURA-RESPUESTA`
+- Jira URL: `https://contasoftcompany.atlassian.net/browse/SCRUM-213`
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-🚀 PROMPT ARQUITECTÓNICO/TÉCNICO — FIX SCRUM-212 Corrección inconsistencia ID_TAREA_WF en ra_respuesta_radicado (ENTERPRISE FINAL — Workflow Sync + Reconsulta + Compatibilidad Legacy) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ESPERADO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto/Desarrollador Senior Backend .NET especialista en: Core Clean Architecture Controller → Service → Repository Workflow DapperCrudEngine QueryOptions AppResponses<T> sincronización técnica backend observabilidad pruebas enterprise documentación técnica enterprise ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Problema actual: La API de consulta por: idTareaWf puede retornar vacío porque: ra_respuesta_radicado.ID_TAREA_WF está: null 0 desalineado aunque sí exista relación funcional vía: ✔ RADICADO ✔ workflow ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO FUNCIONAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Corregir automáticamente inconsistencias de: ID_TAREA_WF mediante: ✔ fallback workflow ✔ resolución radicado ✔ sincronización técnica backend ✔ reconsulta automática SIN romper: ✔ endpoint actual ✔ contrato actual ✔ frontend actual ✔ AppResponses actuales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso a datos debe usar: ✔ DapperCrudEngine ✔ QueryOptions PROHIBIDO: SQL manual ExecuteAsync directo QueryAsync directo concatenación SQL interpolación SQL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todas las funciones críticas deben incluir: ✔ try/catch Incluye: Controller Service Repository Reglas: logging estructurado AppResponses controlado no exponer stacktrace ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ACTUAL IMPLEMENTADO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Controller: DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/SolicitaEstructuraRespuestaIdTareaController.cs Ruta actual: GET api/GestionCorrespondencia/solicita-estructura-respuesta-id-tarea?idTareaWf={long} Service: MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/ServiceSolicitaEstructuraRespuesta.cs Repository: MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/SolicitaEstructuraRespuestaIdTareaRepository.cs Workflow Service: ISolicitaGabineteRadicadoWorkflowService Workflow Repository: SolicitaGabineteRadicadoWorkflowRepository.cs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLAS FUNCIONALES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Consulta primaria: buscar por ID_TAREA_WF Si encuentra: retornar comportamiento actual Si NO encuentra: resolver radicado vía workflow sincronizar ID_TAREA_WF reconsultar Si reconsulta encuentra: retornar payload actual Si NO encuentra: mantener semántica: success=true data=[] ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FLUJO TÉCNICO FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Controller valida: claim defaulalias idTareaWf > 0 Service ejecuta: consulta primaria Si vacío: fallback workflow resolver radicado sincronización técnica reconsulta Si sincronización falla: no romper contrato logging controlado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRATO OFICIAL (SIN CAMBIOS) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Tipo: AppResponses<List<RaRespuestaRadicado>> Semántica: Con resultados: success=true message="YES" Sin resultados: success=true message="Sin resultados" Errores: success=false errors=[...] ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SERVICE — ORQUESTACIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ServiceSolicitaEstructuraRespuesta debe: ✔ ejecutar consulta primaria ✔ detectar vacío ✔ ejecutar fallback workflow ✔ sincronizar ID_TAREA_WF ✔ reconsultar si update afectó filas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA OBLIGATORIA — FALLBACK ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Fallback workflow: ISolicitaGabineteRadicadoWorkflowService .SolicitaPorIdTareaWorkflowAsync(...) Reglas: NO duplicar lógica workflow NO duplicar query workflow reutilizar servicio existente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REPOSITORY — SIN APPRESPONSES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Repository NO debe retornar: ❌ AppResponses<bool> Repository debe retornar: ✔ resultado técnico simple Crear modelo: public sealed class UpdateIdTareaWfResult { public bool Success { get; init; } public int RowsAffected { get; init; }
+La consulta `GET /api/GestionCorrespondencia/solicita-estructura-respuesta-id-tarea?idTareaWf={long}` puede retornar vacío cuando `ra_respuesta_radicado.ID_TAREA_WF` está `NULL` o `0`, aunque la relación real sí exista por `RADICADO` en workflow. El backend necesita corregir esta inconsistencia en línea, sin romper contrato ni crear endpoint nuevo.
 
-public string? ErrorMessage { get; init; } } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MÉTODO NUEVO REPOSITORY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Task<UpdateIdTareaWfResult> ActualizaIdTareaWfPorRadicadoAsync( long idTareaWf, string radicado, string defaultDbAlias ); ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SQL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ UPDATE ra_respuesta_radicado SET ID_TAREA_WF = @idTareaWf WHERE RADICADO = @radicado AND (ID_TAREA_WF IS NULL OR ID_TAREA_WF = 0); ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRANSACCIONALIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ La sincronización y reconsulta deben ejecutarse consistentemente. Reglas: ✔ update exitoso → reconsulta ✔ update 0 filas → NO reconsulta innecesaria ✔ excepción update → error controlado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIONES RUNTIME OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ idTareaWf > 0 ✔ alias no vacío ✔ radicado no vacío ✔ radicado trim ✔ respuesta workflow no null ✔ Data workflow no null ✔ EstadoExistenciaRadicado = YES ✔ payload workflow completo ✔ contratos parciales ✔ source-of-truth inconsistente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA DE SEGURIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROHIBIDO: SQL concatenado interpolación SQL fallback inseguro sincronización masiva OBLIGATORIO: ✔ QueryOptions ✔ parámetros seguros ✔ logging trazable ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: consulta primaria iniciada fallback workflow ejecutado radicado resuelto sincronización ejecutada reconsulta ejecutada Logs Warning: no encontrado por ID_TAREA_WF fallback sin radicado update 0 filas Logs Error: error workflow error update error reconsulta Campos: requestId alias idTareaWf radicadoResolved fallbackApplied syncAttempted syncRowsAffected requeryExecuted duraciónMs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN SOLID ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SRP: Controller → HTTP Service → orquestación fix Repository → DB WorkflowService → resolución workflow OCP: futuras sincronizaciones extensibles LSP: services mockeables ISP: interfaces específicas DIP: dependencias por interfaces ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Service ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ consulta primaria con datos primaria vacía + fallback + update + reconsulta OK fallback sin radicado fallback Data null EstadoExistenciaRadicado=NO update 0 filas excepción workflow excepción repository ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Repository ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ alias vacío idTareaWf <= 0 radicado vacío update OK update 0 filas excepción DB ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Contract/API ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ contrato actual intacto success vacío intacto status codes intactos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Runtime Validation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ contratos parciales ✔ payload workflow incompleto ✔ source-of-truth inconsistente ✔ null handling profundo ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN BUILD/TEST ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build dotnet test Obligatorio reportar: passed failed skipped warnings relevantes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ruta: Docs/GestionCorrespondencia/SolicitaEstructuraRespuesta/ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1. 09-BE-ApiSolicitaEstructuraRespuestaIdTarea.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar: ✔ FIX SCRUM-212 ✔ flujo antes/después ✔ reglas decisión ✔ fallback workflow ✔ sincronización técnica ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2. SCRUM-212-FIX-Implementacion-Detallada.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Debe incluir: ✔ problema reproducible ✔ causa raíz ✔ decisión técnica ✔ alternativa descartada ✔ detalle por capas ✔ SQL fix ✔ reconsulta ✔ observabilidad ✔ rollback lógico ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3. SCRUM-212-FIX-Integracion-Frontend.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Debe incluir: ✔ endpoint intacto ✔ contrato intacto ✔ sincronización automática backend ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4. SCRUM-212-FIX-Pruebas.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Debe incluir: ✔ matriz casos ✔ expected/actual ✔ comandos ejecutados ✔ no regresión ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5. SCRUM-[ID]-Observabilidad.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Debe incluir: ✔ logs fallback ✔ syncAttempted ✔ syncRowsAffected ✔ troubleshooting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6. SCRUM-[ID]-Metadata.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Debe incluir: ✔ ticket ✔ autor ✔ fecha ✔ versión ✔ fix sincronización ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA DOCUMENTAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar referencias cruzadas: ✔ Docs/GestionCorrespondencia/SolicitaEstructuraRespuesta/ PROHIBIDO: referencias antiguas rutas obsoletas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: Repository ajustado Service ajustado DI ajustado si aplica Tests Documentación: API base Implementación Frontend Pruebas Observabilidad Metadata Reporte final: archivos modificados resumen capas build/tests riesgos residuales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ Endpoint intacto ✔ Contrato intacto ✔ Fallback workflow funcional ✔ Sincronización automática funcional ✔ Reconsulta funcional ✔ DapperCrudEngine obligatorio ✔ QueryOptions obligatorio ✔ SQL parametrizado ✔ Tests completos ✔ Documentación completa ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO endpoint nuevo NO cambio DTOs NO romper frontend NO SQL manual NO sincronización masiva NO AppResponses en Repository ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar FIX SCRUM-212 reutilizando: ✔ workflow service existente ✔ DapperCrudEngine ✔ QueryOptions ✔ AppResponses actuales Garantizando: ✔ compatibilidad legacy ✔ sincronización técnica automática ✔ observabilidad ✔ validación runtime ✔ documentación enterprise completa
+## Design Goals
+
+- Mantener endpoint y contrato actuales (`AppResponses<List<RaRespuestaRadicado>>`).
+- Aplicar fallback controlado usando `ISolicitaGabineteRadicadoWorkflowService`.
+- Sincronizar `ID_TAREA_WF` por `RADICADO` sólo para filas incompletas (`NULL`/`0`).
+- Reconsultar por `ID_TAREA_WF` únicamente cuando el update impacta filas.
+- Mantener observabilidad y manejo de errores controlado en todas las capas.
+- Estandarizar documentación técnica en `Docs/GestionCorrespondencia/SolicitaEstructuraRespuesta/`.
+
+## Non-Goals
+
+- No crear endpoint de update.
+- No cambiar DTOs públicos de respuesta.
+- No modificar reglas funcionales de endpoints workflow ya existentes.
+- No ejecutar sincronización masiva fuera del flujo de consulta puntual.
+
+## Current Architecture (Baseline)
+
+- Controller:
+  - `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/SolicitaEstructuraRespuestaIdTareaController.cs`
+- Service:
+  - `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/ServiceSolicitaEstructuraRespuesta.cs`
+- Repository:
+  - `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/SolicitaEstructuraRespuestaIdTareaRepository.cs`
+- Workflow service de soporte:
+  - `MiApp.Services/Service/Workflow/RutaTrabajo/SolicitaGabineteRadicadoWorkflowService.cs`
+- Workflow repository de soporte:
+  - `MiApp.Repository/Repositorio/Workflow/RutaTrabajo/SolicitaGabineteRadicadoWorkflowRepository.cs`
+
+## Proposed Flow
+
+1. Controller valida claim `defaulalias` y `idTareaWf > 0`.
+2. Service ejecuta consulta primaria por `ID_TAREA_WF`.
+3. Si hay datos: retorna flujo actual (`success=true`, `message="YES"`).
+4. Si no hay datos:
+   - Invoca `ISolicitaGabineteRadicadoWorkflowService.SolicitaPorIdTareaWorkflowAsync(...)`.
+   - Si no resuelve radicado válido: retorna flujo vacío estándar.
+   - Si resuelve radicado:
+     - Llama sincronización técnica en repository.
+     - Si `RowsAffected > 0`, reconsulta por `ID_TAREA_WF`.
+     - Si `RowsAffected == 0`, no reconsulta y mantiene flujo vacío estándar.
+5. Ante excepción controlada: retorna `success=false` con `errors`.
+
+## Service Design
+
+`ServiceSolicitaEstructuraRespuesta` orquesta:
+
+- Consulta primaria.
+- Evaluación de respuesta vacía.
+- Fallback workflow (reuso, sin duplicar queries workflow).
+- Invocación de sincronización técnica.
+- Reconsulta condicional.
+- Normalización final de `message`, `data`, `meta` y `errors`.
+
+## Repository Design
+
+El repository principal agrega un método técnico:
+
+- `Task<UpdateIdTareaWfResult> ActualizaIdTareaWfPorRadicadoAsync(long idTareaWf, string radicado, string defaultDbAlias);`
+
+Resultado técnico esperado:
+
+```csharp
+public sealed class UpdateIdTareaWfResult
+{
+    public bool Success { get; init; }
+    public int RowsAffected { get; init; }
+    public string? ErrorMessage { get; init; }
+}
+```
+
+Reglas del método:
+
+- Validar `idTareaWf`, `radicado`, `defaultDbAlias`.
+- Ejecutar actualización sólo sobre filas con `ID_TAREA_WF` inconsistente (`NULL`/`0`).
+- No retornar `AppResponses<bool>` desde repository para este método técnico.
+
+SQL objetivo:
+
+```sql
+UPDATE ra_respuesta_radicado
+SET ID_TAREA_WF = @idTareaWf
+WHERE RADICADO = @radicado
+  AND (ID_TAREA_WF IS NULL OR ID_TAREA_WF = 0);
+```
+
+## Data Access Rules
+
+- Todo acceso debe usar `DapperCrudEngine` + `QueryOptions`.
+- Prohibido `QueryAsync/ExecuteAsync` directo en este fix.
+- Prohibido SQL concatenado/interpolado.
+
+## Error Handling and Observability
+
+- `try/catch` obligatorio en Controller, Service y Repository.
+- No exponer stacktrace en response.
+- Logs estructurados:
+  - `Information`: inicio, fallback aplicado, sincronización ejecutada, reconsulta ejecutada.
+  - `Warning`: sin datos iniciales, fallback sin radicado, update `RowsAffected = 0`.
+  - `Error`: excepción en workflow, sincronización o reconsulta.
+- Campos mínimos de log:
+  - `requestId`, `alias`, `idTareaWf`, `radicadoResolved`, `fallbackApplied`, `syncAttempted`, `syncRowsAffected`, `requeryExecuted`, `durationMs`.
+
+## Testing Strategy
+
+- Service unit tests:
+  - Consulta primaria con datos.
+  - Primaria vacía + fallback con radicado + update con filas + reconsulta con datos.
+  - Primaria vacía + fallback sin radicado.
+  - Primaria vacía + fallback con radicado + update 0 filas.
+  - Excepción de workflow/repository.
+- Repository unit tests:
+  - Alias vacío.
+  - `idTareaWf <= 0`.
+  - Radicado vacío.
+  - Update exitoso.
+  - Update sin impacto.
+  - Excepción de acceso a datos.
+- Contract/API tests:
+  - Mantener `status code` y contrato JSON existente.
+  - Caso vacío sigue `success=true` con `data=[]`.
+
+## Documentation Outputs
+
+Actualizar/crear en `Docs/GestionCorrespondencia/SolicitaEstructuraRespuesta/`:
+
+- `09-BE-ApiSolicitaEstructuraRespuestaIdTarea.md`
+- `SCRUM-212-FIX-Implementacion-Detallada.md`
+- `SCRUM-212-FIX-Integracion-Frontend.md`
+- `SCRUM-212-FIX-Pruebas.md`
+- `SCRUM-213-Observabilidad.md`
+- `SCRUM-213-Metadata.md`
+
+Regla: eliminar referencias internas a rutas anteriores en `Docs/Architecture/GestionCorrespondencia/...` para este flujo.
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-213-actualiza-inconsistencia-api-solicita-es.
+- Convertir requerimientos del issue en deltas OpenSpec testeables.
+- Mantener alineación con `OPSXJ_BACKEND_RULES`.
+- Priorizar compatibilidad backward del endpoint.
+- Validar con `openspec validate scrum-213-actualiza-inconsistencia-api-solicita-es`.
