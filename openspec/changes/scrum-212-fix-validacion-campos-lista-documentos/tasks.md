@@ -42,4 +42,4 @@
 
 - [x] 7.1 Ejecutar `openspec validate scrum-212-fix-validacion-campos-lista-documentos`.
 - [x] 7.2 Verificar checklist de revisión y actualizar estado de tareas completadas.
-- [ ] 7.3 Continuar flujo con `opsxj:orchestrate:publish` y luego `opsxj:orchestrate:archive` cuando la implementación esté aprobada.
+- [x] 7.3 Continuar flujo con `opsxj:orchestrate:publish` y luego `opsxj:orchestrate:archive` cuando la implementación esté aprobada.
