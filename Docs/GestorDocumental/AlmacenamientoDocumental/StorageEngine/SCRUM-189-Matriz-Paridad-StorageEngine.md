@@ -41,3 +41,12 @@
   - inserción de índice lógico (`ra_cert_indice_expediente`) con nombre/ruta finales,
   - homologación de tipología para evitar `NA` y fallback controlado.
 - Se mantiene estrategia de compensación post-commit para fallos físicos.
+
+## Referencia Cruzada SCRUM-215 (API Delete Boundary)
+- Se habilita dominio API separado para eliminación documental:
+  - ruta canónica `DELETE /api/gestor-documental/eliminar-documento/{idAlmacen:long}`.
+  - validación de claims `defaulalias` y `usuarioid`.
+  - control por feature toggle `DELETE_STORAGE_ENGINE_V2`.
+- Esta fase es de frontera (`Controller -> UseCase`) y no ejecuta eliminación DB/FS.
+- Documento asociado:
+  - `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-215-Implementacion-API-Boundary-Delete.md`
