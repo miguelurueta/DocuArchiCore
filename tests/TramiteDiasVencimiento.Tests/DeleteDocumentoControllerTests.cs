@@ -1,0 +1,160 @@
+using DocuArchi.Api.Controllers.GestorDocumental.EliminarDocumento;
+using DocuArchi.Api.Infrastructure.Features;
+using MiApp.DTOs.DTOs.Utilidades;
+using MiApp.Models.Models.GestorDocumental.EliminarDocumento;
+using MiApp.Services.Service.GestorDocumental.EliminarDocumento;
+using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
+using MiApp.Services.Service.SessionHelper;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using Moq;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests
+{
+    public class DeleteDocumentoControllerTests
+    {
+        [Fact]
+        public async Task ShouldReturnBadRequest_WhenAliasClaimMissing()
+        {
+            var claimValidation = new Mock<IClaimValidationService>();
+            claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
+                .Returns(new ClaimValidationResult<string>
+                {
+                    Success = false,
+                    Response = new AppResponses<string> { success = false, message = "missing alias" }
+                });
+
+            var controller = BuildController(claimValidation.Object);
+            var result = await controller.EliminarDocumento(123);
+
+            Assert.IsType<BadRequestObjectResult>(result.Result);
+        }
+
+        [Fact]
+        public async Task ShouldReturnBadRequest_WhenIdAlmacenIsInvalid()
+        {
+            var controller = BuildController(Mock.Of<IClaimValidationService>());
+            var result = await controller.EliminarDocumento(0);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(badRequest.Value);
+            Assert.False(body.success);
+            Assert.Equal("validation", body.meta?.Status);
+        }
+
+        [Fact]
+        public async Task ShouldReturnBadRequest_WhenFeatureToggleDisabled()
+        {
+            var claimValidation = BuildValidClaimValidation();
+            var featureToggle = new Mock<IFeatureToggleService>();
+            featureToggle.Setup(x => x.IsEnabledAsync("DELETE_STORAGE_ENGINE_V2")).ReturnsAsync(false);
+
+            var controller = BuildController(claimValidation.Object, featureToggle: featureToggle.Object);
+            var result = await controller.EliminarDocumento(123);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(badRequest.Value);
+            Assert.False(body.success);
+            Assert.Equal("feature_disabled", body.meta?.Status);
+        }
+
+        [Fact]
+        public async Task ShouldGenerateRequestId_WhenHeaderMissing()
+        {
+            var claimValidation = BuildValidClaimValidation();
+            StorageDeleteRequest? capturedRequest = null;
+
+            var useCase = new Mock<IEliminarDocumentoUseCase>();
+            useCase.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRequest>()))
+                .Callback<StorageDeleteRequest>(req => capturedRequest = req)
+                .ReturnsAsync(new AppResponses<StorageDeleteResult?>
+                {
+                    success = true,
+                    message = "YES",
+                    data = new StorageDeleteResult
+                    {
+                        IdAlmacen = 123,
+                        Deleted = false,
+                        RequestId = "generated-in-usecase"
+                    }
+                });
+
+            var controller = BuildController(claimValidation.Object, useCase: useCase.Object);
+            var result = await controller.EliminarDocumento(123);
+
+            Assert.IsType<OkObjectResult>(result.Result);
+            Assert.NotNull(capturedRequest);
+            Assert.False(string.IsNullOrWhiteSpace(capturedRequest!.RequestId));
+        }
+
+        [Fact]
+        public async Task ShouldUseRequestIdHeader_WhenProvided()
+        {
+            var claimValidation = BuildValidClaimValidation();
+            StorageDeleteRequest? capturedRequest = null;
+
+            var useCase = new Mock<IEliminarDocumentoUseCase>();
+            useCase.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRequest>()))
+                .Callback<StorageDeleteRequest>(req => capturedRequest = req)
+                .ReturnsAsync(new AppResponses<StorageDeleteResult?>
+                {
+                    success = true,
+                    message = "YES",
+                    data = new StorageDeleteResult
+                    {
+                        IdAlmacen = 123,
+                        Deleted = false,
+                        RequestId = "req-header-1"
+                    }
+                });
+
+            var controller = BuildController(claimValidation.Object, useCase: useCase.Object);
+            controller.ControllerContext.HttpContext.Request.Headers["X-Request-Id"] = "req-header-1";
+
+            var result = await controller.EliminarDocumento(123);
+
+            Assert.IsType<OkObjectResult>(result.Result);
+            Assert.NotNull(capturedRequest);
+            Assert.Equal("req-header-1", capturedRequest!.RequestId);
+        }
+
+        private static Mock<IClaimValidationService> BuildValidClaimValidation()
+        {
+            var claimValidation = new Mock<IClaimValidationService>();
+            claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
+                .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
+            claimValidation.Setup(x => x.ValidateClaim<string>("usuarioid"))
+                .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "99" });
+            return claimValidation;
+        }
+
+        private static DeleteDocumentoController BuildController(
+            IClaimValidationService claimValidationService,
+            IEliminarDocumentoUseCase? useCase = null,
+            IFeatureToggleService? featureToggle = null)
+        {
+            useCase ??= Mock.Of<IEliminarDocumentoUseCase>();
+            featureToggle ??= Mock.Of<IFeatureToggleService>(
+                x => x.IsEnabledAsync("DELETE_STORAGE_ENGINE_V2") == Task.FromResult(true));
+
+            var ipHelper = new Mock<IIpHelper>();
+            ipHelper.Setup(x => x.ObtenerDireccionIP(It.IsAny<HttpContext>())).Returns("10.0.0.10");
+
+            var controller = new DeleteDocumentoController(
+                claimValidationService,
+                useCase,
+                featureToggle,
+                ipHelper.Object,
+                Mock.Of<ILogger<DeleteDocumentoController>>());
+
+            controller.ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext()
+            };
+
+            return controller;
+        }
+    }
+}
