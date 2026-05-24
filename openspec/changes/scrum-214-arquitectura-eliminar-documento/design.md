@@ -3,6 +3,7 @@
 - Jira issue key: SCRUM-214
 - Jira summary: ARQUITECTURA-ELIMINAR-DOCUMENTO
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-214
+- Change path: openspec/changes/scrum-214-arquitectura-eliminar-documento/
 
 ## Context Reference
 
@@ -11,11 +12,142 @@
 
 ## Problem Statement
 
-PROMPT ARQUITECTÓNICO — DELETE BLUEPRINT (ACTUALIZADO) SCRUM-[ID] — Arquitectura Objetivo Delete StorageEngineV2 (ENTERPRISE FINAL — DB+FS Delete + Restriction Pipeline + Compensation + Design Docs) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto Backend Senior .NET especialista en: Storage Engine Legacy Parity Clean Architecture DapperCrudEngine QueryOptions DB consistency FileSystem resiliente compensación transaccional observabilidad enterprise runtime validation sistemas documentales críticos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Proyecto: D:\imagenesda\GestorDocumental\DocuArchiCore Documentación base: D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\AlmacenamientoDocumental\St orageEngine Referencias base obligatorias (source-of-truth funcional): SCRUM-189 SCRUM-200 Regla de precedencia: comportamiento legacy validado, implementación C# productiva actual, documentación histórica. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Definir arquitectura objetivo de: Eliminar Documento (StorageEngineV2) con: restriction pipeline evolutivo delete transaccional DB delete físico FS/XML compensación post-commit observabilidad requestId validación runtime enterprise idempotencia controlada documentación de diseño formal (UML + requerimientos + NFR) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ALCANCE / NO ALCANCE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ALCANCE: Diseño arquitectónico integral. Secuencia E2E. Contratos funcionales/errores. Matriz de componentes reutilizables y nuevos. Riesgos y mitigaciones. Artefactos de documentación técnica. NO ALCANCE: No implementar código. No ejecutar migraciones. No cambiar endpoints existentes de upload/almacenar. No alterar comportamientos de producción en esta fase. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DECISIONES ARQUITECTÓNICAS CRÍTICAS (CORREGIDAS) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Modelo de borrado: HARD DELETE CONTROLADO en registro documental principal + físico. Donde legacy requiera traza regulatoria, permitir “invalidación funcional” de artefactos relacionados (ej. índice) como parte del hard delete controlado. Idempotencia oficial (sin contradicción): Si idAlmacen nunca existió: 404 + DELETE_NOT_FOUND. Si ya fue eliminado previamente: 409 + DELETE_ALREADY_REMOVED. Nunca reintentar eliminación física en repetición idempotente. Reutilización transaccional: Reutilizar patrón y capacidades de coordinación transaccional existente. NO reutilizar literalmente el mismo StorageTransactionCoordinator de “almacenar”; crear coordinator específico de delete. Manejo de errores: try/catch obligatorio por capa crítica, con responsabilidad clara. Evitar try/catch redundante en métodos triviales. No exponer stacktrace en contratos públicos. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA DE PERSISTENCIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB debe usar: DapperCrudEngine QueryOptions PROHIBIDO: SQL manual ExecuteAsync directo QueryAsync directo concatenación/interpolación SQL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN RUNTIME OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: request null idAlmacen <= 0 claims/alias faltantes snapshot incompleto metadata requerida faltante rutas físicas vacías/inválidas estado documental inconsistente expediente/índice/workflow inconsistentes Si falla validación: abortar delete NO iniciar transacción NO ejecutar fase física ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ARQUITECTURA TARGET ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Flujo: Controller → UseCase → Orchestrator → Restriction Pipeline → Snapshot Builder → Transaction Coordinator (Delete) → Physical Executor → Compensation Services → Audit Responsabilidades: Controller: HTTP/claims/response mapping UseCase: caso de uso aplicación Orchestrator: coordinación del flujo RestrictionPipeline: reglas negocio Snapshot: source-of-truth técnico previo TransactionCoordinator: atomicidad DB PhysicalExecutor: eliminación FS/XML Compensation: resiliencia post-commit Audit: trazabilidad ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SECUENCIA E2E OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Controller recibe DELETE. Valida claims + alias. Valida request base. Genera/requestId. UseCase invoca orchestrator. RestrictionPipeline evalúa reglas. SnapshotBuilder construye snapshot técnico. Inicia transacción Serializable. Lock filas críticas (idAlmacen/expediente/unidad/cuota). Ejecuta delete DB principal + relacionados. Commit DB. Ejecuta delete físico FS/XML. Si falla post-commit: compensación y auditoría de inconsistencia. Persistir auditoría final. Retornar AppResponses. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ COMPONENTES REUTILIZABLES (MÍNIMO) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DapperCrudEngine / QueryOptions / DbConnectionFactory StoragePathResolver StoragePhysicalPathService StorageFolderLegacyPolicy StorageRouteRepository StorageDiskQuotaRepository repos expediente/unidad repos workflow repos índice electrónico IStorageDbCompensationService PROHIBIDO duplicar: path resolution quota logic locking strategy compensación existente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ COMPONENTES NUEVOS (PAQUETE DELETE) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear estructura: Delete/ ├── Restriction/ ├── Snapshot/ ├── Transaction/ ├── Physical/ ├── Compensation/   (solo si se requiere extensión específica) ├── Audit/ └── Orchestrator/ Modelos obligatorios: StorageDeleteContext StorageDeleteSnapshot StorageDeleteResult StorageDeleteRestrictionResult/Error ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICTION PIPELINE TARGET ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Soportar: reglas ordenadas (Order) extensibilidad OCP errores agregados/normalizados observabilidad por regla Códigos funcionales base: DELETE_NOT_FOUND DELETE_FORBIDDEN_OWNER DELETE_WORKFLOW_BLOCKED DELETE_EXPEDIENTE_BLOCKED DELETE_ALREADY_REMOVED DELETE_SNAPSHOT_INCONSISTENT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLAS DELETE OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Documento existe. No está eliminado previamente. Usuario autorizado. Workflow permite eliminación. Expediente permite eliminación. Índice electrónico en estado eliminable. Snapshot consistente. Rutas físicas válidas y seguras. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SNAPSHOT TÉCNICO OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Debe incluir: gabinete/tabla origen idAlmacen idRegistroProduccion índice electrónico relacionado referencias workflow estado expediente/unidad datos de cuota/folios para reversión rutas físicas DIG/XML/FXL metadata de auditoría ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONCURRENCIA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ lock por idAlmacen lock expediente/unidad cuando aplique transacción Serializable protección contra delete simultáneo evitar doble reversión de cuota ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRANSACCIONALIDAD OFICIAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DB + FS no comparten ACID único. Modelo: Restriction Snapshot Commit DB Delete físico Compensation post-commit si falla FS/XML ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ POLÍTICA XML / ÍNDICE ELECTRÓNICO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Invalidación lógica controlada + delete físico según disponibilidad. No regeneración automática. Toda inconsistencia post-commit debe auditarse. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD Y AUDITORÍA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Info: request recibido snapshot construido transaction iniciada commit ejecutado delete físico ejecutado Logs Warning: ya eliminado restricción bloqueante compensación ejecutada Logs Error: rollback DB falla física inconsistencia post-commit compensación fallida Campos de log obligatorios: requestId idAlmacen usuarioid gabinete expediente workflow deletePhase durationMs rowsAffected physicalDeleteResult compensationExecuted Auditoría obligatoria: resultado DB resultado FS reglas evaluadas errores funcionales correlación requestId ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRATO DE ERRORES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ HTTP: 400 validation 403 forbidden 404 not found 409 restriction/business/idempotencia-removido 500 unexpected Códigos funcionales mínimos: DELETE_NOT_FOUND DELETE_ALREADY_REMOVED DELETE_WORKFLOW_BLOCKED DELETE_EXPEDIENTE_BLOCKED DELETE_FORBIDDEN_OWNER DELETE_FS_FAILED DELETE_COMPENSATION_FAILED DELETE_SNAPSHOT_INCONSISTENT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SEGURIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ path traversal blocked no exponer rutas físicas al cliente claims/alias obligatorios SQL parametrizado validación runtime estricta ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ARTEFACTOS DE DISEÑO OBLIGATORIOS (DOCUMENTACIÓN) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Generar/actualizar documentación con este paquete: Requerimientos: funcionales (FR) no funcionales (NFR) restricciones de negocio supuestos y límites UML mínimo obligatorio: diagrama de componentes diagrama de secuencia E2E delete diagrama de estados (documento antes/después delete) diagrama de actividad (pipeline + transacción + físico + compensación) Decisiones arquitectónicas (ADR): hard delete controlado idempotencia política compensación política de error mapping Matriz de trazabilidad: regla negocio → componente → caso prueba → código error Rutas sugeridas: D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\St orageEngine\SCRUM-[ID]-Arquitectura-Delete-StorageEngine.md D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\St orageEngine\SCRUM-[ID]-Implementacion-Detallada-Delete-StorageEngine.md D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\St orageEngine\SCRUM-[ID]-Pruebas-Delete-StorageEngine.md D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\St orageEngine\SCRUM-[ID]-Observabilidad-Delete-StorageEngine.md D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\St orageEngine\SCRUM-[ID]-Metadata.md D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\St orageEngine\SCRUM-[ID]-ADR-Delete-StorageEngine.md Adicional: Actualizar SCRUM-189 (matriz paridad + pruebas E2E + metadata) con la nueva capacidad delete. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MATRIZ DE RIESGOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Riesgos críticos: Commit DB exitoso + delete FS fallido. XML parcialmente eliminado. Delete concurrente. Snapshot inconsistente. Restricción aplicada tarde. Compensación incompleta. Mitigaciones: requestId obligatorio runtime validation Serializable + locks compensation workflow audit trail completo alertas observabilidad ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SALIDA OBLIGATORIA DEL ANÁLISIS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Entregar: Secuencia end-to-end final. Matriz reutilizable vs nuevo. Contrato de errores/estados final. Política oficial de delete. Estrategia compensación. Estrategia idempotencia. Estrategia observabilidad. Lista de documentos UML/requerimientos a producir. Riesgos residuales y mitigación. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO implementación de código en esta fase. NO cambiar upload/almacenar. NO romper contratos actuales. NO soft-delete del documento principal. NO SQL manual. NO duplicación de lógica existente. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Diseñar arquitectura objetivo Delete StorageEngineV2 garantizando: HARD DELETE controlado consistencia DB delete físico seguro compensación post-commit runtime validation observabilidad enterprise compatibilidad legacy StorageEngine documentación de diseño completa (UML + FR/NFR + ADR + trazabilidad)
+La plataforma requiere cerrar de forma enterprise la funcionalidad de eliminacion documental (`Delete StorageEngineV2`) con paridad funcional frente al legacy (`ClassEliminarDocListResult.vb`) y sin comprometer consistencia entre base de datos y filesystem.
 
-## Approach
+El comportamiento objetivo debe cubrir de extremo a extremo:
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-214-arquitectura-eliminar-documento.
+1. Validaciones de entrada y seguridad.
+2. Restricciones funcionales previas al borrado.
+3. Construccion de snapshot tecnico confiable.
+4. Atomicidad DB con locking y rollback total.
+5. Fase fisica post-commit con compensacion y auditoria.
+6. Evidencia de calidad y documentacion audit-ready.
+
+## Goals
+
+1. Definir e implementar arquitectura por fases para `EliminarDocumento` en dominio separado.
+2. Garantizar hard delete controlado del registro principal con politicas de error estables.
+3. Asegurar atomicidad DB y manejo robusto de concurrencia.
+4. Asegurar eliminacion fisica segura (DIG/XML/FXL) y compensacion post-commit.
+5. Mantener compatibilidad con contratos actuales de API y con reglas de negocio legacy.
+
+## Non-Goals
+
+1. No redisenar upload/almacenar.
+2. No introducir nuevos endpoints fuera de delete.
+3. No cambiar frontend.
+4. No reescribir infraestructura base existente si ya es reusable.
+
+## Architectural Decisions
+
+1. Politica de borrado: `HARD DELETE CONTROLADO`.
+2. Idempotencia oficial:
+   - No existe documento -> `DELETE_NOT_FOUND` (404).
+   - Ya eliminado -> `DELETE_ALREADY_REMOVED` (409).
+3. Fases obligatorias:
+   - Restriction Pipeline -> Snapshot -> DB Transaction -> Physical Phase -> Compensation/Audit.
+4. DB y FS no comparten ACID unico; se usa compensacion post-commit para inconsistencias fisicas.
+5. Persistencia obligatoria via `DapperCrudEngine` + `QueryOptions`.
+
+## Target Architecture
+
+Flujo principal:
+
+1. Controller recibe DELETE, valida claims/request.
+2. UseCase coordina entrada de aplicacion.
+3. Orchestrator ejecuta pipeline de restricciones.
+4. SnapshotBuilder construye source-of-truth tecnico.
+5. TransactionCoordinator ejecuta mutaciones DB atomicas.
+6. PhysicalExecutor elimina artefactos en filesystem.
+7. Compensation/Audit registran y corrigen inconsistencias post-commit.
+8. Se retorna `AppResponses<StorageDeleteResult>` sin exponer rutas sensibles.
+
+## Component Boundaries
+
+- API: `DocuArchi.Api/Controllers/GestorDocumental/EliminarDocumento/`
+- Services:
+  - `.../EliminarDocumento/UseCase/`
+  - `.../EliminarDocumento/Orchestrator/`
+  - `.../EliminarDocumento/Restriction/`
+  - `.../EliminarDocumento/Snapshot/`
+  - `.../EliminarDocumento/Transaction/`
+  - `.../EliminarDocumento/Physical/`
+  - `.../EliminarDocumento/Compensation/`
+  - `.../EliminarDocumento/Audit/`
+- Repositories:
+  - `MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/`
+- Models:
+  - `MiApp.Models/Models/GestorDocumental/EliminarDocumento/`
+
+## Legacy Parity Anchors
+
+Fuente principal de paridad:
+
+- `D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\Docuarchi\ClassEliminarDocListResult.vb`
+
+Reglas legacy criticas a preservar:
+
+1. Propietario vs master eliminacion.
+2. Restricciones por workflow principal/ultimo documento.
+3. Bloqueos por firma digital y versiones firmadas.
+4. Restricciones por expediente/estado.
+5. Reglas de radicado/produccion compartida.
+6. Ajustes de inventario/indice/folios asociados.
+
+## Transaction & Locking Strategy
+
+1. Aislamiento: `Serializable` (o politica equivalente aprobada).
+2. Locks `FOR UPDATE` en orden estable:
+   - Documento gabinete.
+   - Disco detalle.
+   - Produccion/inventario.
+   - Expediente/unidad.
+   - Indice electronico.
+   - Versiones relacionadas.
+3. Cualquier falla en DB antes de commit implica rollback total.
+
+## Physical Delete Strategy
+
+1. Entrada obligatoria: `StorageDeleteMutationReport` (desde fase DB).
+2. Borrado fisico de DIG/XML/FXL y artefactos autorizados.
+3. Seguridad FS: canonical path + root whitelist + validacion extension + bloqueo traversal.
+4. Archivos faltantes se tratan como warning controlado segun politica.
+5. Fallos de IO/path generan compensacion y auditoria post-commit.
+
+## Observability & Audit
+
+Campos minimos obligatorios en todas las fases:
+
+- requestId
+- idAlmacen
+- usuarioId/alias
+- gabinete
+- phase
+- durationMs
+- rowsAffected (fase DB)
+- deleted/missing/failed counts (fase fisica)
+- compensationExecuted
+
+No exponer stacktrace ni rutas fisicas reales en respuestas publicas.
+
+## Risks & Mitigations
+
+1. Commit DB exitoso + falla FS.
+   - Mitigacion: compensation + audit + codigos funcionales.
+2. Delete concurrente.
+   - Mitigacion: serializable + locks + guard de idempotencia.
+3. Snapshot inconsistente.
+   - Mitigacion: bloqueo previo en pipeline/snapshot validation.
+4. Regression sobre almacenamiento actual.
+   - Mitigacion: suites de regresion obligatorias.
+
+## Acceptance Architecture Criteria
+
+1. Flujo E2E definido por fases sin mezcla de responsabilidades.
+2. Politicas de error/idempotencia unificadas y trazables.
+3. Contratos de entrada/salida y handoff entre fases documentados.
+4. Cobertura de riesgos criticos y estrategia de mitigacion documentada.
+
+## Validation Command
+
+- `openspec validate scrum-214-arquitectura-eliminar-documento --strict`
