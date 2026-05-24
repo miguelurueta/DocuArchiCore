@@ -11,11 +11,135 @@
 
 ## Problem Statement
 
-PROMPT IMPLEMENTACIÓN — API CONTRACT DELETE (ACTUALIZADO) SCRUM-[ID] — API + Controller + UseCase Delete StorageEngineV2 (ENTERPRISE FINAL — HTTP Contract + UseCase Boundary + Runtime Validation + Dominio Separado) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Senior API Engineer .NET + Arquitecto de Contratos especialista en: Core Clean Architecture UseCases AppResponses<T> StorageEngine runtime validation claims security observabilidad enterprise DapperCrudEngine APIs críticas documentales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ARQUITECTÓNICO OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Este prompt pertenece al paquete: ✔ SCRUM-214 — Delete StorageEngineV2 Documento arquitectónico source-of-truth obligatorio: ✔ SCRUM-214 — DELETE BLUEPRINT (ACTUALIZADO) Referencias base de alineación: SCRUM-189 SCRUM-200 patrón documental vigente en: D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\AlmacenamientoDocumental\St orageEngine Reglas heredadas: ✔ HARD DELETE CONTROLADO ✔ DB + FS no ACID único ✔ restriction pipeline obligatorio (fase siguiente) ✔ runtime validation obligatoria ✔ compensación post-commit (fase siguiente) ✔ observabilidad requestId ✔ compatibilidad legacy StorageEngine ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar exclusivamente: ✔ contrato HTTP DELETE ✔ Controller de dominio separado ✔ UseCase boundary ✔ request/response contract ✔ wiring inicial API (DI) SIN implementar todavía: ❌ lógica transaccional DB ❌ SQL ❌ delete físico ❌ restriction rules concretas ❌ compensación ❌ snapshot builder ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRINCIPIO DE SEPARACIÓN DE DOMINIO (OBLIGATORIO) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Se define dominio separado: ✔ EliminarDocumento Pero con esta regla estricta: ✔ los componentes reutilizables existentes NO se mueven ✔ NO se duplica código reutilizable ✔ se consumen por interfaz desde el nuevo dominio PROHIBIDO: copiar clases de AlmacenamientoDocumental a EliminarDocumento mover repos/servicios legacy existentes clonar lógica de claims, pathing, quota, compensation, transaction ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL DE PERSISTENCIA (ARQUITECTURA) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB (en fases posteriores) debe usar: ✔ DapperCrudEngine ✔ QueryOptions PROHIBIDO: SQL manual ExecuteAsync directo QueryAsync directo concatenación SQL Nota: este prompt no implementa DB, pero debe dejar boundary preparado para esa regla. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO (CAPAS DE ESTE PROMPT) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Aplicar try/catch en: ✔ Controller ✔ UseCase Reglas: logging estructurado AppResponses controlado no exponer stacktrace en respuesta preservar error interno para log técnico ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REUTILIZACIÓN OBLIGATORIA (SIN CAMBIO DE UBICACIÓN) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Reutilizar (sin mover ni duplicar): D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\Controllers\GestorDocumental\AlmacenamientoDocume ntal\AlmacenamientoDocumentalController.cs (como referencia de estilo de contrato) D: \imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\Seguridad\Autorizacion\CurrentClaim\Clai mValidationService.cs D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\SessionHelper\IpHelperL.cs D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\Infrastructure\Features\FeatureToggleService.cs PROHIBIDO: duplicar lógica de claims duplicar requestId generation duplicar IP resolution duplicar feature toggle handling ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CLAIMS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Claims requeridos: defaulalias   (mantener nombre exacto legacy) usuarioid Reglas: alias SOLO desde claim usuarioid SOLO desde claim claims faltantes/invalidos => validation error controlado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FEATURE TOGGLE OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Toggle oficial para esta capacidad: ✔ DELETE_STORAGE_ENGINE_V2 Reglas: si disabled: bloquear endpoint con respuesta controlada no bypass toggle log obligatorio del estado del toggle no alterar comportamiento de StorageEngineV2 actual Nota: si el toggle no existe en configuración actual, crear llave de config y wiring sin afectar toggles existentes. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ORGANIZACIÓN DE APIS — RUTA CANÓNICA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Separa dominio API en carpeta propia: Controller nuevo en: DocuArchi.Api/Controllers/GestorDocumental/EliminarDocumento/DeleteDocumentoController.cs Ruta canónica del nuevo dominio: DELETE /api/gestor-documental/eliminar-documento/{idAlmacen} Regla de compatibilidad: No tocar ni romper rutas existentes de almacenamiento/upload. Si se requiere compatibilidad cruzada, documentar alias de ruta como decisión explícita (no en este prompt). ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ UBICACIÓN ESPERADA (NUEVO DOMINIO) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Controller: DocuArchi.Api/Controllers/GestorDocumental/EliminarDocumento/DeleteDocumentoController.cs UseCase: MiApp.Services/Service/GestorDocumental/EliminarDocumento/IEliminarDocumentoUseCase.cs MiApp.Services/Service/GestorDocumental/EliminarDocumento/EliminarDocumentoUseCase.cs Modelos: MiApp.Models/Models/GestorDocumental/EliminarDocumento/StorageDeleteRequest.cs MiApp.Models/Models/GestorDocumental/EliminarDocumento/StorageDeleteResult.cs ⚠ Regla de seguridad de contrato: StorageDeleteRequest NO debe exponer campos de contexto confiable del servidor (DefaultDbAlias, UsuarioId, IpAddress) como entrada del cliente. Esos valores se resuelven en Controller/UseCase desde claims/httpcontext. Documentación del dominio separado: D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEn gine\ Además, actualizar trazabilidad cruzada en: ...\Docs\GestorDocumental\AlmacenamientoDocumental\StorageEngine\SCRUM-189-Matriz-Paridad- StorageEngine.md (sección de capacidades relacionadas) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENDPOINT OFICIAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Método: DELETE Ruta: /api/gestor-documental/eliminar-documento/{idAlmacen:long} ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUEST CONTRACT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Path: idAlmacen Headers: Authorization: Bearer <token> X-Request-Id opcional (si no existe, generarlo) Claims (obligatorios): defaulalias usuarioid Body: sin body (delete por identificador de ruta) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESPONSE CONTRACT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Tipo: AppResponses<StorageDeleteResult?> SUCCESS (200) { "success": true, "message": "YES", "data": { "idAlmacen": 15416, "deleted": true, "requestId": "req-xxx" }, "meta": { "status": "success" }, "errors": [] } VALIDATION (400) { "success": false, "message": "idAlmacen invalido", "meta": { "status": "validation" }, "errors": [ { "field": "idAlmacen", "type": "Validation", "message": "Debe ser mayor a cero" } ] } BUSINESS/RESTRICTION (409) [placeholder para fases siguientes] { "success": false, "message": "Documento bloqueado por workflow", "meta": { "status": "business" }, "errors": [ { "type": "Business", "code": "DELETE_WORKFLOW_BLOCKED", "message": "Workflow no permite eliminación" } ] } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MODELOS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ StorageDeleteRequest (interno, no DTO de cliente): public sealed class StorageDeleteRequest { public long IdAlmacen { get; init; } public string DefaultDbAlias { get; init; } = string.Empty; // desde claim public long UsuarioId { get; init; }                        // desde claim public string RequestId { get; init; } = string.Empty;      // header o generado public string IpAddress { get; init; } = string.Empty;      // desde IIpHelper } StorageDeleteResult: public sealed class StorageDeleteResult { public long IdAlmacen { get; init; } public bool Deleted { get; init; } public string RequestId { get; init; } = string.Empty; } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN RUNTIME OBLIGATORIA (EN ESTA FASE) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ idAlmacen <= 0 ✔ alias vacío ✔ usuarioid inválido ✔ claims faltantes ✔ requestId vacío (generar si no viene) Si falla: ✔ NO ejecutar orquestador futuro ✔ retornar validation inmediata Nota: Validaciones profundas de snapshot/source-of-truth quedan para prompts de Orchestrator/Restriction. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESPONSABILIDADES — CONTROLLER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Controller SOLO debe: ✔ validar claims ✔ validar request básico ✔ resolver/generar requestId ✔ resolver IP ✔ validar feature toggle ✔ invocar UseCase ✔ mapear HTTP/AppResponses PROHIBIDO: SQL lógica de negocio de eliminación restriction logic concreta filesystem compensación locking ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESPONSABILIDADES — USECASE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ UseCase SOLO debe: ✔ validar runtime básico de frontera ✔ coordinar entrada de aplicación ✔ invocar orchestrator futuro (placeholder interface) ✔ normalizar AppResponses ✔ logging PROHIBIDO: SQL delete físico transaction logic restriction implementations ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ERROR MAPPING OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ HTTP: 400 -> validation 403 -> forbidden 404 -> not found 409 -> business/restriction 500 -> unexpected Códigos funcionales soportados (aunque algunos se producirán en fases posteriores): DELETE_NOT_FOUND DELETE_ALREADY_REMOVED DELETE_WORKFLOW_BLOCKED DELETE_EXPEDIENTE_BLOCKED DELETE_FORBIDDEN_OWNER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: request recibido claims validados feature toggle evaluado UseCase ejecutado Logs Warning: validation failed feature disabled claims inválidos Logs Error: excepción inesperada request inconsistente Campos obligatorios: requestId idAlmacen usuarioid alias ipAddress featureToggleState durationMs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN SOLID ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SRP: Controller -> HTTP UseCase -> entrada aplicación Orchestrator futuro -> coordinación delete OCP: expansión de flujos delete sin romper controller DIP: dependencias por interfaces ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Controller tests: claim faltante alias inválido usuarioid inválido idAlmacen <= 0 feature disabled success response UseCase tests: request inválido AppResponses correctos propagación de business errors (placeholder) Regresión: no rompe upload temporal no rompe almacenar documento no rompe contratos AppResponses existentes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD/TEST OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build dotnet test Reportar: passed failed skipped warnings relevantes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ruta del dominio separado: D: \imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEn gine\ Crear: SCRUM-[ID]-Arquitectura-Delete-StorageEngine.md secuencia controller/usecase contratos HTTP runtime validation feature toggle regla de separación de dominio y reutilización sin duplicación SCRUM-[ID]-Implementacion-Detallada-Delete-StorageEngine.md endpoint request/response claims requestId wiring DI SCRUM-[ID]-Integracion-Frontend-Delete-StorageEngine.md endpoint DELETE ejemplos success/validation/business status codes SCRUM-[ID]-Pruebas-Delete-StorageEngine.md unitarias regresión SCRUM-[ID]-Observabilidad-Delete-StorageEngine.md logging troubleshooting por requestId SCRUM-[ID]-Metadata.md ticket autor fecha versión feature toggle Además: Actualizar índice o referencia cruzada en docs de StorageEngine para trazabilidad del nuevo dominio. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: Controller nuevo de dominio UseCase modelos internos DI wiring tests Documentación: arquitectura implementación frontend pruebas observabilidad metadata Reporte final: archivos creados/modificados build/tests riesgos residuales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ Endpoint DELETE operativo en ruta canónica del dominio EliminarDocumento ✔ Claims obligatorios ✔ Feature toggle operativo ✔ Runtime validation ✔ AppResponses correctos ✔ Sin lógica de negocio en controller ✔ Sin SQL ✔ Tests completos ✔ Documentación completa ✔ Reutilización sin mover ni duplicar componentes existentes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO delete físico todavía NO transacciones todavía NO SQL NO romper upload/almacenar NO cambiar contratos existentes NO mover componentes reutilizables NO duplicar componentes reutilizables ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar contrato HTTP + Controller + UseCase de Delete StorageEngineV2 en dominio separado EliminarDocumento, garantizando: ✔ compatibilidad legacy ✔ runtime validation ✔ claims seguros ✔ observabilidad ✔ feature toggle ✔ documentación enterprise ✔ reutilización estricta sin relocalizar ni duplicar componentes existentes
+The current repository has SCRUM-214 archived as documentation baseline and parity reference for Delete StorageEngineV2. SCRUM-215 must refine and implement only the API entry phase for `EliminarDocumento` without executing DB/FS delete logic.
+
+Key problem to solve in this change:
+
+1. Define a canonical HTTP delete entrypoint in a dedicated domain path (`EliminarDocumento`) without breaking existing `AlmacenamientoDocumental` routes.
+2. Enforce mandatory claims (`defaulalias`, `usuarioid`), runtime validation, requestId propagation and feature toggle gate (`DELETE_STORAGE_ENGINE_V2`).
+3. Keep strict reuse policy: existing services remain in place and are consumed, never moved or duplicated.
+4. Establish a clean boundary (`Controller -> UseCase`) that is ready for later phases (Restriction Pipeline, Snapshot, Transaction, Physical, Compensation) but does not implement them in SCRUM-215.
+
+## Scope
+
+In scope:
+
+- API contract `DELETE /api/gestor-documental/eliminar-documento/{idAlmacen:long}`.
+- New controller in `DocuArchi.Api/Controllers/GestorDocumental/EliminarDocumento/`.
+- UseCase boundary in `MiApp.Services/Service/GestorDocumental/EliminarDocumento/`.
+- Internal request model enrichment from claims/header/IP.
+- AppResponses mapping, controlled exceptions and structured logging.
+- DI wiring for new boundary.
+- Unit tests for controller and use case boundary.
+- Documentation update under `Docs/GestorDocumental/EliminarDocumento/StorageEngine/`.
+
+Out of scope:
+
+- Restriction rules implementation.
+- Snapshot builder and source-of-truth persistence reads.
+- Transaction coordinator and DB delete mutation.
+- Physical delete (DIG/XML/FXL).
+- Post-commit compensation.
+
+## Target Architecture (This Phase Only)
+
+Flow:
+
+1. Controller receives route `idAlmacen`.
+2. Controller resolves claims, requestId and IP.
+3. Controller validates feature toggle and basic runtime input.
+4. Controller builds `StorageDeleteRequest` (internal model).
+5. UseCase executes boundary validation and returns controlled response.
+6. UseCase delegates to future orchestrator contract placeholder (if injected), without implementing delete logic in this phase.
+
+Responsibility boundaries:
+
+- Controller: HTTP, claims, headers, toggle, response mapping.
+- UseCase: application boundary, runtime validation, response normalization.
+- Future Orchestrator: deferred to next ticket.
+
+## Compatibility and Reuse Rules
+
+Mandatory reuse (without relocation):
+
+- `ClaimValidationService`
+- `IpHelperL`
+- `FeatureToggleService`
+- Existing AppResponses conventions in API layer
+
+Prohibited in SCRUM-215:
+
+- Duplicating claim parsing logic.
+- Copying implementation from `AlmacenamientoDocumental` into new domain.
+- Introducing SQL or repository operations in controller/use case.
+
+## API Contract Decisions
+
+- Method: `DELETE`
+- Route: `/api/gestor-documental/eliminar-documento/{idAlmacen:long}`
+- Body: none
+- Required claims: `defaulalias`, `usuarioid`
+- Optional header: `X-Request-Id` (generated when absent)
+- Response type: `AppResponses<StorageDeleteResult?>`
+
+Status mapping for this phase:
+
+- `200`: boundary accepted (placeholder successful flow)
+- `400`: validation/runtime input issues
+- `403`: claims/authorization gate failure
+- `409`: business placeholder propagated from future orchestration contract
+- `500`: unexpected controlled exception
+
+## Observability Baseline
+
+Required structured fields:
+
+- `requestId`
+- `idAlmacen`
+- `usuarioid`
+- `alias`
+- `ipAddress`
+- `featureToggleState`
+- `durationMs`
+
+Log events:
+
+- request received
+- claims validated
+- feature evaluated
+- boundary executed
+- controlled failure
+
+## Testing Strategy (This Phase)
+
+Minimum test sets:
+
+1. Controller validation:
+   - missing alias claim
+   - missing usuarioid claim
+   - invalid idAlmacen
+   - toggle disabled
+2. Request metadata:
+   - requestId generated when missing
+   - requestId propagated from header
+3. UseCase:
+   - null/invalid request
+   - controlled AppResponses mapping
+4. Regression safety:
+   - no impact to existing upload/storage endpoints
+
+## Risks and Mitigations
+
+- Risk: scope creep into DB/FS logic.
+  - Mitigation: explicit out-of-scope and no repository mutations in this change.
+- Risk: route conflict with existing domain.
+  - Mitigation: canonical separated path under `EliminarDocumento`.
+- Risk: duplicated cross-cutting logic.
+  - Mitigation: mandatory reuse of claim/toggle/IP services.
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-215-implementacion-api-eliminar.
+- Refine OpenSpec artifacts (`design/spec/tasks`) with phase-specific, testable requirements.
+- Keep SCRUM-215 constrained to API boundary implementation.
+- Preserve parity and sequencing with archived SCRUM-214 baseline.
+- Validate with `openspec.cmd validate scrum-215-implementacion-api-eliminar --strict`.
