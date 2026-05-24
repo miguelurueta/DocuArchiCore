@@ -1,38 +1,61 @@
-# SCRUM-215 - Arquitectura Delete StorageEngine (Fase API Boundary)
+# SCRUM-215 - Arquitectura Delete StorageEngine (API Boundary)
 
-## Objetivo de la fase
-Implementar la frontera de entrada HTTP para eliminar documento en dominio separado `EliminarDocumento`, sin ejecutar todavía la eliminación transaccional DB/FS.
+## Objetivo
+Definir e implementar la capa de entrada HTTP para eliminación documental en dominio separado `EliminarDocumento`, preservando reutilización de servicios existentes y sin ejecutar todavía la mutación real de delete.
 
-## Alcance implementado
-- Endpoint canónico:
-  - `DELETE /api/gestor-documental/eliminar-documento/{idAlmacen:long}`
-- Controller:
-  - `DocuArchi.Api/Controllers/GestorDocumental/EliminarDocumento/DeleteDocumentoController.cs`
-- UseCase de frontera:
-  - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/IEliminarDocumentoUseCase.cs`
-  - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/EliminarDocumentoUseCase.cs`
-- Modelos internos:
-  - `MiApp.Models/Models/GestorDocumental/EliminarDocumento/StorageDeleteRequest.cs`
-  - `MiApp.Models/Models/GestorDocumental/EliminarDocumento/StorageDeleteResult.cs`
+## Contexto técnico
+- Ticket: `SCRUM-215`
+- Dependencia conceptual: baseline de arquitectura `SCRUM-214` (fases completas delete).
+- Alcance de esta fase: `Controller + UseCase + Modelos internos + DI + pruebas de boundary`.
 
-## Flujo de arquitectura
-1. API recibe `idAlmacen` por ruta.
-2. Valida claims requeridos (`defaulalias`, `usuarioid`).
-3. Valida feature toggle `DELETE_STORAGE_ENGINE_V2`.
-4. Genera/propaga `requestId` y resuelve IP.
-5. Construye `StorageDeleteRequest` interno.
-6. Invoca `IEliminarDocumentoUseCase`.
-7. Retorna `AppResponses<T>` con mapeo HTTP controlado.
-
-## Separación de responsabilidades
-- Controller: contrato HTTP, claims, toggle, requestId, IP, mapeo de respuesta.
-- UseCase: validación de frontera y respuesta de negocio controlada.
-- Fases pendientes (no incluidas aquí): restriction pipeline, snapshot, transacción DB, fase física, compensación.
-
-## Decisiones de diseño
-- Dominio separado de `AlmacenamientoDocumental` para evitar acoplamiento.
-- Reutilización obligatoria sin mover ni duplicar:
+## Vista de componentes
+- API:
+  - `DeleteDocumentoController`
+- Application:
+  - `IEliminarDocumentoUseCase`
+  - `EliminarDocumentoUseCase`
+- Shared services reutilizados:
   - `IClaimValidationService`
-  - `IIpHelper`
   - `IFeatureToggleService`
-- No SQL ni operaciones de repositorio en esta fase.
+  - `IIpHelper`
+- Modelos:
+  - `StorageDeleteRequest`
+  - `StorageDeleteResult`
+
+## Secuencia operativa real (SCRUM-215)
+1. Cliente llama `DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}`.
+2. Controller valida `idAlmacen`.
+3. Controller valida claims `defaulalias` y `usuarioid`.
+4. Controller valida feature toggle `DELETE_STORAGE_ENGINE_V2`.
+5. Controller resuelve/genera `requestId` y captura IP.
+6. Controller construye `StorageDeleteRequest`.
+7. Controller invoca `IEliminarDocumentoUseCase`.
+8. UseCase valida frontera y devuelve respuesta controlada.
+9. Controller mapea estado lógico a HTTP (`400/403/404/409/500`).
+
+## Contratos de borde
+- Request interno:
+  - `IdAlmacen`
+  - `DefaultDbAlias`
+  - `UsuarioId`
+  - `RequestId`
+  - `IpAddress`
+- Response:
+  - `AppResponses<StorageDeleteResult?>`
+
+## Reglas y restricciones aplicadas
+- Sin SQL manual.
+- Sin repositorios.
+- Sin transacción DB.
+- Sin eliminación física.
+- Sin duplicar/mover componentes existentes.
+
+## Resultado de negocio en esta fase
+- La eliminación real aún no ocurre.
+- Se retorna estado de negocio controlado:
+  - `meta.status = business`
+  - código `DELETE_NOT_IMPLEMENTED`
+
+## Riesgo residual
+- Riesgo funcional controlado: endpoint existe, pero delete final no.
+- Mitigación: toggle `DELETE_STORAGE_ENGINE_V2` y mensajes explícitos para cliente.
