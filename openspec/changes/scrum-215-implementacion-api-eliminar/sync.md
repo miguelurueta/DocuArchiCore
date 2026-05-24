@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-215`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | nuevo controller delete + DI + feature flag | done | pending | pending | in_progress |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/117 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/285 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | sin cambios para fase boundary | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | nuevo use case delete boundary | done | pending | pending | in_progress |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/151 | pending | in_review |
 | MiApp.Repository | no | no_code_change | sin cambios en esta fase (sin delete DB) | n/a | n/a | n/a | n_a |
-| MiApp.Models | yes | implementation_required | modelos internos StorageDeleteRequest/Result | done | pending | pending | in_progress |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/54 | pending | in_review |
 
 ## Operating Rule
 
