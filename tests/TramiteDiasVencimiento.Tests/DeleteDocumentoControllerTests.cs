@@ -27,7 +27,7 @@ namespace TramiteDiasVencimiento.Tests
                 });
 
             var controller = BuildController(claimValidation.Object);
-            var result = await controller.EliminarDocumento(123);
+            var result = await controller.EliminarDocumento(123, "GAB1", "GD_PRODUCCION");
 
             Assert.IsType<BadRequestObjectResult>(result.Result);
         }
@@ -36,7 +36,31 @@ namespace TramiteDiasVencimiento.Tests
         public async Task ShouldReturnBadRequest_WhenIdAlmacenIsInvalid()
         {
             var controller = BuildController(Mock.Of<IClaimValidationService>());
-            var result = await controller.EliminarDocumento(0);
+            var result = await controller.EliminarDocumento(0, "GAB1", "GD_PRODUCCION");
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(badRequest.Value);
+            Assert.False(body.success);
+            Assert.Equal("validation", body.meta?.Status);
+        }
+
+        [Fact]
+        public async Task ShouldReturnBadRequest_WhenNombreGabineteMissing()
+        {
+            var controller = BuildController(BuildValidClaimValidation().Object);
+            var result = await controller.EliminarDocumento(123, string.Empty, "GD_PRODUCCION");
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(badRequest.Value);
+            Assert.False(body.success);
+            Assert.Equal("validation", body.meta?.Status);
+        }
+
+        [Fact]
+        public async Task ShouldReturnBadRequest_WhenSourceModuleIsInvalid()
+        {
+            var controller = BuildController(BuildValidClaimValidation().Object);
+            var result = await controller.EliminarDocumento(123, "GAB1", "INVALID");
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
             var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(badRequest.Value);
@@ -52,7 +76,7 @@ namespace TramiteDiasVencimiento.Tests
             featureToggle.Setup(x => x.IsEnabledAsync("DELETE_STORAGE_ENGINE_V2")).ReturnsAsync(false);
 
             var controller = BuildController(claimValidation.Object, featureToggle: featureToggle.Object);
-            var result = await controller.EliminarDocumento(123);
+            var result = await controller.EliminarDocumento(123, "GAB1", "GD_PRODUCCION");
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
             var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(badRequest.Value);
@@ -82,11 +106,13 @@ namespace TramiteDiasVencimiento.Tests
                 });
 
             var controller = BuildController(claimValidation.Object, useCase: useCase.Object);
-            var result = await controller.EliminarDocumento(123);
+            var result = await controller.EliminarDocumento(123, "GAB1", "GD_PRODUCCION");
 
             Assert.IsType<OkObjectResult>(result.Result);
             Assert.NotNull(capturedRequest);
             Assert.False(string.IsNullOrWhiteSpace(capturedRequest!.RequestId));
+            Assert.Equal("GAB1", capturedRequest.NombreGabinete);
+            Assert.Equal("GD_PRODUCCION", capturedRequest.SourceModule);
         }
 
         [Fact]
@@ -113,7 +139,7 @@ namespace TramiteDiasVencimiento.Tests
             var controller = BuildController(claimValidation.Object, useCase: useCase.Object);
             controller.ControllerContext.HttpContext.Request.Headers["X-Request-Id"] = "req-header-1";
 
-            var result = await controller.EliminarDocumento(123);
+            var result = await controller.EliminarDocumento(123, "GAB1", "GD_PRODUCCION");
 
             Assert.IsType<OkObjectResult>(result.Result);
             Assert.NotNull(capturedRequest);
