@@ -155,6 +155,67 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
+        public async Task ResolveProductionRadicadoStateAsync_ShouldReturnEmpty_WhenGabineteIsInvalid()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>(MockBehavior.Strict);
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var state = await provider.ResolveProductionRadicadoStateAsync(10, "GAB-INV", "DA");
+
+            Assert.False(state.HasProduccionRecord);
+            Assert.Equal(0, state.ProduccionRecordId);
+            Assert.False(state.HasRadicadoRelacion);
+            Assert.Null(state.RadicadoRelacionado);
+            lookup.VerifyNoOtherCalls();
+        }
+
+        [Fact]
+        public async Task ResolveProductionRadicadoStateAsync_ShouldReturnEmpty_WhenNoProduccionRecord()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>();
+            lookup.Setup(x => x.GetProduccionRecordIdByDocumentoGabineteAsync(10, "GAB1", "DA"))
+                .ReturnsAsync((long?)null);
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var state = await provider.ResolveProductionRadicadoStateAsync(10, "GAB1", "DA");
+
+            Assert.False(state.HasProduccionRecord);
+            Assert.Equal(0, state.ProduccionRecordId);
+            Assert.False(state.HasRadicadoRelacion);
+            Assert.Null(state.RadicadoRelacionado);
+            lookup.Verify(x => x.GetProduccionRecordIdByDocumentoGabineteAsync(10, "GAB1", "DA"), Times.Once);
+            lookup.Verify(x => x.GetRadicadoByProduccionRecordIdAsync(It.IsAny<long>(), It.IsAny<string>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task ResolveProductionRadicadoStateAsync_ShouldResolveProduccionAndRadicadoState()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>();
+            lookup.Setup(x => x.GetProduccionRecordIdByDocumentoGabineteAsync(10, "GAB1", "DA"))
+                .ReturnsAsync(44);
+            lookup.Setup(x => x.GetRadicadoByProduccionRecordIdAsync(44, "DA"))
+                .ReturnsAsync(" RAD-77 ");
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var state = await provider.ResolveProductionRadicadoStateAsync(10, "GAB1", "DA");
+
+            Assert.True(state.HasProduccionRecord);
+            Assert.Equal(44, state.ProduccionRecordId);
+            Assert.True(state.HasRadicadoRelacion);
+            Assert.Equal("RAD-77", state.RadicadoRelacionado);
+            lookup.Verify(x => x.GetProduccionRecordIdByDocumentoGabineteAsync(10, "GAB1", "DA"), Times.Once);
+            lookup.Verify(x => x.GetRadicadoByProduccionRecordIdAsync(44, "DA"), Times.Once);
+        }
+
+        [Fact]
         public void GetCurrentLogin_ShouldReturnLoginClaim()
         {
             var currentUser = new Mock<ICurrentUserService>();

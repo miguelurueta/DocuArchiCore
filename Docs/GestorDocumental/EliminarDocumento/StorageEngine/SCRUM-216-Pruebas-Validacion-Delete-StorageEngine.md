@@ -134,3 +134,39 @@ Resultado esperado:
 - `DeleteSharedDocumentRule` no introduce side effects.
 - No rompe reglas existentes por módulo.
 - Orden efectivo en pipeline conserva precedencia (`10, 20, 25, 30, 35, 40, ...`).
+
+## Extensión SCRUM-224 (producción/radicado en validación)
+
+Suites agregadas/actualizadas:
+
+- `tests/TramiteDiasVencimiento.Tests/DeleteProductionRadicadoRuleTests.cs`
+- `tests/TramiteDiasVencimiento.Tests/StorageDeleteLookupRepositoryProductionRadicadoTests.cs`
+- `tests/TramiteDiasVencimiento.Tests/StorageDeleteRestrictionDataProviderPermissionTests.cs` (casos nuevos de `ResolveProductionRadicadoStateAsync`)
+
+Cobertura agregada:
+
+1. Regla permite cuando no hay snapshot.
+2. Regla permite y deja flags en default cuando no existe registro de producción.
+3. Regla permite y marca producción sin radicado.
+4. Regla permite y marca producción con radicado relacionado.
+5. Error técnico en provider/repository -> bloqueo controlado `DELETE_PRODUCCION_RADICADO_RELATED`.
+6. Repository consulta tabla `registro_producion_documental` con filtros por documento+gabinete.
+7. Repository consulta tabla `ra_pro_relacion_rad_interno` por id de producción.
+8. Provider normaliza `RadicadoRelacionado` (`trim`) y no ejecuta side effects.
+
+Evidencia de ejecución focal:
+
+```powershell
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~DeleteProductionRadicadoRuleTests|FullyQualifiedName~StorageDeleteLookupRepositoryProductionRadicadoTests|FullyQualifiedName~StorageDeleteRestrictionDataProviderPermissionTests|FullyQualifiedName~StorageDeleteRestrictionPipelineTests"
+```
+
+Resultado:
+
+- Total: 27
+- Pasan: 27
+- Fallan: 0
+- Omitidas: 0
+
+Notas:
+
+- Persisten warnings históricos (`NU1900`, nulabilidad, `CA1416`) no introducidos por SCRUM-224.
