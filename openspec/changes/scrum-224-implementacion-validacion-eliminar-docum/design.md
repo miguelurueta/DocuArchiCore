@@ -1,309 +1,199 @@
 ## Context
 
-- Jira issue key: SCRUM-224
-- Jira summary: IMPLEMENTACION-VALIDACION-ELIMINAR-DOCUMETO-RADICADO
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-224
+- Jira issue key: `SCRUM-224`
+- Jira summary: `IMPLEMENTACION-VALIDACION-ELIMINAR-DOCUMETO-RADICADO`
+- Jira URL: `https://contasoftcompany.atlassian.net/browse/SCRUM-224`
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-PROMPT IMPLEMENTACIÓN — VALIDACIÓN RADICADO RELACIONADO EN DELETE DOCUMENTAL (SIN SIDE EFFECTS) SCRUM-216 — Extensión Restriction Pipeline (Producción/Radicado Guard) (ENTERPRISE FINAL — Read-Only Validation + Compatibilidad Legacy + Clean Architecture) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Senior .NET Maintainer + Arquitecto Backend especialista en: Clean Architecture StorageEngineV2 restriction pipelines reglas de validación documental DapperCrudEngine QueryOptions runtime validation observabilidad enterprise sistemas ECM/documentales críticos compatibilidad legacy ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar una validación nueva para detectar relación “documento de producción ↔ radicado interno” durante el flujo de eliminación documental, basada en legacy, con estas condiciones: La validación es read-only (solo consulta y decide estado). NO ejecutar actualizaciones ( UPDATE ) en etapa de reglas. Reutilizar al máximo componentes existentes. No romper comportamiento vigente del pipeline SCRUM-216. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO OBLIGATORIO (NO ROMPER) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO romper: DeleteSourceModuleCatalog y reglas de módulos ya implementadas. DeleteOwnershipRule y demás reglas existentes. StorageDeleteRestrictionPipeline y su orden base. contrato endpoint actual de delete. contratos AppResponses . mapping de códigos/status en EliminarDocumentoUseCase . principio actual: reglas de validación sin side effects. Archivos relevantes: D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\StorageDeleteRestrictionPipeline.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\IStorageDeleteRestrictionDataProvider.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\EliminarDocumento\\IStorageDeleteLookupRepository.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\EliminarDocumento\\StorageDeleteSnapshot.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Program.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\EliminarDocumentoUseCase.cs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA FUNCIONAL LEGACY A TRADUCIR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Legacy observado: Busca ID_REGISTRO_PRODUCION_DOCUMENTAL en registro_producion_documental por: ID_DOCUMENTO_DOCUARCHI_ALMACEN = id_imagen NOMBRE_GABINETE = nombre_gabinete Si no hay registro producción -> permite. Si hay registro producción, consulta RADICADO en ra_pro_relacion_rad_interno por: registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL = id_registro Si hay radicado relacionado, legacy ejecuta: UPDATE registro_producion_documental SET ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1 Si no hay radicado, permite. Traducción en arquitectura nueva: Implementar solo pasos 1-3 como validación. No ejecutar paso 4 en reglas. Guardar estado en snapshot/context para decisión posterior. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA CRÍTICA DE ARQUITECTURA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROHIBIDO en esta implementación (etapa validación): UPDATE registro_producion_documental ... cualquier escritura DB efectos colaterales en filesystem compensaciones Esta implementación es estrictamente: evaluar marcar estado permitir/bloquear según política definida sin mutar datos. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DISEÑO FUNCIONAL OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear regla nueva: DeleteProductionRadicadoRule Código sugerido: DELETE_PRODUCCION_RADICADO_RELATED Orden sugerido: después de DeleteDocumentExistsRule y antes de reglas finales de consistencia/firmas (ajustar sin romper orden relativo existente). Comportamiento de regla: Si context.Snapshot no existe, resolver snapshot primero con provider (si aplica patrón actual). Evaluar: HasProduccionRecord ProduccionRecordId HasRadicadoRelacion RadicadoRelacionado Política recomendada en este ticket: NO bloquear automáticamente. Permitir y dejar flags en snapshot para ejecución posterior. Si hay inconsistencia técnica, devolver error controlado. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ EXTENSIÓN DE SNAPSHOT (OBLIGATORIA) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Extender: D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\EliminarDocumento\\StorageDeleteSnapshot.cs Agregar campos mínimos: public bool HasProduccionRecord { get; init; }
-public long ProduccionRecordId { get; init; } // 0 si no existe
-public bool HasRadicadoRelacion { get; init; }
-public string? RadicadoRelacionado { get; init; } // null/empty si no existe
+El pipeline de restricciones de eliminacion no tiene una regla explicita para detectar relacion entre documento en gabinete y registro de produccion/radicado interno usando el patron legacy, sin introducir escrituras en etapa de validacion.
 
-Semántica:
+Se requiere extender el flujo de `SCRUM-216` para consultar de forma read-only:
 
-- HasProduccionRecord=true solo si existe fila en registro_producion_documental.
-- HasRadicadoRelacion=true solo si existe fila relacionada en ra_pro_relacion_rad_interno.
-- RadicadoRelacionado debe contener radicado (trim) si aplica.
+- `registro_producion_documental` por `(ID_DOCUMENTO_DOCUARCHI_ALMACEN, NOMBRE_GABINETE)`.
+- `ra_pro_relacion_rad_interno` por `registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL`.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Design Goals
 
-## REUTILIZACIÓN OBLIGATORIA
+- Agregar `DeleteProductionRadicadoRule` como validacion no destructiva.
+- Mantener compatibilidad total con reglas ya implementadas.
+- Evitar ambiguedad entre reglas globales y reglas condicionadas por modulo.
+- Extender `StorageDeleteSnapshot` para transportar estado de produccion/radicado.
+- Reusar `Repository + Provider + Pipeline` existentes.
+- Actualizar documentacion tecnica obligatoria en ruta StorageEngine.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Reutilizar:
+## Non-Goals
 
-1. IStorageDeleteLookupRepository existente para agregar métodos, no crear repositorio paralelo innecesario.
-2. StorageDeleteRestrictionDataProvider.ResolveSnapshotAsync(...) como punto de ensamblaje de snapshot.
-3. validación actual de gabinete/alias/ID y regex ya existentes.
-4. pipeline y factoría de resultados (StorageDeleteRuleResultFactory) existentes.
+- No ejecutar `UPDATE registro_producion_documental` en validacion.
+- No cambiar contrato del endpoint delete ni `AppResponses`.
+- No modificar politica de modulos permitidos.
+- No reemplazar reglas existentes; solo complementar con una nueva.
 
-PROHIBIDO:
+## Current Architecture (Baseline)
 
-- duplicar validaciones ya presentes en pipeline sin necesidad.
-- crear bypasses fuera del patrón actual.
+- Pipeline:
+  - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/StorageDeleteRestrictionPipeline.cs`
+- Reglas actuales:
+  - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/*.cs`
+- Provider:
+  - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/IStorageDeleteRestrictionDataProvider.cs`
+- Repository:
+  - `MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteLookupRepository.cs`
+- Snapshot:
+  - `MiApp.Models/Models/GestorDocumental/EliminarDocumento/StorageDeleteSnapshot.cs`
+- DI API:
+  - `DocuArchi.Api/Program.cs`
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Legacy-to-New Translation
 
-## UBICACIÓN ESPERADA (ARCHIVOS Y COMPONENTES)
+Legacy:
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Busca `ID_REGISTRO_PRODUCION_DOCUMENTAL` por documento+gabinete.
+2. Si existe, busca `RADICADO` relacionado.
+3. Si existe radicado, legacy marca `ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1`.
 
-### MiApp.Repository (editar)
+Nueva traduccion en SCRUM-224:
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\GestorDocumental\EliminarDocumento\IStorageDeleteLookupRepository.cs
+1. Ejecutar pasos 1 y 2 solo lectura.
+2. No ejecutar paso 3 en validacion.
+3. Persistir el resultado en `Snapshot` para decisiones posteriores.
 
-Agregar métodos nuevos:
+## Proposed Flow
 
-Task<long?> GetProduccionRecordIdByDocumentoGabineteAsync(
-    long idAlmacen,
-    string nombreGabinete,
-    string defaultDbAlias);
+1. `DeleteDocumentExistsRule` garantiza snapshot base.
+2. `DeleteProductionRadicadoRule` evalua relacion produccion/radicado:
+   - Sin registro de produccion: `allow`.
+   - Con produccion y sin radicado: `allow`.
+   - Con produccion y con radicado: `allow` + flags en snapshot.
+3. Reglas posteriores mantienen su semantica original.
 
-Task<string?> GetRadicadoByProduccionRecordIdAsync(
-    long idRegistroProduccionDocumental,
-    string defaultDbAlias);
+## Rule Priority and Ambiguity Policy
 
-### MiApp.Services (editar/agregar)
+- Tipo de regla: **global**.
+- Orden recomendado:
+  - Despues de `DeleteDocumentExistsRule`.
+  - Antes de reglas por modulo (`SourceModule`) y antes de reglas finales de consistencia.
+- Politica de precedencia:
+  - Reglas globales de integridad base primero.
+  - Reglas por modulo despues.
+  - Primer `deny` del pipeline prevalece por `Order`.
+- Esta regla no debe emitir `deny` funcional por estado de radicado en este ticket.
 
-- Editar:
-  D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\EliminarDocumento\Restriction\IStorageDeleteRestrictionDataProvider.cs
-- Agregar regla:
-  D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\EliminarDocumento\Restriction\Rules\DeleteProductionRadicadoRule.cs
-- Ajustar (si corresponde):
-  D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\EliminarDocumento\Restriction\StorageDeleteRestrictionPipeline.cs
+## Data Model Extension
 
-### MiApp.Models (editar)
+Extender `StorageDeleteSnapshot` con:
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models\Models\GestorDocumental\EliminarDocumento\StorageDeleteSnapshot.cs
+- `HasProduccionRecord`
+- `ProduccionRecordId`
+- `HasRadicadoRelacion`
+- `RadicadoRelacionado`
 
-### API DI (editar)
+Semantica:
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\Program.cs
-- registrar DeleteProductionRadicadoRule.
+- `HasProduccionRecord=true` solo si existe fila en `registro_producion_documental`.
+- `ProduccionRecordId=0` cuando no existe.
+- `HasRadicadoRelacion=true` solo si existe relacion en `ra_pro_relacion_rad_interno`.
+- `RadicadoRelacionado` se normaliza con `Trim()`.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Repository and Provider Design
 
-## CONSULTAS OBJETIVO (READ-ONLY)
+Nuevos metodos en repository:
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- `GetProduccionRecordIdByDocumentoGabineteAsync(...)`
+- `GetRadicadoByProduccionRecordIdAsync(...)`
 
-1. registro_producion_documental
+Nuevos metodos en provider:
 
-- columnas: ID_REGISTRO_PRODUCION_DOCUMENTAL
-- filtros:
-    - ID_DOCUMENTO_DOCUARCHI_ALMACEN = idAlmacen
-    - NOMBRE_GABINETE = nombreGabinete
-- Limit = 1
+- Resolver estado de produccion/radicado y mapearlo al snapshot.
 
-2. ra_pro_relacion_rad_interno
+Reglas:
 
-- columna: RADICADO
-- filtro:
-    - registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL = idRegistro
-- Limit = 1
+- `try/catch` controlado.
+- Logging estructurado.
+- Sin exponer stacktrace a respuesta API.
 
-Todo vía DapperCrudEngine + QueryOptions.
+## Data Access Rules
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Obligatorio: `DapperCrudEngine + QueryOptions`.
+- Prohibido: acceso SQL manual inseguro.
+- `nombreGabinete` debe validarse antes de uso dinamico.
 
-## VALIDACIÓN SEGURIDAD Y RUNTIME
+## Side-Effects Boundary
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Mantener validaciones de pipeline:
+Etapa de restricciones = validacion pura:
 
-- idAlmacen > 0
-- usuarioId > 0
-- nombreGabinete requerido + regex
-- defaultDbAlias requerido
-- sourceModule válido
-- requestId requerido
+- Sin `INSERT/UPDATE/DELETE`.
+- Sin side effects en filesystem.
+- Sin compensaciones.
 
-Para esta regla:
+## Compatibility with Existing Restrictions
 
-- si no hay ProduccionRecordId => no relación, allow.
-- si hay ProduccionRecordId y no hay Radicado => allow.
-- si hay ambos => marcar flags en snapshot (sin side effect).
+- No alterar `DeleteOwnershipRule`.
+- No alterar `DeleteWorkflowStateRule`.
+- No alterar reglas de firma/versiones.
+- No alterar contratos de `EliminarDocumentoUseCase`.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Observability
 
-## COMPATIBILIDAD CON OTRAS RESTRICCIONES
+Information:
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-1. No alterar semántica de DeleteWorkflowStateRule.
-2. No alterar ownership ni permisos por módulo ya implementados.
-3. No reemplazar reglas; solo sumar validación complementaria.
-4. No cambiar códigos existentes salvo agregar código nuevo de esta regla si se requiere.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## OBSERVABILIDAD
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Logs Information:
-
-- inicio de validación producción/radicado
-- producción encontrada/no encontrada
+- inicio evaluacion produccion/radicado
+- produccion encontrada/no encontrada
 - radicado relacionado encontrado/no encontrado
-- decisión final de regla
 
-Logs Warning:
+Warning:
 
-- inconsistencias de datos (registro producción inválido, radicado vacío inesperado)
+- inconsistencia de datos (id produccion invalido, radicado vacio con bandera true)
 
-Logs Error:
+Error:
 
-- fallos de consulta repository/provider
+- error repository/provider/rule
 
-Campos mínimos:
+Campos minimos:
 
-- requestId
-- sourceModule
-- nombreGabinete
-- idAlmacen
-- produccionRecordId
-- hasProduccionRecord
-- hasRadicadoRelacion
-- radicadoRelacionado
-- ruleDecision
-- durationMs
+- `requestId`, `sourceModule`, `nombreGabinete`, `idAlmacen`
+- `produccionRecordId`, `hasProduccionRecord`, `hasRadicadoRelacion`
+- `ruleDecision`, `durationMs`
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Testing Strategy
 
-## PRUEBAS OBLIGATORIAS
+- Unit tests de regla.
+- Unit tests de provider/repository.
+- Test de orden efectivo en pipeline.
+- Prueba de no regresion para reglas existentes.
+- Prueba explicita de no side effects en validacion.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Agregar/actualizar:
+## Documentation Outputs
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\DeleteProductionRadicadoRuleTests.cs
-- si aplica, ajustar:
-  StorageDeleteRestrictionPipelineTests.cs
-  y tests del provider.
-
-Casos mínimos:
-
-1. Sin registro producción => allow.
-2. Con registro producción, sin radicado => allow.
-3. Con registro producción y radicado => allow + flags snapshot correctos.
-4. Error repository => error controlado (sin excepción no manejada).
-5. Compatibilidad: reglas previas siguen comportándose igual.
-6. Verificar explícitamente que no se ejecutan updates en esta etapa.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## BUILD/TEST OBLIGATORIO
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Ejecutar:
-
-- dotnet build
-- dotnet test
-
-Reportar:
-
-- passed
-- failed
-- skipped
-- warnings relevantes
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DOCUMENTACIÓN TÉCNICA OBLIGATORIA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Actualizar obligatoriamente:
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\SCRUM-216-Implementacion-Validacion-Delete-
-  StorageEngine.md
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-216-Implementacion-Validacion-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-216-Pruebas-Validacion-Delete-StorageEngine.md`
 
-Agregar secciones:
+Generar documentacion del ticket con la estructura vigente de la carpeta `StorageEngine`:
 
-1. Nueva validación DeleteProductionRadicadoRule.
-2. Alcance read-only (sin side effects en pipeline).
-3. Traducción legacy -> diseño actual.
-4. Nuevos campos de snapshot.
-5. Consultas sobre registro_producion_documental y ra_pro_relacion_rad_interno.
-6. Interacción con otras reglas.
-7. Riesgo/nota: ESTADO_ELIMINA_PRODUCION_DOCUMENTAL queda para fase de ejecución posterior.
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-224-Implementacion-Validacion-Eliminar-Documento-Radicado-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-224-Pruebas-Validacion-Eliminar-Documento-Radicado-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-224-Observabilidad-Validacion-Eliminar-Documento-Radicado-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-224-Metadata.md`
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Contenido minimo:
 
-## DOCUMENTO DE PRUEBAS
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Actualizar:
-
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\SCRUM-216-Pruebas-Validacion-Delete-
-  StorageEngine.md
-
-Agregar:
-
-- escenarios producción/radicado
-- evidencia de no side effects
-- resultados de pruebas unitarias
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## ENTREGABLES
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Código:
-
-- DeleteProductionRadicadoRule nuevo
-- provider extendido
-- repository extendido
-- snapshot extendido
-- DI actualizado
-- tests actualizados/agregados
-
-Documentación:
-
-- implementación técnica actualizada (SCRUM-216)
-- pruebas actualizadas
-- matriz de escenarios actualizada
-
-Reporte final:
-
-- archivos modificados
-- decisiones de compatibilidad
-- riesgos residuales
-- resultados build/test
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## CRITERIOS DE ACEPTACIÓN
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-✔ validación producción/radicado implementada
-✔ consultas read-only implementadas
-✔ cero side effects en etapa de validación
-✔ compatibilidad total con reglas existentes
-✔ DapperCrudEngine + QueryOptions obligatorios
-✔ tests completos
-✔ documentación técnica SCRUM-216 actualizada
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## RESTRICCIONES
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-- NO romper GD_PRODUCCION
-- NO romper reglas actuales del pipeline
-- NO cambiar endpoint delete
-- NO cambiar contratos AppResponses
-- NO ejecutar UPDATE en validación
-- NO SQL inseguro/manual
-- NO duplicar lógica existente sin necesidad
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## INSTRUCCIÓN FINAL
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Implementar la validación de “documento de producción relacionado con radicado” como regla read-only del pipeline de SCRUM-216, respetando arquitectura limpia,
-reutilizando componentes existentes, evitando side effects en validación y actualizando en detalle la documentación técnica obligatoria en la ruta indicada.
+- regla nueva y orden de ejecucion
+- traduccion legacy -> diseno actual
+- frontera sin side effects
+- interaccion con otras reglas
+- evidencia de pruebas
+- matriz de precedencia entre reglas globales y por modulo
+- decision explicita de reutilizacion (componentes existentes reutilizados y componentes nuevos)
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-224-implementacion-validacion-eliminar-docum.
+- Refinar `design/spec/tasks` con criterios verificables.
+- Implementar por capas (`Models -> Repository -> Provider -> Rule -> DI -> Tests`).
+- Validar con `openspec validate scrum-224-implementacion-validacion-eliminar-docum`.
