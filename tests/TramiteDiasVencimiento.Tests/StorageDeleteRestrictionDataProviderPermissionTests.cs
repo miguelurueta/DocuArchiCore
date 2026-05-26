@@ -117,6 +117,44 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
+        public async Task ResolveSharedDocumentStateAsync_ShouldReturnEmpty_WhenGabineteIsInvalid()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>(MockBehavior.Strict);
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var state = await provider.ResolveSharedDocumentStateAsync(10, "GAB-INV", "DA");
+
+            Assert.False(state.HasRelation);
+            Assert.Equal(0, state.SharedRecordId);
+            Assert.False(state.IsActiveSharedRecord);
+            lookup.VerifyNoOtherCalls();
+        }
+
+        [Fact]
+        public async Task ResolveSharedDocumentStateAsync_ShouldResolveRelationAndPrincipalState()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>();
+            lookup.Setup(x => x.GetSharedDocumentRecordIdByImageAndGabineteAsync(10, "GAB1", "DA"))
+                .ReturnsAsync(55);
+            lookup.Setup(x => x.ExistsSharedDocumentRecordAsync(55, "DA"))
+                .ReturnsAsync(true);
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var state = await provider.ResolveSharedDocumentStateAsync(10, "GAB1", "DA");
+
+            Assert.True(state.HasRelation);
+            Assert.Equal(55, state.SharedRecordId);
+            Assert.True(state.IsActiveSharedRecord);
+            lookup.Verify(x => x.GetSharedDocumentRecordIdByImageAndGabineteAsync(10, "GAB1", "DA"), Times.Once);
+            lookup.Verify(x => x.ExistsSharedDocumentRecordAsync(55, "DA"), Times.Once);
+        }
+
+        [Fact]
         public void GetCurrentLogin_ShouldReturnLoginClaim()
         {
             var currentUser = new Mock<ICurrentUserService>();
