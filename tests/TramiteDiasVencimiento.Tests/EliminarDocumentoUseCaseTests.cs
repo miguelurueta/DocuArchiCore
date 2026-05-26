@@ -139,6 +139,36 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal("forbidden", result.meta?.Status);
         }
 
+        [Fact]
+        public async Task ShouldReturnBusiness_WhenRestrictionBlocksWithRadicadoInventoryCode()
+        {
+            var pipeline = new Mock<IStorageDeleteRestrictionPipeline>();
+            pipeline.Setup(x => x.EvaluateAsync(It.IsAny<StorageDeleteRestrictionContext>(), default))
+                .ReturnsAsync(StorageDeleteRestrictionResult.Block(
+                [
+                    new StorageDeleteRestrictionError
+                    {
+                        Code = "DELETE_RADICADO_INVENTORY_BLOCKED",
+                        Message = "Radicado detectado"
+                    }
+                ]));
+
+            var useCase = BuildUseCase(pipeline.Object);
+            var result = await useCase.ExecuteAsync(new StorageDeleteRequest
+            {
+                IdAlmacen = 15,
+                NombreGabinete = "GAB1",
+                SourceModule = "GD_PRODUCCION",
+                DefaultDbAlias = "DA",
+                UsuarioId = 99,
+                RequestId = "req-1",
+                IpAddress = "127.0.0.1"
+            });
+
+            Assert.False(result.success);
+            Assert.Equal("business", result.meta?.Status);
+        }
+
         private static IStorageDeleteRestrictionPipeline BuildRealPipeline()
         {
             return new StorageDeleteRestrictionPipeline(
