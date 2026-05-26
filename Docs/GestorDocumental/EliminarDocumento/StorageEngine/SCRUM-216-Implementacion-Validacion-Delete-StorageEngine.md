@@ -501,3 +501,45 @@ Objetivo funcional:
 | DeleteSignedDocumentRule | `IsSignedDocument == true` sin bypass | `DELETE_SIGNED_DOCUMENT_BLOCKED` |
 | DeleteSignedVersionsRule | `SignedVersionsCount > 1` sin bypass | `DELETE_SIGNED_VERSIONS_BLOCKED` |
 | DeleteSnapshotConsistencyRule | Inconsistencia de snapshot | `DELETE_SNAPSHOT_INCONSISTENT` |
+
+## Extensión SCRUM-221: Ownership WORKFLOW por gabinete
+
+### Objetivo
+
+- Extender validación de ownership para `SourceModule=WORKFLOW` usando propietario real del documento en la tabla del gabinete, sin romper la semántica de `GD_PRODUCCION`.
+
+### Cambios técnicos
+
+1. `DeleteSourceModuleCatalog`:
+- agrega `WORKFLOW` al catálogo oficial de source modules.
+
+2. `DeleteOwnershipRule`:
+- mantiene rama `GD_PRODUCCION` intacta.
+- agrega rama `WORKFLOW` con flujo:
+1. si `IdTareaWorkflow > 0`, permite en esta regla para evitar doble causal y deja el bloqueo a `DeleteWorkflowStateRule`.
+2. si usuario tiene `MASTER_ELIMINAR_REGISTRO` en `permisos_usuarios_gabinetes`, permite.
+3. si no es master, consulta propietario en gabinete (`USER` por `ID=idAlmacen`).
+4. compara `login` claim vs propietario (trim + upper invariant).
+5. si no coincide o no hay datos críticos, bloquea con `DELETE_FORBIDDEN_OWNER`.
+
+3. `IStorageDeleteRestrictionDataProvider`:
+- agrega:
+  - `GetGabineteOwnerByIdAsync(...)`
+  - `GetCurrentLogin()`
+
+4. `IStorageDeleteLookupRepository`:
+- agrega:
+  - `GetGabineteOwnerByIdAsync(...)`
+
+### Fuente de verdad (WORKFLOW ownership)
+
+- `permisos_usuarios_gabinetes.MASTER_ELIMINAR_REGISTRO`
+- `<gabinete>.USER` (por `ID = idAlmacen`)
+
+No se usa `logdocuarchi` como source-of-truth para ownership en WORKFLOW.
+
+### Prioridad de ejecución y no ambigüedad
+
+- El pipeline mantiene orden por `Order`.
+- Ownership (`Order=30`) ejecuta antes de workflow state (`Order=40`), pero la rama WORKFLOW de ownership evita doble causal cuando `IdTareaWorkflow > 0` permitiendo pasar a la regla específica de workflow.
+- Resultado: causal de workflow activo queda centralizada en `DeleteWorkflowStateRule`.

@@ -11,156 +11,92 @@
 
 ## Problem Statement
 
-• # PROMPT IMPLEMENTACIÓN — VALIDACIÓN OWNERSHIP WORKFLOW DELETE SCRUM-216 — Extensión Restriction Pipeline Ownership WORKFLOW (ENTERPRISE FINAL — Ownership by Gabinete + Runtime Validation + Compatibilidad Legacy) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Senior .NET Maintainer + Arquitecto Backend especialista en: Clean Architecture StorageEngineV2 restriction pipelines ownership validation DapperCrudEngine QueryOptions runtime validation observabilidad enterprise sistemas ECM/documentales críticos compatibilidad legacy ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar extensión segura y trazable de validación de ownership documental para: SourceModule = WORKFLOW manteniendo intacta la lógica existente de: GD_PRODUCCION y reutilizando al máximo: Restriction Pipeline servicios/repositorios existentes claims actuales validadores SQL existentes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO OBLIGATORIO (NO ROMPER) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DeleteSourceModuleCatalog actual. DeleteOwnershipRule actual para GD_PRODUCCION . StorageDeleteRestrictionPipeline actual. DeleteWorkflowStateRule actual. Contrato endpoint actual. Contratos AppResponses actuales. Orden de reglas del pipeline. Mapping funcional ya existente de errores HTTP. Archivos clave: D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\DeleteSourceModuleCatalog.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\Rules\\DeleteOwnershipRule.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\StorageDeleteRestrictionPipeline.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Controllers\\GestorDocumental\\EliminarDocumento\\DeleteDocumentoController.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\Rules\\DeleteWorkflowStateRule.cs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA FUNCIONAL CRÍTICA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ownership WORKFLOW debe resolverse desde: gabinete dinámico (tabla real del gabinete) PROHIBIDO: usar logdocuarchi como source-of-truth de ownership. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA DE ACCESO A DATOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB debe usar: DapperCrudEngine QueryOptions PROHIBIDO: SQL manual concatenado inseguro ExecuteAsync directo QueryAsync directo interpolación SQL insegura Nota técnica permitida: TableName dinámico del gabinete solo después de validar nombreGabinete con regex oficial. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH Y MANEJO DE ERRORES (CONSISTENTE) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Aplicar manejo controlado en: DeleteOwnershipRule métodos nuevos del provider métodos nuevos del repository validadores ownership Reglas: logging estructurado no exponer stacktrace al cliente errores funcionales controlados detalle técnico solo en logs evitar try/catch redundante si ya existe manejo superior equivalente (mantener patrón actual del proyecto) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SOURCE MODULES OFICIALES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Whitelist oficial: GD_PRODUCCION WORKFLOW PROHIBIDO: source modules arbitrarios fallback silencioso bypass ownership ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA DE COMPATIBILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ GD_PRODUCCION : debe comportarse EXACTAMENTE igual que hoy. WORKFLOW : aplica nueva validación ownership. PROHIBIDO: degradar GD_PRODUCCION aplicar ownership WORKFLOW a otros módulos cambiar semántica de DeleteWorkflowStateRule en este ticket ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DISEÑO FUNCIONAL OBLIGATORIO (WORKFLOW) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Para SourceModule = WORKFLOW : Consultar MASTER_ELIMINAR_REGISTRO en permisos_usuarios_gabinetes . Si MASTER_ELIMINAR_REGISTRO = 1 : permitir. Si MASTER_ELIMINAR_REGISTRO = 0 o null o sin registro: tratar como NO master, consultar owner desde gabinete. Comparar: login actual vs owner gabinete. Si no coincide: bloquear con DELETE_FORBIDDEN_OWNER . ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FUENTE DE VERDAD OWNERSHIP ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Consulta funcional objetivo: SELECT USER FROM <gabinete> WHERE ID=@id Reglas: gabinete validado previamente ID parametrizado owner desde tabla real compare case-insensitive trim obligatorio PROHIBIDO: ownership desde logdocuarchi ownership cacheado inseguro ownership proveniente de frontend ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ UBICACIÓN EXACTA DE IMPLEMENTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MiApp.Services Editar: D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\DeleteSourceModuleCatalog.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\Rules\\DeleteOwnershipRule.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\IStorageDeleteRestrictionDataProvider.cs MiApp.Repository Editar: 4. D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\EliminarDocumento\\IStorageDeleteLookupRepository.cs DocuArchi.Api (solo compatibilidad) Verificar sin romper contrato: 5. D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Controllers\\GestorDocumental\\EliminarDocumento\\DeleteDocumentoController.cs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROVIDER METHODS NUEVOS (OBLIGATORIOS) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Exponer en IStorageDeleteRestrictionDataProvider e implementar: Task<bool> HasMasterDeleteByGabineteAsync(
-    long usuarioId,
-    string nombreGabinete,
-    string defaultDbAlias);
+Se requiere extender la validacion de ownership para delete documental en modulo WORKFLOW, manteniendo intacto el comportamiento actual de GD_PRODUCCION y evitando ambiguedades con reglas existentes del restriction pipeline.
 
-Task<string?> GetGabineteOwnerByIdAsync(
-    string nombreGabinete,
-    long idAlmacen,
-    string defaultDbAlias);
+La validacion debe usar como fuente de verdad de propietario la tabla real del gabinete (campo `USER` por `ID`) y no `logdocuarchi`.
 
-string? GetCurrentLogin();
+## Existing Behavior (Must Keep)
 
-GetCurrentLogin():
+1. Contrato API actual de delete sin cambios incompatibles.
+2. `DeleteOwnershipRule` actual para GD_PRODUCCION se mantiene semanticamente igual.
+3. `StorageDeleteRestrictionPipeline` conserva orden por `Order` y validacion runtime.
+4. `DeleteWorkflowStateRule` mantiene su semantica actual.
+5. Mapping AppResponses/meta.status actual se conserva.
 
-- usar ICurrentUserService.GetClaimValue("login").
+## Scope
 
-Normalización login:
+### In Scope
 
-- trim
-- upper invariant
+1. Habilitar `WORKFLOW` en catalogo de source modules.
+2. Extender `DeleteOwnershipRule` con rama especifica para `WORKFLOW`.
+3. Incorporar consultas para:
+- `MASTER_ELIMINAR_REGISTRO` en `permisos_usuarios_gabinetes`.
+- propietario (`USER`) en tabla dinamica del gabinete por `ID`.
+4. Resolver login actual desde claim `login` y comparar con propietario (case-insensitive, trim).
+5. Actualizar pruebas y documentacion tecnica/pruebas del paquete SCRUM-216 en StorageEngine.
 
-Si login vacío/null:
+### Out of Scope
 
-- bloquear ownership (DELETE_FORBIDDEN_OWNER).
+1. Cambiar semantica de `DeleteWorkflowStateRule`.
+2. Cambiar endpoint o AppResponses.
+3. Introducir reglas nuevas no relacionadas con ownership WORKFLOW.
+4. Ejecutar side-effects de datos durante validacion.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Functional Design
 
-## REPOSITORY METHODS NUEVOS (OBLIGATORIOS)
+### SourceModule Catalog
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Agregar en IStorageDeleteLookupRepository e implementar en la clase concreta:
+- `DeleteSourceModuleCatalog` debe aceptar:
+  - `GD_PRODUCCION`
+  - `WORKFLOW`
 
-Task<bool> HasMasterDeleteByGabineteAsync(
-    long usuarioId,
-    string nombreGabinete,
-    string defaultDbAlias);
+### Ownership Rule by Module
 
-Task<string?> GetGabineteOwnerByIdAsync(
-    string nombreGabinete,
-    long idAlmacen,
-    string defaultDbAlias);
+#### GD_PRODUCCION
 
-Comportamiento:
+- Se mantiene exactamente la logica existente basada en permiso actual (`GA_ELIMINA_DOCUMENTOS`).
 
-- HasMasterDeleteByGabineteAsync: leer MASTER_ELIMINAR_REGISTRO desde permisos_usuarios_gabinetes por (USUARIOS_DA_Clave_Usuario, NOMBRE_GABINETE).
-- GetGabineteOwnerByIdAsync: leer USER desde tabla dinámica del gabinete por ID.
+#### WORKFLOW
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Validar `sourceModule` normalizado = `WORKFLOW`.
+2. Consultar `MASTER_ELIMINAR_REGISTRO` por (`usuarioId`, `nombreGabinete`).
+3. Si master = 1 -> allow.
+4. Si master = 0/null/sin fila -> resolver propietario real del documento en gabinete:
+   - `SELECT USER FROM <gabinete> WHERE ID=@id` (via QueryOptions).
+5. Resolver login actual desde claim `login`.
+6. Normalizar ambos valores (trim + upper invariant).
+7. Si login y propietario coinciden -> allow.
+8. Si no coinciden o falta dato critico -> block `DELETE_FORBIDDEN_OWNER`.
 
-## VALIDACIÓN SEGURIDAD GABINETE
+## Source of Truth
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-nombreGabinete:
+### Allowed
 
-- requerido
-- trim obligatorio
-- regex SQL identifier obligatorio
+1. `permisos_usuarios_gabinetes.MASTER_ELIMINAR_REGISTRO`
+2. `<gabinete>.USER` por `ID = idAlmacen`
 
-Regex oficial:
+### Forbidden
 
-- ^[A-Za-z0-9_]+$
+1. `logdocuarchi` como verdad de ownership en WORKFLOW.
+2. Owner enviado desde frontend como fuente primaria.
 
-SOLO después de validar regex:
+## Security and Data Access Constraints
 
-- permitido usar como table name en QueryOptions.TableName.
+1. Uso obligatorio de `DapperCrudEngine + QueryOptions`.
+2. `nombreGabinete` debe validarse con regex de identificador SQL (`^[A-Za-z0-9_]+$`) antes de TableName dinamico.
+3. Sin SQL manual inseguro.
+4. Sin concatenacion no validada.
 
-PROHIBIDO:
+## Compatibility and Ambiguity Controls
 
-- espacios
-- puntos
-- backticks
-- concatenación insegura
+1. Rama GD_PRODUCCION intacta en `DeleteOwnershipRule`.
+2. Rama WORKFLOW aislada y explicita.
+3. No aplicar ownership WORKFLOW a otros modulos.
+4. Coexistencia con `DeleteWorkflowStateRule` sin modificar esta regla.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Observability
 
-## VALIDACIÓN RUNTIME OBLIGATORIA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Validar:
-
-- SourceModule null/empty
-- SourceModule inválido
-- NombreGabinete null/empty/whitespace
-- idAlmacen <= 0
-- usuarioId <= 0
-- login claim vacío/null
-- owner vacío/null
-- payload parcial
-- inconsistencias de source-of-truth
-
-Regla de origen de validación:
-
-- SourceModule inválido y validaciones base deben mantenerse en controller/pipeline como validation.
-- DeleteOwnershipRule se enfoca en autorización/ownership por módulo válido.
-
-Si falla:
-
-- bloquear delete con DELETE_FORBIDDEN_OWNER o validation según corresponda
-- no continuar flujo de decisión de la regla.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DELETEOWNERSHIPRULE (DETALLE)
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Mantener:
-
-- rama GD_PRODUCCION intacta.
-
-Agregar:
-
-- rama WORKFLOW.
-
-Reglas estrictas:
-
-- no romper comportamiento actual
-- no modificar códigos existentes salvo necesidad estricta
-- no alterar orden pipeline
-- no tocar DeleteWorkflowStateRule
-
-Coexistencia explícita:
-
-- la nueva validación ownership WORKFLOW convive con DeleteWorkflowStateRule.
-- este ticket no redefine cuándo bloquear por IdTareaWorkflow > 0; solo documenta coexistencia.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## OBSERVABILIDAD
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Logs Information:
-
-- ownership validation iniciada
-- owner resuelto
-- master delete detectado
-- ownership permitido
-
-Logs Warning:
-
-- owner no encontrado
-- login faltante
-- ownership mismatch
-
-Logs Error:
-
-- error repository
-- error lookup gabinete
-- error validación ownership
-
-Campos obligatorios:
+Agregar logs estructurados con campos minimos:
 
 - requestId
 - sourceModule
@@ -171,177 +107,82 @@ Campos obligatorios:
 - hasMasterDelete
 - ownerResolved
 - ownershipDecision
-- durationMs
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Implementation Paths
 
-## MAPEO FUNCIONAL
+### MiApp.Services
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-DELETE_FORBIDDEN_OWNER:
+1. `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/DeleteSourceModuleCatalog.cs`
+2. `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteOwnershipRule.cs`
+3. `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/IStorageDeleteRestrictionDataProvider.cs`
 
-- HTTP 403
+### MiApp.Repository
 
-PROHIBIDO:
+1. `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteLookupRepository.cs`
 
-- cambiar mapping existente
-- cambiar AppResponses
-- cambiar endpoint
+### DocuArchi.Api
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Verificacion de compatibilidad en:
+`D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchi.Api/Controllers/GestorDocumental/EliminarDocumento/DeleteDocumentoController.cs`
 
-## PRUEBAS OBLIGATORIAS
+## Testing Strategy
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Extender:
+Casos minimos:
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\DeleteOwnershipRuleTests.cs
+1. WORKFLOW + master=1 -> allow.
+2. WORKFLOW + master=0 + owner==login -> allow.
+3. WORKFLOW + master=0 + owner!=login -> `DELETE_FORBIDDEN_OWNER`.
+4. WORKFLOW + owner no encontrado -> bloqueo controlado.
+5. WORKFLOW + login vacio -> bloqueo controlado.
+6. GD_PRODUCCION -> sin cambios de comportamiento.
+7. sourceModule invalido -> validacion en borde runtime/controller.
 
-Casos mínimos:
+## Documentation Update (Mandatory)
 
-1. WORKFLOW + master=1 => allow
-2. WORKFLOW + master=0 + owner==login => allow
-3. WORKFLOW + master=0 + owner!=login => DELETE_FORBIDDEN_OWNER
-4. owner no encontrado => bloqueo controlado
-5. login vacío => bloqueo controlado
-6. SourceModule inválido => validation (controller/pipeline)
-7. nombreGabinete inválido => validation/controlado
-8. MASTER_ELIMINAR_REGISTRO null/sin fila => tratado como no master
-9. GD_PRODUCCION => comportamiento EXACTAMENTE igual
-10. no SQL manual => verificado
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## BUILD/TEST OBLIGATORIO
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Ejecutar:
-
-- dotnet build
-- dotnet test
-
-Reportar:
-
-- passed
-- failed
-- skipped
-- warnings relevantes
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DOCUMENTACIÓN TÉCNICA OBLIGATORIA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Actualizar (obligatorio, detalle completo):
-
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\SCRUM-216-Implementacion-Validacion-Delete-
-  StorageEngine.md
-
-Agregar:
-
-- extensión WORKFLOW
-- ownership por gabinete
-- source-of-truth ownership
-- consultas nuevas
-- ruta exacta de implementación por archivo
-- compatibilidad GD_PRODUCCION
-- coexistencia con DeleteWorkflowStateRule
-- matriz de escenarios (entrada/validación/resultado/code/status)
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DOCUMENTO DE PRUEBAS OBLIGATORIO
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Actualizar:
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\SCRUM-216-Pruebas-Validacion-Delete-
-  StorageEngine.md
+1. `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-216-Implementacion-Validacion-Delete-StorageEngine.md`
+2. `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-216-Pruebas-Validacion-Delete-StorageEngine.md`
 
-Agregar:
+Crear paquete documental propio de SCRUM-221 siguiendo estructura existente de StorageEngine:
 
-- casos WORKFLOW
-- master delete
-- ownership mismatch
-- login vacío
-- gabinete inválido
-- evidencia de ejecución test
+1. `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-221-Implementacion-Validacion-Ownership-Workflow-Delete-StorageEngine.md`
+2. `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-221-Pruebas-Validacion-Ownership-Workflow-Delete-StorageEngine.md`
+3. `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-221-Observabilidad-Validacion-Ownership-Workflow-Delete-StorageEngine.md`
+4. `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-221-Metadata.md`
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Contenido obligatorio:
 
-## ENTREGABLES
+1. Extensión WORKFLOW de ownership.
+2. Matriz de escenarios por modulo.
+3. Coexistencia con `DeleteWorkflowStateRule`.
+4. Fuente de verdad y decisiones de compatibilidad.
+5. Evidencia de pruebas.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Código:
+Detalle mínimo por archivo:
 
-- DeleteSourceModuleCatalog actualizado
-- DeleteOwnershipRule actualizado
-- provider actualizado
-- repository actualizado
-- tests actualizados
+1. `...Implementacion...md`:
+- objetivo, alcance y no-alcance
+- rutas exactas de archivos modificados (Services/Repository/Api/tests/docs)
+- flujo de decisión paso a paso
+- índice de ejecución y prioridad (globales vs módulo, por `Order`)
+- controles anti-ambigüedad
 
-Documentación:
+2. `...Pruebas...md`:
+- matriz escenario -> resultado -> code/status esperado
+- evidencia de ejecución (`dotnet build`, `dotnet test`)
+- no-regresión explícita de `GD_PRODUCCION`
 
-- implementación técnica
-- pruebas
-- matrices de escenarios
+3. `...Observabilidad...md`:
+- campos de log obligatorios
+- eventos info/warn/error esperados en ownership WORKFLOW
+- guía de troubleshooting por fallas de claim/login/owner/master
 
-Reporte final:
+4. `...Metadata.md`:
+- ticket, fecha, repos impactados
+- PRs relacionados
+- riesgos residuales y decisiones técnicas
 
-- archivos modificados
-- decisiones de compatibilidad
-- riesgos residuales
-- resultado de pruebas
+## Validation Command
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## CRITERIOS DE ACEPTACIÓN
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-- WORKFLOW soportado
-- ownership desde gabinete
-- NO ownership desde logdocuarchi
-- GD_PRODUCCION intacto
-- DapperCrudEngine obligatorio
-- QueryOptions obligatorio
-- runtime validation completa
-- DELETE_FORBIDDEN_OWNER -> 403
-- tests completos
-- documentación actualizada
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## RESTRICCIONES
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-- NO romper GD_PRODUCCION
-- NO cambiar endpoint
-- NO cambiar AppResponses
-- NO ownership desde logdocuarchi
-- NO SQL manual inseguro
-- NO duplicar lógica existente innecesaria
-- NO alterar semántica de DeleteWorkflowStateRule en este ticket
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## INSTRUCCIÓN FINAL
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Implementar validación ownership WORKFLOW para SCRUM-216 garantizando:
-
-- ownership desde gabinete
-- runtime validation
-- compatibilidad legacy
-- observabilidad enterprise
-- seguridad SQL
-- documentación completa
-- cero regresión funcional en GD_PRODUCCION
-
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-221-implementa-validacion-usuario-propietari.
+- `openspec validate scrum-221-implementa-validacion-usuario-propietari --strict`
