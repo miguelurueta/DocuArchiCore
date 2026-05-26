@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-222`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | registro DI de nueva regla en pipeline delete | done | pending | pending | in_progress |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/119 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/290 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | sin cambios funcionales requeridos | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | nueva regla modulo DA_CONSULTA_LIBRE + provider | done | pending | pending | in_progress |
-| MiApp.Repository | yes | implementation_required | consultas de permisos group/user por gabinete | done | pending | pending | in_progress |
-| MiApp.Models | yes | implementation_required | nuevo modelo StorageGabineteDeletePermission | done | pending | pending | in_progress |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/154 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/86 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/55 | pending | in_review |
 
 ## Operating Rule
 
