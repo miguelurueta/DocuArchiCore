@@ -46,6 +46,22 @@ Resultado reciente:
 - Fallo técnico de entorno por lock de compilación: `CS2012` sobre `MiApp.Models\obj\Debug\net10.0\MiApp.Models.dll` (Access denied).
 - No se observaron fallos funcionales de aserciones del dominio en esa corrida; la interrupción fue previa por bloqueo de archivo.
 
+## Extensión SCRUM-221 (ownership WORKFLOW)
+
+Suites impactadas:
+
+- `tests/TramiteDiasVencimiento.Tests/DeleteOwnershipRuleTests.cs`
+- `tests/TramiteDiasVencimiento.Tests/StorageDeleteRestrictionDataProviderPermissionTests.cs`
+
+Cobertura SCRUM-221:
+
+1. WORKFLOW + master delete = allow.
+2. WORKFLOW + owner==login = allow.
+3. WORKFLOW + owner!=login = `DELETE_FORBIDDEN_OWNER`.
+4. WORKFLOW + workflow activo = allow en ownership (bloqueo delegado a regla workflow).
+5. Delegación provider de `GetGabineteOwnerByIdAsync`.
+6. Resolución de login claim por `GetCurrentLogin()`.
+
 ## Validación OpenSpec
 
 Comando:

@@ -95,6 +95,37 @@ namespace TramiteDiasVencimiento.Tests
             lookup.Verify(x => x.GetRadicadoByInventarioIdAsync(778, "DA"), Times.Once);
         }
 
+        [Fact]
+        public async Task GetGabineteOwnerByIdAsync_ShouldDelegateToLookupRepository()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>();
+            lookup.Setup(x => x.GetGabineteOwnerByIdAsync("GAB1", 44, "DA"))
+                .ReturnsAsync("USUARIO_OWNER");
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var result = await provider.GetGabineteOwnerByIdAsync("GAB1", 44, "DA");
+
+            Assert.Equal("USUARIO_OWNER", result);
+            lookup.Verify(x => x.GetGabineteOwnerByIdAsync("GAB1", 44, "DA"), Times.Once);
+        }
+
+        [Fact]
+        public void GetCurrentLogin_ShouldReturnLoginClaim()
+        {
+            var currentUser = new Mock<ICurrentUserService>();
+            currentUser.Setup(x => x.GetClaimValue("login"))
+                .Returns("usr1");
+
+            var provider = BuildProvider(currentUser.Object);
+            var login = provider.GetCurrentLogin();
+
+            Assert.Equal("usr1", login);
+            currentUser.Verify(x => x.GetClaimValue("login"), Times.Once);
+        }
+
         private static StorageDeleteRestrictionDataProvider BuildProvider(
             ICurrentUserService currentUserService,
             IStorageDeleteLookupRepository? lookupRepository = null)

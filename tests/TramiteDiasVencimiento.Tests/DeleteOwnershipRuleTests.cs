@@ -72,5 +72,130 @@ namespace TramiteDiasVencimiento.Tests
             Assert.False(result.CanDelete);
             Assert.Contains(result.Errors, e => e.Code == "DELETE_FORBIDDEN_OWNER");
         }
+
+        [Fact]
+        public async Task ShouldAllow_WhenSourceModuleIsWorkflow_AndUserHasMasterDelete()
+        {
+            var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
+            provider.Setup(x => x.HasMasterDeleteByGabineteAsync(99, "GAB1", "DA", default))
+                .ReturnsAsync(true);
+
+            var rule = new DeleteOwnershipRule(provider.Object);
+            var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
+            {
+                IdAlmacen = 1,
+                NombreGabinete = "GAB1",
+                SourceModule = DeleteSourceModuleCatalog.Workflow,
+                UsuarioId = 99,
+                DefaultDbAlias = "DA",
+                RequestId = "req-1",
+                Snapshot = new StorageDeleteSnapshot
+                {
+                    IdAlmacen = 1,
+                    NombreGabinete = "GAB1",
+                    Disco = 1,
+                    Carpeta = 1,
+                    Paginas = 1
+                }
+            });
+
+            Assert.True(result.CanDelete);
+        }
+
+        [Fact]
+        public async Task ShouldAllow_WhenSourceModuleIsWorkflow_AndOwnerMatchesLogin()
+        {
+            var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
+            provider.Setup(x => x.HasMasterDeleteByGabineteAsync(99, "GAB1", "DA", default))
+                .ReturnsAsync(false);
+            provider.Setup(x => x.GetCurrentLogin())
+                .Returns("usuario1");
+            provider.Setup(x => x.GetGabineteOwnerByIdAsync("GAB1", 1, "DA", default))
+                .ReturnsAsync("USUARIO1");
+
+            var rule = new DeleteOwnershipRule(provider.Object);
+            var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
+            {
+                IdAlmacen = 1,
+                NombreGabinete = "GAB1",
+                SourceModule = DeleteSourceModuleCatalog.Workflow,
+                UsuarioId = 99,
+                DefaultDbAlias = "DA",
+                RequestId = "req-1",
+                Snapshot = new StorageDeleteSnapshot
+                {
+                    IdAlmacen = 1,
+                    NombreGabinete = "GAB1",
+                    Disco = 1,
+                    Carpeta = 1,
+                    Paginas = 1
+                }
+            });
+
+            Assert.True(result.CanDelete);
+        }
+
+        [Fact]
+        public async Task ShouldBlock_WhenSourceModuleIsWorkflow_AndOwnerDiffersFromLogin()
+        {
+            var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
+            provider.Setup(x => x.HasMasterDeleteByGabineteAsync(99, "GAB1", "DA", default))
+                .ReturnsAsync(false);
+            provider.Setup(x => x.GetCurrentLogin())
+                .Returns("usuario1");
+            provider.Setup(x => x.GetGabineteOwnerByIdAsync("GAB1", 1, "DA", default))
+                .ReturnsAsync("OTROUSUARIO");
+
+            var rule = new DeleteOwnershipRule(provider.Object);
+            var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
+            {
+                IdAlmacen = 1,
+                NombreGabinete = "GAB1",
+                SourceModule = DeleteSourceModuleCatalog.Workflow,
+                UsuarioId = 99,
+                DefaultDbAlias = "DA",
+                RequestId = "req-1",
+                Snapshot = new StorageDeleteSnapshot
+                {
+                    IdAlmacen = 1,
+                    NombreGabinete = "GAB1",
+                    Disco = 1,
+                    Carpeta = 1,
+                    Paginas = 1
+                }
+            });
+
+            Assert.False(result.CanDelete);
+            Assert.Contains(result.Errors, e => e.Code == "DELETE_FORBIDDEN_OWNER");
+        }
+
+        [Fact]
+        public async Task ShouldAllow_WhenSourceModuleIsWorkflow_AndWorkflowActive()
+        {
+            var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
+            var rule = new DeleteOwnershipRule(provider.Object);
+
+            var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
+            {
+                IdAlmacen = 1,
+                NombreGabinete = "GAB1",
+                SourceModule = DeleteSourceModuleCatalog.Workflow,
+                UsuarioId = 99,
+                DefaultDbAlias = "DA",
+                RequestId = "req-1",
+                Snapshot = new StorageDeleteSnapshot
+                {
+                    IdAlmacen = 1,
+                    NombreGabinete = "GAB1",
+                    Disco = 1,
+                    Carpeta = 1,
+                    Paginas = 1,
+                    IdTareaWorkflow = 44
+                }
+            });
+
+            Assert.True(result.CanDelete);
+            provider.Verify(x => x.HasMasterDeleteByGabineteAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), default), Times.Never);
+        }
     }
 }
