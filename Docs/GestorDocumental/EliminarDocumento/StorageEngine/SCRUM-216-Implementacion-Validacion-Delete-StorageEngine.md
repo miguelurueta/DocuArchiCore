@@ -543,3 +543,49 @@ No se usa `logdocuarchi` como source-of-truth para ownership en WORKFLOW.
 - El pipeline mantiene orden por `Order`.
 - Ownership (`Order=30`) ejecuta antes de workflow state (`Order=40`), pero la rama WORKFLOW de ownership evita doble causal cuando `IdTareaWorkflow > 0` permitiendo pasar a la regla específica de workflow.
 - Resultado: causal de workflow activo queda centralizada en `DeleteWorkflowStateRule`.
+
+## Extensión SCRUM-222: Permisos de eliminación por gabinete (DA_CONSULTA_LIBRE)
+
+### Objetivo
+
+- Soportar eliminación documental desde consulta libre DocuArchi con autorización por gabinete.
+- Política legacy: `GROUP -> USER` y ausencia total de filas de permisos = `DENY`.
+
+### Cambios aplicados
+
+1. `DeleteSourceModuleCatalog`
+- Se agrega `DA_CONSULTA_LIBRE` al whitelist de módulos.
+
+2. Nueva regla `DeleteDocuarchiGabinetePermissionRule`
+- Ruta: `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteDocuarchiGabinetePermissionRule.cs`
+- `Order = 35`
+- `Code = DELETE_FORBIDDEN_OWNER`
+- Solo aplica cuando `SourceModule == DA_CONSULTA_LIBRE`.
+
+3. `DeleteOwnershipRule`
+- Rama explícita para `DA_CONSULTA_LIBRE` retorna `Allow` para evitar doble causal.
+- Se conserva intacto el comportamiento de `GD_PRODUCCION` y `WORKFLOW`.
+
+4. Provider y repository
+- `IStorageDeleteRestrictionDataProvider` agrega:
+  - `TryGetIdUsuarioDa(out long idUsuarioDa)`
+  - `ResolveDocuarchiGroupIdAsync(...)`
+  - `ResolveDocuarchiGabineteDeletePermissionAsync(...)`
+- `IStorageDeleteLookupRepository` agrega:
+  - `GetGroupGabineteDeletePermissionAsync(...)`
+  - `GetUserGabineteDeletePermissionAsync(...)`
+- Se reutiliza `RelacionUsuGrupR` para resolver grupo (`relacion_usu_grup`).
+
+5. Fuente de verdad de permisos
+- Grupo: `permisos_grupos_gabinetes` (`ELIMINAR_REGISTRO`, `MASTER_ELIMINAR_REGISTRO`).
+- Usuario: `permisos_usuarios_gabinetes` (`ELIMINAR_REGISTRO`, `MASTER_ELIMINAR_REGISTRO`).
+- Sin fila de grupo y sin fila de usuario: bloqueo explícito.
+
+### Orden y precedencia en pipeline
+
+- Se mantiene ejecución por `Order` ascendente.
+- Nueva regla en `35`, entre ownership (`30`) y workflow (`40`).
+- Resultado:
+  - `GD_PRODUCCION`: conserva política existente.
+  - `WORKFLOW`: conserva política existente.
+  - `DA_CONSULTA_LIBRE`: autorización dedicada por permisos de gabinete.
