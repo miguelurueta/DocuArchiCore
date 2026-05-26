@@ -3,6 +3,7 @@ using DocuArchi.Api.Infrastructure.Features;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.GestorDocumental.EliminarDocumento;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento;
+using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using MiApp.Services.Service.SessionHelper;
 using Microsoft.AspNetCore.Http;
@@ -144,6 +145,35 @@ namespace TramiteDiasVencimiento.Tests
             Assert.IsType<OkObjectResult>(result.Result);
             Assert.NotNull(capturedRequest);
             Assert.Equal("req-header-1", capturedRequest!.RequestId);
+        }
+
+        [Fact]
+        public async Task ShouldAcceptDaConsultaLibre_WhenSourceModuleIsValid()
+        {
+            var claimValidation = BuildValidClaimValidation();
+            StorageDeleteRequest? capturedRequest = null;
+
+            var useCase = new Mock<IEliminarDocumentoUseCase>();
+            useCase.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRequest>()))
+                .Callback<StorageDeleteRequest>(req => capturedRequest = req)
+                .ReturnsAsync(new AppResponses<StorageDeleteResult?>
+                {
+                    success = true,
+                    message = "YES",
+                    data = new StorageDeleteResult
+                    {
+                        IdAlmacen = 123,
+                        Deleted = false,
+                        RequestId = "req-da"
+                    }
+                });
+
+            var controller = BuildController(claimValidation.Object, useCase: useCase.Object);
+            var result = await controller.EliminarDocumento(123, "GAB1", DeleteSourceModuleCatalog.DaConsultaLibre);
+
+            Assert.IsType<OkObjectResult>(result.Result);
+            Assert.NotNull(capturedRequest);
+            Assert.Equal(DeleteSourceModuleCatalog.DaConsultaLibre, capturedRequest!.SourceModule);
         }
 
         private static Mock<IClaimValidationService> BuildValidClaimValidation()

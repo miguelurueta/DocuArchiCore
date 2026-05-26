@@ -1,4 +1,8 @@
 using Microsoft.Extensions.Logging;
+using MiApp.Models.Models.Docuarchi.Grupo;
+using MiApp.Models.Models.GestorDocumental.EliminarDocumento;
+using MiApp.Repository.ErrorController;
+using MiApp.Repository.Repositorio.Docuarchi.Grupo;
 using MiApp.Repository.Repositorio.GestorDocumental.Documentos.ReemplazoPdf;
 using MiApp.Repository.Repositorio.GestorDocumental.EliminarDocumento;
 using MiApp.Services.Service.GestorDocumental.Documentos.FirmaElectronica;
@@ -126,12 +130,104 @@ namespace TramiteDiasVencimiento.Tests
             currentUser.Verify(x => x.GetClaimValue("login"), Times.Once);
         }
 
+        [Fact]
+        public void TryGetIdUsuarioDa_ShouldReturnTrue_WhenClaimIsValid()
+        {
+            var currentUser = new Mock<ICurrentUserService>();
+            currentUser.Setup(x => x.GetClaimValue("IdUsuarioDa"))
+                .Returns("123");
+
+            var provider = BuildProvider(currentUser.Object);
+            var success = provider.TryGetIdUsuarioDa(out var idUsuarioDa);
+
+            Assert.True(success);
+            Assert.Equal(123, idUsuarioDa);
+        }
+
+        [Fact]
+        public async Task ResolveDocuarchiGroupIdAsync_ShouldReturnGroupId_WhenRelationExists()
+        {
+            var relacionRepo = new Mock<IRelacionUsuGrupR>();
+            relacionRepo.Setup(x => x.SolicitaRelacionUsuarioGrupo(123, "DA"))
+                .ReturnsAsync(new AppResponse<RelacionUsuGrup>
+                {
+                    Success = true,
+                    Message = "YES",
+                    Data = new RelacionUsuGrup
+                    {
+                        USUARIOS_DA_Clave_Usuario = 123,
+                        GRUPOS_DA_Clave_Grupo = 55
+                    }
+                });
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                relacionUsuGrupR: relacionRepo.Object);
+
+            var groupId = await provider.ResolveDocuarchiGroupIdAsync(123, "DA");
+
+            Assert.Equal(55, groupId);
+        }
+
+        [Fact]
+        public async Task ResolveDocuarchiGabineteDeletePermissionAsync_ShouldUseGroupPermission_WhenGroupRowExists()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>();
+            lookup.Setup(x => x.GetGroupGabineteDeletePermissionAsync(10, "GAB1", "DA"))
+                .ReturnsAsync(new StorageGabineteDeletePermission
+                {
+                    HasRow = true,
+                    MasterEliminarRegistro = true,
+                    EliminarRegistro = false,
+                    Source = "GROUP"
+                });
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var permission = await provider.ResolveDocuarchiGabineteDeletePermissionAsync(123, 10, "GAB1", "DA");
+
+            Assert.True(permission.HasRow);
+            Assert.True(permission.MasterEliminarRegistro);
+            Assert.Equal("GROUP", permission.Source);
+            lookup.Verify(x => x.GetUserGabineteDeletePermissionAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task ResolveDocuarchiGabineteDeletePermissionAsync_ShouldFallbackToUser_WhenNoGroupRow()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>();
+            lookup.Setup(x => x.GetGroupGabineteDeletePermissionAsync(10, "GAB1", "DA"))
+                .ReturnsAsync((StorageGabineteDeletePermission?)null);
+            lookup.Setup(x => x.GetUserGabineteDeletePermissionAsync(123, "GAB1", "DA"))
+                .ReturnsAsync(new StorageGabineteDeletePermission
+                {
+                    HasRow = true,
+                    EliminarRegistro = true,
+                    Source = "USER"
+                });
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var permission = await provider.ResolveDocuarchiGabineteDeletePermissionAsync(123, 10, "GAB1", "DA");
+
+            Assert.True(permission.HasRow);
+            Assert.True(permission.EliminarRegistro);
+            Assert.Equal("USER", permission.Source);
+            lookup.Verify(x => x.GetUserGabineteDeletePermissionAsync(123, "GAB1", "DA"), Times.Once);
+        }
+
         private static StorageDeleteRestrictionDataProvider BuildProvider(
             ICurrentUserService currentUserService,
-            IStorageDeleteLookupRepository? lookupRepository = null)
+            IStorageDeleteLookupRepository? lookupRepository = null,
+            IRelacionUsuGrupR? relacionUsuGrupR = null)
         {
             return new StorageDeleteRestrictionDataProvider(
                 lookupRepository ?? Mock.Of<IStorageDeleteLookupRepository>(),
+                relacionUsuGrupR ?? Mock.Of<IRelacionUsuGrupR>(),
                 Mock.Of<IReemplazoPdfDocumentLocationRepository>(),
                 Mock.Of<IFirmaElectronicaDocumentoService>(),
                 currentUserService,

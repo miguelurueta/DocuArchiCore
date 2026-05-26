@@ -73,3 +73,38 @@ openspec.cmd status --change "scrum-216-implementacion-validacion-elimina-docume
 Resultado:
 - `isComplete: true`
 - Artefactos `proposal`, `design`, `specs`, `tasks` en estado `done`.
+
+## Extensión SCRUM-222 (DA_CONSULTA_LIBRE)
+
+Suites impactadas:
+
+- `tests/TramiteDiasVencimiento.Tests/DeleteDocuarchiGabinetePermissionRuleTests.cs`
+- `tests/TramiteDiasVencimiento.Tests/DeleteOwnershipRuleTests.cs`
+- `tests/TramiteDiasVencimiento.Tests/DeleteDocumentoControllerTests.cs`
+- `tests/TramiteDiasVencimiento.Tests/StorageDeleteRestrictionDataProviderPermissionTests.cs`
+
+Cobertura agregada:
+
+1. `DA_CONSULTA_LIBRE` no aplica ownership clásico (allow en `DeleteOwnershipRule`).
+2. Claim `IdUsuarioDa` faltante => bloqueo.
+3. Permiso grupo master => allow.
+4. Permiso grupo deny => deny sin fallback a usuario.
+5. Sin fila grupo + usuario allow => allow.
+6. Sin fila grupo + sin fila usuario => deny.
+7. Controller acepta `DA_CONSULTA_LIBRE` como `sourceModule` válido.
+8. Provider resuelve grupo por `RelacionUsuGrupR` y aplica fallback estricto.
+
+Evidencia de ejecución focal:
+
+```powershell
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~DeleteDocuarchiGabinetePermissionRuleTests|FullyQualifiedName~DeleteOwnershipRuleTests|FullyQualifiedName~StorageDeleteRestrictionDataProviderPermissionTests|FullyQualifiedName~DeleteDocumentoControllerTests"
+```
+
+Resultado:
+- Total: 33
+- Pasan: 33
+- Fallan: 0
+- Omitidas: 0
+
+Nota de entorno:
+- Persisten warnings históricos del repositorio (`NU1900`, nulabilidad/CA1416), sin fallos funcionales en el scope SCRUM-222.

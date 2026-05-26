@@ -197,5 +197,24 @@ namespace TramiteDiasVencimiento.Tests
             Assert.True(result.CanDelete);
             provider.Verify(x => x.HasMasterDeleteByGabineteAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), default), Times.Never);
         }
+
+        [Fact]
+        public async Task ShouldAllow_WhenSourceModuleIsDaConsultaLibre()
+        {
+            var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
+            var rule = new DeleteOwnershipRule(provider.Object);
+
+            var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
+            {
+                IdAlmacen = 1,
+                NombreGabinete = "GAB1",
+                SourceModule = DeleteSourceModuleCatalog.DaConsultaLibre,
+                UsuarioId = 99,
+                DefaultDbAlias = "DA",
+                RequestId = "req-1"
+            });
+
+            Assert.True(result.CanDelete);
+        }
     }
 }
