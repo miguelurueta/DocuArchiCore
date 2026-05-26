@@ -108,3 +108,29 @@ Resultado:
 
 Nota de entorno:
 - Persisten warnings históricos del repositorio (`NU1900`, nulabilidad/CA1416), sin fallos funcionales en el scope SCRUM-222.
+
+## Extensión SCRUM-223 (documento compartido en validación)
+
+Suite agregada:
+
+- `tests/TramiteDiasVencimiento.Tests/DeleteSharedDocumentRuleTests.cs`
+
+Cobertura agregada:
+
+1. `Snapshot` nulo => allow (no ejecuta lookup compartido).
+2. Sin relación en `ra_cd_doumentos_gabinete_compartidos` => allow + flags en false.
+3. Con relación + principal existente en `ra_cd_documentos_compartidos` => allow + `IsSharedDocumentRecordActive=true`.
+4. Con relación + principal inexistente (huérfana) => allow + `IsSharedDocumentRecordActive=false`.
+5. Error técnico en provider/repository => bloqueo controlado con `DELETE_SHARED_ACTIVE`.
+
+Evidencia de ejecución focal recomendada:
+
+```powershell
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~DeleteSharedDocumentRuleTests|FullyQualifiedName~StorageDeleteRestrictionPipelineTests|FullyQualifiedName~DeleteOwnershipRuleTests|FullyQualifiedName~DeleteDocuarchiGabinetePermissionRuleTests"
+```
+
+Resultado esperado:
+
+- `DeleteSharedDocumentRule` no introduce side effects.
+- No rompe reglas existentes por módulo.
+- Orden efectivo en pipeline conserva precedencia (`10, 20, 25, 30, 35, 40, ...`).

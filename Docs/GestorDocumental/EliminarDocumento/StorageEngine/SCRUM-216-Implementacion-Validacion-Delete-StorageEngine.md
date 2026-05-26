@@ -494,6 +494,7 @@ Objetivo funcional:
 |---|---|---|
 | DeleteDocumentExistsRule | Snapshot no resoluble | `DELETE_NOT_FOUND` |
 | DeleteAlreadyRemovedRule | `LastOperation` contiene `ELIM` | `DELETE_ALREADY_REMOVED` |
+| DeleteSharedDocumentRule | No bloquea; marca estado de compartido en snapshot | `DELETE_SHARED_ACTIVE` |
 | DeleteOwnershipRule | Sin permiso requerido por `SourceModule` | `DELETE_FORBIDDEN_OWNER` |
 | DeleteWorkflowStateRule | Documento en estado workflow bloqueante | `DELETE_WORKFLOW_BLOCKED` |
 | DeleteRadicadoInventarioRule | Documento con inventario asociado a radicado, sin master delete | `DELETE_RADICADO_INVENTORY_BLOCKED` |
@@ -589,3 +590,102 @@ No se usa `logdocuarchi` como source-of-truth para ownership en WORKFLOW.
   - `GD_PRODUCCION`: conserva política existente.
   - `WORKFLOW`: conserva política existente.
   - `DA_CONSULTA_LIBRE`: autorización dedicada por permisos de gabinete.
+
+## Extensión SCRUM-223: Validación de documento compartido (sin side effects)
+
+### Objetivo
+
+- Incorporar la restricción legacy de documento compartido como validación pura dentro del pipeline.
+- Detectar relación en compartidos y marcar estado en snapshot, sin ejecutar actualizaciones de base de datos.
+
+### Nueva regla
+
+- Clase: `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteSharedDocumentRule.cs`
+- `Order = 25`
+- `Code = DELETE_SHARED_ACTIVE`
+- Ubicación en pipeline: después de `DeleteAlreadyRemovedRule` (`20`) y antes de `DeleteOwnershipRule` (`30`).
+
+### Fuente de verdad y resolución
+
+1. Relación gabinete/documento:
+- tabla `ra_cd_doumentos_gabinete_compartidos`
+- filtros: `ID_IMAGEN = idAlmacen`, `NOMBRE_GABINETE = nombreGabinete`
+- campo: `RA_CD_DOCUMENTOS_COMPARTIDOS_ID_RA_CD_DOCUMENTOS_COMPARTIDOS`
+
+2. Registro principal compartido:
+- tabla `ra_cd_documentos_compartidos`
+- filtro: `ID_RA_CD_DOCUMENTOS_COMPARTIDOS = sharedRecordId`
+
+### Comportamiento funcional
+
+1. Sin relación en tabla de mapeo:
+- la regla permite (`allow`).
+- snapshot queda con:
+  - `HasSharedDocumentRelation = false`
+  - `SharedDocumentRecordId = 0`
+  - `IsSharedDocumentRecordActive = false`
+
+2. Con relación + principal inexistente (huérfana):
+- la regla permite (`allow`).
+- snapshot queda con:
+  - `HasSharedDocumentRelation = true`
+  - `SharedDocumentRecordId = <id>`
+  - `IsSharedDocumentRecordActive = false`
+
+3. Con relación + principal existente:
+- la regla permite (`allow`).
+- snapshot queda con:
+  - `HasSharedDocumentRelation = true`
+  - `SharedDocumentRecordId = <id>`
+  - `IsSharedDocumentRecordActive = true`
+
+### Secuencia de validación (regla compartidos)
+
+```mermaid
+sequenceDiagram
+    participant P as StorageDeleteRestrictionPipeline
+    participant R as DeleteSharedDocumentRule
+    participant D as IStorageDeleteRestrictionDataProvider
+    participant L as IStorageDeleteLookupRepository
+
+    P->>R: EvaluateAsync(context)
+    R->>D: ResolveSharedDocumentStateAsync(idAlmacen, gabinete, alias)
+    D->>L: GetSharedDocumentRecordIdByImageAndGabineteAsync(...)
+    alt Sin relacion
+        L-->>D: null
+        D-->>R: HasRelation=false
+    else Con relacion
+        L-->>D: sharedRecordId
+        D->>L: ExistsSharedDocumentRecordAsync(sharedRecordId, alias)
+        L-->>D: true/false
+        D-->>R: HasRelation=true, IsActiveSharedRecord=true/false
+    end
+    R->>R: Enriquecer context.Snapshot
+    R-->>P: Allow()
+```
+
+### Extensión de Snapshot
+
+Se extiende `StorageDeleteSnapshot` con:
+
+- `HasSharedDocumentRelation`
+- `SharedDocumentRecordId`
+- `IsSharedDocumentRecordActive`
+
+Estos campos son informativos para reglas/etapas posteriores y no cambian por sí solos el resultado de bloqueo.
+
+### Frontera de side effects
+
+- En esta etapa de validación no se ejecuta:
+  - `UPDATE registro_producion_documental`
+  - escrituras en filesystem
+  - compensaciones transaccionales
+
+La regla únicamente evalúa y enriquece `context.Snapshot`.
+
+### Coexistencia y no ambigüedad con reglas existentes
+
+- `DeleteSharedDocumentRule` no reemplaza decisiones de ownership/workflow/firma/expediente.
+- `DeleteWorkflowStateRule` mantiene la causal de bloqueo por workflow activo.
+- `DeleteOwnershipRule` mantiene su comportamiento por módulo.
+- Si una regla posterior bloquea, prevalece el flujo actual de agregación de errores del pipeline.

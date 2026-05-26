@@ -1,332 +1,148 @@
 ## Context
 
-- Jira issue key: SCRUM-223
-- Jira summary: IMPLEMENTACION-VALIDACION-ELIMINA-DOCUMENTO-COMPARTIDO
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-223
+- Jira issue key: `SCRUM-223`
+- Jira summary: `IMPLEMENTACION-VALIDACION-ELIMINA-DOCUMENTO-COMPARTIDO`
+- Jira URL: `https://contasoftcompany.atlassian.net/browse/SCRUM-223`
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-• # PROMPT IMPLEMENTACIÓN — VALIDACIÓN DOCUMENTO COMPARTIDO (SOLO ETAPA DE VALIDACIÓN) SCRUM-216 — Extensión Restriction Pipeline Shared Document Guard (ENTERPRISE FINAL — Shared Relation Validation + Zero Side Effects + Compatibilidad Legacy) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Senior .NET Maintainer + Arquitecto Backend especialista en: Clean Architecture StorageEngineV2 restriction pipelines validación de reglas de negocio en delete documental DapperCrudEngine QueryOptions runtime validation observabilidad enterprise sistemas ECM/documentales críticos compatibilidad legacy ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar una nueva restricción de validación para documentos compartidos, basada en el comportamiento legacy: Detectar si el documento ( idAlmacen + nombreGabinete ) está relacionado en ra_cd_doumentos_gabinete_compartidos . Validar si el registro principal existe en ra_cd_documentos_compartidos . Marcar resultado funcional de restricción en el pipeline para que fases posteriores puedan decidir la acción. IMPORTANTE: Esta implementación es SOLO de validación. NO debe ejecutar updates/side effects en esta etapa. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO OBLIGATORIO (NO ROMPER) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO romper: DeleteSourceModuleCatalog actual. DeleteOwnershipRule actual ( GD_PRODUCCION y extensiones vigentes). StorageDeleteRestrictionPipeline actual. DeleteWorkflowStateRule actual. contrato endpoint delete actual. contratos AppResponses actuales. mapping actual de errores ( EliminarDocumentoUseCase ). Archivos relevantes: D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\StorageDeleteRestrictionPipeline.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\Restriction\\IStorageDeleteRestrictionDataProvider.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\EliminarDocumento\\IStorageDeleteLookupRepository.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\EliminarDocumento\\StorageDeleteSnapshot.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\Program.cs D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\EliminarDocumento\\EliminarDocumentoUseCase.cs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA FUNCIONAL CRÍTICA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ La validación legacy “documento compartido” debe traducirse a este comportamiento: Buscar relación en ra_cd_doumentos_gabinete_compartidos : clave: ID_IMAGEN=idAlmacen + NOMBRE_GABINETE=nombreGabinete campo: RA_CD_DOCUMENTOS_COMPARTIDOS_ID_RA_CD_DOCUMENTOS_COMPARTIDOS Si no hay relación: documento NO compartido activo => permitir paso de la regla. Si hay relación: validar existencia del registro principal en ra_cd_documentos_compartidos por ID_RA_CD_DOCUMENTOS_COMPARTIDOS . Si principal no existe: tratar como relación huérfana => permitir paso de la regla. Si principal existe: marcar el documento como “compartido activo” en snapshot/contexto de validación. NO bloquear automáticamente en esta regla. NO ejecutar update aquí. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA DE ARQUITECTURA CRÍTICA (SIDE EFFECTS) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROHIBIDO en esta etapa de validación: UPDATE registro_producion_documental set ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1 cualquier escritura DB/FS compensaciones La regla solo evalúa y anota estado de negocio para fases posteriores. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL DB OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB debe usar: DapperCrudEngine QueryOptions PROHIBIDO: SQL manual inseguro ExecuteAsync directo QueryAsync directo concatenación/interpolación insegura ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Aplicar try/catch en: nueva regla de documento compartido nuevos métodos provider nuevos métodos repository Reglas: logging estructurado no exponer stacktrace en response detalles técnicos solo en logs respuesta funcional controlada ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SOURCE MODULES Y ALCANCE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ La regla puede ser: global (aplica para todos los módulos permitidos), o condicionada por SourceModule (si la política funcional lo exige). En ambos casos: no alterar aceptación/normalización de módulos ya vigente. no introducir bypass. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DISEÑO FUNCIONAL OBLIGATORIO (VALIDACIÓN PURA) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear una regla nueva de pipeline: Nombre sugerido: DeleteSharedDocumentRule Código sugerido: DELETE_SHARED_ACTIVE Orden sugerido: posterior a DeleteDocumentExistsRule y antes de reglas que dependan de estado de negocio (ej. ownership avanzada). Resultado: nunca muta base de datos. en caso de compartido activo, puede: permitir con flag en snapshot, o bloquear con código de negocio (solo si política actual define bloqueo inmediato). por defecto recomendado en este ticket: permitir y marcar flag, sin side effects. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MODELO / SNAPSHOT (EXTENSIÓN OBLIGATORIA) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Extender StorageDeleteSnapshot con campos mínimos: public bool HasSharedDocumentRelation { get; init; }
-public long SharedDocumentRecordId { get; init; } // 0 si no aplica
-public bool IsSharedDocumentRecordActive { get; init; }
+El pipeline de eliminación de documentos en StorageEngine no contempla explícitamente la restricción legacy de “documento compartido” como validación pura. Se requiere incorporar esa validación para detectar relación activa de compartidos sin ejecutar side effects en la etapa de reglas.
 
-Regla:
+## Design Goals
 
-- HasSharedDocumentRelation = true si existe fila en ra_cd_doumentos_gabinete_compartidos.
-- IsSharedDocumentRecordActive = true si existe fila principal en ra_cd_documentos_compartidos.
+- Implementar `DeleteSharedDocumentRule` como regla de validación no destructiva.
+- Mantener compatibilidad total con reglas existentes (`DeleteDocumentExistsRule`, ownership, workflow state, signed rules).
+- Definir orden de ejecución sin ambigüedad entre reglas globales y por módulo.
+- Extender `StorageDeleteSnapshot` para transportar estado de compartido.
+- Reusar `provider/repository` existentes y mantener estándar `DapperCrudEngine + QueryOptions`.
+- Actualizar documentación técnica vigente de SCRUM-216 en la ruta oficial.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Non-Goals
 
-## UBICACIÓN ESPERADA
+- No ejecutar `UPDATE` en `registro_producion_documental` dentro del pipeline.
+- No modificar contrato de endpoint delete ni `AppResponses`.
+- No cambiar política actual de módulos permitidos.
+- No introducir bloqueos HTTP nuevos por esta regla en esta iteración (solo marcar estado).
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Current Architecture (Baseline)
 
-### MiApp.Services (editar/agregar)
+- Pipeline:
+  - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/StorageDeleteRestrictionPipeline.cs`
+- Reglas actuales:
+  - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/*.cs`
+- Provider:
+  - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/IStorageDeleteRestrictionDataProvider.cs`
+- Repository:
+  - `MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteLookupRepository.cs`
+- Snapshot:
+  - `MiApp.Models/Models/GestorDocumental/EliminarDocumento/StorageDeleteSnapshot.cs`
+- API wiring:
+  - `Program.cs`
 
-1. Editar:
+## Proposed Flow
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\EliminarDocumento\Restriction\IStorageDeleteRestrictionDataProvider.cs
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\EliminarDocumento\Restriction\StorageDeleteRestrictionPipeline.cs (si
-  requiere orden/validaciones adicionales)
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\EliminarDocumento\Restriction\Rules\StorageDeleteRuleResultFactory.cs (si
-  requiere helper nuevo)
+1. Pipeline ordena reglas por `Order` (comportamiento actual).
+2. `DeleteDocumentExistsRule` resuelve snapshot base.
+3. Nueva `DeleteSharedDocumentRule` evalúa compartido:
+   - Busca relación en `ra_cd_doumentos_gabinete_compartidos` por `ID_IMAGEN + NOMBRE_GABINETE`.
+   - Si no hay relación: flags en `false` y `allow`.
+   - Si hay relación: valida existencia principal en `ra_cd_documentos_compartidos`.
+   - Si principal existe: marca `IsSharedDocumentRecordActive=true` y `allow`.
+   - Si principal no existe: marca relación huérfana y `allow`.
+4. Reglas siguientes consumen el snapshot sin cambio contractual.
 
-2. Agregar nuevo componente:
+## Rule Priority and Ambiguity Policy
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\EliminarDocumento\Restriction\Rules\DeleteSharedDocumentRule.cs
+- Tipo de regla: **global** (no dependiente de `SourceModule` en este ticket).
+- Prioridad recomendada:
+  - Después de `DeleteDocumentExistsRule`.
+  - Antes de reglas que evalúan permisos/estado por módulo.
+- Criterio de no ambigüedad:
+  - La regla no bloquea ni pisa decisiones de ownership/workflow/signed.
+  - Solo enriquece snapshot.
+  - Si una regla posterior bloquea, prevalece el primer `deny` del pipeline según orden.
 
-### MiApp.Repository (editar)
+## Data Model Extension
 
-3. Editar:
+Extender `StorageDeleteSnapshot` con:
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\GestorDocumental\EliminarDocumento\IStorageDeleteLookupRepository.cs
+- `HasSharedDocumentRelation`
+- `SharedDocumentRecordId`
+- `IsSharedDocumentRecordActive`
 
-### MiApp.Models (editar)
+Semántica:
 
-4. Editar:
+- `HasSharedDocumentRelation=true`: existe fila en tabla relación gabinete-compartido.
+- `SharedDocumentRecordId`: id de tabla principal de compartido (`0` si no aplica).
+- `IsSharedDocumentRecordActive=true`: existe fila principal en `ra_cd_documentos_compartidos`.
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models\Models\GestorDocumental\EliminarDocumento\StorageDeleteSnapshot.cs
+## Repository and Provider Design
 
-### API DI (editar)
+Nuevos contratos en repository:
 
-5. Editar:
+- `GetSharedDocumentRecordIdByImageAndGabineteAsync(...)`
+- `ExistsSharedDocumentRecordAsync(...)`
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\Program.cs
-- registrar DeleteSharedDocumentRule en DI con AddScoped<IStorageDeleteRestriction,...>.
+Nuevos contratos en provider:
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- `ResolveSharedDocumentStateAsync(...)` o resolver inline durante `ResolveSnapshotAsync`.
 
-## PROVIDER METHODS NUEVOS
+Reglas:
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Exponer en IStorageDeleteRestrictionDataProvider (si no se resuelve todo en ResolveSnapshotAsync):
+- `try/catch` controlado.
+- logging estructurado.
+- sin exposición de stacktrace en response.
 
-Task<SharedDocumentRestrictionState> ResolveSharedDocumentStateAsync(
-    long idAlmacen,
-    string nombreGabinete,
-    string defaultDbAlias,
-    CancellationToken cancellationToken = default);
+## Data Access Rules
 
-DTO sugerido:
+- Obligatorio: `DapperCrudEngine` + `QueryOptions`.
+- Prohibido: `QueryAsync/ExecuteAsync` directos para este cambio.
+- Prohibido: SQL concatenado inseguro.
+- `nombreGabinete` validado (`trim` + `^[A-Za-z0-9_]+$`) antes de uso en consultas dinámicas.
 
-public sealed class SharedDocumentRestrictionState
-{
-    public bool HasRelation { get; init; }
-    public long SharedRecordId { get; init; } // 0 si no hay
-    public bool IsActiveSharedRecord { get; init; }
-}
+## Side Effects Boundary
 
-Alternativa recomendada:
+Esta regla es solo de validación:
 
-- resolver esta información dentro de ResolveSnapshotAsync y no duplicar llamadas.
+- No escritura a BD.
+- No cambios de estado funcional fuera del snapshot.
+- Cualquier acción de compensación/actualización queda fuera del pipeline.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Error Handling and Observability
 
-## REPOSITORY METHODS NUEVOS
+- `Information`: inicio evaluación, relación encontrada, principal activo/inactivo, decisión.
+- `Warning`: relación huérfana, datos inconsistentes.
+- `Error`: error repository/provider/regla.
+- Campos mínimos: `requestId`, `sourceModule`, `nombreGabinete`, `idAlmacen`, `sharedRecordId`, `ruleDecision`, `durationMs`.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Agregar en IStorageDeleteLookupRepository:
+## Testing Strategy
 
-Task<long?> GetSharedDocumentRecordIdByImageAndGabineteAsync(
-    long idAlmacen,
-    string nombreGabinete,
-    string defaultDbAlias);
+- Unit tests de `DeleteSharedDocumentRule`.
+- Unit tests de provider/repository para casos de relación/no relación/huérfana/error.
+- Test de pipeline para validar orden y coexistencia con reglas existentes.
+- Pruebas de no regresión para `GD_PRODUCCION` y reglas por módulo.
 
-Task<bool> ExistsSharedDocumentRecordAsync(
-    long idRegistroDocumentoCompartido,
-    string defaultDbAlias);
+## Documentation Outputs
 
-Tabla 1:
-
-- ra_cd_doumentos_gabinete_compartidos
-- columnas: ID_IMAGEN, NOMBRE_GABINETE, RA_CD_DOCUMENTOS_COMPARTIDOS_ID_RA_CD_DOCUMENTOS_COMPARTIDOS
-
-Tabla 2:
-
-- ra_cd_documentos_compartidos
-- columna: ID_RA_CD_DOCUMENTOS_COMPARTIDOS
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## VALIDACIÓN SEGURIDAD GABINETE
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-nombreGabinete:
-
-- requerido
-- trim obligatorio
-- regex ^[A-Za-z0-9_]+$
-- solo después de validar regex puede usarse como identificador lógico en consultas.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## VALIDACIÓN RUNTIME OBLIGATORIA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Validar:
-
-- idAlmacen <= 0
-- nombreGabinete vacío o inválido
-- defaultDbAlias vacío
-- sourceModule inválido (validación actual del pipeline)
-
-Si falla:
-
-- respuesta controlada (validation/runtime invalid)
-- no continuar evaluación de regla.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## OBSERVABILIDAD
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Logs Information:
-
-- inicio validación documento compartido
-- relación encontrada/no encontrada
-- registro principal activo/no activo
-- decisión de regla (allow/mark/block)
-
-Logs Warning:
-
-- relación huérfana detectada
-- inconsistencias de datos
-
-Logs Error:
-
-- error repository/provider
-- error al construir snapshot
-
-Campos obligatorios:
-
-- requestId
-- sourceModule
-- nombreGabinete
-- idAlmacen
-- sharedRecordId
-- hasSharedRelation
-- isSharedRecordActive
-- ruleDecision
-- durationMs
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## MAPEO FUNCIONAL
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Mantener mapping existente en EliminarDocumentoUseCase.
-Si introduces código nuevo de bloqueo, debes mapearlo sin romper contratos actuales.
-
-Recomendación para este ticket:
-
-- evitar nuevos bloqueos HTTP por ahora.
-- registrar estado en snapshot y dejar decisión de acción para fase de ejecución.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## PRUEBAS OBLIGATORIAS
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Agregar/actualizar pruebas en:
-
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\DeleteSharedDocumentRuleTests.cs
-- ajustar StorageDeleteRestrictionPipelineTests.cs si cambia orden de reglas.
-- ajustar pruebas de provider/repository asociadas.
-
-Casos mínimos:
-
-1. Sin relación en ra_cd_doumentos_gabinete_compartidos => allow, flags en false.
-2. Con relación + principal inexistente => allow, relación huérfana.
-3. Con relación + principal existente => allow con IsSharedDocumentRecordActive=true (sin side effect).
-4. Error repo en lookup => error controlado.
-5. nombreGabinete inválido => validation/runtime invalid.
-6. Compatibilidad: GD_PRODUCCION no cambia comportamiento observable.
-7. Compatibilidad: otras reglas actuales no se alteran.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## BUILD/TEST OBLIGATORIO
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Ejecutar:
-
-- dotnet build
-- dotnet test
-
-Reportar:
-
-- passed
-- failed
-- skipped
-- warnings relevantes
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DOCUMENTACIÓN TÉCNICA OBLIGATORIA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Actualizar obligatoriamente:
 
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\SCRUM-216-Implementacion-Validacion-Delete-
-  StorageEngine.md
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-216-Implementacion-Validacion-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-216-Pruebas-Validacion-Delete-StorageEngine.md`
 
-Agregar sección detallada:
+Contenido mínimo:
 
-1. Nueva regla DeleteSharedDocumentRule.
-2. Diferencia entre validación y ejecución (sin side effects en pipeline).
-3. Flujo de resolución:
-    - tabla relación gabinete compartido,
-    - tabla principal de compartidos.
-4. Campos nuevos de snapshot y significado.
-5. Política para relaciones huérfanas.
-6. Coexistencia con resto de reglas.
-7. Riesgo funcional: update ESTADO_ELIMINA_PRODUCION_DOCUMENTAL queda fuera de esta etapa.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DOCUMENTO PRUEBAS
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Actualizar:
-
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\SCRUM-216-Pruebas-Validacion-Delete-
-  StorageEngine.md
-
-Agregar:
-
-- matriz de escenarios documento compartido
-- evidencias de test unitarios
-- validación de no side effects en fase de reglas
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## ENTREGABLES
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Código:
-
-- DeleteSharedDocumentRule nuevo
-- provider actualizado
-- repository actualizado
-- snapshot extendido
-- DI actualizado
-- tests actualizados/agregados
-
-Documentación:
-
-- implementación técnica actualizada (SCRUM-216)
-- pruebas actualizadas
-- matriz de escenarios
-
-Reporte final:
-
-- archivos modificados
-- decisiones de compatibilidad
-- riesgos residuales
-- resultados de build/test
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## CRITERIOS DE ACEPTACIÓN
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-✔ validación documento compartido implementada
-✔ detección de relación y estado principal implementada
-✔ cero side effects en etapa de validación
-✔ compatibilidad total con reglas existentes
-✔ DapperCrudEngine + QueryOptions obligatorios
-✔ tests completos
-✔ documentación SCRUM-216 actualizada
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## RESTRICCIONES
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-- NO romper GD_PRODUCCION
-- NO cambiar endpoint
-- NO cambiar contratos AppResponses
-- NO ejecutar UPDATE en etapa de validación
-- NO SQL inseguro/manual
-- NO duplicar lógica existente innecesaria
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## INSTRUCCIÓN FINAL
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Implementar la restricción de “documento compartido” como validación pura dentro del restriction pipeline de SCRUM-216, separando completamente evaluación de reglas
-y efectos de ejecución, manteniendo compatibilidad legacy y actualizando la documentación técnica existente en la ruta indicada.
+- regla nueva y orden de ejecución,
+- política de no side effects,
+- matriz de coexistencia con otras restricciones,
+- evidencia de pruebas.
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-223-implementacion-validacion-elimina-docume.
+- Refinar `design/spec/tasks` con requerimientos verificables.
+- Implementar en capas (Models, Repository, Provider, Rule, DI, Tests).
+- Validar con `openspec validate scrum-223-implementacion-validacion-elimina-docume`.
