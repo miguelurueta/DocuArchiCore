@@ -1,4 +1,4 @@
-## Context
+﻿## Context
 
 - Jira issue key: SCRUM-220
 - Jira summary: IMPLEMENTACION-TEST-DOCUMENTACION-ALIMINA-DOCUMENTO
@@ -11,11 +11,162 @@
 
 ## Problem Statement
 
-PROMPT CALIDAD — TESTS + DOCUMENTACIÓN SCRUM (ACTUALIZADO) SCRUM-214 — QA + Regression + Documentation Closure Delete StorageEngineV2 (ENTERPRISE FINAL — E2E Quality + Regression Safety + Audit-Ready Documentation) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como QA Architect + Documentation Owner especialista en: pruebas enterprise .NET pruebas transaccionales críticas pruebas FileSystem seguras runtime validation regression testing observabilidad documentación ECM enterprise StorageEngineV2 hard delete documental crítico ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ARQUITECTÓNICO OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Este prompt pertenece al paquete: ✔ SCRUM-214 — Delete StorageEngineV2 Debe alinearse estrictamente con: SCRUM-214 — DELETE BLUEPRINT ACTUALIZADO Prompt 2 — API + Controller + UseCase Prompt 3 — Restriction Pipeline Prompt 4 — Snapshot + Repositories Prompt 5 — Atomicidad DB + Transaction Coordinator Prompt 6 — Physical Phase & Compensation Reglas heredadas obligatorias: ✔ HARD DELETE CONTROLADO ✔ RestrictionPipeline gatekeeper obligatorio ✔ Snapshot source-of-truth obligatorio ✔ Atomicidad DB completa ✔ DB + FS no ACID único ✔ Compensación post-commit ✔ Safe identifiers obligatorios ✔ Runtime validation obligatoria ✔ DELETE_ALREADY_REMOVED => 409 ✔ observabilidad requestId obligatoria ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Cerrar SCRUM-214 con: ✔ pruebas completas enterprise ✔ pruebas E2E críticas ✔ pruebas runtime validation ✔ pruebas concurrencia ✔ pruebas compensación ✔ pruebas observabilidad ✔ documentación final audit-ready ✔ actualización matriz paridad StorageEngine ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ALCANCE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Incluye: pruebas Controller pruebas UseCase pruebas RestrictionPipeline pruebas Snapshot pruebas TransactionCoordinator pruebas PhysicalExecutor pruebas Compensation pruebas Audit pruebas concurrencia pruebas path traversal pruebas whitelist extensiones documentación final completa No incluye: nuevos endpoints cambios funcionales de negocio rediseño arquitectura cambios frontend ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROYECTOS DE TEST OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear/actualizar en el proyecto real de tests del módulo (no forzar rutas/clases rígidas si no aplican), manteniendo cobertura equivalente por componente: AlmacenamientoDocumentalDeleteControllerTests.cs StorageDeleteUseCaseTests.cs StorageDeleteRestrictionPipelineTests.cs StorageDeleteSnapshotTests.cs StorageDeleteReadRepositoryTests.cs StorageDeleteWriteRepositoryTests.cs StorageDeleteTransactionCoordinatorTests.cs StorageDeleteDbIntegrationTests.cs StorageDeletePhysicalExecutorTests.cs StorageDeleteCompensationServiceTests.cs StorageDeleteAuditServiceTests.cs Regla: si la solución usa otra convención de nombres/proyectos, conservar convención interna y mapear 1:1 estos objetivos de prueba. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Toda prueba DB debe validar: ✔ DapperCrudEngine ✔ QueryOptions ✔ SQL parametrizado PROHIBIDO: SQL manual QueryAsync directo fuera patrón ExecuteAsync directo fuera patrón concatenación SQL insegura ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar mediante pruebas: ✔ try/catch controlado ✔ no stacktrace expuesto ✔ logging consistente ✔ errores funcionales correctos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS CONTROLLER OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Casos mínimos: claim defaulalias faltante claim usuarioid faltante idAlmacen <= 0 feature toggle disabled validation response correcto business response correcto success response correcto requestId generado automáticamente requestId recibido desde header no stacktrace expuesto ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS USECASE OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Casos mínimos: request null request inválido runtime validation falla restriction pipeline bloquea pipeline permite delete propagación AppResponses correcta errores funcionales correctos no lógica HTTP requestId propagado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS RESTRICTION PIPELINE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Casos mínimos: context null → DELETE_RUNTIME_INVALID documento no existe → DELETE_NOT_FOUND documento ya eliminado → DELETE_ALREADY_REMOVED workflow bloqueado expediente bloqueado documento firmado versiones firmadas bypass master firma snapshot inconsistente orden reglas respetado no excepción propagada Errors nunca null ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS SNAPSHOT / SOURCE-OF-TRUTH ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Casos mínimos: snapshot completo válido snapshot parcial metadata faltante rutas inconsistentes gabinete inválido workflow inconsistente expediente inconsistente índice inconsistente flags firma correctos no recalcular metadata arbitrariamente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS TRANSACCIONALES DB ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Casos mínimos: commit exitoso rollback total lock conflict deadlock controlado DELETE_ALREADY_REMOVED => 409 rowsAffected correctos no commit parcial rollback ante fallo quota rollback ante fallo workflow rollback ante fallo índice rollback ante fallo versiones isolation Serializable aplicada orden locks respetado Reproducibilidad obligatoria: usar fixtures determinísticos para concurrencia/deadlock controlar timeouts y reintentos de prueba evitar pruebas no determinísticas/flaky ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS FÍSICAS FS/XML ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Casos mínimos: delete DIG exitoso delete XML exitoso delete FXL exitoso archivo inexistente tolerado path traversal bloqueado ruta fuera root bloqueada extensión fuera whitelist bloqueada delete parcial safe identifiers correctos no exposición rutas físicas symlink/junction inseguro bloqueado Reglas operativas de prueba: usar sandbox temporal por test suite limpiar artefactos al finalizar cada prueba no usar rutas productivas del servidor ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS COMPENSACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Casos mínimos: falla delete DIG → compensation falla XML → compensation falla FXL → compensation delete parcial → compensation compensation ejecutada compensation fallida inconsistencia auditada requestId preservado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBSERVABILIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ requestId presente ✔ logs por fase ✔ mutationStep correcto ✔ deletedCount correcto ✔ failedCount correcto ✔ compensationExecuted correcto ✔ severity correcta ✔ no exposición datos sensibles ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS SEGURIDAD OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ path traversal blocked ✔ no rutas frontend ✔ no SQL manual ✔ no SQL injection ✔ no exposición paths físicos ✔ claims obligatorios ✔ runtime validation ✔ whitelist extensiones ✔ safe identifiers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS REGRESIÓN OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ upload temporal intacto ✔ almacenar documento intacto ✔ StorageEngine actual intacto ✔ AppResponses existentes intactos ✔ endpoints existentes intactos ✔ contratos legacy intactos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD/TEST OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build dotnet test Obligatorio reportar: passed failed skipped warnings relevantes suites ejecutadas cobertura relevante ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ UMBRALES DE COBERTURA (OBJETIVOS MÍNIMOS) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Definir y validar umbrales mínimos en módulos SCRUM-214 (ajustables por política corporativa): Cobertura líneas global módulo delete: >= 80% Cobertura ramas global módulo delete: >= 70% Cobertura mínima en componentes críticos: RestrictionPipeline: >= 90% TransactionCoordinator: >= 85% PhysicalExecutor: >= 85% CompensationService: >= 85% Si la solución usa herramienta distinta de cobertura, reportar equivalencias y método de cálculo. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MATRIZ DE COBERTURA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Documentar: | Área | Casos | Resultado | Riesgo | Cobertura mínima de áreas: Runtime validation Restriction pipeline Snapshot Transaction DB Physical delete Compensation Audit Seguridad Observabilidad Regresión ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ruta: Docs/GestorDocumental/EliminarDocumento/StorageEngine/ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ACTUALIZAR SCRUM-189 (TRANSVERSAL HISTÓRICO) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar sin romper la narrativa de SCRUM-214 como fuente principal del delete: SCRUM-189-Matriz-Paridad-StorageEngine.md SCRUM-189-Pruebas-E2E-StorageEngine.md SCRUM-189-Metadata.md Agregar: ✔ capacidad delete ✔ paridad delete ✔ riesgos delete ✔ pruebas delete Aclaración: SCRUM-189 se actualiza como matriz histórica/transversal de paridad, no como documento rector del cambio SCRUM-214. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CREAR PAQUETE SCRUM-214 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: SCRUM-214-Arquitectura-Delete-StorageEngine.md Debe incluir: blueprint final secuencia E2E restriction pipeline snapshot transaction DB physical phase compensation observabilidad runtime validation UML: componentes secuencia estados actividades SCRUM-214-Implementacion-Detallada-Delete-StorageEngine.md Debe incluir: archivos creados/modificados capas responsabilidades reglas DapperCrudEngine QueryOptions safe identifiers whitelist extensiones locking rollback compensation SCRUM-214-Pruebas-Delete-StorageEngine.md Debe incluir: matriz casos runtime validation concurrencia rollback path traversal compensation partial failures regresión cobertura obtenida y comparación contra umbrales SCRUM-214-Observabilidad-Delete-StorageEngine.md Debe incluir: logging por fase requestId troubleshooting métricas warnings operacionales compensation diagnostics SCRUM-214-Metadata.md Debe incluir: prompts ejecutados fases implementadas riesgos residuales dependencias cobertura estado final SCRUM-214 SCRUM-214-ADR-Delete-StorageEngine.md Debe incluir: decisión HARD DELETE decisión DB/FS separation decisión compensation decisión idempotencia decisión safe identifiers decisión restriction pipeline ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: Tests completos Fixtures reproducibles Mocks Integración FS controlada Integración DB controlada Documentación: Arquitectura Implementación Pruebas Observabilidad Metadata ADR Reporte final: archivos creados/modificados build/tests cobertura warnings/errores riesgos residuales checklist cierre SCRUM-214 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ RestrictionPipeline validado ✔ Snapshot validado ✔ Atomicidad DB validada ✔ Physical delete validado ✔ Compensation validada ✔ Path traversal bloqueado ✔ Safe identifiers validados ✔ Runtime validation completa ✔ Regresión validada ✔ Cobertura dentro de umbrales definidos ✔ Documentación SCRUM-214 completa ✔ Build/tests OK ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO cambiar contratos legacy NO romper upload/almacenar NO exponer rutas físicas NO SQL manual NO duplicar lógica existente NO omitir pruebas críticas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Cerrar SCRUM-214 Delete StorageEngineV2 garantizando: ✔ calidad enterprise crítica ✔ resiliencia operacional ✔ atomicidad DB ✔ delete físico seguro ✔ compensación ✔ observabilidad ✔ runtime validation ✔ documentación audit-ready ✔ compatibilidad legacy total
+Se requiere incorporar una nueva restriccion de eliminacion documental basada en inventario/radicado (logica legacy), sin romper reglas actuales del Restriction Pipeline ni introducir ambiguedad funcional.
 
-## Approach
+La validacion debe bloquear eliminacion cuando el documento de gabinete esta ligado a un registro de inventario con radicado, excepto cuando el usuario tiene permiso master de eliminacion en ese gabinete.
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-220-implementacion-test-documentacion-alimin.
+## Existing Behavior (Must Keep)
+
+1. `DeleteSourceModuleCatalog` solo admite `GD_PRODUCCION`.
+2. `DeleteOwnershipRule` mantiene comportamiento actual y no debe cambiar su logica existente.
+3. `DeleteWorkflowStateRule` bloquea documentos con workflow activo (`IdTareaWorkflow > 0`).
+4. `DeleteExpedienteStateRule` bloquea expediente cerrado/inactivo.
+5. `DeleteSignedDocumentRule` y `DeleteSignedVersionsRule` mantienen sus bloqueos actuales.
+6. Contratos API/AppResponses sin cambios incompatibles.
+
+## Scope
+
+### In Scope
+
+1. Agregar regla de validacion `DeleteRadicadoInventarioRule` en pipeline.
+2. Extender provider/repository para resolver:
+- `MASTER_ELIMINAR_REGISTRO` por usuario+gabinete.
+- `ID_INVENTARIO_DOCUMENTAL` en tabla del gabinete por `ID`.
+- `RADICADO_DOCUMENTO` por `ID_REGISTRO_PRODUCION_DOCUMENTAL`.
+3. Definir orden de ejecucion sin solape ambiguo con reglas actuales.
+4. Agregar/actualizar pruebas unitarias e integracion de la nueva regla.
+5. Actualizar documentacion tecnica SCRUM-216 con la nueva restriccion.
+
+### Out of Scope
+
+1. Cambiar contratos del endpoint delete.
+2. Ejecutar side-effects de actualizacion en etapa de validacion.
+3. Redisenar reglas existentes o modificar su semantica.
+
+## Functional Design
+
+### Rule Name
+
+- `DeleteRadicadoInventarioRule`
+- `Order = 45`
+- `Code = DELETE_RADICADO_INVENTORY_BLOCKED`
+
+### Applicability
+
+- Solo aplica para `SourceModule = GD_PRODUCCION`.
+- Para otros modulos, retorna `Allow()`.
+
+### Decision Flow
+
+1. Si `context` o `context.Snapshot` es nulo: `Allow()`.
+2. Si `context.Snapshot.IdTareaWorkflow > 0`: `Allow()` para evitar doble causal con `DeleteWorkflowStateRule`.
+3. Resolver `hasMasterDelete` por usuario+gabinete.
+4. Si `hasMasterDelete = true`: `Allow()`.
+5. Resolver `idInventario` desde tabla de gabinete (`ID_INVENTARIO_DOCUMENTAL`).
+6. Si `idInventario` nulo o <= 0: `Allow()`.
+7. Resolver `radicado` desde `registro_producion_documental.RADICADO_DOCUMENTO`.
+8. Si `radicado` tiene valor no vacio: `Block(DELETE_RADICADO_INVENTORY_BLOCKED)`.
+9. Si no hay radicado: `Allow()`.
+
+## Compatibility and Ambiguity Controls
+
+1. No modificar `DeleteOwnershipRule` actual.
+2. No usar `logdocuarchi` como fuente de verdad para esta restriccion.
+3. No ejecutar `UPDATE` en validacion (sin side-effects).
+4. Delegar bloqueo de workflow activo exclusivamente a `DeleteWorkflowStateRule`.
+5. Mantener mapping de bloqueos en `EliminarDocumentoUseCase` con estado `business` para el nuevo codigo.
+
+## Architecture and Reuse
+
+### Files to Edit
+
+1. `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteRadicadoInventarioRule.cs` (nuevo)
+2. `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/IStorageDeleteRestrictionDataProvider.cs`
+3. `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteLookupRepository.cs`
+4. `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/EliminarDocumentoUseCase.cs` (mapeo code->status)
+5. `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchi.Api/Program.cs` (registro DI de regla)
+
+### Data Access Constraints
+
+1. Obligatorio `DapperCrudEngine + QueryOptions`.
+2. Sin SQL manual inseguro ni concatenacion no validada.
+3. `nombreGabinete` validado con regex de identificador SQL antes de usarlo como `TableName`.
+
+## Testing Strategy
+
+1. Caso master delete habilitado -> allow.
+2. Caso sin master + inventario sin radicado -> allow.
+3. Caso sin master + inventario con radicado -> block con `DELETE_RADICADO_INVENTORY_BLOCKED`.
+4. Caso workflow activo -> esta regla allow (bloqueo lo cubre regla workflow).
+5. Caso sourceModule distinto -> allow.
+6. Caso error repository/provider -> error controlado sin stacktrace expuesto.
+7. Verificacion de no regresion en reglas existentes.
+
+## Documentation Update (Mandatory)
+
+Actualizar:
+
+- `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-216-Implementacion-Validacion-Delete-StorageEngine.md`
+
+Agregar:
+
+1. Descripcion de `DeleteRadicadoInventarioRule`.
+2. Matriz de coexistencia con `DeleteWorkflowStateRule`, `DeleteOwnershipRule`, `DeleteExpedienteStateRule`.
+3. Fuente de verdad de datos (`gabinete` + `registro_producion_documental`).
+4. Justificacion de no side-effects en fase de validacion.
+
+## Technical Documentation Detail (Required Depth)
+
+La actualizacion documental en SCRUM-216 debe incluir, como minimo, las siguientes secciones con nivel operativo:
+
+1. Objetivo y alcance de la nueva regla:
+- Que problema resuelve.
+- Que modulos cubre y cuales no.
+- Que comportamientos legacy se migran y cuales se descartan.
+
+2. Contrato funcional de la regla:
+- `Order`, `Code`, condicion de aplicabilidad por `SourceModule`.
+- Inputs requeridos (`idAlmacen`, `nombreGabinete`, `usuarioId`, `defaultDbAlias`).
+- Resultado esperado por rama (allow/block).
+
+3. Secuencia de validacion (paso a paso):
+- Secuencia textual tipo request -> pipeline -> rule -> provider -> repository -> decision.
+- Punto exacto donde se evita ambiguedad con `DeleteWorkflowStateRule`.
+- Punto exacto donde se aplica bypass por `MASTER_ELIMINAR_REGISTRO`.
+
+4. Matriz de decisiones:
+- Tabla por escenario con columnas: `SourceModule`, `WorkflowActivo`, `MasterDelete`, `IdInventario`, `Radicado`, `Decision`, `Code`.
+- Debe cubrir al menos 10 escenarios (positivos, negativos y bordes).
+
+5. Matriz de coexistencia de reglas:
+- Cruce explicito con `DeleteOwnershipRule`, `DeleteWorkflowStateRule`, `DeleteExpedienteStateRule`, `DeleteSignedDocumentRule`, `DeleteSignedVersionsRule`.
+- Para cada cruce: posible solape, control aplicado, resultado esperado.
+
+6. Fuente de verdad y consultas:
+- Tabla del gabinete para `ID_INVENTARIO_DOCUMENTAL`.
+- `registro_producion_documental` para `RADICADO_DOCUMENTO`.
+- `permisos_usuarios_gabinetes` para `MASTER_ELIMINAR_REGISTRO`.
+- Regla expresa: no usar `logdocuarchi` como source-of-truth para esta validacion.
+
+7. Seguridad y hardening:
+- Validacion de `nombreGabinete` como identificador SQL.
+- Restriccion de operaciones a lectura durante validacion.
+- Manejo de errores controlado sin stacktrace expuesto.
+
+8. Observabilidad:
+- Campos minimos de log: `requestId`, `sourceModule`, `nombreGabinete`, `idAlmacen`, `usuarioId`, `hasMasterDelete`, `idInventario`, `radicadoPresent`, `decision`.
+- Ejemplos de mensajes esperados para allow/block/error.
+
+9. Pruebas y evidencia:
+- Casos unitarios e integracion ejecutados para la regla.
+- Evidencia de no-regresion sobre reglas existentes.
+- Resultado de `dotnet build` y `dotnet test` con fecha de corrida.
+
+10. Riesgos residuales y supuestos:
+- Documentos historicos sin inventario.
+- Datos incompletos o inconsistentes en gabinetes legacy.
+- Impacto esperado y mitigaciones.
+
+## Validation Command
+
+- `openspec validate scrum-220-implementacion-test-documentacion-alimin --strict`
