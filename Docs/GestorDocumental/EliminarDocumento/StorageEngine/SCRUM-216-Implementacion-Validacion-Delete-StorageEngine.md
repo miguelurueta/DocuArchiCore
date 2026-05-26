@@ -18,6 +18,7 @@ Implementar validación funcional previa al delete documental manteniendo el con
 - `.../Rules/DeleteAlreadyRemovedRule.cs`
 - `.../Rules/DeleteOwnershipRule.cs`
 - `.../Rules/DeleteWorkflowStateRule.cs`
+- `.../Rules/DeleteRadicadoInventarioRule.cs`
 - `.../Rules/DeleteExpedienteStateRule.cs`
 - `.../Rules/DeleteSignedDocumentRule.cs`
 - `.../Rules/DeleteSignedVersionsRule.cs`
@@ -39,6 +40,7 @@ Implementar validación funcional previa al delete documental manteniendo el con
   - `DELETE_RUNTIME_INVALID` -> `validation`
   - `DELETE_NOT_FOUND` -> `not_found`
   - `DELETE_FORBIDDEN_OWNER` -> `forbidden`
+  - `DELETE_RADICADO_INVENTORY_BLOCKED` -> `business`
   - `DELETE_RULE_EXECUTION_FAILED` -> `error`
   - demás códigos -> `business`
 
@@ -203,6 +205,7 @@ classDiagram
    - `Order 20` - `DELETE_ALREADY_REMOVED` (`DeleteAlreadyRemovedRule`)
    - `Order 30` - `DELETE_FORBIDDEN_OWNER` (`DeleteOwnershipRule`)
    - `Order 40` - `DELETE_WORKFLOW_BLOCKED` (`DeleteWorkflowStateRule`)
+   - `Order 45` - `DELETE_RADICADO_INVENTORY_BLOCKED` (`DeleteRadicadoInventarioRule`)
    - `Order 50` - `DELETE_EXPEDIENTE_BLOCKED` (`DeleteExpedienteStateRule`)
    - `Order 55` - `DELETE_SIGNED_DOCUMENT_BLOCKED` (`DeleteSignedDocumentRule`)
    - `Order 56` - `DELETE_SIGNED_VERSIONS_BLOCKED` (`DeleteSignedVersionsRule`)
@@ -316,7 +319,45 @@ O sea, no busca una columna booleana de "eliminado"; busca el texto "ELIM" dentr
   1. Se verifica si existe vínculo en `ra_cert_indice_expediente` (`registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL = idAlmacen`).
   2. Si hay vínculo, se obtiene `expediente_archivo_ID_EXPEDIENTE`.
   3. Se consulta `expediente_archivo.ESTADO_EXPEDIENTE`.
-  4. Si cualquier expediente vinculado tiene estado distinto de `1`, `Snapshot.IsExpedienteClosed = true` y la regla bloquea.
+4. Si cualquier expediente vinculado tiene estado distinto de `1`, `Snapshot.IsExpedienteClosed = true` y la regla bloquea.
+
+## DeleteRadicadoInventarioRule
+
+- Orden: `45`
+- Código: `DELETE_RADICADO_INVENTORY_BLOCKED`
+- Regla: `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteRadicadoInventarioRule.cs`
+
+Objetivo funcional:
+
+- Restringir eliminación en `GD_PRODUCCION` cuando el documento está ligado a inventario con número de radicado, excepto usuario con `MASTER_ELIMINAR_REGISTRO` en el gabinete.
+
+Flujo de evaluación:
+
+1. Si `context` o `context.Snapshot` es `null`, permite.
+2. Si `SourceModule` no es `GD_PRODUCCION`, permite (no aplica fuera del módulo objetivo).
+3. Si `IdTareaWorkflow > 0`, permite para evitar ambigüedad con `DeleteWorkflowStateRule` (el bloqueo de workflow queda en su regla dedicada).
+4. Consulta `MASTER_ELIMINAR_REGISTRO` por `usuarioId + nombreGabinete`:
+   - tabla `permisos_usuarios_gabinetes`.
+   - si es `1`, permite.
+5. Consulta `ID_INVENTARIO_DOCUMENTAL` en tabla dinámica del gabinete por `ID = idAlmacen`.
+6. Si `ID_INVENTARIO_DOCUMENTAL` es `null` o `<= 0`, permite.
+7. Consulta `RADICADO_DOCUMENTO` en `registro_producion_documental` por `ID_REGISTRO_PRODUCION_DOCUMENTAL = idInventario`.
+8. Si `RADICADO_DOCUMENTO` tiene valor no vacío, bloquea con `DELETE_RADICADO_INVENTORY_BLOCKED`.
+9. Si `RADICADO_DOCUMENTO` está vacío o no existe registro, permite.
+
+Fuente de verdad de la validación:
+
+- `permisos_usuarios_gabinetes.MASTER_ELIMINAR_REGISTRO`
+- `<gabinete>.ID_INVENTARIO_DOCUMENTAL`
+- `registro_producion_documental.RADICADO_DOCUMENTO`
+
+Fuente descartada explícitamente para esta regla:
+
+- `logdocuarchi` no se usa como source-of-truth de inventario/radicado.
+
+Límite arquitectónico:
+
+- Esta regla es read-only: no ejecuta `UPDATE`, `INSERT` ni `DELETE` durante la fase de validación.
 
 ## Permiso master de firma para delete
 
@@ -455,6 +496,7 @@ Objetivo funcional:
 | DeleteAlreadyRemovedRule | `LastOperation` contiene `ELIM` | `DELETE_ALREADY_REMOVED` |
 | DeleteOwnershipRule | Sin permiso requerido por `SourceModule` | `DELETE_FORBIDDEN_OWNER` |
 | DeleteWorkflowStateRule | Documento en estado workflow bloqueante | `DELETE_WORKFLOW_BLOCKED` |
+| DeleteRadicadoInventarioRule | Documento con inventario asociado a radicado, sin master delete | `DELETE_RADICADO_INVENTORY_BLOCKED` |
 | DeleteExpedienteStateRule | `IsExpedienteClosed == true` | `DELETE_EXPEDIENTE_BLOCKED` |
 | DeleteSignedDocumentRule | `IsSignedDocument == true` sin bypass | `DELETE_SIGNED_DOCUMENT_BLOCKED` |
 | DeleteSignedVersionsRule | `SignedVersionsCount > 1` sin bypass | `DELETE_SIGNED_VERSIONS_BLOCKED` |

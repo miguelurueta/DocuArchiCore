@@ -44,10 +44,63 @@ namespace TramiteDiasVencimiento.Tests
             currentUser.Verify(x => x.HasPermission(DocuArchiPermissionsGD.FIR_MASTER_ELIMINA_REGISTRO), Times.Never);
         }
 
-        private static StorageDeleteRestrictionDataProvider BuildProvider(ICurrentUserService currentUserService)
+        [Fact]
+        public async Task HasMasterDeleteByGabineteAsync_ShouldDelegateToLookupRepository()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>();
+            lookup.Setup(x => x.HasMasterDeleteByGabineteAsync(5, "GAB1", "DA"))
+                .ReturnsAsync(true);
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var result = await provider.HasMasterDeleteByGabineteAsync(5, "GAB1", "DA");
+
+            Assert.True(result);
+            lookup.Verify(x => x.HasMasterDeleteByGabineteAsync(5, "GAB1", "DA"), Times.Once);
+        }
+
+        [Fact]
+        public async Task GetInventarioIdByDocumentAsync_ShouldDelegateToLookupRepository()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>();
+            lookup.Setup(x => x.GetInventarioIdByDocumentAsync("GAB1", 44, "DA"))
+                .ReturnsAsync(778);
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var result = await provider.GetInventarioIdByDocumentAsync("GAB1", 44, "DA");
+
+            Assert.Equal(778, result);
+            lookup.Verify(x => x.GetInventarioIdByDocumentAsync("GAB1", 44, "DA"), Times.Once);
+        }
+
+        [Fact]
+        public async Task GetRadicadoByInventarioIdAsync_ShouldDelegateToLookupRepository()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>();
+            lookup.Setup(x => x.GetRadicadoByInventarioIdAsync(778, "DA"))
+                .ReturnsAsync("RAD-01");
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object);
+
+            var result = await provider.GetRadicadoByInventarioIdAsync(778, "DA");
+
+            Assert.Equal("RAD-01", result);
+            lookup.Verify(x => x.GetRadicadoByInventarioIdAsync(778, "DA"), Times.Once);
+        }
+
+        private static StorageDeleteRestrictionDataProvider BuildProvider(
+            ICurrentUserService currentUserService,
+            IStorageDeleteLookupRepository? lookupRepository = null)
         {
             return new StorageDeleteRestrictionDataProvider(
-                Mock.Of<IStorageDeleteLookupRepository>(),
+                lookupRepository ?? Mock.Of<IStorageDeleteLookupRepository>(),
                 Mock.Of<IReemplazoPdfDocumentLocationRepository>(),
                 Mock.Of<IFirmaElectronicaDocumentoService>(),
                 currentUserService,
