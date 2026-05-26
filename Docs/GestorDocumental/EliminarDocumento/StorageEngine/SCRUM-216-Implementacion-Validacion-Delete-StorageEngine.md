@@ -16,6 +16,8 @@ Implementar validación funcional previa al delete documental manteniendo el con
 ### Reglas
 - `.../Rules/DeleteDocumentExistsRule.cs`
 - `.../Rules/DeleteAlreadyRemovedRule.cs`
+- `.../Rules/DeleteSharedDocumentRule.cs`
+- `.../Rules/DeleteProductionRadicadoRule.cs`
 - `.../Rules/DeleteOwnershipRule.cs`
 - `.../Rules/DeleteWorkflowStateRule.cs`
 - `.../Rules/DeleteRadicadoInventarioRule.cs`
@@ -203,6 +205,8 @@ classDiagram
 6. Si runtime es válido, el pipeline evalúa reglas ordenadas por `Order` (no por orden de registro DI):
    - `Order 10` - `DELETE_NOT_FOUND` (`DeleteDocumentExistsRule`)
    - `Order 20` - `DELETE_ALREADY_REMOVED` (`DeleteAlreadyRemovedRule`)
+   - `Order 25` - `DELETE_SHARED_ACTIVE` (`DeleteSharedDocumentRule`)
+   - `Order 27` - `DELETE_PRODUCCION_RADICADO_RELATED` (`DeleteProductionRadicadoRule`)
    - `Order 30` - `DELETE_FORBIDDEN_OWNER` (`DeleteOwnershipRule`)
    - `Order 40` - `DELETE_WORKFLOW_BLOCKED` (`DeleteWorkflowStateRule`)
    - `Order 45` - `DELETE_RADICADO_INVENTORY_BLOCKED` (`DeleteRadicadoInventarioRule`)
@@ -495,6 +499,7 @@ Objetivo funcional:
 | DeleteDocumentExistsRule | Snapshot no resoluble | `DELETE_NOT_FOUND` |
 | DeleteAlreadyRemovedRule | `LastOperation` contiene `ELIM` | `DELETE_ALREADY_REMOVED` |
 | DeleteSharedDocumentRule | No bloquea; marca estado de compartido en snapshot | `DELETE_SHARED_ACTIVE` |
+| DeleteProductionRadicadoRule | No bloquea; marca estado producción/radicado en snapshot | `DELETE_PRODUCCION_RADICADO_RELATED` |
 | DeleteOwnershipRule | Sin permiso requerido por `SourceModule` | `DELETE_FORBIDDEN_OWNER` |
 | DeleteWorkflowStateRule | Documento en estado workflow bloqueante | `DELETE_WORKFLOW_BLOCKED` |
 | DeleteRadicadoInventarioRule | Documento con inventario asociado a radicado, sin master delete | `DELETE_RADICADO_INVENTORY_BLOCKED` |
@@ -689,3 +694,63 @@ La regla únicamente evalúa y enriquece `context.Snapshot`.
 - `DeleteWorkflowStateRule` mantiene la causal de bloqueo por workflow activo.
 - `DeleteOwnershipRule` mantiene su comportamiento por módulo.
 - Si una regla posterior bloquea, prevalece el flujo actual de agregación de errores del pipeline.
+
+## Extensión SCRUM-224: Validación de producción/radicado (read-only)
+
+### Objetivo
+
+- Incorporar validación legacy de relación `registro_producion_documental` -> `ra_pro_relacion_rad_interno` dentro del pipeline.
+- Mantener la etapa de reglas sin side effects (sin `UPDATE`).
+
+### Nueva regla
+
+- Clase: `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteProductionRadicadoRule.cs`
+- `Order = 27`
+- `Code = DELETE_PRODUCCION_RADICADO_RELATED`
+- Ubicación: entre `DeleteSharedDocumentRule (25)` y `DeleteOwnershipRule (30)`.
+
+### Comportamiento funcional
+
+1. Si `Snapshot` es `null`, permite.
+2. Consulta estado producción/radicado vía provider:
+   - `GetProduccionRecordIdByDocumentoGabineteAsync(idAlmacen, gabinete, alias)`
+   - `GetRadicadoByProduccionRecordIdAsync(idRegistroProduccion, alias)`
+3. Enriquecer snapshot:
+   - `HasProduccionRecord`
+   - `ProduccionRecordId`
+   - `HasRadicadoRelacion`
+   - `RadicadoRelacionado`
+4. Siempre retorna `allow` en esta iteración.
+5. Solo si falla técnicamente la validación, bloquea con `DELETE_PRODUCCION_RADICADO_RELATED`.
+
+### Fuente de verdad
+
+- `registro_producion_documental`:
+  - filtros: `ID_DOCUMENTO_DOCUARCHI_ALMACEN = idAlmacen`, `NOMBRE_GABINETE = nombreGabinete`
+  - columna: `ID_REGISTRO_PRODUCION_DOCUMENTAL`
+- `ra_pro_relacion_rad_interno`:
+  - filtro: `registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL = idRegistro`
+  - columna: `RADICADO`
+
+### Reutilización y no ambigüedad
+
+- Reutiliza componentes existentes:
+  - `IStorageDeleteLookupRepository`
+  - `IStorageDeleteRestrictionDataProvider`
+  - `StorageDeleteSnapshot`
+  - `StorageDeleteRestrictionPipeline`
+- No reemplaza ni duplica causales de:
+  - `DeleteOwnershipRule`
+  - `DeleteWorkflowStateRule`
+  - `DeleteSignedDocumentRule`
+  - `DeleteSignedVersionsRule`
+- Precedencia aplicada:
+  - globales de integridad y estado (10, 20, 25, 27)
+  - luego reglas por módulo/permisos (30, 35, 40, ...).
+
+### Frontera de side effects
+
+- En validación SCRUM-224 no se ejecuta:
+  - `UPDATE registro_producion_documental`
+  - escrituras en DB
+  - mutaciones físicas de archivo

@@ -1,0 +1,22 @@
+# SCRUM-224 - Metadata
+
+- Ticket: `SCRUM-224`
+- Tema: `IMPLEMENTACION-VALIDACION-ELIMINAR-DOCUMETO-RADICADO`
+- Dominio: `GestorDocumental/EliminarDocumento/StorageEngine`
+- Tipo de cambio: `Regla de validación read-only`
+- Regla nueva: `DeleteProductionRadicadoRule`
+- Código de regla: `DELETE_PRODUCCION_RADICADO_RELATED`
+- Orden de ejecución: `27`
+- Compatibilidad:
+  - No rompe endpoint ni `AppResponses`
+  - No modifica semántica de reglas existentes
+  - Mantiene precedencia global vs módulo
+- Fuente de verdad:
+  - `registro_producion_documental`
+  - `ra_pro_relacion_rad_interno`
+- Side effects en validación: `No`
+- Reutilización:
+  - `IStorageDeleteLookupRepository`
+  - `IStorageDeleteRestrictionDataProvider`
+  - `StorageDeleteSnapshot`
+  - `StorageDeleteRestrictionPipeline`
