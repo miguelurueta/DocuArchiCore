@@ -1,21 +1,154 @@
 ## Context
 
-- Jira issue key: SCRUM-218
-- Jira summary: IMPLEMENTACION-ORCHESTADOR-ELIMINAR-BD-DOCUMENTO
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-218
+- Jira issue key: `SCRUM-218`
+- Jira summary: `IMPLEMENTACION-ORCHESTADOR-ELIMINAR-BD-DOCUMENTO`
+- Jira URL: `https://contasoftcompany.atlassian.net/browse/SCRUM-218`
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-PROMPT IMPLEMENTACIÓN — DELETE ATOMICIDAD DB + TRANSACTION COORDINATOR SCRUM-214 — Transactional Delete Database StorageEngineV2 (ENTERPRISE FINAL — Atomicidad DB + Locking + Commit/Rollback + Write Execution) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto de Persistencia y Transaccionalidad Backend .NET especialista en: DapperCrudEngine QueryOptions StorageEngineV2 transacciones críticas consistencia ACID en capa DB locking FOR UPDATE / Serializable runtime validation observabilidad enterprise sistemas ECM/documentales críticos paridad legacy ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ARQUITECTÓNICO OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Este prompt pertenece al paquete: ✔ SCRUM-214 — Delete StorageEngineV2 Debe alinearse estrictamente con: SCRUM-214 — DELETE BLUEPRINT ACTUALIZADO Prompt 2 — API + Controller + UseCase Prompt 3 — Restriction Pipeline Prompt 4 — Snapshot + Read/Write Repositories Reglas heredadas obligatorias: ✔ HARD DELETE CONTROLADO ✔ RestrictionPipeline gatekeeper obligatorio ✔ Snapshot técnico source-of-truth obligatorio ✔ DELETE_ALREADY_REMOVED => 409 ✔ dominio separado EliminarDocumento ✔ no mover ni duplicar componentes existentes ✔ observabilidad requestId Legacy source-of-truth funcional: D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental- Docuarchi.net \Docuarchi\ClassEliminarDocListResult.vb ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar la fase transaccional de eliminación en DB con atomicidad completa. Implementar: ✔ TransactionCoordinator DB ✔ ejecución real de writes/delete DB ✔ estrategia de locks y aislamiento ✔ commit/rollback determinístico ✔ resultado de mutación para fase física posterior SIN: ❌ delete físico FS/XML ❌ compensation post-commit final ❌ cambios de endpoint/controller ❌ redefinir restriction rules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ALCANCE REAL DE ESTA FASE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Incluye: TransactionCoordinator completo de DB WriteRepository ejecutable (no solo preparación) secuencia de mutaciones DB atómica locking de filas críticas validaciones pre-commit y guardas de concurrencia rollback total ante error observabilidad por fase transaccional pruebas unitarias e integración DB No incluye: borrado físico de archivos manipulación física XML/FXL en disco compensación final post-commit cambios HTTP/API ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB debe usar: ✔ DapperCrudEngine ✔ QueryOptions PROHIBIDO: SQL manual directo en servicios ExecuteAsync directo fuera del engine/repositorio estándar QueryAsync directo fuera del engine/repositorio estándar concatenación/interpolación SQL insegura ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Aplicar try/catch en: TransactionCoordinator WriteRepository adapters de lock/transaction validadores transaccionales Reglas: logging estructurado no exponer stacktrace mapear errores funcionales controlados detalle técnico solo en logs internos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ UBICACIÓN ESPERADA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Services transacción: MiApp.Services/Service/GestorDocumental/EliminarDocumento/Transaction/ IStorageDeleteTransactionCoordinator.cs StorageDeleteTransactionCoordinator.cs StorageDeleteTransactionResult.cs StorageDeleteMutationReport.cs Repositories escritura: MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/ IStorageDeleteWriteRepository.cs (ampliar contratos ejecutables) StorageDeleteWriteRepository.cs (implementar mutaciones) Integración orchestrator: MiApp.Services/Service/GestorDocumental/EliminarDocumento/Orchestrator/StorageDeleteOrchestrator.cs Models: MiApp.Models/Models/GestorDocumental/EliminarDocumento/ StorageDeleteSnapshot.cs (reutilizar) StorageDeleteContext.cs (reutilizar) StorageDeleteTransactionContext.cs (si aplica) Docs: Docs/GestorDocumental/EliminarDocumento/StorageEngine/ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REUTILIZACIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Reutilizar: ✔ DbConnectionFactory ✔ DapperCrudEngine ✔ QueryOptions ✔ repos expediente/unidad ✔ repos workflow ✔ repos índice electrónico ✔ servicios metadata/ruta ya existentes PROHIBIDO: duplicar lógica de pathing duplicar lógica de quota duplicar lógica de índice/expediente existente mover componentes reutilizables ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRATOS WRITE EJECUTABLES OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ IStorageDeleteWriteRepository debe exponer métodos ejecutables para: lock de documento objetivo (gabinete) lock de disco_detalle asociado delete registro gabinete objetivo update contador disco_detalle insert log transaccional documental delete/invalidate inventario producción documental según política ajuste índice expediente (orden/páginas) en DB ajuste orden/última página en expediente_archivo delete de tablas de versiones/control versiones ajuste de contadores expediente/unidad (folios digitalizado/electrónico) retorno de rowsAffected y estado por operación No ejecutar en este prompt: eliminación física archivos/XML ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ESTRATEGIA DE LOCKING Y AISLAMIENTO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar: ✔ isolation level serializable (o equivalente corporativo aprobado) ✔ locks FOR UPDATE sobre filas críticas ✔ orden de lock estable para evitar deadlocks Orden de lock recomendado: registro documento en gabinete disco_detalle (gabinete/disco) registro producción/inventario expediente_archivo o unidad_conservacion filas índice expediente relacionadas tablas de versiones relacionadas Reglas: no invertir orden de locks entre operaciones si lock falla, abortar transacción retry policy solo si ya existe estándar corporativo ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SECUENCIA TRANSACCIONAL DB OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ recibir StorageDeleteSnapshot ya validado (Prompt 4). abrir transacción DB. aplicar locks críticos en orden definido. revalidar estado no eliminado (guard de concurrencia). ejecutar delete documento en gabinete (paridad legacy funcional). actualizar disco_detalle.NUMERO_IMAGENES con validación de no negativo. insertar log de operación documental DB. ejecutar operación inventario/producción según aplicabilidad. ajustar índice expediente en DB (orden/página). actualizar expediente_archivo (orden/última página) cuando aplique. eliminar/ajustar registros de versiones y control de versiones. ajustar contadores expediente/unidad según tipo conservación. commit. construir StorageDeleteMutationReport para fase física posterior. retornar resultado transaccional exitoso. si cualquier paso falla: rollback total. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLAS DE ATOMICIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ una sola transacción DB para todas las mutaciones de delete cualquier error antes de commit => rollback total no commit parcial no continuar pasos posteriores tras una mutación fallida registrar fase exacta de fallo y query operation id idempotencia: DELETE_ALREADY_REMOVED se resuelve antes de mutaciones finales (409) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ POLÍTICA DE ERRORES FUNCIONALES (DB PHASE) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Códigos obligatorios: DELETE_ALREADY_REMOVED DELETE_DB_LOCK_FAILED DELETE_DB_CONCURRENCY_CONFLICT DELETE_DB_MUTATION_FAILED DELETE_DB_ROLLBACK_FAILED DELETE_DB_INCONSISTENT_STATE Mapeo esperado: 409 para ALREADY_REMOVED y conflictos de estado/concurrencia 500 para fallas técnicas de mutación/rollback no recuperables ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OUTPUT DE ESTA FASE (HANDOFF) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ StorageDeleteMutationReport debe incluir mínimo: requestId idAlmacen gabinete ids afectados (producción, índice, expediente, workflow) rowsAffected por operación flags de actualización aplicados rutas físicas candidatas (sin borrar) dbCommitSuccess readyForPhysicalPhase Este reporte será entrada de la fase física/compensación (siguiente ticket). ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: transaction initiated locks acquired mutation step completed transaction committed Logs Warning: guard de concurrencia activado filas esperadas no afectadas en operación opcional controlada Logs Error: lock failed mutation failed rollback failed Campos obligatorios: requestId idAlmacen gabinete transactionPhase mutationStep rowsAffected isolationLevel lockScope durationMs rollbackExecuted ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear/actualizar en el proyecto de tests real del módulo: StorageDeleteTransactionCoordinatorTests.cs StorageDeleteWriteRepositoryTests.cs StorageDeleteDbIntegrationTests.cs Casos mínimos: commit exitoso con snapshot válido. lock conflict => rollback. documento ya eliminado => 409 sin mutar. falla en delete gabinete => rollback total. falla en update disco_detalle => rollback total. falla en log transaccional => rollback total. falla en ajuste índice expediente => rollback total. falla en ajuste expediente_archivo => rollback total. falla en eliminación versiones => rollback total. contadores no quedan negativos. orden de locks respetado. rowsAffected esperados por paso. no SQL manual fuera patrón. StorageDeleteMutationReport completo. no se ejecuta delete físico en esta fase. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD/TEST OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build dotnet test Reportar: passed failed skipped warnings relevantes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ruta: Docs/GestorDocumental/EliminarDocumento/StorageEngine/ Actualizar/crear: SCRUM-214-Arquitectura-Delete-StorageEngine.md sección atomicidad DB estrategia lock/isolation orden de mutaciones SCRUM-214-Implementacion-Detallada-Delete-StorageEngine.md transaction coordinator write repository ejecutable rollback strategy mutation report SCRUM-214-Pruebas-Delete-StorageEngine.md matriz pruebas transaccionales concurrencia rollback SCRUM-214-Observabilidad-Delete-StorageEngine.md telemetry de transacción troubleshooting por fase de mutación SCRUM-214-Metadata.md fase transaccional DB riesgos residuales dependencia con fase física posterior ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: TransactionCoordinator DB WriteRepository ejecutable Modelos result/report transaccional Integración con Orchestrator Tests Documentación: Arquitectura Implementación Pruebas Observabilidad Metadata Reporte final: archivos creados/modificados pruebas ejecutadas warnings/errores riesgos residuales pendientes para fase física/compensación ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ Atomicidad DB implementada ✔ Locks críticos y aislamiento definidos y funcionando ✔ Commit/Rollback determinístico ✔ Mutaciones DB ejecutables completas ✔ Idempotencia DELETE_ALREADY_REMOVED => 409 consistente ✔ Sin delete físico en esta fase ✔ MutationReport listo para fase siguiente ✔ Tests transaccionales completos ✔ Documentación SCRUM-214 actualizada ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO delete físico todavía NO compensation final todavía NO cambios controller/endpoint NO SQL manual fuera DapperCrudEngine/QueryOptions NO duplicar lógica existente NO mover componentes reutilizables ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar la fase de atomicidad y delete DB para SCRUM-214, usando snapshot validado como source-of- truth, con locking transaccional robusto, commit/rollback total, observabilidad enterprise y handoff limpio a la fase física/compensación.
+Se requiere implementar el orquestador transaccional de eliminacion DB (fase atomica) para Delete StorageEngineV2, consumiendo snapshot ya validado y respetando la separacion de fases: validacion -> mutacion DB -> fase fisica posterior.
+
+El riesgo principal es introducir ambiguedad funcional con reglas ya existentes o mezclar responsabilidades de fase fisica dentro de la fase DB.
+
+## Design Goals
+
+- Implementar `StorageDeleteTransactionCoordinator` con atomicidad DB real.
+- Ejecutar mutaciones DB en una transaccion unica con rollback total ante fallo.
+- Mantener `RestrictionPipeline` como gatekeeper previo obligatorio.
+- Generar `StorageDeleteMutationReport` como handoff oficial para fase fisica.
+- Reusar componentes existentes sin duplicar logica de negocio.
+- Asegurar observabilidad por fase y `requestId`.
+
+## Non-Goals
+
+- No ejecutar eliminacion fisica de archivos/XML/FXL.
+- No implementar compensacion fisica post-commit en este ticket.
+- No cambiar endpoint/controller ni contrato HTTP.
+- No reimplementar reglas de restriccion ni snapshot builder.
+
+## Current Architecture (Baseline)
+
+- Validacion/gatekeeper ya existente:
+  - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/*`
+- Snapshot/source-of-truth previo (fase anterior):
+  - `MiApp.Models/Models/GestorDocumental/EliminarDocumento/*`
+- Use case actual:
+  - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/EliminarDocumentoUseCase.cs`
+- DI API:
+  - `DocuArchi.Api/Program.cs`
+
+## Target Architecture
+
+### Transaction layer
+
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Transaction/IStorageDeleteTransactionCoordinator.cs`
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Transaction/StorageDeleteTransactionCoordinator.cs`
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Transaction/StorageDeleteTransactionResult.cs`
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Transaction/StorageDeleteMutationReport.cs`
+
+### Write repository layer
+
+- `MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteWriteRepository.cs`
+- `MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/StorageDeleteWriteRepository.cs`
+
+### Orchestration integration
+
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Orchestrator/StorageDeleteOrchestrator.cs`
+
+## Transaction Flow (DB phase only)
+
+1. Recibir contexto con snapshot ya validado por pipeline.
+2. Validar precondiciones runtime (`requestId`, `idAlmacen`, `alias`, snapshot completo).
+3. Abrir transaccion DB con aislamiento fuerte (`Serializable` o equivalente aprobado).
+4. Adquirir locks en orden estable para prevenir deadlocks.
+5. Revalidar guardas de concurrencia (`already removed`, estado inconsistente).
+6. Ejecutar secuencia de writes/delete DB en `WriteRepository`.
+7. Confirmar `rowsAffected` esperados por paso critico.
+8. Commit.
+9. Construir `StorageDeleteMutationReport` para fase fisica.
+10. Si falla cualquier paso antes de commit: rollback total y error controlado.
+
+## Locking and Ambiguity Policy
+
+- Lock order deterministico (obligatorio):
+  - documento gabinete
+  - disco_detalle
+  - inventario/produccion
+  - expediente/unidad
+  - indice expediente
+  - versiones
+- No invertir orden de locks entre operaciones.
+- Esta fase no debe emitir causales funcionales ya cubiertas por restriction rules.
+- `DELETE_ALREADY_REMOVED` se trata como conflicto funcional (409) antes de mutaciones finales.
+
+## Reuse-First Policy
+
+- Reusar `DapperCrudEngine + QueryOptions` para todo acceso DB.
+- Reusar repos/servicios existentes de expediente, workflow, indice, firma, metadata donde aplique.
+- Prohibido crear stacks paralelos de acceso a datos.
+
+## Error Model (DB phase)
+
+Codigos esperados:
+
+- `DELETE_ALREADY_REMOVED`
+- `DELETE_DB_LOCK_FAILED`
+- `DELETE_DB_CONCURRENCY_CONFLICT`
+- `DELETE_DB_MUTATION_FAILED`
+- `DELETE_DB_ROLLBACK_FAILED`
+- `DELETE_DB_INCONSISTENT_STATE`
+
+Mapping esperado:
+
+- Conflictos funcionales/concurrencia -> 409
+- Fallos tecnicos no recuperables -> 500
+
+## Mutation Report Contract
+
+`StorageDeleteMutationReport` debe incluir como minimo:
+
+- `requestId`
+- `idAlmacen`
+- `gabinete`
+- ids afectados (`produccion`, `indice`, `expediente`, `workflow`)
+- `rowsAffected` por operacion
+- `dbCommitSuccess`
+- `readyForPhysicalPhase`
+- rutas candidatas (sin ejecutar delete fisico)
+
+## Testing Strategy
+
+- Unit tests de coordinator y write repository.
+- Integration tests de comportamiento transaccional DB.
+- Casos de rollback por cada mutacion critica.
+- Verificacion de orden de locks y guardas de concurrencia.
+- Verificacion de no side effects de fase fisica en este ticket.
+
+## Documentation Outputs
+
+Actualizar obligatoriamente en:
+
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-214-Arquitectura-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-214-Implementacion-Detallada-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-214-Pruebas-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-214-Observabilidad-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-214-Metadata.md`
+
+Contenido minimo:
+
+- arquitectura de fase DB atomica
+- estrategia lock/isolation
+- secuencia mutaciones y rollback
+- matriz de pruebas transaccionales
+- handoff a fase fisica
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-218-implementacion-orchestador-eliminar-bd-d.
+- Refinar `design/spec/tasks` con criterios verificables y sin ambiguedad.
+- Implementar fase DB por capas (`Orchestrator -> Coordinator -> WriteRepository`).
+- Validar con `openspec validate scrum-218-implementacion-orchestador-eliminar-bd-d`.
