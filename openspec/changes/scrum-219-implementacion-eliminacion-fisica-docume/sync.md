@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-219`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | sin cambio de endpoint/contrato en esta fase | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/124 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/296 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no se proyectan contratos DTO nuevos | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | physical executor + audit + compensation + integración orquestador | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | implementation_required | persistencia de auditoría/compensación si no existe servicio reusable | pending | n/a | pending | tracked |
-| MiApp.Models | yes | implementation_required | modelos de resultado/contexto fase física | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/159 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/91 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/60 | pending | in_review |
 
 ## Operating Rule
 
