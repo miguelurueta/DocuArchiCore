@@ -2,38 +2,135 @@
 
 - Jira issue key: SCRUM-219
 - Jira summary: IMPLEMENTACION-ELIMINACION-FISICA-DOCUMENTO
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-219
+- Fase objetivo: post-commit DB (sin cambios de contrato HTTP)
 
-## Context Reference
+## References
 
 - openspec/context/multi-repo-context.md
 - openspec/context/OPSXJ_BACKEND_RULES.md
+- openspec/changes/scrum-227-cierre-brechas-transaccionales-orchestad (handoff DB ya implementado)
+- D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental (flujo de almacenamiento físico de referencia)
 
 ## Problem Statement
 
-PROMPT IMPLEMENTACIÓN — DELETE PHYSICAL PHASE & COMPENSATION (ACTUALIZADO) SCRUM-214 — Fase Física + Compensación Delete StorageEngineV2 (ENTERPRISE FINAL — Post-Commit FS/XML Delete + Compensation + Audit + Runtime Validation) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto FS/XML + Resiliencia Operacional Backend .NET especialista en: StorageEngineV2 FileSystem seguro eliminación física documental XML/FXL handling compensación post-commit auditoría técnica observabilidad enterprise runtime validation path traversal protection sistemas ECM/documentales críticos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ARQUITECTÓNICO OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Este prompt pertenece al paquete: ✔ SCRUM-214 — Delete StorageEngineV2 Debe alinearse estrictamente con: SCRUM-214 — DELETE BLUEPRINT ACTUALIZADO Prompt 2 — API + Controller + UseCase Prompt 3 — Restriction Pipeline Prompt 4 — Snapshot + Repositories Prompt 5 — Atomicidad DB + Transaction Coordinator Reglas heredadas obligatorias: ✔ HARD DELETE CONTROLADO ✔ DB + FS no son ACID único ✔ RestrictionPipeline ya bloqueó reglas previas ✔ Snapshot fue source-of-truth previo ✔ TransactionCoordinator ya hizo commit DB ✔ StorageDeleteMutationReport es el handoff oficial ✔ NO recalcular metadata arbitrariamente ✔ NO volver a ejecutar mutaciones DB críticas ✔ observabilidad por requestId obligatoria ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar la fase física posterior al commit DB para eliminar artefactos físicos del documento y registrar compensación/auditoría si ocurre inconsistencia post-commit. Implementar: ✔ PhysicalExecutor ✔ eliminación física DIG/XML/FXL ✔ validación segura de rutas ✔ compensación post-commit ✔ auditoría técnica ✔ resultado final de fase física SIN: ❌ ejecutar delete DB principal ❌ recalcular snapshot ❌ modificar endpoint/controller ❌ repetir restriction pipeline ❌ repetir transaction coordinator ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ALCANCE REAL DE ESTA FASE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Incluye: consumo de StorageDeleteMutationReport eliminación física de archivos candidatos validación de rutas seguras manejo de archivos inexistentes auditoría técnica post-commit compensación si falla FS/XML observabilidad por fase física pruebas unitarias e integración FS controlada No incluye: transacción DB principal nuevos endpoints reglas de restricción snapshot builder cambios frontend ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB permitido en esta fase (solo auditoría/compensación) debe usar: ✔ DapperCrudEngine ✔ QueryOptions PROHIBIDO: SQL manual ExecuteAsync directo QueryAsync directo concatenación SQL interpolación SQL Aclaración de frontera: Esta fase NO puede ejecutar delete/update principal de negocio del documento. Esta fase SÍ puede persistir evidencia de auditoría y estado de compensación en DB, reutilizando repositorios/servicios existentes. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Aplicar try/catch en: StorageDeletePhysicalExecutor delete de cada archivo auditoría compensación validadores path Reglas: capturar error por archivo continuar solo si política lo permite no exponer stacktrace log técnico completo resultado funcional controlado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ UBICACIÓN ESPERADA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Services físico: MiApp.Services/Service/GestorDocumental/EliminarDocumento/Physical/ Crear: IStorageDeletePhysicalExecutor.cs StorageDeletePhysicalExecutor.cs StorageDeletePhysicalResult.cs Services auditoría: MiApp.Services/Service/GestorDocumental/EliminarDocumento/Audit/ Crear: IStorageDeleteAuditService.cs StorageDeleteAuditService.cs Services compensación: MiApp.Services/Service/GestorDocumental/EliminarDocumento/Compensation/ Crear si no existe extensión reusable: IStorageDeleteCompensationService.cs StorageDeleteCompensationService.cs Models: MiApp.Models/Models/GestorDocumental/EliminarDocumento/ Crear/actualizar: StorageDeletePhysicalContext.cs StorageDeletePhysicalResult.cs StorageDeleteCompensationResult.cs StorageDeleteAuditRecord.cs Documentación: Docs/GestorDocumental/EliminarDocumento/StorageEngine/ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REUTILIZACIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Reutilizar: ✔ StoragePathResolver ✔ StoragePhysicalPathService ✔ StorageFolderLegacyPolicy ✔ IStorageDbCompensationService si aplica ✔ StorageDeleteMutationReport del Prompt 5 ✔ auditoría/logging existente del proyecto ✔ validadores path traversal existentes PROHIBIDO: duplicar path resolver recalcular rutas desde cero inventar rutas físicas exponer rutas físicas al cliente duplicar compensación existente ejecutar SQL manual ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SOURCE-OF-TRUTH POST-COMMIT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ La entrada oficial de esta fase es: ✔ StorageDeleteMutationReport Debe contener: requestId idAlmacen gabinete ids afectados rowsAffected por operación rutas físicas candidatas dbCommitSuccess readyForPhysicalPhase Reglas: si dbCommitSuccess=false → NO ejecutar fase física si readyForPhysicalPhase=false → NO ejecutar fase física si rutas candidatas vacías → registrar warning/auditoría NO consultar DB para reconstruir rutas salvo verificación técnica mínima documentada ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN RUNTIME OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Antes de borrar archivos, validar: ✔ mutationReport null ✔ requestId vacío ✔ idAlmacen <= 0 ✔ dbCommitSuccess=false ✔ readyForPhysicalPhase=false ✔ rutas físicas null/empty ✔ rutas fuera del root permitido ✔ path traversal ✔ extensión no esperada ✔ archivo bloqueado/no accesible ✔ estado parcial de rutas Si falla validación: ✔ NO borrar archivos ✔ registrar auditoría técnica ✔ retornar StorageDeletePhysicalResult controlado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SEGURIDAD FILESYSTEM ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ Path.Combine seguro ✔ root permitido ✔ full path canonicalizado ✔ no path traversal ✔ extensión esperada por tipo de artefacto ✔ archivo dentro de storage autorizado ✔ política symlink/junction segura (no seguir enlaces inseguros) PROHIBIDO: borrar rutas absolutas no validadas borrar carpetas completas sin whitelist aceptar rutas desde frontend seguir symlinks inseguros si aplica ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ GOBERNANZA DE EXTENSIONES Y TIPOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Definir whitelist centralizada por configuración (no hardcode disperso): DIG: extensiones permitidas del documento principal según política vigente XML: .xml FXL: .fxl y extensiones equivalentes aprobadas artefactos adicionales: solo si están explícitamente declarados y autorizados Reglas: toda ruta a eliminar debe mapear a un tipo de artefacto permitido extensión fuera de whitelist => DELETE_PHYSICAL_PATH_INVALID no inferir tipos ambiguos sin metadata del report ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ARTEFACTOS FÍSICOS A ELIMINAR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Eliminar cuando existan y estén validados: Archivo principal DIG Archivo XML Archivo FXL XML de índice expediente si aplica según política SCRUM-214 Artefactos relacionados documentados en MutationReport Reglas: archivo inexistente no debe romper como excepción crítica si DB ya confirmó delete archivo inexistente debe auditarse como warning post-commit archivo fuera de root permitido debe bloquearse nunca borrar rutas no autorizadas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ STORAGEDELETEPHYSICALEXECUTOR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Responsabilidad: ✔ validar mutation report ✔ validar rutas seguras ✔ borrar archivos físicos ✔ generar resultado físico ✔ invocar auditoría ✔ invocar compensación si falla PROHIBIDO: ejecutar DB delete principal abrir transacción DB principal recalcular snapshot consultar reglas de negocio cambiar contrato HTTP ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ STORAGEDELETEPHYSICALRESULT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ public sealed class StorageDeletePhysicalResult { public bool Success { get; init; } public long IdAlmacen { get; init; }
+El flujo actual cierra mutaciones de base de datos y genera `StorageDeleteMutationReport`, pero falta ejecutar de forma segura y trazable la eliminación física de artefactos documentales.
 
-  public string RequestId { get; init; } = string.Empty;
+La fase física debe:
 
-  // No exponer rutas sensibles al cliente final:
-  public IReadOnlyList<string> DeletedFiles { get; init; }
-      = Array.Empty<string>(); // usar identificadores safe (ej. DIG, XML, FXL, VERSION_1)
+- aceptar solo handoff post-commit válido;
+- borrar archivos autorizados (DIG/XML/FXL y relacionados permitidos);
+- bloquear rutas inseguras o fuera de storage permitido;
+- registrar auditoría técnica;
+- activar compensación cuando exista fallo post-commit.
 
-  public IReadOnlyList<string> MissingFiles { get; init; }
-      = Array.Empty<string>(); // safe ids
+Adicionalmente, SCRUM-219 debe ser paritario a la operación física de almacenamiento: todo artefacto que el flujo de almacenamiento crea/actualiza debe tener su contraparte de eliminación/reconciliación en delete físico, sin ambigüedad.
 
-  public IReadOnlyList<string> FailedFiles { get; init; }
-      = Array.Empty<string>(); // safe ids
+## Non-Goals
 
-  public bool CompensationExecuted { get; init; }
+- No recalcular snapshot.
+- No reabrir ni repetir transacción DB principal.
+- No reevaluar restricciones funcionales del pipeline (globales o por módulo).
+- No cambiar endpoint/controller ni mapping HTTP ya existente.
 
-  public string? ErrorCode { get; init; }
+## Architecture
 
-  public string? ErrorMessage { get; init; } } Regla de seguridad: respuestas públicas usan identificadores seguros, no rutas absolutas/canonical paths. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ POLÍTICA DE ÉXITO/PARCIAL/FALLO (OBLIGATORIA) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Definir y aplicar consistentemente: Success = true cuando: todos los archivos objetivo fueron eliminados, o solo hubo MissingFiles tolerados por política (archivo ya no existe) y FailedFiles vacío. Success = false cuando: existe al menos un FailedFile , o validación de seguridad/path falla, o compensación requerida falla. DELETE_PHYSICAL_PARTIAL_FAILURE cuando: FailedFiles no vacío con eliminación parcial. DELETE_COMPENSATION_EXECUTED cuando: hubo inconsistencia post-commit y compensación se ejecutó correctamente (normalmente con warning operacional). DELETE_COMPENSATION_FAILED cuando: compensación intentada no pudo completarse (error crítico operacional). ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ COMPENSACIÓN POST-COMMIT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DB ya hizo commit, por tanto: ❌ NO existe rollback DB automático ✔ se debe registrar inconsistencia ✔ se debe ejecutar compensación definida ✔ se debe auditar resultado Casos de compensación: falla eliminación DIG falla eliminación XML/FXL archivo bloqueado path inválido delete parcial error IO Resultado esperado: registrar inconsistencia post-commit marcar compensationExecuted=true si aplica preservar requestId no ocultar fallo operativo Aclaración de persistencia: la compensación puede persistir estado/auditoría en DB usando repositorios existentes prohibido ejecutar mutaciones DB críticas de negocio fuera del alcance de compensación ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ AUDITORÍA TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Registrar: requestId idAlmacen gabinete fase = PhysicalDelete resultado DB previo archivos eliminados (safe identifiers + hash/ruta interna solo en log privado) archivos faltantes archivos fallidos compensationExecuted errorCode errorMessage timestamp usuarioid si está disponible PROHIBIDO: registrar contenido sensible del documento exponer rutas físicas en respuesta pública ocultar errores post-commit ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ POLÍTICA DE ERRORES FUNCIONALES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Códigos: DELETE_PHYSICAL_SKIPPED_DB_NOT_COMMITTED DELETE_PHYSICAL_INVALID_REPORT DELETE_PHYSICAL_PATH_INVALID DELETE_PHYSICAL_FILE_LOCKED DELETE_PHYSICAL_PARTIAL_FAILURE DELETE_PHYSICAL_FAILED DELETE_COMPENSATION_EXECUTED DELETE_COMPENSATION_FAILED Mapeo esperado: 409 para estado inconsistente controlado y parcialidades controladas 500 para falla técnica no recuperable success=true solo si fase física completa o inexistencias toleradas por política Regla específica: DELETE_COMPENSATION_EXECUTED debe mapearse como resultado operativo con warning (no ocultarlo), no como éxito silencioso. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: physical phase started path validated file deleted physical phase completed audit persisted Logs Warning: file missing compensation executed partial physical delete physical phase skipped Logs Error: path invalid file locked IO exception compensation failed Campos obligatorios: requestId idAlmacen gabinete physicalPhase fileType fileNameSafe deletedCount missingCount failedCount compensationExecuted durationMs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear/actualizar en proyecto real de tests: StorageDeletePhysicalExecutorTests.cs StorageDeleteCompensationServiceTests.cs StorageDeleteAuditServiceTests.cs Casos mínimos: mutationReport null → no delete dbCommitSuccess=false → no delete readyForPhysicalPhase=false → no delete ruta válida → archivo eliminado archivo inexistente → warning controlado y éxito según política path traversal → bloquea ruta fuera de root → bloquea extensión fuera de whitelist → bloquea falla eliminación DIG → compensation ejecutada falla XML/FXL → compensation ejecutada delete parcial → audit completo + código parcial compensation falla → error controlado crítico no se ejecuta DB delete principal en esta fase no se recalcula snapshot resultado no expone rutas físicas sensibles logs contienen requestId y contadores correctos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD/TEST OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build dotnet test Reportar: passed failed skipped warnings relevantes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ruta: Docs/GestorDocumental/EliminarDocumento/StorageEngine/ Actualizar/crear: SCRUM-214-Arquitectura-Delete-StorageEngine.md Agregar: fase física post-commit separación DB/FS límites de responsabilidad compensación política éxito/parcial/fallo SCRUM-214-Implementacion-Detallada-Delete-StorageEngine.md Agregar: PhysicalExecutor StorageDeletePhysicalResult validación de rutas whitelist de extensiones delete DIG/XML/FXL compensation handling SCRUM-214-Pruebas-Delete-StorageEngine.md Agregar: pruebas FS path traversal whitelist compensation delete parcial SCRUM-214-Observabilidad-Delete-StorageEngine.md Agregar: logs fase física auditoría post-commit troubleshooting IO/path clasificación warning/error operacional SCRUM-214-Metadata.md Agregar: Prompt 6 physical layer compensation layer riesgos residuales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: PhysicalExecutor PhysicalResult CompensationService AuditService Tests Documentación: Arquitectura Implementación Pruebas Observabilidad Metadata Reporte final: archivos creados/modificados pruebas ejecutadas warnings/errores riesgos residuales pendientes para cierre Prompt 7 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ Consume StorageDeleteMutationReport ✔ No recalcula snapshot ✔ No ejecuta DB delete principal ✔ Elimina DIG/XML/FXL seguros ✔ Bloquea path traversal ✔ Aplica whitelist de extensiones ✔ Ejecuta compensación ante falla ✔ Registra auditoría post-commit ✔ Resultado controlado sin exponer rutas sensibles ✔ Política éxito/parcial/fallo aplicada consistentemente ✔ Tests completos ✔ Documentación SCRUM-214 actualizada ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO DB delete principal en esta fase NO endpoint/controller NO recalcular snapshot NO aceptar rutas frontend NO borrar rutas fuera de root NO ocultar fallas post-commit ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar fase física + compensación post-commit de SCRUM-214 usando StorageDeleteMutationReport como handoff oficial, garantizando: ✔ delete físico seguro ✔ compensación ✔ auditoría ✔ observabilidad ✔ protección path traversal ✔ whitelist de extensiones gobernada por configuración ✔ política explícita de éxito/parcial/fallo ✔ documentación enterprise completa
+### Components
 
-## Approach
+- `IStorageDeletePhysicalExecutor` / `StorageDeletePhysicalExecutor`
+  - Entrada: `StorageDeleteMutationReport`
+  - Salida: `StorageDeletePhysicalResult`
+  - Responsabilidad: validación runtime, validación de rutas, borrado físico por artefacto, clasificación de resultado.
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-219-implementacion-eliminacion-fisica-docume.
+- `IStorageDeleteAuditService` / `StorageDeleteAuditService`
+  - Responsabilidad: persistir/emitir evidencia técnica de ejecución física sin exponer rutas sensibles al cliente.
+
+- `IStorageDeleteCompensationService` / `StorageDeleteCompensationService`
+  - Responsabilidad: registrar inconsistencia post-commit y ejecutar compensación operativa cuando haya `FailedFiles`.
+
+### Reutilización obligatoria
+
+- `StoragePathResolver`
+- `StoragePhysicalPathService`
+- política de path legacy existente
+- infraestructura de logging/auditoría actual
+- `DapperCrudEngine + QueryOptions` si hay persistencia de compensación/auditoría
+
+### Parity Contract with Storage (Mandatory)
+
+La implementación de delete físico se considera correcta solo si cumple matriz espejo contra `AlmacenamientoDocumental`:
+
+- `StoragePhysicalPhaseExecutor` (storage) crea/copia artefacto DIG -> delete físico elimina DIG equivalente.
+- `StorageXmlWriter` (storage) genera XML técnico asociado -> delete físico elimina XML técnico equivalente.
+- `IExpedienteIndiceXmlService` (storage) actualiza XML índice expediente post-commit -> delete físico elimina/ajusta artefacto XML de índice expediente cuando aplique por metadata.
+- `IStorageDbCompensationService` (storage) compensa fallo físico post-commit -> delete físico debe tener servicio análogo de compensación/auditoría operativa post-commit.
+
+Regla: no se permiten “huecos de paridad” (artefactos creados por storage sin política explícita de eliminación/reconciliación en delete).
+
+## Execution Sequence
+
+1. Recibir `StorageDeleteMutationReport`.
+2. Validar precondiciones:
+   - `dbCommitSuccess = true`
+   - `readyForPhysicalPhase = true`
+   - `requestId`, `idAlmacen`, `gabinete` válidos
+3. Resolver candidatos físicos desde metadata del report (sin recalcular snapshot).
+4. Validar cada ruta:
+   - canonical path
+   - dentro de root permitido
+   - extensión permitida por tipo de artefacto
+5. Ejecutar eliminación por archivo (captura individual de error).
+6. Consolidar resultado:
+   - `DeletedFiles`, `MissingFiles`, `FailedFiles`
+   - `Success` según política explícita
+7. Si hay fallos: invocar compensación.
+8. Registrar auditoría final.
+
+## Success/Failure Policy
+
+- `Success=true` si:
+  - todos los archivos se eliminaron, o
+  - solo hubo `MissingFiles` tolerados y `FailedFiles` vacío.
+
+- `Success=false` si:
+  - hay `FailedFiles`,
+  - falla validación de seguridad de ruta,
+  - falla compensación requerida.
+
+## Coexistence and Anti-Ambiguity Rules
+
+- `RestrictionPipeline` sigue siendo gatekeeper funcional y no se replica aquí.
+- Reglas por módulo (`SourceModule`) se ejecutan antes, en pipeline de restricciones.
+- Esta fase no decide permisos de usuario ni estado documental de negocio; solo opera sobre handoff post-commit.
+- Esta fase no reemplaza ni mezcla responsabilidades de `AlmacenamientoDocumental`; solo implementa su contraparte de baja física.
+
+## Error Codes (Physical Phase)
+
+- `DELETE_PHYSICAL_SKIPPED_DB_NOT_COMMITTED`
+- `DELETE_PHYSICAL_INVALID_REPORT`
+- `DELETE_PHYSICAL_PATH_INVALID`
+- `DELETE_PHYSICAL_FILE_LOCKED`
+- `DELETE_PHYSICAL_PARTIAL_FAILURE`
+- `DELETE_PHYSICAL_FAILED`
+- `DELETE_COMPENSATION_EXECUTED`
+- `DELETE_COMPENSATION_FAILED`
+
+## Observability
+
+Campos mínimos por evento:
+
+- `requestId`
+- `idAlmacen`
+- `gabinete`
+- `artifactType`
+- `deletedCount`
+- `missingCount`
+- `failedCount`
+- `compensationExecuted`
+- `durationMs`
+
+## Technical Documentation to Update
+
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-219-Implementacion-Eliminacion-Fisica-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-219-Pruebas-Eliminacion-Fisica-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-219-Observabilidad-Eliminacion-Fisica-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-219-Metadata.md`
