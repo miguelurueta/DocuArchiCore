@@ -17,9 +17,9 @@ Use this template at the start of each Jira ticket (`SCRUM-227`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | cierre de brechas DB-phase en coordinator delete | done | pending | pending | in_progress |
+| MiApp.Repository | yes | implementation_required | nuevas mutaciones transaccionales delete write-repository | done | pending | pending | in_progress |
+| MiApp.Models | yes | implementation_required | extensión de mutation report para handoff DB-phase | done | pending | pending | in_progress |
 
 ## Operating Rule
 

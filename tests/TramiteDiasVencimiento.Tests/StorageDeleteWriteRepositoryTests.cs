@@ -117,6 +117,71 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
+        public async Task UpdateDiskFolderPagesAsync_ShouldUpdateNumPagCarp()
+        {
+            var dapper = new Mock<IDapperCrudEngine>();
+            QueryOptions? captured = null;
+            dapper.Setup(x => x.UpdateBeginTransAsync(
+                    It.IsAny<QueryOptions>(),
+                    It.IsAny<IDbConnection>(),
+                    It.IsAny<IDbTransaction>(),
+                    It.IsAny<string>()))
+                .Callback<QueryOptions, IDbConnection, IDbTransaction, string>((q, _, _, _) => captured = q)
+                .ReturnsAsync(new QueryResult<bool>
+                {
+                    Success = true,
+                    ErrorMessage = "YES",
+                    TotalRecords = 1,
+                    Data = [true]
+                });
+
+            var repo = new StorageDeleteWriteRepository(dapper.Object, Mock.Of<ILogDocuarchiRepository>());
+            var rows = await repo.UpdateDiskFolderPagesAsync(
+                "GAB1",
+                2,
+                11,
+                MockOpenConnection().Object,
+                Mock.Of<IDbTransaction>());
+
+            Assert.Equal(1, rows);
+            Assert.NotNull(captured);
+            Assert.Equal("disco_detalle", captured!.TableName);
+            Assert.Equal(11, captured.UpdateValues["NUMPAG_CARP"]);
+        }
+
+        [Fact]
+        public async Task AnnulInventarioAsync_ShouldUpdateEstadoEliminaProduccionDocumental()
+        {
+            var dapper = new Mock<IDapperCrudEngine>();
+            QueryOptions? captured = null;
+            dapper.Setup(x => x.UpdateBeginTransAsync(
+                    It.IsAny<QueryOptions>(),
+                    It.IsAny<IDbConnection>(),
+                    It.IsAny<IDbTransaction>(),
+                    It.IsAny<string>()))
+                .Callback<QueryOptions, IDbConnection, IDbTransaction, string>((q, _, _, _) => captured = q)
+                .ReturnsAsync(new QueryResult<bool>
+                {
+                    Success = true,
+                    ErrorMessage = "YES",
+                    TotalRecords = 1,
+                    Data = [true]
+                });
+
+            var repo = new StorageDeleteWriteRepository(dapper.Object, Mock.Of<ILogDocuarchiRepository>());
+            var rows = await repo.AnnulInventarioAsync(
+                777,
+                MockOpenConnection().Object,
+                Mock.Of<IDbTransaction>());
+
+            Assert.Equal(1, rows);
+            Assert.NotNull(captured);
+            Assert.Equal("registro_producion_documental", captured!.TableName);
+            Assert.Equal(777L, captured.Filters["ID_REGISTRO_PRODUCION_DOCUMENTAL"]);
+            Assert.Equal(1, captured.UpdateValues["ESTADO_ELIMINA_PRODUCION_DOCUMENTAL"]);
+        }
+
+        [Fact]
         public async Task InsertDeleteLogAsync_ShouldForwardAuditModel()
         {
             var dapper = new Mock<IDapperCrudEngine>();

@@ -37,10 +37,12 @@ namespace TramiteDiasVencimiento.Tests
                 {
                     Disco = 2,
                     NombreGabinete = "GAB1",
-                    NumeroImagenes = 20
+                    NumeroImagenes = 20,
+                    NumPagCarp = 20
                 });
             writeRepo.Setup(x => x.DeleteDocumentAsync("GAB1", 99, conn.Object, tx.Object)).ReturnsAsync(1);
             writeRepo.Setup(x => x.UpdateDiskUsageAsync("GAB1", 2, 17, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.UpdateDiskFolderPagesAsync("GAB1", 2, 17, conn.Object, tx.Object)).ReturnsAsync(1);
             writeRepo.Setup(x => x.InsertDeleteLogAsync(
                     It.IsAny<StorageDeleteSnapshot>(),
                     It.IsAny<StorageDeleteRestrictionContext>(),
@@ -117,7 +119,8 @@ namespace TramiteDiasVencimiento.Tests
                 {
                     Disco = 2,
                     NombreGabinete = "GAB1",
-                    NumeroImagenes = 3
+                    NumeroImagenes = 3,
+                    NumPagCarp = 3
                 });
 
             var sut = new StorageDeleteTransactionCoordinator(

@@ -22,13 +22,16 @@
 1. commit exitoso cuando lock/delete/update/log retornan OK
 2. `DELETE_ALREADY_REMOVED` cuando lock de documento retorna null
 3. `DELETE_DB_INCONSISTENT_STATE` cuando el update de disco quedaría negativo
+4. update de `NUMPAG_CARP` en la misma transacción de delete DB
 
 ### WriteRepository
 
 1. lock documento usa tabla gabinete + `LockMode.ForUpdate`
 2. delete documento usa `DELETE` por `ID`
 3. update disco usa `disco_detalle.NUMERO_IMAGENES`
-4. auditoría se delega a `ILogDocuarchiRepository`
+4. update carpeta usa `disco_detalle.NUMPAG_CARP`
+5. anulación de inventario usa `ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1`
+6. auditoría se delega a `ILogDocuarchiRepository`
 
 ### DbIntegration
 
@@ -43,8 +46,8 @@ dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.cspr
 
 ## Resultado
 
-- Total: 18
-- Pasan: 18
+- Total: 20
+- Pasan: 20
 - Fallan: 0
 - Omitidas: 0
 
