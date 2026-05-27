@@ -60,7 +60,7 @@
 
 ## 8. Publish and Close
 
-- [ ] 8.1 Ejecutar `opsxj:orchestrate:publish -- SCRUM-219 -NonInteractive` tras validar evidencia.
-- [ ] 8.2 Verificar PRs mergeados en repos impactados.
-- [ ] 8.3 Ejecutar `opsxj:orchestrate:archive -- SCRUM-219 -NonInteractive`.
+- [x] 8.1 Ejecutar `opsxj:orchestrate:publish -- SCRUM-219 -NonInteractive` tras validar evidencia.
+- [x] 8.2 Verificar PRs mergeados en repos impactados.
+- [x] 8.3 Ejecutar `opsxj:orchestrate:archive -- SCRUM-219 -NonInteractive`.
 
