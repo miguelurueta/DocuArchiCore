@@ -1,9 +1,11 @@
 using MiApp.Models.Models.GestorDocumental.EliminarDocumento;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento;
+using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Orchestrator;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction;
 using Microsoft.Extensions.Logging;
 using Moq;
 using Xunit;
+using MiApp.DTOs.DTOs.Errors;
 
 namespace TramiteDiasVencimiento.Tests
 {
@@ -23,7 +25,7 @@ namespace TramiteDiasVencimiento.Tests
         public async Task ShouldReturnValidation_WhenIdAlmacenIsInvalid()
         {
             var pipeline = BuildRealPipeline();
-            var useCase = BuildUseCase(pipeline);
+            var useCase = BuildUseCase(pipeline, BuildOrchestratorSuccess());
             var result = await useCase.ExecuteAsync(new StorageDeleteRequest
             {
                 IdAlmacen = 0,
@@ -43,7 +45,7 @@ namespace TramiteDiasVencimiento.Tests
         public async Task ShouldReturnValidation_WhenAliasIsMissing()
         {
             var pipeline = BuildRealPipeline();
-            var useCase = BuildUseCase(pipeline);
+            var useCase = BuildUseCase(pipeline, BuildOrchestratorSuccess());
             var result = await useCase.ExecuteAsync(new StorageDeleteRequest
             {
                 IdAlmacen = 15,
@@ -60,10 +62,10 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task ShouldReturnBusiness_WhenBoundaryIsValid()
+        public async Task ShouldReturnSuccess_WhenRestrictionsAllowAndTransactionSucceeds()
         {
             var pipeline = BuildRealPipeline();
-            var useCase = BuildUseCase(pipeline);
+            var useCase = BuildUseCase(pipeline, BuildOrchestratorSuccess());
             var result = await useCase.ExecuteAsync(new StorageDeleteRequest
             {
                 IdAlmacen = 15,
@@ -75,8 +77,9 @@ namespace TramiteDiasVencimiento.Tests
                 IpAddress = "127.0.0.1"
             });
 
-            Assert.False(result.success);
-            Assert.Equal("business", result.meta?.Status);
+            Assert.True(result.success);
+            Assert.Equal("success", result.meta?.Status);
+            Assert.True(result.data?.Deleted);
         }
 
         [Fact]
@@ -93,7 +96,7 @@ namespace TramiteDiasVencimiento.Tests
                     }
                 ]));
 
-            var useCase = BuildUseCase(pipeline.Object);
+            var useCase = BuildUseCase(pipeline.Object, BuildOrchestratorSuccess());
             var result = await useCase.ExecuteAsync(new StorageDeleteRequest
             {
                 IdAlmacen = 15,
@@ -123,7 +126,7 @@ namespace TramiteDiasVencimiento.Tests
                     }
                 ]));
 
-            var useCase = BuildUseCase(pipeline.Object);
+            var useCase = BuildUseCase(pipeline.Object, BuildOrchestratorSuccess());
             var result = await useCase.ExecuteAsync(new StorageDeleteRequest
             {
                 IdAlmacen = 15,
@@ -153,7 +156,7 @@ namespace TramiteDiasVencimiento.Tests
                     }
                 ]));
 
-            var useCase = BuildUseCase(pipeline.Object);
+            var useCase = BuildUseCase(pipeline.Object, BuildOrchestratorSuccess());
             var result = await useCase.ExecuteAsync(new StorageDeleteRequest
             {
                 IdAlmacen = 15,
@@ -169,6 +172,62 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal("business", result.meta?.Status);
         }
 
+        [Fact]
+        public async Task ShouldReturnBusiness_WhenTransactionFailsWithConflictCode()
+        {
+            var pipeline = new Mock<IStorageDeleteRestrictionPipeline>();
+            pipeline.Setup(x => x.EvaluateAsync(It.IsAny<StorageDeleteRestrictionContext>(), default))
+                .ReturnsAsync(StorageDeleteRestrictionResult.Allow());
+
+            var orchestrator = new Mock<IStorageDeleteOrchestrator>();
+            orchestrator.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRestrictionContext>(), default))
+                .ReturnsAsync(StorageDeleteTransactionResult.Fail("DELETE_ALREADY_REMOVED", "Documento ya eliminado"));
+
+            var useCase = BuildUseCase(pipeline.Object, orchestrator.Object);
+            var result = await useCase.ExecuteAsync(new StorageDeleteRequest
+            {
+                IdAlmacen = 15,
+                NombreGabinete = "GAB1",
+                SourceModule = "GD_PRODUCCION",
+                DefaultDbAlias = "DA",
+                UsuarioId = 99,
+                RequestId = "req-1",
+                IpAddress = "127.0.0.1"
+            });
+
+            Assert.False(result.success);
+            Assert.Equal("business", result.meta?.Status);
+            Assert.Contains("DELETE_ALREADY_REMOVED", ((AppError)result.errors![0]).Message);
+        }
+
+        [Fact]
+        public async Task ShouldReturnError_WhenTransactionFailsWithTechnicalCode()
+        {
+            var pipeline = new Mock<IStorageDeleteRestrictionPipeline>();
+            pipeline.Setup(x => x.EvaluateAsync(It.IsAny<StorageDeleteRestrictionContext>(), default))
+                .ReturnsAsync(StorageDeleteRestrictionResult.Allow());
+
+            var orchestrator = new Mock<IStorageDeleteOrchestrator>();
+            orchestrator.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRestrictionContext>(), default))
+                .ReturnsAsync(StorageDeleteTransactionResult.Fail("DELETE_DB_MUTATION_FAILED", "Error DB"));
+
+            var useCase = BuildUseCase(pipeline.Object, orchestrator.Object);
+            var result = await useCase.ExecuteAsync(new StorageDeleteRequest
+            {
+                IdAlmacen = 15,
+                NombreGabinete = "GAB1",
+                SourceModule = "GD_PRODUCCION",
+                DefaultDbAlias = "DA",
+                UsuarioId = 99,
+                RequestId = "req-1",
+                IpAddress = "127.0.0.1"
+            });
+
+            Assert.False(result.success);
+            Assert.Equal("error", result.meta?.Status);
+            Assert.Contains("DELETE_DB_MUTATION_FAILED", ((AppError)result.errors![0]).Message);
+        }
+
         private static IStorageDeleteRestrictionPipeline BuildRealPipeline()
         {
             return new StorageDeleteRestrictionPipeline(
@@ -176,12 +235,33 @@ namespace TramiteDiasVencimiento.Tests
                 Mock.Of<ILogger<StorageDeleteRestrictionPipeline>>());
         }
 
-        private static EliminarDocumentoUseCase BuildUseCase(IStorageDeleteRestrictionPipeline? pipeline = null)
+        private static EliminarDocumentoUseCase BuildUseCase(
+            IStorageDeleteRestrictionPipeline? pipeline = null,
+            IStorageDeleteOrchestrator? orchestrator = null)
         {
             pipeline ??= BuildRealPipeline();
+            orchestrator ??= BuildOrchestratorSuccess();
             return new EliminarDocumentoUseCase(
                 Mock.Of<ILogger<EliminarDocumentoUseCase>>(),
-                pipeline);
+                pipeline,
+                orchestrator);
+        }
+
+        private static IStorageDeleteOrchestrator BuildOrchestratorSuccess()
+        {
+            var orchestrator = new Mock<IStorageDeleteOrchestrator>();
+            orchestrator.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRestrictionContext>(), default))
+                .ReturnsAsync(StorageDeleteTransactionResult.Ok(new StorageDeleteMutationReport
+                {
+                    RequestId = "req-1",
+                    IdAlmacen = 1,
+                    NombreGabinete = "GAB1",
+                    Disco = 1,
+                    PaginasLiberadas = 1,
+                    DbCommitSuccess = true,
+                    ReadyForPhysicalPhase = true
+                }));
+            return orchestrator.Object;
         }
     }
 }
