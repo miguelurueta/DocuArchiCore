@@ -124,7 +124,8 @@ public sealed class StorageDeleteDbIntegrationTests
             {
                 Disco = 2,
                 NombreGabinete = "GAB1",
-                NumeroImagenes = 100
+                NumeroImagenes = 100,
+                NumPagCarp = 100
             });
 
         writeRepo.Setup(x => x.DeleteDocumentAsync(
@@ -135,6 +136,14 @@ public sealed class StorageDeleteDbIntegrationTests
             .ReturnsAsync(1);
 
         writeRepo.Setup(x => x.UpdateDiskUsageAsync(
+                "GAB1",
+                2,
+                It.IsAny<int>(),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>()))
+            .ReturnsAsync(1);
+
+        writeRepo.Setup(x => x.UpdateDiskFolderPagesAsync(
                 "GAB1",
                 2,
                 It.IsAny<int>(),

@@ -45,30 +45,35 @@ Dejar evidencia técnica de los pendientes para completar la paridad entre:
 2. lock `disco_detalle`
 3. `DELETE` documento en `<NombreGabinete>` por `ID`
 4. `UPDATE disco_detalle.NUMERO_IMAGENES`
-5. `INSERT logdocuarchi` de eliminación
+5. `UPDATE disco_detalle.NUMPAG_CARP`
+6. `UPDATE registro_producion_documental.ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1` (anulación por defecto)
+7. `DELETE ra_cert_indice_expediente` por `ID_REGISTRO_PRODUCION_DOCUMENTAL`
+8. `UPDATE expediente_archivo` (índice y folios electrónicos) cuando aplica
+9. `UPDATE unidad_conservacion` (folios digitales/electrónicos) cuando aplica
+10. `INSERT logdocuarchi` de eliminación
 
-## Gap técnico pendiente (no implementado aún)
+## Gap técnico pendiente (estado post SCRUM-227)
 
 1. `disco_detalle.NUMPAG_CARP`
-- falta ajustar/recalcular junto con `NUMERO_IMAGENES`
+- **CERRADO**: se ajusta junto con `NUMERO_IMAGENES` en la misma transacción.
 
 2. `registro_producion_documental`
-- falta política de anulación/eliminación del registro relacionado al documento
+- **CERRADO (fase DB)**: política default de **anulación controlada** (`ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1`).
 
 3. `ra_cert_indice_expediente`
-- falta eliminación de filas ligadas al `ID_REGISTRO_PRODUCION_DOCUMENTAL`
+- **CERRADO**: se eliminan filas ligadas al `ID_REGISTRO_PRODUCION_DOCUMENTAL`.
 
 4. `expediente_archivo` (índice)
-- falta revertir ajuste de `ORDEN_INDICE`, `ULTIMA_PAGINA_INDICE`, `NUMERO_FOLIOS_CONTENIDOS`
+- **CERRADO**: se revierte `ORDEN_INDICE`, `ULTIMA_PAGINA_INDICE`, `NUMERO_FOLIOS_CONTENIDOS` con lock y control de concurrencia.
 
 5. `expediente_archivo` / `unidad_conservacion` (legacy folios)
-- falta restar/revertir folios electrónicos/digitalizados según tipo de unidad
+- **CERRADO**: se restan/revierten folios electrónicos/digitalizados con validación de no-negatividad.
 
 6. `logdocuarchi` histórico workflow
 - falta definir política explícita para coexistencia entre log de alta, log de workflow y log de eliminación
 
 7. `system1`
-- confirmar política: no revertir secuencia `proxid` (esperado), validar impacto de `numcarp/NUMPAG_CARP`
+- **PARCIALMENTE CERRADO**: confirmado que `proxid` no se revierte; `NUMPAG_CARP` se controla en `disco_detalle` durante delete.
 
 ## Alcance recomendado de siguiente implementación
 
