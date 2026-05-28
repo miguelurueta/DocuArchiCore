@@ -1,154 +1,75 @@
-# SCRUM-215 - Integracion Frontend Delete StorageEngine (API Boundary)
+# SCRUM-215 - Integracion Frontend Delete StorageEngine (Contrato vigente)
 
-## 1. Alcance funcional de este endpoint
-Este endpoint implementa la frontera HTTP de eliminar documento, pero en SCRUM-215 no ejecuta aun la eliminación real DB/FS.  
-Cuando pasa validaciones y toggle, responde estado de negocio controlado indicando fase pendiente.
+## Endpoint
+1. Metodo: `DELETE`
+2. Ruta: `/api/gestor-documental/eliminar-documento/{idAlmacen:long}`
+3. Query requerido:
+   - `nombreGabinete`
+   - `sourceModule` (`GD_PRODUCCION`, `WORKFLOW`, `DA_CONSULTA_LIBRE`)
 
-## 2. Endpoint oficial
-- Método: `DELETE`
-- Ruta: `/api/gestor-documental/eliminar-documento/{idAlmacen:long}`
-- Ejemplo real:
-  - `/api/gestor-documental/eliminar-documento/15416`
+## Claims requeridos
+1. `defaulalias`
+2. `usuarioid`
 
-## 3. Contrato de request (frontend -> API)
+## RequestId
+1. Header recomendado: `X-Request-Id`.
+2. Si no se envia, backend lo genera.
+3. Siempre se retorna en `meta.requestId`.
 
-### Path Params
-- `idAlmacen` (`long`, obligatorio, `> 0`)
-
-### Headers requeridos
-- `Authorization: Bearer <token>`
-
-### Headers recomendados
-- `X-Request-Id: <uuid|string-tecnico>`
-  - Si no se envía, el backend lo genera automáticamente.
-
-### Claims JWT requeridos
-- `defaulalias` (alias de BD por tenant)
-- `usuarioid` (identificador de usuario numérico)
-
-### Body
-- No se envía body para este delete.
-
-## 4. Contrato de response (API -> frontend)
-Tipo base:
-- `AppResponses<StorageDeleteResult?>`
-
-`StorageDeleteResult`:
-```json
-{
-  "IdAlmacen": 15416,
-  "Deleted": false,
-  "RequestId": "req-frontend-001"
-}
-```
-
-## 5. Ejemplos reales por estado HTTP
-
-### 5.1 400 - Validation (`idAlmacen` inválido)
+## Contrato de respuesta (backward-compatible)
+Se conserva la forma base:
 ```json
 {
   "success": false,
-  "message": "Debe ser mayor a cero",
+  "message": "texto tecnico resumido",
   "data": null,
   "meta": {
-    "status": "validation"
-  },
-  "errors": [
-    {
-      "Type": "Validation",
-      "Field": "idAlmacen",
-      "Message": "Debe ser mayor a cero"
-    }
-  ]
-}
-```
-
-### 5.2 400 - Feature Disabled (`DELETE_STORAGE_ENGINE_V2=false`)
-```json
-{
-  "success": false,
-  "message": "Delete StorageEngineV2 deshabilitado",
-  "data": null,
-  "meta": {
-    "status": "feature_disabled"
-  },
-  "errors": [
-    {
-      "Type": "FeatureFlag",
-      "Field": "DELETE_STORAGE_ENGINE_V2",
-      "Message": "DELETE_STORAGE_ENGINE_V2 = false"
-    }
-  ]
-}
-```
-
-### 5.3 409 - Business (fase posterior no implementada en SCRUM-215)
-```json
-{
-  "success": false,
-  "message": "Delete documental pendiente de implementación transaccional",
-  "data": null,
-  "meta": {
-    "status": "business"
+    "Total": 0,
+    "Page": 0,
+    "PageSize": 0,
+    "Status": "business",
+    "RequestId": "req-123",
+    "RetryAfterMs": null
   },
   "errors": [
     {
       "Type": "Business",
-      "Code": "DELETE_NOT_IMPLEMENTED",
-      "Message": "La eliminación documental DB/FS se implementa en fases posteriores."
+      "Code": "DEL-BIZ-SHARED-ACTIVE",
+      "Field": "shared",
+      "Message": "El documento tiene relaciones compartidas activas",
+      "UserMessage": "El documento tiene relaciones compartidas activas"
     }
   ]
 }
 ```
 
-### 5.4 500 - Error inesperado
-```json
-{
-  "success": false,
-  "message": "Error interno procesando eliminación documental",
-  "data": null,
-  "meta": {
-    "status": "error"
-  },
-  "errors": [
-    {
-      "Type": "Exception",
-      "Field": "delete",
-      "Message": "Ocurrio un error no controlado en el endpoint de eliminar documento"
-    }
-  ]
-}
-```
+## Reglas de lectura frontend
+1. `message` es tecnico resumido.
+2. `errors[].Message` y `errors[].UserMessage` son texto usuario.
+3. `errors[].Code` es identificador estable para UX/soporte.
 
-## 6. Mapeo funcional recomendado en frontend
-- `400 validation`: mostrar error de entrada/claims/toggle en UI administrativa.
-- `409 DELETE_NOT_IMPLEMENTED`: tratar como capacidad desplegada parcialmente.
-- `500`: mostrar error genérico + requestId para soporte.
+## Mapping HTTP y meta.status
+1. `validation` -> `400`
+2. `forbidden` -> `403`
+3. `not_found` -> `404`
+4. `business` -> `409`
+5. `error` -> `500`
 
-No interpretar `409` como documento no encontrado en esta fase.
+## Causales clave de negocio
+1. `DEL-BIZ-SHARED-ACTIVE`
+2. `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`
+3. `DELETE_FORBIDDEN_OWNER`
+4. `DELETE_WORKFLOW_BLOCKED`
+5. `DELETE_RADICADO_INVENTORY_BLOCKED`
 
-## 7. Ejemplos de consumo (`curl`)
+## Causales físicas/compensación
+1. `DEL-FS-COMPENSATION-PERSISTED`
+2. `DEL-FS-COMPENSATION-FAILED`
+3. `DEL-FS-XML-INDEX-RECONCILE` (evidencia técnica de reconciliación de índice XML)
 
-### Request base
-```bash
-curl -X DELETE "https://{host}/api/gestor-documental/eliminar-documento/15416" \
-  -H "Authorization: Bearer {token}" \
-  -H "X-Request-Id: req-frontend-001"
-```
-
-### Request sin `X-Request-Id` (backend lo genera)
-```bash
-curl -X DELETE "https://{host}/api/gestor-documental/eliminar-documento/15416" \
-  -H "Authorization: Bearer {token}"
-```
-
-## 8. Estado técnico actual para equipos frontend
-- Endpoint disponible y autenticado.
-- Contrato estabilizado para integración.
-- Resultado de negocio final de eliminación real pendiente de siguientes tickets (restriction pipeline, snapshot, transaction, physical delete, compensation).
-
-## 9. Checklist de integración frontend
-- Enviar token con claims correctos (`defaulalias`, `usuarioid`).
-- Manejar `400`, `409`, `500` explícitamente.
-- Persistir `requestId` en trazas cliente.
-- No asumir borrado físico o DB mientras el código funcional sea `DELETE_NOT_IMPLEMENTED`.
+## Política toast recomendada
+1. `400 validation` y `400 business` -> warning.
+2. `401` -> warning (sesión/autenticación).
+3. `403` -> error.
+4. `409 business` -> warning.
+5. `500 error` o sin respuesta backend -> error.

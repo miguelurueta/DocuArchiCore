@@ -110,6 +110,8 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.False(result.success);
             Assert.Equal("not_found", result.meta?.Status);
+            Assert.Equal("req-1", result.meta?.RequestId);
+            Assert.Equal("DELETE_NOT_FOUND", ((AppError)result.errors![0]).Code);
         }
 
         [Fact]
@@ -140,6 +142,8 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.False(result.success);
             Assert.Equal("forbidden", result.meta?.Status);
+            Assert.Equal("req-1", result.meta?.RequestId);
+            Assert.Equal("DELETE_FORBIDDEN_OWNER", ((AppError)result.errors![0]).Code);
         }
 
         [Fact]
@@ -170,6 +174,8 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.False(result.success);
             Assert.Equal("business", result.meta?.Status);
+            Assert.Equal("req-1", result.meta?.RequestId);
+            Assert.Equal("DELETE_RADICADO_INVENTORY_BLOCKED", ((AppError)result.errors![0]).Code);
         }
 
         [Fact]
@@ -197,7 +203,7 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.False(result.success);
             Assert.Equal("business", result.meta?.Status);
-            Assert.Contains("DELETE_ALREADY_REMOVED", ((AppError)result.errors![0]).Message);
+            Assert.Equal("DELETE_ALREADY_REMOVED", ((AppError)result.errors![0]).Code);
         }
 
         [Fact]
@@ -225,7 +231,37 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.False(result.success);
             Assert.Equal("error", result.meta?.Status);
-            Assert.Contains("DELETE_DB_MUTATION_FAILED", ((AppError)result.errors![0]).Message);
+            Assert.Equal("DELETE_DB_MUTATION_FAILED", ((AppError)result.errors![0]).Code);
+        }
+
+        [Fact]
+        public async Task ShouldSanitizeTechnicalMessage_WhenTransactionErrorContainsPath()
+        {
+            var pipeline = new Mock<IStorageDeleteRestrictionPipeline>();
+            pipeline.Setup(x => x.EvaluateAsync(It.IsAny<StorageDeleteRestrictionContext>(), default))
+                .ReturnsAsync(StorageDeleteRestrictionResult.Allow());
+
+            var orchestrator = new Mock<IStorageDeleteOrchestrator>();
+            orchestrator.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRestrictionContext>(), default))
+                .ReturnsAsync(StorageDeleteTransactionResult.Fail(
+                    "DELETE_PHYSICAL_FAILED",
+                    "Fallo en D:\\storage\\gab1\\DIG00000015.pdf durante delete"));
+
+            var useCase = BuildUseCase(pipeline.Object, orchestrator.Object);
+            var result = await useCase.ExecuteAsync(new StorageDeleteRequest
+            {
+                IdAlmacen = 15,
+                NombreGabinete = "GAB1",
+                SourceModule = "GD_PRODUCCION",
+                DefaultDbAlias = "DA",
+                UsuarioId = 99,
+                RequestId = "req-1",
+                IpAddress = "127.0.0.1"
+            });
+
+            Assert.False(result.success);
+            Assert.Contains("[REDACTED_PATH]", result.message);
+            Assert.DoesNotContain("D:\\storage\\gab1\\DIG00000015.pdf", result.message);
         }
 
         private static IStorageDeleteRestrictionPipeline BuildRealPipeline()

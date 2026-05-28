@@ -1,5 +1,22 @@
 # SCRUM-216 - Implementación Validación Delete StorageEngine
 
+## Actualizacion SCRUM-228 (estado vigente)
+
+1. `DeleteSharedDocumentRule` ahora bloquea cuando existe relación compartida activa.
+   - Code: `DEL-BIZ-SHARED-ACTIVE`.
+2. `DeleteProductionRadicadoRule` ahora bloquea cuando existe producción+radicado activo.
+   - Code: `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`.
+3. Contrato de error aditivo:
+   - `meta.requestId`
+   - `errors[].Code`
+   - `errors[].UserMessage`
+4. Compensación física persistente:
+   - `DEL-FS-COMPENSATION-PERSISTED`
+   - `DEL-FS-COMPENSATION-FAILED`
+5. Política XML índice expediente:
+   - `mark_for_reconciliation`
+   - evidencia técnica `DEL-FS-XML-INDEX-RECONCILE`.
+
 ## Objetivo
 Implementar validación funcional previa al delete documental manteniendo el contrato HTTP actual:
 - `DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}?nombreGabinete={gabinete}&sourceModule={modulo}`

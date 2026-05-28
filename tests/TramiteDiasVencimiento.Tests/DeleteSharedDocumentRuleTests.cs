@@ -53,7 +53,7 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task ShouldAllow_AndMarkSharedActive_WhenRelationAndPrincipalExists()
+        public async Task ShouldBlock_WhenRelationAndPrincipalExists()
         {
             var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
             provider.Setup(x => x.ResolveSharedDocumentStateAsync(10, "GAB1", "DA", default))
@@ -69,11 +69,14 @@ namespace TramiteDiasVencimiento.Tests
 
             var result = await rule.EvaluateAsync(context);
 
-            Assert.True(result.CanDelete);
+            Assert.False(result.CanDelete);
             Assert.NotNull(context.Snapshot);
             Assert.True(context.Snapshot!.HasSharedDocumentRelation);
             Assert.Equal(77, context.Snapshot.SharedDocumentRecordId);
             Assert.True(context.Snapshot.IsSharedDocumentRecordActive);
+            Assert.Single(result.Errors);
+            Assert.Equal("DEL-BIZ-SHARED-ACTIVE", result.Errors[0].Code);
+            Assert.DoesNotContain(result.Errors, x => x.Code == "DEL-BIZ-PRODUCTION-RADICADO-ACTIVE");
         }
 
         [Fact]
@@ -113,7 +116,7 @@ namespace TramiteDiasVencimiento.Tests
             var result = await rule.EvaluateAsync(context);
 
             Assert.False(result.CanDelete);
-            Assert.Contains(result.Errors, x => x.Code == "DELETE_SHARED_ACTIVE");
+            Assert.Contains(result.Errors, x => x.Code == "DEL-BIZ-SHARED-ACTIVE");
         }
 
         private static StorageDeleteRestrictionContext BuildContext()

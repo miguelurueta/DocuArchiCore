@@ -61,6 +61,67 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Contains("DIG", result.MissingFiles);
         }
 
+        [Fact]
+        public async Task ShouldMarkXmlIndexReconciliation_WhenExpedienteIsPresent()
+        {
+            var routeRepository = new Mock<IStorageRouteRepository>();
+            routeRepository.Setup(x => x.GetRouteAsync("GAB1", "DA"))
+                .ReturnsAsync(new StorageRouteModel
+                {
+                    NombreGabinete = "GAB1",
+                    RutaAlmacenamiento = Path.GetTempPath()
+                });
+
+            var folderPolicy = new Mock<IStorageFolderLegacyPolicy>();
+            folderPolicy.Setup(x => x.ResolveFolder(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>()))
+                .Returns(new StorageFolderResult
+                {
+                    CarpetaLegacy = "00001",
+                    RutaGabineteDisco = Path.GetTempPath(),
+                    RutaFinal = Path.GetTempPath()
+                });
+
+            var pathResolver = new Mock<IStoragePathResolver>();
+            pathResolver.Setup(x => x.ResolveSafePath(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns(Path.GetTempPath());
+
+            var compensation = new Mock<IStorageDeleteCompensationService>();
+            compensation.Setup(x => x.ExecuteAsync(
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    It.IsAny<StorageDeleteMutationReport>(),
+                    It.IsAny<string>(),
+                    It.IsAny<IReadOnlyCollection<string>>(),
+                    default))
+                .ReturnsAsync(true);
+
+            var audit = new Mock<IStorageDeleteAuditService>();
+            audit.Setup(x => x.WriteAsync(
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    It.IsAny<StorageDeleteMutationReport>(),
+                    It.IsAny<StorageDeletePhysicalResult>(),
+                    default))
+                .Returns(Task.CompletedTask);
+
+            var sut = new StorageDeletePhysicalExecutor(
+                routeRepository.Object,
+                folderPolicy.Object,
+                pathResolver.Object,
+                compensation.Object,
+                audit.Object,
+                Mock.Of<ILogger<StorageDeletePhysicalExecutor>>());
+
+            var result = await sut.ExecuteAsync(BuildContext(), BuildReport(expedienteId: 22));
+
+            Assert.True(result.Success);
+            Assert.True(result.XmlIndexReconciliationMarked);
+            compensation.Verify(x => x.ExecuteAsync(
+                It.IsAny<StorageDeleteRestrictionContext>(),
+                It.IsAny<StorageDeleteMutationReport>(),
+                "DEL-FS-XML-INDEX-RECONCILE",
+                It.Is<IReadOnlyCollection<string>>(f => f.Count == 1),
+                default), Times.Once);
+        }
+
         private static StorageDeleteRestrictionContext BuildContext()
         {
             return new StorageDeleteRestrictionContext
@@ -74,7 +135,7 @@ namespace TramiteDiasVencimiento.Tests
             };
         }
 
-        private static StorageDeleteMutationReport BuildReport(bool dbCommitSuccess = true)
+        private static StorageDeleteMutationReport BuildReport(bool dbCommitSuccess = true, int? expedienteId = null)
         {
             return new StorageDeleteMutationReport
             {
@@ -86,6 +147,7 @@ namespace TramiteDiasVencimiento.Tests
                 PaginasLiberadas = 1,
                 DbCommitSuccess = dbCommitSuccess,
                 ReadyForPhysicalPhase = true,
+                ExpedienteId = expedienteId,
                 RowsAffected = new Dictionary<string, int>()
             };
         }
@@ -120,6 +182,7 @@ namespace TramiteDiasVencimiento.Tests
             compensation.Setup(x => x.ExecuteAsync(
                     It.IsAny<StorageDeleteRestrictionContext>(),
                     It.IsAny<StorageDeleteMutationReport>(),
+                    It.IsAny<string>(),
                     It.IsAny<IReadOnlyCollection<string>>(),
                     default))
                 .ReturnsAsync(true);
