@@ -1,0 +1,106 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const dotenv = require('dotenv');
+
+dotenv.config();
+
+const VALID_METHODS = new Set(['GET', 'POST', 'PUT', 'DELETE', 'PATCH']);
+
+class ConfigError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ConfigError';
+  }
+}
+
+function resolveEnvPlaceholders(value) {
+  if (typeof value === 'string') {
+    return value.replace(/\$\{([A-Z0-9_]+)\}/gi, (_, name) => {
+      const resolved = process.env[name];
+      if (resolved == null || resolved === '') {
+        throw new ConfigError(`Missing required environment variable: ${name}`);
+      }
+      return resolved;
+    });
+  }
+
+  if (Array.isArray(value)) {
+    return value.map(resolveEnvPlaceholders);
+  }
+
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, child]) => [key, resolveEnvPlaceholders(child)])
+    );
+  }
+
+  return value;
+}
+
+function loadConfig(configPath) {
+  if (!configPath) {
+    throw new ConfigError('Missing --config path');
+  }
+
+  const absolutePath = path.resolve(process.cwd(), configPath);
+  if (!fs.existsSync(absolutePath)) {
+    throw new ConfigError(`Config file not found: ${absolutePath}`);
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(absolutePath, 'utf8'));
+  } catch (error) {
+    throw new ConfigError(`Invalid config JSON: ${error.message}`);
+  }
+
+  const config = resolveEnvPlaceholders(parsed);
+  validateConfig(config);
+  return config;
+}
+
+function validateConfig(config) {
+  if (!config || typeof config !== 'object') throw new ConfigError('Config is required');
+  if (!config.baseUrl) throw new ConfigError('baseUrl is required');
+  if (!config.openApiUrl) throw new ConfigError('openApiUrl is required');
+  if (!config.auth || typeof config.auth !== 'object') throw new ConfigError('auth config is required');
+  if (!config.auth.loginUrl) throw new ConfigError('auth.loginUrl is required');
+  if (!config.auth.tokenPath) throw new ConfigError('auth.tokenPath is required');
+
+  const method = String(config.auth.method || 'POST').toUpperCase();
+  if (!VALID_METHODS.has(method)) throw new ConfigError(`Invalid auth.method: ${config.auth.method}`);
+  config.auth.method = method;
+
+  config.probe = config.probe || {};
+  const includeMethods = config.probe.includeMethods;
+  if (!Array.isArray(includeMethods) || includeMethods.length === 0) {
+    throw new ConfigError('probe.includeMethods must include at least one HTTP method');
+  }
+
+  config.probe.includeMethods = includeMethods.map((item) => {
+    const normalized = String(item).toUpperCase();
+    if (!VALID_METHODS.has(normalized)) throw new ConfigError(`Invalid probe method: ${item}`);
+    return normalized;
+  });
+
+  const timeoutMs = Number(config.probe.timeoutMs ?? 15000);
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+    throw new ConfigError('probe.timeoutMs must be greater than zero');
+  }
+  config.probe.timeoutMs = timeoutMs;
+  config.probe.maxEndpoints = Number(config.probe.maxEndpoints || 0);
+  config.probe.requestDelayMs = Number(config.probe.requestDelayMs || 0);
+  config.probe.allowDestructiveMethods = config.probe.allowDestructiveMethods === true;
+  config.probe.defaultRequiresAuth = config.probe.defaultRequiresAuth !== false;
+  config.probe.failOnUnexpected500 = config.probe.failOnUnexpected500 !== false;
+  config.probe.denylistEndpoints = config.probe.denylistEndpoints || [];
+  config.probe.allowlistEndpoints = config.probe.allowlistEndpoints || [];
+}
+
+module.exports = {
+  ConfigError,
+  loadConfig,
+  validateConfig,
+  resolveEnvPlaceholders,
+  VALID_METHODS
+};
