@@ -3,19 +3,128 @@
 - Jira issue key: SCRUM-228
 - Jira summary: CIERRE-FUNCIONAL-API-ELIMINAR-DOCUMENTO
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-228
-
-## Context Reference
-
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- OpenSpec context:
+  - `openspec/context/multi-repo-context.md`
+  - `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-PROMPT IMPLEMENTACIÓN — CIERRE FINAL API ELIMINACIÓN DOCUMENTAL SCRUM-XXX — Cierre funcional + normalización de errores + arquitectura final (ENTERPRISE FINAL — Restricciones completas + Error Contract + Runtime Validation + Documentación Integral + Compatibilidad total) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto Backend .NET + Maintainer Senior especialista en: Clean Architecture StorageEngineV2 Restriction Pipelines DapperCrudEngine QueryOptions Error Contract Design Runtime Validation Observabilidad enterprise Sistemas ECM/documentales críticos Documentación técnica arquitectónica Diagramas Mermaid ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO GENERAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Cerrar completamente el componente EliminarDocumento cubriendo 3 frentes obligatorios: Cierre funcional de hallazgos pendientes. Normalización enterprise del contrato de errores sin romper integración existente. Documentación técnica final audit-ready con diagramas arquitectónicos. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO Y RESTRICCIONES DE COMPATIBILIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ No romper: Endpoint delete actual. Estructura base de AppResponses actual (success, message, data, meta, errors). meta.status actual consumido por frontend. Flujo actual Controller -> UseCase -> RestrictionPipeline -> Orchestrator -> DB -> Physical. Comportamiento funcional de GD_PRODUCCION, WORKFLOW, DA_CONSULTA_LIBRE. Contratos y wiring actuales en DI. Prohibido: SQL manual. ExecuteAsync/QueryAsync directos fuera del patrón existente. Interpolación SQL insegura. Exposición de rutas físicas reales en respuestas públicas. Cambios incompatibles en AppResponses. Duplicar servicios/repositorios ya existentes. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA DE DATOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB debe usar: DapperCrudEngine QueryOptions Reglas: Consultas parametrizadas. Validación de identificadores dinámicos (nombreGabinete) por regex segura antes de uso en table name. Sin concatenación SQL insegura. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Aplicar try/catch en: Reglas nuevas/modificadas de restricción. CompensationService. AuditService. Servicios de normalización de errores. Reglas de manejo: Logging estructurado. No exponer stacktrace al cliente. Mensaje funcional controlado al consumidor. Detalle técnico completo solo en logs internos. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN RUNTIME OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar mínimo: request == null idAlmacen <= 0 nombreGabinete vacío/blanco sourceModule inválido defaultDbAlias vacío usuarioId <= 0 requestId vacío en contexto interno snapshot inconsistente cuando aplique errorCode/ruleCode vacíos en normalización avanzada payload parcial o incoherente Si falla: Respuesta validation controlada. No continuar hacia DB/FS. Trazar requestId. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 1 — CIERRE FUNCIONAL DE HALLAZGOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar: DeleteSharedDocumentRule bloqueante cuando relación compartida activa. DeleteProductionRadicadoRule bloqueante cuando relación producción + radicado activa. Compensación post-fallo físico con persistencia de inconsistencia (no solo log en memoria). Política explícita y auditable para XML de índice de expediente en delete. Regla de no ambigüedad: Una sola regla dueña por causal. Un solo código funcional por causal. Evitar doble bloqueo semántico para la misma condición. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLAS FUNCIONALES OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DeleteSharedDocumentRule: Responsabilidad exclusiva: detectar relación compartida activa. Código funcional recomendado: DEL-BIZ-SHARED-ACTIVE. Resultado esperado: bloqueo funcional. DeleteProductionRadicadoRule: Responsabilidad exclusiva: detectar relación producción + radicado activo. Código funcional recomendado: DEL-BIZ-PRODUCTION-RADICADO-ACTIVE. Resultado esperado: bloqueo funcional. Política XML índice expediente: Definir explícitamente una estrategia única. Estrategia A: actualización/regeneración controlada. Estrategia B: marca de reconciliación obligatoria persistida. Cualquier inconsistencia debe quedar persistida y trazable por requestId. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REUTILIZACIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Reutilizar, no duplicar: IStorageDeleteRestrictionDataProvider IStorageDeleteLookupRepository IStorageDeletePhysicalExecutor IStorageDeleteCompensationService IStorageDeleteAuditService ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 2 — NORMALIZACIÓN DE ERRORES API (BACKWARD-COMPATIBLE) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1 Contrato base inmutable (no romper) Mantener obligatoriamente: success message data meta errors No eliminar ni renombrar claves existentes. 2.2 Extensión compatible hacia atrás Agregar de forma compatible: errors[].code como nuevo campo opcional recomendado. meta.requestId como nuevo campo opcional recomendado. errors[].userMessage opcional si se decide separar explícitamente del Message existente. Regla de rollout: Fase 1: emitir campos nuevos cuando estén disponibles, sin exigirlos en todos los endpoints. Fase 2: una vez adoptado frontend, elevar cobertura hasta 100%. Nunca romper consumidores antiguos que solo leen message y errors[].Message. 2.3 Semántica usuario vs técnica Convención recomendada: message: técnico resumido para soporte y observabilidad. errors[].Message: usuario final legible y accionable. errors[].code: identificador estable para soporte, QA y monitoreo. Seguridad: No exponer rutas físicas, stacktrace ni datos sensibles. Sí incluir requestId, idAlmacen, nombreGabinete en logs internos. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MAPEOS HTTP Y META.STATUS (SIN ROMPER ACTUAL) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Preservar mapeo actual del backend: validation -> HTTP 400 forbidden -> HTTP 403 not_found -> HTTP 404 business -> HTTP 409 error -> HTTP 500 Nota de compatibilidad crítica: No migrar business a HTTP 400 en esta fase porque rompe integración existente. Si frontend espera 400 para negocio en algunos módulos, manejar compatibilidad del lado frontend contemplando 400 y 409 como warning, sin cambiar backend vigente del componente delete. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ COMPATIBILIDAD FRONTEND TOAST ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Compatibilidad recomendada para evitar ruptura: toast.warning: HTTP 400 con validation HTTP 409 con business HTTP 401 autenticación/sesión toast.error: HTTP 403 HTTP 500 sin respuesta backend/red fallback inesperado Regla: No cambiar semántica HTTP actual del componente delete en esta entrega. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CATÁLOGO OFICIAL DE CÓDIGOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Prefijos: DEL-VAL-* DEL-BIZ-* DEL-OWN-* DEL-STO-* DEL-DB-* DEL-FS-* Códigos mínimos obligatorios: DEL-BIZ-SHARED-ACTIVE DEL-BIZ-PRODUCTION-RADICADO-ACTIVE DEL-FS-COMPENSATION-PERSISTED DEL-FS-COMPENSATION-FAILED Reglas: Mapping 1:1 causa-código. Códigos estables y versionados documentalmente. No reutilizar mismo código para causas distintas. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: Inicio request delete. Regla aplicada y resultado. Cierre fase DB. Cierre fase física. Compensación ejecutada. Logs Warning: Bloqueo funcional. Partial failure físico. Reconciliación requerida. Logs Error: Rule execution failure. Falla DB/rollback. Falla compensación. Campos obligatorios en logging estructurado: requestId idAlmacen nombreGabinete sourceModule ruleCode errorCode metaStatus durationMs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Casos mínimos: Shared activo bloquea con código correcto. Producción+radicado bloquea con código correcto. Compensación persistida en fallo físico parcial. Compensación fallida retorna código técnico correcto. requestId propagado correctamente en response/logs. Split técnico/usuario consistente. No exposición de paths físicos sensibles. No doble bloqueo para misma causal. No doble código para misma causal. Mapeo HTTP/meta.status intacto. Compatibilidad frontend warning/error preservada. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD/TEST OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build dotnet test Reportar: passed failed skipped warnings relevantes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 3 — DOCUMENTACIÓN TÉCNICA FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ruta objetivo: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\Arquitectura-Final\ Estructura de referencia: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\AlmacenamientoDocumental\Arquitectura-Final\ Para cada una de los servicios principales se debe construir su propio diagramas y arquitectura: Requerimiento para prompt: Identificar y documentar la arquitectura individual de las funciones/componentes más representativos del módulo D: \imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\EliminarDocumento\, incluyendo para cada componente su ruta exacta, responsabilidad, contratos de entrada/salida, dependencias, reglas de negocio, códigos de error asociados y su representación en diagramas de secuencia, clases, estados y casos de uso; como mínimo cubrir: EliminarDocumentoUseCase.ExecuteAsync, StorageDeleteOrchestrator.ExecuteAsync, StorageDeleteTransactionCoordinator.ExecuteAsync, StorageDeletePhysicalExecutor.ExecuteAsync, StorageDeleteCompensationService.ExecuteAsync, StorageDeleteAuditService.WriteAsync, StorageDeleteRestrictionPipeline.EvaluateAsync, StorageDeleteRestrictionDataProvider.ResolveSnapshotAsync, DeleteDocumentExistsRule.EvaluateAsync, DeleteOwnershipRule.EvaluateAsync, DeleteDocuarchiGabinetePermissionRule.EvaluateAsync, DeleteWorkflowStateRule.EvaluateAsync, DeleteExpedienteStateRule.EvaluateAsync, DeleteSignedDocumentRule.EvaluateAsync y DeleteSignedVersionsRule.EvaluateAsync, preservando compatibilidad con el contrato API actual y sin proponer cambios que rompan integración.` Para cada componente crear su propia carpeta con su documentación. Implementar la documentación de Arquitectura de la API  “EN TO END”. Archivos obligatorios: 01-Arquitectura-Final-Delete-StorageEngine.md 02-Diagrama-Secuencia-Delete.md 03-Diagrama-Clases-Delete.md 04-Diagrama-Estados-Delete.md 05-Matriz-Reglas-Prioridad-NoAmbiguedad.md 06-Catalogo-Codigos-Error-Delete.md 07-Observabilidad-Trazabilidad-Delete.md 08-Pruebas-Criterios-Cierre-Delete.md 09-Runbook-Soporte-Delete.md 10-ADR-Delete-StorageEngine.md Contenido obligatorio: Secuencia success/fail/partial. Clases reales y responsabilidades. Máquina de estados delete. Matriz de reglas con orden, dueño y código. Mapping HTTP -> meta.status -> frontend toast. Estrategia de compensación y reconciliación. Troubleshooting y runbook. FR/NFR + ADRs. Formato diagramas: Mermaid embebido en Markdown. Nombres alineados con clases/servicios reales. Debe actualizar la información del documento técnico de integración existente con la actualización de contratos si es necesario, citar los módulos permitidos para la eliminación de documentos,  especificar los tipos de restricciones  existentes para la eliminación y un ejemplo de cada uno de ellos, los ejemplos debe explicar a detalle el tipo de restricion. D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\SCRUM-215-Integracion-Frontend-Delete-StorageEngine.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: Reglas corregidas bloqueantes. Normalización de errores compatible hacia atrás. Compensación persistente. Tests actualizados. Documentación: Arquitectura final integral. Diagramas finales. Catálogo de errores. Runbook operativo. Observabilidad y trazabilidad. Reporte final: Archivos modificados. Resultado build/tests. Riesgos residuales. Checklist de cierre técnico. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Hallazgos funcionales cerrados. Contrato de errores normalizado sin ruptura de integración. Runtime validation robusta. Códigos de error estables y trazables. No ambigüedad entre reglas. Compatibilidad frontend preservada. Documentación final audit-ready completa. Build y tests en verde. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar cierre final de EliminarDocumento garantizando: Cierre funcional completo. Normalización enterprise de errores con compatibilidad total hacia atrás. Observabilidad y trazabilidad de soporte. Documentación arquitectónica final con diagramas Mermaid. Cero ruptura en contrato API/consumo frontend existente.
+El módulo `EliminarDocumento` tiene capacidad end-to-end (API -> reglas -> DB -> físico), pero mantiene brechas de cierre funcional y de operación:
 
-## Approach
+1. Reglas `DeleteSharedDocumentRule` y `DeleteProductionRadicadoRule` enriquecen snapshot, pero no son bloqueantes en escenarios activos.
+2. La compensación física actual es operativa por log y no deja evidencia persistente formal para reconciliación.
+3. El contrato de errores requiere normalización enterprise (códigos estables, separación mensaje usuario/técnico) sin romper compatibilidad frontend.
+4. La documentación técnica final del componente no está consolidada con arquitectura integral + diagramas por servicio representativo.
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-228-cierre-funcional-api-eliminar-documento.
+## Goals
+
+1. Cerrar hallazgos funcionales de eliminación sin regresión en flujos existentes.
+2. Normalizar errores de delete de forma backward-compatible con `AppResponses`.
+3. Consolidar arquitectura final audit-ready en `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/`.
+4. Documentar arquitectura individual de funciones representativas del módulo.
+
+## Non-Goals
+
+1. Cambiar contrato base de `AppResponses` (no se eliminan ni renombran campos existentes).
+2. Cambiar mapeo HTTP actual del backend delete (`validation=400`, `forbidden=403`, `not_found=404`, `business=409`, `error=500`).
+3. Reescribir flujo de almacenamiento documental fuera del alcance de delete.
+4. Introducir SQL manual o repositorios paralelos duplicados.
+
+## Architecture Overview
+
+### Current flow
+
+`DeleteDocumentoController` -> `EliminarDocumentoUseCase` -> `StorageDeleteRestrictionPipeline` -> `StorageDeleteOrchestrator` -> `StorageDeleteTransactionCoordinator` -> `StorageDeletePhysicalExecutor` -> `Compensation/Audit`.
+
+### Target flow changes
+
+1. Mantener la topología actual.
+2. Endurecer decisiones de bloqueo en reglas dedicadas:
+   - `DeleteSharedDocumentRule` (causal compartido activo).
+   - `DeleteProductionRadicadoRule` (causal producción+radicado activo).
+3. Extender fase física para persistir inconsistencia post-commit (compensación persistente auditable).
+4. Introducir normalizador de errores con códigos estables y extensión opcional de metadata.
+
+## Design Decisions
+
+### 1) Rule ownership and non-ambiguity
+
+- Cada causal de negocio debe tener una regla dueña única y un código único.
+- No se permite doble bloqueo de la misma causal en múltiples reglas.
+- Orden del pipeline se preserva; solo cambia la decisión en reglas afectadas.
+
+### 2) Backward-compatible error normalization
+
+- Se mantiene estructura base de respuesta:
+  - `success`, `message`, `data`, `meta`, `errors`.
+- Extensiones permitidas y opcionales:
+  - `errors[].code`
+  - `meta.requestId`
+  - `errors[].userMessage` (solo si se adopta en el módulo).
+- `message` puede contener diagnóstico técnico resumido.
+- `errors[].Message` conserva mensaje legible para usuario.
+- Nunca exponer rutas físicas reales ni stacktrace.
+
+### 3) Compensation persistence
+
+- Si falla delete físico parcial/total luego de commit DB:
+  1. Registrar auditoría estructurada.
+  2. Persistir inconsistencia de compensación mediante repositorio dedicado/reutilizable.
+- El mecanismo de persistencia exacto se define en Discovery (tabla existente vs tabla nueva), pero debe cumplir:
+  - trazabilidad por `requestId`, `idAlmacen`, `nombreGabinete`, `failedFiles`, `errorCode`, timestamp.
+
+### 4) XML índice expediente policy
+
+Se debe documentar e implementar una política explícita y única:
+
+1. `update_or_regenerate` en flujo delete, o
+2. `mark_for_reconciliation` con persistencia obligatoria.
+
+No se acepta estado ambiguo sin evidencia persistida.
+
+### 5) Documentation architecture final
+
+Crear carpeta:
+
+`Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/`
+
+Con paquete documental principal + anexos por componente representativo.
+
+## Representative Components for Individual Architecture
+
+Se documentará arquitectura individual (responsabilidad, contrato I/O, dependencias, reglas, códigos de error, diagramas) para:
+
+1. `EliminarDocumentoUseCase.ExecuteAsync`
+2. `StorageDeleteOrchestrator.ExecuteAsync`
+3. `StorageDeleteTransactionCoordinator.ExecuteAsync`
+4. `StorageDeletePhysicalExecutor.ExecuteAsync`
+5. `StorageDeleteCompensationService.ExecuteAsync`
+6. `StorageDeleteAuditService.WriteAsync`
+7. `StorageDeleteRestrictionPipeline.EvaluateAsync`
+8. `StorageDeleteRestrictionDataProvider.ResolveSnapshotAsync`
+9. `DeleteDocumentExistsRule.EvaluateAsync`
+10. `DeleteOwnershipRule.EvaluateAsync`
+11. `DeleteDocuarchiGabinetePermissionRule.EvaluateAsync`
+12. `DeleteWorkflowStateRule.EvaluateAsync`
+13. `DeleteExpedienteStateRule.EvaluateAsync`
+14. `DeleteSignedDocumentRule.EvaluateAsync`
+15. `DeleteSignedVersionsRule.EvaluateAsync`
+
+## Risks and Mitigations
+
+1. **Riesgo:** ruptura frontend por cambio de contrato.
+   - **Mitigación:** cambios solo aditivos/opcionales; mantener campos y status actuales.
+2. **Riesgo:** doble bloqueo por reglas superpuestas.
+   - **Mitigación:** matriz de dueños por causal + tests de no ambigüedad.
+3. **Riesgo:** inconsistencia post-commit sin seguimiento.
+   - **Mitigación:** compensación persistente + runbook.
+4. **Riesgo:** fuga de detalle sensible.
+   - **Mitigación:** sanitización obligatoria de mensajes.
+
+## Validation Strategy
+
+1. Unit tests de reglas bloqueantes nuevas/ajustadas.
+2. Unit tests de normalización de errores y compatibilidad.
+3. Unit/integration de compensación persistente.
+4. Pruebas de mapping HTTP/meta.status sin cambios de semántica.
+5. `dotnet build` y `dotnet test` con evidencia en reporte final.
