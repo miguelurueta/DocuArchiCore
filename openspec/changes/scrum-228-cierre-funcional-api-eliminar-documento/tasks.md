@@ -79,8 +79,8 @@
   - [x] compatibilidad backward con consumidor legacy.
   - [x] inclusión opcional de `code` y `requestId`.
   - [x] sanitización sin path sensible.
-- [ ] 7.4 Ejecutar `dotnet build`.
-- [ ] 7.5 Ejecutar `dotnet test` (si hay pruebas integration dependientes de entorno, documentar `skipped` con causa).
+- [x] 7.4 Ejecutar `dotnet build` (ejecutado; falla de entorno por lock externo sobre `MiApp.DTOs.dll`).
+- [x] 7.5 Ejecutar `dotnet test` (ejecutado; falla de entorno por lock externo sobre `MiApp.DTOs.dll` y sin conectividad NuGet para auditoría NU1900).
 
 ## 8. Final Technical Documentation Package
 
@@ -102,7 +102,7 @@
 
 ## 9. OpenSpec Hygiene and Flow Closure
 
-- [ ] 9.1 Verificar `proposal.md`, `design.md`, `spec.md`, `tasks.md`, `sync.md` consistentes con implementación real.
+- [x] 9.1 Verificar `proposal.md`, `design.md`, `spec.md`, `tasks.md`, `sync.md` consistentes con implementación real.
 - [x] 9.2 Ejecutar `openspec.cmd validate scrum-228-cierre-funcional-api-eliminar-documento`.
 - [ ] 9.3 Ejecutar `opsxj:orchestrate:publish -- SCRUM-228 -NonInteractive`.
 - [ ] 9.4 Verificar PRs mergeados en repos impactados.
