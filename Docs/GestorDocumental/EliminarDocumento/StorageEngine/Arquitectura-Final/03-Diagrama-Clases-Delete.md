@@ -1,13 +1,26 @@
-# Diagrama de Clases Delete
+# Diagrama de Clases Delete (Detallado)
 
 ```mermaid
 classDiagram
     class DeleteDocumentoController {
-      +EliminarDocumento(idAlmacen, nombreGabinete, sourceModule)
+      +EliminarDocumento(long idAlmacen, string nombreGabinete, string sourceModule)
+      -BuildValidationResponse(...)
     }
 
     class EliminarDocumentoUseCase {
-      +ExecuteAsync(StorageDeleteRequest) AppResponses
+      +ExecuteAsync(StorageDeleteRequest) AppResponses~StorageDeleteResult~
+      -MapErrorTypeToMetaStatus(...)
+      -MapMetaStatusToHttpStatus(...)
+      -SanitizeTechnicalMessage(...)
+    }
+
+    class StorageDeleteRequest {
+      +long IdAlmacen
+      +string NombreGabinete
+      +string SourceModule
+      +long UsuarioId
+      +string DefaultDbAlias
+      +string RequestId
     }
 
     class StorageDeleteRestrictionPipeline {
@@ -16,50 +29,116 @@ classDiagram
 
     class IStorageDeleteRestriction {
       <<interface>>
-      +Order int
-      +Code string
-      +EvaluateAsync(context) StorageDeleteRestrictionResult
+      +int Order
+      +string Code
+      +EvaluateAsync(StorageDeleteRestrictionContext) StorageDeleteRestrictionResult
+    }
+
+    class StorageDeleteRestrictionContext {
+      +long IdAlmacen
+      +string NombreGabinete
+      +string SourceModule
+      +long UsuarioId
+      +string DefaultDbAlias
+      +string RequestId
+      +StorageDeleteSnapshot Snapshot
+    }
+
+    class StorageDeleteSnapshot {
+      +bool HasSharedDocumentRelation
+      +bool IsSharedDocumentRecordActive
+      +bool HasProduccionRecord
+      +bool HasRadicadoRelacion
+      +string LastOperation
+      +string DocumentOwnerLogin
     }
 
     class StorageDeleteOrchestrator {
-      +ExecuteAsync(context) StorageDeleteTransactionResult
+      +ExecuteAsync(...) StorageDeleteResult
     }
 
     class StorageDeleteTransactionCoordinator {
-      +ExecuteAsync(context) StorageDeleteTransactionResult
+      +ExecuteAsync(...) StorageDeleteTransactionResult
     }
 
-    class StorageDeletePhysicalExecutor {
+    class StorageDeleteMutationReport {
+      +long IdAlmacen
+      +string NombreGabinete
+      +long ExpedienteId
+      +bool DbCommitSuccess
+      +bool ReadyForPhysicalPhase
+      +list PhysicalCandidates
+    }
+
+    class IStorageDeletePhysicalExecutor {
+      <<interface>>
       +ExecuteAsync(context, report) StorageDeletePhysicalResult
     }
 
-    class StorageDeleteCompensationService {
+    class StorageDeletePhysicalResult {
+      +bool Success
+      +bool CompensationExecuted
+      +bool XmlIndexReconciliationMarked
+      +string ErrorCode
+    }
+
+    class IStorageDeleteCompensationService {
+      <<interface>>
       +ExecuteAsync(context, report, errorCode, failedFiles) bool
     }
 
-    class StorageDeleteCompensationRepository {
-      +WriteEvidenceAsync(evidence, defaultDbAlias) bool
+    class IStorageDeleteCompensationRepository {
+      <<interface>>
+      +WriteEvidenceAsync(StorageDeleteCompensationEvidence, alias) bool
     }
 
-    class StorageDeleteRequest
-    class StorageDeleteRestrictionContext
-    class StorageDeleteSnapshot
-    class StorageDeleteRestrictionResult
-    class StorageDeleteTransactionResult
-    class StorageDeleteMutationReport
-    class StorageDeletePhysicalResult
+    class StorageDeleteCompensationEvidence {
+      +string RequestId
+      +long IdAlmacen
+      +string NombreGabinete
+      +string SourceModule
+      +string ErrorCode
+      +string FailedFilesJson
+      +datetime CreatedAt
+    }
+
+    class AppResponses~T~ {
+      +bool success
+      +string message
+      +T data
+      +AppMeta meta
+      +List~AppError~ errors
+    }
+
+    class AppMeta {
+      +string Status
+      +string RequestId
+    }
+
+    class AppError {
+      +string Type
+      +string Message
+      +string Field
+      +string Code
+      +string UserMessage
+    }
 
     DeleteDocumentoController --> EliminarDocumentoUseCase
-    EliminarDocumentoUseCase --> StorageDeleteRestrictionPipeline
-    EliminarDocumentoUseCase --> StorageDeleteOrchestrator
-    StorageDeleteRestrictionPipeline --> IStorageDeleteRestriction
-    StorageDeleteOrchestrator --> StorageDeleteTransactionCoordinator
-    StorageDeleteOrchestrator --> StorageDeletePhysicalExecutor
-    StorageDeletePhysicalExecutor --> StorageDeleteCompensationService
-    StorageDeleteCompensationService --> StorageDeleteCompensationRepository
     EliminarDocumentoUseCase --> StorageDeleteRequest
+    EliminarDocumentoUseCase --> StorageDeleteRestrictionPipeline
+    StorageDeleteRestrictionPipeline --> IStorageDeleteRestriction
     StorageDeleteRestrictionPipeline --> StorageDeleteRestrictionContext
     StorageDeleteRestrictionContext --> StorageDeleteSnapshot
-    StorageDeleteOrchestrator --> StorageDeleteMutationReport
-    StorageDeletePhysicalExecutor --> StorageDeletePhysicalResult
+
+    EliminarDocumentoUseCase --> StorageDeleteOrchestrator
+    StorageDeleteOrchestrator --> StorageDeleteTransactionCoordinator
+    StorageDeleteTransactionCoordinator --> StorageDeleteMutationReport
+    StorageDeleteOrchestrator --> IStorageDeletePhysicalExecutor
+    IStorageDeletePhysicalExecutor --> IStorageDeleteCompensationService
+    IStorageDeleteCompensationService --> IStorageDeleteCompensationRepository
+    IStorageDeleteCompensationRepository --> StorageDeleteCompensationEvidence
+
+    EliminarDocumentoUseCase --> AppResponses~T~
+    AppResponses~T~ --> AppMeta
+    AppResponses~T~ --> AppError
 ```
