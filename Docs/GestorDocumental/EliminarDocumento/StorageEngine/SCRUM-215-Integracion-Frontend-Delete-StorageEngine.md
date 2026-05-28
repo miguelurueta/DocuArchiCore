@@ -73,3 +73,29 @@ Se conserva la forma base:
 3. `403` -> error.
 4. `409 business` -> warning.
 5. `500 error` o sin respuesta backend -> error.
+
+## Matriz Front (Code -> Toast)
+
+| Code | HTTP | meta.status | Toast | Mensaje a mostrar |
+|---|---:|---|---|---|
+| `DELETE_RUNTIME_INVALID` | 400 | `validation` | `warning` | `errors[0].UserMessage` |
+| `DELETE_NOT_FOUND` | 404 | `not_found` | `error` | `errors[0].UserMessage` |
+| `DELETE_ALREADY_REMOVED` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DEL-BIZ-SHARED-ACTIVE` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DELETE_FORBIDDEN_OWNER` | 403 | `forbidden` | `error` | `errors[0].UserMessage` |
+| `DELETE_WORKFLOW_BLOCKED` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DELETE_RADICADO_INVENTORY_BLOCKED` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DELETE_EXPEDIENTE_BLOCKED` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DELETE_SIGNED_DOCUMENT_BLOCKED` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DELETE_SIGNED_VERSIONS_BLOCKED` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DELETE_SNAPSHOT_INCONSISTENT` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DEL-FS-COMPENSATION-PERSISTED` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DEL-FS-COMPENSATION-FAILED` | 500 | `error` | `error` | `errors[0].UserMessage` |
+| `DEL-INT-UNEXPECTED` | 500 | `error` | `error` | `message` |
+
+## Fallback estricto recomendado
+1. Si existe `errors[0].UserMessage`, usar ese valor.
+2. Si no existe `UserMessage`, usar `errors[0].Message`.
+3. Si no existe `errors[]`, usar `message`.
+4. Nunca mostrar rutas físicas ni stacktrace aunque vengan en `message`.
