@@ -1,64 +1,109 @@
 # Arquitectura Final Delete StorageEngine
 
 ## Objetivo
-Definir arquitectura final del componente `EliminarDocumento` con cierre funcional, normalización de errores y trazabilidad operativa.
+Definir la arquitectura final del componente `EliminarDocumento` con cierre funcional, normalización de errores y trazabilidad operativa end-to-end.
+
+## Alcance arquitectónico
+1. Entrada API (`DeleteDocumentoController`) con validación de borde y contrato estable.
+2. Orquestación de negocio (`EliminarDocumentoUseCase`) con pipeline de restricciones.
+3. Ejecución transaccional DB (`StorageDeleteTransactionCoordinator`).
+4. Ejecución física (`StorageDeletePhysicalExecutor`) y compensación persistente.
+5. Salida compatible `AppResponses` (`success/message/data/meta/errors`) con extensiones aditivas.
 
 ## Flujo macro
-1. API recibe request y valida borde.
-2. UseCase ejecuta pipeline de restricciones.
-3. Si pasa restricciones, ejecuta orquestador DB+FS.
-4. Si falla fase física post-commit, ejecuta compensación persistente.
-5. Responde contrato `AppResponses` compatible hacia frontend.
+1. API recibe request y valida `idAlmacen`, `nombreGabinete`, `sourceModule`.
+2. UseCase crea `StorageDeleteRestrictionContext` y ejecuta `StorageDeleteRestrictionPipeline`.
+3. Si bloquea una regla, retorna respuesta controlada con código funcional.
+4. Si permite, ejecuta orquestador DB+FS.
+5. Si falla fase física post-commit, ejecuta compensación y persiste evidencia.
+6. Responde contrato compatible hacia frontend.
+
+## Diagrama general detallado (componentes)
+```mermaid
+flowchart LR
+    FE[Frontend / Workbench] --> API[DeleteDocumentoController\nDocuArchi.Api]
+    API --> UC[EliminarDocumentoUseCase\nMiApp.Services]
+
+    UC --> RP[StorageDeleteRestrictionPipeline]
+    RP --> R1[DeleteDocumentExistsRule]
+    RP --> R2[DeleteAlreadyRemovedRule]
+    RP --> R3[DeleteOwnershipRule]
+    RP --> R4[DeleteDocuarchiGabinetePermissionRule]
+    RP --> R5[DeleteSharedDocumentRule]
+    RP --> R6[DeleteProductionRadicadoRule]
+    RP --> R7[DeleteWorkflowStateRule]
+    RP --> R8[DeleteExpedienteStateRule]
+    RP --> R9[DeleteSignedDocumentRule]
+    RP --> R10[DeleteSignedVersionsRule]
+
+    RP --> DP[IStorageDeleteRestrictionDataProvider]
+    DP --> LR[IStorageDeleteLookupRepository\nMiApp.Repository]
+    LR --> DB1[(system1)]
+    LR --> DB2[(gabinete dinámico)]
+    LR --> DB3[(logdocuarchi)]
+    LR --> DB4[(permisos_usuarios_gabinetes)]
+
+    UC --> ORQ[StorageDeleteOrchestrator]
+    ORQ --> TX[StorageDeleteTransactionCoordinator]
+    TX --> WR[Write Repositories]
+    WR --> DBTX[(DB Transaccional)]
+
+    ORQ --> FS[StorageDeletePhysicalExecutor]
+    FS --> PATH[StoragePathResolver/PhysicalPathService]
+    FS --> CMP[IStorageDeleteCompensationService]
+    CMP --> CR[IStorageDeleteCompensationRepository]
+    CR --> DBC[(ra_log_sotorage_compensacion)]
+    FS --> AUD[IStorageDeleteAuditService]
+
+    UC --> RESP[AppResponses + AppError]
+    RESP --> FE
+```
+
+## Diagrama de actividad detallado (fases y decisión)
+```mermaid
+flowchart TD
+    A[Request DELETE] --> B{Validación borde API}
+    B -- inválido --> B1[400 validation\nmeta.status=validation]
+    B -- válido --> C[Build StorageDeleteRequest]
+
+    C --> D[Execute RestrictionPipeline]
+    D --> E{CanDelete}
+    E -- false --> E1[Map code -> status/http\nmessage técnico + errors user]
+    E1 --> Z[Respuesta controlada]
+
+    E -- true --> F[Execute TransactionCoordinator]
+    F --> G{DB Commit OK}
+    G -- no --> G1[Error DB\n409/500]
+    G1 --> Z
+
+    G -- yes --> H[Execute PhysicalExecutor]
+    H --> I{FS OK}
+    I -- yes --> I1[Delete success\n200]
+    I1 --> Z
+
+    I -- no --> J[Execute CompensationService]
+    J --> K{Evidence persisted}
+    K -- yes --> K1[DEL-FS-COMPENSATION-PERSISTED\nstatus business]
+    K -- no --> K2[DEL-FS-COMPENSATION-FAILED\nstatus error]
+    K1 --> Z
+    K2 --> Z
+```
 
 ## Componentes y rutas
 1. `DeleteDocumentoController`
    - Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchi.Api/Controllers/GestorDocumental/EliminarDocumento/DeleteDocumentoController.cs`
-   - Entrada: route/query/claims.
-   - Salida: `ActionResult<AppResponses<StorageDeleteResult?>>`.
 2. `EliminarDocumentoUseCase`
    - Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/EliminarDocumentoUseCase.cs`
-   - Entrada: `StorageDeleteRequest`.
-   - Salida: `AppResponses<StorageDeleteResult?>`.
 3. `StorageDeleteRestrictionPipeline`
    - Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/StorageDeleteRestrictionPipeline.cs`
-   - Entrada: `StorageDeleteRestrictionContext`.
-   - Salida: `StorageDeleteRestrictionResult`.
-4. `DeleteDocumentExistsRule`
-   - Ruta: `.../Restriction/Rules/DeleteDocumentExistsRule.cs`
-   - Dueña causal: `DELETE_NOT_FOUND`.
-5. `DeleteAlreadyRemovedRule`
-   - Ruta: `.../Restriction/Rules/DeleteAlreadyRemovedRule.cs`
-   - Dueña causal: `DELETE_ALREADY_REMOVED`.
-6. `DeleteSharedDocumentRule`
-   - Ruta: `.../Restriction/Rules/DeleteSharedDocumentRule.cs`
-   - Dueña causal: `DEL-BIZ-SHARED-ACTIVE`.
-7. `DeleteProductionRadicadoRule`
-   - Ruta: `.../Restriction/Rules/DeleteProductionRadicadoRule.cs`
-   - Dueña causal: `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`.
-8. `DeleteOwnershipRule`
-   - Ruta: `.../Restriction/Rules/DeleteOwnershipRule.cs`
-   - Dueña causal: `DELETE_FORBIDDEN_OWNER`.
-9. `DeleteDocuarchiGabinetePermissionRule`
-   - Ruta: `.../Restriction/Rules/DeleteDocuarchiGabinetePermissionRule.cs`
-   - Dueña causal: permisos `DA_CONSULTA_LIBRE`.
-10. `DeleteWorkflowStateRule`
-   - Ruta: `.../Restriction/Rules/DeleteWorkflowStateRule.cs`
-   - Dueña causal: `DELETE_WORKFLOW_BLOCKED`.
-11. `DeleteExpedienteStateRule`
-   - Ruta: `.../Restriction/Rules/DeleteExpedienteStateRule.cs`
-   - Dueña causal: `DELETE_EXPEDIENTE_BLOCKED`.
-12. `DeleteSignedDocumentRule`
-   - Ruta: `.../Restriction/Rules/DeleteSignedDocumentRule.cs`
-   - Dueña causal: `DELETE_SIGNED_DOCUMENT_BLOCKED`.
-13. `DeleteSignedVersionsRule`
-   - Ruta: `.../Restriction/Rules/DeleteSignedVersionsRule.cs`
-   - Dueña causal: `DELETE_SIGNED_VERSIONS_BLOCKED`.
-14. `StorageDeleteTransactionCoordinator`
-   - Ruta: `.../Transaction/StorageDeleteTransactionCoordinator.cs`
-   - Ejecuta fase transaccional DB.
-15. `StorageDeletePhysicalExecutor`
-   - Ruta: `.../Physical/IStorageDeletePhysicalExecutor.cs`
-   - Ejecuta fase física y aplica política XML índice expediente `mark_for_reconciliation`.
+4. `StorageDeleteTransactionCoordinator`
+   - Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/Transaction/StorageDeleteTransactionCoordinator.cs`
+5. `IStorageDeletePhysicalExecutor`
+   - Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/Physical/IStorageDeletePhysicalExecutor.cs`
+6. `IStorageDeleteCompensationService`
+   - Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/EliminarDocumento/Physical/IStorageDeleteCompensationService.cs`
+7. `IStorageDeleteCompensationRepository`
+   - Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteCompensationRepository.cs`
 
 ## Reglas de compatibilidad
 1. No cambia forma base: `success`, `message`, `data`, `meta`, `errors`.

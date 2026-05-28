@@ -1,33 +1,52 @@
-# Diagrama de Estados Delete
+# Diagrama de Estados Delete (Detallado)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Recibido
-    Recibido --> RechazadoValidation: request inválido
-    Recibido --> EvaluandoRestricciones
+    [*] --> RequestRecibido
 
-    EvaluandoRestricciones --> BloqueadoNotFound: DELETE_NOT_FOUND
-    EvaluandoRestricciones --> BloqueadoForbidden: DELETE_FORBIDDEN_OWNER
-    EvaluandoRestricciones --> BloqueadoBusiness: DEL-BIZ-* / DELETE_*
-    EvaluandoRestricciones --> AprobadoRestricciones: CanDelete=true
+    RequestRecibido --> ValidationRejected: payload inválido / módulo inválido
+    RequestRecibido --> RestrictionEvaluating: payload válido
 
-    AprobadoRestricciones --> EjecutandoDB
-    EjecutandoDB --> FalloDB: DELETE_DB_*
-    EjecutandoDB --> CommitDB
+    RestrictionEvaluating --> BlockedNotFound: DELETE_NOT_FOUND
+    RestrictionEvaluating --> BlockedAlreadyRemoved: DELETE_ALREADY_REMOVED
+    RestrictionEvaluating --> BlockedOwner: DELETE_FORBIDDEN_OWNER
+    RestrictionEvaluating --> BlockedPermission: DELETE_DA_GABINETE_PERMISSION_DENIED
+    RestrictionEvaluating --> BlockedShared: DEL-BIZ-SHARED-ACTIVE
+    RestrictionEvaluating --> BlockedProdRadicado: DEL-BIZ-PRODUCTION-RADICADO-ACTIVE
+    RestrictionEvaluating --> BlockedWorkflow: DELETE_WORKFLOW_BLOCKED
+    RestrictionEvaluating --> BlockedExpediente: DELETE_EXPEDIENTE_BLOCKED
+    RestrictionEvaluating --> BlockedSigned: DELETE_SIGNED_DOCUMENT_BLOCKED
+    RestrictionEvaluating --> BlockedSignedVersions: DELETE_SIGNED_VERSIONS_BLOCKED
+    RestrictionEvaluating --> RestrictionApproved: CanDelete=true
 
-    CommitDB --> EjecutandoFS
-    EjecutandoFS --> ExitoTotal: DELETE_OK
-    EjecutandoFS --> FalloFisico: DELETE_PHYSICAL_* / DEL-FS-*
+    RestrictionApproved --> DbTransactionRunning
+    DbTransactionRunning --> DbFailed: DELETE_DB_*
+    DbTransactionRunning --> DbCommitted
 
-    FalloFisico --> CompensacionPersistida: DEL-FS-COMPENSATION-PERSISTED
-    FalloFisico --> CompensacionFallida: DEL-FS-COMPENSATION-FAILED
+    DbCommitted --> PhysicalRunning
+    PhysicalRunning --> PhysicalSuccess: DELETE_OK
+    PhysicalRunning --> PhysicalFailure: DELETE_PHYSICAL_* / DEL-FS-*
 
-    RechazadoValidation --> [*]
-    BloqueadoNotFound --> [*]
-    BloqueadoForbidden --> [*]
-    BloqueadoBusiness --> [*]
-    FalloDB --> [*]
-    ExitoTotal --> [*]
-    CompensacionPersistida --> [*]
-    CompensacionFallida --> [*]
+    PhysicalFailure --> CompensationPersisted: DEL-FS-COMPENSATION-PERSISTED
+    PhysicalFailure --> CompensationFailed: DEL-FS-COMPENSATION-FAILED
+
+    DbCommitted --> XmlIndexPolicy
+    XmlIndexPolicy --> XmlMarked: DEL-FS-XML-INDEX-RECONCILE
+    XmlIndexPolicy --> XmlSkipped: expediente no aplica
+
+    ValidationRejected --> [*]
+    BlockedNotFound --> [*]
+    BlockedAlreadyRemoved --> [*]
+    BlockedOwner --> [*]
+    BlockedPermission --> [*]
+    BlockedShared --> [*]
+    BlockedProdRadicado --> [*]
+    BlockedWorkflow --> [*]
+    BlockedExpediente --> [*]
+    BlockedSigned --> [*]
+    BlockedSignedVersions --> [*]
+    DbFailed --> [*]
+    PhysicalSuccess --> [*]
+    CompensationPersisted --> [*]
+    CompensationFailed --> [*]
 ```
