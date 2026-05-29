@@ -140,10 +140,62 @@ The agent MUST generate machine-readable and human-readable reports.
 - **THEN** `reports/api-probe-{timestamp}.report.html` is created
 - **AND** it includes summary, endpoint table, state filters, critical errors and basic metrics
 
-### Requirement: Future flow guidance
-The MVP documentation MUST explain how future business flows are expected to work without implementing them.
+### Requirement: Generic flow guidance
+The documentation MUST explain how business flows work through generic inference or declarative configuration.
 
-#### Scenario: Almacenamiento documental guidance documented
+#### Scenario: Storage-like guidance documented
 - **WHEN** a reviewer opens `Tools/e2e-agent/README.md`
-- **THEN** it explains the future flow shape `init upload -> upload chunk -> status -> complete -> almacenar documento`
-- **AND** states that upload binary, BD lookup, cleanup and concurrency are outside the MVP
+- **THEN** it explains that `almacenamiento-documental` is an inferable/declarative example, not a hardcoded flow
+- **AND** documents the generic `--flow auto` command
+
+### Requirement: Generic automatic flow command
+The agent MUST provide an automatic command compatible with the repository requirement model without requiring a hardcoded business flow.
+
+#### Scenario: Flow command is available
+- **WHEN** a user runs `npm run e2e-agent -- --config config.local.json --flow auto --env local --no-interactive`
+- **THEN** the CLI authenticates with JWT
+- **AND** discovers endpoints from Swagger/OpenAPI
+- **AND** builds a generic executable plan or reports why the plan needs input
+- **AND** writes JSON and HTML reports
+
+### Requirement: Generic flow planning
+The agent MUST infer flow candidates from OpenAPI metadata and optional local configuration.
+
+#### Scenario: Flow is inferred from endpoint relationships
+- **WHEN** endpoints share path prefixes, IDs, request fields or response fields
+- **THEN** the planner proposes ordered steps
+- **AND** maps response values from previous steps into later path/query/body inputs
+
+#### Scenario: Flow is ambiguous
+- **WHEN** required parameters cannot be inferred safely
+- **THEN** the flow is marked `needs_input`
+- **AND** the report includes missing fields and suggested config entries
+
+#### Scenario: Mutating steps are protected
+- **WHEN** a flow contains `POST`, `PUT`, `PATCH` or `DELETE`
+- **THEN** execution requires explicit config permission for mutating/destructive methods
+- **AND** blocked steps are reported without being executed
+
+### Requirement: Flow fixtures
+The agent MUST provide generic fixture support for endpoints that require files or binary bodies.
+
+#### Scenario: File fixture metadata is generated
+- **WHEN** a flow step declares or infers a file/body fixture
+- **THEN** the agent reads fixture path, file name, extension, byte length and SHA256
+- **AND** sends binary content only when the content type and mutation policy are allowed
+
+### Requirement: Business rule matrix reporting
+The agent MUST report declarative non-destructive business-rule matrices when configured for an endpoint.
+
+#### Scenario: Rules are reported without destructive execution
+- **WHEN** a flow report is generated
+- **THEN** the report includes configured business rules with expected HTTP status and data requirements
+- **AND** rules without concrete data are marked `not_executed`
+
+### Requirement: Concurrency reporting
+The agent MUST support basic concurrency execution for configured flows.
+
+#### Scenario: Flow concurrency is requested
+- **WHEN** the user runs with `--concurrency <n>` and `--duration <seconds>`
+- **THEN** the agent runs flow iterations in parallel workers
+- **AND** reports total requests, successful requests, failed requests, error rate, requests per second and latency percentiles

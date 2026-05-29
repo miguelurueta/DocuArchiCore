@@ -95,6 +95,28 @@ function validateConfig(config) {
   config.probe.failOnUnexpected500 = config.probe.failOnUnexpected500 !== false;
   config.probe.denylistEndpoints = config.probe.denylistEndpoints || [];
   config.probe.allowlistEndpoints = config.probe.allowlistEndpoints || [];
+
+  config.flow = config.flow || {};
+  config.flow.allowMutations = config.flow.allowMutations === true;
+  config.flow.allowDestructiveMethods = config.flow.allowDestructiveMethods === true;
+  config.flow.defaultMode = config.flow.defaultMode || 'auto';
+  config.flow.maxSteps = Number(config.flow.maxSteps || 25);
+  config.flow.stopOnFailure = config.flow.stopOnFailure !== false;
+  config.flow.requestDelayMs = Number(config.flow.requestDelayMs || 0);
+  if (!Number.isFinite(config.flow.maxSteps) || config.flow.maxSteps <= 0) {
+    throw new ConfigError('flow.maxSteps must be greater than zero');
+  }
+  if (!Number.isFinite(config.flow.requestDelayMs) || config.flow.requestDelayMs < 0) {
+    throw new ConfigError('flow.requestDelayMs must be zero or greater');
+  }
+  config.flows = config.flows || {};
+  config.fixtures = config.fixtures || { files: {} };
+  config.fixtures.files = config.fixtures.files || {};
+  config.defaults = config.defaults || {};
+  config.businessRules = config.businessRules || [];
+  if (!Array.isArray(config.businessRules)) {
+    throw new ConfigError('businessRules must be an array');
+  }
 }
 
 module.exports = {

@@ -5,6 +5,7 @@
   "description": "Technical E2E probe agent for DocuArchi.Api",
   "type": "commonjs",
   "scripts": {
+    "e2e-agent": "node src/cli.js e2e-agent",
     "probe": "node src/cli.js probe",
     "test": "node --test"
   },

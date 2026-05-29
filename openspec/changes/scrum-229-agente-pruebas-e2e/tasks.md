@@ -1,7 +1,7 @@
 ## 1. Discovery and Alignment
 
 - [x] 1.1 Revisar `Docs/Architecture/AgentePruebasE2E/README.md` y `01-PROMPT-MVP-Probe-Tecnico.md`.
-- [x] 1.2 Confirmar que el alcance de SCRUM-229 es solo MVP tecnico sin BD, concurrencia ni flujos reales complejos.
+- [x] 1.2 Confirmar alcance inicial MVP tecnico y refinamiento posterior a motor generico sin BD directa obligatoria.
 - [x] 1.3 Confirmar que el script debe residir en `Tools/e2e-agent`.
 - [x] 1.4 Validar que Node.js y `npm.cmd` estan disponibles en el entorno Windows.
 
@@ -93,6 +93,37 @@
 - [x] 12.1 Documentar comandos con `npm` y `npm.cmd`.
 - [x] 12.2 Documentar configuracion local y variables `E2E_USER`/`E2E_PASSWORD`.
 - [x] 12.3 Documentar dry-run, clasificaciones, exit codes y seguridad.
-- [x] 12.4 Documentar guia futura de flujo `almacenamiento-documental` sin implementarlo.
+- [x] 12.4 Documentar almacenamiento como ejemplo de flow inferible/declarativo, no como flow hardcodeado.
 - [x] 12.5 Ejecutar pruebas del agente.
 - [x] 12.6 Ejecutar `openspec.cmd validate scrum-229-agente-pruebas-e2e`.
+
+## 13. Scope Refinement to Full Requirement Model
+
+- [x] 13.1 Refinar `proposal.md` para dejar claro el alcance extendido posterior al MVP tecnico.
+- [x] 13.2 Refinar `design.md` con comandos `e2e-agent`, flows, fixtures, concurrencia y reportes extendidos.
+- [x] 13.3 Refinar `spec.md` con requisitos de flow automatico, almacenamiento, fixtures, matriz de reglas y concurrencia.
+
+## 14. Generic Flow Command and Planner
+
+- [x] 14.1 Agregar script `e2e-agent` y opciones CLI `--flow`, `--env`, `--no-interactive`, `--concurrency`, `--duration`.
+- [x] 14.2 Implementar `flowPlanner.js` para inferir flow candidates desde Swagger/OpenAPI.
+- [x] 14.3 Implementar `flowRegistry.js` para cargar flows declarativos opcionales desde config.
+- [x] 14.4 Implementar `flowRunner.js` generico para ejecutar planes, mapear outputs a inputs y respetar politicas de mutacion.
+- [x] 14.5 Registrar recursos creados, pasos ejecutados y campos faltantes sin hardcodear controllers.
+
+## 15. Fixtures, Rules and Concurrency
+
+- [x] 15.1 Agregar soporte de fixtures genericos bajo `Tools/e2e-agent/fixtures/files`.
+- [x] 15.2 Implementar calculo de metadata de fixture y SHA256.
+- [x] 15.3 Implementar soporte de matrices declarativas no destructivas por endpoint.
+- [x] 15.4 Implementar runner de concurrencia basica para probes o flows genericos.
+- [x] 15.5 Calcular metricas: total, exitosos, fallidos, error rate, RPS, promedio, p50, p90, p95, p99 y max.
+
+## 16. Extended Reporting and Docs
+
+- [x] 16.1 Extender reporte JSON con `flow`, `context`, `createdResources`, `steps`, `businessRuleValidations`, `concurrency`, `recommendations`.
+- [x] 16.2 Extender reporte HTML para mostrar steps, reglas y concurrencia.
+- [x] 16.3 Actualizar `config.local.example.json` con seccion generica opcional de `flows`, politicas de mutacion y fixtures.
+- [x] 16.4 Actualizar README y docs de configuracion/almacenamiento explicando que almacenamiento es ejemplo inferible/configurable, no flujo fijo.
+- [x] 16.5 Agregar pruebas unitarias para flow bloqueado, metadata fixture, reglas y concurrencia.
+- [x] 16.6 Ejecutar pruebas y validacion OpenSpec.

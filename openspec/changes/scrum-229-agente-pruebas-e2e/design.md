@@ -25,6 +25,11 @@ Tools/e2e-agent
     cli.js
     config.js
     auth.js
+    flowRunner.js
+    flowPlanner.js
+    flowRegistry.js
+    concurrencyRunner.js
+    businessRules.js
     openapi.js
     payloadFactory.js
     probeRunner.js
@@ -33,6 +38,8 @@ Tools/e2e-agent
     masking.js
     utils.js
   reports/
+  fixtures/
+    files/
 ```
 
 ### Component responsibilities
@@ -42,6 +49,11 @@ Tools/e2e-agent
 | `cli.js` | Parsear argumentos, coordinar flujo y exit codes. |
 | `config.js` | Cargar JSON, resolver variables de entorno, validar runtime. |
 | `auth.js` | Ejecutar login, resolver `tokenPath`, mantener JWT en memoria. |
+| `flowPlanner.js` | Inferir un plan de pasos desde Swagger/OpenAPI y configuracion opcional. |
+| `flowRegistry.js` | Resolver definiciones de flujo declarativas sin hardcodear controllers. |
+| `flowRunner.js` | Ejecutar planes genericos: parametros, payloads, extraccion de IDs y pasos encadenados. |
+| `concurrencyRunner.js` | Ejecutar probes o flows genericos en paralelo y calcular metricas. |
+| `businessRules.js` | Cargar matrices declarativas de reglas no destructivas para endpoints criticos. |
 | `openapi.js` | Leer Swagger/OpenAPI y normalizar endpoints. |
 | `payloadFactory.js` | Generar path/query/body minimos desde schemas. |
 | `probeRunner.js` | Ejecutar probes, respetar dry-run, denylist y metodos destructivos. |
@@ -120,6 +132,18 @@ Dry-run:
 
 ```bash
 npm.cmd --prefix Tools/e2e-agent run probe -- --config config.local.json --dry-run
+```
+
+Full agent command:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --env local --no-interactive
+```
+
+Concurrency:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --concurrency 20 --duration 30s --no-interactive
 ```
 
 ## Probe Strategy
@@ -217,7 +241,7 @@ Supported in MVP:
 - `application/json`
 - `text/plain`
 
-Classify as `unsupported_content_type` unless explicitly allowed in a future flow:
+Classify as `unsupported_content_type` unless explicitly allowed by a declared/generic flow policy:
 
 - `multipart/form-data`
 - `application/octet-stream`
@@ -302,23 +326,53 @@ HTML report MUST include:
 - critical errors,
 - basic metrics.
 
-## Future Extension Guidance
+## Generic flow execution
 
-The MVP README MUST include a documented example of how a future business flow would work for `almacenamiento-documental`, but the flow is not implemented in this change.
+JWT is the only fixed step. After login, the agent MUST build a generic flow plan using:
 
-Future flow shape:
+```text
+OpenAPI paths
+HTTP methods
+path/query params
+request/response schemas
+operationId/tags
+response values extracted from previous steps
+optional declarative config
+```
+
+The flow planner MUST NOT require a hardcoded controller implementation. For example, a storage-like flow can be inferred when endpoints expose route patterns such as:
+
+```text
+init -> chunk/upload -> status -> complete -> final POST
+```
+
+If inference is ambiguous, the agent MUST mark the plan as `needs_input` or use an optional flow definition from config. Mutating or destructive steps MUST require explicit local configuration such as `allowMutations=true` or `allowDestructiveMethods=true`.
+
+## Concurrency execution
+
+When `--concurrency` is greater than `1`, the agent MUST run the selected generic probe or flow plan in parallel for the requested duration or at least one iteration per worker. The report MUST include total requests, successful/failed requests, error rate, requests per second and latency percentiles.
+
+## Business rule matrix
+
+The agent MUST support declarative business-rule matrices per endpoint. These matrices are not required to be hardcoded in code; they MAY live in config/docs and are reported as `not_executed` until the agent has safe input data.
+
+## Implemented generic flow guidance
+
+The README MUST explain that business flows are handled by the generic planner or by declarative config, not by hardcoded controller modules.
+
+A storage-like flow is an example of an inferable/declarative shape:
 
 ```text
 init upload -> upload chunk -> status -> complete -> almacenar documento
 ```
 
-The example should explain that users run commands such as:
+The documented command MUST use the generic flow engine:
 
 ```bash
-npm run e2e-agent -- --flow almacenamiento-documental --env local
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --dry-run
 ```
 
-and that the agent should eventually infer IDs from previous responses instead of requiring prompts per flow.
+If inference is ambiguous, the agent reports `needs_input` and recommendations for defaults or declarative flow mappings.
 
 ## Open Questions
 

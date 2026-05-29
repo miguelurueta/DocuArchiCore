@@ -20,6 +20,33 @@ function guid() {
   return crypto.randomUUID();
 }
 
+function sha256Buffer(buffer) {
+  return crypto.createHash('sha256').update(buffer).digest('hex');
+}
+
+function sha256File(filePath) {
+  return sha256Buffer(fs.readFileSync(filePath));
+}
+
+function parseDurationSeconds(value, fallback = 0) {
+  if (value == null || value === '') return fallback;
+  const text = String(value).trim().toLowerCase();
+  const match = text.match(/^(\d+)(ms|s|m)?$/);
+  if (!match) return fallback;
+  const amount = Number(match[1]);
+  const unit = match[2] || 's';
+  if (unit === 'ms') return Math.max(1, Math.ceil(amount / 1000));
+  if (unit === 'm') return amount * 60;
+  return amount;
+}
+
+function percentile(values, p) {
+  if (!values.length) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const index = Math.ceil((p / 100) * sorted.length) - 1;
+  return sorted[Math.max(0, Math.min(sorted.length - 1, index))];
+}
+
 function getByPath(source, dotPath) {
   if (!dotPath) return undefined;
   return String(dotPath)
@@ -56,6 +83,10 @@ module.exports = {
   joinUrl,
   timestamp,
   guid,
+  sha256Buffer,
+  sha256File,
+  parseDurationSeconds,
+  percentile,
   getByPath,
   ensureDir,
   repoRelative,

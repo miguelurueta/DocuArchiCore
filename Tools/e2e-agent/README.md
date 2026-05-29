@@ -1,6 +1,6 @@
 # DocuArchi E2E Agent
 
-CLI tecnico para descubrir y probar APIs de `DocuArchi.Api` desde Swagger/OpenAPI con JWT, probes seguros y reportes JSON/HTML.
+CLI tecnico para descubrir y probar APIs de `DocuArchi.Api` desde Swagger/OpenAPI con JWT, probes seguros, planner generico de flows y reportes JSON/HTML.
 
 ## Instalacion
 
@@ -54,6 +54,41 @@ npm.cmd --prefix Tools/e2e-agent run probe -- --config config.local.json --dry-r
 
 Dry-run autentica, lee Swagger y clasifica endpoints, pero no llama endpoints de negocio descubiertos.
 
+## Motor generico de flows
+
+El unico paso fijo del motor es el login JWT. Despues lee Swagger/OpenAPI e intenta construir un plan generico desde rutas, tags, parametros, schemas y respuestas. No hay flows hardcodeados por controller.
+
+Planear sin ejecutar negocio:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --dry-run
+```
+
+Ejecutar flow generico sin preguntas:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --no-interactive
+```
+
+Permitir `POST`, `PUT` y `PATCH` del flow:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --allow-mutations --no-interactive
+```
+
+Concurrencia:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --concurrency 20 --duration 30s --no-interactive
+```
+
+## Guias tecnicas
+
+Para evitar que este README crezca demasiado, las guias largas viven en `docs/`:
+
+- [Configuracion y comandos](docs/CONFIGURACION.md)
+- [Ejemplo real: AlmacenamientoDocumentalController](docs/ALMACENAMIENTO_DOCUMENTAL.md)
+
 ## Clasificaciones
 
 - `passed`
@@ -66,6 +101,9 @@ Dry-run autentica, lee Swagger y clasifica endpoints, pero no llama endpoints de
 - `missing_path_param`
 - `unsupported_content_type`
 - `missing_required_schema`
+- `needs_input`
+- `blocked_by_policy`
+- `fixture_missing`
 
 ## Exit codes
 
@@ -73,6 +111,7 @@ Dry-run autentica, lee Swagger y clasifica endpoints, pero no llama endpoints de
 0 = passed
 1 = fallas criticas de ejecucion
 2 = error de config, auth inicial o swagger
+3 = needs_input en modo --no-interactive
 ```
 
 ## Seguridad
@@ -86,20 +125,14 @@ Cada ejecucion genera:
 ```text
 Tools/e2e-agent/reports/api-probe-{timestamp}.summary.json
 Tools/e2e-agent/reports/api-probe-{timestamp}.report.html
+Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}.summary.json
+Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}.report.html
 ```
 
-## Extension futura: almacenamiento documental
+## Flows de negocio
 
-El MVP no implementa flujos reales de negocio. Un futuro flujo `almacenamiento-documental` deberia deducir y ejecutar:
+Los flows pueden ser inferidos con `--flow auto` o declarados en `config.local.json`. `almacenamiento-documental` es solo un ejemplo de flujo inferible/declarativo, no un modulo fijo del agente:
 
 ```text
 init upload -> upload chunk -> status -> complete -> almacenar documento
 ```
-
-Uso esperado futuro:
-
-```bash
-npm run e2e-agent -- --flow almacenamiento-documental --env local
-```
-
-Ese flujo futuro debera manejar fixtures, calculo de SHA256, chunks binarios, datos de negocio, limpieza segura y reporte de recursos creados.
