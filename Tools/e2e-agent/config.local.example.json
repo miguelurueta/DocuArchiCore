@@ -1,0 +1,50 @@
+{
+  "baseUrl": "http://localhost:5022",
+  "openApiUrl": "/swagger/v1/swagger.json",
+  "environment": "local",
+  "auth": {
+    "loginUrl": "/api/accout/ValidaUserAplicacion",
+    "method": "POST",
+    "tokenPath": "data.token",
+    "body": {
+      "IdEmpresa": 1,
+      "IdModulo": 1,
+      "User": "${E2E_USER}",
+      "Password": "${E2E_PASSWORD}"
+    }
+  },
+  "probe": {
+    "includeMethods": ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    "allowDestructiveMethods": false,
+    "defaultRequiresAuth": true,
+    "timeoutMs": 15000,
+    "maxEndpoints": 0,
+    "requestDelayMs": 0,
+    "failOnUnexpected500": true,
+    "denylistEndpoints": []
+  },
+  "flow": {
+    "allowMutations": false,
+    "allowDestructiveMethods": false,
+    "defaultMode": "auto",
+    "maxSteps": 25,
+    "stopOnFailure": true,
+    "requestDelayMs": 0
+  },
+  "fixtures": {
+    "files": {
+      "smallText": "fixtures/files/small.txt",
+      "smallPdf": "fixtures/files/small.pdf"
+    }
+  },
+  "defaults": {
+    "IdEmpresa": 1,
+    "IdModulo": 1
+  },
+  "flows": {
+    "auto": {
+      "mode": "inferred"
+    }
+  },
+  "businessRules": []
+}

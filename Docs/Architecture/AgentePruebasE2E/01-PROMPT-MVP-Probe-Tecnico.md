@@ -381,7 +381,7 @@ unsupported_content_type
 
 cuando no pueda ejecutarse de forma segura en el MVP.
 
-En este prompt, `multipart/form-data` y `application/octet-stream` deben clasificarse como `unsupported_content_type` salvo que el endpoint sea explicitamente permitido por config futura.
+En este prompt, `multipart/form-data` y `application/octet-stream` deben clasificarse como `unsupported_content_type` salvo que el endpoint sea explicitamente permitido por el motor generico de flows o por configuracion declarativa.
 
 ## Allowlist / denylist
 
@@ -436,7 +436,7 @@ Razon:
 destructive_method_disabled
 ```
 
-Nota: `POST`, `PUT` y `PATCH` pueden mutar datos. En este MVP se permiten para probe tecnico salvo que sean excluidos por denylist o por una configuracion futura `allowMutatingMethods=false`.
+Nota: `POST`, `PUT` y `PATCH` pueden mutar datos. En el probe tecnico se permiten salvo que sean excluidos por denylist. En el motor generico de flows quedan gobernados por `flow.allowMutations` y `--allow-mutations`.
 
 ## Clasificacion resultados
 
@@ -597,11 +597,29 @@ Validar:
 - Concurrencia.
 - Cleanup automatico complejo.
 
-## Guia de extension futura: ejemplo real almacenamiento documental
+## Nota posterior SCRUM-229
 
-Esta guia debe quedar documentada en el `README.md` de `Tools/e2e-agent` como orientacion para extender el MVP, pero no es obligatorio implementarla en este primer prompt.
+Este Prompt 1 representa el alcance inicial del MVP tecnico. El SCRUM-229 fue refinado posteriormente con el Prompt 2 para implementar un motor generico de flows.
 
-El objetivo de la guia es mostrar como el agente pasaria de probe tecnico a prueba E2E real sin que el usuario tenga que escribir prompts por flujo.
+Estado final:
+
+- `probe` tecnico queda implementado.
+- `e2e-agent --flow auto` queda implementado como motor generico.
+- JWT es el unico paso fijo.
+- `almacenamiento-documental` no es un flow hardcodeado.
+- Los flows se infieren desde Swagger/OpenAPI o se declaran en config.
+
+Ver:
+
+```text
+Docs/Architecture/AgentePruebasE2E/02-PROMPT-Motor-Generico-Flows.md
+```
+
+## Guia de ejemplo: almacenamiento documental como flow inferible/declarativo
+
+Esta guia queda como referencia funcional. No implica crear un modulo fijo de almacenamiento dentro del agente.
+
+El objetivo es mostrar como el motor generico puede inferir o ejecutar declarativamente un flujo compuesto sin que el usuario tenga que escribir prompts por flujo.
 
 ### 1. Deteccion del flujo
 
@@ -624,25 +642,24 @@ La relacion se deduce porque:
 
 ### 2. Comando esperado de usuario
 
-El usuario no debe escribir un prompt. Debe ejecutar:
+El usuario no debe escribir un prompt. Para planear con el motor generico debe ejecutar:
 
 ```bash
-npm run e2e-agent -- --flow almacenamiento-documental --env local
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --dry-run
 ```
 
-O en modo asistido:
+Para ejecutar un flow declarado o inferido con mutaciones controladas:
 
 ```bash
-npm run e2e-agent
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --allow-mutations --no-interactive
 ```
 
-Y seleccionar:
+Si el plan queda ambiguo, el agente reporta:
 
 ```text
-Flujos detectados:
-[1] almacenamiento-documental
-[2] eliminar-documento
-[3] prueba-tecnica-general
+needs_input
+missingInputs
+recommendations
 ```
 
 ### 3. Preguntas minimas

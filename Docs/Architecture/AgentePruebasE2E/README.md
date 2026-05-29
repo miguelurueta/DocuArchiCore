@@ -2,88 +2,178 @@
 
 ## Objetivo
 
-Definir un agente de pruebas para `DocuArchi.Api` capaz de descubrir APIs, deducir flujos de negocio, consultar datos reales de apoyo, ejecutar pruebas E2E y concurrencia, y generar reportes trazables.
+Definir y mantener un agente de pruebas para `DocuArchi.Api` capaz de:
 
-El agente debe cubrir dos necesidades:
+- Autenticarse con JWT.
+- Descubrir APIs desde Swagger/OpenAPI.
+- Ejecutar probes tecnicos seguros.
+- Planear flows genericos sin hardcodear controllers.
+- Ejecutar flows declarativos cuando Swagger no sea suficiente.
+- Usar fixtures genericos de archivos.
+- Ejecutar concurrencia basica.
+- Generar reportes JSON y HTML trazables.
 
-- Pruebas tecnicas automaticas de contrato, autenticacion, claims, status HTTP y errores inesperados.
-- Pruebas reales de negocio usando flujos compuestos, fixtures y datos validos de BD.
+Principio central:
+
+```text
+JWT fijo -> Swagger discovery -> planner generico -> ejecucion segura
+```
+
+El agente no debe depender de un flujo fijo como `almacenamiento-documental` o `eliminar-documento`. Esos casos pueden ser detectados, documentados o declarados por configuracion, pero no son pasos obligatorios hardcodeados.
+
+## Estado actual SCRUM-229
+
+Implementado en:
+
+```text
+Tools/e2e-agent
+```
+
+Estado:
+
+```text
+Probe tecnico: implementado
+Motor generico e2e-agent: implementado
+Planner auto por Swagger: implementado
+Flows declarativos por config: implementado
+Fixtures genericos: implementado
+Concurrencia basica: implementada
+Reportes extendidos: implementados
+BD directa: fuera de alcance actual
+IA externa runtime: fuera de alcance actual
+Flows hardcodeados por controller: no aplica
+```
 
 ## Modos de interaccion
 
-### Modo asistido con IA
+### Probe tecnico
 
-La IA participa en discovery y preparacion:
-
-1. Escanea Swagger/OpenAPI.
-2. Lee controllers, DTOs, use cases, pipelines y reglas.
-3. Consulta BD en modo lectura para encontrar datos validos.
-4. Deduce flujos compuestos.
-5. Propone escenarios y datos.
-6. Pregunta solo lo ambiguo o riesgoso.
-7. Ejecuta previa confirmacion del usuario.
-8. Interpreta y reporta resultados.
-
-Este modo sirve para crear pruebas nuevas, entender reglas de negocio y preparar fixtures reales.
-
-### Modo automatico
-
-El script ejecuta pruebas ya configuradas sin preguntas:
+Modo generico para validar contrato tecnico de APIs vivas:
 
 1. Lee configuracion.
 2. Hace login.
 3. Reutiliza JWT.
-4. Usa fixtures conocidos.
-5. Ejecuta flujos o pruebas tecnicas.
-6. Genera reportes.
-7. Falla con exit code distinto de cero si hay errores criticos.
+4. Lee Swagger.
+5. Descubre endpoints.
+6. Ejecuta probes seguros.
+7. Clasifica resultados.
+8. Genera reportes.
 
-Este modo sirve para regresion local, QA o CI/CD.
+Este modo prueba autenticacion, status HTTP, payload minimo, body vacio y errores inesperados. No garantiza negocio completo.
 
-## Comandos esperados
+### Motor generico de flows
 
-Modo asistido:
+Modo para planear o ejecutar secuencias de endpoints:
 
-```bash
-npm run e2e-agent
-```
+1. Hace login con JWT.
+2. Lee Swagger.
+3. Descubre endpoints.
+4. Agrupa endpoints por tags, prefijos, operationId, parametros y schemas.
+5. Construye un plan generico.
+6. Reporta `needs_input` si faltan datos.
+7. Ejecuta solo pasos permitidos por politica.
+8. Registra steps, recursos, reglas y recomendaciones.
 
-Modo automatico:
+El unico paso fijo es JWT. Todo lo demas viene de Swagger o configuracion.
 
-```bash
-npm run e2e-agent -- --flow almacenamiento-documental --env local --no-interactive
-```
+### Flows declarativos
 
-Prueba tecnica general:
-
-```bash
-npm run e2e-agent -- --flow all --mode technical --env local
-```
-
-Concurrencia:
-
-```bash
-npm run e2e-agent -- --flow almacenamiento-documental --concurrency 20 --duration 30s
-```
-
-## Entradas
-
-Configuracion minima:
+Cuando la inferencia no basta, un flow puede definirse en `config.local.json`:
 
 ```json
 {
-  "baseUrl": "http://localhost:5022",
-  "openApiUrl": "/swagger/v1/swagger.json",
-  "environment": "local",
-  "auth": {
-    "loginUrl": "/api/accout/ValidaUserAplicacion",
-    "method": "POST",
-    "tokenPath": "data.token"
+  "flows": {
+    "mi-flow": {
+      "mode": "declared",
+      "steps": [
+        {
+          "name": "crear",
+          "method": "POST",
+          "path": "/api/recurso",
+          "bodyFrom": "schema",
+          "save": {
+            "id": "data.id"
+          }
+        },
+        {
+          "name": "consultar",
+          "method": "GET",
+          "path": "/api/recurso/{{id}}"
+        }
+      ]
+    }
   }
 }
 ```
 
-Configuracion extendida:
+Esto no crea codigo especifico por controller. Solo orienta al motor generico.
+
+## Comandos
+
+Instalacion:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent install
+```
+
+Probe tecnico:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run probe -- --config config.local.json
+```
+
+Probe tecnico dry-run:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run probe -- --config config.local.json --dry-run
+```
+
+Planear flow generico sin ejecutar negocio:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --dry-run
+```
+
+Ejecutar flow generico no interactivo:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --no-interactive
+```
+
+Ejecutar flow generico permitiendo `POST`, `PUT` y `PATCH`:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --allow-mutations --no-interactive
+```
+
+Ejecutar concurrencia:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --concurrency 20 --duration 30s --no-interactive
+```
+
+## Configuracion
+
+Archivo versionado:
+
+```text
+Tools/e2e-agent/config.local.example.json
+```
+
+Archivo local no versionado:
+
+```text
+Tools/e2e-agent/config.local.json
+```
+
+Variables requeridas:
+
+```powershell
+$env:E2E_USER="usuario.prueba"
+$env:E2E_PASSWORD="password"
+```
+
+Configuracion base:
 
 ```json
 {
@@ -93,362 +183,247 @@ Configuracion extendida:
   "auth": {
     "loginUrl": "/api/accout/ValidaUserAplicacion",
     "method": "POST",
+    "tokenPath": "data.token",
     "body": {
       "IdEmpresa": 1,
       "IdModulo": 1,
       "User": "${E2E_USER}",
       "Password": "${E2E_PASSWORD}"
-    },
-    "tokenPath": "data.token"
+    }
   },
-  "database": {
-    "mode": "read-only",
-    "connectionStringName": "DefaultConnection"
+  "probe": {
+    "includeMethods": ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    "allowDestructiveMethods": false,
+    "defaultRequiresAuth": true,
+    "timeoutMs": 15000,
+    "maxEndpoints": 0,
+    "requestDelayMs": 0,
+    "failOnUnexpected500": true,
+    "denylistEndpoints": []
+  },
+  "flow": {
+    "allowMutations": false,
+    "allowDestructiveMethods": false,
+    "defaultMode": "auto",
+    "maxSteps": 25,
+    "stopOnFailure": true,
+    "requestDelayMs": 0
+  },
+  "fixtures": {
+    "files": {
+      "smallText": "fixtures/files/small.txt",
+      "smallPdf": "fixtures/files/small.pdf"
+    }
   },
   "defaults": {
-    "empresa": "Imagenes S.A.",
-    "modulo": "Gestor Documental",
-    "usuario": "QA_GESTOR",
-    "gabinete": "GAB_PRUEBAS"
-  }
+    "IdEmpresa": 1,
+    "IdModulo": 1
+  },
+  "flows": {
+    "auto": {
+      "mode": "inferred"
+    }
+  },
+  "businessRules": []
 }
 ```
 
-No deben versionarse passwords, JWT completos ni connection strings sensibles.
+## Capacidades
 
-## Capacidades requeridas
+Implementadas:
 
-- Descubrir endpoints desde Swagger/OpenAPI.
-- Leer controllers y DTOs cuando Swagger no sea suficiente.
-- Detectar endpoints protegidos por JWT.
-- Ejecutar login y reutilizar `Authorization: Bearer`.
-- Validar claims requeridos por endpoint.
-- Consultar BD para encontrar datos validos.
-- Deducir flujos compuestos entre endpoints.
-- Generar payloads basicos desde schemas.
-- Usar fixtures de archivos reales.
-- Ejecutar pruebas tecnicas.
-- Ejecutar pruebas E2E de negocio.
-- Ejecutar pruebas de concurrencia.
-- Limpiar datos creados cuando sea posible.
-- Generar reporte JSON y HTML.
+- Descubrimiento de endpoints desde Swagger/OpenAPI.
+- Login JWT y reutilizacion de `Authorization: Bearer`.
+- Deteccion de endpoints protegidos.
+- Payloads basicos desde schemas.
+- Path/query params generados.
+- `dry-run`.
+- Allowlist/denylist.
+- Bloqueo de `DELETE` por defecto.
+- Clasificacion de content types no soportados.
+- Planner generico `--flow auto`.
+- Flows declarativos por config.
+- Fixtures genericos con metadata y SHA256.
+- Matrices declarativas de reglas de negocio.
+- Concurrencia basica.
+- Reporte JSON/HTML tecnico y E2E.
+- Masking de secretos.
 
-## Pruebas tecnicas automaticas
+Fuera del alcance actual:
 
-Para cada endpoint descubierto, el agente debe validar:
+- Conexion directa obligatoria a BD.
+- IA externa ejecutandose dentro del script.
+- Deduccion perfecta de todo flujo sin configuracion.
+- Flujos hardcodeados por controller.
+- Cleanup destructivo automatico.
+- Ejecucion destructiva en production.
 
-- Endpoint existe.
-- Metodo HTTP correcto.
-- Endpoint protegido responde `401` sin token cuando aplique.
-- Token invalido responde `401`.
-- Token valido no falla por autenticacion.
-- Respuesta JSON cuando aplique.
-- No hay `500` inesperado.
-- Body vacio produce error controlado cuando aplique.
-- Payload minimo desde schema produce exito o error de negocio clasificado.
+## Clasificaciones
 
-Estas pruebas son reales porque llaman la API viva, pero no garantizan negocio completo.
+Clasificaciones tecnicas y E2E:
 
-## Deduccion de flujos compuestos
+- `passed`
+- `warning`
+- `business_or_validation`
+- `auth_failed`
+- `unexpected_500`
+- `not_executable`
+- `swagger_error`
+- `missing_path_param`
+- `unsupported_content_type`
+- `missing_required_schema`
+- `needs_input`
+- `blocked_by_policy`
+- `fixture_missing`
 
-El agente debe relacionar endpoints por:
+## Politicas de seguridad
 
-- IDs generados en respuestas y usados como parametros posteriores.
-- DTOs y nombres de propiedades compartidas.
-- Rutas y nombres de metodos.
-- Controllers, use cases y services.
-- Tests existentes.
-- Datos requeridos desde BD.
-
-Ejemplo para almacenamiento documental:
-
-1. Login.
-2. Validar JWT y claims.
-3. `POST /api/gestor-documental/almacenamiento/upload-temporal/init`.
-4. `PUT /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/chunk/{chunkIndex}`.
-5. `GET /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/status`.
-6. `POST /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/complete`.
-7. `POST /api/gestor-documental/almacenamiento`.
-8. Validar resultado.
-9. Limpiar si existe endpoint seguro.
-
-## Fixtures de archivos
-
-El agente debe administrar archivos de prueba:
+Por defecto:
 
 ```text
-Tools/e2e-agent/fixtures/files/small.pdf
-Tools/e2e-agent/fixtures/files/small.txt
-Tools/e2e-agent/fixtures/files/image.jpg
-Tools/e2e-agent/fixtures/files/empty.pdf
-Tools/e2e-agent/fixtures/files/invalid.exe
+allowMutations=false
+allowDestructiveMethods=false
 ```
 
 Reglas:
 
-- Fixtures pequenos se pueden versionar.
-- Archivos grandes se generan bajo demanda en `.tmp`.
-- El agente calcula tamano, extension y SHA256.
-- El agente divide archivos en chunks segun el flujo.
-- El reporte no guarda contenido completo de archivos.
-
-## Validacion de reglas de negocio
-
-El agente debe analizar controllers, use cases, pipelines, services y rules para identificar restricciones reales de negocio por endpoint.
-
-Para cada endpoint con reglas, debe construir una matriz de escenarios:
-
-```json
-{
-  "endpoint": "DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}",
-  "flow": "eliminar-documento",
-  "rules": [
-    {
-      "code": "DELETE_NOT_FOUND",
-      "description": "Documento no existe",
-      "expectedHttpStatus": 404,
-      "dataRequired": ["idAlmacen inexistente", "nombreGabinete valido"]
-    },
-    {
-      "code": "DELETE_FORBIDDEN_OWNER",
-      "description": "Usuario sin permiso o no propietario",
-      "expectedHttpStatus": 403,
-      "dataRequired": ["usuario sin permiso", "documento de otro propietario"]
-    },
-    {
-      "code": "DELETE_WORKFLOW_BLOCKED",
-      "description": "Documento vinculado a workflow activo",
-      "expectedHttpStatus": 409,
-      "dataRequired": ["documento con IdTareaWorkflow > 0"]
-    },
-    {
-      "code": "DELETE_SIGNED_DOCUMENT_BLOCKED",
-      "description": "Documento firmado electronicamente",
-      "expectedHttpStatus": 409,
-      "dataRequired": ["documento firmado"]
-    }
-  ]
-}
-```
-
-El agente debe:
-
-- Leer codigos de error.
-- Identificar mensajes esperados.
-- Identificar status HTTP esperado.
-- Identificar campos y claims requeridos.
-- Buscar datos en BD que disparen cada regla.
-- Proponer escenarios ejecutables.
-- Marcar escenarios no ejecutables por falta de datos.
-- Pedir confirmacion antes de ejecutar acciones destructivas.
-
-### Ejemplo: eliminar documento
-
-Endpoint:
-
-```http
-DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}?nombreGabinete={gabinete}&sourceModule={sourceModule}
-```
-
-Requiere:
-
-- JWT.
-- Claim `defaulalias`.
-- Claim `usuarioid`.
-- `sourceModule` en `GD_PRODUCCION`, `WORKFLOW` o `DA_CONSULTA_LIBRE`.
-- Feature flag `DELETE_STORAGE_ENGINE_V2`.
-
-Reglas deducidas:
-
-- `DELETE_NOT_FOUND`: documento inexistente.
-- `DELETE_ALREADY_REMOVED`: documento ya marcado como eliminado.
-- `DEL-BIZ-SHARED-ACTIVE`: documento compartido activo.
-- `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`: documento con produccion y radicado activo.
-- `DELETE_FORBIDDEN_OWNER`: usuario sin permiso o no propietario.
-- `DELETE_WORKFLOW_BLOCKED`: documento vinculado a workflow activo.
-- `DELETE_RADICADO_INVENTORY_BLOCKED`: documento asociado a inventario con radicado.
-- `DELETE_EXPEDIENTE_BLOCKED`: documento asociado a expediente cerrado o inactivo.
-- `DELETE_SIGNED_DOCUMENT_BLOCKED`: documento firmado electronicamente.
-- `DELETE_SIGNED_VERSIONS_BLOCKED`: documento con versiones firmadas.
-- `DELETE_SNAPSHOT_INCONSISTENT`: snapshot incompleto.
-
-Niveles de seguridad para endpoints destructivos:
-
-- `discovery`: analiza codigo y BD, no ejecuta `DELETE`.
-- `negative-only`: ejecuta solo casos que deben fallar y no modifican datos.
-- `safe-delete`: elimina solo datos creados por el agente o marcados como E2E/QA.
-- `full`: ejecuta casos destructivos con autorizacion explicita.
-
-## Concurrencia
-
-El agente debe soportar escenarios de concurrencia cuando el flujo lo requiera.
-
-Escenarios minimos para almacenamiento:
-
-- Varios uploads temporales en paralelo.
-- Chunks del mismo archivo enviados en paralelo.
-- Reenvio del mismo chunk.
-- `complete` simultaneo para el mismo archivo.
-- `cancel` mientras hay chunks en curso.
-- `status` concurrente durante upload.
-- Mismo `RequestId` en paralelo.
-- Mismo `ArchivoTemporalId` reutilizado.
-
-Escenarios minimos para eliminar documento:
-
-- Dos `DELETE` simultaneos sobre el mismo `idAlmacen`.
-- `DELETE` repetido con el mismo `X-Request-Id`.
-- `DELETE` sobre documento ya eliminado.
-- Mezcla de usuarios con y sin permisos.
-
-Metricas requeridas:
-
-- Usuarios virtuales.
-- Duracion.
-- Iteraciones.
-- Requests totales.
-- Requests por segundo.
-- Error rate.
-- Latencia promedio, p50, p90, p95, p99 y maxima.
-- Status codes.
-- Errores por endpoint.
-- Duplicados.
-- Uploads incompletos.
-- Recursos temporales huerfanos.
-- Thresholds pasados/fallidos.
+- `POST`, `PUT` y `PATCH` en flows requieren `--allow-mutations` o config equivalente.
+- `DELETE` requiere `--allow-destructive` y `flow.allowDestructiveMethods=true`.
+- En `production` no se deben ejecutar mutaciones ni destructivos.
+- No se guarda JWT completo.
+- No se guardan passwords.
+- No se guardan connection strings.
+- No se guarda contenido completo de fixtures.
+- `config.local.json`, `.env`, `.tmp/` y `reports/` no se versionan.
 
 ## Reportes
 
-Cada ejecucion debe generar:
+Probe tecnico:
 
 ```text
-reports/{flow}-{timestamp}.summary.json
-reports/{flow}-{timestamp}.report.html
+Tools/e2e-agent/reports/api-probe-{timestamp}.summary.json
+Tools/e2e-agent/reports/api-probe-{timestamp}.report.html
 ```
 
-El JSON debe incluir:
+Motor E2E:
 
-- `runId`.
-- `flow`.
-- `environment`.
-- `baseUrl`.
-- `startedAt`.
-- `finishedAt`.
-- `status`.
-- `summary`.
-- `context`.
-- `createdResources`.
-- `steps`.
-- `businessRuleValidations`.
-- `concurrency`.
-- `failures`.
-- `warnings`.
-- `recommendations`.
+```text
+Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}.summary.json
+Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}.report.html
+```
 
-Ejemplo de validacion de regla:
+El reporte E2E incluye:
+
+- `runId`
+- `flow`
+- `mode`
+- `environment`
+- `baseUrl`
+- `summary`
+- `auth`
+- `context`
+- `plannedSteps`
+- `executedSteps`
+- `missingInputs`
+- `createdResources`
+- `businessRuleValidations`
+- `concurrency`
+- `failures`
+- `warnings`
+- `recommendations`
+
+## Concurrencia
+
+El runner de concurrencia ejecuta el plan generico o declarado con workers paralelos y calcula:
+
+- `vus`
+- `durationSeconds`
+- `iterations`
+- `totalRequests`
+- `successfulRequests`
+- `failedRequests`
+- `errorRate`
+- `requestsPerSecond`
+- `avgDurationMs`
+- `p50DurationMs`
+- `p90DurationMs`
+- `p95DurationMs`
+- `p99DurationMs`
+- `maxDurationMs`
+- `httpStatus`
+- `errorsByEndpoint`
+- `thresholds`
+
+Thresholds actuales:
+
+- `errorRateBelow1Percent`
+- `p95Below1000Ms`
+- `noUnexpected500`
+
+## Ejemplo: almacenamiento documental
+
+Almacenamiento documental no es un modulo fijo del agente. Es un caso que puede ser:
+
+- inferido por `--flow auto`, si Swagger expone suficientes relaciones;
+- declarado en config si faltan mappings;
+- documentado como guia funcional.
+
+Endpoints relacionados:
+
+```text
+POST /api/gestor-documental/almacenamiento/upload-temporal/init
+PUT  /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/chunk/{chunkIndex}
+GET  /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/status
+POST /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/complete
+POST /api/gestor-documental/almacenamiento
+```
+
+Si faltan datos como `NombreGabinete`, el agente debe reportar:
 
 ```json
 {
-  "businessRuleValidations": [
+  "status": "needs_input",
+  "missingInputs": [
     {
-      "rule": "DELETE_WORKFLOW_BLOCKED",
-      "scenario": "Documento con workflow activo",
-      "input": {
-        "idAlmacen": 12345,
-        "nombreGabinete": "GAB_PRUEBAS",
-        "sourceModule": "WORKFLOW"
-      },
-      "expected": {
-        "httpStatus": 409,
-        "errorCode": "DELETE_WORKFLOW_BLOCKED"
-      },
-      "actual": {
-        "httpStatus": 409,
-        "errorCode": "DELETE_WORKFLOW_BLOCKED"
-      },
-      "status": "passed"
+      "field": "NombreGabinete",
+      "recommendation": "Agregar defaults.NombreGabinete o declarar un flow"
     }
   ]
 }
 ```
 
-Ejemplo de concurrencia:
+## Ejemplo: eliminar documento
 
-```json
-{
-  "concurrency": {
-    "enabled": true,
-    "scenario": "storage-parallel-uploads",
-    "vus": 20,
-    "durationSeconds": 30,
-    "iterations": 600,
-    "summary": {
-      "totalRequests": 2400,
-      "successfulRequests": 2378,
-      "failedRequests": 22,
-      "errorRate": 0.0091,
-      "requestsPerSecond": 80,
-      "avgDurationMs": 145,
-      "p50DurationMs": 110,
-      "p90DurationMs": 260,
-      "p95DurationMs": 410,
-      "p99DurationMs": 900,
-      "maxDurationMs": 1320
-    },
-    "httpStatus": {
-      "200": 2378,
-      "400": 18,
-      "500": 4
-    },
-    "businessChecks": {
-      "duplicateRequestId": 0,
-      "duplicateArchivoTemporalId": 0,
-      "incompleteUploads": 2,
-      "orphanTemporaryUploads": 1,
-      "doubleCompleteAccepted": 0
-    },
-    "thresholds": {
-      "errorRateBelow1Percent": {
-        "passed": true,
-        "actual": 0.0091
-      },
-      "p95Below1000Ms": {
-        "passed": true,
-        "actual": 410
-      },
-      "noUnexpected500": {
-        "passed": false,
-        "actual": 4
-      }
-    }
-  }
-}
-```
+Eliminar documento debe tratarse como endpoint destructivo. Por defecto:
 
-## Seguridad
+- Se descubre.
+- Se documentan reglas declarativas.
+- Se reporta matriz de reglas como `not_executed` si no hay datos seguros.
+- No se ejecuta `DELETE`.
 
-El agente debe cumplir estas restricciones:
+Solo se puede ejecutar con autorizaciones explicitas y datos creados/marcados como seguros.
 
-- No guardar passwords en reportes.
-- No guardar JWT completo.
-- No guardar connection strings sensibles.
-- Enmascarar datos sensibles.
-- No modificar BD sin autorizacion.
-- No ejecutar acciones destructivas sin confirmacion.
-- No ejecutar pruebas destructivas en produccion.
-- Mantener inventario de recursos creados.
-- Intentar limpieza cuando el flujo lo permita.
+## Documentos relacionados
 
-## Criterios de aceptacion
+- [01-PROMPT-MVP-Probe-Tecnico.md](01-PROMPT-MVP-Probe-Tecnico.md)
+- [02-PROMPT-Motor-Generico-Flows.md](02-PROMPT-Motor-Generico-Flows.md)
+- [Tools/e2e-agent/README.md](../../../Tools/e2e-agent/README.md)
+- [Configuracion del agente](../../../Tools/e2e-agent/docs/CONFIGURACION.md)
+- [Guia almacenamiento documental](../../../Tools/e2e-agent/docs/ALMACENAMIENTO_DOCUMENTAL.md)
 
-- El agente descubre endpoints desde Swagger.
-- El agente puede autenticarse y reutilizar JWT.
-- El agente valida claims requeridos.
-- El agente deduce al menos un flujo compuesto real.
-- El agente pregunta datos faltantes mediante cuestionario.
-- El agente ejecuta el flujo de almacenamiento documental completo con fixture de archivo.
-- El agente genera matriz de reglas para `DeleteDocumentoController`.
-- El agente valida status HTTP y codigos de error esperados por regla.
-- El agente registra estadisticas de concurrencia.
-- El agente genera reporte JSON y HTML.
-- El agente falla con exit code distinto de cero ante errores criticos.
+## Criterios de aceptacion actuales
+
+- `probe` tecnico funciona.
+- `probe --dry-run` funciona.
+- `e2e-agent --flow auto --dry-run` funciona.
+- JWT es el unico paso fijo.
+- No hay flows hardcodeados por controller.
+- Planner generico produce plan o `needs_input`.
+- Flows declarativos funcionan.
+- Mutaciones y destructivos estan bloqueados por defecto.
+- Fixtures genericos funcionan.
+- Concurrencia genera metricas.
+- Reportes JSON/HTML se generan.
+- Secretos se enmascaran.
+- Tests del agente pasan.
+- OpenSpec valida.
