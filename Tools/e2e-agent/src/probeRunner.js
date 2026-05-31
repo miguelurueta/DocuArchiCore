@@ -8,6 +8,7 @@ const UNSUPPORTED_TYPES = new Set(['multipart/form-data', 'application/octet-str
 function classifyHttp(statusCode, data) {
   if (statusCode >= 500) return 'unexpected_500';
   if (statusCode === 401 || statusCode === 403) return 'auth_failed';
+  if (statusCode === 429) return 'rate_limited';
   if ([400, 404, 409].includes(statusCode) && data && (data.success === false || data.errors)) {
     return 'business_or_validation';
   }
@@ -130,10 +131,13 @@ async function probeEndpoint({ endpoint, openApi, config, httpClient, token, dry
     },
     data: body
   }, runtime);
+  const baseTokenClassification = withToken.ok
+    ? classifyHttp(withToken.statusCode, withToken.data)
+    : (String(withToken.error || '').toLowerCase().includes('timeout') ? 'timeout' : 'network_error');
   const tokenClassification = applyContractClassification(
     withToken.data,
     config,
-    classifyHttp(withToken.statusCode, withToken.data)
+    baseTokenClassification
   );
   probes.push({
     name: 'with_token',
@@ -153,10 +157,13 @@ async function probeEndpoint({ endpoint, openApi, config, httpClient, token, dry
       },
       data: {}
     }, runtime);
+    const baseEmptyClassification = emptyBody.ok
+      ? (emptyBody.statusCode >= 500 ? 'unexpected_500' : classifyHttp(emptyBody.statusCode, emptyBody.data))
+      : (String(emptyBody.error || '').toLowerCase().includes('timeout') ? 'timeout' : 'network_error');
     const emptyClassification = applyContractClassification(
       emptyBody.data,
       config,
-      emptyBody.statusCode >= 500 ? 'unexpected_500' : classifyHttp(emptyBody.statusCode, emptyBody.data)
+      baseEmptyClassification
     );
     probes.push({
       name: 'empty_body',

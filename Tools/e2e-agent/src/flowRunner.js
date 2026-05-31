@@ -254,7 +254,9 @@ async function executeStep({ step, openApi, config, httpClient, token, context, 
     headers: bodyResult.headers,
     data: bodyResult.body
   });
-  let classification = response.ok ? classifyHttp(response.statusCode, response.data) : 'warning';
+  let classification = response.ok
+    ? classifyHttp(response.statusCode, response.data)
+    : (String(response.error || '').toLowerCase().includes('timeout') ? 'timeout' : 'network_error');
   const contractValidation = validateContract(response.data, config);
   if (!contractValidation.valid) classification = contractValidation.classification;
   options.circuitBreaker?.record(classification);

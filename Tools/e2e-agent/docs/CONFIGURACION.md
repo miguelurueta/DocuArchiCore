@@ -789,3 +789,49 @@ El comando `flow:dry` no usa reglas fijas por controller. El agente intenta cone
 - si detecta `application/octet-stream` o `multipart/form-data`, intenta usar un fixture configurado.
 
 La consola muestra `Auto mappings` cuando pudo conectar campos automaticamente. Si quedan `Missing inputs`, esos datos deben venir de `defaults`, de un flow declarado o de un fixture.
+
+## Configuracion de carga ligera
+
+La seccion `load` controla `flow:load` y `probe:load`:
+
+```json
+{
+  "load": {
+    "defaultUsers": 3,
+    "defaultIterations": 5,
+    "maxUsersWithoutForce": 20,
+    "maxIterationsWithoutForce": 100,
+    "defaultRampUpSeconds": 0,
+    "defaultRequestDelayMs": 0,
+    "authPerUser": false,
+    "stopOnError": false,
+    "maxFailures": 0,
+    "allowMutations": false,
+    "allowDestructiveMethods": false,
+    "failOnUnexpected500": true,
+    "failOnTimeout": true,
+    "timeoutMs": 30000
+  }
+}
+```
+
+- `defaultUsers`: usuarios virtuales si no se envia `--users`.
+- `defaultIterations`: iteraciones por usuario virtual si no se envia `--iterations`.
+- `maxUsersWithoutForce`: limite local de usuarios sin `--force`.
+- `maxIterationsWithoutForce`: limite local de iteraciones sin `--force`.
+- `defaultRampUpSeconds`: ventana de inicio progresivo de usuarios.
+- `defaultRequestDelayMs`: pausa entre iteraciones por usuario virtual.
+- `authPerUser`: reservado para autenticacion por usuario virtual; por defecto se reutiliza el JWT de la corrida.
+- `stopOnError`: detiene ante el primer fallo critico.
+- `maxFailures`: detiene cuando se alcanza el numero de fallos criticos.
+- `allowMutations`: permite mutaciones no destructivas en carga ligera.
+- `allowDestructiveMethods`: permite metodos destructivos si tambien estan autorizados por el comando.
+- `timeoutMs`: timeout sugerido para carga ligera.
+
+Comandos:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --dry-run
+npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file reports\...\inputs.json --users 3 --iterations 5 --allow-mutations
+npm.cmd --prefix Tools/e2e-agent run probe:load -- --tag GestorDocumental --users 5 --iterations 10
+```

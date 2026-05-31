@@ -21,6 +21,9 @@ const { buildRequestDefaults } = require('./flowConfigurator');
 const { applyCsvToInputTemplate, applyExcelToInputTemplate, buildFlowInputCsv, buildFlowInputExcel, buildFlowInputTemplate, mergeInputDefaults } = require('./flowInputFile');
 const { runNegativeCases } = require('./negativeRunner');
 const { resolveFixture } = require('./fixtureManager');
+const { normalizeLoadOptions, validateLoadGuards } = require('./loadGuards');
+const { runFlowLoad, runProbeLoad } = require('./loadRunner');
+const { buildLoadReport, writeLoadReports } = require('./loadReporter');
 
 function buildAuth(loginResult) {
   return {
@@ -334,7 +337,9 @@ function endpointFiltersFromOptions(options = {}) {
     target: options.target,
     tag: options.tag,
     dependency: options.dependency,
-    method: options.method
+    method: options.method,
+    path: options.path,
+    operationId: options.operationId
   };
 }
 
@@ -597,6 +602,146 @@ async function runNegativeCommand(options) {
   }
 }
 
+function loadModeTarget(options = {}) {
+  return options.target || options.tag || options.path || options.operationId || options.dependency || options.method || 'all';
+}
+
+function writeLoadDryInputs(paths, report, plan, openApi, config) {
+  if (!plan) return {};
+  const generated = buildRequestDefaults({ plan, openApi, config });
+  const template = buildFlowInputTemplate({ report, plan, config, generated });
+  const inputPath = path.join(paths.reportsDir, `${report.runId}.inputs.json`);
+  const inputCsvPath = path.join(paths.reportsDir, `${report.runId}.inputs.csv`);
+  const inputExcelPath = path.join(paths.reportsDir, `${report.runId}.inputs.xls`);
+  const planPath = path.join(paths.reportsDir, `${report.runId}.plan.json`);
+  fs.writeFileSync(inputPath, `${JSON.stringify(template, null, 2)}\n`, 'utf8');
+  fs.writeFileSync(inputCsvPath, buildFlowInputCsv(template), 'utf8');
+  fs.writeFileSync(inputExcelPath, buildFlowInputExcel(template), 'utf8');
+  fs.writeFileSync(planPath, `${JSON.stringify(report.plan || {}, null, 2)}\n`, 'utf8');
+  return { inputPath, inputCsvPath, inputExcelPath, planPath };
+}
+
+async function runLoadCommand(mode, options) {
+  const startedAt = new Date().toISOString();
+  let config;
+  let auth = { loginStatus: 'skipped', tokenPresent: false };
+
+  try {
+    config = loadConfig(options.config);
+    if (options.env) config.environment = options.env;
+    const loadOptions = normalizeLoadOptions(config, {
+      ...options,
+      durationSeconds: options.duration ? parseDurationSeconds(options.duration, 0) : null
+    });
+    config.probe.timeoutMs = loadOptions.timeoutMs;
+    const guard = validateLoadGuards(loadOptions);
+    const target = loadModeTarget(options);
+    const inputFile = loadInputFile(options.inputFile);
+    if (inputFile && mode === 'flow:load') mergeInputDefaults(config, inputFile.data);
+    const httpClient = createHttpClient(config);
+    const rateLimiter = createRateLimiter(config);
+    const circuitBreaker = createCircuitBreaker(config);
+
+    if (!guard.ok) {
+      const report = buildLoadReport({
+        config,
+        auth,
+        mode,
+        target,
+        loadOptions,
+        schedule: { items: [], errors: [], virtualUsers: [], startedAtMs: Date.now(), finishedAtMs: Date.now() },
+        startedAt,
+        finishedAt: new Date().toISOString(),
+        guard
+      });
+      const paths = writeLoadReports(report);
+      console.error(`Load guard blocked: ${guard.failures.map((item) => item.reason).join(', ')}`);
+      console.error(`Report JSON: ${paths.jsonPath}`);
+      console.error(`Report HTML: ${paths.htmlPath}`);
+      process.exitCode = 3;
+      return;
+    }
+
+    const loginResult = await login(config, httpClient);
+    auth = buildAuth(loginResult);
+    const openApi = await fetchOpenApi(config, httpClient);
+    const discovered = discoverEndpoints(openApi, config);
+    const filters = endpointFiltersFromOptions(options);
+    const endpoints = hasEndpointFilters(filters) ? filterEndpoints(discovered, filters) : discovered;
+    let plan = null;
+    let schedule = { items: [], errors: [], virtualUsers: [], startedAtMs: Date.now(), finishedAtMs: Date.now() };
+
+    if (mode === 'flow:load') {
+      plan = resolveFlow({
+        flowName: options.flow || config.flow.defaultMode || 'auto',
+        endpoints,
+        openApi,
+        config,
+        filters
+      });
+      if (!options.dryRun) {
+        schedule = await runFlowLoad({
+          plan,
+          openApi,
+          config,
+          httpClient,
+          token: loginResult.token,
+          inputData: inputFile?.data,
+          loadOptions,
+          runtime: {
+            runId: `load-${Date.now()}`,
+            rateLimiter,
+            circuitBreaker
+          }
+        });
+      }
+    } else {
+      if (!options.dryRun) {
+        schedule = await runProbeLoad({
+          endpoints,
+          openApi,
+          config,
+          httpClient,
+          token: loginResult.token,
+          loadOptions,
+          runtime: { rateLimiter, circuitBreaker }
+        });
+      }
+    }
+
+    const report = buildLoadReport({
+      config,
+      auth,
+      mode,
+      target,
+      plan,
+      loadOptions,
+      schedule,
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      dryRun: options.dryRun === true,
+      inputCopy: inputFile?.data || null
+    });
+    const paths = writeLoadReports(report);
+    const dryPaths = options.dryRun && mode === 'flow:load'
+      ? writeLoadDryInputs(paths, report, plan, openApi, config)
+      : {};
+
+    console.log(`Load status: ${report.status}`);
+    console.log(`Report JSON: ${paths.jsonPath}`);
+    console.log(`Report HTML: ${paths.htmlPath}`);
+    console.log(`Metrics JSON: ${paths.metricsPath}`);
+    console.log(`Errors JSON: ${paths.errorsPath}`);
+    if (dryPaths.inputPath) console.log(`Load inputs JSON: ${dryPaths.inputPath}`);
+    if (dryPaths.inputCsvPath) console.log(`Load inputs CSV: ${dryPaths.inputCsvPath}`);
+    if (dryPaths.inputExcelPath) console.log(`Load inputs Excel: ${dryPaths.inputExcelPath}`);
+    process.exitCode = report.status === 'failed' ? 1 : 0;
+  } catch (error) {
+    console.error(mask(error.message));
+    process.exitCode = error instanceof ConfigError || error instanceof AuthError || error instanceof OpenApiError ? 2 : 4;
+  }
+}
+
 async function runFlowConfigureCommand(options) {
   try {
     const config = loadConfig(options.config);
@@ -702,6 +847,42 @@ program
   .option('--env <environment>', 'Override environment from config')
   .option('--allow-mutations', 'Allow POST/PUT/PATCH flow steps for negative cases')
   .action(runNegativeCommand);
+
+function addLoadOptions(command) {
+  return command
+    .requiredOption('--config <path>', 'Path to local config JSON')
+    .option('--target <text>', 'Filter endpoints by route or operationId text')
+    .option('--tag <name>', 'Filter endpoints by OpenAPI tag')
+    .option('--dependency <type>', 'Filter endpoints by dependency type')
+    .option('--method <method>', 'Filter endpoints by HTTP method')
+    .option('--path <path>', 'Filter endpoints by path text')
+    .option('--operation-id <id>', 'Filter endpoints by operationId text')
+    .option('--users <number>', 'Virtual users')
+    .option('--iterations <number>', 'Iterations per virtual user')
+    .option('--duration <value>', 'Optional duration, e.g. 60s or 1m')
+    .option('--ramp-up <seconds>', 'Ramp-up seconds')
+    .option('--request-delay-ms <number>', 'Delay after each virtual user iteration')
+    .option('--timeout-ms <number>', 'HTTP timeout override')
+    .option('--max-failures <number>', 'Stop after this many critical failures')
+    .option('--stop-on-error', 'Stop on first critical error')
+    .option('--allow-mutations', 'Allow POST/PUT/PATCH flow steps')
+    .option('--allow-destructive-methods', 'Allow destructive methods when flow policy also permits it')
+    .option('--force', 'Allow exceeding local load limits')
+    .option('--dry-run', 'Plan load without executing business requests')
+    .option('--env <environment>', 'Override environment from config');
+}
+
+addLoadOptions(
+  program
+    .command('flow:load')
+    .option('--flow <name>', 'Flow name or auto', 'auto')
+    .option('--input-file <path>', 'Editable flow inputs JSON generated by flow:dry')
+).action((options) => runLoadCommand('flow:load', options));
+
+addLoadOptions(
+  program
+    .command('probe:load')
+).action((options) => runLoadCommand('probe:load', options));
 
 program
   .command('input:add')

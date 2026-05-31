@@ -325,3 +325,23 @@ Los flows pueden ser inferidos con `--flow auto` o declarados en `config.local.j
 ```text
 init upload -> upload chunk -> status -> complete -> almacenar documento
 ```
+
+## Carga ligera y concurrencia
+
+Comandos disponibles:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --dry-run
+npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file reports\...\inputs.json --users 3 --iterations 5 --allow-mutations
+npm.cmd --prefix Tools/e2e-agent run probe:load -- --tag GestorDocumental --users 5 --iterations 10
+```
+
+Secuencia recomendada:
+
+```text
+flow:dry -> completar inputs -> flow:auto -> flow:load
+```
+
+`flow:load` reutiliza el planner generico, validacion de inputs y contrato de `flow:auto`. No existe runner hardcodeado por controller. Por defecto no ejecuta DELETE ni mutaciones sin `--allow-mutations`.
+
+La guia completa esta en `docs/LOAD_TESTING.md`.
