@@ -1,4 +1,4 @@
-using System.Security.Claims;
+using System.Security;
 using DocuArchi.Api.Controllers.GestorDocumental.AlmacenamientoDocumental;
 using DocuArchi.Api.Infrastructure.Features;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
@@ -39,10 +39,10 @@ namespace TramiteDiasVencimiento.Tests
             var claimValidation = new Mock<IClaimValidationService>();
             claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
                 .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "tenantA" });
-            claimValidation.Setup(x => x.ValidateClaim<string>("usuarioid"))
-                .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "abc" });
+            var currentUser = new Mock<ICurrentUserService>();
+            currentUser.Setup(x => x.ResolveUsuarioIdOrThrow()).Throws(new SecurityException("Claim invalido: usuarioid"));
 
-            var controller = BuildController(claimValidation.Object);
+            var controller = BuildController(claimValidation.Object, currentUserService: currentUser.Object);
             var result = await controller.AlmacenarDocumento(BuildRequest());
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
@@ -57,13 +57,10 @@ namespace TramiteDiasVencimiento.Tests
             var claimValidation = new Mock<IClaimValidationService>();
             claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
                 .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "tenantA" });
-            claimValidation.Setup(x => x.ValidateClaim<string>("usuarioid"))
-                .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "25" });
-
             var featureToggle = new Mock<IFeatureToggleService>();
             featureToggle.Setup(x => x.IsEnabledAsync("StorageEngineV2")).ReturnsAsync(false);
 
-            var controller = BuildController(claimValidation.Object, featureToggle: featureToggle.Object);
+            var controller = BuildController(claimValidation.Object, featureToggle: featureToggle.Object, usuarioId: 25);
             var result = await controller.AlmacenarDocumento(BuildRequest());
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
@@ -78,9 +75,6 @@ namespace TramiteDiasVencimiento.Tests
             var claimValidation = new Mock<IClaimValidationService>();
             claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
                 .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "tenantA" });
-            claimValidation.Setup(x => x.ValidateClaim<string>("usuarioid"))
-                .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "25" });
-
             var useCase = new Mock<IAlmacenarDocumentoUseCase>();
             useCase.Setup(x => x.ExecuteAsync(
                     It.IsAny<AlmacenarDocumentoRequest>(),
@@ -95,7 +89,7 @@ namespace TramiteDiasVencimiento.Tests
                     data = null
                 });
 
-            var controller = BuildController(claimValidation.Object, useCase.Object);
+            var controller = BuildController(claimValidation.Object, useCase.Object, usuarioId: 25);
             var result = await controller.AlmacenarDocumento(BuildRequest());
 
             Assert.IsType<BadRequestObjectResult>(result.Result);
@@ -107,14 +101,11 @@ namespace TramiteDiasVencimiento.Tests
             var claimValidation = new Mock<IClaimValidationService>();
             claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
                 .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "tenantA" });
-            claimValidation.Setup(x => x.ValidateClaim<string>("usuarioid"))
-                .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "99" });
-
             var useCase = new Mock<IAlmacenarDocumentoUseCase>();
             useCase.Setup(x => x.ExecuteAsync(
                     It.IsAny<AlmacenarDocumentoRequest>(),
                     "tenantA",
-                    "qa.user",
+                    "LUZ.AGUILERA",
                     99,
                     It.IsAny<string?>()))
                 .ReturnsAsync(new AppResponses<AlmacenarDocumentoResponse?>
@@ -124,12 +115,18 @@ namespace TramiteDiasVencimiento.Tests
                     data = new AlmacenarDocumentoResponse { IdAlmacen = 10, RequestId = "req-1" }
                 });
 
-            var controller = BuildController(claimValidation.Object, useCase.Object, identityName: "qa.user");
+            var controller = BuildController(claimValidation.Object, useCase.Object, usuarioId: 99, login: "LUZ.AGUILERA");
             var result = await controller.AlmacenarDocumento(BuildRequest());
 
             var ok = Assert.IsType<OkObjectResult>(result.Result);
             var body = Assert.IsType<AppResponses<AlmacenarDocumentoResponse?>>(ok.Value);
             Assert.True(body.success);
+            useCase.Verify(x => x.ExecuteAsync(
+                It.IsAny<AlmacenarDocumentoRequest>(),
+                "tenantA",
+                "LUZ.AGUILERA",
+                99,
+                It.IsAny<string?>()), Times.Once);
         }
 
         private static AlmacenarDocumentoRequest BuildRequest()
@@ -158,15 +155,25 @@ namespace TramiteDiasVencimiento.Tests
             IClaimValidationService claimValidationService,
             IAlmacenarDocumentoUseCase? useCase = null,
             IFeatureToggleService? featureToggle = null,
-            string identityName = "")
+            ICurrentUserService? currentUserService = null,
+            int usuarioId = 1,
+            string login = "QA.USER")
         {
             useCase ??= Mock.Of<IAlmacenarDocumentoUseCase>();
             featureToggle ??= Mock.Of<IFeatureToggleService>(x => x.IsEnabledAsync("StorageEngineV2") == Task.FromResult(true));
+            if (currentUserService is null)
+            {
+                var currentUser = new Mock<ICurrentUserService>();
+                currentUser.Setup(x => x.ResolveUsuarioIdOrThrow()).Returns(usuarioId);
+                currentUser.Setup(x => x.ResolveLoginOrThrow()).Returns(login);
+                currentUserService = currentUser.Object;
+            }
             var ipHelper = new Mock<IIpHelper>();
             ipHelper.Setup(x => x.ObtenerDireccionIP(It.IsAny<HttpContext>())).Returns("10.0.0.10");
 
             var controller = new AlmacenamientoDocumentalController(
                 claimValidationService,
+                currentUserService,
                 useCase,
                 Mock.Of<MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.TemporaryUpload.IStorageLargeUploadService>(),
                 featureToggle,
@@ -174,12 +181,6 @@ namespace TramiteDiasVencimiento.Tests
                 Mock.Of<ILogger<AlmacenamientoDocumentalController>>());
 
             var httpContext = new DefaultHttpContext();
-            if (!string.IsNullOrWhiteSpace(identityName))
-            {
-                httpContext.User = new ClaimsPrincipal(new ClaimsIdentity(
-                    [new Claim(ClaimTypes.Name, identityName)],
-                    "TestAuth"));
-            }
 
             controller.ControllerContext = new ControllerContext
             {
