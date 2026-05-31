@@ -1,6 +1,7 @@
 # DocuArchi E2E Agent
 
 CLI tecnico para descubrir y probar APIs de `DocuArchi.Api` desde Swagger/OpenAPI con JWT, probes seguros, planner generico de flows y reportes JSON/HTML.
+Incluye validacion opcional del contrato `AppResponses`, cache de Swagger, rate limit, circuit breaker y clasificacion tecnica de dependencias descubiertas.
 
 ## Instalacion
 
@@ -35,6 +36,20 @@ $env:E2E_PASSWORD="password"
 
 ## Probe
 
+Listar APIs descubiertas:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run list:apis
+```
+
+Filtrar listado:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run list:apis -- --target almacenamiento
+npm.cmd --prefix Tools/e2e-agent run list:apis -- --dependency storage
+npm.cmd --prefix Tools/e2e-agent run list:apis -- --method GET
+```
+
 ```bash
 npm.cmd --prefix Tools/e2e-agent run probe -- --config config.local.json
 ```
@@ -54,9 +69,24 @@ npm.cmd --prefix Tools/e2e-agent run probe -- --config config.local.json --dry-r
 
 Dry-run autentica, lee Swagger y clasifica endpoints, pero no llama endpoints de negocio descubiertos.
 
+Comando corto equivalente:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run probe:dry
+```
+
+Probe real tecnico con comando corto:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run probe:real
+```
+
 ## Motor generico de flows
 
 El unico paso fijo del motor es el login JWT. Despues lee Swagger/OpenAPI e intenta construir un plan generico desde rutas, tags, parametros, schemas y respuestas. No hay flows hardcodeados por controller.
+El planner aplica auto-mapping generico: si un paso produce un campo en su schema de respuesta y otro paso lo pide como path/query param, el agente crea el `save` en memoria y conecta productor -> consumidor. Si el content-type requiere binario, intenta usar un fixture configurado.
+
+El orden inferido prioriza acciones concretas de flujo: productores (`init`, `start`, `create`), carga por partes (`chunk`, `part`, `segment`), verificacion (`status`), cierre (`complete`, `finish`, `final`) y mutaciones finales. Prefijos genericos como `upload-temporal` no se tratan por si solos como paso de carga.
 
 Planear sin ejecutar negocio:
 
@@ -64,10 +94,51 @@ Planear sin ejecutar negocio:
 npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --dry-run
 ```
 
+Comando corto:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:dry
+```
+
+Planear flow filtrando por API/ruta:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:dry -- --target almacenamiento
+npm.cmd --prefix Tools/e2e-agent run flow:dry -- --dependency storage
+npm.cmd --prefix Tools/e2e-agent run flow:dry -- --method GET
+```
+
+`flow:dry` genera tambien un archivo editable de datos del flujo:
+
+```text
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.csv
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.xls
+```
+
+Ese archivo contiene `requestDefaults` y `optionalRequestDefaults`. Los opcionales quedan en `null` para que el usuario decida si los incluye.
+Tambien incluye `requiredFields`, `optionalFields` y `allFields` para ver a que API pertenece cada campo, si es editable y si viene de otro paso del flujo.
+Las secciones opcionales dinamicas tipo `object` o `array` quedan en `dynamicPayloadSections` y se completan en `payloadOverrides`.
+El archivo recomendado para usuarios es `.inputs.xls`. Tiene una hoja `Completar` con la primera columna `Valor a diligenciar`, que es la unica que normalmente debe llenarse. Las columnas `Campo`, `Grupo`, `API`, `Requerido`, `Editable`, `Tipo`, `Formato`, `Min`, `Max`, `Enum`, `Ruta en body` y `Ayuda` sirven como guia. Las columnas finales `_kind`, `_mode`, `_itemKey` y `_source` son metadatos del importador y no deben editarse.
+
+Generar valores de negocio desde fixtures y schemas:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:configure -- --target almacenamiento
+```
+
+Este comando actualiza `requestDefaults` en `config.local.json` sin escribir credenciales.
+
 Ejecutar flow generico sin preguntas:
 
 ```bash
 npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --no-interactive
+```
+
+Comando corto:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto
 ```
 
 Permitir `POST`, `PUT` y `PATCH` del flow:
@@ -75,6 +146,103 @@ Permitir `POST`, `PUT` y `PATCH` del flow:
 ```bash
 npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --allow-mutations --no-interactive
 ```
+
+Ejecutar usando el archivo editable generado por `flow:dry`:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --allow-mutations
+```
+
+Antes de enviar cada request, `flow:auto` valida el contrato/input disponible desde OpenAPI: requeridos, tipos, enums, formatos basicos y limites como `minLength`, `maxLength`, `minimum` y `maximum`. Si falla esta validacion, el request no se envia y el paso queda como `client_validation_failed`. Si la API responde una regla real de negocio o validacion, se clasifica como `business_or_validation`.
+
+Agregar campos a una seccion dinamica sin editar el JSON completo:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --section CamposIndexacion --field NombreCampo=NUMERO_RADICADO --field Valor=TEST-001 --field EsObligatorio=true
+```
+
+Agregar valores requeridos/editables:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --set NombreGabinete=GD_PRODUCCION
+```
+
+Importar valores editados desde Excel/CSV:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:import-excel -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --excel Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.xls
+npm.cmd --prefix Tools/e2e-agent run input:import-csv -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --csv Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.csv
+```
+
+### Secuencia recomendada con inputs reutilizables
+
+1. Generar plan, reportes y plantilla editable:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:dry -- --target almacenamiento
+```
+
+2. Conservar el archivo generado:
+
+```text
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.csv
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.xls
+```
+
+3. Opcion Excel: abrir el `.inputs.xls`, llenar la primera columna `Valor a diligenciar` de las filas editables y guardar el archivo.
+
+4. Importar el Excel editado al JSON ejecutable:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:import-excel -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --excel Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.xls
+```
+
+5. Opcion CLI: agregar campos dinamicos tipo arreglo sin abrir Excel:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --section CamposIndexacion --field NombreCampo=NUMERO_RADICADO --field Valor=TEST-001 --field EsObligatorio=true
+```
+
+6. Agregar secciones dinamicas tipo objeto por CLI:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --section Expediente --mode object --field IdExpediente=123
+```
+
+7. Ajustar requeridos editables por CLI:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --set NombreGabinete=GD_PRODUCCION
+```
+
+8. Ejecutar prueba real con esa plantilla:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --allow-mutations
+```
+
+9. Ejecutar pruebas negativas controladas con esa misma plantilla:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:negative -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --allow-mutations
+```
+
+`flow:negative` genera variantes seguras del input para validar errores esperados: requerido faltante, tipo invalido y longitud fuera de limite cuando OpenAPI lo permite. Un caso negativo pasa si el agente lo bloquea como `client_validation_failed` o si la API responde `business_or_validation`. Falla si aparece un `unexpected_500`.
+
+Probar upload por varios chunks:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --fixture smallPdf --chunk-size 100 --allow-mutations
+```
+
+Con un PDF real grande:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --fixture D:\ruta\archivo-grande.pdf --chunk-size 1048576 --allow-mutations
+```
+
+Cuando se usa `--chunk-size`, el agente recalcula `NombreOriginal`, `TamanoBytes`, `Extension`, `HashSha256Esperado` y `NumeroChunks` desde el fixture. Si el step tiene path param `chunkIndex`, divide el archivo y ejecuta un request por chunk antes del `complete`.
 
 Concurrencia:
 
@@ -93,7 +261,11 @@ Para evitar que este README crezca demasiado, las guias largas viven en `docs/`:
 
 - `passed`
 - `warning`
+- `client_validation_failed`
 - `business_or_validation`
+- `passed_negative`
+- `warning_negative_not_rejected`
+- `failed_negative_unexpected_500`
 - `auth_failed`
 - `unexpected_500`
 - `not_executable`
@@ -104,6 +276,20 @@ Para evitar que este README crezca demasiado, las guias largas viven en `docs/`:
 - `needs_input`
 - `blocked_by_policy`
 - `fixture_missing`
+- `contract_invalid`
+- `response_incomplete`
+- `metadata_missing`
+- `source_of_truth_inconsistent`
+
+## Hardening SCRUM-230
+
+Estas politicas se configuran en `config.local.json`:
+
+- `contractValidation`: valida forma minima de `AppResponses` sin asumir reglas de negocio especificas.
+- `openApiCache`: cache local con TTL para evitar descargar Swagger en cada corrida.
+- `rateLimit`: limita requests por segundo para no saturar el API.
+- `circuitBreaker`: corta la ejecucion si hay fallas criticas consecutivas.
+- `dependencyType`: se calcula por endpoint desde ruta, tags y operationId para agrupar auth, storage, workflow, correspondence, shared, security, admin o unknown.
 
 ## Exit codes
 
@@ -120,13 +306,16 @@ El agente no guarda passwords, JWT completo, headers Authorization, cookies ni c
 
 ## Reportes
 
-Cada ejecucion genera:
+Cada ejecucion genera JSON y HTML con resumen, endpoints/pasos, runtime, cache OpenAPI, rate limiter, circuit breaker, duraciones y recursos creados por el agente:
 
 ```text
-Tools/e2e-agent/reports/api-probe-{timestamp}.summary.json
-Tools/e2e-agent/reports/api-probe-{timestamp}.report.html
-Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}.summary.json
-Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}.report.html
+Tools/e2e-agent/reports/api-probe-{timestamp}-{target}/api-probe-{timestamp}.summary.json
+Tools/e2e-agent/reports/api-probe-{timestamp}-{target}/api-probe-{timestamp}.report.html
+Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}-{target}/api-e2e-{flow}-{timestamp}.summary.json
+Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}-{target}/api-e2e-{flow}-{timestamp}.report.html
+Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}-{target}/api-e2e-{flow}-{timestamp}.inputs.json
+Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}-{target}/api-e2e-{flow}-{timestamp}.inputs.csv
+Tools/e2e-agent/reports/api-e2e-{flow}-{timestamp}-{target}/api-e2e-{flow}-{timestamp}.inputs.xls
 ```
 
 ## Flows de negocio

@@ -1,4 +1,5 @@
-const { generateJsonBody } = require('./payloadFactory');
+const { generateJsonBody, normalizeSchema } = require('./payloadFactory');
+const { autoMapFlow } = require('./flowAutoMapper');
 
 const MUTATING = new Set(['POST', 'PUT', 'PATCH']);
 const DESTRUCTIVE = new Set(['DELETE']);
@@ -67,14 +68,81 @@ function collectSchemaNames(schema, outputs, prefix = '') {
   if (schema.items) collectSchemaNames(schema.items, outputs, prefix);
 }
 
-function findMissingInputs(steps, openApi) {
+function jsonSchemaFromRequestBody(requestBody) {
+  const content = requestBody?.content || {};
+  return content['application/json']?.schema || content['text/json']?.schema || content['application/*+json']?.schema || null;
+}
+
+function collectRequiredBodyFields(openApi, schema, fields, path = '', depth = 0) {
+  if (!schema || depth > 8 || fields.length > 100) return;
+  const normalized = normalizeSchema(openApi, schema);
+  const properties = normalized.properties || {};
+  const required = new Set(normalized.required || []);
+  for (const [name, child] of Object.entries(properties)) {
+    const fieldPath = path ? `${path}.${name}` : name;
+    const childSchema = normalizeSchema(openApi, child);
+    const isComposite = childSchema.type === 'array' || childSchema.properties;
+    if (required.has(name) && !isComposite) {
+      fields.push({
+        name,
+        path: fieldPath,
+        normalized: normalizeFieldName(name),
+        type: childSchema.type || (childSchema.properties ? 'object' : undefined)
+      });
+    }
+    if (!required.has(name)) continue;
+    if (childSchema.type === 'array') {
+      collectRequiredBodyFields(openApi, childSchema.items || {}, fields, `${fieldPath}[]`, depth + 1);
+    } else if (childSchema.properties) {
+      collectRequiredBodyFields(openApi, childSchema, fields, fieldPath, depth + 1);
+    }
+  }
+}
+
+function normalizeFieldName(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function hasConfiguredValue(name, config = {}) {
+  const normalized = normalizeFieldName(name);
+  return [config.defaults || {}, config.requestDefaults || {}].some((bag) =>
+    Object.keys(bag).some((key) => normalizeFieldName(key) === normalized)
+  );
+}
+
+function isSafelyGeneratedBodyField(field) {
+  const normalized = field.normalized;
+  return normalized === 'requestid' ||
+    normalized.includes('guid') ||
+    normalized === 'idempresa' ||
+    normalized === 'idmodulo' ||
+    normalized === 'usuarioid' ||
+    normalized === 'chunkindex' ||
+    normalized === 'numerochunks' ||
+    normalized === 'totalchunks' ||
+    normalized === 'extension' ||
+    normalized === 'tamanobytes' ||
+    normalized.includes('hashsha') ||
+    normalized === 'nombreoriginal';
+}
+
+function isAvailableField(field, available) {
+  return [...available].some((item) => {
+    const normalized = normalizeFieldName(item);
+    return normalized === field.normalized || normalized.endsWith(field.normalized);
+  });
+}
+
+function findMissingInputs(steps, openApi, config = {}) {
   const available = new Set();
   const missing = [];
   for (const step of steps) {
     for (const input of step.inputs) {
       const lower = input.name.toLowerCase();
       const produced = [...available].some((item) => item.toLowerCase().endsWith(lower));
+      const hasDefault = Object.prototype.hasOwnProperty.call(config.defaults || {}, input.name);
       if (!produced && input.required) {
+        if (hasDefault) continue;
         missing.push({
           step: step.name,
           field: input.name,
@@ -83,8 +151,8 @@ function findMissingInputs(steps, openApi) {
         });
       }
     }
-    for (const output of step.outputs) available.add(output);
     if (step.requestBody && !generateJsonBody(openApi, step.requestBody)) {
+      if (step.fixture) continue;
       missing.push({
         step: step.name,
         field: 'requestBody',
@@ -92,11 +160,26 @@ function findMissingInputs(steps, openApi) {
         recommendation: 'Declarar body, bodyFrom=schema o fixture para este step'
       });
     }
+    const requiredBodyFields = [];
+    collectRequiredBodyFields(openApi, jsonSchemaFromRequestBody(step.requestBody), requiredBodyFields);
+    for (const field of requiredBodyFields) {
+      if (hasConfiguredValue(field.name, config)) continue;
+      if (isAvailableField(field, available)) continue;
+      if (isSafelyGeneratedBodyField(field)) continue;
+      missing.push({
+        step: step.name,
+        field: field.path,
+        source: 'body',
+        recommendation: `Agregar requestDefaults.${field.name} o permitir que un paso anterior produzca ${field.name}`
+      });
+    }
+    for (const output of step.outputs) available.add(output);
+    for (const output of Object.keys(step.save || {})) available.add(output);
   }
   return missing;
 }
 
-function planAutoFlow({ endpoints, openApi, config, flowName = 'auto' }) {
+function planAutoFlow({ endpoints, openApi, config, flowName = 'auto', filters = {} }) {
   const groups = new Map();
   for (const endpoint of endpoints) {
     const key = (endpoint.tags && endpoint.tags[0]) || commonPrefix(endpoint.path);
@@ -117,7 +200,8 @@ function planAutoFlow({ endpoints, openApi, config, flowName = 'auto' }) {
     .sort((a, b) => scoreEndpoint(b) - scoreEndpoint(a))
     .slice(0, config.flow.maxSteps)
     .map(classifyStep);
-  const missingInputs = findMissingInputs(steps, openApi);
+  const mapped = autoMapFlow({ steps, openApi, config });
+  const missingInputs = findMissingInputs(mapped.steps, openApi, config);
 
   return {
     flow: flowName,
@@ -125,7 +209,9 @@ function planAutoFlow({ endpoints, openApi, config, flowName = 'auto' }) {
     status: missingInputs.length ? 'needs_input' : 'planned',
     confidence: selected.score > 0 ? Math.min(0.95, selected.score / 100) : 0.2,
     group: selected.key,
-    steps,
+    filters,
+    steps: mapped.steps,
+    autoMappings: mapped.mappings,
     missingInputs,
     warnings: missingInputs.length ? ['Flow plan requires additional defaults or declarative mappings'] : [],
     recommendations: missingInputs.map((item) => item.recommendation)
@@ -135,6 +221,7 @@ function planAutoFlow({ endpoints, openApi, config, flowName = 'auto' }) {
 module.exports = {
   planAutoFlow,
   classifyStep,
+  findMissingInputs,
   MUTATING,
   DESTRUCTIVE
 };

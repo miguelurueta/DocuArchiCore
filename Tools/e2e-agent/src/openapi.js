@@ -1,5 +1,7 @@
 const { joinUrl } = require('./utils');
 const { resolveRef } = require('./payloadFactory');
+const { classifyEndpointDependency } = require('./dependencyClassifier');
+const { readOpenApiCache, writeOpenApiCache } = require('./openApiCache');
 
 const HTTP_METHODS = new Set(['get', 'post', 'put', 'delete', 'patch']);
 
@@ -11,6 +13,15 @@ class OpenApiError extends Error {
 }
 
 async function fetchOpenApi(config, httpClient) {
+  const cached = readOpenApiCache(config);
+  if (cached.hit) {
+    if (!cached.data?.paths || typeof cached.data.paths !== 'object') {
+      throw new OpenApiError('Cached OpenAPI document is missing paths');
+    }
+    cached.data.__cache = { status: cached.status, cachedAt: cached.cachedAt };
+    return cached.data;
+  }
+
   const response = await httpClient.request({
     method: 'GET',
     url: joinUrl(config.baseUrl, config.openApiUrl)
@@ -24,6 +35,11 @@ async function fetchOpenApi(config, httpClient) {
     throw new OpenApiError('OpenAPI document is missing paths');
   }
 
+  const writeResult = writeOpenApiCache(config, response.data);
+  response.data.__cache = {
+    status: cached.status === 'disabled' ? 'disabled' : 'miss',
+    writeStatus: writeResult.status
+  };
   return response.data;
 }
 
@@ -67,6 +83,7 @@ function discoverEndpoints(openApi, config) {
         method: httpMethod,
         operationId: operation.operationId || null,
         tags: operation.tags || [],
+        dependencyType: classifyEndpointDependency({ path, operationId: operation.operationId, tags: operation.tags || [] }),
         requiresAuth,
         parameters,
         pathParams: parameters.filter((param) => param.in === 'path'),

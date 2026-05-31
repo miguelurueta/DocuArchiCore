@@ -113,9 +113,41 @@ function validateConfig(config) {
   config.fixtures = config.fixtures || { files: {} };
   config.fixtures.files = config.fixtures.files || {};
   config.defaults = config.defaults || {};
+  config.requestDefaults = config.requestDefaults || {};
   config.businessRules = config.businessRules || [];
   if (!Array.isArray(config.businessRules)) {
     throw new ConfigError('businessRules must be an array');
+  }
+
+  config.contractValidation = config.contractValidation || {};
+  config.contractValidation.enabled = config.contractValidation.enabled === true;
+  config.contractValidation.requireMeta = config.contractValidation.requireMeta === true;
+  config.contractValidation.requireErrors = config.contractValidation.requireErrors === true;
+  config.contractValidation.appResponseShape = config.contractValidation.appResponseShape !== false;
+
+  config.openApiCache = config.openApiCache || {};
+  config.openApiCache.enabled = config.openApiCache.enabled === true;
+  config.openApiCache.ttlMinutes = Number(config.openApiCache.ttlMinutes ?? 5);
+  if (!Number.isFinite(config.openApiCache.ttlMinutes) || config.openApiCache.ttlMinutes <= 0) {
+    throw new ConfigError('openApiCache.ttlMinutes must be greater than zero');
+  }
+
+  config.rateLimit = config.rateLimit || {};
+  config.rateLimit.enabled = config.rateLimit.enabled === true;
+  config.rateLimit.requestsPerSecond = Number(config.rateLimit.requestsPerSecond || 5);
+  config.rateLimit.burst = Number(config.rateLimit.burst || 0);
+  if (!Number.isFinite(config.rateLimit.requestsPerSecond) || config.rateLimit.requestsPerSecond <= 0) {
+    throw new ConfigError('rateLimit.requestsPerSecond must be greater than zero');
+  }
+  if (!Number.isFinite(config.rateLimit.burst) || config.rateLimit.burst < 0) {
+    throw new ConfigError('rateLimit.burst must be zero or greater');
+  }
+
+  config.circuitBreaker = config.circuitBreaker || {};
+  config.circuitBreaker.enabled = config.circuitBreaker.enabled === true;
+  config.circuitBreaker.maxConsecutiveFailures = Number(config.circuitBreaker.maxConsecutiveFailures || 5);
+  if (!Number.isFinite(config.circuitBreaker.maxConsecutiveFailures) || config.circuitBreaker.maxConsecutiveFailures <= 0) {
+    throw new ConfigError('circuitBreaker.maxConsecutiveFailures must be greater than zero');
   }
 }
 

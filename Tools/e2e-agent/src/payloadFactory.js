@@ -37,7 +37,17 @@ function valueForName(name) {
   return undefined;
 }
 
-function generateValue(openApi, schema, name, required = true, depth = 0) {
+function defaultValueForName(name, defaults = {}) {
+  if (!name) return undefined;
+  if (Object.prototype.hasOwnProperty.call(defaults, name)) return defaults[name];
+  const lower = String(name).toLowerCase();
+  const match = Object.entries(defaults).find(([key]) => String(key).toLowerCase() === lower);
+  return match ? match[1] : undefined;
+}
+
+function generateValue(openApi, schema, name, required = true, depth = 0, defaults = {}) {
+  const configured = defaultValueForName(name, defaults);
+  if (configured !== undefined) return configured;
   const hinted = valueForName(name);
   if (hinted !== undefined) return hinted;
   if (depth > 8) return null;
@@ -56,9 +66,9 @@ function generateValue(openApi, schema, name, required = true, depth = 0) {
     case 'boolean':
       return true;
     case 'array':
-      return [generateValue(openApi, normalized.items || {}, name, true, depth + 1)];
+      return [generateValue(openApi, normalized.items || {}, name, true, depth + 1, defaults)];
     case 'object':
-      return generateObject(openApi, normalized, depth + 1);
+      return generateObject(openApi, normalized, depth + 1, defaults);
     case 'string':
     default:
       if (normalized.format === 'uuid') return guid();
@@ -66,26 +76,38 @@ function generateValue(openApi, schema, name, required = true, depth = 0) {
   }
 }
 
-function generateObject(openApi, schema, depth = 0) {
+function shouldIncludeOptional(name, schema, defaults) {
+  if (defaultValueForName(name, defaults) !== undefined) return true;
+  const normalized = normalizeSchema(openApiPlaceholder(), schema);
+  if (normalized.nullable) return false;
+  return false;
+}
+
+function openApiPlaceholder() {
+  return {};
+}
+
+function generateObject(openApi, schema, depth = 0, defaults = {}) {
   const normalized = normalizeSchema(openApi, schema);
   const properties = normalized.properties || {};
-  const required = new Set(normalized.required || Object.keys(properties));
+  const required = new Set(normalized.required || []);
   const result = {};
 
   for (const [name, childSchema] of Object.entries(properties)) {
-    if (required.has(name)) {
-      result[name] = generateValue(openApi, childSchema, name, true, depth + 1);
+    const include = required.has(name) || shouldIncludeOptional(name, childSchema, defaults);
+    if (include) {
+      result[name] = generateValue(openApi, childSchema, name, required.has(name), depth + 1, defaults);
     }
   }
 
   return result;
 }
 
-function generateJsonBody(openApi, requestBody) {
+function generateJsonBody(openApi, requestBody, defaults = {}) {
   const content = requestBody?.content || {};
   const json = content['application/json'] || content['text/json'] || content['application/*+json'];
   if (!json) return undefined;
-  return generateValue(openApi, json.schema || {}, undefined, true);
+  return generateValue(openApi, json.schema || {}, undefined, true, 0, defaults);
 }
 
 function generateParam(openApi, parameter) {

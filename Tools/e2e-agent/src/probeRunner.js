@@ -1,5 +1,6 @@
 const { joinUrl, matchesAny, sleep } = require('./utils');
 const { generateJsonBody, generateParam } = require('./payloadFactory');
+const { validateContract } = require('./contractValidator');
 
 const JSON_TYPES = new Set(['application/json', 'text/json', 'application/*+json']);
 const UNSUPPORTED_TYPES = new Set(['multipart/form-data', 'application/octet-stream']);
@@ -66,13 +67,27 @@ function preclassifyEndpoint(endpoint, config) {
   return { classification: 'ready', reason: null, key };
 }
 
-async function probeEndpoint({ endpoint, openApi, config, httpClient, token, dryRun }) {
+function applyContractClassification(data, config, classification) {
+  const contract = validateContract(data, config);
+  if (!contract.valid) {
+    return { classification: contract.classification, contractValidation: contract };
+  }
+  return { classification, contractValidation: contract };
+}
+
+async function requestWithRuntime(httpClient, request, runtime = {}) {
+  await runtime.rateLimiter?.wait();
+  return httpClient.request(request);
+}
+
+async function probeEndpoint({ endpoint, openApi, config, httpClient, token, dryRun, runtime = {} }) {
   const pre = preclassifyEndpoint(endpoint, config);
   const baseRecord = {
     method: endpoint.method,
     path: endpoint.path,
     operationId: endpoint.operationId,
     tags: endpoint.tags,
+    dependencyType: endpoint.dependencyType || 'unknown',
     requiresAuth: endpoint.requiresAuth,
     statusCode: null,
     durationMs: 0,
@@ -83,6 +98,9 @@ async function probeEndpoint({ endpoint, openApi, config, httpClient, token, dry
 
   if (pre.classification !== 'ready') return baseRecord;
   if (dryRun) return { ...baseRecord, classification: 'not_executable', reason: 'dry_run' };
+  if (runtime.circuitBreaker && !runtime.circuitBreaker.canContinue()) {
+    return { ...baseRecord, classification: 'blocked_by_policy', reason: 'circuit_breaker_open' };
+  }
 
   const pathResult = fillPath(openApi, endpoint);
   if (!pathResult.ok) return { ...baseRecord, classification: pathResult.reason, reason: pathResult.reason };
@@ -93,7 +111,7 @@ async function probeEndpoint({ endpoint, openApi, config, httpClient, token, dry
   const probes = [];
 
   if (endpoint.requiresAuth) {
-    const withoutToken = await httpClient.request({ method: endpoint.method, url });
+    const withoutToken = await requestWithRuntime(httpClient, { method: endpoint.method, url }, runtime);
     probes.push({
       name: 'without_token',
       statusCode: withoutToken.statusCode,
@@ -102,8 +120,8 @@ async function probeEndpoint({ endpoint, openApi, config, httpClient, token, dry
     });
   }
 
-  const body = isJsonEndpoint(endpoint) ? generateJsonBody(openApi, endpoint.requestBody) : undefined;
-  const withToken = await httpClient.request({
+  const body = isJsonEndpoint(endpoint) ? generateJsonBody(openApi, endpoint.requestBody, { ...(config.defaults || {}), ...(config.requestDefaults || {}) }) : undefined;
+  const withToken = await requestWithRuntime(httpClient, {
     method: endpoint.method,
     url,
     headers: {
@@ -111,16 +129,22 @@ async function probeEndpoint({ endpoint, openApi, config, httpClient, token, dry
       ...(body !== undefined ? { 'Content-Type': 'application/json' } : {})
     },
     data: body
-  });
+  }, runtime);
+  const tokenClassification = applyContractClassification(
+    withToken.data,
+    config,
+    classifyHttp(withToken.statusCode, withToken.data)
+  );
   probes.push({
     name: 'with_token',
     statusCode: withToken.statusCode,
     durationMs: withToken.durationMs,
-    classification: classifyHttp(withToken.statusCode, withToken.data)
+    classification: tokenClassification.classification,
+    contractValidation: tokenClassification.contractValidation
   });
 
   if (['POST', 'PUT', 'PATCH'].includes(endpoint.method) && isJsonEndpoint(endpoint)) {
-    const emptyBody = await httpClient.request({
+    const emptyBody = await requestWithRuntime(httpClient, {
       method: endpoint.method,
       url,
       headers: {
@@ -128,20 +152,30 @@ async function probeEndpoint({ endpoint, openApi, config, httpClient, token, dry
         'Content-Type': 'application/json'
       },
       data: {}
-    });
+    }, runtime);
+    const emptyClassification = applyContractClassification(
+      emptyBody.data,
+      config,
+      emptyBody.statusCode >= 500 ? 'unexpected_500' : classifyHttp(emptyBody.statusCode, emptyBody.data)
+    );
     probes.push({
       name: 'empty_body',
       statusCode: emptyBody.statusCode,
       durationMs: emptyBody.durationMs,
-      classification: emptyBody.statusCode >= 500 ? 'unexpected_500' : classifyHttp(emptyBody.statusCode, emptyBody.data)
+      classification: emptyClassification.classification,
+      contractValidation: emptyClassification.contractValidation
     });
   }
 
   const worst = probes.find((probe) => probe.classification === 'unexpected_500')
     || probes.find((probe) => probe.name === 'with_token' && probe.classification === 'auth_failed')
+    || probes.find((probe) => probe.classification === 'contract_invalid')
+    || probes.find((probe) => probe.classification === 'metadata_missing')
+    || probes.find((probe) => probe.classification === 'response_incomplete')
     || probes.find((probe) => probe.classification === 'warning')
     || probes.find((probe) => probe.classification === 'business_or_validation')
     || probes[probes.length - 1];
+  runtime.circuitBreaker?.record(worst?.classification || 'passed');
 
   return {
     ...baseRecord,
@@ -149,18 +183,19 @@ async function probeEndpoint({ endpoint, openApi, config, httpClient, token, dry
     durationMs: probes.reduce((sum, probe) => sum + probe.durationMs, 0),
     classification: worst?.classification || 'passed',
     reason: null,
+    contractValidation: worst?.contractValidation,
     probes
   };
 }
 
-async function runProbe({ endpoints, openApi, config, httpClient, token, dryRun }) {
+async function runProbe({ endpoints, openApi, config, httpClient, token, dryRun, runtime = {} }) {
   const selected = config.probe.maxEndpoints > 0
     ? endpoints.slice(0, config.probe.maxEndpoints)
     : endpoints;
   const results = [];
 
   for (const endpoint of selected) {
-    results.push(await probeEndpoint({ endpoint, openApi, config, httpClient, token, dryRun }));
+    results.push(await probeEndpoint({ endpoint, openApi, config, httpClient, token, dryRun, runtime }));
     if (config.probe.requestDelayMs > 0) await sleep(config.probe.requestDelayMs);
   }
 
@@ -179,7 +214,12 @@ function summarize(results) {
     notExecutable: 0,
     unsupportedContentType: 0,
     missingPathParam: 0,
-    missingRequiredSchema: 0
+    missingRequiredSchema: 0,
+    contractInvalid: 0,
+    metadataMissing: 0,
+    responseIncomplete: 0,
+    sourceOfTruthInconsistent: 0,
+    blockedByPolicy: 0
   };
 
   for (const result of results) {
@@ -192,6 +232,11 @@ function summarize(results) {
     if (result.classification === 'unsupported_content_type') summary.unsupportedContentType += 1;
     if (result.classification === 'missing_path_param') summary.missingPathParam += 1;
     if (result.classification === 'missing_required_schema') summary.missingRequiredSchema += 1;
+    if (result.classification === 'contract_invalid') summary.contractInvalid += 1;
+    if (result.classification === 'metadata_missing') summary.metadataMissing += 1;
+    if (result.classification === 'response_incomplete') summary.responseIncomplete += 1;
+    if (result.classification === 'source_of_truth_inconsistent') summary.sourceOfTruthInconsistent += 1;
+    if (result.classification === 'blocked_by_policy') summary.blockedByPolicy += 1;
   }
 
   return summary;
