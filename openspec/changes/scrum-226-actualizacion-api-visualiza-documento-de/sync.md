@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-226`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/304 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | controller de visualizacion valida claims/contrato y puede requerir sanitizacion de catch | pending | n/a | pending | pending_implementation |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central y pruebas `TramiteDiasVencimiento.Tests` | done | https://github.com/miguelurueta/DocuArchiCore/pull/304 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | traceability_only | contrato publico actual se preserva sin cambios previstos | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | `VisualizacionDocumentoService` implementa multiruta, fallback, validaciones y mensajes | pending | n/a | pending | pending_implementation |
+| MiApp.Repository | yes | implementation_required | `StorageRouteRepository` agrega `GetRoutesAsync` con `QueryOptions` y ordenamiento | pending | n/a | pending | pending_implementation |
+| MiApp.Models | yes | implementation_required | `StorageRouteModel` debe mapear `orden_rut` e `IDRUT` para trazabilidad/orden | pending | n/a | pending | pending_implementation |
 
 ## Operating Rule
 

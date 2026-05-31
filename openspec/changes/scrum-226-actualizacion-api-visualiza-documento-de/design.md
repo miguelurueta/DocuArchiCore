@@ -1,21 +1,273 @@
 ## Context
 
-- Jira issue key: SCRUM-226
-- Jira summary: ACTUALIZACION-API-VISUALIZA-DOCUMENTO-DETALLE-ERRORES
+- Jira issue key: `SCRUM-226`
+- Jira summary: `ACTUALIZACION-API-VISUALIZA-DOCUMENTO-DETALLE-ERRORES`
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-226
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
 
-## Problem Statement
+## Current Flow
 
-🚀 PROMPT IMPLEMENTACIÓN — VISUALIZACIÓN DOCUMENTO SCRUM-XXX — Multiplex Route Resolution + Error Contract UX-Friendly (ENTERPRISE FINAL — MultiRoute Storage + Split Técnico/Usuario + Runtime Validation) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Senior .NET Maintainer + Arquitecto Backend especialista en: Clean Architecture APIs documentales críticas resolución de archivos físicos legacy DapperCrudEngine QueryOptions observabilidad enterprise runtime validation contratos UX-friendly StorageEngine legacy compatibility ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar mejora en: POST /api/gestor-documental/documentos/visualizacion/resolve para: ✔ resolver documentos físicos usando múltiples rutas por gabinete ✔ soportar fallback ordenado por prioridad ✔ separar mensajes técnicos vs usuario ✔ preservar compatibilidad frontend toast ✔ mantener contratos actuales sin ruptura ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO OBLIGATORIO (NO ROMPER) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO romper: ✔ AppResponses<T> ✔ endpoint resolve ✔ endpoint download token ✔ claims defaulalias/usuarioid ✔ contrato success/meta/errors ✔ flujo tif/pdf/token actual Archivos principales: VisualizacionDocumentoController.cs IVisualizacionDocumentoService.cs StorageRouteRepository.cs IReemplazoPdfDocumentLocationRepository.cs StorageFolderLegacyPolicy.cs Referencia actual: :contentReference[oaicite:0]{index=0} ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA FUNCIONAL CRÍTICA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Tabla: system1rut Campos obligatorios: gabinete est_rut tipo_rut ruta_gabi orden_rut Filtros obligatorios: gabinete = @nombreGabinete tipo_rut = 1 est_rut = 1 Orden obligatorio: orden_rut ASC IDRUT ASC ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB debe usar: ✔ DapperCrudEngine ✔ QueryOptions PROHIBIDO: SQL manual ExecuteAsync directo QueryAsync directo concatenación SQL interpolación SQL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Aplicar try/catch en: ✔ VisualizacionDocumentoService ✔ multiplex resolver ✔ repository rutas ✔ validadores físicos ✔ token generation ✔ tif/pdf builders Reglas: logging estructurado no exponer stacktrace errores controlados detalle técnico solo logs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DISEÑO MULTIPLEX OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Flujo: Resolver metadata lógica: DISC IDEX PAG Obtener rutas activas ordenadas. Deduplicar rutas repetidas. Para cada ruta: construir carpeta legacy validar existencia carpeta validar seguridad path intentar resolver archivo Primer hit válido: ✔ corta iteración Si todas fallan: ✔ validation controlado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN RUNTIME OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ request null ✔ nombreGabinete null/empty/whitespace ✔ idDocumento <= 0 ✔ DISC inválido ✔ IDEX inválido ✔ PAG inválido ✔ rutas null ✔ rutas duplicadas ✔ orden_rut null ✔ ruta_gabi null/empty ✔ metadata incompleta ✔ source-of-truth inconsistente Si falla: ✔ no intentar resolución física ✔ retornar validation controlado ✔ log warning/error ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA DUPLICADOS RUTAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Si existen rutas duplicadas: ✔ deduplicar ✔ log warning ✔ auditar inconsistencia Nunca: ❌ intentar misma ruta múltiples veces ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ POLÍTICA CACHE OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Puede implementarse: ✔ cache rutas por gabinete TTL recomendado: 5 minutos Invalidación: cambios system1rut reinicio config storage PROHIBIDO: cache infinita cache insegura ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONSTRUCCIÓN RUTA LEGACY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Patrón: <ruta_gabi>/<gabinete><disco>/<carpetaD5> Reglas: ✔ usar StorageFolderLegacyPolicy ✔ usar Path.Combine seguro ✔ canonicalización obligatoria ✔ no concatenación manual insegura ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MENSAJERÍA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SPLIT TÉCNICO / USUARIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ message: ✔ técnico ✔ diagnóstico backend errors[].Message: ✔ amigable usuario ✔ accionable ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ EJEMPLO OFICIAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ message: Resolve visualizacion falló: carpeta física no encontrada | requestId=... | idDocumento=... | gabinete=... | rutasEvaluadas=... errors[0]: { "Type": "Validation", "Field": "storage", "Message": "No existe carpeta física del documento" } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SEGURIDAD MENSAJES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROHIBIDO: ❌ rutas físicas completas en response ❌ stacktrace ❌ full canonical paths Permitido: ✔ detalle completo solo logs internos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CLASIFICACIÓN UX OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Tipos oficiales: Validation Business Forbidden Infrastructure Transient ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ COMPATIBILIDAD FRONTEND TOAST ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Backend debe preservar: toast.warning: ✔ 400 Validation ✔ 400 Business ✔ 401 toast.error: ✔ 403 ✔ red ✔ fallback inesperado ✔ Infrastructure PROHIBIDO: ❌ degradar clasificación actual ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ POLÍTICA FALLBACK MULTIRUTA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Casos: ✔ primera ruta falla → continuar ✔ ruta corrupta → warning ✔ ruta timeout → warning ✔ ruta inaccesible → warning ✔ ruta válida → stop Si todas fallan: ✔ validation controlado ✔ split técnico/usuario ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REPOSITORY CHANGES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ StorageRouteRepository: Crear: Task<IReadOnlyList<StorageRouteModel>> GetRoutesAsync( string nombreGabinete, string defaultDbAlias); Usar: ✔ QueryOptions ✔ OrderByFields: orden_rut ASC IDRUT ASC ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SERVICE CHANGES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VisualizacionDocumentoService: ✔ multiplex search ✔ trazabilidad intentos ✔ deduplicación rutas ✔ split técnico/usuario ✔ preserve tif/pdf/token flow ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTROLLER CHANGES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Controller: ✔ mantener endpoint ✔ mantener contrato ✔ BadRequest cuando success=false ✔ meta.status correcto ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: resolve iniciado ruta evaluada hit exitoso token generado Logs Warning: carpeta faltante archivo faltante ruta duplicada timeout ruta Logs Error: path inválido source-of-truth inconsistente fallo resolución física Campos obligatorios: requestId idDocumento nombreGabinete usuarioId defaultDbAlias totalRutasEvaluadas rutaIntentoIndex orden_rut rutaGanadora resultadoIntento failReason extensionResolved fileResolutionMode durationMs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Servicio: ✔ primera ruta falla / segunda éxito ✔ todas fallan ✔ rutas duplicadas ✔ ruta timeout ✔ metadata incompleta ✔ DISC inválido ✔ IDEX inválido ✔ source-of-truth inconsistente Repository: ✔ orden orden_rut ASC ✔ deduplicación correcta ✔ SQL parametrizado Controller: ✔ contrato intacto ✔ meta.status correcto ✔ split técnico/usuario correcto Regresión: ✔ token download OK ✔ tif→pdf OK ✔ frontend toast mapping OK ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD/TEST OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build dotnet test Reportar: passed failed skipped warnings relevantes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar/crear: Arquitectura visualización Multiplex routes orden_rut strategy split técnico/usuario matriz backend→toast frontend payloads error cache policy deduplicación rutas source-of-truth resolution ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: repository rutas service multiplex validadores runtime tests Documentación: arquitectura implementación frontend pruebas observabilidad Reporte final: archivos modificados pruebas ejecutadas warnings/errores riesgos residuales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ multiplex búsqueda implementada ✔ orden_rut aplicado ✔ deduplicación rutas ✔ split técnico/usuario ✔ semántica toast preservada ✔ DapperCrudEngine obligatorio ✔ QueryOptions obligatorio ✔ runtime validation completa ✔ sin exposición paths sensibles ✔ pruebas verdes ✔ documentación actualizada ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO cambiar endpoint NO cambiar contrato principal NO SQL inseguro/manual NO exponer paths físicos NO romper tif/pdf/download NO romper frontend toast semantics ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar multiplex route resolution para visualización documental garantizando: ✔ fallback seguro por orden_rut ✔ split técnico/usuario ✔ runtime validation ✔ observabilidad enterprise ✔ compatibilidad frontend total ✔ protección paths sensibles
+La API actual resuelve visualizacion con este pipeline:
 
-## Approach
+1. `VisualizacionDocumentoController.Resolve`
+2. Valida claims JWT `defaulalias` y `usuarioid`
+3. `VisualizacionDocumentoService.ResolveAsync`
+4. `IReemplazoPdfDocumentLocationRepository.GetLocationByIdAsync`
+5. `IStorageRouteRepository.GetRouteAsync`
+6. `IStorageFolderLegacyPolicy.ResolveFolder`
+7. `IStoragePathResolver.ResolveSafePath`
+8. Busqueda fisica de `DIG{idDocumento:D8}`
+9. Conversion TIF a PDF si aplica
+10. Registro de token temporal en `IMemoryCache`
+11. `download/{token}` entrega el archivo si el token pertenece al usuario
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-226-actualizacion-api-visualiza-documento-de.
+El punto debil es el paso 5: solo se obtiene una ruta de `system1rut`. Para gabinetes con multiples rutas activas, una primera ruta sin carpeta/archivo produce error aunque otra ruta ordenada pueda resolver el documento.
+
+## Goals
+
+- Resolver documentos usando multiples rutas activas por gabinete.
+- Aplicar fallback ordenado por prioridad (`orden_rut ASC`, `IDRUT ASC`).
+- Deduplicar rutas fisicas repetidas.
+- Mantener endpoint, DTOs publicos y `AppResponses<T>`.
+- Mantener flujo TIF/PDF/token/download.
+- Evitar paths fisicos, canonical paths, stacktraces y secretos en responses.
+- Separar diagnostico tecnico backend (`message`) del mensaje de usuario (`errors[].Message`).
+- Garantizar que todo acceso a DB use `DapperCrudEngine` + `QueryOptions`.
+
+## Data Access Design
+
+`StorageRouteRepository` debe exponer un nuevo metodo:
+
+```csharp
+Task<IReadOnlyList<StorageRouteModel>> GetRoutesAsync(string nombreGabinete, string defaultDbAlias);
+```
+
+Reglas de consulta:
+
+- Tabla: `system1rut`
+- Filtros:
+  - `gabinete = nombreGabinete.Trim()`
+  - `tipo_rut = 1`
+  - `est_rut = 1`
+- Columnas minimas:
+  - `gabinete AS NombreGabinete`
+  - `ruta_gabi AS RutaAlmacenamiento`
+  - `orden_rut AS OrdenRuta`
+  - `IDRUT AS IdRuta`
+- Orden obligatorio:
+  - `orden_rut ASC`
+  - `IDRUT ASC`
+- Acceso permitido:
+  - `IDapperCrudEngine.GetAllAsync<T>(QueryOptions)`
+  - `QueryOptions.OrderByFields`
+- Acceso prohibido:
+  - SQL manual
+  - `QueryAsync` directo
+  - `ExecuteAsync` directo
+  - concatenacion/interpolacion SQL
+
+`GetRouteAsync` debe mantenerse para compatibilidad con almacenamiento, reemplazo PDF y eliminacion. Puede reutilizar internamente `GetRoutesAsync(...).FirstOrDefault()` si no rompe las pruebas existentes.
+
+`StorageRouteModel` requiere mapear `OrdenRuta` e `IdRuta` para observabilidad y ordenamiento verificable. Este cambio es interno y no modifica DTOs publicos.
+
+## Service Design
+
+`VisualizacionDocumentoService.ResolveAsync` debe conservar la firma actual:
+
+```csharp
+Task<AppResponses<VisualizacionDocumentoResponseDto?>> ResolveAsync(
+    VisualizacionDocumentoRequestDto request,
+    string defaultDbAlias,
+    int usuarioId);
+```
+
+Flujo propuesto:
+
+1. Validar request, alias, usuario, gabinete e idDocumento.
+2. Obtener metadata del documento con `IReemplazoPdfDocumentLocationRepository`.
+3. Validar metadata:
+   - `DISC > 0`
+   - `IDEX > 0`
+   - `PAG >= 0`
+   - `IdAlmacen` consistente con `request.IdDocumento` cuando aplique
+4. Obtener rutas activas con `GetRoutesAsync`.
+5. Validar que exista al menos una ruta con `RutaAlmacenamiento`.
+6. Deduplicar rutas por path canonico normalizado.
+7. Para cada ruta ordenada:
+   - construir carpeta legacy con `StorageFolderLegacyPolicy`
+   - calcular path seguro con `IStoragePathResolver.ResolveSafePath`
+   - validar existencia de carpeta
+   - resolver archivos `DIG{idDocumento:D8}` excluyendo XML
+   - si hay archivo valido, detener fallback
+   - si falla, registrar warning estructurado y continuar
+8. Si todas fallan, retornar validation controlado.
+9. Si el archivo es TIF/TIFF o tiene sidecars numericos, mantener conversion TIF->PDF.
+10. Registrar token temporal en cache por usuario y retornar `UrlTemporal`.
+
+## Runtime Validation
+
+Validaciones obligatorias antes de ejecutar resolucion fisica:
+
+- `request == null`
+- `defaultDbAlias` vacio
+- `usuarioId <= 0`
+- `NombreGabinete` vacio o whitespace
+- `IdDocumento <= 0`
+- metadata nula
+- `DISC <= 0`
+- `IDEX <= 0`
+- `PAG < 0`
+- rutas nulas/vacias
+- `ruta_gabi` nula/vacia
+- `orden_rut` ausente o no mapeable
+- `IDRUT` ausente o no mapeable cuando se use para desempate
+- path traversal o ruta fuera de raiz
+- source-of-truth inconsistente entre request y metadata
+
+Si una validacion falla:
+
+- No continuar al siguiente paso riesgoso.
+- No ejecutar acceso fisico si la metadata/ruta base es invalida.
+- Retornar `AppResponses` con `meta.status = "validation"` salvo errores de infraestructura controlados.
+- Loggear detalle tecnico internamente.
+
+## Error Contract
+
+Se preserva `AppResponses<VisualizacionDocumentoResponseDto?>`.
+
+Reglas:
+
+- `message`: diagnostico tecnico resumido y sanitizado para backend/soporte.
+- `errors[].Message`: texto amigable y accionable para usuario.
+- `meta.Status`: compatible con frontend (`validation`, `business`, `forbidden`, `error`, `success`).
+- No incluir rutas fisicas completas, canonical paths, stacktrace ni detalles sensibles.
+
+Ejemplo:
+
+```json
+{
+  "success": false,
+  "message": "Resolve visualizacion fallo: documento fisico no encontrado | idDocumento=15416 | gabinete=contabil | rutasEvaluadas=2",
+  "meta": { "status": "validation" },
+  "errors": [
+    {
+      "type": "Validation",
+      "field": "storage",
+      "message": "No se encontro documento fisico para visualizacion"
+    }
+  ]
+}
+```
+
+Compatibilidad toast:
+
+- `400` + `validation` o `business`: `toast.warning`
+- `401`: `toast.warning`
+- `403`, red, infraestructura o fallback inesperado: `toast.error`
+
+## Observability
+
+Logs requeridos:
+
+- Information:
+  - resolve iniciado
+  - ruta evaluada
+  - hit exitoso
+  - token generado
+- Warning:
+  - carpeta faltante
+  - archivo faltante
+  - ruta duplicada
+  - ruta inaccesible/timeout
+  - metadata incompleta
+- Error:
+  - path traversal
+  - source-of-truth inconsistente
+  - fallo inesperado de resolucion fisica
+  - fallo conversion TIF/PDF
+
+Campos recomendados:
+
+- `idDocumento`
+- `nombreGabinete`
+- `usuarioId`
+- `defaultDbAlias`
+- `totalRutasEvaluadas`
+- `rutaIntentoIndex`
+- `ordenRuta`
+- `idRuta`
+- `rutaGanadoraIndex`
+- `resultadoIntento`
+- `failReason`
+- `extensionResolved`
+- `fileResolutionMode`
+- `durationMs`
+
+Las rutas fisicas completas solo pueden aparecer en logs internos cuando sean necesarias para soporte; nunca en response.
+
+## Security
+
+- Construccion de rutas solo con `StorageFolderLegacyPolicy`, `Path.Combine` e `IStoragePathResolver.ResolveSafePath`.
+- No concatenar paths manualmente.
+- Validar que toda ruta final quede bajo la raiz de almacenamiento.
+- No exponer rutas fisicas, canonical paths ni stacktraces.
+- Mantener token temporal asociado al `usuarioId` y TTL actual de 15 minutos.
+
+## Cache Policy
+
+Cache de rutas queda opcional para esta implementacion. Si se implementa:
+
+- TTL maximo recomendado: 5 minutos.
+- Key por `defaultDbAlias` + `nombreGabinete`.
+- Nunca cache infinita.
+- Debe respetar cambios de configuracion al reiniciar la API.
+
+## Tests
+
+Repository:
+
+- `GetRoutesAsync` consulta `system1rut` con filtros legacy.
+- Usa `OrderByFields` con `orden_rut ASC`, `IDRUT ASC`.
+- `GetRouteAsync` mantiene `Limit = 1` o devuelve primera ruta compatible.
+- Error de engine se transforma en excepcion controlada.
+
+Service:
+
+- primera ruta sin carpeta/archivo y segunda ruta exitosa.
+- todas las rutas fallan y retorna validation controlado.
+- rutas duplicadas se evalua una sola vez y genera warning.
+- metadata con `DISC <= 0`, `IDEX <= 0` o `PAG < 0` no intenta fisico.
+- `ruta_gabi` vacia no intenta fisico.
+- path traversal se controla sin exponer path.
+- flujo PDF original conserva token y content type.
+- flujo TIF/TIFF conserva conversion a PDF.
+
+Controller:
+
+- endpoint `POST /api/gestor-documental/documentos/visualizacion/resolve` intacto.
+- claims `defaulalias` y `usuarioid` siguen obligatorias.
+- `success=false` retorna `BadRequest`.
+- response con `UrlTemporal` genera `UrlTemporalAbsoluta`.
+- split `message` tecnico / `errors[].Message` usuario.
+- `meta.status` compatible con frontend.
+
+## Implementation Notes
+
+- No crear controller nuevo.
+- No crear endpoint nuevo.
+- No duplicar repository de rutas.
+- Evitar refactors ajenos al flujo de visualizacion.
+- Si las pruebas requieren filesystem, usar directorios temporales por test y limpiar al terminar.
+- Si se requiere abstraccion para filesystem solo debe agregarse si reduce acoplamiento y facilita pruebas sin tocar comportamiento publico.
+
+## Validation Command
+
+Ejecutar antes de cerrar refinamiento/implementacion:
+
+```powershell
+openspec.cmd validate scrum-226-actualizacion-api-visualiza-documento-de
+```
