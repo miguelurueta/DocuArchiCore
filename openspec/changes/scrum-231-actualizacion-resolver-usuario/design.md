@@ -6,20 +6,190 @@
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-🚀 PROMPT IMPLEMENTACIÓN — NORMALIZAR RESOLUCIÓN DE USUARIO AUTENTICADO DESDE JWT SCRUM-XXX — CurrentUserResolver Unificado (ENTERPRISE FINAL — JWT Source-of-Truth + Runtime Validation + Compatibilidad Legacy) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto Backend .NET + Maintainer Senior especialista en: Core JWT Authentication Claims Resolution Clean Architecture AppResponses<T> Runtime Validation Observabilidad Enterprise Compatibilidad Legacy Seguridad y trazabilidad documental ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Normalizar la resolución del usuario autenticado mediante un servicio reutilizable y centralizado. Objetivos: ✔ Eliminar lógica duplicada de ResolveUsuario() ✔ Usar JWT como source-of-truth principal ✔ Centralizar resolución de login/usuario ✔ Mantener compatibilidad con flujos existentes ✔ No romper contratos API ✔ Mejorar trazabilidad y auditoría ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ JUSTIFICACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Este cambio NO pertenece a SCRUM-230. Razón: SCRUM-230 está enfocado en: ✔ agente E2E ✔ planner ✔ concurrency ✔ OpenAPI discovery Este cambio impacta: ✔ backend funcional ✔ auditoría ✔ ownership ✔ trazabilidad ✔ claims Por lo tanto debe implementarse como ticket independiente. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ALCANCE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar: ✔ ICurrentUserResolver ✔ CurrentUserResolver ✔ resolución login desde JWT ✔ resolución usuarioid desde JWT ✔ observabilidad ✔ runtime validation ✔ adopción en controladores objetivo Aplicar inicialmente en: ✔ AlmacenamientoDocumentalController ✔ ReemplazoPdfController ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO ALCANCE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO implementar: ✘ cambios frontend ✘ cambios AppResponses ✘ cambios endpoint ✘ cambios de autorización ✘ cambios de roles ✘ cambios de permisos ✘ cambios de contratos API ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SOURCE-OF-TRUTH OFICIAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Fuente principal: ✔ JWT Claims Orden oficial de resolución: claim login claim usuarioid fallback legacy documentado (solo si existe y es requerido) Regla: Si login existe: ✔ login es la fuente principal PROHIBIDO: ❌ usar fuentes paralelas ❌ inventar login ❌ resolver usuario desde datos externos si JWT ya lo contiene ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso a identidad debe centralizarse mediante: ✔ ICurrentUserResolver PROHIBIDO: ❌ nuevos ResolveUsuario() ❌ acceso directo repetido a claims ❌ duplicación de lógica JWT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ UBICACIÓN ESPERADA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Services: MiApp.Services/Service/Seguridad/CurrentUser/ Crear: ICurrentUserResolver.cs CurrentUserResolver.cs Actualizar: AlmacenamientoDocumentalController.cs ReemplazoPdfController.cs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRATOS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Interface: public interface ICurrentUserResolver { string? GetLogin(); long? GetUsuarioId();
+Los controladores `AlmacenamientoDocumentalController` y `ReemplazoPdfController` resuelven usuario con metodos privados que revisan `User.Identity.Name`, claim `usuario` y claim `sub`. El token actual emitido por `TokenService` no usa esos campos como login funcional; emite `login`, `usuarioid`, `uid`, `defaulalias` y `name`.
 
-string? GetAlias();
+Cuando `ResolveUsuario()` no encuentra los claims que espera, devuelve `usuario_autenticado`. Ese valor puede quedar en auditoria, inventario o operaciones documentales aunque el JWT trae el login real.
 
-string GetRequestId(); } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ IMPLEMENTACIÓN CurrentUserResolver ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Responsabilidades: ✔ obtener login ✔ obtener usuarioid ✔ obtener alias ✔ obtener requestId ✔ normalizar datos ✔ validar claims Normalización: login: ✔ trim ✔ uppercase invariant alias: ✔ trim usuarioid: ✔ parse seguro ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN RUNTIME OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ JWT presente ✔ claim login existe ✔ claim login no null ✔ claim login no vacío ✔ claim login no whitespace ✔ claim usuarioid existe cuando aplica ✔ claim usuarioid válido ✔ alias válido ✔ requestId válido Si falla: ✔ error controlado ✔ logging warning/error ✔ no continuar operación sensible ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CASOS DE FALLA OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ JWT sin login JWT login vacío JWT login whitespace JWT usuarioid inválido alias faltante requestId faltante Cada caso debe: ✔ ser observable ✔ ser trazable ✔ producir comportamiento controlado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: usuario resuelto login resuelto alias resuelto Logs Warning: login faltante usuarioid inválido alias faltante Logs Error: claims corruptos JWT inconsistente Campos obligatorios: requestId usuarioid login alias resolverSource durationMs resolverSource: JWT_LOGIN JWT_USUARIOID LEGACY_FALLBACK ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ADOPCIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar: AlmacenamientoDocumentalController ReemplazoPdfController Reglas: ✔ consumir ICurrentUserResolver ✔ eliminar lógica repetida ✔ mantener comportamiento funcional ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ COMPATIBILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO cambiar: ✔ endpoints ✔ contratos JSON ✔ AppResponses ✔ status codes ✔ claims existentes ✔ permisos existentes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN SOLID ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SRP: CurrentUserResolver → resolución identidad Controller → HTTP OCP: nuevos claims extensibles LSP: resolver mockeable ISP: contrato específico DIP: dependencias por interfaces ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear/actualizar: CurrentUserResolverTests.cs AlmacenamientoDocumentalControllerTests.cs ReemplazoPdfControllerTests.cs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CASOS MÍNIMOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ JWT con login válido. JWT sin login. login vacío. login whitespace. JWT con usuarioid válido. usuarioid inválido. alias válido. alias faltante. requestId generado. controller usa resolver. no lógica duplicada. fallback legacy documentado. login retorna LUZ.AGUILERA correctamente. compatibilidad API intacta. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD/TEST OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build dotnet test Reportar: passed failed skipped warnings relevantes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear/actualizar: SCRUM-XXX-CurrentUserResolver.md Debe incluir: ✔ objetivo ✔ source-of-truth JWT ✔ orden de resolución ✔ claims utilizados ✔ runtime validation ✔ observabilidad ✔ adopción por controladores ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: ICurrentUserResolver CurrentUserResolver Controllers actualizados Tests Documentación: Arquitectura Implementación Pruebas Observabilidad Reporte final: archivos modificados decisiones compatibilidad riesgos residuales resultados pruebas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ JWT es source-of-truth principal ✔ login resuelto correctamente ✔ usuarioid resuelto correctamente ✔ observabilidad completa ✔ runtime validation implementada ✔ AlmacenamientoDocumentalController usa resolver ✔ ReemplazoPdfController usa resolver ✔ No contratos API modificados ✔ Tests verdes ✔ Documentación completa ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO cambiar frontend NO cambiar endpoints NO cambiar AppResponses NO cambiar autorización NO duplicar lógica claims NO crear nuevos ResolveUsuario() ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar CurrentUserResolver centralizado garantizando: ✔ JWT como source-of-truth ✔ runtime validation ✔ observabilidad enterprise ✔ compatibilidad legacy ✔ reutilización ✔ eliminación de lógica duplicada ✔ documentación completa
+## Current Findings
+
+- `TokenService.CrearToken(...)` emite:
+  - `login`: login real del usuario.
+  - `usuarioid`: id numerico del usuario.
+  - `uid`: id numerico compatible.
+  - `ClaimTypes.NameIdentifier`: id numerico compatible.
+  - `defaulalias`: alias de base/modulo.
+  - `name`: nombre descriptivo.
+- `CurrentUserService` ya existe y esta registrado en `Program.cs` como `ICurrentUserService`.
+- `ClaimValidationService` ya depende de `ICurrentUserService.GetClaimValue(...)`.
+- El cambio debe evolucionar el servicio existente para no duplicar resolvers.
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-231-actualizacion-resolver-usuario.
+### Source-of-Truth
+
+La fuente principal para login autenticado es el claim JWT `login`.
+
+Orden de resolucion:
+
+1. `login` -> login funcional, normalizado con `Trim()` y `ToUpperInvariant()`.
+2. Fallback legado solo para compatibilidad temporal:
+   - `User.Identity.Name`
+   - `usuario`
+   - `name`
+   - `sub`
+3. `usuario_autenticado` no debe usarse si existe `login` valido.
+
+Para usuario id:
+
+1. `usuarioid`
+2. `uid`
+3. `ClaimTypes.NameIdentifier`
+
+Para alias:
+
+1. `defaulalias`
+
+Para nombre descriptivo:
+
+1. `name`
+
+### Service Contract
+
+Extender de forma backward-compatible `ICurrentUserService` en:
+
+```text
+MiApp.Services/Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs
+```
+
+Metodos propuestos:
+
+```csharp
+string? Login { get; }
+int UsuarioIdInt { get; }
+string? Alias { get; }
+string? Nombre { get; }
+string ResolveLoginOrThrow();
+int ResolveUsuarioIdOrThrow();
+string ResolveAliasOrThrow();
+```
+
+Mantener miembros actuales:
+
+```csharp
+string? UserId { get; }
+List<string> Permisos { get; }
+string? uid { get; }
+int UserIdInt { get; }
+bool HasPermission(string v);
+string? GetClaimValue(string claimType);
+```
+
+`UsuarioIdInt` puede ser nuevo y mas explicito, pero `UserIdInt` debe conservarse para no romper consumidores actuales.
+
+### Runtime Validation
+
+El resolver debe validar:
+
+- JWT/contexto HTTP ausente cuando una operacion protegida requiere usuario.
+- `login` null, vacio o whitespace.
+- `usuarioid` / `uid` / `NameIdentifier` no numerico o menor/igual a cero.
+- `defaulalias` ausente cuando el endpoint lo requiere.
+
+Comportamiento esperado:
+
+- Para metodos `Resolve*OrThrow`, lanzar `SecurityException` con mensaje funcional controlado.
+- No exponer stacktrace.
+- Los controladores mantienen sus bloques `try/catch` actuales y devuelven `AppResponses` compatibles.
+
+### Controller Adoption
+
+Actualizar inicialmente:
+
+- `AlmacenamientoDocumentalController`
+- `ReemplazoPdfController`
+
+Cambios esperados:
+
+- Inyectar `ICurrentUserService`.
+- Reemplazar `ResolveUsuarioId()` por `_currentUserService.ResolveUsuarioIdOrThrow()`.
+- Reemplazar `ResolveUsuario()` por `_currentUserService.ResolveLoginOrThrow()`.
+- Reutilizar alias desde `IClaimValidationService` o `_currentUserService.ResolveAliasOrThrow()` sin cambiar contrato de respuesta.
+- Eliminar metodos privados duplicados si dejan de usarse.
+
+### Observability
+
+Agregar logs estructurados donde ya exista `ILogger`:
+
+- `Information`: usuario resuelto correctamente en endpoints documentales.
+- `Warning`: claim requerido faltante o invalido.
+
+Campos recomendados:
+
+- `requestId` si esta disponible.
+- `usuarioId`.
+- `login`.
+- `alias`.
+- `resolverSource` (`JWT_LOGIN`, `JWT_USUARIOID`, `LEGACY_FALLBACK`).
+
+No loguear token JWT completo, passwords, cookies ni headers sensibles.
+
+### Documentation
+
+Crear documento tecnico:
+
+```text
+Docs/Architecture/CurrentUserResolver/SCRUM-231-Resolver-Usuario-JWT.md
+```
+
+Debe explicar:
+
+- problema detectado en pruebas E2E.
+- claims oficiales.
+- orden de resolucion.
+- compatibilidad legacy.
+- controladores adoptados.
+- pruebas ejecutadas.
+
+## Alternatives Considered
+
+### Crear `ICurrentUserResolver` nuevo
+
+Descartado para este SCRUM como primera opcion porque ya existe `ICurrentUserService`, esta registrado en DI y es usado por varios servicios. Crear un resolver paralelo aumentaria duplicacion. Solo se justifica si al implementar se demuestra que extender `ICurrentUserService` rompe consumidores existentes.
+
+### Cambiar `TokenService`
+
+Descartado. El token ya emite `login` y `usuarioid`; el error esta en consumidores que no usan esos claims como fuente principal.
+
+### Resolver usuario desde base de datos
+
+Descartado. Para este caso el JWT es source-of-truth suficiente. Consultar BD agregaria latencia, acoplamiento y posibles inconsistencias.
+
+## Testing Strategy
+
+- Unit tests para `CurrentUserService`:
+  - login valido desde `login` retorna `LUZ.AGUILERA`.
+  - login se normaliza con trim y uppercase invariant.
+  - login faltante lanza `SecurityException` en `ResolveLoginOrThrow`.
+  - usuario id valido desde `usuarioid`.
+  - fallback compatible a `uid`.
+  - fallback compatible a `ClaimTypes.NameIdentifier`.
+  - usuario id invalido lanza `SecurityException`.
+  - alias valido desde `defaulalias`.
+- Controller tests:
+  - `AlmacenamientoDocumentalController` envia login resuelto al use case.
+  - `ReemplazoPdfController` envia login resuelto al servicio.
+  - con JWT login valido no se envia `usuario_autenticado`.
+- Regression:
+  - endpoints mantienen `AppResponses`.
+  - errores de claims siguen clasificados como validacion/seguridad.
+
+## Risks
+
+- `ICurrentUserService` ya tiene consumidores existentes; cualquier cambio debe ser aditivo y backward-compatible.
+- Algunos tests existentes pueden mockear `ICurrentUserService`; al extender la interface se deben actualizar mocks afectados.
+- Si algun flujo legacy dependia del fallback `usuario_autenticado`, debe quedar documentado y no debe afectar los dos controladores objetivo.
