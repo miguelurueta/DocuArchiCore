@@ -13,6 +13,8 @@
     "flow:dry": "node src/cli.js e2e-agent --config config.local.json --flow auto --dry-run",
     "flow:auto": "node src/cli.js e2e-agent --config config.local.json --flow auto --no-interactive",
     "flow:negative": "node src/cli.js flow:negative --config config.local.json --flow auto",
+    "flow:load": "node src/cli.js flow:load --config config.local.json --flow auto",
+    "probe:load": "node src/cli.js probe:load --config config.local.json",
     "flow:configure": "node src/cli.js flow:configure --config config.local.json",
     "input:add": "node src/cli.js input:add",
     "input:import-csv": "node src/cli.js input:import-csv",

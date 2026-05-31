@@ -50,6 +50,22 @@
     "stopOnFailure": true,
     "requestDelayMs": 0
   },
+  "load": {
+    "defaultUsers": 3,
+    "defaultIterations": 5,
+    "maxUsersWithoutForce": 20,
+    "maxIterationsWithoutForce": 100,
+    "defaultRampUpSeconds": 0,
+    "defaultRequestDelayMs": 0,
+    "authPerUser": false,
+    "stopOnError": false,
+    "maxFailures": 0,
+    "allowMutations": false,
+    "allowDestructiveMethods": false,
+    "failOnUnexpected500": true,
+    "failOnTimeout": true,
+    "timeoutMs": 30000
+  },
   "fixtures": {
     "files": {
       "smallText": "fixtures/files/small.txt",

@@ -149,6 +149,30 @@ function validateConfig(config) {
   if (!Number.isFinite(config.circuitBreaker.maxConsecutiveFailures) || config.circuitBreaker.maxConsecutiveFailures <= 0) {
     throw new ConfigError('circuitBreaker.maxConsecutiveFailures must be greater than zero');
   }
+
+  config.load = config.load || {};
+  config.load.defaultUsers = Number(config.load.defaultUsers ?? 3);
+  config.load.defaultIterations = Number(config.load.defaultIterations ?? 5);
+  config.load.maxUsersWithoutForce = Number(config.load.maxUsersWithoutForce ?? 20);
+  config.load.maxIterationsWithoutForce = Number(config.load.maxIterationsWithoutForce ?? 100);
+  config.load.defaultRampUpSeconds = Number(config.load.defaultRampUpSeconds ?? 0);
+  config.load.defaultRequestDelayMs = Number(config.load.defaultRequestDelayMs ?? 0);
+  config.load.authPerUser = config.load.authPerUser === true;
+  config.load.stopOnError = config.load.stopOnError === true;
+  config.load.maxFailures = Number(config.load.maxFailures ?? 0);
+  config.load.allowMutations = config.load.allowMutations === true;
+  config.load.allowDestructiveMethods = config.load.allowDestructiveMethods === true;
+  config.load.failOnUnexpected500 = config.load.failOnUnexpected500 !== false;
+  config.load.failOnTimeout = config.load.failOnTimeout !== false;
+  config.load.timeoutMs = Number(config.load.timeoutMs ?? 30000);
+  if (!Number.isFinite(config.load.defaultUsers) || config.load.defaultUsers <= 0) throw new ConfigError('load.defaultUsers must be greater than zero');
+  if (!Number.isFinite(config.load.defaultIterations) || config.load.defaultIterations <= 0) throw new ConfigError('load.defaultIterations must be greater than zero');
+  if (!Number.isFinite(config.load.maxUsersWithoutForce) || config.load.maxUsersWithoutForce <= 0) throw new ConfigError('load.maxUsersWithoutForce must be greater than zero');
+  if (!Number.isFinite(config.load.maxIterationsWithoutForce) || config.load.maxIterationsWithoutForce <= 0) throw new ConfigError('load.maxIterationsWithoutForce must be greater than zero');
+  if (!Number.isFinite(config.load.defaultRampUpSeconds) || config.load.defaultRampUpSeconds < 0) throw new ConfigError('load.defaultRampUpSeconds must be zero or greater');
+  if (!Number.isFinite(config.load.defaultRequestDelayMs) || config.load.defaultRequestDelayMs < 0) throw new ConfigError('load.defaultRequestDelayMs must be zero or greater');
+  if (!Number.isFinite(config.load.maxFailures) || config.load.maxFailures < 0) throw new ConfigError('load.maxFailures must be zero or greater');
+  if (!Number.isFinite(config.load.timeoutMs) || config.load.timeoutMs <= 0) throw new ConfigError('load.timeoutMs must be greater than zero');
 }
 
 module.exports = {
