@@ -67,6 +67,6 @@
 - [x] 8.1 Ejecutar `openspec.cmd validate scrum-226-actualizacion-api-visualiza-documento-de`.
 - [x] 8.2 Ejecutar `dotnet build` en la solucion/proyectos impactados.
 - [x] 8.3 Ejecutar `dotnet test` o justificar skipped explicito si hay bloqueo externo.
-- [ ] 8.4 Actualizar `sync.md` con PRs/repos reales impactados.
-- [ ] 8.5 Publicar cambios de refinamiento al PR coordinador.
+- [x] 8.4 Actualizar `sync.md` con PRs/repos reales impactados.
+- [x] 8.5 Publicar cambios de refinamiento al PR coordinador.
 - [ ] 8.6 Cuando el cambio quede implementado y validado, archivar con OpenSpec y cerrar Jira.
