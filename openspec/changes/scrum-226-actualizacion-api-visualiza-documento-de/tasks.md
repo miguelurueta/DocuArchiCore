@@ -69,4 +69,4 @@
 - [x] 8.3 Ejecutar `dotnet test` o justificar skipped explicito si hay bloqueo externo.
 - [x] 8.4 Actualizar `sync.md` con PRs/repos reales impactados.
 - [x] 8.5 Publicar cambios de refinamiento al PR coordinador.
-- [ ] 8.6 Cuando el cambio quede implementado y validado, archivar con OpenSpec y cerrar Jira.
+- [x] 8.6 Cuando el cambio quede implementado y validado, archivar con OpenSpec y cerrar Jira.
