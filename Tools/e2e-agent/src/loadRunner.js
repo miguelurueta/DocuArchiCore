@@ -14,7 +14,7 @@ function replacePlaceholders(value, context) {
       const key = String(name).trim();
       if (key === 'uuid') return crypto.randomUUID();
       if (key === 'randomNumber') return String(Math.floor(Math.random() * 1000000));
-      return context[key] == null ? '' : String(context[key]);
+      return context[key] == null ? `{{${key}}}` : String(context[key]);
     });
   }
   if (Array.isArray(value)) return value.map((item) => replacePlaceholders(item, context));

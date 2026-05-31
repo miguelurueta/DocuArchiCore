@@ -71,6 +71,17 @@ test('replacePlaceholders resolves per iteration values', () => {
   assert.match(resolved.uid, /^[0-9a-f-]{36}$/i);
 });
 
+test('replacePlaceholders preserves flow runtime placeholders', () => {
+  const resolved = replacePlaceholders({
+    RutaTemporalId: '{{rutaTemporalId}}',
+    requestId: '{{requestId}}'
+  }, {
+    requestId: 'req-1'
+  });
+  assert.equal(resolved.RutaTemporalId, '{{rutaTemporalId}}');
+  assert.equal(resolved.requestId, 'req-1');
+});
+
 test('buildLoadReport masks auth token and exposes metrics', () => {
   const report = buildLoadReport({
     config: baseConfig,
