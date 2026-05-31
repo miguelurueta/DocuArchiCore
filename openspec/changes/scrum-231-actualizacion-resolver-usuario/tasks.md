@@ -34,6 +34,6 @@
 
 ## 5. Delivery
 
-- [ ] 5.1 Publicar cambios en la rama `scrum-231-actualizacion-resolver-usuario`.
-- [ ] 5.2 Dejar PR #302 actualizado.
-- [ ] 5.3 Reportar archivos modificados, pruebas, compatibilidad y riesgos residuales.
+- [x] 5.1 Publicar cambios en la rama `scrum-231-actualizacion-resolver-usuario`.
+- [x] 5.2 Dejar PR #302 actualizado.
+- [x] 5.3 Reportar archivos modificados, pruebas, compatibilidad y riesgos residuales.
