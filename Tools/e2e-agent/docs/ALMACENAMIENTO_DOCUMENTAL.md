@@ -94,8 +94,8 @@ POST /almacenamiento puede responder validation/business si faltan datos reales 
 Los reportes quedan en:
 
 ```text
-Tools/e2e-agent/reports/api-probe-{timestamp}.summary.json
-Tools/e2e-agent/reports/api-probe-{timestamp}.report.html
+Tools/e2e-agent/reports/api-probe-{timestamp}-almacenamiento/api-probe-{timestamp}.summary.json
+Tools/e2e-agent/reports/api-probe-{timestamp}-almacenamiento/api-probe-{timestamp}.report.html
 ```
 
 Si se quiere probar solo descubrimiento y evitar que el probe intente endpoints de almacenamiento antes de tener fixtures reales, usar `--dry-run` o agregar temporalmente un `denylistEndpoints` en `config.local.json`:
@@ -473,8 +473,33 @@ validar JWT
 clasificar endpoints protegidos
 planear steps candidatos
 marcar datos faltantes como needs_input
+validar tipos/requeridos/limites OpenAPI antes de enviar
 usar fixtures declarados
 generar reportes tecnicos y E2E extendidos
 ```
+
+Si el archivo de inputs contiene un tipo incorrecto, un requerido faltante o un valor que no cumple el contrato OpenAPI, `flow:auto` no envia el request y reporta `client_validation_failed`. Si el contrato pasa pero el backend rechaza el caso por una regla real de gabinete, expediente, TRD, permisos o campos dinamicos, el reporte queda como `business_or_validation`.
+
+Para simular errores controlados sobre el mismo flujo real:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:negative -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-almacenamiento/api-e2e-auto-{timestamp}.inputs.json --allow-mutations
+```
+
+El comando genera casos negativos desde la metadata del input y del Swagger. Para almacenamiento puede probar, segun el contrato disponible, requerido faltante, tipo invalido o longitud fuera de limite. El resultado esperado es `passed_negative` cuando el agente bloquea el request como `client_validation_failed` o cuando la API responde `business_or_validation`.
+
+Para probar un PDF en varios chunks:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-almacenamiento/api-e2e-auto-{timestamp}.inputs.json --fixture D:\ruta\archivo-grande.pdf --chunk-size 1048576 --allow-mutations
+```
+
+Para simular varios chunks usando el fixture pequeño:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-almacenamiento/api-e2e-auto-{timestamp}.inputs.json --fixture smallPdf --chunk-size 100 --allow-mutations
+```
+
+El agente usa el mismo `rutaTemporalId` y `archivoTemporalId`, envia `chunkIndex` consecutivos y solo despues continua con `complete`. Los metadatos de archivo se recalculan desde el fixture para evitar inconsistencias entre `NumeroChunks`, tamano y hash.
 
 Para que el agente ejecute este flujo de punta a punta se deben aportar datos reales seguros en config, permitir mutaciones, declarar fixtures y definir una politica de cleanup controlada si aplica.

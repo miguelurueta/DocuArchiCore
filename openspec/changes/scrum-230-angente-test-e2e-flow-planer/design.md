@@ -3,19 +3,246 @@
 - Jira issue key: SCRUM-230
 - Jira summary: ANGENTE-TEST-E2E-FLOW-PLANER
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-230
-
-## Context Reference
-
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- Base implementation: SCRUM-229 generic E2E agent in `Tools/e2e-agent`
+- Reference docs:
+  - `Docs/Architecture/AgentePruebasE2E/README.md`
+  - `Docs/Architecture/AgentePruebasE2E/02-PROMPT-Motor-Generico-Flows.md`
+  - `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-PROMPT 2: MOTOR GENÉRICO DE FLOWS E2E, PLANNER AUTOMÁTICO Y CONCURRENCIA (ENTERPRISE FINAL — Swagger Discovery + Flow Planner + Runtime Contract Validation + Concurrency Engine) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Extender el MVP técnico del agente E2E para construir un motor genérico capaz de: ✔ Mantener JWT como único paso fijo. ✔ Descubrir endpoints desde OpenAPI. ✔ Inferir flujos automáticamente. ✔ Ejecutar flows declarativos. ✔ Encadenar outputs entre steps. ✔ Gestionar fixtures. ✔ Ejecutar concurrencia. ✔ Validar contratos runtime. ✔ Generar reportes avanzados. ✔ Aplicar políticas de seguridad enterprise. NO implementar: ✘ Flujos hardcodeados. ✘ Dependencia obligatoria de BD. ✘ IA externa embebida. ✘ Mutaciones destructivas por defecto. ✘ Cleanup de recursos no creados por el agente. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRINCIPIO ARQUITECTÓNICO OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ JWT → Swagger Discovery → Flow Planner → Flow Runner → Reporting Reglas: ✔ JWT es el único paso fijo. ✔ El agente no conoce controllers específicos. ✔ Los flows surgen de: OpenAPI tags operationIds parámetros compartidos request/response schemas configuración declarativa opcional ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ESTRUCTURA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Tools/e2e-agent/ package.json README.md docs/ CONFIGURACION.md ALMACENAMIENTO_DOCUMENTAL.md fixtures/ files/ small.txt small.pdf src/ cli.js config.js auth.js openapi.js payloadFactory.js probeRunner.js httpClient.js reporter.js masking.js utils.js flowPlanner.js flowRegistry.js flowRunner.js fixtureManager.js concurrencyRunner.js businessRules.js contractValidator.js rateLimiter.js circuitBreaker.js reports/ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONFIGURACIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Extender config: { "probe": { "allowDestructiveMethods": false }, "flow": { "allowMutations": false, "allowDestructiveMethods": false, "maxSteps": 25 }, "rateLimit": { "enabled": true, "requestsPerSecond": 10, "burst": 20 }, "openApiCache": { "enabled": true, "ttlMinutes": 5 }, "circuitBreaker": { "enabled": true, "maxConsecutiveFailures": 10 } } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN RUNTIME OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ Config null ✔ baseUrl vacío ✔ openApiUrl vacío ✔ loginUrl vacío ✔ tokenPath vacío ✔ flow.allowMutations boolean ✔ flow.allowDestructiveMethods boolean ✔ flow.maxSteps > 0 ✔ concurrency > 0 ✔ duration válida ✔ fixture inexistente ✔ flow inexistente ✔ método HTTP inválido ✔ path inexistente ✔ OpenAPI inválido ✔ credenciales faltantes Si falla: ✔ detener ejecución ✔ mensaje claro ✔ exit code 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRACT VALIDATION OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Nuevo módulo: contractValidator.js Validar respuestas: ✔ success ✔ message ✔ data ✔ meta ✔ errors Clasificaciones nuevas: contract_invalid response_incomplete metadata_missing source_of_truth_inconsistent Ejemplo: { "success": true, "message": "OK" } Sin meta/errors: → contract_invalid ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CLI ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Comandos: probe e2e-agent Opciones: --config --flow --env --dry-run --no-interactive --allow-mutations --allow-destructive --concurrency --duration Flujo: Config. JWT. OpenAPI. Planner. Contract validation. Flow execution. Reporting. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FLOW PLANNER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: flowPlanner.js Debe inferir: ✔ prefijos ✔ tags ✔ operationId ✔ parámetros compartidos ✔ outputs reutilizables ✔ relaciones request/response Output: { "flow": "auto", "status": "planned", "confidence": 0.82, "steps": [] } Si faltan datos: { "status": "needs_input" } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENDPOINT DEPENDENCY TYPES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Clasificar: auth storage workflow correspondence shared unknown Esto ayuda al planner. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FLOW REGISTRY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ flowRegistry.js Responsabilidades: ✔ leer flows declarados ✔ resolver auto/manual ✔ validar steps ✔ validar schemas No ejecutar requests. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FLOW RUNNER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ flowRunner.js Responsabilidades: ✔ ejecutar steps ✔ resolver templates ✔ resolver outputs ✔ guardar contexto ✔ validar contratos ✔ aplicar políticas Clasificaciones: passed warning business_or_validation auth_failed unexpected_500 not_executable needs_input blocked_by_policy fixture_missing missing_required_schema contract_invalid response_incomplete metadata_missing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ POLÍTICAS DE SEGURIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Por defecto: allowMutations=false allowDestructiveMethods=false Mutantes: POST PUT PATCH Destructivos: DELETE Reglas: ✔ bloquear mutaciones por defecto ✔ bloquear DELETE por defecto ✔ bloquear producción Producción: Si environment=production: ✔ no ejecutar mutaciones ✔ no ejecutar destructivos salvo: allowProductionMutations=true y autorización explícita. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FIXTURE MANAGER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ fixtureManager.js Debe: ✔ validar existencia ✔ calcular SHA256 ✔ tamaño ✔ content-type ✔ extensión No guardar contenido en reportes. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUSINESS RULES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ businessRules.js Debe: ✔ leer reglas declarativas ✔ reportar not_executed ✔ no inventar datos ✔ no ejecutar DELETE por defecto ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OPENAPI CACHE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Nuevo: openApiCache TTL: 5 minutos Debe: ✔ cachear Swagger ✔ invalidar por TTL ✔ invalidar si cambia URL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RATE LIMITER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Nuevo: rateLimiter.js Debe: ✔ controlar requests por segundo ✔ evitar saturar API ✔ respetar requestDelayMs Métricas: ✔ throttledRequests ✔ delayedRequests ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CIRCUIT BREAKER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Nuevo: circuitBreaker.js Si: N errores consecutivos Debe: ✔ detener ejecución ✔ marcar flow degraded ✔ generar warning crítico Configuración: maxConsecutiveFailures ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONCURRENCY RUNNER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ concurrencyRunner.js Debe: ✔ ejecutar N workers ✔ reutilizar JWT seguro ✔ medir percentiles ✔ validar thresholds Métricas: vus iterations requestsPerSecond avgDurationMs p50 p90 p95 p99 maxDurationMs errorsByEndpoint thresholds ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ GOVERNANCE DE RESOURCES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ createdResources: Agregar: ownership: agent_created pre_existing Cleanup: ✔ solo recursos agent_created PROHIBIDO: ✘ cleanup recursos externos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REPORTES JSON ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Generar: api-e2e-{flow}-{timestamp}.summary.json Agregar: plannerDurationMs swaggerParseDurationMs authDurationMs flowExecutionDurationMs contractValidationFailures createdResources ownership ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REPORTES HTML ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar: ✔ flow plan ✔ contract validation ✔ resources ✔ concurrency ✔ recommendations ✔ degraded flows ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ EXIT CODES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0 passed 1 unexpected500 auth_failed threshold failure 2 config swagger flow auth 3 needs_input ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SEGURIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ no passwords ✔ no JWT completo ✔ no connection strings ✔ no secrets ✔ masking obligatorio ✔ no DELETE por defecto ✔ no producción destructiva ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ CLI ✔ Planner ✔ Registry ✔ Runner ✔ Contract Validation ✔ Rate Limiter ✔ Circuit Breaker ✔ Concurrency ✔ Fixtures ✔ Masking Casos nuevos: ✔ contract_invalid ✔ metadata_missing ✔ response_incomplete ✔ degraded flow ✔ cache hit/miss ✔ rate limiting ✔ circuit breaker ✔ ownership cleanup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ MVP probe sigue funcionando ✔ Planner auto funciona ✔ Flows declarativos funcionan ✔ Contract validation funciona ✔ Rate limiting funciona ✔ Circuit breaker funciona ✔ Concurrency funciona ✔ Cache OpenAPI funciona ✔ Reportes extendidos funcionan ✔ Secrets protegidos ✔ DELETE bloqueado por defecto ✔ OpenSpec valida ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FUERA DE ALCANCE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✘ IA externa ✘ BD obligatoria ✘ Deducción perfecta ✘ Cleanup destructivo ✘ DELETE automático ✘ Producción destructiva ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar motor genérico E2E garantizando: ✔ JWT único paso fijo ✔ Swagger Discovery ✔ Planner genérico ✔ Flows declarativos ✔ Runtime Contract Validation ✔ Rate Limiting ✔ Circuit Breaker ✔ Concurrency ✔ Reporting avanzado ✔ Seguridad enterprise ✔ Compatibilidad total con el MVP probe
+The generic E2E agent can discover Swagger endpoints, plan flows, run declarative steps, use fixtures, execute basic concurrency and emit reports. It still lacks enterprise hardening required before broader QA/CI use:
 
-## Approach
+- Runtime response contract validation is not centralized.
+- The runner can execute too fast against local/QA APIs without rate limiting.
+- Repeated failures do not degrade/stop the run through a circuit breaker.
+- Swagger is fetched every run without cache controls.
+- Endpoint dependency type is not explicitly classified.
+- Created resources do not carry ownership metadata.
+- Reports do not yet expose planner/auth/swagger/flow durations or hardening metrics.
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-230-angente-test-e2e-flow-planer.
+## Architecture
+
+Extend `Tools/e2e-agent`:
+
+```text
+Tools/e2e-agent/
+  src/
+    contractValidator.js
+    rateLimiter.js
+    circuitBreaker.js
+    openApiCache.js
+    dependencyClassifier.js
+```
+
+Modify existing modules:
+
+| Module | Change |
+| --- | --- |
+| `config.js` | Validate `rateLimit`, `openApiCache`, `circuitBreaker` and contract options. |
+| `openapi.js` | Use optional cache and attach dependency type to endpoints. |
+| `probeRunner.js` | Validate response contract and pass requests through rate limiter/circuit breaker. |
+| `flowRunner.js` | Validate response contract, track ownership and use rate limiter/circuit breaker. |
+| `concurrencyRunner.js` | Include circuit/rate metrics in summary. |
+| `reporter.js` | Emit contract, rate, circuit, duration and ownership sections. |
+| `README.md` / docs | Document new config and result classifications. |
+
+## Configuration
+
+Extend `config.local.example.json`:
+
+```json
+{
+  "contractValidation": {
+    "enabled": true,
+    "requireMeta": false,
+    "requireErrors": false,
+    "appResponseShape": true
+  },
+  "rateLimit": {
+    "enabled": true,
+    "requestsPerSecond": 10,
+    "burst": 20
+  },
+  "openApiCache": {
+    "enabled": true,
+    "ttlMinutes": 5
+  },
+  "circuitBreaker": {
+    "enabled": true,
+    "maxConsecutiveFailures": 10
+  }
+}
+```
+
+Defaults must be conservative and backward-compatible. Existing configs without these sections continue to work.
+
+## Runtime Contract Validation
+
+`contractValidator.js` validates response shape when JSON is returned.
+
+Expected `AppResponses` fields:
+
+```text
+success
+message
+data
+meta
+errors
+```
+
+Rules:
+
+- If `success` or `message` is missing on a JSON `AppResponses`-like response, classify `contract_invalid`.
+- If `meta` is required by config and missing, classify `metadata_missing`.
+- If `errors` is required by config and missing, classify `response_incomplete`.
+- If `success=false` but there is no error detail when errors are required, classify `response_incomplete`.
+- The validator must not expose sensitive payloads in reports.
+
+The validator returns:
+
+```json
+{
+  "valid": false,
+  "classification": "contract_invalid",
+  "issues": [
+    {
+      "field": "success",
+      "message": "Missing success field"
+    }
+  ]
+}
+```
+
+## Dependency Classification
+
+`dependencyClassifier.js` classifies endpoints using path, tag and operationId:
+
+- `auth`
+- `storage`
+- `workflow`
+- `correspondence`
+- `shared`
+- `unknown`
+
+This classification helps reporting and future planner heuristics. It must not block execution by itself.
+
+## OpenAPI Cache
+
+`openApiCache.js` caches Swagger JSON under `.tmp/openapi-cache`.
+
+Cache key:
+
+```text
+baseUrl + openApiUrl
+```
+
+Rules:
+
+- Use cache when enabled and TTL has not expired.
+- Refetch when TTL expires.
+- Refetch when URL changes.
+- Report cache `hit`, `miss` or `disabled`.
+- Do not cache credentials or tokens.
+
+## Rate Limiter
+
+`rateLimiter.js` controls request pacing.
+
+Requirements:
+
+- Token-bucket or equivalent simple limiter.
+- Respect `requestsPerSecond`.
+- Respect `burst`.
+- Work for probe, flow and concurrency.
+- Track `throttledRequests` and `delayedRequests`.
+- Compose with existing `requestDelayMs`.
+
+## Circuit Breaker
+
+`circuitBreaker.js` stops execution after too many consecutive critical failures.
+
+Critical failures:
+
+- `unexpected_500`
+- `auth_failed`
+- `contract_invalid`
+- request transport failure
+
+When open:
+
+- Remaining steps are classified `blocked_by_policy`.
+- Flow/report status becomes `degraded` or `failed` depending on failures.
+- Report includes `circuitBreaker.opened=true`.
+
+## Resource Governance
+
+Every created resource entry must include:
+
+```json
+{
+  "type": "flowOutput",
+  "ownership": "agent_created",
+  "cleanupEligible": false
+}
+```
+
+Allowed ownership:
+
+- `agent_created`
+- `pre_existing`
+- `unknown`
+
+Cleanup remains conservative:
+
+- Only `agent_created` resources can ever be cleanup candidates.
+- No cleanup implementation is required in this ticket.
+
+## Reporting
+
+Extend JSON/HTML reports with:
+
+- `plannerDurationMs`
+- `swaggerParseDurationMs`
+- `authDurationMs`
+- `flowExecutionDurationMs`
+- `contractValidationFailures`
+- `rateLimit`
+- `circuitBreaker`
+- `openApiCache`
+- `createdResources[].ownership`
+- `degraded` status when circuit breaker opens
+
+Existing report fields must remain backward-compatible.
+
+## Testing Strategy
+
+Use `node:test`.
+
+Add focused tests for:
+
+- Contract validator valid/invalid responses.
+- `metadata_missing`.
+- `response_incomplete`.
+- Endpoint dependency classification.
+- OpenAPI cache hit/miss/expired.
+- Rate limiter delay metrics.
+- Circuit breaker open state.
+- Probe integration with contract validation.
+- Flow resource ownership.
+- Reporter includes new sections.
+
+Run:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent test
+openspec.cmd validate scrum-230-angente-test-e2e-flow-planer
+```
+
+## Open Questions
+
+- Should `requireMeta` become true by default later for all DocuArchi APIs?
+- Should contract validation be strict only for `application/json` responses?
+- Should cache be disabled automatically when `environment=local`?
+
+These do not block implementation if defaults remain backward-compatible.

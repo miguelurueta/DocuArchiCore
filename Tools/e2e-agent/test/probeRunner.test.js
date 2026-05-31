@@ -66,3 +66,35 @@ test('runProbe dry-run does not execute discovered endpoint requests', async () 
   assert.equal(calls, 0);
   assert.equal(results[0].reason, 'dry_run');
 });
+
+test('runProbe reports contract validation failure when enabled', async () => {
+  const cfg = config();
+  cfg.contractValidation = { enabled: true, appResponseShape: true };
+  const results = await runProbe({
+    endpoints: [
+      {
+        method: 'GET',
+        path: '/api/test',
+        operationId: null,
+        tags: [],
+        requiresAuth: false,
+        pathParams: [],
+        queryParams: [],
+        requestBody: null,
+        contentTypes: []
+      }
+    ],
+    openApi: {},
+    config: cfg,
+    token: 'token',
+    dryRun: false,
+    httpClient: {
+      async request() {
+        return { ok: true, statusCode: 200, durationMs: 1, data: { data: {} } };
+      }
+    }
+  });
+
+  assert.equal(results[0].classification, 'contract_invalid');
+  assert.equal(results[0].contractValidation.valid, false);
+});

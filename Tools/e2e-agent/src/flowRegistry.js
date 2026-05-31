@@ -1,10 +1,16 @@
 const { ConfigError } = require('./config');
 const { planAutoFlow } = require('./flowPlanner');
+const { filterEndpoints, hasEndpointFilters } = require('./endpointFilter');
 
-function resolveFlow({ flowName, endpoints, openApi, config }) {
+function resolveFlow({ flowName, endpoints, openApi, config, filters = {} }) {
   const requested = flowName || config.flow.defaultMode || 'auto';
+  const scopedEndpoints = hasEndpointFilters(filters) ? filterEndpoints(endpoints, filters) : endpoints;
+  if (hasEndpointFilters(filters) && scopedEndpoints.length === 0) {
+    throw new ConfigError('No endpoints matched the provided flow filters');
+  }
+
   if (requested === 'auto') {
-    return planAutoFlow({ endpoints, openApi, config, flowName: requested });
+    return planAutoFlow({ endpoints: scopedEndpoints, openApi, config, flowName: requested, filters });
   }
 
   const declared = config.flows?.[requested];
@@ -12,7 +18,7 @@ function resolveFlow({ flowName, endpoints, openApi, config }) {
     throw new ConfigError(`Flow not found: ${requested}`);
   }
   if (declared.mode === 'inferred') {
-    return planAutoFlow({ endpoints, openApi, config, flowName: requested });
+    return planAutoFlow({ endpoints: scopedEndpoints, openApi, config, flowName: requested, filters });
   }
   if (!Array.isArray(declared.steps) || declared.steps.length === 0) {
     throw new ConfigError(`Flow '${requested}' must define steps`);

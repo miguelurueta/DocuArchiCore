@@ -28,6 +28,10 @@ test('validateConfig accepts complete config and normalizes defaults', () => {
   assert.equal(config.auth.method, 'POST');
   assert.equal(config.probe.allowDestructiveMethods, false);
   assert.equal(config.probe.defaultRequiresAuth, true);
+  assert.equal(config.contractValidation.enabled, false);
+  assert.equal(config.openApiCache.ttlMinutes, 5);
+  assert.equal(config.rateLimit.requestsPerSecond, 5);
+  assert.equal(config.circuitBreaker.maxConsecutiveFailures, 5);
 });
 
 test('validateConfig fails on missing baseUrl', () => {

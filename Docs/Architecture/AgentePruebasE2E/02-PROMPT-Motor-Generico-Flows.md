@@ -17,9 +17,13 @@ Este segundo alcance debe extender el MVP tecnico ya implementado para crear un 
 - Ejecutar flows declarativos cuando la inferencia automatica no sea suficiente.
 - Encadenar valores de respuestas previas hacia path/query/body de pasos posteriores.
 - Soportar fixtures genericos para archivos.
+- Soportar upload binario multi-chunk cuando el flow exponga `chunkIndex`.
+- Validar contrato/input antes de ejecutar requests reales.
+- Ejecutar pruebas negativas controladas desde inputs reales.
 - Ejecutar concurrencia sobre probe o flow generico.
 - Generar reportes extendidos JSON y HTML.
 - Reportar datos faltantes como `needs_input`.
+- Reportar errores de contrato/input como `client_validation_failed`.
 - Bloquear mutaciones/destructivos por defecto.
 
 No debe implementar:
@@ -129,6 +133,8 @@ Tools/e2e-agent/
     flowPlanner.js
     flowRegistry.js
     flowRunner.js
+    schemaValidator.js
+    inputValidator.js
     fixtureManager.js
     concurrencyRunner.js
     businessRules.js
@@ -228,6 +234,52 @@ No debe permitir:
 - `DELETE`
 
 salvo que exista autorizacion separada.
+
+### Pruebas negativas controladas
+
+Debe implementarse:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:negative -- --target almacenamiento --input-file reports\...\inputs.json --allow-mutations
+```
+
+Debe:
+
+- Reutilizar `flow:dry` y `input-file`.
+- Generar variantes negativas seguras.
+- Probar requerido faltante cuando sea editable.
+- Probar tipo invalido.
+- Probar longitud fuera de limite cuando OpenAPI exponga `maxLength`.
+- No ejecutar `DELETE`.
+- No generar casos destructivos.
+- Reportar si el error fue bloqueado por el agente o respondido por backend.
+
+Clasificaciones esperadas:
+
+- `passed_negative`.
+- `warning_negative_not_rejected`.
+- `failed_negative`.
+- `failed_negative_unexpected_500`.
+
+### Upload multi-chunk generico
+
+Debe soportarse:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file reports\...\inputs.json --fixture D:\ruta\archivo-grande.pdf --chunk-size 1048576 --allow-mutations
+```
+
+Debe:
+
+- Aceptar `--fixture <name|path>`.
+- Aceptar `--chunk-size <bytes>`.
+- Recalcular metadata del archivo desde el fixture.
+- Recalcular `NumeroChunks`.
+- Enviar chunks consecutivos cuando el step tenga path param `chunkIndex`.
+- Reutilizar valores producidos por `init`, como `rutaTemporalId` y `archivoTemporalId`.
+- Ejecutar `complete` despues de enviar todos los chunks.
+- Reportar `chunkResults` por step.
+- No ejecutar `DELETE` por defecto.
 
 ### Motor generico con destructivos
 
@@ -377,6 +429,153 @@ Si falla:
 - Detener ejecucion.
 - Mostrar mensaje claro.
 - Usar exit code `2`.
+
+## Validacion de contrato/input obligatoria
+
+Antes de ejecutar `flow:auto` real, el agente debe validar el request que va a enviar contra la informacion disponible en Swagger/OpenAPI y contra los inputs resueltos.
+
+Esta validacion es previa al envio HTTP y no reemplaza las reglas reales del backend.
+
+Debe validar, cuando OpenAPI lo permita:
+
+- campos requeridos.
+- parametros requeridos de path.
+- parametros requeridos de query.
+- estructura del body.
+- tipo de dato `string`.
+- tipo de dato `integer`.
+- tipo de dato `number`.
+- tipo de dato `boolean`.
+- tipo de dato `array`.
+- tipo de dato `object`.
+- `nullable`.
+- `enum`.
+- `format` basico.
+- `minLength`.
+- `maxLength`.
+- `minimum`.
+- `maximum`.
+- arrays con item minimo cuando el schema lo exija.
+- objetos anidados requeridos.
+
+Formatos minimos:
+
+- `date`.
+- `date-time`.
+- `uuid`.
+- `email`.
+
+Clasificacion:
+
+```text
+client_validation_failed
+```
+
+Debe usarse cuando el agente detecta que el request no cumple el contrato antes de enviarlo.
+
+Ejemplo:
+
+```json
+{
+  "classification": "client_validation_failed",
+  "method": "POST",
+  "path": "/api/gestor-documental/almacenamiento",
+  "field": "documentos[0].numeroPaginas",
+  "rule": "type",
+  "expected": "integer",
+  "actual": "string",
+  "message": "El campo documentos[0].numeroPaginas debe ser integer segun OpenAPI"
+}
+```
+
+Debe diferenciarse de:
+
+```text
+business_or_validation
+```
+
+`business_or_validation` se usa cuando la API responde `400`, `409` o `422` por una regla real del backend.
+
+Regla:
+
+```text
+Error detectado por agente antes de enviar -> client_validation_failed
+Error respondido por backend -> business_or_validation
+```
+
+Para campos dinamicos, como campos de indexacion por gabinete, Swagger puede no tener toda la regla real. En ese caso:
+
+- `flow:dry` debe listar el campo como editable o `needs_input`.
+- `flow:auto` debe validar estructura general.
+- la API conserva la validacion funcional real.
+- el resultado backend debe quedar como `business_or_validation` si responde validacion funcional.
+
+No debe consultar BD de forma obligatoria.
+
+No debe asumir reglas de negocio no presentes en Swagger, config declarativa o input-file.
+
+## Comportamiento de flow:dry con validacion
+
+`flow:dry` debe generar inputs con metadata suficiente para que el usuario entienda que debe diligenciar.
+
+Cada campo generado debe incluir, cuando sea posible:
+
+- API/endpoint origen.
+- ruta dentro del body.
+- tipo esperado.
+- requerido/opcional.
+- editable/no editable.
+- `enum` permitido.
+- `minLength`.
+- `maxLength`.
+- `minimum`.
+- `maximum`.
+- ayuda funcional si existe.
+
+Los archivos generados deben conservar esta metadata:
+
+```text
+*.inputs.json
+*.inputs.csv
+*.inputs.xls
+```
+
+La plantilla Excel debe seguir permitiendo que el usuario llene principalmente la columna:
+
+```text
+Valor a diligenciar
+```
+
+pero debe mostrar columnas de guia para tipo, requerido, limite y API.
+
+## Comportamiento de flow:auto con validacion
+
+Antes de enviar cada step:
+
+1. Resolver variables `{{...}}`.
+2. Resolver datos del input-file.
+3. Construir path/query/body.
+4. Validar contrato/input.
+5. Si hay errores, no enviar el request.
+6. Registrar `client_validation_failed`.
+7. Continuar o detener segun politica `stopOnFailure`.
+
+El reporte debe indicar:
+
+- endpoint.
+- campo.
+- valor enmascarado si aplica.
+- regla incumplida.
+- tipo esperado.
+- tipo recibido.
+- si el campo venia de input-file, flow output, config o payload factory.
+
+Regla de seguridad:
+
+- No imprimir secretos.
+- No exponer JWT.
+- No exponer password.
+- No guardar body de login real.
 
 ## CLI
 
@@ -560,7 +759,12 @@ Clasificaciones:
 
 - `passed`
 - `warning`
+- `client_validation_failed`
 - `business_or_validation`
+- `passed_negative`
+- `warning_negative_not_rejected`
+- `failed_negative`
+- `failed_negative_unexpected_500`
 - `auth_failed`
 - `unexpected_500`
 - `not_executable`
@@ -819,6 +1023,19 @@ Agregar pruebas con `node:test` para:
 - Fixture metadata calcula bytes, extension y SHA256.
 - Runner reemplaza `{{variables}}`.
 - Runner guarda outputs desde JSON path.
+- Validator detecta requerido faltante antes de enviar request.
+- Validator detecta tipo incorrecto antes de enviar request.
+- Validator detecta `minLength`/`maxLength` cuando el schema lo expone.
+- Validator detecta `enum` invalido cuando el schema lo expone.
+- Validator clasifica errores previos como `client_validation_failed`.
+- Runner no envia request cuando hay `client_validation_failed`.
+- Backend `400/409/422` sigue clasificando como `business_or_validation`.
+- `flow:negative` genera variantes seguras desde `input-file`.
+- `flow:negative` considera exitoso un rechazo controlado por `client_validation_failed`.
+- `flow:negative` considera exitoso un rechazo controlado por `business_or_validation`.
+- `flow:negative` falla si aparece `unexpected_500`.
+- Runner divide fixtures binarios cuando se usa `--chunk-size`.
+- Runner reporta `chunkResults` y `totalChunks`.
 - Business rules se reportan como `not_executed`.
 - Concurrency calcula percentiles.
 - Reporte extendido incluye campos obligatorios.
@@ -832,6 +1049,12 @@ Agregar pruebas con `node:test` para:
 - `--flow auto` no requiere flow hardcodeado.
 - JWT es el unico paso fijo.
 - El planner genera candidatos o `needs_input`.
+- `flow:dry` genera metadata de tipo/requerido/limites cuando Swagger la expone.
+- `flow:auto` valida contrato/input antes de enviar requests reales.
+- Errores previos al envio se clasifican como `client_validation_failed`.
+- Validaciones reales del backend siguen clasificando como `business_or_validation`.
+- `flow:negative` ejecuta pruebas negativas controladas desde inputs reales.
+- `flow:auto` soporta upload multi-chunk generico con `--fixture` y `--chunk-size`.
 - Flows declarativos por config funcionan.
 - Mutaciones bloqueadas por defecto.
 - Destructivos bloqueados por defecto.

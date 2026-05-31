@@ -72,7 +72,19 @@ El agente no inventa credenciales ni datos de negocio. Los valores vienen de cua
 | `flow.maxSteps` | Control de alcance | Limita pasos del plan inferido para evitar ejecuciones grandes | `25` |
 | `fixtures.files` | QA/dev | Mapea nombres logicos a archivos de prueba versionados o locales | `{ "smallText": "fixtures/files/small.txt" }` |
 | `defaults` | QA/dev | Valores reutilizables para parametros/body cuando Swagger no basta | `{ "IdEmpresa": 1 }` |
+| `requestDefaults` | Agente/QA | Valores de negocio usados para construir bodies JSON reales | `{ "NombreOriginal": "small.pdf" }` |
 | `flows` | QA/dev | Definiciones declarativas opcionales; no son codigo hardcodeado | `{ "auto": { "mode": "inferred" } }` |
+| `contractValidation.enabled` | QA/arquitectura | Activa validacion tecnica del contrato `AppResponses` | `true` |
+| `contractValidation.requireMeta` | QA/arquitectura | Exige `meta` en respuestas JSON del API | `false` |
+| `contractValidation.requireErrors` | QA/arquitectura | Exige arreglo `errors` cuando `success=false` | `false` |
+| `contractValidation.appResponseShape` | QA/arquitectura | Exige `success:boolean` y `message:string` en respuestas JSON | `true` |
+| `openApiCache.enabled` | Dev/QA | Evita descargar Swagger en cada corrida usando cache local | `true` |
+| `openApiCache.ttlMinutes` | Dev/QA | Tiempo de vida del cache Swagger | `5` |
+| `rateLimit.enabled` | Dev/QA | Activa control de requests por segundo | `true` |
+| `rateLimit.requestsPerSecond` | Dev/QA | Maximo aproximado de requests por segundo | `5` |
+| `rateLimit.burst` | Dev/QA | Cantidad inicial de requests sin espera | `2` |
+| `circuitBreaker.enabled` | Dev/QA | Detiene ejecucion cuando hay fallas criticas consecutivas | `true` |
+| `circuitBreaker.maxConsecutiveFailures` | Dev/QA | Umbral de fallas consecutivas antes de abrir circuito | `5` |
 
 ## Como obtener cada valor
 
@@ -256,6 +268,25 @@ reports/
     "requestDelayMs": 0,
     "failOnUnexpected500": true,
     "denylistEndpoints": []
+  },
+  "contractValidation": {
+    "enabled": true,
+    "requireMeta": false,
+    "requireErrors": false,
+    "appResponseShape": true
+  },
+  "openApiCache": {
+    "enabled": true,
+    "ttlMinutes": 5
+  },
+  "rateLimit": {
+    "enabled": true,
+    "requestsPerSecond": 5,
+    "burst": 2
+  },
+  "circuitBreaker": {
+    "enabled": true,
+    "maxConsecutiveFailures": 5
   }
 }
 ```
@@ -276,10 +307,30 @@ D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
 npm.cmd --prefix Tools/e2e-agent install
 ```
 
-2. Ejecutar discovery seguro:
+2. Listar APIs disponibles:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run list:apis
+```
+
+Filtros utiles:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run list:apis -- --target almacenamiento
+npm.cmd --prefix Tools/e2e-agent run list:apis -- --dependency storage
+npm.cmd --prefix Tools/e2e-agent run list:apis -- --method GET
+```
+
+3. Ejecutar discovery seguro:
 
 ```bash
 npm.cmd --prefix Tools/e2e-agent run probe -- --config config.local.json --dry-run
+```
+
+Comando corto:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run probe:dry
 ```
 
 Dry-run hace:
@@ -301,31 +352,318 @@ deletes
 mutaciones reales intencionales
 ```
 
-3. Ejecutar probe tecnico:
+4. Ejecutar probe tecnico:
 
 ```bash
 npm.cmd --prefix Tools/e2e-agent run probe -- --config config.local.json
 ```
 
-4. Planear flow generico sin ejecutar negocio:
+Comando corto:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run probe:real
+```
+
+5. Planear flow generico sin ejecutar negocio:
 
 ```bash
 npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --dry-run
 ```
 
-5. Ejecutar flow generico no interactivo:
+Comando corto:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:dry
+```
+
+Planear flow filtrado:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:dry -- --target almacenamiento
+npm.cmd --prefix Tools/e2e-agent run flow:dry -- --dependency storage
+```
+
+Ademas del reporte JSON/HTML, `flow:dry` genera:
+
+```text
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json
+```
+
+Este archivo es la plantilla editable del flujo. Contiene:
+
+```json
+{
+  "requestDefaults": {
+    "NombreGabinete": "small.pdf",
+    "NombreDocumento": "small.pdf",
+    "IdDocumento": "DOC-1"
+  },
+  "optionalRequestDefaults": {
+    "Expediente": null,
+    "Trd": null,
+    "Workflow": null,
+    "FullText": null
+  },
+  "payloadOverrides": {
+    "CamposIndexacion": null,
+    "Expediente": null
+  }
+}
+```
+
+Los valores `null` no se envian. Para incluir un opcional, el usuario lo completa y ejecuta el flow real con `--input-file`.
+Las secciones `object` o `array` que son dinamicas quedan en `dynamicPayloadSections` y deben llenarse en `payloadOverrides`.
+
+Ejemplo generico:
+
+```json
+{
+  "payloadOverrides": {
+    "CamposIndexacion": [
+      {
+        "NombreCampo": "NUMERO_RADICADO",
+        "Valor": "TEST-001",
+        "EsObligatorio": true
+      }
+    ],
+    "Expediente": {
+      "IdExpediente": 123
+    }
+  }
+}
+```
+
+Tambien contiene `allFields`, que lista todos los campos detectados con:
+
+- API/paso al que pertenece.
+- ruta del campo dentro del body.
+- tipo.
+- requerido/opcional.
+- editable/no editable.
+- fuente: `input_file_or_config`, `flow_output` u `optional_user_decision`.
+
+Configurar valores de negocio inferidos desde fixtures:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:configure -- --target almacenamiento
+```
+
+El comando inspecciona los request bodies del flow, toma metadatos del fixture configurado y actualiza `requestDefaults` en `config.local.json`. No escribe usuario, password ni JWT.
+
+6. Ejecutar flow generico no interactivo:
 
 ```bash
 npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --no-interactive
 ```
 
-6. Ejecutar flow generico permitiendo mutaciones:
+Comando corto:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto
+```
+
+7. Ejecutar flow generico permitiendo mutaciones:
 
 ```bash
 npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --allow-mutations --no-interactive
 ```
 
-7. Ejecutar concurrencia:
+Con archivo editable de inputs:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --allow-mutations
+```
+
+Antes de enviar cada step real, `flow:auto` valida el request armado contra Swagger/OpenAPI y contra el input resuelto.
+
+Valida cuando el contrato lo expone:
+
+- campos requeridos.
+- parametros path/query requeridos.
+- tipos `string`, `integer`, `number`, `boolean`, `array` y `object`.
+- `enum`.
+- formatos basicos `date`, `date-time`, `uuid` y `email`.
+- `minLength` y `maxLength`.
+- `minimum` y `maximum`.
+- objetos/arreglos anidados.
+
+Si el agente detecta el error antes de enviar, clasifica el step como:
+
+```text
+client_validation_failed
+```
+
+En ese caso no llama a la API. Si la API recibe el request y responde `400`, `409` o `422` por una regla real del backend, el resultado sigue siendo:
+
+```text
+business_or_validation
+```
+
+Para no editar archivos grandes manualmente, se puede agregar un item dinamico:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --section CamposIndexacion --field NombreCampo=NUMERO_RADICADO --field Valor=TEST-001 --field EsObligatorio=true
+```
+
+Para una seccion objeto:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --section Expediente --mode object --field IdExpediente=123
+```
+
+Para cambiar un requerido editable:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --set NombreGabinete=GD_PRODUCCION
+```
+
+Para trabajar con Excel, `flow:dry` tambien genera un archivo `.xls` editable. Abra el archivo, llene solo la primera columna `Valor a diligenciar` en las filas que necesite usar y guardelo nuevamente:
+
+```text
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.xls
+```
+
+Despues importe el Excel al JSON que consume `flow:auto`:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:import-excel -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --excel Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.xls
+```
+
+Columnas principales del Excel:
+
+| Columna | Uso |
+| --- | --- |
+| `Valor a diligenciar` | Primera columna y unica que normalmente debe editar el usuario. |
+| `Campo` | Nombre del campo que se enviara al API. |
+| `Grupo` | Seccion destino. Para dinamicos suele ser el nombre del objeto/arreglo del body. |
+| `API` | API/paso al que pertenece el campo. |
+| `Requerido` | Indica si el contrato OpenAPI lo marca como requerido. |
+| `Editable` | `false` cuando el valor lo produce otra API del flujo y no debe editarse. |
+| `Tipo` | Tipo esperado para convertir el valor: `string`, `integer`, `number`, `boolean`, `object` o `array`. |
+| `Formato` | Formato OpenAPI cuando existe, por ejemplo `date`, `date-time`, `uuid` o `email`. |
+| `Min` | Minimo OpenAPI cuando existe: `minLength` para textos o `minimum` para numeros. |
+| `Max` | Maximo OpenAPI cuando existe: `maxLength` para textos o `maximum` para numeros. |
+| `Enum` | Valores permitidos cuando el contrato define `enum`. |
+| `Ruta en body` | Ruta del campo dentro del body. |
+| `Ayuda` | Guia corta para saber si debe llenarse u omitirse. |
+| `_kind`, `_mode`, `_itemKey`, `_source` | Metadatos internos del importador; no editarlos. |
+
+### Secuencia completa recomendada
+
+1. Generar el plan y la plantilla reusable:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:dry -- --target almacenamiento
+```
+
+El comando crea:
+
+```text
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.summary.json
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.report.html
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.csv
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.xls
+```
+
+2. Revisar la plantilla `.inputs.json` o abrir `.inputs.xls` en Excel:
+
+```json
+{
+  "requestDefaults": {},
+  "requiredFields": [],
+  "payloadOverrides": {},
+  "dynamicPayloadSections": [],
+  "allFields": []
+}
+```
+
+3. Opcion Excel: llenar la primera columna `Valor a diligenciar` del `.inputs.xls` y guardar.
+
+4. Importar los valores de Excel al JSON ejecutable:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:import-excel -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --excel Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.xls
+```
+
+5. Opcion CLI: completar requeridos editables:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --set NombreGabinete=GD_PRODUCCION
+```
+
+6. Completar campos dinamicos tipo arreglo por CLI:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --section CamposIndexacion --field NombreCampo=NUMERO_RADICADO --field Valor=TEST-001 --field EsObligatorio=true
+```
+
+7. Completar campos dinamicos tipo objeto por CLI:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run input:add -- --file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --section Expediente --mode object --field IdExpediente=123
+```
+
+8. Repetir `input:add` o editar/importar Excel tantas veces como campos dinamicos necesite la prueba.
+
+9. Ejecutar el flow real con la plantilla:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --allow-mutations
+```
+
+10. Ejecutar pruebas negativas controladas:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:negative -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --allow-mutations
+```
+
+`flow:negative` reutiliza el plan generico y el mismo archivo de inputs. Genera variantes seguras para verificar que la API y el agente manejen errores de forma controlada:
+
+- remueve un requerido editable.
+- cambia el tipo de un campo.
+- excede longitud maxima si OpenAPI expone `maxLength`.
+
+Interpretacion:
+
+| Resultado | Significado |
+| --- | --- |
+| `passed_negative` | El error fue rechazado correctamente por el agente o por la API. |
+| `client_validation_failed` | El agente detecto el error antes de enviar el request. |
+| `business_or_validation` | La API recibio el request y respondio validacion/regla funcional. |
+| `warning_negative_not_rejected` | El caso negativo no fue rechazado; revisar si el contrato es laxo o falta regla. |
+| `failed_negative_unexpected_500` | La API respondio `500`; debe revisarse como error tecnico. |
+
+11. Probar upload por varios chunks:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --fixture smallPdf --chunk-size 100 --allow-mutations
+```
+
+Para un PDF grande real:
+
+```bash
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.inputs.json --fixture D:\ruta\archivo-grande.pdf --chunk-size 1048576 --allow-mutations
+```
+
+`--fixture` puede ser una clave de `config.local.json > fixtures.files` o una ruta absoluta/local. `--chunk-size` esta en bytes. Cuando se informa, el agente recalcula:
+
+- `NombreOriginal`.
+- `TamanoBytes`.
+- `Extension`.
+- `HashSha256Esperado`.
+- `NumeroChunks`.
+
+Si el step binario tiene path param `chunkIndex`, el runner divide el archivo y envia varios chunks con el mismo `rutaTemporalId` y `archivoTemporalId`. Luego continua con `status`, `complete` y el almacenamiento final.
+
+12. Revisar evidencia:
+
+```text
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.summary.json
+Tools/e2e-agent/reports/api-e2e-auto-{timestamp}-{target}/api-e2e-auto-{timestamp}.report.html
+```
+
+13. Ejecutar concurrencia:
 
 ```bash
 npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --concurrency 20 --duration 30s --no-interactive
@@ -371,17 +709,53 @@ npm run probe -- --config config.local.json
 
 ## Reportes
 
-Los reportes quedan en:
+Los reportes quedan agrupados por corrida:
 
 ```text
-Tools/e2e-agent/reports/
+Tools/e2e-agent/reports/{runId}/
 ```
 
 Archivos generados:
 
 ```text
-api-probe-{timestamp}.summary.json
-api-probe-{timestamp}.report.html
+api-probe-{timestamp}-{target}/api-probe-{timestamp}.summary.json
+api-probe-{timestamp}-{target}/api-probe-{timestamp}.report.html
+api-e2e-{flow}-{timestamp}-{target}/api-e2e-{flow}-{timestamp}.summary.json
+api-e2e-{flow}-{timestamp}-{target}/api-e2e-{flow}-{timestamp}.report.html
+api-e2e-{flow}-{timestamp}-{target}/api-e2e-{flow}-{timestamp}.inputs.json
+api-e2e-{flow}-{timestamp}-{target}/api-e2e-{flow}-{timestamp}.inputs.csv
+api-e2e-{flow}-{timestamp}-{target}/api-e2e-{flow}-{timestamp}.inputs.xls
+```
+
+Cada reporte incluye una seccion `runtime`:
+
+```json
+{
+  "openApiCache": { "status": "hit" },
+  "rateLimit": {
+    "enabled": true,
+    "requestsPerSecond": 5,
+    "throttledRequests": 10,
+    "delayedRequests": 8
+  },
+  "circuitBreaker": {
+    "enabled": true,
+    "opened": false,
+    "criticalFailures": 0
+  },
+  "durations": {
+    "authMs": 120,
+    "swaggerDiscoveryMs": 80,
+    "plannerMs": 5,
+    "flowExecutionMs": 900
+  }
+}
+```
+
+Los endpoints descubiertos tambien incluyen `dependencyType` para lectura tecnica:
+
+```text
+auth | storage | workflow | correspondence | shared | security | admin | unknown
 ```
 
 ## Exit codes
@@ -400,3 +774,18 @@ api-probe-{timestamp}.report.html
 4. Ejecutar probe tecnico completo.
 5. Revisar HTML para lectura humana.
 6. Conservar JSON como evidencia automatizable.
+
+## Auto-mapping de flows
+
+El comando `flow:dry` no usa reglas fijas por controller. El agente intenta conectar pasos con reglas genericas:
+
+- si un response schema produce un campo y otro endpoint lo pide como path/query param, crea un mapping productor -> consumidor;
+- si detecta `init`, `start` o `create`, lo prioriza como paso productor;
+- si detecta un segmento concreto `chunk`, `part` o `segment`, lo ubica despues del productor;
+- si detecta `status`, lo usa como verificacion;
+- si detecta `complete`, `finish` o `final`, lo ubica despues de la carga;
+- si solo detecta un prefijo generico como `upload-temporal`, no lo toma como accion de carga por si solo;
+- si detecta `DELETE`, lo deja como cleanup/destructivo y no se ejecuta salvo habilitacion explicita;
+- si detecta `application/octet-stream` o `multipart/form-data`, intenta usar un fixture configurado.
+
+La consola muestra `Auto mappings` cuando pudo conectar campos automaticamente. Si quedan `Missing inputs`, esos datos deben venir de `defaults`, de un flow declarado o de un fixture.

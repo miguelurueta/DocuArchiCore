@@ -6,7 +6,17 @@
   "type": "commonjs",
   "scripts": {
     "e2e-agent": "node src/cli.js e2e-agent",
+    "list:apis": "node src/cli.js list:apis --config config.local.json",
     "probe": "node src/cli.js probe",
+    "probe:dry": "node src/cli.js probe --config config.local.json --dry-run",
+    "probe:real": "node src/cli.js probe --config config.local.json",
+    "flow:dry": "node src/cli.js e2e-agent --config config.local.json --flow auto --dry-run",
+    "flow:auto": "node src/cli.js e2e-agent --config config.local.json --flow auto --no-interactive",
+    "flow:negative": "node src/cli.js flow:negative --config config.local.json --flow auto",
+    "flow:configure": "node src/cli.js flow:configure --config config.local.json",
+    "input:add": "node src/cli.js input:add",
+    "input:import-csv": "node src/cli.js input:import-csv",
+    "input:import-excel": "node src/cli.js input:import-excel",
     "test": "node --test"
   },
   "dependencies": {

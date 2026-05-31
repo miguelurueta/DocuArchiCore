@@ -3,7 +3,7 @@ const path = require('node:path');
 const { ensureDir, repoRelative, timestamp } = require('./utils');
 const { mask, maskToken } = require('./masking');
 
-function buildReport({ config, auth, endpoints, startedAt, finishedAt, status }) {
+function buildReport({ config, auth, endpoints, startedAt, finishedAt, status, runtime = {} }) {
   const safeAuth = {
     ...auth,
     tokenPreview: auth?.tokenPreview ? maskToken(auth.tokenPreview) : auth?.tokenPreview
@@ -19,7 +19,7 @@ function buildReport({ config, auth, endpoints, startedAt, finishedAt, status })
     notExecutable: 0
   };
   const failures = endpoints.filter((endpoint) =>
-    ['unexpected_500', 'auth_failed', 'swagger_error'].includes(endpoint.classification)
+    ['unexpected_500', 'auth_failed', 'swagger_error', 'contract_invalid', 'metadata_missing', 'response_incomplete'].includes(endpoint.classification)
   );
   const warnings = endpoints.filter((endpoint) => endpoint.classification === 'warning');
 
@@ -32,6 +32,7 @@ function buildReport({ config, auth, endpoints, startedAt, finishedAt, status })
     status,
     summary,
     auth: safeAuth,
+    runtime,
     endpoints,
     failures,
     warnings
@@ -47,7 +48,8 @@ function buildFlowReport({
   concurrency = null,
   startedAt,
   finishedAt,
-  status
+  status,
+  runtime = {}
 }) {
   const safeAuth = {
     ...auth,
@@ -75,8 +77,11 @@ function buildFlowReport({
       warnings: warnings.length
     },
     auth: safeAuth,
+    runtime,
     context: flowResult?.context || {},
+    filters: plan?.filters || {},
     plannedSteps,
+    autoMappings: plan?.autoMappings || [],
     executedSteps,
     missingInputs,
     createdResources: flowResult?.createdResources || [],
@@ -86,6 +91,25 @@ function buildFlowReport({
     warnings,
     recommendations: [...new Set([...(plan?.recommendations || []), ...missingInputs.map((item) => item.recommendation).filter(Boolean)])]
   });
+}
+
+function slug(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+}
+
+function reportFolderName(report) {
+  const filterLabel = slug(report.filters?.target || report.filters?.tag || report.filters?.dependency || report.filters?.method);
+  if (filterLabel) return `${report.runId}-${filterLabel}`;
+
+  const firstPath = report.plannedSteps?.[0]?.path || report.endpoints?.[0]?.path || '';
+  const pathLabel = slug(firstPath.split('/').filter(Boolean).slice(0, 3).join('-'));
+  return pathLabel ? `${report.runId}-${pathLabel}` : report.runId;
 }
 
 function renderHtml(report) {
@@ -113,7 +137,7 @@ function renderHtml(report) {
     table { border-collapse: collapse; width: 100%; }
     th, td { border: 1px solid #ddd; padding: 8px; font-size: 13px; }
     th { background: #f2f2f2; text-align: left; }
-    .unexpected_500, .auth_failed { background: #ffe1e1; }
+    .unexpected_500, .auth_failed, .contract_invalid, .metadata_missing, .response_incomplete { background: #ffe1e1; }
     .warning { background: #fff4cc; }
     .business_or_validation { background: #eef5ff; }
     .not_executable, .unsupported_content_type { background: #f7f7f7; }
@@ -128,6 +152,8 @@ function renderHtml(report) {
   <p><strong>Base URL:</strong> ${escapeHtml(report.baseUrl)}</p>
   <h2>Resumen</h2>
   <pre>${escapeHtml(JSON.stringify(report.summary, null, 2))}</pre>
+  <h2>Runtime</h2>
+  <pre>${escapeHtml(JSON.stringify(report.runtime || {}, null, 2))}</pre>
   <h2>Endpoints</h2>
   <table>
     <thead>
@@ -171,7 +197,7 @@ function renderFlowHtml(report) {
     table { border-collapse: collapse; width: 100%; margin-bottom: 24px; }
     th, td { border: 1px solid #ddd; padding: 8px; font-size: 13px; }
     th { background: #f2f2f2; text-align: left; }
-    .unexpected_500, .auth_failed { background: #ffe1e1; }
+    .unexpected_500, .auth_failed, .contract_invalid, .metadata_missing, .response_incomplete { background: #ffe1e1; }
     .warning, .needs_input, .blocked_by_policy, .fixture_missing { background: #fff4cc; }
     .business_or_validation { background: #eef5ff; }
     .passed { background: #e7f8ed; }
@@ -185,8 +211,12 @@ function renderFlowHtml(report) {
   <p><strong>Status:</strong> ${escapeHtml(report.status)}</p>
   <h2>Resumen</h2>
   <pre>${escapeHtml(JSON.stringify(report.summary, null, 2))}</pre>
+  <h2>Runtime</h2>
+  <pre>${escapeHtml(JSON.stringify(report.runtime || {}, null, 2))}</pre>
   <h2>Plan</h2>
   <table><thead><tr><th>Name</th><th>Method</th><th>Path</th><th>Mutating</th><th>Destructive</th></tr></thead><tbody>${plannedRows}</tbody></table>
+  <h2>Auto mappings</h2>
+  <pre>${escapeHtml(JSON.stringify(report.autoMappings || [], null, 2))}</pre>
   <h2>Steps ejecutados</h2>
   <table><thead><tr><th>Name</th><th>Method</th><th>Path</th><th>Classification</th><th>HTTP</th><th>Duration ms</th><th>Reason</th></tr></thead><tbody>${stepRows}</tbody></table>
   <h2>Datos faltantes</h2>
@@ -210,7 +240,7 @@ function escapeHtml(value) {
 }
 
 function writeReports(report) {
-  const reportsDir = repoRelative('reports');
+  const reportsDir = repoRelative('reports', reportFolderName(report));
   ensureDir(reportsDir);
   const jsonPath = path.join(reportsDir, `${report.runId}.summary.json`);
   const htmlPath = path.join(reportsDir, `${report.runId}.report.html`);
@@ -220,7 +250,7 @@ function writeReports(report) {
 }
 
 function writeFlowReports(report) {
-  const reportsDir = repoRelative('reports');
+  const reportsDir = repoRelative('reports', reportFolderName(report));
   ensureDir(reportsDir);
   const jsonPath = path.join(reportsDir, `${report.runId}.summary.json`);
   const htmlPath = path.join(reportsDir, `${report.runId}.report.html`);
@@ -229,11 +259,39 @@ function writeFlowReports(report) {
   return { jsonPath, htmlPath };
 }
 
+function writeFlowInputTemplate(report, template) {
+  const reportsDir = repoRelative('reports', reportFolderName(report));
+  ensureDir(reportsDir);
+  const inputPath = path.join(reportsDir, `${report.runId}.inputs.json`);
+  fs.writeFileSync(inputPath, JSON.stringify(template, null, 2), 'utf8');
+  return inputPath;
+}
+
+function writeFlowInputCsv(report, csvText) {
+  const reportsDir = repoRelative('reports', reportFolderName(report));
+  ensureDir(reportsDir);
+  const csvPath = path.join(reportsDir, `${report.runId}.inputs.csv`);
+  fs.writeFileSync(csvPath, csvText, 'utf8');
+  return csvPath;
+}
+
+function writeFlowInputExcel(report, excelText) {
+  const reportsDir = repoRelative('reports', reportFolderName(report));
+  ensureDir(reportsDir);
+  const excelPath = path.join(reportsDir, `${report.runId}.inputs.xls`);
+  fs.writeFileSync(excelPath, excelText, 'utf8');
+  return excelPath;
+}
+
 module.exports = {
   buildReport,
   buildFlowReport,
   renderHtml,
   renderFlowHtml,
+  reportFolderName,
   writeReports,
-  writeFlowReports
+  writeFlowReports,
+  writeFlowInputCsv,
+  writeFlowInputExcel,
+  writeFlowInputTemplate
 };

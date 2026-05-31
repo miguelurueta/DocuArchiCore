@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+const fs = require('node:fs');
+const path = require('node:path');
 const { Command } = require('commander');
 const { loadConfig, ConfigError } = require('./config');
 const { createHttpClient } = require('./httpClient');
@@ -10,8 +12,15 @@ const { runFlow } = require('./flowRunner');
 const { runConcurrency } = require('./concurrencyRunner');
 const { loadBusinessRules } = require('./businessRules');
 const { parseDurationSeconds } = require('./utils');
-const { buildReport, buildFlowReport, writeReports, writeFlowReports } = require('./reporter');
+const { buildReport, buildFlowReport, writeReports, writeFlowReports, writeFlowInputCsv, writeFlowInputExcel, writeFlowInputTemplate } = require('./reporter');
 const { mask } = require('./masking');
+const { createRateLimiter } = require('./rateLimiter');
+const { createCircuitBreaker } = require('./circuitBreaker');
+const { filterEndpoints, hasEndpointFilters } = require('./endpointFilter');
+const { buildRequestDefaults } = require('./flowConfigurator');
+const { applyCsvToInputTemplate, applyExcelToInputTemplate, buildFlowInputCsv, buildFlowInputExcel, buildFlowInputTemplate, mergeInputDefaults } = require('./flowInputFile');
+const { runNegativeCases } = require('./negativeRunner');
+const { resolveFixture } = require('./fixtureManager');
 
 function buildAuth(loginResult) {
   return {
@@ -23,6 +32,224 @@ function buildAuth(loginResult) {
   };
 }
 
+function resolveReadablePath(filePath) {
+  const candidates = [
+    path.resolve(process.cwd(), filePath),
+    path.resolve(__dirname, '..', filePath),
+    path.resolve(__dirname, '..', '..', '..', filePath)
+  ];
+  return candidates.find((candidate) => fs.existsSync(candidate)) || candidates[0];
+}
+
+function loadInputFile(inputFile) {
+  if (!inputFile) return null;
+  const absolutePath = resolveReadablePath(inputFile);
+  const parsed = JSON.parse(fs.readFileSync(absolutePath, 'utf8'));
+  return { absolutePath, data: parsed };
+}
+
+function applyFixtureRuntimeOptions(config, options = {}) {
+  if (!options.fixture && !options.chunkSize) return {};
+  const fixtureName = options.fixture || 'smallPdf';
+  const fixture = resolveFixture(config, fixtureName);
+  if (!fixture.ok) throw new ConfigError(`Fixture not found: ${fixture.path}`);
+  const chunkSizeBytes = Number(options.chunkSize || 0);
+  const numeroChunks = chunkSizeBytes > 0 ? Math.ceil(fixture.sizeBytes / chunkSizeBytes) : 1;
+  config.requestDefaults = {
+    ...(config.requestDefaults || {}),
+    NombreOriginal: fixture.fileName,
+    TamanoBytes: fixture.sizeBytes,
+    Extension: fixture.extension,
+    HashSha256Esperado: fixture.sha256,
+    NumeroChunks: numeroChunks
+  };
+  return {
+    fixtureName,
+    chunkSizeBytes,
+    numeroChunks,
+    fixture: {
+      fileName: fixture.fileName,
+      extension: fixture.extension,
+      sizeBytes: fixture.sizeBytes,
+      sha256: fixture.sha256,
+      contentType: fixture.contentType
+    }
+  };
+}
+
+function parseValue(rawValue) {
+  const value = String(rawValue);
+  if (value === 'true') return true;
+  if (value === 'false') return false;
+  if (value === 'null') return null;
+  if (/^-?\d+(\.\d+)?$/.test(value)) return Number(value);
+  try {
+    return JSON.parse(value);
+  } catch {
+    return value;
+  }
+}
+
+function collectOptionValues(value) {
+  if (value == null) return [];
+  return Array.isArray(value) ? value : [value];
+}
+
+function appendOptionValue(value, previous) {
+  return [...(previous || []), value];
+}
+
+function parseAssignments(values) {
+  const result = {};
+  for (const assignment of collectOptionValues(values)) {
+    const [key, ...rest] = String(assignment).split('=');
+    if (!key || rest.length === 0) {
+      throw new ConfigError(`Invalid assignment "${assignment}". Expected key=value`);
+    }
+    result[key] = parseValue(rest.join('='));
+  }
+  return result;
+}
+
+async function runInputAddCommand(options) {
+  try {
+    const input = loadInputFile(options.file);
+    const data = input.data;
+    data.payloadOverrides = data.payloadOverrides || {};
+    data.optionalRequestDefaults = data.optionalRequestDefaults || {};
+    data.requestDefaults = data.requestDefaults || {};
+
+    const values = parseAssignments(options.field || options.set);
+    if (options.section) {
+      const current = data.payloadOverrides[options.section];
+      if (options.mode === 'object') {
+        data.payloadOverrides[options.section] = {
+          ...(current && typeof current === 'object' && !Array.isArray(current) ? current : {}),
+          ...values
+        };
+      } else {
+        const items = Array.isArray(current) ? current : [];
+        items.push(values);
+        data.payloadOverrides[options.section] = items;
+      }
+    } else {
+      Object.assign(data.requestDefaults, values);
+    }
+
+    fs.writeFileSync(input.absolutePath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+    console.log(`Updated input file: ${input.absolutePath}`);
+    if (options.section) {
+      console.log(`Section: payloadOverrides.${options.section}`);
+    } else {
+      console.log('Section: requestDefaults');
+    }
+    process.exitCode = 0;
+  } catch (error) {
+    console.error(mask(error.message));
+    process.exitCode = 2;
+  }
+}
+
+async function runInputImportCsvCommand(options) {
+  try {
+    const input = loadInputFile(options.file);
+    const csvPath = resolveReadablePath(options.csv);
+    const csvText = fs.readFileSync(csvPath, 'utf8');
+    const updated = applyCsvToInputTemplate(input.data, csvText);
+    fs.writeFileSync(input.absolutePath, `${JSON.stringify(updated, null, 2)}\n`, 'utf8');
+    console.log(`Updated input file: ${input.absolutePath}`);
+    console.log(`Imported CSV: ${csvPath}`);
+    process.exitCode = 0;
+  } catch (error) {
+    console.error(mask(error.message));
+    process.exitCode = 2;
+  }
+}
+
+async function runInputImportExcelCommand(options) {
+  try {
+    const input = loadInputFile(options.file);
+    const excelPath = resolveReadablePath(options.excel);
+    const excelText = fs.readFileSync(excelPath, 'utf8');
+    const updated = applyExcelToInputTemplate(input.data, excelText);
+    fs.writeFileSync(input.absolutePath, `${JSON.stringify(updated, null, 2)}\n`, 'utf8');
+    console.log(`Updated input file: ${input.absolutePath}`);
+    console.log(`Imported Excel: ${excelPath}`);
+    process.exitCode = 0;
+  } catch (error) {
+    console.error(mask(error.message));
+    process.exitCode = 2;
+  }
+}
+
+function printFlowGuidance({ status, plan, flowResult, reportPaths }) {
+  const missingInputs = flowResult?.missingInputs || plan?.missingInputs || [];
+  const recommendations = [
+    ...new Set(missingInputs.map((item) => item.recommendation).filter(Boolean))
+  ];
+  const steps = plan?.steps || [];
+
+  console.log(`Flow status: ${status}`);
+  console.log(`Planned steps: ${(plan?.steps || []).length}`);
+  console.log(`Auto mappings: ${(plan?.autoMappings || []).length}`);
+  console.log(`Missing inputs: ${missingInputs.length}`);
+  if (reportPaths) {
+    console.log(`Open report: ${reportPaths.htmlPath}`);
+    if (reportPaths.inputPath) console.log(`Flow inputs: ${reportPaths.inputPath}`);
+  }
+
+  if (steps.length) {
+    console.log('Candidate APIs in this flow:');
+    for (const step of steps.slice(0, 10)) {
+      console.log(`- ${step.method} ${step.path}`);
+    }
+    if (steps.length > 10) {
+      console.log(`- ... ${steps.length - 10} more in the HTML/JSON report`);
+    }
+    console.log('Useful filters:');
+    console.log('- npm.cmd --prefix Tools/e2e-agent run list:apis -- --target <texto>');
+    console.log('- npm.cmd --prefix Tools/e2e-agent run flow:dry -- --target <texto>');
+  }
+
+  if ((plan?.autoMappings || []).length) {
+    console.log('Auto mappings detected:');
+    for (const mapping of plan.autoMappings.slice(0, 10)) {
+      console.log(`- ${mapping.field}: ${mapping.producerStep} -> ${mapping.consumerStep}`);
+    }
+    if (plan.autoMappings.length > 10) {
+      console.log(`- ... ${plan.autoMappings.length - 10} more in the HTML/JSON report`);
+    }
+  }
+
+  if (!missingInputs.length) {
+    const target = plan?.filters?.target ? ` -- --target ${plan.filters.target}` : '';
+    const inputFile = reportPaths?.inputPath ? ` --input-file "${reportPaths.inputPath}"` : '';
+    console.log(`Next: npm.cmd --prefix Tools/e2e-agent run flow:auto${target}${inputFile} --allow-mutations`);
+    return;
+  }
+
+  console.log('Next required data:');
+  for (const item of missingInputs.slice(0, 10)) {
+    const field = item.field || item.name || 'unknown';
+    const step = item.step ? ` | step=${item.step}` : '';
+    console.log(`- ${field}${step}`);
+  }
+  if (missingInputs.length > 10) {
+    console.log(`- ... ${missingInputs.length - 10} more in the HTML/JSON report`);
+  }
+
+  console.log('How to continue:');
+  for (const recommendation of recommendations.slice(0, 5)) {
+    console.log(`- ${recommendation}`);
+  }
+  if (reportPaths?.inputPath) {
+    console.log(`- Edit ${reportPaths.inputPath} > requestDefaults / optionalRequestDefaults`);
+  } else {
+    console.log('- Edit Tools/e2e-agent/config.local.json > defaults or config.flows');
+  }
+  console.log('- Re-run: npm.cmd --prefix Tools/e2e-agent run flow:dry');
+}
+
 async function runProbeCommand(options) {
   const startedAt = new Date().toISOString();
   let config;
@@ -31,19 +258,24 @@ async function runProbeCommand(options) {
   try {
     config = loadConfig(options.config);
     const httpClient = createHttpClient(config);
+    const rateLimiter = createRateLimiter(config);
+    const circuitBreaker = createCircuitBreaker(config);
 
     const loginResult = await login(config, httpClient);
     auth = buildAuth(loginResult);
 
+    const swaggerStarted = Date.now();
     const openApi = await fetchOpenApi(config, httpClient);
     const discovered = discoverEndpoints(openApi, config);
+    const swaggerDurationMs = Date.now() - swaggerStarted;
     const results = await runProbe({
       endpoints: discovered,
       openApi,
       config,
       httpClient,
       token: loginResult.token,
-      dryRun: options.dryRun === true
+      dryRun: options.dryRun === true,
+      runtime: { rateLimiter, circuitBreaker }
     });
     const summary = summarize(results);
     results.summary = summary;
@@ -55,7 +287,16 @@ async function runProbeCommand(options) {
       endpoints: results,
       startedAt,
       finishedAt: new Date().toISOString(),
-      status: hasCritical ? 'failed' : 'passed'
+      status: hasCritical ? 'failed' : 'passed',
+      runtime: {
+        openApiCache: openApi.__cache || { status: 'unknown' },
+        rateLimit: rateLimiter.metrics(),
+        circuitBreaker: circuitBreaker.metrics(),
+        durations: {
+          authMs: loginResult.durationMs,
+          swaggerDiscoveryMs: swaggerDurationMs
+        }
+      }
     });
     const paths = writeReports(report);
 
@@ -88,6 +329,40 @@ async function runProbeCommand(options) {
   }
 }
 
+function endpointFiltersFromOptions(options = {}) {
+  return {
+    target: options.target,
+    tag: options.tag,
+    dependency: options.dependency,
+    method: options.method
+  };
+}
+
+function printEndpointList(endpoints) {
+  console.log(`Endpoints discovered: ${endpoints.length}`);
+  for (const endpoint of endpoints) {
+    const tags = (endpoint.tags || []).join(',');
+    console.log(`${endpoint.method.padEnd(6)} ${endpoint.path} | dependency=${endpoint.dependencyType || 'unknown'} | tags=${tags || '-'}`);
+  }
+}
+
+async function runListApisCommand(options) {
+  let config;
+  try {
+    config = loadConfig(options.config);
+    const httpClient = createHttpClient(config);
+    const openApi = await fetchOpenApi(config, httpClient);
+    const discovered = discoverEndpoints(openApi, config);
+    const filters = endpointFiltersFromOptions(options);
+    const endpoints = hasEndpointFilters(filters) ? filterEndpoints(discovered, filters) : discovered;
+    printEndpointList(endpoints);
+    process.exitCode = 0;
+  } catch (error) {
+    console.error(mask(error.message));
+    process.exitCode = 2;
+  }
+}
+
 async function runFlowCommand(options) {
   const startedAt = new Date().toISOString();
   let config;
@@ -95,18 +370,28 @@ async function runFlowCommand(options) {
 
   try {
     config = loadConfig(options.config);
+    const inputFile = loadInputFile(options.inputFile);
+    if (inputFile) mergeInputDefaults(config, inputFile.data);
+    const fixtureRuntime = applyFixtureRuntimeOptions(config, options);
     if (options.env) config.environment = options.env;
     const httpClient = createHttpClient(config);
+    const rateLimiter = createRateLimiter(config);
+    const circuitBreaker = createCircuitBreaker(config);
     const loginResult = await login(config, httpClient);
     auth = buildAuth(loginResult);
+    const swaggerStarted = Date.now();
     const openApi = await fetchOpenApi(config, httpClient);
     const discovered = discoverEndpoints(openApi, config);
+    const swaggerDurationMs = Date.now() - swaggerStarted;
+    const plannerStarted = Date.now();
     const plan = resolveFlow({
       flowName: options.flow || config.flow.defaultMode || 'auto',
       endpoints: discovered,
       openApi,
-      config
+      config,
+      filters: endpointFiltersFromOptions(options)
     });
+    const plannerDurationMs = Date.now() - plannerStarted;
 
     let flowResult = {
       status: plan.status,
@@ -120,10 +405,15 @@ async function runFlowCommand(options) {
     let concurrency = null;
 
     if (!options.dryRun) {
+      const flowStarted = Date.now();
       const runOptions = {
         env: config.environment,
         allowMutations: options.allowMutations === true,
-        allowDestructive: options.allowDestructive === true
+        allowDestructive: options.allowDestructive === true,
+        fixture: fixtureRuntime.fixtureName,
+        chunkSizeBytes: fixtureRuntime.chunkSizeBytes || 0,
+        rateLimiter,
+        circuitBreaker
       };
       const concurrencyCount = Number(options.concurrency || 1);
       if (concurrencyCount > 1) {
@@ -153,6 +443,7 @@ async function runFlowCommand(options) {
           options: runOptions
         });
       }
+      flowResult.runtimeDurationMs = Date.now() - flowStarted;
     }
 
     const businessRuleValidations = loadBusinessRules(config, plan.flow);
@@ -168,12 +459,35 @@ async function runFlowCommand(options) {
       concurrency,
       startedAt,
       finishedAt: new Date().toISOString(),
-      status
+      status,
+          runtime: {
+        openApiCache: openApi.__cache || { status: 'unknown' },
+        fixtureRuntime,
+        rateLimit: rateLimiter.metrics(),
+        circuitBreaker: circuitBreaker.metrics(),
+        durations: {
+          authMs: loginResult.durationMs,
+          swaggerDiscoveryMs: swaggerDurationMs,
+          plannerMs: plannerDurationMs,
+          flowExecutionMs: flowResult.runtimeDurationMs || 0
+        }
+      }
     });
     const paths = writeFlowReports(report);
+    if (options.dryRun) {
+      const generated = buildRequestDefaults({ plan, openApi, config });
+      const template = buildFlowInputTemplate({ report, plan, config, generated });
+      paths.inputPath = writeFlowInputTemplate(report, template);
+      paths.inputCsvPath = writeFlowInputCsv(report, buildFlowInputCsv(template));
+      paths.inputExcelPath = writeFlowInputExcel(report, buildFlowInputExcel(template));
+    }
 
     console.log(`Report JSON: ${paths.jsonPath}`);
     console.log(`Report HTML: ${paths.htmlPath}`);
+    if (paths.inputPath) console.log(`Flow inputs JSON: ${paths.inputPath}`);
+    if (paths.inputCsvPath) console.log(`Flow inputs CSV: ${paths.inputCsvPath}`);
+    if (paths.inputExcelPath) console.log(`Flow inputs Excel: ${paths.inputExcelPath}`);
+    printFlowGuidance({ status, plan, flowResult, reportPaths: paths });
     if (status === 'needs_input' && options.interactive === false) process.exitCode = 3;
     else process.exitCode = status === 'failed' ? 1 : 0;
   } catch (error) {
@@ -200,10 +514,144 @@ async function runFlowCommand(options) {
   }
 }
 
+async function runNegativeCommand(options) {
+  const startedAt = new Date().toISOString();
+  let config;
+  let auth = { loginStatus: 'skipped', tokenPresent: false };
+
+  try {
+    config = loadConfig(options.config);
+    const inputFile = loadInputFile(options.inputFile);
+    if (!inputFile) throw new ConfigError('flow:negative requires --input-file generated by flow:dry');
+    if (options.env) config.environment = options.env;
+    const httpClient = createHttpClient(config);
+    const rateLimiter = createRateLimiter(config);
+    const circuitBreaker = createCircuitBreaker(config);
+    const loginResult = await login(config, httpClient);
+    auth = buildAuth(loginResult);
+    const openApi = await fetchOpenApi(config, httpClient);
+    const discovered = discoverEndpoints(openApi, config);
+    const plan = resolveFlow({
+      flowName: options.flow || config.flow.defaultMode || 'auto',
+      endpoints: discovered,
+      openApi,
+      config,
+      filters: endpointFiltersFromOptions(options)
+    });
+    const negative = await runNegativeCases({
+      plan,
+      openApi,
+      config,
+      httpClient,
+      token: loginResult.token,
+      input: inputFile.data,
+      options: {
+        env: config.environment,
+        allowMutations: options.allowMutations === true,
+        allowDestructive: false,
+        rateLimiter,
+        circuitBreaker
+      }
+    });
+    const executedSteps = negative.cases.flatMap((item) =>
+      (item.executedSteps || []).map((step) => ({
+        ...step,
+        negativeCase: item.name,
+        negativeClassification: item.classification
+      }))
+    );
+    const status = negative.failed > 0 ? 'failed' : (negative.warnings > 0 ? 'warning' : 'passed');
+    const report = buildFlowReport({
+      config,
+      auth,
+      plan: { ...plan, flow: 'negative', filters: { ...(plan.filters || {}), target: options.target || plan.filters?.target, mode: 'negative' } },
+      flowResult: {
+        status,
+        context: {},
+        executedSteps,
+        missingInputs: [],
+        createdResources: [],
+        failures: negative.cases.filter((item) => item.classification.startsWith('failed_negative')),
+        warnings: negative.cases.filter((item) => item.classification === 'warning_negative_not_rejected')
+      },
+      businessRuleValidations: [],
+      concurrency: null,
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      status,
+      runtime: {
+        negative,
+        rateLimit: rateLimiter.metrics(),
+        circuitBreaker: circuitBreaker.metrics()
+      }
+    });
+    report.negative = negative;
+    const paths = writeFlowReports(report);
+    console.log(`Report JSON: ${paths.jsonPath}`);
+    console.log(`Report HTML: ${paths.htmlPath}`);
+    console.log(`Negative cases: ${negative.total}, passed=${negative.passed}, warnings=${negative.warnings}, failed=${negative.failed}`);
+    process.exitCode = status === 'failed' ? 1 : 0;
+  } catch (error) {
+    console.error(mask(error.message));
+    process.exitCode = 2;
+  }
+}
+
+async function runFlowConfigureCommand(options) {
+  try {
+    const config = loadConfig(options.config);
+    const httpClient = createHttpClient(config);
+    const openApi = await fetchOpenApi(config, httpClient);
+    const discovered = discoverEndpoints(openApi, config);
+    const plan = resolveFlow({
+      flowName: options.flow || config.flow.defaultMode || 'auto',
+      endpoints: discovered,
+      openApi,
+      config,
+      filters: endpointFiltersFromOptions(options)
+    });
+    const generated = buildRequestDefaults({ plan, openApi, config });
+
+    console.log(`Flow: ${plan.flow}`);
+    console.log(`Planned steps: ${(plan.steps || []).length}`);
+    console.log(`Detected request fields: ${generated.fields.length}`);
+    if (generated.fixture) {
+      console.log(`Fixture: ${generated.fixture.fileName} (${generated.fixture.sizeBytes} bytes)`);
+    }
+    console.log('Generated requestDefaults:');
+    console.log(JSON.stringify(generated.defaults, null, 2));
+
+    if (options.dryRun) {
+      process.exitCode = 0;
+      return;
+    }
+
+    const absolutePath = path.resolve(process.cwd(), options.config);
+    const raw = JSON.parse(fs.readFileSync(absolutePath, 'utf8'));
+    raw.requestDefaults = { ...(raw.requestDefaults || {}), ...generated.defaults };
+    fs.writeFileSync(absolutePath, `${JSON.stringify(raw, null, 2)}\n`, 'utf8');
+    console.log(`Updated: ${absolutePath}`);
+    console.log(`Next: npm.cmd --prefix Tools/e2e-agent run flow:dry -- --target ${options.target || '<texto>'}`);
+    process.exitCode = 0;
+  } catch (error) {
+    console.error(mask(error.message));
+    process.exitCode = 2;
+  }
+}
+
 const program = new Command();
 program
   .name('e2e-agent')
   .description('DocuArchi.Api technical E2E probe agent');
+
+program
+  .command('list:apis')
+  .requiredOption('--config <path>', 'Path to local config JSON')
+  .option('--target <text>', 'Filter endpoints by route or operationId text')
+  .option('--tag <name>', 'Filter endpoints by OpenAPI tag')
+  .option('--dependency <type>', 'Filter endpoints by dependency type')
+  .option('--method <method>', 'Filter endpoints by HTTP method')
+  .action(runListApisCommand);
 
 program
   .command('probe')
@@ -215,13 +663,65 @@ program
   .command('e2e-agent')
   .requiredOption('--config <path>', 'Path to local config JSON')
   .option('--flow <name>', 'Flow name or auto', 'auto')
+  .option('--target <text>', 'Filter auto flow endpoints by route or operationId text')
+  .option('--tag <name>', 'Filter auto flow endpoints by OpenAPI tag')
+  .option('--dependency <type>', 'Filter auto flow endpoints by dependency type')
+  .option('--method <method>', 'Filter auto flow endpoints by HTTP method')
   .option('--env <environment>', 'Override environment from config')
   .option('--dry-run', 'Plan flow without executing business endpoints')
+  .option('--input-file <path>', 'Editable flow inputs JSON generated by flow:dry')
+  .option('--fixture <name>', 'Fixture key or path to use for binary upload steps')
+  .option('--chunk-size <bytes>', 'Split binary fixture into chunks of this size when step has chunkIndex')
   .option('--no-interactive', 'Do not ask for input; fail with needs_input when required')
   .option('--allow-mutations', 'Allow POST/PUT/PATCH flow steps')
   .option('--allow-destructive', 'Allow DELETE flow steps when config also allows it')
   .option('--concurrency <number>', 'Parallel workers for the selected flow')
   .option('--duration <value>', 'Concurrency duration, e.g. 30s or 1m')
   .action(runFlowCommand);
+
+program
+  .command('flow:configure')
+  .requiredOption('--config <path>', 'Path to local config JSON')
+  .option('--flow <name>', 'Flow name or auto', 'auto')
+  .option('--target <text>', 'Filter auto flow endpoints by route or operationId text')
+  .option('--tag <name>', 'Filter auto flow endpoints by OpenAPI tag')
+  .option('--dependency <type>', 'Filter auto flow endpoints by dependency type')
+  .option('--method <method>', 'Filter auto flow endpoints by HTTP method')
+  .option('--dry-run', 'Print generated defaults without writing config')
+  .action(runFlowConfigureCommand);
+
+program
+  .command('flow:negative')
+  .requiredOption('--config <path>', 'Path to local config JSON')
+  .requiredOption('--input-file <path>', 'Editable flow inputs JSON generated by flow:dry')
+  .option('--flow <name>', 'Flow name or auto', 'auto')
+  .option('--target <text>', 'Filter auto flow endpoints by route or operationId text')
+  .option('--tag <name>', 'Filter auto flow endpoints by OpenAPI tag')
+  .option('--dependency <type>', 'Filter auto flow endpoints by dependency type')
+  .option('--method <method>', 'Filter auto flow endpoints by HTTP method')
+  .option('--env <environment>', 'Override environment from config')
+  .option('--allow-mutations', 'Allow POST/PUT/PATCH flow steps for negative cases')
+  .action(runNegativeCommand);
+
+program
+  .command('input:add')
+  .requiredOption('--file <path>', 'Flow inputs JSON generated by flow:dry')
+  .option('--section <name>', 'payloadOverrides section to update, e.g. CamposIndexacion')
+  .option('--mode <mode>', 'How to write section: array or object', 'array')
+  .option('--field <key=value>', 'Field assignment. Repeat for multiple values', appendOptionValue, [])
+  .option('--set <key=value>', 'Alias for --field', appendOptionValue, [])
+  .action(runInputAddCommand);
+
+program
+  .command('input:import-csv')
+  .requiredOption('--file <path>', 'Flow inputs JSON generated by flow:dry')
+  .requiredOption('--csv <path>', 'CSV edited in Excel')
+  .action(runInputImportCsvCommand);
+
+program
+  .command('input:import-excel')
+  .requiredOption('--file <path>', 'Flow inputs JSON generated by flow:dry')
+  .requiredOption('--excel <path>', 'Excel .xls generated by flow:dry')
+  .action(runInputImportExcelCommand);
 
 program.parseAsync(process.argv);
