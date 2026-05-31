@@ -1,5 +1,8 @@
-## ADDED Requirements
+# jira-scrum-230 Specification
 
+## Purpose
+TBD - created by archiving change scrum-230-angente-test-e2e-flow-planer. Update Purpose after archive.
+## Requirements
 ### Requirement: Runtime contract validation
 The E2E agent MUST validate JSON API responses against the expected DocuArchi `AppResponses` contract when contract validation is enabled.
 
