@@ -14,23 +14,23 @@
 
 ## 3. Application
 
-- [ ] 3.1 Extender `ICurrentUserService` de forma backward-compatible para exponer login, usuario id, alias y resolvers `Resolve*OrThrow`.
-- [ ] 3.2 Implementar resolucion JWT en `CurrentUserService` usando `login` como source-of-truth principal.
-- [ ] 3.3 Implementar validacion runtime controlada para login, usuario id y alias.
-- [ ] 3.4 Actualizar `AlmacenamientoDocumentalController` para consumir `ICurrentUserService` y eliminar resolucion privada duplicada.
-- [ ] 3.5 Actualizar `ReemplazoPdfController` para consumir `ICurrentUserService` y eliminar resolucion privada duplicada.
-- [ ] 3.6 Confirmar que `Program.cs` conserva registro DI correcto o agregar registro si falta.
-- [ ] 3.7 Crear documentacion tecnica en `Docs/Architecture/CurrentUserResolver/SCRUM-231-Resolver-Usuario-JWT.md`.
+- [x] 3.1 Extender `ICurrentUserService` de forma backward-compatible para exponer login, usuario id, alias y resolvers `Resolve*OrThrow`.
+- [x] 3.2 Implementar resolucion JWT en `CurrentUserService` usando `login` como source-of-truth principal.
+- [x] 3.3 Implementar validacion runtime controlada para login, usuario id y alias.
+- [x] 3.4 Actualizar `AlmacenamientoDocumentalController` para consumir `ICurrentUserService` y eliminar resolucion privada duplicada.
+- [x] 3.5 Actualizar `ReemplazoPdfController` para consumir `ICurrentUserService` y eliminar resolucion privada duplicada.
+- [x] 3.6 Confirmar que `Program.cs` conserva registro DI correcto o agregar registro si falta.
+- [x] 3.7 Crear documentacion tecnica en `Docs/Architecture/CurrentUserResolver/SCRUM-231-Resolver-Usuario-JWT.md`.
 
 ## 4. Test
 
-- [ ] 4.1 Agregar/actualizar tests de `CurrentUserService` para claims `login`, `usuarioid`, `uid`, `ClaimTypes.NameIdentifier`, `defaulalias` y fallas controladas.
-- [ ] 4.2 Actualizar tests de `AlmacenamientoDocumentalController` para verificar que el login real llega al use case.
-- [ ] 4.3 Actualizar tests de `ReemplazoPdfController` para verificar que el login real llega al servicio.
-- [ ] 4.4 Verificar que con `login=LUZ.AGUILERA` no se use `usuario_autenticado`.
-- [ ] 4.5 Ejecutar tests focales de `TramiteDiasVencimiento.Tests`.
-- [ ] 4.6 Ejecutar `dotnet build` / `dotnet test` o documentar bloqueo si el entorno no permite ejecutarlos.
-- [ ] 4.7 Ejecutar `openspec.cmd validate scrum-231-actualizacion-resolver-usuario`.
+- [x] 4.1 Agregar/actualizar tests de `CurrentUserService` para claims `login`, `usuarioid`, `uid`, `ClaimTypes.NameIdentifier`, `defaulalias` y fallas controladas.
+- [x] 4.2 Actualizar tests de `AlmacenamientoDocumentalController` para verificar que el login real llega al use case.
+- [x] 4.3 Actualizar tests de `ReemplazoPdfController` para verificar que el login real llega al servicio.
+- [x] 4.4 Verificar que con `login=LUZ.AGUILERA` no se use `usuario_autenticado`.
+- [x] 4.5 Ejecutar tests focales de `TramiteDiasVencimiento.Tests`.
+- [x] 4.6 Ejecutar `dotnet build` / `dotnet test` o documentar bloqueo si el entorno no permite ejecutarlos.
+- [x] 4.7 Ejecutar `openspec.cmd validate scrum-231-actualizacion-resolver-usuario`.
 
 ## 5. Delivery
 

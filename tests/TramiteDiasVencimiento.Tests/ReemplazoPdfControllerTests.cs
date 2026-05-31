@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.TemporaryUpload;
 using DocuArchi.Api.Controllers.GestorDocumental.Documentos;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.TemporaryUpload;
@@ -41,14 +40,11 @@ public sealed class ReemplazoPdfControllerTests
         var claimValidation = new Mock<IClaimValidationService>();
         claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "tenantA" });
-        claimValidation.Setup(x => x.ValidateClaim<string>("usuarioid"))
-            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "99" });
-
         var service = new Mock<IReemplazoPdfService>();
         service.Setup(x => x.ExecuteAsync(
                 It.IsAny<ReemplazarDocumentoPdfRequest>(),
                 "tenantA",
-                "qa.user",
+                "LUZ.AGUILERA",
                 99,
                 It.IsAny<string?>()))
             .ReturnsAsync(new AppResponses<ReemplazarDocumentoPdfResponse?>
@@ -70,21 +66,25 @@ public sealed class ReemplazoPdfControllerTests
         var controller = BuildController(
             claimValidation.Object,
             service.Object,
-            identityName: "qa.user");
+            usuarioId: 99,
+            login: "LUZ.AGUILERA");
         var result = await controller.Post(BuildRequest());
 
         var ok = Assert.IsType<OkObjectResult>(result.Result);
         var body = Assert.IsType<AppResponses<ReemplazarDocumentoPdfResponse?>>(ok.Value);
         Assert.True(body.success);
+        service.Verify(x => x.ExecuteAsync(
+            It.IsAny<ReemplazarDocumentoPdfRequest>(),
+            "tenantA",
+            "LUZ.AGUILERA",
+            99,
+            It.IsAny<string?>()), Times.Once);
     }
 
     [Fact]
     public async Task InitUploadTemporal_CuandoServicioOk_RetornaOk()
     {
         var claimValidation = new Mock<IClaimValidationService>();
-        claimValidation.Setup(x => x.ValidateClaim<string>("usuarioid"))
-            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "141" });
-
         var upload = new Mock<IStorageLargeUploadService>();
         upload.Setup(x => x.InitAsync(It.IsAny<StorageUploadInitRequestDto>(), 141))
             .ReturnsAsync(new StorageUploadInitResult
@@ -95,7 +95,7 @@ public sealed class ReemplazoPdfControllerTests
                 Estado = StorageTemporaryUploadState.InProgress
             });
 
-        var controller = BuildController(claimValidation.Object, uploadService: upload.Object);
+        var controller = BuildController(claimValidation.Object, uploadService: upload.Object, usuarioId: 141);
         var result = await controller.InitUploadTemporal(new StorageUploadInitRequestDto
         {
             NombreOriginal = "doc.pdf",
@@ -126,27 +126,31 @@ public sealed class ReemplazoPdfControllerTests
         IClaimValidationService claimValidationService,
         IReemplazoPdfService? service = null,
         IStorageLargeUploadService? uploadService = null,
-        string identityName = "")
+        ICurrentUserService? currentUserService = null,
+        int usuarioId = 1,
+        string login = "QA.USER")
     {
         service ??= Mock.Of<IReemplazoPdfService>();
         uploadService ??= Mock.Of<IStorageLargeUploadService>();
+        if (currentUserService is null)
+        {
+            var currentUser = new Mock<ICurrentUserService>();
+            currentUser.Setup(x => x.ResolveUsuarioIdOrThrow()).Returns(usuarioId);
+            currentUser.Setup(x => x.ResolveLoginOrThrow()).Returns(login);
+            currentUserService = currentUser.Object;
+        }
         var ipHelper = new Mock<IIpHelper>();
         ipHelper.Setup(x => x.ObtenerDireccionIP(It.IsAny<HttpContext>())).Returns("10.0.0.10");
 
         var controller = new ReemplazoPdfController(
             claimValidationService,
+            currentUserService,
             service,
             uploadService,
             ipHelper.Object,
             Mock.Of<ILogger<ReemplazoPdfController>>());
 
         var httpContext = new DefaultHttpContext();
-        if (!string.IsNullOrWhiteSpace(identityName))
-        {
-            httpContext.User = new ClaimsPrincipal(new ClaimsIdentity(
-                [new Claim(ClaimTypes.Name, identityName)],
-                "TestAuth"));
-        }
 
         controller.ControllerContext = new ControllerContext
         {
