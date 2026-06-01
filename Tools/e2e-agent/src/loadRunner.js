@@ -10,10 +10,18 @@ function clone(value) {
 
 function replacePlaceholders(value, context) {
   if (typeof value === 'string') {
+    const fullRangeMatch = /^\{\{\s*range:(-?\d+):(-?\d+)\s*\}\}$/i.exec(value);
+    if (fullRangeMatch) {
+      return valueFromRange(Number(fullRangeMatch[1]), Number(fullRangeMatch[2]), context);
+    }
     return value.replace(/\{\{([^}]+)\}\}/g, (_, name) => {
       const key = String(name).trim();
       if (key === 'uuid') return crypto.randomUUID();
       if (key === 'randomNumber') return String(Math.floor(Math.random() * 1000000));
+      const rangeMatch = /^range:(-?\d+):(-?\d+)$/i.exec(key);
+      if (rangeMatch) {
+        return String(valueFromRange(Number(rangeMatch[1]), Number(rangeMatch[2]), context));
+      }
       return context[key] == null ? `{{${key}}}` : String(context[key]);
     });
   }
@@ -22,6 +30,15 @@ function replacePlaceholders(value, context) {
     return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, replacePlaceholders(child, context)]));
   }
   return value;
+}
+
+function valueFromRange(start, end, context) {
+  const min = Math.min(start, end);
+  const max = Math.max(start, end);
+  const size = max - min + 1;
+  const sequence = Math.max(1, Number(context.sequence || 1));
+  const offset = (sequence - 1) % size;
+  return start <= end ? min + offset : max - offset;
 }
 
 function configForIteration(config, inputData, context) {

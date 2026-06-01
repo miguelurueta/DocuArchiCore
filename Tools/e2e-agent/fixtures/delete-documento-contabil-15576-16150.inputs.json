@@ -1,0 +1,17 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{range:15576:16150}}",
+    "nombreGabinete": "contabil",
+    "sourceModule": "GD_PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "delete-contabil-{{runId}}-{{virtualUserId}}-{{iteration}}-{{sequence}}"
+  },
+  "notes": [
+    "Este archivo alimenta DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}.",
+    "Con 20 usuarios x 3 iteraciones se ejecutan 60 solicitudes usando la secuencia 15576-15635 dentro del rango 15576-16150."
+  ]
+}

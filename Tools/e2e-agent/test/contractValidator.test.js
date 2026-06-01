@@ -30,3 +30,21 @@ test('contract validator detects incomplete error payload', () => {
   assert.equal(result.valid, false);
   assert.equal(result.classification, 'response_incomplete');
 });
+
+test('contract validator accepts PascalCase AppError payloads', () => {
+  const result = validateContract(
+    {
+      success: false,
+      message: 'blocked',
+      errors: [
+        {
+          Code: 'DELETE_RADICADO_INVENTORY_BLOCKED',
+          Message: 'Documento relacionado a inventario con radicado.'
+        }
+      ]
+    },
+    { contractValidation: { enabled: true } }
+  );
+
+  assert.equal(result.valid, true);
+});

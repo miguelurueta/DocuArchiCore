@@ -5,6 +5,9 @@ function hasValue(value) {
 }
 
 function mergeInputDefaults(config, input = {}) {
+  const defaults = Object.fromEntries(
+    Object.entries(input.defaults || {}).filter(([, value]) => hasValue(value))
+  );
   const requestDefaults = {
     ...(input.requestDefaults || {}),
     ...(input.optionalRequestDefaults || {}),
@@ -13,6 +16,10 @@ function mergeInputDefaults(config, input = {}) {
   const filtered = Object.fromEntries(
     Object.entries(requestDefaults).filter(([, value]) => hasValue(value))
   );
+  config.defaults = {
+    ...(config.defaults || {}),
+    ...defaults
+  };
   config.requestDefaults = {
     ...(config.requestDefaults || {}),
     ...filtered

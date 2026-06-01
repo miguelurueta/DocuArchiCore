@@ -43,15 +43,21 @@ function buildPathAndQuery(step, openApi, context) {
   const pathParamValues = {};
   const queryParamValues = {};
   for (const param of step.pathParams || []) {
-    const value = context[param.name] ?? step.pathParamDefaults?.[param.name] ?? context.defaults?.[param.name] ?? generateParam(openApi, param);
+    const value = applyTemplates(
+      context[param.name] ?? step.pathParamDefaults?.[param.name] ?? context.defaults?.[param.name] ?? generateParam(openApi, param),
+      context
+    );
     if (value == null || value === '') return { ok: false, reason: 'needs_input', field: param.name };
     pathParamValues[param.name] = value;
     path = path.replace(`{${param.name}}`, encodeURIComponent(String(value)));
   }
   const query = [];
   for (const param of step.queryParams || []) {
-    if (!param.required) continue;
-    const value = context[param.name] ?? context.defaults?.[param.name] ?? generateParam(openApi, param);
+    const value = applyTemplates(
+      context[param.name] ?? context.defaults?.[param.name] ?? (param.required ? generateParam(openApi, param) : undefined),
+      context
+    );
+    if (!param.required && (value == null || value === '')) continue;
     if (value == null || value === '') return { ok: false, reason: 'needs_input', field: param.name };
     queryParamValues[param.name] = value;
     query.push(`${encodeURIComponent(param.name)}=${encodeURIComponent(String(value))}`);

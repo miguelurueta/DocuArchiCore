@@ -1,8 +1,11 @@
 const axios = require('axios');
+const https = require('node:https');
 
 function createHttpClient(config) {
   const instance = axios.create({
     timeout: config.probe?.timeoutMs || 15000,
+    proxy: false,
+    httpsAgent: new https.Agent({ rejectUnauthorized: false }),
     validateStatus: () => true
   });
 

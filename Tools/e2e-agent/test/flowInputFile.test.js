@@ -3,8 +3,9 @@ const assert = require('node:assert/strict');
 const { applyCsvToInputTemplate, applyExcelToInputTemplate, buildFlowInputCsv, buildFlowInputExcel, buildFlowInputTemplate, mergeInputDefaults, parseCsvObjects, parseExcelObjects } = require('../src/flowInputFile');
 
 test('mergeInputDefaults applies request and non-null optional defaults', () => {
-  const config = { requestDefaults: { NombreDocumento: 'base.pdf' } };
+  const config = { defaults: { IdEmpresa: 2 }, requestDefaults: { NombreDocumento: 'base.pdf' } };
   mergeInputDefaults(config, {
+    defaults: { idAlmacen: '{{range:15576:16150}}' },
     requestDefaults: { IdDocumento: 'DOC-1' },
     optionalRequestDefaults: {
       IdExpediente: 10,
@@ -18,6 +19,10 @@ test('mergeInputDefaults applies request and non-null optional defaults', () => 
     }
   });
 
+  assert.deepEqual(config.defaults, {
+    IdEmpresa: 2,
+    idAlmacen: '{{range:15576:16150}}'
+  });
   assert.deepEqual(config.requestDefaults, {
     NombreDocumento: 'base.pdf',
     IdDocumento: 'DOC-1',

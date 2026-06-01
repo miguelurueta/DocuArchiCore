@@ -36,8 +36,8 @@ function validateContract(data, config = {}) {
         issues.push({ code: 'error_item_invalid', field: `errors.${index}` });
         return;
       }
-      if (!error.code) issues.push({ code: 'error_code_missing', field: `errors.${index}.code` });
-      if (!error.message) issues.push({ code: 'error_message_missing', field: `errors.${index}.message` });
+      if (!error.code && !error.Code) issues.push({ code: 'error_code_missing', field: `errors.${index}.code` });
+      if (!error.message && !error.Message) issues.push({ code: 'error_message_missing', field: `errors.${index}.message` });
     });
   }
 

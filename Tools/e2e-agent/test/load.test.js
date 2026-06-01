@@ -71,6 +71,16 @@ test('replacePlaceholders resolves per iteration values', () => {
   assert.match(resolved.uid, /^[0-9a-f-]{36}$/i);
 });
 
+test('replacePlaceholders resolves numeric range from global sequence', () => {
+  const first = replacePlaceholders({ idAlmacen: '{{range:15576:16150}}' }, { sequence: 1 });
+  const second = replacePlaceholders({ idAlmacen: '{{range:15576:16150}}' }, { sequence: 2 });
+  const wrapped = replacePlaceholders({ idAlmacen: '{{range:15576:16150}}' }, { sequence: 576 });
+
+  assert.equal(first.idAlmacen, 15576);
+  assert.equal(second.idAlmacen, 15577);
+  assert.equal(wrapped.idAlmacen, 15576);
+});
+
 test('replacePlaceholders preserves flow runtime placeholders', () => {
   const resolved = replacePlaceholders({
     RutaTemporalId: '{{rutaTemporalId}}',
