@@ -15,6 +15,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Metadata;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Errors;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Identity;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Metadata;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Physical;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.TemporaryUpload;
@@ -191,6 +192,7 @@ namespace TramiteDiasVencimiento.Tests
             var pipeline = new Mock<IStorageValidationPipeline>();
             var metadata = new Mock<IStorageDocumentMetadataAnalyzer>();
             var pathResolver = new Mock<IStoragePathResolver>();
+            var identityReservation = new Mock<IStorageIdentityReservationCoordinator>();
             var txCoordinator = new Mock<IStorageTransactionCoordinator>();
             var physicalExecutor = new Mock<IStoragePhysicalPhaseExecutor>();
             var dbCompensation = new Mock<IStorageDbCompensationService>();
@@ -211,6 +213,7 @@ namespace TramiteDiasVencimiento.Tests
                 pipeline.Object,
                 metadata.Object,
                 pathResolver.Object,
+                identityReservation.Object,
                 txCoordinator.Object,
                 physicalExecutor.Object,
                 dbCompensation.Object);
@@ -228,7 +231,9 @@ namespace TramiteDiasVencimiento.Tests
             }));
 
             pipeline.Verify(x => x.ValidateAsync(It.IsAny<StorageContext>()), Times.Once);
-            txCoordinator.Verify(x => x.ExecuteAsync(It.IsAny<StorageContext>()), Times.Never);
+            txCoordinator.Verify(x => x.ExecuteAsync(
+                It.IsAny<StorageContext>(),
+                It.IsAny<StorageIdentityReservationResult>()), Times.Never);
             physicalExecutor.Verify(x => x.ExecuteAsync(It.IsAny<StorageContext>(), It.IsAny<StorageTransactionResult>()), Times.Never);
         }
 
@@ -239,6 +244,7 @@ namespace TramiteDiasVencimiento.Tests
             var pipeline = new Mock<IStorageValidationPipeline>();
             var metadata = new Mock<IStorageDocumentMetadataAnalyzer>();
             var pathResolver = new Mock<IStoragePathResolver>();
+            var identityReservation = new Mock<IStorageIdentityReservationCoordinator>();
             var txCoordinator = new Mock<IStorageTransactionCoordinator>();
             var physicalExecutor = new Mock<IStoragePhysicalPhaseExecutor>();
             var dbCompensation = new Mock<IStorageDbCompensationService>();
@@ -292,8 +298,14 @@ namespace TramiteDiasVencimiento.Tests
                 WorkflowLogInserted = true
             };
 
+            identityReservation
+                .Setup(x => x.ReserveAsync(It.IsAny<StorageContext>()))
+                .ReturnsAsync(txResult.IdentityReservation);
+
             txCoordinator
-                .Setup(x => x.ExecuteAsync(It.IsAny<StorageContext>()))
+                .Setup(x => x.ExecuteAsync(
+                    It.IsAny<StorageContext>(),
+                    It.IsAny<StorageIdentityReservationResult>()))
                 .ReturnsAsync(txResult);
 
             physicalExecutor
@@ -321,6 +333,7 @@ namespace TramiteDiasVencimiento.Tests
                 pipeline.Object,
                 metadata.Object,
                 pathResolver.Object,
+                identityReservation.Object,
                 txCoordinator.Object,
                 physicalExecutor.Object,
                 dbCompensation.Object);

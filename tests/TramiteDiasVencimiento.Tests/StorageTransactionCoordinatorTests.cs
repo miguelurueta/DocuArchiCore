@@ -29,7 +29,7 @@ namespace TramiteDiasVencimiento.Tests
     public class StorageTransactionCoordinatorTests
     {
         [Fact]
-        public async Task ExecuteAsync_ShouldCommitAndUpdateDiskQuota_WhenFlowIsValid()
+        public async Task ExecuteAsync_ShouldCommitWithPreReservedIdentity_WhenFlowIsValid()
         {
             var dbFactory = new Mock<IDbConnectionFactory>();
             var identityAllocator = new Mock<IStorageIdentityAllocator>();
@@ -40,24 +40,9 @@ namespace TramiteDiasVencimiento.Tests
 
             var context = BuildContext(numeroPaginasDeclaradas: 4, workflowTaskId: null);
             var reservation = BuildReservation();
-            var status = new DiskQuotaStatusModel
-            {
-                Disco = 2,
-                NombreGabinete = "gab",
-                NumeroImagenes = 10,
-                NumPagCarp = 5
-            };
-
             connection.SetupGet(x => x.State).Returns(ConnectionState.Open);
             connection.Setup(x => x.BeginTransaction(IsolationLevel.Serializable)).Returns(transaction.Object);
             dbFactory.Setup(x => x.GetOpenConnectionAsync("db")).ReturnsAsync(connection.Object);
-            identityAllocator.Setup(x => x.ReserveAsync(context, connection.Object, transaction.Object)).ReturnsAsync(reservation);
-            diskRepo.Setup(x => x.LockDiskStatusAsync("gab", 2, connection.Object, transaction.Object)).ReturnsAsync(status);
-            diskRepo.Setup(x => x.UpdateDiskUsageAsync(
-                    It.IsAny<DiskQuotaUpdateModel>(),
-                    connection.Object,
-                    transaction.Object))
-                .ReturnsAsync(1);
 
             var coordinator = new StorageTransactionCoordinator(
                 dbFactory.Object,
@@ -66,7 +51,7 @@ namespace TramiteDiasVencimiento.Tests
                 Mock.Of<ILogger<StorageTransactionCoordinator>>(),
                 gabineteStorageRepository: gabineteRepo.Object);
 
-            var result = await coordinator.ExecuteAsync(context);
+            var result = await coordinator.ExecuteAsync(context, reservation);
 
             Assert.True(result.Success);
             Assert.True(result.DiskUsageUpdated);
@@ -74,21 +59,20 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal(StorageDocumentState.Reserved, result.Estado);
             Assert.Equal(11, result.IdentityReservation.Identity.IdAlmacen);
 
+            identityAllocator.Verify(x => x.ReserveAsync(
+                It.IsAny<StorageContext>(),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>()), Times.Never);
             diskRepo.Verify(x => x.UpdateDiskUsageAsync(
-                    It.Is<DiskQuotaUpdateModel>(m =>
-                        m.Disco == 2 &&
-                        m.NombreGabinete == "gab" &&
-                        m.NuevoNumeroImagenes == 14 &&
-                        m.NuevoNumPagCarp == reservation.NewFolderPages),
-                    connection.Object,
-                    transaction.Object),
-                Times.Once);
+                It.IsAny<DiskQuotaUpdateModel>(),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>()), Times.Never);
             transaction.Verify(x => x.Commit(), Times.Once);
             transaction.Verify(x => x.Rollback(), Times.Never);
         }
 
         [Fact]
-        public async Task ExecuteAsync_ShouldRollback_WhenDiskQuotaUpdateFails()
+        public async Task ExecuteAsync_ShouldRollback_WhenDocumentTransactionFails()
         {
             var dbFactory = new Mock<IDbConnectionFactory>();
             var identityAllocator = new Mock<IStorageIdentityAllocator>();
@@ -103,11 +87,11 @@ namespace TramiteDiasVencimiento.Tests
             connection.SetupGet(x => x.State).Returns(ConnectionState.Open);
             connection.Setup(x => x.BeginTransaction(IsolationLevel.Serializable)).Returns(transaction.Object);
             dbFactory.Setup(x => x.GetOpenConnectionAsync("db")).ReturnsAsync(connection.Object);
-            identityAllocator.Setup(x => x.ReserveAsync(context, connection.Object, transaction.Object)).ReturnsAsync(reservation);
-            diskRepo.Setup(x => x.LockDiskStatusAsync("gab", 2, connection.Object, transaction.Object))
-                .ReturnsAsync(new DiskQuotaStatusModel { Disco = 2, NombreGabinete = "gab", NumeroImagenes = 3, NumPagCarp = 2 });
-            diskRepo.Setup(x => x.UpdateDiskUsageAsync(It.IsAny<DiskQuotaUpdateModel>(), connection.Object, transaction.Object))
-                .ThrowsAsync(new StorageTransactionException("disk update failed"));
+            gabineteRepo.Setup(x => x.InsertAsync(
+                    It.IsAny<GabineteInsertModel>(),
+                    connection.Object,
+                    transaction.Object))
+                .ThrowsAsync(new StorageTransactionException("document transaction failed"));
 
             var coordinator = new StorageTransactionCoordinator(
                 dbFactory.Object,
@@ -116,7 +100,7 @@ namespace TramiteDiasVencimiento.Tests
                 Mock.Of<ILogger<StorageTransactionCoordinator>>(),
                 gabineteStorageRepository: gabineteRepo.Object);
 
-            await Assert.ThrowsAsync<StorageTransactionException>(() => coordinator.ExecuteAsync(context));
+            await Assert.ThrowsAsync<StorageTransactionException>(() => coordinator.ExecuteAsync(context, reservation));
 
             transaction.Verify(x => x.Rollback(), Times.Once);
             transaction.Verify(x => x.Commit(), Times.Never);
@@ -186,7 +170,7 @@ namespace TramiteDiasVencimiento.Tests
                 namingService: namingService.Object,
                 storagePhysicalPathService: pathService.Object);
 
-            var result = await coordinator.ExecuteAsync(context);
+            var result = await coordinator.ExecuteAsync(context, reservation);
 
             Assert.True(result.WorkflowLogInserted);
             workflowLogService.Verify(x => x.ExecuteAsync(
@@ -267,7 +251,7 @@ namespace TramiteDiasVencimiento.Tests
                 inventarioRepository: inventarioRepo.Object,
                 namingService: namingService.Object);
 
-            var result = await coordinator.ExecuteAsync(context);
+            var result = await coordinator.ExecuteAsync(context, reservation);
 
             Assert.Equal(321, result.IdRegistroProduccionDocumental);
             inventarioRepo.Verify(x => x.InsertAsync(It.IsAny<InventarioDocumentalInsertModel>(), connection.Object, transaction.Object), Times.Once);
@@ -315,7 +299,7 @@ namespace TramiteDiasVencimiento.Tests
                 inventarioRepository: inventarioRepo.Object,
                 namingService: namingService.Object);
 
-            var result = await coordinator.ExecuteAsync(context);
+            var result = await coordinator.ExecuteAsync(context, reservation);
 
             Assert.Null(result.IdRegistroProduccionDocumental);
             inventarioRepo.Verify(x => x.InsertAsync(It.IsAny<InventarioDocumentalInsertModel>(), It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()), Times.Never);
@@ -376,7 +360,7 @@ namespace TramiteDiasVencimiento.Tests
                 gabineteStorageRepository: gabineteRepo.Object,
                 expedienteUnidadLegacyService: expedienteUnidadService.Object);
 
-            var result = await coordinator.ExecuteAsync(context);
+            var result = await coordinator.ExecuteAsync(context, reservation);
 
             Assert.NotNull(result.ExpedienteUnidadResult);
             Assert.True(result.ExpedienteUnidadResult!.Ejecutado);
@@ -554,7 +538,7 @@ namespace TramiteDiasVencimiento.Tests
                 indiceElectronicoBuilder: indiceBuilder.Object,
                 indiceElectronicoRepository: indiceRepo.Object);
 
-            var result = await coordinator.ExecuteAsync(context);
+            var result = await coordinator.ExecuteAsync(context, reservation);
 
             Assert.True(result.Success);
             indiceRepo.Verify(x => x.InsertAsync(It.IsAny<IndiceElectronicoInsertModel>(), connection.Object, transaction.Object), Times.Once);

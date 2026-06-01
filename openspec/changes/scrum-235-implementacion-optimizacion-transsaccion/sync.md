@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-235`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | posible registro DI en Program.cs si se agrega IdentityReservationCoordinator | pending | pending | pending | planned |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/308 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | registro DI de `IStorageIdentityReservationCoordinator` en `Program.cs` | pending | pending | pending | implemented_local |
+| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas focalizadas y documentacion tecnica SCRUM-235 | done | https://github.com/miguelurueta/DocuArchiCore/pull/308 | pending | implemented_local |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no debe cambiar request/response publico | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | reserva corta, adaptacion orchestrator/transaction/compensation/observabilidad | pending | pending | pending | planned |
-| MiApp.Repository | yes | implementation_required | posible consolidacion de lock/update system1 y disco_detalle usando DapperCrudEngine/QueryOptions | pending | pending | pending | planned |
+| MiApp.Services | yes | implementation_required | reserva corta, adaptacion orchestrator/transaction/compensation/observabilidad | pending | pending | pending | implemented_local |
+| MiApp.Repository | no | no_code_change | se reutilizan `SystemStorageRepository` y `StorageDiskQuotaRepository`; no se agregan queries nuevas | n/a | n/a | n/a | n_a |
 | MiApp.Models | no | no_code_change | reutilizar modelos actuales salvo evidencia posterior | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
@@ -30,9 +30,17 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 
 ## Typical API Change Pattern
 
-- `DocuArchi.Api`: only DI/Program.cs if new services are registered.
-- `MiApp.Services`: yes, main implementation.
-- `MiApp.Repository`: yes if repository contracts/queries need consolidation.
+- `DocuArchi.Api`: DI/Program.cs para registrar el nuevo coordinador.
+- `MiApp.Services`: implementacion principal.
+- `MiApp.Repository`: sin cambios; se reutilizan los contratos existentes con DapperCrudEngine/QueryOptions.
 - `MiApp.DTOs`: no expected public contract change.
 - `MiApp.Models`: no expected persistent model change.
 - `DocuArchiCore`: OpenSpec, docs, tests/evidence.
+
+## Validation Evidence
+
+| Fecha | Comando | Resultado | Observaciones |
+|---|---|---|---|
+| 2026-06-01 | `dotnet build DocuArchiCore.sln --no-restore` | passed | 164 warnings existentes; 0 errores |
+| 2026-06-01 | `dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~StorageIdentityReservationCoordinatorTests|FullyQualifiedName~StorageIdentityAllocatorTests|FullyQualifiedName~StorageTransactionCoordinatorTests|FullyQualifiedName~AlmacenarDocumentoUseCaseTests|FullyQualifiedName~StorageTransactionCoordinatorIntegrationTests"` | passed | 23/23 superadas; `NU1900` por NuGet sin red |
+| 2026-06-01 | `openspec.cmd validate scrum-235-implementacion-optimizacion-transsaccion` | passed | PostHog externo falla por red restringida, no afecta validacion |
