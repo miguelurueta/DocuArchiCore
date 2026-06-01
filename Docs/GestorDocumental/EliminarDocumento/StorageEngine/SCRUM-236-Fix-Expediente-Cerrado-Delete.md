@@ -114,6 +114,74 @@ Warnings relevantes:
 - `NU1900`: no fue posible consultar vulnerabilidades de NuGet por restriccion de red hacia `https://api.nuget.org/v3/index.json`.
 - Warnings de nulabilidad preexistentes en proyectos y tests no relacionados.
 
+## Evidencia QT/E2E 7.3
+
+El documento original `15638` ya no sirve como evidencia post-fix porque la API respondio `HTTP 404` para:
+
+```text
+DELETE /api/gestor-documental/eliminar-documento/15638?nombreGabinete=contabil&sourceModule=WORKFLOW
+```
+
+Se valido un caso equivalente vigente del mismo gabinete y expediente:
+
+```text
+idAlmacen: 15412
+nombreGabinete: contabil
+sourceModule: WORKFLOW
+expediente: 575
+expediente_archivo.ESTADO_EXPEDIENTE: 0
+```
+
+Consulta de base usada para confirmar la equivalencia:
+
+```sql
+SELECT
+  rp.ID_REGISTRO_PRODUCION_DOCUMENTAL,
+  rp.ID_DOCUMENTO_DOCUARCHI_ALMACEN,
+  rp.NOMBRE_GABINETE,
+  rp.ESTADO_ELIMINA_PRODUCION_DOCUMENTAL,
+  i.expediente_archivo_ID_EXPEDIENTE
+FROM registro_producion_documental rp
+JOIN ra_cert_indice_expediente i
+  ON i.registro_producion_documental_ID_REGISTRO_PRODUCION_DOCUMENTAL = rp.ID_REGISTRO_PRODUCION_DOCUMENTAL
+WHERE i.expediente_archivo_ID_EXPEDIENTE = 575
+  AND rp.NOMBRE_GABINETE = 'contabil'
+ORDER BY rp.ID_DOCUMENTO_DOCUARCHI_ALMACEN;
+```
+
+Comando E2E ejecutado:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --target eliminar-documento --input-file Tools/e2e-agent/.tmp/api-e2e-validate-15412.workflow.exp575.inputs.json --allow-mutations --allow-destructive --no-interactive
+```
+
+Reporte generado:
+
+```text
+Tools/e2e-agent/reports/api-e2e-auto-20260601T170511Z-eliminar-documento/api-e2e-auto-20260601T170511Z.summary.json
+```
+
+Resultado E2E:
+
+```text
+status: passed
+HTTP: 409
+classification: business_or_validation
+resolvedPath: /api/gestor-documental/eliminar-documento/15412?nombreGabinete=contabil&sourceModule=WORKFLOW
+```
+
+Validacion directa del cuerpo de respuesta:
+
+```text
+success: false
+message: Delete blocked: DELETE_WORKFLOW_BLOCKED | requestId=... | Documento vinculado a workflow activo. Eliminación bloqueada.
+errors[0].Code: DELETE_WORKFLOW_BLOCKED
+errors[1].Code: DELETE_EXPEDIENTE_BLOCKED
+errors[1].Message: Documento asociado a expediente cerrado o inactivo. Eliminación bloqueada.
+```
+
+Nota: el caso equivalente tambien tiene workflow activo; por compatibilidad no se cambio el orden del pipeline, por eso el mensaje principal conserva `DELETE_WORKFLOW_BLOCKED`, pero el bloqueo de expediente cerrado aparece correctamente en `errors[]`.
+
 ## Riesgos residuales
 
 - Si un documento historico no tiene fila en `registro_producion_documental`, la regla de expediente no bloquea. Esto es intencional para no convertir ausencia de metadata productiva en bloqueo.

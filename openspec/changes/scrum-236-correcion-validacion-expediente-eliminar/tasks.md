@@ -52,4 +52,4 @@
 
 - [x] 7.1 Add implementation documentation for SCRUM-236 under `Docs/GestorDocumental/EliminarDocumento/StorageEngine/`.
 - [x] 7.2 Document previous source-of-truth, corrected source-of-truth, root cause, risks, and compatibility notes.
-- [ ] 7.3 Add QT/E2E evidence for an equivalent case to `idAlmacen=15638`, expediente `575`, closed/inactive.
+- [x] 7.3 Add QT/E2E evidence for an equivalent case to `idAlmacen=15638`, expediente `575`, closed/inactive.
