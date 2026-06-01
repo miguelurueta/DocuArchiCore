@@ -75,6 +75,20 @@ The system MUST emit enough `StoragePerf` data to compare SCRUM-235 behavior aga
 - **THEN** E2E load runs for 20 and 50 users are executed or explicitly blocked
 - **AND** the report compares p95 for endpoint and reservation stages against SCRUM-233 baseline
 
+### Requirement: Same-expediente concurrency stability
+The system MUST keep almacenamiento stable when concurrent requests target the same expediente.
+
+#### Scenario: Concurrent same-expediente writes do not fail with DB or XML contention
+- **WHEN** concurrent almacenamiento requests use the same `idExpediente`
+- **THEN** the system prevents deadlocks in the expediente update path
+- **AND** prevents concurrent write collisions over the same expediente XML file
+- **AND** preserves 0 unexpected HTTP 500 and 0 timeouts in the required E2E load evidence
+
+#### Scenario: Same-expediente serialization is documented
+- **WHEN** E2E load evidence uses the same `idExpediente` for all requests
+- **THEN** the documentation explains that endpoint latency can be dominated by functional serialization for that expediente
+- **AND** distinguishes that from the optimized `system1` identity reservation stage
+
 ### Requirement: Existing API contract remains unchanged
 The optimization MUST NOT change the public almacenamiento API contract.
 

@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-235`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | registro DI de `IStorageIdentityReservationCoordinator` en `Program.cs` | pending | pending | pending | implemented_local |
+| DocuArchi.Api | yes | implementation_required | registro DI de `IStorageIdentityReservationCoordinator` en `Program.cs` | done | pending | pending | implemented_local |
 | DocuArchiCore | yes | implementation_required | OpenSpec, pruebas focalizadas y documentacion tecnica SCRUM-235 | done | https://github.com/miguelurueta/DocuArchiCore/pull/308 | pending | implemented_local |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no debe cambiar request/response publico | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | reserva corta, adaptacion orchestrator/transaction/compensation/observabilidad | pending | pending | pending | implemented_local |
+| MiApp.Services | yes | implementation_required | reserva corta, adaptacion orchestrator/transaction/compensation/observabilidad, serializacion por expediente/XML y retry transitorio | done | pending | pending | implemented_local |
 | MiApp.Repository | no | no_code_change | se reutilizan `SystemStorageRepository` y `StorageDiskQuotaRepository`; no se agregan queries nuevas | n/a | n/a | n/a | n_a |
 | MiApp.Models | no | no_code_change | reutilizar modelos actuales salvo evidencia posterior | n/a | n/a | n/a | n_a |
 
@@ -45,3 +45,6 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 | 2026-06-01 | `dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~StorageIdentityReservationCoordinatorTests|FullyQualifiedName~StorageIdentityAllocatorTests|FullyQualifiedName~StorageTransactionCoordinatorTests|FullyQualifiedName~AlmacenarDocumentoUseCaseTests|FullyQualifiedName~StorageTransactionCoordinatorIntegrationTests"` | passed | 23/23 superadas; `NU1900` por NuGet sin red |
 | 2026-06-01 | `dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~StorageIdentityReservationCoordinatorTests"` | passed | 2/2 superadas; valida commit/rollback y log `identityReservation.total` |
 | 2026-06-01 | `openspec.cmd validate scrum-235-implementacion-optimizacion-transsaccion` | passed | PostHog externo falla por red restringida, no afecta validacion |
+| 2026-06-01 | `npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-20260531T142222Z-almacenamiento/api-e2e-auto-20260531T142222Z.inputs.json --users 20 --iterations 3 --allow-mutations` | passed | 300/300 OK; `POST almacenamiento` 60/60 OK; 0 HTTP 500; 0 timeouts; p95 global 685 ms |
+| 2026-06-01 | `npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file Tools/e2e-agent/reports/api-e2e-auto-20260531T142222Z-almacenamiento/api-e2e-auto-20260531T142222Z.inputs.json --users 50 --iterations 3 --allow-mutations --force` | passed | 750/750 OK; `POST almacenamiento` 150/150 OK; 0 HTTP 500; 0 timeouts; p95 global 1906 ms |
+| 2026-06-01 | API `StoragePerf` logs | passed | `identityReservation.lockSystem1` p95 156 ms; `identityReservation.total` p95 191 ms; `orchestrator.transaction` p95 35 ms |

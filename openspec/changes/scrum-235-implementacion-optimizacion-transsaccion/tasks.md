@@ -22,9 +22,9 @@
 ## 4. Repo Orchestration
 
 - [x] 4.1 Actualizar `sync.md` con impacto real por repo.
-- [ ] 4.2 Ejecutar `opsxj:new SCRUM-235` en `MiApp.Services` si se confirma implementacion.
+- [x] 4.2 Ejecutar `opsxj:new SCRUM-235` en `MiApp.Services` si se confirma implementacion.
 - [x] 4.3 Ejecutar `opsxj:new SCRUM-235` en `MiApp.Repository` si se requieren cambios de repositorio.
-- [ ] 4.4 Ejecutar `opsxj:new SCRUM-235` en `DocuArchi.Api` si se requiere DI/Program.cs.
+- [x] 4.4 Ejecutar `opsxj:new SCRUM-235` en `DocuArchi.Api` si se requiere DI/Program.cs.
 - [x] 4.5 Mantener `MiApp.DTOs`, `MiApp.Models` y frontend sin diff salvo evidencia.
 
 ## 5. Identity Reservation Design
@@ -63,11 +63,11 @@
 
 ## 9. E2E And Performance Evidence
 
-- [ ] 9.1 Ejecutar E2E 20 usuarios x 3 iteraciones.
-- [ ] 9.2 Ejecutar E2E 50 usuarios x 3 iteraciones con `--force`.
-- [ ] 9.3 Comparar p95 antes/despues contra SCRUM-233.
-- [ ] 9.4 Confirmar 0 HTTP 500, 0 timeouts, 0 IDs duplicados.
-- [ ] 9.5 Registrar resultados JSON/HTML y tabla de stages.
+- [x] 9.1 Ejecutar E2E 20 usuarios x 3 iteraciones.
+- [x] 9.2 Ejecutar E2E 50 usuarios x 3 iteraciones con `--force`.
+- [x] 9.3 Comparar p95 antes/despues contra SCRUM-233.
+- [x] 9.4 Confirmar 0 HTTP 500, 0 timeouts, 0 IDs duplicados.
+- [x] 9.5 Registrar resultados JSON/HTML y tabla de stages.
 
 ## 10. Documentation
 

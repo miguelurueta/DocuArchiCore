@@ -88,6 +88,8 @@ Controller
       -> Compensation if required
 ```
 
+El E2E real con todos los requests apuntando al mismo expediente confirmó que, al retirar la serialización larga de `system1`, quedan dos recursos compartidos por `idExpediente`: la actualización de expediente/unidad en DB y el XML índice del expediente. El diseño final serializa en memoria el tramo `StorageTransactionCoordinator -> PhysicalPhase/XML` por `idExpediente` y serializa la escritura del mismo archivo XML por ruta. Esto estabiliza la prueba sin volver a retener `system1` durante toda la operación.
+
 ## Main Design Decisions
 
 ### `PROXID` Policy
@@ -162,6 +164,18 @@ Debe mantener:
 - indice electronico;
 - workflow;
 - rollback documental.
+
+### Expediente/XML Contention Guard
+
+El orquestador debe tomar un lock local por `idExpediente` antes de ejecutar la transacción documental y liberarlo después de la fase física/XML. El writer XML debe tomar un lock local por ruta absoluta del archivo.
+
+Propósito:
+
+- evitar deadlocks en actualización concurrente del mismo expediente;
+- evitar colisiones sobre archivos `.tmp`/`.bak` del XML índice;
+- mantener 0 HTTP 500/timeouts en carga 20/50 usuarios.
+
+Limitación conocida: el lock es local al proceso. En un despliegue multi-instancia, se debe usar lock distribuido/DB o robustecer la estrategia de retry porque dos instancias podrían escribir el mismo XML simultáneamente.
 
 ### Compensation
 
