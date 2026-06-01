@@ -17,6 +17,7 @@ public sealed class StorageIdentityReservationCoordinatorTests
     {
         var dbFactory = new Mock<IDbConnectionFactory>();
         var allocator = new Mock<IStorageIdentityAllocator>();
+        var logger = new Mock<ILogger<StorageIdentityReservationCoordinator>>();
         var connection = new Mock<IDbConnection>();
         var transaction = new Mock<IDbTransaction>();
         var context = BuildContext();
@@ -32,13 +33,24 @@ public sealed class StorageIdentityReservationCoordinatorTests
         var sut = new StorageIdentityReservationCoordinator(
             dbFactory.Object,
             allocator.Object,
-            Mock.Of<ILogger<StorageIdentityReservationCoordinator>>());
+            logger.Object);
 
         var result = await sut.ReserveAsync(context);
 
         Assert.Equal(11, result.Identity.IdAlmacen);
         transaction.Verify(x => x.Commit(), Times.Once);
         transaction.Verify(x => x.Rollback(), Times.Never);
+        logger.Verify(
+            x => x.Log(
+                LogLevel.Information,
+                It.IsAny<EventId>(),
+                It.Is<It.IsAnyType>((value, _) =>
+                    value.ToString()!.Contains("StoragePerf", StringComparison.OrdinalIgnoreCase)
+                    && value.ToString()!.Contains("identityReservation.total", StringComparison.OrdinalIgnoreCase)
+                    && value.ToString()!.Contains("req-reservation", StringComparison.OrdinalIgnoreCase)),
+                It.IsAny<Exception>(),
+                It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
+            Times.Once);
     }
 
     [Fact]

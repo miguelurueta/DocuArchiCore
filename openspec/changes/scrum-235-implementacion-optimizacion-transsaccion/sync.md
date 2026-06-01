@@ -43,4 +43,5 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 |---|---|---|---|
 | 2026-06-01 | `dotnet build DocuArchiCore.sln --no-restore` | passed | 164 warnings existentes; 0 errores |
 | 2026-06-01 | `dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~StorageIdentityReservationCoordinatorTests|FullyQualifiedName~StorageIdentityAllocatorTests|FullyQualifiedName~StorageTransactionCoordinatorTests|FullyQualifiedName~AlmacenarDocumentoUseCaseTests|FullyQualifiedName~StorageTransactionCoordinatorIntegrationTests"` | passed | 23/23 superadas; `NU1900` por NuGet sin red |
+| 2026-06-01 | `dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~StorageIdentityReservationCoordinatorTests"` | passed | 2/2 superadas; valida commit/rollback y log `identityReservation.total` |
 | 2026-06-01 | `openspec.cmd validate scrum-235-implementacion-optimizacion-transsaccion` | passed | PostHog externo falla por red restringida, no afecta validacion |

@@ -58,7 +58,7 @@
 - [x] 8.2 Unitarias de rollback en falla update `system1`/`disco_detalle`.
 - [x] 8.3 Unitarias para confirmar que `StorageTransactionCoordinator` no invoca reserva.
 - [x] 8.4 Tests de compensacion: no decrementa ni reutiliza `PROXID`.
-- [ ] 8.5 Tests de logs `StoragePerf` en stages nuevos.
+- [x] 8.5 Tests de logs `StoragePerf` en stages nuevos.
 - [x] 8.6 Integracion/concurrencia: reservas concurrentes mismo gabinete sin IDs duplicados.
 
 ## 9. E2E And Performance Evidence
