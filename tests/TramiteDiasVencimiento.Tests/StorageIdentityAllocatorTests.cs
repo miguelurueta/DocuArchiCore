@@ -30,7 +30,7 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task ReserveAsync_ShouldReserveAndUpdateSystem1_WhenValid()
+        public async Task ReserveAsync_ShouldReserveAndUpdateIdentityResources_WhenValid()
         {
             var systemRepo = new Mock<ISystemStorageRepository>();
             var diskRepo = new Mock<IStorageDiskQuotaRepository>();
@@ -59,9 +59,12 @@ namespace TramiteDiasVencimiento.Tests
                 .Returns(reservation);
             diskRepo
                 .Setup(x => x.LockDiskStatusAsync(It.IsAny<string>(), 2, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
-                .ReturnsAsync(new DiskQuotaStatusModel { Disco = 2, NombreGabinete = "gab" });
+                .ReturnsAsync(new DiskQuotaStatusModel { Disco = 2, NombreGabinete = "gab", NumeroImagenes = 20, NumPagCarp = 10 });
             systemRepo
                 .Setup(x => x.UpdateReservationAsync(It.IsAny<string>(), reservation, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
+                .ReturnsAsync(1);
+            diskRepo
+                .Setup(x => x.UpdateDiskUsageAsync(It.IsAny<DiskQuotaUpdateModel>(), It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
                 .ReturnsAsync(1);
 
             var allocator = new StorageIdentityAllocator(
@@ -78,6 +81,14 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.Equal(11, result.Identity.IdAlmacen);
             systemRepo.Verify(x => x.UpdateReservationAsync("gab", reservation, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()), Times.Once);
+            diskRepo.Verify(x => x.UpdateDiskUsageAsync(
+                It.Is<DiskQuotaUpdateModel>(m =>
+                    m.Disco == 2
+                    && m.NombreGabinete == "gab"
+                    && m.NuevoNumeroImagenes == 22
+                    && m.NuevoNumPagCarp == 12),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>()), Times.Once);
             diskPolicy.Verify(x => x.ValidateDiskAvailable(It.IsAny<DiskQuotaStatusModel?>(), It.IsAny<long>()), Times.Once);
         }
 
@@ -110,9 +121,12 @@ namespace TramiteDiasVencimiento.Tests
                 .Returns(reservation);
             diskRepo
                 .Setup(x => x.LockDiskStatusAsync(It.IsAny<string>(), 2, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
-                .ReturnsAsync(new DiskQuotaStatusModel { Disco = 2, NombreGabinete = "gab" });
+                .ReturnsAsync(new DiskQuotaStatusModel { Disco = 2, NombreGabinete = "gab", NumeroImagenes = 20, NumPagCarp = 10 });
             systemRepo
                 .Setup(x => x.UpdateReservationAsync(It.IsAny<string>(), reservation, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
+                .ReturnsAsync(1);
+            diskRepo
+                .Setup(x => x.UpdateDiskUsageAsync(It.IsAny<DiskQuotaUpdateModel>(), It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
                 .ReturnsAsync(1);
 
             var allocator = new StorageIdentityAllocator(

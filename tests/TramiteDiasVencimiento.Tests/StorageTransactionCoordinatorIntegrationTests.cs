@@ -49,7 +49,9 @@ public sealed class StorageTransactionCoordinatorIntegrationTests
             gabineteStorageRepository: gabineteRepo.Object);
 
         var tasks = Enumerable.Range(1, 10)
-            .Select(i => coordinator.ExecuteAsync(BuildContext($"req-{i:D2}", $"rad-{i:D2}")));
+            .Select(i => coordinator.ExecuteAsync(
+                BuildContext($"req-{i:D2}", $"rad-{i:D2}"),
+                BuildReservation(2000 + i)));
         var results = await Task.WhenAll(tasks);
 
         Assert.Equal(10, results.Length);
@@ -85,46 +87,29 @@ public sealed class StorageTransactionCoordinatorIntegrationTests
                 return conn.Object;
             });
 
-        var idCounter = 1000;
         var identityAllocator = new Mock<IStorageIdentityAllocator>();
-        identityAllocator
-            .Setup(x => x.ReserveAsync(It.IsAny<StorageContext>(), It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
-            .ReturnsAsync((StorageContext context, IDbConnection _, IDbTransaction _) =>
-            {
-                if (context.RequestId == "req-fail")
-                {
-                    throw new StorageTransactionException("forced failure");
-                }
-
-                var next = Interlocked.Increment(ref idCounter);
-                return new StorageIdentityReservationResult
-                {
-                    Identity = new StorageIdentityModel
-                    {
-                        IdAlmacen = next,
-                        Disco = 1,
-                        Carpeta = 2,
-                        NumeroPaginasCarpeta = 5
-                    },
-                    PreviousProxId = next - 1,
-                    NewProxId = next,
-                    PreviousFolder = 2,
-                    NewFolder = 2,
-                    PreviousFolderPages = 3,
-                    NewFolderPages = 5,
-                    TamDisc = 572523149
-                };
-            });
+        var failGabineteRepo = BuildGabineteRepo();
+        failGabineteRepo.Setup(x => x.InsertAsync(
+                It.IsAny<GabineteInsertModel>(),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>()))
+            .ThrowsAsync(new StorageTransactionException("forced failure"));
 
         var coordinator = new StorageTransactionCoordinator(
+            dbFactory.Object,
+                identityAllocator.Object,
+                diskRepo.Object,
+                Mock.Of<ILogger<StorageTransactionCoordinator>>(),
+                gabineteStorageRepository: gabineteRepo.Object);
+        var failingCoordinator = new StorageTransactionCoordinator(
             dbFactory.Object,
             identityAllocator.Object,
             diskRepo.Object,
             Mock.Of<ILogger<StorageTransactionCoordinator>>(),
-            gabineteStorageRepository: gabineteRepo.Object);
+            gabineteStorageRepository: failGabineteRepo.Object);
 
-        var successTask = coordinator.ExecuteAsync(BuildContext("req-ok", "rad-ok"));
-        var failTask = coordinator.ExecuteAsync(BuildContext("req-fail", "rad-fail"));
+        var successTask = coordinator.ExecuteAsync(BuildContext("req-ok", "rad-ok"), BuildReservation(1001));
+        var failTask = failingCoordinator.ExecuteAsync(BuildContext("req-fail", "rad-fail"), BuildReservation(1002));
 
         var successResult = await successTask;
         await Assert.ThrowsAsync<StorageTransactionException>(() => failTask);
@@ -178,6 +163,27 @@ public sealed class StorageTransactionCoordinatorIntegrationTests
         mock.Setup(x => x.UpdateDiskUsageAsync(It.IsAny<DiskQuotaUpdateModel>(), It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
             .ReturnsAsync(1);
         return mock;
+    }
+
+    private static StorageIdentityReservationResult BuildReservation(long idAlmacen)
+    {
+        return new StorageIdentityReservationResult
+        {
+            Identity = new StorageIdentityModel
+            {
+                IdAlmacen = idAlmacen,
+                Disco = 1,
+                Carpeta = 2,
+                NumeroPaginasCarpeta = 5
+            },
+            PreviousProxId = idAlmacen - 1,
+            NewProxId = idAlmacen,
+            PreviousFolder = 2,
+            NewFolder = 2,
+            PreviousFolderPages = 3,
+            NewFolderPages = 5,
+            TamDisc = 572523149
+        };
     }
 
     private static Mock<IGabineteStorageRepository> BuildGabineteRepo()
