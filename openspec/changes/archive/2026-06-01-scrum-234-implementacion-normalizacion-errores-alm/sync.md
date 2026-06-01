@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-234`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | normalizacion de errores en AlmacenamientoDocumentalController y upload temporal | done | https://github.com/miguelurueta/DocuArchi.Api/pull/128 | pending | in_review |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central, tests y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/305 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | normalizacion de errores en AlmacenamientoDocumentalController y upload temporal | done | https://github.com/miguelurueta/DocuArchi.Api/pull/128 | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central, tests y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/305 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | AppError/AppResponses/AppMeta ya soportan contrato aditivo requerido | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | catalogo STO, normalizador y AlmacenarDocumentoUseCase | done | https://github.com/miguelurueta/MiApp.Services/pull/163 | pending | in_review |
+| MiApp.Services | yes | implementation_required | catalogo STO, normalizador y AlmacenarDocumentoUseCase | done | https://github.com/miguelurueta/MiApp.Services/pull/163 | done | archived |
 | MiApp.Repository | no | no_code_change | no se esperan cambios DB/repositorios para este alcance | n/a | n/a | n/a | n_a |
 | MiApp.Models | no | no_code_change | StorageError/StoragePhase existentes fueron suficientes; no se requirio diff | n/a | n/a | n/a | n_a |
 
