@@ -83,5 +83,5 @@
 - [x] 11.2 Ejecutar pruebas focalizadas.
 - [x] 11.3 Ejecutar `openspec.cmd validate scrum-235-implementacion-optimizacion-transsaccion`.
 - [x] 11.4 Actualizar `sync.md` con PRs/estado reales.
-- [ ] 11.5 Mergear PRs impactados.
-- [ ] 11.6 Archivar OpenSpec y sincronizar spec principal.
+- [x] 11.5 Mergear PRs impactados.
+- [x] 11.6 Archivar OpenSpec y sincronizar spec principal.
