@@ -1,5 +1,45 @@
 # SCRUM-215 - Implementacion Detallada Delete StorageEngine (API Boundary)
 
+## Matriz recomendada de reglas, modulos y overrides
+
+Esta matriz define la jerarquia funcional esperada para las reglas de eliminacion. El `Order` del pipeline determina el orden de evaluacion, pero esta matriz documenta que permisos pueden autorizar o saltar una restriccion y cuales bloqueos no deben ser anulados.
+
+| Regla | Codigo | GD_PRODUCCION | WORKFLOW | DA_CONSULTA_LIBRE | Override permitido |
+|---|---|---|---|---|---|
+| Documento no existe | `DELETE_NOT_FOUND` | bloquea | bloquea | bloquea | Ninguno |
+| Ya eliminado | `DELETE_ALREADY_REMOVED` | bloquea | bloquea | bloquea | Ninguno |
+| Documento compartido activo | `DEL-BIZ-SHARED-ACTIVE` | bloquea | bloquea | bloquea | Ninguno, salvo decision explicita futura |
+| Radicado produccion activo | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | bloquea | no aplica | no aplica | Recomendado: ninguno |
+| Ownership / permiso modulo | `DELETE_FORBIDDEN_OWNER` | requiere `GA_ELIMINA_DOCUMENTOS` | owner o `MASTER_ELIMINAR_REGISTRO` | permiso gabinete | Si, segun modulo |
+| Permiso gabinete consulta libre | `DELETE_FORBIDDEN_OWNER` | no aplica | no aplica | `ELIMINAR_REGISTRO` o `MASTER_ELIMINAR_REGISTRO` | Si |
+| Workflow activo | `DELETE_WORKFLOW_BLOCKED` | bloquea | bloquea | bloquea | Recomendado: ninguno |
+| Inventario/radicado | `DELETE_RADICADO_INVENTORY_BLOCKED` | bloquea | no aplica | no aplica | `MASTER_ELIMINAR_REGISTRO` |
+| Expediente cerrado | `DELETE_EXPEDIENTE_BLOCKED` | bloquea | bloquea | bloquea | Recomendado: ninguno |
+| Documento firmado | `DELETE_SIGNED_DOCUMENT_BLOCKED` | bloquea | bloquea | bloquea | `gd.firma.master.elimina.documento` |
+| Versiones firmadas | `DELETE_SIGNED_VERSIONS_BLOCKED` | bloquea | bloquea | bloquea | `gd.firma.master.elimina.documento` |
+| Snapshot inconsistente | `DELETE_SNAPSHOT_INCONSISTENT` | bloquea | bloquea | bloquea | Ninguno |
+| Estado BD inconsistente | `DELETE_DB_INCONSISTENT_STATE` | bloquea | bloquea | bloquea | Ninguno |
+
+### Alcance de permisos
+
+- `GA_ELIMINA_DOCUMENTOS`: autoriza eliminacion desde `GD_PRODUCCION`; no anula restricciones de negocio, firma o integridad.
+- `ELIMINAR_REGISTRO=1`: autoriza eliminacion desde `DA_CONSULTA_LIBRE`; no anula restricciones de negocio, firma o integridad.
+- `MASTER_ELIMINAR_REGISTRO=1`: actua como master de gabinete; puede saltar ownership en `WORKFLOW`, autorizar `DA_CONSULTA_LIBRE` y saltar `DELETE_RADICADO_INVENTORY_BLOCKED` en `GD_PRODUCCION`.
+- `gd.firma.master.elimina.documento`: permiso especifico para saltar bloqueos por firma digital.
+
+### Bloqueos no anulables por permisos de gabinete
+
+Los siguientes bloqueos no deben ser anulados por `ELIMINAR_REGISTRO` ni por `MASTER_ELIMINAR_REGISTRO`:
+
+- `DELETE_NOT_FOUND`
+- `DELETE_ALREADY_REMOVED`
+- `DEL-BIZ-SHARED-ACTIVE`
+- `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`
+- `DELETE_WORKFLOW_BLOCKED`
+- `DELETE_EXPEDIENTE_BLOCKED`
+- `DELETE_SNAPSHOT_INCONSISTENT`
+- `DELETE_DB_INCONSISTENT_STATE`
+
 ## Componentes creados
 
 ### API
