@@ -15,3 +15,10 @@
 - Se incorporó actualización post-cierre `SCRUM-193` (compensación DB post-fallo físico).
 - Nuevo PlantUML de secuencia:
   - `PlantUML/SCRUM-189/Sequence-SCRUM-193-DbCompensation-PostPhysicalFailure.puml`
+- Se incorporó actualización `SCRUM-234` de normalización enterprise de errores `STO-*`.
+- Documentación asociada:
+  - `../StorageEngine/SCRUM-234-Normalizacion-Errores-Almacenamiento.md`
+  - `../StorageEngine/SCRUM-234-Catalogo-Codigos-Error-Almacenamiento.md`
+  - `../StorageEngine/SCRUM-234-Integracion-Frontend-Errores-Almacenamiento.md`
+  - `../StorageEngine/SCRUM-234-Pruebas-Errores-Almacenamiento.md`
+  - `../StorageEngine/SCRUM-234-Observabilidad-Errores-Almacenamiento.md`

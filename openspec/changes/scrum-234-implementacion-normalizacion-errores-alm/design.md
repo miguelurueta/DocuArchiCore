@@ -1,21 +1,188 @@
 ## Context
 
-- Jira issue key: SCRUM-234
-- Jira summary: IMPLEMENTACION-NORMALIZACION-ERRORES-ALMACENAMIENTO-DOCUMENTAL
+- Jira issue key: `SCRUM-234`
+- Jira summary: `IMPLEMENTACION-NORMALIZACION-ERRORES-ALMACENAMIENTO-DOCUMENTAL`
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-234
+- Main endpoint: `POST /api/gestor-documental/almacenamiento`
+- Controller: `../DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs`
+- Use case: `../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs`
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
+- `Docs/GestorDocumental/Documentos/VisualizacionDocumento/SCRUM-226-Multiruta-Errores-VisualizacionDocumento.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/06-Catalogo-Codigos-Error-Delete.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/01-Arquitectura-Final-Delete-StorageEngine.md`
 
 ## Problem Statement
 
-🚀 PROMPT IMPLEMENTACIÓN — NORMALIZACIÓN DE ERRORES API ALMACENAMIENTO DOCUMENTAL SCRUM-XXX — Error Contract + Mensajes Amigables + Catálogo STO-* + Documentación Técnica (ENTERPRISE FINAL — Error Contract Normalization + Runtime Validation + UX Compatibility) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto Backend .NET + Maintainer Senior especialista en: Clean Architecture StorageEngineV2 AppResponses<T> Error Contract Design Runtime Validation Observabilidad Enterprise APIs documentales críticas Compatibilidad Frontend Documentación audit-ready ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO GENERAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Normalizar el manejo de errores de: DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs garantizando: ✔ separación mensaje técnico vs mensaje usuario ✔ catálogo oficial STO-* ✔ requestId obligatorio ✔ compatibilidad total con frontend actual ✔ observabilidad completa ✔ documentación audit-ready ✔ seguridad de respuestas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ El flujo de almacenamiento puede fallar por: validaciones request autenticación metadata gabinete archivos temporales extensiones inventario TRD expediente workflow DB FileSystem XML compensación errores inesperados Actualmente algunos mensajes técnicos no son apropiados para usuario final. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIÓN CRÍTICA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO romper: ✔ endpoint actual ✔ shape AppResponses ✔ success ✔ message ✔ data ✔ meta ✔ errors ✔ meta.status ✔ contratos frontend ✔ StorageEngineV2 ✔ pruebas existentes Regla obligatoria: El shape de AppResponses NO cambia. Solo se permite: ✔ enriquecer Code ✔ enriquecer requestId ✔ enriquecer meta.status ✔ enriquecer mensajes PROHIBIDO: ❌ modificar estructura base ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CATÁLOGO OFICIAL OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear fuente única: StorageErrorCatalog.cs o StorageErrorCodes.cs Responsabilidades: ✔ centralizar códigos ✔ centralizar mensajes usuario ✔ centralizar mensajes técnicos ✔ evitar duplicados ✔ evitar hardcode disperso PROHIBIDO: ❌ códigos escritos manualmente en múltiples capas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRATO DE ERROR OFICIAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Toda respuesta controlada debe respetar: { "success": false, "message": "Storage validation failed: required gabinete field missing | requestId=REQ-123", "data": null, "meta": { "status": "validation", "requestId": "REQ-123" }, "errors": [ { "type": "Validation", "code": "STO-VAL-GABINETE-FIELD-REQUIRED", "field": "camposIndexacion.NIT", "message": "El campo NIT es obligatorio para almacenar el documento" } ] } ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA PRINCIPAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ message ✔ técnico ✔ resumido ✔ útil soporte ✔ requestId permitido ✔ fase permitida PROHIBIDO: ❌ stacktrace ❌ rutas físicas ❌ SQL ❌ connection strings ❌ paths internos errors[].Message ✔ amigable usuario ✔ accionable ✔ entendible ✔ compatible frontend PROHIBIDO: ❌ detalle técnico ❌ SQL ❌ stacktrace ❌ rutas ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FALLBACK OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Si ocurre error inesperado y no existe errors[]: Generar automáticamente: { "type": "Error", "code": "STO-UNEXPECTED-ERROR", "message": "Ocurrió un error inesperado durante el almacenamiento del documento" } Reglas: ✔ errors nunca null ✔ code nunca null ✔ requestId siempre presente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PREFIJOS OFICIALES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ STO-VAL-* STO-AUTH-* STO-BIZ-* STO-TMP-* STO-META-* STO-DB-* STO-FS-* STO-XML-* STO-WF-* STO-COMP-* STO-UNEXPECTED-* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RUNTIME VALIDATION OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ request null ✔ nombreGabinete vacío ✔ requestId faltante ✔ documentos vacío ✔ archivoTemporalId faltante ✔ nombreOriginal faltante ✔ extension faltante ✔ numeroPaginas inválido ✔ camposIndexacion inválidos ✔ campo obligatorio vacío ✔ tipo campo inválido ✔ longitud inválida ✔ inventario requerido faltante ✔ TRD requerida faltante ✔ expediente requerido faltante ✔ usuario no resoluble Cada caso: ✔ código STO ✔ message técnico ✔ message usuario ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ COMPATIBILIDAD FRONTEND OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO obligar frontend a cambiar. Frontend actual debe seguir leyendo: errors[0].message y funcionando. Mapping oficial: HTTP 400 meta.status=validation → toast.warning HTTP 401 meta.status=forbidden/auth → toast.warning o redirect HTTP 403 meta.status=forbidden → toast.error HTTP 404 meta.status=not_found → toast.warning HTTP 409 meta.status=business → toast.warning HTTP 500 meta.status=error → toast.error ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SEGURIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROHIBIDO exponer: ❌ rutas físicas ❌ stacktrace ❌ SQL ❌ tokens ❌ passwords ❌ paths temporales ❌ nombres infraestructura Permitido: ✔ requestId ✔ código funcional ✔ fase ✔ campo funcional ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs estructurados: Information ✔ inicio ✔ validación exitosa ✔ almacenamiento completado Warning ✔ validación fallida ✔ negocio bloqueado ✔ compensación requerida Error ✔ DB ✔ FS ✔ XML ✔ compensación ✔ inesperado Campos mínimos: requestId usuario idEmpresa idModulo nombreGabinete fase errorCode metaStatus durationMs idAlmacen archivoTemporalId ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRACT TESTS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar pruebas para validar: ✔ errors nunca null ✔ errors siempre contiene code ✔ meta.requestId siempre presente ✔ meta.status siempre presente ✔ message técnico separado ✔ errors[].Message usuario separado ✔ shape AppResponses intacto Validar además: ✔ message NO contiene rutas ✔ message NO contiene SQL ✔ message NO contiene stacktrace ✔ errors[].Message NO contiene detalles técnicos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ STO-VAL-REQUEST-NULL STO-VAL-GABINETE-REQUIRED STO-VAL-DOCUMENTOS-REQUIRED STO-VAL-CAMPO-OBLIGATORIO STO-META-CAMPO-TIPO-INVALIDO STO-TMP-FILE-NOT-FOUND STO-BIZ-EXTENSION-NOT-ALLOWED STO-BIZ-TRD-REQUIRED STO-BIZ-EXPEDIENTE-REQUIRED STO-DB-TRANSACTION-FAILED STO-FS-COPY-FAILED STO-XML-WRITE-FAILED STO-COMP-PERSISTED STO-COMP-FAILED STO-UNEXPECTED-ERROR Validar: ✔ códigos correctos ✔ meta.status correcto ✔ requestId presente ✔ frontend compatibility ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar: SCRUM-XXX-Normalizacion-Errores-Almacenamiento.md SCRUM-XXX-Catalogo-Codigos-Error-Almacenamiento.md SCRUM-XXX-Integracion-Frontend-Errores-Almacenamiento.md SCRUM-XXX-Pruebas-Errores-Almacenamiento.md SCRUM-XXX-Observabilidad-Errores-Almacenamiento.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TABLAS DOCUMENTALES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Usar tablas Markdown. NO usar tablas ASCII gigantes. Cada código debe documentar: Código Tipo Causa Mensaje Técnico Mensaje Usuario HTTP meta.status Acción ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REFERENCIAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Tomar como referencia: SCRUM-226-Multiruta-Errores-VisualizacionDocumento.md 06-Catalogo-Codigos-Error-Delete.md 01-Arquitectura-Final-Delete-StorageEngine.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD / TEST ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build DocuArchiCore.sln dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj Reportar: ✔ passed ✔ failed ✔ skipped ✔ warnings relevantes ✔ pruebas nuevas ✔ riesgos residuales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ message técnico separado ✔ errors[].Message amigable ✔ catálogo STO centralizado ✔ requestId obligatorio ✔ meta.status compatible ✔ frontend intacto ✔ contract tests completos ✔ seguridad respuestas ✔ documentación completa ✔ build/tests verdes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FUERA DE ALCANCE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✘ cambios funcionales almacenamiento ✘ cambios DB ✘ nuevas reglas negocio ✘ rediseño StorageEngine ✘ frontend ✘ concurrencia ✘ agente E2E ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar la normalización enterprise de errores para AlmacenamientoDocumental garantizando: ✔ catálogo centralizado STO-* ✔ separación técnico/usuario ✔ requestId obligatorio ✔ contract validation ✔ compatibilidad frontend total ✔ seguridad respuestas ✔ observabilidad enterprise ✔ documentación audit-ready
+El flujo actual de almacenamiento ya usa `AppResponses`, pero las respuestas de error no estan normalizadas de forma enterprise:
 
-## Approach
+- Hay errores de validacion con `Code` ausente.
+- Algunos errores agregan codigo dentro del texto del `Message`.
+- Algunos errores tecnicos pueden terminar en `errors[].Message`.
+- `meta.requestId` no esta garantizado de forma uniforme.
+- La causa probable de cada error no esta documentada por codigo.
+- Los endpoints de upload temporal usan mensajes variables y no un catalogo estable.
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-234-implementacion-normalizacion-errores-alm.
+Esto dificulta UX, soporte y automatizacion de pruebas E2E porque el cliente no puede depender de codigos `STO-*` estables ni distinguir mensaje tecnico de mensaje usuario.
+
+## Design Goals
+
+- Mantener intacto el shape base `success/message/data/meta/errors`.
+- Normalizar `message` como mensaje tecnico resumido, sanitizado y trazable.
+- Normalizar `errors[].Message` como mensaje amigable para usuario.
+- Poblar `errors[].Code` con codigos estables `STO-*`.
+- Poblar `meta.status` con valores compatibles: `validation`, `business`, `forbidden`, `not_found`, `error`, `feature_disabled`.
+- Poblar `meta.requestId` en el flujo principal y usar un requestId generado si el request llega sin valor.
+- Centralizar codigos, mensajes y metadata del error en una unica fuente.
+- Documentar cada codigo con causa probable, fase, HTTP, `meta.status` y accion sugerida.
+- Agregar pruebas de contrato para impedir regresiones.
+
+## Proposed Architecture
+
+### Catalogo centralizado
+
+Crear una fuente unica en capa de servicios o modelos, preferiblemente:
+
+- `../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorCatalog.cs`
+- `../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorDescriptor.cs`
+
+Responsabilidades:
+
+- Exponer constantes `STO-*`.
+- Resolver descriptor por codigo.
+- Proveer tipo (`Validation`, `Business`, `Security`, `Infrastructure`, `Error`).
+- Proveer fase (`Controller`, `UseCase`, `Validation`, `TemporaryUpload`, `Metadata`, `Transaction`, `Physical`, `Xml`, `Compensation`, `Unexpected`).
+- Proveer mensaje tecnico base.
+- Proveer mensaje usuario.
+- Proveer `meta.status`.
+- Proveer HTTP sugerido.
+- Proveer causa probable y accion sugerida para documentacion.
+
+No se deben dispersar strings de codigos en varias capas.
+
+### Normalizador de respuesta
+
+Crear helper/factory interno en servicios, por ejemplo:
+
+- `StorageErrorResponseFactory`
+
+Responsabilidades:
+
+- Construir `AppResponses<AlmacenarDocumentoResponse?>`.
+- Construir `AppError`.
+- Garantizar `errors` no null.
+- Garantizar `Code` no null.
+- Separar `message` tecnico de `errors[].Message`.
+- Copiar `UserMessage` con el mismo valor amigable para compatibilidad con consumidores que lo usen.
+- Sanitizar texto tecnico.
+- Resolver `meta.status` y `meta.requestId`.
+
+### Mapping principal
+
+| Caso | Codigo | HTTP | meta.status |
+|---|---|---:|---|
+| request null | `STO-VAL-REQUEST-NULL` | 400 | validation |
+| claim/alias faltante | `STO-AUTH-ALIAS-REQUIRED` | 400 | validation |
+| usuario no resoluble | `STO-AUTH-USER-UNRESOLVED` | 400 | validation |
+| feature flag deshabilitado | `STO-BIZ-FEATURE-DISABLED` | 400 | feature_disabled |
+| gabinete vacio | `STO-VAL-GABINETE-REQUIRED` | 400 | validation |
+| documentos vacio | `STO-VAL-DOCUMENTOS-REQUIRED` | 400 | validation |
+| ruta temporal faltante | `STO-TMP-ROUTE-REQUIRED` | 400 | validation |
+| archivo temporal faltante/no encontrado | `STO-TMP-FILE-NOT-FOUND` | 400 | validation |
+| campo obligatorio faltante | `STO-VAL-CAMPO-OBLIGATORIO` | 400 | validation |
+| tipo campo invalido | `STO-META-CAMPO-TIPO-INVALIDO` | 400 | validation |
+| extension no permitida | `STO-BIZ-EXTENSION-NOT-ALLOWED` | 409 | business |
+| TRD requerida faltante | `STO-BIZ-TRD-REQUIRED` | 409 | business |
+| expediente requerido faltante | `STO-BIZ-EXPEDIENTE-REQUIRED` | 409 | business |
+| transaccion DB falla | `STO-DB-TRANSACTION-FAILED` | 500 | error |
+| copia fisica falla | `STO-FS-COPY-FAILED` | 500 | error |
+| XML falla | `STO-XML-WRITE-FAILED` | 500 | error |
+| compensacion registrada | `STO-COMP-PERSISTED` | 500 | error |
+| compensacion falla | `STO-COMP-FAILED` | 500 | error |
+| error inesperado | `STO-UNEXPECTED-ERROR` | 500 | error |
+
+### Seguridad y sanitizacion
+
+El normalizador debe impedir en `message` y `errors[].Message`:
+
+- rutas fisicas (`C:\`, `D:\`, `\\server\share`, `/mnt/`, `/var/`)
+- stacktrace (` at Namespace.Class.Method`, `Exception:` con traza)
+- SQL o fragments peligrosos (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `connection string`)
+- tokens, passwords, authorization headers
+- paths temporales completos
+
+Los detalles tecnicos completos solo deben quedar en logs estructurados.
+
+### Controller boundary
+
+`AlmacenamientoDocumentalController` debe:
+
+- Mantener rutas existentes.
+- Mantener autorizacion actual.
+- Usar el normalizador para:
+  - alias faltante.
+  - seguridad/current user.
+  - feature flag.
+  - errores inesperados.
+  - upload temporal init/chunk/status/complete/cancel.
+- Devolver `BadRequest`, `StatusCode(500)` u otro status segun el mapping sin cambiar el envelope.
+
+### UseCase boundary
+
+`AlmacenarDocumentoUseCase` debe:
+
+- Validar runtime antes de armar `StorageContext`.
+- Mapear `StorageValidationException` preservando errores reales de pipeline, pero reemplazando codigos legacy por `STO-*` cuando aplique.
+- Mapear `StorageTransactionException`, `StoragePhysicalException` y `Exception` a codigos `STO-*` seguros.
+- Loguear error tecnico con `requestId`, `usuarioId`, `nombreGabinete`, fase, codigo y `meta.status`.
+
+### Compatibility
+
+El frontend no debe cambiar obligatoriamente:
+
+- Puede seguir leyendo `errors[0].message`.
+- Puede leer `errors[0].code` para comportamiento futuro.
+- `meta.status` conserva semantica de toast:
+  - `validation`/`business`/`not_found`: warning.
+  - `forbidden`/`error`: error.
+  - `feature_disabled`: warning/error segun politica actual.
+
+## Documentation Plan
+
+Crear o actualizar:
+
+- `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-234-Normalizacion-Errores-Almacenamiento.md`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-234-Catalogo-Codigos-Error-Almacenamiento.md`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-234-Integracion-Frontend-Errores-Almacenamiento.md`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-234-Pruebas-Errores-Almacenamiento.md`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-234-Observabilidad-Errores-Almacenamiento.md`
+
+Actualizar si aplica:
+
+- `Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/README.md`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/SCRUM-189-Documento-Maestro-StorageEngine.md`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/SCRUM-189-Arquitectura-Integral-StorageEngine.md`
+
+Cada codigo documentado debe incluir:
+
+| Codigo | Tipo | Causa probable | Mensaje tecnico | Mensaje usuario | Fase | HTTP | meta.status | Accion sugerida |
+|---|---|---|---|---|---|---:|---|---|
+
+## Test Strategy
+
+- Unit tests de catalogo: no codigos duplicados, descriptors completos, mensajes usuario no vacios.
+- Unit tests del normalizador: shape `AppResponses`, `Code`, `meta.status`, `requestId`, sanitizacion.
+- Use case tests: runtime validations y exceptions tipadas.
+- Controller tests: feature flag, seguridad, upload temporal y respuesta inesperada.
+- Regression tests: `errors[].Message` no contiene detalles tecnicos y `message` no contiene rutas/SQL/stacktrace.
+- Ejecutar pruebas focales y, si el tiempo lo permite, suite completa.
+
+## Risks
+
+- Algunos validadores existentes pueden emitir codigos legacy (`DOC_REQUIRED`, `TEST`, etc.). El cambio debe mapearlos sin romper pruebas existentes.
+- `AppError` ya tiene `Code`, `Message` y `UserMessage`; se debe enriquecer sin cambiar contrato.
+- `AppMeta` puede tener convenciones existentes; confirmar propiedades antes de implementar.
+- Upload temporal comparte controller y debe quedar normalizado sin alterar su comportamiento funcional.

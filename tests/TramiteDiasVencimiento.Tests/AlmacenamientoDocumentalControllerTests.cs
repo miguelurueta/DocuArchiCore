@@ -1,9 +1,11 @@
 using System.Security;
 using DocuArchi.Api.Controllers.GestorDocumental.AlmacenamientoDocumental;
 using DocuArchi.Api.Infrastructure.Features;
+using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Errors;
 using MiApp.Services.Service.SessionHelper;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using Microsoft.AspNetCore.Http;
@@ -30,7 +32,11 @@ namespace TramiteDiasVencimiento.Tests
             var controller = BuildController(claimValidation.Object);
             var result = await controller.AlmacenarDocumento(BuildRequest());
 
-            Assert.IsType<BadRequestObjectResult>(result.Result);
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            var body = Assert.IsType<AppResponses<AlmacenarDocumentoResponse?>>(badRequest.Value);
+            var error = Assert.IsType<AppError>(Assert.Single(body.errors!));
+            Assert.Equal(StorageErrorCatalog.AliasRequired, error.Code);
+            Assert.Equal("validation", body.meta?.Status);
         }
 
         [Fact]
@@ -49,6 +55,9 @@ namespace TramiteDiasVencimiento.Tests
             var body = Assert.IsType<AppResponses<AlmacenarDocumentoResponse?>>(badRequest.Value);
             Assert.False(body.success);
             Assert.Equal("validation", body.meta?.Status);
+            var error = Assert.IsType<AppError>(Assert.Single(body.errors!));
+            Assert.Equal(StorageErrorCatalog.UserUnresolved, error.Code);
+            Assert.DoesNotContain("Claim invalido", error.Message, System.StringComparison.OrdinalIgnoreCase);
         }
 
         [Fact]
@@ -67,6 +76,8 @@ namespace TramiteDiasVencimiento.Tests
             var body = Assert.IsType<AppResponses<AlmacenarDocumentoResponse?>>(badRequest.Value);
             Assert.False(body.success);
             Assert.Equal("feature_disabled", body.meta?.Status);
+            var error = Assert.IsType<AppError>(Assert.Single(body.errors!));
+            Assert.Equal(StorageErrorCatalog.FeatureDisabled, error.Code);
         }
 
         [Fact]
@@ -93,6 +104,47 @@ namespace TramiteDiasVencimiento.Tests
             var result = await controller.AlmacenarDocumento(BuildRequest());
 
             Assert.IsType<BadRequestObjectResult>(result.Result);
+        }
+
+        [Fact]
+        public async Task ShouldReturn500_WhenUseCaseReturnsInfrastructureFailure()
+        {
+            var claimValidation = new Mock<IClaimValidationService>();
+            claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
+                .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "tenantA" });
+            var useCase = new Mock<IAlmacenarDocumentoUseCase>();
+            useCase.Setup(x => x.ExecuteAsync(
+                    It.IsAny<AlmacenarDocumentoRequest>(),
+                    "tenantA",
+                    It.IsAny<string>(),
+                    25,
+                    It.IsAny<string?>()))
+                .ReturnsAsync(StorageErrorResponseFactory.Build<AlmacenarDocumentoResponse>(
+                    StorageErrorCatalog.TransactionFailed,
+                    "req-1",
+                    "transaction",
+                    "fallo DB"));
+
+            var controller = BuildController(claimValidation.Object, useCase.Object, usuarioId: 25);
+            var result = await controller.AlmacenarDocumento(BuildRequest());
+
+            var status = Assert.IsType<ObjectResult>(result.Result);
+            Assert.Equal(StatusCodes.Status500InternalServerError, status.StatusCode);
+        }
+
+        [Fact]
+        public async Task UploadTemporalChunk_ShouldReturnStoCode_WhenContentLengthMissing()
+        {
+            var claimValidation = new Mock<IClaimValidationService>();
+            var controller = BuildController(claimValidation.Object, usuarioId: 25);
+
+            var result = await controller.UploadTemporalChunk("tmp-1", "file-1", 0);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            var body = Assert.IsType<AppResponses<object?>>(badRequest.Value);
+            var error = Assert.IsType<AppError>(Assert.Single(body.errors!));
+            Assert.Equal(StorageErrorCatalog.InvalidChunk, error.Code);
+            Assert.Equal("validation", body.meta?.Status);
         }
 
         [Fact]

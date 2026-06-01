@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
+using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Enums;
@@ -13,6 +14,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Exceptions;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Metadata;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Errors;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Metadata;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Physical;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.TemporaryUpload;
@@ -35,7 +37,101 @@ namespace TramiteDiasVencimiento.Tests
             var result = await useCase.ExecuteAsync(null!, "db", "usr", 1);
 
             Assert.False(result.success);
-            Assert.Equal("Request requerido", result.message);
+            Assert.Equal("validation", result.meta?.Status);
+            Assert.False(string.IsNullOrWhiteSpace(result.meta?.RequestId));
+            var error = Assert.IsType<AppError>(Assert.Single(result.errors!));
+            Assert.Equal(StorageErrorCatalog.RequestNull, error.Code);
+            Assert.Equal("La solicitud de almacenamiento esta vacia", error.Message);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldReturnStoCode_WhenGabineteIsMissing()
+        {
+            var orchestrator = new Mock<IDocumentStorageOrchestrator>(MockBehavior.Strict);
+            var useCase = new AlmacenarDocumentoUseCase(
+                orchestrator.Object,
+                NullLogger<AlmacenarDocumentoUseCase>.Instance);
+
+            var result = await useCase.ExecuteAsync(new AlmacenarDocumentoRequest
+            {
+                RequestId = "req-gab",
+                NombreGabinete = "",
+                RutaTemporalId = "tmp",
+                NombreDocumento = "doc.pdf",
+                Documentos = new List<DocumentoEntradaDto>
+                {
+                    new DocumentoEntradaDto { IdDocumento = "1", ArchivoTemporalId = "file", NumeroPaginas = 1 }
+                }
+            }, "db", "usr", 1);
+
+            Assert.False(result.success);
+            Assert.Equal("req-gab", result.meta?.RequestId);
+            var error = Assert.IsType<AppError>(Assert.Single(result.errors!));
+            Assert.Equal(StorageErrorCatalog.GabineteRequired, error.Code);
+            Assert.Equal("Debe indicar el gabinete donde se almacenara el documento", error.Message);
+            orchestrator.Verify(x => x.ExecuteAsync(It.IsAny<StorageContext>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldMapTransactionException_ToSafeStoError()
+        {
+            var orchestrator = new Mock<IDocumentStorageOrchestrator>();
+            orchestrator
+                .Setup(x => x.ExecuteAsync(It.IsAny<StorageContext>()))
+                .ThrowsAsync(new StorageTransactionException("SELECT * FROM system1 WHERE password=secret"));
+            var useCase = new AlmacenarDocumentoUseCase(
+                orchestrator.Object,
+                NullLogger<AlmacenarDocumentoUseCase>.Instance);
+
+            var result = await useCase.ExecuteAsync(BuildValidRequest("req-db"), "db", "usr", 1);
+
+            Assert.False(result.success);
+            Assert.Equal("error", result.meta?.Status);
+            var error = Assert.IsType<AppError>(Assert.Single(result.errors!));
+            Assert.Equal(StorageErrorCatalog.TransactionFailed, error.Code);
+            Assert.Equal("No fue posible completar el almacenamiento. Intente nuevamente", error.Message);
+            Assert.DoesNotContain("SELECT", result.message, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("password=secret", result.message, StringComparison.OrdinalIgnoreCase);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldMapPhysicalException_WithoutPhysicalPath()
+        {
+            var orchestrator = new Mock<IDocumentStorageOrchestrator>();
+            orchestrator
+                .Setup(x => x.ExecuteAsync(It.IsAny<StorageContext>()))
+                .ThrowsAsync(new StoragePhysicalException(@"No existe D:\storage\contabil\file.pdf"));
+            var useCase = new AlmacenarDocumentoUseCase(
+                orchestrator.Object,
+                NullLogger<AlmacenarDocumentoUseCase>.Instance);
+
+            var result = await useCase.ExecuteAsync(BuildValidRequest("req-fs"), "db", "usr", 1);
+
+            Assert.False(result.success);
+            var error = Assert.IsType<AppError>(Assert.Single(result.errors!));
+            Assert.Equal(StorageErrorCatalog.FileSystemCopyFailed, error.Code);
+            Assert.DoesNotContain(@"D:\storage", result.message, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain(@"D:\storage", error.Message, StringComparison.OrdinalIgnoreCase);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldMapPhysicalException_WithCompensationStatus()
+        {
+            var exception = new StoragePhysicalException("fallo post commit");
+            exception.Data["StorageCompensationStatus"] = "Partial";
+            var orchestrator = new Mock<IDocumentStorageOrchestrator>();
+            orchestrator
+                .Setup(x => x.ExecuteAsync(It.IsAny<StorageContext>()))
+                .ThrowsAsync(exception);
+            var useCase = new AlmacenarDocumentoUseCase(
+                orchestrator.Object,
+                NullLogger<AlmacenarDocumentoUseCase>.Instance);
+
+            var result = await useCase.ExecuteAsync(BuildValidRequest("req-comp"), "db", "usr", 1);
+
+            var error = Assert.IsType<AppError>(Assert.Single(result.errors!));
+            Assert.Equal(StorageErrorCatalog.CompensationPersisted, error.Code);
+            Assert.Equal("El almacenamiento quedo en revision tecnica", error.Message);
         }
 
         [Fact]
@@ -357,6 +453,28 @@ namespace TramiteDiasVencimiento.Tests
                     Directory.Delete(tempRoot, true);
                 }
             }
+        }
+
+        private static AlmacenarDocumentoRequest BuildValidRequest(string requestId)
+        {
+            return new AlmacenarDocumentoRequest
+            {
+                RequestId = requestId,
+                NombreGabinete = "g1",
+                RutaTemporalId = "tmp-1",
+                NombreDocumento = "doc.pdf",
+                Documentos = new List<DocumentoEntradaDto>
+                {
+                    new DocumentoEntradaDto
+                    {
+                        IdDocumento = "1",
+                        ArchivoTemporalId = "f-1",
+                        NombreOriginal = "doc.pdf",
+                        Extension = ".pdf",
+                        NumeroPaginas = 1
+                    }
+                }
+            };
         }
     }
 }

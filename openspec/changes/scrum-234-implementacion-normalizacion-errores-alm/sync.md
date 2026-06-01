@@ -12,19 +12,20 @@ Use this template at the start of each Jira ticket (`SCRUM-234`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/305 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | normalizacion de errores en AlmacenamientoDocumentalController y upload temporal | pending | n/a | pending | pending |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central, tests y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/305 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | possible_implementation | revisar compatibilidad AppError/AppResponses/AppMeta; cambiar solo si falta contrato aditivo | pending | n/a | pending | pending |
+| MiApp.Services | yes | implementation_required | catalogo STO, normalizador y AlmacenarDocumentoUseCase | pending | n/a | pending | pending |
+| MiApp.Repository | no | no_code_change | no se esperan cambios DB/repositorios para este alcance | n/a | n/a | n/a | n_a |
+| MiApp.Models | yes | possible_implementation | revisar StorageError/StoragePhase; cambiar solo si se requiere metadata aditiva | pending | n/a | pending | pending |
 
 ## Operating Rule
 
 Run `opsxj:new SCRUM-234` only in rows with `Impacta? = yes`.
 Only repos marked `implementation_required` should open branch/commit/PR.
+Repos marked `possible_implementation` require a pre-implementation diff decision: if the existing contracts already support the scope, keep them as traceability/no-code; if not, open the repo change with a minimal additive diff.
 Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
 Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 
