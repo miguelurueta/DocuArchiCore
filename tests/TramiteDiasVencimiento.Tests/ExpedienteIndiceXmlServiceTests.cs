@@ -7,6 +7,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.ExpedienteXm
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Physical;
 using MiApp.Repository.Repositorio.GestorDocumental.AlmacenamientoDocumental.ExpedienteXml;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.ExpedienteXml;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Observability;
 using Moq;
 using Xunit;
 
@@ -49,7 +50,10 @@ namespace TramiteDiasVencimiento.Tests
                 .Returns(new ExpedienteIndiceXmlDocumentModel { IdExpediente = 77, IdRegistroProduccionDocumental = 500 });
 
             var writer = new Mock<IExpedienteIndiceXmlWriter>();
-            writer.Setup(x => x.UpdateAsync(@"C:\tmp\idx.xml", It.IsAny<ExpedienteIndiceXmlDocumentModel>()))
+            writer.Setup(x => x.UpdateAsync(
+                    @"C:\tmp\idx.xml",
+                    It.IsAny<ExpedienteIndiceXmlDocumentModel>(),
+                    It.IsAny<StoragePerfContext?>()))
                 .ReturnsAsync(new ExpedienteIndiceXmlUpdateResult { Updated = true, Estado = "UPDATED", RutaArchivoXml = @"C:\tmp\idx.xml" });
 
             var service = new ExpedienteIndiceXmlService(repository.Object, builder.Object, writer.Object, Mock.Of<ILogger<ExpedienteIndiceXmlService>>());
@@ -57,7 +61,10 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.True(result.Updated);
             Assert.Equal("UPDATED", result.Estado);
-            writer.Verify(x => x.UpdateAsync(@"C:\tmp\idx.xml", It.IsAny<ExpedienteIndiceXmlDocumentModel>()), Times.Once);
+            writer.Verify(x => x.UpdateAsync(
+                @"C:\tmp\idx.xml",
+                It.IsAny<ExpedienteIndiceXmlDocumentModel>(),
+                It.IsAny<StoragePerfContext?>()), Times.Once);
         }
 
         private static ExpedienteIndiceXmlService BuildService()
