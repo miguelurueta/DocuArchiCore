@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-234`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | normalizacion de errores en AlmacenamientoDocumentalController y upload temporal | pending | n/a | pending | pending |
+| DocuArchi.Api | yes | implementation_required | normalizacion de errores en AlmacenamientoDocumentalController y upload temporal | done | https://github.com/miguelurueta/DocuArchi.Api/pull/128 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central, tests y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/305 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | possible_implementation | revisar compatibilidad AppError/AppResponses/AppMeta; cambiar solo si falta contrato aditivo | pending | n/a | pending | pending |
-| MiApp.Services | yes | implementation_required | catalogo STO, normalizador y AlmacenarDocumentoUseCase | pending | n/a | pending | pending |
+| MiApp.Services | yes | implementation_required | catalogo STO, normalizador y AlmacenarDocumentoUseCase | done | https://github.com/miguelurueta/MiApp.Services/pull/163 | pending | in_review |
 | MiApp.Repository | no | no_code_change | no se esperan cambios DB/repositorios para este alcance | n/a | n/a | n/a | n_a |
 | MiApp.Models | yes | possible_implementation | revisar StorageError/StoragePhase; cambiar solo si se requiere metadata aditiva | pending | n/a | pending | pending |
 
