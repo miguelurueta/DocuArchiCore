@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-235`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | registro DI de `IStorageIdentityReservationCoordinator` en `Program.cs` | done | https://github.com/miguelurueta/DocuArchi.Api/pull/130 | pending | pr_open |
+| DocuArchi.Api | yes | implementation_required | registro DI de `IStorageIdentityReservationCoordinator` en `Program.cs` | done | https://github.com/miguelurueta/DocuArchi.Api/pull/130 | pending | merged `cb30d85cdf69d8f5ba413ba506d235524ebaf040` |
 | DocuArchiCore | yes | implementation_required | OpenSpec, pruebas focalizadas y documentacion tecnica SCRUM-235 | done | https://github.com/miguelurueta/DocuArchiCore/pull/308 | pending | implemented_local |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no debe cambiar request/response publico | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | reserva corta, adaptacion orchestrator/transaction/compensation/observabilidad, serializacion por expediente/XML y retry transitorio | done | https://github.com/miguelurueta/MiApp.Services/pull/165 | pending | pr_open |
+| MiApp.Services | yes | implementation_required | reserva corta, adaptacion orchestrator/transaction/compensation/observabilidad, serializacion por expediente/XML y retry transitorio | done | https://github.com/miguelurueta/MiApp.Services/pull/165 | pending | merged `505cbe74a8d123c25549777c108c2eedfa1fcd81` |
 | MiApp.Repository | no | no_code_change | se reutilizan `SystemStorageRepository` y `StorageDiskQuotaRepository`; no se agregan queries nuevas | n/a | n/a | n/a | n_a |
 | MiApp.Models | no | no_code_change | reutilizar modelos actuales salvo evidencia posterior | n/a | n/a | n/a | n_a |
 
