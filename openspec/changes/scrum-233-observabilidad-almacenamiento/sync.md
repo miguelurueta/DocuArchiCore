@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-233`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | instrumentacion del controller de almacenamiento, logger persistente StoragePerf y exclusion de logs generados | done | pending | pending | implemented_local |
-| DocuArchiCore | yes | implementation_required | orquestador OpenSpec, documentacion y evidencia SCRUM-233 | done | https://github.com/miguelurueta/DocuArchiCore/pull/306 | pending | implemented_local |
+| DocuArchi.Api | yes | implementation_required | instrumentacion del controller de almacenamiento, logger persistente StoragePerf y exclusion de logs generados | done | https://github.com/miguelurueta/DocuArchi.Api/pull/129 | pending | pr_open |
+| DocuArchiCore | yes | implementation_required | orquestador OpenSpec, documentacion y evidencia SCRUM-233 | done | https://github.com/miguelurueta/DocuArchiCore/pull/306 | pending | pr_open |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no debe cambiar contrato API/DTO | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | instrumentacion de use case, orchestrator, validation, metadata, transaction, physical, XML y helper StoragePerf | done | pending | pending | implemented_local |
+| MiApp.Services | yes | implementation_required | instrumentacion de use case, orchestrator, validation, metadata, transaction, physical, XML y helper StoragePerf | done | https://github.com/miguelurueta/MiApp.Services/pull/164 | pending | pr_open |
 | MiApp.Repository | no | no_code_change | no se cambian repositorios, queries ni indices sin evidencia posterior | n/a | n/a | n/a | n_a |
 | MiApp.Models | no | no_code_change | no se esperan modelos persistentes nuevos | n/a | n/a | n/a | n_a |
 
