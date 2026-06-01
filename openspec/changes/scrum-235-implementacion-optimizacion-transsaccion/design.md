@@ -3,169 +3,241 @@
 - Jira issue key: SCRUM-235
 - Jira summary: IMPLEMENTACION-OPTIMIZACION-TRANSSACCIONAL-ALMACENAMIENTO
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-235
-
-## Context Reference
-
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- Prompt base: `Docs/Architecture/Almacenamiento/Tiket/PROMPT-25.md`
+- Baseline SCRUM-233: `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-233-Observabilidad-Performance-Almacenamiento.md`
+- Backend rules: `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-PROMPT ARQUITECTONICO - OPTIMIZACION TRANSACCIONAL STORAGE ENGINE PROMPT 25 - Reserva corta de identidad + reduccion de contencion system1 (ENTERPRISE FINAL - Concurrencia + Paridad Legacy + Compensacion + E2E) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actua como Arquitecto Backend .NET + Maintainer Senior especialista en: Clean Architecture StorageEngineV2 Concurrencia transaccional MySQL/InnoDB DapperCrudEngine QueryOptions FOR UPDATE / row locking Isolation levels Sistemas ECM/documentales criticos Migracion legacy VB -> C# Paridad funcional legacy Compensacion post-commit Observabilidad enterprise Pruebas E2E y carga ligera Documentacion tecnica audit-ready ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO GENERAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Optimizar el flujo: POST /api/gestor-documental/almacenamiento reduciendo la contencion transaccional detectada en: transaction.identityReserve
-transaction.lockSystem1 sin romper: reglas legacy de almacenamiento; asignacion de PROXID ; calculo de DISCO ; calculo de NUMCARP ; calculo de NUMPAG_CARP ; insercion en gabinete dinamico; inventario documental; expediente/unidad; indice electronico; workflow log; compensacion; contrato API; contrato frontend. El objetivo no es quitar operaciones funcionales. El objetivo es reducir el tiempo durante el cual la fila caliente de system1 permanece bloqueada. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DIAGNOSTICO BASE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Pruebas reales ejecutadas con el agente E2E sobre almacenamiento documental mostraron: Carga 20 usuarios users=20
-iterations=3
-requests=300
-passed=300
-failed=0
-timeouts=0 Hallazgos: POST /api/gestor-documental/almacenamiento p95 = 940 ms
-transaction.identityReserve p95 = 538 ms
-transaction.lockSystem1 p95 = 535 ms
-orchestrator.physical p95 = 47 ms
-xmlIndice.total p95 = 39 ms Carga 50 usuarios users=50
-iterations=3
-requests=750
-passed=750
-failed=0
-timeouts=0 Hallazgos: POST /api/gestor-documental/almacenamiento p95 = 1845 ms
-transaction.identityReserve p95 = 1362 ms
-transaction.lockSystem1 p95 = 1354 ms
-orchestrator.physical p95 = 54 ms
-xmlIndice.total p95 = 39 ms Conclusion: La API es funcionalmente estable. El cuello no esta en filesystem. El cuello no esta en XML. El cuello no esta en conteo PDF. El cuello dominante esta en la reserva transaccional de identidad. La fila system1 del gabinete se comporta como fila caliente. El lock sobre system1 escala mal bajo concurrencia sobre el mismo gabinete. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO TECNICO ACTUAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Tabla involucrada: CREATE TABLE `system1` (
-  `IDENTI` varchar(100) DEFAULT '0',
-  `DISCO` int(11) DEFAULT '0',
-  `PROXID` int(11) DEFAULT '0',
-  `NOMBRE` varchar(128) NOT NULL DEFAULT '',
-  `FECHA` varchar(100) NOT NULL DEFAULT '0000-00-00',
-  `PAG` int(11) NOT NULL DEFAULT '0',
-  `TAMDISC` varchar(100) NOT NULL DEFAULT '',
-  `RUTBUSCA` varchar(100) DEFAULT '',
-  `RUTALMA` varchar(100) DEFAULT '',
-  `NUMCARP` int(11) NOT NULL DEFAULT '0',
-  `TIPOGABINETE` varchar(100) DEFAULT NULL,
-  `NUMPAG_CARP` int(11) NOT NULL DEFAULT '1',
-  `INVENTARIO_DOCUMENTAL` int(11) NOT NULL DEFAULT '0',
-  `APLICA_TRD` int(11) NOT NULL DEFAULT '0',
-  `ASIGNA_UNIDAD` int(11) NOT NULL DEFAULT '0',
-  `id_gabinete` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `UTIL_MIGRA_DOCUMENTO` int(11) NOT NULL DEFAULT '0',
-  PRIMARY KEY (`id_gabinete`),
-  UNIQUE KEY `NOMBRE` (`NOMBRE`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8; Archivos actuales relevantes: MiApp.Services\Service\GestorDocumental\AlmacenamientoDocumental\Transaction\StorageTransactionCoordinator.cs
-MiApp.Services\Service\GestorDocumental\AlmacenamientoDocumental\Identity\StorageIdentityAllocator.cs
-MiApp.Services\Service\GestorDocumental\AlmacenamientoDocumental\Identity\StorageIdentityPolicy.cs
-MiApp.Repository\Repositorio\GestorDocumental\AlmacenamientoDocumental\SystemStorage\SystemStorageRepository.cs
-MiApp.Repository\Repositorio\GestorDocumental\AlmacenamientoDocumental\Disk\StorageDiskQuotaRepository.cs
-MiApp.Services\Service\GestorDocumental\AlmacenamientoDocumental\DocumentStorageOrchestrator.cs
-MiApp.Services\Service\GestorDocumental\AlmacenamientoDocumental\Compensation\IStorageDbCompensationService.cs
-MiApp.Repository\Repositorio\GestorDocumental\AlmacenamientoDocumental\Compensation\IStorageDbCompensationRepository.cs Flujo actual simplificado: Controller
-  -> UseCase
-    -> Orchestrator
-      -> Validation
-      -> Metadata
-      -> TransactionCoordinator
-          -> BeginTransaction(IsolationLevel.Serializable)
-          -> IdentityAllocator
-              -> SELECT system1 WHERE nombre = @gabinete FOR UPDATE
-              -> calcular identidad
-              -> SELECT disco_detalle FOR UPDATE
-              -> UPDATE system1
-          -> SELECT disco_detalle FOR UPDATE
-          -> UPDATE disco_detalle
-          -> INSERT gabinete dinamico
-          -> INSERT inventario
-          -> UPDATE expediente/unidad
-          -> INSERT indice electronico
-          -> INSERT workflow log
-          -> COMMIT
-      -> PhysicalPhase
-      -> XML expediente
-      -> Compensation si falla fisico post-commit Problemas detectados: system1 se bloquea con FOR UPDATE al inicio de la transaccion. La transaccion completa usa IsolationLevel.Serializable . El lock de system1 queda retenido hasta el COMMIT . Despues de reservar identidad se ejecutan muchas operaciones dentro de la misma transaccion. disco_detalle se bloquea dos veces: una dentro de StorageIdentityAllocator ; otra dentro de StorageTransactionCoordinator . La latencia crece proporcionalmente cuando varias peticiones usan el mismo nombreGabinete . ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRINCIPIO ARQUITECTONICO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Separar la reserva de identidad en una transaccion corta. La fila caliente system1 debe permanecer bloqueada solo durante: leer estado actual -> calcular reserva -> actualizar system1/disco_detalle -> commit No debe permanecer bloqueada durante: insert del gabinete dinamico; inventario documental; expediente/unidad; indice electronico; workflow log; fase fisica; XML; compensacion. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ARQUITECTURA OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Nuevo flujo esperado: Controller
+El almacenamiento documental funciona correctamente bajo carga, pero la latencia escala cuando varias peticiones usan el mismo `nombreGabinete`.
+
+El flujo actual abre una transaccion `Serializable`, reserva identidad al inicio y mantiene el lock de `system1` hasta el commit final:
+
+```text
+TransactionCoordinator
+  -> BeginTransaction(IsolationLevel.Serializable)
+  -> IdentityAllocator
+      -> SELECT system1 WHERE nombre = @gabinete FOR UPDATE
+      -> calcular PROXID/DISCO/NUMCARP/NUMPAG_CARP
+      -> SELECT disco_detalle FOR UPDATE
+      -> UPDATE system1
+  -> SELECT disco_detalle FOR UPDATE
+  -> UPDATE disco_detalle
+  -> INSERT gabinete dinamico
+  -> INSERT inventario
+  -> UPDATE expediente/unidad
+  -> INSERT indice electronico
+  -> INSERT workflow log
+  -> COMMIT
+```
+
+Problemas:
+
+- `system1` se bloquea por gabinete.
+- El lock se retiene durante toda la transaccion documental.
+- `disco_detalle` se bloquea en dos puntos.
+- `PROXID` depende de una fila caliente.
+- El cuello confirmado por SCRUM-233 es `transaction.identityReserve` / `transaction.lockSystem1`.
+
+## Goals
+
+- Reducir la duracion del lock sobre `system1`.
+- Mantener paridad legacy de `PROXID`, `DISCO`, `NUMCARP`, `NUMPAG_CARP`.
+- Mantener contrato API/frontend sin cambios.
+- Mantener todas las operaciones funcionales obligatorias.
+- Mantener compensacion y trazabilidad por `requestId`.
+- Medir antes/despues con E2E 20/50 usuarios.
+
+## Non-Goals
+
+- No cambiar payload ni response.
+- No cambiar frontend.
+- No introducir colas/background jobs.
+- No introducir tabla nueva de secuencias en este alcance.
+- No revertir ni reutilizar `PROXID`.
+- No mover filesystem/XML dentro de DB transaction.
+
+## Target Architecture
+
+Separar reserva de identidad en transaccion corta:
+
+```text
+Controller
   -> UseCase
     -> Orchestrator
       -> Validation
       -> Metadata
       -> IdentityReservationCoordinator
-          -> Begin short transaction
-          -> Lock system1 by gabinete
-          -> Calculate PROXID/DISCO/NUMCARP/NUMPAG_CARP
-          -> Lock/update disco_detalle
-          -> Update system1
-          -> Commit immediate
-      -> TransactionCoordinator
-          -> Begin document transaction
-          -> Insert gabinete dinamico using reserved identity
-          -> Insert inventario
-          -> Update expediente/unidad
-          -> Insert indice electronico
-          -> Insert workflow log
-          -> Commit
+          -> open connection
+          -> begin short transaction
+          -> lock system1 by gabinete
+          -> calculate identity
+          -> lock/update disco_detalle
+          -> update system1
+          -> commit immediate
+      -> StorageTransactionCoordinator
+          -> begin document transaction
+          -> insert gabinete dinamico with reserved identity
+          -> insert inventario
+          -> update expediente/unidad
+          -> insert indice electronico
+          -> insert workflow log
+          -> commit
       -> PhysicalPhase
       -> XML expediente
-      -> Compensation si falla fase documental/fisica Componentes sugeridos: IStorageIdentityReservationCoordinator
+      -> Compensation if required
+```
+
+## Main Design Decisions
+
+### `PROXID` Policy
+
+`PROXID` debe quedar como secuencia monotonicamente creciente.
+
+Reglas:
+
+- No se reutiliza ante fallo posterior a la reserva.
+- Pueden existir saltos si una reserva fue confirmada y luego falla la transaccion documental o fase fisica.
+- Saltos no significan perdida documental.
+- Todo fallo debe quedar trazable por `requestId` y, si existe, `idAlmacen`.
+
+### Identity Reservation Coordinator
+
+Crear:
+
+```text
+IStorageIdentityReservationCoordinator
 StorageIdentityReservationCoordinator
-IStorageIdentityAllocator
-StorageIdentityAllocator
-ISystemStorageRepository
-SystemStorageRepository
-IStorageDiskQuotaRepository
-StorageDiskQuotaRepository
-StorageTransactionCoordinator
-DocumentStorageOrchestrator
-StorageDbCompensationService Responsabilidades: StorageIdentityReservationCoordinator abrir conexion; abrir transaccion corta; invocar StorageIdentityAllocator ; confirmar reserva; devolver StorageIdentityReservationResult ; medir identityReservation.total ; controlar errores de concurrencia; no insertar gabinete; no insertar inventario; no tocar filesystem; no tocar XML. StorageIdentityAllocator mantener calculo legacy; bloquear system1 ; calcular PROXID ; calcular NUMCARP ; calcular NUMPAG_CARP ; validar capacidad de disco; actualizar system1 ; actualizar disco_detalle ; no duplicar lock de disco_detalle fuera de esta reserva. StorageTransactionCoordinator recibir una identidad ya reservada; no volver a reservar PROXID ; no volver a bloquear system1 ; no volver a bloquear disco_detalle para la misma actualizacion; persistir datos documentales; manejar rollback de sus propias operaciones. StorageDbCompensationService compensar fallos posteriores a reserva; eliminar/inactivar registros documentales si aplica; revertir impacto en disco_detalle solo si la politica lo permite y es seguro; NO decrementar PROXID salvo decision explicita y probada. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ POLITICA OFICIAL DE PROXID ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Definir y documentar explicitamente: PROXID es monotonicamente creciente.
-PROXID no se revierte ante fallo posterior a la reserva.
-Pueden existir saltos si falla una operacion despues de reservar identidad. Justificacion: evita reuso de identificadores; reduce riesgo de colision; simplifica concurrencia; alinea con sistemas de secuencia; permite transaccion corta de identidad. Requisito obligatorio: documentar impacto operativo; documentar que saltos no implican perdida documental; documentar como auditar por requestId ; documentar como identificar reservas compensadas. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RESTRICCIONES OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO romper: endpoint actual; request actual; response actual; AppResponses ; meta.status ; frontend; feature flag StorageEngineV2 ; reglas legacy; flujo de compensacion; logs actuales StoragePerf ; pruebas E2E existentes; scripts del agente E2E. PROHIBIDO: SQL concatenado inseguro; bypass de DapperCrudEngine salvo aprobacion documentada; reuso de PROXID ante rollback posterior; filesystem dentro de transaccion DB; XML dentro de transaccion DB; duplicar repositorios sin razon; quitar reglas funcionales para mejorar performance; exponer rutas fisicas; exponer SQL interno en response; exponer stacktrace en response; reducir aislamiento sin pruebas de concurrencia. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ USO DE DAPPERCRUDENGINE / QUERYOPTIONS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB nuevo debe usar: DapperCrudEngine ; QueryOptions ; transacciones explicitas cuando aplique. Si se requiere una operacion atomica que DapperCrudEngine no soporta de forma segura, se debe: documentar limitacion tecnica; proponer extension reusable del engine; agregar pruebas del engine; evitar SQL ad hoc disperso. Ejemplo de mejora permitida si se implementa en el engine: UpdateReturning / AtomicIncrement para casos controlados como: PROXID = PROXID + 1 No implementarla directamente en servicios sin abstraccion. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ AISLAMIENTO TRANSACCIONAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Analizar y justificar el aislamiento de cada fase: Reserva de identidad Opciones: ReadCommitted + FOR UPDATE ; RepeatableRead + FOR UPDATE ; mantener Serializable solo si se demuestra necesario. Debe validarse: no duplicar PROXID ; no duplicar ID ; no corromper NUMCARP ; no corromper NUMPAG_CARP ; no perder incremento de disco_detalle ; no deadlocks recurrentes. Persistencia documental Puede mantener aislamiento actual inicialmente si reduce riesgo. No cambiar todo al mismo tiempo si no es necesario. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 1 - RESERVA CORTA DE IDENTIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar: IStorageIdentityReservationCoordinator
-StorageIdentityReservationCoordinator Debe: abrir conexion con IDbConnectionFactory ; abrir transaccion corta; llamar a IStorageIdentityAllocator.ReserveAsync ; confirmar inmediatamente; retornar StorageIdentityReservationResult ; registrar logs StoragePerf ; manejar rollback local si falla; propagar error controlado. Stages obligatorios: identityReservation.total
+```
+
+Responsabilidades:
+
+- abrir conexion con `IDbConnectionFactory`;
+- abrir transaccion corta;
+- invocar `IStorageIdentityAllocator.ReserveAsync`;
+- confirmar inmediatamente;
+- registrar `StoragePerf`;
+- manejar rollback local;
+- devolver `StorageIdentityReservationResult`.
+
+Stages:
+
+```text
+identityReservation.total
 identityReservation.openConnection
 identityReservation.begin
 identityReservation.reserve
 identityReservation.commit
-identityReservation.rollback ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 2 - ELIMINAR DOBLE LOCK DE DISCO_DETALLE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualmente: StorageIdentityAllocator bloquea disco_detalle ; StorageTransactionCoordinator vuelve a bloquear disco_detalle ; luego actualiza uso. Objetivo: dejar el lock/update de disco_detalle en una sola fase; preferiblemente dentro de la reserva corta; eliminar repeticion del segundo lock si ya no aplica. Validar: NUMERO_IMAGENES ; NUMPAG_CARP ; capacidad del disco; rotacion de carpeta; rollback ante error en reserva. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 3 - ADAPTAR TRANSACTION COORDINATOR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Modificar StorageTransactionCoordinator para operar con identidad reservada. Debe: recibir StorageIdentityReservationResult ; no invocar IStorageIdentityAllocator.ReserveAsync ; no bloquear system1 ; no actualizar system1 ; no volver a bloquear disco_detalle para la misma reserva; mantener inserciones documentales; mantener rollback de fase documental; mantener resultado StorageTransactionResult . No debe: cambiar contrato API; mover filesystem dentro de DB; mover XML dentro de DB; perder trazabilidad de idAlmacen . ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 4 - COMPENSACION POST-RESERVA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Si falla despues de reservar identidad: no reutilizar PROXID ; compensar registros documentales creados si existen; revertir disco_detalle solo si es seguro y no pisa operaciones posteriores; registrar auditoria; retornar error normalizado existente. Casos: Falla reserva antes de commit: rollback reserva; no hay idAlmacen oficial. Falla transaccion documental despues de reserva: PROXID queda reservado; registros documentales deben quedar rollback; revisar si disco_detalle debe compensarse. Falla fase fisica despues de DB: usar compensacion existente; no revertir PROXID ; registrar estado tecnico. Falla compensacion: error controlado; auditoria; soporte manual por requestId . ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 5 - OBSERVABILIDAD ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Mantener y extender logs StoragePerf . Campos obligatorios: requestId stage durationMs nombreGabinete usuarioId idAlmacen idExpediente disco carpeta Stages nuevos: identityReservation.total
-identityReservation.openConnection
-identityReservation.begin
-identityReservation.lockSystem1
-identityReservation.lockDiskQuota
-identityReservation.updateSystem1
-identityReservation.updateDiskQuota
-identityReservation.commit
-documentTransaction.total
-documentTransaction.insertGabinete
-documentTransaction.insertInventario
-documentTransaction.expedienteUnidad
-documentTransaction.indiceElectronico
-documentTransaction.workflowLog Mantener compatibilidad con stages anteriores o documentar renombre. Debe poder compararse: antes:
-transaction.lockSystem1 p95 = 1354 ms
+identityReservation.rollback
+```
 
-despues:
-identityReservation.total p95 esperado < 300 ms El umbral exacto debe definirse con evidencia, no hardcodearse como criterio absoluto. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 6 - PRUEBAS UNITARIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Cubrir: reserva exitosa; system1 inexistente; PROXID invalido; DISCO invalido; NUMCARP invalido; NUMPAG_CARP invalido; rotacion de carpeta; sin rotacion de carpeta; capacidad disco insuficiente; rollback si falla update system1 ; rollback si falla update disco_detalle ; no reusar PROXID ; StorageTransactionCoordinator no invoca reserva; compensacion no decrementa PROXID ; logs incluyen requestId . ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 7 - PRUEBAS DE INTEGRACION ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Con base real o Testcontainers/MySQL si aplica: dos reservas concurrentes mismo gabinete generan IDs distintos; diez reservas concurrentes mismo gabinete generan secuencia sin duplicados; cincuenta reservas concurrentes mismo gabinete generan secuencia sin duplicados; NUMCARP rota correctamente; NUMPAG_CARP queda consistente; disco_detalle.NUMERO_IMAGENES queda consistente; rollback de reserva no deja cambios parciales; fallo post-reserva no reutiliza PROXID ; fallo post-reserva deja auditoria/compensacion; no hay deadlocks recurrentes. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 8 - PRUEBAS E2E / CONCURRENCIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar antes y despues: npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file reports\...\inputs.json --users 20 --iterations 3 --allow-mutations npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file reports\...\inputs.json --users 50 --iterations 3 --allow-mutations --force Validar: 0 HTTP 500; 0 timeouts; 0 IDs duplicados; 0 inconsistencias de carpeta; 0 inconsistencias de paginas; 0 errores de compensacion no controlados; mejora p95 en POST /api/gestor-documental/almacenamiento ; mejora p95 en lockSystem1 o nuevo stage equivalente. No exigir mejora artificial si el entorno local esta contaminado por otros procesos. Debe reportarse: baseline anterior; resultado posterior; diferencia absoluta; diferencia porcentual; riesgos residuales. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 9 - DOCUMENTACION TECNICA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Antes de crear documentación nueva, identificar la documentación técnica existente relacionada con almacenamiento documental, StorageEngineV2, observabilidad, performance, concurrencia, compensación, arquitectura final y runbooks. Esta identificación es obligatoria y debe quedar registrada como parte del entregable. Rutas mínimas a revisar: Docs/GestorDocumental/AlmacenamientoDocumental/
-Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/
-Docs/Architecture/Almacenamiento/
-Docs/Architecture/Almacenamiento/Tiket/
-Docs/Architecture/Almacenamiento/DeudaTecnica/
-Docs/Architecture/AgentePruebasE2E/
-openspec/changes/
-openspec/changes/archive/ Archivos técnicos conocidos que deben evaluarse si existen: Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-233-Observabilidad-Performance-Almacenamiento.md
-Docs/Architecture/AgentePruebasE2E/04-PROMPT-Observabilidad-Performance-Almacenamiento.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-11.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-12.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-13.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-14.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-15.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-16.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-17.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-18.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-19.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-20.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-21.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-22.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-23.md
-Docs/Architecture/Almacenamiento/Tiket/PROMPT-24.md Debe generarse una matriz de documentación revisada: Documento | Existe | Tema | Debe actualizarse | Cambio requerido | Estado Reglas: actualizar documentos existentes cuando correspondan al mismo tema; evitar duplicar información en documentos nuevos si ya existe una fuente técnica vigente; si se crea un documento nuevo, enlazarlo desde los documentos existentes relacionados; si un documento queda obsoleto, marcarlo como reemplazado o complementado, no borrarlo sin aprobación; mantener trazabilidad con el SCRUM nuevo; conservar evidencia E2E previa y posterior; actualizar diagramas Mermaid si el flujo transaccional cambia; actualizar runbook si cambia la operación o diagnóstico; actualizar ADR si cambia una decisión arquitectónica; actualizar documentación del agente E2E si cambian comandos, métricas o criterios de carga. Crear o actualizar documentación en: Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/ Archivos sugeridos: SCRUM-[ID]-Optimizacion-Reserva-Identidad-System1.md
-SCRUM-[ID]-ADR-Politica-Proxid-No-Reversible.md
-SCRUM-[ID]-Pruebas-Concurrencia-Reserva-Identidad.md
-SCRUM-[ID]-Runbook-Contencion-System1.md Contenido obligatorio: matriz de documentación existente revisada; diagnostico inicial; tablas de p95 antes/despues; diagrama flujo actual; diagrama flujo objetivo; politica PROXID ; impacto en compensacion; impacto operativo de saltos de consecutivo; riesgos de concurrencia; rollback plan; queries/tablas involucradas; como auditar por requestId ; como leer logs StoragePerf ; criterios Go/No-Go. Diagramas Mermaid obligatorios: secuencia actual; secuencia objetivo; transacciones separadas; estados ante fallo; compensacion post-reserva. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REQUERIMIENTO 10 - OPEN SPEC / SCRUM ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear cambio OpenSpec: scrum-[ID]-optimizacion-reserva-identidad-system1 Debe incluir: proposal.md design.md tasks.md specs/jira-scrum-[ID]/spec.md sync.md tasks.md debe separar: diagnostico y baseline; diseño transaccional; implementacion reserva corta; adaptacion coordinator; compensacion; observabilidad; pruebas unitarias; pruebas integracion; pruebas E2E; documentacion; validacion final. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACION ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Aceptacion funcional: almacenamiento sigue exitoso; no cambia request; no cambia response; no cambia frontend; no cambia AppResponses ; no se duplican IDs; no se corrompe system1 ; no se corrompe disco_detalle ; no se rompe inventario; no se rompe expediente/unidad; no se rompe indice electronico; no se rompe workflow. Aceptacion tecnica: reserva de identidad ocurre en transaccion corta; system1 no queda bloqueado durante inserciones documentales; no hay doble lock innecesario de disco_detalle ; aislamiento justificado; logs StoragePerf completos; compensacion documentada; PROXID no reversible documentado. Aceptacion performance: prueba 20 usuarios sin errores; prueba 50 usuarios sin errores; p95 de etapa de reserva mejora frente al baseline; p95 del endpoint final no empeora; no aparecen deadlocks recurrentes. Aceptacion documental: ADR creado; runbook creado; evidencia E2E registrada; riesgos residuales documentados. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RIESGOS A CONTROLAR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Riesgos: saltos de PROXID sean interpretados como perdida documental; compensacion incompleta despues de reserva; reduccion de aislamiento genere duplicados; cambio rompa paridad legacy; tests locales no reproduzcan carga productiva; DapperCrudEngine no soporte una operacion atomica requerida. Mitigaciones: ADR explicita de PROXID ; pruebas concurrentes; validacion de unicidad; logs por requestId ; feature flag si se introduce ruta nueva; rollback documentado; mantener ruta anterior disponible durante validacion si aplica. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD / TEST OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build Ejecutar pruebas focalizadas: dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --filter "Storage|Almacenamiento|Identity|Transaction|Compensation" -nologo Ejecutar E2E: npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file reports\...\inputs.json --users 20 --iterations 3 --allow-mutations npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file reports\...\inputs.json --users 50 --iterations 3 --allow-mutations --force Reportar: passed; failed; skipped; warnings relevantes; p95 antes/despues; riesgos residuales. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Codigo: nuevo coordinador de reserva corta; adaptacion de StorageTransactionCoordinator ; eliminacion de doble lock disco_detalle ; observabilidad actualizada; compensacion ajustada si aplica; DI actualizado; pruebas unitarias; pruebas integracion; pruebas E2E. Documentacion: diseño final; ADR PROXID ; runbook; evidencia E2E; matriz de riesgos; comparativo antes/despues. Reporte final: archivos modificados; comandos ejecutados; resultados build/test; resultados E2E; tabla performance; decision Go/No-Go; riesgos residuales. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FUERA DE ALCANCE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ No implementar en este ticket: colas/background workers; reescritura completa del StorageEngine; cambio de contrato frontend; cambio de payload; cambio de tabla system1 salvo indice/ajuste menor justificado; tabla nueva de secuencias si la reserva corta resuelve el problema; OpenTelemetry obligatorio; cache distribuido; procesamiento asíncrono de documentos. Tabla nueva de secuencias solo se evaluara si: la reserva corta no reduce suficiente la contencion; el negocio acepta migracion controlada; existe plan de paridad legacy. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCION FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar una optimizacion transaccional segura para almacenamiento documental, basada en evidencia real de concurrencia, garantizando: reserva corta de identidad; menor contencion sobre system1 ; paridad legacy; PROXID monotonicamente creciente; no duplicidad de IDs; compensacion controlada; observabilidad completa; pruebas unitarias; pruebas integracion; pruebas E2E 20/50 usuarios; documentacion audit-ready; contrato API/frontend intacto. No cerrar el SCRUM si no existe evidencia comparativa antes/despues.
+### Storage Identity Allocator
 
-## Approach
+Mantener la politica de calculo existente y mover al allocator/reservation coordinator toda la responsabilidad de:
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-235-implementacion-optimizacion-transsaccion.
+- lock `system1`;
+- calculo de identidad;
+- lock/update `disco_detalle`;
+- update `system1`;
+- validacion de capacidad.
+
+No debe insertar registros documentales.
+
+### Storage Transaction Coordinator
+
+Debe recibir una identidad ya reservada.
+
+No debe:
+
+- invocar reserva;
+- bloquear `system1`;
+- actualizar `system1`;
+- volver a bloquear `disco_detalle` para la misma reserva.
+
+Debe mantener:
+
+- insert gabinete dinamico;
+- inventario;
+- expediente/unidad;
+- indice electronico;
+- workflow;
+- rollback documental.
+
+### Compensation
+
+Casos:
+
+| Caso | Resultado esperado |
+|---|---|
+| Falla antes del commit de reserva | rollback local, sin `idAlmacen` oficial |
+| Falla despues de reservar y antes de crear documentos | `PROXID` queda reservado; documentar salto; compensar `disco_detalle` solo si es seguro |
+| Falla transaccion documental | rollback documental; no reutilizar `PROXID`; auditoria |
+| Falla fase fisica post-DB | usar compensacion existente; no reutilizar `PROXID` |
+| Falla compensacion | error controlado; runbook soporte manual |
+
+### DapperCrudEngine / QueryOptions
+
+Todo acceso DB nuevo debe usar `DapperCrudEngine` y `QueryOptions`.
+
+Si hace falta una operacion atomica no soportada, primero se debe evaluar extension reusable del engine. No se permite SQL ad hoc disperso en services.
+
+### Isolation Level
+
+Reserva corta:
+
+- evaluar `ReadCommitted + FOR UPDATE` como primera opcion;
+- mantener `Serializable` solo si las pruebas de concurrencia demuestran necesidad.
+
+Transaccion documental:
+
+- mantener aislamiento actual si reduce riesgo;
+- no cambiar ambas fases simultaneamente sin evidencia.
+
+## Documentation Requirement
+
+Antes de crear documentos nuevos, identificar documentacion existente y registrar matriz:
+
+```text
+Documento | Existe | Tema | Debe actualizarse | Cambio requerido | Estado
+```
+
+Rutas minimas:
+
+- `Docs/GestorDocumental/AlmacenamientoDocumental/`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/`
+- `Docs/Architecture/Almacenamiento/`
+- `Docs/Architecture/Almacenamiento/Tiket/`
+- `Docs/Architecture/Almacenamiento/DeudaTecnica/`
+- `Docs/Architecture/AgentePruebasE2E/`
+- `openspec/changes/archive/`
+
+Documentos conocidos:
+
+- `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-233-Observabilidad-Performance-Almacenamiento.md`
+- `Docs/Architecture/AgentePruebasE2E/04-PROMPT-Observabilidad-Performance-Almacenamiento.md`
+- `Docs/Architecture/Almacenamiento/Tiket/PROMPT-25.md`
+
+## Test Strategy
+
+- Unitarias para calculo de identidad, rotacion, rollback y logs.
+- Unitarias/focalizadas para que `StorageTransactionCoordinator` no reserve identidad.
+- Integracion o simulacion controlada para concurrencia de reservas sin IDs duplicados.
+- E2E con agente:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file reports\...\inputs.json --users 20 --iterations 3 --allow-mutations
+```
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file reports\...\inputs.json --users 50 --iterations 3 --allow-mutations --force
+```
+
+## Acceptance Summary
+
+- Contrato API intacto.
+- `PROXID` sin duplicados y no reversible.
+- `system1` no queda bloqueado durante inserciones documentales.
+- `disco_detalle` no se bloquea dos veces para la misma reserva.
+- Cero HTTP 500/timeouts en E2E 20/50 usuarios.
+- p95 de reserva mejora frente al baseline SCRUM-233.
+- Documentacion, ADR, runbook y evidencia quedan actualizados.
