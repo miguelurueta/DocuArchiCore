@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-234`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central, tests y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/305 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | possible_implementation | revisar compatibilidad AppError/AppResponses/AppMeta; cambiar solo si falta contrato aditivo | pending | n/a | pending | pending |
+| MiApp.DTOs | no | no_code_change | AppError/AppResponses/AppMeta ya soportan contrato aditivo requerido | n/a | n/a | n/a | n_a |
 | MiApp.Services | yes | implementation_required | catalogo STO, normalizador y AlmacenarDocumentoUseCase | done | https://github.com/miguelurueta/MiApp.Services/pull/163 | pending | in_review |
 | MiApp.Repository | no | no_code_change | no se esperan cambios DB/repositorios para este alcance | n/a | n/a | n/a | n_a |
-| MiApp.Models | yes | possible_implementation | revisar StorageError/StoragePhase; cambiar solo si se requiere metadata aditiva | pending | n/a | pending | pending |
+| MiApp.Models | no | no_code_change | StorageError/StoragePhase existentes fueron suficientes; no se requirio diff | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
