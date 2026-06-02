@@ -3,19 +3,208 @@
 - Jira issue key: SCRUM-243
 - Jira summary: IMPLEMENTA-CATALOGO-CENTRALIADO-MODULOS
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-243
-
-## Context Reference
-
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- Backend rules reference: `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-SCRUM-XXX — Catálogo Centralizado de Módulos de Auditoría Rol Esperado Arquitecto Backend .NET + Especialista en Auditoría Documental + StorageEngine. Objetivo Implementar una única fuente de verdad para los módulos funcionales utilizados en: Auditoría (logdocuarchi) Delete Storage Engine Workflow Storage Reemplazo PDF Radicación mediante un componente centralizado: AuditModuleCatalog garantizando compatibilidad legacy sin romper comportamiento existente. Problema Actual Actualmente existen múltiples valores para representar el mismo módulo: DA_CONSULTA_LIBRE DOCUARCHI GD_PRODUCCION PRODUCCION WORKFLOW Workflow WF RADICACION RADICACIÓN Esto genera: inconsistencias en auditoría dificultad para consultas e índices riesgo de regresiones funcionales contaminación de MODULO_REGISTRO múltiples puntos de normalización Alcance Implementar AuditModuleCatalog con: módulos oficiales aliases legacy normalización centralizada validación de módulos compatibilidad Delete Módulos oficiales DOCUARCHI WORKFLOW PRODUCCION RADICACION Compatibilidad Legacy DOCUARCHI Aceptar: DOCUARCHI DA_CONSULTA_LIBRE DOCUARCHI CONTENEDOR Persistir: DOCUARCHI WORKFLOW Aceptar: WORKFLOW Workflow workflow WORKFLOW DOCUMENTAL WF Persistir: WORKFLOW PRODUCCION Aceptar: PRODUCCION Produccion produccion GD_PRODUCCION GD PRODUCCION -GD PRODUCCION Persistir: PRODUCCION RADICACION Aceptar: RADICACION Radicacion radicacion RADICACIÓN Persistir: RADICACION Regla Arquitectónica Ningún flujo podrá persistir MODULO_REGISTRO sin pasar previamente por: AuditModuleCatalog Prohibido: texto libre literales dispersos comparar reglas contra aliases legacy guardar aliases legacy en auditoría Componentes a Modificar Nuevo MiApp.Models/Models/GestorDocumental/Common/Audit/AuditModuleCatalog.cs Delete DeleteSourceModuleCatalog DeleteDocumentoController DeleteOwnershipRule DeleteWorkflowStateRule DeleteRadicadoInventarioRule StorageDeleteRestrictionPipeline IWorkflowDeleteRelationResolver Auditoría ILogDocuarchiRepository LogDocuarchiEntryModel IStorageDeleteWriteRepository Workflow WorkflowStorageLogBuilder WorkflowStorageLogModel Reemplazo PDF IReemplazoPdfService ReemplazarDocumentoPdfRequest ReemplazoPdfController Radicación RegistroLogRespuestalBuilder RegistrarRadicacionEntranteRepository Reglas Delete Permitidos: DOCUARCHI WORKFLOW PRODUCCION Alias válidos: DA_CONSULTA_LIBRE → DOCUARCHI GD_PRODUCCION → PRODUCCION WF → WORKFLOW WORKFLOW DOCUMENTAL → WORKFLOW No permitido: RADICACION Si llega RADICACION: mantener validación actual rechazar operación Reglas de Normalización Aplicar: Trim UpperInvariant eliminación de acentos colapso de espacios validación de alias Ejemplos: DA_CONSULTA_LIBRE → DOCUARCHI GD_PRODUCCION → PRODUCCION Workflow → WORKFLOW RADICACIÓN → RADICACION Reglas de Persistencia logdocuarchi Solo debe almacenar: DOCUARCHI WORKFLOW PRODUCCION RADICACION Nunca aliases legacy. Workflow Reemplazar literales: "WORKFLOW" por: AuditModuleCatalog.Workflow Reemplazo PDF null o vacío → DOCUARCHI alias válido → módulo oficial valor inválido → error controlado Validaciones Runtime Validar: null vacío espacios minúsculas aliases legacy módulos inválidos RADICACION en Delete request inválidos longitud excesiva (>100 caracteres) No permitir persistencia inconsistente. Observabilidad Registrar: módulo recibido alias legacy recibido módulo normalizado módulo persistido Campos: requestId sourceModule moduloRegistroOriginal moduloRegistroNormalizado endpoint usuarioId idDocumento/idAlmacen Análisis Obligatorio de Impacto Antes de implementar realizar búsqueda global de: MODULO_REGISTRO sourceModule DA_CONSULTA_LIBRE GD_PRODUCCION WORKFLOW RADICACION Documentar: archivos encontrados archivos modificados archivos descartados justificación Restricciones Técnicas Todo acceso DB debe usar: ✔ DapperCrudEngine ✔ QueryOptions Prohibido: ❌ SQL manual ❌ QueryAsync directo ❌ ExecuteAsync directo ❌ ExecuteScalarAsync directo ❌ interpolación SQL ❌ concatenación SQL Pruebas Obligatorias AuditModuleCatalog Validar: todos los aliases normalización módulos inválidos null empty variantes con acentos Delete Validar: DA_CONSULTA_LIBRE → DOCUARCHI GD_PRODUCCION → PRODUCCION Workflow → WORKFLOW RADICACION → inválido Auditoría Validar persistencia exclusiva de: DOCUARCHI WORKFLOW PRODUCCION RADICACION Reemplazo PDF Validar: null vacío alias módulo inválido Documentación Obligatoria Crear: Docs/GestorDocumental/Auditoria/SCRUM-XXX-Catalogo-Modulos-Auditoria.md Debe incluir: módulos oficiales aliases legacy matriz Delete matriz logdocuarchi riesgos pruebas estrategia de convivencia histórica Entregables Código AuditModuleCatalog DeleteSourceModuleCatalog actualizado Delete Rules ajustadas LogDocuarchiRepository normalizado Delete Log normalizado Workflow Storage actualizado Reemplazo PDF actualizado Radicación normalizada Tests Documentación catálogo de módulos matriz de compatibilidad matriz de persistencia riesgos pruebas Reporte Final archivos modificados build test warnings riesgos residuales Criterios de Aceptación ✔ Existe una única autoridad de módulos ✔ Solo se persisten módulos oficiales ✔ Se aceptan aliases legacy ✔ Delete mantiene comportamiento actual ✔ DOCUARCHI reemplaza funcionalmente DA_CONSULTA_LIBRE ✔ PRODUCCION reemplaza funcionalmente GD_PRODUCCION ✔ WORKFLOW mantiene comportamiento actual ✔ RADICACION no es válido para Delete ✔ Reemplazo PDF deja de aceptar texto libre efectivo ✔ No se modifican endpoints ✔ No se modifican AppResponses ✔ No se modifican códigos de error ✔ No se migran datos históricos ✔ Build exitoso ✔ Tests exitosos
+Los modulos se registran y validan con nombres dispersos. Delete usa `GD_PRODUCCION`, `WORKFLOW` y `DA_CONSULTA_LIBRE`; almacenamiento workflow guarda `WORKFLOW`; reemplazo PDF acepta `ModuloRegistro` libre; radicacion usa `RADICACION`. Esta mezcla produce auditoria inconsistente, dificulta consultas por `MODULO_REGISTRO`, y hace riesgoso renombrar modulos porque algunos valores representan reglas de negocio.
 
-## Approach
+SCRUM-243 debe separar dos conceptos:
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-243-implementa-catalogo-centraliado-modulos.
+- `sourceModule`: entrada funcional de Delete que activa reglas.
+- `MODULO_REGISTRO`: valor de auditoria persistido en `logdocuarchi` u otros logs.
+
+## Official Modules
+
+Los modulos oficiales son:
+
+| Oficial | Alias aceptados |
+|---|---|
+| `DOCUARCHI` | `DOCUARCHI`, `DA_CONSULTA_LIBRE`, `DOCUARCHI CONTENEDOR` |
+| `WORKFLOW` | `WORKFLOW`, `Workflow`, `workflow`, `WORKFLOW DOCUMENTAL`, `WF` |
+| `PRODUCCION` | `PRODUCCION`, `Produccion`, `produccion`, `GD_PRODUCCION`, `GD PRODUCCION`, `-GD PRODUCCION` |
+| `RADICACION` | `RADICACION`, `Radicacion`, `radicacion`, `RADICACION` con acento |
+
+La persistencia nueva debe guardar solo el valor oficial.
+
+## Architecture
+
+Crear una autoridad unica:
+
+`MiApp.Models/Models/GestorDocumental/Common/Audit/AuditModuleCatalog.cs`
+
+Contrato minimo:
+
+```csharp
+public static class AuditModuleCatalog
+{
+    public const string Docuarchi = "DOCUARCHI";
+    public const string Workflow = "WORKFLOW";
+    public const string Produccion = "PRODUCCION";
+    public const string Radicacion = "RADICACION";
+
+    public static bool TryNormalize(string? value, out string normalized);
+    public static string NormalizeOrDefault(string? value, string defaultModule);
+    public static bool IsOfficial(string? value);
+    public static bool TryNormalizeDeleteSource(string? value, out string normalized);
+    public static bool IsDeleteSourceAllowed(string? normalized);
+}
+```
+
+Normalizacion obligatoria:
+
+- `Trim`
+- `ToUpperInvariant`
+- remover acentos suficientes para `RADICACION`
+- colapsar espacios internos
+- soportar aliases legacy exactos
+- rechazar valores invalidos cuando el valor fue enviado explicitamente
+
+## Delete Semantics
+
+Delete solo permite:
+
+- `DOCUARCHI`
+- `WORKFLOW`
+- `PRODUCCION`
+
+`RADICACION` no es `sourceModule` valido para Delete.
+
+Equivalencias funcionales:
+
+| Normalizado | Comportamiento legacy |
+|---|---|
+| `DOCUARCHI` | rama actual de `DA_CONSULTA_LIBRE` |
+| `PRODUCCION` | rama actual de `GD_PRODUCCION` |
+| `WORKFLOW` | rama actual de `WORKFLOW` |
+
+Rutas a modificar:
+
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/DeleteSourceModuleCatalog.cs`
+- `DocuArchi.Api/Controllers/GestorDocumental/EliminarDocumento/DeleteDocumentoController.cs`
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/StorageDeleteRestrictionPipeline.cs`
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteOwnershipRule.cs`
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteDocuarchiGabinetePermissionRule.cs`
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteRadicadoInventarioRule.cs`
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteWorkflowStateRule.cs`
+- `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/IWorkflowDeleteRelationResolver.cs`
+
+Se pueden mantener propiedades legacy en `DeleteSourceModuleCatalog` para reducir cambios, pero deben devolver valores oficiales.
+
+## logdocuarchi Persistence
+
+Rutas a modificar:
+
+- `MiApp.Repository/Repositorio/GestorDocumental/Common/Audit/ILogDocuarchiRepository.cs`
+- `MiApp.Models/Models/GestorDocumental/Common/Audit/LogDocuarchiEntryModel.cs`
+- `MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteWriteRepository.cs`
+
+Reglas:
+
+- `LogDocuarchiRepository` es el cinturon de seguridad central.
+- `BuildColumns` debe normalizar `model.ModuloRegistro` antes de agregar `MODULO_REGISTRO`.
+- Valor vacio/null usa fallback `DOCUARCHI`.
+- Valor invalido explicito debe fallar de forma controlada.
+- Delete log no debe escribir `context.SourceModule.Trim()` directamente.
+
+## Workflow Storage
+
+Rutas a modificar:
+
+- `MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Workflow/WorkflowStorageLogBuilder.cs`
+- `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/WorkflowStorageLogModel.cs`
+
+Regla:
+
+- Reemplazar literal `"WORKFLOW"` por `AuditModuleCatalog.Workflow`.
+- No cambia comportamiento funcional.
+
+## Reemplazo PDF
+
+Rutas a revisar/modificar:
+
+- `MiApp.Services/Service/GestorDocumental/Documentos/ReemplazoPdf/IReemplazoPdfService.cs`
+- `MiApp.DTOs/DTOs/GestorDocumental/Documentos/ReemplazoPdf/ReemplazarDocumentoPdfRequest.cs`
+- `DocuArchi.Api/Controllers/GestorDocumental/Documentos/ReemplazoPdfController.cs`
+
+Reglas:
+
+- `ModuloRegistro` no debe ser texto libre efectivo.
+- `null` o vacio normaliza a `DOCUARCHI`.
+- alias valido normaliza a oficial.
+- invalido explicito falla con error controlado.
+- no cambiar contrato HTTP.
+
+## Radicacion
+
+Rutas a revisar/modificar:
+
+- `MiApp.Services/Service/Radicacion/Tramite/RegistroLogRespuestalBuilder.cs`
+- `MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs`
+
+Regla:
+
+- Aunque no escriba en `logdocuarchi`, debe normalizar `MODULO_REGISTRO` a `RADICACION` en `ra_log_respuesta_radicado`.
+
+## Observability
+
+Agregar logs estructurados en puntos donde se rechaza o normaliza modulo explicito:
+
+- `requestId`, si existe
+- `sourceModule`
+- `moduloRegistroOriginal`
+- `moduloRegistroNormalizado`
+- `moduloOficial`
+- `endpoint/flujo`
+- `usuarioId`, si existe
+- `idAlmacen` o `idDocumento`, si existe
+
+No exponer stacktrace en respuestas.
+
+## Restrictions
+
+- No migrar datos historicos.
+- No cambiar estructura de tabla.
+- No cambiar endpoints, query params, AppResponses ni codigos de error.
+- No relajar permisos.
+- No tocar la logica SCRUM-238 de relacion workflow.
+- No introducir SQL manual.
+- No guardar aliases legacy en nueva auditoria.
+
+## Test Strategy
+
+Cobertura minima:
+
+- `AuditModuleCatalogTests`
+- `DeleteDocumentoControllerTests`
+- `DeleteOwnershipRuleTests`
+- `DeleteWorkflowStateRuleTests`
+- `StorageDeleteWriteRepositoryTests`
+- `LogDocuarchiRepositoryTests`
+- `WorkflowStorageLogBuilderTests`
+- `WorkflowStorageLogRepositoryTests`
+- `ReemplazoPdfServiceTests`
+- `RegistrarRadicacionEntranteRepositoryTransactionTests`
+
+Ejecutar como minimo:
+
+```powershell
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj -c Release --filter "AuditModuleCatalogTests|DeleteDocumentoControllerTests|DeleteOwnershipRuleTests|StorageDeleteWriteRepositoryTests|WorkflowStorageLogBuilderTests|WorkflowStorageLogRepositoryTests|ReemplazoPdfServiceTests|RegistrarRadicacionEntranteRepositoryTransactionTests"
+```
+
+## Documentation
+
+Crear:
+
+- `Docs/GestorDocumental/Auditoria/SCRUM-243-Catalogo-Modulos-Auditoria.md`
+
+Actualizar si aplica:
+
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-215-Implementacion-Detallada-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/05-Matriz-Reglas-Prioridad-NoAmbiguedad.md`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-186-Arquitectura-LogdocuarchiWorkflow.md`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-186-Regresion-Legacy-LogdocuarchiWorkflow.md`
+
+## Residual Risk
+
+Los datos historicos seguiran teniendo aliases anteriores. Reportes y consultas deben considerar convivencia historica hasta que exista un SCRUM separado de migracion de datos.

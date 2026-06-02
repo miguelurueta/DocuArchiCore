@@ -1,23 +1,80 @@
 ## 1. Discovery
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-243 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [ ] 1.1 Revisar ocurrencias de `MODULO_REGISTRO`, `sourceModule`, `DA_CONSULTA_LIBRE`, `GD_PRODUCCION`, `WORKFLOW`, `RADICACION` y documentar impacto real.
+- [ ] 1.2 Confirmar repos impactados: `MiApp.Models`, `MiApp.Services`, `MiApp.Repository`, `MiApp.DTOs`, `DocuArchi.Api`, `DocuArchiCore`.
+- [ ] 1.3 Confirmar que no se requieren cambios de tabla ni migracion historica.
 
-## 2. Specs
+## 2. OpenSpec Refinement
 
-- [ ] 2.1 Completar specs/jira-scrum-243/spec.md con requisitos finales.
-- [ ] 2.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 2.3 Verificar escenarios testables por requisito.
+- [x] 2.1 Refinar `proposal.md` con objetivo real de catalogo centralizado.
+- [x] 2.2 Refinar `design.md` con rutas, matrices y restricciones.
+- [x] 2.3 Refinar `specs/jira-scrum-243/spec.md` con escenarios testables.
+- [x] 2.4 Refinar `tasks.md` con fases de implementacion reales.
+- [x] 2.5 Validar OpenSpec con `openspec.cmd validate scrum-243-implementa-catalogo-centraliado-modulos`.
 
-## 3. Application
+## 3. Catalogo Central
 
-- [ ] 3.1 Aplicar patron ApiController + Service + AutoMapper + Repository con AppResponses y try/catch.
-- [ ] 3.2 Registrar interfaces en Program.cs (Services L / Repositories R).
-- [ ] 3.3 Integrar cambios de aplicacion y verificar compilacion local.
+- [ ] 3.1 Crear `MiApp.Models/Models/GestorDocumental/Common/Audit/AuditModuleCatalog.cs`.
+- [ ] 3.2 Implementar constantes oficiales: `DOCUARCHI`, `WORKFLOW`, `PRODUCCION`, `RADICACION`.
+- [ ] 3.3 Implementar aliases legacy y normalizacion: trim, uppercase, acentos, espacios internos.
+- [ ] 3.4 Implementar `TryNormalize`, `NormalizeOrDefault`, `IsOfficial`, `TryNormalizeDeleteSource`, `IsDeleteSourceAllowed`.
+- [ ] 3.5 Crear `AuditModuleCatalogTests.cs` con matriz completa de aliases e invalidos.
 
-## 4. Test
+## 4. Delete Source Module
 
-- [ ] 4.1 Implementar Unit/Integration/Contract tests y documentar evidencia.
-- [ ] 4.2 Ejecutar dotnet test (o skipped explicito si Docker no disponible).
-- [ ] 4.3 Validar y archivar con OpenSpec.
+- [ ] 4.1 Actualizar `DeleteSourceModuleCatalog.cs` para delegar en `AuditModuleCatalog`.
+- [ ] 4.2 Actualizar `DeleteDocumentoController.cs` para aceptar aliases y entregar `StorageDeleteRequest.SourceModule` oficial.
+- [ ] 4.3 Ajustar `StorageDeleteRestrictionPipeline.cs` para validar fuentes oficiales.
+- [ ] 4.4 Ajustar `DeleteOwnershipRule.cs` para que `DOCUARCHI` conserve semantica de `DA_CONSULTA_LIBRE` y `PRODUCCION` conserve semantica de `GD_PRODUCCION`.
+- [ ] 4.5 Ajustar `DeleteDocuarchiGabinetePermissionRule.cs` para comparar contra `DOCUARCHI`.
+- [ ] 4.6 Ajustar `DeleteRadicadoInventarioRule.cs` para comparar contra `PRODUCCION`.
+- [ ] 4.7 Revisar `DeleteWorkflowStateRule.cs` e `IWorkflowDeleteRelationResolver.cs` para mantener semantica `WORKFLOW`.
+- [ ] 4.8 Agregar pruebas de aliases Delete e invalidez de `RADICACION`.
+
+## 5. logdocuarchi
+
+- [ ] 5.1 Actualizar `LogDocuarchiEntryModel.cs` para usar default `DOCUARCHI`.
+- [ ] 5.2 Actualizar `ILogDocuarchiRepository.cs` para normalizar `MODULO_REGISTRO` antes de insertar.
+- [ ] 5.3 Definir y probar comportamiento de modulo invalido explicito: falla controlada.
+- [ ] 5.4 Actualizar `IStorageDeleteWriteRepository.cs` para no escribir `context.SourceModule.Trim()` directamente.
+- [ ] 5.5 Crear/ajustar `LogDocuarchiRepositoryTests.cs`.
+- [ ] 5.6 Ajustar `StorageDeleteWriteRepositoryTests.cs` para `PRODUCCION`, `DOCUARCHI`, `WORKFLOW`.
+
+## 6. Almacenamiento Workflow
+
+- [ ] 6.1 Actualizar `WorkflowStorageLogBuilder.cs` para usar `AuditModuleCatalog.Workflow`.
+- [ ] 6.2 Actualizar `WorkflowStorageLogModel.cs` para default `AuditModuleCatalog.Workflow`.
+- [ ] 6.3 Ajustar `WorkflowStorageLogBuilderTests.cs`, `WorkflowStorageLogRepositoryTests.cs`, `WorkflowStorageLogServiceTests.cs`.
+
+## 7. Reemplazo PDF
+
+- [ ] 7.1 Revisar `ReemplazarDocumentoPdfRequest.cs` y documentar que `ModuloRegistro` acepta aliases, no texto libre.
+- [ ] 7.2 Actualizar `IReemplazoPdfService.cs` para normalizar `ModuloRegistro`.
+- [ ] 7.3 Si `ModuloRegistro` es null/vacio, usar `DOCUARCHI`.
+- [ ] 7.4 Si `ModuloRegistro` es invalido explicito, devolver error controlado sin escribir auditoria.
+- [ ] 7.5 Revisar `ReemplazoPdfController.cs` para logging/validacion sin cambiar contrato HTTP.
+- [ ] 7.6 Crear/ajustar `ReemplazoPdfServiceTests.cs`.
+
+## 8. Radicacion
+
+- [ ] 8.1 Actualizar `RegistroLogRespuestalBuilder.cs` para normalizar modulo a `RADICACION`.
+- [ ] 8.2 Revisar `RegistrarRadicacionEntranteRepository.cs` para mantener transaccion y no introducir SQL nuevo.
+- [ ] 8.3 Ajustar `RegistrarRadicacionEntranteServiceTests.cs`.
+- [ ] 8.4 Ajustar `RegistrarRadicacionEntranteRepositoryTransactionTests.cs`.
+
+## 9. Documentation
+
+- [ ] 9.1 Crear `Docs/GestorDocumental/Auditoria/SCRUM-243-Catalogo-Modulos-Auditoria.md`.
+- [ ] 9.2 Incluir matriz oficial de modulos y aliases legacy.
+- [ ] 9.3 Incluir diferencia entre `sourceModule` y `MODULO_REGISTRO`.
+- [ ] 9.4 Incluir matriz funcional Delete y matriz de persistencia `logdocuarchi`.
+- [ ] 9.5 Incluir diagrama Mermaid de normalizacion.
+- [ ] 9.6 Actualizar documentacion Delete/Storage si queda obsoleta por `GD_PRODUCCION` o `DA_CONSULTA_LIBRE`.
+
+## 10. Validation
+
+- [ ] 10.1 Ejecutar prueba enfocada de catalogo, Delete, logdocuarchi, workflow storage, reemplazo PDF y radicacion.
+- [ ] 10.2 Ejecutar `dotnet build` o justificar si el workspace lo impide.
+- [ ] 10.3 Ejecutar `dotnet test` o prueba filtrada acordada.
+- [ ] 10.4 Ejecutar `openspec.cmd validate scrum-243-implementa-catalogo-centraliado-modulos`.
+- [ ] 10.5 Documentar evidencia, warnings y riesgos residuales.
