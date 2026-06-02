@@ -18,8 +18,10 @@
 ### WriteRepository
 
 - update de `disco_detalle.NUMPAG_CARP`
-- anulación de inventario en `registro_producion_documental`
+- eliminacion fisica del registro en `registro_producion_documental`
 - continuidad de contratos previos (lock/delete/update/log)
+
+Nota SCRUM-243: la expectativa vigente es `DELETE registro_producion_documental`, no `UPDATE ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1`.
 
 ### DbIntegration
 

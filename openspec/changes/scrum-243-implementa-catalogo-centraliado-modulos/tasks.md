@@ -86,7 +86,7 @@
 - [x] 10.3 Crear/ajustar pruebas E2E en `Tools/e2e-agent` para API `EliminarDocumento` con `sourceModule=DA_CONSULTA_LIBRE` y validar normalizacion funcional a `DOCUARCHI`.
 - [x] 10.4 Crear/ajustar pruebas E2E en `Tools/e2e-agent` para API `EliminarDocumento` con alias workflow (`Workflow`, `WF` o `WORKFLOW DOCUMENTAL`) y validar normalizacion a `WORKFLOW`.
 - [x] 10.5 Crear/ajustar prueba E2E negativa para API `EliminarDocumento` con `sourceModule=RADICACION`, validando rechazo controlado y que no se ejecute eliminacion.
-- [ ] 10.6 Validar por E2E que `logdocuarchi.MODULO_REGISTRO` quede persistido con valor oficial despues de eliminar: `DOCUARCHI`, `WORKFLOW` o `PRODUCCION`. Pendiente por semilla eliminable; intentos `16166`, semilla minima y semilla TRD quedaron bloqueados/rechazados por reglas de negocio.
+- [x] 10.6 Validar por E2E que `logdocuarchi.MODULO_REGISTRO` quede persistido con valor oficial despues de eliminar: `DOCUARCHI`, `WORKFLOW` o `PRODUCCION`. Cerrado con evidencia E2E `16169` usando `sourceModule=PRODUCCION`, HTTP `200`, `DELETE_DB_OK`, `DELETE_PHYSICAL_OK` y `DELETE_OK`.
 - [x] 10.7 Validar por E2E que las reglas SCRUM-238 de relacion workflow no se rompan: documento relacionado a workflow no debe eliminarse desde otros modulos salvo regla master definida.
 - [x] 10.8 Guardar evidencia E2E en `Tools/e2e-agent/reports/` incluyendo request, response, modulo recibido, modulo normalizado, estado esperado y resultado.
 - [x] 10.9 Documentar en la evidencia si una prueba E2E requiere documento cargado manualmente, API levantada manualmente o datos semilla especificos.

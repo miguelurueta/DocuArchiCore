@@ -11,6 +11,25 @@ Desde SCRUM-243 los nombres canonicos de modulo son:
 
 Las referencias a `DA_CONSULTA_LIBRE`, `GD_PRODUCCION`, `Workflow`, `WF` o `WORKFLOW DOCUMENTAL` en este documento deben leerse como aliases legacy de entrada o historicos, no como valores canonicos nuevos. Las nuevas escrituras en `logdocuarchi.MODULO_REGISTRO` deben persistir `DOCUARCHI`, `PRODUCCION` o `WORKFLOW`.
 
+## Actualizacion SCRUM-243 - Fase DB Delete
+
+Cambios vigentes para la API `DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}`:
+
+1. `sourceModule` se normaliza antes de ejecutar reglas y auditoria:
+   - `GD_PRODUCCION`, `GD PRODUCCION`, `-GD PRODUCCION`, `Produccion` -> `PRODUCCION`
+   - `DA_CONSULTA_LIBRE`, `DOCUARCHI CONTENEDOR` -> `DOCUARCHI`
+   - `Workflow`, `WF`, `WORKFLOW DOCUMENTAL` -> `WORKFLOW`
+2. Cuando la eliminacion llega a commit DB, `logdocuarchi.MODULO_REGISTRO` debe persistir el valor oficial normalizado.
+3. Si el documento tiene registro en `registro_producion_documental`, la fase DB debe eliminar fisicamente esa fila. Ya no se debe actualizar `ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1` como politica de eliminacion.
+4. Si al revertir folios de expediente el calculo de `NUMERO_FOLIOS_CONTENIDOS` o `NUMERO_ELECTRONICO_CONTENIDO` queda negativo, el contador final se normaliza a `0` y se registra warning tecnico. Esto evita bloquear una eliminacion valida por datos historicos ya inconsistentes.
+5. La no-negatividad de `disco_detalle.NUMERO_IMAGENES`, `disco_detalle.NUMPAG_CARP` y folios de unidad de conservacion se mantiene como control de integridad transaccional.
+
+Evidencia E2E:
+
+- Documento `16169`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`.
+- Resultado: HTTP `200`, `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK`.
+- Se observo clamp de folios a `0` para expediente `439`.
+
 ## Matriz recomendada de reglas, modulos y overrides
 
 Esta matriz define la jerarquia funcional esperada para las reglas de eliminacion. El `Order` del pipeline determina el orden de evaluacion, pero esta matriz documenta que permisos pueden autorizar o saltar una restriccion y cuales bloqueos no deben ser anulados.

@@ -30,8 +30,10 @@
 2. delete documento usa `DELETE` por `ID`
 3. update disco usa `disco_detalle.NUMERO_IMAGENES`
 4. update carpeta usa `disco_detalle.NUMPAG_CARP`
-5. anulación de inventario usa `ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1`
+5. eliminacion productiva usa `DELETE registro_producion_documental` por `ID_REGISTRO_PRODUCION_DOCUMENTAL`
 6. auditoría se delega a `ILogDocuarchiRepository`
+
+Nota SCRUM-243: la prueba vigente ya no debe esperar `UPDATE ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1`; debe esperar `DeleteBeginTransAsync<object>` contra `registro_producion_documental`.
 
 ### DbIntegration
 
