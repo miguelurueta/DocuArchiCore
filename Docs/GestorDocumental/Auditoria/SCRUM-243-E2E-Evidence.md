@@ -544,3 +544,56 @@ Conclusion:
 
 - El reintento ya no permite validar el caso de folios porque `16168` no esta disponible en el gabinete al iniciar el pipeline.
 - La correccion queda respaldada por test transaccional unitario; para cerrar `10.6` aun se requiere un nuevo documento semilla eliminable que llegue a commit y permita verificar `logdocuarchi.MODULO_REGISTRO=PRODUCCION`.
+
+## EliminarDocumento - 16169 - eliminacion efectiva PRODUCCION
+
+Fecha: 2026-06-02
+
+Objetivo:
+
+- Validar E2E de eliminacion efectiva con modulo oficial `PRODUCCION` despues de los ajustes de SCRUM-243.
+- Confirmar que el flujo ya no bloquea cuando los folios del expediente calculados quedan negativos, sino que normaliza el contador a `0`.
+
+Input:
+
+- Fixture: `Tools/e2e-agent/fixtures/scrum-243-delete-16169-produccion.inputs.json`
+- `idAlmacen`: `16169`
+- `nombreGabinete`: `CONTABIL`
+- `sourceModule`: `PRODUCCION`
+
+Ejecucion real:
+
+- Reporte JSON: `Tools/e2e-agent/reports/api-e2e-auto-20260602T225239Z-eliminar-documento/api-e2e-auto-20260602T225239Z.summary.json`
+- Reporte HTML: `Tools/e2e-agent/reports/api-e2e-auto-20260602T225239Z-eliminar-documento/api-e2e-auto-20260602T225239Z.report.html`
+- Resultado agente: `passed`
+- HTTP API: `200`
+- Clasificacion agente: `passed`
+- Ruta resuelta: `/api/gestor-documental/eliminar-documento/16169?nombreGabinete=CONTABIL&sourceModule=PRODUCCION`
+- RequestId API: `c122ffedb77246a3b17e0a94228e7460`
+
+Evidencia observada en log API:
+
+```text
+Delete restriction pipeline completed ... idAlmacen=16169 usuarioId=141 canDelete=True errorCount=0
+Delete DB transaction committed ... idAlmacen=16169 gabinete=CONTABIL
+Delete orchestrator DB phase end ... success=True code=DELETE_DB_OK
+Delete orchestrator physical phase end ... success=True code=DELETE_PHYSICAL_OK
+Delete completed ... idAlmacen=16169 usuarioId=141 code=DELETE_OK
+```
+
+Clamp de folios:
+
+```text
+Delete expediente folios clamped to zero ... idAlmacen=16169 idExpediente=439 paginasLiberadas=1 numeroFoliosContenidosActual=0 numeroElectronicoContenidoActual=1224 numeroFoliosContenidosCalculado=-1 foliosElectronicosCalculado=1223
+```
+
+Observacion tecnica:
+
+- La fase fisica registro una compensacion `DEL-FS-XML-INDEX-RECONCILE` con `persisted=False` para `EXPEDIENTE:439`, pero el ejecutor fisico finalizo con `DELETE_PHYSICAL_OK`.
+- Este caso confirma eliminacion efectiva con `sourceModule=PRODUCCION`; la verificacion directa de `logdocuarchi.MODULO_REGISTRO` queda sujeta a consulta DB posterior si se requiere evidencia de persistencia exacta.
+
+Conclusion:
+
+- `16169` fue eliminado correctamente por E2E.
+- El flujo uso el modulo oficial `PRODUCCION`.
+- El caso confirma que el ajuste de folios de expediente permite continuar la eliminacion normalizando a `0` cuando el calculo queda negativo.
