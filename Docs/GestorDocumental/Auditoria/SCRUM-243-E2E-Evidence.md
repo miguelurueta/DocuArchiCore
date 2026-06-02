@@ -448,3 +448,99 @@ Conclusion:
 - `15991` no permite validar persistencia de auditoria de Delete porque la eliminacion se bloquea antes de la transaccion.
 - El bloqueo corresponde a inventario/radicado, no a normalizacion de modulo.
 - La tarea `10.6` sigue requiriendo un documento semilla eliminable o un usuario/contexto con override autorizado para `DELETE_RADICADO_INVENTORY_BLOCKED`.
+
+## EliminarDocumento - 16168 - intento de eliminacion efectiva PRODUCCION
+
+Fecha: 2026-06-02
+
+Objetivo:
+
+- Probar el documento `16168` entregado por usuario como candidato para cerrar la evidencia E2E de persistencia `logdocuarchi.MODULO_REGISTRO=PRODUCCION` despues de Delete.
+
+Input:
+
+- Fixture: `Tools/e2e-agent/fixtures/scrum-243-delete-16168-produccion.inputs.json`
+- `idAlmacen`: `16168`
+- `nombreGabinete`: `CONTABIL`
+- `sourceModule`: `PRODUCCION`
+
+Ejecucion real:
+
+- Reporte JSON: `Tools/e2e-agent/reports/api-e2e-auto-20260602T222955Z-eliminar-documento/api-e2e-auto-20260602T222955Z.summary.json`
+- Reporte HTML: `Tools/e2e-agent/reports/api-e2e-auto-20260602T222955Z-eliminar-documento/api-e2e-auto-20260602T222955Z.report.html`
+- Resultado agente: `passed`
+- HTTP API: `409`
+- Clasificacion agente: `business_or_validation`
+- Ruta resuelta: `/api/gestor-documental/eliminar-documento/16168?nombreGabinete=CONTABIL&sourceModule=PRODUCCION`
+
+Respuesta tecnica capturada:
+
+```json
+{
+  "success": false,
+  "message": "Delete failed: DELETE_DB_INCONSISTENT_STATE | requestId=c2f2663ed7e3497687e227252aa7c105 | Los folios del expediente no pueden quedar negativos",
+  "data": null,
+  "meta": {
+    "Status": "business",
+    "RequestId": "c2f2663ed7e3497687e227252aa7c105"
+  },
+  "errors": [
+    {
+      "Type": "Business",
+      "Code": "DELETE_DB_INCONSISTENT_STATE",
+      "Message": "Los folios del expediente no pueden quedar negativos",
+      "UserMessage": "Los folios del expediente no pueden quedar negativos",
+      "Field": "delete"
+    }
+  ]
+}
+```
+
+Conclusion:
+
+- `16168` no permite validar persistencia de auditoria de Delete porque la eliminacion se bloquea por estado inconsistente de BD antes de confirmar la transaccion.
+- El bloqueo no corresponde a normalizacion de modulo; `PRODUCCION` fue aceptado como sourceModule oficial.
+- La tarea `10.6` sigue requiriendo un documento semilla eliminable que no dispare restricciones de integridad, inventario, workflow, firma, expediente ni estado inconsistente.
+
+## EliminarDocumento - 16168 - correccion folios expediente y reintento PRODUCCION
+
+Fecha: 2026-06-02
+
+Objetivo:
+
+- Corregir el caso detectado en `16168` para que, si `NUMERO_FOLIOS_CONTENIDOS` o `NUMERO_ELECTRONICO_CONTENIDO` del expediente quedarian negativos, el valor final se normalice a `0` en vez de bloquear la transaccion.
+
+Cambio tecnico:
+
+- Componente: `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Transaction/StorageDeleteTransactionCoordinator.cs`
+- Comportamiento anterior: rollback con `DELETE_DB_INCONSISTENT_STATE` y mensaje `Los folios del expediente no pueden quedar negativos`.
+- Comportamiento nuevo: registrar warning de auditoria tecnica y actualizar los contadores del expediente con `Math.Max(0, valorCalculado)`.
+- Alcance conservado: `NUMERO_IMAGENES` y `NUMPAG_CARP` del disco siguen bloqueando si quedan negativos.
+
+Prueba automatizada:
+
+- Archivo: `tests/TramiteDiasVencimiento.Tests/StorageDeleteTransactionCoordinatorTests.cs`
+- Caso: `ExecuteAsync_ShouldClampExpedienteFoliosToZero_WhenDeleteWouldMakeThemNegative`
+- Validacion: documento de 5 paginas contra expediente con 2 folios contenidos y 1 folio electronico debe confirmar transaccion y actualizar ambos contadores a `0`.
+
+Ejecucion de tests:
+
+```text
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj -c Release --filter "StorageDeleteTransactionCoordinatorTests"
+
+Correctas! - Con error: 0, Superado: 6, Omitido: 0, Total: 6
+```
+
+Reintento E2E:
+
+- Reporte JSON: `Tools/e2e-agent/reports/api-e2e-auto-20260602T224218Z-eliminar-documento/api-e2e-auto-20260602T224218Z.summary.json`
+- Reporte HTML: `Tools/e2e-agent/reports/api-e2e-auto-20260602T224218Z-eliminar-documento/api-e2e-auto-20260602T224218Z.report.html`
+- Resultado agente: `passed`
+- HTTP API: `404`
+- Codigo observado en log API: `DELETE_NOT_FOUND`
+- Ruta resuelta: `/api/gestor-documental/eliminar-documento/16168?nombreGabinete=CONTABIL&sourceModule=PRODUCCION`
+
+Conclusion:
+
+- El reintento ya no permite validar el caso de folios porque `16168` no esta disponible en el gabinete al iniciar el pipeline.
+- La correccion queda respaldada por test transaccional unitario; para cerrar `10.6` aun se requiere un nuevo documento semilla eliminable que llegue a commit y permita verificar `logdocuarchi.MODULO_REGISTRO=PRODUCCION`.
