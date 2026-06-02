@@ -192,6 +192,33 @@ Ejecutar como minimo:
 dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj -c Release --filter "AuditModuleCatalogTests|DeleteDocumentoControllerTests|DeleteOwnershipRuleTests|StorageDeleteWriteRepositoryTests|WorkflowStorageLogBuilderTests|WorkflowStorageLogRepositoryTests|ReemplazoPdfServiceTests|RegistrarRadicacionEntranteRepositoryTransactionTests"
 ```
 
+## E2E Evidence
+
+SCRUM-243 debe dejar evidencia E2E obligatoria porque el cambio cruza API, reglas funcionales y auditoria persistida.
+
+Flujos minimos:
+
+- `AlmacenamientoDocumental`: almacenamiento de documento workflow debe evidenciar `MODULO_REGISTRO=WORKFLOW`.
+- `EliminarDocumento`: `sourceModule=GD_PRODUCCION` debe normalizar funcionalmente a `PRODUCCION`.
+- `EliminarDocumento`: `sourceModule=DA_CONSULTA_LIBRE` debe normalizar funcionalmente a `DOCUARCHI`.
+- `EliminarDocumento`: alias workflow (`Workflow`, `WF` o `WORKFLOW DOCUMENTAL`) debe normalizar a `WORKFLOW`.
+- `EliminarDocumento`: `sourceModule=RADICACION` debe rechazarse sin ejecutar eliminacion.
+- `EliminarDocumento`: documento relacionado a workflow desde otro modulo debe conservar las restricciones SCRUM-238.
+
+La evidencia debe guardarse en:
+
+- `Tools/e2e-agent/reports/`
+
+Cada reporte debe incluir:
+
+- request
+- response
+- modulo recibido
+- modulo normalizado esperado
+- resultado esperado
+- resultado real
+- observacion de datos semilla o carga manual si aplica
+
 ## Documentation
 
 Crear:

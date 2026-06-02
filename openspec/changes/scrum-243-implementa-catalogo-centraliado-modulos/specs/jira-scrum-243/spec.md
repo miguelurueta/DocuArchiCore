@@ -115,6 +115,34 @@ SCRUM-243 MUST NOT migrate or rewrite historical `logdocuarchi` rows.
 - **THEN** only new writes are normalized
 - **AND** historical aliases remain untouched
 
+### Requirement: E2E evidence covers storage and delete APIs
+The implementation MUST include E2E evidence for `AlmacenamientoDocumental` and `EliminarDocumento` API flows affected by module normalization.
+
+#### Scenario: Workflow storage E2E persists official module
+- **WHEN** the E2E flow stores a workflow document through `AlmacenamientoDocumental`
+- **THEN** the audit evidence shows module `WORKFLOW`
+- **AND** no casing or legacy workflow alias is persisted as the new module value
+
+#### Scenario: Delete E2E normalizes legacy source modules
+- **WHEN** the E2E flow deletes with `sourceModule=GD_PRODUCCION`, `DA_CONSULTA_LIBRE`, or a workflow alias
+- **THEN** the request is evaluated with the corresponding official module `PRODUCCION`, `DOCUARCHI`, or `WORKFLOW`
+- **AND** `logdocuarchi.MODULO_REGISTRO` persists the official module value
+
+#### Scenario: Delete E2E rejects Radicacion source
+- **WHEN** the E2E flow calls `EliminarDocumento` with `sourceModule=RADICACION`
+- **THEN** the API rejects the request in a controlled way
+- **AND** the document is not deleted
+
+#### Scenario: Delete E2E preserves workflow relation safety
+- **WHEN** the E2E flow attempts to delete a workflow-related document from another module
+- **THEN** SCRUM-238 workflow relation restrictions still apply
+- **AND** module normalization does not bypass the restriction
+
+#### Scenario: E2E reports are archived
+- **WHEN** E2E validation is executed
+- **THEN** evidence is stored under `Tools/e2e-agent/reports/`
+- **AND** the report includes request, response, received module, normalized module, expected result, and actual result
+
 ### Requirement: Documentation includes official module matrix
 The implementation MUST document the official module matrix, legacy aliases, Delete compatibility, and audit persistence rules.
 

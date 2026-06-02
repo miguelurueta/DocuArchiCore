@@ -79,11 +79,23 @@
 - [ ] 9.12 Agregar una seccion de compatibilidad historica: no se migran registros viejos de `logdocuarchi`, pero reportes e integraciones deben considerar aliases historicos hasta que exista una migracion de datos separada.
 - [ ] 9.13 Validar que los documentos de integracion usen solo modulos oficiales en ejemplos nuevos: `DOCUARCHI`, `WORKFLOW`, `PRODUCCION`, `RADICACION`.
 
-## 10. Validation
+## 10. E2E Evidence
 
-- [ ] 10.1 Ejecutar prueba enfocada de catalogo, Delete, logdocuarchi, workflow storage, reemplazo PDF y radicacion.
-- [ ] 10.2 Ejecutar `dotnet build` o justificar si el workspace lo impide.
-- [ ] 10.3 Ejecutar `dotnet test` o prueba filtrada acordada.
-- [ ] 10.4 Ejecutar `openspec.cmd validate scrum-243-implementa-catalogo-centraliado-modulos`.
-- [ ] 10.5 Documentar evidencia, warnings y riesgos residuales.
-- [ ] 10.6 Validar por busqueda que los documentos actualizados no usen `DA_CONSULTA_LIBRE`, `GD_PRODUCCION`, `Workflow`, `WF` o variantes como valores canonicos nuevos, solo como aliases legacy o historicos.
+- [ ] 10.1 Crear/ajustar pruebas E2E en `Tools/e2e-agent` para API `AlmacenamientoDocumental` validando que almacenamiento workflow registre modulo oficial `WORKFLOW`.
+- [ ] 10.2 Crear/ajustar pruebas E2E en `Tools/e2e-agent` para API `EliminarDocumento` con `sourceModule=GD_PRODUCCION` y validar normalizacion funcional a `PRODUCCION`.
+- [ ] 10.3 Crear/ajustar pruebas E2E en `Tools/e2e-agent` para API `EliminarDocumento` con `sourceModule=DA_CONSULTA_LIBRE` y validar normalizacion funcional a `DOCUARCHI`.
+- [ ] 10.4 Crear/ajustar pruebas E2E en `Tools/e2e-agent` para API `EliminarDocumento` con alias workflow (`Workflow`, `WF` o `WORKFLOW DOCUMENTAL`) y validar normalizacion a `WORKFLOW`.
+- [ ] 10.5 Crear/ajustar prueba E2E negativa para API `EliminarDocumento` con `sourceModule=RADICACION`, validando rechazo controlado y que no se ejecute eliminacion.
+- [ ] 10.6 Validar por E2E que `logdocuarchi.MODULO_REGISTRO` quede persistido con valor oficial despues de eliminar: `DOCUARCHI`, `WORKFLOW` o `PRODUCCION`.
+- [ ] 10.7 Validar por E2E que las reglas SCRUM-238 de relacion workflow no se rompan: documento relacionado a workflow no debe eliminarse desde otros modulos salvo regla master definida.
+- [ ] 10.8 Guardar evidencia E2E en `Tools/e2e-agent/reports/` incluyendo request, response, modulo recibido, modulo normalizado, estado esperado y resultado.
+- [ ] 10.9 Documentar en la evidencia si una prueba E2E requiere documento cargado manualmente, API levantada manualmente o datos semilla especificos.
+
+## 11. Validation
+
+- [ ] 11.1 Ejecutar prueba enfocada de catalogo, Delete, logdocuarchi, workflow storage, reemplazo PDF y radicacion.
+- [ ] 11.2 Ejecutar `dotnet build` o justificar si el workspace lo impide.
+- [ ] 11.3 Ejecutar `dotnet test` o prueba filtrada acordada.
+- [ ] 11.4 Ejecutar `openspec.cmd validate scrum-243-implementa-catalogo-centraliado-modulos`.
+- [ ] 11.5 Documentar evidencia, warnings y riesgos residuales.
+- [ ] 11.6 Validar por busqueda que los documentos actualizados no usen `DA_CONSULTA_LIBRE`, `GD_PRODUCCION`, `Workflow`, `WF` o variantes como valores canonicos nuevos, solo como aliases legacy o historicos.
