@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-238`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | registro DI de resolver workflow y repositorio | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/310 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | registro DI de resolver workflow y repositorio | done | https://github.com/miguelurueta/DocuArchi.Api/pull/131 | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/310 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no se requieren DTOs nuevos ni cambios de contrato HTTP | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | resolver workflow, regla delete, snapshot y coordinador transaccional | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | repository workflow relation con DapperCrudEngine/QueryOptions y update transaccional | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | modelos de estado workflow delete y payload de reemplazo | pending | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | resolver workflow, regla delete, snapshot y coordinador transaccional | done | https://github.com/miguelurueta/MiApp.Services/pull/167 | done | archived |
+| MiApp.Repository | yes | implementation_required | repository workflow relation con DapperCrudEngine/QueryOptions y update transaccional | done | https://github.com/miguelurueta/MiApp.Repository/pull/96 | done | archived |
+| MiApp.Models | yes | implementation_required | modelos de estado workflow delete y payload de reemplazo | done | https://github.com/miguelurueta/MiApp.Models/pull/63 | done | archived |
 
 ## Operating Rule
 
