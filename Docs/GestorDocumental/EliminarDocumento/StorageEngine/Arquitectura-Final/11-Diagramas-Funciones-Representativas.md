@@ -60,8 +60,10 @@ flowchart TD
     E -- yes --> F[Lookup documento en tabla gabinete]
     F --> G{Existe documento}
     G -- no --> C
-    G -- yes --> H[Enriquecer metadata opcional\nlogdocuarchi/expediente/workflow]
-    H --> I[Build StorageDeleteSnapshot]
+    G -- yes --> H[Enriquecer metadata opcional\nlogdocuarchi/expediente/firma/radicado]
+    H --> W[WorkflowDeleteRelationResolver\nusa log workflow como pista]
+    W --> X[dat_adic_tar nombreRuta\nfuente funcional]
+    X --> I[Build StorageDeleteSnapshot\nWorkflowRelationState]
 ```
 
 ## 5) DeleteDocumentExistsRule.EvaluateAsync
@@ -103,7 +105,7 @@ flowchart TD
     A[Context DA_CONSULTA_LIBRE] --> B[Resolver usuario DA]
     B --> C[Resolver grupo/permiso gabinete]
     C --> D{Permiso eliminar presente}
-    D -- no --> E[Block DELETE_DA_GABINETE_PERMISSION_DENIED]
+    D -- no --> E[Block DELETE_FORBIDDEN_OWNER]
     D -- yes --> F[Allow]
 ```
 
@@ -136,9 +138,21 @@ Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/Gesto
 
 ```mermaid
 flowchart TD
-    A[Snapshot] --> B{IdTareaWorkflow > 0}
-    B -- yes --> C[Block DELETE_WORKFLOW_BLOCKED]
-    B -- no --> D[Allow]
+    A[WorkflowRelationState] --> B{Hay pista workflow}
+    B -- no --> Z[Allow]
+    B -- yes --> C{Runtime invalido}
+    C -- yes --> C1[Block DELETE_RUNTIME_INVALID]
+    C -- no --> D{Hay fila dat_adic_tar}
+    D -- no --> Z
+    D -- yes --> E{sourceModule = WORKFLOW}
+    E -- no --> F{MASTER_ELIMINAR_REGISTRO}
+    F -- no --> F1[Block DELETE_WORKFLOW_BLOCKED]
+    F -- yes --> G{Principal}
+    E -- yes --> G
+    G -- no --> Z
+    G -- yes --> H{Sustituto valido}
+    H -- no --> H1[Block DELETE_WORKFLOW_BLOCKED]
+    H -- yes --> Z
 ```
 
 ## 11) DeleteExpedienteStateRule.EvaluateAsync
@@ -184,10 +198,15 @@ Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/Gesto
 ```mermaid
 flowchart TD
     A[Context validado] --> B[Begin TX]
-    B --> C[Delete/Update DB por repos]
-    C --> D{Mutaciones completas}
-    D -- no --> E[Rollback + DELETE_DB_*]
-    D -- yes --> F[Commit]
+    B --> C{Workflow replacement pendiente}
+    C -- yes --> C1[Update dat_adic_tar nombreRuta\nID_IMAGEN=sustituto]
+    C1 --> C2{Update OK}
+    C2 -- no --> E[Rollback + DELETE_DB_*]
+    C2 -- yes --> D[Delete/Update DB por repos]
+    C -- no --> D
+    D --> X{Mutaciones completas}
+    X -- no --> E
+    X -- yes --> F[Commit]
     F --> G[Build StorageDeleteMutationReport]
 ```
 

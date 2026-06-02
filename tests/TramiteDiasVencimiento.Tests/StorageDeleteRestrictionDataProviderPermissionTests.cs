@@ -226,6 +226,8 @@ namespace TramiteDiasVencimiento.Tests
                 .ReturnsAsync(true);
             lookup.Setup(x => x.GetLatestLogByIdAndGabineteAsync(10, "GAB1", "DA"))
                 .ReturnsAsync((StorageDeleteLookupModel?)null);
+            lookup.Setup(x => x.GetLatestWorkflowLogByIdAndGabineteAsync(10, "GAB1", "DA"))
+                .ReturnsAsync((StorageDeleteLookupModel?)null);
             lookup.Setup(x => x.ResolveExpedienteStateByDocumentAsync(10, "GAB1", "DA"))
                 .ReturnsAsync(new StorageDeleteExpedienteRestrictionState
                 {
@@ -247,7 +249,8 @@ namespace TramiteDiasVencimiento.Tests
                     Disco = 1,
                     Carpeta = 2,
                     Paginas = 3,
-                    TipoDocumentoEstado = 1
+                    TipoDocumentoEstado = -2,
+                    TipoDocumento = "RESOLUCION TRD"
                 });
 
             var firma = new Mock<IFirmaElectronicaDocumentoService>();
@@ -281,11 +284,102 @@ namespace TramiteDiasVencimiento.Tests
             });
 
             Assert.NotNull(snapshot);
-            Assert.True(snapshot!.HasExpedienteLink);
+            Assert.Equal("RESOLUCION TRD", snapshot!.TipoDocumento);
+            Assert.Equal(-2, snapshot.TipoDocumentoEstado);
+            Assert.True(snapshot.HasExpedienteLink);
             Assert.True(snapshot.IsExpedienteClosed);
             lookup.Verify(x => x.ResolveExpedienteStateByDocumentAsync(10, "GAB1", "DA"), Times.Once);
             lookup.Verify(x => x.HasExpedienteLinkAsync(It.IsAny<long>(), It.IsAny<string>()), Times.Never);
             lookup.Verify(x => x.IsAnyLinkedExpedienteClosedAsync(It.IsAny<long>(), It.IsAny<string>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task ResolveSnapshotAsync_ShouldUseLatestWorkflowLog_WhenLatestLogHasNoWorkflowTask()
+        {
+            var lookup = new Mock<IStorageDeleteLookupRepository>();
+            lookup.Setup(x => x.ExistsGabineteInSystem1Async("GAB1", "DA"))
+                .ReturnsAsync(true);
+            lookup.Setup(x => x.GetLatestLogByIdAndGabineteAsync(10, "GAB1", "DA"))
+                .ReturnsAsync(new StorageDeleteLookupModel
+                {
+                    UsuarioPropietario = "OWNER_LATEST",
+                    IdTareaWorkflow = 0,
+                    IdRutaWorkflow = 0,
+                    LastOperation = "VISUALIZA"
+                });
+            lookup.Setup(x => x.GetLatestWorkflowLogByIdAndGabineteAsync(10, "GAB1", "DA"))
+                .ReturnsAsync(new StorageDeleteLookupModel
+                {
+                    UsuarioPropietario = "OWNER_WORKFLOW",
+                    IdTareaWorkflow = 77,
+                    IdRutaWorkflow = 2,
+                    LastOperation = "ALMACENA_WORKFLOW"
+                });
+            lookup.Setup(x => x.ResolveExpedienteStateByDocumentAsync(10, "GAB1", "DA"))
+                .ReturnsAsync(StorageDeleteExpedienteRestrictionState.Empty());
+            lookup.Setup(x => x.CountSignedVersionsAsync(10, "GAB1", "DA"))
+                .ReturnsAsync(0);
+
+            var location = new Mock<IReemplazoPdfDocumentLocationRepository>();
+            location.Setup(x => x.GetLocationByIdAsync("GAB1", 10, "DA"))
+                .ReturnsAsync(new StorageDocumentLocationModel
+                {
+                    IdAlmacen = 10,
+                    Disco = 1,
+                    Carpeta = 2,
+                    Paginas = 3,
+                    TipoDocumentoEstado = -2,
+                    TipoDocumento = "RESOLUCION TRD"
+                });
+
+            var firma = new Mock<IFirmaElectronicaDocumentoService>();
+            firma.Setup(x => x.GetFirmaElectronicaDocumentoAsync(10, "GAB1", "DA"))
+                .ReturnsAsync(new AppResponses<FirmaElectronicaDocumentoResponseDto>
+                {
+                    success = true,
+                    message = "OK",
+                    data = new FirmaElectronicaDocumentoResponseDto
+                    {
+                        IdArchivo = 10,
+                        NombreGabinete = "GAB1",
+                        FirmadoElectronico = false
+                    }
+                });
+
+            StorageDeleteLookupModel? workflowLookupUsed = null;
+            var workflowResolver = new Mock<IWorkflowDeleteRelationResolver>();
+            workflowResolver
+                .Setup(x => x.ResolveAsync(
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    It.IsAny<StorageDeleteLookupModel?>(),
+                    It.IsAny<CancellationToken>()))
+                .Callback<StorageDeleteRestrictionContext, StorageDeleteLookupModel?, CancellationToken>((_, log, _) => workflowLookupUsed = log)
+                .ReturnsAsync(WorkflowDeleteRelationState.NoTask());
+
+            var provider = BuildProvider(
+                currentUserService: Mock.Of<ICurrentUserService>(),
+                lookupRepository: lookup.Object,
+                locationRepository: location.Object,
+                firmaService: firma.Object,
+                workflowResolver: workflowResolver.Object);
+
+            var snapshot = await provider.ResolveSnapshotAsync(new StorageDeleteRestrictionContext
+            {
+                IdAlmacen = 10,
+                NombreGabinete = "GAB1",
+                DefaultDbAlias = "DA",
+                UsuarioId = 99,
+                SourceModule = DeleteSourceModuleCatalog.GdProduccion,
+                RequestId = "req-1"
+            });
+
+            Assert.NotNull(snapshot);
+            Assert.Equal("OWNER_LATEST", snapshot!.UsuarioPropietario);
+            Assert.Equal(77, snapshot.IdTareaWorkflow);
+            Assert.Equal(2, snapshot.IdRutaWorkflow);
+            Assert.NotNull(workflowLookupUsed);
+            Assert.Equal(77, workflowLookupUsed!.IdTareaWorkflow);
+            lookup.Verify(x => x.GetLatestWorkflowLogByIdAndGabineteAsync(10, "GAB1", "DA"), Times.Once);
         }
 
         [Fact]
@@ -397,13 +491,23 @@ namespace TramiteDiasVencimiento.Tests
             IStorageDeleteLookupRepository? lookupRepository = null,
             IRelacionUsuGrupR? relacionUsuGrupR = null,
             IReemplazoPdfDocumentLocationRepository? locationRepository = null,
-            IFirmaElectronicaDocumentoService? firmaService = null)
+            IFirmaElectronicaDocumentoService? firmaService = null,
+            IWorkflowDeleteRelationResolver? workflowResolver = null)
         {
+            var defaultWorkflowResolver = new Mock<IWorkflowDeleteRelationResolver>();
+            defaultWorkflowResolver
+                .Setup(x => x.ResolveAsync(
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    It.IsAny<StorageDeleteLookupModel?>(),
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(WorkflowDeleteRelationState.NoTask());
+
             return new StorageDeleteRestrictionDataProvider(
                 lookupRepository ?? Mock.Of<IStorageDeleteLookupRepository>(),
                 relacionUsuGrupR ?? Mock.Of<IRelacionUsuGrupR>(),
                 locationRepository ?? Mock.Of<IReemplazoPdfDocumentLocationRepository>(),
                 firmaService ?? Mock.Of<IFirmaElectronicaDocumentoService>(),
+                workflowResolver ?? defaultWorkflowResolver.Object,
                 currentUserService,
                 Mock.Of<ILogger<StorageDeleteRestrictionDataProvider>>());
         }

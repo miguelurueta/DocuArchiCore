@@ -51,6 +51,41 @@ classDiagram
       +bool HasRadicadoRelacion
       +string LastOperation
       +string DocumentOwnerLogin
+      +WorkflowDeleteRelationState WorkflowRelationState
+      +WorkflowDeleteReplacementUpdate WorkflowReplacementUpdate
+    }
+
+    class WorkflowDeleteRelationState {
+      +bool HasWorkflowTaskHint
+      +bool HasRelationRow
+      +bool IsRuntimeInvalid
+      +long IdTareaWorkflow
+      +int IdRutaWorkflow
+      +string NombreRuta
+      +string Radicado
+      +long IdImagen
+      +bool IsPrincipalDocument
+      +bool HasReplacementCandidate
+      +long ReplacementDocumentId
+      +bool RequiresReplacementUpdate
+    }
+
+    class WorkflowDeleteReplacementUpdate {
+      +string NombreRuta
+      +string WorkflowDbAlias
+      +long IdTareaWorkflow
+      +long CurrentDocumentId
+      +long ReplacementDocumentId
+    }
+
+    class WorkflowDeleteRelationResolver {
+      +ResolveAsync(context, latestLog) WorkflowDeleteRelationState
+    }
+
+    class IWorkflowDeleteRelationRepository {
+      <<interface>>
+      +ResolveRelationAsync(...) WorkflowDeleteRelationState
+      +UpdateWorkflowReplacementAsync(...) bool
     }
 
     class StorageDeleteOrchestrator {
@@ -129,9 +164,13 @@ classDiagram
     StorageDeleteRestrictionPipeline --> IStorageDeleteRestriction
     StorageDeleteRestrictionPipeline --> StorageDeleteRestrictionContext
     StorageDeleteRestrictionContext --> StorageDeleteSnapshot
+    StorageDeleteSnapshot --> WorkflowDeleteRelationState
+    WorkflowDeleteRelationState --> WorkflowDeleteReplacementUpdate
+    WorkflowDeleteRelationResolver --> IWorkflowDeleteRelationRepository
 
     EliminarDocumentoUseCase --> StorageDeleteOrchestrator
     StorageDeleteOrchestrator --> StorageDeleteTransactionCoordinator
+    StorageDeleteTransactionCoordinator --> IWorkflowDeleteRelationRepository
     StorageDeleteTransactionCoordinator --> StorageDeleteMutationReport
     StorageDeleteOrchestrator --> IStorageDeletePhysicalExecutor
     IStorageDeletePhysicalExecutor --> IStorageDeleteCompensationService

@@ -356,7 +356,7 @@ Flujo de evaluación:
 
 1. Si `context` o `context.Snapshot` es `null`, permite.
 2. Si `SourceModule` no es `GD_PRODUCCION`, permite (no aplica fuera del módulo objetivo).
-3. Si `IdTareaWorkflow > 0`, permite para evitar ambigüedad con `DeleteWorkflowStateRule` (el bloqueo de workflow queda en su regla dedicada).
+3. Si existe relacion workflow funcional resuelta por SCRUM-238, permite para evitar ambigüedad con `DeleteWorkflowStateRule` (el bloqueo de relacion/reemplazo workflow queda en su regla dedicada).
 4. Consulta `MASTER_ELIMINAR_REGISTRO` por `usuarioId + nombreGabinete`:
    - tabla `permisos_usuarios_gabinetes`.
    - si es `1`, permite.
@@ -539,7 +539,7 @@ Objetivo funcional:
 2. `DeleteOwnershipRule`:
 - mantiene rama `GD_PRODUCCION` intacta.
 - agrega rama `WORKFLOW` con flujo:
-1. si `IdTareaWorkflow > 0`, permite en esta regla para evitar doble causal y deja el bloqueo a `DeleteWorkflowStateRule`.
+1. si existe relacion workflow funcional, permite en esta regla cuando owner/master aplica para evitar doble causal y deja el bloqueo de relacion/reemplazo a `DeleteWorkflowStateRule`.
 2. si usuario tiene `MASTER_ELIMINAR_REGISTRO` en `permisos_usuarios_gabinetes`, permite.
 3. si no es master, consulta propietario en gabinete (`USER` por `ID=idAlmacen`).
 4. compara `login` claim vs propietario (trim + upper invariant).
@@ -564,8 +564,8 @@ No se usa `logdocuarchi` como source-of-truth para ownership en WORKFLOW.
 ### Prioridad de ejecución y no ambigüedad
 
 - El pipeline mantiene orden por `Order`.
-- Ownership (`Order=30`) ejecuta antes de workflow state (`Order=40`), pero la rama WORKFLOW de ownership evita doble causal cuando `IdTareaWorkflow > 0` permitiendo pasar a la regla específica de workflow.
-- Resultado: causal de workflow activo queda centralizada en `DeleteWorkflowStateRule`.
+- Ownership (`Order=30`) ejecuta antes de workflow state (`Order=40`), pero la rama WORKFLOW de ownership evita doble causal cuando hay relacion workflow funcional, permitiendo pasar a la regla especifica de workflow.
+- Resultado: causal de relacion workflow funcional queda centralizada en `DeleteWorkflowStateRule`.
 
 ## Extensión SCRUM-222: Permisos de eliminación por gabinete (DA_CONSULTA_LIBRE)
 
@@ -708,7 +708,7 @@ La regla únicamente evalúa y enriquece `context.Snapshot`.
 ### Coexistencia y no ambigüedad con reglas existentes
 
 - `DeleteSharedDocumentRule` no reemplaza decisiones de ownership/workflow/firma/expediente.
-- `DeleteWorkflowStateRule` mantiene la causal de bloqueo por workflow activo.
+- `DeleteWorkflowStateRule` mantiene la causal de bloqueo por relacion workflow funcional.
 - `DeleteOwnershipRule` mantiene su comportamiento por módulo.
 - Si una regla posterior bloquea, prevalece el flujo actual de agregación de errores del pipeline.
 

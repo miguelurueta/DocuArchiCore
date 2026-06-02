@@ -39,7 +39,7 @@ Implementar una nueva restriccion de eliminacion documental para `GD_PRODUCCION`
 ## Flujo de decision de la regla
 1. Si `context` o `context.Snapshot` es nulo: `Allow()`.
 2. Si `SourceModule` no es `GD_PRODUCCION`: `Allow()`.
-3. Si `Snapshot.IdTareaWorkflow > 0`: `Allow()` para evitar ambiguedad con `DeleteWorkflowStateRule`.
+3. Si el snapshot trae relacion workflow funcional resuelta por SCRUM-238: `Allow()` para evitar ambiguedad con `DeleteWorkflowStateRule`.
 4. Consultar `MASTER_ELIMINAR_REGISTRO` por `usuarioId + nombreGabinete`.
 5. Si tiene master delete: `Allow()`.
 6. Consultar `ID_INVENTARIO_DOCUMENTAL` en tabla del gabinete por `ID = idAlmacen`.
@@ -55,7 +55,7 @@ Implementar una nueva restriccion de eliminacion documental para `GD_PRODUCCION`
 
 Reglas de compatibilidad:
 - `DeleteOwnershipRule`: sin cambios de semantica.
-- `DeleteWorkflowStateRule`: sigue siendo la responsable del bloqueo por workflow activo.
+- `DeleteWorkflowStateRule`: sigue siendo la responsable del bloqueo por relacion workflow funcional, no por `logdocuarchi.ID_TAREA_WF` solamente.
 - `DeleteExpedienteStateRule`: sin cambios.
 - `DeleteSignedDocumentRule` y `DeleteSignedVersionsRule`: sin cambios.
 

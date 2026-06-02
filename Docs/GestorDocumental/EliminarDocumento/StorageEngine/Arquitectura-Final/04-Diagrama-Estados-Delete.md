@@ -10,16 +10,19 @@ stateDiagram-v2
     RestrictionEvaluating --> BlockedNotFound: DELETE_NOT_FOUND
     RestrictionEvaluating --> BlockedAlreadyRemoved: DELETE_ALREADY_REMOVED
     RestrictionEvaluating --> BlockedOwner: DELETE_FORBIDDEN_OWNER
-    RestrictionEvaluating --> BlockedPermission: DELETE_DA_GABINETE_PERMISSION_DENIED
+    RestrictionEvaluating --> BlockedPermission: DELETE_FORBIDDEN_OWNER
     RestrictionEvaluating --> BlockedShared: DEL-BIZ-SHARED-ACTIVE
     RestrictionEvaluating --> BlockedProdRadicado: DEL-BIZ-PRODUCTION-RADICADO-ACTIVE
-    RestrictionEvaluating --> BlockedWorkflow: DELETE_WORKFLOW_BLOCKED
+    RestrictionEvaluating --> BlockedWorkflowExternal: DELETE_WORKFLOW_BLOCKED\nrelacion workflow + modulo externo
+    RestrictionEvaluating --> BlockedWorkflowNoReplacement: DELETE_WORKFLOW_BLOCKED\nprincipal sin sustituto
     RestrictionEvaluating --> BlockedExpediente: DELETE_EXPEDIENTE_BLOCKED
     RestrictionEvaluating --> BlockedSigned: DELETE_SIGNED_DOCUMENT_BLOCKED
     RestrictionEvaluating --> BlockedSignedVersions: DELETE_SIGNED_VERSIONS_BLOCKED
     RestrictionEvaluating --> RestrictionApproved: CanDelete=true
 
     RestrictionApproved --> DbTransactionRunning
+    DbTransactionRunning --> WorkflowReplacementUpdated: WORKFLOW principal con sustituto
+    WorkflowReplacementUpdated --> DbCommitted
     DbTransactionRunning --> DbFailed: DELETE_DB_*
     DbTransactionRunning --> DbCommitted
 
@@ -41,7 +44,8 @@ stateDiagram-v2
     BlockedPermission --> [*]
     BlockedShared --> [*]
     BlockedProdRadicado --> [*]
-    BlockedWorkflow --> [*]
+    BlockedWorkflowExternal --> [*]
+    BlockedWorkflowNoReplacement --> [*]
     BlockedExpediente --> [*]
     BlockedSigned --> [*]
     BlockedSignedVersions --> [*]

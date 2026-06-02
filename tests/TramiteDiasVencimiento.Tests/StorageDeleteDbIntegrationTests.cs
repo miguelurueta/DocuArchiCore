@@ -3,7 +3,9 @@ using System.Data;
 using Microsoft.Extensions.Logging;
 using MiApp.Models.Models.GestorDocumental.EliminarDocumento;
 using MiApp.Repository.Repositorio.DataAccess;
+using MiApp.Repository.Repositorio.GestorDocumental.AlmacenamientoDocumental.StorageRoute;
 using MiApp.Repository.Repositorio.GestorDocumental.EliminarDocumento;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Physical;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Transaction;
 using Moq;
 using Xunit;
@@ -37,6 +39,9 @@ public sealed class StorageDeleteDbIntegrationTests
         var coordinator = new StorageDeleteTransactionCoordinator(
             dbFactory.Object,
             writeRepo.Object,
+            Mock.Of<IWorkflowDeleteRelationRepository>(),
+            Mock.Of<IStorageRouteRepository>(),
+            Mock.Of<IStorageFolderLegacyPolicy>(),
             Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>());
 
         var tasks = Enumerable.Range(1, 8)
@@ -81,6 +86,9 @@ public sealed class StorageDeleteDbIntegrationTests
         var coordinator = new StorageDeleteTransactionCoordinator(
             dbFactory.Object,
             writeRepo.Object,
+            Mock.Of<IWorkflowDeleteRelationRepository>(),
+            Mock.Of<IStorageRouteRepository>(),
+            Mock.Of<IStorageFolderLegacyPolicy>(),
             Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>());
 
         var successTask = coordinator.ExecuteAsync(BuildContext(100, "req-ok"));

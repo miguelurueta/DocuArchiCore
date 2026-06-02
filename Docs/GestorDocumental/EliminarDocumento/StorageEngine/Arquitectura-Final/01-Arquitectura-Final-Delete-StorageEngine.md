@@ -13,10 +13,12 @@ Definir la arquitectura final del componente `EliminarDocumento` con cierre func
 ## Flujo macro
 1. API recibe request y valida `idAlmacen`, `nombreGabinete`, `sourceModule`.
 2. UseCase crea `StorageDeleteRestrictionContext` y ejecuta `StorageDeleteRestrictionPipeline`.
-3. Si bloquea una regla, retorna respuesta controlada con código funcional.
-4. Si permite, ejecuta orquestador DB+FS.
-5. Si falla fase física post-commit, ejecuta compensación y persiste evidencia.
-6. Responde contrato compatible hacia frontend.
+3. El snapshot se enriquece con permisos, propietario, expediente, firma, radicado y relacion workflow funcional.
+4. Si bloquea una regla, retorna respuesta controlada con código funcional.
+5. Si permite, ejecuta orquestador DB+FS.
+6. Si el documento principal workflow tiene sustituto, actualiza `dat_adic_tar{nombreRuta}.ID_IMAGEN` dentro de la transaccion DB.
+7. Si falla fase física post-commit, ejecuta compensación y persiste evidencia.
+8. Responde contrato compatible hacia frontend.
 
 ## Diagrama general detallado (componentes)
 ```mermaid
@@ -38,15 +40,21 @@ flowchart LR
 
     RP --> DP[IStorageDeleteRestrictionDataProvider]
     DP --> LR[IStorageDeleteLookupRepository\nMiApp.Repository]
+    DP --> WFR[WorkflowDeleteRelationResolver]
+    WFR --> WFRR[IWorkflowDeleteRelationRepository]
     LR --> DB1[(system1)]
     LR --> DB2[(gabinete dinámico)]
     LR --> DB3[(logdocuarchi)]
     LR --> DB4[(permisos_usuarios_gabinetes)]
+    WFRR --> WFDB[(defaulaliaswf)]
+    WFRR --> WFT[(dat_adic_tar nombreRuta)]
 
     UC --> ORQ[StorageDeleteOrchestrator]
     ORQ --> TX[StorageDeleteTransactionCoordinator]
     TX --> WR[Write Repositories]
+    TX --> WFU[Workflow replacement update\nID_IMAGEN -> sustituto]
     WR --> DBTX[(DB Transaccional)]
+    WFU --> WFT
 
     ORQ --> FS[StorageDeletePhysicalExecutor]
     FS --> PATH[StoragePathResolver/PhysicalPathService]
@@ -109,6 +117,13 @@ flowchart TD
 1. No cambia forma base: `success`, `message`, `data`, `meta`, `errors`.
 2. Campos nuevos son aditivos: `meta.requestId`, `errors[].code`, `errors[].userMessage`.
 3. Se conserva mapping HTTP por `meta.status`.
+
+## Jerarquia workflow y permisos
+1. `logdocuarchi.ID_TAREA_WF` es pista historica, no bloqueo suficiente.
+2. `dat_adic_tar{nombreRuta}` es la fuente funcional de relacion workflow.
+3. Si hay relacion funcional y el origen no es `WORKFLOW`, se bloquea con `DELETE_WORKFLOW_BLOCKED`, salvo `MASTER_ELIMINAR_REGISTRO`.
+4. Si el origen es `WORKFLOW`, aplica ownership/master por gabinete y la regla workflow decide si puede reemplazar.
+5. Documento principal workflow sin sustituto bloquea aun dentro de `WORKFLOW`.
 
 ## Política XML índice expediente
 1. Estrategia final: `mark_for_reconciliation`.

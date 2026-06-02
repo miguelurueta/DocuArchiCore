@@ -15,6 +15,11 @@
 - Error inesperado del endpoint.
 - Fin de request con duración en ms.
 - Ejecución de use case boundary.
+- Inicio/fin de `StorageDeleteRestrictionPipeline`.
+- Evaluacion por regla con `ruleCode`, `ruleOrder`, `canDelete`, `errorCount`, `durationMs`.
+- Resolucion de relacion workflow funcional con `idTareaWorkflow`, `idRutaWorkflow`, `nombreRuta`.
+- Bloqueo cross-module workflow con `DELETE_WORKFLOW_BLOCKED`.
+- Reemplazo workflow transaccional con `replacementId`.
 
 ## Principios aplicados
 - No exponer stacktrace al cliente.
@@ -27,3 +32,17 @@
 3. Confirmar `FeatureFlags:DELETE_STORAGE_ENGINE_V2`.
 4. Verificar propagación de `X-Request-Id`.
 5. Si responde `DELETE_NOT_IMPLEMENTED`, confirmar que el ticket solo cubre boundary API.
+6. Si responde `DELETE_WORKFLOW_BLOCKED`, revisar:
+   - `sourceModule`;
+   - existencia de fila funcional en `dat_adic_tar{nombreRuta}`;
+   - permiso `MASTER_ELIMINAR_REGISTRO`;
+   - si el documento principal tiene sustituto.
+
+## Campos workflow SCRUM-238
+- `idTareaWorkflow`
+- `idRutaWorkflow`
+- `nombreRuta`
+- `workflowRelationResolved`
+- `replacementDocumentId`
+- `replacementUpdateExecuted`
+- `sourceModule`

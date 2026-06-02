@@ -56,7 +56,17 @@ logdocuarchi.ID_TAREA_WF
 Correct functional source:
 
 ```text
-idAlmacen + nombreGabinete + idTareaWorkflow + idRutaWorkflow/nombreRuta
+idAlmacen + nombreGabinete
+  -> logdocuarchi
+     latest general log:
+       owner / last operation context
+     latest workflow log:
+       where id_tran = idAlmacen
+         and GABINETE = nombreGabinete
+         and ID_TAREA_WF is not null
+         and ID_TAREA_WF > 0
+       ordered by DATE_TRANS/HORA_REGISTRO descending
+  -> idTareaWorkflow + idRutaWorkflow/nombreRuta when workflow hint exists
   -> dat_adic_tar{nombreRuta}
      where INICIO_TAREAS_WORKFLOW_ID_TAREA = idTareaWorkflow
   -> RADICADO, ID_IMAGEN, ID_GABINETE
@@ -65,7 +75,7 @@ idAlmacen + nombreGabinete + idTareaWorkflow + idRutaWorkflow/nombreRuta
         and ID <> idAlmacen
 ```
 
-`logdocuarchi` may still provide audit hints such as task/ruta ids, but it is not sufficient to block.
+`logdocuarchi` may still provide audit hints such as task/ruta ids, but the delete flow must not use the last generic log blindly. It must prefer the latest relevant workflow log with `ID_TAREA_WF > 0`; `dat_adic_tar{nombreRuta}` remains the functional source that confirms whether that hinted task still points to the document being deleted.
 
 ## Proposed Architecture
 
@@ -92,6 +102,7 @@ Models:
 
 - `MiApp.Models/Models/GestorDocumental/EliminarDocumento/WorkflowDeleteRelationState.cs`
 - `MiApp.Models/Models/GestorDocumental/EliminarDocumento/WorkflowDeleteReplacementUpdate.cs`
+- `StorageDeleteRequest.UsuarioLogin` and `StorageDeleteRestrictionContext.UsuarioLogin/DeleteAuditRutDocu` carry the authenticated login and resolved physical audit route into the transaction.
 
 Repository:
 
@@ -108,6 +119,17 @@ Existing components to update:
 - `MiApp.Services/Service/GestorDocumental/EliminarDocumento/Transaction/StorageDeleteTransactionCoordinator.cs`
 - `MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteWriteRepository.cs`
 - `DocuArchi.Api/Program.cs`
+
+## Audit Log Contract
+
+The SCRUM-238 delete transaction must keep `logdocuarchi` operationally compatible with legacy delete evidence for every supported delete source module, not only `WORKFLOW`:
+
+- `USER_OPER` stores the normalized login from claim `login`, for example `LUZ.AGUILERA`; it falls back to numeric `usuarioid` only when the login claim is unavailable.
+- `GABINETE` stores the gabinete in uppercase, for example `CONTABIL`.
+- `RUT_DOCU` stores the physical legacy document path resolved from `system1rut.ruta_gabi`, gabinete uppercase plus disk, zero-padded folder, and `DIG{id:D8}.PDF`.
+- `desc_op` stores `Eliminar`.
+- `TIPOLOGIA_DOCUMENTAL` stores TRD data with this priority: `registro_producion_documental.DESCRIPCION_TIPO_DOCUMENTO`, then `registro_producion_documental.ID_TIPO_DOCUMENTO`, then `<gabinete>.TIPODOCUMENTO`. It must not use `DBT`, because `DBT` is delete/document state and can contain values such as `-2`.
+- Module/workflow trace fields (`MODULO_REGISTRO`, `ID_TAREA_WF`, `ID_RUTA_WF`, `USER_PROPIETARIO`) remain part of the same audit row when available.
 
 ## Runtime Validation
 
@@ -129,7 +151,7 @@ Invalid runtime input must return a controlled restriction failure with code `DE
 
 | Case | Result |
 | --- | --- |
-| No `idTareaWorkflow` hint | Allow workflow rule |
+| No relevant `logdocuarchi.ID_TAREA_WF > 0` hint | Allow workflow rule |
 | `logdocuarchi.ID_TAREA_WF > 0` but no row in `dat_adic_tar{nombreRuta}` | Allow workflow rule |
 | `dat_adic_tar{nombreRuta}.ID_IMAGEN` is null | Allow workflow rule |
 | `ID_IMAGEN = 0` | Allow workflow rule |
@@ -137,6 +159,8 @@ Invalid runtime input must return a controlled restriction failure with code `DE
 | `ID_IMAGEN == idAlmacen`, no replacement document | Block with `DELETE_WORKFLOW_BLOCKED` |
 | `ID_IMAGEN == idAlmacen`, replacement exists, `sourceModule=WORKFLOW` | Allow and mark replacement update pending |
 | `ID_IMAGEN == idAlmacen`, replacement exists, `sourceModule!=WORKFLOW` | Block with `DELETE_WORKFLOW_BLOCKED` |
+| Any resolved `dat_adic_tar{nombreRuta}` relation, `sourceModule!=WORKFLOW`, no gabinete master delete | Block with `DELETE_WORKFLOW_BLOCKED` |
+| Any resolved `dat_adic_tar{nombreRuta}` relation, `sourceModule!=WORKFLOW`, with gabinete master delete | Allow as exceptional override |
 | Invalid dynamic table name | Block with `DELETE_RUNTIME_INVALID` |
 | Replacement update fails during delete transaction | Rollback full delete transaction |
 

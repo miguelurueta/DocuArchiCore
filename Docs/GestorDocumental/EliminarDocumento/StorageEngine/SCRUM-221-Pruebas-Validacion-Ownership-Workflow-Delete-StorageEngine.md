@@ -9,7 +9,7 @@
 1. WORKFLOW + master=1 -> allow.
 2. WORKFLOW + master=0 + owner==login -> allow.
 3. WORKFLOW + master=0 + owner!=login -> `DELETE_FORBIDDEN_OWNER`.
-4. WORKFLOW + workflow activo -> allow en ownership (bloqueo delegado a workflow rule).
+4. WORKFLOW + relacion workflow funcional -> allow en ownership si owner/master aplica; bloqueo de relacion/reemplazo queda delegado a workflow rule.
 5. SourceModule inválido -> bloqueo de ownership por source invalid.
 6. GD_PRODUCCION -> comportamiento previo preservado.
 
@@ -22,5 +22,5 @@ dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.cspr
 
 ## No-regresión
 - `DeleteOwnershipRule` para `GD_PRODUCCION` mantiene permiso `GA_ELIMINA_DOCUMENTOS`.
-- `DeleteWorkflowStateRule` mantiene causal de bloqueo por workflow activo.
+- `DeleteWorkflowStateRule` mantiene causal de bloqueo por relacion workflow funcional.
 - No se alteran códigos HTTP mapping ni contrato endpoint.

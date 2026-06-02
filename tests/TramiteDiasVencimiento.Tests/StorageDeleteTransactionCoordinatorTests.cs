@@ -1,7 +1,9 @@
 using System.Data;
 using MiApp.Models.Models.GestorDocumental.EliminarDocumento;
+using MiApp.Repository.Repositorio.GestorDocumental.AlmacenamientoDocumental.StorageRoute;
 using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.Repository.Repositorio.GestorDocumental.EliminarDocumento;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Physical;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Transaction;
 using Microsoft.Extensions.Logging;
 using Moq;
@@ -54,6 +56,9 @@ namespace TramiteDiasVencimiento.Tests
             var sut = new StorageDeleteTransactionCoordinator(
                 dbFactory.Object,
                 writeRepo.Object,
+                Mock.Of<IWorkflowDeleteRelationRepository>(),
+                Mock.Of<IStorageRouteRepository>(),
+                Mock.Of<IStorageFolderLegacyPolicy>(),
                 Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>());
 
             var result = await sut.ExecuteAsync(BuildContext());
@@ -84,6 +89,9 @@ namespace TramiteDiasVencimiento.Tests
             var sut = new StorageDeleteTransactionCoordinator(
                 dbFactory.Object,
                 writeRepo.Object,
+                Mock.Of<IWorkflowDeleteRelationRepository>(),
+                Mock.Of<IStorageRouteRepository>(),
+                Mock.Of<IStorageFolderLegacyPolicy>(),
                 Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>());
 
             var result = await sut.ExecuteAsync(BuildContext());
@@ -126,6 +134,9 @@ namespace TramiteDiasVencimiento.Tests
             var sut = new StorageDeleteTransactionCoordinator(
                 dbFactory.Object,
                 writeRepo.Object,
+                Mock.Of<IWorkflowDeleteRelationRepository>(),
+                Mock.Of<IStorageRouteRepository>(),
+                Mock.Of<IStorageFolderLegacyPolicy>(),
                 Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>());
 
             var result = await sut.ExecuteAsync(BuildContext());
@@ -134,6 +145,99 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal("DELETE_DB_INCONSISTENT_STATE", result.Code);
             tx.Verify(x => x.Rollback(), Times.Once);
             tx.Verify(x => x.Commit(), Times.Never);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldUpdateWorkflowReplacement_WhenSnapshotRequiresIt()
+        {
+            var tx = new Mock<IDbTransaction>();
+            var conn = new Mock<IDbConnection>();
+            conn.SetupGet(x => x.State).Returns(ConnectionState.Open);
+            conn.Setup(x => x.BeginTransaction(IsolationLevel.Serializable)).Returns(tx.Object);
+            var workflowTx = new Mock<IDbTransaction>();
+            var workflowConn = new Mock<IDbConnection>();
+            workflowConn.SetupGet(x => x.State).Returns(ConnectionState.Open);
+            workflowConn.Setup(x => x.BeginTransaction(IsolationLevel.Serializable)).Returns(workflowTx.Object);
+
+            var dbFactory = new Mock<IDbConnectionFactory>();
+            dbFactory.Setup(x => x.GetOpenConnectionAsync("DA")).ReturnsAsync(conn.Object);
+            dbFactory.Setup(x => x.GetOpenConnectionAsync("WF")).ReturnsAsync(workflowConn.Object);
+
+            var writeRepo = BuildSuccessfulWriteRepository(conn.Object, tx.Object);
+            var workflowRepo = new Mock<IWorkflowDeleteRelationRepository>();
+            workflowRepo.Setup(x => x.UpdateWorkflowReplacementAsync(
+                    It.IsAny<WorkflowDeleteReplacementUpdate>(),
+                    workflowConn.Object,
+                    workflowTx.Object))
+                .ReturnsAsync(1);
+
+            var sut = new StorageDeleteTransactionCoordinator(
+                dbFactory.Object,
+                writeRepo.Object,
+                workflowRepo.Object,
+                Mock.Of<IStorageRouteRepository>(),
+                Mock.Of<IStorageFolderLegacyPolicy>(),
+                Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>());
+
+            var context = BuildContextWithWorkflowReplacement();
+
+            var result = await sut.ExecuteAsync(context);
+
+            Assert.True(result.Success);
+            Assert.Equal(100, result.MutationReport!.WorkflowReplacementDocumentId);
+            Assert.Equal(1, result.MutationReport.RowsAffected["update_workflow_replacement"]);
+            workflowRepo.Verify(x => x.UpdateWorkflowReplacementAsync(
+                It.Is<WorkflowDeleteReplacementUpdate>(u => u.ReplacementDocumentId == 100),
+                workflowConn.Object,
+                workflowTx.Object), Times.Once);
+            tx.Verify(x => x.Commit(), Times.Once);
+            tx.Verify(x => x.Rollback(), Times.Never);
+            workflowTx.Verify(x => x.Commit(), Times.Once);
+            workflowTx.Verify(x => x.Rollback(), Times.Never);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldRollback_WhenWorkflowReplacementUpdateAffectsNoRows()
+        {
+            var tx = new Mock<IDbTransaction>();
+            var conn = new Mock<IDbConnection>();
+            conn.SetupGet(x => x.State).Returns(ConnectionState.Open);
+            conn.Setup(x => x.BeginTransaction(IsolationLevel.Serializable)).Returns(tx.Object);
+            var workflowTx = new Mock<IDbTransaction>();
+            var workflowConn = new Mock<IDbConnection>();
+            workflowConn.SetupGet(x => x.State).Returns(ConnectionState.Open);
+            workflowConn.Setup(x => x.BeginTransaction(IsolationLevel.Serializable)).Returns(workflowTx.Object);
+
+            var dbFactory = new Mock<IDbConnectionFactory>();
+            dbFactory.Setup(x => x.GetOpenConnectionAsync("DA")).ReturnsAsync(conn.Object);
+            dbFactory.Setup(x => x.GetOpenConnectionAsync("WF")).ReturnsAsync(workflowConn.Object);
+
+            var writeRepo = BuildSuccessfulWriteRepository(conn.Object, tx.Object);
+            var workflowRepo = new Mock<IWorkflowDeleteRelationRepository>();
+            workflowRepo.Setup(x => x.UpdateWorkflowReplacementAsync(
+                    It.IsAny<WorkflowDeleteReplacementUpdate>(),
+                    workflowConn.Object,
+                    workflowTx.Object))
+                .ReturnsAsync(0);
+
+            var sut = new StorageDeleteTransactionCoordinator(
+                dbFactory.Object,
+                writeRepo.Object,
+                workflowRepo.Object,
+                Mock.Of<IStorageRouteRepository>(),
+                Mock.Of<IStorageFolderLegacyPolicy>(),
+                Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>());
+
+            var context = BuildContextWithWorkflowReplacement();
+
+            var result = await sut.ExecuteAsync(context);
+
+            Assert.False(result.Success);
+            Assert.Equal("DELETE_DB_CONCURRENCY_CONFLICT", result.Code);
+            tx.Verify(x => x.Rollback(), Times.Once);
+            tx.Verify(x => x.Commit(), Times.Never);
+            workflowTx.Verify(x => x.Rollback(), Times.Once);
+            workflowTx.Verify(x => x.Commit(), Times.Never);
         }
 
         private static StorageDeleteRestrictionContext BuildContext()
@@ -157,6 +261,73 @@ namespace TramiteDiasVencimiento.Tests
                     TipoDocumentoEstado = 1
                 }
             };
+        }
+
+        private static StorageDeleteRestrictionContext BuildContextWithWorkflowReplacement()
+        {
+            return new StorageDeleteRestrictionContext
+            {
+                IdAlmacen = 99,
+                NombreGabinete = "GAB1",
+                SourceModule = "WORKFLOW",
+                UsuarioId = 1001,
+                DefaultDbAlias = "DA",
+                RequestId = "req-1",
+                IpAddress = "127.0.0.1",
+                Snapshot = new StorageDeleteSnapshot
+                {
+                    IdAlmacen = 99,
+                    NombreGabinete = "GAB1",
+                    Disco = 2,
+                    Carpeta = 10,
+                    Paginas = 3,
+                    TipoDocumentoEstado = 1,
+                    WorkflowReplacementUpdate = new WorkflowDeleteReplacementUpdate
+                    {
+                        WorkflowDbAlias = "WF",
+                        NombreRuta = "RUTA1",
+                        IdTareaWorkflow = 77,
+                        CurrentDocumentId = 99,
+                        ReplacementDocumentId = 100
+                    }
+                }
+            };
+        }
+
+        private static Mock<IStorageDeleteWriteRepository> BuildSuccessfulWriteRepository(
+            IDbConnection conn,
+            IDbTransaction tx)
+        {
+            var writeRepo = new Mock<IStorageDeleteWriteRepository>();
+            writeRepo.Setup(x => x.LockDocumentAsync(It.IsAny<StorageDeleteSnapshot>(), conn, tx))
+                .ReturnsAsync(new StorageDeleteLockedDocumentRow
+                {
+                    IdAlmacen = 99,
+                    Disco = 2,
+                    Carpeta = 10,
+                    Paginas = 3,
+                    UsuarioPropietarioGabinete = "USR1"
+                });
+            writeRepo.Setup(x => x.LockDiskAsync("GAB1", 2, conn, tx))
+                .ReturnsAsync(new StorageDeleteLockedDiskRow
+                {
+                    Disco = 2,
+                    NombreGabinete = "GAB1",
+                    NumeroImagenes = 20,
+                    NumPagCarp = 20
+                });
+            writeRepo.Setup(x => x.DeleteDocumentAsync("GAB1", 99, conn, tx)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.UpdateDiskUsageAsync("GAB1", 2, 17, conn, tx)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.UpdateDiskFolderPagesAsync("GAB1", 2, 17, conn, tx)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.InsertDeleteLogAsync(
+                    It.IsAny<StorageDeleteSnapshot>(),
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    It.IsAny<StorageDeleteLockedDocumentRow>(),
+                    conn,
+                    tx))
+                .ReturnsAsync(1);
+
+            return writeRepo;
         }
     }
 }

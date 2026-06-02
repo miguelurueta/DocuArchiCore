@@ -205,15 +205,18 @@ namespace TramiteDiasVencimiento.Tests
                     NombreGabinete = "GAB1",
                     SourceModule = "WORKFLOW",
                     UsuarioId = 33,
+                    UsuarioLogin = "LUZ.AGUILERA",
                     DefaultDbAlias = "DA",
                     RequestId = "req-1",
-                    IpAddress = "127.0.0.1"
+                    IpAddress = "127.0.0.1",
+                    DeleteAuditRutDocu = "D:/imagenes/discos/CONTABIL7/00097/DIG00016159.PDF",
+                    DeleteAuditTipologiaDocumental = "CONTRATO TRD"
                 },
                 new StorageDeleteLockedDocumentRow
                 {
-                    IdAlmacen = 10,
-                    Disco = 1,
-                    Carpeta = 5,
+                    IdAlmacen = 16159,
+                    Disco = 7,
+                    Carpeta = 97,
                     Paginas = 2,
                     UsuarioPropietarioGabinete = "USR1"
                 },
@@ -223,9 +226,13 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal(1, rows);
             Assert.NotNull(captured);
             Assert.Equal(10, captured!.IdTran);
+            Assert.Equal("Eliminar", captured.DescOp);
+            Assert.Equal("LUZ.AGUILERA", captured.UserOper);
             Assert.Equal("GAB1", captured.Gabinete);
             Assert.Equal("WORKFLOW", captured.ModuloRegistro);
-            Assert.Contains("ID=10", captured.Campos);
+            Assert.Equal("D:/imagenes/discos/CONTABIL7/00097/DIG00016159.PDF", captured.RutDocu);
+            Assert.Equal("CONTRATO TRD", captured.TipologiaDocumental);
+            Assert.Contains("ID=16159", captured.Campos);
         }
 
         private static StorageDeleteSnapshot BuildSnapshot()
@@ -237,7 +244,8 @@ namespace TramiteDiasVencimiento.Tests
                 Disco = 1,
                 Carpeta = 5,
                 Paginas = 2,
-                TipoDocumentoEstado = 1,
+                TipoDocumentoEstado = -2,
+                TipoDocumento = "TIPO-TRD",
                 UsuarioPropietario = "USR1"
             };
         }

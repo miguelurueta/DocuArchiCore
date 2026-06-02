@@ -32,7 +32,7 @@ Implementar validacion de ownership para `SourceModule=WORKFLOW` en delete docum
 ## Flujo de decisión (WORKFLOW)
 1. Normalizar `sourceModule`.
 2. Si no es WORKFLOW, aplicar lógica existente por módulo.
-3. Si snapshot marca `IdTareaWorkflow > 0`, permitir en ownership y delegar bloqueo a `DeleteWorkflowStateRule`.
+3. Si el snapshot marca relacion workflow funcional, permitir en ownership cuando corresponda y delegar el bloqueo de relacion/reemplazo a `DeleteWorkflowStateRule`.
 4. Verificar `MASTER_ELIMINAR_REGISTRO` por usuario+gabinete.
 5. Si master=1 => allow.
 6. Resolver `login` actual desde claim `login`.
@@ -43,7 +43,7 @@ Implementar validacion de ownership para `SourceModule=WORKFLOW` en delete docum
 ## Prioridad de ejecución (índice)
 - Se mantiene el orden del pipeline por `Order`.
 - `DeleteOwnershipRule` (`Order=30`) se ejecuta antes de `DeleteWorkflowStateRule` (`Order=40`).
-- Control anti-ambigüedad aplicado: en workflow activo, ownership no bloquea y deja la causal a la regla workflow.
+- Control anti-ambigüedad aplicado: la relacion workflow funcional queda centralizada en la regla workflow.
 
 ## Fuente de verdad
 - `permisos_usuarios_gabinetes.MASTER_ELIMINAR_REGISTRO`

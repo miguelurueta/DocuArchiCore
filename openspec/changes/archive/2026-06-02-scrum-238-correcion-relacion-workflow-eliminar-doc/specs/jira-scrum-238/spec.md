@@ -23,6 +23,21 @@ DeleteDocumento workflow blocking MUST be based on `dat_adic_tar{nombreRuta}` fu
 - **THEN** the resolver queries `dat_adic_tar{nombreRuta}` using `INICIO_TAREAS_WORKFLOW_ID_TAREA = idTareaWorkflow`
 - **AND** uses `RADICADO`, `ID_IMAGEN`, and `ID_GABINETE` from that row to determine workflow relation state
 
+#### Scenario: Later non-workflow log does not hide prior workflow task hint
+- **GIVEN** a delete request has `idAlmacen` and `nombreGabinete`
+- **AND** the latest generic `logdocuarchi` row does not have `ID_TAREA_WF > 0`
+- **AND** an older relevant `logdocuarchi` row for the same document and same gabinete has `ID_TAREA_WF > 0`
+- **WHEN** the delete snapshot resolves workflow context
+- **THEN** it uses the latest relevant workflow log filtered by `id_tran`, `GABINETE`, and `ID_TAREA_WF > 0`
+- **AND** it validates that task against `dat_adic_tar{nombreRuta}`
+
+#### Scenario: No relevant workflow task hint avoids route-table scan
+- **GIVEN** a delete request has `idAlmacen` and `nombreGabinete`
+- **AND** no `logdocuarchi` row for that document and gabinete has `ID_TAREA_WF > 0`
+- **WHEN** workflow relation is resolved
+- **THEN** the workflow rule allows the request to continue
+- **AND** the implementation does not scan workflow route tables by `ID_IMAGEN`
+
 ### Requirement: Principal workflow document blocking
 The workflow rule MUST block only when the document is the principal workflow image and deletion cannot safely maintain the workflow relation.
 
@@ -53,6 +68,21 @@ The workflow rule MUST block only when the document is the principal workflow im
 - **WHEN** the workflow delete restriction is evaluated
 - **THEN** deletion is blocked with `DELETE_WORKFLOW_BLOCKED`
 - **AND** the message explains that the principal workflow document must be deleted from module `WORKFLOW`
+
+#### Scenario: Workflow-related document from non-WORKFLOW source blocks
+- **GIVEN** a functional workflow relation row exists in `dat_adic_tar{nombreRuta}`
+- **AND** `sourceModule` is not `WORKFLOW`
+- **AND** the user does not have gabinete master delete permission
+- **WHEN** the workflow delete restriction is evaluated
+- **THEN** deletion is blocked with `DELETE_WORKFLOW_BLOCKED`
+- **AND** the message explains that a workflow-related document must be deleted from module `WORKFLOW`
+
+#### Scenario: Workflow-related document from non-WORKFLOW source allows gabinete master override
+- **GIVEN** a functional workflow relation row exists in `dat_adic_tar{nombreRuta}`
+- **AND** `sourceModule` is not `WORKFLOW`
+- **AND** the user has gabinete master delete permission
+- **WHEN** the workflow delete restriction is evaluated
+- **THEN** the workflow relation source-module restriction allows the request to continue
 
 ### Requirement: Workflow replacement update
 When a principal workflow document is deleted from `sourceModule=WORKFLOW` and a valid replacement exists, the delete flow MUST update the workflow relation to the replacement document inside the delete transaction.
@@ -134,6 +164,23 @@ Workflow relation resolution and replacement update MUST log structured operatio
 - **THEN** the API returns a controlled failure response
 - **AND** the public response does not include a stack trace
 - **AND** technical details are captured in structured logs
+
+### Requirement: Delete audit log values remain legacy-compatible
+When SCRUM-238 deletes any document through StorageEngineV2, the `logdocuarchi` row MUST preserve the legacy audit values expected by operations, regardless of `sourceModule`.
+
+#### Scenario: Delete audit row stores operator, gabinete, physical route, and operation label
+- **GIVEN** a document is deleted from any supported source module
+- **AND** the authenticated token has login `LUZ.AGUILERA`
+- **AND** the delete context is `nombreGabinete = contabil`, `disco = 7`, `carpeta = 97`, and `idAlmacen = 16159`
+- **WHEN** the delete transaction inserts `logdocuarchi`
+- **THEN** `USER_OPER = LUZ.AGUILERA`
+- **AND** `GABINETE = CONTABIL`
+- **AND** `RUT_DOCU = D:/imagenes/discos/CONTABIL7/00097/DIG00016159.PDF`
+- **AND** `desc_op = Eliminar`
+- **AND** `TIPOLOGIA_DOCUMENTAL` stores TRD data from `registro_producion_documental.DESCRIPCION_TIPO_DOCUMENTO` when available
+- **AND** falls back to `registro_producion_documental.ID_TIPO_DOCUMENTO` or `<gabinete>.TIPODOCUMENTO`
+- **AND** never stores `<gabinete>.DBT` values such as `-2`
+- **AND** module trace columns such as `MODULO_REGISTRO`, `ID_TAREA_WF`, `ID_RUTA_WF`, and `USER_PROPIETARIO` remain populated when available
 
 ### Requirement: Existing technical documentation is kept current
 SCRUM-238 MUST update the existing DeleteDocumento StorageEngine technical documentation and final architecture diagrams, not only create a ticket-specific note.
