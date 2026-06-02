@@ -29,3 +29,28 @@
 - Integración transaccional DB.
 - Integración fase física FS/XML.
 - Compensación post-commit.
+
+## Extension SCRUM-238 - Pruebas workflow/permisos
+
+Casos agregados al set actual:
+
+- Relacion workflow funcional desde modulo externo sin master -> `DELETE_WORKFLOW_BLOCKED`.
+- Relacion workflow funcional desde modulo externo con `MASTER_ELIMINAR_REGISTRO` -> permite continuar.
+- Relacion workflow funcional desde `WORKFLOW` -> permite si no es principal bloqueante.
+- Documento principal workflow sin sustituto -> `DELETE_WORKFLOW_BLOCKED`.
+- Documento principal workflow con sustituto desde `WORKFLOW` -> `200` y update de `dat_adic_tar{nombreRuta}.ID_IMAGEN`.
+- Auditoria `logdocuarchi.TIPOLOGIA_DOCUMENTAL` usa TRD/inventario o `TIPODOCUMENTO`, nunca `DBT`.
+
+Ejecucion reciente:
+
+```powershell
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj -c Release --filter "DeleteWorkflowStateRuleTests|DeleteSnapshotWorkflowStatePreservationTests|WorkflowDeleteRelationResolverTests" --no-restore
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj -c Release --filter "StorageDeleteWriteRepositoryTests|StorageDeleteTransactionCoordinatorTests|StorageDeleteRestrictionDataProviderPermissionTests|DeleteWorkflowStateRuleTests|WorkflowDeleteRelationResolverTests" --no-restore
+```
+
+Resultados:
+
+- Focal workflow: `15/15` OK.
+- Set amplio delete: `42/42` OK.
+- E2E `16163` desde `GD_PRODUCCION`: `409 DELETE_WORKFLOW_BLOCKED`.
+- E2E `16163` desde `WORKFLOW`: `200 DELETE_OK`, reemplazo `16163 -> 16164`.

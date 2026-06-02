@@ -114,6 +114,7 @@ namespace TramiteDiasVencimiento.Tests
             Assert.False(string.IsNullOrWhiteSpace(capturedRequest!.RequestId));
             Assert.Equal("GAB1", capturedRequest.NombreGabinete);
             Assert.Equal("GD_PRODUCCION", capturedRequest.SourceModule);
+            Assert.Equal("WF", capturedRequest.WorkflowDbAlias);
         }
 
         [Fact]
@@ -209,6 +210,11 @@ namespace TramiteDiasVencimiento.Tests
             {
                 HttpContext = new DefaultHttpContext()
             };
+            controller.ControllerContext.HttpContext.User = new System.Security.Claims.ClaimsPrincipal(
+                new System.Security.Claims.ClaimsIdentity(
+                [
+                    new System.Security.Claims.Claim("defaulaliaswf", "WF")
+                ]));
 
             return controller;
         }

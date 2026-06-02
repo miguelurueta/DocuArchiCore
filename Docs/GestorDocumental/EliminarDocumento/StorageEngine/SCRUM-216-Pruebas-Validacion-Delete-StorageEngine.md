@@ -58,7 +58,7 @@ Cobertura SCRUM-221:
 1. WORKFLOW + master delete = allow.
 2. WORKFLOW + owner==login = allow.
 3. WORKFLOW + owner!=login = `DELETE_FORBIDDEN_OWNER`.
-4. WORKFLOW + workflow activo = allow en ownership (bloqueo delegado a regla workflow).
+4. WORKFLOW + relacion workflow funcional = allow en ownership si owner/master aplica; bloqueo de relacion/reemplazo delegado a regla workflow.
 5. Delegación provider de `GetGabineteOwnerByIdAsync`.
 6. Resolución de login claim por `GetCurrentLogin()`.
 

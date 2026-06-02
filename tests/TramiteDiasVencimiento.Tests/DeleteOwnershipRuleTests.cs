@@ -170,9 +170,54 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task ShouldAllow_WhenSourceModuleIsWorkflow_AndWorkflowActive()
+        public async Task ShouldBlock_WhenSourceModuleIsWorkflow_AndWorkflowActive_AndOwnerDiffersFromLogin()
         {
             var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
+            provider.Setup(x => x.HasMasterDeleteByGabineteAsync(99, "GAB1", "DA", default))
+                .ReturnsAsync(false);
+            provider.Setup(x => x.GetCurrentLogin())
+                .Returns("usuario1");
+            provider.Setup(x => x.GetGabineteOwnerByIdAsync("GAB1", 1, "DA", default))
+                .ReturnsAsync("OTROUSUARIO");
+
+            var rule = new DeleteOwnershipRule(provider.Object);
+
+            var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
+            {
+                IdAlmacen = 1,
+                NombreGabinete = "GAB1",
+                SourceModule = DeleteSourceModuleCatalog.Workflow,
+                UsuarioId = 99,
+                DefaultDbAlias = "DA",
+                RequestId = "req-1",
+                Snapshot = new StorageDeleteSnapshot
+                {
+                    IdAlmacen = 1,
+                    NombreGabinete = "GAB1",
+                    Disco = 1,
+                    Carpeta = 1,
+                    Paginas = 1,
+                    IdTareaWorkflow = 44
+                }
+            });
+
+            Assert.False(result.CanDelete);
+            Assert.Contains(result.Errors, e => e.Code == "DELETE_FORBIDDEN_OWNER");
+            provider.Verify(x => x.HasMasterDeleteByGabineteAsync(99, "GAB1", "DA", default), Times.Once);
+            provider.Verify(x => x.GetGabineteOwnerByIdAsync("GAB1", 1, "DA", default), Times.Once);
+        }
+
+        [Fact]
+        public async Task ShouldAllow_WhenSourceModuleIsWorkflow_AndWorkflowActive_AndOwnerMatchesLogin()
+        {
+            var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
+            provider.Setup(x => x.HasMasterDeleteByGabineteAsync(99, "GAB1", "DA", default))
+                .ReturnsAsync(false);
+            provider.Setup(x => x.GetCurrentLogin())
+                .Returns("usuario1");
+            provider.Setup(x => x.GetGabineteOwnerByIdAsync("GAB1", 1, "DA", default))
+                .ReturnsAsync("USUARIO1");
+
             var rule = new DeleteOwnershipRule(provider.Object);
 
             var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
@@ -195,7 +240,9 @@ namespace TramiteDiasVencimiento.Tests
             });
 
             Assert.True(result.CanDelete);
-            provider.Verify(x => x.HasMasterDeleteByGabineteAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), default), Times.Never);
+            Assert.Empty(result.Errors);
+            provider.Verify(x => x.HasMasterDeleteByGabineteAsync(99, "GAB1", "DA", default), Times.Once);
+            provider.Verify(x => x.GetGabineteOwnerByIdAsync("GAB1", 1, "DA", default), Times.Once);
         }
 
         [Fact]

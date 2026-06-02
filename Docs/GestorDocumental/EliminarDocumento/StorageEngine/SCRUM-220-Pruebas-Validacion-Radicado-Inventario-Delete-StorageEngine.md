@@ -9,7 +9,7 @@
 
 ### DeleteRadicadoInventarioRule
 - Allow cuando snapshot es nulo.
-- Allow cuando workflow esta activo (`IdTareaWorkflow > 0`) para evitar doble bloqueo.
+- Allow cuando existe relacion workflow funcional ya resuelta por SCRUM-238 para evitar doble bloqueo con `DeleteWorkflowStateRule`.
 - Allow cuando usuario tiene master delete por gabinete.
 - Block cuando no es master y hay inventario con radicado.
 - Allow cuando no hay inventario.

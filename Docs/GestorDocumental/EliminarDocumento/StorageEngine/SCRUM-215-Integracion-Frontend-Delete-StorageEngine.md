@@ -62,6 +62,15 @@ Se conserva la forma base:
 4. `DELETE_WORKFLOW_BLOCKED`
 5. `DELETE_RADICADO_INVENTORY_BLOCKED`
 
+### Nota para `DELETE_WORKFLOW_BLOCKED`
+Este codigo puede aparecer por tres causales funcionales:
+
+1. El documento tiene relacion real en `dat_adic_tar{nombreRuta}` y se intento eliminar desde un modulo distinto a `WORKFLOW`.
+2. El documento es principal workflow y no existe sustituto valido para reemplazar `ID_IMAGEN`.
+3. El documento es principal workflow con sustituto, pero el request no viene desde `sourceModule=WORKFLOW`.
+
+Para UI, el mensaje debe venir de `errors[0].UserMessage`. No debe inferirse solo como "workflow activo".
+
 ## Causales físicas/compensación
 1. `DEL-FS-COMPENSATION-PERSISTED`
 2. `DEL-FS-COMPENSATION-FAILED`

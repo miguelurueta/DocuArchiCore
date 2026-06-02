@@ -7,6 +7,9 @@ sequenceDiagram
     participant API as DeleteDocumentoController
     participant UC as EliminarDocumentoUseCase
     participant RP as RestrictionPipeline
+    participant DP as RestrictionDataProvider
+    participant WFR as WorkflowDeleteRelationResolver
+    participant WFRR as WorkflowDeleteRelationRepository
     participant ORQ as StorageDeleteOrchestrator
     participant TX as TransactionCoordinator
     participant FS as PhysicalExecutor
@@ -21,6 +24,12 @@ sequenceDiagram
         API->>UC: ExecuteAsync(StorageDeleteRequest)
         UC->>UC: Build restriction context + requestId
         UC->>RP: EvaluateAsync(context)
+        RP->>DP: ResolveSnapshotAsync(context)
+        DP->>WFR: ResolveAsync(context, workflowLog)
+        WFR->>WFRR: ResolveRelationAsync(idAlmacen,gabinete,tarea,ruta)
+        WFRR-->>WFR: WorkflowDeleteRelationState
+        WFR-->>DP: relation state + replacement update flag
+        DP-->>RP: StorageDeleteSnapshot enriquecido
 
         alt Restricción bloquea
             RP-->>UC: CanDelete=false + code
@@ -32,6 +41,9 @@ sequenceDiagram
             UC->>ORQ: ExecuteAsync(context)
 
             ORQ->>TX: ExecuteAsync(context)
+            opt WORKFLOW principal con sustituto
+                TX->>WFRR: UpdateWorkflowReplacementAsync(ID_IMAGEN=sustituto)
+            end
             alt Error transaccional DB
                 TX-->>ORQ: Fail(DELETE_DB_*)
                 ORQ-->>UC: Fail

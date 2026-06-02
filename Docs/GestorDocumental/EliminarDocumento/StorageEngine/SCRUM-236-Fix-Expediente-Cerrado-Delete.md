@@ -182,6 +182,10 @@ errors[1].Message: Documento asociado a expediente cerrado o inactivo. Eliminaci
 
 Nota: el caso equivalente tambien tiene workflow activo; por compatibilidad no se cambio el orden del pipeline, por eso el mensaje principal conserva `DELETE_WORKFLOW_BLOCKED`, pero el bloqueo de expediente cerrado aparece correctamente en `errors[]`.
 
+Nota SCRUM-238: la expresion "workflow activo" en esta evidencia historica debe
+leerse como relacion workflow funcional confirmada por `dat_adic_tar{nombreRuta}`.
+`logdocuarchi.ID_TAREA_WF` por si solo ya no es fuente suficiente para bloquear.
+
 ## Riesgos residuales
 
 - Si un documento historico no tiene fila en `registro_producion_documental`, la regla de expediente no bloquea. Esto es intencional para no convertir ausencia de metadata productiva en bloqueo.

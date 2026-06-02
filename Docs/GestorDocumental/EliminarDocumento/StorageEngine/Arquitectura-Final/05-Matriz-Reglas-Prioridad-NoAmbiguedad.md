@@ -17,10 +17,37 @@
 ## Dueño único por causal
 1. Documento compartido activo -> `DeleteSharedDocumentRule`.
 2. Producción + radicado activo -> `DeleteProductionRadicadoRule`.
-3. Workflow activo -> `DeleteWorkflowStateRule`.
+3. Relacion workflow funcional y reemplazo workflow -> `DeleteWorkflowStateRule`.
 4. Ownership por módulo -> `DeleteOwnershipRule`.
 
 ## Regla de no ambigüedad
 1. La causal no debe tener dos códigos distintos.
 2. La causal no debe bloquear en dos reglas dueñas simultáneamente.
 3. Cualquier nueva regla debe declarar su causal y su code estable.
+
+## Matriz profesional de permisos y jerarquias
+
+| Prioridad | Regla | Codigo | GD_PRODUCCION | WORKFLOW | DA_CONSULTA_LIBRE | Override |
+|---:|---|---|---|---|---|---|
+| 10 | Documento no existe | `DELETE_NOT_FOUND` | bloquea | bloquea | bloquea | Ninguno |
+| 20 | Ya eliminado | `DELETE_ALREADY_REMOVED` | bloquea | bloquea | bloquea | Ninguno |
+| 25 | Compartido activo | `DEL-BIZ-SHARED-ACTIVE` | bloquea | bloquea | bloquea | Ninguno |
+| 27 | Produccion/radicado activo | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | bloquea | no aplica | no aplica | Ninguno |
+| 30 | Permiso modulo / ownership | `DELETE_FORBIDDEN_OWNER` | requiere `GA_ELIMINA_DOCUMENTOS` | propietario o `MASTER_ELIMINAR_REGISTRO` | no aplica | Segun modulo |
+| 35 | Permiso gabinete DA | `DELETE_FORBIDDEN_OWNER` | no aplica | no aplica | `ELIMINAR_REGISTRO` o `MASTER_ELIMINAR_REGISTRO` | `MASTER_ELIMINAR_REGISTRO` |
+| 40 | Relacion workflow funcional desde modulo externo | `DELETE_WORKFLOW_BLOCKED` | bloquea | no aplica | bloquea | `MASTER_ELIMINAR_REGISTRO` |
+| 40 | Principal workflow sin sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea | bloquea | bloquea | Ninguno |
+| 40 | Principal workflow con sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea si externo | permite y reemplaza | bloquea si externo | `MASTER_ELIMINAR_REGISTRO` para origen externo |
+| 45 | Inventario/radicado | `DELETE_RADICADO_INVENTORY_BLOCKED` | bloquea | no aplica | no aplica | `MASTER_ELIMINAR_REGISTRO` |
+| 50 | Expediente cerrado | `DELETE_EXPEDIENTE_BLOCKED` | bloquea | bloquea | bloquea | Ninguno |
+| 55 | Documento firmado | `DELETE_SIGNED_DOCUMENT_BLOCKED` | bloquea | bloquea | bloquea | `gd.firma.master.elimina.documento` |
+| 56 | Versiones firmadas | `DELETE_SIGNED_VERSIONS_BLOCKED` | bloquea | bloquea | bloquea | `gd.firma.master.elimina.documento` |
+| 60 | Snapshot inconsistente | `DELETE_SNAPSHOT_INCONSISTENT` | bloquea | bloquea | bloquea | Ninguno |
+
+## Reglas de precedencia
+
+1. Integridad global siempre gana sobre permisos.
+2. `WORKFLOW` gana sobre modulos externos cuando existe fila funcional en `dat_adic_tar{nombreRuta}`.
+3. `MASTER_ELIMINAR_REGISTRO` es override de gabinete, no permiso global absoluto.
+4. `gd.firma.master.elimina.documento` solo anula firma; no anula expediente, workflow sin sustituto, compartidos ni inexistencia.
+5. Si una regla anterior bloquea, el codigo visible principal corresponde a esa regla por `Order`.
