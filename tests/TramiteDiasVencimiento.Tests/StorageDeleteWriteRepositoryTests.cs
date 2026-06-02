@@ -150,16 +150,15 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task AnnulInventarioAsync_ShouldUpdateEstadoEliminaProduccionDocumental()
+        public async Task DeleteProduccionDocumentalAsync_ShouldDeleteRegistroProduccionDocumental()
         {
             var dapper = new Mock<IDapperCrudEngine>();
             QueryOptions? captured = null;
-            dapper.Setup(x => x.UpdateBeginTransAsync(
+            dapper.Setup(x => x.DeleteBeginTransAsync<object>(
                     It.IsAny<QueryOptions>(),
                     It.IsAny<IDbConnection>(),
-                    It.IsAny<IDbTransaction>(),
-                    It.IsAny<string>()))
-                .Callback<QueryOptions, IDbConnection, IDbTransaction, string>((q, _, _, _) => captured = q)
+                    It.IsAny<IDbTransaction>()))
+                .Callback<QueryOptions, IDbConnection, IDbTransaction>((q, _, _) => captured = q)
                 .ReturnsAsync(new QueryResult<bool>
                 {
                     Success = true,
@@ -169,7 +168,7 @@ namespace TramiteDiasVencimiento.Tests
                 });
 
             var repo = new StorageDeleteWriteRepository(dapper.Object, Mock.Of<ILogDocuarchiRepository>());
-            var rows = await repo.AnnulInventarioAsync(
+            var rows = await repo.DeleteProduccionDocumentalAsync(
                 777,
                 MockOpenConnection().Object,
                 Mock.Of<IDbTransaction>());
@@ -178,7 +177,12 @@ namespace TramiteDiasVencimiento.Tests
             Assert.NotNull(captured);
             Assert.Equal("registro_producion_documental", captured!.TableName);
             Assert.Equal(777L, captured.Filters["ID_REGISTRO_PRODUCION_DOCUMENTAL"]);
-            Assert.Equal(1, captured.UpdateValues["ESTADO_ELIMINA_PRODUCION_DOCUMENTAL"]);
+            Assert.Empty(captured.UpdateValues);
+            dapper.Verify(x => x.UpdateBeginTransAsync(
+                It.IsAny<QueryOptions>(),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>(),
+                It.IsAny<string>()), Times.Never);
         }
 
         [Fact]

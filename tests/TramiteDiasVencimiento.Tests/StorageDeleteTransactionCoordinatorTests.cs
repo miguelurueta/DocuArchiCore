@@ -186,7 +186,7 @@ namespace TramiteDiasVencimiento.Tests
                     IdExpediente = 77,
                     NumeroFolios = 5
                 });
-            writeRepo.Setup(x => x.AnnulInventarioAsync(501, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.DeleteProduccionDocumentalAsync(501, conn.Object, tx.Object)).ReturnsAsync(1);
             writeRepo.Setup(x => x.DeleteIndiceElectronicoByInventarioAsync(501, conn.Object, tx.Object)).ReturnsAsync(1);
             writeRepo.Setup(x => x.LockExpedienteAsync(77, conn.Object, tx.Object))
                 .ReturnsAsync(new StorageDeleteLockedExpedienteRow
