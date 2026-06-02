@@ -395,3 +395,56 @@ Conclusion:
 - La validacion E2E de persistencia de auditoria despues de Delete queda dependiente de una semilla de negocio eliminable.
 - La cobertura unitaria/integracion ya valida que `IStorageDeleteWriteRepository` normaliza `MODULO_REGISTRO` a `PRODUCCION`, `DOCUARCHI` y `WORKFLOW`.
 - E2E confirma compatibilidad de entrada y bloqueos, pero no una eliminacion efectiva por restricciones del dataset disponible.
+
+## EliminarDocumento - 15991 - intento de eliminacion efectiva PRODUCCION
+
+Fecha: 2026-06-02
+
+Objetivo:
+
+- Probar el documento `15991` entregado por usuario como candidato para cerrar la evidencia E2E de persistencia `logdocuarchi.MODULO_REGISTRO=PRODUCCION` despues de Delete.
+
+Input:
+
+- Fixture: `Tools/e2e-agent/fixtures/scrum-243-delete-15991-produccion.inputs.json`
+- `idAlmacen`: `15991`
+- `nombreGabinete`: `CONTABIL`
+- `sourceModule`: `PRODUCCION`
+
+Ejecucion real:
+
+- Reporte JSON: `Tools/e2e-agent/reports/api-e2e-auto-20260602T222254Z-eliminar-documento/api-e2e-auto-20260602T222254Z.summary.json`
+- Reporte HTML: `Tools/e2e-agent/reports/api-e2e-auto-20260602T222254Z-eliminar-documento/api-e2e-auto-20260602T222254Z.report.html`
+- Resultado agente: `passed`
+- HTTP API: `409`
+- Clasificacion agente: `business_or_validation`
+- Ruta resuelta: `/api/gestor-documental/eliminar-documento/15991?nombreGabinete=CONTABIL&sourceModule=PRODUCCION`
+
+Respuesta tecnica capturada:
+
+```json
+{
+  "success": false,
+  "message": "Delete blocked: DELETE_RADICADO_INVENTORY_BLOCKED | requestId=072055a064d14fd59caa80111dd87c3f | Documento relacionado a inventario con radicado. Eliminación bloqueada.",
+  "data": null,
+  "meta": {
+    "Status": "business",
+    "RequestId": "072055a064d14fd59caa80111dd87c3f"
+  },
+  "errors": [
+    {
+      "Type": "Business",
+      "Code": "DELETE_RADICADO_INVENTORY_BLOCKED",
+      "Message": "Documento relacionado a inventario con radicado. Eliminación bloqueada.",
+      "UserMessage": "Documento relacionado a inventario con radicado. Eliminación bloqueada.",
+      "Field": "idAlmacen"
+    }
+  ]
+}
+```
+
+Conclusion:
+
+- `15991` no permite validar persistencia de auditoria de Delete porque la eliminacion se bloquea antes de la transaccion.
+- El bloqueo corresponde a inventario/radicado, no a normalizacion de modulo.
+- La tarea `10.6` sigue requiriendo un documento semilla eliminable o un usuario/contexto con override autorizado para `DELETE_RADICADO_INVENTORY_BLOCKED`.
