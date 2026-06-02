@@ -121,3 +121,22 @@ The implementation MUST document the official module matrix, legacy aliases, Del
 #### Scenario: Reviewer opens technical documentation
 - **WHEN** a reviewer opens SCRUM-243 documentation
 - **THEN** it explains official modules, aliases, `sourceModule` vs `MODULO_REGISTRO`, matrices, risks, and tests
+
+#### Scenario: Existing Delete documentation is updated
+- **WHEN** a reviewer opens existing Delete StorageEngine documentation
+- **THEN** it no longer presents `DA_CONSULTA_LIBRE` or `GD_PRODUCCION` as canonical module names
+- **AND** it documents `DOCUARCHI` as the official replacement for the legacy consulta libre behavior
+- **AND** it documents `PRODUCCION` as the official replacement for the legacy production behavior
+- **AND** it documents `RADICACION` as invalid for Delete
+
+#### Scenario: Existing audit documentation is updated
+- **WHEN** a reviewer opens existing `logdocuarchi` or almacenamiento workflow documentation
+- **THEN** new audit writes are described as persisting official module names only
+- **AND** legacy aliases are described only as accepted historical or input compatibility values
+- **AND** historical rows are explicitly documented as not migrated by SCRUM-243
+
+#### Scenario: Reemplazo and Radicacion documentation are aligned
+- **WHEN** a reviewer opens Reemplazo PDF or Radicacion technical documentation
+- **THEN** Reemplazo PDF documents that `ModuloRegistro` is normalized and invalid explicit values are rejected
+- **AND** Radicacion documents `RADICACION` as its official audit module
+- **AND** neither document treats free text module names as valid effective audit values

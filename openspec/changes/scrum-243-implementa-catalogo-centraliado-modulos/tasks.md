@@ -11,6 +11,7 @@
 - [x] 2.3 Refinar `specs/jira-scrum-243/spec.md` con escenarios testables.
 - [x] 2.4 Refinar `tasks.md` con fases de implementacion reales.
 - [x] 2.5 Validar OpenSpec con `openspec.cmd validate scrum-243-implementa-catalogo-centraliado-modulos`.
+- [x] 2.6 Reforzar `design.md`, `spec.md` y `tasks.md` para que la actualizacion de documentacion tecnica existente sea obligatoria y verificable.
 
 ## 3. Catalogo Central
 
@@ -85,3 +86,4 @@
 - [ ] 10.3 Ejecutar `dotnet test` o prueba filtrada acordada.
 - [ ] 10.4 Ejecutar `openspec.cmd validate scrum-243-implementa-catalogo-centraliado-modulos`.
 - [ ] 10.5 Documentar evidencia, warnings y riesgos residuales.
+- [ ] 10.6 Validar por busqueda que los documentos actualizados no usen `DA_CONSULTA_LIBRE`, `GD_PRODUCCION`, `Workflow`, `WF` o variantes como valores canonicos nuevos, solo como aliases legacy o historicos.

@@ -23,7 +23,7 @@ Los modulos oficiales son:
 | `DOCUARCHI` | `DOCUARCHI`, `DA_CONSULTA_LIBRE`, `DOCUARCHI CONTENEDOR` |
 | `WORKFLOW` | `WORKFLOW`, `Workflow`, `workflow`, `WORKFLOW DOCUMENTAL`, `WF` |
 | `PRODUCCION` | `PRODUCCION`, `Produccion`, `produccion`, `GD_PRODUCCION`, `GD PRODUCCION`, `-GD PRODUCCION` |
-| `RADICACION` | `RADICACION`, `Radicacion`, `radicacion`, `RADICACION` con acento |
+| `RADICACION` | `RADICACION`, `Radicacion`, `radicacion`, `RADICACIÓN` |
 
 La persistencia nueva debe guardar solo el valor oficial.
 
@@ -204,6 +204,20 @@ Actualizar si aplica:
 - `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/05-Matriz-Reglas-Prioridad-NoAmbiguedad.md`
 - `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-186-Arquitectura-LogdocuarchiWorkflow.md`
 - `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-186-Regresion-Legacy-LogdocuarchiWorkflow.md`
+
+La documentacion tecnica existente que respalda los modulos tocados forma parte del alcance obligatorio, no es opcional. En integracion no deben quedar documentos recomendando valores legacy como canonicos.
+
+Reglas documentales:
+
+- Los ejemplos nuevos deben usar solo `DOCUARCHI`, `WORKFLOW`, `PRODUCCION` y `RADICACION`.
+- `DA_CONSULTA_LIBRE`, `GD_PRODUCCION`, `GD PRODUCCION`, `-GD PRODUCCION`, `Workflow`, `workflow`, `WF` y `WORKFLOW DOCUMENTAL` solo pueden aparecer como aliases legacy aceptados.
+- Las matrices de Delete deben explicar que `DOCUARCHI` conserva la semantica anterior de `DA_CONSULTA_LIBRE`.
+- Las matrices de Delete deben explicar que `PRODUCCION` conserva la semantica anterior de `GD_PRODUCCION`.
+- `RADICACION` debe documentarse como modulo oficial de auditoria/radicacion, pero invalido como `sourceModule` de Delete.
+- Los documentos de `logdocuarchi` deben indicar que nuevas escrituras guardan solo valores oficiales y que historicos no se migran en SCRUM-243.
+- Los documentos de Reemplazo PDF deben indicar que `ModuloRegistro` no es texto libre efectivo: null/vacio usa `DOCUARCHI`, alias valido se normaliza e invalido explicito se rechaza.
+- Los documentos de Almacenamiento Workflow deben seguir mostrando `WORKFLOW` como modulo oficial y deben evitar variantes de casing.
+- Los documentos de Radicacion deben mostrar `RADICACION` como modulo oficial y separado de las reglas funcionales de Delete.
 
 ## Residual Risk
 
