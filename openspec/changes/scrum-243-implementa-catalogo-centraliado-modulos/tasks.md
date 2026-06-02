@@ -69,7 +69,14 @@
 - [ ] 9.3 Incluir diferencia entre `sourceModule` y `MODULO_REGISTRO`.
 - [ ] 9.4 Incluir matriz funcional Delete y matriz de persistencia `logdocuarchi`.
 - [ ] 9.5 Incluir diagrama Mermaid de normalizacion.
-- [ ] 9.6 Actualizar documentacion Delete/Storage si queda obsoleta por `GD_PRODUCCION` o `DA_CONSULTA_LIBRE`.
+- [ ] 9.6 Actualizar `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-215-Implementacion-Detallada-Delete-StorageEngine.md` para reemplazar referencias funcionales obsoletas: `DA_CONSULTA_LIBRE -> DOCUARCHI`, `GD_PRODUCCION -> PRODUCCION`, `WORKFLOW` sin cambio y `RADICACION` invalido para Delete.
+- [ ] 9.7 Actualizar documentacion de arquitectura final de Delete en `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/`, especialmente matrices de reglas, jerarquias, permisos, overrides y sourceModule.
+- [ ] 9.8 Actualizar documentacion de `logdocuarchi` y almacenamiento workflow: `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-186-Arquitectura-LogdocuarchiWorkflow.md` y `SCRUM-186-Regresion-Legacy-LogdocuarchiWorkflow.md`.
+- [ ] 9.9 Actualizar o crear documentacion tecnica para Reemplazo PDF indicando que `ModuloRegistro` acepta aliases validos, no texto libre efectivo, y que invalido explicito se rechaza.
+- [ ] 9.10 Actualizar o crear documentacion tecnica para Radicacion indicando que la auditoria usa `RADICACION` oficial y que no habilita `sourceModule` de Delete.
+- [ ] 9.11 Revisar los documentos tecnicos tocados por SCRUM-238 y SCRUM-215 para que no sigan recomendando consultas, pruebas, ejemplos o matrices con nombres legacy como valores canonicos.
+- [ ] 9.12 Agregar una seccion de compatibilidad historica: no se migran registros viejos de `logdocuarchi`, pero reportes e integraciones deben considerar aliases historicos hasta que exista una migracion de datos separada.
+- [ ] 9.13 Validar que los documentos de integracion usen solo modulos oficiales en ejemplos nuevos: `DOCUARCHI`, `WORKFLOW`, `PRODUCCION`, `RADICACION`.
 
 ## 10. Validation
 
