@@ -1,5 +1,9 @@
 # SCRUM-186 — Regresión Legacy Logdocuarchi Workflow
 
+## Nota SCRUM-243
+
+La equivalencia legacy se mantiene, pero las nuevas escrituras deben usar el modulo oficial `WORKFLOW`. Cualquier variante de casing o alias (`Workflow`, `workflow`, `WF`, `WORKFLOW DOCUMENTAL`) se considera compatibilidad historica o entrada normalizable, no valor canonico nuevo.
+
 ## Equivalencia VB vs C#
 | VB legacy | C# SCRUM-186 |
 |---|---|

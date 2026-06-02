@@ -1,0 +1,17 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenProduccionAlias}}",
+    "nombreGabinete": "CONTABIL",
+    "sourceModule": "GD_PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-243-delete-produccion-alias-{{runId}}-{{virtualUserId}}-{{iteration}}-{{sequence}}"
+  },
+  "notes": [
+    "SCRUM-243 E2E: alias legacy GD_PRODUCCION debe normalizar a PRODUCCION.",
+    "Requiere documento semilla eliminable del gabinete CONTABIL."
+  ]
+}

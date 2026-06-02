@@ -235,6 +235,51 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Contains("ID=16159", captured.Campos);
         }
 
+        [Theory]
+        [InlineData("GD_PRODUCCION", "PRODUCCION")]
+        [InlineData("DA_CONSULTA_LIBRE", "DOCUARCHI")]
+        [InlineData("Workflow", "WORKFLOW")]
+        public async Task InsertDeleteLogAsync_ShouldNormalizeModuloRegistro(string sourceModule, string expectedModulo)
+        {
+            var dapper = new Mock<IDapperCrudEngine>();
+            var logRepo = new Mock<ILogDocuarchiRepository>();
+            MiApp.Models.Models.GestorDocumental.Common.Audit.LogDocuarchiEntryModel? captured = null;
+
+            logRepo.Setup(x => x.InsertBeginTransAsync(
+                    It.IsAny<MiApp.Models.Models.GestorDocumental.Common.Audit.LogDocuarchiEntryModel>(),
+                    It.IsAny<IDbConnection>(),
+                    It.IsAny<IDbTransaction>(),
+                    It.IsAny<string>()))
+                .Callback<MiApp.Models.Models.GestorDocumental.Common.Audit.LogDocuarchiEntryModel, IDbConnection, IDbTransaction, string>((m, _, _, _) => captured = m)
+                .ReturnsAsync(1);
+
+            var repo = new StorageDeleteWriteRepository(dapper.Object, logRepo.Object);
+            await repo.InsertDeleteLogAsync(
+                BuildSnapshot(),
+                new StorageDeleteRestrictionContext
+                {
+                    IdAlmacen = 10,
+                    NombreGabinete = "GAB1",
+                    SourceModule = sourceModule,
+                    UsuarioId = 33,
+                    UsuarioLogin = "LUZ.AGUILERA",
+                    DefaultDbAlias = "DA",
+                    RequestId = "req-1"
+                },
+                new StorageDeleteLockedDocumentRow
+                {
+                    IdAlmacen = 10,
+                    Disco = 1,
+                    Carpeta = 5,
+                    Paginas = 2
+                },
+                MockOpenConnection().Object,
+                Mock.Of<IDbTransaction>());
+
+            Assert.NotNull(captured);
+            Assert.Equal(expectedModulo, captured!.ModuloRegistro);
+        }
+
         private static StorageDeleteSnapshot BuildSnapshot()
         {
             return new StorageDeleteSnapshot

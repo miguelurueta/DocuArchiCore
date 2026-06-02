@@ -1,12 +1,24 @@
 # Matriz Reglas, Prioridad y No Ambigüedad
 
+## Nota SCRUM-243
+
+Los valores canonicos de `sourceModule` para Delete son `DOCUARCHI`, `WORKFLOW` y `PRODUCCION`. `RADICACION` es modulo oficial de auditoria/radicacion, pero no es valido para Delete.
+
+Aliases legacy aceptados:
+
+- `DA_CONSULTA_LIBRE` -> `DOCUARCHI`
+- `GD_PRODUCCION`, `GD PRODUCCION`, `-GD PRODUCCION` -> `PRODUCCION`
+- `Workflow`, `workflow`, `WF`, `WORKFLOW DOCUMENTAL` -> `WORKFLOW`
+
+Las matrices siguientes conservan referencias legacy por trazabilidad historica; para integraciones nuevas deben usarse nombres oficiales.
+
 ## Orden de ejecución
 1. `10` `DeleteDocumentExistsRule` -> `DELETE_NOT_FOUND`
 2. `20` `DeleteAlreadyRemovedRule` -> `DELETE_ALREADY_REMOVED`
 3. `25` `DeleteSharedDocumentRule` -> `DEL-BIZ-SHARED-ACTIVE`
 4. `27` `DeleteProductionRadicadoRule` -> `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`
 5. `30` `DeleteOwnershipRule` -> `DELETE_FORBIDDEN_OWNER`
-6. `35` `DeleteDocuarchiGabinetePermissionRule` -> `DELETE_FORBIDDEN_OWNER` (`DA_CONSULTA_LIBRE`)
+6. `35` `DeleteDocuarchiGabinetePermissionRule` -> `DELETE_FORBIDDEN_OWNER` (`DOCUARCHI`; alias legacy `DA_CONSULTA_LIBRE`)
 7. `40` `DeleteWorkflowStateRule` -> `DELETE_WORKFLOW_BLOCKED`
 8. `45` `DeleteRadicadoInventarioRule` -> `DELETE_RADICADO_INVENTORY_BLOCKED`
 9. `50` `DeleteExpedienteStateRule` -> `DELETE_EXPEDIENTE_BLOCKED`
@@ -27,14 +39,14 @@
 
 ## Matriz profesional de permisos y jerarquias
 
-| Prioridad | Regla | Codigo | GD_PRODUCCION | WORKFLOW | DA_CONSULTA_LIBRE | Override |
+| Prioridad | Regla | Codigo | PRODUCCION | WORKFLOW | DOCUARCHI | Override |
 |---:|---|---|---|---|---|---|
 | 10 | Documento no existe | `DELETE_NOT_FOUND` | bloquea | bloquea | bloquea | Ninguno |
 | 20 | Ya eliminado | `DELETE_ALREADY_REMOVED` | bloquea | bloquea | bloquea | Ninguno |
 | 25 | Compartido activo | `DEL-BIZ-SHARED-ACTIVE` | bloquea | bloquea | bloquea | Ninguno |
 | 27 | Produccion/radicado activo | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | bloquea | no aplica | no aplica | Ninguno |
 | 30 | Permiso modulo / ownership | `DELETE_FORBIDDEN_OWNER` | requiere `GA_ELIMINA_DOCUMENTOS` | propietario o `MASTER_ELIMINAR_REGISTRO` | no aplica | Segun modulo |
-| 35 | Permiso gabinete DA | `DELETE_FORBIDDEN_OWNER` | no aplica | no aplica | `ELIMINAR_REGISTRO` o `MASTER_ELIMINAR_REGISTRO` | `MASTER_ELIMINAR_REGISTRO` |
+| 35 | Permiso gabinete DocuArchi | `DELETE_FORBIDDEN_OWNER` | no aplica | no aplica | `ELIMINAR_REGISTRO` o `MASTER_ELIMINAR_REGISTRO` | `MASTER_ELIMINAR_REGISTRO` |
 | 40 | Relacion workflow funcional desde modulo externo | `DELETE_WORKFLOW_BLOCKED` | bloquea | no aplica | bloquea | `MASTER_ELIMINAR_REGISTRO` |
 | 40 | Principal workflow sin sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea | bloquea | bloquea | Ninguno |
 | 40 | Principal workflow con sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea si externo | permite y reemplaza | bloquea si externo | `MASTER_ELIMINAR_REGISTRO` para origen externo |

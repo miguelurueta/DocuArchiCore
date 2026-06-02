@@ -13,6 +13,40 @@ namespace TramiteDiasVencimiento.Tests;
 
 public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
 {
+    [Theory]
+    [InlineData("RADICACION")]
+    [InlineData("Radicacion")]
+    [InlineData("RADICACIÓN")]
+    public void RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(string moduloRegistro)
+    {
+        var builder = new RegistroLogRespuestalBuilder();
+
+        var result = builder.Build(
+            idRespuesta: 1,
+            idUsuarioRadicador: 2,
+            idUsuarioGestion: 3,
+            ipUsuario: "127.0.0.1",
+            moduloRegistro: moduloRegistro,
+            userOper: "LUZ.AGUILERA");
+
+        var modulo = result.Campos.Single(c => c.Candidatos.Contains("MODULO_REGISTRO"));
+        Assert.Equal("RADICACION", modulo.Valor);
+    }
+
+    [Fact]
+    public void RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo()
+    {
+        var builder = new RegistroLogRespuestalBuilder();
+
+        Assert.Throws<InvalidOperationException>(() => builder.Build(
+            idRespuesta: 1,
+            idUsuarioRadicador: 2,
+            idUsuarioGestion: 3,
+            ipUsuario: "127.0.0.1",
+            moduloRegistro: "WORKFLOW",
+            userOper: "LUZ.AGUILERA"));
+    }
+
     [Fact]
     public async Task RegistrarRadicacionEntranteAsync_CuandoTodoOk_ConfirmaCommit()
     {

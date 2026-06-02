@@ -1,0 +1,91 @@
+{
+  "runId": "scrum-243-almacenamiento-contabil",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "SCRUM-243 E2E almacenamiento con datos contabil entregados por usuario.",
+    "Usa fixture local small.pdf para upload temporal y POST final de almacenamiento."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "small.pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "CONTABIL",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "Comprobante De Egreso",
+    "RequestId": "scrum-243-almacenamiento-contabil-{{runId}}-{{sequence}}",
+    "Documentos": [
+      {
+        "IdDocumento": "15416",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "small.pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "CamposIndexacion": [
+      {
+        "NombreCampo": "NIT",
+        "Valor": "9097497-3",
+        "EsObligatorio": true
+      },
+      {
+        "NombreCampo": "ENLASE",
+        "Valor": "2600466700019",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "BENEFICIARIO",
+        "Valor": "Miguel Angel Urueta Miranda",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "NUMERORADICA",
+        "Valor": "2600466700019",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "EXPEDIENTE",
+        "Valor": "EGRESOS 2026 ABRIL",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "NOMBRESERIE",
+        "Valor": "COMPROBANTES",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "NOMBRESUBSERIE",
+        "Valor": "Comprobantes De Egresos",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "TIPODOCUMENTO",
+        "Valor": "Comprobante De Egreso",
+        "EsObligatorio": false
+      }
+    ],
+    "Inventario": {
+      "IdUsuarioGestion": 169,
+      "IdEmpresa": 1,
+      "Radicado": "2600466700019",
+      "FechaElaboracion": "2026-04-20"
+    },
+    "Trd": {
+      "IdArea": 49,
+      "IdSerie": 5,
+      "IdSubSerie": 9,
+      "IdTipoDocumento": 43
+    },
+    "Expediente": {
+      "IdExpediente": 575,
+      "IdTipoExpediente": 6,
+      "IdClaseDocumento": 10
+    },
+    "NumeroPaginasDeclaradas": 1
+  },
+  "payloadOverrides": {}
+}

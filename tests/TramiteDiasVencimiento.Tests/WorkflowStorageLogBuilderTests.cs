@@ -26,6 +26,7 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal("Registra", model.DescOp);
             Assert.Equal("user-1", model.UserOper);
             Assert.Equal("gab", model.Gabinete);
+            Assert.Equal("WORKFLOW", model.ModuloRegistro);
             Assert.Equal(@"C:\storage\gab2\00001\DIG00000101.pdf", model.RutDocu);
             Assert.Equal("RAD-1", model.Radicado);
             Assert.Equal(77, model.IdTareaWorkflow);

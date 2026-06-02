@@ -1,0 +1,17 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenRelacionadoWorkflow}}",
+    "nombreGabinete": "CONTABIL",
+    "sourceModule": "DOCUARCHI"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-243-delete-workflow-relation-safety-{{runId}}-{{virtualUserId}}-{{iteration}}-{{sequence}}"
+  },
+  "notes": [
+    "SCRUM-243/SCRUM-238 E2E: documento relacionado con WORKFLOW no debe eliminarse desde DOCUARCHI.",
+    "Debe bloquear por relacion workflow salvo override master definido por politica."
+  ]
+}

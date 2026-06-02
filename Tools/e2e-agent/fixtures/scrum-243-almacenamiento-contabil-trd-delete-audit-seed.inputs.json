@@ -1,0 +1,50 @@
+{
+  "runId": "scrum-243-almacenamiento-contabil-trd-delete-audit-seed",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "SCRUM-243 E2E: documento semilla con TRD para validar auditoria de Delete.",
+    "Incluye TRD pero no Workflow, Inventario ni Expediente para reducir bloqueos funcionales."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "small.pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "CONTABIL",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "SCRUM-243 Delete Audit Seed TRD",
+    "RequestId": "scrum-243-delete-audit-seed-trd-{{runId}}-{{sequence}}",
+    "Documentos": [
+      {
+        "IdDocumento": "15416",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "small.pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "CamposIndexacion": [
+      {
+        "NombreCampo": "NIT",
+        "Valor": "SCRUM243-DELETE-AUDIT-TRD",
+        "EsObligatorio": true
+      },
+      {
+        "NombreCampo": "TIPODOCUMENTO",
+        "Valor": "Comprobante De Egreso",
+        "EsObligatorio": false
+      }
+    ],
+    "Trd": {
+      "IdArea": 49,
+      "IdSerie": 5,
+      "IdSubSerie": 9,
+      "IdTipoDocumento": 43
+    },
+    "NumeroPaginasDeclaradas": 1
+  },
+  "payloadOverrides": {}
+}
