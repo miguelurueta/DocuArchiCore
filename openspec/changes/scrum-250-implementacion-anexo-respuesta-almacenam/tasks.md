@@ -16,27 +16,27 @@
 
 ## 3. DTO Contracts
 
-- [ ] 3.1 Add `AnexoRespuestaStorageDto` in `MiApp.DTOs/DTOs/GestorDocumental/AlmacenamientoDocumental`.
-- [ ] 3.2 Add optional `AnexoRespuesta` to `AlmacenarDocumentoRequest`.
-- [ ] 3.3 Preserve compatibility when `AnexoRespuesta` is null.
-- [ ] 3.4 Ensure `TipoAdjunto` and `Observacion` are documented as non-persistent functional metadata.
+- [x] 3.1 Add `AnexoRespuestaStorageDto` in `MiApp.DTOs/DTOs/GestorDocumental/AlmacenamientoDocumental`.
+- [x] 3.2 Add optional `AnexoRespuesta` to `AlmacenarDocumentoRequest`.
+- [x] 3.3 Preserve compatibility when `AnexoRespuesta` is null.
+- [x] 3.4 Ensure `TipoAdjunto` and `Observacion` are documented as non-persistent functional metadata.
 
 ## 4. Models
 
-- [ ] 4.1 Add model for `ra_anexos_respuesta` with exact table/column mapping.
-- [ ] 4.2 Add `StorageAnexoRespuestaMutationReport`.
-- [ ] 4.3 Add validation/result row models needed to validate `ra_respuesta_radicado`.
-- [ ] 4.4 Do not add non-existing columns for `TipoAdjunto` or `Observacion`.
+- [x] 4.1 Add model for `ra_anexos_respuesta` with exact table/column mapping.
+- [x] 4.2 Add `StorageAnexoRespuestaMutationReport`.
+- [x] 4.3 Add validation/result row models needed to validate `ra_respuesta_radicado`.
+- [x] 4.4 Do not add non-existing columns for `TipoAdjunto` or `Observacion`.
 
 ## 5. Repository
 
-- [ ] 5.1 Add `IRespuestaRadicadoAnexoWriteRepository` and `RespuestaRadicadoAnexoWriteRepository`.
-- [ ] 5.2 Implement `ValidateRespuestaRadicadoAsync` using `IDapperCrudEngine` and `QueryOptions`.
-- [ ] 5.3 Implement `ExistsAnexoRespuestaAsync` using `IDapperCrudEngine` and `QueryOptions`.
-- [ ] 5.4 Implement `InsertAnexoRespuestaAsync` using `IDapperCrudEngine` and `QueryOptions`.
-- [ ] 5.5 Ensure every repository method accepts the active `IDbConnection` and `IDbTransaction`.
-- [ ] 5.6 Add optional source-of-truth/schema validation if supported by current DapperCrudEngine patterns.
-- [ ] 5.7 Prove no direct `ExecuteAsync`, `QueryAsync`, `ExecuteScalarAsync`, SQL interpolation or SQL concatenation exists in the new write path.
+- [x] 5.1 Add `IRespuestaRadicadoAnexoWriteRepository` and `RespuestaRadicadoAnexoWriteRepository`.
+- [x] 5.2 Implement `ValidateRespuestaRadicadoAsync` using `IDapperCrudEngine` and `QueryOptions`.
+- [x] 5.3 Implement `ExistsAnexoRespuestaAsync` using `IDapperCrudEngine` and `QueryOptions`.
+- [x] 5.4 Implement `InsertAnexoRespuestaAsync` using `IDapperCrudEngine` and `QueryOptions`.
+- [x] 5.5 Ensure every repository method accepts the active `IDbConnection` and `IDbTransaction`.
+- [x] 5.6 Add optional source-of-truth/schema validation if supported by current DapperCrudEngine patterns.
+- [x] 5.7 Prove no direct `ExecuteAsync`, `QueryAsync`, `ExecuteScalarAsync`, SQL interpolation or SQL concatenation exists in the new write path.
 
 ## 6. Service, Validation and Error Contract
 
