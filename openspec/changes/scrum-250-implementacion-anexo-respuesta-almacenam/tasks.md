@@ -40,11 +40,11 @@
 
 ## 6. Service, Validation and Error Contract
 
-- [ ] 6.1 Add an anexo response validator for null/partial DTO, id response, id storage, cabinet, filename, lengths and invalid characters.
-- [ ] 6.2 Add `StorageAnexoRespuestaErrorDescriptor`.
-- [ ] 6.3 Add `StorageAnexoRespuestaErrorCatalog` with all required SCRUM-250 codes.
-- [ ] 6.4 Add `StorageAnexoRespuestaErrorFactory` that emits safe `AppResponses`/errors with HTTP/meta status data.
-- [ ] 6.5 Add mutation report builder or service helper for `StorageAnexoRespuestaMutationReport`.
+- [x] 6.1 Add an anexo response validator for null/partial DTO, id response, id storage, cabinet, filename, lengths and invalid characters.
+- [x] 6.2 Add `StorageAnexoRespuestaErrorDescriptor`.
+- [x] 6.3 Add `StorageAnexoRespuestaErrorCatalog` with all required SCRUM-250 codes.
+- [x] 6.4 Add `StorageAnexoRespuestaErrorFactory` that emits safe `AppResponses`/errors with HTTP/meta status data.
+- [x] 6.5 Add mutation report builder or service helper for `StorageAnexoRespuestaMutationReport`.
 - [ ] 6.6 Add structured logs for detection, validation, insert start, insert completed, duplicate, FK invalid, rollback and unexpected errors.
 
 ## 7. StorageTransactionCoordinator Integration
