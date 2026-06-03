@@ -56,6 +56,8 @@
 - [ ] 7.5 Roll back full storage on anexo validation, duplicate, FK or insert failure.
 - [ ] 7.6 Preserve current behavior for storage without `AnexoRespuesta`.
 - [ ] 7.7 Surface mutation report data in transaction result/logs when relation is created or rolled back.
+- [ ] 7.8 Review and correct consumed temporary upload cleanup for the final storage flow: after a successful storage transaction and physical copy, remove the consumed `RutaTemporalId`/`ArchivoTemporalId` session with `DeleteCompletedAsync` without turning cleanup failure into a failed storage response.
+- [ ] 7.9 Review chunk cleanup after `CompleteAsync`: keep the assembled final temporary file and metadata available for storage consumption, but remove completed `chunks` when safe, with warning logs if cleanup cannot be completed.
 
 ## 8. API and Dependency Injection
 
@@ -77,7 +79,10 @@
 - [ ] 9.8 Add E2E evidence using `Tools/e2e-agent` when local API, credentials and fixtures are available.
 - [ ] 9.9 Cover E2E success: storage request creates cabinet/inventory/expediente as applicable and `ra_anexos_respuesta`.
 - [ ] 9.10 Cover E2E duplicate/rollback if fixtures allow it.
-- [ ] 9.11 Run focused tests and then `dotnet test` when feasible.
+- [ ] 9.11 Add E2E evidence for temporary upload cleanup: upload by chunks, complete, execute final storage, verify the consumed temporary route no longer exists and verify no completed `chunks` directory remains.
+- [ ] 9.12 Add E2E negative/rollback evidence proving temporary cleanup does not remove files before the storage operation has safely consumed them.
+- [ ] 9.13 Add E2E TTL/cleanup evidence, or blocked evidence, for stale temporary sessions through the configured cleanup hosted service.
+- [ ] 9.14 Run focused tests and then `dotnet test` when feasible.
 
 ## 10. Documentation
 
