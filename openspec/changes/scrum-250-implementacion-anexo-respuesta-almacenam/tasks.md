@@ -56,8 +56,8 @@
 - [x] 7.5 Roll back full storage on anexo validation, duplicate, FK or insert failure.
 - [x] 7.6 Preserve current behavior for storage without `AnexoRespuesta`.
 - [x] 7.7 Surface mutation report data in transaction result/logs when relation is created or rolled back.
-- [ ] 7.8 Review and correct consumed temporary upload cleanup for the final storage flow: after a successful storage transaction and physical copy, remove the consumed `RutaTemporalId`/`ArchivoTemporalId` session with `DeleteCompletedAsync` without turning cleanup failure into a failed storage response.
-- [ ] 7.9 Review chunk cleanup after `CompleteAsync`: keep the assembled final temporary file and metadata available for storage consumption, but remove completed `chunks` when safe, with warning logs if cleanup cannot be completed.
+- [x] 7.8 Review and correct consumed temporary upload cleanup for the final storage flow: after a successful storage transaction and physical copy, remove the consumed `RutaTemporalId`/`ArchivoTemporalId` session with `DeleteCompletedAsync` without turning cleanup failure into a failed storage response.
+- [x] 7.9 Review chunk cleanup after `CompleteAsync`: keep the assembled final temporary file and metadata available for storage consumption, but remove completed `chunks` when safe, with warning logs if cleanup cannot be completed.
 
 ## 8. API and Dependency Injection
 
