@@ -61,11 +61,11 @@
 
 ## 8. API and Dependency Injection
 
-- [ ] 8.1 Keep existing storage endpoint route unless implementation discovers a new route is required.
-- [ ] 8.2 Register new services below `// Services (L)` in `DocuArchi.Api/Program.cs`.
-- [ ] 8.3 Register new repositories below `// Repositories (R)` in `DocuArchi.Api/Program.cs`.
-- [ ] 8.4 Preserve `AppResponses` and controller try/catch behavior for existing storage endpoint.
-- [ ] 8.5 Register AutoMapper mapping only if new mapping is required by the implementation.
+- [x] 8.1 Keep existing storage endpoint route unless implementation discovers a new route is required.
+- [x] 8.2 Register new services below `// Services (L)` in `DocuArchi.Api/Program.cs`.
+- [x] 8.3 Register new repositories below `// Repositories (R)` in `DocuArchi.Api/Program.cs`.
+- [x] 8.4 Preserve `AppResponses` and controller try/catch behavior for existing storage endpoint.
+- [x] 8.5 Register AutoMapper mapping only if new mapping is required by the implementation.
 
 ## 9. Tests
 
