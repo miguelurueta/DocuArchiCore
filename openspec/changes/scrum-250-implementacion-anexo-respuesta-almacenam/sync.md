@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-250`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | registro DI y posible contrato API de almacenamiento existente | pending | pending | pending | todo |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/314 | pending | in_review |
+| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
+| DocuArchiCore | yes | implementation_required | <definir alcance> | pending | pending | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | agrega `AnexoRespuestaStorageDto` y campo opcional en `AlmacenarDocumentoRequest` | pending | pending | pending | todo |
-| MiApp.Services | yes | implementation_required | integra validacion, error catalog, mutation report y transaccion StorageEngineV2 | pending | pending | pending | todo |
-| MiApp.Repository | yes | implementation_required | agrega write repository transaccional para `ra_anexos_respuesta` usando DapperCrudEngine/QueryOptions | pending | pending | pending | todo |
-| MiApp.Models | yes | implementation_required | agrega modelo `ra_anexos_respuesta` y modelos operacionales de anexo respuesta | pending | pending | pending | todo |
+| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
+| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
+| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
+| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
 
 ## Operating Rule
 
