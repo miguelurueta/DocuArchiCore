@@ -1,23 +1,99 @@
-## 1. Discovery
+## 1. OpenSpec Refinement
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-250 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Review Jira scope and current StorageEngineV2 architecture.
+- [x] 1.2 Confirm source-of-truth table structure for `ra_anexos_respuesta` from Jira.
+- [x] 1.3 Identify existing routes/classes impacted by storage, response-radicado and DapperCrudEngine patterns.
+- [x] 1.4 Refine `design.md` with endpoint, DTO, model, repository, service, transaction, validation, rollback and testing decisions.
+- [x] 1.5 Refine `specs/jira-scrum-250/spec.md` with testable requirements and scenarios.
+- [x] 1.6 Refine `tasks.md` into implementation-ready work packages.
+- [x] 1.7 Validate OpenSpec with `openspec.cmd validate scrum-250-implementacion-anexo-respuesta-almacenam`.
 
-## 2. Specs
+## 2. Repo Impact and Branch Coordination
 
-- [ ] 2.1 Completar specs/jira-scrum-250/spec.md con requisitos finales.
-- [ ] 2.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 2.3 Verificar escenarios testables por requisito.
+- [x] 2.1 Update `sync.md` so repos with real code diffs are `implementation_required`.
+- [ ] 2.2 Run or prepare `opsxj:new SCRUM-250` only in satellite repos that receive implementation diffs.
+- [ ] 2.3 Keep repos with no code changes as `traceability_only` or `no_code_change`.
 
-## 3. Application
+## 3. DTO Contracts
 
-- [ ] 3.1 Aplicar patron ApiController + Service + AutoMapper + Repository con AppResponses y try/catch.
-- [ ] 3.2 Registrar interfaces en Program.cs (Services L / Repositories R).
-- [ ] 3.3 Integrar cambios de aplicacion y verificar compilacion local.
+- [ ] 3.1 Add `AnexoRespuestaStorageDto` in `MiApp.DTOs/DTOs/GestorDocumental/AlmacenamientoDocumental`.
+- [ ] 3.2 Add optional `AnexoRespuesta` to `AlmacenarDocumentoRequest`.
+- [ ] 3.3 Preserve compatibility when `AnexoRespuesta` is null.
+- [ ] 3.4 Ensure `TipoAdjunto` and `Observacion` are documented as non-persistent functional metadata.
 
-## 4. Test
+## 4. Models
 
-- [ ] 4.1 Implementar Unit/Integration/Contract tests y documentar evidencia.
-- [ ] 4.2 Ejecutar dotnet test (o skipped explicito si Docker no disponible).
-- [ ] 4.3 Validar y archivar con OpenSpec.
+- [ ] 4.1 Add model for `ra_anexos_respuesta` with exact table/column mapping.
+- [ ] 4.2 Add `StorageAnexoRespuestaMutationReport`.
+- [ ] 4.3 Add validation/result row models needed to validate `ra_respuesta_radicado`.
+- [ ] 4.4 Do not add non-existing columns for `TipoAdjunto` or `Observacion`.
+
+## 5. Repository
+
+- [ ] 5.1 Add `IRespuestaRadicadoAnexoWriteRepository` and `RespuestaRadicadoAnexoWriteRepository`.
+- [ ] 5.2 Implement `ValidateRespuestaRadicadoAsync` using `IDapperCrudEngine` and `QueryOptions`.
+- [ ] 5.3 Implement `ExistsAnexoRespuestaAsync` using `IDapperCrudEngine` and `QueryOptions`.
+- [ ] 5.4 Implement `InsertAnexoRespuestaAsync` using `IDapperCrudEngine` and `QueryOptions`.
+- [ ] 5.5 Ensure every repository method accepts the active `IDbConnection` and `IDbTransaction`.
+- [ ] 5.6 Add optional source-of-truth/schema validation if supported by current DapperCrudEngine patterns.
+- [ ] 5.7 Prove no direct `ExecuteAsync`, `QueryAsync`, `ExecuteScalarAsync`, SQL interpolation or SQL concatenation exists in the new write path.
+
+## 6. Service, Validation and Error Contract
+
+- [ ] 6.1 Add an anexo response validator for null/partial DTO, id response, id storage, cabinet, filename, lengths and invalid characters.
+- [ ] 6.2 Add `StorageAnexoRespuestaErrorDescriptor`.
+- [ ] 6.3 Add `StorageAnexoRespuestaErrorCatalog` with all required SCRUM-250 codes.
+- [ ] 6.4 Add `StorageAnexoRespuestaErrorFactory` that emits safe `AppResponses`/errors with HTTP/meta status data.
+- [ ] 6.5 Add mutation report builder or service helper for `StorageAnexoRespuestaMutationReport`.
+- [ ] 6.6 Add structured logs for detection, validation, insert start, insert completed, duplicate, FK invalid, rollback and unexpected errors.
+
+## 7. StorageTransactionCoordinator Integration
+
+- [ ] 7.1 Inject the anexo write repository/validator/error collaborators into `StorageTransactionCoordinator`.
+- [ ] 7.2 Resolve final `nombreArchivo` from request or existing storage naming result without inventing unknown values.
+- [ ] 7.3 Insert anexo relation after storage identity/final metadata are known and before commit.
+- [ ] 7.4 Ensure anexo insert participates in the same connection and transaction.
+- [ ] 7.5 Roll back full storage on anexo validation, duplicate, FK or insert failure.
+- [ ] 7.6 Preserve current behavior for storage without `AnexoRespuesta`.
+- [ ] 7.7 Surface mutation report data in transaction result/logs when relation is created or rolled back.
+
+## 8. API and Dependency Injection
+
+- [ ] 8.1 Keep existing storage endpoint route unless implementation discovers a new route is required.
+- [ ] 8.2 Register new services below `// Services (L)` in `DocuArchi.Api/Program.cs`.
+- [ ] 8.3 Register new repositories below `// Repositories (R)` in `DocuArchi.Api/Program.cs`.
+- [ ] 8.4 Preserve `AppResponses` and controller try/catch behavior for existing storage endpoint.
+- [ ] 8.5 Register AutoMapper mapping only if new mapping is required by the implementation.
+
+## 9. Tests
+
+- [ ] 9.1 Add DTO/contract tests for full DTO, partial DTO, null anexo and valid storage request.
+- [ ] 9.2 Add `AnexoRespuestaValidatorTests`.
+- [ ] 9.3 Add `RespuestaRadicadoAnexoWriteRepositoryTests` verifying `QueryOptions`, filters, transaction parameters and no direct SQL execution.
+- [ ] 9.4 Add `StorageTransactionCoordinatorAnexoRespuestaTests` for valid insert, null anexo, parent not found, inactive/cancelled parent, duplicate, FK invalid, insert failure and rollback.
+- [ ] 9.5 Add error catalog/factory tests for all required codes and HTTP/meta status mapping.
+- [ ] 9.6 Add regression tests proving current StorageEngineV2 storage still works without `AnexoRespuesta`.
+- [ ] 9.7 Add MySQL Testcontainers integration tests with `ra_respuesta_radicado` and `ra_anexos_respuesta` schema/seed, or skipped-with-reason evidence if Docker is unavailable.
+- [ ] 9.8 Add E2E evidence using `Tools/e2e-agent` when local API, credentials and fixtures are available.
+- [ ] 9.9 Cover E2E success: storage request creates cabinet/inventory/expediente as applicable and `ra_anexos_respuesta`.
+- [ ] 9.10 Cover E2E duplicate/rollback if fixtures allow it.
+- [ ] 9.11 Run focused tests and then `dotnet test` when feasible.
+
+## 10. Documentation
+
+- [ ] 10.1 Create `Docs/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/SCRUM-250-Arquitectura-AnexosRespuesta.md`.
+- [ ] 10.2 Create `SCRUM-250-Implementacion-Detallada-AnexosRespuesta.md`.
+- [ ] 10.3 Create `SCRUM-250-Integracion-Frontend-AnexosRespuesta.md`.
+- [ ] 10.4 Create `SCRUM-250-Pruebas-AnexosRespuesta.md`.
+- [ ] 10.5 Create `SCRUM-250-Observabilidad-AnexosRespuesta.md`.
+- [ ] 10.6 Create `SCRUM-250-Metadata.md`.
+- [ ] 10.7 Create `SCRUM-250-ADR-AnexosRespuesta.md`.
+- [ ] 10.8 Add separate Mermaid sequence, classes and states diagram files.
+- [ ] 10.9 Document source-of-truth table analysis, validation matrix, rollback matrix, error catalog, mutation report and E2E evidence.
+
+## 11. Validation and Publish Readiness
+
+- [ ] 11.1 Run `openspec.cmd validate scrum-250-implementacion-anexo-respuesta-almacenam`.
+- [ ] 11.2 Run focused tests for changed repos.
+- [ ] 11.3 Complete all implementation tasks or document explicit blocked items before `opsxj:orchestrate:publish`.
+- [ ] 11.4 Run `opsxj:orchestrate:publish -- SCRUM-250 -NonInteractive` only after OpenSpec review and tasks completion policy is satisfied.

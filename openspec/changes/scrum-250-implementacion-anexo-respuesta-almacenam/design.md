@@ -6,45 +6,345 @@
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-🚀 PROMPT IMPLEMENTACIÓN — ALMACENAMIENTO TRANSACCIONAL DE ANEXOS DE RESPUESTA RADICADO SCRUM-XXX — StorageEngineV2 + ra_anexos_respuesta (ENTERPRISE FINAL — Atomicidad + Runtime Validation + Error Contract + Mutation Report + Audit Ready) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto Backend .NET + Especialista en: StorageEngineV2 Gestión Correspondencia Radicación ECM crítico Clean Architecture DapperCrudEngine QueryOptions Runtime Validation Error Contract Design Observabilidad Enterprise Integridad Referencial Documentación Audit-Ready ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar soporte formal y transaccional para: ✔ documentos anexos de respuesta de radicado integrado completamente a: ✔ StorageEngineV2 garantizando: ✔ atomicidad ✔ rollback completo ✔ integridad referencial ✔ observabilidad ✔ trazabilidad ✔ documentación audit-ready ✔ pruebas unitarias ✔ pruebas integración ✔ pruebas E2E ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SOURCE OF TRUTH OFICIAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Tabla real: ra_anexos_respuesta Estructura validada: CREATE TABLE ra_anexos_respuesta ( id_anexo_respuesta int(10) NOT NULL AUTO_INCREMENT, ra_respuesta_radicado_ID_RESPUESTA_RADICADO int(10) unsigned NOT NULL,
+StorageEngineV2 currently stores the document, cabinet row, inventory, expediente/index data and workflow log inside a transactional coordinator, but it does not persist the relationship between a stored document and a response-radicado record in `ra_anexos_respuesta`.
 
-id_imagen_gabinete int(10) NOT NULL,
+SCRUM-250 must add formal transactional support for response-radicado attachments. When a storage request carries optional response-attachment metadata, the system must insert exactly one row in `ra_anexos_respuesta` using the same database connection and transaction used by `StorageTransactionCoordinator`. If that insert or its validations fail, the entire storage operation must roll back so there are no orphan cabinet, inventory, expediente, index, workflow or audit artifacts.
 
-nombre_gabinete varchar(10) NOT NULL,
+## Source Of Truth
 
-nombre_archivo varchar(120) NOT NULL,
+Real table supplied by Jira:
 
-PRIMARY KEY (id_anexo_respuesta),
+```sql
+CREATE TABLE ra_anexos_respuesta (
+  id_anexo_respuesta int(10) NOT NULL AUTO_INCREMENT,
+  ra_respuesta_radicado_ID_RESPUESTA_RADICADO int(10) unsigned NOT NULL,
+  id_imagen_gabinete int(10) NOT NULL,
+  nombre_gabinete varchar(10) NOT NULL,
+  nombre_archivo varchar(120) NOT NULL,
+  PRIMARY KEY (id_anexo_respuesta),
+  KEY ra_anexos_respuesta_FKIndex1 (ra_respuesta_radicado_ID_RESPUESTA_RADICADO),
+  CONSTRAINT ra_anexos_respuesta_ibfk_1
+    FOREIGN KEY (ra_respuesta_radicado_ID_RESPUESTA_RADICADO)
+    REFERENCES ra_respuesta_radicado (ID_RESPUESTA_RADICADO)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+);
+```
 
-KEY ra_anexos_respuesta_FKIndex1
-(
-    ra_respuesta_radicado_ID_RESPUESTA_RADICADO
-),
+Mandatory implementation checks:
 
-CONSTRAINT ra_anexos_respuesta_ibfk_1
-FOREIGN KEY
-(
-    ra_respuesta_radicado_ID_RESPUESTA_RADICADO
-)
-REFERENCES ra_respuesta_radicado
-(
-    ID_RESPUESTA_RADICADO
-)
-ON DELETE CASCADE
-ON UPDATE CASCADE ) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ANÁLISIS OBLIGATORIO PREVIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Documentar: ✔ PK ✔ FK ✔ índices ✔ campos NOT NULL ✔ restricciones ✔ comportamiento ON DELETE ✔ comportamiento ON UPDATE Comparar: estructura real vs diseño esperado Si existe diferencia: ✔ documentar ✔ detener implementación ✔ reportar impacto ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB debe usar: ✔ DapperCrudEngine ✔ QueryOptions PROHIBIDO: ❌ SQL manual ❌ ExecuteAsync directo ❌ QueryAsync directo ❌ ExecuteScalarAsync directo ❌ interpolación SQL ❌ concatenación SQL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Aplicar en: ✔ Validator ✔ Repository ✔ TransactionCoordinator ✔ ErrorFactory ✔ MutationBuilder Reglas: ✔ logging estructurado ✔ no exponer stacktrace ✔ detalle técnico solo logs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRATO FUNCIONAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar bloque opcional: AnexoRespuesta DTO: AnexoRespuestaStorageDto public sealed class AnexoRespuestaStorageDto { public long IdRespuestaRadicado { get; init; } public string? NombreArchivo { get; init; }
+- PK: `id_anexo_respuesta`.
+- FK: `ra_respuesta_radicado_ID_RESPUESTA_RADICADO` to `ra_respuesta_radicado.ID_RESPUESTA_RADICADO`.
+- Index: `ra_anexos_respuesta_FKIndex1`.
+- NOT NULL columns: response id, `id_imagen_gabinete`, `nombre_gabinete`, `nombre_archivo`.
+- Length limits: `nombre_gabinete <= 10`, `nombre_archivo <= 120`.
+- Cascades: deleting/updating the parent response cascades relationship rows.
 
-public string? TipoAdjunto { get; init; }
+If the runtime database schema differs from this source of truth, implementation must stop before mutation and document the mismatch.
 
-public string? Observacion { get; init; } } IMPORTANTE: TipoAdjunto Observacion NO se almacenan en BD. Son metadata funcional. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CAMPOS PERSISTIDOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Persistir exclusivamente: ra_respuesta_radicado_ID_RESPUESTA_RADICADO id_imagen_gabinete nombre_gabinete nombre_archivo PROHIBIDO: ❌ inventar columnas ❌ persistir TipoAdjunto ❌ persistir Observacion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN FUNCIONAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ IdRespuestaRadicado > 0 ✔ existe en: ra_respuesta_radicado ✔ activa ✔ no anulada ✔ no cancelada ✔ admite anexos ✔ gabinete válido ✔ documento válido ✔ source-of-truth consistente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN RUNTIME OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ request null ✔ request parcial ✔ DTO parcial ✔ payload parcial ✔ metadata requerida faltante ✔ contrato incompleto ✔ source-of-truth inconsistente ✔ IdRespuestaRadicado <= 0 ✔ idAlmacen <= 0 ✔ nombreGabinete vacío ✔ nombreGabinete > 10 ✔ nombreArchivo vacío ✔ nombreArchivo > 120 ✔ null ✔ empty ✔ whitespace ✔ caracteres inválidos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN DUPLICADOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ No permitir: mismo: IdRespuestaRadicado + id_imagen_gabinete + nombre_gabinete más de una vez. Código: STORAGE_ANEXO_RESPUESTA_DUPLICATED Resultado: HTTP 409 meta.status = business ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ERROR CATALOG OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: StorageAnexoRespuestaErrorCatalog StorageAnexoRespuestaErrorDescriptor StorageAnexoRespuestaErrorFactory Descriptor: Code Type TechnicalMessage UserMessage HttpStatus MetaStatus SuggestedAction ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CÓDIGOS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ STORAGE_ANEXO_RESPUESTA_INVALID STORAGE_ANEXO_RESPUESTA_NOT_FOUND STORAGE_ANEXO_RESPUESTA_INACTIVE STORAGE_ANEXO_RESPUESTA_DUPLICATED STORAGE_ANEXO_RESPUESTA_INSERT_FAILED STORAGE_ANEXO_RESPUESTA_FK_INVALID STORAGE_ANEXO_RESPUESTA_TRANSACTION_FAILED STORAGE_ANEXO_RESPUESTA_UNEXPECTED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REPOSITORY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: IRespuestaRadicadoAnexoWriteRepository RespuestaRadicadoAnexoWriteRepository Métodos: InsertAnexoRespuestaAsync() ExistsAnexoRespuestaAsync() ValidateRespuestaRadicadoAsync() Todos deben participar en: ✔ MISMA transacción StorageEngine ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MUTATION REPORT OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: StorageAnexoRespuestaMutationReport Debe contener: RequestId IdRespuestaRadicado IdAlmacen NombreGabinete NombreArchivo RowsAffected AnexoRespuestaCreated RollbackExecuted Este reporte será: ✔ source-of-truth operacional ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INTEGRACIÓN TRANSACCIONAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Modificar: StorageTransactionCoordinator Orden obligatorio: reservar identidad insertar gabinete insertar XML insertar workflow log insertar inventario/TRD insertar anexo respuesta insertar auditoría commit ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MATRIZ DE ROLLBACK OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Escenario: falla anexo Resultado: ✔ rollback total ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Escenario: falla inventario Resultado: ✔ rollback total ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Escenario: falla expediente Resultado: ✔ rollback total ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Escenario: falla commit Resultado: ✔ rollback total ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Escenario: falla FK Resultado: ✔ rollback total ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ No permitir: ✘ gabinete huérfano ✘ inventario huérfano ✘ expediente huérfano ✘ auditoría exitosa ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INTEGRACIÓN DELETE FUTURA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear ADR obligatoria: Definir: ¿Delete limpia relación? ¿Delete bloquea? ¿Delete deja histórico? Documentar decisión. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: ✔ anexo detectado ✔ validación OK ✔ insert iniciado ✔ insert completado ✔ commit completado Logs Warning: ✔ respuesta inexistente ✔ respuesta anulada ✔ duplicado Logs Error: ✔ rollback ✔ insert fallido ✔ FK inválida ✔ fallo transacción Campos mínimos: requestId correlationId transactionId storageOperationId idAlmacen nombreGabinete idRespuestaRadicado nombreArchivo usuarioId rowsAffected mutationStep rollbackExecuted anexoRelationCreated anexoRelationDuplicated durationMs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRACT TESTS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ DTO completo ✔ DTO parcial ✔ request parcial ✔ metadata faltante ✔ contrato válido ✔ contrato inválido ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS UNITARIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: AnexoRespuestaValidatorTests RespuestaRadicadoAnexoWriteRepositoryTests StorageTransactionCoordinatorAnexoRespuestaTests Casos: ✔ null permitido ✔ respuesta válida ✔ respuesta inexistente ✔ respuesta anulada ✔ respuesta cancelada ✔ duplicado ✔ longitud inválida ✔ rollback ✔ FK inválida ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS INTEGRACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ inserción real ✔ FK válida ✔ rollback completo ✔ consistency ✔ rowsAffected ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS E2E ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Escenario: ✔ gabinete CONTABIL ✔ TRD real ✔ expediente real ✔ inventario real ✔ respuesta radicado real Validar: ✔ gabinete ✔ inventario ✔ expediente ✔ logdocuarchi ✔ ra_anexos_respuesta ✔ id_imagen_gabinete=idAlmacen ✔ duplicado bloqueado ✔ rollback completo ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: SCRUM-XXX-Arquitectura-AnexosRespuesta.md SCRUM-XXX-Implementacion-Detallada-AnexosRespuesta.md SCRUM-XXX-Integracion-Frontend-AnexosRespuesta.md SCRUM-XXX-Pruebas-AnexosRespuesta.md SCRUM-XXX-Observabilidad-AnexosRespuesta.md SCRUM-XXX-Metadata.md SCRUM-XXX-ADR-AnexosRespuesta.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Incluir: ✔ arquitectura ✔ contratos ✔ validaciones ✔ rollback ✔ observabilidad ✔ errores ✔ pruebas ✔ ADR ✔ matrices Diagramas: ✔ Mermaid ✔ secuencia ✔ clases ✔ estados ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: ✔ DTO ✔ validator ✔ repository ✔ coordinator ✔ error catalog ✔ error factory ✔ mutation report ✔ observabilidad ✔ pruebas Documentación: ✔ arquitectura ✔ implementación ✔ pruebas ✔ observabilidad ✔ ADR ✔ metadata Reporte final: ✔ archivos modificados ✔ build ✔ tests ✔ cobertura ✔ riesgos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ almacenamiento intacto ✔ inventario intacto ✔ expediente intacto ✔ relación creada ✔ duplicados bloqueados ✔ rollback completo ✔ sin huérfanos ✔ sin SQL manual ✔ AppResponses intacto ✔ endpoints intactos ✔ pruebas verdes ✔ documentación completa ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar soporte transaccional enterprise para anexos de respuesta de radicado integrado a StorageEngineV2 garantizando: ✔ atomicidad ✔ rollback completo ✔ integridad referencial ✔ runtime validation ✔ error catalog ✔ mutation report ✔ observabilidad enterprise ✔ documentación audit-ready ✔ compatibilidad total con StorageEngineV2
+## Current Architecture
 
-## Approach
+Relevant existing routes and classes:
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-250-implementacion-anexo-respuesta-almacenam.
+- API route: `DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs`.
+- Storage request DTO: `MiApp.DTOs/DTOs/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoRequest.cs`.
+- Storage orchestration: `MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/DocumentStorageOrchestrator.cs`.
+- Transaction coordinator: `MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs`.
+- Transaction contract: `MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/IStorageTransactionCoordinator.cs`.
+- Current response attachment read side: `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/SolicitaDocumentosAdjuntosRespuestaRadicadoRepository.cs`.
+- Existing response model: `MiApp.Models/Models/GestionCorrespondencia/RaRespuestaRadicado.cs`.
+- Dapper engine: `MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs`.
+
+Current transaction order in `StorageTransactionCoordinator`:
+
+1. Open DB connection.
+2. Begin serializable transaction.
+3. Resolve descriptors.
+4. Insert dynamic cabinet row.
+5. Insert inventory when enabled.
+6. Execute expediente/unidad legacy when enabled.
+7. Update cabinet metadata.
+8. Ensure tipo-documento descriptor.
+9. Insert electronic index when enabled.
+10. Insert workflow log when applicable.
+11. Commit.
+
+SCRUM-250 must insert the response-attachment relationship after storage identity and final naming are known and before commit. It must participate in the same transaction and fail the full transaction on validation, duplicate, FK or insert errors.
+
+## Proposed Contract
+
+Add optional metadata to `AlmacenarDocumentoRequest`:
+
+```csharp
+public AnexoRespuestaStorageDto? AnexoRespuesta { get; init; }
+```
+
+Add DTO in `MiApp.DTOs/DTOs/GestorDocumental/AlmacenamientoDocumental/AnexoRespuestaStorageDto.cs`:
+
+```csharp
+public sealed class AnexoRespuestaStorageDto
+{
+    public long IdRespuestaRadicado { get; init; }
+    public string? NombreArchivo { get; init; }
+    public string? TipoAdjunto { get; init; }
+    public string? Observacion { get; init; }
+}
+```
+
+Persistence rules:
+
+- Persist only `ra_respuesta_radicado_ID_RESPUESTA_RADICADO`, `id_imagen_gabinete`, `nombre_gabinete`, `nombre_archivo`.
+- `TipoAdjunto` and `Observacion` are functional metadata only. They must not be persisted because the table has no such columns.
+- `NombreArchivo` defaults to the final storage naming result when omitted, if the existing storage flow can resolve it unambiguously. If it cannot be resolved, return validation instead of inventing a value.
+
+## Repo Impact
+
+### DocuArchi.Api
+
+- Keep existing storage endpoint route.
+- Register new interfaces below existing `// Services (L)` and `// Repositories (R)` sections in `Program.cs`.
+- Do not create a new controller unless implementation discovers a separate validation endpoint is required.
+
+### MiApp.DTOs
+
+- Add `AnexoRespuestaStorageDto`.
+- Extend `AlmacenarDocumentoRequest` with optional `AnexoRespuesta`.
+- Preserve compatibility when `AnexoRespuesta` is null.
+
+### MiApp.Models
+
+- Add persistence model for `ra_anexos_respuesta`, for example `RaAnexoRespuesta`.
+- Add operational models such as `StorageAnexoRespuestaMutationReport` and validation result rows if needed.
+- Do not add columns that do not exist in the real table.
+
+### MiApp.Repository
+
+- Add `IRespuestaRadicadoAnexoWriteRepository` and `RespuestaRadicadoAnexoWriteRepository`.
+- Use `IDapperCrudEngine` and `QueryOptions` only.
+- Methods must accept `IDbConnection` and `IDbTransaction` for transaction participation.
+- Required methods:
+  - `ValidateRespuestaRadicadoAsync(...)`.
+  - `ExistsAnexoRespuestaAsync(...)`.
+  - `InsertAnexoRespuestaAsync(...)`.
+  - optionally `ValidateSourceOfTruthAsync(...)` if schema validation is placed at repository boundary.
+
+### MiApp.Services
+
+- Add validator, error catalog/factory, mutation report builder and transaction integration.
+- Modify `StorageTransactionCoordinator` to invoke the anexo-response write path before commit and after enough metadata is known.
+- Ensure all new collaborators are interface-based and same-file-with-implementation when matching current local pattern.
+
+### DocuArchiCore
+
+- Keep OpenSpec, documentation and E2E evidence.
+
+## Validation Rules
+
+Request/runtime validation:
+
+- `AnexoRespuesta` null is allowed and must preserve current storage behavior.
+- If `AnexoRespuesta` is present:
+  - `IdRespuestaRadicado > 0`.
+  - `idAlmacen > 0` from reserved identity.
+  - `NombreGabinete` required, trimmed, length <= 10.
+  - `NombreArchivo` required after fallback resolution, trimmed, length <= 120.
+  - reject null/empty/whitespace values.
+  - reject invalid control/path characters in `NombreArchivo`.
+  - reject source-of-truth mismatch.
+
+Business validation:
+
+- Parent response exists in `ra_respuesta_radicado`.
+- Parent response is active and allows anexos according to the real available fields/rules in the repository row.
+- Parent response is not cancelled/anulled when those states are detectable in the real model.
+- Duplicate relation is rejected for the same `IdRespuestaRadicado + id_imagen_gabinete + nombre_gabinete`.
+
+Duplicate behavior:
+
+- Error code: `STORAGE_ANEXO_RESPUESTA_DUPLICATED`.
+- HTTP: `409`.
+- `meta.status = business`.
+
+## Error Contract
+
+Create:
+
+- `StorageAnexoRespuestaErrorCatalog`.
+- `StorageAnexoRespuestaErrorDescriptor`.
+- `StorageAnexoRespuestaErrorFactory`.
+
+Descriptor fields:
+
+- `Code`
+- `Type`
+- `TechnicalMessage`
+- `UserMessage`
+- `HttpStatus`
+- `MetaStatus`
+- `SuggestedAction`
+
+Required codes:
+
+- `STORAGE_ANEXO_RESPUESTA_INVALID`
+- `STORAGE_ANEXO_RESPUESTA_NOT_FOUND`
+- `STORAGE_ANEXO_RESPUESTA_INACTIVE`
+- `STORAGE_ANEXO_RESPUESTA_DUPLICATED`
+- `STORAGE_ANEXO_RESPUESTA_INSERT_FAILED`
+- `STORAGE_ANEXO_RESPUESTA_FK_INVALID`
+- `STORAGE_ANEXO_RESPUESTA_TRANSACTION_FAILED`
+- `STORAGE_ANEXO_RESPUESTA_UNEXPECTED`
+
+No stack trace or SQL details may be returned to clients. Technical details belong in structured logs.
+
+## Transaction Design
+
+Target order:
+
+1. Reserve identity.
+2. Insert dynamic cabinet row.
+3. Insert inventory/TRD when enabled.
+4. Execute expediente/unidad legacy when enabled.
+5. Update cabinet metadata.
+6. Ensure tipo-documento descriptor.
+7. Insert electronic index when enabled.
+8. Insert workflow log when applicable.
+9. Validate and insert `ra_anexos_respuesta` when `AnexoRespuesta` is provided.
+10. Commit.
+
+Rollback matrix:
+
+| Scenario | Expected result |
+|---|---|
+| Anexo validation fails | Full rollback, no cabinet/inventory/expediente/index/workflow/audit orphan. |
+| Duplicate anexo relation | Full rollback, business error. |
+| FK invalid | Full rollback, FK/business error. |
+| Insert anexo fails | Full rollback, insert error. |
+| Inventory fails before anexo | Full rollback, no anexo. |
+| Expediente/index fails before anexo | Full rollback, no anexo. |
+| Commit fails | Rollback attempted and failure logged. |
+
+## Mutation Report
+
+Create `StorageAnexoRespuestaMutationReport` with at least:
+
+- `RequestId`
+- `IdRespuestaRadicado`
+- `IdAlmacen`
+- `NombreGabinete`
+- `NombreArchivo`
+- `RowsAffected`
+- `AnexoRespuestaCreated`
+- `RollbackExecuted`
+- `DuplicateDetected`
+- `MutationStep`
+- `DurationMs`
+
+This report must be available to logs/tests as the operational source of truth.
+
+## Observability
+
+Information logs:
+
+- anexo metadata detected;
+- validation OK;
+- insert started;
+- insert completed;
+- commit completed with relation created flag.
+
+Warning logs:
+
+- response not found;
+- response inactive/anulled/cancelled;
+- duplicate relation.
+
+Error logs:
+
+- rollback;
+- insert failure;
+- FK invalid;
+- transaction failure.
+
+Minimum structured fields:
+
+- `requestId`
+- `correlationId` when available
+- `transactionId` when available
+- `storageOperationId` when available
+- `idAlmacen`
+- `nombreGabinete`
+- `idRespuestaRadicado`
+- `nombreArchivo`
+- `usuarioId`
+- `rowsAffected`
+- `mutationStep`
+- `rollbackExecuted`
+- `anexoRelationCreated`
+- `anexoRelationDuplicated`
+- `durationMs`
+
+## Delete ADR
+
+Create an ADR under SCRUM-250 docs to define future delete behavior for documents related to `ra_anexos_respuesta`.
+
+Required decision points:
+
+- Should delete clean the relation explicitly, rely on FK cascade, or block deletion?
+- Should historical relation evidence remain somewhere?
+- How will delete avoid orphaned response relationship rows?
+
+SCRUM-250 does not have to implement delete behavior unless implementation discovers an immediate consistency defect, but the ADR must record the decision/risk.
+
+## Documentation
+
+Create technical docs under:
+
+`Docs/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/`
+
+Required files:
+
+- `SCRUM-250-Arquitectura-AnexosRespuesta.md`
+- `SCRUM-250-Implementacion-Detallada-AnexosRespuesta.md`
+- `SCRUM-250-Integracion-Frontend-AnexosRespuesta.md`
+- `SCRUM-250-Pruebas-AnexosRespuesta.md`
+- `SCRUM-250-Observabilidad-AnexosRespuesta.md`
+- `SCRUM-250-Metadata.md`
+- `SCRUM-250-ADR-AnexosRespuesta.md`
+- Mermaid diagrams for sequence, classes and states.
+
+## Testing Strategy
+
+Unit tests:
+
+- `AnexoRespuestaValidatorTests`
+- `RespuestaRadicadoAnexoWriteRepositoryTests`
+- `StorageTransactionCoordinatorAnexoRespuestaTests`
+- Error catalog/factory tests
+- Contract shape tests for storage request with and without `AnexoRespuesta`
+
+Integration tests:
+
+- Use MySQL Testcontainers/Docker when available.
+- Include `schema.sql` and `seed.sql` for `ra_respuesta_radicado` and `ra_anexos_respuesta`.
+- Validate insert, FK, duplicate and rollback behavior with real DB transaction.
+
+E2E tests:
+
+- Use `Tools/e2e-agent` when local API, credentials and fixtures are available.
+- Validate real StorageEngineV2 request with `AnexoRespuesta`.
+- Verify `ra_anexos_respuesta`, cabinet row, inventory, expediente/index when applicable and `logdocuarchi`.
+- Validate duplicate returns 409/business and rollback leaves no orphan.
+
+## Acceptance Criteria
+
+- Existing storage without `AnexoRespuesta` remains compatible.
+- Storage with valid `AnexoRespuesta` creates one row in `ra_anexos_respuesta` inside the same transaction.
+- Duplicate relation is blocked with `STORAGE_ANEXO_RESPUESTA_DUPLICATED`.
+- Runtime validation rejects invalid/partial payloads with controlled errors.
+- FK/schema/source-of-truth mismatch cannot create partial storage.
+- No manual SQL, direct `ExecuteAsync`, direct `QueryAsync`, direct `ExecuteScalarAsync`, interpolation or SQL concatenation in new write path.
+- Tests and documentation are complete.
