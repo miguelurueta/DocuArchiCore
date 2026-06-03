@@ -45,17 +45,17 @@
 - [x] 6.3 Add `StorageAnexoRespuestaErrorCatalog` with all required SCRUM-250 codes.
 - [x] 6.4 Add `StorageAnexoRespuestaErrorFactory` that emits safe `AppResponses`/errors with HTTP/meta status data.
 - [x] 6.5 Add mutation report builder or service helper for `StorageAnexoRespuestaMutationReport`.
-- [ ] 6.6 Add structured logs for detection, validation, insert start, insert completed, duplicate, FK invalid, rollback and unexpected errors.
+- [x] 6.6 Add structured logs for detection, validation, insert start, insert completed, duplicate, FK invalid, rollback and unexpected errors.
 
 ## 7. StorageTransactionCoordinator Integration
 
-- [ ] 7.1 Inject the anexo write repository/validator/error collaborators into `StorageTransactionCoordinator`.
-- [ ] 7.2 Resolve final `nombreArchivo` from request or existing storage naming result without inventing unknown values.
-- [ ] 7.3 Insert anexo relation after storage identity/final metadata are known and before commit.
-- [ ] 7.4 Ensure anexo insert participates in the same connection and transaction.
-- [ ] 7.5 Roll back full storage on anexo validation, duplicate, FK or insert failure.
-- [ ] 7.6 Preserve current behavior for storage without `AnexoRespuesta`.
-- [ ] 7.7 Surface mutation report data in transaction result/logs when relation is created or rolled back.
+- [x] 7.1 Inject the anexo write repository/validator/error collaborators into `StorageTransactionCoordinator`.
+- [x] 7.2 Resolve `nombreArchivo` only from `AnexoRespuesta.NombreArchivo` sent by frontend; trim and truncate to 120 before persistence; do not use physical storage naming as fallback.
+- [x] 7.3 Insert anexo relation after storage identity/final metadata are known and before commit.
+- [x] 7.4 Ensure anexo insert participates in the same connection and transaction.
+- [x] 7.5 Roll back full storage on anexo validation, duplicate, FK or insert failure.
+- [x] 7.6 Preserve current behavior for storage without `AnexoRespuesta`.
+- [x] 7.7 Surface mutation report data in transaction result/logs when relation is created or rolled back.
 - [ ] 7.8 Review and correct consumed temporary upload cleanup for the final storage flow: after a successful storage transaction and physical copy, remove the consumed `RutaTemporalId`/`ArchivoTemporalId` session with `DeleteCompletedAsync` without turning cleanup failure into a failed storage response.
 - [ ] 7.9 Review chunk cleanup after `CompleteAsync`: keep the assembled final temporary file and metadata available for storage consumption, but remove completed `chunks` when safe, with warning logs if cleanup cannot be completed.
 

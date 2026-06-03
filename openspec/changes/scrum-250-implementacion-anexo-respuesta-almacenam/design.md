@@ -100,7 +100,8 @@ Persistence rules:
 
 - Persist only `ra_respuesta_radicado_ID_RESPUESTA_RADICADO`, `id_imagen_gabinete`, `nombre_gabinete`, `nombre_archivo`.
 - `TipoAdjunto` and `Observacion` are functional metadata only. They must not be persisted because the table has no such columns.
-- `NombreArchivo` defaults to the final storage naming result when omitted, if the existing storage flow can resolve it unambiguously. If it cannot be resolved, return validation instead of inventing a value.
+- `NombreArchivo` represents the original filename selected/uploaded by the user in the frontend and MUST be sent by the frontend when `AnexoRespuesta` is present. The backend must not replace it with the physical storage filename (`DIG...`) or invent a fallback value.
+- Because `ra_anexos_respuesta.nombre_archivo` is `varchar(120)` and device filenames may exceed that limit, the backend normalizes the frontend value by trimming whitespace and truncating it to 120 characters before persistence. Empty names, paths and invalid filename characters are still rejected.
 
 ## Repo Impact
 
@@ -152,7 +153,7 @@ Request/runtime validation:
   - `IdRespuestaRadicado > 0`.
   - `idAlmacen > 0` from reserved identity.
   - `NombreGabinete` required, trimmed, length <= 10.
-  - `NombreArchivo` required after fallback resolution, trimmed, length <= 120.
+  - `NombreArchivo` required from frontend when `AnexoRespuesta` is present, trimmed and truncated to 120 before persistence.
   - reject null/empty/whitespace values.
   - reject invalid control/path characters in `NombreArchivo`.
   - reject source-of-truth mismatch.

@@ -51,8 +51,13 @@ The system MUST validate all required request and transaction fields before inse
 - **THEN** the system returns a controlled validation error with code `STORAGE_ANEXO_RESPUESTA_INVALID`
 
 #### Scenario: Invalid storage metadata is rejected
-- **WHEN** `idAlmacen <= 0`, `nombreGabinete` is blank or longer than 10, or `nombreArchivo` is blank or longer than 120
+- **WHEN** `idAlmacen <= 0`, `nombreGabinete` is blank or longer than 10, or `nombreArchivo` is blank
 - **THEN** the system returns a controlled validation error with code `STORAGE_ANEXO_RESPUESTA_INVALID`
+
+#### Scenario: Long frontend filename is normalized
+- **WHEN** `AnexoRespuesta.NombreArchivo` exceeds the `ra_anexos_respuesta.nombre_archivo` limit
+- **THEN** the backend trims and truncates the value to 120 characters before insert
+- **AND** the storage request is not rejected only because the original device filename was longer than 120 characters
 
 #### Scenario: Invalid filename characters are rejected
 - **WHEN** `nombreArchivo` contains invalid control or path characters
