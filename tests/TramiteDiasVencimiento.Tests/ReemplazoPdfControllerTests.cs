@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
+using System.Security;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
@@ -110,6 +111,128 @@ public sealed class ReemplazoPdfControllerTests
         Assert.Equal("ruta-1", body.data?.RutaTemporalId);
     }
 
+    [Fact]
+    public async Task PostPaginasAnotadas_CuandoServicioOk_RetornaOk()
+    {
+        var claimValidation = new Mock<IClaimValidationService>();
+        claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "tenantA" });
+        var annotatedService = new Mock<IReemplazoPaginasPdfAnotadasService>();
+        annotatedService.Setup(x => x.ExecuteAsync(
+                It.IsAny<ReemplazarPaginasPdfAnotadasRequest>(),
+                "tenantA",
+                "LUZ.AGUILERA",
+                99,
+                It.IsAny<string?>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<ReemplazarPaginasPdfAnotadasResponse?>
+            {
+                success = true,
+                message = "OK",
+                data = new ReemplazarPaginasPdfAnotadasResponse
+                {
+                    IdDocumento = 10,
+                    NombreGabinete = "contabil",
+                    PaginasReemplazadas = [2],
+                    RutaArchivoFinal = "D:/imagenes/discos/CONTABIL7/00093/DIG00000010.PDF",
+                    RutaRespaldo = "D:/temp/replacement-versions/contabil/10/20260516/DIG00000010.PDF",
+                    HashAnteriorSha256 = "aa",
+                    HashNuevoSha256 = "bb",
+                    RequestId = "req-2"
+                }
+            });
+
+        var controller = BuildController(
+            claimValidation.Object,
+            annotatedService: annotatedService.Object,
+            usuarioId: 99,
+            login: "LUZ.AGUILERA");
+
+        var result = await controller.PostPaginasAnotadas(BuildAnnotatedRequest());
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var body = Assert.IsType<AppResponses<ReemplazarPaginasPdfAnotadasResponse?>>(ok.Value);
+        Assert.True(body.success);
+        Assert.Equal([2], body.data?.PaginasReemplazadas);
+        annotatedService.Verify(x => x.ExecuteAsync(
+            It.IsAny<ReemplazarPaginasPdfAnotadasRequest>(),
+            "tenantA",
+            "LUZ.AGUILERA",
+            99,
+            It.IsAny<string?>(),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task PostPaginasAnotadas_CuandoFaltaAlias_RetornaBadRequest()
+    {
+        var claimValidation = new Mock<IClaimValidationService>();
+        claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string>
+            {
+                Success = false,
+                Response = new AppResponses<string> { success = false, message = "missing alias" }
+            });
+
+        var controller = BuildController(claimValidation.Object);
+        var result = await controller.PostPaginasAnotadas(BuildAnnotatedRequest());
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task PostPaginasAnotadas_CuandoUsuarioInvalido_RetornaBadRequest()
+    {
+        var claimValidation = new Mock<IClaimValidationService>();
+        claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "tenantA" });
+        var currentUser = new Mock<ICurrentUserService>();
+        currentUser.Setup(x => x.ResolveUsuarioIdOrThrow())
+            .Throws(new SecurityException("Claim invalido: usuarioid"));
+
+        var controller = BuildController(
+            claimValidation.Object,
+            currentUserService: currentUser.Object);
+        var result = await controller.PostPaginasAnotadas(BuildAnnotatedRequest());
+
+        var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+        var body = Assert.IsType<AppResponses<ReemplazarPaginasPdfAnotadasResponse?>>(badRequest.Value);
+        Assert.False(body.success);
+        Assert.Equal("validation", body.meta?.Status);
+    }
+
+    [Fact]
+    public async Task PostPaginasAnotadas_CuandoServicioFalla_RetornaBadRequest()
+    {
+        var claimValidation = new Mock<IClaimValidationService>();
+        claimValidation.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "tenantA" });
+        var annotatedService = new Mock<IReemplazoPaginasPdfAnotadasService>();
+        annotatedService.Setup(x => x.ExecuteAsync(
+                It.IsAny<ReemplazarPaginasPdfAnotadasRequest>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<int>(),
+                It.IsAny<string?>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<ReemplazarPaginasPdfAnotadasResponse?>
+            {
+                success = false,
+                message = "validacion fallida",
+                data = null
+            });
+
+        var controller = BuildController(
+            claimValidation.Object,
+            annotatedService: annotatedService.Object);
+        var result = await controller.PostPaginasAnotadas(BuildAnnotatedRequest());
+
+        var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+        var body = Assert.IsType<AppResponses<ReemplazarPaginasPdfAnotadasResponse?>>(badRequest.Value);
+        Assert.False(body.success);
+        Assert.Equal("validacion fallida", body.message);
+    }
+
     private static ReemplazarDocumentoPdfRequest BuildRequest()
     {
         return new ReemplazarDocumentoPdfRequest
@@ -122,15 +245,37 @@ public sealed class ReemplazoPdfControllerTests
         };
     }
 
+    private static ReemplazarPaginasPdfAnotadasRequest BuildAnnotatedRequest()
+    {
+        return new ReemplazarPaginasPdfAnotadasRequest
+        {
+            NombreGabinete = "contabil",
+            IdDocumento = 10,
+            RutaTemporalId = "usr_10_abc",
+            Paginas =
+            [
+                new PaginaPdfAnotadaTemporalDto
+                {
+                    PageNumber = 2,
+                    RutaTemporalId = "usr_10_page2",
+                    ArchivoTemporalId = "page-2.pdf",
+                    ContentType = "application/pdf"
+                }
+            ]
+        };
+    }
+
     private static ReemplazoPdfController BuildController(
         IClaimValidationService claimValidationService,
         IReemplazoPdfService? service = null,
+        IReemplazoPaginasPdfAnotadasService? annotatedService = null,
         IStorageLargeUploadService? uploadService = null,
         ICurrentUserService? currentUserService = null,
         int usuarioId = 1,
         string login = "QA.USER")
     {
         service ??= Mock.Of<IReemplazoPdfService>();
+        annotatedService ??= Mock.Of<IReemplazoPaginasPdfAnotadasService>();
         uploadService ??= Mock.Of<IStorageLargeUploadService>();
         if (currentUserService is null)
         {
@@ -146,6 +291,7 @@ public sealed class ReemplazoPdfControllerTests
             claimValidationService,
             currentUserService,
             service,
+            annotatedService,
             uploadService,
             ipHelper.Object,
             Mock.Of<ILogger<ReemplazoPdfController>>());

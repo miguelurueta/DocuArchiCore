@@ -1,0 +1,17 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenDocuarchiAlias}}",
+    "nombreGabinete": "CONTABIL",
+    "sourceModule": "DA_CONSULTA_LIBRE"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-243-delete-docuarchi-alias-{{runId}}-{{virtualUserId}}-{{iteration}}-{{sequence}}"
+  },
+  "notes": [
+    "SCRUM-243 E2E: alias legacy DA_CONSULTA_LIBRE debe normalizar a DOCUARCHI.",
+    "Requiere documento semilla eliminable del gabinete CONTABIL."
+  ]
+}

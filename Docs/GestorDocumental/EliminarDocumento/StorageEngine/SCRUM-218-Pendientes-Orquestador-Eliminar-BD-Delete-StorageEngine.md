@@ -46,7 +46,7 @@ Dejar evidencia técnica de los pendientes para completar la paridad entre:
 3. `DELETE` documento en `<NombreGabinete>` por `ID`
 4. `UPDATE disco_detalle.NUMERO_IMAGENES`
 5. `UPDATE disco_detalle.NUMPAG_CARP`
-6. `UPDATE registro_producion_documental.ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1` (anulación por defecto)
+6. `DELETE registro_producion_documental` por `ID_REGISTRO_PRODUCION_DOCUMENTAL` cuando existe vinculo productivo
 7. `DELETE ra_cert_indice_expediente` por `ID_REGISTRO_PRODUCION_DOCUMENTAL`
 8. `UPDATE expediente_archivo` (índice y folios electrónicos) cuando aplica
 9. `UPDATE unidad_conservacion` (folios digitales/electrónicos) cuando aplica
@@ -58,7 +58,7 @@ Dejar evidencia técnica de los pendientes para completar la paridad entre:
 - **CERRADO**: se ajusta junto con `NUMERO_IMAGENES` en la misma transacción.
 
 2. `registro_producion_documental`
-- **CERRADO (fase DB)**: política default de **anulación controlada** (`ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1`).
+- **CERRADO (fase DB)**: politica vigente de **eliminacion fisica** del registro productivo. No se actualiza `ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1`.
 
 3. `ra_cert_indice_expediente`
 - **CERRADO**: se eliminan filas ligadas al `ID_REGISTRO_PRODUCION_DOCUMENTAL`.
@@ -67,7 +67,7 @@ Dejar evidencia técnica de los pendientes para completar la paridad entre:
 - **CERRADO**: se revierte `ORDEN_INDICE`, `ULTIMA_PAGINA_INDICE`, `NUMERO_FOLIOS_CONTENIDOS` con lock y control de concurrencia.
 
 5. `expediente_archivo` / `unidad_conservacion` (legacy folios)
-- **CERRADO**: se restan/revierten folios electrónicos/digitalizados con validación de no-negatividad.
+- **CERRADO**: se restan/revierten folios electronicos/digitalizados. Para expediente, si el calculo queda negativo, se normaliza a `0`; para unidad se conserva validacion estricta de no-negatividad.
 
 6. `logdocuarchi` histórico workflow
 - falta definir política explícita para coexistencia entre log de alta, log de workflow y log de eliminación

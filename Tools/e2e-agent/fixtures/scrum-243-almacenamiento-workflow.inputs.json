@@ -1,0 +1,76 @@
+{
+  "runId": "scrum-243-almacenamiento-workflow",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "SCRUM-243 E2E: almacenamiento con Workflow.IdTareaWorkflow debe registrar MODULO_REGISTRO=WORKFLOW en logdocuarchi.",
+    "Completar IdDocumento, IdTareaWorkflow e IdRutaWorkflow con datos semilla antes de ejecutar con --allow-mutations.",
+    "Usar fixture smallPdf o Tools/e2e-agent/fixtures/files/small.pdf."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "small.pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "CONTABIL",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "Comprobante De Egreso",
+    "RequestId": "scrum-243-almacenamiento-workflow-{{runId}}-{{sequence}}",
+    "Documentos": [
+      {
+        "IdDocumento": "{{idDocumentoSemilla}}",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "small.pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "CamposIndexacion": [
+      {
+        "NombreCampo": "NIT",
+        "Valor": "9097497-3",
+        "EsObligatorio": true
+      },
+      {
+        "NombreCampo": "NUMERORADICA",
+        "Valor": "SCRUM-243-WF",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "EXPEDIENTE",
+        "Valor": "EGRESOS 2026 ABRIL",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "TIPODOCUMENTO",
+        "Valor": "Comprobante De Egreso",
+        "EsObligatorio": false
+      }
+    ],
+    "Inventario": {
+      "IdUsuarioGestion": 169,
+      "IdEmpresa": 1,
+      "Radicado": "SCRUM-243-WF",
+      "FechaElaboracion": "2026-06-02"
+    },
+    "Trd": {
+      "IdArea": 49,
+      "IdSerie": 5,
+      "IdSubSerie": 9,
+      "IdTipoDocumento": 43
+    },
+    "Expediente": {
+      "IdExpediente": 575,
+      "IdTipoExpediente": 6,
+      "IdClaseDocumento": 10
+    },
+    "Workflow": {
+      "IdTareaWorkflow": "{{idTareaWorkflow}}",
+      "IdRutaWorkflow": "{{idRutaWorkflow}}"
+    },
+    "NumeroPaginasDeclaradas": 1
+  },
+  "payloadOverrides": {}
+}

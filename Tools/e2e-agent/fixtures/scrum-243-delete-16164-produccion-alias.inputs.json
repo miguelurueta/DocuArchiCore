@@ -1,0 +1,18 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": 16164,
+    "nombreGabinete": "CONTABIL",
+    "sourceModule": "GD_PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-243-delete-16164-produccion-alias-{{runId}}-{{sequence}}"
+  },
+  "notes": [
+    "SCRUM-243 E2E por partes: idAlmacen 16164, gabinete CONTABIL.",
+    "Valida compatibilidad legacy sourceModule=GD_PRODUCCION con comportamiento funcional PRODUCCION.",
+    "Despues de la ejecucion real se debe validar logdocuarchi.MODULO_REGISTRO=PRODUCCION."
+  ]
+}

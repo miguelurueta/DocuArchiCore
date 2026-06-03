@@ -154,6 +154,54 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
+        public async Task DeleteCompletedAsync_ShouldRemoveConsumedSession()
+        {
+            using var fixture = CreateFixture(maxBytes: 1024 * 1024, chunkSize: 1024, allowedExt: ".pdf");
+
+            var init = await fixture.Service.InitAsync(new StorageUploadInitRequestDto
+            {
+                NombreOriginal = "demo.pdf",
+                TamanoBytes = 4,
+                Extension = ".pdf",
+                NumeroChunks = 1
+            }, usuarioId: 31);
+
+            await fixture.Service.UploadChunkAsync(
+                init.RutaTemporalId,
+                init.ArchivoTemporalId,
+                0,
+                1,
+                4,
+                new MemoryStream(Encoding.UTF8.GetBytes("ABCD")),
+                usuarioId: 31);
+            await fixture.Service.CompleteAsync(init.RutaTemporalId, init.ArchivoTemporalId, usuarioId: 31);
+
+            await fixture.Service.DeleteCompletedAsync(init.RutaTemporalId, init.ArchivoTemporalId, usuarioId: 31);
+
+            Assert.False(Directory.Exists(Path.Combine(fixture.Root, init.RutaTemporalId)));
+        }
+
+        [Fact]
+        public async Task DeleteCompletedAsync_ShouldRejectIncompleteSession()
+        {
+            using var fixture = CreateFixture(maxBytes: 1024 * 1024, chunkSize: 1024, allowedExt: ".pdf");
+
+            var init = await fixture.Service.InitAsync(new StorageUploadInitRequestDto
+            {
+                NombreOriginal = "demo.pdf",
+                TamanoBytes = 4,
+                Extension = ".pdf",
+                NumeroChunks = 1
+            }, usuarioId: 32);
+
+            var ex = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+                fixture.Service.DeleteCompletedAsync(init.RutaTemporalId, init.ArchivoTemporalId, usuarioId: 32));
+
+            Assert.Equal("UPLOAD_NOT_COMPLETED", ex.Message);
+            Assert.True(Directory.Exists(Path.Combine(fixture.Root, init.RutaTemporalId)));
+        }
+
+        [Fact]
         public async Task UploadChunkAsync_ShouldBeIdempotent_ForSameChunkRetry()
         {
             using var fixture = CreateFixture(maxBytes: 1024 * 1024, chunkSize: 1024, allowedExt: ".pdf");

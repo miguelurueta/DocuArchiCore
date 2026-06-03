@@ -150,16 +150,15 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task AnnulInventarioAsync_ShouldUpdateEstadoEliminaProduccionDocumental()
+        public async Task DeleteProduccionDocumentalAsync_ShouldDeleteRegistroProduccionDocumental()
         {
             var dapper = new Mock<IDapperCrudEngine>();
             QueryOptions? captured = null;
-            dapper.Setup(x => x.UpdateBeginTransAsync(
+            dapper.Setup(x => x.DeleteBeginTransAsync<object>(
                     It.IsAny<QueryOptions>(),
                     It.IsAny<IDbConnection>(),
-                    It.IsAny<IDbTransaction>(),
-                    It.IsAny<string>()))
-                .Callback<QueryOptions, IDbConnection, IDbTransaction, string>((q, _, _, _) => captured = q)
+                    It.IsAny<IDbTransaction>()))
+                .Callback<QueryOptions, IDbConnection, IDbTransaction>((q, _, _) => captured = q)
                 .ReturnsAsync(new QueryResult<bool>
                 {
                     Success = true,
@@ -169,7 +168,7 @@ namespace TramiteDiasVencimiento.Tests
                 });
 
             var repo = new StorageDeleteWriteRepository(dapper.Object, Mock.Of<ILogDocuarchiRepository>());
-            var rows = await repo.AnnulInventarioAsync(
+            var rows = await repo.DeleteProduccionDocumentalAsync(
                 777,
                 MockOpenConnection().Object,
                 Mock.Of<IDbTransaction>());
@@ -178,7 +177,12 @@ namespace TramiteDiasVencimiento.Tests
             Assert.NotNull(captured);
             Assert.Equal("registro_producion_documental", captured!.TableName);
             Assert.Equal(777L, captured.Filters["ID_REGISTRO_PRODUCION_DOCUMENTAL"]);
-            Assert.Equal(1, captured.UpdateValues["ESTADO_ELIMINA_PRODUCION_DOCUMENTAL"]);
+            Assert.Empty(captured.UpdateValues);
+            dapper.Verify(x => x.UpdateBeginTransAsync(
+                It.IsAny<QueryOptions>(),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>(),
+                It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
@@ -233,6 +237,51 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal("D:/imagenes/discos/CONTABIL7/00097/DIG00016159.PDF", captured.RutDocu);
             Assert.Equal("CONTRATO TRD", captured.TipologiaDocumental);
             Assert.Contains("ID=16159", captured.Campos);
+        }
+
+        [Theory]
+        [InlineData("GD_PRODUCCION", "PRODUCCION")]
+        [InlineData("DA_CONSULTA_LIBRE", "DOCUARCHI")]
+        [InlineData("Workflow", "WORKFLOW")]
+        public async Task InsertDeleteLogAsync_ShouldNormalizeModuloRegistro(string sourceModule, string expectedModulo)
+        {
+            var dapper = new Mock<IDapperCrudEngine>();
+            var logRepo = new Mock<ILogDocuarchiRepository>();
+            MiApp.Models.Models.GestorDocumental.Common.Audit.LogDocuarchiEntryModel? captured = null;
+
+            logRepo.Setup(x => x.InsertBeginTransAsync(
+                    It.IsAny<MiApp.Models.Models.GestorDocumental.Common.Audit.LogDocuarchiEntryModel>(),
+                    It.IsAny<IDbConnection>(),
+                    It.IsAny<IDbTransaction>(),
+                    It.IsAny<string>()))
+                .Callback<MiApp.Models.Models.GestorDocumental.Common.Audit.LogDocuarchiEntryModel, IDbConnection, IDbTransaction, string>((m, _, _, _) => captured = m)
+                .ReturnsAsync(1);
+
+            var repo = new StorageDeleteWriteRepository(dapper.Object, logRepo.Object);
+            await repo.InsertDeleteLogAsync(
+                BuildSnapshot(),
+                new StorageDeleteRestrictionContext
+                {
+                    IdAlmacen = 10,
+                    NombreGabinete = "GAB1",
+                    SourceModule = sourceModule,
+                    UsuarioId = 33,
+                    UsuarioLogin = "LUZ.AGUILERA",
+                    DefaultDbAlias = "DA",
+                    RequestId = "req-1"
+                },
+                new StorageDeleteLockedDocumentRow
+                {
+                    IdAlmacen = 10,
+                    Disco = 1,
+                    Carpeta = 5,
+                    Paginas = 2
+                },
+                MockOpenConnection().Object,
+                Mock.Of<IDbTransaction>());
+
+            Assert.NotNull(captured);
+            Assert.Equal(expectedModulo, captured!.ModuloRegistro);
         }
 
         private static StorageDeleteSnapshot BuildSnapshot()

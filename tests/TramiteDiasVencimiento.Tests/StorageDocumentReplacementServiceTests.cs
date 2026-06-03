@@ -265,7 +265,10 @@ public sealed class StorageDocumentReplacementServiceTests
             folderPolicy ?? Mock.Of<IStorageFolderLegacyPolicy>(),
             locationRepository ?? Mock.Of<IReemplazoPdfDocumentLocationRepository>(),
             firmaElectronicaDocumentoService ?? Mock.Of<IFirmaElectronicaDocumentoService>(),
-            logRepository ?? Mock.Of<ILogDocuarchiRepository>(),
+            new ReemplazoPdfStorageReplacementExecutor(
+                uploadResolver ?? Mock.Of<IStorageUploadPathResolver>(),
+                logRepository ?? Mock.Of<ILogDocuarchiRepository>(),
+                Mock.Of<ILogger<ReemplazoPdfStorageReplacementExecutor>>()),
             Mock.Of<ILogger<ReemplazoPdfService>>());
     }
 }

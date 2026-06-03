@@ -113,7 +113,7 @@ namespace TramiteDiasVencimiento.Tests
             Assert.NotNull(capturedRequest);
             Assert.False(string.IsNullOrWhiteSpace(capturedRequest!.RequestId));
             Assert.Equal("GAB1", capturedRequest.NombreGabinete);
-            Assert.Equal("GD_PRODUCCION", capturedRequest.SourceModule);
+            Assert.Equal("PRODUCCION", capturedRequest.SourceModule);
             Assert.Equal("WF", capturedRequest.WorkflowDbAlias);
         }
 
@@ -175,6 +175,49 @@ namespace TramiteDiasVencimiento.Tests
             Assert.IsType<OkObjectResult>(result.Result);
             Assert.NotNull(capturedRequest);
             Assert.Equal(DeleteSourceModuleCatalog.DaConsultaLibre, capturedRequest!.SourceModule);
+        }
+
+        [Theory]
+        [InlineData("GD_PRODUCCION", "PRODUCCION")]
+        [InlineData("PRODUCCION", "PRODUCCION")]
+        [InlineData("DA_CONSULTA_LIBRE", "DOCUARCHI")]
+        [InlineData("DOCUARCHI", "DOCUARCHI")]
+        [InlineData("Workflow", "WORKFLOW")]
+        [InlineData("WORKFLOW DOCUMENTAL", "WORKFLOW")]
+        [InlineData("WF", "WORKFLOW")]
+        public async Task ShouldNormalizeValidSourceModuleAliases(string sourceModule, string expected)
+        {
+            var claimValidation = BuildValidClaimValidation();
+            StorageDeleteRequest? capturedRequest = null;
+
+            var useCase = new Mock<IEliminarDocumentoUseCase>();
+            useCase.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRequest>()))
+                .Callback<StorageDeleteRequest>(req => capturedRequest = req)
+                .ReturnsAsync(new AppResponses<StorageDeleteResult?>
+                {
+                    success = true,
+                    message = "YES",
+                    data = new StorageDeleteResult { IdAlmacen = 123, RequestId = "req-alias" }
+                });
+
+            var controller = BuildController(claimValidation.Object, useCase: useCase.Object);
+            var result = await controller.EliminarDocumento(123, "GAB1", sourceModule);
+
+            Assert.IsType<OkObjectResult>(result.Result);
+            Assert.NotNull(capturedRequest);
+            Assert.Equal(expected, capturedRequest!.SourceModule);
+        }
+
+        [Fact]
+        public async Task ShouldRejectRadicacion_WhenSourceModuleIsDelete()
+        {
+            var controller = BuildController(BuildValidClaimValidation().Object);
+            var result = await controller.EliminarDocumento(123, "GAB1", "RADICACION");
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+            var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(badRequest.Value);
+            Assert.False(body.success);
+            Assert.Equal("validation", body.meta?.Status);
         }
 
         private static Mock<IClaimValidationService> BuildValidClaimValidation()

@@ -3,6 +3,10 @@
 ## Objetivo
 Restaurar paridad VB en `logdocuarchi` para operaciones de almacenamiento con workflow.
 
+## Nota SCRUM-243
+
+`MODULO_REGISTRO` debe persistirse como modulo oficial. Para almacenamiento workflow el unico valor nuevo valido es `WORKFLOW`. Variantes como `Workflow`, `workflow`, `WF` o `WORKFLOW DOCUMENTAL` solo son aliases de entrada/historicos y no deben guardarse como nuevos valores.
+
 ## Componentes
 - `WorkflowStorageLogBuilder`
 - `WorkflowStorageLogService`
@@ -13,6 +17,7 @@ Restaurar paridad VB en `logdocuarchi` para operaciones de almacenamiento con wo
 ## Regla de activación
 - Solo inserta log si `Workflow.IdTareaWorkflow > 0`.
 - Si no aplica, estado `NO_WORKFLOW` y no inserta.
+- Si aplica, `ModuloRegistro = WORKFLOW`.
 
 ## Flujo
 1. Controller resuelve IP (`IpHelperL`) y la pasa al use case/contexto.

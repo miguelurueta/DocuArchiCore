@@ -1,0 +1,51 @@
+{
+  "type": "scrum-249-cleanup-verification",
+  "status": "passed",
+  "executedAt": "2026-06-03T17:26:48Z",
+  "document": {
+    "nombreGabinete": "Contabil",
+    "idDocumento": 16170,
+    "pages": [1]
+  },
+  "requestId": "b500e1a000214955acd4105e197abd85",
+  "temporaryUpload": {
+    "rutaTemporalId": "usr_141_3f195908303149549e22387727737c9c",
+    "archivoTemporalId": "af_b94168275fc2426c8c82245b053aae23.pdf",
+    "sessionPath": "C:/AppData/DocuArchiApi/temp/usr_141_3f195908303149549e22387727737c9c",
+    "sessionExistsAfterSuccess": false
+  },
+  "preparedPdf": {
+    "path": "C:/AppData/DocuArchiApi/temp/replacement-prepared/Contabil/16170/b500e1a000214955acd4105e197abd85",
+    "existsAfterSuccess": false
+  },
+  "backup": {
+    "path": "C:/AppData/DocuArchiApi/temp/replacement-versions/Contabil/16170/20260603172647682/b500e1a000214955acd4105e197abd85/DIG00016170.PDF",
+    "existsAfterSuccess": true
+  },
+  "startupCleanup": {
+    "hostedServiceObserved": true,
+    "removedDirectoriesAtStartup": 781
+  },
+  "assertions": [
+    {
+      "name": "E2E replacement response succeeded",
+      "passed": true
+    },
+    {
+      "name": "Consumed usr_* temporary session is deleted after success",
+      "passed": true
+    },
+    {
+      "name": "Prepared PDF request directory is deleted after success",
+      "passed": true
+    },
+    {
+      "name": "replacement-versions backup remains available",
+      "passed": true
+    },
+    {
+      "name": "StorageUploadCleanupHostedService ran startup TTL cleanup",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,1158 @@
+{
+  "type": "scrum-249-reemplazo-paginas-anotadas",
+  "status": "passed",
+  "startedAt": "2026-06-03T14:25:57.220Z",
+  "finishedAt": "2026-06-03T14:26:00.208Z",
+  "baseUrl": "https://localhost:7101",
+  "input": {
+    "nombreGabinete": "Contabil",
+    "idDocumento": 16170,
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "fixture": "smallPdf"
+  },
+  "fixture": {
+    "ok": true,
+    "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\fixtures\\files\\small.pdf",
+    "fileName": "small.pdf",
+    "extension": ".pdf",
+    "sizeBytes": 231,
+    "sha256": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "contentType": "application/pdf"
+  },
+  "steps": [
+    {
+      "name": "login",
+      "method": "POST",
+      "url": "https://localhost:7101/api/accout/ValidaUserAplicacion",
+      "statusCode": 200,
+      "durationMs": 287,
+      "ok": true,
+      "classification": "passed"
+    },
+    {
+      "name": "upload init page 2",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 47,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_f0ac16f3ce684553bf410bf871d2aa0f",
+          "ArchivoTemporalId": "af_08daddeaeb824a499c1c47613669a3ab.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 2",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_f0ac16f3ce684553bf410bf871d2aa0f/af_08daddeaeb824a499c1c47613669a3ab.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 65,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 2",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_f0ac16f3ce684553bf410bf871d2aa0f/af_08daddeaeb824a499c1c47613669a3ab.pdf/status",
+      "statusCode": 200,
+      "durationMs": 41,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 2",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_f0ac16f3ce684553bf410bf871d2aa0f/af_08daddeaeb824a499c1c47613669a3ab.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 36,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 3",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 12,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_e20b21e6d20c4614a17af768c99c753f",
+          "ArchivoTemporalId": "af_71b0b61482c0467b920c1919f33f8498.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 3",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_e20b21e6d20c4614a17af768c99c753f/af_71b0b61482c0467b920c1919f33f8498.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 3",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_e20b21e6d20c4614a17af768c99c753f/af_71b0b61482c0467b920c1919f33f8498.pdf/status",
+      "statusCode": 200,
+      "durationMs": 8,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 3",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_e20b21e6d20c4614a17af768c99c753f/af_71b0b61482c0467b920c1919f33f8498.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 4",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 13,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_dd87fbd13a274ff6aa0d847a3c39c4f7",
+          "ArchivoTemporalId": "af_f9e413a9dac7483398c762bb1f649d98.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 4",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_dd87fbd13a274ff6aa0d847a3c39c4f7/af_f9e413a9dac7483398c762bb1f649d98.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 11,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 4",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_dd87fbd13a274ff6aa0d847a3c39c4f7/af_f9e413a9dac7483398c762bb1f649d98.pdf/status",
+      "statusCode": 200,
+      "durationMs": 6,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 4",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_dd87fbd13a274ff6aa0d847a3c39c4f7/af_f9e413a9dac7483398c762bb1f649d98.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 5",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 9,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_7fc5c6a568c54320a7e5406b3b498a7b",
+          "ArchivoTemporalId": "af_233660f52e22473a8f076dbc7d43d650.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 5",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_7fc5c6a568c54320a7e5406b3b498a7b/af_233660f52e22473a8f076dbc7d43d650.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 11,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 5",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_7fc5c6a568c54320a7e5406b3b498a7b/af_233660f52e22473a8f076dbc7d43d650.pdf/status",
+      "statusCode": 200,
+      "durationMs": 7,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 5",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_7fc5c6a568c54320a7e5406b3b498a7b/af_233660f52e22473a8f076dbc7d43d650.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 9,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 6",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 9,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_6066c8669d7d40fa99fa104927433755",
+          "ArchivoTemporalId": "af_605eef8db62d47ad9c86ea762baf25a4.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 6",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_6066c8669d7d40fa99fa104927433755/af_605eef8db62d47ad9c86ea762baf25a4.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 9,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 6",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_6066c8669d7d40fa99fa104927433755/af_605eef8db62d47ad9c86ea762baf25a4.pdf/status",
+      "statusCode": 200,
+      "durationMs": 6,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 6",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_6066c8669d7d40fa99fa104927433755/af_605eef8db62d47ad9c86ea762baf25a4.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 11,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 7",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_25de8badd5fa415bbf0d99f36a98a626",
+          "ArchivoTemporalId": "af_b268693fb5784761aa5ca875c0375572.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 7",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_25de8badd5fa415bbf0d99f36a98a626/af_b268693fb5784761aa5ca875c0375572.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 8,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 7",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_25de8badd5fa415bbf0d99f36a98a626/af_b268693fb5784761aa5ca875c0375572.pdf/status",
+      "statusCode": 200,
+      "durationMs": 9,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 7",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_25de8badd5fa415bbf0d99f36a98a626/af_b268693fb5784761aa5ca875c0375572.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 8",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 14,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_570b6e48effa4eeba8046c06dec979b4",
+          "ArchivoTemporalId": "af_c6dbcaf60cdd4b2c842ee0d21d06b523.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 8",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_570b6e48effa4eeba8046c06dec979b4/af_c6dbcaf60cdd4b2c842ee0d21d06b523.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 13,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 8",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_570b6e48effa4eeba8046c06dec979b4/af_c6dbcaf60cdd4b2c842ee0d21d06b523.pdf/status",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 8",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_570b6e48effa4eeba8046c06dec979b4/af_c6dbcaf60cdd4b2c842ee0d21d06b523.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 13,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 9",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 14,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_6164d279610d471f89b3a4eed4c2a504",
+          "ArchivoTemporalId": "af_ba8aea484e9048859050fd358f9aa565.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 9",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_6164d279610d471f89b3a4eed4c2a504/af_ba8aea484e9048859050fd358f9aa565.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 13,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 9",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_6164d279610d471f89b3a4eed4c2a504/af_ba8aea484e9048859050fd358f9aa565.pdf/status",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 9",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_6164d279610d471f89b3a4eed4c2a504/af_ba8aea484e9048859050fd358f9aa565.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 15,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 10",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 12,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_4e92deeef61c42dfafa1d069ea373091",
+          "ArchivoTemporalId": "af_7847df909acf4d30b7ab4c92eab40798.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 10",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_4e92deeef61c42dfafa1d069ea373091/af_7847df909acf4d30b7ab4c92eab40798.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 11,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 10",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_4e92deeef61c42dfafa1d069ea373091/af_7847df909acf4d30b7ab4c92eab40798.pdf/status",
+      "statusCode": 200,
+      "durationMs": 8,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 10",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_4e92deeef61c42dfafa1d069ea373091/af_7847df909acf4d30b7ab4c92eab40798.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 15,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 11",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_924888ecf88142928407a39cf25c4bc2",
+          "ArchivoTemporalId": "af_0b65f01b926e45ab96b0ca3261b05d1c.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 11",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_924888ecf88142928407a39cf25c4bc2/af_0b65f01b926e45ab96b0ca3261b05d1c.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 11",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_924888ecf88142928407a39cf25c4bc2/af_0b65f01b926e45ab96b0ca3261b05d1c.pdf/status",
+      "statusCode": 200,
+      "durationMs": 7,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 11",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_924888ecf88142928407a39cf25c4bc2/af_0b65f01b926e45ab96b0ca3261b05d1c.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 9,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 12",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 14,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_930d852636ec4c6bba29c166a84fa009",
+          "ArchivoTemporalId": "af_778e2f7728984e3992366c5cba658a04.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 12",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_930d852636ec4c6bba29c166a84fa009/af_778e2f7728984e3992366c5cba658a04.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 12",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_930d852636ec4c6bba29c166a84fa009/af_778e2f7728984e3992366c5cba658a04.pdf/status",
+      "statusCode": 200,
+      "durationMs": 7,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 12",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_930d852636ec4c6bba29c166a84fa009/af_778e2f7728984e3992366c5cba658a04.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 11,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 13",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 9,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_ad418ae7b2bf46a6b489676e43e09a31",
+          "ArchivoTemporalId": "af_07ca6b3a7d4c4e6ba4848da6f6fa010a.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 13",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_ad418ae7b2bf46a6b489676e43e09a31/af_07ca6b3a7d4c4e6ba4848da6f6fa010a.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 12,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 13",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_ad418ae7b2bf46a6b489676e43e09a31/af_07ca6b3a7d4c4e6ba4848da6f6fa010a.pdf/status",
+      "statusCode": 200,
+      "durationMs": 7,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 13",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_ad418ae7b2bf46a6b489676e43e09a31/af_07ca6b3a7d4c4e6ba4848da6f6fa010a.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 11,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload init page 14",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 12,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_08e7e11e2d5847afb48c74ccd20f9612",
+          "ArchivoTemporalId": "af_73ec38a5cca4402d91409c9150a42df1.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 14",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_08e7e11e2d5847afb48c74ccd20f9612/af_73ec38a5cca4402d91409c9150a42df1.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 12,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 14",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_08e7e11e2d5847afb48c74ccd20f9612/af_73ec38a5cca4402d91409c9150a42df1.pdf/status",
+      "statusCode": 200,
+      "durationMs": 8,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 14",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_08e7e11e2d5847afb48c74ccd20f9612/af_73ec38a5cca4402d91409c9150a42df1.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 11,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "replace annotated pages",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/paginas-anotadas",
+      "statusCode": 200,
+      "durationMs": 2013,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdDocumento": 16170,
+          "NombreGabinete": "Contabil",
+          "PaginasReemplazadas": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "RutaArchivoFinal": "D:/imagenes/discos/Contabil7/00097/DIG00016170.PDF",
+          "RutaRespaldo": "C:/AppData/DocuArchiApi/temp/replacement-versions/Contabil/16170/20260603142600/DIG00016170.PDF",
+          "TamanoAnteriorBytes": 1424171,
+          "TamanoNuevoBytes": 62794,
+          "HashAnteriorSha256": "e2ca9f9a04dd7c2197343a546fa93d741b6ac33568d2ec8b4785b50e1d6887b2",
+          "HashNuevoSha256": "1ec818c33e9915e66e8e531a951e7df20067d0f6c53325b2b3673e0acada0094",
+          "RequestId": "d894f21f64954fc5b47dafbdfb977f3f"
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": null,
+          "RetryAfterMs": null
+        },
+        "errors": []
+      }
+    }
+  ],
+  "result": {
+    "success": true,
+    "message": "OK",
+    "requestId": "d894f21f64954fc5b47dafbdfb977f3f",
+    "idDocumento": 16170,
+    "nombreGabinete": "Contabil",
+    "paginasReemplazadas": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "error": null
+}

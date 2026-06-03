@@ -1,0 +1,116 @@
+{
+  "type": "scrum-249-concurrency",
+  "startedAt": "2026-06-03T16:40:05.528Z",
+  "finishedAt": "2026-06-03T16:40:07.254Z",
+  "passwordProvided": true,
+  "scenarios": [
+    {
+      "name": "same-document-two-parallel-requests",
+      "startedAt": "2026-06-03T16:40:05.529Z",
+      "finishedAt": "2026-06-03T16:40:06.837Z",
+      "status": "failed",
+      "workers": [
+        {
+          "workerId": "same-doc-a",
+          "idDocumento": 16173,
+          "pages": "1",
+          "status": "failed",
+          "exitCode": 1,
+          "requestId": null,
+          "startedAt": "2026-06-03T16:40:05.529Z",
+          "finishedAt": "2026-06-03T16:40:06.837Z",
+          "paths": {
+            "folder": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164005Z-reemplazopdf",
+            "jsonPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164005Z-reemplazopdf\\api-e2e-scrum-249.summary.json",
+            "htmlPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164005Z-reemplazopdf\\api-e2e-scrum-249.report.html"
+          },
+          "error": {
+            "message": "replace annotated pages fallo: Error reemplazando paginas PDF anotadas",
+            "response": {
+              "statusCode": 400,
+              "data": {
+                "success": false,
+                "message": "Error reemplazando paginas PDF anotadas",
+                "data": null,
+                "meta": {
+                  "Total": 0,
+                  "Page": 0,
+                  "PageSize": 0,
+                  "Status": "error",
+                  "RequestId": null,
+                  "RetryAfterMs": null
+                },
+                "errors": [
+                  {
+                    "Type": "Exception",
+                    "Code": null,
+                    "Message": "The file 'C:\\AppData\\DocuArchiApi\\temp\\replacement-versions\\Contabil\\16173\\20260603164006\\DIG00016173.PDF' already exists.",
+                    "UserMessage": null,
+                    "Field": "reemplazopdf"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "workerId": "same-doc-b",
+          "idDocumento": 16173,
+          "pages": "1",
+          "status": "passed",
+          "exitCode": 0,
+          "requestId": "3bb35e04b91d436b829b1634d2eb4dfc",
+          "startedAt": "2026-06-03T16:40:05.537Z",
+          "finishedAt": "2026-06-03T16:40:06.815Z",
+          "paths": {
+            "folder": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164005Z-reemplazopdf",
+            "jsonPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164005Z-reemplazopdf\\api-e2e-scrum-249.summary.json",
+            "htmlPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164005Z-reemplazopdf\\api-e2e-scrum-249.report.html"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "different-documents-two-parallel-requests",
+      "startedAt": "2026-06-03T16:40:06.837Z",
+      "finishedAt": "2026-06-03T16:40:07.254Z",
+      "status": "passed",
+      "workers": [
+        {
+          "workerId": "diff-doc-16172",
+          "idDocumento": 16172,
+          "pages": "1",
+          "status": "passed",
+          "exitCode": 0,
+          "requestId": "83cca862ea504b21b8119ad5e535bf2d",
+          "startedAt": "2026-06-03T16:40:06.837Z",
+          "finishedAt": "2026-06-03T16:40:07.241Z",
+          "paths": {
+            "folder": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164006Z-reemplazopdf",
+            "jsonPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164006Z-reemplazopdf\\api-e2e-scrum-249.summary.json",
+            "htmlPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164006Z-reemplazopdf\\api-e2e-scrum-249.report.html"
+          },
+          "error": null
+        },
+        {
+          "workerId": "diff-doc-16173",
+          "idDocumento": 16173,
+          "pages": "1",
+          "status": "passed",
+          "exitCode": 0,
+          "requestId": "138c9223e027420293215218cce88eb2",
+          "startedAt": "2026-06-03T16:40:06.841Z",
+          "finishedAt": "2026-06-03T16:40:07.254Z",
+          "paths": {
+            "folder": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164006Z-reemplazopdf",
+            "jsonPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164006Z-reemplazopdf\\api-e2e-scrum-249.summary.json",
+            "htmlPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-scrum-249-20260603T164006Z-reemplazopdf\\api-e2e-scrum-249.report.html"
+          },
+          "error": null
+        }
+      ]
+    }
+  ],
+  "status": "failed"
+}

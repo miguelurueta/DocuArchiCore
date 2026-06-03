@@ -148,6 +148,102 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
+        public async Task ExecuteAsync_ShouldClampExpedienteFoliosToZero_WhenDeleteWouldMakeThemNegative()
+        {
+            var tx = new Mock<IDbTransaction>();
+            var conn = new Mock<IDbConnection>();
+            conn.SetupGet(x => x.State).Returns(ConnectionState.Open);
+            conn.Setup(x => x.BeginTransaction(IsolationLevel.Serializable)).Returns(tx.Object);
+
+            var dbFactory = new Mock<IDbConnectionFactory>();
+            dbFactory.Setup(x => x.GetOpenConnectionAsync("DA")).ReturnsAsync(conn.Object);
+
+            var writeRepo = new Mock<IStorageDeleteWriteRepository>();
+            writeRepo.Setup(x => x.LockDocumentAsync(It.IsAny<StorageDeleteSnapshot>(), conn.Object, tx.Object))
+                .ReturnsAsync(new StorageDeleteLockedDocumentRow
+                {
+                    IdAlmacen = 99,
+                    Disco = 2,
+                    Carpeta = 10,
+                    Paginas = 5,
+                    UsuarioPropietarioGabinete = "USR1"
+                });
+            writeRepo.Setup(x => x.LockDiskAsync("GAB1", 2, conn.Object, tx.Object))
+                .ReturnsAsync(new StorageDeleteLockedDiskRow
+                {
+                    Disco = 2,
+                    NombreGabinete = "GAB1",
+                    NumeroImagenes = 20,
+                    NumPagCarp = 20
+                });
+            writeRepo.Setup(x => x.DeleteDocumentAsync("GAB1", 99, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.UpdateDiskUsageAsync("GAB1", 2, 15, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.UpdateDiskFolderPagesAsync("GAB1", 2, 15, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.ResolveInventarioLinkAsync(501, conn.Object, tx.Object))
+                .ReturnsAsync(new StorageDeleteInventarioLinkRow
+                {
+                    IdRegistroProduccionDocumental = 501,
+                    IdExpediente = 77,
+                    NumeroFolios = 5
+                });
+            writeRepo.Setup(x => x.DeleteProduccionDocumentalAsync(501, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.DeleteIndiceElectronicoByInventarioAsync(501, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.LockExpedienteAsync(77, conn.Object, tx.Object))
+                .ReturnsAsync(new StorageDeleteLockedExpedienteRow
+                {
+                    IdExpediente = 77,
+                    NumeroFoliosContenidos = 2,
+                    NumeroElectronicoContenido = 1,
+                    OrdenIndice = 3,
+                    UltimaPaginaIndice = 2
+                });
+            writeRepo.Setup(x => x.UpdateExpedienteIndiceAfterDeleteAsync(
+                    It.Is<StorageDeleteLockedExpedienteRow>(e => e.IdExpediente == 77),
+                    2,
+                    0,
+                    0,
+                    conn.Object,
+                    tx.Object))
+                .ReturnsAsync(1);
+            writeRepo.Setup(x => x.UpdateExpedienteFoliosElectronicosAsync(77, 1, 0, conn.Object, tx.Object))
+                .ReturnsAsync(1);
+            writeRepo.Setup(x => x.InsertDeleteLogAsync(
+                    It.IsAny<StorageDeleteSnapshot>(),
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    It.IsAny<StorageDeleteLockedDocumentRow>(),
+                    conn.Object,
+                    tx.Object))
+                .ReturnsAsync(1);
+
+            var sut = new StorageDeleteTransactionCoordinator(
+                dbFactory.Object,
+                writeRepo.Object,
+                Mock.Of<IWorkflowDeleteRelationRepository>(),
+                Mock.Of<IStorageRouteRepository>(),
+                Mock.Of<IStorageFolderLegacyPolicy>(),
+                Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>());
+
+            var context = BuildContextWithProduccionRecord();
+
+            var result = await sut.ExecuteAsync(context);
+
+            Assert.True(result.Success);
+            Assert.Equal("DELETE_DB_OK", result.Code);
+            Assert.Equal(1, result.MutationReport!.RowsAffected["update_expediente_indice"]);
+            Assert.Equal(1, result.MutationReport.RowsAffected["update_expediente_folios"]);
+            writeRepo.Verify(x => x.UpdateExpedienteIndiceAfterDeleteAsync(
+                It.Is<StorageDeleteLockedExpedienteRow>(e => e.IdExpediente == 77),
+                2,
+                0,
+                0,
+                conn.Object,
+                tx.Object), Times.Once);
+            writeRepo.Verify(x => x.UpdateExpedienteFoliosElectronicosAsync(77, 1, 0, conn.Object, tx.Object), Times.Once);
+            tx.Verify(x => x.Commit(), Times.Once);
+            tx.Verify(x => x.Rollback(), Times.Never);
+        }
+
+        [Fact]
         public async Task ExecuteAsync_ShouldUpdateWorkflowReplacement_WhenSnapshotRequiresIt()
         {
             var tx = new Mock<IDbTransaction>();
@@ -292,6 +388,24 @@ namespace TramiteDiasVencimiento.Tests
                     }
                 }
             };
+        }
+
+        private static StorageDeleteRestrictionContext BuildContextWithProduccionRecord()
+        {
+            var context = BuildContext();
+            context.Snapshot = new StorageDeleteSnapshot
+            {
+                IdAlmacen = 99,
+                NombreGabinete = "GAB1",
+                Disco = 2,
+                Carpeta = 10,
+                Paginas = 5,
+                TipoDocumentoEstado = 1,
+                HasProduccionRecord = true,
+                ProduccionRecordId = 501
+            };
+
+            return context;
         }
 
         private static Mock<IStorageDeleteWriteRepository> BuildSuccessfulWriteRepository(

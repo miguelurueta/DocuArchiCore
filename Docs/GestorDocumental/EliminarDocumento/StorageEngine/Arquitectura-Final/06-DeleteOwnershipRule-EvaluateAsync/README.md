@@ -3,7 +3,7 @@ Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/Gesto
 
 ```mermaid
 flowchart TD
-    A[SourceModule] --> B{GD_PRODUCCION}
+    A[SourceModule normalizado] --> B{PRODUCCION}
     B -- yes --> C[Validar claim/permiso actual]
     B -- no --> D{WORKFLOW}
     D -- yes --> E[Resolver owner gabinete + login]
@@ -15,3 +15,5 @@ flowchart TD
     F -- yes --> I[Allow]
     G -- yes --> I
 ```
+
+Nota SCRUM-243: `GD_PRODUCCION` queda solo como alias legacy de entrada. La regla debe comparar contra el valor oficial `PRODUCCION`.

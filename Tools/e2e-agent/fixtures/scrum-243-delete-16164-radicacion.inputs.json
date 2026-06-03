@@ -1,0 +1,16 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": 16164,
+    "nombreGabinete": "CONTABIL",
+    "sourceModule": "RADICACION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-243-delete-16164-radicacion-{{runId}}-{{sequence}}"
+  },
+  "notes": [
+    "SCRUM-243 E2E negativo: RADICACION no es sourceModule valido para Delete."
+  ]
+}

@@ -1,17 +1,47 @@
 # SCRUM-215 - Implementacion Detallada Delete StorageEngine (API Boundary)
 
+## Nota SCRUM-243 - Modulos oficiales
+
+Desde SCRUM-243 los nombres canonicos de modulo son:
+
+- `DOCUARCHI`: reemplaza funcionalmente a `DA_CONSULTA_LIBRE`.
+- `PRODUCCION`: reemplaza funcionalmente a `GD_PRODUCCION`.
+- `WORKFLOW`: se mantiene.
+- `RADICACION`: modulo oficial de auditoria/radicacion, invalido como `sourceModule` de Delete.
+
+Las referencias a `DA_CONSULTA_LIBRE`, `GD_PRODUCCION`, `Workflow`, `WF` o `WORKFLOW DOCUMENTAL` en este documento deben leerse como aliases legacy de entrada o historicos, no como valores canonicos nuevos. Las nuevas escrituras en `logdocuarchi.MODULO_REGISTRO` deben persistir `DOCUARCHI`, `PRODUCCION` o `WORKFLOW`.
+
+## Actualizacion SCRUM-243 - Fase DB Delete
+
+Cambios vigentes para la API `DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}`:
+
+1. `sourceModule` se normaliza antes de ejecutar reglas y auditoria:
+   - `GD_PRODUCCION`, `GD PRODUCCION`, `-GD PRODUCCION`, `Produccion` -> `PRODUCCION`
+   - `DA_CONSULTA_LIBRE`, `DOCUARCHI CONTENEDOR` -> `DOCUARCHI`
+   - `Workflow`, `WF`, `WORKFLOW DOCUMENTAL` -> `WORKFLOW`
+2. Cuando la eliminacion llega a commit DB, `logdocuarchi.MODULO_REGISTRO` debe persistir el valor oficial normalizado.
+3. Si el documento tiene registro en `registro_producion_documental`, la fase DB debe eliminar fisicamente esa fila. Ya no se debe actualizar `ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1` como politica de eliminacion.
+4. Si al revertir folios de expediente el calculo de `NUMERO_FOLIOS_CONTENIDOS` o `NUMERO_ELECTRONICO_CONTENIDO` queda negativo, el contador final se normaliza a `0` y se registra warning tecnico. Esto evita bloquear una eliminacion valida por datos historicos ya inconsistentes.
+5. La no-negatividad de `disco_detalle.NUMERO_IMAGENES`, `disco_detalle.NUMPAG_CARP` y folios de unidad de conservacion se mantiene como control de integridad transaccional.
+
+Evidencia E2E:
+
+- Documento `16169`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`.
+- Resultado: HTTP `200`, `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK`.
+- Se observo clamp de folios a `0` para expediente `439`.
+
 ## Matriz recomendada de reglas, modulos y overrides
 
 Esta matriz define la jerarquia funcional esperada para las reglas de eliminacion. El `Order` del pipeline determina el orden de evaluacion, pero esta matriz documenta que permisos pueden autorizar o saltar una restriccion y cuales bloqueos no deben ser anulados.
 
-| Regla | Codigo | GD_PRODUCCION | WORKFLOW | DA_CONSULTA_LIBRE | Override permitido |
+| Regla | Codigo | PRODUCCION | WORKFLOW | DOCUARCHI | Override permitido |
 |---|---|---|---|---|---|
 | Documento no existe | `DELETE_NOT_FOUND` | bloquea | bloquea | bloquea | Ninguno |
 | Ya eliminado | `DELETE_ALREADY_REMOVED` | bloquea | bloquea | bloquea | Ninguno |
 | Documento compartido activo | `DEL-BIZ-SHARED-ACTIVE` | bloquea | bloquea | bloquea | Ninguno, salvo decision explicita futura |
 | Radicado produccion activo | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | bloquea | no aplica | no aplica | Recomendado: ninguno |
 | Ownership / permiso modulo | `DELETE_FORBIDDEN_OWNER` | requiere `GA_ELIMINA_DOCUMENTOS` | owner o `MASTER_ELIMINAR_REGISTRO` | permiso gabinete | Si, segun modulo |
-| Permiso gabinete consulta libre | `DELETE_FORBIDDEN_OWNER` | no aplica | no aplica | `ELIMINAR_REGISTRO` o `MASTER_ELIMINAR_REGISTRO` | Si |
+| Permiso gabinete DocuArchi | `DELETE_FORBIDDEN_OWNER` | no aplica | no aplica | `ELIMINAR_REGISTRO` o `MASTER_ELIMINAR_REGISTRO` | Si |
 | Relacion workflow funcional desde modulo externo | `DELETE_WORKFLOW_BLOCKED` | bloquea si hay fila en `dat_adic_tar{nombreRuta}` | no aplica | bloquea si hay fila en `dat_adic_tar{nombreRuta}` | `MASTER_ELIMINAR_REGISTRO` por gabinete |
 | Documento principal workflow sin sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea | bloquea | bloquea | Ninguno |
 | Documento principal workflow con sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea si origen no es `WORKFLOW` | permite y reemplaza | bloquea si origen no es `WORKFLOW` | `MASTER_ELIMINAR_REGISTRO` solo para origen externo; en `WORKFLOW` aplica flujo normal |
@@ -31,9 +61,9 @@ La eliminacion se decide en dos planos: primero las restricciones globales de in
 2. Reglas anulables solo por permiso especializado:
    `DELETE_SIGNED_DOCUMENT_BLOCKED` y `DELETE_SIGNED_VERSIONS_BLOCKED` solo con `gd.firma.master.elimina.documento`.
 3. Reglas anulables por master de gabinete:
-   ownership `WORKFLOW`, permisos de `DA_CONSULTA_LIBRE`, `DELETE_RADICADO_INVENTORY_BLOCKED` en `GD_PRODUCCION`, y relacion workflow funcional desde modulo externo.
+   ownership `WORKFLOW`, permisos de `DOCUARCHI`, `DELETE_RADICADO_INVENTORY_BLOCKED` en `PRODUCCION`, y relacion workflow funcional desde modulo externo.
 4. Regla workflow con jerarquia superior al modulo:
-   si existe fila funcional en `dat_adic_tar{nombreRuta}`, el documento pertenece al estado de una tarea workflow. Por defecto solo `sourceModule=WORKFLOW` puede eliminarlo. `GD_PRODUCCION` y `DA_CONSULTA_LIBRE` quedan bloqueados salvo `MASTER_ELIMINAR_REGISTRO`.
+   si existe fila funcional en `dat_adic_tar{nombreRuta}`, el documento pertenece al estado de una tarea workflow. Por defecto solo `sourceModule=WORKFLOW` puede eliminarlo. `PRODUCCION` y `DOCUARCHI` quedan bloqueados salvo `MASTER_ELIMINAR_REGISTRO`.
 
 ### Correccion SCRUM-238: bloqueo workflow funcional
 
@@ -81,9 +111,9 @@ Decisiones:
 
 ### Alcance de permisos
 
-- `GA_ELIMINA_DOCUMENTOS`: autoriza eliminacion desde `GD_PRODUCCION`; no anula restricciones de negocio, firma o integridad.
-- `ELIMINAR_REGISTRO=1`: autoriza eliminacion desde `DA_CONSULTA_LIBRE`; no anula restricciones de negocio, firma o integridad.
-- `MASTER_ELIMINAR_REGISTRO=1`: actua como master de gabinete; puede saltar ownership en `WORKFLOW`, autorizar `DA_CONSULTA_LIBRE`, saltar `DELETE_RADICADO_INVENTORY_BLOCKED` en `GD_PRODUCCION` y permitir eliminacion excepcional desde modulos externos cuando el documento tiene relacion workflow funcional.
+- `GA_ELIMINA_DOCUMENTOS`: autoriza eliminacion desde `PRODUCCION`; no anula restricciones de negocio, firma o integridad.
+- `ELIMINAR_REGISTRO=1`: autoriza eliminacion desde `DOCUARCHI`; no anula restricciones de negocio, firma o integridad.
+- `MASTER_ELIMINAR_REGISTRO=1`: actua como master de gabinete; puede saltar ownership en `WORKFLOW`, autorizar `DOCUARCHI`, saltar `DELETE_RADICADO_INVENTORY_BLOCKED` en `PRODUCCION` y permitir eliminacion excepcional desde modulos externos cuando el documento tiene relacion workflow funcional.
 - `gd.firma.master.elimina.documento`: permiso especifico para saltar bloqueos por firma digital.
 
 ### Bloqueos no anulables por permisos de gabinete
@@ -169,7 +199,7 @@ Esta sección documenta **cómo reproducir** cada bloqueo del pipeline de restri
 - Ruta: `/api/gestor-documental/eliminar-documento/{idAlmacen}`
 - Query obligatoria:
   - `nombreGabinete`
-  - `sourceModule` (`GD_PRODUCCION`, `WORKFLOW`, `DA_CONSULTA_LIBRE`)
+  - `sourceModule` (`PRODUCCION`, `WORKFLOW`, `DOCUARCHI`; aliases legacy aceptados por compatibilidad)
 - Header recomendado:
   - `X-Request-Id: QA-DELETE-<caso>`
 - Claims obligatorios:
@@ -178,7 +208,7 @@ Esta sección documenta **cómo reproducir** cada bloqueo del pipeline de restri
 
 Ejemplo base:
 ```bash
-curl -X DELETE "https://<host>/api/gestor-documental/eliminar-documento/12345?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION" \
+curl -X DELETE "https://<host>/api/gestor-documental/eliminar-documento/12345?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION" \
   -H "Authorization: Bearer <token>" \
   -H "X-Request-Id: QA-DELETE-BASE-01"
 ```
@@ -187,19 +217,19 @@ curl -X DELETE "https://<host>/api/gestor-documental/eliminar-documento/12345?no
 
 | # | Regla / Código | Cómo preparar el escenario (precondición) | Request de ejemplo | Respuesta esperada |
 |---|---|---|---|---|
-| 1 | `DeleteDocumentExistsRule` / `DELETE_NOT_FOUND` | Usar `idAlmacen` inexistente en la tabla del gabinete (`nombreGabinete` válido). | `DELETE .../99999999?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `404`, `meta.status=not_found`, `errors[0].code=DELETE_NOT_FOUND`. |
-| 2 | `DeleteAlreadyRemovedRule` / `DELETE_ALREADY_REMOVED` | Documento con `Snapshot.LastOperation` conteniendo `ELIM` (vía metadata de operación histórica). | `DELETE .../{idEliminado}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_ALREADY_REMOVED`. |
-| 3 | `DeleteSharedDocumentRule` / `DEL-BIZ-SHARED-ACTIVE` | Documento relacionado en `ra_cd_doumentos_gabinete_compartidos` y registro principal compartido activo. | `DELETE .../{idCompartido}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DEL-BIZ-SHARED-ACTIVE`. |
-| 4 | `DeleteProductionRadicadoRule` / `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | Documento con registro en producción y relación activa con radicado. | `DELETE .../{idProdRad}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`. |
-| 5 | `DeleteOwnershipRule` / `DELETE_FORBIDDEN_OWNER` (GD_PRODUCCION) | Usuario sin permiso `GA_ELIMINA_DOCUMENTOS`. | `DELETE .../{idDoc}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `403`, `meta.status=forbidden`, `errors[0].code=DELETE_FORBIDDEN_OWNER`. |
+| 1 | `DeleteDocumentExistsRule` / `DELETE_NOT_FOUND` | Usar `idAlmacen` inexistente en la tabla del gabinete (`nombreGabinete` valido). | `DELETE .../99999999?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `404`, `meta.status=not_found`, `errors[0].code=DELETE_NOT_FOUND`. |
+| 2 | `DeleteAlreadyRemovedRule` / `DELETE_ALREADY_REMOVED` | Documento con `Snapshot.LastOperation` conteniendo `ELIM` (via metadata de operacion historica). | `DELETE .../{idEliminado}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_ALREADY_REMOVED`. |
+| 3 | `DeleteSharedDocumentRule` / `DEL-BIZ-SHARED-ACTIVE` | Documento relacionado en `ra_cd_doumentos_gabinete_compartidos` y registro principal compartido activo. | `DELETE .../{idCompartido}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DEL-BIZ-SHARED-ACTIVE`. |
+| 4 | `DeleteProductionRadicadoRule` / `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | Documento con registro en produccion y relacion activa con radicado. | `DELETE .../{idProdRad}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`. |
+| 5 | `DeleteOwnershipRule` / `DELETE_FORBIDDEN_OWNER` (PRODUCCION) | Usuario sin permiso `GA_ELIMINA_DOCUMENTOS`. | `DELETE .../{idDoc}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `403`, `meta.status=forbidden`, `errors[0].code=DELETE_FORBIDDEN_OWNER`. |
 | 6 | `DeleteOwnershipRule` / `DELETE_FORBIDDEN_OWNER` (WORKFLOW) | `MASTER_ELIMINAR_REGISTRO=0` y `login` actual distinto al `USER` del gabinete para `ID=idAlmacen`. | `DELETE .../{idWorkflowOwner}?nombreGabinete=GAB_PRUEBA&sourceModule=WORKFLOW` | HTTP `403`, `meta.status=forbidden`, `errors[0].code=DELETE_FORBIDDEN_OWNER`. |
-| 7 | `DeleteDocuarchiGabinetePermissionRule` / `DELETE_FORBIDDEN_OWNER` | `sourceModule=DA_CONSULTA_LIBRE` y usuario DA sin permiso eliminar en `permisos_usuarios_gabinetes` para ese gabinete. | `DELETE .../{idDoc}?nombreGabinete=GAB_PRUEBA&sourceModule=DA_CONSULTA_LIBRE` | HTTP `403`, `meta.status=forbidden`, `errors[0].code=DELETE_FORBIDDEN_OWNER`. |
-| 8 | `DeleteWorkflowStateRule` / `DELETE_WORKFLOW_BLOCKED` | Documento con pista workflow y fila funcional en `dat_adic_tar{nombreRuta}`. Desde modulo externo y sin `MASTER_ELIMINAR_REGISTRO`. | `DELETE .../{idWFRelacionado}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_WORKFLOW_BLOCKED`. |
-| 9 | `DeleteRadicadoInventarioRule` / `DELETE_RADICADO_INVENTORY_BLOCKED` | En `GD_PRODUCCION`, documento inventariado con radicado asociado activo (sin relacion workflow funcional para evitar duplicidad con regla 8). | `DELETE .../{idInventarioRad}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_RADICADO_INVENTORY_BLOCKED`. |
-| 10 | `DeleteExpedienteStateRule` / `DELETE_EXPEDIENTE_BLOCKED` | Documento vinculado a expediente cerrado (`IsExpedienteClosed=true`). | `DELETE .../{idExpCerrado}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_EXPEDIENTE_BLOCKED`. |
-| 11 | `DeleteSignedDocumentRule` / `DELETE_SIGNED_DOCUMENT_BLOCKED` | Documento marcado como firmado y usuario sin bypass master de firma (`UTIL_FIR_MASTER_ELIMINA_DOCUMENTO`). | `DELETE .../{idFirmado}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_SIGNED_DOCUMENT_BLOCKED`. |
-| 12 | `DeleteSignedVersionsRule` / `DELETE_SIGNED_VERSIONS_BLOCKED` | Documento con versiones firmadas (`SignedVersionsCount > 1`) y sin bypass master. | `DELETE .../{idVersFirmadas}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_SIGNED_VERSIONS_BLOCKED`. |
-| 13 | `DeleteSnapshotConsistencyRule` / `DELETE_SNAPSHOT_INCONSISTENT` | Forzar inconsistencia de snapshot (metadatos críticos incompletos o conflictivos para el mismo documento). | `DELETE .../{idInconsistente}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_SNAPSHOT_INCONSISTENT`. |
+| 7 | `DeleteDocuarchiGabinetePermissionRule` / `DELETE_FORBIDDEN_OWNER` | `sourceModule=DOCUARCHI` y usuario sin permiso eliminar en `permisos_usuarios_gabinetes` para ese gabinete. | `DELETE .../{idDoc}?nombreGabinete=GAB_PRUEBA&sourceModule=DOCUARCHI` | HTTP `403`, `meta.status=forbidden`, `errors[0].code=DELETE_FORBIDDEN_OWNER`. |
+| 8 | `DeleteWorkflowStateRule` / `DELETE_WORKFLOW_BLOCKED` | Documento con pista workflow y fila funcional en `dat_adic_tar{nombreRuta}`. Desde modulo externo y sin `MASTER_ELIMINAR_REGISTRO`. | `DELETE .../{idWFRelacionado}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_WORKFLOW_BLOCKED`. |
+| 9 | `DeleteRadicadoInventarioRule` / `DELETE_RADICADO_INVENTORY_BLOCKED` | En `PRODUCCION`, documento inventariado con radicado asociado activo (sin relacion workflow funcional para evitar duplicidad con regla 8). | `DELETE .../{idInventarioRad}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_RADICADO_INVENTORY_BLOCKED`. |
+| 10 | `DeleteExpedienteStateRule` / `DELETE_EXPEDIENTE_BLOCKED` | Documento vinculado a expediente cerrado (`IsExpedienteClosed=true`). | `DELETE .../{idExpCerrado}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_EXPEDIENTE_BLOCKED`. |
+| 11 | `DeleteSignedDocumentRule` / `DELETE_SIGNED_DOCUMENT_BLOCKED` | Documento marcado como firmado y usuario sin bypass master de firma (`UTIL_FIR_MASTER_ELIMINA_DOCUMENTO`). | `DELETE .../{idFirmado}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_SIGNED_DOCUMENT_BLOCKED`. |
+| 12 | `DeleteSignedVersionsRule` / `DELETE_SIGNED_VERSIONS_BLOCKED` | Documento con versiones firmadas (`SignedVersionsCount > 1`) y sin bypass master. | `DELETE .../{idVersFirmadas}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_SIGNED_VERSIONS_BLOCKED`. |
+| 13 | `DeleteSnapshotConsistencyRule` / `DELETE_SNAPSHOT_INCONSISTENT` | Forzar inconsistencia de snapshot (metadatos criticos incompletos o conflictivos para el mismo documento). | `DELETE .../{idInconsistente}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION` | HTTP `409`, `meta.status=business`, `errors[0].code=DELETE_SNAPSHOT_INCONSISTENT`. |
 
 ### Casos de validación de borde (útiles para FE)
 
@@ -239,7 +269,7 @@ curl -X DELETE "https://<host>/api/gestor-documental/eliminar-documento/12345?no
 
 Esta matriz ayuda a ejecutar pruebas por módulo sin ambigüedad.
 
-#### GD_PRODUCCION
+#### PRODUCCION
 
 | Prioridad lógica | Regla/código a probar | Precondición mínima | Esperado |
 |---|---|---|---|
@@ -247,7 +277,7 @@ Esta matriz ayuda a ejecutar pruebas por módulo sin ambigüedad.
 | 2 | `DELETE_ALREADY_REMOVED` | `LastOperation` contiene `ELIM` | 409 `business` |
 | 3 | `DEL-BIZ-SHARED-ACTIVE` | Relación compartida activa | 409 `business` |
 | 4 | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | Producción + radicado activo | 409 `business` |
-| 5 | `DELETE_FORBIDDEN_OWNER` (permiso GD) | Usuario sin `GA_ELIMINA_DOCUMENTOS` | 403 `forbidden` |
+| 5 | `DELETE_FORBIDDEN_OWNER` (permiso produccion) | Usuario sin `GA_ELIMINA_DOCUMENTOS` | 403 `forbidden` |
 | 6 | `DELETE_WORKFLOW_BLOCKED` | Fila funcional workflow en `dat_adic_tar{nombreRuta}` y usuario sin `MASTER_ELIMINAR_REGISTRO` | 409 `business` |
 | 7 | `DELETE_RADICADO_INVENTORY_BLOCKED` | Inventario con radicado activo y sin relacion workflow funcional | 409 `business` |
 | 8 | `DELETE_EXPEDIENTE_BLOCKED` | Expediente cerrado | 409 `business` |
@@ -257,8 +287,8 @@ Esta matriz ayuda a ejecutar pruebas por módulo sin ambigüedad.
 
 Ejemplo rápido:
 ```bash
-curl -X DELETE "https://<host>/api/gestor-documental/eliminar-documento/{id}?nombreGabinete=GAB_PRUEBA&sourceModule=GD_PRODUCCION" \
-  -H "Authorization: Bearer <token>" -H "X-Request-Id: QA-GDP-01"
+curl -X DELETE "https://<host>/api/gestor-documental/eliminar-documento/{id}?nombreGabinete=GAB_PRUEBA&sourceModule=PRODUCCION" \
+  -H "Authorization: Bearer <token>" -H "X-Request-Id: QA-PROD-01"
 ```
 
 #### WORKFLOW
@@ -279,21 +309,21 @@ curl -X DELETE "https://<host>/api/gestor-documental/eliminar-documento/{id}?nom
   -H "Authorization: Bearer <token>" -H "X-Request-Id: QA-WF-01"
 ```
 
-#### DA_CONSULTA_LIBRE
+#### DOCUARCHI
 
 | Prioridad lógica | Regla/código a probar | Precondición mínima | Esperado |
 |---|---|---|---|
 | 1 | `DELETE_NOT_FOUND` | ID inexistente en gabinete | 404 `not_found` |
 | 2 | `DELETE_ALREADY_REMOVED` | `LastOperation` con `ELIM` | 409 `business` |
-| 3 | `DELETE_FORBIDDEN_OWNER` (permisos gabinete DA) | Usuario/grupo sin permiso eliminar en gabinete | 403 `forbidden` |
+| 3 | `DELETE_FORBIDDEN_OWNER` (permisos gabinete DocuArchi) | Usuario/grupo sin permiso eliminar en gabinete | 403 `forbidden` |
 | 4 | `DELETE_WORKFLOW_BLOCKED` | Fila funcional workflow en `dat_adic_tar{nombreRuta}` y usuario sin `MASTER_ELIMINAR_REGISTRO` | 409 `business` |
 | 5 | `DELETE_EXPEDIENTE_BLOCKED` | Expediente cerrado (si aplica snapshot) | 409 `business` |
 | 6 | `DELETE_SNAPSHOT_INCONSISTENT` | Snapshot inconsistente | 409 `business` |
 
 Ejemplo rápido:
 ```bash
-curl -X DELETE "https://<host>/api/gestor-documental/eliminar-documento/{id}?nombreGabinete=GAB_PRUEBA&sourceModule=DA_CONSULTA_LIBRE" \
-  -H "Authorization: Bearer <token>" -H "X-Request-Id: QA-DA-01"
+curl -X DELETE "https://<host>/api/gestor-documental/eliminar-documento/{id}?nombreGabinete=GAB_PRUEBA&sourceModule=DOCUARCHI" \
+  -H "Authorization: Bearer <token>" -H "X-Request-Id: QA-DOCUARCHI-01"
 ```
 
 ### Nota de precedencia (global vs módulo)

@@ -125,6 +125,14 @@ flowchart TD
 4. Si el origen es `WORKFLOW`, aplica ownership/master por gabinete y la regla workflow decide si puede reemplazar.
 5. Documento principal workflow sin sustituto bloquea aun dentro de `WORKFLOW`.
 
+## Reglas transaccionales vigentes
+1. Si existe vinculo productivo, `StorageDeleteTransactionCoordinator` resuelve primero la metadata necesaria y luego elimina fisicamente la fila en `registro_producion_documental`.
+2. No se usa `ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1` como resultado de la API de eliminacion.
+3. `ra_cert_indice_expediente` se elimina por `ID_REGISTRO_PRODUCION_DOCUMENTAL` cuando aplica.
+4. Los contadores de expediente se recalculan dentro de la misma transaccion. Si `NUMERO_FOLIOS_CONTENIDOS` o `NUMERO_ELECTRONICO_CONTENIDO` quedarian negativos por datos historicos, se persisten en `0` y se registra warning tecnico.
+5. Los contadores de disco siguen siendo estrictos: `NUMERO_IMAGENES` y `NUMPAG_CARP` no pueden quedar negativos.
+6. `logdocuarchi.MODULO_REGISTRO` debe recibir el modulo oficial normalizado (`DOCUARCHI`, `WORKFLOW` o `PRODUCCION`) y no el alias legacy recibido en el request.
+
 ## Política XML índice expediente
 1. Estrategia final: `mark_for_reconciliation`.
 2. Cuando `mutationReport.ExpedienteId` existe, se persiste evidencia técnica con código `DEL-FS-XML-INDEX-RECONCILE`.

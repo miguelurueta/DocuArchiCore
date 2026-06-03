@@ -1,0 +1,17 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenWorkflowAlias}}",
+    "nombreGabinete": "CONTABIL",
+    "sourceModule": "WF"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-243-delete-workflow-alias-{{runId}}-{{virtualUserId}}-{{iteration}}-{{sequence}}"
+  },
+  "notes": [
+    "SCRUM-243 E2E: alias WF debe normalizar a WORKFLOW.",
+    "Requiere documento semilla de flujo WORKFLOW para validar comportamiento funcional."
+  ]
+}
