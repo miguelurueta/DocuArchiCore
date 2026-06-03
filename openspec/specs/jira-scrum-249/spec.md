@@ -1,7 +1,7 @@
 # jira-scrum-249 Specification
 
 ## Purpose
-TBD - created by archiving change scrum-249-implementacion-api-actualiza-paginas-pdf. Update Purpose after archive.
+Define the backend contract, processing, audit, validation and evidence requirements for replacing selected PDF pages with annotated one-page PDF files in the document management flow.
 ## Requirements
 ### Requirement: Traceability to Jira issue
 The system MUST keep traceability between this OpenSpec change and Jira issue SCRUM-249.
@@ -229,4 +229,3 @@ The annotated-pages replacement API MUST be validated with real E2E calls using 
 #### Scenario: E2E unavailable environment is explicitly documented
 - **WHEN** real E2E execution cannot run because API URL, credentials, storage fixture, DB fixture or document fixture is unavailable
 - **THEN** the implementation records skipped/blocked evidence with the missing prerequisite and attempted `Tools/e2e-agent` command
-
