@@ -1,0 +1,166 @@
+{
+  "type": "scrum-249-reemplazo-paginas-anotadas",
+  "status": "passed",
+  "startedAt": "2026-06-03T18:44:11.644Z",
+  "finishedAt": "2026-06-03T18:44:12.969Z",
+  "baseUrl": "https://localhost:7101",
+  "input": {
+    "nombreGabinete": "Contabil",
+    "idDocumento": 16170,
+    "pages": [
+      1
+    ],
+    "fixture": "smallPdf",
+    "originalPdfPasswordProvided": false,
+    "expectValidation": false,
+    "expectedField": null,
+    "overrideContentType": null
+  },
+  "fixture": {
+    "ok": true,
+    "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\fixtures\\files\\small.pdf",
+    "fileName": "small.pdf",
+    "extension": ".pdf",
+    "sizeBytes": 231,
+    "sha256": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "contentType": "application/pdf"
+  },
+  "steps": [
+    {
+      "name": "login",
+      "method": "POST",
+      "url": "https://localhost:7101/api/accout/ValidaUserAplicacion",
+      "statusCode": 200,
+      "durationMs": 848,
+      "ok": true,
+      "classification": "passed"
+    },
+    {
+      "name": "upload init page 1",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 64,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_a803951fdfae4451b8024bf4d4b96570",
+          "ArchivoTemporalId": "af_ebf883c121c8476f86ee62ca4cdd0629.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 1",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_a803951fdfae4451b8024bf4d4b96570/af_ebf883c121c8476f86ee62ca4cdd0629.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 36,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 1",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_a803951fdfae4451b8024bf4d4b96570/af_ebf883c121c8476f86ee62ca4cdd0629.pdf/status",
+      "statusCode": 200,
+      "durationMs": 28,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 1",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_a803951fdfae4451b8024bf4d4b96570/af_ebf883c121c8476f86ee62ca4cdd0629.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 21,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "replace annotated pages",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/paginas-anotadas",
+      "statusCode": 200,
+      "durationMs": 327,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdDocumento": 16170,
+          "NombreGabinete": "Contabil",
+          "PaginasReemplazadas": [
+            1
+          ],
+          "RutaArchivoFinal": "D:/imagenes/discos/Contabil7/00097/DIG00016170.PDF",
+          "RutaRespaldo": "C:/AppData/DocuArchiApi/temp/replacement-versions/Contabil/16170/20260603184412859/7298ae8676d74a0995747cb9a4f0f8f6/DIG00016170.PDF",
+          "TamanoAnteriorBytes": 2728,
+          "TamanoNuevoBytes": 2728,
+          "HashAnteriorSha256": "aa584f0cd352b376ef3f6c55cc9182640aad1cde9fb3387b328b051c69b6b986",
+          "HashNuevoSha256": "5765e0e2ddd6c8469290919a798f8ec2e37979f7c10a90799d1633c421eb10b8",
+          "RequestId": "7298ae8676d74a0995747cb9a4f0f8f6"
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": null,
+          "RetryAfterMs": null
+        },
+        "errors": []
+      }
+    }
+  ],
+  "result": {
+    "success": true,
+    "message": "OK",
+    "requestId": "7298ae8676d74a0995747cb9a4f0f8f6",
+    "idDocumento": 16170,
+    "nombreGabinete": "Contabil",
+    "paginasReemplazadas": [
+      1
+    ]
+  },
+  "error": null
+}

@@ -1,0 +1,165 @@
+{
+  "type": "scrum-249-reemplazo-paginas-anotadas",
+  "status": "passed",
+  "startedAt": "2026-06-03T18:18:40.697Z",
+  "finishedAt": "2026-06-03T18:18:40.969Z",
+  "baseUrl": "https://localhost:7101",
+  "input": {
+    "nombreGabinete": "Contabil",
+    "idDocumento": 16170,
+    "pages": [
+      1
+    ],
+    "fixture": "smallPdf",
+    "originalPdfPasswordProvided": false,
+    "expectValidation": true,
+    "expectedField": "contentType",
+    "overrideContentType": "image/png"
+  },
+  "fixture": {
+    "ok": true,
+    "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\fixtures\\files\\small.pdf",
+    "fileName": "small.pdf",
+    "extension": ".pdf",
+    "sizeBytes": 231,
+    "sha256": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "contentType": "application/pdf"
+  },
+  "steps": [
+    {
+      "name": "login",
+      "method": "POST",
+      "url": "https://localhost:7101/api/accout/ValidaUserAplicacion",
+      "statusCode": 200,
+      "durationMs": 234,
+      "ok": true,
+      "classification": "passed"
+    },
+    {
+      "name": "upload init page 1",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 10,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "RutaTemporalId": "usr_141_3b5ddb063f624951b081dd85f4d4d78a",
+          "ArchivoTemporalId": "af_02af2717ad08440cba0004ac8583f434.pdf",
+          "ChunkSizeBytes": 10485760,
+          "Estado": "IN_PROGRESS"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload chunk page 1",
+      "method": "PUT",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_3b5ddb063f624951b081dd85f4d4d78a/af_02af2717ad08440cba0004ac8583f434.pdf/chunk/0",
+      "statusCode": 200,
+      "durationMs": 7,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "chunkIndex": 0
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload status page 1",
+      "method": "GET",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_3b5ddb063f624951b081dd85f4d4d78a/af_02af2717ad08440cba0004ac8583f434.pdf/status",
+      "statusCode": 200,
+      "durationMs": 6,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "IN_PROGRESS",
+          "ChunksRecibidos": [
+            0
+          ],
+          "ChunksPendientes": [],
+          "TamanoRecibidoBytes": 231
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "upload complete page 1",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/upload-temporal/usr_141_3b5ddb063f624951b081dd85f4d4d78a/af_02af2717ad08440cba0004ac8583f434.pdf/complete",
+      "statusCode": 200,
+      "durationMs": 9,
+      "ok": true,
+      "classification": "passed",
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "Estado": "COMPLETED"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "replace annotated pages",
+      "method": "POST",
+      "url": "https://localhost:7101/api/gestor-documental/documentos/reemplazopdf/paginas-anotadas",
+      "statusCode": 400,
+      "durationMs": 5,
+      "ok": true,
+      "classification": "business_or_validation",
+      "response": {
+        "success": false,
+        "message": "Error de validacion",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "validation",
+          "RequestId": null,
+          "RetryAfterMs": null
+        },
+        "errors": [
+          {
+            "Type": "Validation",
+            "Code": null,
+            "Message": "ContentType debe ser application/pdf",
+            "UserMessage": null,
+            "Field": "contentType"
+          }
+        ]
+      }
+    }
+  ],
+  "result": {
+    "success": false,
+    "message": "Error de validacion",
+    "expectedField": "contentType",
+    "errors": [
+      {
+        "Type": "Validation",
+        "Code": null,
+        "Message": "ContentType debe ser application/pdf",
+        "UserMessage": null,
+        "Field": "contentType"
+      }
+    ]
+  },
+  "error": null
+}

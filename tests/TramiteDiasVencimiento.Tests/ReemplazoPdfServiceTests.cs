@@ -58,7 +58,7 @@ namespace TramiteDiasVencimiento.Tests
                 Mock.Of<IStorageFolderLegacyPolicy>(),
                 Mock.Of<IReemplazoPdfDocumentLocationRepository>(),
                 Mock.Of<IFirmaElectronicaDocumentoService>(),
-                Mock.Of<ILogDocuarchiRepository>(),
+                Mock.Of<IReemplazoPdfStorageReplacementExecutor>(),
                 Mock.Of<ILogger<ReemplazoPdfService>>());
         }
     }

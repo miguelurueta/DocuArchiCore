@@ -3,1111 +3,311 @@
 - Jira issue key: SCRUM-249
 - Jira summary: IMPLEMENTACION-API-ACTUALIZA-PAGINAS-PDF
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-249
+- Coordinator change: `openspec/changes/scrum-249-implementacion-api-actualiza-paginas-pdf/`
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
+- Current API controller: `DocuArchi.Api/Controllers/GestorDocumental/Documentos/ReemplazoPdfController.cs`
+- Current service: `MiApp.Services/Service/GestorDocumental/Documentos/ReemplazoPdf/IReemplazoPdfService.cs`
+- Current DTO namespace: `MiApp.DTOs/DTOs/GestorDocumental/Documentos/ReemplazoPdf`
+- Current PDF tools namespace: `MiApp.Services/Service/GestorDocumental/Documentos/PdfTools`
 
 ## Problem Statement
 
-# PROMPT ARQUITECTÓNICO — Ticket BE
+The current replacement API accepts a completed temporary PDF and replaces the whole stored document. The frontend PDF viewer can produce annotated PDF pages, and sending a full annotated PDF is inefficient when only a few pages changed.
 
-SCRUMCORE-[ID] — Reemplazo Parcial de PDF por Páginas PDF Anotadas desde AppVisorEmbedPdf  
-(ENTERPRISE FINAL — Reutilización ReemplazoPdfController + StorageEngine + Upload Temporal + LogDocuArchi)
+SCRUM-249 must add a backend API that receives completed temporary PDF files, each representing exactly one annotated page, then builds a full prepared PDF by replacing only the requested pages in the original PDF. The safe whole-document replacement flow must still perform final backup, hash validation, physical replacement and `logdocuarchi` audit.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+This feature is page-level PDF replacement. It is not image replacement.
 
-## ROL ESPERADO
+## Non-Goals
 
-Actúa como Arquitecto de Software Senior Backend .NET especialista en:
+- Do not modify the existing `POST /api/gestor-documental/documentos/reemplazopdf` contract.
+- Do not accept `image/png`, `image/jpeg`, base64, or frontend physical paths.
+- Do not replace embedded images inside a PDF.
+- Do not rasterize pages as the primary mechanism.
+- Do not create a new temporary upload subsystem.
+- Do not create a new audit table.
+- Do not add SQL access that bypasses `DapperCrudEngine` and `QueryOptions`.
 
-- ASP.NET Core.
-- Clean Architecture.
-- Controller -> Service -> Repository.
-- StorageEngine.
-- FileSystem seguro.
-- procesamiento PDF.
-- reemplazo documental seguro.
-- upload temporal.
-- auditoría documental legacy `logdocuarchi`.
-- DapperCrudEngine.
-- QueryOptions.
-- AppResponses<T>.
-- observabilidad avanzada.
-- pruebas unitarias, integración, QT y regresión.
-- documentación técnica enterprise.
+## Endpoint
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## CONTEXTO REAL DEL PROYECTO
-
-Repositorio Backend:
-
-`D:\imagenesda\GestorDocumental\DocuArchiCore`
-
-Repositorio Frontend:
-
-`D:\imagenesda\GestorDocumental\DocuArchiCore.react`
-
-Visor PDF FE:
-
-`D:\imagenesda\GestorDocumental\DocuArchiCore.react\src\app\Components\UI\AppVisorEmbedPdf`
-
-Implementación consumidora FE:
-
-`D:\imagenesda\GestorDocumental\DocuArchiCore.react\src\modules\gestionCorrespondencia\components\documentosWorkbench\DocumentosWorkbench.tsx`
-
-API backend existente de reemplazo total:
-
-`D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\Controllers\GestorDocumental\Documentos\ReemplazoPdfController.cs`
-
-Servicio backend existente:
-
-`D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestorDocumental\Documentos\ReemplazoPdf\IReemplazoPdfService.cs`
-
-Ruta base actual:
-
-`/api/gestor-documental/documentos/reemplazopdf`
-
-Ya existe:
-
-- `POST /upload-temporal/init`.
-- `PUT /upload-temporal/{rutaTemporalId}/{archivoTemporalId}/chunk/{chunkIndex}`.
-- `GET /upload-temporal/{rutaTemporalId}/{archivoTemporalId}/status`.
-- `POST /upload-temporal/{rutaTemporalId}/{archivoTemporalId}/complete`.
-- `DELETE /upload-temporal/{rutaTemporalId}/{archivoTemporalId}`.
-- `POST /api/gestor-documental/documentos/reemplazopdf` para reemplazo total.
-- `IStorageLargeUploadService`.
-- `IStorageUploadPathResolver`.
-- `IStoragePathResolver`.
-- `IStorageRouteRepository`.
-- `IStorageFolderLegacyPolicy`.
-- `IReemplazoPdfDocumentLocationRepository`.
-- `IFirmaElectronicaDocumentoService`.
-- `ILogDocuarchiRepository`.
-- resolución IP actual vía `IIpHelper`.
-- validación de claim `defaulalias`.
-- validación de documento firmado electrónicamente.
-- validación de temporal completado.
-- backup previo.
-- hash anterior/nuevo.
-- reemplazo físico seguro.
-- auditoría `logdocuarchi`.
-
-No crear infraestructura paralela para ninguna de esas capacidades.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## CORRECCIÓN FUNCIONAL CRÍTICA
-
-La API nueva **NO reemplaza imágenes dentro del PDF**.
-
-La API nueva **NO recibe `image/png` ni `image/jpeg`**.
-
-La API nueva debe reemplazar **páginas PDF completas** del documento original usando **páginas PDF ya anotadas**.
-
-Definición exacta:
-
-- El frontend genera PDFs temporales de páginas anotadas.
-- Cada archivo temporal representa una página PDF completa.
-- Cada archivo temporal debe contener exactamente una página.
-- El backend abre el PDF original.
-- El backend reemplaza únicamente las páginas indicadas por las páginas PDF anotadas recibidas.
-- Las páginas no indicadas se conservan intactas.
-- El resultado final es un PDF completo.
-- Después se reutiliza el mismo flujo seguro de reemplazo total: backup, hash, reemplazo físico y `logdocuarchi`.
-
-Prohibido en esta implementación:
-
-- reemplazar imágenes embebidas dentro del PDF.
-- convertir páginas a imagen.
-- aceptar `image/png`.
-- aceptar `image/jpeg`.
-- rasterizar como mecanismo principal.
-- manipular bytes PDF manualmente con strings o regex.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## PROBLEMA A RESOLVER
-
-El visor `AppVisorEmbedPdf` puede detectar páginas con anotaciones y materializarlas en PDF. Para documentos pesados, enviar el PDF completo anotado desde el frontend puede ser costoso cuando solo cambian pocas páginas.
-
-Se requiere una API backend que reciba solo las páginas PDF anotadas y genere internamente un PDF final completo, reemplazando únicamente esas páginas dentro del PDF original.
-
-La API debe conservar la seguridad, auditoría y robustez del reemplazo total existente.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## OBJETIVO
-
-Implementar una API backend para:
-
-- recibir páginas PDF anotadas desde frontend.
-- validar metadata de páginas.
-- validar archivos temporales PDF por página.
-- recomponer un PDF final usando el PDF original como base.
-- reemplazar únicamente las páginas indicadas.
-- generar un PDF completo preparado en backend.
-- reutilizar internamente la lógica segura del reemplazo total.
-- crear backup previo.
-- registrar auditoría completa en `logdocuarchi`.
-- soportar documentos grandes sin recibir el PDF completo del cliente.
-- mantener seguridad de rutas.
-- mantener observabilidad enterprise.
-- dejar pruebas completas y documentación.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DECISIÓN ARQUITECTÓNICA PRINCIPAL
-
-Crear una API nueva de reemplazo parcial por páginas PDF anotadas.
-
-No modificar el contrato actual de reemplazo total.
-
-Ruta propuesta:
+Add an action to the existing controller route:
 
 `POST /api/gestor-documental/documentos/reemplazopdf/paginas-anotadas`
 
-Diseño obligatorio:
+The action should follow the existing controller pattern:
 
-1. Resolver y validar PDF original actual.
-2. Resolver y validar archivos temporales de páginas PDF anotadas.
-3. Reemplazar páginas en una copia del PDF original.
-4. Crear un PDF completo preparado por backend.
-5. Reutilizar el núcleo seguro de reemplazo total para backup, hash, copia final y auditoría.
+- validate `defaulalias`;
+- resolve `usuarioId`, `usuario` and `ipTrans`;
+- call `IReemplazoPdfService`;
+- return `AppResponses<T>`;
+- return controlled validation responses and controlled 500 responses.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Request DTO
 
-## RESTRICCIÓN ARQUITECTÓNICA CRÍTICA
+Add `ReemplazarPaginasPdfAnotadasRequest` and `PaginaPdfAnotadaTemporalDto` in `MiApp.DTOs/DTOs/GestorDocumental/Documentos/ReemplazoPdf`.
 
-Prohibido:
+Required fields:
 
-- duplicar lógica de rutas.
-- duplicar validación traversal.
-- duplicar validación de firma electrónica.
-- duplicar backup.
-- duplicar hashing si existe helper aprobado reutilizable.
-- duplicar auditoría `logdocuarchi`.
-- duplicar resolución IP.
-- crear tabla nueva.
-- crear sistema temporal nuevo.
-- hacer SQL manual.
-- usar `ExecuteAsync` directo.
-- usar `QueryAsync` directo.
-- usar `ExecuteScalarAsync` directo.
-- aceptar rutas físicas enviadas desde frontend.
-- sobrescribir el archivo final sin backup.
-- guardar archivos fuera del StorageEngine/temp root.
-- aceptar `PageNumber` fuera del rango del PDF.
-- aceptar páginas duplicadas.
-- aceptar archivos temporales que no sean PDF.
-- aceptar PDFs firmados electrónicamente.
-
-Obligatorio reutilizar:
-
-- `IStorageLargeUploadService`.
-- `IStorageUploadPathResolver`.
-- `IStoragePathResolver`.
-- `IStorageRouteRepository`.
-- `IStorageFolderLegacyPolicy`.
-- `IReemplazoPdfDocumentLocationRepository`.
-- `IFirmaElectronicaDocumentoService`.
-- `ILogDocuarchiRepository`.
-- `ReemplazoPdfService` o una extracción reutilizable de su núcleo.
-- StorageEngine.
-- `logdocuarchi`.
-- resolución IP existente.
-- DapperCrudEngine + QueryOptions para DB.
+- `NombreGabinete`
+- `IdDocumento`
+- `Paginas`
+- optional `OriginalPdfPassword`, only for opening an encrypted original PDF during this request.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Each item in `Paginas` must include:
 
-## REGLA GLOBAL DE DATOS
-
-Todo acceso a datos debe usar:
-
-- DapperCrudEngine.
-- QueryOptions.
-
-Ruta obligatoria:
-
-`D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\DataAccess\DapperCrudEngine.cs`
-
-Prohibido:
-
-- SQL manual.
-- `ExecuteAsync` directo.
-- `QueryAsync` directo.
-- `ExecuteScalarAsync` directo.
-- concatenación SQL.
-- `SELECT *`.
-- repositorios con conexión propia si contradicen el patrón local.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## RUTA API PROPUESTA
-
-Agregar acción en:
-
-`DocuArchi.Api/Controllers/GestorDocumental/Documentos/ReemplazoPdfController.cs`
-
-Ruta:
-
-`POST /api/gestor-documental/documentos/reemplazopdf/paginas-anotadas`
-
-Alternativa aceptada si se requiere separación estricta:
-
-`DocuArchi.Api/Controllers/GestorDocumental/Documentos/ReemplazoPdfPaginasController.cs`
-
-Recomendación:
-
-Mantener bajo la misma ruta base del controlador actual para claridad funcional y reutilización de dependencias.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DTO REQUEST
-
-Crear:
-
-`MiApp.DTOs/DTOs/GestorDocumental/Documentos/ReemplazoPdf/ReemplazarPaginasPdfAnotadasRequest.cs`
-
-```csharp
-namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ReemplazoPdf
-{
-    public sealed class ReemplazarPaginasPdfAnotadasRequest
-    {
-        public required string NombreGabinete { get; init; }
-        public long IdDocumento { get; init; }
-        public required string RutaTemporalId { get; init; }
-        public required IReadOnlyList<PaginaPdfAnotadaTemporalDto> Paginas { get; init; }
-        public string? Motivo { get; init; }
-        public string? DescOp { get; init; }
-        public string? ModuloRegistro { get; init; }
-        public string? Radicado { get; init; }
-        public long? IdTareaWorkflow { get; init; }
-        public long? IdRutaWorkflow { get; init; }
-        public string? TipologiaDocumental { get; init; }
-    }
-
-    public sealed class PaginaPdfAnotadaTemporalDto
-    {
-        public int PageNumber { get; init; }
-        public required string ArchivoTemporalId { get; init; }
-        public string? ContentType { get; init; }
-        public string? HashSha256Esperado { get; init; }
-    }
-}
-```
-
-Reglas:
-
-- `PageNumber` es base 1.
-- `ArchivoTemporalId` referencia un archivo temporal previamente subido.
-- `RutaTemporalId` es común para todos los archivos del lote.
-- `ContentType`, si viene informado, debe ser `application/pdf`.
-- Cada archivo temporal debe ser PDF de una sola página.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DTO RESPONSE
-
-Crear:
-
-`MiApp.DTOs/DTOs/GestorDocumental/Documentos/ReemplazoPdf/ReemplazarPaginasPdfAnotadasResponse.cs`
-
-```csharp
-namespace MiApp.DTOs.DTOs.GestorDocumental.Documentos.ReemplazoPdf
-{
-    public sealed class ReemplazarPaginasPdfAnotadasResponse
-    {
-        public long IdDocumento { get; init; }
-        public string NombreGabinete { get; init; } = string.Empty;
-        public IReadOnlyList<int> PaginasReemplazadas { get; init; } = Array.Empty<int>();
-        public string RutaArchivoFinal { get; init; } = string.Empty;
-        public string RutaRespaldo { get; init; } = string.Empty;
-        public long TamanoAnteriorBytes { get; init; }
-        public long TamanoNuevoBytes { get; init; }
-        public string HashAnteriorSha256 { get; init; } = string.Empty;
-        public string HashNuevoSha256 { get; init; } = string.Empty;
-        public string RequestId { get; init; } = string.Empty;
-    }
-}
-```
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## CONTRATO API
-
-Request:
-
-```json
-{
-  "nombreGabinete": "WF_DOCS",
-  "idDocumento": 15416,
-  "rutaTemporalId": "temp_abc",
-  "paginas": [
-    {
-      "pageNumber": 2,
-      "archivoTemporalId": "page_2_pdf",
-      "contentType": "application/pdf",
-      "hashSha256Esperado": "..."
-    },
-    {
-      "pageNumber": 5,
-      "archivoTemporalId": "page_5_pdf",
-      "contentType": "application/pdf",
-      "hashSha256Esperado": "..."
-    }
-  ],
-  "motivo": "Anotaciones agregadas desde visor PDF",
-  "descOp": "AGREGA GRAFO PDF",
-  "moduloRegistro": "GESTION_CORRESPONDENCIA",
-  "radicado": "2026-0001",
-  "idTareaWorkflow": 123,
-  "idRutaWorkflow": 0,
-  "tipologiaDocumental": "RESPUESTA"
-}
-```
-
-Response success:
-
-```json
-{
-  "success": true,
-  "message": "OK",
-  "data": {
-    "idDocumento": 15416,
-    "nombreGabinete": "WF_DOCS",
-    "paginasReemplazadas": [2, 5],
-    "rutaArchivoFinal": ".../DIG00015416.pdf",
-    "rutaRespaldo": ".../replacement-versions/WF_DOCS/15416/20260601143000/DIG00015416.pdf",
-    "tamanoAnteriorBytes": 100000000,
-    "tamanoNuevoBytes": 100240000,
-    "hashAnteriorSha256": "...",
-    "hashNuevoSha256": "...",
-    "requestId": "..."
-  },
-  "meta": {
-    "status": "success"
-  },
-  "errors": []
-}
-```
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## FLUJO FUNCIONAL OBLIGATORIO
-
-1. Validar request.
-2. Validar `NombreGabinete`.
-3. Validar `IdDocumento > 0`.
-4. Validar `RutaTemporalId`.
-5. Validar lista `Paginas`:
-   - no null.
-   - no vacía.
-   - máximo configurable.
-   - `PageNumber > 0`.
-   - sin duplicados.
-   - `ArchivoTemporalId` requerido.
-   - `ContentType`, si viene, debe ser `application/pdf`.
-6. Resolver usuario actual.
-7. Validar claim `defaulalias` igual que `ReemplazoPdfController` actual.
-8. Resolver ubicación documental:
-   - gabinete.
-   - idDocumento.
-   - disco.
-   - carpeta.
-   - tipoDocumento.
-9. Reutilizar `IReemplazoPdfDocumentLocationRepository`.
-10. Validar firma electrónica con `IFirmaElectronicaDocumentoService`.
-11. Si `FirmadoElectronico == true`, retornar error de validación: `No se permite reemplazar páginas de un documento firmado digitalmente`.
-12. Resolver ruta física actual con StorageEngine:
-   - `IStorageRouteRepository`.
-   - `IStorageFolderLegacyPolicy`.
-   - `IStoragePathResolver`.
-13. Localizar archivo final `DIG{idDocumento}`.
-14. Validar que el archivo final sea PDF.
-15. Obtener cantidad de páginas del PDF original.
-16. Validar que cada `PageNumber <= totalPages`.
-17. Validar temporales de páginas con:
-
-```csharp
-await _largeUploadService.EnsureCompletedAsync(
-    request.RutaTemporalId.Trim(),
-    archivoTemporalIds,
-    usuarioId);
-```
-
-18. Resolver cada temporal:
-
-```csharp
-_uploadPathResolver.GetFinalFilePath(
-    request.RutaTemporalId.Trim(),
-    archivoTemporalId.Trim());
-```
-
-19. Validar por archivo:
-   - existe.
-   - está bajo temp root.
-   - extensión `.pdf`.
-   - `ContentType == application/pdf` si viene informado.
-   - hash coincide si `HashSha256Esperado` viene informado.
-   - contiene exactamente una página.
-20. Generar PDF completo preparado:
-   - abrir PDF original.
-   - recorrer páginas del original.
-   - si la página no está en `Paginas`, copiar la página original.
-   - si la página está en `Paginas`, importar la única página del PDF temporal correspondiente.
-   - preservar orden.
-   - preservar cantidad total de páginas.
-   - guardar PDF preparado en temp root seguro.
-21. Ejecutar reemplazo seguro:
-   - hash anterior del PDF original.
-   - hash nuevo del PDF preparado.
-   - backup previo.
-   - reemplazo físico.
-   - verificación hash.
-   - auditoría `logdocuarchi`.
-22. Retornar response con páginas reemplazadas, hashes, tamaños, backup y `requestId`.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## REUTILIZACIÓN DEL REEMPLAZO TOTAL
-
-Refactor obligatorio si el código actual no permite reutilización limpia.
-
-Extraer núcleo común desde `ReemplazoPdfService` a una abstracción interna, por ejemplo:
-
-`IReemplazoPdfStorageExecutor`
-
-Responsabilidad:
-
-- validar destino ya resuelto.
-- crear backup.
-- copiar nuevo PDF final.
-- validar hash.
-- insertar `logdocuarchi`.
-- construir response base.
-
-Alternativa:
-
-Crear método interno reutilizable:
-
-`ExecuteReplacementFromPreparedPdfAsync(...)`
-
-Entrada conceptual:
-
-```csharp
-public sealed class PreparedPdfReplacementCommand
-{
-    public required string NombreGabinete { get; init; }
-    public long IdDocumento { get; init; }
-    public required string PreparedPdfPath { get; init; }
-    public string? Motivo { get; init; }
-    public string? DescOp { get; init; }
-    public string? ModuloRegistro { get; init; }
-    public string? Radicado { get; init; }
-    public long? IdTareaWorkflow { get; init; }
-    public long? IdRutaWorkflow { get; init; }
-    public string? TipologiaDocumental { get; init; }
-    public required string Usuario { get; init; }
-    public int UsuarioId { get; init; }
-    public required string DefaultDbAlias { get; init; }
-    public string? IpTrans { get; init; }
-    public object? AuditExtraFields { get; init; }
-}
-```
-
-Reglas:
-
-- El endpoint de reemplazo total existente debe seguir funcionando sin cambios de contrato.
-- No romper `ReemplazarDocumentoPdfRequest`.
-- No duplicar el bloque de backup/copy/log.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## SERVICIO DE PROCESAMIENTO PDF
-
-Primero inspeccionar dependencias existentes del backend.
-
-Si ya existe librería PDF aprobada, reutilizarla.
-
-Si no existe, proponer explícitamente una librería compatible con licenciamiento del proyecto antes de implementarla.
-
-Requisitos mínimos de la librería:
-
-- abrir PDF existente.
-- contar páginas.
-- importar/copiar páginas existentes.
-- importar una página desde otro PDF.
-- crear PDF de salida.
-- guardar PDF final.
-
-Prohibido:
-
-- writer PDF manual.
-- manipular bytes PDF con strings.
-- usar regex sobre PDF.
-- usar rutas frontend.
-- usar librerías con licencia incompatible sin aprobación.
-
-Crear:
-
-`MiApp.Services/Service/GestorDocumental/Documentos/ReemplazoPdf/IPdfPageReplacementService.cs`
-
-```csharp
-public interface IPdfPageReplacementService
-{
-    Task<PdfPageReplacementResult> ReplacePagesWithPdfPagesAsync(
-        PdfPageReplacementCommand command,
-        CancellationToken cancellationToken = default);
-}
-
-public sealed class PdfPageReplacementCommand
-{
-    public required string SourcePdfPath { get; init; }
-    public required string OutputPdfPath { get; init; }
-    public required IReadOnlyList<PdfPageReplacementItem> Pages { get; init; }
-}
-
-public sealed class PdfPageReplacementItem
-{
-    public int PageNumber { get; init; }
-    public required string AnnotatedSinglePagePdfPath { get; init; }
-}
-
-public sealed class PdfPageReplacementResult
-{
-    public int TotalPages { get; init; }
-    public IReadOnlyList<int> PagesReplaced { get; init; } = Array.Empty<int>();
-    public long OutputSizeBytes { get; init; }
-}
-```
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## REGLAS DE PROCESAMIENTO PDF
-
-La unidad de reemplazo es una página PDF completa.
-
-Para cada `PageNumber`:
-
-- abrir el PDF temporal indicado.
-- validar que tiene exactamente una página.
-- importar esa página al PDF de salida.
-- ubicarla en la posición `PageNumber` del documento original.
-- no alterar páginas no indicadas.
-
-El PDF resultante debe tener exactamente la misma cantidad de páginas que el PDF original.
-
-No se debe:
-
-- dibujar imagen sobre página blanca.
-- rasterizar.
-- reemplazar objetos internos de imagen.
-- modificar el PDF original in-place.
-
-Siempre generar un PDF preparado nuevo y luego pasarlo al flujo seguro de reemplazo total.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## VERSIONADO / RESPALDO
-
-Reutilizar exactamente la política existente:
-
-`{TempRoot}\replacement-versions\{gabinete}\{idDocumento}\{yyyyMMddHHmmss}\`
-
-Reglas:
-
-- crear estructura si no existe.
-- no sobrescribir backup.
-- timestamp obligatorio.
-- usar raíz temporal existente desde `IStorageUploadPathResolver.GetTempRoot()`.
-- validar que el backup queda bajo root seguro.
-- backup antes del reemplazo físico.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## TRANSACCIONALIDAD HÍBRIDA
-
-DB + FileSystem no son una transacción ACID única.
-
-Secuencia obligatoria:
-
-1. validar.
-2. generar PDF preparado.
-3. backup.
-4. replace físico.
-5. verificar hash.
-6. auditoría DB.
-
-Si falla generación PDF:
-
-- no backup.
-- no replace.
-- no auditoría de éxito.
-
-Si falla replace:
-
-- conservar backup si ya existe.
-- retornar error controlado.
-- no insertar auditoría de éxito.
-
-Si falla auditoría después del replace:
-
-- no revertir replace físico automáticamente.
-- log crítico de inconsistencia híbrida.
-- retornar error controlado con `requestId`.
-- documentar runbook manual.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## CONTROL DE CONCURRENCIA
-
-Implementar lock lógico por documento.
-
-Objetivo:
-
-- evitar dos reemplazos simultáneos del mismo documento.
-- evitar corrupción física.
-- evitar backup inconsistente.
-
-Clave:
-
-`{NombreGabinete}:{IdDocumento}`
-
-Implementación aceptada:
-
-- lock in-memory si la app es single-instance.
-- si hay múltiples instancias, documentar deuda y proponer lock distribuido.
-
-No usar lock global para todos los documentos.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## AUDITORÍA LOGDOCUARCHI
-
-Tabla oficial:
-
-`logdocuarchi`
-
-Registrar todos los campos posibles:
-
-- `id_tran`.
-- `desc_op`.
-- `USER_OPER`.
-- `DATE_TRANS`.
-- `RUT_DOCU`.
-- `GABINETE`.
-- `CAMPOS`.
-- `IP_TRANS`.
-- `HORA_REGISTRO`.
-- `MODULO_REGISTRO`.
-- `RADICADO`.
-- `ID_TAREA_WF`.
-- `ID_RUTA_WF`.
-- `USER_PROPIETARIO`.
-- `TIPOLOGIA_DOCUMENTAL`.
-
-`DescOp` permitido:
-
-- `AGREGA GRAFO PDF`.
-
-Opcional solo si negocio lo exige:
-
-- `AGREGAR GRAFO MANUSCRITO`.
-
-Prohibido:
-
-- `REEMPLAZO_PDF_FRONT`.
-- valores libres sin control.
-- `CAMPOS` vacío.
-
-`CAMPOS` JSON debe contener:
-
-- `idDocumento`.
-- `rutaTemporalId`.
-- `paginasReemplazadas`.
-- `archivosTemporalesPdf`.
-- `rutaArchivoOriginal`.
-- `rutaPdfPreparado`.
-- `rutaRespaldo`.
-- `hashAnterior`.
-- `hashNuevo`.
-- `tamanoAnterior`.
-- `tamanoNuevo`.
-- `motivo`.
-- `modo = "REEMPLAZO_PAGINAS_PDF_ANOTADAS"`.
-- `totalPaginasOriginal`.
-- `cantidadPaginasReemplazadas`.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## OBSERVABILIDAD
-
-Logs `Information`:
-
-- inicio reemplazo páginas PDF anotadas.
-- documento resuelto.
-- firma validada.
-- temporales validados.
-- PDF original leído.
-- PDF preparado generado.
-- backup creado.
-- replace físico OK.
-- auditoría insertada.
-- operación completada.
-
-Logs `Warning`:
-
-- documento inexistente.
-- temporal inexistente.
-- página duplicada.
-- página fuera de rango.
-- `ContentType` no permitido.
-- PDF temporal multipágina.
-- documento firmado electrónicamente.
-
-Logs `Error`:
-
-- error generando PDF preparado.
-- error reemplazando página.
-- replace físico falló.
-- verificación hash falló.
-- auditoría falló.
-- inconsistencia híbrida.
-
-Campos obligatorios:
-
-- `requestId`.
-- `gabinete`.
-- `idDocumento`.
-- `usuarioId`.
-- `usuario`.
-- `ipTrans`.
-- `paginasSolicitadas`.
-- `paginasReemplazadas`.
-- `totalPages`.
-- `rutaTemporalId`.
-- `tamanoAnterior`.
-- `tamanoNuevo`.
-- `hashAnterior`.
-- `hashNuevo`.
-- `duracionMs`.
-- `fase`.
-
-Prohibido loguear:
-
-- bytes de PDF.
-- contenido del PDF.
-- Authorization.
-- rutas con tokens si existieran.
-- valores sensibles de campos.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## VALIDACIONES
-
-Request:
-
-- request no null.
-- `NombreGabinete` requerido.
-- `IdDocumento > 0`.
-- `RutaTemporalId` requerido.
-- `Paginas` requerida.
-- `Paginas` no vacía.
-- `PageNumber > 0`.
-- `PageNumber` sin duplicados.
-- `ArchivoTemporalId` requerido.
-- `ContentType == application/pdf` si viene informado.
-- `IdTareaWorkflow >= 0` si viene.
-- `IdRutaWorkflow >= 0` si viene.
-
-Temporales:
-
-- `EnsureCompletedAsync`.
-- archivo existe.
-- archivo bajo temp root.
-- extensión `.pdf`.
-- hash esperado coincide si viene.
-- cada PDF temporal tiene exactamente una página.
-
-Documento:
-
-- existe en gabinete.
-- archivo físico existe.
-- archivo físico es PDF.
-- no firmado electrónicamente.
-- `PageNumber <= totalPages`.
-
-Seguridad:
-
-- path traversal bloqueado.
-- no usar rutas del request.
-- no aceptar extensiones dobles peligrosas.
-- no sobrescribir temporales externos.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## PRUEBAS OBLIGATORIAS
-
-Unitarias Controller:
-
-- request válido retorna OK.
-- request null retorna BadRequest.
-- claim `defaulalias` faltante retorna BadRequest.
-- usuario inválido retorna BadRequest.
-- service exception retorna 500 controlado.
-
-Unitarias Service:
-
-- valida `NombreGabinete` requerido.
-- valida `IdDocumento` inválido.
-- valida `RutaTemporalId` requerido.
-- valida `Paginas` vacías.
-- valida `PageNumber` duplicado.
-- valida `ArchivoTemporalId` requerido.
-- valida `ContentType` no PDF.
-- valida `IdTareaWorkflow` negativo.
-- valida `IdRutaWorkflow` negativo.
-- bloquea documento firmado electrónicamente.
-- bloquea documento inexistente.
-- bloquea temporal inexistente.
-- bloquea página fuera de rango.
-- bloquea PDF temporal multipágina.
-- genera PDF preparado.
-- invoca backup antes de replace.
-- inserta `logdocuarchi` completo.
-- retorna hashes y tamaños.
-
-Unitarias `PdfPageReplacementService`:
-
-- reemplaza una página.
-- reemplaza múltiples páginas.
-- conserva páginas no anotadas.
-- mantiene total de páginas.
-- falla si PDF temporal no existe.
-- falla si PDF temporal tiene más de una página.
-- falla si `PageNumber` está fuera de rango.
-- falla con archivo corrupto.
-- maneja documento portrait.
-- maneja documento landscape.
-
-Integración:
-
-- upload temporal de páginas PDF + endpoint páginas anotadas.
-- reemplazo de PDF real con una página.
-- reemplazo de PDF real con varias páginas.
-- backup creado.
-- `logdocuarchi` insertado.
-- hash nuevo distinto cuando cambia contenido.
-- documento firmado bloqueado.
-- rollback lógico si falla generación antes de replace.
-
-QT / Seguridad:
-
-- traversal en `RutaTemporalId` bloqueado.
-- traversal en `ArchivoTemporalId` bloqueado.
-- extensión `.exe` bloqueada.
-- doble extensión bloqueada si aplica.
-- `PageNumber` 0 bloqueado.
-- `PageNumber` negativo bloqueado.
-- `PageNumber` mayor total bloqueado.
-- no SQL manual.
-- no `ExecuteAsync` directo.
-- no rutas físicas desde frontend.
-
-Regresión:
-
-- no rompe `POST` reemplazo total existente.
-- no rompe `upload-temporal/init`.
-- no rompe upload chunk.
-- no rompe complete.
-- no rompe cancel.
-- no rompe firma electrónica.
-- no rompe `logdocuarchi` actual.
-- no rompe StorageEngine.
-
-B2B reales para la API e2eagent D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DOCUMENTACIÓN OBLIGATORIA
-
-Ruta:
-
-`Docs/GestionDocumental/ReemplazoPdfPaginasAnotadas/`
-
-Crear:
-
-- `SCRUM-[ID]-Arquitectura.md`
-- `SCRUM-[ID]-Contrato-API.md`
-- `SCRUM-[ID]-Implementacion-Detallada.md`
-- `SCRUM-[ID]-Procesamiento-PDF.md`
-- `SCRUM-[ID]-Auditoria-LogDocuArchi.md`
-- `SCRUM-[ID]-Pruebas.md`
-- `SCRUM-[ID]-Observabilidad.md`
-- `SCRUM-[ID]-Seguridad.md`
-- `SCRUM-[ID]-Runbook.md`
-- `SCRUM-[ID]-Metadata.md`
-
-Cada documento debe referenciar explícitamente:
-
-- reutilización de reemplazo total.
-- reutilización de upload temporal.
-- no reemplazo de imágenes.
-- reemplazo de páginas PDF completas.
-- transaccionalidad híbrida.
-- auditoría `logdocuarchi`.
-- riesgos y mitigaciones.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## ENTREGABLES
-
-Código:
-
-- DTO request páginas PDF anotadas.
-- DTO response páginas PDF anotadas.
-- action nueva en controller.
-- service nuevo o extensión controlada.
-- `IPdfPageReplacementService`.
-- command/result models.
-- refactor reutilizable de `ReemplazoPdfService`.
-- DI.
-- tests unitarios.
-- tests integración.
-- tests QT/regresión.
-
-Documentación:
-
-- arquitectura.
-- contrato API.
-- implementación detallada.
-- procesamiento PDF.
-- auditoría `logdocuarchi`.
-- pruebas.
-- observabilidad.
-- seguridad.
-- runbook.
-- metadata.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## CRITERIOS DE ACEPTACIÓN
-
-- API recibe páginas PDF anotadas.
-- API no recibe imágenes.
-- API no reemplaza imágenes internas del PDF.
-- Cada archivo temporal por página es PDF.
-- Cada PDF temporal tiene exactamente una página.
-- Backend reemplaza páginas completas por `PageNumber`.
-- Páginas no anotadas quedan intactas.
-- El PDF final conserva la cantidad total de páginas.
-- Se reutiliza reemplazo total seguro para backup/hash/`logdocuarchi`.
-- Se reutiliza upload temporal existente.
-- Documento firmado electrónicamente se bloquea.
-- No se rompe endpoint actual de reemplazo total.
-- No hay SQL manual.
-- DapperCrudEngine y QueryOptions se mantienen obligatorios para DB.
-- Hay observabilidad por `requestId`.
-- Hay pruebas completas.
-- Hay documentación enterprise completa.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## RESTRICCIONES
-
-No modificar contrato actual de reemplazo total.
-
-No crear sistema temporal nuevo.
-
-No aceptar base64.
-
-No aceptar imágenes.
-
-No aceptar rutas físicas del frontend.
-
-No sobrescribir sin backup.
-
-No reemplazar documentos firmados electrónicamente.
-
-No manipular PDF manualmente por strings/regex.
-
-No SQL manual.
-
-No `ExecuteAsync` directo.
-
-No `QueryAsync` directo.
-
-No tabla nueva de auditoría.
-
-No omitir `logdocuarchi`.
-
-No duplicar hashing/rutas/backup si puede reutilizarse.
-
-No romper endpoints existentes de upload temporal.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## RIESGOS Y DECISIONES A DOCUMENTAR
-
-Riesgo:
-
-Librería PDF puede tener limitaciones o licencia incompatible.
-
-Mitigación:
-
-Verificar dependencias existentes y licenciamiento antes de implementar.
-
-Riesgo:
-
-DB + FileSystem no son ACID.
-
-Mitigación:
-
-Documentar transaccionalidad híbrida, logs críticos y runbook.
-
-Riesgo:
-
-Aplicación multi-instancia.
-
-Mitigación:
-
-Si el lock es in-memory, documentar deuda técnica y alternativa con lock distribuido.
-
-Riesgo:
-
-PDF temporal por página no corresponde visualmente al tamaño/orientación original.
-
-Mitigación:
-
-Validar dimensiones de MediaBox/CropBox cuando la librería lo permita o documentar comportamiento esperado.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## INSTRUCCIÓN FINAL
-
-Implementar una API backend enterprise para reemplazar páginas PDF completas por páginas PDF anotadas, reutilizando al máximo la API y servicio actuales de reemplazo total:
-
-- `ReemplazoPdfController`.
-- `ReemplazoPdfService`.
-- upload temporal.
-- StorageEngine.
-- path resolvers.
-- validación firma electrónica.
-- backup.
-- hash.
-- `logdocuarchi`.
-- resolución IP.
-- DapperCrudEngine / QueryOptions.
-
-La solución debe evitar subir PDFs completos desde frontend cuando solo cambian algunas páginas, pero debe mantener la misma seguridad, trazabilidad, auditoría y robustez del reemplazo total existente.
-
-Esta API no reemplaza imágenes embebidas, no recibe imágenes rasterizadas y no modifica el contrato del reemplazo total actual.
-
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-249-implementacion-api-actualiza-paginas-pdf.
+- `PageNumber`, base 1;
+- `RutaTemporalId`;
+- `ArchivoTemporalId`;
+- optional `ContentType`, only allowed value `application/pdf`;
+- optional `HashSha256Esperado`.
+
+Implemented anti-stale-render validation:
+
+- request-level `SourceDocumentHashSha256`, representing the original PDF version rendered by the frontend before annotation;
+- request-level `SourceDocumentVersion` remains an optional external version/ETag carrier for clients, but current backend validation uses `SourceDocumentHashSha256`;
+- per-page `SourcePageWidth`, `SourcePageHeight`, `SourcePageRotation` and optionally `SourcePageFingerprintSha256`;
+- backend validation compares supplied values with the current physical PDF before generating the prepared PDF;
+- if the current backend PDF differs from the frontend-rendered source, return validation and require the frontend to reload/re-render the document.
+
+This validation is intended to avoid desynchronization where the frontend annotates one version of a page while the backend replaces pages in a newer or different physical PDF. Pixel-by-pixel comparison is not the preferred default because render engines, DPI and antialiasing can create false mismatches.
+
+`ReemplazarPaginasPdfAnotadasRequest.RutaTemporalId` may remain as a compatibility fallback for single-route clients, but the page item `RutaTemporalId` is the source of truth for real multi-page replacement because the current upload subsystem creates one `RutaTemporalId` per `init`.
+
+The request may carry the same audit/context fields already used by whole-document replacement: `Motivo`, `DescOp`, `ModuloRegistro`, `Radicado`, `IdTareaWorkflow`, `IdRutaWorkflow`, `TipologiaDocumental`.
+
+`OriginalPdfPassword` is transient. The backend MUST use it only in memory to open the stored original PDF with iText when the original PDF is encrypted. The value MUST NOT be logged, persisted, returned, or stored in `logdocuarchi.CAMPOS`.
+
+## Response DTO
+
+Add `ReemplazarPaginasPdfAnotadasResponse` in `MiApp.DTOs/DTOs/GestorDocumental/Documentos/ReemplazoPdf`.
+
+Response data must include:
+
+- `IdDocumento`
+- `NombreGabinete`
+- `PaginasReemplazadas`
+- `RutaArchivoFinal`
+- `RutaRespaldo`
+- `TamanoAnteriorBytes`
+- `TamanoNuevoBytes`
+- `HashAnteriorSha256`
+- `HashNuevoSha256`
+- `RequestId`
+
+The response must preserve the existing `AppResponses<T>` envelope.
+
+## Service Design
+
+Extend `IReemplazoPdfService` with a new method for annotated-page replacement, or introduce a narrow collaborator invoked by `ReemplazoPdfService` while keeping the public controller dependency unchanged.
+
+The new service flow must:
+
+1. Validate request and user context.
+2. Validate audit fields, using the existing `AuditModuleCatalog` behavior.
+3. Resolve the stored document through `IReemplazoPdfDocumentLocationRepository`.
+4. Validate the document is not electronically signed through `IFirmaElectronicaDocumentoService`.
+5. Resolve the current physical PDF through `IStorageRouteRepository`, `IStorageFolderLegacyPolicy` and `IStoragePathResolver`.
+6. Validate completed temporary uploads through `IStorageLargeUploadService.EnsureCompletedAsync`, grouping page files by their own `RutaTemporalId`.
+7. Resolve temporary paths through `IStorageUploadPathResolver.GetFinalFilePath`.
+8. Validate each temporary file is a PDF, exists under the temp root, matches expected hash when provided, and contains exactly one page.
+9. Build a prepared full PDF under the safe temp root.
+10. Execute the shared safe replacement core.
+
+## Required Refactor
+
+`ReemplazoPdfService.ExecuteAsync` currently mixes validation, target resolution, backup creation, file copy, hash validation and audit insertion in one method. SCRUM-249 should extract the final replacement core so both whole-document replacement and page-level replacement use the same code path for:
+
+- target backup path generation;
+- backup creation;
+- physical replacement;
+- hash validation;
+- `logdocuarchi` insertion;
+- response metadata.
+
+Accepted shape:
+
+- internal command/result types inside the same service file, following local pattern; or
+- a dedicated interface/class such as `IReemplazoPdfStorageExecutor`.
+
+The endpoint for whole-document replacement must keep the same contract and behavior after the refactor.
+
+## PDF Processing
+
+Create a dedicated technical service in `MiApp.Services/Service/GestorDocumental/Documentos/PdfTools`, for example:
+
+- `IPdfPageReplacementService`
+- `PdfPageReplacementService`
+
+Responsibilities:
+
+- count pages in the original PDF;
+- validate each annotated temporary PDF has exactly one page;
+- create a new full PDF preserving original page order;
+- replace only requested `PageNumber` values;
+- preserve the original page box size/orientation for every replaced page by fitting the annotated page into the original page rectangle;
+- preserve the total page count;
+- avoid modifying the original PDF in-place.
+- when `OriginalPdfPassword` is supplied, open the original PDF with iText `ReaderProperties.SetPassword` and write the prepared PDF with iText `WriterProperties.SetStandardEncryption`, using the supplied password only in memory.
+
+The current whole-document replacement API does not manipulate PDF internals; it validates the temporary file extension and replaces the stored file as a complete PDF. SCRUM-249 must add real page-level PDF manipulation and MUST use iText/iText7 for that processing. `QuestPDF` is already present in `MiApp.Services`, but it is a PDF generation library and must not be used for importing/copying existing PDF pages in this feature.
+
+During implementation, verify whether the iText package reference already exists in the target service project. If it does not exist, add the approved iText package reference in the same project that implements `PdfPageReplacementService` and document the exact package/version in `SCRUM-249-Procesamiento-PDF.md`.
+
+## Validation Rules
+
+Request validation:
+
+- request is required;
+- `NombreGabinete` is required;
+- `IdDocumento > 0`;
+- page item `RutaTemporalId` is required unless request-level `RutaTemporalId` is provided as a compatibility fallback;
+- `Paginas` is required and non-empty;
+- configurable maximum number of pages per request;
+- `PageNumber > 0`;
+- no duplicate `PageNumber`;
+- `ArchivoTemporalId` is required;
+- optional `ContentType` must be `application/pdf`;
+- `IdTareaWorkflow` and `IdRutaWorkflow` cannot be negative.
+- when source fingerprint fields are supplied, the current physical PDF hash and page metadata must match the values captured by the frontend before annotation; mismatches return validation before backup or physical replacement.
+
+Document validation:
+
+- document exists in the cabinet;
+- current physical file exists;
+- current physical file is `.pdf`;
+- document is not electronically signed;
+- every requested `PageNumber` is within the original page count.
+- encrypted original PDFs are processed only when `OriginalPdfPassword` is supplied and valid; missing or invalid passwords return a controlled validation error on `originalPdfPassword`;
+- when `OriginalPdfPassword` is supplied, the prepared/final PDF is re-encrypted with that password. The implementation preserves functional password protection, but does not guarantee byte-for-byte preservation of the original encryption dictionary, owner password, or exact permission flags.
+
+Temporary file validation:
+
+- upload is completed for every `ArchivoTemporalId`;
+- every page validates against its own `RutaTemporalId`;
+- resolved path exists;
+- resolved path stays under temp root;
+- extension is `.pdf`;
+- optional expected SHA-256 hash matches;
+- PDF contains exactly one page.
+
+## Audit
+
+Insert `logdocuarchi` using the existing repository. For this operation, `DescOp` should default to `AGREGA GRAFO PDF` when not provided.
+
+`Campos` must be non-empty JSON and include at least:
+
+- `idDocumento`
+- `rutaTemporalId` per page
+- `rutaTemporalIds`
+- `paginasReemplazadas`
+- `archivosTemporalesPdf`
+- `rutaArchivoOriginal`
+- `rutaPdfPreparado`
+- `rutaRespaldo`
+- `hashAnterior`
+- `hashNuevo`
+- `tamanoAnterior`
+- `tamanoNuevo`
+- `motivo`
+- `modo = "REEMPLAZO_PAGINAS_PDF_ANOTADAS"`
+- `totalPaginasOriginal`
+- `cantidadPaginasReemplazadas`
+- `passwordOriginalSuministrado` as a boolean only; never the password value.
+- `pdfFinalReencriptado` as a boolean when a password was supplied and the prepared PDF was written encrypted.
+- `sourceDocumentHashSuministrado`, `sourceDocumentHashValidated`, `sourcePageGeometryValidated` and `sourcePageFingerprintValidated` as safe derived booleans when anti-stale-render values are supplied.
+
+## Hybrid Transaction Policy
+
+DB and filesystem operations are not a single ACID transaction. The implementation must use this sequence:
+
+1. validate request, document and temporaries;
+2. generate prepared PDF;
+3. create backup;
+4. replace physical file;
+5. verify final hash;
+6. insert audit row.
+
+If PDF generation fails, do not create backup, do not replace and do not insert success audit.
+
+If physical replacement fails, keep any already-created backup, return a controlled error and do not insert success audit.
+
+If audit insertion fails after physical replacement, do not silently report success. Log a critical inconsistency with `requestId` and return a controlled error.
+
+Backup version paths must be collision-resistant for repeated requests against the same document. Use the existing `replacement-versions` root, but include millisecond timestamp and `requestId`:
+
+`{tempRoot}/replacement-versions/{nombreGabinete}/{idDocumento}/{yyyyMMddHHmmssfff}/{requestId}/{archivoFinalOriginal}`
+
+This policy applies to both whole-document replacement and annotated-page replacement so a same-document back-to-back operation cannot fail only because two requests attempted to copy the backup to the same second-level path.
+
+## Temporary Lifecycle Cleanup
+
+Temporary upload sessions are working files, not audit evidence. After a replacement succeeds and `logdocuarchi` has been inserted:
+
+- whole-document replacement deletes the consumed completed `RutaTemporalId`/`ArchivoTemporalId`;
+- annotated-pages replacement deletes every consumed completed page upload session;
+- annotated-pages replacement deletes the prepared PDF directory `{tempRoot}/replacement-prepared/{nombreGabinete}/{idDocumento}/{requestId}`;
+- cleanup failures are logged as warnings and do not convert the already completed replacement into an API failure.
+
+Abandoned uploads still need a TTL fallback. Register a periodic hosted cleanup job that calls `IStorageUploadCleanupService.CleanupExpiredAsync`. That cleanup must only remove:
+
+- expired upload session directories whose names start with `usr_`;
+- expired prepared PDF request directories under `replacement-prepared`.
+
+It must not remove `replacement-versions`, because those files are backups referenced by audit and support operations.
+
+## Concurrency
+
+Apply a logical per-document lock with key `{NombreGabinete}:{IdDocumento}` around the replacement phase. A process-local lock is acceptable if deployment is single-instance. If multiple app instances are possible, document the residual risk and the distributed-lock alternative in the runbook.
+
+## Documentation
+
+Create documentation under:
+
+`Docs/GestorDocumental/Documentos/ReemplazoPdfPaginasAnotadas/`
+
+Minimum documents:
+
+- `SCRUM-249-Arquitectura.md`
+- `SCRUM-249-Contrato-API.md`
+- `SCRUM-249-Implementacion-Detallada.md`
+- `SCRUM-249-Procesamiento-PDF.md`
+- `SCRUM-249-Auditoria-LogDocuArchi.md`
+- `SCRUM-249-Pruebas.md`
+- `SCRUM-249-Observabilidad.md`
+- `SCRUM-249-Seguridad.md`
+- `SCRUM-249-Runbook.md`
+- `SCRUM-249-Metadata.md`
+
+## Repo Impact
+
+Implementation is expected in the satellite repos, not only in the coordinator OpenSpec repo:
+
+- `DocuArchi.Api`: controller action and DI registration.
+- `MiApp.DTOs`: request/response DTOs.
+- `MiApp.Services`: service extension/refactor, PDF page replacement service, validation, tests.
+- `MiApp.Repository`: no new repository expected unless implementation discovers a missing approved data access boundary.
+- `MiApp.Models`: no new model expected unless a repository contract requires it.
+- `DocuArchiCore`: OpenSpec coordination and documentation.
+
+If implementation changes a satellite repo, `sync.md` must be updated from `traceability_only` to `implementation_required` before publishing.
+
+## E2E Validation
+
+The implementation must include real API E2E coverage using the existing agent:
+
+`D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Tools/e2e-agent/`
+
+Minimum E2E flows:
+
+- initialize/upload/complete one-page annotated PDF temporaries;
+- call `POST /api/gestor-documental/documentos/reemplazopdf/paginas-anotadas`;
+- verify `AppResponses` success shape and response metadata;
+- verify the physical replacement result through API-observable evidence when available;
+- verify backup and `logdocuarchi` evidence when the environment exposes DB/storage assertions;
+- verify rejection of non-PDF content type, duplicate pages, page out of range and signed document when test fixtures support it.
+
+If a full environment is unavailable, the E2E task must leave an explicit blocked/skipped evidence file with the missing prerequisite, target URL, auth requirement and command attempted.
