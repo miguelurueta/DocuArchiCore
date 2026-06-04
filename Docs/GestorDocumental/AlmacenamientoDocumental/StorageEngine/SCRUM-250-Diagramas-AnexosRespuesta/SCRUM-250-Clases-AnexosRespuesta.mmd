@@ -1,0 +1,57 @@
+classDiagram
+    class AlmacenarDocumentoRequest {
+        +string NombreGabinete
+        +string RutaTemporalId
+        +AnexoRespuestaStorageDto? AnexoRespuesta
+        +TrdStorageDto? Trd
+        +ExpedienteStorageDto? Expediente
+    }
+
+    class AnexoRespuestaStorageDto {
+        +long IdRespuestaRadicado
+        +string? NombreArchivo
+        +string? TipoAdjunto
+        +string? Observacion
+    }
+
+    class ExpedienteStorageDto {
+        +int? IdExpediente
+        +string? NombreExpediente
+        +int? IdUnidadConservacion
+        +string? NombreUnidadConservacion
+        +int? IdTipoUnidadDocumental
+        +int? IdClaseDocumento
+    }
+
+    class StorageTransactionCoordinator {
+        +ExecuteAsync()
+        -TryInsertAnexoRespuestaAsync()
+        -TryUpdateGabineteMetadataAsync()
+    }
+
+    class StorageAnexoRespuestaValidator {
+        +ValidateAsync()
+    }
+
+    class RespuestaRadicadoAnexoWriteRepository {
+        +ValidateSourceOfTruthAsync()
+        +ValidateRespuestaRadicadoAsync()
+        +ExistsAnexoRespuestaAsync()
+        +InsertAnexoRespuestaAsync()
+    }
+
+    class StorageAnexoRespuestaMutationReport {
+        +string RequestId
+        +long IdRespuestaRadicado
+        +long IdAlmacen
+        +string NombreGabinete
+        +string NombreArchivo
+        +bool AnexoRespuestaCreated
+        +bool RollbackExecuted
+    }
+
+    AlmacenarDocumentoRequest --> AnexoRespuestaStorageDto
+    AlmacenarDocumentoRequest --> ExpedienteStorageDto
+    StorageTransactionCoordinator --> StorageAnexoRespuestaValidator
+    StorageTransactionCoordinator --> RespuestaRadicadoAnexoWriteRepository
+    StorageTransactionCoordinator --> StorageAnexoRespuestaMutationReport

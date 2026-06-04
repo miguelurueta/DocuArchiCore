@@ -103,6 +103,30 @@ The anexo relation insert MUST use the same `IDbConnection` and `IDbTransaction`
 - **WHEN** inventory, expediente, index or workflow storage fails before anexo insertion
 - **THEN** no `ra_anexos_respuesta` row is inserted
 
+### Requirement: Optional cabinet metadata for TRD, expediente and unidad
+StorageEngineV2 MUST treat TRD, expediente and unidad-conservacion cabinet metadata as optional nullable metadata, even when the cabinet supports those columns through legacy options.
+
+#### Scenario: TRD applies but frontend sends no TRD values
+- **WHEN** `APLICA_TRD = 1` for the cabinet
+- **AND** `Trd` is null or its fields are null
+- **THEN** storage validation does not reject the request only for missing TRD values
+
+#### Scenario: Expediente/unidad applies but frontend sends no values
+- **WHEN** `ASIGNA_UNIDAD = 1` for the cabinet
+- **AND** `Expediente` is null or contains null IDs
+- **THEN** storage validation does not reject the request only for missing expediente/unidad values
+
+#### Scenario: Expediente and unidad are sent together
+- **WHEN** `IdExpediente > 0` and `IdUnidadConservacion > 0` are sent in the same request
+- **THEN** validation allows both values
+- **AND** the transaction updates both legacy counters when legacy processing applies
+- **AND** cabinet metadata maps `IdExpediente` to `ID_EXPEDIENTE`, `NombreExpediente` to `EXPEDIENTE`, `IdUnidadConservacion` to `ID_UNIDAD_CONSERVACION`, and `NombreUnidadConservacion` to `UNIDADCONSERVA`
+
+#### Scenario: Informed expediente or unidad lacks class
+- **WHEN** `IdExpediente > 0` or `IdUnidadConservacion > 0`
+- **AND** `IdClaseDocumento` is missing or not greater than zero
+- **THEN** validation returns the corresponding class-required error before transaction
+
 ### Requirement: DapperCrudEngine and QueryOptions only
 The new repository write path MUST use `DapperCrudEngine` and `QueryOptions` and MUST NOT use manual SQL execution.
 

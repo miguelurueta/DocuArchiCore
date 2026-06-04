@@ -226,8 +226,8 @@ end
 | 60 | `PreindexValidator` | Integración con preindex: existencia/lectura de archivo, formato, cantidad de valores y mapeo contra campos de indexación. | `PREINDEX_NOT_FOUND`, `PREINDEX_PATH_INVALID`, `PREINDEX_FIELDS_EMPTY`, `PREINDEX_FIELDS_MISMATCH`, `PREINDEX_INVALID_FORMAT`, `PREINDEX_READ_ERROR` |
 | 70 | `GabineteRequiredFieldsValidator` | Consulta metadata de gabinete, valida campos desconocidos, campos obligatorios, compatibilidad de esquema físico, tipo de dato y longitud máxima por campo. | `GAB_FIELDS_NOT_FOUND`, `GAB_FIELD_UNKNOWN`, `GAB_SCHEMA_MISMATCH`, `GAB_REQUIRED_EMPTY`, `GAB_TYPE_UNSUPPORTED`, `GAB_FIELD_TYPE_INVALID`, `GAB_FIELD_LENGTH_INVALID` |
 | 80 | `StorageOptionsValidator` | Reglas activadas por opciones legacy del gabinete (por ejemplo requerir inventario y datos obligatorios asociados). | `INV_REQUIRED`, `INV_USER_REQUIRED`, `INV_EMPRESA_REQUIRED`, `STORAGE_OPTIONS` |
-| 90 | `TrdRulesValidator` | Si TRD aplica según configuración, valida presencia y rango de `IdArea`, `IdSerie`, `IdSubSerie`, `IdTipoDocumento`. | `TRD_REQUIRED`, `TRD_AREA_REQUIRED`, `TRD_SERIE_REQUIRED`, `TRD_TIPO_DOCUMENTO_REQUIRED`, `TRD_INVALID_AREA`, `TRD_INVALID_SERIE`, `TRD_INVALID_SUBSERIE`, `TRD_INVALID_TIPO_DOCUMENTO` |
-| 100 | `ExpedienteUnidadRulesValidator` | Reglas de expediente/unidad: obligatoriedad por configuración, exclusión mutua, ids válidos y requerimiento de clase documental según caso. | `EXP_UNI_REQUIRED`, `EXP_UNI_AMBIGUO`, `EXP_UNI_INVALID`, `EXP_CLASE_REQUIRED`, `UNI_CLASE_REQUIRED` |
+| 90 | `TrdRulesValidator` | Si TRD aplica según configuración, trata TRD como metadata opcional y valida solo IDs informados inválidos. | `TRD_INVALID_AREA`, `TRD_INVALID_SERIE`, `TRD_INVALID_SUBSERIE`, `TRD_INVALID_TIPO_DOCUMENTO` |
+| 100 | `ExpedienteUnidadRulesValidator` | Reglas de expediente/unidad: metadata opcional, expediente y unidad simultáneos permitidos, ids válidos y requerimiento de clase documental solo cuando se informa expediente o unidad. | `EXP_UNI_INVALID`, `EXP_CLASE_REQUIRED`, `UNI_CLASE_REQUIRED` |
 
 ## 4) Diagrama de Estados (Resultado de validación)
 ```plantuml

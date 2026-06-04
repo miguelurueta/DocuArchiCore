@@ -1191,6 +1191,70 @@ OR --> UC : rethrow StoragePhysicalException
 @enduml
 ```
 
+## 8) Diagrama de Secuencia Complementario (SCRUM-250)
+Fuente PlantUML:
+`Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/PlantUML/SCRUM-189/Sequence-SCRUM-250-AnexosRespuesta.puml`
+
+```plantuml
+@startuml
+title SCRUM-250 - Anexos de respuesta en StorageEngineV2
+
+actor Frontend
+participant "AlmacenamientoDocumentalController" as Controller
+participant "AlmacenarDocumentoUseCase" as UseCase
+participant "DocumentStorageOrchestrator" as Orchestrator
+participant "StorageTransactionCoordinator" as Tx
+participant "StorageAnexoRespuestaValidator" as Validator
+participant "RespuestaRadicadoAnexoWriteRepository" as Repo
+database "MySQL" as DB
+
+Frontend -> Controller : POST /api/gestor-documental/almacenamiento\nAlmacenarDocumentoRequest + AnexoRespuesta?
+Controller -> UseCase : ExecuteAsync(request, dbAlias, usuario, usuarioId)
+UseCase -> Orchestrator : ExecuteAsync(StorageContext)
+Orchestrator -> Tx : ExecuteAsync(context, reservation)
+Tx -> DB : BeginTransaction(Serializable)
+Tx -> DB : gabinete/inventario/expediente/indice/workflow
+
+alt AnexoRespuesta == null
+  Tx -> DB : Commit
+else AnexoRespuesta presente
+  Tx -> Validator : ValidatePayload(anexo, idAlmacen, gabinete, nombreArchivo)
+  Tx -> Repo : ValidateSourceOfTruthAsync(conn, tx)
+  Repo -> DB : information_schema.COLUMNS
+  Tx -> Validator : ValidateSourceOfTruth(columns)
+  Tx -> Repo : ValidateRespuestaRadicadoAsync(idRespuesta, conn, tx)
+  Repo -> DB : SELECT ra_respuesta_radicado FOR UPDATE
+  Tx -> Validator : ValidateParent(parent)
+  Tx -> Repo : ExistsAnexoRespuestaAsync(idRespuesta, idAlmacen, gabinete, conn, tx)
+  Repo -> DB : SELECT ra_anexos_respuesta FOR UPDATE
+  alt duplicado / padre invalido / schema invalido
+    Tx -> DB : Rollback
+    Tx --> UseCase : StorageTransactionException\nSTORAGE_ANEXO_RESPUESTA_*
+  else valido
+    Tx -> Repo : InsertAnexoRespuestaAsync(...)
+    Repo -> DB : INSERT ra_anexos_respuesta
+    Tx -> DB : Commit
+  end
+end
+
+Orchestrator --> UseCase : AlmacenarDocumentoResult
+UseCase --> Controller : AppResponses
+Controller --> Frontend : JSON
+
+@enduml
+```
+
+### Cambios arquitectónicos SCRUM-250 reflejados
+
+| Punto | Descripción |
+|---|---|
+| Contrato | `AlmacenarDocumentoRequest.AnexoRespuesta` es opcional. |
+| Transacción | `ra_anexos_respuesta` se inserta antes de `Commit`. |
+| Rollback | Validación, duplicado, FK o insert fallido revierten todo el bloque DB. |
+| Nombre de archivo | Viene del frontend, no de `DIG...`; se trunca a 120. |
+| Repositorio | Usa `DapperCrudEngine` + `QueryOptions`, con conexión y transacción activas. |
+| Temporales | `chunks` se limpian en `CompleteAsync`; la sesión completada se limpia post-consumo físico exitoso. |
+
 ## Nota de compatibilidad
 - Formato: `PlantUML`.
 - Compatible con: PlantUML Server, IntelliJ PlantUML, VSCode PlantUML, Azure DevOps (ext), GitLab (plugin).

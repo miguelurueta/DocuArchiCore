@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    participant Front as Frontend
+    participant Upload as Upload temporal
+    participant Api as AlmacenamientoDocumentalController
+    participant UseCase as AlmacenarDocumentoUseCase
+    participant Orch as DocumentStorageOrchestrator
+    participant Tx as StorageTransactionCoordinator
+    participant Repo as RespuestaRadicadoAnexoWriteRepository
+    participant Db as MySQL
+
+    Front->>Upload: init/chunk/status/complete
+    Upload-->>Front: RutaTemporalId + ArchivoTemporalId
+    Front->>Api: POST /api/gestor-documental/almacenamiento
+    Api->>UseCase: AlmacenarDocumentoRequest
+    UseCase->>Orch: Command + StorageContext
+    Orch->>Tx: Execute transaction
+    Tx->>Db: Insert gabinete/inventario/metadata/workflow
+    alt AnexoRespuesta presente
+        Tx->>Repo: Validar source-of-truth, padre y duplicado
+        Repo->>Db: ra_respuesta_radicado + ra_anexos_respuesta
+        Db-->>Repo: OK
+        Repo-->>Tx: Insert relation OK
+    else AnexoRespuesta null
+        Tx-->>Tx: Omitir relacion
+    end
+    Tx->>Db: Commit
+    Orch->>Upload: DeleteCompletedAsync post-consumo
+    Orch-->>UseCase: Storage result
+    UseCase-->>Api: AppResponses
+    Api-->>Front: Resultado almacenamiento

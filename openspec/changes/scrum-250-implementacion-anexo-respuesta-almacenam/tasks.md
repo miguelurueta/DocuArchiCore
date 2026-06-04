@@ -69,36 +69,47 @@
 
 ## 9. Tests
 
-- [ ] 9.1 Add DTO/contract tests for full DTO, partial DTO, null anexo and valid storage request.
-- [ ] 9.2 Add `AnexoRespuestaValidatorTests`.
-- [ ] 9.3 Add `RespuestaRadicadoAnexoWriteRepositoryTests` verifying `QueryOptions`, filters, transaction parameters and no direct SQL execution.
-- [ ] 9.4 Add `StorageTransactionCoordinatorAnexoRespuestaTests` for valid insert, null anexo, parent not found, inactive/cancelled parent, duplicate, FK invalid, insert failure and rollback.
-- [ ] 9.5 Add error catalog/factory tests for all required codes and HTTP/meta status mapping.
-- [ ] 9.6 Add regression tests proving current StorageEngineV2 storage still works without `AnexoRespuesta`.
-- [ ] 9.7 Add MySQL Testcontainers integration tests with `ra_respuesta_radicado` and `ra_anexos_respuesta` schema/seed, or skipped-with-reason evidence if Docker is unavailable.
-- [ ] 9.8 Add E2E evidence using `Tools/e2e-agent` when local API, credentials and fixtures are available.
-- [ ] 9.9 Cover E2E success: storage request creates cabinet/inventory/expediente as applicable and `ra_anexos_respuesta`.
-- [ ] 9.10 Cover E2E duplicate/rollback if fixtures allow it.
-- [ ] 9.11 Add E2E evidence for temporary upload cleanup: upload by chunks, complete, execute final storage, verify the consumed temporary route no longer exists and verify no completed `chunks` directory remains.
-- [ ] 9.12 Add E2E negative/rollback evidence proving temporary cleanup does not remove files before the storage operation has safely consumed them.
-- [ ] 9.13 Add E2E TTL/cleanup evidence, or blocked evidence, for stale temporary sessions through the configured cleanup hosted service.
-- [ ] 9.14 Run focused tests and then `dotnet test` when feasible.
+- [x] 9.1 Add DTO/contract tests for full DTO, partial DTO, null anexo and valid storage request.
+- [x] 9.2 Add `AnexoRespuestaValidatorTests`.
+- [x] 9.3 Add `RespuestaRadicadoAnexoWriteRepositoryTests` verifying `QueryOptions`, filters, transaction parameters and no direct SQL execution.
+- [x] 9.4 Add `StorageTransactionCoordinatorAnexoRespuestaTests` for valid insert, null anexo, parent not found, inactive/cancelled parent, duplicate, FK invalid, insert failure and rollback.
+- [x] 9.5 Add error catalog/factory tests for all required codes and HTTP/meta status mapping.
+- [x] 9.6 Add regression tests proving current StorageEngineV2 storage still works without `AnexoRespuesta`.
+- [x] 9.7 Add MySQL Testcontainers integration tests with `ra_respuesta_radicado` and `ra_anexos_respuesta` schema/seed, or skipped-with-reason evidence if Docker is unavailable.
+- [x] 9.8 Add E2E evidence using `Tools/e2e-agent` when local API, credentials and fixtures are available.
+- [x] 9.9 Cover E2E success: storage request creates cabinet/inventory/expediente as applicable and `ra_anexos_respuesta`.
+- [x] 9.10 Cover E2E duplicate/rollback if fixtures allow it.
+- [x] 9.11 Add E2E evidence for temporary upload cleanup: upload by chunks, complete, execute final storage, verify the consumed temporary route no longer exists and verify no completed `chunks` directory remains.
+- [x] 9.12 Add E2E negative/rollback evidence proving temporary cleanup does not remove files before the storage operation has safely consumed them.
+- [x] 9.13 Add E2E TTL/cleanup evidence, or blocked evidence, for stale temporary sessions through the configured cleanup hosted service.
+- [x] 9.14 Run focused tests and then `dotnet test` when feasible.
 
 ## 10. Documentation
 
-- [ ] 10.1 Create `Docs/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/SCRUM-250-Arquitectura-AnexosRespuesta.md`.
-- [ ] 10.2 Create `SCRUM-250-Implementacion-Detallada-AnexosRespuesta.md`.
-- [ ] 10.3 Create `SCRUM-250-Integracion-Frontend-AnexosRespuesta.md`.
-- [ ] 10.4 Create `SCRUM-250-Pruebas-AnexosRespuesta.md`.
-- [ ] 10.5 Create `SCRUM-250-Observabilidad-AnexosRespuesta.md`.
-- [ ] 10.6 Create `SCRUM-250-Metadata.md`.
-- [ ] 10.7 Create `SCRUM-250-ADR-AnexosRespuesta.md`.
-- [ ] 10.8 Add separate Mermaid sequence, classes and states diagram files.
-- [ ] 10.9 Document source-of-truth table analysis, validation matrix, rollback matrix, error catalog, mutation report and E2E evidence.
+- [x] 10.1 Create final SCRUM-250 architecture docs under `Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/`.
+- [x] 10.2 Retain detailed implementation evidence as non-final support documentation.
+- [x] 10.3 Create `SCRUM-250-Integracion-Frontend-AnexosRespuesta.md`.
+- [x] 10.4 Retain test evidence as non-final support documentation.
+- [x] 10.5 Retain observability evidence as non-final support documentation.
+- [x] 10.6 Retain metadata evidence as non-final support documentation.
+- [x] 10.7 Retain ADR evidence as non-final support documentation.
+- [x] 10.8 Add separate Mermaid sequence, classes and states diagram files.
+- [x] 10.9 Document source-of-truth table analysis, validation matrix, rollback matrix, error catalog, mutation report and E2E evidence.
 
 ## 11. Validation and Publish Readiness
 
-- [ ] 11.1 Run `openspec.cmd validate scrum-250-implementacion-anexo-respuesta-almacenam`.
-- [ ] 11.2 Run focused tests for changed repos.
-- [ ] 11.3 Complete all implementation tasks or document explicit blocked items before `opsxj:orchestrate:publish`.
+- [x] 11.1 Run `openspec.cmd validate scrum-250-implementacion-anexo-respuesta-almacenam`.
+- [x] 11.2 Run focused tests for changed repos.
+- [x] 11.3 Complete all implementation tasks or document explicit blocked items before `opsxj:orchestrate:publish`.
 - [ ] 11.4 Run `opsxj:orchestrate:publish -- SCRUM-250 -NonInteractive` only after OpenSpec review and tasks completion policy is satisfied.
+
+## 12. Optional TRD/Expediente/Unidad Refinement
+
+- [x] 12.1 Treat `APLICA_TRD` as cabinet support flag, not mandatory frontend TRD values.
+- [x] 12.2 Treat `ASIGNA_UNIDAD` as cabinet support flag, not mandatory expediente/unidad values.
+- [x] 12.3 Allow `IdExpediente` and `IdUnidadConservacion` simultaneously in validation and legacy processing.
+- [x] 12.4 Map `NombreExpediente` to cabinet column `EXPEDIENTE` and preserve `NombreUnidadConservacion` to `UNIDADCONSERVA`.
+- [x] 12.5 Expose optional `IdTipoUnidadDocumental` in `ExpedienteStorageDto` and prefer it when sent.
+- [x] 12.6 Add focused unit tests for null TRD, null/empty expediente, expediente+unidad validation and legacy update.
+- [x] 12.7 Update OpenSpec/design/spec and frontend technical documentation with the corrected contract.
+- [x] 12.8 Consolidate publishable technical documentation in a single self-contained SCRUM-250 document under `Arquitectura-Final`.

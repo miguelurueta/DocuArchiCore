@@ -33,7 +33,8 @@ namespace TramiteDiasVencimiento.Tests
                 TieneExpediente = true,
                 IdExpediente = 10,
                 IdClaseDocumento = 50,
-                NumeroFolios = 3
+                NumeroFolios = 3,
+                IdTipoUnidadDocumental = 2
             });
 
             var expedienteRepo = new Mock<IExpedienteLegacyRepository>();
@@ -71,7 +72,8 @@ namespace TramiteDiasVencimiento.Tests
                 TieneUnidadConservacion = true,
                 IdUnidadConservacion = 20,
                 IdClaseDocumento = 60,
-                NumeroFolios = 4
+                NumeroFolios = 4,
+                IdTipoUnidadDocumental = 1
             });
 
             var unidadRepo = new Mock<IUnidadConservacionLegacyRepository>();
@@ -96,6 +98,64 @@ namespace TramiteDiasVencimiento.Tests
             Assert.True(result.Ejecutado);
             Assert.True(result.TieneUnidadConservacion);
             Assert.Equal(UnidadConservaTipoEnum.Digitalizado, result.UnidadConservaTipo);
+            unidadRepo.VerifyAll();
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldUpdateExpedienteAndUnidad_WhenBothAreProvided()
+        {
+            var builder = new Mock<IExpedienteUnidadLegacyBuilder>();
+            builder.Setup(x => x.Build(It.IsAny<StorageContext>())).Returns(new ExpedienteUnidadLegacyPlan
+            {
+                TieneExpediente = true,
+                TieneUnidadConservacion = true,
+                IdExpediente = 10,
+                IdUnidadConservacion = 20,
+                IdClaseDocumento = 50,
+                NumeroFolios = 3,
+                IdTipoUnidadDocumental = 2
+            });
+
+            var expedienteRepo = new Mock<IExpedienteLegacyRepository>();
+            expedienteRepo.Setup(x => x.LockByIdAsync(10, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
+                .ReturnsAsync(new ExpedienteLegacyInfoModel
+                {
+                    IdExpediente = 10,
+                    EstadoExpediente = 1,
+                    EstadoExpedienteElectronico = 2,
+                    NumeroElectronicoContenido = 7
+                });
+            expedienteRepo.Setup(x => x.UpdateFoliosElectronicosAsync(10, 7, 10, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
+                .ReturnsAsync(1);
+
+            var unidadRepo = new Mock<IUnidadConservacionLegacyRepository>();
+            unidadRepo.Setup(x => x.LockByIdAsync(20, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
+                .ReturnsAsync(new UnidadConservacionLegacyInfoModel
+                {
+                    IdUnidadConservacion = 20,
+                    NumeroDigitalizadoContenido = 6,
+                    NumeroElectronicoContenido = 1
+                });
+            unidadRepo.Setup(x => x.UpdateFoliosElectronicosAsync(20, 1, 4, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
+                .ReturnsAsync(1);
+
+            var claseRepo = new Mock<IClaseDocumentoLegacyRepository>();
+            claseRepo.Setup(x => x.GetUnidadConservaTipoAsync(50, "db")).ReturnsAsync(UnidadConservaTipoEnum.Electronico);
+
+            var service = BuildService(
+                builder.Object,
+                expedienteRepo: expedienteRepo.Object,
+                unidadRepo: unidadRepo.Object,
+                claseRepo: claseRepo.Object);
+
+            var result = await service.ExecuteAsync(BuildContext(), Mock.Of<IDbConnection>(), Mock.Of<IDbTransaction>());
+
+            Assert.True(result.Ejecutado);
+            Assert.True(result.TieneExpediente);
+            Assert.True(result.TieneUnidadConservacion);
+            Assert.Equal(2, result.EstadoExpedienteElectronico);
+            Assert.Equal(2, result.IdTipoUnidadDocumental);
+            expedienteRepo.VerifyAll();
             unidadRepo.VerifyAll();
         }
 

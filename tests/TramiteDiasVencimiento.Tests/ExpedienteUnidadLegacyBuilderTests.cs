@@ -24,13 +24,32 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public void Build_ShouldThrow_WhenExpedienteAndUnidadProvided()
+        public void Build_ShouldReturnPlan_WhenExpedienteAndUnidadProvided()
         {
             var context = BuildContext(true, new ExpedienteStorageDto { IdExpediente = 10, IdUnidadConservacion = 20, IdClaseDocumento = 30 });
 
-            var ex = Assert.Throws<InvalidOperationException>(() => _builder.Build(context));
+            var plan = _builder.Build(context);
 
-            Assert.Contains("Ambigüedad", ex.Message);
+            Assert.True(plan.TieneExpediente);
+            Assert.True(plan.TieneUnidadConservacion);
+            Assert.Equal(10, plan.IdExpediente);
+            Assert.Equal(20, plan.IdUnidadConservacion);
+            Assert.Equal(2, plan.IdTipoUnidadDocumental);
+            Assert.Equal(5, plan.NumeroFolios);
+        }
+
+        [Fact]
+        public void Build_ShouldReturnNoExecution_WhenExpedienteIsNullOrEmpty()
+        {
+            var nullPlan = _builder.Build(BuildContext(true, null));
+            var emptyPlan = _builder.Build(BuildContext(true, new ExpedienteStorageDto()));
+
+            Assert.False(nullPlan.TieneExpediente);
+            Assert.False(nullPlan.TieneUnidadConservacion);
+            Assert.Equal(0, nullPlan.NumeroFolios);
+            Assert.False(emptyPlan.TieneExpediente);
+            Assert.False(emptyPlan.TieneUnidadConservacion);
+            Assert.Equal(0, emptyPlan.NumeroFolios);
         }
 
         [Fact]

@@ -165,6 +165,18 @@ Business validation:
 - Parent response is not cancelled/anulled when those states are detectable in the real model.
 - Duplicate relation is rejected for the same `IdRespuestaRadicado + id_imagen_gabinete + nombre_gabinete`.
 
+Cabinet metadata validation for the base storage request:
+
+- `APLICA_TRD=1` and `ASIGNA_UNIDAD=1` are support/configuration flags, not mandatory-input flags.
+- `Trd` may be null. If present, only informed invalid IDs are rejected.
+- `Expediente` may be null or contain null IDs.
+- `IdExpediente` and `IdUnidadConservacion` may be sent together.
+- When `IdExpediente > 0`, `IdClaseDocumento > 0` remains required for legacy consistency.
+- When `IdUnidadConservacion > 0`, `IdClaseDocumento > 0` remains required for legacy consistency.
+- `IdExpediente` maps to `ID_EXPEDIENTE` and `NombreExpediente` maps to physical cabinet column `EXPEDIENTE`.
+- `IdUnidadConservacion` maps to `ID_UNIDAD_CONSERVACION` and `NombreUnidadConservacion` maps to `UNIDADCONSERVA`.
+- `IdTipoUnidadDocumental` is optional frontend metadata and is preferred when present; otherwise the backend preserves legacy inference.
+
 Duplicate behavior:
 
 - Error code: `STORAGE_ANEXO_RESPUESTA_DUPLICATED`.
@@ -302,20 +314,17 @@ SCRUM-250 does not have to implement delete behavior unless implementation disco
 
 ## Documentation
 
-Create technical docs under:
+Create final technical docs under:
 
-`Docs/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/`
+`Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/`
 
 Required files:
 
-- `SCRUM-250-Arquitectura-AnexosRespuesta.md`
-- `SCRUM-250-Implementacion-Detallada-AnexosRespuesta.md`
+- `SCRUM-250-Documento-Tecnico-Publicable-AnexosRespuesta.md`
 - `SCRUM-250-Integracion-Frontend-AnexosRespuesta.md`
-- `SCRUM-250-Pruebas-AnexosRespuesta.md`
-- `SCRUM-250-Observabilidad-AnexosRespuesta.md`
-- `SCRUM-250-Metadata.md`
-- `SCRUM-250-ADR-AnexosRespuesta.md`
 - Mermaid diagrams for sequence, classes and states.
+
+Detailed implementation, tests, observability, ADR, metadata and diagram evidence may be retained as non-final support under `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/` using `SCRUM-250-*` file names.
 
 ## Testing Strategy
 
