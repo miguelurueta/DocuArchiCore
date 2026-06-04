@@ -28,3 +28,13 @@
 ## ADR-07: Reemplazo workflow dentro de transaccion delete
 - Decisión: si `sourceModule=WORKFLOW`, el documento principal tiene sustituto valido y pasa restricciones, `ID_IMAGEN` se actualiza dentro de la misma transaccion del delete.
 - Motivo: no aceptar commits parciales donde el documento se elimina pero la tarea sigue apuntando al ID anterior.
+
+## ADR-08: Limpieza transaccional de `ra_anexos_respuesta`
+- Decisión: Delete StorageEngineV2 limpia toda fila de `ra_anexos_respuesta` que coincida por `id_imagen_gabinete = idAlmacen` y `nombre_gabinete = nombreGabinete`.
+- Motivo: evitar huerfanos funcionales cuando un documento eliminado era anexo de respuesta de radicado.
+- Consecuencia: la limpieza ocurre dentro de la misma transaccion DB y participa del rollback.
+
+## ADR-09: Multiples relaciones de anexo respuesta se limpian, no bloquean
+- Decisión: si existen multiples filas coincidentes en `ra_anexos_respuesta`, se eliminan todas y se registra warning.
+- Motivo: el documento va a desaparecer; preservar filas duplicadas dejaria referencias huerfanas.
+- Condicion: si alguna fila es inconsistente o el conteo eliminado no coincide con lo resuelto, se hace rollback total.

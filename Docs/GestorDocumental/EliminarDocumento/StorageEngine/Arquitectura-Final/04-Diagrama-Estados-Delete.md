@@ -54,3 +54,27 @@ stateDiagram-v2
     CompensationPersisted --> [*]
     CompensationFailed --> [*]
 ```
+
+## SCRUM-251 - Estados de cleanup `ra_anexos_respuesta`
+
+```mermaid
+stateDiagram-v2
+    [*] --> LookupResponseAttachments
+    LookupResponseAttachments --> NoRows: found = 0
+    LookupResponseAttachments --> OneRow: found = 1
+    LookupResponseAttachments --> MultipleRows: found > 1
+    LookupResponseAttachments --> CleanupFailed: resolver falla
+    OneRow --> DeleteRows
+    MultipleRows --> DeleteRows: warning duplicidad
+    DeleteRows --> CleanupDone: deleted = found
+    DeleteRows --> CleanupFailed: deleted != found
+    DeleteRows --> CleanupFailed: delete falla
+    CleanupDone --> CommitPending
+    NoRows --> CommitPending
+    CleanupFailed --> Rollback
+    CommitPending --> Rollback: falla mutacion posterior
+    CommitPending --> Commit
+    Commit --> PhysicalDelete
+    Rollback --> [*]
+    PhysicalDelete --> [*]
+```

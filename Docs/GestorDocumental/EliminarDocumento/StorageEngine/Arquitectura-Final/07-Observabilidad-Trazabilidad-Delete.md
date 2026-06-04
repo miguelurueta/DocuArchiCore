@@ -46,3 +46,26 @@
 1. No exponer paths físicos absolutos.
 2. No exponer stacktrace al cliente.
 3. Mensaje técnico debe poder correlacionarse por `requestId`.
+
+## SCRUM-251 - Señales de cleanup `ra_anexos_respuesta`
+
+Logs esperados:
+
+1. `Delete response attachment cleanup lookup started`
+   - Campos: `requestId`, `usuarioId`, `idAlmacen`, `nombreGabinete`.
+2. `Delete response attachment cleanup found no rows`
+   - Warning; campos: `attachmentRowsFound`, `durationMs`.
+3. `Delete response attachment cleanup found duplicate rows`
+   - Warning; campos: `idRespuestaRadicado`, `attachmentRowsFound`, `durationMs`.
+4. `Delete response attachment cleanup completed`
+   - Information; campos: `usuarioId`, `idRespuestaRadicado`, `attachmentRowsFound`, `attachmentRowsDeleted`, `attachmentCleanupExecuted`, `attachmentCleanupFailed`, `durationMs`.
+5. `Delete response attachment cleanup failed`
+   - Error; campos: `idRespuestaRadicado`, `rollbackExecuted`, `durationMs`.
+6. `Delete response attachment cleanup rows mismatch`
+   - Error; dispara rollback total; campos: `idRespuestaRadicado`, `attachmentRowsFound`, `attachmentRowsDeleted`, `rollbackExecuted`, `durationMs`.
+7. `Delete response attachment cleanup found inconsistent row`
+   - Error; incluye `usuarioId`, `idAnexoRespuesta`, `idRespuestaRadicado`, `rowIdImagenGabinete`, `rowNombreGabinete`, `durationMs`.
+8. `Delete response attachment cleanup metadata anomaly`
+   - Warning no bloqueante; incluye `idAnexoRespuesta`, `idRespuestaRadicado`, `rowNombreGabinete`, `nombreArchivo`, `durationMs`.
+
+No se loguea SQL ni rutas fisicas. `nombre_archivo` no participa en la llave de cleanup.

@@ -3,19 +3,259 @@
 - Jira issue key: SCRUM-251
 - Jira summary: IMPLEMENTACION-ELIMINACION-ANEXOS-ELIMINAR-DOCUMENTOS
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-251
+- Rules reference: `openspec/context/OPSXJ_BACKEND_RULES.md`
+- Multi-repo reference: `openspec/context/multi-repo-context.md`
 
-## Context Reference
+## Problem
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+Delete StorageEngineV2 already removes the storage document and its main operational state, including dynamic gabinete, disk counters, inventory, expediente/unidad and `logdocuarchi`. Jira SCRUM-251 identifies one missing functional relation:
 
-## Problem Statement
+- Table: `ra_anexos_respuesta`
+- Lookup key: `id_imagen_gabinete = idAlmacen` and `nombre_gabinete = nombreGabinete`
+- Relevant columns: `id_anexo_respuesta`, `ra_respuesta_radicado_ID_RESPUESTA_RADICADO`, `id_imagen_gabinete`, `nombre_gabinete`, `nombre_archivo`
 
-🚀 PROMPT IMPLEMENTACIÓN — ELIMINACIÓN TRANSACCIONAL DE ANEXOS DE RESPUESTA RADICADO SCRUM-XXX — Delete StorageEngineV2 + ra_anexos_respuesta Cleanup (ENTERPRISE FINAL — Referential Cleanup + Runtime Validation + Mutation Report + Arquitectura Final) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto Backend .NET + Especialista en: StorageEngineV2 Delete Storage Engine Gestión Correspondencia Radicación ECM crítico Clean Architecture DapperCrudEngine QueryOptions Restriction Pipelines Runtime Validation Error Contract Design Observabilidad Enterprise Integridad Referencial Documentación Audit-Ready ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Extender la eliminación documental para limpiar correctamente las relaciones documentales de: ra_anexos_respuesta cuando el documento eliminado esté vinculado como anexo de respuesta. La limpieza debe: ✔ ocurrir dentro de la misma transacción DB del Delete StorageEngine ✔ no dejar registros huérfanos ✔ mantener atomicidad ✔ participar del rollback ✔ reflejarse en MutationReport ✔ quedar documentada en Arquitectura Final ✔ quedar cubierta por pruebas Unitarias, Integración y E2E ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO FUNCIONAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualmente Delete StorageEngine elimina: ✔ gabinete dinámico ✔ inventario ✔ índice electrónico ✔ expediente/unidad ✔ disco_detalle ✔ logdocuarchi Pero NO limpia: ra_anexos_respuesta Consecuencia: Puede quedar: ra_anexos_respuesta.id_imagen_gabinete apuntando a un documento inexistente. Resultado: ✔ inconsistencia documental ✔ pérdida de integridad referencial funcional ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SOURCE OF TRUTH OFICIAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Tabla: ra_anexos_respuesta Columnas relevantes: id_anexo_respuesta ra_respuesta_radicado_ID_RESPUESTA_RADICADO id_imagen_gabinete nombre_gabinete nombre_archivo Relación funcional: Documento ↓ id_imagen_gabinete ↓ ra_anexos_respuesta ↓ ra_respuesta_radicado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA ARQUITECTÓNICA PRINCIPAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ La relación: ra_anexos_respuesta es una dependencia documental del documento. Por tanto: si documento se elimina → la relación debe limpiarse PROHIBIDO: ❌ ignorar la relación ❌ limpiar fuera de transacción ❌ limpiar después del commit ❌ dejar huérfanos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Todo acceso DB debe usar: ✔ DapperCrudEngine ✔ QueryOptions ✔ Transacción compartida StorageEngine PROHIBIDO: ❌ SQL manual ❌ ExecuteAsync directo ❌ QueryAsync directo ❌ interpolación SQL ❌ concatenación SQL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TRY/CATCH OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Aplicar en: ✔ Repository ✔ TransactionCoordinator ✔ MutationReportBuilder ✔ RuntimeValidators Reglas: ✔ logging estructurado ✔ rollback obligatorio ✔ no exponer stacktrace ✔ detalle técnico solo logs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ POLÍTICA OFICIAL DE LIMPIEZA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Buscar: id_imagen_gabinete = idAlmacen AND nombre_gabinete = nombreGabinete ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Caso: NO existen registros Resultado: ✔ continuar eliminación normal ✔ rowsAffected = 0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Caso: Existe un registro Resultado: ✔ eliminar relación ✔ continuar eliminación ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Caso: Existen múltiples registros Resultado: ✔ eliminar TODOS los registros coincidentes ✔ registrar Warning ✔ auditar inconsistencia ✔ continuar ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Caso: Falla limpieza Resultado: ✔ rollback total ✔ DELETE_DB_MUTATION_FAILED o ✔ DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN RUNTIME OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ context null ✔ snapshot null ✔ snapshot parcial ✔ request parcial ✔ source-of-truth inconsistente ✔ metadata requerida faltante ✔ idAlmacen <= 0 ✔ nombreGabinete vacío ✔ nombreGabinete inválido ✔ connection null ✔ transaction null ✔ connection cerrada ✔ rowsAffected inconsistente ✔ FK inconsistente ✔ nombre_archivo null ✔ nombre_gabinete > 10 ✔ nombre_archivo > 120 ✔ múltiples relaciones inconsistentes Si falla: ✔ rollback ✔ error controlado ✔ no continuar ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ERROR CATALOG OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: StorageDeleteAttachmentErrorCatalog StorageDeleteAttachmentErrorDescriptor StorageDeleteAttachmentErrorFactory ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Códigos mínimos: DELETE_RESPONSE_ATTACHMENT_NOT_FOUND DELETE_RESPONSE_ATTACHMENT_INCONSISTENT DELETE_RESPONSE_ATTACHMENT_DUPLICATED DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED Usar catálogo centralizado. PROHIBIDO: ❌ mensajes hardcodeados ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REPOSITORY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Modificar: IStorageDeleteWriteRepository Agregar: ResolveAnexosRespuestaByDocumentoAsync() DeleteAnexosRespuestaByDocumentoAsync() Crear modelo: StorageDeleteAnexoRespuestaRow Campos: IdAnexoRespuesta IdRespuestaRadicado IdImagenGabinete NombreGabinete NombreArchivo ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MUTATION REPORT OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Extender: StorageDeleteMutationReport Agregar: ResponseAttachmentRowsFound ResponseAttachmentRowsDeleted ResponseAttachmentCleanupExecuted ResponseAttachmentCleanupFailed RollbackExecuted Ejemplo: RowsAffected["delete_response_attachments"] ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INTEGRACIÓN TRANSACCIONAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Modificar: StorageDeleteTransactionCoordinator Secuencia: abrir transacción lock documento lock disco resolver anexos respuesta eliminar gabinete actualizar disco eliminar anexos respuesta eliminar inventario actualizar expediente/unidad insertar logdocuarchi commit fase física ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MATRIZ DE ROLLBACK ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Falla: delete anexo respuesta → rollback total ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Falla: inventario → rollback total ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Falla: expediente → rollback total ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Falla: commit → rollback total ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Falla: FK inconsistente → rollback total ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Nunca permitir: ✘ gabinete huérfano ✘ inventario huérfano ✘ expediente huérfano ✘ auditoría exitosa ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Logs Information: ✔ búsqueda iniciada ✔ anexos encontrados ✔ anexos eliminados ✔ commit completado Logs Warning: ✔ múltiples relaciones ✔ inconsistencias ✔ no existen anexos Logs Error: ✔ cleanup fail ✔ rollback ✔ FK inconsistente Campos mínimos: requestId correlationId transactionId storageOperationId idAlmacen nombreGabinete idRespuestaRadicado usuarioId attachmentRowsFound attachmentRowsDeleted attachmentCleanupExecuted attachmentCleanupFailed rollbackExecuted durationMs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRACT TESTS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ MutationReport válido ✔ RowsAffected consistente ✔ rollback report consistente ✔ source-of-truth consistente ✔ múltiples anexos ✔ FK inconsistente ✔ metadata completa ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS UNITARIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear/Ajustar: StorageDeleteWriteRepositoryTests StorageDeleteTransactionCoordinatorTests StorageDeleteAttachmentCleanupTests Casos: ✔ sin anexo ✔ un anexo ✔ múltiples anexos ✔ cleanup fail ✔ rollback ✔ FK inválida ✔ nombreGabinete inválido ✔ idAlmacen inválido ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS INTEGRACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ inserción previa ✔ eliminación correcta ✔ rollback completo ✔ consistency ✔ RowsAffected ✔ MutationReport ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS E2E ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Preparar: ✔ documento ✔ respuesta radicado ✔ vínculo en ra_anexos_respuesta Ejecutar: DELETE documento Validar: ✔ documento eliminado ✔ relación eliminada ✔ inventario consistente ✔ expediente consistente ✔ logdocuarchi ✔ archivo físico ✔ MutationReport correcto ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar obligatoriamente: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\SCRUM-215-Implementacion-Detallada-Delete-StorageEngine.md D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\SCRUM-215-Integracion-Frontend-Delete-StorageEngine.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actualizar completamente: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\GestorDocumental\EliminarDocumento\StorageEngine\Arquitectura-Final\ Documentos mínimos: 01-Arquitectura-Final-Delete-StorageEngine.md 02-Diagrama-Secuencia-Delete.md 03-Diagrama-Clases-Delete.md 04-Diagrama-Estados-Delete.md 05-Matriz-Reglas-Prioridad-NoAmbiguedad.md 07-Observabilidad-Trazabilidad-Delete.md 08-Pruebas-Criterios-Cierre-Delete.md 09-Runbook-Soporte-Delete.md ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Agregar: ✔ política limpieza anexos ✔ source-of-truth ✔ rollback matrix ✔ mutation report ✔ observabilidad ✔ pruebas ✔ E2E ✔ riesgos ✔ ADR de múltiples relaciones ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DIAGRAMA MERMAID OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Delete Request ↓ Restriction Pipeline ↓ DB Transaction ↓ Resolve ra_anexos_respuesta ↓ Delete Gabinete ↓ Delete ra_anexos_respuesta ↓ Delete Inventario ↓ Update Expediente ↓ LogDocuarchi ↓ Commit ↓ Physical Delete ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: ✔ Repository ✔ Cleanup ✔ MutationReport ✔ ErrorCatalog ✔ ErrorFactory ✔ Tests Documentación: ✔ Arquitectura ✔ Implementación ✔ Frontend ✔ Observabilidad ✔ E2E ✔ ADR Reporte final: ✔ archivos modificados ✔ build ✔ tests ✔ cobertura ✔ riesgos residuales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ no quedan huérfanos ✔ limpieza transaccional ✔ rollback garantizado ✔ múltiples relaciones resueltas ✔ AppResponses intacto ✔ endpoints intactos ✔ sin SQL manual ✔ pruebas verdes ✔ Arquitectura Final actualizada ✔ SCRUM-215 actualizado ✔ Integración Frontend actualizada ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Implementar la limpieza transaccional enterprise de: ra_anexos_respuesta durante Delete StorageEngineV2 garantizando: ✔ integridad referencial ✔ atomicidad ✔ rollback completo ✔ mutation report ✔ observabilidad enterprise ✔ documentación Arquitectura Final ✔ actualización de SCRUM-215 ✔ compatibilidad total con StorageEngineV2
+If the relation survives the document delete, `ra_anexos_respuesta.id_imagen_gabinete` can point to a storage document that no longer exists.
 
-## Approach
+## Scope
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-251-implementacion-eliminacion-anexos-elimin.
+In scope:
+
+- Resolve matching `ra_anexos_respuesta` rows during Delete StorageEngineV2 DB mutation phase.
+- Delete all matching rows inside the same DB transaction.
+- Preserve rollback guarantees for later failures in inventory, expediente, workflow, audit or commit.
+- Extend mutation report, error catalog, observability, tests and technical documentation.
+
+Out of scope unless discovered during implementation:
+
+- New public API endpoints.
+- New request DTOs.
+- Frontend behavior changes beyond documenting any visible mutation report fields.
+- Physical delete changes except confirming it still runs after successful DB commit.
+
+## Source Of Truth
+
+The cleanup is keyed by the storage document identity already used by Delete StorageEngine:
+
+```text
+Storage document
+  idAlmacen + nombreGabinete
+      |
+      v
+ra_anexos_respuesta
+  id_imagen_gabinete + nombre_gabinete
+      |
+      v
+ra_respuesta_radicado
+```
+
+The implementation must not infer cleanup from `nombre_archivo`; it is metadata for validation/reporting, not the lookup key.
+
+## Design Decisions
+
+1. `ra_anexos_respuesta` is a document-dependent relation. If the storage document is deleted, matching response attachment relations must be removed.
+2. Cleanup is part of the DB mutation phase, not a post-commit action.
+3. Zero matching rows is allowed and must not block document deletion.
+4. Multiple matching rows are data debt. Delete all matching rows, emit warning/audit signal, and continue if the cleanup succeeds.
+5. A cleanup failure, inconsistent resolved row, invalid cleanup input, or rows-affected mismatch rolls back the full transaction.
+6. All DB access must use `DapperCrudEngine`, `QueryOptions`, and the shared `IDbConnection`/`IDbTransaction`.
+7. User-facing errors must come from the centralized delete error contract. Technical detail stays in logs.
+
+## Repository Contract
+
+Add typed repository operations to the existing Delete StorageEngine write repository:
+
+- `ResolveAnexosRespuestaByDocumentoAsync(nombreGabinete, idAlmacen, connection, transaction)`
+- `DeleteAnexosRespuestaByDocumentoAsync(nombreGabinete, idAlmacen, connection, transaction)`
+
+Add model:
+
+- `StorageDeleteAnexoRespuestaRow`
+
+Fields:
+
+- `IdAnexoRespuesta`
+- `IdRespuestaRadicado`
+- `IdImagenGabinete`
+- `NombreGabinete`
+- `NombreArchivo`
+
+The repository must reject invalid input before building `QueryOptions` and must not use manual SQL, interpolated SQL, concatenated SQL, direct `ExecuteAsync`, or direct `QueryAsync`.
+
+## Transaction Flow
+
+Target DB phase:
+
+```text
+Delete request
+  -> restriction pipeline
+  -> open DB transaction
+  -> lock document
+  -> lock disk
+  -> resolve ra_anexos_respuesta
+  -> delete gabinete document row
+  -> update disco_detalle counters
+  -> delete ra_anexos_respuesta
+  -> delete/update inventory state
+  -> update expediente/unidad state
+  -> clean workflow relation if present
+  -> insert logdocuarchi
+  -> commit DB transaction
+  -> physical delete phase
+```
+
+The exact placement relative to existing inventory/expediente/workflow calls may follow the current coordinator structure, but these invariants are mandatory:
+
+- Resolve and delete response attachment rows before commit.
+- Roll back if a later DB mutation fails.
+- Do not start physical delete before commit.
+- Do not report successful audit semantics after rollback.
+
+## Runtime Validation
+
+Before mutation:
+
+- `context` exists.
+- `snapshot` exists.
+- `request`/context data is sufficient to resolve `nombreGabinete`.
+- `snapshot`/locked document data is sufficient to resolve `idAlmacen`.
+- `idAlmacen > 0`.
+- `nombreGabinete` is non-empty and valid under existing storage table-name rules.
+- `connection` is non-null and open.
+- `transaction` is non-null.
+
+After resolver:
+
+- Each row has valid `id_anexo_respuesta`.
+- Each row has valid `ra_respuesta_radicado_ID_RESPUESTA_RADICADO`.
+- Each row has `id_imagen_gabinete` equal to `idAlmacen`.
+- Each row has `nombre_gabinete` equal to `nombreGabinete`.
+- `nombre_archivo` null or length anomalies are handled according to confirmed schema policy. If they do not affect the lookup key, prefer warning unless the deployed schema makes them invalid.
+- Deleted row count must match resolved row count when cleanup executes.
+
+## Cleanup Matrix
+
+| Case | Action | Transaction | Report |
+|---|---|---|---|
+| No matching rows | Continue delete | Commit if later steps pass | found 0, deleted 0 |
+| One matching row | Delete row | Commit if later steps pass | found 1, deleted 1 |
+| Multiple matching rows | Delete all matching rows and warn | Commit if later steps pass | found N, deleted N, duplicate warning |
+| Resolver throws/fails | Stop | Rollback | cleanup failed |
+| Delete throws/fails | Stop | Rollback | cleanup failed |
+| Deleted count mismatch | Stop | Rollback | cleanup failed |
+| Inconsistent row/FK | Stop | Rollback | inconsistent |
+| Later inventory/expediente/log failure | Stop | Rollback, including attachment cleanup | rollback executed |
+| Commit failure | Stop | Rollback attempt | rollback executed if possible |
+
+## Error Contract
+
+Minimum codes:
+
+- `DELETE_RESPONSE_ATTACHMENT_NOT_FOUND`
+- `DELETE_RESPONSE_ATTACHMENT_INCONSISTENT`
+- `DELETE_RESPONSE_ATTACHMENT_DUPLICATED`
+- `DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED`
+
+`NOT_FOUND` is informational/reportable for zero matching rows. It must not fail the delete by itself.
+
+`DUPLICATED` is a warning/reportable condition when multiple matching rows are found and cleanup succeeds. It becomes a failure only if validation or cleanup cannot safely proceed.
+
+## Mutation Report
+
+Extend `StorageDeleteMutationReport` with:
+
+- `ResponseAttachmentRowsFound`
+- `ResponseAttachmentRowsDeleted`
+- `ResponseAttachmentCleanupExecuted`
+- `ResponseAttachmentCleanupFailed`
+- `RollbackExecuted`
+- `RowsAffected["delete_response_attachments"]`
+
+The report must stay internally consistent across success, controlled failure and rollback paths, and must preserve existing fields for gabinete, disk, inventory, expediente, workflow, audit and physical handoff.
+
+## Observability
+
+Required log events:
+
+- Lookup started.
+- Rows found.
+- Rows deleted.
+- No rows found.
+- Multiple rows found.
+- Metadata anomaly.
+- Inconsistent source-of-truth row.
+- Cleanup failure.
+- Rollback caused by cleanup or later DB failure.
+- Commit completed with cleanup counters.
+
+Required fields where available:
+
+- `requestId`
+- `correlationId`
+- `transactionId`
+- `storageOperationId`
+- `idAlmacen`
+- `nombreGabinete`
+- `idRespuestaRadicado`
+- `usuarioId`
+- `attachmentRowsFound`
+- `attachmentRowsDeleted`
+- `attachmentCleanupExecuted`
+- `attachmentCleanupFailed`
+- `rollbackExecuted`
+- `durationMs`
+
+## Tests
+
+Repository tests:
+
+- Resolver uses `ra_anexos_respuesta`.
+- Resolver filters by `id_imagen_gabinete` and `nombre_gabinete`.
+- Delete uses the same filters and shared transaction.
+- Invalid input is rejected.
+
+Coordinator tests:
+
+- Zero rows continues and commits.
+- One row deletes and commits.
+- Multiple rows delete all and warn/report duplicate.
+- Resolver failure rolls back.
+- Delete failure rolls back.
+- Rows mismatch rolls back.
+- Inconsistent row rolls back.
+- Later mutation failure rolls back the already executed attachment cleanup.
+
+Contract/report tests:
+
+- Mutation report success shape.
+- Mutation report rollback shape.
+- Catalog-based errors.
+- No stack traces in response.
+- Existing `AppResponses` shape remains intact.
+
+Integration/E2E:
+
+- MySQL/Testcontainers coverage for insert, delete and rollback when available.
+- E2E/manual evidence for document + response radicado + `ra_anexos_respuesta` relation.
+- Explicit skip reason if Docker/Testcontainers is unavailable.
+
+## Documentation Targets
+
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-215-Implementacion-Detallada-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-215-Integracion-Frontend-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/01-Arquitectura-Final-Delete-StorageEngine.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/02-Diagrama-Secuencia-Delete.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/03-Diagrama-Clases-Delete.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/04-Diagrama-Estados-Delete.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/05-Matriz-Reglas-Prioridad-NoAmbiguedad.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/06-Catalogo-Codigos-Error-Delete.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/07-Observabilidad-Trazabilidad-Delete.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/08-Pruebas-Criterios-Cierre-Delete.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/09-Runbook-Soporte-Delete.md`
+- `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/10-ADR-Delete-StorageEngine.md`
+
+## Open Questions
+
+- Confirm whether satellite repos in `sync.md` must become `implementation_required`; current coordinator checkout mainly exposes tests/docs references to those projects.
+- Confirm deployed max length for `ra_anexos_respuesta.nombre_gabinete` and `nombre_archivo`.
+- Confirm whether `nombre_archivo null` is blocking or warning-only.
+- Confirm final ordering relative to existing workflow relation cleanup if both relations exist.

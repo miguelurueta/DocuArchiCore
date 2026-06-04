@@ -137,3 +137,27 @@ flowchart TD
 1. Estrategia final: `mark_for_reconciliation`.
 2. Cuando `mutationReport.ExpedienteId` existe, se persiste evidencia técnica con código `DEL-FS-XML-INDEX-RECONCILE`.
 3. La política no rompe delete funcional: si la evidencia falla, se registra warning operativo.
+
+## SCRUM-251 - Relacion dependiente `ra_anexos_respuesta`
+
+Delete StorageEngineV2 trata `ra_anexos_respuesta` como relacion documental dependiente del documento almacenado. Si el documento se elimina, toda fila coincidente por `id_imagen_gabinete = idAlmacen` y `nombre_gabinete = nombreGabinete` debe eliminarse dentro de la misma transaccion DB.
+
+### Componentes
+
+1. `IStorageDeleteWriteRepository`
+   - `ResolveAnexosRespuestaByDocumentoAsync`
+   - `DeleteAnexosRespuestaByDocumentoAsync`
+2. `StorageDeleteTransactionCoordinator`
+   - Resuelve relaciones luego de lock documento/disco.
+   - Elimina relaciones antes de commit y antes de fase fisica.
+3. `StorageDeleteMutationReport`
+   - Expone contadores y estado de cleanup.
+4. `StorageAnexoRespuestaErrorCatalog`
+   - Agrega codigos de cleanup delete.
+
+### Invariantes
+
+1. No limpiar fuera de transaccion.
+2. No limpiar despues del commit.
+3. No dejar huerfanos funcionales si el delete DB confirma.
+4. Rollback total ante falla de cleanup o mutacion posterior.
