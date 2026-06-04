@@ -181,3 +181,34 @@ classDiagram
     AppResponses~T~ --> AppMeta
     AppResponses~T~ --> AppError
 ```
+
+## SCRUM-251 - Clases agregadas/extensiones
+
+```mermaid
+classDiagram
+    class IStorageDeleteWriteRepository {
+      +ResolveAnexosRespuestaByDocumentoAsync(nombreGabinete, idAlmacen, connection, transaction)
+      +DeleteAnexosRespuestaByDocumentoAsync(nombreGabinete, idAlmacen, connection, transaction)
+    }
+
+    class StorageDeleteAnexoRespuestaRow {
+      +long IdAnexoRespuesta
+      +long IdRespuestaRadicado
+      +long IdImagenGabinete
+      +string NombreGabinete
+      +string? NombreArchivo
+    }
+
+    class StorageDeleteMutationReport {
+      +int ResponseAttachmentRowsFound
+      +int ResponseAttachmentRowsDeleted
+      +bool ResponseAttachmentCleanupExecuted
+      +bool ResponseAttachmentCleanupFailed
+      +bool RollbackExecuted
+      +Dictionary RowsAffected
+    }
+
+    StorageDeleteTransactionCoordinator --> IStorageDeleteWriteRepository
+    IStorageDeleteWriteRepository --> StorageDeleteAnexoRespuestaRow
+    StorageDeleteTransactionCoordinator --> StorageDeleteMutationReport
+```

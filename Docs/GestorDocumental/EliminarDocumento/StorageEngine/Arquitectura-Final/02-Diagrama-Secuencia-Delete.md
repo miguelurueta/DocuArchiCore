@@ -78,3 +78,36 @@ sequenceDiagram
         end
     end
 ```
+
+## SCRUM-251 - Secuencia de cleanup de anexos respuesta
+
+```mermaid
+sequenceDiagram
+    participant API as DeleteDocumentoController
+    participant PIPE as RestrictionPipeline
+    participant TX as StorageDeleteTransactionCoordinator
+    participant REPO as IStorageDeleteWriteRepository
+    participant DB as DB Transaction
+    participant FS as Physical Delete
+
+    API->>PIPE: validar restricciones delete
+    PIPE-->>API: allow
+    API->>TX: ExecuteAsync(context)
+    TX->>DB: BeginTransaction
+    TX->>REPO: LockDocumentAsync
+    TX->>REPO: LockDiskAsync
+    TX->>REPO: ResolveAnexosRespuestaByDocumentoAsync
+    REPO-->>TX: rows found
+    TX->>REPO: DeleteDocumentAsync
+    TX->>REPO: UpdateDiskUsageAsync / UpdateDiskFolderPagesAsync
+    TX->>REPO: DeleteAnexosRespuestaByDocumentoAsync
+    TX->>REPO: Inventario / Expediente / Workflow / LogDocuarchi
+    TX->>DB: Commit
+    TX-->>API: MutationReport + ReadyForPhysicalPhase
+    API->>FS: delete fisico post-commit
+
+    alt cleanup fail or rows mismatch
+        TX->>DB: Rollback
+        TX-->>API: DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED
+    end
+```

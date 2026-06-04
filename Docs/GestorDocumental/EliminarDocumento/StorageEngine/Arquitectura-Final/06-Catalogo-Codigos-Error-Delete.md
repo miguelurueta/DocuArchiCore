@@ -39,3 +39,14 @@
 2. `errors[].Message` enfocado a usuario.
 3. `errors[].code` identificador estable.
 4. `meta.requestId` correlación soporte.
+
+## Códigos SCRUM-251 - Anexos respuesta en delete
+
+| Código | Tipo | Uso |
+|---|---|---|
+| `DELETE_RESPONSE_ATTACHMENT_NOT_FOUND` | warning/informativo | No hay filas coincidentes en `ra_anexos_respuesta`; no bloquea delete |
+| `DELETE_RESPONSE_ATTACHMENT_DUPLICATED` | warning/informativo | Existen multiples filas coincidentes; se limpian todas si son consistentes |
+| `DELETE_RESPONSE_ATTACHMENT_INCONSISTENT` | business | Fila resuelta no coincide con `idAlmacen`/`nombreGabinete` o FK invalida |
+| `DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED` | error | Resolver/delete falla o filas eliminadas no coinciden con filas resueltas |
+
+Los codigos son catalogados en `StorageAnexoRespuestaErrorCatalog` para reutilizar el contrato existente de anexos respuesta.

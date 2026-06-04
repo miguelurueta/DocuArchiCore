@@ -63,3 +63,15 @@ Las matrices siguientes conservan referencias legacy por trazabilidad historica;
 3. `MASTER_ELIMINAR_REGISTRO` es override de gabinete, no permiso global absoluto.
 4. `gd.firma.master.elimina.documento` solo anula firma; no anula expediente, workflow sin sustituto, compartidos ni inexistencia.
 5. Si una regla anterior bloquea, el codigo visible principal corresponde a esa regla por `Order`.
+
+## SCRUM-251 - Reglas de cleanup post-restricciones
+
+| Prioridad | Regla | Código | Resultado |
+|---:|---|---|---|
+| 70 | Sin relacion `ra_anexos_respuesta` | `DELETE_RESPONSE_ATTACHMENT_NOT_FOUND` | No bloquea; reporta `0/0` |
+| 71 | Relacion unica coincidente | n/a | Elimina fila; continua |
+| 72 | Multiples relaciones coincidentes | `DELETE_RESPONSE_ATTACHMENT_DUPLICATED` | No bloquea si todas son consistentes; elimina todas y registra warning |
+| 73 | Fila inconsistente con documento | `DELETE_RESPONSE_ATTACHMENT_INCONSISTENT` | Rollback total |
+| 74 | Falla resolver/delete o mismatch rows | `DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED` | Rollback total |
+
+Estas reglas ocurren despues del pipeline de restricciones y dentro de la fase transaccional DB. No sustituyen bloqueos previos de negocio; cierran integridad referencial funcional si el delete ya fue autorizado.

@@ -108,3 +108,31 @@ Para UI, el mensaje debe venir de `errors[0].UserMessage`. No debe inferirse sol
 2. Si no existe `UserMessage`, usar `errors[0].Message`.
 3. Si no existe `errors[]`, usar `message`.
 4. Nunca mostrar rutas físicas ni stacktrace aunque vengan en `message`.
+
+## SCRUM-251 - Impacto frontend
+
+SCRUM-251 no cambia el endpoint DELETE ni el contrato base `AppResponses`. La limpieza de `ra_anexos_respuesta` ocurre dentro de la fase transaccional DB del StorageEngine.
+
+### Campos tecnicos adicionales
+
+Si el frontend o herramientas de soporte inspeccionan `MutationReport`, pueden aparecer campos adicionales:
+
+| Campo | Significado |
+|---|---|
+| `ResponseAttachmentRowsFound` | Relaciones `ra_anexos_respuesta` encontradas para el documento |
+| `ResponseAttachmentRowsDeleted` | Relaciones eliminadas dentro de la transaccion |
+| `ResponseAttachmentCleanupExecuted` | Indica que el paso de cleanup fue evaluado |
+| `ResponseAttachmentCleanupFailed` | Indica falla de cleanup antes del commit |
+| `RollbackExecuted` | Indica rollback ejecutado en una falla transaccional reportada |
+| `RowsAffected.delete_response_attachments` | Conteo de filas eliminadas en `ra_anexos_respuesta` |
+
+### Nuevos codigos internos
+
+| Codigo | UX recomendada |
+|---|---|
+| `DELETE_RESPONSE_ATTACHMENT_NOT_FOUND` | No mostrar error; condicion informativa cuando no habia relacion |
+| `DELETE_RESPONSE_ATTACHMENT_DUPLICATED` | Warning operativo si se expone en soporte |
+| `DELETE_RESPONSE_ATTACHMENT_INCONSISTENT` | Warning/error segun mapping backend |
+| `DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED` | Error transaccional; mostrar mensaje controlado de backend |
+
+La UI debe seguir usando `errors[0].UserMessage` cuando exista y no debe inferir rutas fisicas ni SQL desde `message`.

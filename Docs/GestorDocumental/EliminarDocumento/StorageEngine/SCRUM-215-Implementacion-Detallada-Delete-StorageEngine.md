@@ -357,3 +357,60 @@ Reglas UI de fallback:
 1. Si `errors[]` existe, usar primero `errors[0].UserMessage`; si no existe, `errors[0].Message`.
 2. Si no hay `errors[]`, usar `message`.
 3. Mantener `message` como técnico y `errors[]` como orientado a usuario.
+
+## SCRUM-251 - Limpieza transaccional de `ra_anexos_respuesta`
+
+### Objetivo
+Cerrar la brecha de integridad funcional donde un documento eliminado por Delete StorageEngineV2 podia dejar relaciones en `ra_anexos_respuesta` apuntando a un `id_imagen_gabinete` inexistente.
+
+### Source of truth
+
+| Tabla | Columnas relevantes | Uso |
+|---|---|---|
+| `ra_anexos_respuesta` | `id_anexo_respuesta`, `ra_respuesta_radicado_ID_RESPUESTA_RADICADO`, `id_imagen_gabinete`, `nombre_gabinete`, `nombre_archivo` | Relacion funcional entre respuesta radicado y documento almacenado |
+
+La clave oficial de limpieza es:
+
+```text
+id_imagen_gabinete = idAlmacen
+nombre_gabinete = nombreGabinete
+```
+
+`nombre_archivo` es metadata de validacion/reporte, no llave de limpieza.
+
+### Implementacion
+
+- `IStorageDeleteWriteRepository` agrega `ResolveAnexosRespuestaByDocumentoAsync` y `DeleteAnexosRespuestaByDocumentoAsync`.
+- Ambas operaciones usan `DapperCrudEngine`, `QueryOptions`, `IDbConnection` e `IDbTransaction` compartidos.
+- `StorageDeleteTransactionCoordinator` resuelve anexos luego del lock de documento/disco y elimina relaciones antes del commit.
+- `StorageDeleteMutationReport` agrega campos `ResponseAttachmentRowsFound`, `ResponseAttachmentRowsDeleted`, `ResponseAttachmentCleanupExecuted`, `ResponseAttachmentCleanupFailed` y `RollbackExecuted`.
+- `RowsAffected["delete_response_attachments"]` registra filas eliminadas.
+
+### Politica
+
+| Caso | Resultado |
+|---|---|
+| Sin filas coincidentes | Continua delete; reporta `0/0` |
+| Una fila | Elimina relacion; continua |
+| Multiples filas | Elimina todas; registra warning |
+| Metadata no bloqueante (`nombre_gabinete` o `nombre_archivo` fuera de politica) | Continua cleanup; registra warning estructurado |
+| Resolver/delete falla | Rollback total |
+| Filas eliminadas != filas resueltas | Rollback total |
+| FK/source-of-truth inconsistente | Rollback total |
+
+### Evidencia
+
+```bash
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "StorageDeleteWriteRepositoryTests|StorageDeleteTransactionCoordinatorTests"
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~Delete|FullyQualifiedName~StorageDelete"
+```
+
+Resultados: pruebas focales 25/25 y pruebas amplias Delete/StorageDelete 145/145.
+
+E2E SCRUM-251 local:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target eliminar-documento --input-file Tools/e2e-agent/fixtures/scrum-251-delete-anexo-respuesta-workflow-9931.inputs.json --allow-mutations --allow-destructive
+```
+
+Resultado: passed. El delete de `idAlmacen=9931`, `nombreGabinete=Correspo`, `sourceModule=WORKFLOW` ejecuto cleanup con `idRespuestaRadicado=640`, `attachmentRowsFound=1`, `attachmentRowsDeleted=1`, `attachmentCleanupExecuted=True`, `attachmentCleanupFailed=False`, commit DB exitoso y fase fisica `DELETE_PHYSICAL_OK`.

@@ -1,0 +1,17 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": 9926,
+    "nombreGabinete": "Correspo",
+    "sourceModule": "WORKFLOW"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-251-delete-anexo-respuesta-workflow-9926-{{runId}}-{{sequence}}"
+  },
+  "notes": [
+    "SCRUM-251 E2E: DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}.",
+    "Caso esperado: documento 9926 en gabinete Correspo con relacion previa en ra_anexos_respuesta."
+  ]
+}

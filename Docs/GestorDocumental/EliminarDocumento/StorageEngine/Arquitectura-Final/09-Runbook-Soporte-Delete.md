@@ -37,3 +37,31 @@
    - revisar `dat_adic_tar{nombreRuta}.INICIO_TAREAS_WORKFLOW_ID_TAREA`;
    - confirmar `ID_IMAGEN` y `RADICADO`;
    - buscar sustituto en `<nombreGabinete>` por `ENLASE = RADICADO` e `ID <> idAlmacen`.
+
+## SCRUM-251 - Soporte cleanup anexos respuesta
+
+### Diagnostico
+
+1. Buscar por `requestId` en logs de `StorageDeleteTransactionCoordinator`.
+2. Revisar eventos `Delete response attachment cleanup ...`.
+3. Validar tabla:
+
+```sql
+SELECT id_anexo_respuesta,
+       ra_respuesta_radicado_ID_RESPUESTA_RADICADO,
+       id_imagen_gabinete,
+       nombre_gabinete,
+       nombre_archivo
+FROM ra_anexos_respuesta
+WHERE id_imagen_gabinete = <idAlmacen>
+  AND nombre_gabinete = '<nombreGabinete>';
+```
+
+### Acciones por codigo
+
+| Código | Acción |
+|---|---|
+| `DELETE_RESPONSE_ATTACHMENT_NOT_FOUND` | No requiere correccion si el documento no era anexo de respuesta |
+| `DELETE_RESPONSE_ATTACHMENT_DUPLICATED` | Auditar duplicidad historica; delete debe limpiar todas las filas coincidentes |
+| `DELETE_RESPONSE_ATTACHMENT_INCONSISTENT` | Revisar FK y valores de gabinete/id antes de reintentar |
+| `DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED` | Revisar rollback DB y permisos/estado de `ra_anexos_respuesta` |
