@@ -1,0 +1,158 @@
+using System.Linq;
+using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Errors;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests
+{
+    public sealed class StorageAnexoRespuestaValidatorTests
+    {
+        private readonly StorageAnexoRespuestaValidator _validator = new(new StorageAnexoRespuestaErrorFactory());
+
+        [Fact]
+        public void ValidatePayload_ShouldReturnNoErrors_WhenAnexoIsNull()
+        {
+            var errors = _validator.ValidatePayload(null, 11, "Contabil", "doc.pdf");
+
+            Assert.Empty(errors);
+        }
+
+        [Fact]
+        public void ValidatePayload_ShouldRejectInvalidRequiredFields()
+        {
+            var errors = _validator.ValidatePayload(
+                new AnexoRespuestaStorageDto { IdRespuestaRadicado = 0, NombreArchivo = "doc.pdf" },
+                idAlmacen: 0,
+                nombreGabinete: "",
+                nombreArchivo: "");
+
+            Assert.Equal(4, errors.Count);
+            Assert.All(errors, x => Assert.Equal(StorageAnexoRespuestaErrorCatalog.Invalid, x.Code));
+        }
+
+        [Fact]
+        public void ValidatePayload_ShouldRejectGabineteLongerThanSourceOfTruth()
+        {
+            var errors = _validator.ValidatePayload(
+                new AnexoRespuestaStorageDto { IdRespuestaRadicado = 1, NombreArchivo = "doc.pdf" },
+                idAlmacen: 11,
+                nombreGabinete: "GABINETE_123",
+                nombreArchivo: "doc.pdf");
+
+            var error = Assert.Single(errors);
+            Assert.Equal(StorageAnexoRespuestaErrorCatalog.Invalid, error.Code);
+            Assert.Contains("nombreGabinete", error.Message);
+        }
+
+        [Fact]
+        public void ValidatePayload_ShouldRejectPathCharactersInFrontendFilename()
+        {
+            var errors = _validator.ValidatePayload(
+                new AnexoRespuestaStorageDto { IdRespuestaRadicado = 1, NombreArchivo = @"folder\doc.pdf" },
+                idAlmacen: 11,
+                nombreGabinete: "Contabil",
+                nombreArchivo: @"folder\doc.pdf");
+
+            var error = Assert.Single(errors);
+            Assert.Equal(StorageAnexoRespuestaErrorCatalog.Invalid, error.Code);
+            Assert.Contains("nombreArchivo", error.Message);
+        }
+
+        [Fact]
+        public void ValidatePayload_ShouldNotRejectFilenameOnlyBecauseItExceeds120Characters()
+        {
+            var longName = new string('a', 121) + ".pdf";
+
+            var errors = _validator.ValidatePayload(
+                new AnexoRespuestaStorageDto { IdRespuestaRadicado = 1, NombreArchivo = longName },
+                idAlmacen: 11,
+                nombreGabinete: "Contabil",
+                nombreArchivo: longName);
+
+            Assert.Empty(errors);
+        }
+
+        [Fact]
+        public void ValidateParent_ShouldReturnNotFound_WhenParentIsNull()
+        {
+            var error = _validator.ValidateParent(null);
+
+            Assert.NotNull(error);
+            Assert.Equal(StorageAnexoRespuestaErrorCatalog.NotFound, error!.Code);
+        }
+
+        [Theory]
+        [InlineData(0, 1, 1)]
+        [InlineData(1, 0, 1)]
+        [InlineData(1, 1, -1)]
+        public void ValidateParent_ShouldReturnInactive_WhenParentStateIsNotEligible(
+            long idRespuestaRadicado,
+            int estadoRespuesta,
+            int estadoAprobacion)
+        {
+            var error = _validator.ValidateParent(new StorageAnexoRespuestaParentValidationRow
+            {
+                IdRespuestaRadicado = idRespuestaRadicado,
+                EstadoRespuesta = estadoRespuesta,
+                EstadoAprobacion = estadoAprobacion
+            });
+
+            Assert.NotNull(error);
+            Assert.Equal(StorageAnexoRespuestaErrorCatalog.Inactive, error!.Code);
+        }
+
+        [Fact]
+        public void ValidateParent_ShouldAcceptEligibleParent()
+        {
+            var error = _validator.ValidateParent(new StorageAnexoRespuestaParentValidationRow
+            {
+                IdRespuestaRadicado = 55,
+                EstadoRespuesta = 1,
+                EstadoAprobacion = 0
+            });
+
+            Assert.Null(error);
+        }
+
+        [Fact]
+        public void ValidateSourceOfTruth_ShouldAcceptExpectedTableShape()
+        {
+            var errors = _validator.ValidateSourceOfTruth(ExpectedColumns());
+
+            Assert.Empty(errors);
+        }
+
+        [Fact]
+        public void ValidateSourceOfTruth_ShouldRejectMismatchedNombreArchivoLength()
+        {
+            var columns = ExpectedColumns().ToList();
+            columns[^1] = new StorageAnexoRespuestaSchemaColumnRow
+            {
+                ColumnName = "nombre_archivo",
+                DataType = "varchar",
+                IsNullable = "NO",
+                CharacterMaximumLength = 255
+            };
+
+            var errors = _validator.ValidateSourceOfTruth(columns);
+
+            var error = Assert.Single(errors);
+            Assert.Equal(StorageAnexoRespuestaErrorCatalog.Invalid, error.Code);
+            Assert.Contains("nombre_archivo", error.Message);
+        }
+
+        private static StorageAnexoRespuestaSchemaColumnRow[] ExpectedColumns()
+        {
+            return
+            [
+                new StorageAnexoRespuestaSchemaColumnRow { ColumnName = "id_anexo_respuesta", DataType = "int", IsNullable = "NO", ColumnKey = "PRI" },
+                new StorageAnexoRespuestaSchemaColumnRow { ColumnName = "ra_respuesta_radicado_ID_RESPUESTA_RADICADO", DataType = "int", IsNullable = "NO" },
+                new StorageAnexoRespuestaSchemaColumnRow { ColumnName = "id_imagen_gabinete", DataType = "int", IsNullable = "NO" },
+                new StorageAnexoRespuestaSchemaColumnRow { ColumnName = "nombre_gabinete", DataType = "varchar", IsNullable = "NO", CharacterMaximumLength = 10 },
+                new StorageAnexoRespuestaSchemaColumnRow { ColumnName = "nombre_archivo", DataType = "varchar", IsNullable = "NO", CharacterMaximumLength = 120 }
+            ];
+        }
+    }
+}

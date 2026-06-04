@@ -1,7 +1,7 @@
 # Arquitectura Final - StorageEngine
 
 ## Uso de esta carpeta
-- **Raiz de `Arquitectura-Final`**: solo documentos finales de cierre (`SCRUM-189`).
+- **Raiz de `Arquitectura-Final`**: documentos finales publicables por SCRUM y cierre integral de StorageEngine.
 - **`Historico-Evolucion`**: documentos de arquitectura de iteraciones previas (`SCRUM-163..191` no finales de cierre).
 - **`PlantUML`**: fuentes UML consolidadas del cierre final.
 
@@ -22,3 +22,14 @@
   - `../StorageEngine/SCRUM-234-Integracion-Frontend-Errores-Almacenamiento.md`
   - `../StorageEngine/SCRUM-234-Pruebas-Errores-Almacenamiento.md`
   - `../StorageEngine/SCRUM-234-Observabilidad-Errores-Almacenamiento.md`
+- Se incorporó actualización `SCRUM-250` de anexos de respuesta en StorageEngineV2:
+  - `StorageTransactionCoordinator` inserta opcionalmente `ra_anexos_respuesta` antes del commit.
+  - `AnexoRespuesta` es opcional; si no se envía, el flujo previo se conserva.
+  - `NombreArchivo` viene del frontend, se valida y se trunca a 120 antes de persistir.
+  - Limpieza temporal post-consumo: el upload completado se elimina después de almacenamiento físico exitoso; los `chunks` se limpian al completar.
+- Documentación asociada:
+  - `SCRUM-250-Documento-Tecnico-Publicable-AnexosRespuesta.md` (fuente principal publicable)
+  - `SCRUM-250-Integracion-Frontend-AnexosRespuesta.md`
+  - Soporte no final: `../StorageEngine/SCRUM-250-*`
+- Nuevo PlantUML de secuencia:
+  - `PlantUML/SCRUM-189/Sequence-SCRUM-250-AnexosRespuesta.puml`

@@ -1,0 +1,85 @@
+{
+  "runId": "scrum-250-almacenamiento-anexo-sin-trd-exp-unidad",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "SCRUM-250 E2E positivo: crea anexo de respuesta sin TRD, sin expediente y sin unidad de conservacion.",
+    "Valida que AnexoRespuesta sea independiente de metadata archivistica opcional."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "small.pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "Correspo",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "Anexo respuesta sin TRD expediente unidad",
+    "RequestId": "scrum-250-anexo-sin-trd-exp-unidad-{{rutaTemporalId}}",
+    "Documentos": [
+      {
+        "IdDocumento": "SCRUM-250-ANEXO-MIN",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "small.pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "CamposIndexacion": [
+      {
+        "NombreCampo": "REMITENTE",
+        "Valor": "KARINA URUETA MIRANDA",
+        "EsObligatorio": true
+      },
+      {
+        "NombreCampo": "ENLASE",
+        "Valor": "2500466700035",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "DESTINATARIO",
+        "Valor": "Carolina Cruz Villareal Nunes",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "NUMERORADICA",
+        "Valor": "2500466700035",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "NOMBRESERIE",
+        "Valor": "COMPROBANTES",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "NOMBRESUBSERIE",
+        "Valor": "Comprobantes De Egresos",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "TIPODOCUMENTO",
+        "Valor": "Comprobante De Egreso",
+        "EsObligatorio": false
+      }
+    ],
+    "Inventario": {
+      "IdUsuarioGestion": 169,
+      "IdEmpresa": 1,
+      "Radicado": "2600466700019",
+      "FechaElaboracion": "2026-04-20"
+    },
+    "Workflow": {
+      "IdTareaWorkflow": 933,
+      "IdRutaWorkflow": 9
+    },
+    "AnexoRespuesta": {
+      "IdRespuestaRadicado": 640,
+      "NombreArchivo": "small.pdf",
+      "TipoAdjunto": "respuesta",
+      "Observacion": "SCRUM-250 E2E anexo sin TRD expediente unidad"
+    },
+    "NumeroPaginasDeclaradas": 1
+  },
+  "payloadOverrides": {}
+}

@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> RequestReceived
+    RequestReceived --> StorageWithoutAnexo: AnexoRespuesta null
+    RequestReceived --> ValidateAnexo: AnexoRespuesta presente
+
+    ValidateAnexo --> Invalid: payload invalido
+    ValidateAnexo --> ParentNotFound: respuesta no existe
+    ValidateAnexo --> Duplicated: relacion duplicada
+    ValidateAnexo --> InsertRelation: valido
+
+    InsertRelation --> TransactionCommitted: insert OK
+    InsertRelation --> Rollback: FK/insert falla
+
+    StorageWithoutAnexo --> TransactionCommitted
+    Invalid --> Rollback
+    ParentNotFound --> Rollback
+    Duplicated --> Rollback
+
+    TransactionCommitted --> CleanupTemporal
+    CleanupTemporal --> [*]
+    Rollback --> [*]

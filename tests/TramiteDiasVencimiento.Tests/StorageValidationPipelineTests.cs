@@ -358,7 +358,33 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task ExpedienteUnidadRulesValidator_ShouldRequireClase_WhenOptionApplies()
+        public async Task TrdRulesValidator_ShouldAllowNullTrd_WhenTrdApplies()
+        {
+            var resolver = new Mock<IStorageOptionsResolver>();
+            resolver.Setup(x => x.ResolveAsync(It.IsAny<string>(), It.IsAny<string>()))
+                .ReturnsAsync(new StorageResolvedOptionsModel { AplicaTrd = true });
+
+            var context = BuildContext();
+            context.Command = new AlmacenarDocumentoCommand
+            {
+                NombreGabinete = "gabinete",
+                RutaTemporalId = "tmp1",
+                NombreDocumento = "doc.pdf",
+                RequestId = "req-1",
+                Documentos = context.Command!.Documentos,
+                Trd = null
+            };
+
+            var validator = new TrdRulesValidator(resolver.Object);
+            var errors = new List<StorageError>();
+
+            await validator.ValidateAsync(context, errors);
+
+            Assert.Empty(errors);
+        }
+
+        [Fact]
+        public async Task ExpedienteUnidadRulesValidator_ShouldRequireClase_WhenExpedienteAndUnidadAreProvided()
         {
             var resolver = new Mock<IStorageOptionsResolver>();
             resolver.Setup(x => x.ResolveAsync(It.IsAny<string>(), It.IsAny<string>()))
@@ -382,7 +408,47 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.Contains(errors, e => e.Code == "EXP_CLASE_REQUIRED");
             Assert.Contains(errors, e => e.Code == "UNI_CLASE_REQUIRED");
-            Assert.Contains(errors, e => e.Code == "EXP_UNI_AMBIGUO");
+            Assert.DoesNotContain(errors, e => e.Code == "EXP_UNI_AMBIGUO");
+        }
+
+        [Fact]
+        public async Task ExpedienteUnidadRulesValidator_ShouldAllowNullOrEmptyExpediente_WhenOptionApplies()
+        {
+            var resolver = new Mock<IStorageOptionsResolver>();
+            resolver.Setup(x => x.ResolveAsync(It.IsAny<string>(), It.IsAny<string>()))
+                .ReturnsAsync(new StorageResolvedOptionsModel { AplicaUnidadConservacion = true });
+
+            var context = BuildContext();
+            context.Command = new AlmacenarDocumentoCommand
+            {
+                NombreGabinete = "gabinete",
+                RutaTemporalId = "tmp1",
+                NombreDocumento = "doc.pdf",
+                RequestId = "req-1",
+                Documentos = context.Command!.Documentos,
+                Expediente = null
+            };
+
+            var validator = new ExpedienteUnidadRulesValidator(resolver.Object);
+            var errors = new List<StorageError>();
+
+            await validator.ValidateAsync(context, errors);
+
+            Assert.Empty(errors);
+
+            context.Command = new AlmacenarDocumentoCommand
+            {
+                NombreGabinete = "gabinete",
+                RutaTemporalId = "tmp1",
+                NombreDocumento = "doc.pdf",
+                RequestId = "req-1",
+                Documentos = context.Command!.Documentos,
+                Expediente = new ExpedienteStorageDto()
+            };
+
+            await validator.ValidateAsync(context, errors);
+
+            Assert.Empty(errors);
         }
 
         private static StorageContext BuildContext(

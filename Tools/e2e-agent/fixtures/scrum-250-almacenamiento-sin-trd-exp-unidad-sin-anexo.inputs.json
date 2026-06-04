@@ -1,0 +1,64 @@
+{
+  "runId": "scrum-250-almacenamiento-sin-trd-exp-unidad-sin-anexo",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "SCRUM-250 E2E positivo: almacenamiento base sin TRD, sin expediente, sin unidad de conservacion y sin AnexoRespuesta.",
+    "Valida compatibilidad hacia atras cuando no se solicita relacion con ra_anexos_respuesta."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "small.pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "Correspo",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "Almacenamiento base sin anexo ni metadata archivistica",
+    "RequestId": "scrum-250-sin-anexo-sin-trd-exp-unidad-{{rutaTemporalId}}",
+    "Documentos": [
+      {
+        "IdDocumento": "SCRUM-250-SIN-ANEXO-MIN",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "small.pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "CamposIndexacion": [
+      {
+        "NombreCampo": "REMITENTE",
+        "Valor": "KARINA URUETA MIRANDA",
+        "EsObligatorio": true
+      },
+      {
+        "NombreCampo": "ENLASE",
+        "Valor": "2500466700035",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "DESTINATARIO",
+        "Valor": "Carolina Cruz Villareal Nunes",
+        "EsObligatorio": false
+      },
+      {
+        "NombreCampo": "NUMERORADICA",
+        "Valor": "2500466700035",
+        "EsObligatorio": false
+      }
+    ],
+    "Inventario": {
+      "IdUsuarioGestion": 169,
+      "IdEmpresa": 1,
+      "Radicado": "2600466700019",
+      "FechaElaboracion": "2026-04-20"
+    },
+    "Workflow": {
+      "IdTareaWorkflow": 933,
+      "IdRutaWorkflow": 9
+    },
+    "NumeroPaginasDeclaradas": 1
+  },
+  "payloadOverrides": {}
+}
