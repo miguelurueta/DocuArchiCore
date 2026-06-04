@@ -101,7 +101,7 @@
 - [x] 11.1 Run `openspec.cmd validate scrum-250-implementacion-anexo-respuesta-almacenam`.
 - [x] 11.2 Run focused tests for changed repos.
 - [x] 11.3 Complete all implementation tasks or document explicit blocked items before `opsxj:orchestrate:publish`.
-- [ ] 11.4 Run `opsxj:orchestrate:publish -- SCRUM-250 -NonInteractive` only after OpenSpec review and tasks completion policy is satisfied.
+- [x] 11.4 Run `opsxj:orchestrate:publish -- SCRUM-250 -NonInteractive` only after OpenSpec review and tasks completion policy is satisfied.
 
 ## 12. Optional TRD/Expediente/Unidad Refinement
 
