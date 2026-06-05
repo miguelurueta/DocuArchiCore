@@ -490,13 +490,13 @@ DocuArchiOps/
 
 ## Recomendacion Arquitectonica
 
-La recomendacion principal es adoptar la opcion C: backend consolidado o hibrido, salvo que exista una razon organizacional fuerte para mantener cada capa en repo separado.
+La recomendacion inicial era considerar la opcion C, backend consolidado o hibrido, por la cantidad de acoplamientos existentes. Sin embargo, si la decision del equipo es conservar multi-repo, el camino sostenible es multi-repo normalizado con CLI de gobierno obligatoria.
 
 Razon:
 
 El estado actual ya obliga a tener todos los repos presentes para compilar. Eso significa que el equipo ya esta pagando el costo operativo del mono-repo, pero sin recibir sus beneficios de simplicidad.
 
-Si se decide mantener multi-repo, debe hacerse una normalizacion obligatoria antes de crecer:
+Para que multi-repo siga siendo viable, debe hacerse una normalizacion obligatoria antes de crecer:
 
 1. eliminar enlaces fisicos entre repos;
 2. formalizar dependencias;
@@ -504,6 +504,262 @@ Si se decide mantener multi-repo, debe hacerse una normalizacion obligatoria ant
 4. asegurar CI equivalente a local;
 5. separar secretos/configuracion local;
 6. limpiar clones historicos.
+
+## Estrategia CLI para Sostener Multi-Repo
+
+Si la decision del equipo es conservar multi-repo, la proteccion no puede depender de disciplina manual ni de revisiones visuales en PR. Debe existir una capa de CLI que haga cumplir las reglas de arquitectura antes de que la deuda entre al repositorio.
+
+La estrategia recomendada es extender `opsxj` con un conjunto de comandos de plataforma:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:bootstrap
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:sync
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard
+npm.cmd --prefix Tools/jira-open run opsxj:api:run
+```
+
+Estos comandos no reemplazan `opsxj:orchestrate:new`. Lo complementan. `orchestrate:new` sigue siendo el flujo Jira/OpenSpec; `workspace:*` gobierna la salud fisica y arquitectonica del workspace multi-repo.
+
+### Contrato de comandos
+
+| Comando | Proposito | Cuando se ejecuta | Debe bloquear |
+|---|---|---|---|
+| `workspace:bootstrap` | Preparar workspace nuevo | Onboarding, Codespaces, maquina local nueva | Si falta catalogo, Git remoto o SDK base |
+| `workspace:sync` | Sincronizar repos existentes | Responsable local/tester/release | Si hay cambios locales no commiteados |
+| `workspace:doctor` | Diagnosticar salud del workspace | Antes de compilar, antes de publicar, soporte | Si faltan repos, configs o rutas requeridas |
+| `workspace:guard` | Validar reglas arquitectonicas | Pre-commit, CI, `orchestrate:publish` | Si aparece deuda nueva prohibida |
+| `api:run` | Levantar API correcta y probar Swagger | Desarrollo local/Codespaces | Si API no expone Swagger |
+
+La separacion es importante:
+
+- `doctor` responde: "este workspace puede trabajar".
+- `guard` responde: "este cambio no rompe reglas multi-repo".
+- `bootstrap` responde: "esta maquina puede reconstruir el layout esperado".
+- `sync` responde: "mis repos locales estan alineados con remoto".
+- `api:run` responde: "la API arranca en el proyecto correcto".
+
+### Catalogo multi-repo obligatorio
+
+El primer artefacto debe ser un catalogo versionado. El catalogo no debe vivir embebido solamente en codigo PowerShell porque debe poder ser consumido por `opsxj`, CI, docs y futuras herramientas.
+
+Ruta recomendada:
+
+```text
+openspec/context/repo-catalog.json
+```
+
+Estructura conceptual:
+
+```json
+{
+  "workspaceRootStrategy": "siblings",
+  "coordinatorRepo": "DocuArchiCore",
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "role": "coordinator",
+      "path": "DocuArchiCore",
+      "project": "DocuArchiCore/DocuArchiCore.csproj",
+      "requiredForBackendBuild": true
+    },
+    {
+      "name": "DocuArchi.Api",
+      "role": "api",
+      "path": "DocuArchi.Api",
+      "project": "DocuArchi.Api/DocuArchi.Api.csproj",
+      "requiredForBackendBuild": true,
+      "swaggerUrl": "http://localhost:5022/swagger/v1/swagger.json"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "role": "legacy-ui-shell",
+      "path": "DocuArchiCore.Web",
+      "project": "DocuArchiCore.Web/DocuArchiCore.Web.csproj",
+      "requiredForBackendBuild": false,
+      "materializeOnlyWhenImpacted": true
+    }
+  ]
+}
+```
+
+El catalogo debe indicar:
+
+- nombre canonico del repo;
+- URL/remoto esperado;
+- ruta relativa esperada;
+- proyecto `.csproj` si aplica;
+- si participa en build backend;
+- si es opcional;
+- ramas base permitidas;
+- dependencias permitidas;
+- comandos de validacion por repo.
+
+`opsxj.ps1` puede seguir teniendo fallback interno, pero el catalogo versionado debe ser la fuente de verdad.
+
+### Matriz de dependencias permitidas
+
+El multi-repo solo es sostenible si las dependencias son explicitas. La CLI debe validar una matriz como esta:
+
+| Proyecto | Puede referenciar |
+|---|---|
+| `DocuArchi.Api` | `DocuArchiCore.Abstractions`, `MiApp.DTOs`, `MiApp.Models`, `MiApp.Repository`, `MiApp.Services` |
+| `DocuArchiCore` | `DocuArchiCore.Abstractions`, `MiApp.DTOs`, `MiApp.Models`, `MiApp.Repository`, `MiApp.Services` |
+| `MiApp.Services` | `DocuArchiCore.Abstractions`, `MiApp.DTOs`, `MiApp.Models`, `MiApp.Repository` |
+| `MiApp.Repository` | `DocuArchiCore.Abstractions`, `MiApp.DTOs`, `MiApp.Models` |
+| `MiApp.Models` | `MiApp.DTOs` |
+| `MiApp.DTOs` | ninguno |
+| `DocuArchiCore.Abstractions` | ninguno |
+| `DocuArchiCore.Web` | fuera del build backend principal |
+
+Regla critica:
+
+```text
+Repository -> Services esta prohibido.
+```
+
+Tambien esta prohibido simular esa dependencia con `Compile Include`, `None Include`, `Content Include`, `Link`, archivos compartidos por ruta fisica o copias manuales.
+
+### Reglas bloqueantes de `workspace:guard`
+
+`workspace:guard` debe fallar con exit code distinto de cero si detecta:
+
+1. `ProjectReference` no permitido por la matriz.
+2. `Compile Include="..\OtroRepo\..."`.
+3. `None Include="..\OtroRepo\..."` sin allowlist explicita.
+4. `Content Include="..\OtroRepo\..."` sin allowlist explicita.
+5. `Link="..."` que traiga archivos desde otro repo.
+6. Referencia a `DocuArchiCore.Web` desde proyectos backend activos.
+7. Repos requeridos ausentes del workspace.
+8. `.sln` apuntando a proyectos no existentes.
+9. Proyecto activo fuera del `TargetFramework` aprobado.
+10. Secretos versionados en `appsettings*.json`, `.env`, `.config` o archivos de tooling.
+11. Copias de `Tools/jira-open` en repos satelite si el repo coordinador debe ser la unica fuente.
+12. Clones ambiguos al lado de repos activos que coincidan con patron `*.scrum*`, salvo que esten declarados como worktrees gestionados.
+
+La salida debe ser accionable:
+
+```text
+FAIL workspace:guard
+
+Rule: no-cross-repo-compile-include
+File: ..\MiApp.Repository\MiApp.Repository.csproj
+Line: 25
+Problem: MiApp.Repository compiles source from MiApp.Services.
+Expected: move file to Repository, Services, or approved shared project.
+```
+
+### Modos de ejecucion
+
+El guard debe soportar dos modos:
+
+```powershell
+opsxj:workspace:guard -- -Mode advisory
+opsxj:workspace:guard -- -Mode strict
+```
+
+| Modo | Uso | Comportamiento |
+|---|---|---|
+| `advisory` | Diagnostico inicial mientras existe deuda historica | Reporta deuda existente, no bloquea todo |
+| `strict` | CI y cambios nuevos | Bloquea deuda nueva y regresiones |
+
+Para evitar bloquear al equipo por deuda historica, se debe introducir un baseline:
+
+```text
+openspec/context/workspace-guard-baseline.json
+```
+
+El baseline lista deudas conocidas aceptadas temporalmente. Cualquier nueva violacion fuera del baseline falla.
+
+Ejemplo:
+
+```json
+{
+  "acceptedUntil": "2026-07-31",
+  "violations": [
+    {
+      "rule": "no-cross-repo-compile-include",
+      "file": "../MiApp.Repository/MiApp.Repository.csproj",
+      "reason": "Deuda existente pendiente de refactor Repository/Services"
+    }
+  ]
+}
+```
+
+Regla de gobierno:
+
+- el baseline solo puede reducirse;
+- no se agregan nuevas excepciones sin OpenSpec;
+- toda excepcion debe tener fecha objetivo y owner.
+
+### Integracion con `opsxj`
+
+`opsxj:orchestrate:new` no debe clonar todo ni validar todo siempre, pero si debe ejecutar controles ligeros.
+
+Flujo recomendado:
+
+```text
+orchestrate:new
+  -> cargar repo-catalog.json
+  -> detectar repos impactados
+  -> validar que repos impactados existen o materializarlos segun modo
+  -> ejecutar workspace:guard en modo advisory sobre archivos del cambio
+  -> generar sync.md con estado workspace
+```
+
+`opsxj:orchestrate:publish` debe ser mas estricto:
+
+```text
+orchestrate:publish
+  -> workspace:guard --Mode strict --ChangedOnly
+  -> dotnet build de proyectos impactados
+  -> validar OpenSpec tasks
+  -> publicar PRs
+```
+
+`opsxj:orchestrate:archive` debe validar que no se archiva deuda nueva:
+
+```text
+orchestrate:archive
+  -> workspace:guard --Mode strict
+  -> validar PRs mergeados
+  -> archivar OpenSpec
+```
+
+### Integracion con CI
+
+El PR no debe depender de que alguien recuerde correr el comando. CI debe ejecutar:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor -- -Mode ci
+dotnet build DocuArchiCore.sln --no-restore
+```
+
+Para multi-repo, CI necesita una de estas estrategias:
+
+1. checkout multi-repo usando el catalogo;
+2. paquetes versionados para repos satelite;
+3. backend consolidado solo para CI.
+
+Si se conserva multi-repo con `ProjectReference` a carpetas hermanas, CI debe hacer checkout multi-repo. De lo contrario validara un grafo distinto al local.
+
+### Orden de implementacion de la CLI
+
+Prioridad recomendada:
+
+1. `repo-catalog.json`.
+2. `workspace:guard --Mode advisory`.
+3. Baseline de deuda existente.
+4. `workspace:guard --Mode strict --ChangedOnly`.
+5. Integracion en `orchestrate:publish`.
+6. Integracion en CI.
+7. `workspace:bootstrap`.
+8. `workspace:doctor`.
+9. `api:run`.
+10. `workspace:sync`.
+
+La razon del orden es pragmatica: primero se evita que la deuda aumente, luego se mejora onboarding y runtime.
 
 ## Plan de Correccion Propuesto
 
@@ -612,10 +868,11 @@ Alcance minimo:
 - crear catalogo de repos;
 - implementar `workspace:doctor`;
 - implementar `workspace:bootstrap`;
+- implementar `workspace:guard` con modo `advisory`, modo `strict` y baseline de deuda existente;
 - implementar `api:run`;
 - mantener `DocuArchiCore.Web` fuera del build principal y bloquear regresiones de dependencia oculta;
 - eliminar `Compile Include` cruzado Repository -> Services;
 - agregar regla automatizada que detecte nuevos includes cruzados;
-- documentar decision multi-repo vs hibrido.
+- documentar decision de conservar multi-repo con catalogo, matriz de dependencias y gates de CI.
 
 Esta correccion no es cosmetica. Es una precondicion para que Codespaces, CI, nuevos desarrolladores, pruebas de API y despliegue local funcionen de forma repetible.
