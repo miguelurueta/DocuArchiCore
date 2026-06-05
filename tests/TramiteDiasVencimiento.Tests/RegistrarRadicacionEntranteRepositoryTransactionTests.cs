@@ -48,6 +48,85 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
     }
 
     [Fact]
+    public void RegistroPlantillaBuilder_ShouldPreserveFixedAndWhitelistedDynamicColumns()
+    {
+        var builder = new RegistroPlantillaBuilder();
+        var request = BuildRequest("ENTRANTE");
+        request.Destinatario = new DestinatarioRadicacionDto { Destinatario = "DESTINATARIO TEST", id_Remit_Dest_Int = 9 };
+        request.Tipo_tramite = new TipoTramiteRadicacionDto { Descripcion = "TRAMITE DIRECTO", tipo_doc_entrante = 302 };
+        request.numeroFolios = 3;
+        request.Campos =
+        [
+            new CampoRadicacionDto { NombreCampo = "CampoPersonalizado", Valor = "VALOR OK" },
+            new CampoRadicacionDto { NombreCampo = "CampoNoPermitido", Valor = "VALOR NO" }
+        ];
+
+        var result = builder.Build(
+            request,
+            [BuildDetallePlantilla("CampoPersonalizado")],
+            BuildBackendParams(),
+            idUsuarioRadicador: 55,
+            consecutivoRadTexto: "RAD-55",
+            consecutivoCodBarraTexto: "COD-55");
+
+        Assert.Contains("Consecutivo_Rad", result.Columns);
+        Assert.Contains("Consecutivo_CodBarra", result.Columns);
+        Assert.Contains("Usuario_Radicador_id_usuario", result.Columns);
+        Assert.Contains("CampoPersonalizado", result.Columns);
+        Assert.DoesNotContain("CampoNoPermitido", result.Columns);
+        Assert.Equal("RAD-55", result.Parameters.Get<string>("Consecutivo_Rad"));
+        Assert.Equal("VALOR OK", result.Parameters.Get<string>("CampoPersonalizado"));
+    }
+
+    [Fact]
+    public void RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract()
+    {
+        var builder = new RegistroGeneralBuilder();
+
+        var result = builder.Build(
+            idPlantilla: 100,
+            idRadicadoPlantilla: 501,
+            nombrePlantilla: "ra_plantilla_100",
+            consecutivoRadTexto: "RAD-501",
+            consecutivoCodBarraTexto: "COD-501");
+
+        Assert.Equal(100, GetRegistroGeneralValue(result, "id_plantilla"));
+        Assert.Equal(501, GetRegistroGeneralValue(result, "id_radicado"));
+        Assert.Equal("ra_plantilla_100", GetRegistroGeneralValue(result, "Nombre_Plantilla"));
+        Assert.Equal("RAD-501", GetRegistroGeneralValue(result, "consecutivo"));
+        Assert.Equal("COD-501", GetRegistroGeneralValue(result, "codbarra"));
+        Assert.Equal(1, GetRegistroGeneralValue(result, "flag_flow"));
+    }
+
+    [Fact]
+    public void RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract()
+    {
+        var builder = new RegistroSolicitudRespuestaBuilder();
+        var request = BuildRequest("PQR");
+        request.Destinatario = new DestinatarioRadicacionDto { Destinatario = "DESTINATARIO TEST", id_Remit_Dest_Int = 9 };
+        request.Tipo_tramite = new TipoTramiteRadicacionDto { Descripcion = "TRAMITE DIRECTO", tipo_doc_entrante = 302 };
+        request.FECHALIMITERESPUESTA = "2026-06-20";
+        var parametros = BuildBackendParams();
+        parametros.RemitDestInterno.Login_Usuario = "operador.test";
+
+        var result = builder.Build(
+            request,
+            parametros,
+            idUsuarioRadicador: 55,
+            idUsuarioGestion: 77,
+            idRadicadoPlantilla: 501,
+            radicadoTexto: "RAD-501");
+
+        Assert.Equal("RAD-501", GetSolicitudRespuestaValue(result, "RADICADO"));
+        Assert.Equal("DESTINATARIO TEST", GetSolicitudRespuestaValue(result, "DESTINATARIO"));
+        Assert.Equal("TRAMITE DIRECTO", GetSolicitudRespuestaValue(result, "TRAMITE_DOCUMENTO"));
+        Assert.Equal(77, GetSolicitudRespuestaValue(result, "ID_USER"));
+        Assert.Equal(55, GetSolicitudRespuestaValue(result, "id_usuario_radicador"));
+        Assert.Equal(7, GetSolicitudRespuestaValue(result, "ID_AREA"));
+        Assert.Equal(new DateTime(2026, 6, 20), GetSolicitudRespuestaValue(result, "FECHA_VENCE"));
+    }
+
+    [Fact]
     public async Task RegistrarRadicacionEntranteAsync_CuandoTodoOk_ConfirmaCommit()
     {
         var factory = new FakeDbConnectionFactory();
@@ -283,6 +362,38 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
             util_Estado_Crea_ExpedienteSII = 0,
             util_Estado_Multiple_expedienteSII = 0
         };
+    }
+
+    private static DetallePlantillaRadicado BuildDetallePlantilla(string campo)
+    {
+        return new DetallePlantillaRadicado
+        {
+            System_Plantilla_Radicado_id_Plantilla = 100,
+            Campo_Plantilla = campo,
+            Tipo_Campo = "text",
+            Comportamiento_Campo = "index",
+            Alias_Campo = campo,
+            Orden_Campo = 1,
+            Estado_Campo = 1,
+            Descripcion_Campo = campo,
+            Campo_Obligatorio = 0,
+            Campo_rad_interno = 1,
+            Campo_rad_externo = 1,
+            Campo_rad_simple = 1,
+            tam_campo = 100,
+            id_detalle_plantilla_radicado = 1,
+            TagSesion = "TEST"
+        };
+    }
+
+    private static object? GetRegistroGeneralValue(RegistroGeneralBuildResult result, string candidate)
+    {
+        return result.Campos.Single(c => c.Candidatos.Contains(candidate)).Valor;
+    }
+
+    private static object? GetSolicitudRespuestaValue(RegistroSolicitudRespuestaBuildResult result, string candidate)
+    {
+        return result.Campos.Single(c => c.Candidatos.Contains(candidate)).Valor;
     }
 
     private sealed class FakeDbConnectionFactory : IDbConnectionFactory

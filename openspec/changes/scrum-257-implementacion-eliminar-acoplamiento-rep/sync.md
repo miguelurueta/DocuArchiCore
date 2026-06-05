@@ -17,8 +17,8 @@ Use this template at the start of each Jira ticket (`SCRUM-257`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no se esperan cambios de contrato DTO; solo validar consumidores | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | remover propiedad fisica de builders/policies o ajustar exclusiones si los archivos salen de Services | pending | pending | pending | todo |
-| MiApp.Repository | yes | implementation_required | eliminar Compile Include cruzado y alojar codigo de persistencia/adapter en Repository | pending | pending | pending | todo |
+| MiApp.Services | yes | implementation_required | remover propiedad fisica de builders/policies o ajustar exclusiones si los archivos salen de Services | local_branch | pending | pending | in_progress |
+| MiApp.Repository | yes | implementation_required | eliminar Compile Include cruzado y alojar codigo de persistencia/adapter en Repository | local_branch | pending | pending | in_progress |
 | MiApp.Models | no | no_code_change | no se esperan cambios de modelos; solo validar build | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
