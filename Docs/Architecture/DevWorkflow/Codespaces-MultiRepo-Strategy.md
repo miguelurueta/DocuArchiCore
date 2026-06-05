@@ -1108,6 +1108,287 @@ npm run dev -- --host 0.0.0.0
 npm.cmd --prefix Tools/iis-deploy run opsxdeploy:publish-package -- -ProjectPath D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\DocuArchi.Api.csproj -OutputPath C:\Entrega\DocuArchiApi-ready
 ```
 
+## Decision sobre Comandos vs Configuracion
+
+La estrategia recomendada no es crear un comando principal nuevo para Codespaces. El flujo principal ya existe y debe mantenerse estable:
+
+```text
+opsxj:orchestrate:new
+opsxj:orchestrate:publish
+opsxj:orchestrate:archive
+```
+
+La mejora correcta es extender la configuracion y el comportamiento interno de `opsxj`, porque el comando actual ya resuelve las responsabilidades centrales:
+
+- consulta Jira;
+- crea OpenSpec;
+- detecta repos impactados;
+- crea branch/PR coordinador;
+- actualiza `sync.md`;
+- publica PRs satelite cuando existe diff real;
+- archiva y cierra Jira.
+
+Crear un comando nuevo como `opsxj:orchestrate:codespaces` duplicaria reglas de negocio, validaciones y pasos de gobierno. Ese duplicado tenderia a desalinearse con el flujo principal.
+
+### Switch de entorno recomendado
+
+Agregar switches por configuracion, no por comando:
+
+```env
+OPSXJ_WORKSPACE_LOCATION=local|codespaces|remote
+OPSXJ_REPO_MATERIALIZATION=existing|on_demand|none
+OPSXJ_REPOS_ROOT=.opsxj/repos
+OPSXJ_CLONE_FILTER=blob:none
+OPSXJ_CLONE_DEPTH=1
+```
+
+Significado:
+
+| Variable | Valor | Uso |
+|---|---|---|
+| `OPSXJ_WORKSPACE_LOCATION` | `local` | Workspace fisico del responsable IIS/tester |
+| `OPSXJ_WORKSPACE_LOCATION` | `codespaces` | Workspace remoto de desarrollo en GitHub Codespaces |
+| `OPSXJ_WORKSPACE_LOCATION` | `remote` | VM/servidor remoto administrado |
+| `OPSXJ_REPO_MATERIALIZATION` | `existing` | Exige repos ya presentes |
+| `OPSXJ_REPO_MATERIALIZATION` | `on_demand` | Prepara/clona repos necesarios en el workspace |
+| `OPSXJ_REPO_MATERIALIZATION` | `none` | No materializa repos satelite; solo trazabilidad/planificacion |
+
+Ejemplo para responsable local con todos los repos:
+
+```env
+OPSXJ_WORKSPACE_LOCATION=local
+OPSXJ_REPO_MATERIALIZATION=existing
+```
+
+Ejemplo para desarrollador en Codespaces:
+
+```env
+OPSXJ_WORKSPACE_LOCATION=codespaces
+OPSXJ_REPO_MATERIALIZATION=on_demand
+OPSXJ_REPOS_ROOT=.opsxj/repos
+```
+
+Ejemplo para planificacion sin repos satelite:
+
+```env
+OPSXJ_WORKSPACE_LOCATION=codespaces
+OPSXJ_REPO_MATERIALIZATION=none
+```
+
+### Materializacion de repos
+
+Hoy `opsxj` asume que los repos satelite existen como carpetas hermanas del repo orquestador. La extension recomendada es introducir una capa previa:
+
+```text
+Ensure-OrchestratedRepoAvailable
+```
+
+Flujo esperado:
+
+```text
+Resolve-OrchestratedRepoExecutionContext
+  -> Ensure-OrchestratedRepoAvailable
+  -> Resolve-RepoRootForCatalogName
+  -> primary checkout o worktree gestionado
+```
+
+Comportamiento:
+
+| Estrategia | Si el repo existe | Si el repo no existe |
+|---|---|---|
+| `existing` | Lo usa | Falla con mensaje claro |
+| `on_demand` | Lo actualiza o reutiliza | Lo clona/prepara en `OPSXJ_REPOS_ROOT` |
+| `none` | No lo toca | Lo deja como trazabilidad o `requires_workspace` |
+
+### Politica para deteccion ambigua
+
+Actualmente, si `opsxj` no detecta repos por keywords, puede caer al catalogo completo. Eso es aceptable en un workspace local completo, pero no es deseable en Codespaces con materializacion bajo demanda.
+
+Politica recomendada:
+
+| Contexto | Fallback si no hay deteccion clara |
+|---|---|
+| `local + existing` | Puede usar catalogo completo |
+| `codespaces + on_demand` | Debe exigir `OPSXJ_IMPACT_REPOS` |
+| `codespaces + none` | Puede crear OpenSpec y dejar satelites sin materializar |
+
+Mensaje esperado:
+
+```text
+No repo auto-detected for SCRUM-XXX in on-demand mode.
+Set OPSXJ_IMPACT_REPOS or refine the ticket before materializing satellite repos.
+```
+
+## Comando de Sincronizacion para Responsable Local
+
+El responsable del proyecto, tester o release engineer puede necesitar mantener repos locales sincronizados con remoto para compilar y publicar en IIS.
+
+Esa responsabilidad no debe ejecutarse obligatoriamente dentro de `opsxj:orchestrate:new`, porque iniciar un ticket y sincronizar un workspace completo son operaciones distintas.
+
+### Comando recomendado
+
+Agregar un comando auxiliar:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:sync
+```
+
+Alias posible:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:local:sync
+```
+
+### Responsabilidad
+
+`workspace:sync` debe:
+
+1. Recorrer el catalogo de repos.
+2. Verificar si cada repo existe localmente.
+3. Verificar remoto `origin`.
+4. Verificar rama base (`main` por defecto).
+5. Verificar si el repo esta limpio.
+6. Si esta limpio:
+   - `git fetch origin`;
+   - `git switch main`;
+   - `git pull --ff-only origin main`.
+7. Si esta sucio:
+   - no tocar;
+   - reportar como bloqueado.
+8. Si falta:
+   - reportar como missing;
+   - opcionalmente sugerir clone.
+
+### Reglas de seguridad
+
+El comando debe ser conservador:
+
+- no ejecutar `git reset --hard`;
+- no ejecutar `git clean -fd`;
+- no borrar ramas;
+- no crear merge commits;
+- no tocar repos con cambios locales;
+- solo fast-forward.
+
+Salida esperada:
+
+```text
+Synced:
+- DocuArchiCore
+- DocuArchi.Api
+- MiApp.DTOs
+
+Skipped dirty:
+- MiApp.Services
+
+Missing:
+- DocuArchiCore.Web
+```
+
+### Integracion opcional con `orchestrate:new`
+
+No debe ser comportamiento default.
+
+Se puede agregar un flag explicito:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:new -- SCRUM-XXX -NonInteractive -SyncWorkspace
+```
+
+Ese flag debe llamar internamente a la misma logica de `workspace:sync`.
+
+## Validacion de Codigo Enviado a Git
+
+Enviar codigo a Git solo demuestra que el codigo llego al remoto. No demuestra que este correcto.
+
+La validacion debe hacerse con gates automaticos por PR y revision funcional.
+
+### Niveles de validacion
+
+| Nivel | Donde ocurre | Objetivo |
+|---|---|---|
+| CI por repo | GitHub Actions en cada repo | Build/test/lint del repo |
+| CI orquestado | `DocuArchiCore` | Validar OpenSpec, `sync.md`, PRs satelite y flujo multi-repo |
+| Revision de codigo | GitHub PR | Revisar diseno, riesgos y regresiones |
+| Validacion funcional | Codespaces/local tester | Probar API, React, flujo negocio |
+| Validacion release | Windows/IIS | Confirmar paquete, `web.config`, permisos y runtime |
+
+### Gates minimos por PR
+
+Para .NET:
+
+```powershell
+dotnet restore
+dotnet build --no-restore
+dotnet test --no-build
+```
+
+Para React:
+
+```powershell
+npm ci
+npm run lint
+npm run build
+npm test
+```
+
+Para OpenSpec:
+
+```powershell
+openspec validate <change> --strict
+```
+
+Para multi-repo:
+
+- `sync.md` no debe quedar con estados inconsistentes;
+- repos `implementation_required` deben tener PR o diff explicito;
+- repos `traceability_only` no deben exigir PR;
+- PRs satelite deben estar linkeados antes de archive;
+- `orchestrate:archive` debe validar PRs mergeados.
+
+### Branch protection recomendada
+
+En GitHub, `main` debe exigir:
+
+- PR obligatorio;
+- checks requeridos en verde;
+- aprobacion de review;
+- branch actualizada o merge queue;
+- bloqueo de push directo;
+- resolucion de conversaciones.
+
+### Validacion del tester/dueno
+
+El tester no deberia empezar desde cero. GitHub debe entregar una primera senal:
+
+```text
+Checks: passing
+Review: approved
+OpenSpec: valid
+```
+
+Luego el tester valida:
+
+- API por Swagger/Postman/curl;
+- React por navegador en Codespaces;
+- flujos de negocio;
+- casos de borde;
+- integracion con BD DEV o MySQL Docker;
+- release local si el cambio va a IIS.
+
+## Decision Consolidada de Esta Exploracion
+
+Conclusiones principales:
+
+1. El modo remoto evita clonar repos en la laptop del desarrollador, no evita que los repos existan en algun workspace.
+2. Para implementar, compilar y probar, los archivos deben materializarse en algun lugar: Codespace, VM, runner CI o local.
+3. El comando principal debe seguir siendo `opsxj:orchestrate:new`.
+4. La extension correcta es por configuracion y materializacion de repos, no por un comando principal nuevo.
+5. `workspace:sync` si debe ser un comando separado, orientado al responsable local/tester/release.
+6. `orchestrate:new` puede tener `-SyncWorkspace`, pero no debe sincronizar todo por defecto.
+7. La deteccion automatica del tipo de ticket puede ayudar, pero la fuente de verdad debe ser deterministica: Jira, `OPSXJ_IMPACT_REPOS`, `sync.md` y configuracion del entorno.
+8. La calidad del codigo enviado a Git debe validarse por CI, branch protection, OpenSpec y pruebas funcionales.
+
 ## Preguntas Abiertas
 
 1. Cual es la version exacta de MySQL actual?
