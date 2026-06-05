@@ -163,7 +163,8 @@ Si este enlace reaparece, `DocuArchiCore.Web` volveria a ser requerido por el bo
 
 **Severidad:** Critica  
 **Categoria:** Violacion de frontera entre capas/repos  
-**Evidencia:** `MiApp.Repository.csproj` enlaza archivos desde:
+**Estado:** Corregido por SCRUM-257 con guardrail minimo.  
+**Evidencia original:** `MiApp.Repository.csproj` enlazaba archivos desde:
 
 ```text
 ..\MiApp.Services\Service\Radicacion\Tramite\
@@ -188,24 +189,33 @@ RegistroSolicitudRespuestaBuilder.cs
 - Los PRs por repo pueden quedar inconsistentes: un cambio en Services puede romper Repository sin tocar Repository.
 - CI por repo individual queda incompleto si no trae ambos repos.
 
-**Recomendacion:**
+**Correccion aplicada en SCRUM-257:**
 
-Mover esos builders a uno de estos destinos:
+- los seis archivos fueron movidos fisicamente a `MiApp.Repository\Repositorio\Radicador\Tramite`;
+- se eliminaron los `Compile Include` cruzados desde `MiApp.Repository.csproj`;
+- se eliminaron de `MiApp.Services.csproj` los `Compile Remove` asociados a esos archivos;
+- no se cambio namespace porque los archivos ya estaban en `MiApp.Repository.Repositorio.Radicador.Tramite`;
+- se agrego `Tools/jira-open/test-repository-boundary.ps1` para bloquear regresion focalizada.
 
-1. `MiApp.Repository`, si son parte real de persistencia/query composition.
-2. `MiApp.Services`, si son logica de aplicacion y Repository no debe compilarlos.
-3. Nuevo proyecto compartido interno, por ejemplo `MiApp.Radicacion.Shared`, solo si realmente son componentes compartidos y sin dependencias a capas superiores.
+La matriz y justificacion estan documentadas en:
 
-La opcion preferida debe salir de revisar responsabilidades reales de esos builders, pero lo que no debe continuar es el `Compile Include` cruzado.
+```text
+Docs/Architecture/MultiRepo/SCRUM-257-Repository-Services-Boundary-Fix.md
+```
+
+**Deuda remanente:**
+
+`RegistroRadicacionPolicyService` queda fisicamente en Repository por estar acoplado a la secuencia transaccional Q06/Q07/Q08/Q09. Debe reevaluarse si se crea una frontera de aplicacion para radicacion transaccional. No se crea `Shared` en SCRUM-257 porque no existe consumidor compartido ni contrato estable.
 
 ### H4. Hay dependencia conceptual circular entre Services y Repository
 
 **Severidad:** Alta  
 **Categoria:** Capas de aplicacion  
-**Evidencia:**
+**Estado:** Parcialmente corregido por SCRUM-257.  
+**Evidencia original:**
 
 - `MiApp.Services.csproj` referencia `MiApp.Repository`.
-- `MiApp.Repository.csproj` no referencia formalmente `MiApp.Services`, pero compila archivos de `MiApp.Services`.
+- `MiApp.Repository.csproj` no referencia formalmente `MiApp.Services`, pero compilaba archivos de `MiApp.Services`.
 
 **Impacto:**
 
@@ -213,6 +223,8 @@ La opcion preferida debe salir de revisar responsabilidades reales de esos build
 - La direccion de dependencia queda ambigua.
 - Refactorizar o probar por capa se vuelve costoso.
 - Aumenta el riesgo de introducir servicios dentro de repositorios o SQL dentro de servicios.
+
+SCRUM-257 elimina el ciclo fisico por `Compile Include`. Permanece la necesidad de gobernar la direccion conceptual `Services -> Repository` para impedir que Repository absorba nuevos casos de uso o policies de aplicacion.
 
 **Regla arquitectonica recomendada:**
 
