@@ -58,10 +58,11 @@ DocuArchiCore/
   MiApp.Models/
   MiApp.Repository/
   MiApp.Services/
-  DocuArchiCore.Web/
 ```
 
-Este layout debe existir para que el build local se comporte igual que el workspace actual.
+Este layout debe existir para que el build local principal se comporte igual que el workspace actual.
+
+`DocuArchiCore.Web` ya no debe tratarse como dependencia requerida del build principal. Permanece como shell/UI legacy independiente y solo debe materializarse cuando un ticket lo declare explicitamente como impacto UI.
 
 ## Hallazgos Criticos
 
@@ -107,7 +108,7 @@ Mantener multi-repo solo si se automatiza el workspace y se eliminan acoplamient
 
 **Severidad:** Alta  
 **Categoria:** Acoplamiento oculto / incumplimiento de cambio archivado  
-**Estado:** Detectado en auditoria y corregido por hotfix posterior.  
+**Estado:** Corregido. No es dependencia activa del build principal.  
 **Evidencia original:** `DocuArchiCore.csproj` incluia:
 
 ```xml
@@ -134,23 +135,27 @@ Hotfix aplicado:
 - no se creo `_ViewImports.cshtml` local porque el archivo origen en `DocuArchiCore.Web` estaba vacio;
 - `DocuArchiCore.Web` permanece fisicamente fuera de la solucion principal.
 
-**Impacto:**
+**Impacto original antes del hotfix:**
 
-- Aunque `DocuArchiCore.Web` haya salido de la solucion, sigue siendo requerido por el proyecto.
-- Un clon que no incluya `DocuArchiCore.Web` puede fallar o quedar incompleto.
-- La dependencia no aparece como `ProjectReference`, por lo que es facil no verla.
-- La separacion realizada en la solucion queda incompleta.
-- El OpenSpec archivado indica una aceptacion que el codigo actual no cumple.
+- Aunque `DocuArchiCore.Web` habia salido de la solucion, el proyecto seguia requiriendolo por el link cruzado.
+- Un clon que no incluyera `DocuArchiCore.Web` podia fallar o quedar incompleto.
+- La dependencia no aparecia como `ProjectReference`, por lo que era facil no verla.
+- La separacion realizada en la solucion quedaba incompleta.
+- El OpenSpec archivado indicaba una aceptacion que el codigo no cumplia en ese momento.
+
+**Estado posterior al hotfix:**
+
+- `DocuArchiCore.csproj` ya no enlaza `..\DocuArchiCore.Web\_ViewImports.cshtml`.
+- `DocuArchiCore.Web` no debe incluirse en el bootstrap requerido del backend principal.
+- La mencion restante a `DocuArchiCore.Web` en este documento es historica o de gobierno, no una dependencia actual.
 
 **Recomendacion:**
 
-Abrir correccion tecnica corta o hotfix sobre SCRUM-256:
+Mantener una regla preventiva de doctor/CI:
 
-1. eliminar el enlace desde `DocuArchiCore.csproj`;
-2. crear o preservar `_ViewImports.cshtml` local en `DocuArchiCore` si Razor lo requiere;
-3. ejecutar una busqueda que excluya `openspec/changes/archive/`, `bin/`, `obj/` y `.tmp/`;
-4. validar build;
-5. agregar una regla de doctor/CI que falle si aparece `Include="..\DocuArchiCore.Web\..."` en proyectos activos.
+1. ejecutar una busqueda que excluya `openspec/changes/archive/`, `bin/`, `obj/` y `.tmp/`;
+2. fallar si aparece `Include="..\DocuArchiCore.Web\..."` en proyectos activos;
+3. mantener `DocuArchiCore.Web` fuera del bootstrap backend salvo impacto UI explicito.
 
 Si este enlace reaparece, `DocuArchiCore.Web` volveria a ser requerido por el bootstrap local aunque conceptualmente ya no deberia serlo.
 
@@ -287,20 +292,20 @@ Ese comando debe:
 3. El doctor debe validar presencia de claves requeridas sin imprimir valores.
 4. Rotar cualquier secreto real que haya sido compartido fuera del entorno controlado.
 
-### H7. La version objetivo `.NET` esta en `net10.0`, pero `DocuArchiCore.Web` esta en `net9.0`
+### H7. La version objetivo `.NET` principal esta en `net10.0`
 
 **Severidad:** Media  
 **Categoria:** Compatibilidad SDK/runtime  
 **Evidencia:**
 
-- Proyectos principales: `net10.0`.
-- `DocuArchiCore.Web`: `net9.0`.
+- Proyectos backend principales: `net10.0`.
+- `DocuArchiCore.Web` queda fuera del build principal y no debe condicionar el SDK requerido para backend.
 
 **Impacto:**
 
-- Un workspace nuevo puede requerir multiples SDK.
-- Codespaces/devcontainer debe instalar lo necesario explicitamente.
-- CI y publish deben declarar matriz o version unica.
+- El workspace backend nuevo debe declarar explicitamente SDK `net10.0`.
+- Codespaces/devcontainer debe instalar lo necesario explicitamente para backend.
+- Si un ticket UI requiere `DocuArchiCore.Web`, ese flujo debe declarar su SDK separado.
 
 **Recomendacion:**
 
@@ -309,7 +314,7 @@ Definir una politica:
 - o todos los proyectos backend activos suben a `net10.0`;
 - o se declara soporte dual `net9.0/net10.0` en devcontainer/CI.
 
-Si `DocuArchiCore.Web` es legacy y no debe compilarse, eliminar dependencias fisicas desde proyectos activos.
+`DocuArchiCore.Web` no debe volver a entrar al build principal sin decision arquitectonica explicita.
 
 ### H8. Hay clones/worktrees historicos al lado de repos activos
 
@@ -547,7 +552,7 @@ El doctor debe fallar temprano si:
 
 Prioridad:
 
-1. Quitar dependencia `DocuArchiCore -> DocuArchiCore.Web`.
+1. Mantener corregida la dependencia `DocuArchiCore -> DocuArchiCore.Web` y automatizar una regla que evite regresion.
 2. Resolver `MiApp.Repository` compilando archivos desde `MiApp.Services`.
 3. Revisar si esos builders pertenecen a Repository, Services o shared.
 4. Agregar prueba/doctor que prohíba futuros `Include="..\OtroRepo\..."`.
@@ -608,7 +613,7 @@ Alcance minimo:
 - implementar `workspace:doctor`;
 - implementar `workspace:bootstrap`;
 - implementar `api:run`;
-- eliminar `DocuArchiCore.Web` como dependencia oculta o declararlo formalmente;
+- mantener `DocuArchiCore.Web` fuera del build principal y bloquear regresiones de dependencia oculta;
 - eliminar `Compile Include` cruzado Repository -> Services;
 - agregar regla automatizada que detecte nuevos includes cruzados;
 - documentar decision multi-repo vs hibrido.
