@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-257`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | revisar DI en Program.cs; abrir PR solo si el refactor exige ajuste de registros | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/324 | pending | in_review |
+| DocuArchi.Api | yes | traceability_only | revisar DI en Program.cs; abrir PR solo si el refactor exige ajuste de registros | pending | n/a | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/324 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no se esperan cambios de contrato DTO; solo validar consumidores | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | remover propiedad fisica de builders/policies o ajustar exclusiones si los archivos salen de Services | done | https://github.com/miguelurueta/MiApp.Services/pull/171 | pending | in_review |
-| MiApp.Repository | yes | implementation_required | eliminar Compile Include cruzado y alojar codigo de persistencia/adapter en Repository | done | https://github.com/miguelurueta/MiApp.Repository/pull/100 | pending | in_review |
+| MiApp.Services | yes | implementation_required | remover propiedad fisica de builders/policies o ajustar exclusiones si los archivos salen de Services | done | https://github.com/miguelurueta/MiApp.Services/pull/171 | done | archived |
+| MiApp.Repository | yes | implementation_required | eliminar Compile Include cruzado y alojar codigo de persistencia/adapter en Repository | done | https://github.com/miguelurueta/MiApp.Repository/pull/100 | done | archived |
 | MiApp.Models | no | no_code_change | no se esperan cambios de modelos; solo validar build | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
