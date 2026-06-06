@@ -47,9 +47,9 @@ Las matrices siguientes conservan referencias legacy por trazabilidad historica;
 | 27 | Produccion/radicado activo | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | bloquea | no aplica | no aplica | Ninguno |
 | 30 | Permiso modulo / ownership | `DELETE_FORBIDDEN_OWNER` | requiere `GA_ELIMINA_DOCUMENTOS` | propietario o `MASTER_ELIMINAR_REGISTRO` | no aplica | Segun modulo |
 | 35 | Permiso gabinete DocuArchi | `DELETE_FORBIDDEN_OWNER` | no aplica | no aplica | `ELIMINAR_REGISTRO` o `MASTER_ELIMINAR_REGISTRO` | `MASTER_ELIMINAR_REGISTRO` |
-| 40 | Relacion workflow funcional desde modulo externo | `DELETE_WORKFLOW_BLOCKED` | bloquea | no aplica | bloquea | `MASTER_ELIMINAR_REGISTRO` |
+| 40 | Relacion workflow funcional desde modulo externo | `DELETE_WORKFLOW_BLOCKED` | bloquea | no aplica | bloquea | Ninguno |
 | 40 | Principal workflow sin sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea | bloquea | bloquea | Ninguno |
-| 40 | Principal workflow con sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea si externo | permite y reemplaza | bloquea si externo | `MASTER_ELIMINAR_REGISTRO` para origen externo |
+| 40 | Principal workflow con sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea si externo | permite y reemplaza | bloquea si externo | Ninguno desde modulos externos; solo `WORKFLOW` puede continuar por reemplazo transaccional |
 | 45 | Inventario/radicado | `DELETE_RADICADO_INVENTORY_BLOCKED` | bloquea | no aplica | no aplica | `MASTER_ELIMINAR_REGISTRO` |
 | 50 | Expediente cerrado | `DELETE_EXPEDIENTE_BLOCKED` | bloquea | bloquea | bloquea | Ninguno |
 | 55 | Documento firmado | `DELETE_SIGNED_DOCUMENT_BLOCKED` | bloquea | bloquea | bloquea | `gd.firma.master.elimina.documento` |
@@ -60,9 +60,10 @@ Las matrices siguientes conservan referencias legacy por trazabilidad historica;
 
 1. Integridad global siempre gana sobre permisos.
 2. `WORKFLOW` gana sobre modulos externos cuando existe fila funcional en `dat_adic_tar{nombreRuta}`.
-3. `MASTER_ELIMINAR_REGISTRO` es override de gabinete, no permiso global absoluto.
+3. `MASTER_ELIMINAR_REGISTRO` es override de gabinete/inventario/radicado en `PRODUCCION`, no permiso global absoluto.
 4. `gd.firma.master.elimina.documento` solo anula firma; no anula expediente, workflow sin sustituto, compartidos ni inexistencia.
 5. Si una regla anterior bloquea, el codigo visible principal corresponde a esa regla por `Order`.
+6. Desde SCRUM-239 `DELETE_WORKFLOW_BLOCKED` es `NeverOverride`: no debe anularse desde `DeleteOverridePolicy`.
 
 ## SCRUM-251 - Reglas de cleanup post-restricciones
 

@@ -1,5 +1,6 @@
 using MiApp.Models.Models.GestorDocumental.EliminarDocumento;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction;
+using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction.Policy;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction.Rules;
 using Moq;
 using Xunit;
@@ -12,7 +13,8 @@ namespace TramiteDiasVencimiento.Tests
         public async Task ShouldAllow_WhenSnapshotIsNull()
         {
             var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
-            var rule = new DeleteRadicadoInventarioRule(provider.Object);
+            var policy = new Mock<IDeleteOverridePolicy>();
+            var rule = new DeleteRadicadoInventarioRule(provider.Object, policy.Object);
 
             var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
             {
@@ -32,7 +34,8 @@ namespace TramiteDiasVencimiento.Tests
         public async Task ShouldAllow_WhenWorkflowIsActive()
         {
             var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
-            var rule = new DeleteRadicadoInventarioRule(provider.Object);
+            var policy = new Mock<IDeleteOverridePolicy>();
+            var rule = new DeleteRadicadoInventarioRule(provider.Object, policy.Object);
 
             var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
             {
@@ -54,18 +57,31 @@ namespace TramiteDiasVencimiento.Tests
             });
 
             Assert.True(result.CanDelete);
-            provider.Verify(x => x.HasMasterDeleteByGabineteAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), default), Times.Never);
+            policy.Verify(x => x.CanOverrideAsync(It.IsAny<string>(), It.IsAny<StorageDeleteRestrictionContext>(), default), Times.Never);
         }
 
         [Fact]
-        public async Task ShouldAllow_WhenUserHasMasterDelete()
+        public async Task ShouldAllow_WhenOverridePolicyAllows()
         {
             var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
-            provider.Setup(x => x.HasMasterDeleteByGabineteAsync(2, "GAB1", "DA", default))
-                .ReturnsAsync(true);
+            provider.Setup(x => x.GetInventarioIdByDocumentAsync("GAB1", 10, "DA", default))
+                .ReturnsAsync(123);
+            provider.Setup(x => x.GetRadicadoByInventarioIdAsync(123, "DA", default))
+                .ReturnsAsync("2026-0001");
 
-            var rule = new DeleteRadicadoInventarioRule(provider.Object);
-            var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
+            var policy = new Mock<IDeleteOverridePolicy>();
+            policy.Setup(x => x.CanOverrideAsync(
+                    "DELETE_RADICADO_INVENTORY_BLOCKED",
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    default))
+                .ReturnsAsync(DeleteOverrideDecision.Allow(
+                    "DELETE_RADICADO_INVENTORY_BLOCKED",
+                    DeleteSourceModuleCatalog.GdProduccion,
+                    DeletePermissionCode.MasterEliminarRegistro,
+                    "permission_granted"));
+
+            var rule = new DeleteRadicadoInventarioRule(provider.Object, policy.Object);
+            var context = new StorageDeleteRestrictionContext
             {
                 IdAlmacen = 10,
                 NombreGabinete = "GAB1",
@@ -81,23 +97,34 @@ namespace TramiteDiasVencimiento.Tests
                     Carpeta = 1,
                     Paginas = 1
                 }
-            });
+            };
+
+            var result = await rule.EvaluateAsync(context);
 
             Assert.True(result.CanDelete);
+            policy.Verify(x => x.CanOverrideAsync("DELETE_RADICADO_INVENTORY_BLOCKED", context, default), Times.Once);
         }
 
         [Fact]
-        public async Task ShouldBlock_WhenInventarioHasRadicado_AndNoMasterDelete()
+        public async Task ShouldBlock_WhenInventarioHasRadicado_AndOverridePolicyDenies()
         {
             var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
-            provider.Setup(x => x.HasMasterDeleteByGabineteAsync(2, "GAB1", "DA", default))
-                .ReturnsAsync(false);
             provider.Setup(x => x.GetInventarioIdByDocumentAsync("GAB1", 10, "DA", default))
                 .ReturnsAsync(123);
             provider.Setup(x => x.GetRadicadoByInventarioIdAsync(123, "DA", default))
                 .ReturnsAsync("2026-0001");
 
-            var rule = new DeleteRadicadoInventarioRule(provider.Object);
+            var policy = new Mock<IDeleteOverridePolicy>();
+            policy.Setup(x => x.CanOverrideAsync(
+                    "DELETE_RADICADO_INVENTORY_BLOCKED",
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    default))
+                .ReturnsAsync(DeleteOverrideDecision.Deny(
+                    "DELETE_RADICADO_INVENTORY_BLOCKED",
+                    DeleteSourceModuleCatalog.GdProduccion,
+                    "permission_missing"));
+
+            var rule = new DeleteRadicadoInventarioRule(provider.Object, policy.Object);
             var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
             {
                 IdAlmacen = 10,
@@ -124,12 +151,11 @@ namespace TramiteDiasVencimiento.Tests
         public async Task ShouldAllow_WhenNoInventario_AndNoMasterDelete()
         {
             var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
-            provider.Setup(x => x.HasMasterDeleteByGabineteAsync(2, "GAB1", "DA", default))
-                .ReturnsAsync(false);
             provider.Setup(x => x.GetInventarioIdByDocumentAsync("GAB1", 10, "DA", default))
                 .ReturnsAsync((long?)null);
+            var policy = new Mock<IDeleteOverridePolicy>();
 
-            var rule = new DeleteRadicadoInventarioRule(provider.Object);
+            var rule = new DeleteRadicadoInventarioRule(provider.Object, policy.Object);
             var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
             {
                 IdAlmacen = 10,
@@ -149,6 +175,7 @@ namespace TramiteDiasVencimiento.Tests
             });
 
             Assert.True(result.CanDelete);
+            policy.Verify(x => x.CanOverrideAsync(It.IsAny<string>(), It.IsAny<StorageDeleteRestrictionContext>(), default), Times.Never);
         }
     }
 }

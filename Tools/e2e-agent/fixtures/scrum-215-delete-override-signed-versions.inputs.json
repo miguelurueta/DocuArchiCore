@@ -1,0 +1,27 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenSignedVersions}}",
+    "nombreGabinete": "{{nombreGabineteSignedVersions}}",
+    "sourceModule": "DA_CONSULTA_LIBRE"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-override-signed-versions-{{runId}}-{{virtualUserId}}-{{iteration}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "withoutOverride": {
+      "status": 409,
+      "code": "DELETE_SIGNED_VERSIONS_BLOCKED"
+    },
+    "withOverride": {
+      "requiresPermission": "gd.firma.master.elimina.documento",
+      "expected": "delete_allowed_when_no_previous_rule_blocks"
+    }
+  },
+  "notes": [
+    "Fixture no destructivo hasta completar placeholders con semilla segura.",
+    "Usa alias legacy DA_CONSULTA_LIBRE para validar normalizacion a DOCUARCHI."
+  ]
+}
