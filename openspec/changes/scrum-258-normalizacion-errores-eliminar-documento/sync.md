@@ -45,4 +45,6 @@ Repos marked `no_code_change` must stay unchanged unless discovery proves otherw
 - `DocuArchi.Api`: agregado `DeleteHttpResultMapper` y ajustado `DeleteDocumentoController` para devolver `BadRequestObjectResult` en `400`, `NotFoundObjectResult` en `404` y `ObjectResult` con `StatusCode` explicito en `403/409/500`.
 - `MiApp.Services`: `DeleteErrorCatalog` usa enteros HTTP locales en vez de `Microsoft.AspNetCore.Http.StatusCodes`; `DeleteErrorResponseFactory` preserva `sourceMessage` sanitizado en `AppError.Message` y mantiene `UserMessage` desde descriptor.
 - `DocuArchiCore`: agregadas pruebas de contrato y documento tecnico `Docs/Architecture/MultiRepo/SCRUM-258-Normalizacion-Errores-Delete-Fix.md`.
-- PRs satelite siguen pendientes hasta ejecutar publish del flujo multi-repo.
+- PRs satelite publicados por `opsxj:orchestrate:publish`:
+  - `DocuArchi.Api`: `https://github.com/miguelurueta/DocuArchi.Api/pull/134`
+  - `MiApp.Services`: `https://github.com/miguelurueta/MiApp.Services/pull/172`

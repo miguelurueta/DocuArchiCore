@@ -63,7 +63,7 @@
 
 - [x] 9.1 Crear `Docs/Architecture/MultiRepo/SCRUM-258-Normalizacion-Errores-Delete-Fix.md`.
 - [x] 9.2 Documentar causa raiz, contrato MVC, contrato HTTP, Clean Architecture, sanitizacion y appsettings.
-- [ ] 9.3 Actualizar `sync.md` con PRs reales por repo cuando existan.
+- [x] 9.3 Actualizar `sync.md` con PRs reales por repo cuando existan.
 
 ## Validation Notes
 
