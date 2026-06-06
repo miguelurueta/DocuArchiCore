@@ -12,9 +12,9 @@ Use this plan to decide exactly where implementation is required for `SCRUM-258`
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/134 | pending | in_review |
-| DocuArchiCore | yes | coordination_required | OpenSpec coordinador, documentacion y trazabilidad | done | https://github.com/miguelurueta/DocuArchiCore/pull/328 | pending | implemented_local |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/172 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/134 | done | archived |
+| DocuArchiCore | yes | coordination_required | OpenSpec coordinador, documentacion y trazabilidad | done | https://github.com/miguelurueta/DocuArchiCore/pull/328 | done | archived |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/172 | done | archived |
 | MiApp.Repository | no | no_code_change | no se espera cambio de persistencia para normalizacion de errores | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no se espera cambio de DTO si se preserva `AppResponses` | n/a | n/a | n/a | n_a |
 | MiApp.Models | no | no_code_change | no se espera cambio de modelo de dominio/datos | n/a | n/a | n/a | n_a |
