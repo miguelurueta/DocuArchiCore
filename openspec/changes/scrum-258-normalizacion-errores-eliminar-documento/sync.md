@@ -12,7 +12,7 @@ Use this plan to decide exactly where implementation is required for `SCRUM-258`
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/134 | pending | in_review |
 | DocuArchiCore | yes | coordination_required | OpenSpec coordinador, documentacion y trazabilidad | done | https://github.com/miguelurueta/DocuArchiCore/pull/328 | pending | implemented_local |
 | MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/172 | pending | in_review |
 | MiApp.Repository | no | no_code_change | no se espera cambio de persistencia para normalizacion de errores | n/a | n/a | n/a | n_a |
