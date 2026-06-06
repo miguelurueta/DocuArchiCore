@@ -68,11 +68,55 @@ npm.cmd --prefix Tools\e2e-agent run flow:dry -- --target eliminar-documento --i
 
 Resultado: genero reportes pero fallo autenticacion local con `Login failed with HTTP 0`. No ejecuto requests de negocio.
 
+## E2E Agent dry-run SCRUM-239
+
+Con `DocuArchi.Api` local levantada en `https://localhost:7101`, se ejecuto dry-run autenticado de la matriz completa:
+
+```powershell
+npm.cmd --prefix Tools\e2e-agent run flow:dry -- --target eliminar-documento --input-file Tools/e2e-agent/fixtures/<fixture>.inputs.json
+```
+
+Resultado: `31/31` fixtures passed, login OK, Swagger OK, `0` inputs faltantes, sin mutaciones.
+
+Rango de reportes:
+
+```text
+Tools/e2e-agent/reports/api-e2e-auto-20260606T205049Z-eliminar-documento
+...
+Tools/e2e-agent/reports/api-e2e-auto-20260606T205114Z-eliminar-documento
+```
+
+## E2E real seguro SCRUM-239
+
+Se ejecuto un caso real no destructivo con feature flag activo:
+
+```text
+FeatureFlags__DELETE_STORAGE_ENGINE_V2=true
+```
+
+Caso:
+
+```text
+DELETE /api/gestor-documental/eliminar-documento/16132555?nombreGabinete=Contabil&sourceModule=PRODUCCION
+```
+
+Resultado:
+
+| Campo | Valor |
+|---|---|
+| Reporte | `Tools/e2e-agent/reports/api-e2e-auto-20260606T205418Z-eliminar-documento/api-e2e-auto-20260606T205418Z.summary.json` |
+| HTTP | `404` |
+| Codigo | `DELETE_NOT_FOUND` |
+| `meta.Status` | `not_found` |
+| Mensaje tecnico | `No existe documento para el idAlmacen indicado` |
+| Mensaje usuario | `No se encontro el documento solicitado` |
+| Mutacion | Ninguna esperada; documento inexistente |
+
 ## Pendientes de cierre E2E
 
 | Pendiente | Motivo | Criterio de cierre |
 |---|---|---|
-| Dry-run por matriz completa | API/login local no disponible de forma estable durante la refinacion documental | Ejecutar todos los fixtures en `flow:dry` y registrar passed/failed/skipped. |
-| E2E real para casos Deny | Requiere semillas no destructivas controladas | Reportes del agente con HTTP/codigo esperado. |
+| Dry-run por matriz completa | Cerrado | Ejecutado `31/31`. |
+| E2E real para casos Deny | Parcial; casos con documentos existentes requieren semillas no destructivas controladas | Reportes del agente con HTTP/codigo esperado. |
 | E2E real para casos Allow | Delete real destructivo | Solo con documentos disposable y `--allow-mutations --allow-destructive`. |
 | Validacion automatica de `expectedResponse` | El agente aun no afirma todos los campos semanticos | Ampliar agente o documentar revision manual por reporte. |

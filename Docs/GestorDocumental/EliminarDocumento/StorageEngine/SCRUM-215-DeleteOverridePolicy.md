@@ -113,6 +113,8 @@ La politica no decide ownership ni permisos base de canal. Esa separacion evita 
 | `dotnet test ... --filter DeleteOverridePolicyTests/DeleteRadicadoInventarioRuleTests/DeleteSignedRulesTests/DeleteOwnershipRuleTests/DeleteDocuarchiGabinetePermissionRuleTests/DeleteWorkflowStateRuleTests` | Passed, 38/38. |
 | `npm.cmd --prefix Tools/e2e-agent test` | Passed, 79/79. |
 | `openspec.cmd validate scrum-239-implementacion-politicas-de-eliminacion --strict` | Passed. Telemetria PostHog fallo por red restringida, no por OpenSpec. |
+| Dry-run matriz completa `scrum-215-delete*.inputs.json` | Passed, 31/31 fixtures con API local `https://localhost:7101`, login OK, Swagger OK, 0 inputs faltantes. |
+| E2E real seguro `DELETE_NOT_FOUND` | Passed, HTTP 404, code `DELETE_NOT_FOUND`, `meta.Status=not_found`, sin mutacion esperada. |
 
 ## Riesgos residuales
 

@@ -77,7 +77,7 @@
   - `scrum-215-delete-docuarchi-alias.inputs.json`
   - `scrum-215-delete-source-invalid-radicacion.inputs.json`
 - [x] 6.5 Cada fixture debe documentar precondiciones de datos, permisos, HTTP esperado, codigo esperado, decision Allow/Deny y si es destructivo/disposable.
-- [ ] 6.6 Ejecutar dry-run por fixture cuando la API/configuracion de login este disponible.
+- [x] 6.6 Ejecutar dry-run por fixture cuando la API/configuracion de login este disponible.
 - [ ] 6.7 Ejecutar E2E real solo con datos semilla descartables; documentar skips por fixture si no hay semilla segura.
 - [ ] 6.8 Si el agente no valida `expectedResponse` automaticamente, ampliar compatiblemente `contractValidator`, `businessRules`, `reporter` y tests.
 
@@ -103,8 +103,8 @@
 - [x] 8.3 Ejecutar `dotnet build DocuArchiCore.sln --no-restore`.
 - [x] 8.4 Ejecutar tests focalizados de override/rules/delete: `38/38`.
 - [x] 8.5 Ejecutar tests disponibles de E2E Agent: `79/79`.
-- [ ] 8.6 Ejecutar validacion E2E Agent dry-run por matriz completa cuando login/API local funcione.
-- [ ] 8.7 Reportar E2E real passed/failed/skipped por fixture.
+- [x] 8.6 Ejecutar validacion E2E Agent dry-run por matriz completa cuando login/API local funcione.
+- [x] 8.7 Reportar E2E real passed/failed/skipped por fixture.
 
 ## 9. Publish / Merge / Archive
 

@@ -224,13 +224,53 @@ npm.cmd --prefix Tools\e2e-agent run flow:auto -- --config config.local.json --t
 | `npm.cmd --prefix Tools\e2e-agent test` | Passed, 79/79. |
 | `openspec.cmd validate scrum-239-implementacion-politicas-de-eliminacion --strict` | Passed. PostHog fallo por red restringida, no por OpenSpec. |
 | Parse JSON fixtures `scrum-215-delete*.inputs.json` | Passed, 31 archivos validos. |
+| Dry-run matriz completa `scrum-215-delete*.inputs.json` | Passed, 31/31 fixtures con API local `https://localhost:7101`, login OK, Swagger OK, 1 endpoint planificado, 0 inputs faltantes. |
+| E2E real seguro `DELETE_NOT_FOUND` | Passed, `DELETE /api/gestor-documental/eliminar-documento/16132555?nombreGabinete=Contabil&sourceModule=PRODUCCION`, HTTP `404`, code `DELETE_NOT_FOUND`, `meta.Status=not_found`. |
+
+## Evidencia E2E local SCRUM-239
+
+Ambiente:
+
+| Campo | Valor |
+|---|---|
+| API | `DocuArchi.Api` local |
+| URL | `https://localhost:7101` |
+| Feature flag | `FeatureFlags__DELETE_STORAGE_ENGINE_V2=true` |
+| Agente | `Tools/e2e-agent` |
+| Config | `Tools/e2e-agent/config.local.json` |
+
+Dry-run completo:
+
+| Resultado | Evidencia |
+|---|---|
+| `31/31` fixtures passed | Reportes `Tools/e2e-agent/reports/api-e2e-auto-20260606T205049Z-eliminar-documento` a `api-e2e-auto-20260606T205114Z-eliminar-documento` |
+| Login | Passed |
+| Swagger discovery | Passed |
+| Endpoint planificado | `DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}` |
+| Missing inputs | `0` |
+| Mutaciones | Ninguna, modo `flow:dry` |
+
+E2E real seguro ejecutado:
+
+| Campo | Valor |
+|---|---|
+| Fixture temporal | `Tools/e2e-agent/.tmp/scrum-239-delete-not-found-real.inputs.json` |
+| Reporte JSON | `Tools/e2e-agent/reports/api-e2e-auto-20260606T205418Z-eliminar-documento/api-e2e-auto-20260606T205418Z.summary.json` |
+| Reporte HTML | `Tools/e2e-agent/reports/api-e2e-auto-20260606T205418Z-eliminar-documento/api-e2e-auto-20260606T205418Z.report.html` |
+| Request | `DELETE /api/gestor-documental/eliminar-documento/16132555?nombreGabinete=Contabil&sourceModule=PRODUCCION` |
+| HTTP | `404` |
+| Codigo | `DELETE_NOT_FOUND` |
+| `meta.Status` | `not_found` |
+| `errors[0].Message` | `No existe documento para el idAlmacen indicado` |
+| `errors[0].UserMessage` | `No se encontro el documento solicitado` |
+| Mutacion esperada | Ninguna, documento inexistente |
 
 ## Pendientes conocidos
 
 | Pendiente | Motivo | Cierre esperado |
 |---|---|---|
-| Dry-run por matriz completa | Requiere API/login local estable. | Ejecutar fixture por fixture y registrar reporte. |
-| E2E real de casos Deny | Requiere datos controlados. | Reporte del agente con HTTP/codigo esperado. |
+| Dry-run por matriz completa | Cerrado. | Ejecutado 31/31 con API local y login OK. |
+| E2E real de casos Deny | Parcial. | Ejecutado `DELETE_NOT_FOUND`; los casos con documentos existentes requieren semillas controladas. |
 | E2E real de casos Allow | Delete real destructivo. | Solo con documentos semilla disposable. |
 | Validacion automatica de `expectedResponse` | El agente conserva metadata pero aun no afirma todos los campos semanticos. | Ampliar `contractValidator`, `businessRules` y `reporter`, o aceptar revision manual documentada. |
 | Archive OpenSpec | No debe ejecutarse hasta cerrar o aceptar formalmente las brechas E2E. | `opsxj:orchestrate:archive` despues de aprobacion. |
@@ -249,10 +289,10 @@ npm.cmd --prefix Tools\e2e-agent run flow:auto -- --config config.local.json --t
 | `AppResponses` no cambia | Cumplido |
 | OpenSpec validado | Cumplido |
 | Matriz de fixtures E2E creada | Cumplido |
-| E2E real ejecutado | Pendiente |
+| E2E real ejecutado | Parcial: `DELETE_NOT_FOUND` passed; casos con datos existentes/destructivos skipped por falta de semillas. |
 
 ## Conclusion
 
 SCRUM-239 queda implementado como cambio de arquitectura de backend para centralizar overrides reales sin romper Clean Architecture ni el contrato vigente del endpoint. La deuda critica corregida es la dispersion de permisos maestros dentro de reglas individuales.
 
-El cierre tecnico de codigo y documentacion esta completo. El cierre operativo total depende de ejecutar o aceptar formalmente los E2E reales con semillas seguras.
+El cierre tecnico de codigo, documentacion y dry-run E2E esta completo. El cierre operativo total depende de ejecutar o aceptar formalmente los E2E reales restantes con semillas seguras.

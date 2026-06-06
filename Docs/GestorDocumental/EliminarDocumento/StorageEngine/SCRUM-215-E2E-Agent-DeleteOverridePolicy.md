@@ -11,8 +11,9 @@ Estado al cierre documental:
 | Fixtures obligatorios | Cumplido | `Tools/e2e-agent/fixtures/scrum-215-delete-*.inputs.json` |
 | Metadata por fixture | Cumplido | `expectedResponse`, `preconditions`, `requestDefaults`, `notes` |
 | Test suite interna del agente | Cumplido | `npm.cmd --prefix Tools/e2e-agent test` -> `79/79` |
-| Dry-run autenticado | Pendiente por ambiente | intento fallido por `Login failed with HTTP 0` |
-| E2E real destructivo | Pendiente por semillas | requiere datos descartables y API/login estable |
+| Dry-run autenticado | Cumplido | `31/31` fixtures passed con API local `https://localhost:7101` |
+| E2E real seguro | Parcial cumplido | `DELETE_NOT_FOUND` passed con `idAlmacen=16132555`, gabinete `Contabil` |
+| E2E real destructivo | Pendiente por semillas | requiere datos descartables |
 | Validacion automatica de `expectedResponse` | Pendiente tecnico | el agente conserva metadata, pero aun no la afirma automaticamente |
 
 ## Comandos oficiales
@@ -51,11 +52,53 @@ npm.cmd --prefix Tools\e2e-agent run flow:dry -- --target eliminar-documento --i
 
 Resultado: genero reportes, pero no pudo autenticar contra API local: `Login failed with HTTP 0`. No ejecuto mutaciones ni requests de negocio.
 
+## Dry-run matriz completa ejecutado
+
+Luego de levantar `DocuArchi.Api` local en `https://localhost:7101`, el dry-run autenticado de la matriz completa paso para los 31 fixtures `scrum-215-delete*.inputs.json`.
+
+| Campo | Resultado |
+|---|---|
+| API | `https://localhost:7101` |
+| Login | Passed |
+| Swagger discovery | Passed |
+| Fixtures | `31/31` passed |
+| Endpoint planificado | `DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}` |
+| Missing inputs | `0` |
+| Mutaciones | Ninguna, modo `flow:dry` |
+| Reportes | `Tools/e2e-agent/reports/api-e2e-auto-20260606T205049Z-eliminar-documento` a `api-e2e-auto-20260606T205114Z-eliminar-documento` |
+
+## E2E real seguro ejecutado
+
+Se ejecuto un caso real no destructivo con feature flag activo:
+
+```text
+FeatureFlags__DELETE_STORAGE_ENGINE_V2=true
+```
+
+Comando:
+
+```powershell
+npm.cmd --prefix Tools\e2e-agent run flow:auto -- --target eliminar-documento --input-file Tools/e2e-agent/.tmp/scrum-239-delete-not-found-real.inputs.json --allow-mutations --allow-destructive
+```
+
+Resultado:
+
+| Campo | Valor |
+|---|---|
+| Reporte | `Tools/e2e-agent/reports/api-e2e-auto-20260606T205418Z-eliminar-documento/api-e2e-auto-20260606T205418Z.summary.json` |
+| Request | `DELETE /api/gestor-documental/eliminar-documento/16132555?nombreGabinete=Contabil&sourceModule=PRODUCCION` |
+| HTTP | `404` |
+| Codigo | `DELETE_NOT_FOUND` |
+| `meta.Status` | `not_found` |
+| `errors[0].Message` | `No existe documento para el idAlmacen indicado` |
+| `errors[0].UserMessage` | `No se encontro el documento solicitado` |
+| Mutacion | Ninguna esperada; documento inexistente |
+
 ## Matriz completa de fixtures
 
 | Fixture | Escenario | Modulo | Permiso esperado | HTTP | Codigo esperado | Decision | Ejecucion |
 |---|---|---|---|---:|---|---|---|
-| `scrum-215-delete-not-found.inputs.json` | Documento inexistente | `PRODUCCION` | No aplica | 404 | `DELETE_NOT_FOUND` | Deny | Pendiente API/login |
+| `scrum-215-delete-not-found.inputs.json` | Documento inexistente | `PRODUCCION` | No aplica | 404 | `DELETE_NOT_FOUND` | Deny | Dry-run passed; real seguro passed con fixture temporal |
 | `scrum-215-delete-already-removed.inputs.json` | Documento ya eliminado | `PRODUCCION` | No aplica | 409 | `DELETE_ALREADY_REMOVED` | Deny | Pendiente semilla |
 | `scrum-215-delete-shared-active.inputs.json` | Compartido activo | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DEL-BIZ-SHARED-ACTIVE` | Deny | Pendiente semilla |
 | `scrum-215-delete-production-radicado-active.inputs.json` | Produccion con radicado activo | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | Deny | Pendiente semilla |

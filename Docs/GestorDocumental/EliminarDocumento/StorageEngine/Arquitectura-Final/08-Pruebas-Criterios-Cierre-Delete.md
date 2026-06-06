@@ -92,6 +92,8 @@ Pendiente para cierre total: evidencia integration/E2E con MySQL/Testcontainers 
 | Tests focalizados override/rules/delete | Passed, 38/38. |
 | Tests internos `Tools/e2e-agent` | Passed, 79/79. |
 | OpenSpec strict | Passed; telemetria PostHog fallo por red restringida, no por validacion. |
+| Dry-run E2E Agent matriz completa | Passed, 31/31 fixtures, login OK, Swagger OK, 0 inputs faltantes. |
+| E2E real seguro `DELETE_NOT_FOUND` | Passed, HTTP 404, `DELETE_NOT_FOUND`, `meta.Status=not_found`. |
 
 ### Matriz E2E obligatoria
 
@@ -112,7 +114,7 @@ La matriz completa queda materializada en `Tools/e2e-agent/fixtures/scrum-215-de
 2. `MASTER_ELIMINAR_REGISTRO` solo anula `DELETE_RADICADO_INVENTORY_BLOCKED` desde `PRODUCCION`.
 3. `gd.firma.master.elimina.documento` solo anula `DELETE_SIGNED_DOCUMENT_BLOCKED` y `DELETE_SIGNED_VERSIONS_BLOCKED`.
 4. `DeleteOwnershipRule` y `DeleteDocuarchiGabinetePermissionRule` siguen siendo autorizacion base.
-5. No se debe archivar OpenSpec hasta ejecutar la matriz E2E real o aceptar formalmente el skip por ausencia de semillas seguras.
+5. No se debe archivar OpenSpec hasta ejecutar la matriz E2E real restante o aceptar formalmente el skip por ausencia de semillas seguras.
 
 ## SCRUM-258 - Evidencia de normalización de errores
 

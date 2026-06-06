@@ -58,16 +58,17 @@ Only repos marked `implementation_required` may contain backend code changes. Re
 | `dotnet build DocuArchiCore.sln --no-restore` | Passed, 8 warnings historicos, 0 errores |
 | Tests focalizados override/rules/delete | Passed, 38/38 |
 | `npm.cmd --prefix Tools/e2e-agent test` | Passed, 79/79 |
-| E2E Agent dry-run fixture | Intentado; genero reportes, bloqueo por `Login failed with HTTP 0` |
-| E2E real destructivo | Skipped; falta semilla disposable segura |
+| E2E Agent dry-run matriz completa | Passed, 31/31 fixtures con API local `https://localhost:7101` y login OK |
+| E2E real seguro `DELETE_NOT_FOUND` | Passed, HTTP 404, `DELETE_NOT_FOUND`, `meta.Status=not_found` |
+| E2E real destructivo / semillas | Skipped; falta semilla disposable segura |
 
 ## Remaining Synchronization Gaps
 
 | Gap | Motivo | Accion requerida antes de archive |
 |---|---|---|
 | Matriz completa de fixtures E2E | Cerrado en refinamiento documental | Fixtures `Tools/e2e-agent/fixtures/scrum-215-delete-*.inputs.json` creados con `expectedResponse` y `preconditions` |
-| Dry-run por fixture | El intento actual no autentica contra API local | Reintentar con API/config/login disponibles o documentar excepcion formal |
-| E2E real | Delete exitoso requiere datos desechables | Proveer semilla disposable o documentar skip por fixture |
+| Dry-run por fixture | Cerrado | 31/31 fixtures planifican endpoint sin inputs faltantes |
+| E2E real destructivo | Delete exitoso requiere datos desechables | Proveer semilla disposable o documentar skip por fixture |
 | Documentacion audit-ready | Cerrado en refinamiento documental | Documentos StorageEngine actualizados con trazabilidad, matriz E2E, artefactos, riesgos y criterios |
 | Archive | Se intento iniciar pero fue interrumpido | No ejecutar hasta cerrar o aceptar formalmente gaps |
 
