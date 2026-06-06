@@ -12,9 +12,9 @@ Use this plan to decide exactly where implementation is required for `SCRUM-239`
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | registro DI de `IDeleteOverridePolicy` en `Program.cs`; no se esperan cambios de endpoint/controller | pending | pending | pending | todo |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/135 | pending | in_review |
 | DocuArchiCore | yes | coordination_required | OpenSpec coordinador, pruebas, fixtures E2E Agent y documentacion StorageEngine | done | https://github.com/miguelurueta/DocuArchiCore/pull/329 | pending | in_review |
-| MiApp.Services | yes | implementation_required | nueva policy de overrides y adopcion en reglas de restriccion anulables | pending | pending | pending | todo |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/173 | pending | in_review |
 | MiApp.Repository | no | no_code_change | no debe haber SQL manual nuevo ni cambios de persistencia salvo descubrimiento contrario | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no se esperan DTOs nuevos; se preserva `AppResponses` | n/a | n/a | n/a | n_a |
 | MiApp.Models | no | no_code_change | no se esperan modelos nuevos; se usan contratos existentes del restriction pipeline | n/a | n/a | n/a | n_a |
