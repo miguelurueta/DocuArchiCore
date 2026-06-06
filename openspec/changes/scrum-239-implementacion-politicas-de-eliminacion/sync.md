@@ -15,7 +15,7 @@ Use this plan to decide exactly where implementation is required for `SCRUM-239`
 |---|---|---|---|---|---|---|
 | `MiApp.Services` | yes | `implementation_required` | `IDeleteOverridePolicy`, policy concreta y adopcion en reglas anulables | https://github.com/miguelurueta/MiApp.Services/pull/173 | merged | codigo core integrado |
 | `DocuArchi.Api` | yes | `implementation_required` | Registro DI `IDeleteOverridePolicy -> DeleteOverridePolicy` | https://github.com/miguelurueta/DocuArchi.Api/pull/135 | merged | composicion API integrada |
-| `DocuArchiCore` | yes | `coordination_required` | OpenSpec, pruebas, fixtures E2E Agent y documentacion StorageEngine | https://github.com/miguelurueta/DocuArchiCore/pull/329 | merged | refinamiento documental y matriz E2E versionada; ejecucion real pendiente |
+| `DocuArchiCore` | yes | `coordination_required` | OpenSpec, pruebas, fixtures E2E Agent y documentacion StorageEngine | https://github.com/miguelurueta/DocuArchiCore/pull/329 | merged | refinamiento documental, matriz E2E versionada, `DELETE_NOT_FOUND`, `DELETE_ALREADY_REMOVED` y concurrencia multi-id ejecutados |
 | `MiApp.Repository` | no | `no_code_change` | No SQL manual nuevo; no se modifican repositorios | n/a | n/a | sin cambios |
 | `MiApp.DTOs` | no | `no_code_change` | Se preserva `AppResponses`; no hay DTOs nuevos | n/a | n/a | sin cambios |
 | `MiApp.Models` | no | `no_code_change` | Se usan contratos existentes del restriction pipeline | n/a | n/a | sin cambios |
@@ -61,7 +61,8 @@ Only repos marked `implementation_required` may contain backend code changes. Re
 | E2E Agent dry-run matriz completa | Passed, 31/31 fixtures con API local `https://localhost:7101` y login OK |
 | E2E real seguro `DELETE_NOT_FOUND` | Passed, HTTP 404, `DELETE_NOT_FOUND`, `meta.Status=not_found` |
 | E2E real concurrente `DELETE_ALREADY_REMOVED` | Passed, 5 DELETE concurrentes sobre `idAlmacen=16138`, HTTP 200/409/404, log API confirma `DELETE_ALREADY_REMOVED` |
-| E2E real destructivo / semillas | Skipped; falta semilla disposable segura |
+| E2E real concurrente multi-id `DELETE_OK` | Passed, 8 DELETE concurrentes sobre `idAlmacen=16130..16137`, gabinete `CONTABIL`, `sourceModule=WORKFLOW`, HTTP 200 x8, 0 fallos |
+| E2E real destructivo / semillas restantes | Parcial; faltan semillas disposable para causales especificas de override y deny restantes |
 
 ## Remaining Synchronization Gaps
 
@@ -69,7 +70,7 @@ Only repos marked `implementation_required` may contain backend code changes. Re
 |---|---|---|
 | Matriz completa de fixtures E2E | Cerrado en refinamiento documental | Fixtures `Tools/e2e-agent/fixtures/scrum-215-delete-*.inputs.json` creados con `expectedResponse` y `preconditions` |
 | Dry-run por fixture | Cerrado | 31/31 fixtures planifican endpoint sin inputs faltantes |
-| E2E real destructivo | Delete exitoso requiere datos desechables | Proveer semilla disposable o documentar skip por fixture |
+| E2E real destructivo | Parcialmente cubierto con concurrencia multi-id `DELETE_OK`; faltan datos desechables para causales especificas | Proveer semilla disposable por fixture de override/firma/radicado o documentar skip por fixture |
 | Documentacion audit-ready | Cerrado en refinamiento documental | Documentos StorageEngine actualizados con trazabilidad, matriz E2E, artefactos, riesgos y criterios |
 | Archive | Se intento iniciar pero fue interrumpido | No ejecutar hasta cerrar o aceptar formalmente gaps |
 

@@ -12,7 +12,7 @@ Estado al cierre documental:
 | Metadata por fixture | Cumplido | `expectedResponse`, `preconditions`, `requestDefaults`, `notes` |
 | Test suite interna del agente | Cumplido | `npm.cmd --prefix Tools/e2e-agent test` -> `79/79` |
 | Dry-run autenticado | Cumplido | `31/31` fixtures passed con API local `https://localhost:7101` |
-| E2E real seguro/concurrente | Parcial cumplido | `DELETE_NOT_FOUND` passed; `DELETE_ALREADY_REMOVED` reproducido por concurrencia con `idAlmacen=16138` |
+| E2E real seguro/concurrente | Parcial cumplido | `DELETE_NOT_FOUND` passed; `DELETE_ALREADY_REMOVED` reproducido por concurrencia same-id con `idAlmacen=16138`; concurrencia multi-id `DELETE_OK` passed con `idAlmacen=16130..16137` |
 | E2E real destructivo | Pendiente por semillas | requiere datos descartables |
 | Validacion automatica de `expectedResponse` | Pendiente tecnico | el agente conserva metadata, pero aun no la afirma automaticamente |
 
@@ -130,6 +130,52 @@ Delete orchestrator DB phase end requestId=fe372d963d954b52a13ce4f2c6befd35 idAl
 
 Interpretacion: la carrera fue efectiva. Un request elimino el documento, otro habia pasado validaciones iniciales y fallo en la fase DB al no encontrar fila lockeable, devolviendo `DELETE_ALREADY_REMOVED`; los tres restantes entraron despues y devolvieron `DELETE_NOT_FOUND`.
 
+## E2E real concurrente multi-id `DELETE_OK`
+
+Se ejecuto una prueba destructiva controlada con documentos descartables diferentes para validar que eliminaciones simultaneas sobre IDs distintos no introducen bloqueos cruzados, 500, timeouts ni errores de red.
+
+Semillas provistas:
+
+```text
+idAlmacen=16130..16137
+nombreGabinete=CONTABIL
+sourceModule=WORKFLOW
+```
+
+Comando:
+
+```powershell
+npm.cmd --prefix Tools\e2e-agent run flow:load -- --target eliminar-documento --input-file Tools/e2e-agent/.tmp/scrum-239-delete-multi-id-concurrency.inputs.json --users 8 --iterations 1 --allow-mutations --allow-destructive-methods --force
+```
+
+Resultado del agente:
+
+| Campo | Valor |
+|---|---|
+| Reporte | `Tools/e2e-agent/reports/api-e2e-load-20260606T212747Z-eliminar-documento/api-e2e-load-20260606T212747Z.summary.json` |
+| Total requests | `8` |
+| HTTP `200` | `8` |
+| HTTP `4xx/5xx` | `0` |
+| Unexpected 500 | `0` |
+| Timeouts/network errors | `0` |
+| Duracion | `322 ms` |
+| Latencia | min `228 ms`, max `319 ms`, avg `285.875 ms` |
+
+Evidencia funcional en log API:
+
+| idAlmacen | Resultado confirmado |
+|---:|---|
+| `16130` | `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK` |
+| `16131` | `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK` |
+| `16132` | `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK` |
+| `16133` | `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK` |
+| `16134` | `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK` |
+| `16135` | `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK` |
+| `16136` | `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK` |
+| `16137` | `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK` |
+
+Observacion: se observaron registros de compensacion `DEL-FS-XML-INDEX-RECONCILE` con `persisted=False` para reconciliacion XML de expediente en algunas semillas. La compensacion no fallo la solicitud; todas las respuestas fueron `200`, sin 500 ni timeout, y la auditoria fisica final registro `DELETE_PHYSICAL_OK`.
+
 ## Matriz completa de fixtures
 
 | Fixture | Escenario | Modulo | Permiso esperado | HTTP | Codigo esperado | Decision | Ejecucion |
@@ -152,7 +198,7 @@ Interpretacion: la carrera fue efectiva. Un request elimino el documento, otro h
 | `scrum-215-delete-signed-versions-allow.inputs.json` | Versiones firmadas con firma master | `PRODUCCION` | `gd.firma.master.elimina.documento` | 200 | `DELETE_OK` | Allow | Pendiente semilla disposable |
 | `scrum-215-delete-signed-versions-master-deny.inputs.json` | Versiones firmadas con master registro | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DELETE_SIGNED_VERSIONS_BLOCKED` | Deny | Pendiente semilla |
 | `scrum-215-delete-snapshot-inconsistent.inputs.json` | Snapshot inconsistente | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409/500 | `DELETE_SNAPSHOT_INCONSISTENT` | Deny | Pendiente semilla |
-| `scrum-215-delete-workflow-owner-allow.inputs.json` | WORKFLOW owner login match | `WORKFLOW` | No aplica | 200 | `DELETE_OK` | No aplica | Pendiente semilla disposable |
+| `scrum-215-delete-workflow-owner-allow.inputs.json` | WORKFLOW owner login match | `WORKFLOW` | No aplica | 200 | `DELETE_OK` | No aplica | Ejecutado con fixture temporal multi-id `16130..16137`; fixture versionado queda pendiente de semilla estable |
 | `scrum-215-delete-workflow-owner-deny.inputs.json` | WORKFLOW no owner sin master | `WORKFLOW` | Sin permiso | 403 | `DELETE_FORBIDDEN_OWNER` | No aplica | Pendiente semilla |
 | `scrum-215-delete-docuarchi-eliminar-registro.inputs.json` | DOCUARCHI con `ELIMINAR_REGISTRO` | `DOCUARCHI` | `ELIMINAR_REGISTRO` | 200 | `DELETE_OK` | No aplica | Pendiente semilla disposable |
 | `scrum-215-delete-docuarchi-master.inputs.json` | DOCUARCHI con master registro | `DOCUARCHI` | `MASTER_ELIMINAR_REGISTRO` | 200 | `DELETE_OK` | No aplica | Pendiente semilla disposable |

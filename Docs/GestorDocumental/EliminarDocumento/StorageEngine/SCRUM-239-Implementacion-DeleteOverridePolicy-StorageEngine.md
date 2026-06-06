@@ -13,7 +13,7 @@
 | Repo coordinador | `DocuArchiCore` |
 | Estado codigo core | Mergeado en repos satelite y coordinador |
 | Estado documentacion | Sincronizada contra fuente SCRUM-215 |
-| Estado E2E real | Parcial: `DELETE_NOT_FOUND` y `DELETE_ALREADY_REMOVED` por concurrencia ejecutados |
+| Estado E2E real | Parcial: `DELETE_NOT_FOUND`, `DELETE_ALREADY_REMOVED` por concurrencia same-id y concurrencia multi-id ejecutados |
 
 ## Resumen ejecutivo
 
@@ -227,6 +227,7 @@ npm.cmd --prefix Tools\e2e-agent run flow:auto -- --config config.local.json --t
 | Dry-run matriz completa `scrum-215-delete*.inputs.json` | Passed, 31/31 fixtures con API local `https://localhost:7101`, login OK, Swagger OK, 1 endpoint planificado, 0 inputs faltantes. |
 | E2E real seguro `DELETE_NOT_FOUND` | Passed, `DELETE /api/gestor-documental/eliminar-documento/16132555?nombreGabinete=Contabil&sourceModule=PRODUCCION`, HTTP `404`, code `DELETE_NOT_FOUND`, `meta.Status=not_found`. |
 | E2E real concurrente `DELETE_ALREADY_REMOVED` | Passed, 5 DELETE concurrentes sobre `idAlmacen=16138`, gabinete `CONTABIL`, `sourceModule=WORKFLOW`; resultado HTTP `200` x1, `409` x1, `404` x3; log API confirma `code=DELETE_ALREADY_REMOVED` en la fase DB. |
+| E2E real concurrente multi-id `DELETE_OK` | Passed, 8 DELETE concurrentes sobre `idAlmacen=16130..16137`, gabinete `CONTABIL`, `sourceModule=WORKFLOW`; resultado HTTP `200` x8, `0` fallos, `0` timeouts, `0` 500. |
 
 ## Evidencia E2E local SCRUM-239
 
@@ -281,6 +282,26 @@ E2E real concurrente ejecutado:
 | Evidencia API | `.tmp_api_scrum239_out.log`: `Delete orchestrator DB phase end requestId=fe372d963d954b52a13ce4f2c6befd35 idAlmacen=16138 success=False code=DELETE_ALREADY_REMOVED` |
 | Interpretacion | Dos requests pasaron restricciones iniciales; uno elimino y otro fallo al lock/fase DB con `DELETE_ALREADY_REMOVED`. Los tres restantes llegaron despues de la eliminacion y respondieron `DELETE_NOT_FOUND`. |
 
+E2E real concurrente multi-id ejecutado:
+
+| Campo | Valor |
+|---|---|
+| Fixture temporal | `Tools/e2e-agent/.tmp/scrum-239-delete-multi-id-concurrency.inputs.json` |
+| Reporte JSON | `Tools/e2e-agent/reports/api-e2e-load-20260606T212747Z-eliminar-documento/api-e2e-load-20260606T212747Z.summary.json` |
+| Reporte HTML | `Tools/e2e-agent/reports/api-e2e-load-20260606T212747Z-eliminar-documento/api-e2e-load-20260606T212747Z.report.html` |
+| Request base | `DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}?nombreGabinete=CONTABIL&sourceModule=WORKFLOW` |
+| Rango | `idAlmacen=16130..16137` |
+| Usuarios / iteraciones | `8` usuarios, `1` iteracion por usuario |
+| Total requests | `8` |
+| HTTP observado | `200` x8 |
+| Unexpected 500 | `0` |
+| Timeouts/network errors | `0` |
+| Duracion | `322 ms` |
+| Latencia | min `228 ms`, max `319 ms`, avg `285.875 ms` |
+| Throughput | `24.8447 req/s` |
+| Evidencia API | Log API confirma requests recibidos, `DELETE_DB_OK`, `DELETE_PHYSICAL_OK` y `DELETE_OK` para `16130`, `16131`, `16132`, `16133`, `16134`, `16135`, `16136`, `16137`. |
+| Observacion tecnica | En algunas eliminaciones se registro compensacion `DEL-FS-XML-INDEX-RECONCILE` con `persisted=False` para marca de reconciliacion XML de expediente; no bloqueo la eliminacion, no genero HTTP 500 y la auditoria fisica final quedo `DELETE_PHYSICAL_OK`. |
+
 ## Pendientes conocidos
 
 | Pendiente | Motivo | Cierre esperado |
@@ -305,7 +326,7 @@ E2E real concurrente ejecutado:
 | `AppResponses` no cambia | Cumplido |
 | OpenSpec validado | Cumplido |
 | Matriz de fixtures E2E creada | Cumplido |
-| E2E real ejecutado | Parcial: `DELETE_NOT_FOUND` passed y `DELETE_ALREADY_REMOVED` reproducido por concurrencia; casos restantes skipped por falta de semillas. |
+| E2E real ejecutado | Parcial: `DELETE_NOT_FOUND` passed, `DELETE_ALREADY_REMOVED` reproducido por concurrencia same-id y concurrencia multi-id `DELETE_OK` sobre `16130..16137`; casos restantes skipped por falta de semillas. |
 
 ## Conclusion
 

@@ -95,6 +95,7 @@ Pendiente para cierre total: evidencia integration/E2E con MySQL/Testcontainers 
 | Dry-run E2E Agent matriz completa | Passed, 31/31 fixtures, login OK, Swagger OK, 0 inputs faltantes. |
 | E2E real seguro `DELETE_NOT_FOUND` | Passed, HTTP 404, `DELETE_NOT_FOUND`, `meta.Status=not_found`. |
 | E2E real concurrente `DELETE_ALREADY_REMOVED` | Passed, `idAlmacen=16138`, HTTP `200` x1, `409` x1, `404` x3; log API confirma `DELETE_ALREADY_REMOVED`. |
+| E2E real concurrente multi-id `DELETE_OK` | Passed, `idAlmacen=16130..16137`, gabinete `CONTABIL`, `sourceModule=WORKFLOW`, HTTP `200` x8, `0` errores, `0` timeouts, `0` 500. |
 
 ### Matriz E2E obligatoria
 
@@ -103,7 +104,7 @@ La matriz completa queda materializada en `Tools/e2e-agent/fixtures/scrum-215-de
 | Grupo | Cobertura | Estado |
 |---|---|---|
 | Errores base | not found, already removed, shared active, produccion/radicado active | `DELETE_NOT_FOUND` y `DELETE_ALREADY_REMOVED` ejecutados; restantes pendientes de semilla. |
-| Workflow | produccion/docuarchi bloqueados, owner allow/deny | Fixtures creados, workflow `NeverOverride`. |
+| Workflow | produccion/docuarchi bloqueados, owner allow/deny | Fixtures creados, workflow `NeverOverride`; concurrencia multi-id WORKFLOW ejecutada con `DELETE_OK` sobre `16130..16137`. |
 | Override radicado/inventario | deny, allow, modulo incorrecto | Fixtures creados, caso allow requiere semilla disposable. |
 | Override firma | documento firmado y versiones firmadas allow/deny/master incorrecto | Fixtures creados, casos allow requieren semilla disposable. |
 | No override | expediente, snapshot inconsistente, sourceModule invalido | Fixtures creados, E2E real pendiente. |
@@ -115,7 +116,9 @@ La matriz completa queda materializada en `Tools/e2e-agent/fixtures/scrum-215-de
 2. `MASTER_ELIMINAR_REGISTRO` solo anula `DELETE_RADICADO_INVENTORY_BLOCKED` desde `PRODUCCION`.
 3. `gd.firma.master.elimina.documento` solo anula `DELETE_SIGNED_DOCUMENT_BLOCKED` y `DELETE_SIGNED_VERSIONS_BLOCKED`.
 4. `DeleteOwnershipRule` y `DeleteDocuarchiGabinetePermissionRule` siguen siendo autorizacion base.
-5. No se debe archivar OpenSpec hasta ejecutar la matriz E2E real restante o aceptar formalmente el skip por ausencia de semillas seguras.
+5. La concurrencia same-id debe responder sin 500 ni timeout y puede producir combinacion esperada `DELETE_OK`/`DELETE_ALREADY_REMOVED`/`DELETE_NOT_FOUND`.
+6. La concurrencia multi-id debe permitir eliminaciones paralelas independientes sin bloqueo cruzado ni regresion transaccional.
+7. No se debe archivar OpenSpec hasta ejecutar la matriz E2E real restante o aceptar formalmente el skip por ausencia de semillas seguras.
 
 ## SCRUM-258 - Evidencia de normalización de errores
 
