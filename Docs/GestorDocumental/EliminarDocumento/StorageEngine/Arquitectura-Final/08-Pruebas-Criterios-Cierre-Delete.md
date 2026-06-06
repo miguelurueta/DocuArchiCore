@@ -17,10 +17,16 @@
 2. `errors[].code` es opcional y presente en bloqueos.
 3. `meta.requestId` presente en errores y éxito.
 4. `meta.status` conserva semántica y mapeo HTTP.
+5. `400` se materializa como `BadRequestObjectResult`.
+6. `404` se materializa como `NotFoundObjectResult`.
+7. `403`, `409` y `500` se materializan como `ObjectResult` con `StatusCode` explícito.
+8. `errors[].Message` conserva detalle técnico seguro sanitizado cuando existe.
+9. `errors[].UserMessage` viene del catálogo y no del detalle técnico.
 
 ## Casos de seguridad
 1. Mensaje técnico redacta paths absolutos.
 2. No se exponen stacktraces en respuesta pública.
+3. Mensaje técnico redacta SQL, bearer tokens, passwords, cookies, connection strings y rutas UNC/Linux/Windows.
 
 ## Estado ejecución local
 1. Cambios de pruebas implementados.
@@ -73,3 +79,81 @@ Evidencia:
 - Fase fisica: `DELETE_PHYSICAL_OK`.
 
 Pendiente para cierre total: evidencia integration/E2E con MySQL/Testcontainers o skip explicito por disponibilidad de Docker.
+
+## SCRUM-258 - Evidencia de normalización de errores
+
+### Unitarias focales
+
+```powershell
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-build --filter "FullyQualifiedName~DeleteDocumentoControllerTests|FullyQualifiedName~DeleteErrorResponseFactoryTests|FullyQualifiedName~EliminarDocumentoUseCaseTests"
+```
+
+Resultado: 39/39.
+
+Cobertura agregada:
+
+1. `DeleteDocumentoController` retorna `BadRequestObjectResult` para validaciones `400`.
+2. `DeleteDocumentoController` retorna `NotFoundObjectResult` para `DELETE_NOT_FOUND`.
+3. `DeleteDocumentoController` retorna `ObjectResult` con `409` para errores de negocio.
+4. `DeleteDocumentoController` retorna `ObjectResult` con `500` para errores técnicos.
+5. `DeleteErrorResponseFactory` preserva `sourceMessage` seguro en `AppError.Message`.
+6. `DeleteErrorResponseFactory` mantiene `AppError.UserMessage` desde descriptor.
+7. `DeleteErrorResponseFactory` sanitiza paths, SQL y tokens.
+8. La normalización DELETE en `MiApp.Services/Errors` no referencia `Microsoft.AspNetCore.Http`, `Microsoft.AspNetCore.Mvc` ni `StatusCodes.`.
+
+### Build
+
+```powershell
+dotnet build ..\MiApp.Services\MiApp.Services.csproj --no-restore -p:UseSharedCompilation=false -m:1
+dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore -p:UseSharedCompilation=false -m:1
+dotnet build DocuArchiCore.sln --no-restore -p:UseSharedCompilation=false -m:1
+```
+
+Resultado:
+
+- `MiApp.Services`: passed, 0 warnings, 0 errores.
+- `DocuArchi.Api`: passed, 0 warnings, 0 errores.
+- `DocuArchiCore.sln`: passed, 1 warning NU1510 existente.
+
+### Fallo no relacionado
+
+`StorageAnexoRespuestaErrorTests.Catalog_ShouldExposeAllRequiredCodes` mantiene un fallo existente: el test espera solo códigos `STORAGE_ANEXO_RESPUESTA_*`, pero el catálogo actual también expone `DELETE_RESPONSE_ATTACHMENT_*`.
+
+### SCRUM-258 E2E real local
+
+Ambiente:
+
+- API: `DocuArchi.Api` levantada localmente en `https://localhost:7101`.
+- Feature flag de prueba: `FeatureFlags__DELETE_STORAGE_ENGINE_V2=true`.
+- Agente: `Tools/e2e-agent`.
+- Gabinete: `Contabil`.
+- Autenticacion: login real configurado en `Tools/e2e-agent/config.local.json`.
+
+Comandos base:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --config config.local.json --target eliminar-documento --input-file <fixture> --allow-destructive
+```
+
+Resultado:
+
+| Caso | Request | HTTP | Codigo | `meta.status` | Reporte |
+|---|---|---:|---|---|---|
+| Inventario/radicado bloqueado | `DELETE /api/gestor-documental/eliminar-documento/15546?nombreGabinete=Contabil&sourceModule=PRODUCCION` | `409` | `DELETE_RADICADO_INVENTORY_BLOCKED` | `business` | `Tools/e2e-agent/reports/api-e2e-auto-20260606T164755Z-eliminar-documento/api-e2e-auto-20260606T164755Z.summary.json` |
+| Workflow desde modulo incorrecto | `DELETE /api/gestor-documental/eliminar-documento/16174?nombreGabinete=Contabil&sourceModule=DOCUARCHI` | `409` | `DELETE_WORKFLOW_BLOCKED` | `business` | `Tools/e2e-agent/reports/api-e2e-auto-20260606T164802Z-eliminar-documento/api-e2e-auto-20260606T164802Z.summary.json` |
+| Documento inexistente | `DELETE /api/gestor-documental/eliminar-documento/16132555?nombreGabinete=Contabil&sourceModule=PRODUCCION` | `404` | `DELETE_NOT_FOUND` | `not_found` | `Tools/e2e-agent/reports/api-e2e-auto-20260606T164809Z-eliminar-documento/api-e2e-auto-20260606T164809Z.summary.json` |
+| Workflow dueño | `DELETE /api/gestor-documental/eliminar-documento/16174?nombreGabinete=Contabil&sourceModule=WORKFLOW` | `409` | `DELETE_WORKFLOW_BLOCKED` | `business` | `Tools/e2e-agent/reports/api-e2e-auto-20260606T165120Z-eliminar-documento/api-e2e-auto-20260606T165120Z.summary.json` |
+
+Mensaje real observado para el caso `WORKFLOW`:
+
+```text
+Delete blocked by active workflow: Documento principal workflow sin documento sustituto. Eliminación bloqueada. | code=DELETE_WORKFLOW_BLOCKED | requestId=fba23495f4624e9999f97693612234b4
+```
+
+Observaciones:
+
+1. El caso `15546` no llego a bloqueo ownership puro; la primera regla bloqueante fue inventario/radicado.
+2. El caso `16174` con `DOCUARCHI` valida bloqueo por modulo incorrecto.
+3. El caso `16174` con `WORKFLOW` avanza mas en el pipeline y valida bloqueo por documento principal workflow sin sustituto.
+4. En todos los casos el contrato `AppResponses` fue valido segun `Tools/e2e-agent`.
+5. La API se cerro al finalizar y los fixtures temporales usados para la ejecucion no se versionaron.

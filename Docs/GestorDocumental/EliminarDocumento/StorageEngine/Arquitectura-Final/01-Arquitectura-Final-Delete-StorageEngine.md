@@ -76,7 +76,7 @@ flowchart TD
 
     C --> D[Execute RestrictionPipeline]
     D --> E{CanDelete}
-    E -- false --> E1[Map code -> status/http\nmessage técnico + errors user]
+    E -- false --> E1[Build AppResponses fail\nDeleteErrorResponseFactory]
     E1 --> Z[Respuesta controlada]
 
     E -- true --> F[Execute TransactionCoordinator]
@@ -117,6 +117,36 @@ flowchart TD
 1. No cambia forma base: `success`, `message`, `data`, `meta`, `errors`.
 2. Campos nuevos son aditivos: `meta.requestId`, `errors[].code`, `errors[].userMessage`.
 3. Se conserva mapping HTTP por `meta.status`.
+
+## SCRUM-258 - Boundary final de normalizacion de errores
+
+La normalizacion de errores DELETE queda separada por capa:
+
+| Capa | Artefacto | Responsabilidad |
+|---|---|---|
+| API | `DeleteDocumentoController` | Validar entrada/claims/feature flag, invocar use case y delegar mapeo HTTP. |
+| API | `DeleteHttpResultMapper` | Convertir status HTTP entero a `BadRequestObjectResult`, `NotFoundObjectResult` u `ObjectResult`. |
+| Services | `DeleteErrorCatalog` | Resolver codigo, `meta.status`, HTTP entero y mensajes por descriptor. |
+| Services | `DeleteErrorDescriptor` | Definir contrato operativo de cada error. |
+| Services | `DeleteErrorResponseFactory` | Construir `AppResponses<T?>`, sanitizar detalle tecnico y aplicar fallback seguro. |
+| Services | `EliminarDocumentoUseCase` | Orquestar validacion, restricciones y transaccion; no mapear MVC. |
+
+Contrato HTTP/MVC:
+
+| HTTP | Resultado MVC | Ejemplos |
+|---|---|---|
+| `400` | `BadRequestObjectResult` | `DELETE_RUNTIME_INVALID`, `DELETE_FEATURE_DISABLED` |
+| `404` | `NotFoundObjectResult` | `DELETE_NOT_FOUND`, `DELETE_RESPONSE_ATTACHMENT_NOT_FOUND` |
+| `403` | `ObjectResult` con `StatusCode = 403` | `DELETE_FORBIDDEN_OWNER` |
+| `409` | `ObjectResult` con `StatusCode = 409` | `DELETE_WORKFLOW_BLOCKED`, `DELETE_ALREADY_REMOVED`, `DELETE_EXPEDIENTE_BLOCKED` |
+| `500` | `ObjectResult` con `StatusCode = 500` | `DELETE_DB_MUTATION_FAILED`, `DELETE_PHYSICAL_FAILED`, `DEL-INT-UNEXPECTED` |
+
+Reglas de mensaje:
+
+1. `response.message` es tecnico, sanitizado, con `code` y `requestId`.
+2. `errors[].Message` conserva `sourceMessage` tecnico seguro si existe; si no, usa `TechnicalMessage`.
+3. `errors[].UserMessage` siempre viene de `DeleteErrorDescriptor.UserMessage`.
+4. `MiApp.Services/EliminarDocumento/Errors` no referencia `Microsoft.AspNetCore.Http`, `Microsoft.AspNetCore.Mvc` ni `StatusCodes.`.
 
 ## Jerarquia workflow y permisos
 1. `logdocuarchi.ID_TAREA_WF` es pista historica, no bloqueo suficiente.

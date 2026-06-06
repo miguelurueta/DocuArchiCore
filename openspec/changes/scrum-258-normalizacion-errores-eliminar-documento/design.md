@@ -1,21 +1,302 @@
 ## Context
 
-- Jira issue key: SCRUM-258
-- Jira summary: NORMALIZACION-ERRORES-ELIMINAR-DOCUMENTO
+- Jira issue key: `SCRUM-258`
+- Jira summary: `NORMALIZACION-ERRORES-ELIMINAR-DOCUMENTO`
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-258
+- Coordinator change: `openspec/changes/scrum-258-normalizacion-errores-eliminar-documento/`
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
+- `Docs/Architecture/DevWorkflow/MultiRepo-Architecture-Audit.md`
 
 ## Problem Statement
 
-PROMPT — REVISAR Y CORREGIR NORMALIZACIÓN DE ERRORES EN ELIMINAR DOCUMENTO (ENTERPRISE FINAL — Error Contract Stabilization + MVC Compatibility + Clean Architecture) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto Senior .NET especializado en: Core Clean Architecture AppResponses Error Contracts MVC Result Types Runtime Validation StorageEngineV2 Refactorización Segura Compatibilidad HTTP Observabilidad Enterprise Pruebas de Regresión ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Revisar, corregir y estabilizar la normalización de errores de: DeleteDocumento garantizando: ✔ centralización de errores ✔ compatibilidad HTTP ✔ compatibilidad MVC ✔ compatibilidad AppResponses ✔ compatibilidad Frontend ✔ compatibilidad E2E ✔ Clean Architecture ✔ sanitización segura SIN introducir regresiones. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Existen cambios locales en: MiApp.Services EliminarDocumentoUseCase.cs DeleteErrorCatalog.cs DeleteErrorDescriptor.cs DeleteErrorResponseFactory.cs DocuArchi.Api DeleteDocumentoController.cs appsettings.Development.json Objetivo original: Centralizar errores mediante: ✔ DeleteErrorCatalog ✔ DeleteErrorDescriptor ✔ DeleteErrorResponseFactory La idea arquitectónica es correcta. La implementación actual presenta regresiones. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA PRINCIPAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO asumir que los tests están equivocados. Primero determinar: ✔ contrato vigente ✔ intención del cambio ✔ regresión real ✔ cambio funcional deliberado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROBLEMAS IDENTIFICADOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Problema 1 Regresión MVC Actualmente: StatusCode(400,response) produce: ObjectResult Los tests esperan: BadRequestObjectResult ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Problema 2 Acoplamiento Services → Core DeleteErrorCatalog usa: Microsoft.AspNetCore.Http para StatusCodes. Posible violación: Clean Architecture ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Problema 3 Pérdida de detalle técnico útil DeleteErrorResponseFactory ignora: sourceMessage y puede perder diagnóstico relevante. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Problema 4 Feature flag mezclado appsettings.Development.json modifica: DELETE_STORAGE_ENGINE_V2 sin relación directa con el refactor de errores. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA DE NO MEZCLA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Este cambio NO debe incluir: ✔ activación de features ✔ cambios funcionales Delete ✔ cambios workflow ✔ cambios StorageEngine ✔ cambios permisos Si aparecen: documentar y separar. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA GLOBAL OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Mantener: ✔ AppResponses ✔ códigos existentes ✔ contrato HTTP ✔ contrato MVC ✔ compatibilidad Frontend ✔ compatibilidad E2E PROHIBIDO: ❌ cambios de contrato no documentados ❌ romper tests para adaptar un bug ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA DE TESTS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROHIBIDO: Modificar tests únicamente para que pasen. Permitido: Modificar tests SOLO si: ✔ existe cambio deliberado ✔ está documentado ✔ cambia contrato oficial En caso contrario: ✔ corregir implementación NO corregir tests. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ HTTP CONTRACT OFICIAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Mantener: 400 → BadRequest(response) 404 → NotFound(response) 403 → StatusCode(403,response) 409 → StatusCode(409,response) 500 → StatusCode(500,response) PROHIBIDO: StatusCode(400,response) si el contrato vigente es: BadRequestObjectResult ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ API HTTP RESULT MAPPER OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: DeleteHttpResultMapper Ubicación: DocuArchi.Api Responsabilidad: Mapear: statusCode → ActionResult Ejemplo: Map( statusCode, response) Reglas: ✔ Controller no contiene switches repetidos ✔ Controller delega ✔ Services no conocen HTTP ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ IMPLEMENTACIÓN SUGERIDA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DeleteDocumentoController Debe usar: private ActionResult<AppResponses<StorageDeleteResult?>> MapHttpResult( int statusCode, AppResponses<StorageDeleteResult?> response) o DeleteHttpResultMapper ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CLEAN ARCHITECTURE OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MiApp.Services NO debe depender de: Microsoft.AspNetCore.Http Preferido: DeleteErrorDescriptor contiene: MetaStatus Type Code TechnicalMessage UserMessage ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Opción A: Eliminar HttpStatus de Services y resolverlo en API. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Opción B: Mantener HttpStatus como entero SIN: Microsoft.AspNetCore.Http Ejemplo: public const int Http400 = 400; public const int Http404 = 404; ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ RUNTIME VALIDATION OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ code null ✔ code vacío ✔ descriptor inexistente ✔ requestId vacío ✔ meta null ✔ meta.status vacío ✔ errors null ✔ response null ✔ sourceMessage null ✔ sourceMessage excesivo ✔ descriptor inconsistente Si falla: ✔ fallback seguro ✔ DEL-INT-UNEXPECTED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SANITIZACIÓN OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Sanitize debe remover: ✔ rutas Windows ✔ rutas Linux ✔ rutas UNC ✔ SQL ✔ passwords ✔ bearer tokens ✔ cookies ✔ connection strings ✔ stack traces ✔ mensajes excesivos ✔ saltos línea PROHIBIDO: Exponer datos sensibles. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ REGLA MENSAJE TÉCNICO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ AppError.UserMessage Siempre: descriptor.UserMessage ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ AppError.Message Si sourceMessage existe: Sanitize(sourceMessage) Si no: descriptor.TechnicalMessage Si tampoco existe: descriptor.UserMessage ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CÓDIGOS EXISTENTES OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO renombrar: DELETE_RUNTIME_INVALID DELETE_NOT_FOUND DELETE_FORBIDDEN_OWNER DELETE_RADICADO_INVENTORY_BLOCKED DELETE_ALREADY_REMOVED DELETE_DB_MUTATION_FAILED DELETE_PHYSICAL_FAILED DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED DELETE_RESPONSE_ATTACHMENT_INCONSISTENT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRACT TESTS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: 400 → BadRequestObjectResult 404 → NotFoundObjectResult 409 → ObjectResult StatusCode=409 500 → ObjectResult StatusCode=500 Validar: ✔ AppResponses intacto ✔ meta existe ✔ requestId existe ✔ code existe ✔ errors existe ✔ userMessage existe ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS FACTORY OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ ruta Windows sanitizada ✔ SQL sanitizado ✔ token sanitizado ✔ password sanitizada ✔ requestId preservado ✔ código desconocido ✔ BuildFromRestriction ✔ BuildFromTransaction ✔ sourceMessage preservado ✔ sourceMessage sanitizado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBA DE DESACOPLAMIENTO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: MiApp.Services.csproj NO requiere: Microsoft.AspNetCore.Http Si aparece: documentar y justificar. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ APPSETTINGS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Revisar: DELETE_STORAGE_ENGINE_V2 CleanupIntervalMinutes Si no pertenecen al alcance: ✔ revertir o ✔ documentar explícitamente PROHIBIDO: activar feature por accidente. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build ..\MiApp.Services\MiApp.Services.csproj --no-restore dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore dotnet build DocuArchiCore.sln --no-restore ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TESTS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: DeleteDocumentoControllerTests EliminarDocumentoUseCaseTests StorageDelete* StorageAnexoRespuestaErrorTests Reportar: ✔ passed ✔ failed ✔ skipped ✔ warnings ✔ fallos no relacionados ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: SCRUM-XXX-Normalizacion-Errores-Delete-Fix.md Debe incluir: ✔ causa raíz ✔ regresión identificada ✔ contrato MVC ✔ contrato HTTP ✔ decisión Clean Architecture ✔ sanitización ✔ compatibilidad Frontend ✔ compatibilidad E2E ✔ decisiones appsettings ✔ riesgos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ENTREGABLES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Código: ✔ Controller corregido ✔ DeleteHttpResultMapper ✔ Factory corregida ✔ Descriptor corregido ✔ Catálogo corregido ✔ Tests Documentación: ✔ análisis ✔ regresión ✔ decisiones ✔ compatibilidad Reporte: ✔ archivos modificados ✔ builds ✔ tests ✔ warnings ✔ riesgos residuales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ DeleteDocumentoControllerTests pasan ✔ BadRequestObjectResult preservado ✔ NotFoundObjectResult preservado ✔ Services desacoplado de Core ✔ sourceMessage preservado y sanitizado ✔ no fuga información sensible ✔ no activación accidental de feature flags ✔ códigos existentes preservados ✔ builds verdes ✔ tests verdes ✔ documentación actualizada ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Revisar, corregir y estabilizar la normalización de errores de DeleteDocumento garantizando: ✔ compatibilidad HTTP ✔ compatibilidad MVC ✔ Clean Architecture ✔ sanitización enterprise ✔ preservación de diagnósticos útiles ✔ compatibilidad Frontend y E2E ✔ no regresiones funcionales ✔ documentación audit-ready
+El flujo `EliminarDocumento` esta introduciendo una normalizacion de errores centralizada, pero la implementacion debe corregirse antes de publicar porque puede romper contratos existentes:
 
-## Approach
+1. `StatusCode(400, response)` produce `ObjectResult`; el contrato MVC vigente espera `BadRequestObjectResult`.
+2. `DeleteErrorCatalog` no debe acoplar `MiApp.Services` a `Microsoft.AspNetCore.Http`.
+3. `DeleteErrorResponseFactory` no debe ignorar `sourceMessage`; debe preservarlo de forma sanitizada para diagnostico tecnico.
+4. Cambios de `appsettings.Development.json` relacionados con `DELETE_STORAGE_ENGINE_V2` no pertenecen al refactor de errores salvo justificacion explicita.
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-258-normalizacion-errores-eliminar-documento.
+La regla principal es no asumir que los tests estan equivocados. Primero se debe determinar el contrato vigente, la intencion del cambio y si hay regresion real.
+
+## Current Contract
+
+El contrato HTTP/MVC oficial para `DeleteDocumentoController` debe mantenerse:
+
+| HTTP status | Resultado MVC esperado |
+| --- | --- |
+| 400 | `BadRequestObjectResult` |
+| 404 | `NotFoundObjectResult` |
+| 403 | `ObjectResult` con `StatusCode = 403` |
+| 409 | `ObjectResult` con `StatusCode = 409` |
+| 500 | `ObjectResult` con `StatusCode = 500` |
+
+El envelope `AppResponses<StorageDeleteResult?>` debe conservar:
+
+- `meta`
+- `meta.status`
+- `requestId`
+- `code`
+- `errors`
+- `userMessage`
+- compatibilidad frontend/E2E
+
+## Architecture Decision
+
+La normalizacion se divide por capa:
+
+### DocuArchi.Api
+
+Responsable de HTTP/MVC:
+
+- mapear status code a `ActionResult`;
+- preservar tipos MVC especificos (`BadRequest`, `NotFound`);
+- contener `DeleteHttpResultMapper` o helper equivalente;
+- evitar switches repetidos en controllers.
+
+### MiApp.Services
+
+Responsable de contrato de aplicacion:
+
+- construir `AppResponses<StorageDeleteResult?>`;
+- seleccionar descriptor de error;
+- preservar y sanitizar `sourceMessage`;
+- no depender de `Microsoft.AspNetCore.Http`;
+- no retornar tipos MVC.
+
+### MiApp.Repository, MiApp.DTOs, MiApp.Models
+
+No deben cambiar salvo que la implementacion demuestre una dependencia real. Cualquier cambio en estos repos debe justificarse en `sync.md` y en el reporte final.
+
+## HTTP Mapper
+
+Crear en `DocuArchi.Api`:
+
+```text
+DeleteHttpResultMapper
+```
+
+Responsabilidad:
+
+```text
+statusCode + AppResponses<StorageDeleteResult?> -> ActionResult<AppResponses<StorageDeleteResult?>>
+```
+
+Reglas:
+
+- `400` debe usar `BadRequest(response)`.
+- `404` debe usar `NotFound(response)`.
+- `403`, `409`, `500` pueden usar `StatusCode(statusCode, response)`.
+- status code desconocido debe caer en `StatusCode(500, response)` o fallback documentado.
+- El controller no debe duplicar switches de mapeo.
+
+## Clean Architecture Boundary
+
+`MiApp.Services` no debe depender de:
+
+```text
+Microsoft.AspNetCore.Http
+Microsoft.AspNetCore.Mvc
+DocuArchi.Api
+```
+
+Opciones permitidas:
+
+- `DeleteErrorDescriptor.HttpStatus` como entero simple.
+- Constantes locales propias sin referencia a ASP.NET Core.
+- Mapper HTTP exclusivo en API.
+
+Opcion preferida:
+
+```text
+Services produce status code entero + AppResponses.
+API decide el ActionResult MVC.
+```
+
+## Error Descriptor Contract
+
+`DeleteErrorDescriptor` debe conservar o exponer:
+
+- `MetaStatus`
+- `Type`
+- `Code`
+- `TechnicalMessage`
+- `UserMessage`
+- status HTTP como entero si aplica
+
+Codigos que no se deben renombrar:
+
+- `DELETE_RUNTIME_INVALID`
+- `DELETE_NOT_FOUND`
+- `DELETE_FORBIDDEN_OWNER`
+- `DELETE_RADICADO_INVENTORY_BLOCKED`
+- `DELETE_ALREADY_REMOVED`
+- `DELETE_DB_MUTATION_FAILED`
+- `DELETE_PHYSICAL_FAILED`
+- `DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED`
+- `DELETE_RESPONSE_ATTACHMENT_INCONSISTENT`
+
+## Message and Sanitization Rules
+
+`AppError.UserMessage`:
+
+```text
+Siempre descriptor.UserMessage.
+```
+
+`AppError.Message`:
+
+```text
+Si sourceMessage existe: Sanitize(sourceMessage)
+Si no existe: descriptor.TechnicalMessage
+Si no existe TechnicalMessage: descriptor.UserMessage
+```
+
+`Sanitize` debe remover o redactar:
+
+- rutas Windows;
+- rutas Linux;
+- rutas UNC;
+- SQL;
+- passwords;
+- bearer tokens;
+- cookies;
+- connection strings;
+- stack traces;
+- saltos de linea;
+- mensajes excesivos.
+
+No se deben exponer secretos ni paths internos.
+
+## Runtime Validation
+
+La factory debe tolerar:
+
+- `code` null o vacio;
+- descriptor inexistente;
+- `requestId` null o vacio;
+- `meta` null;
+- `meta.status` vacio;
+- `errors` null;
+- `response` null;
+- `sourceMessage` null;
+- `sourceMessage` excesivo;
+- descriptor inconsistente.
+
+Fallback esperado:
+
+```text
+DEL-INT-UNEXPECTED
+```
+
+o codigo equivalente existente si ya hay una convencion vigente. Si se usa otro fallback, documentarlo.
+
+## AppSettings Decision
+
+Revisar cambios en:
+
+```text
+DocuArchi.Api/appsettings.Development.json
+```
+
+Regla:
+
+- Si `DELETE_STORAGE_ENGINE_V2` o `CleanupIntervalMinutes` no son necesarios para normalizacion de errores, no deben incluirse en este cambio.
+- Si son necesarios por una prueba o dependencia real, documentar motivo, riesgo y validacion.
+
+## Testing Strategy
+
+### Controller Contract Tests
+
+Validar:
+
+- `400 -> BadRequestObjectResult`
+- `404 -> NotFoundObjectResult`
+- `409 -> ObjectResult StatusCode = 409`
+- `500 -> ObjectResult StatusCode = 500`
+- envelope `AppResponses` intacto
+- `meta`, `requestId`, `code`, `errors`, `userMessage`
+
+### Factory Tests
+
+Validar:
+
+- ruta Windows sanitizada;
+- ruta Linux/UNC sanitizada;
+- SQL sanitizado;
+- token sanitizado;
+- password sanitizada;
+- requestId preservado;
+- codigo desconocido;
+- `BuildFromRestriction`;
+- `BuildFromTransaction`;
+- `sourceMessage` preservado cuando es seguro;
+- `sourceMessage` sanitizado cuando contiene datos sensibles.
+
+### Boundary Tests
+
+Validar:
+
+```text
+MiApp.Services.csproj no requiere Microsoft.AspNetCore.Http
+MiApp.Services.csproj no requiere Microsoft.AspNetCore.Mvc
+```
+
+### Regression Tests
+
+Ejecutar o justificar:
+
+- `DeleteDocumentoControllerTests`
+- `EliminarDocumentoUseCaseTests`
+- `StorageDelete*`
+- `StorageAnexoRespuestaErrorTests`
+
+## Build Strategy
+
+Ejecutar:
+
+```powershell
+dotnet build ..\MiApp.Services\MiApp.Services.csproj --no-restore
+dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore
+dotnet build DocuArchiCore.sln --no-restore
+```
+
+Reportar:
+
+- passed;
+- failed;
+- warnings;
+- nuevos warnings;
+- fallos no relacionados.
+
+## Documentation
+
+Crear:
+
+```text
+Docs/Architecture/MultiRepo/SCRUM-258-Normalizacion-Errores-Delete-Fix.md
+```
+
+Debe incluir:
+
+- causa raiz;
+- regresion MVC identificada;
+- contrato HTTP;
+- contrato MVC;
+- decision Clean Architecture;
+- sanitizacion;
+- compatibilidad frontend/E2E;
+- decision sobre `appsettings.Development.json`;
+- riesgos residuales.
+
+## Risks
+
+- Cambiar tests en lugar de corregir una regresion real.
+- Exponer datos sensibles mediante `sourceMessage`.
+- Introducir dependencia HTTP en `MiApp.Services`.
+- Activar StorageEngineV2 accidentalmente.
+- Romper contrato MVC consumido por pruebas o clientes existentes.
+- Mezclar refactor de errores con cambios funcionales de borrado.

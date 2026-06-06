@@ -1,6 +1,6 @@
-# Repo Impact Plan Template
+# Repo Impact Plan
 
-Use this template at the start of each Jira ticket (`SCRUM-258`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+Use this plan to decide exactly where implementation is required for `SCRUM-258`.
 
 ## Ticket
 
@@ -12,27 +12,37 @@ Use this template at the start of each Jira ticket (`SCRUM-258`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/328 | pending | in_review |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | `DeleteDocumentoController`, mapper HTTP/MVC y posible appsettings | pending | pending | pending | implemented_local |
+| DocuArchiCore | yes | coordination_required | OpenSpec coordinador, documentacion y trazabilidad | done | https://github.com/miguelurueta/DocuArchiCore/pull/328 | pending | implemented_local |
+| MiApp.Services | yes | implementation_required | `EliminarDocumentoUseCase`, catalogo/factory/descriptor de errores y sanitizacion | pending | pending | pending | implemented_local |
+| MiApp.Repository | no | no_code_change | no se espera cambio de persistencia para normalizacion de errores | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | no | no_code_change | no se espera cambio de DTO si se preserva `AppResponses` | n/a | n/a | n/a | n_a |
+| MiApp.Models | no | no_code_change | no se espera cambio de modelo de dominio/datos | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Abstractions | no | no_code_change | no se espera cambio de contratos compartidos | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | no hay cambio UI; se preserva compatibilidad frontend/E2E | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-258` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+Only repos marked `implementation_required` should open implementation branches and PRs.
 
-## Typical API Change Pattern
+Repos marked `no_code_change` must stay unchanged unless discovery proves otherwise. If discovery changes the impact, update this file before implementation.
 
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+## Expected Implementation Order
+
+1. `MiApp.Services`: corregir catalogo, descriptor, factory, sanitizacion y boundary.
+2. `DocuArchi.Api`: agregar mapper HTTP/MVC y ajustar controller.
+3. `DocuArchiCore`: mantener OpenSpec, documentacion y trazabilidad.
+
+## Out of Scope
+
+- Activar `DELETE_STORAGE_ENGINE_V2`.
+- Cambiar permisos o reglas de negocio de borrado.
+- Cambiar repos de persistencia, DTOs o modelos sin evidencia tecnica.
+- Cambiar `DocuArchiCore.Web`.
+
+## Local Implementation Notes
+
+- `DocuArchi.Api`: agregado `DeleteHttpResultMapper` y ajustado `DeleteDocumentoController` para devolver `BadRequestObjectResult` en `400`, `NotFoundObjectResult` en `404` y `ObjectResult` con `StatusCode` explicito en `403/409/500`.
+- `MiApp.Services`: `DeleteErrorCatalog` usa enteros HTTP locales en vez de `Microsoft.AspNetCore.Http.StatusCodes`; `DeleteErrorResponseFactory` preserva `sourceMessage` sanitizado en `AppError.Message` y mantiene `UserMessage` desde descriptor.
+- `DocuArchiCore`: agregadas pruebas de contrato y documento tecnico `Docs/Architecture/MultiRepo/SCRUM-258-Normalizacion-Errores-Delete-Fix.md`.
+- PRs satelite siguen pendientes hasta ejecutar publish del flujo multi-repo.

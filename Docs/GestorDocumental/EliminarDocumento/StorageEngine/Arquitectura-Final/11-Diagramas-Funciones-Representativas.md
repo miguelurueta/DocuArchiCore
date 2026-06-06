@@ -8,11 +8,13 @@ Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchi.Api/Controllers/Ge
 ```mermaid
 flowchart TD
     A[HTTP DELETE] --> B{Validar id/nombreGabinete/sourceModule}
-    B -- inválido --> C[BuildValidationResponse\n400 validation]
-    B -- válido --> D[Construir StorageDeleteRequest]
+    B -- invalido --> C[DeleteErrorResponseFactory.Build\nDELETE_RUNTIME_INVALID]
+    B -- valido --> D[Construir StorageDeleteRequest]
     D --> E[useCase.ExecuteAsync]
-    E --> F[Map meta.status -> HTTP]
-    F --> G[ActionResult AppResponses]
+    E --> F[Resolver errors[0].Code]
+    C --> M[DeleteHttpResultMapper]
+    F --> M
+    M --> G[ActionResult AppResponses]
 ```
 
 ## 2) EliminarDocumentoUseCase.ExecuteAsync
@@ -20,14 +22,19 @@ Ruta: `D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/Gesto
 
 ```mermaid
 flowchart TD
-    A[Request] --> B[Build RestrictionContext]
+    A[Request] --> V{Request valido}
+    V -- no --> VF[DeleteErrorResponseFactory.Build]
+    V -- si --> B[Build RestrictionContext]
     B --> C[restrictionPipeline.EvaluateAsync]
     C --> D{CanDelete}
-    D -- no --> E[Map error/status\nSanitize technical message]
-    D -- yes --> F[orchestrator.ExecuteAsync]
+    D -- no --> E[DeleteErrorResponseFactory.BuildFromRestriction]
+    D -- si --> F[orchestrator.ExecuteAsync]
     F --> G{Success}
-    G -- yes --> H[AppResponses success]
-    G -- no --> I[AppResponses fail + code]
+    G -- si --> H[AppResponses success]
+    G -- no --> I[DeleteErrorResponseFactory.BuildFromTransaction]
+    VF --> R[AppResponses fail]
+    E --> R
+    I --> R
 ```
 
 ## 3) StorageDeleteRestrictionPipeline.EvaluateAsync
