@@ -1,5 +1,6 @@
 using MiApp.Models.Models.GestorDocumental.EliminarDocumento;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction;
+using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction.Policy;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction.Rules;
 using Moq;
 using Xunit;
@@ -9,14 +10,23 @@ namespace TramiteDiasVencimiento.Tests
     public class DeleteSignedRulesTests
     {
         [Fact]
-        public async Task DeleteSignedDocumentRule_ShouldBlock_WhenSignedAndNoMasterPermission()
+        public async Task DeleteSignedDocumentRule_ShouldBlock_WhenSignedAndOverridePolicyDenies()
         {
-            var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
-            provider.Setup(x => x.HasMasterSignatureDeletePermission()).Returns(false);
+            var policy = new Mock<IDeleteOverridePolicy>();
+            policy.Setup(x => x.CanOverrideAsync(
+                    "DELETE_SIGNED_DOCUMENT_BLOCKED",
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    default))
+                .ReturnsAsync(DeleteOverrideDecision.Deny(
+                    "DELETE_SIGNED_DOCUMENT_BLOCKED",
+                    DeleteSourceModuleCatalog.Docuarchi,
+                    "permission_missing"));
 
-            var rule = new DeleteSignedDocumentRule(provider.Object);
+            var rule = new DeleteSignedDocumentRule(policy.Object);
             var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
             {
+                SourceModule = DeleteSourceModuleCatalog.Docuarchi,
+                RequestId = "req-1",
                 Snapshot = new StorageDeleteSnapshot
                 {
                     IdAlmacen = 1,
@@ -33,14 +43,24 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task DeleteSignedDocumentRule_ShouldAllow_WhenSignedAndMasterPermission()
+        public async Task DeleteSignedDocumentRule_ShouldAllow_WhenSignedAndOverridePolicyAllows()
         {
-            var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
-            provider.Setup(x => x.HasMasterSignatureDeletePermission()).Returns(true);
+            var policy = new Mock<IDeleteOverridePolicy>();
+            policy.Setup(x => x.CanOverrideAsync(
+                    "DELETE_SIGNED_DOCUMENT_BLOCKED",
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    default))
+                .ReturnsAsync(DeleteOverrideDecision.Allow(
+                    "DELETE_SIGNED_DOCUMENT_BLOCKED",
+                    DeleteSourceModuleCatalog.Docuarchi,
+                    DeletePermissionCode.FirmaMasterEliminaDocumento,
+                    "permission_granted"));
 
-            var rule = new DeleteSignedDocumentRule(provider.Object);
+            var rule = new DeleteSignedDocumentRule(policy.Object);
             var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
             {
+                SourceModule = DeleteSourceModuleCatalog.Docuarchi,
+                RequestId = "req-1",
                 Snapshot = new StorageDeleteSnapshot
                 {
                     IdAlmacen = 1,
@@ -57,14 +77,23 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task DeleteSignedVersionsRule_ShouldBlock_WhenMultipleSignedVersionsAndNoMasterPermission()
+        public async Task DeleteSignedVersionsRule_ShouldBlock_WhenMultipleSignedVersionsAndOverridePolicyDenies()
         {
-            var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
-            provider.Setup(x => x.HasMasterSignatureDeletePermission()).Returns(false);
+            var policy = new Mock<IDeleteOverridePolicy>();
+            policy.Setup(x => x.CanOverrideAsync(
+                    "DELETE_SIGNED_VERSIONS_BLOCKED",
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    default))
+                .ReturnsAsync(DeleteOverrideDecision.Deny(
+                    "DELETE_SIGNED_VERSIONS_BLOCKED",
+                    DeleteSourceModuleCatalog.Docuarchi,
+                    "permission_missing"));
 
-            var rule = new DeleteSignedVersionsRule(provider.Object);
+            var rule = new DeleteSignedVersionsRule(policy.Object);
             var result = await rule.EvaluateAsync(new StorageDeleteRestrictionContext
             {
+                SourceModule = DeleteSourceModuleCatalog.Docuarchi,
+                RequestId = "req-1",
                 Snapshot = new StorageDeleteSnapshot
                 {
                     IdAlmacen = 1,

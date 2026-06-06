@@ -38,3 +38,10 @@
 - Decisión: si existen multiples filas coincidentes en `ra_anexos_respuesta`, se eliminan todas y se registra warning.
 - Motivo: el documento va a desaparecer; preservar filas duplicadas dejaria referencias huerfanas.
 - Condicion: si alguna fila es inconsistente o el conteo eliminado no coincide con lo resuelto, se hace rollback total.
+
+## ADR-10: Overrides centralizados por politica explicita
+- Decisión: desde SCRUM-239 los overrides reales de delete se resuelven en `IDeleteOverridePolicy`.
+- Alcance: solo `DeleteRadicadoInventarioRule`, `DeleteSignedDocumentRule` y `DeleteSignedVersionsRule` consultan la politica.
+- Exclusion: `DeleteOwnershipRule`, `DeleteDocuarchiGabinetePermissionRule` y `DeleteWorkflowStateRule` conservan su semantica propia y no se convierten a override policy.
+- NeverOverride: `DELETE_WORKFLOW_BLOCKED`, `DELETE_NOT_FOUND`, `DELETE_ALREADY_REMOVED`, `DEL-BIZ-SHARED-ACTIVE`, `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`, `DELETE_EXPEDIENTE_BLOCKED`, `DELETE_SNAPSHOT_INCONSISTENT` y `DELETE_DB_INCONSISTENT_STATE`.
+- Motivo: evitar que permisos maestros se comporten como autorizacion global y preservar integridad de workflow, expediente, compartidos e inexistencia.
