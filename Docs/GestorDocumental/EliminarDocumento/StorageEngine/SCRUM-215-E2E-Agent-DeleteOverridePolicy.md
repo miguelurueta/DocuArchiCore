@@ -12,7 +12,7 @@ Estado al cierre documental:
 | Metadata por fixture | Cumplido | `expectedResponse`, `preconditions`, `requestDefaults`, `notes` |
 | Test suite interna del agente | Cumplido | `npm.cmd --prefix Tools/e2e-agent test` -> `79/79` |
 | Dry-run autenticado | Cumplido | `31/31` fixtures passed con API local `https://localhost:7101` |
-| E2E real seguro | Parcial cumplido | `DELETE_NOT_FOUND` passed con `idAlmacen=16132555`, gabinete `Contabil` |
+| E2E real seguro/concurrente | Parcial cumplido | `DELETE_NOT_FOUND` passed; `DELETE_ALREADY_REMOVED` reproducido por concurrencia con `idAlmacen=16138` |
 | E2E real destructivo | Pendiente por semillas | requiere datos descartables |
 | Validacion automatica de `expectedResponse` | Pendiente tecnico | el agente conserva metadata, pero aun no la afirma automaticamente |
 
@@ -94,12 +94,48 @@ Resultado:
 | `errors[0].UserMessage` | `No se encontro el documento solicitado` |
 | Mutacion | Ninguna esperada; documento inexistente |
 
+## E2E real concurrente `DELETE_ALREADY_REMOVED`
+
+Se ejecuto una prueba destructiva controlada por concurrencia con una semilla descartable:
+
+```text
+idAlmacen=16138
+nombreGabinete=CONTABIL
+sourceModule=WORKFLOW
+```
+
+Comando:
+
+```powershell
+npm.cmd --prefix Tools\e2e-agent run flow:load -- --target eliminar-documento --input-file Tools/e2e-agent/.tmp/scrum-239-delete-concurrency-already-removed.inputs.json --users 5 --iterations 1 --allow-mutations --allow-destructive-methods --force
+```
+
+Resultado del agente:
+
+| Campo | Valor |
+|---|---|
+| Reporte | `Tools/e2e-agent/reports/api-e2e-load-20260606T211630Z-eliminar-documento/api-e2e-load-20260606T211630Z.summary.json` |
+| Total requests | `5` |
+| HTTP `200` | `1` |
+| HTTP `409` | `1` |
+| HTTP `404` | `3` |
+| Unexpected 500 | `0` |
+| Timeouts/network errors | `0` |
+
+Evidencia del codigo funcional en log API:
+
+```text
+Delete orchestrator DB phase end requestId=fe372d963d954b52a13ce4f2c6befd35 idAlmacen=16138 success=False code=DELETE_ALREADY_REMOVED
+```
+
+Interpretacion: la carrera fue efectiva. Un request elimino el documento, otro habia pasado validaciones iniciales y fallo en la fase DB al no encontrar fila lockeable, devolviendo `DELETE_ALREADY_REMOVED`; los tres restantes entraron despues y devolvieron `DELETE_NOT_FOUND`.
+
 ## Matriz completa de fixtures
 
 | Fixture | Escenario | Modulo | Permiso esperado | HTTP | Codigo esperado | Decision | Ejecucion |
 |---|---|---|---|---:|---|---|---|
 | `scrum-215-delete-not-found.inputs.json` | Documento inexistente | `PRODUCCION` | No aplica | 404 | `DELETE_NOT_FOUND` | Deny | Dry-run passed; real seguro passed con fixture temporal |
-| `scrum-215-delete-already-removed.inputs.json` | Documento ya eliminado | `PRODUCCION` | No aplica | 409 | `DELETE_ALREADY_REMOVED` | Deny | Pendiente semilla |
+| `scrum-215-delete-already-removed.inputs.json` | Documento ya eliminado | `PRODUCCION` | No aplica | 409 | `DELETE_ALREADY_REMOVED` | Deny | Reproducido por concurrencia con fixture temporal sobre `16138` |
 | `scrum-215-delete-shared-active.inputs.json` | Compartido activo | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DEL-BIZ-SHARED-ACTIVE` | Deny | Pendiente semilla |
 | `scrum-215-delete-production-radicado-active.inputs.json` | Produccion con radicado activo | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | Deny | Pendiente semilla |
 | `scrum-215-delete-workflow-blocked-produccion.inputs.json` | Workflow activo desde produccion | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DELETE_WORKFLOW_BLOCKED` | Deny | Pendiente semilla |

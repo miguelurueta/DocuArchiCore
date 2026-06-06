@@ -60,6 +60,7 @@ Only repos marked `implementation_required` may contain backend code changes. Re
 | `npm.cmd --prefix Tools/e2e-agent test` | Passed, 79/79 |
 | E2E Agent dry-run matriz completa | Passed, 31/31 fixtures con API local `https://localhost:7101` y login OK |
 | E2E real seguro `DELETE_NOT_FOUND` | Passed, HTTP 404, `DELETE_NOT_FOUND`, `meta.Status=not_found` |
+| E2E real concurrente `DELETE_ALREADY_REMOVED` | Passed, 5 DELETE concurrentes sobre `idAlmacen=16138`, HTTP 200/409/404, log API confirma `DELETE_ALREADY_REMOVED` |
 | E2E real destructivo / semillas | Skipped; falta semilla disposable segura |
 
 ## Remaining Synchronization Gaps

@@ -13,7 +13,7 @@
 | Repo coordinador | `DocuArchiCore` |
 | Estado codigo core | Mergeado en repos satelite y coordinador |
 | Estado documentacion | Sincronizada contra fuente SCRUM-215 |
-| Estado E2E real | Pendiente por API/login/semillas descartables |
+| Estado E2E real | Parcial: `DELETE_NOT_FOUND` y `DELETE_ALREADY_REMOVED` por concurrencia ejecutados |
 
 ## Resumen ejecutivo
 
@@ -226,6 +226,7 @@ npm.cmd --prefix Tools\e2e-agent run flow:auto -- --config config.local.json --t
 | Parse JSON fixtures `scrum-215-delete*.inputs.json` | Passed, 31 archivos validos. |
 | Dry-run matriz completa `scrum-215-delete*.inputs.json` | Passed, 31/31 fixtures con API local `https://localhost:7101`, login OK, Swagger OK, 1 endpoint planificado, 0 inputs faltantes. |
 | E2E real seguro `DELETE_NOT_FOUND` | Passed, `DELETE /api/gestor-documental/eliminar-documento/16132555?nombreGabinete=Contabil&sourceModule=PRODUCCION`, HTTP `404`, code `DELETE_NOT_FOUND`, `meta.Status=not_found`. |
+| E2E real concurrente `DELETE_ALREADY_REMOVED` | Passed, 5 DELETE concurrentes sobre `idAlmacen=16138`, gabinete `CONTABIL`, `sourceModule=WORKFLOW`; resultado HTTP `200` x1, `409` x1, `404` x3; log API confirma `code=DELETE_ALREADY_REMOVED` en la fase DB. |
 
 ## Evidencia E2E local SCRUM-239
 
@@ -265,12 +266,27 @@ E2E real seguro ejecutado:
 | `errors[0].UserMessage` | `No se encontro el documento solicitado` |
 | Mutacion esperada | Ninguna, documento inexistente |
 
+E2E real concurrente ejecutado:
+
+| Campo | Valor |
+|---|---|
+| Fixture temporal | `Tools/e2e-agent/.tmp/scrum-239-delete-concurrency-already-removed.inputs.json` |
+| Reporte JSON | `Tools/e2e-agent/reports/api-e2e-load-20260606T211630Z-eliminar-documento/api-e2e-load-20260606T211630Z.summary.json` |
+| Reporte HTML | `Tools/e2e-agent/reports/api-e2e-load-20260606T211630Z-eliminar-documento/api-e2e-load-20260606T211630Z.report.html` |
+| Request base | `DELETE /api/gestor-documental/eliminar-documento/16138?nombreGabinete=CONTABIL&sourceModule=WORKFLOW` |
+| Usuarios / iteraciones | `5` usuarios, `1` iteracion por usuario |
+| Total requests | `5` |
+| HTTP observado | `200` x1, `409` x1, `404` x3 |
+| Codigo objetivo | `DELETE_ALREADY_REMOVED` |
+| Evidencia API | `.tmp_api_scrum239_out.log`: `Delete orchestrator DB phase end requestId=fe372d963d954b52a13ce4f2c6befd35 idAlmacen=16138 success=False code=DELETE_ALREADY_REMOVED` |
+| Interpretacion | Dos requests pasaron restricciones iniciales; uno elimino y otro fallo al lock/fase DB con `DELETE_ALREADY_REMOVED`. Los tres restantes llegaron despues de la eliminacion y respondieron `DELETE_NOT_FOUND`. |
+
 ## Pendientes conocidos
 
 | Pendiente | Motivo | Cierre esperado |
 |---|---|---|
 | Dry-run por matriz completa | Cerrado. | Ejecutado 31/31 con API local y login OK. |
-| E2E real de casos Deny | Parcial. | Ejecutado `DELETE_NOT_FOUND`; los casos con documentos existentes requieren semillas controladas. |
+| E2E real de casos Deny | Parcial. | Ejecutados `DELETE_NOT_FOUND` y `DELETE_ALREADY_REMOVED` por concurrencia; los demas casos con documentos existentes requieren semillas controladas. |
 | E2E real de casos Allow | Delete real destructivo. | Solo con documentos semilla disposable. |
 | Validacion automatica de `expectedResponse` | El agente conserva metadata pero aun no afirma todos los campos semanticos. | Ampliar `contractValidator`, `businessRules` y `reporter`, o aceptar revision manual documentada. |
 | Archive OpenSpec | No debe ejecutarse hasta cerrar o aceptar formalmente las brechas E2E. | `opsxj:orchestrate:archive` despues de aprobacion. |
@@ -289,7 +305,7 @@ E2E real seguro ejecutado:
 | `AppResponses` no cambia | Cumplido |
 | OpenSpec validado | Cumplido |
 | Matriz de fixtures E2E creada | Cumplido |
-| E2E real ejecutado | Parcial: `DELETE_NOT_FOUND` passed; casos con datos existentes/destructivos skipped por falta de semillas. |
+| E2E real ejecutado | Parcial: `DELETE_NOT_FOUND` passed y `DELETE_ALREADY_REMOVED` reproducido por concurrencia; casos restantes skipped por falta de semillas. |
 
 ## Conclusion
 

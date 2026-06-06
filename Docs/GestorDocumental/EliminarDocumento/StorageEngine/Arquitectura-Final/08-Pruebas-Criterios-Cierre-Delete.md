@@ -94,6 +94,7 @@ Pendiente para cierre total: evidencia integration/E2E con MySQL/Testcontainers 
 | OpenSpec strict | Passed; telemetria PostHog fallo por red restringida, no por validacion. |
 | Dry-run E2E Agent matriz completa | Passed, 31/31 fixtures, login OK, Swagger OK, 0 inputs faltantes. |
 | E2E real seguro `DELETE_NOT_FOUND` | Passed, HTTP 404, `DELETE_NOT_FOUND`, `meta.Status=not_found`. |
+| E2E real concurrente `DELETE_ALREADY_REMOVED` | Passed, `idAlmacen=16138`, HTTP `200` x1, `409` x1, `404` x3; log API confirma `DELETE_ALREADY_REMOVED`. |
 
 ### Matriz E2E obligatoria
 
@@ -101,7 +102,7 @@ La matriz completa queda materializada en `Tools/e2e-agent/fixtures/scrum-215-de
 
 | Grupo | Cobertura | Estado |
 |---|---|---|
-| Errores base | not found, already removed, shared active, produccion/radicado active | Fixtures creados, E2E real pendiente. |
+| Errores base | not found, already removed, shared active, produccion/radicado active | `DELETE_NOT_FOUND` y `DELETE_ALREADY_REMOVED` ejecutados; restantes pendientes de semilla. |
 | Workflow | produccion/docuarchi bloqueados, owner allow/deny | Fixtures creados, workflow `NeverOverride`. |
 | Override radicado/inventario | deny, allow, modulo incorrecto | Fixtures creados, caso allow requiere semilla disposable. |
 | Override firma | documento firmado y versiones firmadas allow/deny/master incorrecto | Fixtures creados, casos allow requieren semilla disposable. |

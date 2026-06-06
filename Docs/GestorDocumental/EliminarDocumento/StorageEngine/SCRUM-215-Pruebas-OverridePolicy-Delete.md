@@ -112,11 +112,38 @@ Resultado:
 | Mensaje usuario | `No se encontro el documento solicitado` |
 | Mutacion | Ninguna esperada; documento inexistente |
 
+## E2E real concurrente `DELETE_ALREADY_REMOVED`
+
+Semilla provista:
+
+```text
+idAlmacen=16138
+nombreGabinete=CONTABIL
+sourceModule=WORKFLOW
+```
+
+Comando:
+
+```powershell
+npm.cmd --prefix Tools\e2e-agent run flow:load -- --target eliminar-documento --input-file Tools/e2e-agent/.tmp/scrum-239-delete-concurrency-already-removed.inputs.json --users 5 --iterations 1 --allow-mutations --allow-destructive-methods --force
+```
+
+Resultado:
+
+| Campo | Valor |
+|---|---|
+| Reporte | `Tools/e2e-agent/reports/api-e2e-load-20260606T211630Z-eliminar-documento/api-e2e-load-20260606T211630Z.summary.json` |
+| Total requests | `5` |
+| HTTP observado | `200` x1, `409` x1, `404` x3 |
+| Codigo confirmado por log API | `DELETE_ALREADY_REMOVED` |
+| RequestId confirmado | `fe372d963d954b52a13ce4f2c6befd35` |
+| Interpretacion | Carrera transaccional reproducida: un request elimino, otro fallo en DB phase con `DELETE_ALREADY_REMOVED`, tres llegaron tarde y devolvieron `DELETE_NOT_FOUND`. |
+
 ## Pendientes de cierre E2E
 
 | Pendiente | Motivo | Criterio de cierre |
 |---|---|---|
 | Dry-run por matriz completa | Cerrado | Ejecutado `31/31`. |
-| E2E real para casos Deny | Parcial; casos con documentos existentes requieren semillas no destructivas controladas | Reportes del agente con HTTP/codigo esperado. |
+| E2E real para casos Deny | Parcial; `DELETE_NOT_FOUND` y `DELETE_ALREADY_REMOVED` ejecutados | Reportes del agente con HTTP/codigo esperado. |
 | E2E real para casos Allow | Delete real destructivo | Solo con documentos disposable y `--allow-mutations --allow-destructive`. |
 | Validacion automatica de `expectedResponse` | El agente aun no afirma todos los campos semanticos | Ampliar agente o documentar revision manual por reporte. |
