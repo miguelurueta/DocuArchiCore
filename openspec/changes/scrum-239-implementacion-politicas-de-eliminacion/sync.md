@@ -1,31 +1,38 @@
 # Repo Impact Plan
 
-Use this plan to decide exactly where implementation is required for `SCRUM-239`.
+Use this plan to decide exactly where implementation is required for `SCRUM-239` and what remains pending against the source document.
 
 ## Ticket
 
 - Jira key: `SCRUM-239`
 - Summary: `IMPLEMENTACION-POLITICAS-DE-ELIMINACION`
 - Coordinator change: `openspec/changes/scrum-239-implementacion-politicas-de-eliminacion/`
+- Source document: `Docs/GestorDocumental/EliminarDocumento/StorageEngine/Arquitectura-Final/TIKET/SCRUM-215-Prompt-Implementacion-DeleteOverridePolicy.md`
 
 ## Impact Matrix
 
-| Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
-|---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/135 | pending | in_review |
-| DocuArchiCore | yes | coordination_required | OpenSpec coordinador, pruebas, fixtures E2E Agent y documentacion StorageEngine | done | https://github.com/miguelurueta/DocuArchiCore/pull/329 | pending | in_review |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/173 | pending | in_review |
-| MiApp.Repository | no | no_code_change | no debe haber SQL manual nuevo ni cambios de persistencia salvo descubrimiento contrario | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | no | no_code_change | no se esperan DTOs nuevos; se preserva `AppResponses` | n/a | n/a | n/a | n_a |
-| MiApp.Models | no | no_code_change | no se esperan modelos nuevos; se usan contratos existentes del restriction pipeline | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Abstractions | no | no_code_change | no se esperan contratos compartidos nuevos | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | no hay cambio UI; se preserva compatibilidad frontend | n/a | n/a | n/a | n_a |
+| Repo | Impacta? | Tipo impacto | Motivo | PR | Merge status | Estado actual |
+|---|---|---|---|---|---|---|
+| `MiApp.Services` | yes | `implementation_required` | `IDeleteOverridePolicy`, policy concreta y adopcion en reglas anulables | https://github.com/miguelurueta/MiApp.Services/pull/173 | merged | codigo core integrado |
+| `DocuArchi.Api` | yes | `implementation_required` | Registro DI `IDeleteOverridePolicy -> DeleteOverridePolicy` | https://github.com/miguelurueta/DocuArchi.Api/pull/135 | merged | composicion API integrada |
+| `DocuArchiCore` | yes | `coordination_required` | OpenSpec, pruebas, fixtures E2E Agent y documentacion StorageEngine | https://github.com/miguelurueta/DocuArchiCore/pull/329 | merged | requiere refinamiento documental/E2E |
+| `MiApp.Repository` | no | `no_code_change` | No SQL manual nuevo; no se modifican repositorios | n/a | n/a | sin cambios |
+| `MiApp.DTOs` | no | `no_code_change` | Se preserva `AppResponses`; no hay DTOs nuevos | n/a | n/a | sin cambios |
+| `MiApp.Models` | no | `no_code_change` | Se usan contratos existentes del restriction pipeline | n/a | n/a | sin cambios |
+| `DocuArchiCore.Abstractions` | no | `no_code_change` | No hay contratos compartidos nuevos | n/a | n/a | sin cambios |
+| `DocuArchiCore.Web` | no | `no_code_change` | No hay cambio UI; se preserva compatibilidad frontend | n/a | n/a | sin cambios |
+
+## Published / Merged Evidence
+
+| Repo | PR | Merge SHA conocido |
+|---|---|---|
+| `MiApp.Services` | `173` | `f36a5d70fb5b1a172d0f81b1822d57163e4bb280` |
+| `DocuArchi.Api` | `135` | `532e883c82b1fa3795b43e4321a63bcd469a1c9a` |
+| `DocuArchiCore` | `329` | `8f0192dddb15b90052cbddaffb19a003f0728f9a` |
 
 ## Operating Rule
 
-Only repos marked `implementation_required` should open implementation branches and PRs.
-
-Repos marked `no_code_change` must stay unchanged unless discovery proves otherwise. If discovery changes the impact, update this file before implementation.
+Only repos marked `implementation_required` may contain backend code changes. Repos marked `no_code_change` must stay unchanged unless discovery proves otherwise and this file is updated before implementation.
 
 ## Expected Implementation Order
 
@@ -42,7 +49,32 @@ Repos marked `no_code_change` must stay unchanged unless discovery proves otherw
 - Agregar SQL manual nuevo.
 - Cambiar `DocuArchiCore.Web`.
 
+## Validation Status
+
+| Validacion | Resultado |
+|---|---|
+| `dotnet build ..\MiApp.Services\MiApp.Services.csproj --no-restore` | Passed, 157 warnings historicos, 0 errores |
+| `dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore` | Passed, 172 warnings historicos, 0 errores |
+| `dotnet build DocuArchiCore.sln --no-restore` | Passed, 8 warnings historicos, 0 errores |
+| Tests focalizados override/rules/delete | Passed, 38/38 |
+| `npm.cmd --prefix Tools/e2e-agent test` | Passed, 79/79 |
+| E2E Agent dry-run fixture | Intentado; genero reportes, bloqueo por `Login failed with HTTP 0` |
+| E2E real destructivo | Skipped; falta semilla disposable segura |
+
+## Remaining Synchronization Gaps
+
+| Gap | Motivo | Accion requerida antes de archive |
+|---|---|---|
+| Matriz completa de fixtures E2E | Solo existen fixtures iniciales, no todos los escenarios obligatorios del documento fuente | Crear todos los fixtures listados en `design.md` y `tasks.md` |
+| Dry-run por fixture | El intento actual no autentica contra API local | Reintentar con API/config/login disponibles o documentar excepcion formal |
+| E2E real | Delete exitoso requiere datos desechables | Proveer semilla disposable o documentar skip por fixture |
+| Documentacion audit-ready | Documentos iniciales existen pero deben expandirse contra el TIKET fuente | Completar tablas de cumplimiento, precondiciones, reportes y riesgos |
+| Archive | Se intento iniciar pero fue interrumpido | No ejecutar hasta cerrar o aceptar formalmente gaps |
+
 ## Review Notes
 
-- El prompt fuente usa nombre historico `SCRUM-215`, pero el flujo operativo actual es `SCRUM-239`.
-- La implementacion debe usar nombres de documentos `SCRUM-215-*` solo cuando el documento tecnico fuente asi lo exige; la trazabilidad OpenSpec/Jira debe permanecer en `SCRUM-239`.
+- El prompt fuente usa nombre historico `SCRUM-215`; el flujo operativo actual es `SCRUM-239`.
+- Los documentos `SCRUM-215-*` son correctos por trazabilidad al prompt fuente.
+- La trazabilidad Jira/OpenSpec debe permanecer en `SCRUM-239`.
+- `DELETE_WORKFLOW_BLOCKED` debe permanecer `NeverOverride`.
+- `IDeleteOverridePolicy` no reemplaza ownership ni permisos DocuArchi por gabinete.
