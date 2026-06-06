@@ -55,14 +55,14 @@ El cambio no modifica endpoints, rutas, `AppResponses`, codigos de error, mensaj
 | `dotnet build ..\MiApp.Services\MiApp.Services.csproj --no-restore` | Passed, 157 warnings historicos, 0 errores. |
 | `dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore` | Passed, 172 warnings historicos, 0 errores. |
 | `dotnet build DocuArchiCore.sln --no-restore` | Passed, 8 warnings historicos, 0 errores. |
-| `dotnet test ... --filter DeleteOverridePolicyTests/DeleteRadicadoInventarioRuleTests/DeleteSignedRulesTests` | Passed, 15/15. |
+| `dotnet test ... --filter DeleteOverridePolicyTests/DeleteRadicadoInventarioRuleTests/DeleteSignedRulesTests/DeleteOwnershipRuleTests/DeleteDocuarchiGabinetePermissionRuleTests/DeleteWorkflowStateRuleTests` | Passed, 38/38. |
+| `npm.cmd --prefix Tools/e2e-agent test` | Passed, 79/79. |
 | `openspec.cmd validate scrum-239-implementacion-politicas-de-eliminacion --strict` | Passed. Telemetria PostHog fallo por red restringida, no por OpenSpec. |
 
 ## Riesgos residuales
 
 | Riesgo | Estado | Mitigacion |
 |---|---|---|
-| E2E contra API real con datos semilla | Pendiente | Ejecutar fixtures seguros cuando existan datos controlados. |
+| E2E destructivo contra API real con datos semilla | Skipped documentado | Ejecutar fixtures seguros cuando existan datos controlados. |
 | Warnings historicos del ecosistema | Existente | No introducidos por SCRUM-239; mantener backlog tecnico separado. |
 | Drift futuro de codigos | Reducido | `DeleteRestrictionCode` centraliza uso interno de policy. |
-

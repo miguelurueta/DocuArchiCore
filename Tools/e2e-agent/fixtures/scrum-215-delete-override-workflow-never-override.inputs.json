@@ -1,0 +1,24 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenWorkflowBlocked}}",
+    "nombreGabinete": "{{nombreGabineteWorkflowBlocked}}",
+    "sourceModule": "WORKFLOW"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-override-workflow-never-override-{{runId}}-{{virtualUserId}}-{{iteration}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "withAnyOverridePermission": {
+      "status": 409,
+      "code": "DELETE_WORKFLOW_BLOCKED",
+      "expected": "never_override"
+    }
+  },
+  "notes": [
+    "Fixture no destructivo hasta completar placeholders con semilla segura.",
+    "Valida que DELETE_WORKFLOW_BLOCKED no sea anulable por DeleteOverridePolicy."
+  ]
+}

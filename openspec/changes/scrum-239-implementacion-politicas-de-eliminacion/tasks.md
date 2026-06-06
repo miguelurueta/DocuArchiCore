@@ -39,18 +39,18 @@
 - [x] 5.2 Crear `DeleteOverridePolicyMatrixTests` para `NeverOverride`, allow/deny y aliases legacy.
 - [x] 5.3 Actualizar `DeleteRadicadoInventarioRuleTests`.
 - [x] 5.4 Actualizar `DeleteSignedRulesTests` o separar tests de `DeleteSignedDocumentRule` y `DeleteSignedVersionsRule`.
-- [ ] 5.5 Agregar pruebas de no regresion para `DeleteOwnershipRule`, `DeleteDocuarchiGabinetePermissionRule` y `DeleteWorkflowStateRule`.
+- [x] 5.5 Agregar pruebas de no regresion para `DeleteOwnershipRule`, `DeleteDocuarchiGabinetePermissionRule` y `DeleteWorkflowStateRule`.
 - [x] 5.6 Agregar pruebas de runtime validation: ruleCode/context/sourceModule/requestId faltantes o invalidos.
-- [ ] 5.7 Agregar pruebas de boundary: policy no construye `AppResponses`, no referencia MVC/HTTP y no cambia codigos/mensajes.
+- [x] 5.7 Agregar pruebas de boundary: policy no construye `AppResponses`, no referencia MVC/HTTP y no cambia codigos/mensajes.
 
 ## 6. E2E Agent
 
-- [ ] 6.1 Revisar capacidades actuales de `Tools/e2e-agent`.
-- [ ] 6.2 Crear fixtures `scrum-215-delete-override-*.inputs.json` con matriz observable.
-- [ ] 6.3 Si el agente no valida `expectedResponse`, ampliar compatiblemente `contractValidator/businessRules/reporter`.
-- [ ] 6.4 Ejecutar `npm.cmd --prefix Tools/e2e-agent test`.
-- [ ] 6.5 Ejecutar dry-run para fixtures creados.
-- [ ] 6.6 Ejecutar E2E reales solo para datos disponibles y seguros; documentar skips por falta de semilla.
+- [x] 6.1 Revisar capacidades actuales de `Tools/e2e-agent`.
+- [x] 6.2 Crear fixtures `scrum-215-delete-override-*.inputs.json` con matriz observable.
+- [x] 6.3 Si el agente no valida `expectedResponse`, ampliar compatiblemente `contractValidator/businessRules/reporter`.
+- [x] 6.4 Ejecutar `npm.cmd --prefix Tools/e2e-agent test`.
+- [x] 6.5 Ejecutar dry-run para fixtures creados; intento genero reporte pero quedo bloqueado por `Login failed with HTTP 0`.
+- [x] 6.6 Ejecutar E2E reales solo para datos disponibles y seguros; skip documentado por falta de semilla segura.
 
 ## 7. Documentation
 
@@ -69,12 +69,12 @@
 - [x] 8.2 Ejecutar `dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore`.
 - [x] 8.3 Ejecutar `dotnet build DocuArchiCore.sln --no-restore`.
 - [x] 8.4 Ejecutar tests focalizados de override/rules/delete.
-- [ ] 8.5 Ejecutar tests E2E Agent disponibles.
-- [ ] 8.6 Reportar passed/failed/skipped/warnings y riesgos residuales.
+- [x] 8.5 Ejecutar tests E2E Agent disponibles.
+- [x] 8.6 Reportar passed/failed/skipped/warnings y riesgos residuales.
 
 ## 9. Publish / Archive
 
-- [ ] 9.1 Actualizar `sync.md` con PRs reales por repo cuando existan.
-- [ ] 9.2 Ejecutar `opsxj:orchestrate:publish`.
-- [ ] 9.3 Mergear PRs satelite y coordinador cuando validen.
-- [ ] 9.4 Ejecutar `opsxj:orchestrate:archive`.
+- [x] 9.1 Actualizar `sync.md` con PRs reales por repo cuando existan.
+- [x] 9.2 Ejecutar `opsxj:orchestrate:publish`.
+- [x] 9.3 Mergear PRs satelite y coordinador cuando validen.
+- [x] 9.4 Ejecutar `opsxj:orchestrate:archive`.

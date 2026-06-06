@@ -1,0 +1,27 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenRadicadoInventoryProduccion}}",
+    "nombreGabinete": "{{nombreGabineteRadicadoInventoryProduccion}}",
+    "sourceModule": "PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-override-radicado-inventory-produccion-{{runId}}-{{virtualUserId}}-{{iteration}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "withoutOverride": {
+      "status": 409,
+      "code": "DELETE_RADICADO_INVENTORY_BLOCKED"
+    },
+    "withOverride": {
+      "requiresPermission": "MASTER_ELIMINAR_REGISTRO",
+      "expected": "delete_allowed_when_no_previous_rule_blocks"
+    }
+  },
+  "notes": [
+    "Fixture no destructivo hasta completar placeholders con semilla segura.",
+    "Valida que inventario/radicado solo pueda anularse desde PRODUCCION con permiso master por gabinete."
+  ]
+}

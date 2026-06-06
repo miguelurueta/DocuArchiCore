@@ -1,0 +1,27 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenSignedDocument}}",
+    "nombreGabinete": "{{nombreGabineteSignedDocument}}",
+    "sourceModule": "DOCUARCHI"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-override-signed-document-{{runId}}-{{virtualUserId}}-{{iteration}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "withoutOverride": {
+      "status": 409,
+      "code": "DELETE_SIGNED_DOCUMENT_BLOCKED"
+    },
+    "withOverride": {
+      "requiresPermission": "gd.firma.master.elimina.documento",
+      "expected": "delete_allowed_when_no_previous_rule_blocks"
+    }
+  },
+  "notes": [
+    "Fixture no destructivo hasta completar placeholders con semilla segura.",
+    "Valida override de documento firmado sin cambiar contrato HTTP ni AppResponses."
+  ]
+}

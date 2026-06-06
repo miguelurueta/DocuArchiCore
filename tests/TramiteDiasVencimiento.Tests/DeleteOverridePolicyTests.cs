@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging.Abstractions;
+using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.GestorDocumental.EliminarDocumento;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction.Policy;
@@ -121,6 +122,18 @@ namespace TramiteDiasVencimiento.Tests
             provider.VerifyNoOtherCalls();
         }
 
+        [Fact]
+        public void PolicyBoundary_ShouldNotExposeHttpMvcOrAppResponsesContracts()
+        {
+            var type = typeof(DeleteOverridePolicy);
+            var publicMembers = type.GetMembers()
+                .Where(member => member.DeclaringType == type)
+                .ToArray();
+
+            Assert.DoesNotContain(publicMembers, member => UsesAspNetType(member));
+            Assert.DoesNotContain(publicMembers, member => UsesType(member, typeof(AppResponses<>)));
+        }
+
         private static DeleteOverridePolicy BuildPolicy(Mock<IStorageDeleteRestrictionDataProvider> provider)
         {
             return new DeleteOverridePolicy(
@@ -150,6 +163,57 @@ namespace TramiteDiasVencimiento.Tests
                     Paginas = 3
                 }
             };
+        }
+
+        private static bool UsesAspNetType(System.Reflection.MemberInfo member)
+        {
+            return GetMemberTypes(member)
+                .Any(type => type.FullName?.StartsWith("Microsoft.AspNetCore.", StringComparison.Ordinal) == true);
+        }
+
+        private static bool UsesType(System.Reflection.MemberInfo member, Type openGenericType)
+        {
+            return GetMemberTypes(member)
+                .Any(type => IsOrContainsOpenGeneric(type, openGenericType));
+        }
+
+        private static IEnumerable<Type> GetMemberTypes(System.Reflection.MemberInfo member)
+        {
+            if (member is System.Reflection.MethodInfo method)
+            {
+                yield return method.ReturnType;
+
+                foreach (var parameter in method.GetParameters())
+                {
+                    yield return parameter.ParameterType;
+                }
+            }
+            else if (member is System.Reflection.ConstructorInfo constructor)
+            {
+                foreach (var parameter in constructor.GetParameters())
+                {
+                    yield return parameter.ParameterType;
+                }
+            }
+            else if (member is System.Reflection.PropertyInfo property)
+            {
+                yield return property.PropertyType;
+            }
+            else if (member is System.Reflection.FieldInfo field)
+            {
+                yield return field.FieldType;
+            }
+        }
+
+        private static bool IsOrContainsOpenGeneric(Type type, Type openGenericType)
+        {
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == openGenericType)
+            {
+                return true;
+            }
+
+            return type.IsGenericType
+                && type.GetGenericArguments().Any(argument => IsOrContainsOpenGeneric(argument, openGenericType));
         }
     }
 }

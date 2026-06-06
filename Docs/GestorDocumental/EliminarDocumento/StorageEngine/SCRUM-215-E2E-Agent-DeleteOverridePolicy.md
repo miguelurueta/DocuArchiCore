@@ -2,7 +2,23 @@
 
 ## Estado
 
-No se agregaron fixtures E2E nuevos en este pase de implementacion. La validacion ejecutada fue unitaria, build de proyectos y build de solucion.
+No se agregaron fixtures E2E destructivos nuevos en este pase de implementacion. La validacion ejecutada fue unitaria, build de proyectos, build de solucion y test suite interna del E2E Agent.
+
+Validacion disponible:
+
+```powershell
+npm.cmd --prefix Tools\e2e-agent test
+```
+
+Resultado: `79/79` pruebas superadas.
+
+Dry-run autenticado intentado:
+
+```powershell
+npm.cmd --prefix Tools\e2e-agent run flow:dry -- --target eliminar-documento --input-file Tools/e2e-agent/fixtures/scrum-215-delete-override-workflow-never-override.inputs.json
+```
+
+Resultado: genero reportes, pero no pudo autenticar contra API local: `Login failed with HTTP 0`. No ejecuto mutaciones.
 
 ## Escenarios E2E recomendados
 
@@ -16,5 +32,13 @@ No se agregaron fixtures E2E nuevos en este pase de implementacion. La validacio
 
 ## Criterio para crear fixtures
 
-Los fixtures deben usar datos semilla controlados. No se deben ejecutar deletes destructivos contra documentos productivos o datos manuales no reproducibles.
+Los fixtures deben usar datos semilla controlados. No se deben ejecutar deletes destructivos contra documentos productivos o datos manuales no reproducibles. Por esa razon se documenta skip para E2E real hasta tener dataset seguro.
 
+## Fixtures agregados
+
+| Fixture | Escenario |
+|---|---|
+| `Tools/e2e-agent/fixtures/scrum-215-delete-override-radicado-inventory-produccion.inputs.json` | Inventario/radicado desde `PRODUCCION`. |
+| `Tools/e2e-agent/fixtures/scrum-215-delete-override-signed-document.inputs.json` | Documento firmado. |
+| `Tools/e2e-agent/fixtures/scrum-215-delete-override-signed-versions.inputs.json` | Versiones firmadas con alias `DA_CONSULTA_LIBRE`. |
+| `Tools/e2e-agent/fixtures/scrum-215-delete-override-workflow-never-override.inputs.json` | Workflow bloqueado como `NeverOverride`. |
