@@ -1,0 +1,31 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenDocuarchiAlias}}",
+    "nombreGabinete": "{{nombreGabineteDocuarchiAlias}}",
+    "sourceModule": "DA_CONSULTA_LIBRE"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-docuarchi-alias-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": "same-as-docuarchi",
+    "success": "same-as-docuarchi",
+    "code": "same-as-docuarchi",
+    "override": "Compat",
+    "normalizedSourceModule": "DOCUARCHI",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "mismo escenario que DOCUARCHI canonico",
+    "permissions": "equivalente",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "Compatibilidad legacy: DA_CONSULTA_LIBRE normaliza a DOCUARCHI."
+  ]
+}

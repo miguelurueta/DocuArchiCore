@@ -1,0 +1,31 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenRadicadoInventoryDocuarchiDeny}}",
+    "nombreGabinete": "{{nombreGabineteRadicadoInventoryDocuarchiDeny}}",
+    "sourceModule": "DOCUARCHI"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-radicado-inventory-docuarchi-deny-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": "409-or-403",
+    "success": false,
+    "code": "no-override",
+    "override": "Deny",
+    "requiredPermissionForUser": "MASTER_ELIMINAR_REGISTRO",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "inventario relacionado a radicado",
+    "permissions": "MASTER_ELIMINAR_REGISTRO",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "Inventario/radicado solo se anula desde PRODUCCION."
+  ]
+}

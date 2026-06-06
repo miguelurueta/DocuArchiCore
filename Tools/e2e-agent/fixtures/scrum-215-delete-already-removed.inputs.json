@@ -1,0 +1,31 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenAlreadyRemoved}}",
+    "nombreGabinete": "{{nombreGabineteAlreadyRemoved}}",
+    "sourceModule": "PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-already-removed-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 409,
+    "success": false,
+    "code": "DELETE_ALREADY_REMOVED",
+    "metaStatus": "business",
+    "override": "Deny",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "documento ya eliminado",
+    "permissions": "cualquiera",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "NeverOverride: DELETE_ALREADY_REMOVED no debe permitir override."
+  ]
+}

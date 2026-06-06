@@ -15,7 +15,7 @@ Use this plan to decide exactly where implementation is required for `SCRUM-239`
 |---|---|---|---|---|---|---|
 | `MiApp.Services` | yes | `implementation_required` | `IDeleteOverridePolicy`, policy concreta y adopcion en reglas anulables | https://github.com/miguelurueta/MiApp.Services/pull/173 | merged | codigo core integrado |
 | `DocuArchi.Api` | yes | `implementation_required` | Registro DI `IDeleteOverridePolicy -> DeleteOverridePolicy` | https://github.com/miguelurueta/DocuArchi.Api/pull/135 | merged | composicion API integrada |
-| `DocuArchiCore` | yes | `coordination_required` | OpenSpec, pruebas, fixtures E2E Agent y documentacion StorageEngine | https://github.com/miguelurueta/DocuArchiCore/pull/329 | merged | requiere refinamiento documental/E2E |
+| `DocuArchiCore` | yes | `coordination_required` | OpenSpec, pruebas, fixtures E2E Agent y documentacion StorageEngine | https://github.com/miguelurueta/DocuArchiCore/pull/329 | merged | refinamiento documental y matriz E2E versionada; ejecucion real pendiente |
 | `MiApp.Repository` | no | `no_code_change` | No SQL manual nuevo; no se modifican repositorios | n/a | n/a | sin cambios |
 | `MiApp.DTOs` | no | `no_code_change` | Se preserva `AppResponses`; no hay DTOs nuevos | n/a | n/a | sin cambios |
 | `MiApp.Models` | no | `no_code_change` | Se usan contratos existentes del restriction pipeline | n/a | n/a | sin cambios |
@@ -65,10 +65,10 @@ Only repos marked `implementation_required` may contain backend code changes. Re
 
 | Gap | Motivo | Accion requerida antes de archive |
 |---|---|---|
-| Matriz completa de fixtures E2E | Solo existen fixtures iniciales, no todos los escenarios obligatorios del documento fuente | Crear todos los fixtures listados en `design.md` y `tasks.md` |
+| Matriz completa de fixtures E2E | Cerrado en refinamiento documental | Fixtures `Tools/e2e-agent/fixtures/scrum-215-delete-*.inputs.json` creados con `expectedResponse` y `preconditions` |
 | Dry-run por fixture | El intento actual no autentica contra API local | Reintentar con API/config/login disponibles o documentar excepcion formal |
 | E2E real | Delete exitoso requiere datos desechables | Proveer semilla disposable o documentar skip por fixture |
-| Documentacion audit-ready | Documentos iniciales existen pero deben expandirse contra el TIKET fuente | Completar tablas de cumplimiento, precondiciones, reportes y riesgos |
+| Documentacion audit-ready | Cerrado en refinamiento documental | Documentos StorageEngine actualizados con trazabilidad, matriz E2E, artefactos, riesgos y criterios |
 | Archive | Se intento iniciar pero fue interrumpido | No ejecutar hasta cerrar o aceptar formalmente gaps |
 
 ## Review Notes

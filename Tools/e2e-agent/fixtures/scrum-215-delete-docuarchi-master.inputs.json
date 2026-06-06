@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenDocuarchiMaster}}",
+    "nombreGabinete": "{{nombreGabineteDocuarchiMaster}}",
+    "sourceModule": "DOCUARCHI"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-docuarchi-master-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 200,
+    "success": true,
+    "code": "DELETE_OK",
+    "override": "No aplica",
+    "requiredPermissionForUser": "MASTER_ELIMINAR_REGISTRO",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "documento DOCUARCHI eliminable sin reglas previas bloqueantes",
+    "permissions": "MASTER_ELIMINAR_REGISTRO por gabinete",
+    "disposableSeed": true,
+    "destructive": true,
+    "seedRequired": true
+  },
+  "notes": [
+    "Permiso base por gabinete, no override. No ejecutar sin semilla disposable."
+  ]
+}

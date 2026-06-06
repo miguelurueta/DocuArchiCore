@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenWorkflowBlockedProduccion}}",
+    "nombreGabinete": "{{nombreGabineteWorkflowBlockedProduccion}}",
+    "sourceModule": "PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-workflow-blocked-produccion-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 409,
+    "success": false,
+    "code": "DELETE_WORKFLOW_BLOCKED",
+    "metaStatus": "business",
+    "override": "Deny",
+    "requiredPermissionForUser": "MASTER_ELIMINAR_REGISTRO",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "relacion workflow funcional",
+    "permissions": "MASTER_ELIMINAR_REGISTRO",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "NeverOverride: DELETE_WORKFLOW_BLOCKED no debe anularse desde PRODUCCION."
+  ]
+}

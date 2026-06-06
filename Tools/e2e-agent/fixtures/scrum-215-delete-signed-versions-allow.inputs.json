@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenSignedVersionsAllow}}",
+    "nombreGabinete": "{{nombreGabineteSignedVersionsAllow}}",
+    "sourceModule": "PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-signed-versions-allow-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 200,
+    "success": true,
+    "code": "DELETE_OK",
+    "override": "Allow",
+    "requiredPermissionForUser": "gd.firma.master.elimina.documento",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "documento con versiones firmadas sin reglas previas bloqueantes",
+    "permissions": "gd.firma.master.elimina.documento",
+    "disposableSeed": true,
+    "destructive": true,
+    "seedRequired": true
+  },
+  "notes": [
+    "No ejecutar sin documento semilla disposable. Caso Allow destructivo."
+  ]
+}

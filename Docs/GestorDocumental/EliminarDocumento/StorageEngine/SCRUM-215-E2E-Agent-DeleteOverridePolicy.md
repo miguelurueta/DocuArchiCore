@@ -1,44 +1,133 @@
 # SCRUM-215 - E2E Agent DeleteOverridePolicy
 
-## Estado
+## Estado real
 
-No se agregaron fixtures E2E destructivos nuevos en este pase de implementacion. La validacion ejecutada fue unitaria, build de proyectos, build de solucion y test suite interna del E2E Agent.
+SCRUM-239 deja creada la matriz completa de fixtures E2E solicitada por el documento fuente `Arquitectura-Final/TIKET/SCRUM-215-Prompt-Implementacion-DeleteOverridePolicy.md`.
 
-Validacion disponible:
+Estado al cierre documental:
+
+| Frente | Estado | Evidencia |
+|---|---|---|
+| Fixtures obligatorios | Cumplido | `Tools/e2e-agent/fixtures/scrum-215-delete-*.inputs.json` |
+| Metadata por fixture | Cumplido | `expectedResponse`, `preconditions`, `requestDefaults`, `notes` |
+| Test suite interna del agente | Cumplido | `npm.cmd --prefix Tools/e2e-agent test` -> `79/79` |
+| Dry-run autenticado | Pendiente por ambiente | intento fallido por `Login failed with HTTP 0` |
+| E2E real destructivo | Pendiente por semillas | requiere datos descartables y API/login estable |
+| Validacion automatica de `expectedResponse` | Pendiente tecnico | el agente conserva metadata, pero aun no la afirma automaticamente |
+
+## Comandos oficiales
+
+Pruebas internas del agente:
 
 ```powershell
 npm.cmd --prefix Tools\e2e-agent test
 ```
 
-Resultado: `79/79` pruebas superadas.
+Dry-run por fixture:
 
-Dry-run autenticado intentado:
+```powershell
+npm.cmd --prefix Tools\e2e-agent run flow:dry -- --target eliminar-documento --input-file Tools/e2e-agent/fixtures/<fixture>.inputs.json
+```
+
+E2E real destructivo solo con semilla descartable:
+
+```powershell
+npm.cmd --prefix Tools\e2e-agent run flow:auto -- --target eliminar-documento --input-file Tools/e2e-agent/fixtures/<fixture>.inputs.json --allow-mutations --allow-destructive
+```
+
+Si se usa configuracion local:
+
+```powershell
+npm.cmd --prefix Tools\e2e-agent run flow:auto -- --config config.local.json --target eliminar-documento --input-file Tools/e2e-agent/fixtures/<fixture>.inputs.json --allow-mutations --allow-destructive
+```
+
+## Intento dry-run registrado
+
+Comando ejecutado:
 
 ```powershell
 npm.cmd --prefix Tools\e2e-agent run flow:dry -- --target eliminar-documento --input-file Tools/e2e-agent/fixtures/scrum-215-delete-override-workflow-never-override.inputs.json
 ```
 
-Resultado: genero reportes, pero no pudo autenticar contra API local: `Login failed with HTTP 0`. No ejecuto mutaciones.
+Resultado: genero reportes, pero no pudo autenticar contra API local: `Login failed with HTTP 0`. No ejecuto mutaciones ni requests de negocio.
 
-## Escenarios E2E recomendados
+## Matriz completa de fixtures
 
-| Escenario | Dato requerido | Resultado esperado |
-|---|---|---|
-| Produccion inventario/radicado sin master | Documento con inventario y radicado activo | `409` con `DELETE_RADICADO_INVENTORY_BLOCKED`. |
-| Produccion inventario/radicado con master por gabinete | Mismo documento + permiso master por gabinete | Delete permitido si no hay reglas previas. |
-| Documento firmado sin permiso firma master | Documento firmado | `409` con `DELETE_SIGNED_DOCUMENT_BLOCKED`. |
-| Documento firmado con permiso firma master | Documento firmado + permiso `gd.firma.master.elimina.documento` | Delete permitido si no hay reglas previas. |
-| Workflow bloqueado con permisos master | Documento con relacion workflow funcional | Debe seguir bloqueado con `DELETE_WORKFLOW_BLOCKED`. |
+| Fixture | Escenario | Modulo | Permiso esperado | HTTP | Codigo esperado | Decision | Ejecucion |
+|---|---|---|---|---:|---|---|---|
+| `scrum-215-delete-not-found.inputs.json` | Documento inexistente | `PRODUCCION` | No aplica | 404 | `DELETE_NOT_FOUND` | Deny | Pendiente API/login |
+| `scrum-215-delete-already-removed.inputs.json` | Documento ya eliminado | `PRODUCCION` | No aplica | 409 | `DELETE_ALREADY_REMOVED` | Deny | Pendiente semilla |
+| `scrum-215-delete-shared-active.inputs.json` | Compartido activo | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DEL-BIZ-SHARED-ACTIVE` | Deny | Pendiente semilla |
+| `scrum-215-delete-production-radicado-active.inputs.json` | Produccion con radicado activo | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | Deny | Pendiente semilla |
+| `scrum-215-delete-workflow-blocked-produccion.inputs.json` | Workflow activo desde produccion | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DELETE_WORKFLOW_BLOCKED` | Deny | Pendiente semilla |
+| `scrum-215-delete-workflow-blocked-docuarchi.inputs.json` | Workflow activo desde DocuArchi | `DOCUARCHI` | `gd.firma.master.elimina.documento` | 409 | `DELETE_WORKFLOW_BLOCKED` | Deny | Pendiente semilla |
+| `scrum-215-delete-radicado-inventory-deny.inputs.json` | Inventario/radicado sin master | `PRODUCCION` | Sin master | 409 | `DELETE_RADICADO_INVENTORY_BLOCKED` | Deny | Pendiente semilla |
+| `scrum-215-delete-radicado-inventory-allow.inputs.json` | Inventario/radicado con master | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 200 | `DELETE_OK` | Allow | Pendiente semilla disposable |
+| `scrum-215-delete-radicado-inventory-docuarchi-deny.inputs.json` | Inventario/radicado modulo incorrecto | `DOCUARCHI` | `MASTER_ELIMINAR_REGISTRO` | 409/403 | no debe permitir override | Deny | Pendiente semilla |
+| `scrum-215-delete-expediente-blocked-master.inputs.json` | Expediente cerrado con master | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DELETE_EXPEDIENTE_BLOCKED` | Deny | Pendiente semilla |
+| `scrum-215-delete-expediente-blocked-firma.inputs.json` | Expediente cerrado con permiso firma | `PRODUCCION` | `gd.firma.master.elimina.documento` | 409 | `DELETE_EXPEDIENTE_BLOCKED` | Deny | Pendiente semilla |
+| `scrum-215-delete-signed-document-deny.inputs.json` | Documento firmado sin permiso | `PRODUCCION` | Sin firma master | 409 | `DELETE_SIGNED_DOCUMENT_BLOCKED` | Deny | Pendiente semilla |
+| `scrum-215-delete-signed-document-allow.inputs.json` | Documento firmado con firma master | `PRODUCCION` | `gd.firma.master.elimina.documento` | 200 | `DELETE_OK` | Allow | Pendiente semilla disposable |
+| `scrum-215-delete-signed-document-master-deny.inputs.json` | Documento firmado con master registro | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DELETE_SIGNED_DOCUMENT_BLOCKED` | Deny | Pendiente semilla |
+| `scrum-215-delete-signed-versions-deny.inputs.json` | Versiones firmadas sin permiso | `PRODUCCION` | Sin firma master | 409 | `DELETE_SIGNED_VERSIONS_BLOCKED` | Deny | Pendiente semilla |
+| `scrum-215-delete-signed-versions-allow.inputs.json` | Versiones firmadas con firma master | `PRODUCCION` | `gd.firma.master.elimina.documento` | 200 | `DELETE_OK` | Allow | Pendiente semilla disposable |
+| `scrum-215-delete-signed-versions-master-deny.inputs.json` | Versiones firmadas con master registro | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409 | `DELETE_SIGNED_VERSIONS_BLOCKED` | Deny | Pendiente semilla |
+| `scrum-215-delete-snapshot-inconsistent.inputs.json` | Snapshot inconsistente | `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO` | 409/500 | `DELETE_SNAPSHOT_INCONSISTENT` | Deny | Pendiente semilla |
+| `scrum-215-delete-workflow-owner-allow.inputs.json` | WORKFLOW owner login match | `WORKFLOW` | No aplica | 200 | `DELETE_OK` | No aplica | Pendiente semilla disposable |
+| `scrum-215-delete-workflow-owner-deny.inputs.json` | WORKFLOW no owner sin master | `WORKFLOW` | Sin permiso | 403 | `DELETE_FORBIDDEN_OWNER` | No aplica | Pendiente semilla |
+| `scrum-215-delete-docuarchi-eliminar-registro.inputs.json` | DOCUARCHI con `ELIMINAR_REGISTRO` | `DOCUARCHI` | `ELIMINAR_REGISTRO` | 200 | `DELETE_OK` | No aplica | Pendiente semilla disposable |
+| `scrum-215-delete-docuarchi-master.inputs.json` | DOCUARCHI con master registro | `DOCUARCHI` | `MASTER_ELIMINAR_REGISTRO` | 200 | `DELETE_OK` | No aplica | Pendiente semilla disposable |
+| `scrum-215-delete-docuarchi-no-idusuario.inputs.json` | DOCUARCHI sin usuario resuelto | `DOCUARCHI` | No aplica | 403 | `DELETE_FORBIDDEN_OWNER` | No aplica | Pendiente semilla |
+| `scrum-215-delete-docuarchi-no-gabinete-permission.inputs.json` | DOCUARCHI sin permiso gabinete | `DOCUARCHI` | Sin permiso | 403 | `DELETE_FORBIDDEN_OWNER` | No aplica | Pendiente semilla |
+| `scrum-215-delete-produccion-alias.inputs.json` | Alias `GD_PRODUCCION` | `GD_PRODUCCION` | Segun caso base | 200/409 | normalizacion a `PRODUCCION` | Segun regla | Pendiente semilla |
+| `scrum-215-delete-docuarchi-alias.inputs.json` | Alias `DA_CONSULTA_LIBRE` | `DA_CONSULTA_LIBRE` | Segun caso base | 200/403 | normalizacion a `DOCUARCHI` | Segun regla | Pendiente semilla |
+| `scrum-215-delete-source-invalid-radicacion.inputs.json` | SourceModule invalido | `RADICACION` | No aplica | 400 | sourceModule invalido | Deny | Pendiente API/login |
 
-## Criterio para crear fixtures
+Fixtures iniciales previos que se conservan para compatibilidad:
 
-Los fixtures deben usar datos semilla controlados. No se deben ejecutar deletes destructivos contra documentos productivos o datos manuales no reproducibles. Por esa razon se documenta skip para E2E real hasta tener dataset seguro.
-
-## Fixtures agregados
-
-| Fixture | Escenario |
+| Fixture | Uso |
 |---|---|
-| `Tools/e2e-agent/fixtures/scrum-215-delete-override-radicado-inventory-produccion.inputs.json` | Inventario/radicado desde `PRODUCCION`. |
-| `Tools/e2e-agent/fixtures/scrum-215-delete-override-signed-document.inputs.json` | Documento firmado. |
-| `Tools/e2e-agent/fixtures/scrum-215-delete-override-signed-versions.inputs.json` | Versiones firmadas con alias `DA_CONSULTA_LIBRE`. |
-| `Tools/e2e-agent/fixtures/scrum-215-delete-override-workflow-never-override.inputs.json` | Workflow bloqueado como `NeverOverride`. |
+| `scrum-215-delete-override-radicado-inventory-produccion.inputs.json` | Caso principal inventario/radicado desde `PRODUCCION`. |
+| `scrum-215-delete-override-signed-document.inputs.json` | Caso principal documento firmado. |
+| `scrum-215-delete-override-signed-versions.inputs.json` | Caso principal versiones firmadas con alias legacy. |
+| `scrum-215-delete-override-workflow-never-override.inputs.json` | Caso principal workflow como `NeverOverride`. |
+
+## Contrato minimo por fixture
+
+Cada fixture debe contener:
+
+| Campo | Uso |
+|---|---|
+| `target` | Debe ser `eliminar-documento`. |
+| `defaults.idAlmacen` | Placeholder o id semilla. |
+| `defaults.nombreGabinete` | Placeholder o gabinete semilla. |
+| `defaults.sourceModule` | Modulo canonico o alias que se quiere probar. |
+| `requestDefaults.requestId` | Trazabilidad del request. |
+| `expectedResponse.httpStatus` | HTTP esperado. |
+| `expectedResponse.code` | Codigo funcional esperado. |
+| `expectedResponse.override` | `Allow`, `Deny` o `No aplica`. |
+| `preconditions.documentState` | Estado de datos requerido. |
+| `preconditions.permissions` | Permisos necesarios o ausentes. |
+| `preconditions.disposableSeed` | Si el dato debe ser descartable. |
+| `preconditions.destructive` | Si el flujo ejecuta delete real. |
+| `preconditions.seedRequired` | Si requiere preparacion de datos. |
+
+## Clasificacion de riesgo E2E
+
+| Decision | Riesgo | Politica de ejecucion |
+|---|---|---|
+| Deny 400/403/404/409 | Bajo/medio | Puede ejecutarse contra datos controlados no destructivos. |
+| Allow 200 | Alto | Solo con `--allow-mutations --allow-destructive` y semilla disposable. |
+| Alias de modulo | Medio | Validar que el modulo normalizado no active reglas distintas por datos ambiguos. |
+| Workflow | Alto | No usar documentos productivos; requiere tarea workflow controlada. |
+
+## Brecha tecnica conocida
+
+El agente actualmente acepta los fixtures y ejecuta el flujo, pero no afirma automaticamente todos los campos de `expectedResponse` como contrato semantico. La metadata queda versionada para que el siguiente paso amplie de forma compatible:
+
+- `contractValidator`
+- `businessRules`
+- `reporter`
+- tests del agente
+
+Hasta cerrar esa mejora, la comparacion de `expectedResponse.code`, `expectedResponse.override` y banderas de response debe revisarse manualmente en los reportes generados.

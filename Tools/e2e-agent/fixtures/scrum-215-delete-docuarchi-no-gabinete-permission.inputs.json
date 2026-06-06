@@ -1,0 +1,33 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenDocuarchiNoGabinetePermission}}",
+    "nombreGabinete": "{{nombreGabineteDocuarchiNoGabinetePermission}}",
+    "sourceModule": "DOCUARCHI"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-docuarchi-no-gabinete-permission-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 403,
+    "success": false,
+    "code": "DELETE_FORBIDDEN_OWNER",
+    "metaStatus": "forbidden",
+    "field": "nombreGabinete",
+    "override": "No aplica",
+    "requiredPermissionForUser": "none",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "DOCUARCHI sin permiso por gabinete",
+    "permissions": "sin ELIMINAR_REGISTRO y sin MASTER_ELIMINAR_REGISTRO",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "Permiso base por gabinete, no override."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenProductionRadicadoActive}}",
+    "nombreGabinete": "{{nombreGabineteProductionRadicadoActive}}",
+    "sourceModule": "PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-production-radicado-active-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 409,
+    "success": false,
+    "code": "DEL-BIZ-PRODUCTION-RADICADO-ACTIVE",
+    "metaStatus": "business",
+    "override": "Deny",
+    "requiredPermissionForUser": "MASTER_ELIMINAR_REGISTRO",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "produccion con radicado activo",
+    "permissions": "MASTER_ELIMINAR_REGISTRO",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "NeverOverride: produccion/radicado activo no debe anularse."
+  ]
+}

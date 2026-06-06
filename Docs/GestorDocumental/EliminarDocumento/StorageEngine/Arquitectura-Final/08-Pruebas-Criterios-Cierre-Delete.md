@@ -8,7 +8,7 @@
 5. Falla de persistencia retorna `DEL-FS-COMPENSATION-FAILED`.
 6. Relacion workflow funcional desde `GD_PRODUCCION` bloquea con `DELETE_WORKFLOW_BLOCKED`.
 7. Relacion workflow funcional desde `DA_CONSULTA_LIBRE` bloquea con `DELETE_WORKFLOW_BLOCKED`.
-8. Relacion workflow funcional desde modulo externo con `MASTER_ELIMINAR_REGISTRO` permite continuar.
+8. Relacion workflow funcional desde modulo externo con `MASTER_ELIMINAR_REGISTRO` bloquea con `DELETE_WORKFLOW_BLOCKED` para SCRUM-239; workflow queda `NeverOverride`.
 9. Documento principal workflow con sustituto desde `WORKFLOW` actualiza `dat_adic_tar{nombreRuta}.ID_IMAGEN`.
 10. Documento principal workflow sin sustituto bloquea con `DELETE_WORKFLOW_BLOCKED`.
 
@@ -79,6 +79,40 @@ Evidencia:
 - Fase fisica: `DELETE_PHYSICAL_OK`.
 
 Pendiente para cierre total: evidencia integration/E2E con MySQL/Testcontainers o skip explicito por disponibilidad de Docker.
+
+## SCRUM-239 - Evidencia DeleteOverridePolicy
+
+### Validacion implementada
+
+| Validacion | Resultado |
+|---|---|
+| Build `MiApp.Services` | Passed, 157 warnings historicos, 0 errores. |
+| Build `DocuArchi.Api` | Passed, 172 warnings historicos, 0 errores. |
+| Build `DocuArchiCore.sln` | Passed, 8 warnings historicos, 0 errores. |
+| Tests focalizados override/rules/delete | Passed, 38/38. |
+| Tests internos `Tools/e2e-agent` | Passed, 79/79. |
+| OpenSpec strict | Passed; telemetria PostHog fallo por red restringida, no por validacion. |
+
+### Matriz E2E obligatoria
+
+La matriz completa queda materializada en `Tools/e2e-agent/fixtures/scrum-215-delete-*.inputs.json`.
+
+| Grupo | Cobertura | Estado |
+|---|---|---|
+| Errores base | not found, already removed, shared active, produccion/radicado active | Fixtures creados, E2E real pendiente. |
+| Workflow | produccion/docuarchi bloqueados, owner allow/deny | Fixtures creados, workflow `NeverOverride`. |
+| Override radicado/inventario | deny, allow, modulo incorrecto | Fixtures creados, caso allow requiere semilla disposable. |
+| Override firma | documento firmado y versiones firmadas allow/deny/master incorrecto | Fixtures creados, casos allow requieren semilla disposable. |
+| No override | expediente, snapshot inconsistente, sourceModule invalido | Fixtures creados, E2E real pendiente. |
+| Autorizacion base | DocuArchi permisos, aliases de modulo | Fixtures creados, E2E real pendiente. |
+
+### Criterio de cierre SCRUM-239
+
+1. `DELETE_WORKFLOW_BLOCKED` debe permanecer no anulable por cualquier permiso.
+2. `MASTER_ELIMINAR_REGISTRO` solo anula `DELETE_RADICADO_INVENTORY_BLOCKED` desde `PRODUCCION`.
+3. `gd.firma.master.elimina.documento` solo anula `DELETE_SIGNED_DOCUMENT_BLOCKED` y `DELETE_SIGNED_VERSIONS_BLOCKED`.
+4. `DeleteOwnershipRule` y `DeleteDocuarchiGabinetePermissionRule` siguen siendo autorizacion base.
+5. No se debe archivar OpenSpec hasta ejecutar la matriz E2E real o aceptar formalmente el skip por ausencia de semillas seguras.
 
 ## SCRUM-258 - Evidencia de normalización de errores
 

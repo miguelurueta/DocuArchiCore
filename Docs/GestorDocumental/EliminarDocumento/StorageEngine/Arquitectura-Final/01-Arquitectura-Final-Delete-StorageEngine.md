@@ -151,7 +151,7 @@ Reglas de mensaje:
 ## Jerarquia workflow y permisos
 1. `logdocuarchi.ID_TAREA_WF` es pista historica, no bloqueo suficiente.
 2. `dat_adic_tar{nombreRuta}` es la fuente funcional de relacion workflow.
-3. Si hay relacion funcional y el origen no es `WORKFLOW`, se bloquea con `DELETE_WORKFLOW_BLOCKED`, salvo `MASTER_ELIMINAR_REGISTRO`.
+3. Si hay relacion funcional y el origen no es `WORKFLOW`, se bloquea con `DELETE_WORKFLOW_BLOCKED`; desde SCRUM-239 `MASTER_ELIMINAR_REGISTRO` no anula esta regla.
 4. Si el origen es `WORKFLOW`, aplica ownership/master por gabinete y la regla workflow decide si puede reemplazar.
 5. Documento principal workflow sin sustituto bloquea aun dentro de `WORKFLOW`.
 

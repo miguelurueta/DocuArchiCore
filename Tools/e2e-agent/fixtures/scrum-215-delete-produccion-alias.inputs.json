@@ -1,0 +1,31 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenProduccionAlias}}",
+    "nombreGabinete": "{{nombreGabineteProduccionAlias}}",
+    "sourceModule": "GD_PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-produccion-alias-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": "same-as-produccion",
+    "success": "same-as-produccion",
+    "code": "same-as-produccion",
+    "override": "Compat",
+    "normalizedSourceModule": "PRODUCCION",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "mismo escenario que PRODUCCION canonico",
+    "permissions": "equivalente",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "Compatibilidad legacy: GD_PRODUCCION normaliza a PRODUCCION."
+  ]
+}

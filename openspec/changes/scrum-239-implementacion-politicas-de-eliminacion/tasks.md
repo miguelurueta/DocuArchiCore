@@ -48,7 +48,7 @@
 - [x] 6.1 Revisar capacidades actuales de `Tools/e2e-agent`.
 - [x] 6.2 Ejecutar `npm.cmd --prefix Tools/e2e-agent test` y registrar resultado `79/79`.
 - [x] 6.3 Crear fixtures iniciales `scrum-215-delete-override-*.inputs.json` para casos principales.
-- [ ] 6.4 Crear la matriz completa de fixtures obligatorios:
+- [x] 6.4 Crear la matriz completa de fixtures obligatorios:
   - `scrum-215-delete-not-found.inputs.json`
   - `scrum-215-delete-already-removed.inputs.json`
   - `scrum-215-delete-shared-active.inputs.json`
@@ -76,7 +76,7 @@
   - `scrum-215-delete-produccion-alias.inputs.json`
   - `scrum-215-delete-docuarchi-alias.inputs.json`
   - `scrum-215-delete-source-invalid-radicacion.inputs.json`
-- [ ] 6.5 Cada fixture debe documentar precondiciones de datos, permisos, HTTP esperado, codigo esperado, decision Allow/Deny y si es destructivo/disposable.
+- [x] 6.5 Cada fixture debe documentar precondiciones de datos, permisos, HTTP esperado, codigo esperado, decision Allow/Deny y si es destructivo/disposable.
 - [ ] 6.6 Ejecutar dry-run por fixture cuando la API/configuracion de login este disponible.
 - [ ] 6.7 Ejecutar E2E real solo con datos semilla descartables; documentar skips por fixture si no hay semilla segura.
 - [ ] 6.8 Si el agente no valida `expectedResponse` automaticamente, ampliar compatiblemente `contractValidator`, `businessRules`, `reporter` y tests.
@@ -91,10 +91,10 @@
 - [x] 7.6 Crear `SCRUM-215-Compatibilidad-Frontend-DeleteOverridePolicy.md`.
 - [x] 7.7 Crear `SCRUM-215-ADR-DeleteOverridePolicy.md`.
 - [x] 7.8 Actualizar `Arquitectura-Final/05-Matriz-Reglas-Prioridad-NoAmbiguedad.md` y ADR final.
-- [ ] 7.9 Expandir `SCRUM-215-DeleteOverridePolicy.md` con comparativa punto por punto contra el TIKET fuente.
-- [ ] 7.10 Expandir `SCRUM-215-E2E-Agent-DeleteOverridePolicy.md` con matriz completa, comandos, reportes generados, clasificacion E2E, precondiciones y skips.
-- [ ] 7.11 Actualizar `Arquitectura-Final/08-Pruebas-Criterios-Cierre-Delete.md` si aplica.
-- [ ] 7.12 Revisar/actualizar documentos agregados en el prompt fuente: implementacion detallada, pruebas generales, observabilidad general y compatibilidad SCRUM-237 si aplica.
+- [x] 7.9 Expandir `SCRUM-215-DeleteOverridePolicy.md` con comparativa punto por punto contra el TIKET fuente.
+- [x] 7.10 Expandir `SCRUM-215-E2E-Agent-DeleteOverridePolicy.md` con matriz completa, comandos, reportes generados, clasificacion E2E, precondiciones y skips.
+- [x] 7.11 Actualizar `Arquitectura-Final/08-Pruebas-Criterios-Cierre-Delete.md` si aplica.
+- [x] 7.12 Revisar/actualizar documentos agregados en el prompt fuente: implementacion detallada, pruebas generales, observabilidad general y compatibilidad SCRUM-237 si aplica.
 
 ## 8. Build and Validation
 
@@ -112,5 +112,5 @@
 - [x] 9.2 Mergear `MiApp.Services` PR 173.
 - [x] 9.3 Mergear `DocuArchi.Api` PR 135.
 - [x] 9.4 Mergear `DocuArchiCore` PR 329.
-- [ ] 9.5 No archivar hasta que OpenSpec y documentacion queden sincronizados con el TIKET fuente.
+- [x] 9.5 No archivar hasta que OpenSpec y documentacion queden sincronizados con el TIKET fuente.
 - [ ] 9.6 Ejecutar `opsxj:orchestrate:archive` solo despues de cerrar o aceptar formalmente las brechas E2E.
