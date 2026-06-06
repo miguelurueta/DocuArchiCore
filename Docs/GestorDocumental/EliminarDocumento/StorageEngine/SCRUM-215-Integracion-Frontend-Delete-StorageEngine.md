@@ -36,7 +36,7 @@ Se conserva la forma base:
       "Type": "Business",
       "Code": "DEL-BIZ-SHARED-ACTIVE",
       "Field": "shared",
-      "Message": "El documento tiene relaciones compartidas activas",
+      "Message": "Delete blocked by active shared relation",
       "UserMessage": "El documento tiene relaciones compartidas activas"
     }
   ]
@@ -45,8 +45,10 @@ Se conserva la forma base:
 
 ## Reglas de lectura frontend
 1. `message` es tecnico resumido.
-2. `errors[].Message` y `errors[].UserMessage` son texto usuario.
-3. `errors[].Code` es identificador estable para UX/soporte.
+2. `errors[].UserMessage` es el texto recomendado para mostrar al usuario.
+3. `errors[].Message` puede contener detalle tecnico seguro y sanitizado; no debe usarse como primera opcion de UX.
+4. `errors[].Code` es identificador estable para UX/soporte.
+5. `meta.RequestId` o `meta.requestId` debe mostrarse/copiarse en flujos de soporte cuando aplique.
 
 ## Mapping HTTP y meta.status
 1. `validation` -> `400`
@@ -54,6 +56,45 @@ Se conserva la forma base:
 3. `not_found` -> `404`
 4. `business` -> `409`
 5. `error` -> `500`
+
+## SCRUM-258 - Normalizacion de errores y contrato frontend
+
+SCRUM-258 no cambia el endpoint ni la forma base de `AppResponses`, pero si precisa la semantica de mensajes y confirma el contrato HTTP/MVC que consume el frontend.
+
+### Contrato HTTP efectivo
+
+| HTTP | Resultado backend | Lectura frontend |
+|---:|---|---|
+| `400` | `BadRequestObjectResult` | Validacion o feature flag deshabilitado; mostrar warning controlado. |
+| `404` | `NotFoundObjectResult` | Documento/relacion no encontrada; mostrar mensaje funcional. |
+| `403` | `ObjectResult` con `StatusCode = 403` | Permisos/ownership; mostrar error de autorizacion. |
+| `409` | `ObjectResult` con `StatusCode = 409` | Bloqueo funcional; mostrar warning o bloqueo de negocio. |
+| `500` | `ObjectResult` con `StatusCode = 500` | Error tecnico; mostrar mensaje controlado y requestId. |
+
+### Prioridad de mensaje para UI
+
+La UI debe resolver el texto visible en este orden:
+
+1. `errors[0].UserMessage`
+2. `errors[0].Message`, solo como fallback y asumiendo que backend ya lo sanitizo
+3. `message`, solo como fallback tecnico
+4. Mensaje generico local si no existe envelope
+
+No se debe mostrar `message` como texto principal cuando exista `UserMessage`.
+
+### Campos tecnicos que no deben guiar UX primaria
+
+| Campo | Uso correcto |
+|---|---|
+| `message` | Diagnostico resumido para logs/soporte; puede incluir `code` y `requestId`. |
+| `errors[].Message` | Detalle tecnico seguro, sanitizado; fallback secundario. |
+| `errors[].Code` | Seleccion de copy especifico, telemetria, soporte o reglas de UI. |
+| `meta.Status` | Clasificacion general del error. |
+| `meta.RequestId` | Correlacion con backend/logs. |
+
+### Sanitizacion esperada desde backend
+
+El backend debe redactar rutas Windows/Linux/UNC, SQL, passwords, bearer tokens, cookies, connection strings, stack traces y saltos de linea. Aun asi, el frontend no debe inferir ni renderizar rutas fisicas, SQL ni stack traces.
 
 ## Causales clave de negocio
 1. `DEL-BIZ-SHARED-ACTIVE`
@@ -99,15 +140,20 @@ Para UI, el mensaje debe venir de `errors[0].UserMessage`. No debe inferirse sol
 | `DELETE_SIGNED_DOCUMENT_BLOCKED` | 409 | `business` | `warning` | `errors[0].UserMessage` |
 | `DELETE_SIGNED_VERSIONS_BLOCKED` | 409 | `business` | `warning` | `errors[0].UserMessage` |
 | `DELETE_SNAPSHOT_INCONSISTENT` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DELETE_DB_CONCURRENCY_CONFLICT` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DELETE_DB_INCONSISTENT_STATE` | 409 | `business` | `warning` | `errors[0].UserMessage` |
+| `DELETE_DB_MUTATION_FAILED` | 500 | `error` | `error` | `errors[0].UserMessage` |
+| `DELETE_PHYSICAL_FAILED` | 500 | `error` | `error` | `errors[0].UserMessage` |
 | `DEL-FS-COMPENSATION-PERSISTED` | 409 | `business` | `warning` | `errors[0].UserMessage` |
 | `DEL-FS-COMPENSATION-FAILED` | 500 | `error` | `error` | `errors[0].UserMessage` |
-| `DEL-INT-UNEXPECTED` | 500 | `error` | `error` | `message` |
+| `DEL-INT-UNEXPECTED` | 500 | `error` | `error` | `errors[0].UserMessage` si existe; si no, mensaje generico local |
 
 ## Fallback estricto recomendado
 1. Si existe `errors[0].UserMessage`, usar ese valor.
-2. Si no existe `UserMessage`, usar `errors[0].Message`.
-3. Si no existe `errors[]`, usar `message`.
-4. Nunca mostrar rutas físicas ni stacktrace aunque vengan en `message`.
+2. Si no existe `UserMessage`, usar `errors[0].Message` solo como fallback.
+3. Si no existe `errors[]`, usar `message` solo como fallback tecnico.
+4. Si el fallback contiene rutas, SQL, stacktrace o tokens, reemplazar por mensaje generico local.
+5. Nunca mostrar rutas físicas ni stacktrace aunque vengan en `message`.
 
 ## SCRUM-251 - Impacto frontend
 
@@ -135,4 +181,4 @@ Si el frontend o herramientas de soporte inspeccionan `MutationReport`, pueden a
 | `DELETE_RESPONSE_ATTACHMENT_INCONSISTENT` | Warning/error segun mapping backend |
 | `DELETE_RESPONSE_ATTACHMENT_CLEANUP_FAILED` | Error transaccional; mostrar mensaje controlado de backend |
 
-La UI debe seguir usando `errors[0].UserMessage` cuando exista y no debe inferir rutas fisicas ni SQL desde `message`.
+La UI debe seguir usando `errors[0].UserMessage` cuando exista y no debe inferir rutas fisicas ni SQL desde `message` o `errors[0].Message`.

@@ -3,6 +3,7 @@ using DocuArchi.Api.Infrastructure.Features;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.GestorDocumental.EliminarDocumento;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento;
+using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Errors;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using MiApp.Services.Service.SessionHelper;
@@ -218,6 +219,68 @@ namespace TramiteDiasVencimiento.Tests
             var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(badRequest.Value);
             Assert.False(body.success);
             Assert.Equal("validation", body.meta?.Status);
+        }
+
+        [Fact]
+        public async Task ShouldReturnNotFound_WhenUseCaseReturnsNotFound()
+        {
+            var useCase = new Mock<IEliminarDocumentoUseCase>();
+            useCase.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRequest>()))
+                .ReturnsAsync(DeleteErrorResponseFactory.Build<StorageDeleteResult>(
+                    DeleteErrorCatalog.NotFound,
+                    "req-not-found",
+                    "idAlmacen",
+                    "No existe"));
+
+            var controller = BuildController(BuildValidClaimValidation().Object, useCase: useCase.Object);
+            var result = await controller.EliminarDocumento(123, "GAB1", "GD_PRODUCCION");
+
+            var notFound = Assert.IsType<NotFoundObjectResult>(result.Result);
+            var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(notFound.Value);
+            Assert.False(body.success);
+            Assert.Equal("not_found", body.meta?.Status);
+        }
+
+        [Fact]
+        public async Task ShouldReturnConflictObjectResult_WhenUseCaseReturnsConflict()
+        {
+            var useCase = new Mock<IEliminarDocumentoUseCase>();
+            useCase.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRequest>()))
+                .ReturnsAsync(DeleteErrorResponseFactory.Build<StorageDeleteResult>(
+                    DeleteErrorCatalog.AlreadyRemoved,
+                    "req-conflict",
+                    "idAlmacen",
+                    "Documento ya eliminado"));
+
+            var controller = BuildController(BuildValidClaimValidation().Object, useCase: useCase.Object);
+            var result = await controller.EliminarDocumento(123, "GAB1", "GD_PRODUCCION");
+
+            var conflict = Assert.IsType<ObjectResult>(result.Result);
+            var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(conflict.Value);
+            Assert.Equal(StatusCodes.Status409Conflict, conflict.StatusCode);
+            Assert.False(body.success);
+            Assert.Equal("business", body.meta?.Status);
+        }
+
+        [Fact]
+        public async Task ShouldReturnInternalServerErrorObjectResult_WhenUseCaseReturnsTechnicalError()
+        {
+            var useCase = new Mock<IEliminarDocumentoUseCase>();
+            useCase.Setup(x => x.ExecuteAsync(It.IsAny<StorageDeleteRequest>()))
+                .ReturnsAsync(DeleteErrorResponseFactory.Build<StorageDeleteResult>(
+                    DeleteErrorCatalog.DbMutationFailed,
+                    "req-error",
+                    "db",
+                    "Error DB"));
+
+            var controller = BuildController(BuildValidClaimValidation().Object, useCase: useCase.Object);
+            var result = await controller.EliminarDocumento(123, "GAB1", "GD_PRODUCCION");
+
+            var serverError = Assert.IsType<ObjectResult>(result.Result);
+            var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(serverError.Value);
+            Assert.Equal(StatusCodes.Status500InternalServerError, serverError.StatusCode);
+            Assert.False(body.success);
+            Assert.Equal("error", body.meta?.Status);
         }
 
         private static Mock<IClaimValidationService> BuildValidClaimValidation()

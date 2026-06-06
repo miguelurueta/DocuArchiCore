@@ -3,15 +3,44 @@
 ```mermaid
 classDiagram
     class DeleteDocumentoController {
-      +EliminarDocumento(long idAlmacen, string nombreGabinete, string sourceModule)
-      -BuildValidationResponse(...)
+      +EliminarDocumento(long idAlmacen, string? nombreGabinete, string? sourceModule)
+      -MapErrorResult(AppResponses~StorageDeleteResult~)
+      -ErrorResult(code, requestId, field, technicalDetail)
+    }
+
+    class DeleteHttpResultMapper {
+      +Map(ControllerBase, int, AppResponses~StorageDeleteResult~) ActionResult~AppResponses~StorageDeleteResult~~
     }
 
     class EliminarDocumentoUseCase {
       +ExecuteAsync(StorageDeleteRequest) AppResponses~StorageDeleteResult~
-      -MapErrorTypeToMetaStatus(...)
-      -MapMetaStatusToHttpStatus(...)
-      -SanitizeTechnicalMessage(...)
+    }
+
+    class DeleteErrorCatalog {
+      +All IReadOnlyCollection~DeleteErrorDescriptor~
+      +Resolve(string code) DeleteErrorDescriptor
+      +ResolveHttpStatus(string code) int
+    }
+
+    class DeleteErrorDescriptor {
+      +string Code
+      +string Type
+      +string Phase
+      +string TechnicalMessage
+      +string UserMessage
+      +string ProbableCause
+      +string SuggestedAction
+      +int HttpStatus
+      +string MetaStatus
+    }
+
+    class DeleteErrorResponseFactory {
+      +Build~T~(code, requestId, field, technicalDetail, data) AppResponses~T~
+      +BuildFromRestriction~T~(restrictionResult, requestId, technicalDetail) AppResponses~T~
+      +BuildFromTransaction~T~(transactionResult, requestId) AppResponses~T~
+      +ResolveHttpStatus(string code) int
+      +EnsureRequestId(string requestId) string
+      +Sanitize(string raw) string
     }
 
     class StorageDeleteRequest {
@@ -159,8 +188,13 @@ classDiagram
     }
 
     DeleteDocumentoController --> EliminarDocumentoUseCase
+    DeleteDocumentoController --> DeleteHttpResultMapper
+    DeleteDocumentoController --> DeleteErrorResponseFactory
     EliminarDocumentoUseCase --> StorageDeleteRequest
     EliminarDocumentoUseCase --> StorageDeleteRestrictionPipeline
+    EliminarDocumentoUseCase --> DeleteErrorResponseFactory
+    DeleteErrorResponseFactory --> DeleteErrorCatalog
+    DeleteErrorCatalog --> DeleteErrorDescriptor
     StorageDeleteRestrictionPipeline --> IStorageDeleteRestriction
     StorageDeleteRestrictionPipeline --> StorageDeleteRestrictionContext
     StorageDeleteRestrictionContext --> StorageDeleteSnapshot
