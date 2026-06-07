@@ -113,4 +113,4 @@
 - [x] 9.3 Mergear `DocuArchi.Api` PR 135.
 - [x] 9.4 Mergear `DocuArchiCore` PR 329.
 - [x] 9.5 No archivar hasta que OpenSpec y documentacion queden sincronizados con el TIKET fuente.
-- [ ] 9.6 Ejecutar `opsxj:orchestrate:archive` solo despues de validar/mergear la correccion final `IdUsuarioDa` y aprobar cierre operativo.
+- [x] 9.6 Ejecutar `opsxj:orchestrate:archive` solo despues de validar/mergear la correccion final `IdUsuarioDa` y aprobar cierre operativo.
