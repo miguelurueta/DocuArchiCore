@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenRadicadoInventoryAllow}}",
+    "nombreGabinete": "{{nombreGabineteRadicadoInventoryAllow}}",
+    "sourceModule": "PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-radicado-inventory-allow-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 200,
+    "success": true,
+    "code": "DELETE_OK",
+    "override": "Allow",
+    "requiredPermissionForUser": "MASTER_ELIMINAR_REGISTRO",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "inventario relacionado a radicado sin reglas previas bloqueantes",
+    "permissions": "MASTER_ELIMINAR_REGISTRO por gabinete",
+    "disposableSeed": true,
+    "destructive": true,
+    "seedRequired": true
+  },
+  "notes": [
+    "No ejecutar sin documento semilla disposable. Caso Allow destructivo."
+  ]
+}

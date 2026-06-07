@@ -1,5 +1,13 @@
 # SCRUM-238 - Correccion de relacion workflow en Delete StorageEngine
 
+## Nota De Vigencia SCRUM-239
+
+Este documento conserva la decision historica de SCRUM-238. La regla vigente
+posterior a SCRUM-239 reclasifica `DELETE_WORKFLOW_BLOCKED` como
+`NeverOverride`: `MASTER_ELIMINAR_REGISTRO` ya no permite eliminar desde un
+modulo externo cuando existe relacion workflow funcional. La fuente actual de
+decision de overrides es `SCRUM-215-DeleteOverridePolicy.md`.
+
 ## Objetivo
 
 Corregir el bloqueo `DELETE_WORKFLOW_BLOCKED` para que no dependa de
@@ -43,7 +51,7 @@ almacenamiento, no como responsabilidad del delete.
 | Fila workflow con `ID_IMAGEN` null/0 | Permite |
 | Fila workflow con `ID_IMAGEN` distinto al documento eliminado, origen `WORKFLOW` | Permite |
 | Fila workflow funcional, origen distinto a `WORKFLOW`, sin master gabinete | Bloquea `DELETE_WORKFLOW_BLOCKED` |
-| Fila workflow funcional, origen distinto a `WORKFLOW`, con `MASTER_ELIMINAR_REGISTRO` | Permite como override excepcional |
+| Fila workflow funcional, origen distinto a `WORKFLOW`, con `MASTER_ELIMINAR_REGISTRO` | Historico SCRUM-238: permitia como override excepcional; vigente SCRUM-239: bloquea `DELETE_WORKFLOW_BLOCKED` |
 | Documento principal workflow sin sustituto | Bloquea `DELETE_WORKFLOW_BLOCKED` |
 | Documento principal con sustituto, origen distinto a `WORKFLOW` | Bloquea `DELETE_WORKFLOW_BLOCKED` |
 | Documento principal con sustituto, origen `WORKFLOW` | Permite y agenda update transaccional |
@@ -62,7 +70,8 @@ Decision implementada:
 - `sourceModule!=WORKFLOW` + relacion funcional workflow + sin
   `MASTER_ELIMINAR_REGISTRO`: bloquea `DELETE_WORKFLOW_BLOCKED`.
 - `sourceModule!=WORKFLOW` + relacion funcional workflow + con
-  `MASTER_ELIMINAR_REGISTRO`: permite como override excepcional de gabinete.
+  `MASTER_ELIMINAR_REGISTRO`: historico SCRUM-238 permitia como override
+  excepcional; vigente SCRUM-239 bloquea `DELETE_WORKFLOW_BLOCKED`.
 - Documento principal sin sustituto mantiene bloqueo aun dentro de `WORKFLOW`.
 
 ## Actualizacion Transaccional

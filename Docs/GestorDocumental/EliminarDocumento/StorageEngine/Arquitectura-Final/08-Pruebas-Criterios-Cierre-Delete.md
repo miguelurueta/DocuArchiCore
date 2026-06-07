@@ -8,7 +8,7 @@
 5. Falla de persistencia retorna `DEL-FS-COMPENSATION-FAILED`.
 6. Relacion workflow funcional desde `GD_PRODUCCION` bloquea con `DELETE_WORKFLOW_BLOCKED`.
 7. Relacion workflow funcional desde `DA_CONSULTA_LIBRE` bloquea con `DELETE_WORKFLOW_BLOCKED`.
-8. Relacion workflow funcional desde modulo externo con `MASTER_ELIMINAR_REGISTRO` permite continuar.
+8. Relacion workflow funcional desde modulo externo con `MASTER_ELIMINAR_REGISTRO` bloquea con `DELETE_WORKFLOW_BLOCKED` para SCRUM-239; workflow queda `NeverOverride`.
 9. Documento principal workflow con sustituto desde `WORKFLOW` actualiza `dat_adic_tar{nombreRuta}.ID_IMAGEN`.
 10. Documento principal workflow sin sustituto bloquea con `DELETE_WORKFLOW_BLOCKED`.
 
@@ -79,6 +79,49 @@ Evidencia:
 - Fase fisica: `DELETE_PHYSICAL_OK`.
 
 Pendiente para cierre total: evidencia integration/E2E con MySQL/Testcontainers o skip explicito por disponibilidad de Docker.
+
+## SCRUM-239 - Evidencia DeleteOverridePolicy
+
+### Validacion implementada
+
+| Validacion | Resultado |
+|---|---|
+| Build `MiApp.Services` | Passed, 157 warnings historicos, 0 errores. |
+| Build `DocuArchi.Api` | Passed, 172 warnings historicos, 0 errores. |
+| Build `DocuArchiCore.sln` | Passed, 8 warnings historicos, 0 errores. |
+| Tests focalizados override/rules/delete | Passed, 38/38. |
+| Tests internos `Tools/e2e-agent` | Passed, 79/79. |
+| OpenSpec strict | Passed; telemetria PostHog fallo por red restringida, no por validacion. |
+| Dry-run E2E Agent matriz completa | Passed, 31/31 fixtures, login OK, Swagger OK, 0 inputs faltantes. |
+| E2E real seguro `DELETE_NOT_FOUND` | Passed, HTTP 404, `DELETE_NOT_FOUND`, `meta.Status=not_found`. |
+| E2E real concurrente `DELETE_ALREADY_REMOVED` | Passed, `idAlmacen=16138`, HTTP `200` x1, `409` x1, `404` x3; log API confirma `DELETE_ALREADY_REMOVED`. |
+| E2E real concurrente multi-id `DELETE_OK` | Passed, `idAlmacen=16130..16137`, gabinete `CONTABIL`, `sourceModule=WORKFLOW`, HTTP `200` x8, `0` errores, `0` timeouts, `0` 500. |
+| E2E real allow `DELETE_RADICADO_INVENTORY_BLOCKED` | Passed, `idAlmacen=14831`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`, HTTP `200`, `DELETE_OK`; log API confirma `overrideGranted=True` con `MASTER_ELIMINAR_REGISTRO`. |
+| E2E real allow `DELETE_SIGNED_DOCUMENT_BLOCKED` | Passed, `idAlmacen=15303`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`, HTTP `200`, `DELETE_OK`; log API confirma `overrideGranted=True` con `gd.firma.master.elimina.documento`. |
+| E2E real allow `DELETE_SIGNED_VERSIONS_BLOCKED` | Passed, `idAlmacen=15353`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`, HTTP `200`, `DELETE_OK`; log API confirma `overrideGranted=True` con `gd.firma.master.elimina.documento`. |
+
+### Matriz E2E obligatoria
+
+La matriz completa queda materializada en `Tools/e2e-agent/fixtures/scrum-215-delete-*.inputs.json`.
+
+| Grupo | Cobertura | Estado |
+|---|---|---|
+| Errores base | not found, already removed, shared active, produccion/radicado active | Ejecutado con API local y semillas manuales/controladas. |
+| Workflow | produccion/docuarchi bloqueados, owner allow/deny | Workflow `NeverOverride` validado; concurrencia multi-id WORKFLOW ejecutada con `DELETE_OK` sobre `16130..16137`; owner deny validado con `15514`. |
+| Override radicado/inventario | deny, allow, modulo incorrecto | Allow ejecutado con `14831`; deny validado con semillas manuales. |
+| Override firma | documento firmado y versiones firmadas allow/deny/master incorrecto | Allow ejecutado con `15303` y `15353`; deny validado con semillas manuales. |
+| No override | expediente, snapshot inconsistente, sourceModule invalido | Ejecutado con API local y semillas manuales/controladas. |
+| Autorizacion base | DocuArchi permisos, aliases de modulo | Permisos gabinete/owner validados; aliases conservan cobertura por fixtures/dry-run. |
+
+### Criterio de cierre SCRUM-239
+
+1. `DELETE_WORKFLOW_BLOCKED` debe permanecer no anulable por cualquier permiso.
+2. `MASTER_ELIMINAR_REGISTRO` solo anula `DELETE_RADICADO_INVENTORY_BLOCKED` desde `PRODUCCION`.
+3. `gd.firma.master.elimina.documento` solo anula `DELETE_SIGNED_DOCUMENT_BLOCKED` y `DELETE_SIGNED_VERSIONS_BLOCKED`.
+4. `DeleteOwnershipRule` y `DeleteDocuarchiGabinetePermissionRule` siguen siendo autorizacion base.
+5. La concurrencia same-id debe responder sin 500 ni timeout y puede producir combinacion esperada `DELETE_OK`/`DELETE_ALREADY_REMOVED`/`DELETE_NOT_FOUND`.
+6. La concurrencia multi-id debe permitir eliminaciones paralelas independientes sin bloqueo cruzado ni regresion transaccional.
+7. No se debe archivar OpenSpec hasta validar/mergear la correccion final `IdUsuarioDa` de `DeleteOverridePolicy` y aprobar cierre operativo.
 
 ## SCRUM-258 - Evidencia de normalización de errores
 

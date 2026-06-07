@@ -199,3 +199,89 @@ The change MUST provide explicit E2E fixtures for observable delete override sce
 - **WHEN** an E2E fixture expects HTTP 200 / delete success
 - **THEN** the fixture identifies disposable seed data
 - **AND** execution is skipped or documented if safe seed data is unavailable
+
+### Requirement: Complete E2E matrix from source document
+
+The OpenSpec change MUST track the full E2E Agent matrix required by `SCRUM-215-Prompt-Implementacion-DeleteOverridePolicy.md`.
+
+#### Scenario Outline: Required E2E fixture is declared
+
+- **WHEN** the E2E Agent fixture matrix is reviewed
+- **THEN** fixture `<fixture>` exists or is explicitly marked pending with reason
+- **AND** the fixture describes scenario `<scenario>`
+- **AND** it defines source module `<sourceModule>`
+- **AND** it declares expected HTTP `<httpStatus>`
+- **AND** it declares expected code `<expectedCode>`
+- **AND** it declares override decision `<overrideDecision>`
+
+Examples:
+
+| fixture | scenario | sourceModule | httpStatus | expectedCode | overrideDecision |
+|---|---|---|---|---|---|
+| `scrum-215-delete-not-found.inputs.json` | Documento inexistente | `PRODUCCION` | `404` | `DELETE_NOT_FOUND` | `Deny` |
+| `scrum-215-delete-already-removed.inputs.json` | Documento ya eliminado | `PRODUCCION` | `409` | `DELETE_ALREADY_REMOVED` | `Deny` |
+| `scrum-215-delete-shared-active.inputs.json` | Compartido activo | `PRODUCCION` | `409` | `DEL-BIZ-SHARED-ACTIVE` | `Deny` |
+| `scrum-215-delete-production-radicado-active.inputs.json` | Produccion + radicado activo | `PRODUCCION` | `409` | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | `Deny` |
+| `scrum-215-delete-workflow-blocked-produccion.inputs.json` | Workflow activo desde produccion | `PRODUCCION` | `409` | `DELETE_WORKFLOW_BLOCKED` | `Deny` |
+| `scrum-215-delete-workflow-blocked-docuarchi.inputs.json` | Workflow activo desde DocuArchi | `DOCUARCHI` | `409` | `DELETE_WORKFLOW_BLOCKED` | `Deny` |
+| `scrum-215-delete-radicado-inventory-deny.inputs.json` | Inventario/radicado sin master | `PRODUCCION` | `409` | `DELETE_RADICADO_INVENTORY_BLOCKED` | `Deny` |
+| `scrum-215-delete-radicado-inventory-allow.inputs.json` | Inventario/radicado con master | `PRODUCCION` | `200` | `DELETE_OK` | `Allow` |
+| `scrum-215-delete-radicado-inventory-docuarchi-deny.inputs.json` | Inventario/radicado modulo incorrecto | `DOCUARCHI` | `409/403` | `no debe permitir override` | `Deny` |
+| `scrum-215-delete-expediente-blocked-master.inputs.json` | Expediente cerrado con master | `PRODUCCION` | `409` | `DELETE_EXPEDIENTE_BLOCKED` | `Deny` |
+| `scrum-215-delete-expediente-blocked-firma.inputs.json` | Expediente cerrado con permiso firma | `PRODUCCION` | `409` | `DELETE_EXPEDIENTE_BLOCKED` | `Deny` |
+| `scrum-215-delete-signed-document-deny.inputs.json` | Documento firmado sin firma master | `PRODUCCION` | `409` | `DELETE_SIGNED_DOCUMENT_BLOCKED` | `Deny` |
+| `scrum-215-delete-signed-document-allow.inputs.json` | Documento firmado con firma master | `PRODUCCION` | `200` | `DELETE_OK` | `Allow` |
+| `scrum-215-delete-signed-document-master-deny.inputs.json` | Documento firmado con master registro | `PRODUCCION` | `409` | `DELETE_SIGNED_DOCUMENT_BLOCKED` | `Deny` |
+| `scrum-215-delete-signed-versions-deny.inputs.json` | Versiones firmadas sin firma master | `PRODUCCION` | `409` | `DELETE_SIGNED_VERSIONS_BLOCKED` | `Deny` |
+| `scrum-215-delete-signed-versions-allow.inputs.json` | Versiones firmadas con firma master | `PRODUCCION` | `200` | `DELETE_OK` | `Allow` |
+| `scrum-215-delete-signed-versions-master-deny.inputs.json` | Versiones firmadas con master registro | `PRODUCCION` | `409` | `DELETE_SIGNED_VERSIONS_BLOCKED` | `Deny` |
+| `scrum-215-delete-snapshot-inconsistent.inputs.json` | Snapshot inconsistente | `PRODUCCION` | `409` | `DELETE_SNAPSHOT_INCONSISTENT` | `Deny` |
+| `scrum-215-delete-workflow-owner-allow.inputs.json` | WORKFLOW owner login match | `WORKFLOW` | `200` | `DELETE_OK` | `No aplica` |
+| `scrum-215-delete-workflow-owner-deny.inputs.json` | WORKFLOW no owner sin master | `WORKFLOW` | `403` | `DELETE_FORBIDDEN_OWNER` | `No aplica` |
+| `scrum-215-delete-docuarchi-eliminar-registro.inputs.json` | DOCUARCHI permiso normal | `DOCUARCHI` | `200` | `DELETE_OK` | `No aplica` |
+| `scrum-215-delete-docuarchi-master.inputs.json` | DOCUARCHI master registro | `DOCUARCHI` | `200` | `DELETE_OK` | `No aplica` |
+| `scrum-215-delete-docuarchi-no-idusuario.inputs.json` | DOCUARCHI sin IdUsuarioDa | `DOCUARCHI` | `403` | `DELETE_FORBIDDEN_OWNER` | `No aplica` |
+| `scrum-215-delete-docuarchi-no-gabinete-permission.inputs.json` | DOCUARCHI sin permiso gabinete | `DOCUARCHI` | `403` | `DELETE_FORBIDDEN_OWNER` | `No aplica` |
+| `scrum-215-delete-produccion-alias.inputs.json` | Alias legacy produccion | `GD_PRODUCCION` | `same-as-produccion` | `normalizado` | `Compat` |
+| `scrum-215-delete-docuarchi-alias.inputs.json` | Alias legacy DocuArchi | `DA_CONSULTA_LIBRE` | `same-as-docuarchi` | `normalizado` | `Compat` |
+| `scrum-215-delete-source-invalid-radicacion.inputs.json` | Modulo invalido | `RADICACION` | `400` | `DELETE_RUNTIME_INVALID` | `Deny` |
+
+### Requirement: E2E execution evidence
+
+E2E execution evidence MUST separate agent unit validation, dry-run planning and destructive real execution.
+
+#### Scenario: Agent suite evidence is available
+
+- **WHEN** SCRUM-239 validation is reviewed
+- **THEN** `npm.cmd --prefix Tools/e2e-agent test` result is recorded
+- **AND** failures are reported before archive
+
+#### Scenario: Dry-run cannot authenticate
+
+- **WHEN** dry-run cannot authenticate against local API
+- **THEN** the report path and failure reason are documented
+- **AND** no mutation is treated as executed
+- **AND** the archive remains blocked unless the E2E gap is formally accepted
+
+#### Scenario: Real E2E skipped for missing disposable seed
+
+- **WHEN** a real E2E delete scenario lacks disposable seed data
+- **THEN** the fixture is marked skipped with reason
+- **AND** the expected preconditions are documented
+- **AND** no successful delete is executed against non-disposable data
+
+### Requirement: Technical documentation compliance
+
+StorageEngine documentation MUST be audit-ready against the source ticket.
+
+#### Scenario: Documentation maps source requirements to artifacts
+
+- **WHEN** `Docs/GestorDocumental/EliminarDocumento/StorageEngine/SCRUM-215-DeleteOverridePolicy.md` is reviewed
+- **THEN** it includes objective, surgical scope, base authorization vs override, decision diagram, policy contract, default deny, `NeverOverride`, DI and residual risks
+- **AND** it includes a compliance table against `SCRUM-215-Prompt-Implementacion-DeleteOverridePolicy.md`
+
+#### Scenario: E2E documentation is complete
+
+- **WHEN** `SCRUM-215-E2E-Agent-DeleteOverridePolicy.md` is reviewed
+- **THEN** it lists all required fixtures
+- **AND** it lists preconditions, commands, expected response, report paths, classifications and skipped reasons

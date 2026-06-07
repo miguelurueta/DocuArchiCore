@@ -10,10 +10,8 @@ flowchart TD
     C -- no --> D{Hay fila funcional\ndat_adic_tar nombreRuta}
     D -- no --> Z
     D -- yes --> E{sourceModule = WORKFLOW}
-    E -- no --> F{MASTER_ELIMINAR_REGISTRO}
-    F -- no --> F1[Block DELETE_WORKFLOW_BLOCKED\nrelacion workflow desde modulo externo]
-    F -- yes --> G{Documento principal}
-    E -- yes --> G
+    E -- no --> F1[Block DELETE_WORKFLOW_BLOCKED\nrelacion workflow desde modulo externo]
+    E -- yes --> G{Documento principal}
     G -- no --> Z
     G -- yes --> H{Tiene sustituto}
     H -- no --> H1[Block DELETE_WORKFLOW_BLOCKED\nprincipal sin sustituto]
@@ -23,6 +21,6 @@ flowchart TD
 ## Decisiones SCRUM-238
 1. `logdocuarchi.ID_TAREA_WF` no bloquea por si solo.
 2. La fila funcional en `dat_adic_tar{nombreRuta}` confirma que el documento pertenece a workflow.
-3. Si el origen no es `WORKFLOW`, se bloquea salvo `MASTER_ELIMINAR_REGISTRO`.
+3. Si el origen no es `WORKFLOW`, se bloquea. Desde SCRUM-239 `MASTER_ELIMINAR_REGISTRO` no anula `DELETE_WORKFLOW_BLOCKED`.
 4. Si el origen es `WORKFLOW`, continua la regla de principal/sustituto.
 5. Documento principal sin sustituto bloquea siempre.

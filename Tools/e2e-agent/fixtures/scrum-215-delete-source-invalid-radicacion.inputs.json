@@ -1,0 +1,31 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenSourceInvalidRadicacion}}",
+    "nombreGabinete": "{{nombreGabineteSourceInvalidRadicacion}}",
+    "sourceModule": "RADICACION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-source-invalid-radicacion-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 400,
+    "success": false,
+    "code": "DELETE_RUNTIME_INVALID",
+    "metaStatus": "validation",
+    "override": "Deny",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "cualquiera",
+    "permissions": "cualquiera",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "RADICACION es modulo oficial de auditoria/radicacion, pero invalido para Delete."
+  ]
+}

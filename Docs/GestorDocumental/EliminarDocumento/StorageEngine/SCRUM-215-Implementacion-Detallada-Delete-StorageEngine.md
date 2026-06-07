@@ -42,9 +42,9 @@ Esta matriz define la jerarquia funcional esperada para las reglas de eliminacio
 | Radicado produccion activo | `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE` | bloquea | no aplica | no aplica | Recomendado: ninguno |
 | Ownership / permiso modulo | `DELETE_FORBIDDEN_OWNER` | requiere `GA_ELIMINA_DOCUMENTOS` | owner o `MASTER_ELIMINAR_REGISTRO` | permiso gabinete | Si, segun modulo |
 | Permiso gabinete DocuArchi | `DELETE_FORBIDDEN_OWNER` | no aplica | no aplica | `ELIMINAR_REGISTRO` o `MASTER_ELIMINAR_REGISTRO` | Si |
-| Relacion workflow funcional desde modulo externo | `DELETE_WORKFLOW_BLOCKED` | bloquea si hay fila en `dat_adic_tar{nombreRuta}` | no aplica | bloquea si hay fila en `dat_adic_tar{nombreRuta}` | `MASTER_ELIMINAR_REGISTRO` por gabinete |
+| Relacion workflow funcional desde modulo externo | `DELETE_WORKFLOW_BLOCKED` | bloquea si hay fila en `dat_adic_tar{nombreRuta}` | no aplica | bloquea si hay fila en `dat_adic_tar{nombreRuta}` | Ninguno desde SCRUM-239; `NeverOverride` |
 | Documento principal workflow sin sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea | bloquea | bloquea | Ninguno |
-| Documento principal workflow con sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea si origen no es `WORKFLOW` | permite y reemplaza | bloquea si origen no es `WORKFLOW` | `MASTER_ELIMINAR_REGISTRO` solo para origen externo; en `WORKFLOW` aplica flujo normal |
+| Documento principal workflow con sustituto | `DELETE_WORKFLOW_BLOCKED` | bloquea si origen no es `WORKFLOW` | permite y reemplaza | bloquea si origen no es `WORKFLOW` | Ninguno desde SCRUM-239; en `WORKFLOW` aplica flujo normal |
 | Inventario/radicado | `DELETE_RADICADO_INVENTORY_BLOCKED` | bloquea | no aplica | no aplica | `MASTER_ELIMINAR_REGISTRO` |
 | Expediente cerrado | `DELETE_EXPEDIENTE_BLOCKED` | bloquea | bloquea | bloquea | Recomendado: ninguno |
 | Documento firmado | `DELETE_SIGNED_DOCUMENT_BLOCKED` | bloquea | bloquea | bloquea | `gd.firma.master.elimina.documento` |
@@ -60,10 +60,10 @@ La eliminacion se decide en dos planos: primero las restricciones globales de in
    `DELETE_NOT_FOUND`, `DELETE_ALREADY_REMOVED`, `DEL-BIZ-SHARED-ACTIVE`, `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`, `DELETE_EXPEDIENTE_BLOCKED`, `DELETE_SNAPSHOT_INCONSISTENT`, `DELETE_DB_INCONSISTENT_STATE`.
 2. Reglas anulables solo por permiso especializado:
    `DELETE_SIGNED_DOCUMENT_BLOCKED` y `DELETE_SIGNED_VERSIONS_BLOCKED` solo con `gd.firma.master.elimina.documento`.
-3. Reglas anulables por master de gabinete:
-   ownership `WORKFLOW`, permisos de `DOCUARCHI`, `DELETE_RADICADO_INVENTORY_BLOCKED` en `PRODUCCION`, y relacion workflow funcional desde modulo externo.
+3. Reglas autorizables por master de gabinete:
+   ownership `WORKFLOW`, permisos de `DOCUARCHI` y `DELETE_RADICADO_INVENTORY_BLOCKED` en `PRODUCCION`.
 4. Regla workflow con jerarquia superior al modulo:
-   si existe fila funcional en `dat_adic_tar{nombreRuta}`, el documento pertenece al estado de una tarea workflow. Por defecto solo `sourceModule=WORKFLOW` puede eliminarlo. `PRODUCCION` y `DOCUARCHI` quedan bloqueados salvo `MASTER_ELIMINAR_REGISTRO`.
+   si existe fila funcional en `dat_adic_tar{nombreRuta}`, el documento pertenece al estado de una tarea workflow. Por defecto solo `sourceModule=WORKFLOW` puede eliminarlo cuando la propia regla workflow lo permite. `PRODUCCION` y `DOCUARCHI` quedan bloqueados y `MASTER_ELIMINAR_REGISTRO` no anula `DELETE_WORKFLOW_BLOCKED` desde SCRUM-239.
 
 ### Correccion SCRUM-238: bloqueo workflow funcional
 
@@ -93,18 +93,18 @@ Flujo actualizado:
    delete. Si el update falla, se hace rollback completo.
 9. Si existe fila funcional en `dat_adic_tar{nombreRuta}` y el origen no es
    `WORKFLOW`, se bloquea `DELETE_WORKFLOW_BLOCKED` para evitar que otro modulo
-   rompa la referencia de la tarea. Solo `MASTER_ELIMINAR_REGISTRO` por gabinete
-   permite este override excepcional.
+   rompa la referencia de la tarea. Desde SCRUM-239 este bloqueo queda
+   clasificado como `NeverOverride`; ningun permiso lo anula.
 
 Decisiones:
 
 - Sin fila funcional en `dat_adic_tar{nombreRuta}`: permite.
 - Documento no principal workflow desde `WORKFLOW`: permite.
 - Documento no principal workflow desde modulo externo: bloquea
-  `DELETE_WORKFLOW_BLOCKED`, salvo `MASTER_ELIMINAR_REGISTRO`.
+  `DELETE_WORKFLOW_BLOCKED`; `MASTER_ELIMINAR_REGISTRO` no lo anula desde SCRUM-239.
 - Documento principal sin sustituto: bloquea `DELETE_WORKFLOW_BLOCKED`.
 - Documento principal con sustituto desde origen distinto a `WORKFLOW`: bloquea
-  `DELETE_WORKFLOW_BLOCKED`, salvo `MASTER_ELIMINAR_REGISTRO`.
+  `DELETE_WORKFLOW_BLOCKED`; `MASTER_ELIMINAR_REGISTRO` no lo anula desde SCRUM-239.
 - Documento principal con sustituto desde `WORKFLOW`: permite y reemplaza
   `dat_adic_tar{nombreRuta}.ID_IMAGEN` dentro de la transaccion.
 - Identificadores dinamicos invalidos: bloquea `DELETE_RUNTIME_INVALID`.
@@ -113,7 +113,7 @@ Decisiones:
 
 - `GA_ELIMINA_DOCUMENTOS`: autoriza eliminacion desde `PRODUCCION`; no anula restricciones de negocio, firma o integridad.
 - `ELIMINAR_REGISTRO=1`: autoriza eliminacion desde `DOCUARCHI`; no anula restricciones de negocio, firma o integridad.
-- `MASTER_ELIMINAR_REGISTRO=1`: actua como master de gabinete; puede saltar ownership en `WORKFLOW`, autorizar `DOCUARCHI`, saltar `DELETE_RADICADO_INVENTORY_BLOCKED` en `PRODUCCION` y permitir eliminacion excepcional desde modulos externos cuando el documento tiene relacion workflow funcional.
+- `MASTER_ELIMINAR_REGISTRO=1`: actua como master de gabinete; puede saltar ownership en `WORKFLOW`, autorizar `DOCUARCHI` y saltar `DELETE_RADICADO_INVENTORY_BLOCKED` en `PRODUCCION`. Desde SCRUM-239 no anula `DELETE_WORKFLOW_BLOCKED`.
 - `gd.firma.master.elimina.documento`: permiso especifico para saltar bloqueos por firma digital.
 
 ### Bloqueos no anulables por permisos de gabinete
@@ -124,14 +124,15 @@ Los siguientes bloqueos no deben ser anulados por `ELIMINAR_REGISTRO` ni por `MA
 - `DELETE_ALREADY_REMOVED`
 - `DEL-BIZ-SHARED-ACTIVE`
 - `DEL-BIZ-PRODUCTION-RADICADO-ACTIVE`
+- `DELETE_WORKFLOW_BLOCKED`
 - `DELETE_EXPEDIENTE_BLOCKED`
 - `DELETE_SNAPSHOT_INCONSISTENT`
 - `DELETE_DB_INCONSISTENT_STATE`
 
-`DELETE_WORKFLOW_BLOCKED` es parcialmente anulable: no se anula cuando el
-documento principal workflow no tiene sustituto; si el bloqueo se origina por
-intento de eliminacion desde modulo externo, `MASTER_ELIMINAR_REGISTRO` puede
-habilitar el override excepcional.
+Nota SCRUM-239: este documento historicamente describia
+`DELETE_WORKFLOW_BLOCKED` como parcialmente anulable. La decision vigente lo
+reclasifica como `NeverOverride`. Si el bloqueo se origina por workflow, la
+salida esperada es Deny aunque el usuario tenga `MASTER_ELIMINAR_REGISTRO`.
 
 ## Componentes creados
 

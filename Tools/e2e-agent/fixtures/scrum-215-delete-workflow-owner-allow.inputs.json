@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenWorkflowOwnerAllow}}",
+    "nombreGabinete": "{{nombreGabineteWorkflowOwnerAllow}}",
+    "sourceModule": "WORKFLOW"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-workflow-owner-allow-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 200,
+    "success": true,
+    "code": "DELETE_OK",
+    "override": "No aplica",
+    "requiredPermissionForUser": "owner login match",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "documento WORKFLOW eliminable por owner sin reglas previas bloqueantes",
+    "permissions": "owner login match",
+    "disposableSeed": true,
+    "destructive": true,
+    "seedRequired": true
+  },
+  "notes": [
+    "Autorizacion base, no override. No ejecutar sin semilla disposable."
+  ]
+}

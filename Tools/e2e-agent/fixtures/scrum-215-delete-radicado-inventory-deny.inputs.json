@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenRadicadoInventoryDeny}}",
+    "nombreGabinete": "{{nombreGabineteRadicadoInventoryDeny}}",
+    "sourceModule": "PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-radicado-inventory-deny-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 409,
+    "success": false,
+    "code": "DELETE_RADICADO_INVENTORY_BLOCKED",
+    "metaStatus": "business",
+    "override": "Deny",
+    "requiredPermissionForUser": "none",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "inventario relacionado a radicado",
+    "permissions": "sin MASTER_ELIMINAR_REGISTRO",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "Caso deny de override real."
+  ]
+}

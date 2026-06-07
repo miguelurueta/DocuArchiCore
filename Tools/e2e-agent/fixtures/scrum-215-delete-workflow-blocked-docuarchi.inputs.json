@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenWorkflowBlockedDocuarchi}}",
+    "nombreGabinete": "{{nombreGabineteWorkflowBlockedDocuarchi}}",
+    "sourceModule": "DOCUARCHI"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-workflow-blocked-docuarchi-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 409,
+    "success": false,
+    "code": "DELETE_WORKFLOW_BLOCKED",
+    "metaStatus": "business",
+    "override": "Deny",
+    "requiredPermissionForUser": "gd.firma.master.elimina.documento",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "relacion workflow funcional",
+    "permissions": "gd.firma.master.elimina.documento",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "NeverOverride: DELETE_WORKFLOW_BLOCKED no debe anularse desde DOCUARCHI."
+  ]
+}

@@ -18,7 +18,7 @@
 
 ## ADR-05: Relacion workflow como restriccion superior al modulo
 - Decisión: cuando existe fila funcional en `dat_adic_tar{nombreRuta}`, el documento se considera parte del estado de una tarea workflow.
-- Consecuencia: `GD_PRODUCCION` y `DA_CONSULTA_LIBRE` no pueden eliminarlo salvo `MASTER_ELIMINAR_REGISTRO`.
+- Consecuencia: `GD_PRODUCCION` y `DA_CONSULTA_LIBRE` no pueden eliminarlo; desde SCRUM-239 `DELETE_WORKFLOW_BLOCKED` queda `NeverOverride`.
 - Motivo: evitar que un modulo externo elimine el archivo y deje `WORKFLOW` apuntando a un `ID_IMAGEN` inexistente o sin reemplazo transaccional.
 
 ## ADR-06: `logdocuarchi` es pista, no fuente funcional workflow

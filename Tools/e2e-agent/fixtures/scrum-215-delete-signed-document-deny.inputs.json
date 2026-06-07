@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenSignedDocumentDeny}}",
+    "nombreGabinete": "{{nombreGabineteSignedDocumentDeny}}",
+    "sourceModule": "PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-signed-document-deny-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 409,
+    "success": false,
+    "code": "DELETE_SIGNED_DOCUMENT_BLOCKED",
+    "metaStatus": "business",
+    "override": "Deny",
+    "requiredPermissionForUser": "none",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "documento firmado",
+    "permissions": "sin gd.firma.master.elimina.documento",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "Caso deny de override de firma."
+  ]
+}

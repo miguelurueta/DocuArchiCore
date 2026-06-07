@@ -14,7 +14,10 @@ namespace TramiteDiasVencimiento.Tests
         public async Task CanOverrideAsync_ShouldAllowRadicadoInventory_WhenProduccionAndMasterDeleteByGabinete()
         {
             var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
-            provider.Setup(x => x.HasMasterDeleteByGabineteAsync(25, "GAB1", "DA", default))
+            long idUsuarioDa = 4;
+            provider.Setup(x => x.TryGetIdUsuarioDa(out idUsuarioDa))
+                .Returns(true);
+            provider.Setup(x => x.HasMasterDeleteByGabineteAsync(4, "GAB1", "DA", default))
                 .ReturnsAsync(true);
 
             var policy = BuildPolicy(provider);
@@ -25,7 +28,32 @@ namespace TramiteDiasVencimiento.Tests
             Assert.True(result.Allowed);
             Assert.Equal(DeleteSourceModuleCatalog.Produccion, result.SourceModule);
             Assert.Equal(DeletePermissionCode.MasterEliminarRegistro, result.PermissionCode);
-            provider.Verify(x => x.HasMasterDeleteByGabineteAsync(25, "GAB1", "DA", default), Times.Once);
+            provider.Verify(x => x.TryGetIdUsuarioDa(out idUsuarioDa), Times.Once);
+            provider.Verify(x => x.HasMasterDeleteByGabineteAsync(4, "GAB1", "DA", default), Times.Once);
+        }
+
+        [Fact]
+        public async Task CanOverrideAsync_ShouldDenyRadicadoInventory_WhenIdUsuarioDaClaimIsMissing()
+        {
+            var provider = new Mock<IStorageDeleteRestrictionDataProvider>();
+            long idUsuarioDa = 0;
+            provider.Setup(x => x.TryGetIdUsuarioDa(out idUsuarioDa))
+                .Returns(false);
+
+            var policy = BuildPolicy(provider);
+            var result = await policy.CanOverrideAsync(
+                DeleteRestrictionCode.RadicadoInventoryBlocked,
+                BuildContext(sourceModule: "GD_PRODUCCION"));
+
+            Assert.False(result.Allowed);
+            Assert.Equal("id_usuario_da_required", result.Reason);
+            provider.Verify(x => x.TryGetIdUsuarioDa(out idUsuarioDa), Times.Once);
+            provider.Verify(x => x.HasMasterDeleteByGabineteAsync(
+                    It.IsAny<long>(),
+                    It.IsAny<string>(),
+                    It.IsAny<string>(),
+                    default),
+                Times.Never);
         }
 
         [Fact]

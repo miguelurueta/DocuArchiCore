@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenSnapshotInconsistent}}",
+    "nombreGabinete": "{{nombreGabineteSnapshotInconsistent}}",
+    "sourceModule": "PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-snapshot-inconsistent-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 409,
+    "success": false,
+    "code": "DELETE_SNAPSHOT_INCONSISTENT",
+    "metaStatus": "business",
+    "override": "Deny",
+    "requiredPermissionForUser": "any",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "snapshot inconsistente",
+    "permissions": "cualquiera",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "NeverOverride: snapshot inconsistente no debe anularse."
+  ]
+}

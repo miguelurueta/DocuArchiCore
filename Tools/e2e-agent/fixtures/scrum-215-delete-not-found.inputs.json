@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenInexistente}}",
+    "nombreGabinete": "{{nombreGabineteBase}}",
+    "sourceModule": "PRODUCCION"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-not-found-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 404,
+    "success": false,
+    "code": "DELETE_NOT_FOUND",
+    "metaStatus": "not_found",
+    "override": "Deny",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "documento inexistente",
+    "permissions": "cualquiera",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "NeverOverride: DELETE_NOT_FOUND no debe permitir override.",
+    "No debe mutar DB ni filesystem."
+  ]
+}

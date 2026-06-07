@@ -1,0 +1,32 @@
+{
+  "flow": "auto",
+  "mode": "inferred",
+  "target": "eliminar-documento",
+  "defaults": {
+    "idAlmacen": "{{idAlmacenWorkflowOwnerDeny}}",
+    "nombreGabinete": "{{nombreGabineteWorkflowOwnerDeny}}",
+    "sourceModule": "WORKFLOW"
+  },
+  "requestDefaults": {
+    "requestId": "scrum-215-delete-workflow-owner-deny-{{runId}}-{{sequence}}"
+  },
+  "expectedResponse": {
+    "httpStatus": 403,
+    "success": false,
+    "code": "DELETE_FORBIDDEN_OWNER",
+    "metaStatus": "forbidden",
+    "override": "No aplica",
+    "requiredPermissionForUser": "no owner, no master",
+    "requireRequestId": true,
+    "forbidProblemDetails": true
+  },
+  "preconditions": {
+    "documentState": "documento WORKFLOW de otro owner",
+    "permissions": "sin master",
+    "disposableSeed": false,
+    "destructive": false
+  },
+  "notes": [
+    "Autorizacion base, no override."
+  ]
+}
