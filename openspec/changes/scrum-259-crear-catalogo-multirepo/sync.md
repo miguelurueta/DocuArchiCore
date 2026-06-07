@@ -1,6 +1,4 @@
-# Repo Impact Plan Template
-
-Use this template at the start of each Jira ticket (`SCRUM-259`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+# Repo Impact Plan
 
 ## Ticket
 
@@ -12,27 +10,38 @@ Use this template at the start of each Jira ticket (`SCRUM-259`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/332 | pending | in_review |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchiCore | yes | implementation_required | contiene OpenSpec, `openspec/context/repo-catalog.json`, validacion pasiva y script npm | done | https://github.com/miguelurueta/DocuArchiCore/pull/332 | pending | in_review |
+| DocuArchi.Api | yes | traceability_only | declarado en catalogo; sin diff funcional en este ticket | pending | n/a | pending | tracked |
+| DocuArchiCore.Abstractions | yes | traceability_only | declarado en catalogo; sin diff funcional en este ticket | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | traceability_only | declarado en catalogo; sin diff funcional en este ticket | pending | n/a | pending | tracked |
+| MiApp.Models | yes | traceability_only | declarado en catalogo; sin diff funcional en este ticket | pending | n/a | pending | tracked |
+| MiApp.Repository | yes | traceability_only | declarado en catalogo y boundary `Repository -> Services` prohibido declarativamente; sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Services | yes | traceability_only | declarado en catalogo; sin diff funcional en este ticket | pending | n/a | pending | tracked |
+| DocuArchiCore.Web | yes | traceability_only | declarado como opcional, no requerido para backend build y solo materializable con impacto UI explicito; sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-259` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+Solo `DocuArchiCore` debe abrir branch/commit/PR para SCRUM-259. Los repos satelite quedan en `traceability_only` porque el cambio no modifica codigo, proyectos, referencias ni configuracion dentro de esos repos.
 
-## Typical API Change Pattern
+## No Runtime Change Rule
 
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+Este cambio no debe modificar:
+
+- deteccion actual de repos impactados en `opsxj`;
+- clonacion/materializacion de repos;
+- ramas y PRs de repos satelite;
+- `DocuArchiCore.sln`;
+- `.csproj`;
+- build backend;
+- `DocuArchiCore.Web`.
+
+## Future Follow-Up
+
+Los siguientes prompts pueden consumir el catalogo:
+
+- Prompt 2: `opsxj:workspace:guard`.
+- Prompt 2B: `ChangedOnly` avanzado + merge-base + output JSON.
+- Prompt 2C: secret scanner enterprise + baseline avanzado.
+- Prompt 2D: CI/Codespaces enforcement.
+- Prompt 4: bootstrap/doctor desde catalogo.
+
