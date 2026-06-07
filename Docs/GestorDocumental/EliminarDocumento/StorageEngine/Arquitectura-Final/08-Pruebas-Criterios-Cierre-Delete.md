@@ -96,6 +96,9 @@ Pendiente para cierre total: evidencia integration/E2E con MySQL/Testcontainers 
 | E2E real seguro `DELETE_NOT_FOUND` | Passed, HTTP 404, `DELETE_NOT_FOUND`, `meta.Status=not_found`. |
 | E2E real concurrente `DELETE_ALREADY_REMOVED` | Passed, `idAlmacen=16138`, HTTP `200` x1, `409` x1, `404` x3; log API confirma `DELETE_ALREADY_REMOVED`. |
 | E2E real concurrente multi-id `DELETE_OK` | Passed, `idAlmacen=16130..16137`, gabinete `CONTABIL`, `sourceModule=WORKFLOW`, HTTP `200` x8, `0` errores, `0` timeouts, `0` 500. |
+| E2E real allow `DELETE_RADICADO_INVENTORY_BLOCKED` | Passed, `idAlmacen=14831`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`, HTTP `200`, `DELETE_OK`; log API confirma `overrideGranted=True` con `MASTER_ELIMINAR_REGISTRO`. |
+| E2E real allow `DELETE_SIGNED_DOCUMENT_BLOCKED` | Passed, `idAlmacen=15303`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`, HTTP `200`, `DELETE_OK`; log API confirma `overrideGranted=True` con `gd.firma.master.elimina.documento`. |
+| E2E real allow `DELETE_SIGNED_VERSIONS_BLOCKED` | Passed, `idAlmacen=15353`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`, HTTP `200`, `DELETE_OK`; log API confirma `overrideGranted=True` con `gd.firma.master.elimina.documento`. |
 
 ### Matriz E2E obligatoria
 
@@ -103,12 +106,12 @@ La matriz completa queda materializada en `Tools/e2e-agent/fixtures/scrum-215-de
 
 | Grupo | Cobertura | Estado |
 |---|---|---|
-| Errores base | not found, already removed, shared active, produccion/radicado active | `DELETE_NOT_FOUND` y `DELETE_ALREADY_REMOVED` ejecutados; restantes pendientes de semilla. |
-| Workflow | produccion/docuarchi bloqueados, owner allow/deny | Fixtures creados, workflow `NeverOverride`; concurrencia multi-id WORKFLOW ejecutada con `DELETE_OK` sobre `16130..16137`. |
-| Override radicado/inventario | deny, allow, modulo incorrecto | Fixtures creados, caso allow requiere semilla disposable. |
-| Override firma | documento firmado y versiones firmadas allow/deny/master incorrecto | Fixtures creados, casos allow requieren semilla disposable. |
-| No override | expediente, snapshot inconsistente, sourceModule invalido | Fixtures creados, E2E real pendiente. |
-| Autorizacion base | DocuArchi permisos, aliases de modulo | Fixtures creados, E2E real pendiente. |
+| Errores base | not found, already removed, shared active, produccion/radicado active | Ejecutado con API local y semillas manuales/controladas. |
+| Workflow | produccion/docuarchi bloqueados, owner allow/deny | Workflow `NeverOverride` validado; concurrencia multi-id WORKFLOW ejecutada con `DELETE_OK` sobre `16130..16137`; owner deny validado con `15514`. |
+| Override radicado/inventario | deny, allow, modulo incorrecto | Allow ejecutado con `14831`; deny validado con semillas manuales. |
+| Override firma | documento firmado y versiones firmadas allow/deny/master incorrecto | Allow ejecutado con `15303` y `15353`; deny validado con semillas manuales. |
+| No override | expediente, snapshot inconsistente, sourceModule invalido | Ejecutado con API local y semillas manuales/controladas. |
+| Autorizacion base | DocuArchi permisos, aliases de modulo | Permisos gabinete/owner validados; aliases conservan cobertura por fixtures/dry-run. |
 
 ### Criterio de cierre SCRUM-239
 
@@ -118,7 +121,7 @@ La matriz completa queda materializada en `Tools/e2e-agent/fixtures/scrum-215-de
 4. `DeleteOwnershipRule` y `DeleteDocuarchiGabinetePermissionRule` siguen siendo autorizacion base.
 5. La concurrencia same-id debe responder sin 500 ni timeout y puede producir combinacion esperada `DELETE_OK`/`DELETE_ALREADY_REMOVED`/`DELETE_NOT_FOUND`.
 6. La concurrencia multi-id debe permitir eliminaciones paralelas independientes sin bloqueo cruzado ni regresion transaccional.
-7. No se debe archivar OpenSpec hasta ejecutar la matriz E2E real restante o aceptar formalmente el skip por ausencia de semillas seguras.
+7. No se debe archivar OpenSpec hasta validar/mergear la correccion final `IdUsuarioDa` de `DeleteOverridePolicy` y aprobar cierre operativo.
 
 ## SCRUM-258 - Evidencia de normalización de errores
 

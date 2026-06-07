@@ -168,11 +168,27 @@ Resultado:
 | Codigo esperado | `DELETE_OK` |
 | Interpretacion | Eliminaciones paralelas sobre documentos distintos no mostraron bloqueo cruzado ni regresion transaccional. Los logs API confirman fase DB, fase fisica y respuesta final OK para cada ID `16130..16137`. |
 
+## E2E real allow de overrides
+
+Se ejecutaron los tres casos destructivos de override con API local `https://localhost:7101`, `FeatureFlags__DELETE_STORAGE_ENGINE_V2=true` y permisos temporales restaurados al finalizar.
+
+| Restriccion | Semilla | Permiso temporal | HTTP | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| `DELETE_RADICADO_INVENTORY_BLOCKED` | `14831`, `CONTABIL`, `PRODUCCION` | `MASTER_ELIMINAR_REGISTRO=1` para `IdUsuarioDa=4` | `200` | `DELETE_OK` | `Tools/e2e-agent/reports/api-e2e-auto-20260607T114056Z-eliminar-documento/api-e2e-auto-20260607T114056Z.summary.json` |
+| `DELETE_SIGNED_DOCUMENT_BLOCKED` | `15303`, `CONTABIL`, `PRODUCCION` | `UTIL_FIR_MASTER_ELIMINA_DOCUMENTO=1` para usuario `141` | `200` | `DELETE_OK` | `Tools/e2e-agent/reports/api-e2e-auto-20260607T115645Z-eliminar-documento/api-e2e-auto-20260607T115645Z.summary.json` |
+| `DELETE_SIGNED_VERSIONS_BLOCKED` | `15353`, `CONTABIL`, `PRODUCCION` | `UTIL_FIR_MASTER_ELIMINA_DOCUMENTO=1` para usuario `141` | `200` | `DELETE_OK` | `Tools/e2e-agent/reports/api-e2e-auto-20260607T120522Z-eliminar-documento/api-e2e-auto-20260607T120522Z.summary.json` |
+
+Hallazgo corregido durante la prueba:
+
+| Hallazgo | Correccion |
+|---|---|
+| `DeleteOverridePolicy` consultaba `MASTER_ELIMINAR_REGISTRO` con `context.UsuarioId=141`. | Ahora resuelve `IdUsuarioDa` del claim y consulta `permisos_usuarios_gabinetes.USUARIOS_DA_Clave_Usuario=4`. |
+
 ## Pendientes de cierre E2E
 
 | Pendiente | Motivo | Criterio de cierre |
 |---|---|---|
 | Dry-run por matriz completa | Cerrado | Ejecutado `31/31`. |
-| E2E real para casos Deny | Parcial; `DELETE_NOT_FOUND` y `DELETE_ALREADY_REMOVED` ejecutados | Reportes del agente con HTTP/codigo esperado. |
-| E2E real para casos Allow | Parcial; concurrencia multi-id `DELETE_OK` ejecutada sobre `16130..16137` | Completar allow especificos de override con documentos disposable que tengan cada causal. |
+| E2E real para casos Deny | Cerrado para matriz critica validada en sesion. | Reportes y logs API documentados en `SCRUM-239-Implementacion-DeleteOverridePolicy-StorageEngine.md`. |
+| E2E real para casos Allow | Cerrado para restricciones anulables. | Ejecutados allow de radicado/inventario, documento firmado y versiones firmadas. |
 | Validacion automatica de `expectedResponse` | El agente aun no afirma todos los campos semanticos | Ampliar agente o documentar revision manual por reporte. |

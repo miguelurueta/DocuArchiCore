@@ -13,7 +13,7 @@
 | Repo coordinador | `DocuArchiCore` |
 | Estado codigo core | Mergeado en repos satelite y coordinador |
 | Estado documentacion | Sincronizada contra fuente SCRUM-215 |
-| Estado E2E real | Parcial: `DELETE_NOT_FOUND`, `DELETE_ALREADY_REMOVED` por concurrencia same-id y concurrencia multi-id ejecutados |
+| Estado E2E real | Completo para matriz critica de `DeleteOverridePolicy`: deny/never-override/base errors y allow reales de las tres restricciones anulables ejecutados |
 
 ## Resumen ejecutivo
 
@@ -67,12 +67,43 @@ Por esa razon quedan fuera de `IDeleteOverridePolicy`:
 | `DELETE_NOT_FOUND` | Exists rule | No | Ninguno | Ninguno | Deny siempre. |
 | `DELETE_ALREADY_REMOVED` | Already removed rule | No | Ninguno | Ninguno | Deny siempre. |
 
+## Correccion post-E2E: `IdUsuarioDa` para `MASTER_ELIMINAR_REGISTRO`
+
+Durante la validacion real de `DELETE_RADICADO_INVENTORY_BLOCKED` con override permitido se detecto una incompatibilidad entre el modelo de permisos y la implementacion inicial:
+
+| Campo | Valor |
+|---|---|
+| Usuario autenticado E2E | `usuarioid=141` |
+| Usuario DocuArchi asociado | `IdUsuarioDa=4` |
+| Relacion fuente | `remit_dest_interno.RELACION_DA` y claim `IdUsuarioDa` |
+| Tabla de permiso master | `permisos_usuarios_gabinetes` |
+| Campo de permiso | `MASTER_ELIMINAR_REGISTRO` |
+| Llave correcta | `USUARIOS_DA_Clave_Usuario = IdUsuarioDa` |
+
+La implementacion inicial de `DeleteOverridePolicy` consultaba `MASTER_ELIMINAR_REGISTRO` con `context.UsuarioId`. Eso hacia que el override buscara `USUARIOS_DA_Clave_Usuario=141`, cuando el permiso real de gabinete vive sobre `USUARIOS_DA_Clave_Usuario=4`.
+
+Correccion aplicada:
+
+```text
+DeleteOverridePolicy
+  -> TryGetIdUsuarioDa(out idUsuarioDa)
+  -> HasMasterDeleteByGabineteAsync(idUsuarioDa, nombreGabinete, defaultDbAlias)
+```
+
+Si el claim `IdUsuarioDa` no esta disponible, la policy niega de forma controlada con:
+
+```text
+decisionReason = id_usuario_da_required
+```
+
+Este ajuste conserva el contrato HTTP y alinea `MASTER_ELIMINAR_REGISTRO` con la misma fuente usada por `DeleteDocuarchiGabinetePermissionRule`.
+
 ## Artefactos implementados
 
 | Repo | Artefacto | Tipo | Cambio | Mejora | Riesgo mitigado |
 |---|---|---|---|---|---|
 | `MiApp.Services` | `Service/GestorDocumental/EliminarDocumento/Restriction/Policy/IDeleteOverridePolicy.cs` | Creado | Contrato asincrono para evaluar override. | Frontera unica para decisiones anulables. | Evita permisos dispersos en reglas. |
-| `MiApp.Services` | `Service/GestorDocumental/EliminarDocumento/Restriction/Policy/DeleteOverridePolicy.cs` | Creado | Implementa default deny, `NeverOverride`, permisos, aliases y logging. | Centraliza matriz de override. | Evita bypass global por permiso maestro. |
+| `MiApp.Services` | `Service/GestorDocumental/EliminarDocumento/Restriction/Policy/DeleteOverridePolicy.cs` | Creado/modificado | Implementa default deny, `NeverOverride`, permisos, aliases, logging y consulta `MASTER_ELIMINAR_REGISTRO` usando `IdUsuarioDa`. | Centraliza matriz de override y respeta el modelo real de permisos DA. | Evita bypass global y evita falsos deny por consultar con `usuarioid` en lugar de `IdUsuarioDa`. |
 | `MiApp.Services` | `Service/GestorDocumental/EliminarDocumento/Restriction/Policy/DeleteOverrideDecision.cs` | Creado | Resultado explicito de allow/deny con razon. | Hace auditable la decision. | Evita booleanos anonimos. |
 | `MiApp.Services` | `Service/GestorDocumental/EliminarDocumento/Restriction/Policy/DeleteRestrictionCode.cs` | Creado | Constantes de codigos de restriccion. | Reduce drift de strings. | Evita errores por literals duplicados. |
 | `MiApp.Services` | `Service/GestorDocumental/EliminarDocumento/Restriction/Policy/DeletePermissionCode.cs` | Creado | Constantes de permisos usados por overrides. | Centraliza nombres de permisos. | Evita inconsistencias de permisos. |
@@ -221,6 +252,7 @@ npm.cmd --prefix Tools\e2e-agent run flow:auto -- --config config.local.json --t
 | `dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore` | Passed, 172 warnings historicos, 0 errores. |
 | `dotnet build DocuArchiCore.sln --no-restore` | Passed, 8 warnings historicos, 0 errores. |
 | Tests focalizados override/rules/delete | Passed, 38/38. |
+| Tests focalizados `DeleteOverridePolicyTests` post-fix `IdUsuarioDa` | Passed, 9/9. |
 | `npm.cmd --prefix Tools\e2e-agent test` | Passed, 79/79. |
 | `openspec.cmd validate scrum-239-implementacion-politicas-de-eliminacion --strict` | Passed. PostHog fallo por red restringida, no por OpenSpec. |
 | Parse JSON fixtures `scrum-215-delete*.inputs.json` | Passed, 31 archivos validos. |
@@ -228,6 +260,9 @@ npm.cmd --prefix Tools\e2e-agent run flow:auto -- --config config.local.json --t
 | E2E real seguro `DELETE_NOT_FOUND` | Passed, `DELETE /api/gestor-documental/eliminar-documento/16132555?nombreGabinete=Contabil&sourceModule=PRODUCCION`, HTTP `404`, code `DELETE_NOT_FOUND`, `meta.Status=not_found`. |
 | E2E real concurrente `DELETE_ALREADY_REMOVED` | Passed, 5 DELETE concurrentes sobre `idAlmacen=16138`, gabinete `CONTABIL`, `sourceModule=WORKFLOW`; resultado HTTP `200` x1, `409` x1, `404` x3; log API confirma `code=DELETE_ALREADY_REMOVED` en la fase DB. |
 | E2E real concurrente multi-id `DELETE_OK` | Passed, 8 DELETE concurrentes sobre `idAlmacen=16130..16137`, gabinete `CONTABIL`, `sourceModule=WORKFLOW`; resultado HTTP `200` x8, `0` fallos, `0` timeouts, `0` 500. |
+| E2E real `DELETE_RADICADO_INVENTORY_BLOCKED` allow | Passed, `idAlmacen=14831`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`, permiso temporal `MASTER_ELIMINAR_REGISTRO=1` para `IdUsuarioDa=4`; HTTP `200`, `DELETE_OK`; log confirma `overrideGranted=True`, `permissionCode=MASTER_ELIMINAR_REGISTRO`, `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`. |
+| E2E real `DELETE_SIGNED_DOCUMENT_BLOCKED` allow | Passed, `idAlmacen=15303`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`, permiso temporal `UTIL_FIR_MASTER_ELIMINA_DOCUMENTO=1` para usuario `141`; HTTP `200`, `DELETE_OK`; log confirma `overrideGranted=True`, `permissionCode=gd.firma.master.elimina.documento`. |
+| E2E real `DELETE_SIGNED_VERSIONS_BLOCKED` allow | Passed, `idAlmacen=15353`, gabinete `CONTABIL`, `sourceModule=PRODUCCION`, permiso temporal `UTIL_FIR_MASTER_ELIMINA_DOCUMENTO=1` para usuario `141`; HTTP `200`, `DELETE_OK`; log confirma `overrideGranted=True` para `DELETE_SIGNED_VERSIONS_BLOCKED`. |
 
 ## Evidencia E2E local SCRUM-239
 
@@ -302,13 +337,48 @@ E2E real concurrente multi-id ejecutado:
 | Evidencia API | Log API confirma requests recibidos, `DELETE_DB_OK`, `DELETE_PHYSICAL_OK` y `DELETE_OK` para `16130`, `16131`, `16132`, `16133`, `16134`, `16135`, `16136`, `16137`. |
 | Observacion tecnica | En algunas eliminaciones se registro compensacion `DEL-FS-XML-INDEX-RECONCILE` con `persisted=False` para marca de reconciliacion XML de expediente; no bloqueo la eliminacion, no genero HTTP 500 y la auditoria fisica final quedo `DELETE_PHYSICAL_OK`. |
 
+E2E real allow `DELETE_RADICADO_INVENTORY_BLOCKED` ejecutado:
+
+| Campo | Valor |
+|---|---|
+| Reporte JSON | `Tools/e2e-agent/reports/api-e2e-auto-20260607T114056Z-eliminar-documento/api-e2e-auto-20260607T114056Z.summary.json` |
+| Request | `DELETE /api/gestor-documental/eliminar-documento/14831?nombreGabinete=CONTABIL&sourceModule=PRODUCCION` |
+| HTTP | `200` |
+| Resultado | `DELETE_OK` |
+| Permiso temporal | `permisos_usuarios_gabinetes.MASTER_ELIMINAR_REGISTRO=1` para `USUARIOS_DA_Clave_Usuario=4`, luego restaurado a `0`. |
+| Evidencia API | `DELETE_RADICADO_INVENTORY_BLOCKED` evaluo `canDelete=True`; `Delete override decision` con `overrideGranted=True`, `permissionCode=MASTER_ELIMINAR_REGISTRO`, `decisionReason=permission_granted`; fases `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK`. |
+| Observacion tecnica | Primero se probo `16173`, pero quedo bloqueado por `DELETE_WORKFLOW_BLOCKED`; se descarto como semilla para el allow final porque una regla anterior bloqueaba el pipeline. |
+
+E2E real allow `DELETE_SIGNED_DOCUMENT_BLOCKED` ejecutado:
+
+| Campo | Valor |
+|---|---|
+| Reporte JSON | `Tools/e2e-agent/reports/api-e2e-auto-20260607T115645Z-eliminar-documento/api-e2e-auto-20260607T115645Z.summary.json` |
+| Request | `DELETE /api/gestor-documental/eliminar-documento/15303?nombreGabinete=CONTABIL&sourceModule=PRODUCCION` |
+| HTTP | `200` |
+| Resultado | `DELETE_OK` |
+| Permiso temporal | `remit_dest_interno_perfil_produccion.UTIL_FIR_MASTER_ELIMINA_DOCUMENTO=1` para `remit_dest_interno_idremit_dest_interno=141`, luego restaurado a `0`. |
+| Evidencia API | `DELETE_SIGNED_DOCUMENT_BLOCKED` con `overrideGranted=True`, `permissionCode=gd.firma.master.elimina.documento`, `decisionReason=permission_granted`; fases `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK`. |
+
+E2E real allow `DELETE_SIGNED_VERSIONS_BLOCKED` ejecutado:
+
+| Campo | Valor |
+|---|---|
+| Reporte JSON | `Tools/e2e-agent/reports/api-e2e-auto-20260607T120522Z-eliminar-documento/api-e2e-auto-20260607T120522Z.summary.json` |
+| Request | `DELETE /api/gestor-documental/eliminar-documento/15353?nombreGabinete=CONTABIL&sourceModule=PRODUCCION` |
+| HTTP | `200` |
+| Resultado | `DELETE_OK` |
+| Permiso temporal | `remit_dest_interno_perfil_produccion.UTIL_FIR_MASTER_ELIMINA_DOCUMENTO=1` para `remit_dest_interno_idremit_dest_interno=141`, luego restaurado a `0`. |
+| Dato temporal | `registro_producion_documental.RADICADO_DOCUMENTO` del inventario `20836` se neutralizo para aislar la regla de versiones firmadas. Al finalizar, la restauracion devolvio `0` filas porque la eliminacion correcta retiro la fila de produccion asociada. |
+| Evidencia API | `DELETE_SIGNED_VERSIONS_BLOCKED` con `overrideGranted=True`, `permissionCode=gd.firma.master.elimina.documento`, `decisionReason=permission_granted`; fases `DELETE_DB_OK`, `DELETE_PHYSICAL_OK`, `DELETE_OK`. |
+
 ## Pendientes conocidos
 
 | Pendiente | Motivo | Cierre esperado |
 |---|---|---|
 | Dry-run por matriz completa | Cerrado. | Ejecutado 31/31 con API local y login OK. |
-| E2E real de casos Deny | Parcial. | Ejecutados `DELETE_NOT_FOUND` y `DELETE_ALREADY_REMOVED` por concurrencia; los demas casos con documentos existentes requieren semillas controladas. |
-| E2E real de casos Allow | Delete real destructivo. | Solo con documentos semilla disposable. |
+| E2E real de casos Deny | Cerrado para matriz critica validada en sesion. | Ejecutados not found, already removed/concurrencia, workflow, expediente, compartido, produccion/radicado, firmado, versiones firmadas, snapshot inconsistente, forbidden owner/gabinete, feature disabled y runtime invalid. |
+| E2E real de casos Allow | Cerrado para restricciones anulables. | Ejecutados allow reales de `DELETE_RADICADO_INVENTORY_BLOCKED`, `DELETE_SIGNED_DOCUMENT_BLOCKED` y `DELETE_SIGNED_VERSIONS_BLOCKED` con permisos temporales restaurados. |
 | Validacion automatica de `expectedResponse` | El agente conserva metadata pero aun no afirma todos los campos semanticos. | Ampliar `contractValidator`, `businessRules` y `reporter`, o aceptar revision manual documentada. |
 | Archive OpenSpec | No debe ejecutarse hasta cerrar o aceptar formalmente las brechas E2E. | `opsxj:orchestrate:archive` despues de aprobacion. |
 
@@ -326,10 +396,10 @@ E2E real concurrente multi-id ejecutado:
 | `AppResponses` no cambia | Cumplido |
 | OpenSpec validado | Cumplido |
 | Matriz de fixtures E2E creada | Cumplido |
-| E2E real ejecutado | Parcial: `DELETE_NOT_FOUND` passed, `DELETE_ALREADY_REMOVED` reproducido por concurrencia same-id y concurrencia multi-id `DELETE_OK` sobre `16130..16137`; casos restantes skipped por falta de semillas. |
+| E2E real ejecutado | Cumplido para matriz critica: deny/never-override/base errors y allow de las tres restricciones anulables ejecutados con API local y semillas controladas. |
 
 ## Conclusion
 
 SCRUM-239 queda implementado como cambio de arquitectura de backend para centralizar overrides reales sin romper Clean Architecture ni el contrato vigente del endpoint. La deuda critica corregida es la dispersion de permisos maestros dentro de reglas individuales.
 
-El cierre tecnico de codigo, documentacion y dry-run E2E esta completo. El cierre operativo total depende de ejecutar o aceptar formalmente los E2E reales restantes con semillas seguras.
+El cierre tecnico de codigo, documentacion, dry-run y E2E real de la matriz critica esta completo. El cierre operativo final depende de validar y mergear la correccion `IdUsuarioDa` de `DeleteOverridePolicy`, y luego ejecutar archive OpenSpec si se aprueba el cierre.

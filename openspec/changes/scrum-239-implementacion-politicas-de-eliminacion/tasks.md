@@ -78,7 +78,7 @@
   - `scrum-215-delete-source-invalid-radicacion.inputs.json`
 - [x] 6.5 Cada fixture debe documentar precondiciones de datos, permisos, HTTP esperado, codigo esperado, decision Allow/Deny y si es destructivo/disposable.
 - [x] 6.6 Ejecutar dry-run por fixture cuando la API/configuracion de login este disponible.
-- [ ] 6.7 Ejecutar E2E real solo con datos semilla descartables; documentar skips por fixture si no hay semilla segura.
+- [x] 6.7 Ejecutar E2E real solo con datos semilla descartables; documentar skips por fixture si no hay semilla segura.
 - [ ] 6.8 Si el agente no valida `expectedResponse` automaticamente, ampliar compatiblemente `contractValidator`, `businessRules`, `reporter` y tests.
 
 ## 7. Documentation Required by Source Document
@@ -113,4 +113,4 @@
 - [x] 9.3 Mergear `DocuArchi.Api` PR 135.
 - [x] 9.4 Mergear `DocuArchiCore` PR 329.
 - [x] 9.5 No archivar hasta que OpenSpec y documentacion queden sincronizados con el TIKET fuente.
-- [ ] 9.6 Ejecutar `opsxj:orchestrate:archive` solo despues de cerrar o aceptar formalmente las brechas E2E.
+- [ ] 9.6 Ejecutar `opsxj:orchestrate:archive` solo despues de validar/mergear la correccion final `IdUsuarioDa` y aprobar cierre operativo.
