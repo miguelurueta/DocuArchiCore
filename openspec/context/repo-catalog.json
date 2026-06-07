@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogVersion": "2026.06.07",
+  "workspace": {
+    "name": "DocuArchi Backend Workspace",
+    "layout": "sibling-repositories",
+    "coordinatorRepo": "DocuArchiCore",
+    "solution": "DocuArchiCore.sln",
+    "solutionRelativePath": "DocuArchiCore.sln",
+    "defaultBaseBranch": "main"
+  },
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "canonicalName": "DocuArchiCore",
+      "role": "coordinator-api-core",
+      "relativePath": ".",
+      "remoteUrl": "https://github.com/miguelurueta/DocuArchiCore.git",
+      "projectFile": "DocuArchiCore.csproj",
+      "requiredForBackendBuild": true,
+      "optional": false,
+      "materializeOnlyOnExplicitImpact": false,
+      "allowedBaseBranches": [
+        "main"
+      ],
+      "validationCommands": [
+        "dotnet build DocuArchiCore.csproj --no-restore"
+      ]
+    },
+    {
+      "name": "DocuArchi.Api",
+      "canonicalName": "DocuArchi.Api",
+      "role": "api-boundary",
+      "relativePath": "../DocuArchi.Api",
+      "remoteUrl": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "projectFile": "DocuArchi.Api.csproj",
+      "requiredForBackendBuild": true,
+      "optional": false,
+      "materializeOnlyOnExplicitImpact": false,
+      "allowedBaseBranches": [
+        "main",
+        "master"
+      ],
+      "validationCommands": [
+        "dotnet build ../DocuArchi.Api/DocuArchi.Api.csproj --no-restore"
+      ]
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "canonicalName": "DocuArchiCore.Abstractions",
+      "role": "abstractions-contracts",
+      "relativePath": "../DocuArchiCore.Abstractions",
+      "remoteUrl": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "projectFile": "DocuArchiCore.Abstractions.csproj",
+      "requiredForBackendBuild": true,
+      "optional": false,
+      "materializeOnlyOnExplicitImpact": false,
+      "allowedBaseBranches": [
+        "main"
+      ],
+      "validationCommands": [
+        "dotnet build ../DocuArchiCore.Abstractions/DocuArchiCore.Abstractions.csproj --no-restore"
+      ]
+    },
+    {
+      "name": "MiApp.DTOs",
+      "canonicalName": "MiApp.DTOs",
+      "role": "dto-contracts",
+      "relativePath": "../MiApp.DTOs",
+      "remoteUrl": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "projectFile": "MiApp.DTOs.csproj",
+      "requiredForBackendBuild": true,
+      "optional": false,
+      "materializeOnlyOnExplicitImpact": false,
+      "allowedBaseBranches": [
+        "main"
+      ],
+      "validationCommands": [
+        "dotnet build ../MiApp.DTOs/MiApp.DTOs.csproj --no-restore"
+      ]
+    },
+    {
+      "name": "MiApp.Models",
+      "canonicalName": "MiApp.Models",
+      "role": "domain-data-models",
+      "relativePath": "../MiApp.Models",
+      "remoteUrl": "https://github.com/miguelurueta/MiApp.Models.git",
+      "projectFile": "MiApp.Models.csproj",
+      "requiredForBackendBuild": true,
+      "optional": false,
+      "materializeOnlyOnExplicitImpact": false,
+      "allowedBaseBranches": [
+        "main"
+      ],
+      "validationCommands": [
+        "dotnet build ../MiApp.Models/MiApp.Models.csproj --no-restore"
+      ]
+    },
+    {
+      "name": "MiApp.Repository",
+      "canonicalName": "MiApp.Repository",
+      "role": "persistence",
+      "relativePath": "../MiApp.Repository",
+      "remoteUrl": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "projectFile": "MiApp.Repository.csproj",
+      "requiredForBackendBuild": true,
+      "optional": false,
+      "materializeOnlyOnExplicitImpact": false,
+      "allowedBaseBranches": [
+        "main"
+      ],
+      "validationCommands": [
+        "dotnet build ../MiApp.Repository/MiApp.Repository.csproj --no-restore"
+      ]
+    },
+    {
+      "name": "MiApp.Services",
+      "canonicalName": "MiApp.Services",
+      "role": "application-services",
+      "relativePath": "../MiApp.Services",
+      "remoteUrl": "https://github.com/miguelurueta/MiApp.Services.git",
+      "projectFile": "MiApp.Services.csproj",
+      "requiredForBackendBuild": true,
+      "optional": false,
+      "materializeOnlyOnExplicitImpact": false,
+      "allowedBaseBranches": [
+        "main"
+      ],
+      "validationCommands": [
+        "dotnet build ../MiApp.Services/MiApp.Services.csproj --no-restore"
+      ]
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "canonicalName": "DocuArchiCore.Web",
+      "role": "legacy-ui-shell",
+      "relativePath": "../DocuArchiCore.Web",
+      "remoteUrl": "https://github.com/miguelurueta/DocuArchiCore.Front.git",
+      "projectFile": "DocuArchiCore.Web.csproj",
+      "requiredForBackendBuild": false,
+      "optional": true,
+      "materializeOnlyOnExplicitImpact": true,
+      "allowedBaseBranches": [
+        "main"
+      ],
+      "validationCommands": [
+        "dotnet build ../DocuArchiCore.Web/DocuArchiCore.Web.csproj --no-restore"
+      ]
+    }
+  ],
+  "allowedProjectReferences": [
+    {
+      "from": "DocuArchiCore",
+      "to": [
+        "DocuArchiCore.Abstractions",
+        "MiApp.DTOs",
+        "MiApp.Models",
+        "MiApp.Repository",
+        "MiApp.Services"
+      ]
+    },
+    {
+      "from": "DocuArchi.Api",
+      "to": [
+        "DocuArchiCore.Abstractions",
+        "MiApp.DTOs",
+        "MiApp.Models",
+        "MiApp.Repository",
+        "MiApp.Services"
+      ]
+    },
+    {
+      "from": "MiApp.Services",
+      "to": [
+        "DocuArchiCore.Abstractions",
+        "MiApp.DTOs",
+        "MiApp.Models",
+        "MiApp.Repository"
+      ]
+    },
+    {
+      "from": "MiApp.Repository",
+      "to": [
+        "DocuArchiCore.Abstractions",
+        "MiApp.DTOs",
+        "MiApp.Models"
+      ]
+    },
+    {
+      "from": "MiApp.Models",
+      "to": [
+        "MiApp.DTOs"
+      ]
+    },
+    {
+      "from": "MiApp.DTOs",
+      "to": []
+    },
+    {
+      "from": "DocuArchiCore.Abstractions",
+      "to": []
+    },
+    {
+      "from": "DocuArchiCore.Web",
+      "to": []
+    }
+  ]
+}
