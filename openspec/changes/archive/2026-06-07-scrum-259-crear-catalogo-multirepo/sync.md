@@ -10,7 +10,7 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchiCore | yes | implementation_required | contiene OpenSpec, `openspec/context/repo-catalog.json`, validacion pasiva y script npm | done | https://github.com/miguelurueta/DocuArchiCore/pull/332 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | contiene OpenSpec, openspec/context/repo-catalog.json, validacion pasiva y script npm | done | https://github.com/miguelurueta/DocuArchiCore/pull/332 | done | archived |
 | DocuArchi.Api | no | no_code_change | declarado en catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Abstractions | no | no_code_change | declarado en catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | declarado en catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
