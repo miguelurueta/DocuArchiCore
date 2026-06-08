@@ -11,7 +11,7 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchiCore | yes | implementation_required | contiene `Tools/jira-open/opsxj.ps1`, pruebas de tooling, OpenSpec y documentacion | done | https://github.com/miguelurueta/DocuArchiCore/pull/335 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | contiene Tools/jira-open/opsxj.ps1, pruebas de tooling, OpenSpec y documentacion | done | https://github.com/miguelurueta/DocuArchiCore/pull/335 | done | archived |
 | DocuArchi.Api | no | no_code_change | el guard lo puede inspeccionar via catalogo, pero no requiere diff funcional | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Abstractions | no | no_code_change | sin cambios de contratos ni referencias | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | Web sigue fuera del build backend; sin impacto UI | n/a | n/a | n/a | n_a |
