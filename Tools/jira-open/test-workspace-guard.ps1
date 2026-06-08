@@ -328,6 +328,21 @@ Test-GuardCase "new changed secret fails and output redacts value" {
     }
 }
 
+Test-GuardCase "full strict historical secret is advisory until enterprise baseline" {
+    $ws = New-TestWorkspace
+    try {
+        $secretValue = "abc12345"
+        Set-TextFile (Join-Path $ws.RepoRoot "legacy.env") "Password=$secretValue"
+        $result = Invoke-WorkspaceGuard -RepoRoot $ws.RepoRoot
+        Assert-True ($result.ExitCode -eq 0) "Expected historical secret to be advisory in full strict. Output: $($result.Output)"
+        Assert-True (@($result.Json.violations | Where-Object { $_.rule -eq "no-versioned-secret" -and $_.severity -eq "warning" }).Count -eq 1) "Expected warning no-versioned-secret."
+        Assert-True (-not $result.Output.Contains($secretValue)) "Expected redacted output."
+    }
+    finally {
+        Remove-Item -LiteralPath $ws.Root -Recurse -Force
+    }
+}
+
 Test-GuardCase "secrets baseline suppresses historical finding" {
     $ws = New-TestWorkspace
     try {
