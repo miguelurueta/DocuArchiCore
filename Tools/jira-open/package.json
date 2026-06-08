@@ -12,6 +12,7 @@
     "opsxj:test-orchestrate-publish": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-publish-flow.ps1",
     "opsxj:test-orchestrate-impact": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-impact-classification.ps1",
     "opsxj:test-orchestrate-archive": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-archive-flow.ps1",
+    "opsxj:test-workspace-guard-cli": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-workspace-guard-cli-flow.ps1",
     "opsxj:test-repo-catalog": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-repo-catalog.ps1",
     "opsxj:test-repository-boundary": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-repository-boundary.ps1",
     "opsxj:test-workspace-guard": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-workspace-guard.ps1",

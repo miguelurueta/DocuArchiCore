@@ -942,3 +942,25 @@ No usa `merge-base`, branch remoto ni metadata de PR. Ese alcance pertenece al P
 | Prompt 2C | Secret scanner enterprise con baseline especializado, exclusiones y alta confianza. |
 | Prompt 2D | Enforcement obligatorio en CI/Codespaces. |
 | Prompt 3 | Integracion del guard en `orchestrate:publish` y pipeline real de publicacion. |
+
+## Actualizacion SCRUM-261: Workspace Guard Como Gate CLI
+
+SCRUM-261 integra el guard base de SCRUM-260 en el flujo oficial `opsxj`.
+
+Artefactos principales:
+
+| Artefacto | Proposito |
+|---|---|
+| `Tools/jira-open/opsxj.ps1` | Invoca `workspace-guard.ps1` desde `orchestrate:new`, `orchestrate:publish` y `orchestrate:archive`. |
+| `Tools/jira-open/test-opsxj-workspace-guard-cli-flow.ps1` | Prueba focal del bloqueo de publish cuando el guard falla. |
+| `Docs/Architecture/MultiRepo/SCRUM-261-Workspace-Guard-CLI-Gates.md` | Documentacion tecnica de gates CLI, workspace modes, baseline, logging y limites. |
+
+Comportamiento:
+
+| Flujo | Modo guard | Bloquea |
+|---|---|---|
+| `orchestrate:new` | advisory | No |
+| `orchestrate:publish` | strict + ChangedOnly | Si |
+| `orchestrate:archive` | strict | Si |
+
+Esta fase sigue sin activar enforcement obligatorio de CI ni Codespaces. Ese alcance permanece en Prompt 2D.

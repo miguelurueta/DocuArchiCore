@@ -253,6 +253,224 @@ function Get-OrchestratorWorkspaceRoot {
     return $repoDir.Parent.FullName
 }
 
+function Read-WorkspaceGuardJsonFile {
+    param([string]$Path)
+
+    if (-not (Test-Path -LiteralPath $Path)) { return $null }
+    try {
+        return (Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json)
+    }
+    catch {
+        return $null
+    }
+}
+
+function Get-WorkspaceGuardWorkspaceMode {
+    param([string]$RepoRoot)
+
+    $catalogPath = Join-Path $RepoRoot "openspec\context\repo-catalog.json"
+    $catalog = Read-WorkspaceGuardJsonFile -Path $catalogPath
+    if ($null -eq $catalog -or $null -eq $catalog.repos) {
+        return "CATALOG_ONLY"
+    }
+
+    $required = @($catalog.repos | Where-Object { [bool]$_.requiredForBackendBuild })
+    if ($required.Count -eq 0) {
+        return "CATALOG_ONLY"
+    }
+
+    $present = 0
+    foreach ($repo in $required) {
+        $relativePath = [string]$repo.relativePath
+        if ([string]::IsNullOrWhiteSpace($relativePath)) { continue }
+        $repoPath = [System.IO.Path]::GetFullPath((Join-Path $RepoRoot $relativePath))
+        if (Test-Path -LiteralPath $repoPath) {
+            $present++
+        }
+    }
+
+    if ($present -eq $required.Count) { return "FULL" }
+    if ($present -gt 0) { return "PARTIAL" }
+    return "CATALOG_ONLY"
+}
+
+function Test-PackageJsonHasWorkspaceGuardScript {
+    param([string]$RepoRoot)
+
+    $packagePath = Join-Path $RepoRoot "Tools\jira-open\package.json"
+    $packageJson = Read-WorkspaceGuardJsonFile -Path $packagePath
+    if ($null -eq $packageJson -or $null -eq $packageJson.scripts) { return $false }
+    return ($packageJson.scripts.PSObject.Properties.Name -contains "opsxj:workspace:guard")
+}
+
+function Get-WorkspaceGuardPreconditionFailures {
+    param([string]$RepoRoot)
+
+    $failures = New-Object System.Collections.Generic.List[string]
+    foreach ($relativePath in @(
+        "openspec\context\repo-catalog.json",
+        "openspec\context\workspace-guard-baseline.json",
+        "Tools\jira-open\workspace-guard.ps1",
+        "Tools\jira-open\package.json"
+    )) {
+        if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot $relativePath))) {
+            $failures.Add($relativePath) | Out-Null
+        }
+    }
+    if (-not (Test-PackageJsonHasWorkspaceGuardScript -RepoRoot $RepoRoot)) {
+        $failures.Add("Tools\jira-open\package.json script opsxj:workspace:guard") | Out-Null
+    }
+    return $failures.ToArray()
+}
+
+function Invoke-WorkspaceGuardGate {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$FlowName,
+        [ValidateSet("advisory", "strict")]
+        [string]$GuardMode,
+        [switch]$ChangedOnly,
+        [switch]$Required,
+        [string]$Mode = "legacy"
+    )
+
+    $runId = [guid]::NewGuid().ToString("N")
+    $workspaceMode = Get-WorkspaceGuardWorkspaceMode -RepoRoot $RepoRoot
+    $catalog = Read-WorkspaceGuardJsonFile -Path (Join-Path $RepoRoot "openspec\context\repo-catalog.json")
+    $baseline = Read-WorkspaceGuardJsonFile -Path (Join-Path $RepoRoot "openspec\context\workspace-guard-baseline.json")
+    $preconditions = @(Get-WorkspaceGuardPreconditionFailures -RepoRoot $RepoRoot)
+
+    $context = @{
+        guardRunId = $runId
+        guardMode = $GuardMode
+        changedOnly = [bool]$ChangedOnly
+        workspaceMode = $workspaceMode
+        repoCatalogVersion = if ($catalog -and $catalog.catalogVersion) { [string]$catalog.catalogVersion } else { "" }
+        baselineVersion = if ($baseline -and $baseline.schemaVersion) { [string]$baseline.schemaVersion } else { "" }
+        guardDurationMs = 0
+        baselineMatches = 0
+        newViolations = 0
+        warnings = 0
+        errors = 0
+        exitCode = $null
+        flowName = $FlowName
+    }
+
+    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "workspace_guard_start" -Status "ok" -Message "workspace guard gate started." -Data $context -Mode $Mode
+
+    if (-not [string]::IsNullOrWhiteSpace($env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE)) {
+        $testExitCode = [int]$env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE
+        $testStatus = if ($testExitCode -eq 0) { "PASS" } else { "FAIL" }
+        $context.exitCode = $testExitCode
+        $context.status = $testStatus
+        $context.guardDurationMs = 0
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "workspace_guard_result" -Status $(if ($testExitCode -eq 0) { "ok" } else { "error" }) -Message "workspace guard gate completed by test hook." -Data $context -Mode $Mode
+        if ($testExitCode -ne 0 -and $Required) {
+            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "workspace_guard_blocked" -Status "error" -Message "workspace guard blocked flow by test hook." -Data $context -Mode $Mode
+            throw "workspace guard failed for $FlowName.`nFAIL workspace:guard`nRule:`ntest-workspace-guard`nSeverity:`nerror`nFile:`nTools/jira-open/opsxj.ps1`nProblem:`nTest hook requested guard failure.`nExpected:`nClear OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE or fix guard violation."
+        }
+        return [pscustomobject]@{
+            status = $testStatus
+            exitCode = $testExitCode
+            workspaceMode = $workspaceMode
+            output = "$testStatus workspace:guard"
+            context = $context
+        }
+    }
+
+    if ($preconditions.Count -gt 0) {
+        $message = "workspace guard preconditions missing: $($preconditions -join ', ')"
+        $context.preconditions = @($preconditions)
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "workspace_guard_result" -Status "warning" -Message $message -Data $context -Mode $Mode
+        if ($Required) {
+            throw $message
+        }
+        Write-Output "WARNING workspace:guard advisory skipped. $message"
+        return [pscustomobject]@{
+            status = "SKIPPED"
+            exitCode = 0
+            workspaceMode = $workspaceMode
+            output = $message
+        }
+    }
+
+    $guardScript = Join-Path $RepoRoot "Tools\jira-open\workspace-guard.ps1"
+    $args = @(
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-File", $guardScript,
+        "-RepoRoot", $RepoRoot,
+        "-Mode", $GuardMode,
+        "-Output", "json"
+    )
+    if ($ChangedOnly) {
+        $args += "-ChangedOnly"
+    }
+
+    $started = Get-Date
+    $previousEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    $outputLines = & powershell @args 2>&1
+    $exitCode = $LASTEXITCODE
+    $ErrorActionPreference = $previousEap
+    $durationMs = [int]((Get-Date) - $started).TotalMilliseconds
+    $outputText = ($outputLines | ForEach-Object { "$_" }) -join "`n"
+
+    $parsed = $null
+    try {
+        if (-not [string]::IsNullOrWhiteSpace($outputText)) {
+            $parsed = $outputText | ConvertFrom-Json
+        }
+    }
+    catch {
+        $parsed = $null
+    }
+
+    $status = if ($null -ne $parsed -and $parsed.status) { [string]$parsed.status } elseif ($exitCode -eq 0) { "PASS" } else { "FAIL" }
+    $warnings = 0
+    $baselineHits = 0
+    $errors = 0
+    if ($null -ne $parsed -and $parsed.summary) {
+        if ($null -ne $parsed.summary.warnings) { $warnings = [int]$parsed.summary.warnings }
+        if ($null -ne $parsed.summary.baselineHits) { $baselineHits = [int]$parsed.summary.baselineHits }
+    }
+    if ($null -ne $parsed -and $parsed.violations) {
+        $errors = @($parsed.violations | Where-Object { [string]$_.severity -eq "error" -and -not [bool]$_.baseline }).Count
+    }
+
+    $context.guardDurationMs = $durationMs
+    $context.baselineMatches = $baselineHits
+    $context.newViolations = $errors
+    $context.warnings = $warnings
+    $context.errors = $errors
+    $context.exitCode = $exitCode
+    $context.status = $status
+
+    $logStatus = if ($exitCode -eq 0) { if ($status -eq "WARN") { "warning" } else { "ok" } } else { "error" }
+    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "workspace_guard_result" -Status $logStatus -Message "workspace guard gate completed." -Data $context -Mode $Mode
+
+    if ($exitCode -ne 0 -and $Required) {
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "workspace_guard_blocked" -Status "error" -Message "workspace guard blocked flow." -Data $context -Mode $Mode
+        throw "workspace guard failed for $FlowName.`n$outputText"
+    }
+
+    if ($exitCode -ne 0) {
+        Write-Output "WARNING workspace:guard advisory failed but did not block $FlowName."
+        if (-not [string]::IsNullOrWhiteSpace($outputText)) {
+            Write-Output $outputText
+        }
+    }
+
+    return [pscustomobject]@{
+        status = $status
+        exitCode = $exitCode
+        workspaceMode = $workspaceMode
+        output = $outputText
+        context = $context
+    }
+}
+
 function Get-ImpactRepoCatalog {
     return @(
         "DocuArchi.Api",
@@ -3954,6 +4172,8 @@ function Invoke-OrchestrateNew {
 
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_repo_detection" -Status "ok" -Message "Orchestrated impacted repositories resolved." -Data @{ repos = @($selectedRepos) } -Mode $Mode
 
+    Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:new" -GuardMode "advisory" -Mode $Mode | Out-Null
+
     Invoke-New -RepoRoot $RepoRoot -IssueKey $IssueKey -SelectRepos:$SelectRepos -Reopen:$Reopen -Mode $Mode
     $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $issue.key
 
@@ -4047,6 +4267,7 @@ function Invoke-OrchestratePublish {
     if ([string]::IsNullOrWhiteSpace($changeName)) {
         throw "Active change could not be resolved for '$IssueKey'. Run opsxj:orchestrate:new first."
     }
+    Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:publish" -GuardMode "strict" -ChangedOnly -Required -Mode $Mode | Out-Null
     Assert-TasksCompletedForFlow -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish" -ForceIncompleteTasks:$ForceIncompleteTasks
     Assert-OpenSpecReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish" -ForceIncompleteTasks:$ForceIncompleteTasks
 
@@ -4407,6 +4628,7 @@ function Invoke-OrchestrateArchive {
     Ensure-ArchiveWorkingBranch -RepoRoot $RepoRoot -ChangeName $changeName
     Assert-TasksCompletedForFlow -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:orchestrate:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
     Assert-OpenSpecReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:orchestrate:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
+    Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issueKey -FlowName "opsxj:orchestrate:archive" -GuardMode "strict" -Required -Mode $Mode | Out-Null
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_archive_start" -Status "ok" -Message "Orchestrated archive flow started." -Data @{ change = $changeName } -Mode $Mode
 
     $preCleanup = Remove-OrchestratedIssueArtifacts -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeName $changeName
