@@ -86,6 +86,7 @@ try {
     $env:PATH = "$fakeBin;$previousPath"
     $env:OPSXJ_IMPACT_REPOS = "MiApp.Services"
     $env:OPSXJ_TEST_SKIP_GIT_PUSH = "1"
+    $env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE = "0"
     $env:JIRA_BASE_URL = "https://example.atlassian.net"
     $env:JIRA_EMAIL = "bot@example.com"
     $env:JIRA_API_TOKEN = "token"
@@ -269,6 +270,7 @@ try {
         $env:PATH = $previousPath
         Remove-Item Env:OPSXJ_IMPACT_REPOS -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_TEST_SKIP_GIT_PUSH -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE -ErrorAction SilentlyContinue
         Remove-Item Env:JIRA_BASE_URL -ErrorAction SilentlyContinue
         Remove-Item Env:JIRA_EMAIL -ErrorAction SilentlyContinue
         Remove-Item Env:JIRA_API_TOKEN -ErrorAction SilentlyContinue

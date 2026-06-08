@@ -130,6 +130,7 @@ try {
     $env:GITHUB_TOKEN = "test-token"
     $env:OPSXJ_TEST_SKIP_REMOTE_FETCH = "1"
     $env:OPSXJ_TEST_SKIP_GIT_PUSH = "1"
+    $env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE = "0"
     $env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED = "1"
     $env:OPSXJ_OPENSPEC_REVIEWED_BY = "opsxj-test"
 
@@ -215,6 +216,7 @@ try {
         Remove-Item Env:GITHUB_TOKEN -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_TEST_SKIP_REMOTE_FETCH -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_TEST_SKIP_GIT_PUSH -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_OPENSPEC_REVIEWED_BY -ErrorAction SilentlyContinue
     }

@@ -1,640 +1,221 @@
 ## Context
 
-- Jira issue key: SCRUM-261
-- Jira summary: IMPLEMENTACION-WORKSPACE-GUARD-CLI
+- Jira issue key: `SCRUM-261`
+- Jira summary: `IMPLEMENTACION-WORKSPACE-GUARD-CLI`
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-261
-
-## Context Reference
-
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- Fase: `PROMPT 3A - CLI gates`
+- Dependencias ya implementadas:
+  - Prompt 1 / SCRUM-259: `openspec/context/repo-catalog.json`
+  - Prompt 2A / SCRUM-260: `Tools/jira-open/workspace-guard.ps1`
 
 ## Problem Statement
 
-Prompt 3A - Integrar opsxj:workspace:guard como bloqueo CLI Metadata Campo Valor Fuente Docs/Architecture/MultiRepo/PROMPTS-Deuda-Tecnica-MultiRepo.md Documento base Docs/Architecture/DevWorkflow/MultiRepo-Architecture-Audit.md Decision base Conservar multi-repo con guardrails de CLI, catalogo versionado y CI Fecha 2026-06-05 Tipo Gobernanza Arquitectonica Multi-Repo Prioridad Alta Impacto opsxj:orchestrate:new , opsxj:orchestrate:publish , opsxj:orchestrate:archive Dependencia obligatoria Prompt 1 + Prompt 2A Dependencias futuras Prompt 2B, Prompt 2C, Prompt 2D Fase 3A - CLI gates Prompt Actua como arquitecto senior responsable del flujo Jira/OpenSpec/GitHub de DocuArchi, especialista en backend .NET, PowerShell, multi-repo governance y tooling de plataforma.
+`opsxj:workspace:guard` existe, pero el CLI oficial todavia no lo usa para proteger el flujo real.
 
-Necesito crear un cambio OpenSpec para integrar:
+El problema a resolver no es crear nuevas reglas de arquitectura. El problema es hacer que el flujo oficial ejecute el guard en el momento correcto:
 
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard
-```
+| Flujo | Modo requerido | Bloquea |
+|---|---|---|
+| `orchestrate:new` | `advisory` | No |
+| `orchestrate:publish` | `strict -ChangedOnly` | Si |
+| `orchestrate:archive` | `strict` | Si |
 
-como gate oficial del CLI `opsxj`, evitando que el flujo oficial publique o archive cambios que introduzcan nueva deuda arquitectonica multi-repo.
+## Preconditions
 
-Este prompt implementa la fase:
+La implementacion debe fallar temprano si falta alguna precondicion:
 
-```text
-PROMPT 3A - CLI gates
-```
+| Artefacto | Regla |
+|---|---|
+| `openspec/context/repo-catalog.json` | Obligatorio para publish/archive. |
+| `openspec/context/workspace-guard-baseline.json` | Obligatorio para strict. |
+| `Tools/jira-open/workspace-guard.ps1` | Obligatorio para cualquier gate. |
+| `Tools/jira-open/package.json` script `opsxj:workspace:guard` | Obligatorio para ejecucion uniforme. |
 
----
+`orchestrate:new` puede continuar con warning si el guard no puede ejecutarse, porque su objetivo es abrir exploracion. `orchestrate:publish` y `orchestrate:archive` deben fallar.
 
-# Contexto
+## Architecture
 
-La estrategia oficial del ecosistema DocuArchi es:
+La integracion debe vivir en `Tools/jira-open/opsxj.ps1`.
 
-```text
-MULTI-REPO
-```
-
-La fuente de verdad oficial del workspace es:
-
-```text
-openspec/context/repo-catalog.json
-```
-
-El guard base existe desde Prompt 2A:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard
-```
-
-El CLI oficial usa:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:new -- <ISSUE-KEY> -NonInteractive
-npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- <ISSUE-KEY> -NonInteractive
-npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:archive -- <ISSUE-KEY> -NonInteractive
-```
-
-Este prompt debe proteger esos flujos sin activar todavia enforcement obligatorio de CI ni Codespaces.
-
----
-
-# Dependencias obligatorias
-
-Antes de implementar este prompt debe existir:
+El helper recomendado:
 
 ```text
-openspec/context/repo-catalog.json
-openspec/context/workspace-guard-baseline.json
-Tools/jira-open/workspace-guard.ps1
-Tools/jira-open/package.json con script opsxj:workspace:guard
+Invoke-WorkspaceGuardGate
 ```
 
-Si falta cualquiera de estos elementos:
+Responsabilidades:
 
-```text
-FAIL
-```
-
-y detener la implementacion.
-
-No implementar el guard base dentro de este prompt.
-
-No recrear `repo-catalog.json`.
-
-No recrear `workspace-guard-baseline.json` salvo ajustes menores requeridos por la integracion.
-
----
-
-# No objetivos
-
-No implementar en esta fase:
-
-```text
-CI enforcement obligatorio
-Codespaces enforcement obligatorio
-secret scanner enterprise
-ChangedOnly avanzado con merge-base
-output JSON enterprise para CI
-bootstrap de repos
-doctor de repos
-reemplazo completo del catalogo hardcoded usado por todo opsxj
-migracion a mono-repo
-reestructuracion de repos
-```
-
-Estos quedan cubiertos por prompts independientes:
-
-```text
-Prompt 2B - ChangedOnly avanzado + merge-base + output JSON para CI
-Prompt 2C - Secret scanner enterprise + baseline avanzado
-Prompt 2D - CI/Codespaces enforcement obligatorio
-Prompt 4  - workspace bootstrap y workspace doctor
-```
-
----
-
-# Objetivo
-
-Agregar gates automaticos dentro del CLI `opsxj`:
-
-```text
-orchestrate:new     -> guard advisory, no bloqueante
-orchestrate:publish -> guard strict, bloqueante
-orchestrate:archive -> guard strict, bloqueante
-```
-
-Resultado esperado:
-
-```text
-2A detecta reglas.
-3A bloquea desde CLI.
-2D bloquea desde CI/GitHub en una fase posterior.
-```
-
----
-
-# Principio arquitectonico
-
-`opsxj` no debe duplicar reglas de arquitectura.
-
-El flujo debe ser:
-
-```text
-repo-catalog.json
-        ↓
-opsxj:workspace:guard
-        ↓
-opsxj:orchestrate:new / publish / archive
-```
+1. Verificar precondiciones.
+2. Detectar modo de workspace.
+3. Construir argumentos del guard.
+4. Ejecutar `workspace-guard.ps1` o script npm equivalente.
+5. Capturar stdout/stderr/exit code.
+6. Intentar parsear JSON si se usa `-Output json`.
+7. Registrar un `GuardExecutionContext` en logs `opsxj`.
+8. Bloquear solo cuando el gate sea obligatorio y el guard falle.
 
 Prohibido:
 
-```text
-duplicar reglas de ProjectReference dentro de orchestrate:publish
-duplicar reglas de Compile Include dentro de orchestrate:archive
-duplicar listas de repos requeridos dentro del gate
-implementar validaciones paralelas que contradigan repo-catalog.json
-```
+- duplicar reglas de `ProjectReference`;
+- duplicar reglas de `Compile Include`;
+- duplicar allowed project references;
+- crear una segunda matriz de repos fuera del catalogo;
+- convertir este ticket en CI/Codespaces enforcement.
 
-Permitido:
+## Workspace Modes
 
-```text
-invocar opsxj:workspace:guard
-capturar exit code
-capturar output humano o JSON
-registrar resultado en logs OpenSpec/opsxj
-bloquear publish/archive si el guard falla
-```
+SCRUM-261 debe definir y detectar los modos base:
 
----
+### FULL
 
-# Modos de workspace
+Todos los repos requeridos por `repo-catalog.json` existen fisicamente.
 
-Definir oficialmente dentro de esta integracion:
+Uso:
 
-## FULL
+- `orchestrate:new`: advisory normal.
+- `orchestrate:publish`: strict `-ChangedOnly`.
+- `orchestrate:archive`: strict full.
 
-Todos los repos requeridos por `repo-catalog.json` estan presentes.
+### PARTIAL
 
-Permite:
+Algunos repos requeridos faltan.
 
-```text
-validacion completa
-validacion ProjectReference
-validacion .sln
-validacion de repos requeridos
-```
+Uso:
 
-## PARTIAL
+- `orchestrate:new`: continuar con warning.
+- `orchestrate:publish`: bloquear si el guard strict falla.
+- `orchestrate:archive`: bloquear si el guard strict falla.
 
-Solo algunos repos estan presentes.
+### CATALOG_ONLY
 
-Permite:
+Solo se puede validar catalogo, baseline y documentacion/OpenSpec.
 
-```text
-validacion de repos existentes
-warnings por repos requeridos faltantes
-validacion de catalogo y baseline
-```
+Uso:
 
-Regla:
+- `orchestrate:new`: continuar con warning.
+- `orchestrate:publish`: permitir solo si el cambio es documental/catalog-only y el guard no reporta errores.
+- `orchestrate:archive`: permitir solo si el cambio documental/catalog-only ya fue validado y el guard no reporta errores.
 
-```text
-orchestrate:new puede continuar en PARTIAL con advisory.
-orchestrate:publish debe fallar en PARTIAL si los archivos cambiados requieren repos ausentes.
-orchestrate:archive debe fallar en PARTIAL salvo cambio catalog-only/documentacion validado.
-```
+Nota: en SCRUM-261 no se implementa un clasificador enterprise de archivos. Si el guard 2A no tiene informacion suficiente, el CLI debe preferir bloquear publish/archive antes que publicar deuda nueva.
 
-## CATALOG_ONLY
+## Guard Commands
 
-Solo se puede validar:
-
-```text
-repo-catalog.json
-workspace-guard-baseline.json
-OpenSpec/documentacion
-```
-
-Regla:
-
-```text
-orchestrate:new puede continuar con warning.
-orchestrate:publish solo puede continuar si el cambio es documentacion/catalogo y no toca codigo, csproj, sln, Tools/jira-open ni scripts ejecutables.
-orchestrate:archive solo puede continuar para cambios documentales/catalog-only ya validados.
-```
-
----
-
-# Comportamiento si falta repo-catalog.json
-
-Como este prompt depende de Prompt 1:
-
-```text
-orchestrate:new     -> warning y continuar solo si el comando esta en fase exploratory; en flujo normal registrar error de precondicion
-orchestrate:publish -> FAIL
-orchestrate:archive -> FAIL
-```
-
-El mensaje debe indicar:
-
-```text
-repo-catalog.json is required. Run Prompt 1 before enabling CLI gates.
-```
-
----
-
-# Integracion en orchestrate:new
-
-Comportamiento:
-
-1. Resolver issue y change como lo hace actualmente.
-2. Cargar o validar existencia de `repo-catalog.json`.
-3. Detectar modo workspace:
-
-```text
-FULL
-PARTIAL
-CATALOG_ONLY
-```
-
-4. Ejecutar:
+### orchestrate:new
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode advisory
 ```
 
-5. Registrar resultado en logs `opsxj` y, si aplica, en artefactos OpenSpec del cambio.
-6. Continuar aunque existan findings advisory no criticos.
-
-No debe bloquear por:
-
-```text
-deuda historica aceptada
-warnings de workspace parcial
-hallazgos advisory sin severidad error
-```
-
-Si el guard falla por error runtime irrecuperable:
-
-```text
-registrar warning claro
-continuar solo si no se esta publicando ni archivando
-```
-
----
-
-# Integracion en orchestrate:publish
-
 Comportamiento:
 
-1. Resolver issue y change.
-2. Validar que `opsxj:workspace:guard` existe.
-3. Detectar archivos cambiados del cambio actual.
-4. Ejecutar guard en strict.
+- registrar salida;
+- continuar con findings advisory;
+- no impedir la creacion del OpenSpec.
 
-Comando base:
+### orchestrate:publish
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict -ChangedOnly
 ```
 
-Si Prompt 2B ya existe y el guard soporta `-BaseRef`:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict -ChangedOnly -BaseRef origin/main
-```
-
-Si Prompt 2B no existe:
-
-```text
-usar ChangedOnly basico de Prompt 2A: HEAD vs working tree local.
-```
-
-Si el guard falla:
-
-```text
-NO publicar PR
-NO hacer push
-NO abrir PR
-devolver exit code distinto de cero
-mostrar Rule, Severity, File, Problem, Expected
-registrar resultado en logs opsxj
-```
-
-Debe permitir:
-
-```text
-deuda historica aceptada en baseline vigente
-cambios documentales que no violan reglas
-warnings no bloqueantes
-```
-
-Debe bloquear:
-
-```text
-violacion error no baselined
-baseline vencido
-repo-catalog invalido
-workspace-guard-baseline invalido
-DocuArchiCore.Web requerido por error para backend
-MiApp.Repository -> MiApp.Services permitido por error
-```
-
----
-
-# Integracion en orchestrate:archive
-
 Comportamiento:
 
-1. Resolver issue y change.
-2. Ejecutar:
+- ejecutar antes de publicar PRs o hacer push final;
+- si falla, detener publish;
+- mostrar salida humana del guard;
+- registrar log `opsxj`.
+
+### orchestrate:archive
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict
 ```
 
-3. Si falla:
+Comportamiento:
 
-```text
-NO archivar OpenSpec
-NO cerrar Jira
-NO ejecutar cleanup final
-devolver exit code distinto de cero
-mostrar Rule, Severity, File, Problem, Expected
-registrar resultado en logs opsxj
-```
+- ejecutar antes de archivar OpenSpec, cerrar Jira o cleanup final;
+- si falla, detener archive;
+- no reemplazar la validacion de merge multi-repo;
+- no agregar una nueva validacion de ancestry que rompa squash merge.
 
-4. Si pasa:
+## GuardExecutionContext
 
-```text
-continuar con el flujo existente de archive
-```
+Registrar como hashtable o JSON log liviano:
 
-Advertencia obligatoria:
+| Campo | Descripcion |
+|---|---|
+| `guardRunId` | Identificador por ejecucion. |
+| `guardMode` | `advisory` o `strict`. |
+| `changedOnly` | Boolean. |
+| `workspaceMode` | `FULL`, `PARTIAL`, `CATALOG_ONLY`. |
+| `repoCatalogVersion` | Version del catalogo si existe. |
+| `baselineVersion` | Version/schema del baseline si existe. |
+| `guardDurationMs` | Duracion. |
+| `baselineMatches` | Conteo si el JSON lo expone. |
+| `newViolations` | Conteo de errores no baselined si el JSON lo expone. |
+| `warnings` | Conteo de warnings. |
+| `errors` | Conteo de errores. |
+| `exitCode` | Exit code del guard. |
 
-```text
-No asumir que branch ancestry prueba que un cambio fue mergeado.
-El flujo de archive debe seguir soportando squash merge.
-El guard valida deuda arquitectonica, no reemplaza la validacion de merge multi-repo.
-```
+## JSON Strategy
 
----
+Si `workspace-guard.ps1` soporta `-Output json`, el helper puede usarlo internamente.
 
-# Baseline obligatorio en strict
+Reglas:
 
-Todos los gates strict deben respetar:
+- Si el JSON parsea, usar `summary` para logs.
+- Si el JSON no parsea, usar exit code y output humano.
+- No bloquear la implementacion si el JSON actual es minimo.
+- No mezclar logs humanos cuando se solicite JSON al guard.
 
-```text
-openspec/context/workspace-guard-baseline.json
-```
+## Logging
 
-Strict debe diferenciar:
+Usar el mecanismo actual de `Write-OpsxjLog`.
 
-```text
-deuda historica aceptada
-deuda nueva no aceptada
-baseline vencido
-baseline invalido
-```
+Eventos esperados:
 
-Regla:
+| Step | Estado |
+|---|---|
+| `workspace_guard_start` | Inicio del gate. |
+| `workspace_guard_result` | Resultado PASS/WARN/FAIL. |
+| `workspace_guard_blocked` | Publish/archive bloqueado por strict. |
+| `workspace_guard_advisory_warning` | Advisory genero hallazgos pero continuo. |
 
-```text
-deuda historica != deuda nueva
-```
+## Testing Strategy
 
----
+Agregar o extender pruebas PowerShell en `Tools/jira-open` para cubrir:
 
-# Observabilidad basica
+- `orchestrate:new` invoca advisory y continua;
+- `orchestrate:publish` invoca strict `-ChangedOnly`;
+- `orchestrate:publish` falla si el guard falla;
+- `orchestrate:archive` invoca strict;
+- `orchestrate:archive` falla si el guard falla;
+- repo-catalog faltante bloquea publish/archive;
+- baseline invalido bloquea publish/archive;
+- warning no bloqueante no detiene publish/archive si exit code es 0;
+- squash merge no queda afectado por una validacion nueva de ancestry.
 
-Crear estructura o registro equivalente:
+Las pruebas deben evitar llamadas reales a Jira/GitHub. Usar variables de entorno, mocks o rutas temporales siguiendo los patrones existentes de `Tools/jira-open/test-*.ps1`.
 
-```text
-GuardExecutionContext
-```
-
-Campos minimos:
-
-```text
-guardRunId
-guardMode
-workspaceMode
-repoCatalogVersion
-baselineVersion
-guardDurationMs
-filesEvaluated
-baselineMatches
-newViolations
-warnings
-errors
-exitCode
-```
-
-No convertir esto en framework pesado.
-
-Puede ser:
-
-```text
-hashtable PowerShell
-JSON log
-linea estructurada en log opsxj
-```
-
----
-
-# Logging
-
-Information:
-
-```text
-guard iniciado
-catalogo cargado
-baseline cargada
-workspace mode detectado
-guard completado
-```
-
-Warning:
-
-```text
-repos faltantes en advisory
-workspace partial
-workspace catalog-only
-findings advisory
-```
-
-Error:
-
-```text
-catalogo invalido
-baseline invalida
-baseline vencida
-deuda nueva
-fallo parser
-guard exit code != 0 en strict
-```
-
----
-
-# Salida humana esperada
-
-Cuando bloquea:
-
-```text
-FAIL workspace:guard
-
-Rule:
-no-cross-repo-compile-include
-
-Severity:
-error
-
-File:
-..\MiApp.Repository\MiApp.Repository.csproj
-
-Problem:
-MiApp.Repository compiles source from MiApp.Services.
-
-Expected:
-Move file to Repository, Services or approved shared project.
-```
-
----
-
-# Output JSON
-
-Si Prompt 2A ya soporta:
-
-```powershell
--Output json
-```
-
-la integracion puede usarlo internamente para parsear resultados.
-
-Formato esperado:
-
-```json
-{
-  "status": "FAIL",
-  "mode": "strict",
-  "summary": {
-    "violations": 1,
-    "baselineHits": 0,
-    "warnings": 0
-  },
-  "violations": []
-}
-```
-
-Regla:
-
-```text
-Si el JSON no es parseable, fallback a output humano y exit code.
-No bloquear la implementacion solo porque el contrato JSON aun sea minimo.
-```
-
----
-
-# Pruebas obligatorias
-
-Crear pruebas para:
-
-```text
-orchestrate:new ejecuta guard advisory y continua
-orchestrate:publish ejecuta guard strict ChangedOnly
-orchestrate:publish no publica PR si guard falla
-orchestrate:publish permite baseline vigente
-orchestrate:publish falla baseline vencido
-orchestrate:archive ejecuta guard strict
-orchestrate:archive no archiva si guard falla
-workspace FULL permite validacion completa
-workspace PARTIAL advierte en new
-workspace PARTIAL bloquea publish si faltan repos requeridos para archivos cambiados
-workspace CATALOG_ONLY permite documentacion/catalogo
-workspace CATALOG_ONLY bloquea cambios de codigo
-repo-catalog inexistente bloquea publish/archive
-repo-catalog invalido bloquea publish/archive
-errores del guard quedan en log del issue
-squash merge no rompe archive por una validacion de ancestry nueva
-```
-
----
-
-# Pruebas E2E de tooling
-
-Escenarios minimos:
-
-## E2E-001
-
-```text
-workspace completo
-guard limpio
-publish OK
-```
-
-## E2E-002
-
-```text
-deuda nueva
-publish FAIL
-```
-
-## E2E-003
-
-```text
-deuda historica en baseline vigente
-publish OK
-```
-
-## E2E-004
-
-```text
-deuda nueva
-archive FAIL
-```
-
-## E2E-005
-
-```text
-solo documentacion
-publish OK
-```
-
-## E2E-006
-
-```text
-workspace parcial
-new advisory warning
-```
-
----
-
-# Documentacion tecnica obligatoria
+## Documentation
 
 Crear:
 
 ```text
-Docs/Architecture/MultiRepo/SCRUM-XXX-Workspace-Guard-CLI-Gates.md
+Docs/Architecture/MultiRepo/SCRUM-261-Workspace-Guard-CLI-Gates.md
 ```
 
-Debe incluir:
+Debe documentar:
 
-```text
-orchestrate:new
-orchestrate:publish
-orchestrate:archive
-baseline
-workspace modes
-changedOnly basico
-relacion con Prompt 2B
-relacion con Prompt 2D
-salida humana
-salida JSON
-troubleshooting
-```
+- comportamiento en `orchestrate:new`;
+- comportamiento en `orchestrate:publish`;
+- comportamiento en `orchestrate:archive`;
+- baseline;
+- workspace modes;
+- ChangedOnly 2A;
+- relacion con Prompt 2B/2C/2D;
+- troubleshooting;
+- limitacion de CI/Codespaces fuera de alcance.
 
 Actualizar:
 
@@ -642,163 +223,25 @@ Actualizar:
 Docs/Architecture/DevWorkflow/MultiRepo-Architecture-Audit.md
 ```
 
-Agregar:
+## Validation
 
-```text
-CLI enforcement pipeline
-workspace modes
-baseline strategy
-publish gate
-archive gate
-CI queda en Prompt 2D
-Codespaces queda en Prompt 2D
-```
-
----
-
-# OpenSpec obligatorio
-
-Crear:
-
-```text
-proposal.md
-design.md
-tasks.md
-sync.md
-```
-
-## proposal.md
-
-Justificar:
-
-```text
-guard como gate CLI
-reduccion de deuda nueva
-gobernanza multi-repo
-compatibilidad con baseline
-no activacion de CI todavia
-```
-
-## design.md
-
-Definir:
-
-```text
-puntos de integracion en opsxj
-modos workspace
-baseline
-strict vs advisory
-observabilidad basica
-ChangedOnly basico
-relacion con Prompt 2B/2C/2D
-```
-
-## tasks.md
-
-Debe incluir:
-
-```text
-1. validar precondiciones Prompt 1 y Prompt 2A
-2. agregar helper para invocar opsxj:workspace:guard
-3. detectar workspace mode
-4. integrar advisory en orchestrate:new
-5. integrar strict ChangedOnly en orchestrate:publish
-6. integrar strict en orchestrate:archive
-7. registrar GuardExecutionContext
-8. agregar pruebas
-9. actualizar documentacion
-10. validar OpenSpec
-```
-
-## sync.md
-
-Impacto:
-
-```text
-DocuArchiCore: changed
-Tools/jira-open: changed
-CI: unchanged
-Codespaces: unchanged
-Repos satelite: unchanged
-```
-
----
-
-# Build / validacion
-
-Ejecutar:
+Comandos esperados:
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode advisory
-```
-
-Ejecutar:
-
-```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict -ChangedOnly
+npm.cmd --prefix Tools/jira-open run opsxj:test-workspace-guard
+openspec.cmd validate scrum-261-implementacion-workspace-guard-cli --strict
 ```
 
-Validar flujo publish con escenario controlado:
+Si solo se toca tooling PowerShell y documentacion, `dotnet build` no aplica y debe documentarse.
 
-```text
-publish OK cuando guard pasa
-publish FAIL cuando guard falla
-```
+## Risk Analysis
 
-Validar flujo archive con escenario controlado:
-
-```text
-archive OK cuando guard pasa
-archive FAIL cuando guard falla
-```
-
-Ejecutar:
-
-```powershell
-openspec validate <CHANGE_ID> --strict
-```
-
-Si no se toca codigo .NET:
-
-```text
-documentar que dotnet build no aplica
-```
-
----
-
-# Criterios de aceptacion
-
-El cambio solo se acepta si:
-
-```text
-orchestrate:new ejecuta guard advisory sin bloquear trabajo normal
-orchestrate:publish bloquea deuda nueva
-orchestrate:publish respeta baseline vigente
-orchestrate:publish no publica PR si guard strict falla
-orchestrate:archive usa guard strict
-orchestrate:archive no archiva si guard strict falla
-repo-catalog es obligatorio para publish/archive
-workspace modes FULL/PARTIAL/CATALOG_ONLY estan soportados
-ChangedOnly basico esta definido y usado
-errores del guard se muestran con regla/archivo/problema/solucion
-no se duplican reglas fuera de workspace-guard
-no se activa CI enforcement obligatorio
-no se modifica Codespaces
-no se implementa secret scanner enterprise
-no se rompe squash merge en archive
-```
-
----
-
-# Instruccion final
-
-Integrar `opsxj:workspace:guard` como gate oficial del CLI `opsxj`, bloqueando `orchestrate:publish` y `orchestrate:archive` cuando exista deuda arquitectonica nueva no aceptada por baseline, y ejecutando `orchestrate:new` en modo advisory.
-
-Mantener esta fase limitada a CLI gates. No activar CI/Codespaces enforcement obligatorio, no implementar secret scanner enterprise y no depender de ChangedOnly merge-base salvo que Prompt 2B ya exista.
-
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-261-implementacion-workspace-guard-cli.
+| Riesgo | Mitigacion |
+|---|---|
+| Bloquear `orchestrate:new` y frenar exploracion. | `new` solo usa advisory y continua con warnings. |
+| Duplicar reglas en `opsxj`. | `opsxj` solo invoca el guard. |
+| Romper publish por warnings. | Publish/archive bloquean por exit code del guard, no por texto. |
+| Romper archive con squash merge. | No agregar nueva validacion de ancestry; mantener comportamiento existente o corregirlo aparte. |
+| Bloquear por scanner de secretos incompleto. | Secret scanner enterprise queda fuera; warnings no bloquean si exit code es 0. |
