@@ -25,6 +25,7 @@ $WorkspaceRoot = [System.IO.Path]::GetFullPath($WorkspaceRoot)
 
 $ReportDir = Join-Path $PSScriptRoot ".opsxj\reports"
 $ReportPath = Join-Path $ReportDir "workspace-doctor-report.json"
+$ConfigReportPath = Join-Path $ReportDir "workspace-config-report.json"
 
 function ConvertTo-DisplayPath {
     param([string]$Path)
@@ -70,6 +71,14 @@ function Read-JsonFile {
     catch {
         throw "$Name is invalid JSON: $($_.Exception.Message)"
     }
+}
+
+function Read-OptionalJsonFile {
+    param([string]$Path, [string]$Name)
+    if (-not (Test-Path -LiteralPath $Path)) {
+        return $null
+    }
+    return Read-JsonFile -Path $Path -Name $Name
 }
 
 function Test-RequiredCommand {
@@ -200,6 +209,10 @@ function Test-SecretMarkers {
     $files = Get-ChildItem -Path $RepoRoot -Recurse -File -ErrorAction SilentlyContinue |
         Where-Object {
             $_.FullName -notmatch "\\(\.git|bin|obj|node_modules|\.tmp|\.opsxj|reports|Docs|wwwroot|Views)\\" -and
+            $_.FullName -notmatch "\\openspec\\context\\(config-catalog|workspace-secrets-baseline|workspace-guard-baseline|repo-catalog)\.json$" -and
+            $_.FullName -notmatch "\\Tools\\jira-open\\(workspace-guard|workspace-doctor|test-.*|test-config-catalog)\.ps1$" -and
+            $_.Name -notlike "*.example.json" -and
+            $_.Name -notlike "*.template" -and
             $_.Extension -in @(".json", ".config", ".xml", ".ps1", ".cmd", ".yml", ".yaml", ".env")
         }
     foreach ($file in @($files)) {
@@ -210,6 +223,132 @@ function Test-SecretMarkers {
                     $Findings.Add((New-Finding "warning" "secret_marker" "File contains possible secret marker '$pattern' at line $($i + 1). Value omitted." $file.FullName)) | Out-Null
                     break
                 }
+            }
+        }
+    }
+}
+
+function Test-UnsafeSecretValue {
+    param([string]$Value)
+    if ([string]::IsNullOrWhiteSpace($Value)) { return $false }
+    if ($Value -match '<[^>]+>' -or $Value -match '\$\{[^}]+\}' -or $Value -match '^\*+$') { return $false }
+    if ($Value -match '(?i)(pwd|password|token|secret|apikey|clientsecret|privatekey)\s*=') { return $true }
+    if ($Value -match '(?i)\b(server|host)\s*=.+;\s*(uid|user id|user)\s*=.+;\s*(pwd|password)\s*=') { return $true }
+    if ($Value -match '(?i)^Bearer\s+[A-Za-z0-9_\.\-]{12,}') { return $true }
+    if ($Value -match '-----BEGIN .*PRIVATE KEY-----') { return $true }
+    return $false
+}
+
+function Test-ConfigTemplateLine {
+    param([string]$Line)
+    if ([string]::IsNullOrWhiteSpace($Line)) { return $false }
+    if ($Line -match '<[^>]+>' -or $Line -match '\$\{[^}]+\}' -or $Line -match '\*{3,}' -or $Line -match 'example\.invalid') { return $false }
+    if ($Line -match '(?i)(pwd|password|secret|token|apikey|clientsecret|privatekey)\s*["'']?\s*[:=]\s*["'']?[^"''\s,;]{4,}') { return $true }
+    if ($Line -match '(?i)\b(server|host)\s*=.+;\s*(uid|user id|user)\s*=.+;\s*(pwd|password)\s*=\s*[^;<>\$\{\}\*]+') { return $true }
+    return $false
+}
+
+function Test-ConfigurationCatalog {
+    param(
+        [object]$ConfigCatalog,
+        [System.Collections.Generic.List[object]]$Warnings,
+        [System.Collections.Generic.List[object]]$Errors
+    )
+
+    $settings = New-Object System.Collections.Generic.List[object]
+    $path = Join-Path $RepoRoot "openspec\context\config-catalog.json"
+    if ($null -eq $ConfigCatalog) {
+        $Errors.Add((New-Finding "error" "config_catalog_missing" "config-catalog.json is missing." $path)) | Out-Null
+        return [pscustomobject]@{ status = "FAIL"; catalogVersion = ""; settingsChecked = 0; settings = @() }
+    }
+
+    foreach ($field in @("schemaVersion", "catalogVersion", "settings")) {
+        if ($ConfigCatalog.PSObject.Properties.Name -notcontains $field) {
+            $Errors.Add((New-Finding "error" "config_catalog_invalid" "config-catalog.json missing '$field'." $path)) | Out-Null
+        }
+    }
+
+    $validSources = @("user-secrets", "environment", "codespaces-secret", "github-secret", "azure-devops-variable", "env-local", "example-file")
+    $keys = @{}
+    $envVars = @{}
+    foreach ($setting in @($ConfigCatalog.settings)) {
+        $key = [string]$setting.key
+        foreach ($field in @("key", "required", "secret", "category", "sources", "exampleValue", "owners")) {
+            if ($setting.PSObject.Properties.Name -notcontains $field) {
+                $Errors.Add((New-Finding "error" "config_catalog_invalid" "Config setting '$key' missing '$field'." $path)) | Out-Null
+            }
+        }
+        if (-not [string]::IsNullOrWhiteSpace($key)) {
+            if ($keys.ContainsKey($key)) {
+                $Errors.Add((New-Finding "error" "config_catalog_duplicate_key" "Duplicate config key '$key'." $path)) | Out-Null
+            }
+            $keys[$key] = $true
+        }
+        $environmentVariable = [string]$setting.environmentVariable
+        if (-not [string]::IsNullOrWhiteSpace($environmentVariable)) {
+            if ($envVars.ContainsKey($environmentVariable)) {
+                $Errors.Add((New-Finding "error" "config_catalog_duplicate_env" "Duplicate environment variable '$environmentVariable'." $path)) | Out-Null
+            }
+            $envVars[$environmentVariable] = $true
+        }
+        foreach ($source in @($setting.sources)) {
+            if ($validSources -notcontains [string]$source) {
+                $Errors.Add((New-Finding "error" "config_catalog_invalid_source" "Config key '$key' uses invalid source '$source'." $path)) | Out-Null
+            }
+        }
+        if ([bool]$setting.secret -eq $true -and (Test-UnsafeSecretValue ([string]$setting.exampleValue))) {
+            $Errors.Add((New-Finding "error" "config_catalog_secret_value" "Config key '$key' has unsafe example value. Value omitted." $path)) | Out-Null
+        }
+
+        $configured = $false
+        if (-not [string]::IsNullOrWhiteSpace($environmentVariable)) {
+            $configured = -not [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($environmentVariable))
+        }
+        if ([bool]$setting.required -and [bool]$setting.secret -and -not $configured) {
+            $Warnings.Add((New-Finding "warning" "config_required_not_resolved" "Required secret config '$key' was not resolved from environment. Value omitted." $path)) | Out-Null
+        }
+        $settings.Add([pscustomobject]@{
+            key = $key
+            required = [bool]$setting.required
+            secret = [bool]$setting.secret
+            category = [string]$setting.category
+            environmentVariable = $environmentVariable
+            configuredFromEnvironment = $configured
+            value = "<redacted>"
+        }) | Out-Null
+    }
+
+    return [pscustomobject]@{
+        status = if (@($Errors | Where-Object { $_.code -like "config_*" }).Count -gt 0) { "FAIL" } elseif (@($Warnings | Where-Object { $_.code -like "config_*" }).Count -gt 0) { "WARN" } else { "PASS" }
+        catalogVersion = [string]$ConfigCatalog.catalogVersion
+        settingsChecked = $settings.Count
+        settings = $settings.ToArray()
+    }
+}
+
+function Test-ConfigurationTemplates {
+    param(
+        [System.Collections.Generic.List[object]]$Warnings,
+        [System.Collections.Generic.List[object]]$Errors
+    )
+    foreach ($name in @("appsettings.Development.example.json", "appsettings.Local.example.json", ".env.local.template")) {
+        $path = Join-Path $RepoRoot $name
+        if (-not (Test-Path -LiteralPath $path)) {
+            $Warnings.Add((New-Finding "warning" "config_template_missing" "Configuration template '$name' is missing." $path)) | Out-Null
+            continue
+        }
+        if ($name -like "*.json") {
+            try {
+                Get-Content -LiteralPath $path -Raw | ConvertFrom-Json | Out-Null
+            }
+            catch {
+                $Errors.Add((New-Finding "error" "config_template_invalid" "Configuration template '$name' is invalid JSON." $path)) | Out-Null
+            }
+        }
+        $lines = @(Get-Content -LiteralPath $path -ErrorAction SilentlyContinue)
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            if (Test-ConfigTemplateLine $lines[$i]) {
+                $Errors.Add((New-Finding "error" "config_template_secret_value" "Configuration template '$name' contains unsafe secret-like value at line $($i + 1). Value omitted." $path)) | Out-Null
             }
         }
     }
@@ -295,6 +434,7 @@ $repoResults = New-Object System.Collections.Generic.List[object]
 $catalog = $null
 $guardSummary = [pscustomobject]@{ available = $false; status = "SKIPPED"; violations = 0; message = "Guard skipped." }
 $swaggerSummary = [pscustomobject]@{ status = "SKIPPED"; message = "ValidateSwagger not requested." }
+$configurationSummary = [pscustomobject]@{ status = "SKIPPED"; catalogVersion = ""; settingsChecked = 0; settings = @() }
 
 try {
     foreach ($command in @("git", "dotnet", "node", "npm")) {
@@ -304,7 +444,9 @@ try {
     }
 
     $catalogPath = Join-Path $RepoRoot "openspec\context\repo-catalog.json"
+    $configCatalogPath = Join-Path $RepoRoot "openspec\context\config-catalog.json"
     $catalog = Read-JsonFile -Path $catalogPath -Name "repo-catalog.json"
+    $configCatalog = Read-OptionalJsonFile -Path $configCatalogPath -Name "config-catalog.json"
     foreach ($error in @(Test-CatalogContract $catalog)) { $errors.Add($error) | Out-Null }
 
     if ($errors.Count -eq 0) {
@@ -354,6 +496,8 @@ try {
         Test-ProjectReferences -Catalog $catalog -Findings $errors
         Test-AmbiguousClones -Catalog $catalog -Findings $warnings
         Test-SecretMarkers -Findings $warnings
+        Test-ConfigurationTemplates -Warnings $warnings -Errors $errors
+        $configurationSummary = Test-ConfigurationCatalog -ConfigCatalog $configCatalog -Warnings $warnings -Errors $errors
 
         if (-not $SkipGuard) {
             $guardSummary = Invoke-GuardAdvisory
@@ -392,6 +536,7 @@ try {
         repos = $repoArray
         guard = $guardSummary
         swagger = $swaggerSummary
+        configuration = $configurationSummary
         warnings = $warningArray
         errors = $errorArray
         durationMs = $duration
@@ -414,6 +559,7 @@ catch {
         repos = $repoArray
         guard = $guardSummary
         swagger = $swaggerSummary
+        configuration = $configurationSummary
         warnings = $warningArray
         errors = $errorArray
         durationMs = $duration
@@ -422,6 +568,16 @@ catch {
 
 New-Item -ItemType Directory -Path $ReportDir -Force | Out-Null
 $report | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $ReportPath -Encoding UTF8
+$configurationReport = [pscustomobject]@{
+    status = $report.configuration.status
+    workspaceMode = $report.workspaceMode
+    configCatalogVersion = $report.configuration.catalogVersion
+    settingsChecked = $report.configuration.settingsChecked
+    settings = $report.configuration.settings
+    warnings = @($report.warnings | Where-Object { [string]$_.code -like "config_*" })
+    errors = @($report.errors | Where-Object { [string]$_.code -like "config_*" })
+}
+$configurationReport | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $ConfigReportPath -Encoding UTF8
 
 if ($Output -eq "json") {
     $report | ConvertTo-Json -Depth 10
@@ -436,6 +592,7 @@ else {
     Write-Output "Repos: $(@($report.repos).Count)"
     Write-Output "Guard: $($report.guard.status)"
     Write-Output "Swagger: $($report.swagger.status)"
+    Write-Output "Configuration: $($report.configuration.status)"
     Write-Output "Warnings: $(@($report.warnings).Count)"
     Write-Output "Errors: $(@($report.errors).Count)"
     foreach ($finding in @($report.errors + $report.warnings)) {

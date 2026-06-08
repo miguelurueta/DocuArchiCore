@@ -94,6 +94,28 @@ function New-TestWorkspace {
     }
     Set-TextFile (Join-Path $repoRoot "openspec\context\repo-catalog.json") ($catalog | ConvertTo-Json -Depth 8)
     Set-TextFile (Join-Path $repoRoot "openspec\context\workspace-guard-baseline.json") (@{ schemaVersion = "1.0"; entries = @() } | ConvertTo-Json -Depth 5)
+    $configCatalog = [ordered]@{
+        schemaVersion = "1.0"
+        catalogVersion = "test"
+        settings = @(
+            [ordered]@{
+                key = "ConnectionStrings:MySqlConnection_DA"
+                required = $true
+                secret = $true
+                category = "ConnectionString"
+                sources = @("user-secrets", "environment")
+                environmentVariable = "ConnectionStrings__MySqlConnection_DA"
+                exampleValue = "<REQUIRED_SECRET>"
+                description = "Test connection."
+                owners = @("backend")
+            }
+        )
+    }
+    Set-TextFile (Join-Path $repoRoot "openspec\context\config-catalog.json") ($configCatalog | ConvertTo-Json -Depth 8)
+    Set-TextFile (Join-Path $repoRoot "openspec\context\workspace-secrets-baseline.json") (@{ schemaVersion = "1.0"; entries = @() } | ConvertTo-Json -Depth 5)
+    Set-TextFile (Join-Path $repoRoot "appsettings.Development.example.json") '{ "ConnectionStrings": { "MySqlConnection_DA": "<REQUIRED_SECRET>" } }'
+    Set-TextFile (Join-Path $repoRoot "appsettings.Local.example.json") '{ "ConnectionStrings": { "MySqlConnection_DA": "<REQUIRED_SECRET>" } }'
+    Set-TextFile (Join-Path $repoRoot ".env.local.template") 'ConnectionStrings__MySqlConnection_DA=<REQUIRED_SECRET>'
 
     foreach ($repo in $repos) {
         $repoPath = [System.IO.Path]::GetFullPath((Join-Path $repoRoot $repo.relativePath))
@@ -280,6 +302,55 @@ Test-GuardCase "ChangedOnly uses local HEAD against working tree" {
         Assert-True ($result.ExitCode -ne 0) "Expected non-zero exit code. Output: $($result.Output)"
         Assert-True ($result.Json.changedOnly -eq $true) "Expected changedOnly true."
         Assert-True (@($result.Json.violations | Where-Object rule -eq "no-cross-repo-compile-include").Count -eq 1) "Expected no-cross-repo-compile-include."
+    }
+    finally {
+        Remove-Item -LiteralPath $ws.Root -Recurse -Force
+    }
+}
+
+Test-GuardCase "new changed secret fails and output redacts value" {
+    $ws = New-TestWorkspace
+    try {
+        & git -C $ws.RepoRoot init | Out-Null
+        & git -C $ws.RepoRoot config user.email "workspace-guard@example.local" | Out-Null
+        & git -C $ws.RepoRoot config user.name "Workspace Guard Test" | Out-Null
+        & git -C $ws.RepoRoot add . | Out-Null
+        & git -C $ws.RepoRoot commit -m "baseline" | Out-Null
+        $secretValue = "abc12345"
+        Set-TextFile (Join-Path $ws.RepoRoot "leaky.env") "Password=$secretValue"
+        $result = Invoke-WorkspaceGuard -RepoRoot $ws.RepoRoot -ChangedOnly
+        Assert-True ($result.ExitCode -ne 0) "Expected secret failure."
+        Assert-True (@($result.Json.violations | Where-Object rule -eq "no-versioned-secret").Count -eq 1) "Expected no-versioned-secret."
+        Assert-True (-not $result.Output.Contains($secretValue)) "Expected redacted output."
+    }
+    finally {
+        Remove-Item -LiteralPath $ws.Root -Recurse -Force
+    }
+}
+
+Test-GuardCase "secrets baseline suppresses historical finding" {
+    $ws = New-TestWorkspace
+    try {
+        $secretValue = "abc12345"
+        Set-TextFile (Join-Path $ws.RepoRoot "legacy.env") "Password=$secretValue"
+        $baseline = @{
+            schemaVersion = "1.0"
+            entries = @(
+                @{
+                    rule = "no-versioned-secret"
+                    file = "legacy.env"
+                    owner = "security"
+                    reason = "historical test fixture"
+                    acceptedUntil = "2099-01-01"
+                    severity = "warning"
+                }
+            )
+        }
+        Set-TextFile (Join-Path $ws.RepoRoot "openspec\context\workspace-secrets-baseline.json") ($baseline | ConvertTo-Json -Depth 5)
+        $result = Invoke-WorkspaceGuard -RepoRoot $ws.RepoRoot
+        Assert-True ($result.ExitCode -eq 0) "Expected baseline success. Output: $($result.Output)"
+        Assert-True (@($result.Json.violations | Where-Object { $_.rule -eq "no-versioned-secret" -and $_.baseline -eq $true }).Count -eq 1) "Expected baseline hit."
+        Assert-True (-not $result.Output.Contains($secretValue)) "Expected redacted output."
     }
     finally {
         Remove-Item -LiteralPath $ws.Root -Recurse -Force

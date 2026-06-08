@@ -1060,3 +1060,32 @@ Artefactos principales:
 SCRUM-263 cierra la recomendacion del hallazgo H5: Swagger solo es verificable si se arranca `DocuArchi.Api`, no el proyecto MVC `DocuArchiCore`. El comando elimina esa ambiguedad y convierte el arranque de API en una validacion repetible para local, Codespaces y CI.
 
 El cambio no modifica codigo productivo ni proyectos `.csproj`; queda aislado en tooling, pruebas y documentacion. Si la API real falla por MySQL, secretos o datos locales, `api:run` debe reportar el fallo como runtime/configuracion, no como problema de descubrimiento del proyecto.
+
+## Actualizacion SCRUM-264: Configuration Catalog Y Secret Governance
+
+SCRUM-264 introduce gobernanza incremental de configuracion y secretos para conservar el multi-repo sin seguir acumulando credenciales/versionamiento local no gobernado.
+
+Artefactos principales:
+
+| Artefacto | Proposito |
+|---|---|
+| `openspec/context/config-catalog.json` | Fuente de verdad de claves, fuentes permitidas, owners y placeholders. |
+| `openspec/context/workspace-secrets-baseline.json` | Baseline especializado para deuda historica o falsos positivos de secret scanning. |
+| `appsettings.Development.example.json` | Example seguro para Development. |
+| `appsettings.Local.example.json` | Example seguro para configuracion local. |
+| `.env.local.template` | Template para variables locales/Codespaces sin secretos. |
+| `Tools/jira-open/workspace-guard.ps1` | Bloquea secretos nuevos en `strict -ChangedOnly` y genera reporte. |
+| `Tools/jira-open/workspace-doctor.ps1` | Valida catalogo/configuracion sin imprimir valores. |
+| `Docs/Architecture/MultiRepo/SCRUM-264-Configuration-Catalog.md` | Documentacion tecnica y guia operativa. |
+
+### Comportamiento Implementado
+
+- `appsettings.json` queda sin connection strings reales versionadas.
+- `.env.local`, `appsettings.Local.json`, `.jira-open.env` y configuracion local E2E quedan ignoradas.
+- `workspace:guard strict -ChangedOnly` falla si se introduce un secreto nuevo de alta confianza.
+- `workspace:doctor` genera `workspace-config-report.json` y reporta claves requeridas no resueltas sin valores.
+- La deuda historica se separa de la deuda nueva mediante `workspace-secrets-baseline.json`.
+
+### Impacto Arquitectonico
+
+Este cambio reduce el riesgo del hallazgo H6: secretos y configuracion local sensible versionados. No activa enforcement obligatorio de CI/Codespaces; deja el mecanismo preparado para que Prompt 2D pueda usarlo como gate formal.

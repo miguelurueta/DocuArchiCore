@@ -16,6 +16,8 @@ if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
     $RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 }
 $RepoRoot = [System.IO.Path]::GetFullPath($RepoRoot)
+$ReportDir = Join-Path $PSScriptRoot ".opsxj\reports"
+$SecretScanReportPath = Join-Path $ReportDir "workspace-secret-scan-report.json"
 
 function New-GuardViolation {
     param(
@@ -164,6 +166,14 @@ function Read-Baseline {
     return Read-JsonFile -Path $Path -Name "workspace-guard-baseline.json"
 }
 
+function Read-OptionalJsonFile {
+    param([string]$Path, [string]$Name)
+    if (-not (Test-Path -LiteralPath $Path)) {
+        return $null
+    }
+    return Read-JsonFile -Path $Path -Name $Name
+}
+
 function Test-BaselineContract {
     param($Baseline)
     $violations = New-Object System.Collections.Generic.List[object]
@@ -194,6 +204,42 @@ function Test-BaselineContract {
     return $violations.ToArray()
 }
 
+function Test-SecretsBaselineContract {
+    param($Baseline)
+    $violations = New-Object System.Collections.Generic.List[object]
+    if ($null -eq $Baseline) {
+        $violations.Add((New-GuardViolation "invalid-secrets-baseline" "error" "openspec/context/workspace-secrets-baseline.json" $null "workspace-secrets-baseline.json not found." "Create a secrets baseline with schemaVersion 1.0 and entries array.")) | Out-Null
+        return $violations.ToArray()
+    }
+    if ([string]$Baseline.schemaVersion -ne "1.0") {
+        $violations.Add((New-GuardViolation "invalid-secrets-baseline" "error" "openspec/context/workspace-secrets-baseline.json" $null "workspace-secrets-baseline.json schemaVersion must be 1.0." "Set schemaVersion to 1.0.")) | Out-Null
+    }
+    if ($Baseline.PSObject.Properties.Name -notcontains "entries") {
+        $violations.Add((New-GuardViolation "invalid-secrets-baseline" "error" "openspec/context/workspace-secrets-baseline.json" $null "workspace-secrets-baseline.json missing entries array." "Add entries array, even when empty.")) | Out-Null
+        return $violations.ToArray()
+    }
+
+    $validSeverities = @("error", "warning", "info")
+    foreach ($entry in @($Baseline.entries)) {
+        foreach ($field in @("rule", "file", "owner", "reason", "acceptedUntil", "severity")) {
+            if ($entry.PSObject.Properties.Name -notcontains $field -or [string]::IsNullOrWhiteSpace([string]$entry.$field)) {
+                $violations.Add((New-GuardViolation "invalid-secrets-baseline" "error" "openspec/context/workspace-secrets-baseline.json" $null "Secrets baseline entry missing '$field'." "Provide rule, file, owner, reason, acceptedUntil and severity.")) | Out-Null
+            }
+        }
+        if ($validSeverities -notcontains [string]$entry.severity) {
+            $violations.Add((New-GuardViolation "invalid-secrets-baseline" "error" "openspec/context/workspace-secrets-baseline.json" $null "Secrets baseline severity '$($entry.severity)' is invalid." "Use error, warning or info.")) | Out-Null
+        }
+        $acceptedUntil = [datetime]::MinValue
+        if (-not [datetime]::TryParseExact([string]$entry.acceptedUntil, "yyyy-MM-dd", [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::None, [ref]$acceptedUntil)) {
+            $violations.Add((New-GuardViolation "invalid-secrets-baseline" "error" "openspec/context/workspace-secrets-baseline.json" $null "Secrets baseline acceptedUntil '$($entry.acceptedUntil)' is invalid." "Use ISO date yyyy-MM-dd.")) | Out-Null
+        }
+        elseif ($Mode -eq "strict" -and $acceptedUntil.Date -lt (Get-Date).Date) {
+            $violations.Add((New-GuardViolation "expired-secrets-baseline" "error" ([string]$entry.file) $null "Secrets baseline entry for '$($entry.rule)' expired on $($entry.acceptedUntil)." "Remove the secret, move it to local configuration, or extend with approval.")) | Out-Null
+        }
+    }
+    return $violations.ToArray()
+}
+
 function Test-BaselineHit {
     param($Baseline, [object]$Violation)
     foreach ($entry in @($Baseline.entries)) {
@@ -202,6 +248,150 @@ function Test-BaselineHit {
         }
     }
     return $false
+}
+
+function Test-SecretsBaselineHit {
+    param($Baseline, [object]$Violation)
+    if ($null -eq $Baseline) { return $false }
+    foreach ($entry in @($Baseline.entries)) {
+        if ([string]$entry.rule -eq [string]$Violation.rule -and (Normalize-GuardPath ([string]$entry.file)) -eq (Normalize-GuardPath ([string]$Violation.file))) {
+            return $true
+        }
+    }
+    return $false
+}
+
+function Test-ConfigCatalogContract {
+    param($Catalog)
+    $violations = New-Object System.Collections.Generic.List[object]
+    $path = "openspec/context/config-catalog.json"
+    if ($null -eq $Catalog) {
+        $violations.Add((New-GuardViolation "invalid-config-catalog" "error" $path $null "config-catalog.json not found." "Create openspec/context/config-catalog.json.")) | Out-Null
+        return $violations.ToArray()
+    }
+    foreach ($field in @("schemaVersion", "catalogVersion", "settings")) {
+        if ($Catalog.PSObject.Properties.Name -notcontains $field) {
+            $violations.Add((New-GuardViolation "invalid-config-catalog" "error" $path $null "config-catalog.json missing '$field'." "Restore SCRUM-264 config catalog contract.")) | Out-Null
+        }
+    }
+    if ([string]$Catalog.schemaVersion -ne "1.0") {
+        $violations.Add((New-GuardViolation "invalid-config-catalog" "error" $path $null "config-catalog.json schemaVersion must be 1.0." "Set schemaVersion to 1.0.")) | Out-Null
+    }
+
+    $validSources = @("user-secrets", "environment", "codespaces-secret", "github-secret", "azure-devops-variable", "env-local", "example-file")
+    $keys = @{}
+    $envVars = @{}
+    foreach ($setting in @($Catalog.settings)) {
+        foreach ($field in @("key", "required", "secret", "category", "sources", "exampleValue", "owners")) {
+            if ($setting.PSObject.Properties.Name -notcontains $field) {
+                $violations.Add((New-GuardViolation "invalid-config-catalog" "error" $path $null "Config setting '$($setting.key)' missing '$field'." "Add the required setting field.")) | Out-Null
+            }
+        }
+        $key = [string]$setting.key
+        if (-not [string]::IsNullOrWhiteSpace($key)) {
+            if ($keys.ContainsKey($key)) {
+                $violations.Add((New-GuardViolation "invalid-config-catalog" "error" $path $null "Duplicate config key '$key'." "Keep each config key unique.")) | Out-Null
+            }
+            $keys[$key] = $true
+        }
+        $environmentVariable = [string]$setting.environmentVariable
+        if (-not [string]::IsNullOrWhiteSpace($environmentVariable)) {
+            if ($envVars.ContainsKey($environmentVariable)) {
+                $violations.Add((New-GuardViolation "invalid-config-catalog" "error" $path $null "Duplicate environmentVariable '$environmentVariable'." "Keep each environment variable unique.")) | Out-Null
+            }
+            $envVars[$environmentVariable] = $true
+        }
+        foreach ($source in @($setting.sources)) {
+            if ($validSources -notcontains [string]$source) {
+                $violations.Add((New-GuardViolation "invalid-config-catalog" "error" $path $null "Config key '$key' uses invalid source '$source'." "Use an approved configuration source.")) | Out-Null
+            }
+        }
+        if ([bool]$setting.secret -eq $true -and (Test-UnsafeSecretValue ([string]$setting.exampleValue))) {
+            $violations.Add((New-GuardViolation "config-catalog-secret-value" "error" $path $null "Config key '$key' has an unsafe secret example." "Use placeholders such as <REQUIRED_SECRET>.")) | Out-Null
+        }
+    }
+    return $violations.ToArray()
+}
+
+function Test-UnsafeSecretValue {
+    param([string]$Value)
+    if ([string]::IsNullOrWhiteSpace($Value)) { return $false }
+    if ($Value -match '<[^>]+>' -or $Value -match '\$\{[^}]+\}' -or $Value -match '^\*+$') { return $false }
+    if ($Value -match '(?i)(pwd|password|token|secret|apikey|clientsecret|privatekey)\s*=') { return $true }
+    if ($Value -match '(?i)\b(server|host)\s*=.+;\s*(uid|user id|user)\s*=.+;\s*(pwd|password)\s*=') { return $true }
+    if ($Value -match '(?i)^Bearer\s+[A-Za-z0-9_\.\-]{12,}') { return $true }
+    if ($Value -match '-----BEGIN .*PRIVATE KEY-----') { return $true }
+    return $false
+}
+
+function Test-HighConfidenceSecretLine {
+    param([string]$Line)
+    if ([string]::IsNullOrWhiteSpace($Line)) { return $false }
+    if ($Line -match '<[^>]+>' -or $Line -match '\$\{[^}]+\}' -or $Line -match '\*{3,}' -or $Line -match 'example\.invalid') { return $false }
+    if ($Line -match '(?i)(pwd|password|secret|token|apikey|clientsecret|privatekey)\s*["'']?\s*[:=]\s*["'']?[^"''\s,;]{4,}') { return $true }
+    if ($Line -match '(?i)\b(server|host)\s*=.+;\s*(uid|user id|user)\s*=.+;\s*(pwd|password)\s*=\s*[^;<>\$\{\}\*]+') { return $true }
+    if ($Line -match '(?i)Authorization\s*[:=]\s*Bearer\s+[A-Za-z0-9_\.\-]{12,}') { return $true }
+    if ($Line -match '(?i)\bBearer\s+[A-Za-z0-9_\.\-]{20,}') { return $true }
+    if ($Line -match '-----BEGIN .*PRIVATE KEY-----') { return $true }
+    return $false
+}
+
+function Get-SecretCandidateFiles {
+    param($ChangedSet)
+    $allowedExtensions = @(".json", ".config", ".ps1", ".cmd", ".yml", ".yaml", ".md", ".env")
+    return @(Get-ChildItem -LiteralPath $RepoRoot -Recurse -File -ErrorAction SilentlyContinue |
+        Where-Object {
+            ($allowedExtensions -contains $_.Extension -or $_.Name -eq ".env" -or $_.Name -like "*.template") -and
+            $_.FullName -notmatch "\\(\.git|bin|obj|node_modules|\.tmp|\.opsxj|reports|wwwroot|Views)\\" -and
+            $_.FullName -notmatch "\\openspec\\changes\\" -and
+            $_.FullName -notmatch "\\openspec\\context\\(config-catalog|workspace-secrets-baseline|workspace-guard-baseline|repo-catalog)\.json$" -and
+            $_.FullName -notmatch "\\Tools\\jira-open\\(workspace-guard|workspace-doctor|test-.*|test-config-catalog)\.ps1$" -and
+            (Test-ShouldEvaluateFile $_.FullName $ChangedSet)
+        })
+}
+
+function Test-VersionedSecrets {
+    param($ChangedSet)
+    $violations = New-Object System.Collections.Generic.List[object]
+    foreach ($file in @(Get-SecretCandidateFiles $ChangedSet)) {
+        $lines = @(Get-Content -LiteralPath $file.FullName -ErrorAction SilentlyContinue)
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            if (Test-HighConfidenceSecretLine $lines[$i]) {
+                $severity = if ($Mode -eq "strict") { "error" } else { "warning" }
+                $violations.Add((New-GuardViolation "no-versioned-secret" $severity $file.FullName ($i + 1) "File contains a high-confidence secret pattern. Value redacted." "Move the value to User Secrets, environment variables, Codespaces Secrets or .env.local.")) | Out-Null
+            }
+        }
+    }
+    return $violations.ToArray()
+}
+
+function Test-ConfigTemplates {
+    param($ChangedSet)
+    $violations = New-Object System.Collections.Generic.List[object]
+    $templateNames = @("appsettings.Development.example.json", "appsettings.Local.example.json", ".env.local.template")
+    foreach ($name in $templateNames) {
+        $path = Join-Path $RepoRoot $name
+        if (-not (Test-Path -LiteralPath $path)) {
+            $violations.Add((New-GuardViolation "missing-config-template" "warning" $path $null "Expected configuration template '$name' is missing." "Create safe placeholders for local configuration.")) | Out-Null
+            continue
+        }
+        if (-not (Test-ShouldEvaluateFile $path $ChangedSet)) { continue }
+        if ($name -like "*.json") {
+            try {
+                Get-Content -LiteralPath $path -Raw | ConvertFrom-Json | Out-Null
+            }
+            catch {
+                $violations.Add((New-GuardViolation "invalid-config-template" "error" $path $null "Configuration template '$name' is invalid JSON." "Fix JSON syntax.")) | Out-Null
+            }
+        }
+        $lines = @(Get-Content -LiteralPath $path -ErrorAction SilentlyContinue)
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            if (Test-HighConfidenceSecretLine $lines[$i]) {
+                $violations.Add((New-GuardViolation "config-template-secret-value" "error" $path ($i + 1) "Configuration template contains unsafe secret-like value. Value redacted." "Replace with placeholders.")) | Out-Null
+            }
+        }
+    }
+    return $violations.ToArray()
 }
 
 function Add-ChangedFilesFromGitRepo {
@@ -402,6 +592,9 @@ function Test-SatelliteToolingCopies {
 function Test-SecretMarkers {
     param($ChangedSet)
     $violations = New-Object System.Collections.Generic.List[object]
+    if ($ChangedOnly) {
+        return $violations.ToArray()
+    }
     $patterns = @("password", "connectionString", "ClientSecret", "AccessToken", "ApiKey", "Bearer", "PrivateKey")
     $excludedNames = @("workspace-guard.ps1", "test-workspace-guard.ps1", "test-repo-catalog.ps1")
     $allowedExtensions = @(".json", ".config", ".ps1", ".yml", ".yaml")
@@ -409,6 +602,7 @@ function Test-SecretMarkers {
         Where-Object {
             ($allowedExtensions -contains $_.Extension -or $_.Name -eq ".env") -and
             $_.FullName -notmatch "\\(\.git|bin|obj|node_modules|\.tmp|reports|Docs|wwwroot|Views)\\" -and
+            $_.FullName -notmatch "\\openspec\\context\\(config-catalog|workspace-secrets-baseline|workspace-guard-baseline|repo-catalog)\.json$" -and
             $excludedNames -notcontains $_.Name -and
             (Test-ShouldEvaluateFile $_.FullName $ChangedSet)
         }
@@ -486,18 +680,26 @@ function Complete-Guard {
 try {
     $catalogPath = Join-Path $RepoRoot "openspec\context\repo-catalog.json"
     $baselinePath = Join-Path $RepoRoot "openspec\context\workspace-guard-baseline.json"
+    $configCatalogPath = Join-Path $RepoRoot "openspec\context\config-catalog.json"
+    $secretsBaselinePath = Join-Path $RepoRoot "openspec\context\workspace-secrets-baseline.json"
     $catalog = Read-JsonFile -Path $catalogPath -Name "repo-catalog.json"
     $baseline = Read-Baseline -Path $baselinePath
+    $configCatalog = Read-OptionalJsonFile -Path $configCatalogPath -Name "config-catalog.json"
+    $secretsBaseline = Read-OptionalJsonFile -Path $secretsBaselinePath -Name "workspace-secrets-baseline.json"
     $changedSet = Get-ChangedFileSet $catalog
 
     $violations = New-Object System.Collections.Generic.List[object]
     foreach ($v in @(Test-CatalogContract $catalog)) { $violations.Add($v) | Out-Null }
     foreach ($v in @(Test-BaselineContract $baseline)) { $violations.Add($v) | Out-Null }
+    foreach ($v in @(Test-ConfigCatalogContract $configCatalog)) { $violations.Add($v) | Out-Null }
+    foreach ($v in @(Test-SecretsBaselineContract $secretsBaseline)) { $violations.Add($v) | Out-Null }
     foreach ($v in @(Test-RequiredRepos $catalog)) { $violations.Add($v) | Out-Null }
     $projectFiles = @(Get-CsprojFiles -Catalog $catalog -ChangedSet $changedSet)
     foreach ($v in @(Test-CsprojRules -Catalog $catalog -ProjectFiles $projectFiles)) { $violations.Add($v) | Out-Null }
     foreach ($v in @(Test-SolutionProjects -Catalog $catalog -ChangedSet $changedSet)) { $violations.Add($v) | Out-Null }
     foreach ($v in @(Test-SatelliteToolingCopies $catalog)) { $violations.Add($v) | Out-Null }
+    foreach ($v in @(Test-ConfigTemplates $changedSet)) { $violations.Add($v) | Out-Null }
+    foreach ($v in @(Test-VersionedSecrets $changedSet)) { $violations.Add($v) | Out-Null }
     foreach ($v in @(Test-SecretMarkers $changedSet)) { $violations.Add($v) | Out-Null }
 
     $baselineHits = 0
@@ -506,7 +708,24 @@ try {
             $violation.baseline = $true
             $baselineHits++
         }
+        elseif (Test-SecretsBaselineHit -Baseline $secretsBaseline -Violation $violation) {
+            $violation.baseline = $true
+            $baselineHits++
+        }
     }
+
+    $secretViolations = @($violations.ToArray() | Where-Object { [string]$_.rule -in @("no-versioned-secret", "config-template-secret-value", "config-catalog-secret-value", "invalid-secrets-baseline", "expired-secrets-baseline") })
+    New-Item -ItemType Directory -Path $ReportDir -Force | Out-Null
+    [pscustomobject]@{
+        status = if (@($secretViolations | Where-Object { [string]$_.severity -eq "error" -and -not [bool]$_.baseline }).Count -gt 0) { "FAIL" } elseif ($secretViolations.Count -gt 0) { "WARN" } else { "PASS" }
+        workspaceMode = "not-evaluated"
+        configCatalogVersion = if ($null -ne $configCatalog) { [string]$configCatalog.catalogVersion } else { "" }
+        secretsDetected = $secretViolations.Count
+        baselineMatches = @($secretViolations | Where-Object { [bool]$_.baseline }).Count
+        newViolations = @($secretViolations | Where-Object { -not [bool]$_.baseline }).Count
+        warnings = @($secretViolations | Where-Object { [string]$_.severity -eq "warning" })
+        errors = @($secretViolations | Where-Object { [string]$_.severity -eq "error" })
+    } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $SecretScanReportPath -Encoding UTF8
 
     Complete-Guard -Violations $violations.ToArray() -BaselineHits $baselineHits
 }

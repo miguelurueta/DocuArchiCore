@@ -165,6 +165,18 @@ Run API lifecycle tests:
 npm.cmd --prefix Tools/jira-open run opsxj:test-api-run
 ```
 
+Validate configuration catalog and secret governance:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:test-config-catalog
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict -ChangedOnly
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor
+```
+
+Configuration governance documentation:
+
+- `Docs/Architecture/MultiRepo/SCRUM-264-Configuration-Catalog.md`
+
 Archive by issue key (or explicit change name):
 
 ```powershell

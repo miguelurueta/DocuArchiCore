@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0",
+  "catalogVersion": "2026.06.08",
+  "settings": [
+    {
+      "key": "ConnectionStrings:MySqlConnection_DA",
+      "required": true,
+      "secret": true,
+      "category": "ConnectionString",
+      "sources": [
+        "user-secrets",
+        "environment",
+        "codespaces-secret"
+      ],
+      "environmentVariable": "ConnectionStrings__MySqlConnection_DA",
+      "exampleValue": "<REQUIRED_SECRET>",
+      "description": "Conexion MySQL principal de DocuArchi.",
+      "owners": [
+        "backend"
+      ]
+    },
+    {
+      "key": "ConnectionStrings:MySqlConnection_WFR",
+      "required": true,
+      "secret": true,
+      "category": "ConnectionString",
+      "sources": [
+        "user-secrets",
+        "environment",
+        "codespaces-secret"
+      ],
+      "environmentVariable": "ConnectionStrings__MySqlConnection_WFR",
+      "exampleValue": "<REQUIRED_SECRET>",
+      "description": "Conexion MySQL de WorkflowDocument.",
+      "owners": [
+        "backend"
+      ]
+    },
+    {
+      "key": "ConnectionStrings:MySqlConnection_WF",
+      "required": true,
+      "secret": true,
+      "category": "ConnectionString",
+      "sources": [
+        "user-secrets",
+        "environment",
+        "codespaces-secret"
+      ],
+      "environmentVariable": "ConnectionStrings__MySqlConnection_WF",
+      "exampleValue": "<REQUIRED_SECRET>",
+      "description": "Conexion MySQL de Workflow.",
+      "owners": [
+        "backend"
+      ]
+    },
+    {
+      "key": "ConnectionStrings:OdbcServices",
+      "required": false,
+      "secret": true,
+      "category": "Dsn",
+      "sources": [
+        "user-secrets",
+        "environment",
+        "codespaces-secret"
+      ],
+      "environmentVariable": "ConnectionStrings__OdbcServices",
+      "exampleValue": "<OPTIONAL_DSN>",
+      "description": "DSN legacy para servicios ODBC de membresia.",
+      "owners": [
+        "backend"
+      ]
+    },
+    {
+      "key": "ConnectionStrings:OdbcServicesGestor",
+      "required": false,
+      "secret": true,
+      "category": "Dsn",
+      "sources": [
+        "user-secrets",
+        "environment",
+        "codespaces-secret"
+      ],
+      "environmentVariable": "ConnectionStrings__OdbcServicesGestor",
+      "exampleValue": "<OPTIONAL_DSN>",
+      "description": "DSN legacy para servicios ODBC del gestor documental.",
+      "owners": [
+        "backend"
+      ]
+    },
+    {
+      "key": "DbEngine",
+      "required": true,
+      "secret": false,
+      "category": "RuntimeOption",
+      "sources": [
+        "environment",
+        "example-file"
+      ],
+      "environmentVariable": "DbEngine",
+      "exampleValue": "mysql",
+      "description": "Motor de base de datos activo para el backend.",
+      "owners": [
+        "backend"
+      ]
+    },
+    {
+      "key": "E2E_USER",
+      "required": false,
+      "secret": false,
+      "category": "TestCredential",
+      "sources": [
+        "environment",
+        "env-local",
+        "codespaces-secret"
+      ],
+      "environmentVariable": "E2E_USER",
+      "exampleValue": "<E2E_USER>",
+      "description": "Usuario tecnico para el agente E2E local.",
+      "owners": [
+        "qa"
+      ]
+    },
+    {
+      "key": "E2E_PASSWORD",
+      "required": false,
+      "secret": true,
+      "category": "Password",
+      "sources": [
+        "environment",
+        "env-local",
+        "codespaces-secret"
+      ],
+      "environmentVariable": "E2E_PASSWORD",
+      "exampleValue": "<REQUIRED_SECRET>",
+      "description": "Password del usuario tecnico del agente E2E local.",
+      "owners": [
+        "qa"
+      ]
+    },
+    {
+      "key": "JIRA_API_TOKEN",
+      "required": false,
+      "secret": true,
+      "category": "Token",
+      "sources": [
+        "environment",
+        "env-local",
+        "codespaces-secret"
+      ],
+      "environmentVariable": "JIRA_API_TOKEN",
+      "exampleValue": "<REQUIRED_SECRET>",
+      "description": "Token local para operaciones Jira del tooling opsxj.",
+      "owners": [
+        "platform"
+      ]
+    },
+    {
+      "key": "GITHUB_TOKEN",
+      "required": false,
+      "secret": true,
+      "category": "Token",
+      "sources": [
+        "environment",
+        "env-local",
+        "codespaces-secret"
+      ],
+      "environmentVariable": "GITHUB_TOKEN",
+      "exampleValue": "<REQUIRED_SECRET>",
+      "description": "Token local para operaciones GitHub del tooling opsxj.",
+      "owners": [
+        "platform"
+      ]
+    }
+  ]
+}
