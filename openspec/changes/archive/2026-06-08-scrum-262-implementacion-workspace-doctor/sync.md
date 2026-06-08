@@ -11,7 +11,7 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchiCore | yes | implementation_required | contiene `Tools/jira-open`, OpenSpec, docs y catalogos de contexto | done | https://github.com/miguelurueta/DocuArchiCore/pull/337 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | contiene Tools/jira-open, OpenSpec, docs y catalogos de contexto | done | https://github.com/miguelurueta/DocuArchiCore/pull/337 | done | archived |
 | DocuArchi.Api | no | validation_only | doctor/bootstrap validan presencia, proyecto, Swagger opcional y referencias; sin diff funcional esperado ni PR satelite | n/a | n/a | n/a | validation_only |
 | DocuArchiCore.Abstractions | no | validation_only | doctor valida ProjectReferences permitidos; sin diff funcional esperado ni PR satelite | n/a | n/a | n/a | validation_only |
 | MiApp.DTOs | no | validation_only | doctor valida presencia, proyecto y referencias; sin diff funcional esperado ni PR satelite | n/a | n/a | n/a | validation_only |
