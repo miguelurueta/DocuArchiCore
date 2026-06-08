@@ -1,38 +1,44 @@
-# Repo Impact Plan Template
-
-Use this template at the start of each Jira ticket (`SCRUM-262`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+# Repo Impact Plan
 
 ## Ticket
 
 - Jira key: `SCRUM-262`
 - Summary: `IMPLEMENTACION-WORKSPACE-DOCTOR`
 - Coordinator change: `openspec/changes/scrum-262-implementacion-workspace-doctor/`
+- Pull request: https://github.com/miguelurueta/DocuArchiCore/pull/337
 
 ## Impact Matrix
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/337 | pending | in_review |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchiCore | yes | implementation_required | contiene `Tools/jira-open`, OpenSpec, docs y catalogos de contexto | done | https://github.com/miguelurueta/DocuArchiCore/pull/337 | pending | in_review |
+| DocuArchi.Api | yes | validation_only | doctor/bootstrap validan presencia, proyecto, Swagger opcional y referencias; sin diff funcional esperado | tracked | n/a | pending | tracked |
+| DocuArchiCore.Abstractions | yes | validation_only | doctor valida ProjectReferences permitidos; sin diff funcional esperado | n/a | n/a | n/a | validation_only |
+| MiApp.DTOs | yes | validation_only | doctor valida presencia, proyecto y referencias; sin diff funcional esperado | tracked | n/a | pending | tracked |
+| MiApp.Models | yes | validation_only | doctor valida presencia, proyecto y referencias; sin diff funcional esperado | tracked | n/a | pending | tracked |
+| MiApp.Repository | yes | validation_only | doctor valida presencia, proyecto y referencias; sin diff funcional esperado | tracked | n/a | pending | tracked |
+| MiApp.Services | yes | validation_only | doctor valida presencia, proyecto y referencias; sin diff funcional esperado | tracked | n/a | pending | tracked |
+| DocuArchiCore.Web | no | optional_validation_only | Web sigue opcional y no requerido para backend build; doctor no falla por ausencia | n/a | n/a | n/a | optional |
+| CI | no | no_code_change | este ticket no crea enforcement CI | n/a | n/a | n/a | n_a |
+| Codespaces | no | documentation_only | se documenta compatibilidad, sin cambiar devcontainer/workflows | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-262` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+Solo `DocuArchiCore` debe tener diff funcional de implementacion en este SCRUM.
 
-## Typical API Change Pattern
+Los repos satelite se consideran `validation_only` porque el tooling los inspecciona usando `repo-catalog.json`; no deben abrir PRs vacios ni recibir cambios salvo que el descubrimiento demuestre una incompatibilidad real.
 
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+## Scope Guard
+
+No modificar:
+
+- controllers;
+- DTOs;
+- modelos de dominio;
+- services de negocio;
+- repositories de negocio;
+- `.sln` o `.csproj` productivos;
+- workflows CI;
+- Codespaces.
+
+Excepcion: si una validacion descubre que el catalogo apunta a una ruta/proyecto imposible, documentar el hallazgo y pedir decision antes de corregir fuera de `DocuArchiCore`.
