@@ -3,243 +3,98 @@
 - Jira issue key: SCRUM-260
 - Jira summary: IMPLEMENTACION-WORKSPACE-GUARD
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-260
-
-## Context Reference
-
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- Source prompt: `Docs/Architecture/MultiRepo/Prompts/PROMPT-02-implementar-opsxj-workspace-guard.md`
+- Architecture audit: `Docs/Architecture/DevWorkflow/MultiRepo-Architecture-Audit.md`
+- Catalog dependency: `openspec/context/repo-catalog.json`
+- Backend rules: `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-Prompt 2A - Implementar opsxj:workspace:guard base Metadata Campo Valor Fuente Docs/Architecture/MultiRepo/PROMPTS-Deuda-Tecnica-MultiRepo.md Documento base Docs/Architecture/DevWorkflow/MultiRepo-Architecture-Audit.md Decision base Conservar multi-repo con guardrails de CLI, catalogo versionado y CI Fecha 2026-06-05 Tipo Gobernanza Arquitectonica Multi-Repo Prioridad Alta Impacto Workspace local, CLI opsxj, validacion arquitectonica Dependencia Prompt 1 - Crear catalogo multi-repo versionado Fase 2A - Guard base local/advisory/strict Prompt Actua como arquitecto senior y desarrollador de tooling PowerShell para `opsxj`.
+SCRUM-259 creo el catalogo multi-repo, pero el workspace todavia no tiene un guard local que use ese catalogo para detectar regresiones arquitectonicas. Sin ese guard, pueden reaparecer referencias no permitidas, includes cruzados, dependencias a `DocuArchiCore.Web`, repos requeridos ausentes o copias del tooling en repos satelite.
 
-Necesito crear un cambio OpenSpec para implementar la primera version segura del comando:
+SCRUM-260 implementa una primera version segura: `workspace:guard` base. Debe reportar y bloquear deuda nueva en ejecucion local sin activar todavia enforcement obligatorio de CI/Codespaces y sin alterar los flujos de orquestacion existentes.
 
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard
-```
+## Decision
 
-El objetivo es evitar que la deuda tecnica multi-repo siga creciendo, sin introducir enforcement agresivo de CI todavia y sin modificar el comportamiento runtime de `orchestrate:new`, `orchestrate:publish` ni `orchestrate:archive`.
-
-Este prompt implementa la fase:
-
-```text
-PROMPT 2A - workspace guard base
-```
-
-Las fases posteriores quedan separadas en prompts independientes:
-
-```text
-PROMPT 2B - ChangedOnly avanzado + merge-base + output JSON para CI
-PROMPT 2C - Secret scanner enterprise + baseline avanzado
-PROMPT 2D - CI/Codespaces enforcement obligatorio
-```
-
----
-
-# Contexto
-
-- Se conserva arquitectura multi-repo.
-- `DocuArchiCore` es el repo coordinador.
-- La fuente de verdad oficial del workspace debe ser:
-
-```text
-openspec/context/repo-catalog.json
-```
-
-- `repo-catalog.json` debe haber sido creado por el Prompt 1.
-- `DocuArchiCore.Web` existe fisicamente, pero no pertenece al build backend principal y solo debe materializarse cuando exista impacto UI explicito.
-- El guard debe integrarse como script npm en `Tools/jira-open/package.json`.
-- El comando debe ser seguro para ejecucion local, CI futura y Codespaces futuro.
-
----
-
-# Precondicion obligatoria
-
-Antes de implementar el guard, validar que existe:
-
-```text
-openspec/context/repo-catalog.json
-```
-
-Si no existe:
-
-```text
-FAIL
-```
-
-y detener el cambio.
-
-No recrear ni inferir el catalogo dentro de este prompt.
-
-El catalogo es responsabilidad del Prompt 1.
-
----
-
-# Principio arquitectonico
-
-El guard:
-
-```text
-NO define reglas de arquitectura del workspace.
-```
-
-El guard:
-
-```text
-CONSUME reglas desde repo-catalog.json.
-```
-
-Prohibido:
-
-```text
-duplicar matrices de repos hardcoded
-duplicar relaciones permitidas entre proyectos
-inferir repos requeridos desde nombres de carpetas
-permitir reglas divergentes entre opsxj y repo-catalog.json
-```
-
-Permitido:
-
-```text
-validaciones genericas de integridad
-validaciones genericas de XML/JSON
-validaciones genericas anti path local absoluto
-validaciones genericas anti referencia cruzada
-```
-
----
-
-# No objetivos
-
-No implementar en esta fase:
-
-```text
-CI enforcement obligatorio
-Codespaces enforcement obligatorio
-secret scanner enterprise completo
-ChangedOnly avanzado contra merge-base
-integracion obligatoria con pull requests
-reemplazo del catalogo hardcoded usado por orchestrate:new
-cambios de comportamiento en orchestrate:new
-cambios de comportamiento en orchestrate:publish
-cambios de comportamiento en orchestrate:archive
-bootstrap completo de repos
-doctor completo de repos
-```
-
----
-
-# Comandos esperados
-
-Implementar:
+Crear `Tools/jira-open/workspace-guard.ps1` y exponerlo mediante:
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode advisory
-```
-
-```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict
-```
-
-```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict -Output json
-```
-
-`ChangedOnly` puede existir en esta fase solo como modo basico local:
-
-```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict -ChangedOnly
 ```
 
-Definicion obligatoria para 2A:
+El guard consume `openspec/context/repo-catalog.json` como fuente de verdad. Las reglas de repos, Web opcional y dependencias permitidas vienen del catalogo. El script solo implementa validaciones genericas, parsing y reporting.
 
-```text
-ChangedOnly en 2A compara HEAD contra working tree local.
-```
+## Non Goals
 
-No implementar todavia merge-base ni PR-base en 2A.
+- No reemplazar logica interna actual de `opsxj`.
+- No modificar `orchestrate:new`.
+- No modificar `orchestrate:publish`.
+- No modificar `orchestrate:archive`.
+- No activar CI enforcement obligatorio.
+- No activar Codespaces enforcement obligatorio.
+- No implementar scanner enterprise completo de secretos.
+- No implementar ChangedOnly con merge-base o PR-base.
+- No implementar bootstrap o doctor completo.
+- No modificar `.sln`, `.csproj` ni codigo .NET de negocio.
 
----
+## Command Contract
 
-# Modos
+### Parameters
 
-## advisory
+| Parametro | Valores | 2A behavior |
+|---|---|---|
+| `-Mode` | `advisory`, `strict` | `advisory` reporta; `strict` falla ante violaciones no aceptadas |
+| `-Output` | `human`, `json` | default `human`; JSON limpio sin logs humanos |
+| `-ChangedOnly` | switch | compara `HEAD` contra working tree local |
 
-Debe:
+### Advisory
 
-```text
-reportar violaciones
-mostrar deuda historica
-mostrar baseline hits
-no fallar por violaciones no criticas
-devolver exit code 0 salvo error runtime irrecuperable
-```
+`advisory` debe:
 
-Errores runtime irrecuperables que si pueden fallar en advisory:
+- reportar violaciones;
+- reportar baseline hits;
+- devolver exit code 0 para violaciones normales;
+- fallar solo por errores runtime irrecuperables: catalogo inexistente/invalido, baseline invalido si existe, `.csproj` corrupto, `.sln` corrupta.
 
-```text
-repo-catalog.json inexistente
-repo-catalog.json invalido
-baseline invalido si existe
-csproj corrupto que impide parseo
-sln corrupta que impide parseo
-```
+### Strict
 
-## strict
+`strict` debe:
 
-Debe:
+- fallar con exit code distinto de cero ante violaciones `error` no aceptadas por baseline;
+- fallar si el baseline esta vencido;
+- fallar si el catalogo es invalido;
+- fallar si runtime validation critica falla.
 
-```text
-fallar con exit code distinto de cero ante violaciones no aceptadas por baseline
-fallar si el baseline esta vencido
-fallar si el catalogo es invalido
-fallar si una regla error no esta aceptada
-```
+## Source Of Truth
 
----
-
-# Catalogo obligatorio
-
-Consumir:
+El guard debe leer:
 
 ```text
 openspec/context/repo-catalog.json
 ```
 
-Validar minimo:
+Validaciones minimas:
 
-```text
-schemaVersion
-workspace
-repos
-repo.name
-repo.role
-repo.relativePath
-repo.requiredForBackendBuild
-repo.optional
-repo.materializeOnlyOnExplicitImpact
-allowedProjectReferences
-```
+- `schemaVersion`
+- `workspace`
+- `repos`
+- `repo.name`
+- `repo.role`
+- `repo.relativePath`
+- `repo.requiredForBackendBuild`
+- `repo.optional`
+- `repo.materializeOnlyOnExplicitImpact`
+- `allowedProjectReferences`
 
-Validar regla critica:
+Reglas de catalogo criticas:
 
-```text
-MiApp.Repository no debe tener permitido depender de MiApp.Services.
-```
+- `MiApp.Repository` no debe permitir `MiApp.Services`.
+- `DocuArchiCore.Web` debe tener `requiredForBackendBuild=false`, `optional=true`, `materializeOnlyOnExplicitImpact=true`.
 
-Validar regla critica:
-
-```text
-DocuArchiCore.Web debe tener:
-requiredForBackendBuild = false
-optional = true
-materializeOnlyOnExplicitImpact = true
-```
-
----
-
-# Baseline formal obligatorio
+## Baseline
 
 Crear:
 
@@ -247,7 +102,7 @@ Crear:
 openspec/context/workspace-guard-baseline.json
 ```
 
-Formato base:
+Formato:
 
 ```json
 {
@@ -256,7 +111,7 @@ Formato base:
 }
 ```
 
-Cada entrada debe tener:
+Entrada:
 
 ```json
 {
@@ -269,220 +124,58 @@ Cada entrada debe tener:
 }
 ```
 
-Campos obligatorios:
+Validaciones:
 
-```text
-rule
-file
-reason
-owner
-acceptedUntil
-severity
-```
+- `rule`, `file`, `reason`, `owner`, `acceptedUntil`, `severity` obligatorios.
+- `owner` y `reason` no vacios.
+- `acceptedUntil` ISO `yyyy-MM-dd`.
+- `severity` en `error`, `warning`, `info`.
+- `strict` falla si cualquier baseline esta vencido.
+- baseline hit se calcula por `rule + file` normalizados.
 
-Severidades soportadas:
+## Rules
 
-```text
-error
-warning
-info
-```
+| Rule | Severity default | Descripcion |
+|---|---|---|
+| `no-disallowed-project-reference` | error | `ProjectReference` debe estar permitido por `allowedProjectReferences` |
+| `no-cross-repo-compile-include` | error | prohibe `Compile Include` cruzado sin allowlist futura |
+| `no-cross-repo-none-include` | error | prohibe `None Include` cruzado sin allowlist futura |
+| `no-cross-repo-content-include` | error | prohibe `Content Include` cruzado sin allowlist futura |
+| `no-cross-repo-link` | error | prohibe `Link` que materialice archivo de otro repo |
+| `no-backend-reference-to-web` | error | backend activo no puede referenciar `DocuArchiCore.Web` |
+| `no-missing-sln-project` | error | `.sln` no puede apuntar a proyecto inexistente |
+| `no-missing-required-repo` | error | repo requerido por catalogo debe existir fisicamente |
+| `no-satellite-tools-jira-open-copy` | warning | repos satelite no deben contener copia de `Tools/jira-open` |
+| `no-obvious-secret-marker` | warning | deteccion basica de marcadores obvios; scanner enterprise queda para 2C |
 
-Reglas baseline:
+## Parsing
 
-```text
-owner no puede estar vacio
-reason no puede estar vacio
-acceptedUntil debe ser fecha ISO yyyy-MM-dd
-acceptedUntil vencido debe fallar en strict
-severity debe ser error, warning o info
-rule debe coincidir con una regla emitida por el guard
-file debe normalizarse a ruta relativa al workspace
-```
+### `.csproj`
 
----
+- Usar XML PowerShell para estructura.
+- Usar lectura por lineas para numero de linea cuando sea razonable.
+- Validar `ProjectReference`, `Compile`, `None`, `Content`, `Link`.
+- Resolver rutas relativas contra el directorio del `.csproj`.
 
-# Reglas obligatorias de 2A
+### `.sln`
 
-Implementar las siguientes reglas:
+- Leer entradas `Project(...)`.
+- Extraer rutas relativas.
+- Ignorar project types no `.csproj` si no apuntan a archivo de proyecto.
+- Validar existencia de rutas `.csproj`.
 
-## 1. no-disallowed-project-reference
+### ChangedOnly 2A
 
-No permitir:
-
-```xml
-<ProjectReference>
-```
-
-fuera de la matriz:
-
-```text
-allowedProjectReferences
-```
-
-de `repo-catalog.json`.
-
-## 2. no-cross-repo-compile-include
-
-No permitir:
-
-```xml
-<Compile Include="..\OtroRepo\...">
-```
-
-salvo allowlist declarada en el catalogo.
-
-## 3. no-cross-repo-none-include
-
-No permitir:
-
-```xml
-<None Include="..\OtroRepo\...">
-```
-
-salvo allowlist declarada en el catalogo.
-
-## 4. no-cross-repo-content-include
-
-No permitir:
-
-```xml
-<Content Include="..\OtroRepo\...">
-```
-
-salvo allowlist declarada en el catalogo.
-
-## 5. no-cross-repo-link
-
-No permitir:
-
-```xml
-<Link>
-```
-
-que materialice archivos desde otro repo sin allowlist.
-
-## 6. no-backend-reference-to-web
-
-No permitir referencias desde backend activo hacia:
-
-```text
-DocuArchiCore.Web
-```
-
-## 7. no-missing-sln-project
-
-No permitir:
-
-```text
-.sln -> proyecto inexistente
-```
-
-## 8. no-missing-required-repo
-
-No permitir repos requeridos ausentes segun:
-
-```text
-requiredForBackendBuild = true
-```
-
-## 9. no-satellite-tools-jira-open-copy
-
-No permitir nuevas copias de:
-
-```text
-Tools/jira-open
-```
-
-en repos satelite si `DocuArchiCore` es la fuente de verdad.
-
-## 10. no-obvious-secret-marker
-
-En 2A implementar solo deteccion basica de marcadores obvios.
-
-Detectar en modo advisory:
-
-```text
-password
-connectionString
-ClientSecret
-AccessToken
-ApiKey
-Bearer
-PrivateKey
-```
-
-No bloquear todavia por secretos salvo coincidencias de alta confianza claramente versionadas.
-
-El scanner enterprise queda para Prompt 2C.
-
----
-
-# Runtime validation basica
-
-Validar y reportar:
-
-```text
-repo-catalog inexistente
-repo-catalog invalido
-workspace-guard-baseline inexistente
-workspace-guard-baseline invalido
-schemaVersion invalida
-repo desconocido
-csproj corrupto
-sln corrupta
-owner vacio en baseline
-acceptedUntil invalido
-acceptedUntil vencido
-severity invalida
-allowedProjectReferences invalido
-DocuArchiCore.Web mal declarado
-MiApp.Repository -> MiApp.Services permitido por error
-```
-
-El baseline inexistente debe inicializarse con:
-
-```json
-{
-  "schemaVersion": "1.0",
-  "entries": []
-}
-```
-
-solo si el OpenSpec de este cambio lo declara como entregable.
-
----
-
-# Parsing tecnico
-
-Para `.csproj`:
-
-```text
-usar parser XML de PowerShell
-no depender exclusivamente de regex
-conservar numero de linea si es razonablemente posible
-normalizar rutas con Resolve-Path cuando el archivo exista
-normalizar rutas relativas cuando el archivo no exista
-```
-
-Para `.sln`:
-
-```text
-leer entradas Project(...)
-extraer rutas relativas de proyectos
-validar existencia
-no modificar la solucion
-```
-
-Para JSON:
+`-ChangedOnly` en 2A limita evaluacion a archivos reportados por:
 
 ```powershell
-Get-Content <path> -Raw | ConvertFrom-Json
+git diff --name-only HEAD
+git ls-files --others --exclude-standard
 ```
 
----
+No usa `merge-base`, base branch ni PR metadata. Eso queda para Prompt 2B.
 
-# Output humano
+## Output Human
 
 Formato minimo:
 
@@ -496,7 +189,7 @@ Severity:
 error
 
 File:
-..\MiApp.Repository\MiApp.Repository.csproj
+../MiApp.Repository/MiApp.Repository.csproj
 
 Line:
 25
@@ -508,17 +201,9 @@ Expected:
 Move file to Repository, Services, or approved shared project.
 ```
 
----
+## Output JSON
 
-# Output JSON
-
-Soportar:
-
-```powershell
--Output json
-```
-
-Formato minimo:
+`-Output json` debe producir solo JSON:
 
 ```json
 {
@@ -529,208 +214,39 @@ Formato minimo:
     "baselineHits": 0,
     "warnings": 0
   },
-  "violations": [
-    {
-      "rule": "no-cross-repo-compile-include",
-      "severity": "error",
-      "file": "../MiApp.Repository/MiApp.Repository.csproj",
-      "line": 25,
-      "problem": "MiApp.Repository compiles source from MiApp.Services.",
-      "expected": "Move file to Repository, Services, or approved shared project.",
-      "baseline": false
-    }
-  ]
+  "violations": []
 }
 ```
 
-El output JSON no debe mezclar logs humanos con JSON.
+## Implementation Scope
 
----
+Archivos esperados:
 
-# Entregables de codigo
+- `Tools/jira-open/workspace-guard.ps1`
+- `Tools/jira-open/package.json`
+- `openspec/context/workspace-guard-baseline.json`
+- `Docs/Architecture/MultiRepo/SCRUM-260-Workspace-Guard-Rules.md`
+- `Docs/Architecture/DevWorkflow/MultiRepo-Architecture-Audit.md`
 
-Crear o actualizar:
+## Compatibility
 
-```text
-Tools/jira-open/workspace-guard.ps1
-Tools/jira-open/package.json
-openspec/context/workspace-guard-baseline.json
-```
+Este cambio es compatible con el codigo existente porque:
 
-El script npm sugerido:
+- agrega un comando nuevo;
+- no cambia runtime de `opsxj.ps1`;
+- no cambia publish/archive/new;
+- no cambia `.sln`;
+- no cambia `.csproj`;
+- no cambia build .NET;
+- no activa CI obligatorio;
+- consume el catalogo creado en SCRUM-259.
 
-```json
-{
-  "scripts": {
-    "opsxj:workspace:guard": "powershell -NoProfile -ExecutionPolicy Bypass -File ./workspace-guard.ps1"
-  }
-}
-```
+## Risks
 
----
+| Riesgo | Impacto | Mitigacion |
+|---|---|---|
+| Deuda historica existente puede disparar `strict` | Puede bloquear validacion local inicial | Usar baseline formal con expiracion |
+| Secret scanning 2A es basico | Falsos negativos posibles | Dejar scanner enterprise para 2C |
+| ChangedOnly 2A es local | No representa PR base | Dejar merge-base/output CI para 2B |
+| No hay CI enforcement | Guard puede no ejecutarse automaticamente | Prompt 2D activara CI/Codespaces |
 
-# Entregables OpenSpec
-
-Crear cambio OpenSpec con:
-
-```text
-proposal.md
-design.md
-tasks.md
-sync.md
-```
-
-Specs minimas:
-
-```text
-guard detects disallowed ProjectReference
-guard detects cross repo Compile Include
-guard detects cross repo None Include
-guard detects cross repo Content Include
-guard detects backend reference to DocuArchiCore.Web
-guard detects missing required repo
-guard validates baseline schema
-guard fails expired acceptedUntil in strict
-guard supports severity error warning info
-guard emits valid JSON output
-guard does not change orchestrate runtime behavior
-```
-
----
-
-# Documentacion tecnica obligatoria
-
-Crear:
-
-```text
-Docs/Architecture/MultiRepo/SCRUM-XXX-Workspace-Guard-Rules.md
-```
-
-Debe incluir:
-
-```text
-regla
-severidad
-descripcion
-ejemplo
-solucion
-excepciones permitidas
-baseline
-modo advisory
-modo strict
-limitaciones de 2A
-roadmap 2B/2C/2D
-```
-
-Actualizar:
-
-```text
-Docs/Architecture/DevWorkflow/MultiRepo-Architecture-Audit.md
-```
-
-Agregar:
-
-```text
-workspace guard
-repo-catalog como source of truth
-baseline
-severity
-expiracion acceptedUntil
-runtime validation basica
-output JSON
-limite: sin CI enforcement obligatorio en 2A
-```
-
----
-
-# Pruebas obligatorias
-
-Crear pruebas focalizadas para:
-
-```text
-repo-catalog valido
-repo-catalog inexistente
-repo-catalog invalido
-baseline valido
-baseline invalido
-acceptedUntil vencido
-severity invalida
-Compile Include cruzado
-ProjectReference prohibido
-Content Include cruzado
-None Include cruzado
-DocuArchiCore.Web referenciado desde backend
-repo requerido faltante
-sln con proyecto inexistente
-output JSON valido
-ChangedOnly local HEAD vs working tree
-```
-
----
-
-# Validaciones obligatorias
-
-Ejecutar:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode advisory
-```
-
-Ejecutar:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict -Output json
-```
-
-Ejecutar:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode strict -ChangedOnly
-```
-
-Ejecutar:
-
-```powershell
-openspec validate <CHANGE_ID> --strict
-```
-
-Si se toca solo tooling/documentacion y no codigo .NET, documentar si `dotnet build` no aplica.
-
----
-
-# Criterios de aceptacion
-
-El cambio solo se acepta si:
-
-```text
-repo-catalog.json existe y es obligatorio
-workspace-guard-baseline.json existe y es valido
-baseline soporta severity
-baseline soporta expiracion acceptedUntil
-strict falla por baseline vencido
-advisory reporta sin bloquear deuda historica
-strict falla deuda nueva no aceptada
-output JSON es valido y limpio
-runtime validation basica esta implementada
-DocuArchiCore.Web queda bloqueado desde backend activo
-MiApp.Repository -> MiApp.Services no queda permitido
-orchestrate:new no cambia comportamiento
-orchestrate:publish no cambia comportamiento
-orchestrate:archive no cambia comportamiento
-CI enforcement queda documentado como Prompt 2D, no activado en 2A
-```
-
----
-
-# Instruccion final
-
-Implementar `opsxj:workspace:guard` como guard base de gobernanza multi-repo, consumiendo `repo-catalog.json` como fuente de verdad, con baseline formal, severity, expiracion, output JSON y runtime validation basica.
-
-Mantener el cambio seguro: no activar enforcement obligatorio de CI, no reemplazar el flujo runtime de `opsxj` y no introducir automatizacion invasiva en esta fase.
-
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-260-implementacion-workspace-guard.

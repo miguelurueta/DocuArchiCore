@@ -888,3 +888,57 @@ Alcance minimo:
 - documentar decision de conservar multi-repo con catalogo, matriz de dependencias y gates de CI.
 
 Esta correccion no es cosmetica. Es una precondicion para que Codespaces, CI, nuevos desarrolladores, pruebas de API y despliegue local funcionen de forma repetible.
+
+## Actualizacion SCRUM-260: Workspace Guard Base
+
+SCRUM-260 implementa el primer guard automatico para evitar que la deuda multi-repo siga creciendo sin deteccion temprana.
+
+Artefactos principales:
+
+| Artefacto | Proposito |
+|---|---|
+| `Tools/jira-open/workspace-guard.ps1` | Comando base de validacion arquitectonica multi-repo. |
+| `Tools/jira-open/package.json` | Expone `opsxj:workspace:guard` y `opsxj:test-workspace-guard`. |
+| `openspec/context/workspace-guard-baseline.json` | Baseline formal para deuda historica aceptada. |
+| `Tools/jira-open/test-workspace-guard.ps1` | Pruebas focalizadas del contrato del guard. |
+| `Docs/Architecture/MultiRepo/SCRUM-260-Workspace-Guard-Rules.md` | Documentacion tecnica de reglas, severidad, baseline y limites. |
+| `Docs/Architecture/MultiRepo/SCRUM-260-Workspace-Guard-Implementation.md` | Documentacion tecnica detallada de implementacion, flujo interno, artefactos, pruebas y validaciones. |
+
+### Alcance Implementado
+
+El guard consume `openspec/context/repo-catalog.json` como fuente de verdad y valida:
+
+- contrato minimo del catalogo;
+- contrato formal del baseline;
+- expiracion de baseline en modo `strict`;
+- `ProjectReference` no permitido por `allowedProjectReferences`;
+- `Compile`, `None`, `Content` y `Link` cruzados entre repos;
+- referencias backend hacia `DocuArchiCore.Web`;
+- proyectos inexistentes dentro de la solucion;
+- repos requeridos ausentes;
+- copias de `Tools/jira-open` en repos satelite;
+- marcadores basicos de secretos como warning.
+
+### Decision De Alcance
+
+SCRUM-260 no modifica `orchestrate:new`, `orchestrate:publish` ni `orchestrate:archive`. Tampoco activa gates obligatorios en CI o Codespaces. Esta separacion es intencional: primero se crea el mecanismo verificable, luego se integra como bloqueo cuando el equipo confirme el baseline y el comportamiento esperado.
+
+### ChangedOnly 2A
+
+`-ChangedOnly` queda definido en SCRUM-260 como validacion local contra `HEAD` por cada repo materializado declarado en el catalogo:
+
+```text
+git diff --name-only HEAD
+git ls-files --others --exclude-standard
+```
+
+No usa `merge-base`, branch remoto ni metadata de PR. Ese alcance pertenece al Prompt 2B.
+
+### Pendiente Para Cerrar La Gobernanza
+
+| Prompt | Pendiente |
+|---|---|
+| Prompt 2B | `ChangedOnly` avanzado con `merge-base`, PR base y output JSON orientado a CI. |
+| Prompt 2C | Secret scanner enterprise con baseline especializado, exclusiones y alta confianza. |
+| Prompt 2D | Enforcement obligatorio en CI/Codespaces. |
+| Prompt 3 | Integracion del guard en `orchestrate:publish` y pipeline real de publicacion. |

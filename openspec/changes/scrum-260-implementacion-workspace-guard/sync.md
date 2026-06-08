@@ -1,6 +1,4 @@
-# Repo Impact Plan Template
-
-Use this template at the start of each Jira ticket (`SCRUM-260`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+# Repo Impact Plan
 
 ## Ticket
 
@@ -12,27 +10,33 @@ Use this template at the start of each Jira ticket (`SCRUM-260`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/334 | pending | in_review |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchiCore | yes | implementation_required | contiene OpenSpec, `Tools/jira-open/workspace-guard.ps1`, baseline, package script y documentacion | done | https://github.com/miguelurueta/DocuArchiCore/pull/334 | pending | in_review |
+| DocuArchi.Api | no | no_code_change | sera inspeccionado por el guard mediante catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Abstractions | no | no_code_change | sera inspeccionado por el guard mediante catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | solo queda como repo opcional en catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | no | no_code_change | sera inspeccionado por el guard mediante catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
+| MiApp.Services | no | no_code_change | sera inspeccionado por el guard mediante catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
+| MiApp.Repository | no | no_code_change | sera inspeccionado por el guard mediante catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
+| MiApp.Models | no | no_code_change | sera inspeccionado por el guard mediante catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-260` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+Solo `DocuArchiCore` debe abrir branch/commit/PR para SCRUM-260. Los repos satelite pueden ser leidos por el guard en runtime local, pero no reciben cambios de codigo ni PRs.
 
-## Typical API Change Pattern
+## No Runtime Change Rule
 
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+Este cambio no debe modificar:
+
+- `orchestrate:new`;
+- `orchestrate:publish`;
+- `orchestrate:archive`;
+- `.sln`;
+- `.csproj`;
+- CI/Codespaces enforcement obligatorio.
+
+## Future Follow-Up
+
+- Prompt 2B: `ChangedOnly` avanzado + merge-base + output JSON para CI.
+- Prompt 2C: secret scanner enterprise + baseline avanzado.
+- Prompt 2D: CI/Codespaces enforcement obligatorio.
+
