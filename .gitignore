@@ -30,6 +30,12 @@ publish/
 
 # Secrets
 appsettings.Development.json
+appsettings.Local.json
+.env.local
+*.local.env
+Tools/e2e-agent/.env
+Tools/e2e-agent/config.local.json
+Tools/jira-open/.jira-open.env
 
 # Others
 *.db

@@ -1,38 +1,47 @@
-# Repo Impact Plan Template
+# Repo Impact Plan
 
-Use this template at the start of each Jira ticket (`SCRUM-264`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+Use this plan for Jira ticket `SCRUM-264` to decide where implementation, validation and archive actions belong.
 
 ## Ticket
 
 - Jira key: `SCRUM-264`
 - Summary: `SANITIZAR-SECRETOS-CONFIGURACION-MULTI-REPO`
 - Coordinator change: `openspec/changes/scrum-264-sanitizar-secretos-configuracion-multi-r/`
+- Prompt base: `Docs/Architecture/MultiRepo/Prompts/PROMPT-07-sanitizar-secretos-y-configuracion-local-multi-repo.md`
 
 ## Impact Matrix
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/339 | pending | in_review |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | no | validation_or_config_examples | Se inventaria configuracion y se valida compatibilidad de `api:run`; no debe abrir PR satelite salvo secreto real/config example requerido. | n/a | n/a | n/a | validation_only |
+| DocuArchiCore | yes | implementation_required | Contiene OpenSpec, `openspec/context`, `Tools/jira-open`, documentacion y guard/doctor tooling. | done | https://github.com/miguelurueta/DocuArchiCore/pull/339 | pending | in_review |
+| DocuArchiCore.Abstractions | no | no_code_change | Sin configuracion runtime esperada. Solo consulta si el inventario lo requiere. | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | Fuera del build backend principal; no participa salvo impacto UI explicito. | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | no | validation_only | Validacion de ausencia de secretos/configuracion sensible; sin diff esperado. | n/a | n/a | n/a | validation_only |
+| MiApp.Services | no | validation_only | Validacion de ausencia de secretos/configuracion sensible; sin diff esperado. | n/a | n/a | n/a | validation_only |
+| MiApp.Repository | no | validation_only | Validacion de ausencia de secretos/configuracion sensible; sin diff esperado. | n/a | n/a | n/a | validation_only |
+| MiApp.Models | no | validation_only | Validacion de ausencia de secretos/configuracion sensible; sin diff esperado. | n/a | n/a | n/a | validation_only |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-264` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+Only `DocuArchiCore` is `implementation_required` at the start of SCRUM-264 because the expected implementation lives in:
 
-## Typical API Change Pattern
+```text
+openspec/context/config-catalog.json
+openspec/context/workspace-secrets-baseline.json
+Tools/jira-open/
+Docs/Architecture/
+```
 
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+Do not open satellite PRs unless the inventory proves that a satellite repo contains a versioned secret or config example that must be replaced by a safe placeholder/template. If that happens, update this matrix before publishing.
+
+## Validation Rule
+
+Repos marked `validation_only` are inspected by tooling and documented in reports, but they must not receive empty commits or empty PRs.
+
+## Out Of Scope For Sync
+
+- No CI enforcement PR.
+- No Codespaces config PR unless existing files require safe placeholders.
+- No product API/controller/service/repository changes.
+- No destructive cleanup of local config files.

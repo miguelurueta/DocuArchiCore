@@ -90,6 +90,28 @@ function New-TestWorkspace {
         )
     }
     Set-TextFile (Join-Path $repoRoot "openspec\context\repo-catalog.json") ($catalog | ConvertTo-Json -Depth 10)
+    $configCatalog = [ordered]@{
+        schemaVersion = "1.0"
+        catalogVersion = "test"
+        settings = @(
+            [ordered]@{
+                key = "ConnectionStrings:MySqlConnection_DA"
+                required = $true
+                secret = $true
+                category = "ConnectionString"
+                sources = @("user-secrets", "environment")
+                environmentVariable = "ConnectionStrings__MySqlConnection_DA"
+                exampleValue = "<REQUIRED_SECRET>"
+                description = "Test connection."
+                owners = @("backend")
+            }
+        )
+    }
+    Set-TextFile (Join-Path $repoRoot "openspec\context\config-catalog.json") ($configCatalog | ConvertTo-Json -Depth 8)
+    Set-TextFile (Join-Path $repoRoot "openspec\context\workspace-secrets-baseline.json") (@{ schemaVersion = "1.0"; entries = @() } | ConvertTo-Json -Depth 5)
+    Set-TextFile (Join-Path $repoRoot "appsettings.Development.example.json") '{ "ConnectionStrings": { "MySqlConnection_DA": "<REQUIRED_SECRET>" } }'
+    Set-TextFile (Join-Path $repoRoot "appsettings.Local.example.json") '{ "ConnectionStrings": { "MySqlConnection_DA": "<REQUIRED_SECRET>" } }'
+    Set-TextFile (Join-Path $repoRoot ".env.local.template") 'ConnectionStrings__MySqlConnection_DA=<REQUIRED_SECRET>'
     Set-TextFile (Join-Path $repoRoot "DocuArchiCore.sln") "Microsoft Visual Studio Solution File, Format Version 12.00"
 
     foreach ($repo in $repos) {
@@ -204,6 +226,43 @@ Test-DoctorCase "ValidateSwagger is lightweight and does not start API" {
         $result = Invoke-Doctor -RepoRoot $ws.RepoRoot -WorkspaceRoot $ws.WorkspaceRoot -ValidateSwagger
         Assert-True ($result.ExitCode -eq 0) "Expected exit 0. Output: $($result.Output)"
         Assert-True ($result.Json.swagger.status -eq "CONFIGURED") "Expected CONFIGURED swagger result."
+    }
+    finally {
+        Remove-Item -LiteralPath $ws.Root -Recurse -Force
+    }
+}
+
+Test-DoctorCase "configuration report validates catalog without printing values" {
+    $ws = New-TestWorkspace
+    try {
+        $env:ConnectionStrings__MySqlConnection_DA = "redacted-test-value"
+        $result = Invoke-Doctor -RepoRoot $ws.RepoRoot -WorkspaceRoot $ws.WorkspaceRoot
+        Assert-True ($result.ExitCode -eq 0) "Expected exit 0. Output: $($result.Output)"
+        Assert-True ($result.Json.configuration.status -eq "PASS") "Expected configuration PASS."
+        Assert-True ((Test-Path -LiteralPath (Join-Path $PSScriptRoot ".opsxj\reports\workspace-config-report.json"))) "Expected config report."
+        Assert-True (-not $result.Output.Contains("redacted-test-value")) "Expected secret value omitted."
+    }
+    finally {
+        $env:ConnectionStrings__MySqlConnection_DA = $null
+        Remove-Item -LiteralPath $ws.Root -Recurse -Force
+    }
+}
+
+Test-DoctorCase "configuration catalog duplicate key fails" {
+    $ws = New-TestWorkspace
+    try {
+        $configCatalog = @{
+            schemaVersion = "1.0"
+            catalogVersion = "test"
+            settings = @(
+                @{ key = "A"; required = $true; secret = $true; category = "Password"; sources = @("environment"); environmentVariable = "A"; exampleValue = "<REQUIRED_SECRET>"; owners = @("backend") },
+                @{ key = "A"; required = $true; secret = $true; category = "Password"; sources = @("environment"); environmentVariable = "B"; exampleValue = "<REQUIRED_SECRET>"; owners = @("backend") }
+            )
+        }
+        Set-TextFile (Join-Path $ws.RepoRoot "openspec\context\config-catalog.json") ($configCatalog | ConvertTo-Json -Depth 8)
+        $result = Invoke-Doctor -RepoRoot $ws.RepoRoot -WorkspaceRoot $ws.WorkspaceRoot
+        Assert-True ($result.ExitCode -ne 0) "Expected config failure."
+        Assert-True (@($result.Json.errors | Where-Object code -eq "config_catalog_duplicate_key").Count -eq 1) "Expected duplicate key."
     }
     finally {
         Remove-Item -LiteralPath $ws.Root -Recurse -Force
