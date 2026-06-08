@@ -17,7 +17,7 @@ No se esperan cambios de codigo en repos satelite. Los repos satelite quedan com
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchiCore | yes | implementation_required | Orquestador `workspace:reconstruct`, docs, tests y OpenSpec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/341 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | Orquestador workspace:reconstruct, docs, tests y OpenSpec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/341 | done | archived |
 | DocuArchi.Api | no | no_code_change | Validado por `api:run`; sin diff funcional esperado | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Abstractions | no | no_code_change | Sin cambios previstos | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | Opcional; no se materializa por defecto | n/a | n/a | n/a | n_a |
