@@ -177,6 +177,19 @@ Configuration governance documentation:
 
 - `Docs/Architecture/MultiRepo/SCRUM-264-Configuration-Catalog.md`
 
+Audit workspace clones and worktrees without deleting anything:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:hygiene
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:hygiene -- -Output json
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor -- -CheckAmbiguousClones
+npm.cmd --prefix Tools/jira-open run opsxj:test-workspace-hygiene
+```
+
+Workspace hygiene documentation:
+
+- `Docs/Architecture/MultiRepo/SCRUM-265-Workspace-Hygiene.md`
+
 Archive by issue key (or explicit change name):
 
 ```powershell

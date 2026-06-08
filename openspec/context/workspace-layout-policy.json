@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "policyVersion": "2026.06.08",
+  "allowedAuxiliaryPaths": [
+    ".tmp/opsxj",
+    ".opsxj/worktrees",
+    "Tools/jira-open/.opsxj"
+  ],
+  "managedWorktreeRoots": [
+    ".opsxj/worktrees",
+    ".tmp/opsxj"
+  ],
+  "ambiguousNamePatterns": [
+    "*.scrum*",
+    "*.clean*",
+    "*.local*"
+  ],
+  "defaultSeverity": "warning"
+}

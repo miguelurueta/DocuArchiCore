@@ -1089,3 +1089,36 @@ Artefactos principales:
 ### Impacto Arquitectonico
 
 Este cambio reduce el riesgo del hallazgo H6: secretos y configuracion local sensible versionados. No activa enforcement obligatorio de CI/Codespaces; deja el mecanismo preparado para que Prompt 2D pueda usarlo como gate formal.
+
+## Actualizacion SCRUM-265: Workspace Hygiene No Destructivo
+
+SCRUM-265 introduce una auditoria no destructiva de clones y worktrees historicos para reducir ambiguedad del workspace multi-repo sin borrar ni mover carpetas automaticamente.
+
+Artefactos principales:
+
+| Artefacto | Proposito |
+|---|---|
+| `openspec/context/workspace-layout-policy.json` | Policy auxiliar para carpetas permitidas, worktrees gestionados y patrones ambiguos. |
+| `Tools/jira-open/workspace-hygiene.ps1` | Comando standalone de auditoria no destructiva. |
+| `Tools/jira-open/test-workspace-hygiene.ps1` | Pruebas PowerShell con repos temporales locales. |
+| `Tools/jira-open/workspace-doctor.ps1` | Integra `-CheckAmbiguousClones` como resumen advisory. |
+| `Docs/Architecture/MultiRepo/SCRUM-265-Workspace-Hygiene.md` | Documentacion tecnica y guia operativa. |
+
+### Comportamiento Implementado
+
+`workspace:hygiene`:
+
+- consume `repo-catalog.json` para repos oficiales;
+- consume `workspace-layout-policy.json` para layout auxiliar;
+- detecta clones ambiguos como `*.scrum*`, `*.clean*` y `*.local*`;
+- detecta origins duplicados;
+- detecta repos Git no declarados;
+- clasifica worktrees gestionados, no gestionados y huerfanos;
+- genera `Tools/jira-open/.opsxj/reports/workspace-hygiene-report.json`;
+- soporta salida humana y JSON;
+- no requiere red por defecto;
+- no elimina, mueve, renombra ni modifica repos.
+
+### Impacto Arquitectonico
+
+Este cambio atiende el hallazgo de deuda operacional por clones/worktrees historicos. Mantiene la decision de conservar multi-repo, pero agrega visibilidad para que bootstrap, doctor y onboarding no dependan de conocimiento tribal ni de busquedas contaminadas por carpetas historicas.
