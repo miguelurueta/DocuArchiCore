@@ -99,11 +99,21 @@ npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor -- -Mode ci
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor -- -Output json
 ```
 
+Run the backend API resolved from `repo-catalog.json` and validate Swagger:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:api:run
+npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -ValidateOnly
+npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -NoBrowser
+npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -ValidateOnly -Output json
+```
+
 Detailed documentation:
 
 - `Docs/Architecture/MultiRepo/SCRUM-262-Workspace-Bootstrap-Doctor.md`
 - `Docs/Architecture/MultiRepo/Workspace-Bootstrap-Doctor-User-Guide.md`
 - `Docs/Architecture/MultiRepo/Workspace-Bootstrap-Doctor-Runbook.md`
+- `Docs/Architecture/MultiRepo/SCRUM-263-ApiRun-Lifecycle.md`
 
 Repository target mode:
 
@@ -147,6 +157,12 @@ Run orchestrated archive tests:
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-archive
+```
+
+Run API lifecycle tests:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:test-api-run
 ```
 
 Archive by issue key (or explicit change name):

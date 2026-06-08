@@ -1023,3 +1023,40 @@ Comportamiento:
 | `orchestrate:archive` | strict | Si |
 
 Esta fase sigue sin activar enforcement obligatorio de CI ni Codespaces. Ese alcance permanece en Prompt 2D.
+
+## Actualizacion SCRUM-263: Api Run Y Validacion Swagger
+
+SCRUM-263 implementa el comando oficial para resolver, arrancar y validar la API correcta del backend:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:api:run
+```
+
+Artefactos principales:
+
+| Artefacto | Proposito |
+|---|---|
+| `Tools/jira-open/api-run.ps1` | Resuelve `DocuArchi.Api` desde `repo-catalog.json`, arranca la API y valida Swagger. |
+| `Tools/jira-open/test-api-run.ps1` | Pruebas de catalogo, workspace modes, parametros, Swagger y limpieza de proceso. |
+| `Tools/jira-open/package.json` | Expone `opsxj:api:run` y `opsxj:test-api-run`. |
+| `Docs/Architecture/MultiRepo/SCRUM-263-ApiRun-Lifecycle.md` | Documentacion tecnica y troubleshooting del lifecycle API. |
+
+### Comportamiento Implementado
+
+`api:run`:
+
+- consume `openspec/context/repo-catalog.json`;
+- resuelve `DocuArchi.Api` por nombre canonico o rol `api-boundary`;
+- rechaza `DocuArchiCore.csproj` como startup project;
+- detecta `FULL`, `PARTIAL` y `CATALOG_ONLY`;
+- ejecuta `workspace:doctor` como preflight advisory cuando esta disponible;
+- valida `ProjectReference` requeridas antes de arrancar;
+- soporta `-ValidateOnly`, `-NoBrowser`, `-KeepRunning`, `-Port`, `-Urls`, `-TimeoutSeconds`, `-LaunchProfile` y `-Output json`;
+- valida `/swagger/v1/swagger.json` con HTTP 200, JSON valido, `openapi`, `info.version` y `paths` no vacio;
+- genera `Tools/jira-open/.opsxj/reports/api-run-report.json`.
+
+### Impacto Arquitectonico
+
+SCRUM-263 cierra la recomendacion del hallazgo H5: Swagger solo es verificable si se arranca `DocuArchi.Api`, no el proyecto MVC `DocuArchiCore`. El comando elimina esa ambiguedad y convierte el arranque de API en una validacion repetible para local, Codespaces y CI.
+
+El cambio no modifica codigo productivo ni proyectos `.csproj`; queda aislado en tooling, pruebas y documentacion. Si la API real falla por MySQL, secretos o datos locales, `api:run` debe reportar el fallo como runtime/configuracion, no como problema de descubrimiento del proyecto.
