@@ -14,7 +14,7 @@ Use this plan for Jira ticket `SCRUM-264` to decide where implementation, valida
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | no | validation_or_config_examples | Se inventaria configuracion y se valida compatibilidad de `api:run`; no debe abrir PR satelite salvo secreto real/config example requerido. | n/a | n/a | n/a | validation_only |
-| DocuArchiCore | yes | implementation_required | Contiene OpenSpec, `openspec/context`, `Tools/jira-open`, documentacion y guard/doctor tooling. | done | https://github.com/miguelurueta/DocuArchiCore/pull/339 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | Contiene OpenSpec, openspec/context, Tools/jira-open, documentacion y guard/doctor tooling. | done | https://github.com/miguelurueta/DocuArchiCore/pull/339 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | Sin configuracion runtime esperada. Solo consulta si el inventario lo requiere. | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | Fuera del build backend principal; no participa salvo impacto UI explicito. | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | validation_only | Validacion de ausencia de secretos/configuracion sensible; sin diff esperado. | n/a | n/a | n/a | validation_only |
