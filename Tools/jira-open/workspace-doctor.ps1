@@ -8,6 +8,7 @@ param(
     [string]$RepoRoot,
     [string]$WorkspaceRoot,
     [switch]$ValidateSwagger,
+    [switch]$CheckAmbiguousClones,
     [switch]$SkipGuard
 )
 
@@ -26,6 +27,7 @@ $WorkspaceRoot = [System.IO.Path]::GetFullPath($WorkspaceRoot)
 $ReportDir = Join-Path $PSScriptRoot ".opsxj\reports"
 $ReportPath = Join-Path $ReportDir "workspace-doctor-report.json"
 $ConfigReportPath = Join-Path $ReportDir "workspace-config-report.json"
+$HygieneReportPath = Join-Path $ReportDir "workspace-hygiene-report.json"
 
 function ConvertTo-DisplayPath {
     param([string]$Path)
@@ -404,6 +406,59 @@ function Invoke-GuardAdvisory {
     }
 }
 
+function Invoke-WorkspaceHygiene {
+    $script = Join-Path $PSScriptRoot "workspace-hygiene.ps1"
+    if (-not (Test-Path -LiteralPath $script)) {
+        return [pscustomobject]@{
+            available = $false
+            status = "SKIPPED"
+            warnings = 0
+            errors = 0
+            message = "workspace-hygiene.ps1 was not found."
+        }
+    }
+
+    $previousErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        $outputText = & powershell -NoProfile -ExecutionPolicy Bypass -File $script -RepoRoot $RepoRoot -WorkspaceRoot $WorkspaceRoot -Output json 2>$null
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $previousErrorActionPreference
+    }
+
+    try {
+        $json = ($outputText -join "`n") | ConvertFrom-Json
+        return [pscustomobject]@{
+            available = $true
+            exitCode = $exitCode
+            status = [string]$json.status
+            warnings = @($json.warnings).Count
+            errors = @($json.errors).Count
+            ambiguousClones = @($json.ambiguousClones).Count
+            duplicateOrigins = @($json.duplicateOrigins).Count
+            unknownRepositories = @($json.unknownRepositories).Count
+            report = (ConvertTo-DisplayPath $HygieneReportPath)
+            message = "workspace:hygiene executed."
+        }
+    }
+    catch {
+        return [pscustomobject]@{
+            available = $true
+            exitCode = $exitCode
+            status = "FAIL"
+            warnings = 0
+            errors = 1
+            ambiguousClones = 0
+            duplicateOrigins = 0
+            unknownRepositories = 0
+            report = (ConvertTo-DisplayPath $HygieneReportPath)
+            message = "workspace:hygiene output could not be parsed."
+        }
+    }
+}
+
 function Test-SwaggerLightweight {
     param($Catalog, [System.Collections.Generic.List[object]]$Findings)
     $api = Get-RepoByName $Catalog "DocuArchi.Api"
@@ -435,6 +490,7 @@ $catalog = $null
 $guardSummary = [pscustomobject]@{ available = $false; status = "SKIPPED"; violations = 0; message = "Guard skipped." }
 $swaggerSummary = [pscustomobject]@{ status = "SKIPPED"; message = "ValidateSwagger not requested." }
 $configurationSummary = [pscustomobject]@{ status = "SKIPPED"; catalogVersion = ""; settingsChecked = 0; settings = @() }
+$hygieneSummary = [pscustomobject]@{ available = $false; status = "SKIPPED"; warnings = 0; errors = 0; ambiguousClones = 0; duplicateOrigins = 0; unknownRepositories = 0; report = ""; message = "Hygiene not requested." }
 
 try {
     foreach ($command in @("git", "dotnet", "node", "npm")) {
@@ -512,6 +568,19 @@ try {
         if ($ValidateSwagger) {
             $swaggerSummary = Test-SwaggerLightweight -Catalog $catalog -Findings $warnings
         }
+
+        if ($CheckAmbiguousClones) {
+            $hygieneSummary = Invoke-WorkspaceHygiene
+            if (-not $hygieneSummary.available) {
+                $warnings.Add((New-Finding "warning" "hygiene_unavailable" $hygieneSummary.message "")) | Out-Null
+            }
+            elseif ($hygieneSummary.status -eq "FAIL") {
+                $warnings.Add((New-Finding "warning" "hygiene_failed" $hygieneSummary.message "")) | Out-Null
+            }
+            elseif ($hygieneSummary.status -ne "PASS") {
+                $warnings.Add((New-Finding "warning" "hygiene_warning" "workspace:hygiene reported $($hygieneSummary.warnings) warning(s)." "")) | Out-Null
+            }
+        }
     }
 
     $workspaceMode = if ($null -ne $catalog) { Get-WorkspaceMode @($catalog.repos) } else { "UNKNOWN" }
@@ -537,6 +606,7 @@ try {
         guard = $guardSummary
         swagger = $swaggerSummary
         configuration = $configurationSummary
+        hygiene = $hygieneSummary
         warnings = $warningArray
         errors = $errorArray
         durationMs = $duration
@@ -560,6 +630,7 @@ catch {
         guard = $guardSummary
         swagger = $swaggerSummary
         configuration = $configurationSummary
+        hygiene = $hygieneSummary
         warnings = $warningArray
         errors = $errorArray
         durationMs = $duration
@@ -593,6 +664,7 @@ else {
     Write-Output "Guard: $($report.guard.status)"
     Write-Output "Swagger: $($report.swagger.status)"
     Write-Output "Configuration: $($report.configuration.status)"
+    Write-Output "Hygiene: $($report.hygiene.status)"
     Write-Output "Warnings: $(@($report.warnings).Count)"
     Write-Output "Errors: $(@($report.errors).Count)"
     foreach ($finding in @($report.errors + $report.warnings)) {
