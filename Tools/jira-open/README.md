@@ -84,12 +84,14 @@ Prepare or diagnose the physical multi-repo backend workspace:
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:bootstrap
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct
 ```
 
 Preview repository materialization without cloning:
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:bootstrap -- -DryRun
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -DryRun -Output json
 ```
 
 Run headless diagnostics or machine-readable output:
@@ -108,12 +110,23 @@ npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -NoBrowser
 npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -ValidateOnly -Output json
 ```
 
+Reconstruct a fresh local multi-repo workspace from the coordinator repo:
+
+```powershell
+git clone https://github.com/miguelurueta/DocuArchiCore.git DocuArchiCore\DocuArchiCore
+cd DocuArchiCore\DocuArchiCore
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -WorkspaceRoot .. -SyncMode none
+```
+
+`workspace:reconstruct` is the wrapper for onboarding and recovery. It loads `repo-catalog.json`, runs hygiene/guard advisory checks, delegates materialization to `workspace:bootstrap`, runs `workspace:doctor`, optionally builds, and validates the API through `api:run` unless skipped. It does not run `git pull` by default and does not materialize `DocuArchiCore.Web` unless explicitly requested through optional repo materialization.
+
 Detailed documentation:
 
 - `Docs/Architecture/MultiRepo/SCRUM-262-Workspace-Bootstrap-Doctor.md`
 - `Docs/Architecture/MultiRepo/Workspace-Bootstrap-Doctor-User-Guide.md`
 - `Docs/Architecture/MultiRepo/Workspace-Bootstrap-Doctor-Runbook.md`
 - `Docs/Architecture/MultiRepo/SCRUM-263-ApiRun-Lifecycle.md`
+- `Docs/Architecture/MultiRepo/SCRUM-266-Workspace-Reconstruction.md`
 
 Repository target mode:
 
@@ -163,6 +176,12 @@ Run API lifecycle tests:
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:test-api-run
+```
+
+Run workspace reconstruction tests:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:test-workspace-reconstruct
 ```
 
 Validate configuration catalog and secret governance:

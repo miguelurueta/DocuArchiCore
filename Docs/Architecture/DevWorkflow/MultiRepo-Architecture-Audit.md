@@ -1122,3 +1122,38 @@ Artefactos principales:
 ### Impacto Arquitectonico
 
 Este cambio atiende el hallazgo de deuda operacional por clones/worktrees historicos. Mantiene la decision de conservar multi-repo, pero agrega visibilidad para que bootstrap, doctor y onboarding no dependan de conocimiento tribal ni de busquedas contaminadas por carpetas historicas.
+
+## Actualizacion SCRUM-266: Reconstruccion Completa Del Workspace
+
+SCRUM-266 agrega una capa de orquestacion para reconstruir el workspace backend desde Git usando los comandos de gobernanza ya implementados.
+
+Artefactos principales:
+
+| Artefacto | Proposito |
+|---|---|
+| `Tools/jira-open/workspace-reconstruct.ps1` | Orquestador de reconstruccion del workspace. |
+| `Tools/jira-open/test-workspace-reconstruct.ps1` | Pruebas focales con mocks/local fixtures, sin clonar GitHub real. |
+| `Tools/jira-open/package.json` | Expone `opsxj:workspace:reconstruct` y `opsxj:test-workspace-reconstruct`. |
+| `Docs/Architecture/MultiRepo/SCRUM-266-Workspace-Reconstruction.md` | Documentacion tecnica, manual operativo y troubleshooting. |
+
+### Comportamiento Implementado
+
+`workspace:reconstruct`:
+
+- consume `openspec/context/repo-catalog.json`;
+- mantiene `SyncMode=none` por defecto;
+- protege repos dirty contra `pull`;
+- falla en `-NonInteractive` si un remote no coincide con el catalogo;
+- ejecuta `workspace:hygiene` en modo advisory;
+- delega materializacion a `workspace:bootstrap`;
+- ejecuta `workspace:guard` en modo advisory;
+- ejecuta `workspace:doctor` fuera de `DryRun`;
+- ejecuta build si no se omite y el workspace esta completo;
+- ejecuta `api:run -ValidateOnly -NoBrowser` si no se omite y no es `DryRun`;
+- genera `Tools/jira-open/.opsxj/reports/workspace-reconstruction-report.json`.
+
+### Impacto Arquitectonico
+
+Este cambio no altera la estructura multi-repo ni modifica repos satelite. Cierra el hueco operativo entre tener comandos separados y poder reconstruir el entorno en una maquina nueva con un flujo unico, auditable y seguro.
+
+El comando no elimina deuda historica ni corrige automaticamente clones ambiguos. La deuda se reporta para revision manual mediante `workspace:hygiene`, `workspace:bootstrap` y `workspace:doctor`.
