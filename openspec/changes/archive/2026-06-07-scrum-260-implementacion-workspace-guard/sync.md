@@ -10,7 +10,7 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchiCore | yes | implementation_required | contiene OpenSpec, `Tools/jira-open/workspace-guard.ps1`, baseline, package script y documentacion | done | https://github.com/miguelurueta/DocuArchiCore/pull/334 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | contiene OpenSpec, Tools/jira-open/workspace-guard.ps1, baseline, package script y documentacion | done | https://github.com/miguelurueta/DocuArchiCore/pull/334 | done | archived |
 | DocuArchi.Api | no | no_code_change | sera inspeccionado por el guard mediante catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Abstractions | no | no_code_change | sera inspeccionado por el guard mediante catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo queda como repo opcional en catalogo; sin diff funcional en este ticket | n/a | n/a | n/a | n_a |
@@ -39,4 +39,3 @@ Este cambio no debe modificar:
 - Prompt 2B: `ChangedOnly` avanzado + merge-base + output JSON para CI.
 - Prompt 2C: secret scanner enterprise + baseline avanzado.
 - Prompt 2D: CI/Codespaces enforcement obligatorio.
-
