@@ -340,15 +340,23 @@ Test-ApiRunCase "default occupied port uses alternate port" {
     $ws = New-TestWorkspace
     $fakeBin = New-FakeDotnet -Root $ws.Root
     $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 5022)
+    $listenerStarted = $false
     try {
-        $listener.Start()
+        try {
+            $listener.Start()
+            $listenerStarted = $true
+        }
+        catch [System.Net.Sockets.SocketException] {
+            # Port 5022 is already occupied in this environment, which still satisfies
+            # the precondition for validating alternate-port selection.
+        }
         $result = Invoke-ApiRun -RepoRoot $ws.RepoRoot -WorkspaceRoot $ws.WorkspaceRoot -FakeBin $fakeBin -ExtraArgs @("-ValidateOnly", "-NoBrowser", "-TimeoutSeconds", "10")
         Assert-True ($result.ExitCode -eq 0) "Expected alternate port success. Output: $($result.Output)"
         Assert-True ($result.Json.port -ne 5022) "Expected alternate port."
         Assert-True (@($result.Json.warnings | Where-Object { $_.code -eq "alternate_port" }).Count -eq 1) "Expected alternate_port warning."
     }
     finally {
-        $listener.Stop()
+        if ($listenerStarted) { $listener.Stop() }
         Remove-Item -LiteralPath $ws.Root -Recurse -Force
     }
 }

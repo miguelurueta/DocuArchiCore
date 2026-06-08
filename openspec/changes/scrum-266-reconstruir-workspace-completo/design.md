@@ -1,175 +1,67 @@
 ## Context
 
-- Jira issue key: SCRUM-266
-- Jira summary: RECONSTRUIR-WORKSPACE-COMPLETO
+- Jira issue key: `SCRUM-266`
+- Jira summary: `RECONSTRUIR-WORKSPACE-COMPLETO`
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-266
+- Prompt base: `Docs/Architecture/MultiRepo/Prompts/PROMPT-09-reconstruir-workspace-completo-desde-repos-git.md`
+- Source of truth: `openspec/context/repo-catalog.json`
 
-## Context Reference
+SCRUM-266 completa la experiencia de reconstruccion del workspace multi-repo desde Git. Los comandos base ya existen o fueron definidos en SCRUM anteriores:
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- SCRUM-259: `repo-catalog.json`.
+- SCRUM-260/SCRUM-261: `workspace:guard` y gates.
+- SCRUM-262: `workspace:bootstrap` y `workspace:doctor`.
+- SCRUM-263: `api:run`.
+- SCRUM-265: `workspace:hygiene`.
+
+Este cambio no debe reimplementar esas capacidades. Debe orquestarlas de forma segura para un usuario que parte de un equipo nuevo con solo el repo coordinador clonado.
 
 ## Problem Statement
 
-PROMPT 9 - RECONSTRUIR WORKSPACE COMPLETO DESDE REPOS GIT SCRUM-XXX - Workspace Reconstruction From Git Enterprise Acotado - Bootstrap Orchestration + Doctor + API Validation + Workspace Governance Metadata Campo Valor Fuente Docs/Architecture/MultiRepo/PROMPTS-Deuda-Tecnica-MultiRepo.md Documento base Docs/Architecture/DevWorkflow/MultiRepo-Architecture-Audit.md Decision base Conservar multi-repo con guardrails de CLI, catalogo versionado y CI Fecha 2026-06-05 Tipo Workspace Reconstruction Prioridad Alta Dependencia Prompt 1/SCRUM-259, Prompt 3/SCRUM-261, Prompt 4 ( workspace:bootstrap / workspace:doctor ), Prompt 5 ( api:run ) condicional Dependencia recomendada Prompt 8 ( workspace:hygiene ) para detectar clones/worktrees ambiguos antes de materializar Impacto Onboarding, local development, Codespaces, diagnostico workspace Prompt Actua como Arquitecto Senior de Developer Experience, Git Multi-Repo y Platform Engineering.
-
-Especialidades:
-
-- Developer Experience
-- Git Multi-Repo
-- Workspace Governance
-- Bootstrap Automation
-- Codespaces
-- ASP.NET Core
-- OpenSpec
-- Runtime Validation
-- Tooling PowerShell
-- Diagnostico de reconstruccion
-
-Necesito crear un cambio OpenSpec para que cualquier desarrollador, tester o responsable IIS pueda reconstruir el workspace backend completo desde Git con un flujo repetible, partiendo unicamente del repo coordinador `DocuArchiCore`.
-
----
-
-# CONTEXTO
-
-Hoy un usuario puede ejecutar:
+Actualmente el usuario puede clonar:
 
 ```powershell
 git clone https://github.com/miguelurueta/DocuArchiCore.git DocuArchiCore\DocuArchiCore
 ```
 
-pero el workspace no queda funcional porque:
+pero el workspace puede quedar incompleto porque faltan repos hermanos, puede existir un remote incorrecto, puede haber clones historicos ambiguos, la solucion puede no compilar o Swagger puede no iniciar. El conocimiento de que comandos ejecutar, en que orden y con que parametros seguros sigue siendo tribal.
 
-- faltan repos hermanos;
-- faltan referencias;
-- la solucion puede no compilar;
-- Swagger no inicia;
-- onboarding depende de conocimiento tribal;
-- hay riesgo de clones ambiguos o remotos incorrectos.
+## Design Goals
 
-El objetivo operativo final es:
+- Proveer un flujo unico de reconstruccion local desde Git.
+- Mantener `repo-catalog.json` como unica fuente de verdad.
+- Reutilizar comandos existentes sin duplicar reglas.
+- Evitar operaciones Git destructivas o sorpresivas.
+- Omitir `DocuArchiCore.Web` por defecto.
+- Generar diagnostico accionable para Windows local, Codespaces y CI futuro.
+- Generar reporte machine-readable.
 
-```text
-DocuArchiCore
-  -> workspace:hygiene opcional/recomendado
-  -> workspace:bootstrap
-  -> workspace:doctor
-  -> api:run -ValidateOnly
-```
+## Non-Goals
 
----
+- No crear Controllers, Services, Repositories, DTOs ni Models de negocio.
+- No modificar repos satelite salvo incompatibilidad real documentada.
+- No reemplazar `workspace:bootstrap`.
+- No reemplazar `workspace:doctor`.
+- No reemplazar `api:run`.
+- No implementar un secret scanner nuevo.
+- No eliminar clones/worktrees historicos.
+- No hacer `git pull` por defecto.
 
-# ACLARACION CRITICA
+## Proposed Command
 
-Este prompt es el orquestador final de reconstruccion del workspace.
-
-No debe duplicar la logica ya implementada o definida por:
-
-- Prompt 4: `workspace:bootstrap` y `workspace:doctor`;
-- Prompt 5: `opsxj:api:run`;
-- Prompt 8: `opsxj:workspace:hygiene`.
-
-Si esos comandos ya existen, este prompt debe reutilizarlos.
-
-Si alguno no existe, este prompt debe:
-
-- fallar con mensaje accionable; o
-- dejar integracion condicional documentada; o
-- implementar solo el wrapper/orquestador minimo sin reescribir internamente toda la logica.
-
----
-
-# PRINCIPIO ARQUITECTONICO
-
-La fuente de verdad oficial es:
-
-```text
-openspec/context/repo-catalog.json
-```
-
-Reglas:
-
-- Bootstrap no conoce repos hardcodeados.
-- Doctor no conoce rutas hardcodeadas.
-- API Run no conoce `DocuArchi.Api` por ruta hardcodeada.
-- Reconstruction no duplica reglas de bootstrap/doctor/api-run.
-
-Todo debe salir de:
-
-```text
-repo-catalog.json
-```
-
-Campos reales del catalogo actual:
-
-- `workspace.defaultBaseBranch`;
-- `repos[].name`;
-- `repos[].canonicalName`;
-- `repos[].role`;
-- `repos[].relativePath`;
-- `repos[].remoteUrl`;
-- `repos[].projectFile`;
-- `repos[].requiredForBackendBuild`;
-- `repos[].optional`;
-- `repos[].materializeOnlyOnExplicitImpact`;
-- `repos[].allowedBaseBranches`;
-- `repos[].validationCommands`;
-- `allowedProjectReferences`.
-
-No usar campos inexistentes como:
-
-```text
-defaultBranch
-materializeOnlyWhenImpacted
-```
-
----
-
-# OBJETIVO
-
-Permitir reconstruir un workspace backend completo partiendo unicamente de:
-
-```powershell
-git clone DocuArchiCore
-```
-
-y ejecutar una secuencia oficial que deje el workspace listo o emita diagnostico accionable:
-
-```powershell
-opsxj:workspace:bootstrap
-opsxj:workspace:doctor
-opsxj:api:run -- -ValidateOnly
-```
-
----
-
-# COMANDO OFICIAL
-
-El comando base sigue siendo:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:bootstrap
-```
-
-Este prompt puede agregar un wrapper opcional si aporta claridad operativa:
+Agregar, si la evaluacion tecnica confirma que aporta DX, el wrapper:
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct
 ```
 
-Regla:
-
-- Si se crea `workspace:reconstruct`, debe orquestar comandos existentes.
-- No debe duplicar internamente toda la logica de `workspace:bootstrap`, `workspace:doctor` y `api:run`.
-
-Parametros esperados para bootstrap/reconstruct:
+Parametros esperados:
 
 ```powershell
 -WorkspaceRoot
 -DryRun
 -Materialization required|on_demand
 -IncludeOptionalRepos
--SkipPull
 -SkipRestore
 -SkipBuild
 -SkipApiValidation
@@ -178,418 +70,94 @@ Parametros esperados para bootstrap/reconstruct:
 -Output json
 ```
 
-Defaults seguros:
+Defaults:
+
+| Parametro | Default | Justificacion |
+|---|---:|---|
+| `SyncMode` | `none` | Evita pull automatico y conflictos locales. |
+| `Materialization` | `required` | Reconstruye solo backend requerido. |
+| `SkipApiValidation` | `false` si `api:run` existe | Valida Swagger cuando el tooling esta disponible. |
+| `DocuArchiCore.Web` | omitido | No pertenece al build backend por defecto. |
+
+## Orchestration Flow
 
 ```text
-SyncMode = none
-Materialization = required
-SkipPull = true
-SkipApiValidation = false si api:run existe; true/warnging si no existe
+workspace:reconstruct
+  -> load repo-catalog.json
+  -> resolve WorkspaceRoot
+  -> optional workspace:hygiene advisory
+  -> workspace:bootstrap
+  -> workspace:guard advisory
+  -> workspace:doctor
+  -> optional api:run -ValidateOnly -NoBrowser
+  -> workspace-reconstruction-report.json
 ```
 
-`pull` nunca debe ser default.
+The wrapper MUST call existing scripts through the npm command surface where possible. It may parse their JSON output if `-Output json` is supported. It must not copy internal parser/rule logic from those scripts.
 
----
+## Catalog Usage
 
-# FLUJO OFICIAL WINDOWS LOCAL
+Use real catalog fields:
 
-```powershell
-cd D:\imagenesda\GestorDocumental
+- `workspace.defaultBaseBranch`
+- `repos[].name`
+- `repos[].canonicalName`
+- `repos[].role`
+- `repos[].relativePath`
+- `repos[].remoteUrl`
+- `repos[].projectFile`
+- `repos[].requiredForBackendBuild`
+- `repos[].optional`
+- `repos[].materializeOnlyOnExplicitImpact`
+- `repos[].allowedBaseBranches`
+- `repos[].validationCommands`
+- `allowedProjectReferences`
 
-git clone https://github.com/miguelurueta/DocuArchiCore.git DocuArchiCore\DocuArchiCore
+Do not introduce references to nonexistent fields such as `defaultBranch` or `materializeOnlyWhenImpacted`.
 
-cd D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
+## Workspace Modes
 
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:bootstrap -- -WorkspaceRoot D:\imagenesda\GestorDocumental\DocuArchiCore -Materialization required -SyncMode none
+| Mode | Meaning | Allowed actions |
+|---|---|---|
+| `full` | All required backend repos are present. | Doctor, restore, build and API validation may run. |
+| `partial` | Some required repos are absent or failed. | Bootstrap incremental and controlled diagnostics. |
+| `catalog_only` | Only coordinator/catalog context is available or dry-run is requested. | Plan/report only; no build/run/Swagger claims. |
 
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor
+## Git Safety
 
-npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -ValidateOnly -NoBrowser
-```
+The reconstruction flow must be conservative:
 
-Si se implementa wrapper:
+- Do not run `git pull` unless `-SyncMode pull` is explicitly passed.
+- Do not pull a dirty repo.
+- Do not overwrite, checkout, reset, clean or delete user files.
+- In `-NonInteractive`, fail on remote mismatch instead of asking.
+- Sanitize remotes before logging if credentials are embedded.
 
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -WorkspaceRoot D:\imagenesda\GestorDocumental\DocuArchiCore -Materialization required -SyncMode none -ValidateApi
-```
+## Optional Web Repo
 
----
+`DocuArchiCore.Web` remains excluded by default. It may only be materialized when explicitly requested and when the catalog allows optional/on-demand materialization.
 
-# LAYOUT ESPERADO
+## Command Integration
+
+| Command | When invoked | Blocking behavior |
+|---|---|---|
+| `workspace:hygiene` | Before materialization, if available. | Advisory; does not delete anything. |
+| `workspace:bootstrap` | Main materialization step. | Blocking on controlled bootstrap failure. |
+| `workspace:guard` | After bootstrap, `-Mode advisory`. | Findings reported; strict blocking belongs to publish/CI. |
+| `workspace:doctor` | After bootstrap, if available. | Blocking only for command/runtime failure; warnings reported. |
+| `api:run` | If available and API validation is not skipped. | Validation failure is reported as API validation failure. |
+
+If a command is unavailable, reconstruction must record a warning and must not claim that command's validation passed.
+
+## Reports
+
+Create:
 
 ```text
-DocuArchiCore/
-  DocuArchiCore/
-  DocuArchi.Api/
-  DocuArchiCore.Abstractions/
-  MiApp.DTOs/
-  MiApp.Models/
-  MiApp.Repository/
-  MiApp.Services/
+Tools/jira-open/.opsxj/reports/workspace-reconstruction-report.json
 ```
 
-`DocuArchiCore.Web` no debe clonarse por defecto.
-
----
-
-# DOCUARCHICORE.WEB
-
-No clonar por defecto.
-
-Solo clonar si:
-
-```powershell
--IncludeOptionalRepos DocuArchiCore.Web
-```
-
-o si el ticket tiene impacto UI explicito y el catalogo declara:
-
-```json
-{
-  "requiredForBackendBuild": false,
-  "optional": true,
-  "materializeOnlyOnExplicitImpact": true
-}
-```
-
----
-
-# WORKSPACE MODES
-
-## FULL
-
-Todos los repos requeridos presentes.
-
-Permite:
-
-- doctor completo;
-- restore;
-- build;
-- api validation;
-- Swagger.
-
-## PARTIAL
-
-Algunos repos presentes.
-
-Permite:
-
-- bootstrap incremental;
-- validacion parcial;
-- warnings controlados.
-
-No debe intentar build completo si faltan repos requeridos.
-
-## CATALOG_ONLY
-
-Solo existe repo coordinador/catalogo o no hay satelites materializados.
-
-Permite:
-
-- dry-run;
-- plan de materializacion;
-- validacion catalogo.
-
-No permite:
-
-- build;
-- restore completo;
-- run;
-- Swagger real.
-
----
-
-# RESOLUCION DE REPOS
-
-Resolver desde:
-
-```text
-repo-catalog.json
-```
-
-Campos obligatorios:
-
-- `name` o `canonicalName`;
-- `role`;
-- `relativePath`;
-- `remoteUrl`;
-- `projectFile`;
-- `requiredForBackendBuild`;
-- `allowedBaseBranches`;
-- `validationCommands`.
-
-Rama base:
-
-- usar `repos[].allowedBaseBranches`;
-- usar `workspace.defaultBaseBranch` como default operativo si aplica;
-- no exigir campo inexistente `defaultBranch`.
-
----
-
-# RUNTIME VALIDATION OBLIGATORIA
-
-Validar:
-
-- `repo-catalog.json` inexistente;
-- `repo-catalog.json` invalido;
-- `schemaVersion` invalida;
-- `WorkspaceRoot` invalido;
-- ruta fuera del workspace;
-- repoName/canonicalName duplicado;
-- repo duplicado;
-- `remoteUrl` vacio;
-- `remoteUrl` invalido;
-- `allowedBaseBranches` vacio para repo requerido;
-- repo en ubicacion incorrecta;
-- git inexistente;
-- dotnet inexistente;
-- node inexistente;
-- npm inexistente;
-- `.sln` inexistente;
-- `.csproj` inexistente;
-- SDK incompatible;
-- restore fail;
-- build fail;
-- api validation fail si se pidio y `api:run` existe;
-- Swagger fail si se pidio y aplica.
-
-Si falla:
-
-- diagnostico accionable;
-- error controlado;
-- salida JSON si se pidio.
-
----
-
-# VALIDACION DE REMOTOS
-
-Validar `origin` contra `remoteUrl`.
-
-Si difiere:
-
-Modo interactivo:
-
-- puede pedir confirmacion;
-- nunca modificar automaticamente sin confirmacion explicita.
-
-Modo `-NonInteractive`:
-
-- FAIL.
-
-No imprimir tokens si el remote contiene credenciales.
-
----
-
-# VALIDACION CAMBIOS LOCALES
-
-Si:
-
-```text
-git status --porcelain != empty
-```
-
-Resultado:
-
-- no pull;
-- no overwrite;
-- no checkout;
-- warning;
-- reportar repo.
-
----
-
-# SYNCMODE
-
-Soportar:
-
-## none
-
-No sincroniza.
-
-Default recomendado.
-
-## fetch
-
-Ejecuta:
-
-```powershell
-git fetch
-```
-
-solo si:
-
-- repo Git valido;
-- remote valido;
-- sin credenciales expuestas.
-
-## pull
-
-Ejecuta:
-
-```powershell
-git pull
-```
-
-solo si:
-
-- repo limpio;
-- remoto valido;
-- branch permitida;
-- el usuario lo pidio explicitamente.
-
-`pull` no debe ser default.
-
----
-
-# RESTORE
-
-Ejecutar:
-
-```powershell
-dotnet restore DocuArchiCore.sln
-```
-
-solo si:
-
-```text
-SkipRestore = false
-```
-
-y workspace mode permite restore.
-
----
-
-# BUILD
-
-Ejecutar build minimo:
-
-```powershell
-dotnet build DocuArchiCore.sln --no-restore
-```
-
-solo si:
-
-```text
-SkipBuild = false
-```
-
-y restore ya paso o se sabe que no es necesario.
-
----
-
-# INTEGRACION CON HYGIENE
-
-Si `opsxj:workspace:hygiene` existe:
-
-- ejecutarlo antes de clonar en modo advisory;
-- reportar clones ambiguos;
-- no bloquear salvo errores de catalogo/policy;
-- no eliminar nada.
-
-Si no existe:
-
-- warning informativo;
-- continuar si bootstrap puede operar seguro.
-
----
-
-# INTEGRACION CON GUARD
-
-Ejecutar:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:guard -- -Mode advisory
-```
-
-Regla:
-
-- nunca bloquear bootstrap por warnings advisory;
-- si el comando no existe, reportar warning.
-
----
-
-# INTEGRACION CON DOCTOR
-
-Si `opsxj:workspace:doctor` existe:
-
-- ejecutarlo despues del bootstrap;
-- reportar estado;
-- no duplicar sus validaciones internamente.
-
-Si no existe:
-
-- emitir warning accionable;
-- no afirmar que doctor paso.
-
----
-
-# INTEGRACION CON API RUN
-
-Si `opsxj:api:run` existe y no se usa `-SkipApiValidation`:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -ValidateOnly -NoBrowser
-```
-
-Validar:
-
-- proyecto API;
-- startup;
-- Swagger.
-
-Si `api:run` no existe:
-
-- warning accionable;
-- no afirmar Swagger validado.
-
----
-
-# OBSERVABILIDAD OBLIGATORIA
-
-Campos:
-
-- reconstructionRunId;
-- bootstrapRunId;
-- workspaceMode;
-- catalogVersion;
-- reposDetected;
-- reposCloned;
-- reposExisting;
-- reposDirty;
-- reposFailed;
-- syncMode;
-- restoreDurationMs;
-- buildDurationMs;
-- apiValidationDurationMs;
-- durationMs;
-- warnings;
-- errors.
-
----
-
-# REPORTES OBLIGATORIOS
-
-Generar reportes en:
-
-```text
-Tools/jira-open/.opsxj/reports/
-```
-
-Reporte principal:
-
-```text
-workspace-reconstruction-report.json
-```
-
-Si se reutiliza bootstrap, tambien puede referenciar:
-
-```text
-workspace-bootstrap-report.json
-workspace-doctor-report.json
-workspace-hygiene-report.json
-```
-
-Formato minimo:
+Minimum fields:
 
 ```json
 {
@@ -600,390 +168,62 @@ Formato minimo:
   "reposExisting": [],
   "reposDirty": [],
   "reposFailed": [],
-  "restore": "passed",
-  "build": "passed",
+  "hygiene": "warning",
+  "bootstrap": "passed",
+  "guard": "advisory",
+  "doctor": "passed",
   "apiValidation": "passed",
   "warnings": [],
   "errors": []
 }
 ```
 
-Soportar:
+`-Output json` must write machine-readable JSON to stdout.
 
-```powershell
--Output json
-```
+## Testing Strategy
 
----
+Tests must avoid real GitHub cloning. Use temporary folders, local bare repos and catalog fixtures.
 
-# LOGGING
+Required coverage:
 
-Information:
+- Fresh workspace/dry-run.
+- Missing repo materialization.
+- Existing clean repo.
+- Dirty repo protection.
+- Origin mismatch in `-NonInteractive`.
+- Optional `DocuArchiCore.Web` omitted by default.
+- `SyncMode none`, `fetch`, `pull`.
+- Missing `api:run` warning without false Swagger pass.
+- Existing `api:run` invoked when expected.
+- JSON output and report generation.
 
-- catalogo cargado;
-- repos detectados;
-- repos clonados;
-- restore OK;
-- build OK;
-- doctor OK;
-- api validation OK.
+## Documentation Strategy
 
-Warning:
-
-- hygiene no disponible;
-- doctor no disponible;
-- api:run no disponible;
-- repo dirty;
-- remote mismatch;
-- repo faltante;
-- workspace parcial;
-- guard advisory warnings.
-
-Error:
-
-- clone fail;
-- restore fail;
-- build fail;
-- api validation fail;
-- catalogo invalido.
-
----
-
-# PRUEBAS OBLIGATORIAS
-
-Crear o extender:
+Create:
 
 ```text
-WorkspaceReconstructionTests
+Docs/Architecture/MultiRepo/SCRUM-266-Workspace-Reconstruction.md
 ```
 
-Casos:
-
-- workspace vacio;
-- repo faltante;
-- repo limpio;
-- repo dirty;
-- origin correcto;
-- origin incorrecto;
-- repo opcional omitido;
-- `DocuArchiCore.Web` omitido por defecto;
-- workspace full;
-- workspace partial;
-- workspace catalog-only;
-- `SyncMode none`;
-- `SyncMode fetch`;
-- `SyncMode pull`;
-- `api:run` no existe -> warning;
-- `api:run` existe -> ValidateOnly invocado;
-- output json;
-- reportes generados.
-
-Las pruebas no deben clonar GitHub real.
-
-Usar:
-
-- repos temporales;
-- bare repos locales;
-- fixtures de catalogo;
-- mocks de comandos opcionales.
-
----
-
-# PRUEBAS E2E DE TOOLING
-
-## E2E-001
-
-Workspace vacio.
-
-Resultado:
-
-```text
-bootstrap OK
-```
-
-## E2E-002
-
-Repo faltante.
-
-Resultado:
-
-```text
-clone OK
-```
-
-## E2E-003
-
-Repo existente limpio.
-
-Resultado:
-
-```text
-sync none/fetch OK segun modo
-```
-
-## E2E-004
-
-Repo dirty.
-
-Resultado:
-
-```text
-warning, no pull
-```
-
-## E2E-005
-
-Origin incorrecto.
-
-Resultado:
-
-```text
-fail en NonInteractive
-```
-
-## E2E-006
-
-Repo opcional omitido.
-
-Resultado:
-
-```text
-PASS
-```
-
-## E2E-007
-
-`api:run` disponible.
-
-Resultado:
-
-```text
-ValidateOnly invocado y reportado
-```
-
----
-
-# OPENSPEC OBLIGATORIO
-
-Crear:
-
-```text
-proposal.md
-design.md
-tasks.md
-sync.md
-```
-
-## proposal.md
-
-Justificar:
-
-- onboarding;
-- reproducibilidad;
-- local development;
-- Codespaces;
-- DX;
-- reduccion de conocimiento tribal.
-
-## design.md
-
-Definir:
-
-- orquestacion;
-- dependencias;
-- fallback si comandos no existen;
-- sync;
-- workspace modes;
-- reportes;
-- observabilidad;
-- no duplicacion de bootstrap/doctor/api-run.
-
-## tasks.md
-
-Debe incluir:
-
-1. revisar comandos disponibles;
-2. parser catalogo;
-3. orquestacion bootstrap;
-4. sync mode seguro;
-5. restore;
-6. build;
-7. guard advisory;
-8. doctor conditional;
-9. api validation conditional;
-10. reportes;
-11. pruebas;
-12. documentacion.
-
-## sync.md
-
-Impacto esperado:
-
-| Repo | Impacto esperado |
-| --- | --- |
-| DocuArchiCore | implementation_required |
-| Tools/jira-open | implementation_required |
-| DocuArchi.Api | validation_only |
-| MiApp.Services | validation_only |
-| MiApp.Repository | validation_only |
-| CI | no_code_change |
-| Codespaces | documentation_only |
-
-No modificar repos satelite salvo que el descubrimiento demuestre una incompatibilidad real y se documente.
-
----
-
-# SPECS OBLIGATORIAS
-
-Agregar escenarios:
-
-- workspace reconstruible desde solo repo coordinador;
-- repos requeridos se materializan desde catalogo;
-- `DocuArchiCore.Web` se omite por defecto;
-- origin incorrecto falla en NonInteractive;
-- repo dirty no recibe pull;
-- `SyncMode pull` no es default;
-- build usa `--no-restore` despues de restore;
-- `api:run` se invoca solo si existe y no se omite;
-- si `api:run` no existe, no se afirma Swagger validado;
-- reportes se generan en `Tools/jira-open/.opsxj/reports/`.
-
----
-
-# DOCUMENTACION TECNICA OBLIGATORIA
-
-Crear:
-
-```text
-Docs/Architecture/MultiRepo/SCRUM-XXX-Workspace-Reconstruction.md
-```
-
-Debe incluir:
-
-- bootstrap;
-- doctor;
-- api run;
-- hygiene;
-- workspace modes;
-- troubleshooting;
-- reportes;
-- local Windows;
-- Codespaces;
-- limites frente a Prompt 4, 5 y 8.
-
-Actualizar:
-
-```text
-Docs/Architecture/DevWorkflow/MultiRepo-Architecture-Audit.md
-```
-
-Agregar:
-
-- workspace reconstruction;
-- bootstrap;
-- doctor;
-- api validation;
-- governance;
-- reconstruccion desde Git.
-
----
-
-# BUILD / VALIDACION
-
-Ejecutar segun alcance implementado:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:bootstrap -- -DryRun -Output json
-```
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor
-```
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -ValidateOnly -NoBrowser
-```
-
-Si se crea wrapper:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -DryRun -Output json
-```
-
-Validar OpenSpec:
-
-```powershell
-openspec.cmd validate <change-name> --strict
-```
-
-Build .NET completo solo aplica si se ejecuta reconstruccion real con repos disponibles. Si las pruebas usan fixtures, documentar alcance.
-
----
-
-# ENTREGABLES
-
-Codigo:
-
-- orquestacion reconstruction si aplica;
-- parametros seguros;
-- reportes;
-- observabilidad;
-- pruebas.
-
-OpenSpec:
-
-- proposal;
-- design;
-- tasks;
-- sync;
-- specs.
-
-Documentacion:
-
-- reconstruction;
-- onboarding;
-- troubleshooting;
-- comandos oficiales.
-
-Reporte:
-
-- builds;
-- validaciones;
-- riesgos residuales;
-- comandos ausentes;
-- deuda fuera de alcance.
-
----
-
-# CRITERIOS DE ACEPTACION
-
-- Workspace reconstruible desde Git usando comandos oficiales.
-- `repo-catalog.json` es unica fuente de verdad de repos.
-- No rutas hardcodeadas.
-- No overwrite de cambios locales.
-- Soporte FULL/PARTIAL/CATALOG_ONLY.
-- Soporte `SyncMode`.
-- `SyncMode pull` no es default.
-- `DocuArchiCore.Web` se omite por defecto.
-- Usa `materializeOnlyOnExplicitImpact`.
-- Usa `allowedBaseBranches`.
-- Guard advisory integrado.
-- Doctor integrado si existe.
-- API validation integrada si `api:run` existe.
-- Si `api:run` no existe, no se afirma Swagger validado.
-- Reportes generados en ruta controlada.
-- Documentacion actualizada.
-- OpenSpec completo y valido.
-
----
-
-# INSTRUCCION FINAL
-
-Implementar reconstruccion completa del workspace DocuArchi desde Git como orquestacion segura sobre `workspace:bootstrap`, `workspace:doctor`, `workspace:hygiene` y `api:run` cuando existan, utilizando exclusivamente `repo-catalog.json`, con sincronizacion controlada, sin rutas hardcodeadas, sin `pull` por defecto, sin sobrescribir cambios locales, sin afirmar validaciones no ejecutadas y garantizando compatibilidad con Windows local, Codespaces y diagnostico futuro.
-
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-266-reconstruir-workspace-completo.
+Update:
+
+- `Tools/jira-open/README.md`
+- `Docs/Architecture/DevWorkflow/MultiRepo-Architecture-Audit.md`
+
+Documentation must include:
+
+- New machine setup from `git clone`.
+- Difference between bootstrap and reconstruct.
+- Windows local examples.
+- Codespaces notes.
+- Troubleshooting for dirty repos, remote mismatch, missing SDK and Swagger validation.
+
+## Risks
+
+| Risk | Mitigation |
+|---|---|
+| Wrapper duplicates logic and diverges from bootstrap/doctor. | Wrapper only orchestrates commands and parses reports. |
+| Pull causes unexpected local changes. | `SyncMode=none` by default; pull explicit only. |
+| Web repo gets cloned accidentally. | Respect catalog optional flags and omit by default. |
+| Swagger is reported valid without running API validation. | Report skipped/unavailable validations explicitly. |
+| Tests depend on network. | Use local fixtures and bare repos. |

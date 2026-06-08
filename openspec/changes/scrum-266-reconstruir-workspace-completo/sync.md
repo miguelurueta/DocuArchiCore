@@ -1,38 +1,41 @@
-# Repo Impact Plan Template
-
-Use this template at the start of each Jira ticket (`SCRUM-266`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+# Repo Impact Plan - SCRUM-266
 
 ## Ticket
 
 - Jira key: `SCRUM-266`
 - Summary: `RECONSTRUIR-WORKSPACE-COMPLETO`
 - Coordinator change: `openspec/changes/scrum-266-reconstruir-workspace-completo/`
+- Prompt base: `Docs/Architecture/MultiRepo/Prompts/PROMPT-09-reconstruir-workspace-completo-desde-repos-git.md`
+
+## Scope Decision
+
+SCRUM-266 es un cambio de tooling/orquestacion del workspace. El impacto funcional esperado esta en `DocuArchiCore`, especificamente en `Tools/jira-open`, documentacion y OpenSpec.
+
+No se esperan cambios de codigo en repos satelite. Los repos satelite quedan como `no_code_change` en la matriz para que `orchestrate:publish` no intente abrir PRs vacios ni publicar diffs locales ajenos. La trazabilidad del alcance satelite queda documentada en esta seccion y en la documentacion tecnica del SCRUM.
 
 ## Impact Matrix
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/341 | pending | in_review |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchiCore | yes | implementation_required | Orquestador `workspace:reconstruct`, docs, tests y OpenSpec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/341 | pending | in_review |
+| DocuArchi.Api | no | no_code_change | Validado por `api:run`; sin diff funcional esperado | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Abstractions | no | no_code_change | Sin cambios previstos | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | Opcional; no se materializa por defecto | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | no | no_code_change | Repo requerido para workspace; sin diff funcional esperado | n/a | n/a | n/a | n_a |
+| MiApp.Services | no | no_code_change | Repo requerido para workspace; sin diff funcional esperado | n/a | n/a | n/a | n_a |
+| MiApp.Repository | no | no_code_change | Repo requerido para workspace; sin diff funcional esperado | n/a | n/a | n/a | n_a |
+| MiApp.Models | no | no_code_change | Repo requerido para workspace; sin diff funcional esperado | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-266` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+Run implementation only in `DocuArchiCore`.
 
-## Typical API Change Pattern
+Repos marked `no_code_change` are part of the workspace reconstruction contract as validation/materialization targets, but must not receive empty PRs or synthetic code changes. If implementation discovers a real incompatibility in a satellite repo, document the cause, update this matrix, and open a scoped change for that repo.
 
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+## Guardrails
+
+- `repo-catalog.json` remains the source of truth.
+- `DocuArchiCore.Web` remains optional and omitted by default.
+- `git pull` is never default.
+- Dirty repos are never overwritten.
+- No business API/controller/service/repository work belongs to this SCRUM.
