@@ -357,7 +357,9 @@ function Test-VersionedSecrets {
         $lines = @(Get-Content -LiteralPath $file.FullName -ErrorAction SilentlyContinue)
         for ($i = 0; $i -lt $lines.Count; $i++) {
             if (Test-HighConfidenceSecretLine $lines[$i]) {
-                $severity = if ($Mode -eq "strict") { "error" } else { "warning" }
+                # SCRUM-264 blocks newly changed secrets. Historical full-workspace
+                # findings stay advisory until the enterprise baseline flow lands.
+                $severity = if ($Mode -eq "strict" -and $ChangedOnly) { "error" } else { "warning" }
                 $violations.Add((New-GuardViolation "no-versioned-secret" $severity $file.FullName ($i + 1) "File contains a high-confidence secret pattern. Value redacted." "Move the value to User Secrets, environment variables, Codespaces Secrets or .env.local.")) | Out-Null
             }
         }
