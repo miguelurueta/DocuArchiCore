@@ -79,6 +79,32 @@ Validate non-interactive prerequisites:
 npm.cmd --prefix Tools/jira-open run opsxj:doctor -- [ISSUE-KEY] -NonInteractive
 ```
 
+Prepare or diagnose the physical multi-repo backend workspace:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:bootstrap
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor
+```
+
+Preview repository materialization without cloning:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:bootstrap -- -DryRun
+```
+
+Run headless diagnostics or machine-readable output:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor -- -Mode ci
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor -- -Output json
+```
+
+Detailed documentation:
+
+- `Docs/Architecture/MultiRepo/SCRUM-262-Workspace-Bootstrap-Doctor.md`
+- `Docs/Architecture/MultiRepo/Workspace-Bootstrap-Doctor-User-Guide.md`
+- `Docs/Architecture/MultiRepo/Workspace-Bootstrap-Doctor-Runbook.md`
+
 Repository target mode:
 
 - Auto-detection (default) or explicit configuration via `OPSXJ_IMPACT_REPOS`:

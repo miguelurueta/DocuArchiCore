@@ -889,6 +889,65 @@ Alcance minimo:
 
 Esta correccion no es cosmetica. Es una precondicion para que Codespaces, CI, nuevos desarrolladores, pruebas de API y despliegue local funcionen de forma repetible.
 
+## Actualizacion SCRUM-262: Workspace Bootstrap Y Doctor
+
+SCRUM-262 implementa la primera capa operativa de reproducibilidad del workspace backend multi-repo:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:bootstrap
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:doctor
+```
+
+Artefactos principales:
+
+| Artefacto | Proposito |
+|---|---|
+| `Tools/jira-open/workspace-bootstrap.ps1` | Materializa repos requeridos faltantes desde `repo-catalog.json`. |
+| `Tools/jira-open/workspace-doctor.ps1` | Diagnostica el workspace sin modificar repos. |
+| `Tools/jira-open/test-workspace-bootstrap.ps1` | Prueba bootstrap con repos y remotos locales temporales. |
+| `Tools/jira-open/test-workspace-doctor.ps1` | Prueba doctor con fixtures controlados. |
+| `Tools/jira-open/package.json` | Expone comandos npm de bootstrap, doctor y pruebas. |
+| `Docs/Architecture/MultiRepo/SCRUM-262-Workspace-Bootstrap-Doctor.md` | Documentacion tecnica de implementacion. |
+| `Docs/Architecture/MultiRepo/Workspace-Bootstrap-Doctor-User-Guide.md` | Manual para desarrolladores, testers y responsables IIS. |
+| `Docs/Architecture/MultiRepo/Workspace-Bootstrap-Doctor-Runbook.md` | Runbook de troubleshooting no destructivo. |
+
+### Comportamiento Implementado
+
+`workspace:bootstrap`:
+
+- consume `openspec/context/repo-catalog.json`;
+- clona solo repos requeridos por backend;
+- omite `DocuArchiCore.Web` por defecto;
+- no sobrescribe carpetas existentes no Git;
+- no corrige remotos automaticamente;
+- no hace pull/checkout sobre repos con cambios locales;
+- soporta `-DryRun`, `-WorkspaceRoot`, `-Materialization`, `-IncludeOptionalRepos`, `-SkipRestore` y `-Output json`;
+- genera `Tools/jira-open/.opsxj/reports/workspace-bootstrap-report.json`.
+
+`workspace:doctor`:
+
+- consume `repo-catalog.json`;
+- detecta `FULL`, `PARTIAL` y `CATALOG_ONLY`;
+- valida repos requeridos, `.csproj`, `DocuArchiCore.sln`, SDK y referencias de proyecto;
+- reporta dependencia backend hacia `DocuArchiCore.Web`;
+- detecta clones ambiguos basicos y marcadores de secretos sin imprimir valores;
+- ejecuta `workspace:guard` en modo advisory;
+- soporta `-Mode ci`, `-ValidateSwagger` liviano y `-Output json`;
+- genera `Tools/jira-open/.opsxj/reports/workspace-doctor-report.json`.
+
+### Decision De Alcance
+
+SCRUM-262 no implementa `api:run`, `workspace:sync`, secret scanner enterprise, CI enforcement ni limpieza destructiva de clones historicos. La separacion es intencional:
+
+- `workspace:bootstrap` responde si el layout fisico puede materializarse.
+- `workspace:doctor` responde si el workspace actual es diagnosticable.
+- `workspace:guard` responde si las reglas arquitectonicas se cumplen.
+- `api:run` debe resolver lifecycle real de API y Swagger en un cambio separado.
+
+### Estado Arquitectonico
+
+Con SCRUM-262, el hallazgo H9 deja de estar sin mecanismo base. Aun quedan fases posteriores para sincronizacion avanzada, API run, secretos enterprise y CI/Codespaces, pero el onboarding ya no depende exclusivamente de instrucciones manuales.
+
 ## Actualizacion SCRUM-260: Workspace Guard Base
 
 SCRUM-260 implementa el primer guard automatico para evitar que la deuda multi-repo siga creciendo sin deteccion temprana.
