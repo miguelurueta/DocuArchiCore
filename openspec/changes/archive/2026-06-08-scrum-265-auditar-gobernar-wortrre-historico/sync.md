@@ -13,7 +13,7 @@ Use this plan for Jira ticket `SCRUM-265` to decide exactly where implementation
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchiCore | yes | implementation_required | Contiene OpenSpec, `openspec/context`, `Tools/jira-open`, docs multi-repo, workspace doctor/bootstrap integration. | done | https://github.com/miguelurueta/DocuArchiCore/pull/340 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | Contiene OpenSpec, openspec/context, Tools/jira-open, docs multi-repo, workspace doctor/bootstrap integration. | done | https://github.com/miguelurueta/DocuArchiCore/pull/340 | done | archived |
 | DocuArchi.Api | no | traceability_only | Puede ser detectado por hygiene como repo oficial o clon ambiguo, pero no requiere diff funcional. | n/a | n/a | n/a | validation_only |
 | DocuArchiCore.Abstractions | no | traceability_only | Puede ser detectado por hygiene como repo oficial; sin cambios de codigo. | n/a | n/a | n/a | validation_only |
 | DocuArchiCore.Web | no | optional_validation_only | Repo opcional fuera del build backend principal; hygiene puede reportar si esta presente/fuera de policy. | n/a | n/a | n/a | validation_only |
