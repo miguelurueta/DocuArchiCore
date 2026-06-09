@@ -1,0 +1,186 @@
+# PROMPT ARQUITECTONICO - Ticket BE
+
+# SCRUMCORE-[ID] - Provider de integracion para indices de gabinete
+
+# (ENTERPRISE FINAL - Staging First + External API Controlled Fallback)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## ROL ESPERADO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Actua como Arquitecto de Software Senior Backend .NET, especialista en:
+
+- integraciones backend
+- resiliencia
+- staging/inbox
+- APIs externas
+- timeouts
+- circuit breaker
+- auditoria
+- StorageEngine
+- gabinetes dinamicos
+- pruebas de integracion
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## CONTEXTO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+La fuente de indices puede venir de sistemas externos. La decision arquitectonica es:
+
+```text
+Preferir staging local.
+Permitir API externa solo como excepcion controlada por politica.
+Nunca llamar API externa dentro del begin transaction.
+```
+
+La responsabilidad de consultar staging/API pertenece al provider de integracion, no al orchestrator.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## OBJETIVO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Implementar `IntegrationCabinetIndexProvider` con soporte para:
+
+- fuente `staging`
+- fuente `externalApi`
+- timeout configurable
+- auditoria de fuente usada
+- salida estandar
+- errores controlados
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## UBICACION DE CAMBIOS
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Services:
+
+- `MiApp.Services\Service\GestorDocumental\AlmacenamientoDocumental\CabinetIndexing\Providers\IntegrationCabinetIndexProvider.cs`
+
+Repository:
+
+- `MiApp.Repository\Repositorio\GestorDocumental\AlmacenamientoDocumental\CabinetIndexing\IntegrationIndexStagingRepository.cs`
+
+Models:
+
+- `MiApp.Models\Models\GestorDocumental\AlmacenamientoDocumental\CabinetIndexing\Integration\`
+
+Tests:
+
+- `tests\TramiteDiasVencimiento.Tests\`
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## PARAMETROS DEL PROVIDER
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ejemplo:
+
+```json
+{
+  "source": "staging",
+  "integrationCode": "SGI",
+  "externalReferenceField": "ExternalReference",
+  "allowExternalApiFallback": false,
+  "timeoutMs": 1000,
+  "required": true,
+  "cacheTtlSeconds": 300
+}
+```
+
+Para API externa:
+
+```json
+{
+  "source": "externalApi",
+  "endpointKey": "IntegrationX.IndexData",
+  "timeoutMs": 1000,
+  "required": true
+}
+```
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## REGLAS CRITICAS
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROHIBIDO:
+
+- Llamar API externa sin politica.
+- Llamar API externa sin timeout.
+- Ejecutar dentro del `begin transaction`.
+- Insertar en gabinete desde provider.
+- Exponer secretos o URLs sensibles en errores al usuario.
+- Reintentos largos dentro del request.
+
+OBLIGATORIO:
+
+- Staging como fuente recomendada.
+- Timeout controlado.
+- Error tecnico auditable.
+- Fuente usada en la resolucion.
+- Salida estandar.
+- Tests con staging y API fake.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## PRUEBAS OBLIGATORIAS
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Casos:
+
+1. Staging encuentra payload y construye indices.
+2. Staging no encuentra payload obligatorio y falla.
+3. Staging opcional no encuentra payload y retorna warning si aplica.
+4. API externa habilitada responde OK.
+5. API externa timeout falla con error controlado.
+6. API externa no habilitada no se llama.
+7. Payload externo no puede definir columnas fisicas arbitrarias.
+8. Provider no abre transacciones.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## DOCUMENTACION OBLIGATORIA
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Actualizar:
+
+- `02-Arquitectura.md`
+- `05-Diagramas-Secuencia.md`
+- `06-Diagramas-Estado.md`
+- Manual de operacion de integraciones.
+- Changelog del ticket.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## CRITERIOS DE ACEPTACION
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✔ Provider de integracion creado.
+✔ Staging soportado.
+✔ API externa controlada soportada.
+✔ Timeout obligatorio.
+✔ Sin llamadas dentro de transaccion.
+✔ Errores auditables.
+✔ Tests en verde.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## INSTRUCCION FINAL
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Implementar provider de integracion para indices de gabinete priorizando staging local y permitiendo API externa solo bajo politica explicita, con timeout, auditoria y salida estandar.
+
