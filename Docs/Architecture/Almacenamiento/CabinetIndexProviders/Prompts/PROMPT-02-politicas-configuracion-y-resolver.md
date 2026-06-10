@@ -101,6 +101,20 @@ Si WinningRule.SourceKind = frontend.request:
   no exigir ProviderName
 ```
 
+Regla adicional de request seed:
+
+```text
+Si WinningRule.SourceKind = provider:
+  el request puede aportar RequestIndexSeed
+  la politica debe indicar si se permite usar seed del frontend
+  la politica debe indicar precedencia del provider
+  la politica debe indicar comportamiento ante conflictos criticos
+
+Si WinningRule.SourceKind = frontend.request:
+  Command.CamposIndexacion se normaliza directamente
+  no aplicar merge provider wins
+```
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## OBJETIVO
@@ -791,9 +805,9 @@ Crear:
 Actualizar:
 
 ```text
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/02-Arquitectura.md
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/05-Diagramas-Secuencia.md
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/04-Diagrama-Clases.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/02-Arquitectura.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/05-Diagramas-Secuencia.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/04-Diagrama-Clases.md
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

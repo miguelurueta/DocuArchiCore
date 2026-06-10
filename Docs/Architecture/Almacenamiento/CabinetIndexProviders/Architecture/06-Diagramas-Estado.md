@@ -31,6 +31,8 @@ stateDiagram-v2
 
     ParametersInvalid --> Failed
 
+    BuildingIndexes --> RequestSeedRead
+    RequestSeedRead --> BuildingIndexes
     BuildingIndexes --> ExternalSourceLookup
     BuildingIndexes --> LocalSourceLookup
     BuildingIndexes --> IndexesBuilt
@@ -46,7 +48,10 @@ stateDiagram-v2
     ExternalSourceFailed --> Failed
     LocalPayloadMissing --> Failed
 
-    IndexesBuilt --> DescriptorValidation
+    IndexesBuilt --> SeedProviderMerge
+    SeedProviderMerge --> ConflictDetected
+    ConflictDetected --> Failed
+    SeedProviderMerge --> DescriptorValidation
     DescriptorValidation --> DescriptorValidationFailed
     DescriptorValidation --> ResolutionCompleted
 
@@ -64,7 +69,8 @@ stateDiagram-v2
     IndexSourceResolution --> ProviderResolution
     FrontendFieldsSelected --> EffectiveFieldsNormalized
     ProviderResolution --> ProviderIndexesBuilt
-    ProviderIndexesBuilt --> EffectiveFieldsNormalized
+    ProviderIndexesBuilt --> SeedProviderMerge
+    SeedProviderMerge --> EffectiveFieldsNormalized
     EffectiveFieldsNormalized --> CabinetIndexValidation
     CabinetIndexValidation --> CabinetIndexesReady
     CabinetIndexesReady --> PhysicalMetadataAnalysis
@@ -89,7 +95,10 @@ stateDiagram-v2
 | `PolicyResolved` | Existe una politica unica aplicable. |
 | `ProviderResolved` | El provider esta registrado y disponible. |
 | `BuildingIndexes` | El provider esta construyendo indices. |
+| `RequestSeedRead` | El provider recibe campos frontend como valores semilla cuando la politica lo permite. |
 | `IndexesBuilt` | El provider retorno salida estandar. |
+| `SeedProviderMerge` | Se consolidan valores semilla y salida del provider con precedencia del provider. |
+| `ConflictDetected` | Existe conflicto no permitido entre request seed y provider. |
 | `IndexSourceResolution` | Se decide si los indices vienen del frontend/request actual o de provider. |
 | `FrontendFieldsSelected` | Se seleccionan `Command.CamposIndexacion` como fuente. |
 | `ProviderResolution` | Se ejecuta la ruta de policy/provider cuando aplica. |

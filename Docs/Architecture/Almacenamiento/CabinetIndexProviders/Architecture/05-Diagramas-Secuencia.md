@@ -11,6 +11,7 @@ sequenceDiagram
     participant PR as CabinetIndexPolicyResolver
     participant RR as CabinetIndexProviderResolver
     participant P as CabinetIndexProvider
+    participant MG as CabinetIndexMergeService
     participant MAP as CabinetIndexResolutionMapper
     participant CV as CabinetIndexValidationService
     participant M as StorageDocumentMetadataAnalyzer
@@ -26,13 +27,16 @@ sequenceDiagram
         IDX-->>O: Command.CamposIndexacion
         O->>MAP: Normalize request fields to EffectiveCamposIndexacion
     else indices vienen de provider
+        O->>IDX: Build RequestIndexSeed from Command.CamposIndexacion / request blocks
         O->>PR: ResolveAsync(context)
         PR-->>O: ProviderPolicy
         O->>RR: ResolveAsync(policy.ProviderName)
         RR-->>O: Provider
-        O->>P: BuildAsync(context, policy.Parameters)
+        O->>P: BuildAsync(context + RequestIndexSeed, policy.Parameters)
         P-->>O: StorageCabinetIndexResolution
-        O->>MAP: Map resolution fields to CampoIndexacionDto
+        O->>MG: Merge seed + resolution using provider precedence
+        MG-->>O: Consolidated fields
+        O->>MAP: Map consolidated fields to CampoIndexacionDto
     end
     MAP-->>O: context.EffectiveCamposIndexacion
     O->>CV: Validate effective fields against GabineteFieldMetadata
@@ -76,21 +80,46 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant O as DocumentStorageOrchestrator
+    participant SEED as RequestIndexSeed
     participant P as CabinetIndexProvider
+    participant MG as CabinetIndexMergeService
     participant MAP as CabinetIndexResolutionMapper
     participant CV as CabinetIndexValidationService
     participant M as StorageDocumentMetadataAnalyzer
     participant TX as StorageTransactionCoordinator
 
-    O->>P: BuildAsync(context, policy)
+    O->>SEED: Capturar campos frontend como seed
+    SEED-->>O: RequestIndexSeed
+    O->>P: BuildAsync(context + seed, policy)
     P-->>O: StorageCabinetIndexResolution
-    O->>MAP: Convertir Fields a CampoIndexacionDto
+    O->>MG: Aplicar provider wins y politica de conflicto
+    MG-->>O: Campos consolidados
+    O->>MAP: Convertir campos consolidados a CampoIndexacionDto
     MAP-->>O: StorageContext.EffectiveCamposIndexacion
     O->>CV: Validar contra GabineteFieldMetadata
     CV-->>O: OK
     O->>M: AnalyzeAsync(context)
     M-->>O: PhysicalMetadata
     O->>TX: ExecuteAsync(context)
+```
+
+## 1.3. Provider con TRD parcial desde frontend
+
+```mermaid
+sequenceDiagram
+    participant FE as Frontend
+    participant O as DocumentStorageOrchestrator
+    participant P as TrdCabinetIndexProvider
+    participant MG as CabinetIndexMergeService
+    participant CV as CabinetIndexValidationService
+
+    FE->>O: Trd parcial + CamposIndexacion
+    O->>P: BuildAsync(context con RequestIndexSeed)
+    P-->>O: TRD resuelta / normalizada
+    O->>MG: Merge seed + provider fields
+    MG-->>O: Provider prevalece en campos TRD gobernados
+    O->>CV: Validar campos efectivos contra descriptor
+    CV-->>O: OK o conflicto critico
 ```
 
 ## 2. Provider de integracion con staging local

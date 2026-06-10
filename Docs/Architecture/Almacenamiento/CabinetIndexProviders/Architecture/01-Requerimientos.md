@@ -40,6 +40,35 @@ StorageContext.EffectiveCamposIndexacion
 
 La fuente puede cambiar, pero el resto del StorageEngine no debe tener dos caminos tecnicos. Despues de normalizar los indices efectivos, el flujo debe ejecutar la misma validacion de gabinete, el mismo `StorageDocumentMetadataAnalyzer`, la misma insercion dinamica, el mismo XML, el mismo inventario y la misma trazabilidad.
 
+Decision adicional:
+
+```text
+El frontend puede enviar todos los campos de indexacion como insumo inicial.
+Cuando la fuente final sea provider, esos campos se consideran valores semilla del request.
+El provider seleccionado puede usarlos para resolver, completar o normalizar indices.
+Si el provider retorna valor para un campo que gobierna, ese valor prevalece sobre el valor enviado por frontend.
+La salida consolidada se valida y se normaliza en StorageContext.EffectiveCamposIndexacion.
+```
+
+Ejemplo TRD:
+
+```json
+{
+  "Trd": {
+    "IdArea": 0,
+    "IdSerie": 0,
+    "IdSubSerie": 0,
+    "IdTipoDocumento": 15,
+    "NombreArea": "",
+    "NombreSerie": "",
+    "NombreSubSerie": "",
+    "NombreTipoDocumento": "Contrato"
+  }
+}
+```
+
+El provider puede completar area, serie y subserie, y puede normalizar `NombreTipoDocumento` con el nombre oficial. Si el provider resuelve un `IdTipoDocumento` distinto al enviado por frontend, la politica de conflicto debe decidir si falla o si permite sobrescritura. Para identificadores criticos se recomienda `Fail`.
+
 ## 3. Requerimientos funcionales
 
 | ID | Requerimiento | Descripcion |
@@ -57,6 +86,9 @@ La fuente puede cambiar, pero el resto del StorageEngine no debe tener dos camin
 | RF-011 | Contrato unico de indices | Los indices del frontend y los indices del provider deben terminar en `StorageContext.EffectiveCamposIndexacion`. |
 | RF-012 | MetadataAnalyzer comun | `StorageDocumentMetadataAnalyzer` debe ejecutarse despues de tener los indices efectivos, sin importar si vienen del frontend o del provider. |
 | RF-013 | Validacion final de gabinete comun | La validacion contra metadata de gabinete debe aplicarse sobre los campos efectivos finales. |
+| RF-014 | Request como semilla | Cuando se ejecute provider, los campos enviados por frontend pueden ser usados como valores semilla, sin convertirse por si solos en fuente final. |
+| RF-015 | Precedencia del provider | Para los campos gobernados por el provider, el valor resuelto por el provider prevalece sobre el valor enviado por frontend. |
+| RF-016 | Politica de conflicto | Los conflictos entre valor de frontend y valor de provider deben resolverse por politica explicita, recomendando falla para identificadores criticos. |
 
 ## 4. Requerimientos no funcionales
 
@@ -84,6 +116,8 @@ PROHIBIDO:
 - Crear dos flujos de persistencia distintos para indices de frontend e indices de provider.
 - Saltarse `StorageDocumentMetadataAnalyzer` cuando la fuente sea provider.
 - Persistir directamente `StorageCabinetIndexResolution` sin normalizar a los campos efectivos vigentes.
+- Tratar el request seed como una segunda fuente final cuando ya se selecciono provider.
+- Sobrescribir silenciosamente identificadores criticos sin politica de conflicto.
 
 OBLIGATORIO:
 
@@ -95,6 +129,9 @@ OBLIGATORIO:
 - Mantener `Command.CamposIndexacion` como entrada actual/legacy desde frontend.
 - Mapear `StorageCabinetIndexResolution.Fields` a `CampoIndexacionDto` cuando la fuente sea provider.
 - Usar `StorageContext.EffectiveCamposIndexacion` como fuente efectiva para validacion, metadata, XML, inventario, workflow log e insercion dinamica.
+- Preservar los campos enviados por frontend como `RequestIndexSeed` o estructura equivalente disponible para el provider.
+- Registrar trazabilidad de origen por campo: request seed, provider, default, staging, workflow, radicacion o integracion.
+- Aplicar merge con precedencia del provider antes de la validacion final de gabinete.
 
 ## 6. Criterios de aceptacion
 
@@ -108,3 +145,5 @@ OBLIGATORIO:
 - La responsabilidad de APIs externas queda acotada al provider.
 - La regla "dos fuentes, un contrato interno" queda documentada.
 - La regla "`MetadataAnalyzer` es comun para frontend y provider" queda documentada.
+- La regla "request como semilla, provider como autoridad para campos gobernados" queda documentada.
+- La politica de conflictos entre frontend y provider queda documentada.

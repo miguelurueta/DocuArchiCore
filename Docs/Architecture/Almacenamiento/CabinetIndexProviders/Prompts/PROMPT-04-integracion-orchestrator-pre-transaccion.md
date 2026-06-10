@@ -119,6 +119,8 @@ garantizando:
 - ejecucion pre-transaccion
 - provider unico
 - validacion previa
+- request seed disponible para providers
+- merge con precedencia del provider
 - transporte de resolucion
 - rollout compatible
 - cero cambios en controller, endpoints y upload temporal
@@ -155,7 +157,8 @@ Enabled = true
   -> ejecutar fase gobernada de indices
   -> resolver fuente de indices
   -> si fuente = frontend/request, usar Command.CamposIndexacion
-  -> si fuente = provider, politica/provider/resolution obligatoria
+  -> si fuente = provider, construir RequestIndexSeed y ejecutar politica/provider/resolution obligatoria
+  -> si fuente = provider, aplicar merge con provider wins antes de normalizar
   -> siempre producir StorageContext.EffectiveCamposIndexacion
 ```
 
@@ -185,6 +188,8 @@ PROHIBIDO:
 - abrir transaccion durante resolucion
 - ejecutar mas de un provider
 - ejecutar `BuildAsync()` dos veces
+- persistir RequestIndexSeed como si fuera indice final
+- permitir conflicto critico sin politica explicita
 - reintentos automaticos
 - persistir durante resolucion
 - llamar APIs externas
@@ -195,6 +200,8 @@ OBLIGATORIO:
 
 - provider unico
 - validacion previa
+- merge seed/provider antes de `EffectiveCamposIndexacion`
+- politica de conflicto para identificadores criticos
 - fail-fast cuando `Enabled = true`
 - observabilidad
 - pruebas
@@ -854,9 +861,9 @@ Crear:
 Actualizar:
 
 ```text
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/02-Arquitectura.md
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/04-Diagrama-Clases.md
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/05-Diagramas-Secuencia.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/02-Arquitectura.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/04-Diagrama-Clases.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/05-Diagramas-Secuencia.md
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -121,6 +121,16 @@ StorageContext.EffectiveCamposIndexacion
   -> IReadOnlyList<CampoIndexacionDto>
 ```
 
+Decision adicional aprobada:
+
+```text
+Cuando la fuente final sea provider, el frontend puede enviar todos los campos como valores semilla.
+El provider recibe esos valores como insumo para resolver, completar o normalizar indices.
+Para los campos que el provider gobierna, prevalece el valor resuelto por provider.
+Los conflictos criticos entre request seed y provider deben resolverse por politica explicita.
+El resultado final vuelve siempre a StorageContext.EffectiveCamposIndexacion.
+```
+
 Este prompt crea los contratos de provider, pero debe dejar preparado el modelo para que la integracion posterior pueda mapear `StorageCabinetIndexResolution` hacia `CampoIndexacionDto` sin crear una ruta paralela.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -141,6 +151,8 @@ Creando:
 - modelos
 - catalogo de providers disponibles
 - resolver base de providers registrados
+- modelos para request seed y politica de conflicto
+- contrato para merge con precedencia del provider
 - validadores estructurales
 - catalogo de errores
 - observabilidad
@@ -499,12 +511,47 @@ StorageCabinetIndexResolution.Fields
 
 `StorageCabinetIndexResolution` no reemplaza a `EffectiveCamposIndexacion`; lo complementa como salida tecnica del provider, trazabilidad, version, warnings y errores especializados.
 
+### Request seed y provider wins
+
+Agregar modelos o extensiones equivalentes para soportar:
+
+```text
+RequestIndexSeed
+  -> Fields enviados por frontend
+  -> Trd parcial o completo
+  -> Source = request.seed
+
+CabinetIndexConflictPolicy
+  -> providerPrecedence
+  -> allowedSeedFields
+  -> criticalConflictPolicy
+
+CabinetIndexFieldOrigin
+  -> RequestSeed
+  -> Provider
+  -> Default
+  -> Workflow
+  -> Radicacion
+  -> Staging
+  -> Integration
+```
+
+Reglas:
+
+```text
+Request seed no es una fuente final cuando se ejecuta provider.
+Provider wins para campos gobernados por provider.
+Identificadores criticos no deben sobrescribirse silenciosamente.
+```
+
 PROHIBIDO:
 
 ```text
 crear un segundo contrato efectivo de campos para provider
 hacer que StorageTransactionCoordinator tenga dos caminos de insercion
 obligar a MetadataAnalyzer a conocer si la fuente fue frontend o provider
+tratar RequestIndexSeed como segunda fuente final
+sobrescribir identificadores criticos sin politica explicita
 ```
 
 ### StorageCabinetIndexField
@@ -805,9 +852,9 @@ Crear:
 Actualizar documentos base cuando aplique:
 
 ```text
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/02-Arquitectura.md
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/04-Diagrama-Clases.md
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/05-Diagramas-Secuencia.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/02-Arquitectura.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/04-Diagrama-Clases.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/05-Diagramas-Secuencia.md
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

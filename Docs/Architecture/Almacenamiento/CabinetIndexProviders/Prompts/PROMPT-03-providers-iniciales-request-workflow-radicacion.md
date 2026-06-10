@@ -86,6 +86,16 @@ si CabinetIndexing.Enabled = false o si la politica indica usar la entrada direc
 
 El provider `request.payload` existe para escenarios donde se quiera gobernar el payload del request bajo el mismo mecanismo de providers, pero no debe romper ni reemplazar de forma obligatoria el flujo actual.
 
+Requisito adicional aprobado:
+
+```text
+Los providers Workflow y Radicacion pueden recibir campos enviados por frontend como RequestIndexSeed.
+El seed puede incluir todos los campos de indexacion y bloques como Trd.
+El provider debe usar el seed como insumo, no como fuente final automatica.
+Para los campos que el provider gobierna, prevalece el valor resuelto por provider.
+Si hay conflicto en identificadores criticos, debe reportar error segun politica.
+```
+
 Regla obligatoria:
 
 ```text
@@ -115,6 +125,8 @@ respetando:
 - validacion de parametros
 - observabilidad
 - provider catalog
+- request seed como insumo opcional
+- precedencia del provider para campos gobernados
 
 SIN persistencia.
 
@@ -136,6 +148,8 @@ PROHIBIDO:
 - usar HttpClient
 - ejecutar mas de un provider
 - confiar en columnas fisicas enviadas por cliente
+- tratar RequestIndexSeed como fuente final cuando se ejecuta provider
+- sobrescribir identificadores criticos sin error/politica
 - modificar `DocumentStorageOrchestrator`
 - modificar `StorageTransactionCoordinator`
 
@@ -699,7 +713,7 @@ Regla para este ticket:
 
 ```text
 Provider no consulta metadata directamente.
-Provider construye resolution desde Context.Metadata + Policy.Options.
+Provider construye resolution desde Context.Metadata + Policy.Options + RequestIndexSeed cuando la politica lo permita.
 CabinetIndexValidationService valida contra GabineteFieldMetadata cuando este disponible.
 ```
 
@@ -855,9 +869,9 @@ Crear:
 Actualizar:
 
 ```text
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/03-Diagrama-Casos-Uso.md
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/04-Diagrama-Clases.md
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/05-Diagramas-Secuencia.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/03-Diagrama-Casos-Uso.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/04-Diagrama-Clases.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/05-Diagramas-Secuencia.md
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -928,4 +942,4 @@ Radicacion Metadata
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Implementar los providers iniciales de Cabinet Index Providers para Request Payload, Workflow y Radicacion utilizando exclusivamente `Context.Metadata + Policy.Options` como fuente de verdad, garantizando `FieldMappings` controlados, `PhysicalColumn` no proveniente del cliente, validacion estructural, provider governance, observabilidad enterprise y cero persistencia dentro del provider.
+Implementar los providers iniciales de Cabinet Index Providers para Request Payload, Workflow y Radicacion utilizando `Context.Metadata + Policy.Options + RequestIndexSeed permitido por politica` como insumos de resolucion, garantizando `FieldMappings` controlados, precedencia del provider en campos gobernados, `PhysicalColumn` no proveniente del cliente, validacion estructural, provider governance, observabilidad enterprise y cero persistencia dentro del provider.

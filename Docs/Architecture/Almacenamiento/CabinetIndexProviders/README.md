@@ -34,18 +34,24 @@ Contrato interno comun:
   StorageContext.EffectiveCamposIndexacion
 ```
 
+Decision adicional aprobada:
+
+```text
+Cuando se seleccione un provider, los campos enviados por frontend pueden viajar como valores semilla.
+El provider puede usar esos valores para resolver, completar o normalizar indices.
+Para los campos que el provider gobierna, prevalece el valor resuelto por el provider.
+El resultado final siempre se normaliza en StorageContext.EffectiveCamposIndexacion.
+```
+
 El resto del StorageEngine debe operar sobre los campos efectivos, incluyendo validacion de gabinete, `StorageDocumentMetadataAnalyzer`, XML, inventario, workflow log e insercion dinamica.
 
 ## Documentos
 
 | Archivo | Proposito |
 | --- | --- |
-| `01-Requerimientos.md` | Requerimientos funcionales, no funcionales, restricciones y criterios de aceptacion. |
-| `02-Arquitectura.md` | Arquitectura objetivo, ubicacion en el flujo real y reglas de responsabilidad. |
-| `03-Diagrama-Casos-Uso.md` | Casos de uso y diagrama Mermaid. |
-| `04-Diagrama-Clases.md` | Contratos, resolvers, providers, policies y validadores. |
-| `05-Diagramas-Secuencia.md` | Secuencia principal y escenarios con integracion/API externa. |
-| `06-Diagramas-Estado.md` | Estados de resolucion, construccion, validacion y error. |
+| `Architecture/` | Documentos base de arquitectura, requerimientos y diagramas. |
+| `Prompts/` | Prompts generales de implementacion de Cabinet Index Providers. |
+| `Prompts-Radicacion/` | Prompts de implementacion para el primer provider RADICACION y reglas TRD. |
 
 ## Regla critica
 

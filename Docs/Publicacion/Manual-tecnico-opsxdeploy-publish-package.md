@@ -364,6 +364,14 @@ Resultado:
 - `C:\publis\publis` = publish bruto
 - `C:\publis\publis-ready` = paquete limpio listo para IIS
 
+Permisos IIS para carpeta de logs del sitio:
+
+```powershell
+New-Item -ItemType Directory -Force -Path "C:\inetpub\DocuArchiApi\logs"
+icacls "C:\inetpub\DocuArchiApi\logs" /grant "IIS_IUSRS:(OI)(CI)M"
+iisreset
+```
+
 ## Relacion con otra documentacion
 
 Manual operativo general:

@@ -51,6 +51,16 @@ IntegrationCabinetIndexProvider
 
 El provider de integracion no crea un camino especial de persistencia. Debe converger al mismo contrato efectivo usado por los indices enviados desde frontend.
 
+Requisito adicional:
+
+```text
+El provider de integracion puede recibir RequestIndexSeed desde frontend.
+El seed puede aportar externalReference, Trd parcial o campos de indexacion propuestos.
+Los datos de staging/API prevalecen para los campos gobernados por el provider.
+Si staging/API no retorna un campo y la politica permite seed, puede conservarse el valor del frontend.
+Los conflictos criticos deben fallar o resolverse segun politica explicita.
+```
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## OBJETIVO
@@ -63,6 +73,8 @@ Implementar `IntegrationCabinetIndexProvider` con soporte para:
 - fuente `externalApi`
 - timeout configurable
 - auditoria de fuente usada
+- merge con request seed cuando la politica lo permita
+- trazabilidad de origen por campo
 - salida estandar
 - errores controlados
 
@@ -174,9 +186,9 @@ Casos:
 
 Actualizar:
 
-- `02-Arquitectura.md`
-- `05-Diagramas-Secuencia.md`
-- `06-Diagramas-Estado.md`
+- `Architecture/02-Arquitectura.md`
+- `Architecture/05-Diagramas-Secuencia.md`
+- `Architecture/06-Diagramas-Estado.md`
 - Manual de operacion de integraciones.
 - Changelog del ticket.
 

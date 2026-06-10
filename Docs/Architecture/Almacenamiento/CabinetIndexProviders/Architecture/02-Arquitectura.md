@@ -11,7 +11,10 @@ AlmacenarDocumentoUseCase
       -> StorageValidationPipeline / validacion base
       -> Resolver fuente de indices
           -> Frontend/request: Command.CamposIndexacion
-          -> Provider: PolicyResolver + ProviderResolver + BuildAsync
+          -> Provider: RequestIndexSeed + PolicyResolver + ProviderResolver + BuildAsync
+      -> Merge/precedencia
+          -> Provider wins para campos gobernados por provider
+          -> Request seed conserva valores no resueltos por provider si la politica lo permite
       -> Normalizar indices efectivos
           -> StorageContext.EffectiveCamposIndexacion
       -> CabinetIndexValidationService
@@ -26,6 +29,8 @@ AlmacenarDocumentoUseCase
 ```
 
 Nota de compatibilidad: si la fuente es frontend/request, no se debe ejecutar un provider artificial solo para replicar el comportamiento actual. El flujo debe tomar `Command.CamposIndexacion`, normalizarlo como campos efectivos y continuar por la misma validacion final, `StorageDocumentMetadataAnalyzer` y transaccion.
+
+Nota de request seed: si la fuente es provider, `Command.CamposIndexacion` y bloques adicionales del request como `Trd` pueden viajar en el contexto como valores semilla. Esos valores son insumos del provider, no una segunda fuente final. El provider puede completar o sobrescribir los campos que gobierna, y el resultado consolidado debe pasar por la misma normalizacion a `StorageContext.EffectiveCamposIndexacion`.
 
 Nota de orden: la validacion final de gabinete debe ocurrir despues de tener los indices efectivos. Si `StorageValidationPipeline` conserva validadores de gabinete antes de la resolucion de provider, `CabinetIndexValidationService` debe reutilizar `IStorageGabineteMetadataProvider` y validar nuevamente la salida final para evitar que los indices generados por provider queden sin validar.
 
@@ -53,6 +58,8 @@ Motivos:
 | `StorageCabinetIndexProviderOptionsValidator` | Valida parametros propios del provider. |
 | `CabinetIndexValidationService` | Valida salida contra descriptor del gabinete. |
 | `StorageCabinetIndexResolution` | Resultado estandar de indices resueltos. |
+| `RequestIndexSeed` | Valores enviados por frontend disponibles para que un provider resuelva, complete o normalice indices. |
+| `CabinetIndexMergeService` | Consolida request seed y salida de provider aplicando precedencia y politica de conflicto. |
 | `StorageTransactionCoordinator` | Persiste los indices ya resueltos dentro de la transaccion. |
 | `StorageContext.EffectiveCamposIndexacion` | Contrato interno efectivo consumido por validacion, metadata, XML, inventario, workflow log e insercion dinamica. |
 | `CampoIndexacionDto` | DTO vigente para transportar nombre/valor/obligatoriedad del campo de indexacion. |
@@ -78,7 +85,9 @@ Ejemplo conceptual:
   "parameters": {
     "includeRadicado": true,
     "includeExpediente": true,
-    "fallbackToRequest": false
+    "allowRequestSeed": true,
+    "providerPrecedence": true,
+    "criticalConflictPolicy": "Fail"
   }
 }
 ```
@@ -98,14 +107,63 @@ Ejemplos:
 
 La salida, sin embargo, debe ser estandar.
 
-## 5.1. Contrato unico de indices efectivos
+## 5.1. Request seed y precedencia del provider
+
+Cuando la politica seleccione provider, el request puede enviar todos los campos de indexacion y bloques funcionales como `Trd`:
+
+```json
+{
+  "Trd": {
+    "IdArea": 0,
+    "IdSerie": 0,
+    "IdSubSerie": 0,
+    "IdTipoDocumento": 15,
+    "NombreArea": "",
+    "NombreSerie": "",
+    "NombreSubSerie": "",
+    "NombreTipoDocumento": "Contrato"
+  }
+}
+```
+
+Reglas:
+
+```text
+Frontend/request = seed o valores propuestos.
+Provider = autoridad final para los campos que gobierna.
+EffectiveCamposIndexacion = resultado final persistible.
+```
+
+Merge recomendado:
+
+| Caso | Resultado |
+| --- | --- |
+| Provider retorna valor para un campo gobernado | Prevalece provider. |
+| Provider no retorna valor y request seed trae valor permitido | Se conserva request seed. |
+| Campo obligatorio queda vacio despues del merge | Falla validacion. |
+| Nombre descriptivo difiere | Provider normaliza al nombre oficial. |
+| Identificador critico difiere | Falla si `criticalConflictPolicy = Fail`. |
+
+Ejemplo:
+
+```text
+Front.NombreTipoDocumento = "Contrato"
+Provider.NombreTipoDocumento = "Contrato de prestacion de servicios"
+Resultado = "Contrato de prestacion de servicios"
+
+Front.IdTipoDocumento = 15
+Provider.IdTipoDocumento = 18
+Resultado recomendado = FAIL por conflicto critico
+```
+
+## 5.2. Contrato unico de indices efectivos
 
 El StorageEngine debe reconocer dos fuentes de indices:
 
 | Fuente | Entrada | Normalizacion | Consumidores posteriores |
 | --- | --- | --- | --- |
 | Frontend/request actual | `Command.CamposIndexacion` | `StorageContext.EffectiveCamposIndexacion` | Validacion gabinete, `StorageDocumentMetadataAnalyzer`, XML, inventario, workflow log, `StorageTransactionCoordinator`. |
-| Provider | `StorageCabinetIndexResolution.Fields` | mapper a `CampoIndexacionDto` y `StorageContext.EffectiveCamposIndexacion` | Validacion gabinete, `StorageDocumentMetadataAnalyzer`, XML, inventario, workflow log, `StorageTransactionCoordinator`. |
+| Provider | `RequestIndexSeed` + `StorageCabinetIndexResolution.Fields` | merge con precedencia del provider, mapper a `CampoIndexacionDto` y `StorageContext.EffectiveCamposIndexacion` | Validacion gabinete, `StorageDocumentMetadataAnalyzer`, XML, inventario, workflow log, `StorageTransactionCoordinator`. |
 
 Regla:
 

@@ -14,6 +14,8 @@
 | CU-008 | Validar indices contra descriptor del gabinete | StorageEngine |
 | CU-009 | Normalizar indices efectivos desde frontend o provider | StorageEngine |
 | CU-010 | Ejecutar MetadataAnalyzer con indices efectivos | StorageEngine |
+| CU-011 | Usar campos del request como semilla para provider | StorageEngine |
+| CU-012 | Aplicar precedencia del provider y politica de conflicto | StorageEngine |
 
 ## Diagrama
 
@@ -26,10 +28,13 @@ flowchart LR
     I --> CU5[CU-005 Construir indices desde API externa controlada]
 
     CU1 --> N[CU-009 Normalizar a EffectiveCamposIndexacion]
-    CU2 --> N
-    CU3 --> N
-    CU4 --> N
-    CU5 --> N
+    A --> SEED[CU-011 Request seed para provider]
+    SEED --> MERGE[CU-012 Provider wins + conflicto]
+    CU2 --> MERGE
+    CU3 --> MERGE
+    CU4 --> MERGE
+    CU5 --> MERGE
+    MERGE --> N
 
     N --> V[CU-008 Validar contra descriptor]
     V --> M[CU-010 MetadataAnalyzer comun]
@@ -47,6 +52,8 @@ flowchart LR
 El request trae campos logicos que deben mapearse al descriptor del gabinete.
 
 En el flujo actual, estos campos llegan como `Command.CamposIndexacion`. La arquitectura debe conservar ese comportamiento y normalizarlo a `StorageContext.EffectiveCamposIndexacion`.
+
+Cuando la politica seleccione provider, los mismos campos del request pueden usarse como semilla de resolucion. En ese caso no son fuente final directa; el provider decide, completa o normaliza los campos que gobierna.
 
 Regla:
 
@@ -68,6 +75,16 @@ Ambas deben terminar como:
 ```text
 StorageContext.EffectiveCamposIndexacion
 ```
+
+Si se ejecuta provider, antes de normalizar debe aplicarse merge entre `RequestIndexSeed` y `StorageCabinetIndexResolution.Fields`, con precedencia del provider.
+
+### CU-011 - Usar campos del request como semilla para provider
+
+El frontend puede enviar todos los campos de indexacion, incluyendo estructuras como `Trd`. El provider recibe esos valores como insumo para resolver los indices finales.
+
+### CU-012 - Aplicar precedencia del provider y politica de conflicto
+
+El provider prevalece para los campos que gobierna. Si hay conflicto en identificadores criticos, como `IdTipoDocumento`, la politica debe definir si falla o sobrescribe. La recomendacion es fallar para identificadores y normalizar para nombres descriptivos.
 
 ### CU-010 - Ejecutar MetadataAnalyzer con indices efectivos
 

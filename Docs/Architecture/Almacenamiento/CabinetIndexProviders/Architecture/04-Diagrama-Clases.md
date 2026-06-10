@@ -46,9 +46,26 @@ classDiagram
     }
 
     class StorageContext {
+        +RequestIndexSeed
         +EffectiveCamposIndexacion
         +GabineteFieldsMetadata
         +CabinetIndexResolution
+    }
+
+    class RequestIndexSeed {
+        +Fields
+        +Trd
+        +Source
+    }
+
+    class CabinetIndexMergeService {
+        +Merge(seed, resolution, policy)
+    }
+
+    class CabinetIndexConflictPolicy {
+        +CriticalConflictPolicy
+        +ProviderPrecedence
+        +AllowedSeedFields
     }
 
     class CampoIndexacionDto {
@@ -82,6 +99,10 @@ classDiagram
     DocumentStorageOrchestrator --> CabinetIndexValidationService
     CabinetIndexValidationService --> StorageCabinetIndexResolution
     StorageCabinetIndexResolution --> StorageCabinetIndexField
+    DocumentStorageOrchestrator --> CabinetIndexMergeService
+    CabinetIndexMergeService --> RequestIndexSeed
+    CabinetIndexMergeService --> StorageCabinetIndexResolution
+    CabinetIndexMergeService --> CabinetIndexConflictPolicy
     DocumentStorageOrchestrator --> CabinetIndexResolutionMapper
     CabinetIndexResolutionMapper --> CampoIndexacionDto
     CabinetIndexResolutionMapper --> StorageContext
@@ -109,7 +130,13 @@ IStorageCabinetIndexProviderResolver
   -> obtiene provider registrado
 
 IStorageCabinetIndexProvider
-  -> construye indices completos
+  -> construye indices completos usando contexto y request seed cuando la politica lo permita
+
+RequestIndexSeed
+  -> conserva campos enviados por frontend como insumo del provider
+
+CabinetIndexMergeService
+  -> aplica precedencia del provider y politica de conflicto antes de normalizar
 
 CabinetIndexValidationService
   -> valida EffectiveCamposIndexacion contra GabineteFieldMetadata

@@ -21,4 +21,6 @@ Reglas globales:
 - Persistencia dentro de `StorageTransactionCoordinator`.
 - Sin cambios en controller.
 - Sin SQL dinamico desde payload externo.
-
+- El frontend puede enviar campos como valores semilla.
+- Si se ejecuta provider, el provider prevalece en los campos que gobierna.
+- Los conflictos criticos entre request seed y provider deben resolverse por politica explicita.

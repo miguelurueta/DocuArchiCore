@@ -53,6 +53,8 @@ Crear cobertura E2E, regresion y documentacion final para:
 - provider por API externa controlada
 - errores de politica
 - errores de descriptor
+- request seed con precedencia del provider
+- conflictos criticos frontend vs provider
 - no regresion del almacenamiento actual
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -111,6 +113,21 @@ Crear cobertura E2E, regresion y documentacion final para:
 2. Validacion falla.
 3. Validar que no se persiste gabinete.
 
+### E2E-009 - Request seed + provider wins
+
+1. Enviar `Command.CamposIndexacion` y bloque `Trd` parcial desde frontend.
+2. Configurar politica con provider workflow/radicacion/integracion.
+3. Validar que el provider completa campos faltantes.
+4. Validar que los campos gobernados por provider prevalecen sobre el frontend.
+5. Validar que el resultado final queda en `EffectiveCamposIndexacion`.
+
+### E2E-010 - Conflicto critico
+
+1. Enviar `IdTipoDocumento` desde frontend.
+2. Hacer que el provider resuelva un `IdTipoDocumento` distinto.
+3. Configurar `criticalConflictPolicy = Fail`.
+4. Validar error controlado y que no abre transaccion.
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## REGRESION OBLIGATORIA
@@ -133,6 +150,9 @@ Validar:
 - El modo provider convierte `StorageCabinetIndexResolution.Fields` a `CampoIndexacionDto` y converge en `EffectiveCamposIndexacion`.
 - `StorageDocumentMetadataAnalyzer` se ejecuta en ambos caminos despues de tener campos efectivos.
 - No existe una ruta paralela de insercion para campos provenientes del provider.
+- `RequestIndexSeed` no se persiste como fuente final cuando se ejecuta provider.
+- El merge aplica provider wins para campos gobernados antes de validar descriptor.
+- Los conflictos criticos se comportan segun politica.
 
 ### E2E-Frontend-vs-Provider
 
