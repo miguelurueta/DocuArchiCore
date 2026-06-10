@@ -12,6 +12,8 @@
 | CU-006 | Fallar por provider no configurado | StorageEngine |
 | CU-007 | Fallar por configuracion ambigua | StorageEngine |
 | CU-008 | Validar indices contra descriptor del gabinete | StorageEngine |
+| CU-009 | Normalizar indices efectivos desde frontend o provider | StorageEngine |
+| CU-010 | Ejecutar MetadataAnalyzer con indices efectivos | StorageEngine |
 
 ## Diagrama
 
@@ -23,16 +25,19 @@ flowchart LR
     I[Integracion externa] --> CU4[CU-004 Construir indices desde staging]
     I --> CU5[CU-005 Construir indices desde API externa controlada]
 
-    CU1 --> V[CU-008 Validar contra descriptor]
-    CU2 --> V
-    CU3 --> V
-    CU4 --> V
-    CU5 --> V
+    CU1 --> N[CU-009 Normalizar a EffectiveCamposIndexacion]
+    CU2 --> N
+    CU3 --> N
+    CU4 --> N
+    CU5 --> N
+
+    N --> V[CU-008 Validar contra descriptor]
+    V --> M[CU-010 MetadataAnalyzer comun]
 
     S[StorageEngine] --> CU6[CU-006 Fallar provider no configurado]
     S --> CU7[CU-007 Fallar configuracion ambigua]
 
-    V --> T[StorageTransactionCoordinator persiste indices]
+    M --> T[StorageTransactionCoordinator persiste indices]
 ```
 
 ## Detalle de casos
@@ -41,11 +46,32 @@ flowchart LR
 
 El request trae campos logicos que deben mapearse al descriptor del gabinete.
 
+En el flujo actual, estos campos llegan como `Command.CamposIndexacion`. La arquitectura debe conservar ese comportamiento y normalizarlo a `StorageContext.EffectiveCamposIndexacion`.
+
 Regla:
 
 ```text
 El payload no puede definir columnas fisicas arbitrarias.
 ```
+
+### CU-009 - Normalizar indices efectivos
+
+El StorageEngine debe aceptar dos fuentes:
+
+```text
+Command.CamposIndexacion
+StorageCabinetIndexResolution.Fields
+```
+
+Ambas deben terminar como:
+
+```text
+StorageContext.EffectiveCamposIndexacion
+```
+
+### CU-010 - Ejecutar MetadataAnalyzer con indices efectivos
+
+`StorageDocumentMetadataAnalyzer` debe ejecutarse despues de la normalizacion de indices efectivos para que el flujo frontend y el flujo provider compartan la misma ruta documental.
 
 ### CU-002 - Construir indices desde radicacion
 
@@ -71,4 +97,3 @@ Debe aplicar:
 - auditoria.
 - error controlado.
 - no transaction.
-

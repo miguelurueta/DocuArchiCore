@@ -152,10 +152,11 @@ Enabled = false
   -> no exigir politicas
 
 Enabled = true
-  -> ejecutar PolicyResolver
-  -> politica obligatoria
-  -> provider obligatorio
-  -> resolution obligatoria segun policy
+  -> ejecutar fase gobernada de indices
+  -> resolver fuente de indices
+  -> si fuente = frontend/request, usar Command.CamposIndexacion
+  -> si fuente = provider, politica/provider/resolution obligatoria
+  -> siempre producir StorageContext.EffectiveCamposIndexacion
 ```
 
 Valor recomendado inicial:
@@ -264,11 +265,15 @@ Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-[ID]/
 Nuevo flujo cuando `Enabled = true`:
 
 ```text
-StorageValidationPipeline
-  -> StorageCabinetIndexPolicyResolver
-  -> StorageCabinetIndexProviderResolver
-  -> Provider.BuildAsync()
-  -> ICabinetIndexValidationService
+StorageValidationPipeline / validacion base
+  -> Resolver fuente de indices
+      -> Frontend/request: Command.CamposIndexacion
+      -> Provider: StorageCabinetIndexPolicyResolver
+                   StorageCabinetIndexProviderResolver
+                   Provider.BuildAsync()
+  -> Normalizar indices efectivos
+      -> StorageContext.EffectiveCamposIndexacion
+  -> ICabinetIndexValidationService sobre campos efectivos
   -> StorageDocumentMetadataAnalyzer
   -> StorageIdentityReservationCoordinator
   -> StorageTransactionCoordinator
@@ -279,10 +284,22 @@ Flujo cuando `Enabled = false`:
 
 ```text
 StorageValidationPipeline
+  -> Command.CamposIndexacion como fuente actual
+  -> StorageContext.EffectiveCamposIndexacion si aplica normalizacion existente
   -> StorageDocumentMetadataAnalyzer
   -> StorageIdentityReservationCoordinator
   -> StorageTransactionCoordinator
   -> StoragePhysicalPhaseExecutor
+```
+
+Regla:
+
+```text
+Enabled = true no significa siempre ejecutar provider.
+Enabled = true significa que existe una fase gobernada para resolver fuente de indices.
+
+Si la politica/fuente indica frontend/request, se usa Command.CamposIndexacion.
+Si la politica/fuente indica provider, se ejecuta exactamente un provider.
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -307,10 +324,12 @@ DENTRO de StorageTransactionCoordinator
 utilizando:
 
 ```text
-StorageContext.CabinetIndexResolution
+StorageContext.EffectiveCamposIndexacion
 ```
 
 como fuente de verdad.
+
+`StorageContext.CabinetIndexResolution` queda como trazabilidad tecnica del provider cuando la fuente sea provider.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -324,13 +343,47 @@ Agregar explicitamente:
 public StorageCabinetIndexResolution? CabinetIndexResolution { get; set; }
 ```
 
+Reutilizar propiedades existentes:
+
+```text
+StorageContext.EffectiveCamposIndexacion
+StorageContext.GabineteFieldsMetadata
+```
+
+Regla:
+
+```text
+CabinetIndexResolution es la salida estandar del provider.
+EffectiveCamposIndexacion sigue siendo el contrato efectivo que ya consume StorageTransactionCoordinator.
+GabineteFieldsMetadata sigue siendo la estructura real del gabinete.
+```
+
+La integracion debe mapear:
+
+```text
+StorageCabinetIndexResolution.Fields
+  -> CampoIndexacionDto
+  -> StorageContext.EffectiveCamposIndexacion
+```
+
+siempre que `CampoIndexacionDto` cubra el contrato requerido.
+
+PROHIBIDO:
+
+```text
+crear una segunda lista efectiva incompatible con EffectiveCamposIndexacion
+duplicar DTOs existentes sin necesidad
+ignorar GabineteFieldsMetadata si ya fue cargado por StorageValidationPipeline
+```
+
 Regla:
 
 ```text
 StorageTransactionCoordinator NO reconstruye indices.
 
 SOLO consume:
-StorageContext.CabinetIndexResolution
+StorageContext.CabinetIndexResolution como trazabilidad
+y StorageContext.EffectiveCamposIndexacion como campos efectivos si ese es el contrato vigente
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -339,10 +392,29 @@ StorageContext.CabinetIndexResolution
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Unica fuente valida cuando `Enabled = true`:
+Fuente efectiva unica para validacion, metadata, XML, inventario, workflow log e insercion dinamica:
+
+```text
+StorageContext.EffectiveCamposIndexacion
+```
+
+Fuente tecnica adicional solo cuando la fuente sea provider:
 
 ```text
 StorageContext.CabinetIndexResolution
+```
+
+Regla:
+
+```text
+Frontend/request:
+  Command.CamposIndexacion
+    -> EffectiveCamposIndexacion
+
+Provider:
+  CabinetIndexResolution.Fields
+    -> CampoIndexacionDto
+    -> EffectiveCamposIndexacion
 ```
 
 PROHIBIDO:
@@ -351,6 +423,8 @@ PROHIBIDO:
 recalcular indices
 resolver provider nuevamente
 ejecutar BuildAsync nuevamente
+crear una segunda fuente efectiva de campos
+hacer que MetadataAnalyzer dependa directamente de CabinetIndexResolution
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -489,6 +563,32 @@ despues de:
 BuildAsync()
 ```
 
+El servicio debe reutilizar la metadata actual del gabinete:
+
+```text
+StorageContext.GabineteFieldsMetadata
+IStorageGabineteMetadataProvider.GetFieldsAsync(...)
+GabineteFieldMetadata
+```
+
+Regla:
+
+```text
+Si StorageContext.GabineteFieldsMetadata ya fue cargado por GabineteRequiredFieldsValidator,
+usar esa metadata.
+
+Si no esta cargado y CabinetIndexing.Enabled = true,
+consultar IStorageGabineteMetadataProvider antes de validar la resolution.
+```
+
+PROHIBIDO:
+
+```text
+crear otro descriptor paralelo de gabinete
+validar contra una lista hardcodeada de columnas
+confiar solo en FieldMappings si existe GabineteFieldMetadata disponible
+```
+
 Si:
 
 ```text
@@ -533,7 +633,7 @@ Si existe un caso sin indices, debe estar explicitamente permitido por policy.
 Regla:
 
 ```text
-StorageDocumentMetadataAnalyzer se ejecuta despues de Cabinet Index Resolution cuando Enabled = true.
+StorageDocumentMetadataAnalyzer se ejecuta despues de resolver y normalizar los indices efectivos.
 ```
 
 Pero:
@@ -558,7 +658,23 @@ Regla:
 
 ```text
 StorageTransactionCoordinator no construye indices.
-Solo consume StorageContext.CabinetIndexResolution al insertar gabinete.
+Solo consume campos ya resueltos y validados.
+```
+
+Contrato vigente a respetar:
+
+```text
+StorageContext.EffectiveCamposIndexacion
+BuildCamposDinamicosGabinete(context)
+GabineteInsertModel.CamposDinamicos
+```
+
+Regla de compatibilidad:
+
+```text
+Si el flujo actual inserta campos dinamicos desde EffectiveCamposIndexacion,
+la integracion de CabinetIndexProviders debe alimentar EffectiveCamposIndexacion
+en lugar de crear un camino paralelo de insercion.
 ```
 
 Alcance permitido:
@@ -695,18 +811,20 @@ enabled
 15. StorageContext transporta Resolution.
 16. MetadataAnalyzer se ejecuta despues de Resolution.
 17. MetadataAnalyzer no depende de Resolution sin necesidad explicita.
+18. Resolution se mapea a EffectiveCamposIndexacion usando CampoIndexacionDto.
+19. CabinetIndexValidationService reutiliza GabineteFieldsMetadata o IStorageGabineteMetadataProvider.
 
 ### Regression
 
-18. Controller no cambia.
-19. Endpoint no cambia.
-20. Upload temporal no cambia.
-21. Flujo existente sigue funcionando con `Enabled = false`.
+20. Controller no cambia.
+21. Endpoint no cambia.
+22. Upload temporal no cambia.
+23. Flujo existente sigue funcionando con `Enabled = false`.
 
 ### Warnings
 
-22. Warning no bloquea.
-23. Warning queda registrado.
+24. Warning no bloquea.
+25. Warning queda registrado.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -753,9 +871,10 @@ Mermaid.
 
 ```text
 ValidationPipeline
-  -> PolicyResolver
-  -> ProviderResolver
-  -> Provider.BuildAsync()
+  -> ResolveIndexSource
+  -> Frontend/request: Command.CamposIndexacion
+  -> Provider: PolicyResolver -> ProviderResolver -> Provider.BuildAsync()
+  -> EffectiveCamposIndexacion
   -> ValidationService
 ```
 
@@ -763,7 +882,8 @@ ValidationPipeline
 
 ```text
 Orchestrator
-  -> CabinetIndexResolution
+  -> ResolveIndexSource
+  -> EffectiveCamposIndexacion
   -> MetadataAnalyzer
   -> IdentityReservation
   -> TransactionCoordinator
@@ -787,10 +907,14 @@ Orchestrator
 - resolucion integrada
 - feature/config `StorageCabinetIndexingOptions.Enabled`
 - `Enabled = false` conserva compatibilidad
-- `Enabled = true` exige politica/provider/resolution
-- provider unico
-- `BuildAsync` una vez
-- Resolution transportada en StorageContext
+- `Enabled = true` resuelve fuente de indices de forma gobernada
+- frontend/request sigue soportado con `Command.CamposIndexacion`
+- cuando fuente = provider, exige politica/provider/resolution
+- provider unico cuando fuente = provider
+- `BuildAsync` una vez cuando fuente = provider
+- Resolution transportada en StorageContext cuando fuente = provider
+- `EffectiveCamposIndexacion` poblado como contrato efectivo comun
+- MetadataAnalyzer ejecuta despues de tener campos efectivos
 - validacion previa
 - fail-fast
 - warnings soportados
@@ -809,4 +933,4 @@ Orchestrator
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Integrar Cabinet Index Providers dentro de `DocumentStorageOrchestrator` ejecutando Policy Resolution -> Provider Resolution -> BuildAsync -> ValidationService completamente antes de cualquier transaccion cuando `StorageCabinetIndexingOptions.Enabled = true`, almacenando la resolucion en `StorageContext` y garantizando compatibilidad total del flujo actual cuando `Enabled = false`.
+Integrar la fase gobernada de indices dentro de `DocumentStorageOrchestrator`, resolviendo si la fuente es frontend/request o provider, normalizando siempre a `StorageContext.EffectiveCamposIndexacion`, ejecutando validacion y `StorageDocumentMetadataAnalyzer` antes de cualquier transaccion, almacenando `StorageContext.CabinetIndexResolution` solo como trazabilidad cuando la fuente sea provider y garantizando compatibilidad total del flujo actual cuando `Enabled = false`.

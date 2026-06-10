@@ -34,7 +34,7 @@ classDiagram
     }
 
     class CabinetIndexValidationService {
-        +Validate(resolution, descriptor)
+        +ValidateEffectiveFields(context)
     }
 
     class StorageCabinetIndexResolution {
@@ -43,6 +43,22 @@ classDiagram
         +Fields
         +MissingRequiredFields
         +Warnings
+    }
+
+    class StorageContext {
+        +EffectiveCamposIndexacion
+        +GabineteFieldsMetadata
+        +CabinetIndexResolution
+    }
+
+    class CampoIndexacionDto {
+        +NombreCampo
+        +Valor
+        +EsObligatorio
+    }
+
+    class CabinetIndexResolutionMapper {
+        +MapToCampoIndexacionDto(resolution)
     }
 
     class StorageCabinetIndexField {
@@ -66,6 +82,10 @@ classDiagram
     DocumentStorageOrchestrator --> CabinetIndexValidationService
     CabinetIndexValidationService --> StorageCabinetIndexResolution
     StorageCabinetIndexResolution --> StorageCabinetIndexField
+    DocumentStorageOrchestrator --> CabinetIndexResolutionMapper
+    CabinetIndexResolutionMapper --> CampoIndexacionDto
+    CabinetIndexResolutionMapper --> StorageContext
+    StorageContext --> CampoIndexacionDto
     DocumentStorageOrchestrator --> StorageTransactionCoordinator
 ```
 
@@ -92,7 +112,13 @@ IStorageCabinetIndexProvider
   -> construye indices completos
 
 CabinetIndexValidationService
-  -> valida contra descriptor del gabinete
+  -> valida EffectiveCamposIndexacion contra GabineteFieldMetadata
+
+CabinetIndexResolutionMapper
+  -> convierte StorageCabinetIndexResolution.Fields a CampoIndexacionDto
+
+StorageContext.EffectiveCamposIndexacion
+  -> contrato efectivo unico para indices provenientes del frontend o de provider
 ```
 
 ## Principio SOLID
@@ -104,4 +130,3 @@ CabinetIndexValidationService
 | LSP | Todos los providers devuelven la misma resolucion. |
 | ISP | Interfaces separadas para policy, provider y validacion. |
 | DIP | Orchestrator depende de abstracciones. |
-

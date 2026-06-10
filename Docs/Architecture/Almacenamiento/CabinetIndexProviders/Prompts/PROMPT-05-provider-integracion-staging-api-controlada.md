@@ -39,6 +39,18 @@ Nunca llamar API externa dentro del begin transaction.
 
 La responsabilidad de consultar staging/API pertenece al provider de integracion, no al orchestrator.
 
+Decision de contrato:
+
+```text
+IntegrationCabinetIndexProvider
+  -> StorageCabinetIndexResolution
+  -> mapper de integracion
+  -> CampoIndexacionDto
+  -> StorageContext.EffectiveCamposIndexacion
+```
+
+El provider de integracion no crea un camino especial de persistencia. Debe converger al mismo contrato efectivo usado por los indices enviados desde frontend.
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## OBJETIVO
@@ -129,6 +141,9 @@ OBLIGATORIO:
 - Error tecnico auditable.
 - Fuente usada en la resolucion.
 - Salida estandar.
+- Salida convertible a `CampoIndexacionDto`.
+- Convergencia posterior en `StorageContext.EffectiveCamposIndexacion`.
+- Paso posterior por `StorageDocumentMetadataAnalyzer`.
 - Tests con staging y API fake.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -147,6 +162,9 @@ Casos:
 6. API externa no habilitada no se llama.
 7. Payload externo no puede definir columnas fisicas arbitrarias.
 8. Provider no abre transacciones.
+9. Resolution se puede mapear a `CampoIndexacionDto`.
+10. Flujo posterior usa `EffectiveCamposIndexacion`.
+11. `StorageDocumentMetadataAnalyzer` se ejecuta despues de normalizar indices.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -174,6 +192,8 @@ Actualizar:
 ✔ Timeout obligatorio.
 ✔ Sin llamadas dentro de transaccion.
 ✔ Errores auditables.
+✔ Salida compatible con `CampoIndexacionDto`.
+✔ Sin ruta paralela de persistencia.
 ✔ Tests en verde.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -183,4 +203,3 @@ Actualizar:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Implementar provider de integracion para indices de gabinete priorizando staging local y permitiendo API externa solo bajo politica explicita, con timeout, auditoria y salida estandar.
-

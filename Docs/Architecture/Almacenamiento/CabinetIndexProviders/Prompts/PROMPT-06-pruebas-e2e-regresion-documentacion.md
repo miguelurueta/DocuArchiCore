@@ -125,6 +125,35 @@ Validar:
 - UseCase conserva `EnsureCompletedAsync`.
 - TransactionCoordinator persiste solo indices resueltos.
 - Falla de provider ocurre antes de transaccion.
+- `IStorageGabineteMetadataProvider` sigue siendo la fuente de estructura del gabinete.
+- `GabineteFieldMetadata` se reutiliza para validar campos.
+- `EffectiveCamposIndexacion` sigue siendo el contrato efectivo consumido por StorageTransactionCoordinator.
+- No se crean DTOs paralelos innecesarios a `CampoIndexacionDto`.
+- El modo frontend/request actual sigue usando `Command.CamposIndexacion` y converge en `EffectiveCamposIndexacion`.
+- El modo provider convierte `StorageCabinetIndexResolution.Fields` a `CampoIndexacionDto` y converge en `EffectiveCamposIndexacion`.
+- `StorageDocumentMetadataAnalyzer` se ejecuta en ambos caminos despues de tener campos efectivos.
+- No existe una ruta paralela de insercion para campos provenientes del provider.
+
+### E2E-Frontend-vs-Provider
+
+Agregar escenarios comparativos:
+
+1. Frontend/request actual:
+   - enviar `Command.CamposIndexacion`
+   - validar que se normaliza/respeta `EffectiveCamposIndexacion`
+   - validar que pasa por `StorageDocumentMetadataAnalyzer`
+   - validar que `StorageTransactionCoordinator` inserta campos dinamicos sin conocer la fuente
+
+2. Provider:
+   - ejecutar provider configurado
+   - validar `StorageCabinetIndexResolution`
+   - validar mapeo a `CampoIndexacionDto`
+   - validar `EffectiveCamposIndexacion`
+   - validar que pasa por `StorageDocumentMetadataAnalyzer`
+   - validar que `StorageTransactionCoordinator` inserta campos dinamicos sin camino paralelo
+
+3. Comparacion:
+   - para el mismo gabinete y campos equivalentes, frontend y provider deben producir el mismo contrato efectivo final.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -179,4 +208,3 @@ Actualizar:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Implementar pruebas E2E, regresion y documentacion final para Cabinet Index Providers garantizando que la construccion de indices ocurre pre-transaccion, con un solo provider por operacion y sin regresiones del StorageEngine actual.
-

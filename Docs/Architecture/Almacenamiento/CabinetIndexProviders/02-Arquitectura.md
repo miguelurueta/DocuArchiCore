@@ -8,10 +8,12 @@ La construccion de indices debe quedar dentro de `DocumentStorageOrchestrator`, 
 AlmacenarDocumentoUseCase
   -> BuildStorageContext
   -> DocumentStorageOrchestrator.ExecuteAsync
-      -> StorageValidationPipeline
-      -> StorageCabinetIndexPolicyResolver
-      -> StorageCabinetIndexProviderResolver
-      -> IStorageCabinetIndexProvider.BuildAsync
+      -> StorageValidationPipeline / validacion base
+      -> Resolver fuente de indices
+          -> Frontend/request: Command.CamposIndexacion
+          -> Provider: PolicyResolver + ProviderResolver + BuildAsync
+      -> Normalizar indices efectivos
+          -> StorageContext.EffectiveCamposIndexacion
       -> CabinetIndexValidationService
       -> StorageDocumentMetadataAnalyzer
       -> StorageIdentityReservationCoordinator
@@ -22,6 +24,10 @@ AlmacenarDocumentoUseCase
           -> commit
       -> StoragePhysicalPhaseExecutor
 ```
+
+Nota de compatibilidad: si la fuente es frontend/request, no se debe ejecutar un provider artificial solo para replicar el comportamiento actual. El flujo debe tomar `Command.CamposIndexacion`, normalizarlo como campos efectivos y continuar por la misma validacion final, `StorageDocumentMetadataAnalyzer` y transaccion.
+
+Nota de orden: la validacion final de gabinete debe ocurrir despues de tener los indices efectivos. Si `StorageValidationPipeline` conserva validadores de gabinete antes de la resolucion de provider, `CabinetIndexValidationService` debe reutilizar `IStorageGabineteMetadataProvider` y validar nuevamente la salida final para evitar que los indices generados por provider queden sin validar.
 
 ## 2. Regla de transaccion
 
@@ -48,6 +54,9 @@ Motivos:
 | `CabinetIndexValidationService` | Valida salida contra descriptor del gabinete. |
 | `StorageCabinetIndexResolution` | Resultado estandar de indices resueltos. |
 | `StorageTransactionCoordinator` | Persiste los indices ya resueltos dentro de la transaccion. |
+| `StorageContext.EffectiveCamposIndexacion` | Contrato interno efectivo consumido por validacion, metadata, XML, inventario, workflow log e insercion dinamica. |
+| `CampoIndexacionDto` | DTO vigente para transportar nombre/valor/obligatoriedad del campo de indexacion. |
+| `IStorageGabineteMetadataProvider` | Fuente existente de estructura real del gabinete. |
 
 ## 4. Seleccion de provider
 
@@ -89,6 +98,25 @@ Ejemplos:
 
 La salida, sin embargo, debe ser estandar.
 
+## 5.1. Contrato unico de indices efectivos
+
+El StorageEngine debe reconocer dos fuentes de indices:
+
+| Fuente | Entrada | Normalizacion | Consumidores posteriores |
+| --- | --- | --- | --- |
+| Frontend/request actual | `Command.CamposIndexacion` | `StorageContext.EffectiveCamposIndexacion` | Validacion gabinete, `StorageDocumentMetadataAnalyzer`, XML, inventario, workflow log, `StorageTransactionCoordinator`. |
+| Provider | `StorageCabinetIndexResolution.Fields` | mapper a `CampoIndexacionDto` y `StorageContext.EffectiveCamposIndexacion` | Validacion gabinete, `StorageDocumentMetadataAnalyzer`, XML, inventario, workflow log, `StorageTransactionCoordinator`. |
+
+Regla:
+
+```text
+La fuente cambia, el contrato interno no.
+```
+
+`StorageTransactionCoordinator` no debe decidir si los indices vinieron del frontend o de un provider. Debe consumir campos efectivos ya normalizados y validados.
+
+`StorageDocumentMetadataAnalyzer` tambien debe operar despues de la normalizacion para que ambos caminos mantengan el mismo comportamiento documental.
+
 ## 6. Salida estandar
 
 ```json
@@ -108,6 +136,16 @@ La salida, sin embargo, debe ser estandar.
   "warnings": []
 }
 ```
+
+Cuando esta salida venga de un provider, debe mapearse al contrato efectivo vigente:
+
+```text
+StorageCabinetIndexResolution.Fields
+  -> CampoIndexacionDto
+  -> StorageContext.EffectiveCamposIndexacion
+```
+
+`StorageCabinetIndexResolution` queda como trazabilidad tecnica de provider, warnings, version y origen. Los consumidores actuales del StorageEngine deben continuar leyendo `EffectiveCamposIndexacion`.
 
 ## 7. Integraciones externas
 
@@ -148,4 +186,3 @@ El provider no debe:
 - Decidir respuesta HTTP.
 - Modificar controller.
 - Mutar tablas dinamicas directamente.
-

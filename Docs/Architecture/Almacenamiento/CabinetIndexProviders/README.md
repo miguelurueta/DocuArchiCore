@@ -21,6 +21,21 @@ La construccion ocurre fuera del begin transaction.
 La persistencia ocurre dentro de StorageTransactionCoordinator.
 ```
 
+Decision complementaria:
+
+```text
+Fuente frontend/request actual:
+  Command.CamposIndexacion
+
+Fuente provider:
+  StorageCabinetIndexResolution.Fields
+
+Contrato interno comun:
+  StorageContext.EffectiveCamposIndexacion
+```
+
+El resto del StorageEngine debe operar sobre los campos efectivos, incluyendo validacion de gabinete, `StorageDocumentMetadataAnalyzer`, XML, inventario, workflow log e insercion dinamica.
+
 ## Documentos
 
 | Archivo | Proposito |
@@ -40,4 +55,3 @@ La construccion de indices no debe estar dentro del `begin transaction`.
 Construir indices -> fuera de la transaccion
 Persistir indices -> dentro de la transaccion
 ```
-

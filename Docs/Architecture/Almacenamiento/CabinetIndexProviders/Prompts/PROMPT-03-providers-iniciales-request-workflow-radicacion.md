@@ -74,6 +74,18 @@ WorkflowCabinetIndexProvider
 RadicacionCabinetIndexProvider
 ```
 
+Nota de compatibilidad con el flujo actual:
+
+```text
+El almacenamiento que hoy recibe indices desde el frontend por Command.CamposIndexacion
+debe seguir funcionando.
+
+Ese modo frontend/request no requiere obligatoriamente ejecutar un provider
+si CabinetIndexing.Enabled = false o si la politica indica usar la entrada directa.
+```
+
+El provider `request.payload` existe para escenarios donde se quiera gobernar el payload del request bajo el mismo mecanismo de providers, pero no debe romper ni reemplazar de forma obligatoria el flujo actual.
+
 Regla obligatoria:
 
 ```text
@@ -264,6 +276,76 @@ key-value logico / JSON controlado
 ```
 
 No debe asumirse un modelo fuerte universal para todas las fuentes.
+
+### Reutilizacion de DTOs existentes
+
+Cuando el provider produzca campos de indexacion listos para el StorageEngine, debe reutilizar el contrato existente si aplica:
+
+```text
+MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental.CampoIndexacionDto
+```
+
+Regla:
+
+```text
+Provider.BuildAsync puede devolver StorageCabinetIndexResolution como salida estandar,
+pero la integracion futura debe poder mapear esa resolution a CampoIndexacionDto
+sin crear un DTO paralelo innecesario.
+```
+
+PROHIBIDO:
+
+```text
+crear otro DTO de campo efectivo si CampoIndexacionDto cubre NombreCampo / Valor / EsObligatorio
+duplicar EffectiveCamposIndexacion con una estructura incompatible
+```
+
+### Reutilizacion de metadata de gabinete existente
+
+La validacion de nombres logicos, obligatorios, tipo, longitud y existencia fisica debe apoyarse en la metadata actual:
+
+```text
+IStorageGabineteMetadataProvider.GetFieldsAsync(nombreGabinete, defaultDbAlias)
+GabineteFieldMetadata
+StorageContext.GabineteFieldsMetadata
+```
+
+En este ticket los providers no consultan BD ni repositories. Si necesitan validar contra estructura de gabinete, deben recibir metadata ya disponible en el contexto o dejar la validacion final al `CabinetIndexValidationService`.
+
+### Convergencia obligatoria con el flujo actual
+
+Aunque este ticket no integra con `DocumentStorageOrchestrator`, los providers deben producir una salida que pueda converger con el contrato actual:
+
+```text
+Provider.BuildAsync()
+  -> StorageCabinetIndexResolution
+  -> mapper posterior
+  -> CampoIndexacionDto
+  -> StorageContext.EffectiveCamposIndexacion
+```
+
+El objetivo es que despues de la normalizacion no exista diferencia tecnica entre:
+
+```text
+indices enviados por frontend
+indices capturados por provider
+```
+
+Ambos deben poder pasar por:
+
+```text
+CabinetIndexValidationService / validacion de gabinete
+StorageDocumentMetadataAnalyzer
+StorageTransactionCoordinator
+```
+
+PROHIBIDO:
+
+```text
+crear providers que dependan de un camino de persistencia distinto
+crear una salida imposible de mapear a CampoIndexacionDto
+saltarse MetadataAnalyzer para indices de provider
+```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -602,22 +684,39 @@ Los mensajes para usuario deben ser seguros; el detalle tecnico debe quedar en l
 IMPORTANTE:
 
 ```text
-En este ticket NO existe descriptor real del gabinete.
+En el codigo actual SI existe metadata de estructura de gabinete.
 ```
 
-Por tanto:
+Fuente existente:
 
-- validar campos permitidos desde `FieldMappings`
-- validar estructura
-- validar opciones
-- validar required fields logicos
+```text
+IStorageGabineteMetadataProvider
+GabineteFieldMetadata
+StorageContext.GabineteFieldsMetadata
+```
+
+Regla para este ticket:
+
+```text
+Provider no consulta metadata directamente.
+Provider construye resolution desde Context.Metadata + Policy.Options.
+CabinetIndexValidationService valida contra GabineteFieldMetadata cuando este disponible.
+```
+
+Por tanto, validar:
+
+- campos permitidos desde `FieldMappings`
+- estructura
+- opciones
+- required fields logicos
+- compatibilidad futura con `GabineteFieldMetadata`
 
 NO validar aun:
 
 - columnas reales BD
-- descriptor fisico gabinete
+- descriptor fisico si `StorageMetadataOptions.ValidatePhysicalSchema` no esta habilitado
 
-Eso corresponde a un ticket posterior.
+Si `GabineteFieldMetadata.IsPhysicalColumnPresent` viene informado, debe respetarse en la validacion posterior.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -723,6 +822,10 @@ Validar:
 28. Provider Names unicos.
 29. ProviderVersion inicial `1.0.0`.
 30. Metadata se trata como key-value logico.
+31. Resolution puede mapearse a `CampoIndexacionDto`.
+32. No se crean DTOs paralelos innecesarios para campos de indexacion.
+33. `request.payload` no rompe el flujo frontend actual basado en `Command.CamposIndexacion`.
+34. Todos los providers producen salida convertible al contrato efectivo comun.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

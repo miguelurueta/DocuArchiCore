@@ -104,6 +104,25 @@ persistencia en StorageTransactionCoordinator
 API externa
 ```
 
+Decision arquitectonica vigente:
+
+```text
+El sistema tendra dos fuentes validas de indices:
+
+1. Frontend/request actual:
+   Command.CamposIndexacion
+
+2. Provider seleccionado:
+   StorageCabinetIndexResolution.Fields
+
+Ambas fuentes deben converger en el mismo contrato interno:
+
+StorageContext.EffectiveCamposIndexacion
+  -> IReadOnlyList<CampoIndexacionDto>
+```
+
+Este prompt crea los contratos de provider, pero debe dejar preparado el modelo para que la integracion posterior pueda mapear `StorageCabinetIndexResolution` hacia `CampoIndexacionDto` sin crear una ruta paralela.
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## OBJETIVO
@@ -418,6 +437,76 @@ CABIDX_PROVIDER_DUPLICATED
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+### Reutilizacion de modelos existentes
+
+Antes de crear modelos nuevos, validar si existe un DTO/modelo actual reutilizable.
+
+Modelos existentes relevantes:
+
+```text
+MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental.CampoIndexacionDto
+MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.GabineteFieldMetadata
+MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.StorageContext
+```
+
+Regla:
+
+```text
+No duplicar DTOs/modelos existentes si cumplen el contrato.
+Crear modelos nuevos solo para conceptos que no existan hoy:
+- policy
+- provider descriptor
+- resolution
+- warning
+- provider error
+```
+
+La estructura real del gabinete debe apoyarse en:
+
+```text
+IStorageGabineteMetadataProvider.GetFieldsAsync(nombreGabinete, defaultDbAlias)
+GabineteFieldMetadata
+```
+
+PROHIBIDO:
+
+```text
+crear un descriptor paralelo de gabinete que duplique GabineteFieldMetadata
+crear otro servicio de metadata de gabinete sin justificarlo
+duplicar CampoIndexacionDto para representar campos efectivos
+```
+
+### Contrato unico de indices efectivos
+
+El contrato efectivo del StorageEngine debe permanecer unificado:
+
+```text
+StorageContext.EffectiveCamposIndexacion
+```
+
+Reglas:
+
+```text
+Command.CamposIndexacion
+  -> fuente frontend/request actual
+  -> normalizar a EffectiveCamposIndexacion
+
+StorageCabinetIndexResolution.Fields
+  -> fuente provider
+  -> mapear a CampoIndexacionDto
+  -> normalizar a EffectiveCamposIndexacion
+```
+
+`StorageCabinetIndexResolution` no reemplaza a `EffectiveCamposIndexacion`; lo complementa como salida tecnica del provider, trazabilidad, version, warnings y errores especializados.
+
+PROHIBIDO:
+
+```text
+crear un segundo contrato efectivo de campos para provider
+hacer que StorageTransactionCoordinator tenga dos caminos de insercion
+obligar a MetadataAnalyzer a conocer si la fuente fue frontend o provider
+```
+
 ### StorageCabinetIndexField
 
 Debe soportar:
@@ -500,6 +589,8 @@ Validar:
 - Warnings inconsistentes
 - ProviderError inconsistente
 - Source-of-truth inconsistente
+- duplicacion de modelos existentes sin justificacion
+- descriptor paralelo inconsistente con GabineteFieldMetadata
 
 Si falla:
 

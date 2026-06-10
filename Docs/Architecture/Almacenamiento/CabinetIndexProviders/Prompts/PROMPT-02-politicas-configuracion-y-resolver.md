@@ -57,7 +57,7 @@ Error Catalog
 Validation Service estructural
 ```
 
-La arquitectura aprobada es:
+La arquitectura aprobada para fuente provider es:
 
 ```text
 N providers registrados
@@ -72,11 +72,33 @@ N providers registrados
 Regla obligatoria:
 
 ```text
-Una operacion usa exactamente un provider.
+Una operacion usa exactamente una fuente de indices.
 
-0 providers/politicas aplicables -> FAIL
-2 providers/politicas ganadoras -> FAIL
-1 provider -> OK
+Fuente frontend/request:
+  -> usa Command.CamposIndexacion
+  -> no ejecuta provider
+
+Fuente provider:
+  -> usa exactamente un provider
+  -> no mezcla providers
+
+0 fuentes/politicas aplicables -> FAIL
+2 fuentes/politicas ganadoras -> FAIL
+1 fuente -> OK
+```
+
+Regla especifica para provider:
+
+```text
+Si WinningRule.SourceKind = provider:
+  0 providers -> FAIL
+  2 providers ganadores -> FAIL
+  1 provider -> OK
+
+Si WinningRule.SourceKind = frontend.request:
+  no resolver provider
+  no ejecutar BuildAsync
+  no exigir ProviderName
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -269,11 +291,32 @@ Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-[ID]/
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+### Reutilizacion de modelos existentes
+
+Este ticket crea modelos de politica/resolucion de politica, pero debe reutilizar modelos existentes para datos ya representados en el StorageEngine.
+
+Modelos existentes relevantes:
+
+```text
+StorageContext
+CampoIndexacionDto
+GabineteFieldMetadata
+```
+
+Regla:
+
+```text
+StorageCabinetIndexPolicyRule y StorageCabinetIndexPolicyConfiguration son nuevos.
+No crear DTOs paralelos para campos de indexacion si CampoIndexacionDto es suficiente.
+No crear descriptor paralelo de gabinete; la estructura real se obtiene desde IStorageGabineteMetadataProvider.
+```
+
 ### StorageCabinetIndexPolicyRule
 
 Debe soportar:
 
 ```csharp
+SourceKind
 ProviderName
 CabinetName
 SourceModule
@@ -282,6 +325,20 @@ IntegrationCode
 Priority
 Enabled
 Parameters
+```
+
+`SourceKind` debe soportar como minimo:
+
+```text
+frontend.request
+provider
+```
+
+Regla:
+
+```text
+ProviderName es obligatorio solo cuando SourceKind = provider.
+ProviderName debe estar vacio o null cuando SourceKind = frontend.request.
 ```
 
 ### StorageCabinetIndexPolicyConfiguration
@@ -343,6 +400,16 @@ StorageCabinetIndexPolicyMatchResult
 ```
 
 La seleccion debe ser por reglas declarativas.
+
+La resolucion de politica puede usar datos ya presentes en:
+
+```text
+StorageContext.NombreGabinete
+StorageContext.Command / SourceModule equivalente
+StorageContext.DefaultDbAlias
+```
+
+No debe inventar un contexto paralelo si `StorageContext` ya contiene la informacion necesaria.
 
 PROHIBIDO:
 
@@ -524,6 +591,10 @@ Validar:
 - ProviderName null
 - ProviderName vacio
 - ProviderName duplicado
+- SourceKind null
+- SourceKind invalido
+- ProviderName informado cuando SourceKind = frontend.request
+- ProviderName faltante cuando SourceKind = provider
 - CabinetName vacio
 - SourceModule vacio
 - OperationType vacio

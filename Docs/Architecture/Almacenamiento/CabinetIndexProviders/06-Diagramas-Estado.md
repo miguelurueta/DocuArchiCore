@@ -59,8 +59,13 @@ stateDiagram-v2
 ```mermaid
 stateDiagram-v2
     [*] --> ValidationPipelineCompleted
-    ValidationPipelineCompleted --> CabinetIndexResolution
-    CabinetIndexResolution --> CabinetIndexValidation
+    ValidationPipelineCompleted --> IndexSourceResolution
+    IndexSourceResolution --> FrontendFieldsSelected
+    IndexSourceResolution --> ProviderResolution
+    FrontendFieldsSelected --> EffectiveFieldsNormalized
+    ProviderResolution --> ProviderIndexesBuilt
+    ProviderIndexesBuilt --> EffectiveFieldsNormalized
+    EffectiveFieldsNormalized --> CabinetIndexValidation
     CabinetIndexValidation --> CabinetIndexesReady
     CabinetIndexesReady --> PhysicalMetadataAnalysis
     PhysicalMetadataAnalysis --> IdentityReservation
@@ -70,7 +75,8 @@ stateDiagram-v2
     Commit --> PhysicalPhase
     PhysicalPhase --> [*]
 
-    CabinetIndexResolution --> FailBeforeTransaction
+    IndexSourceResolution --> FailBeforeTransaction
+    ProviderResolution --> FailBeforeTransaction
     CabinetIndexValidation --> FailBeforeTransaction
     FailBeforeTransaction --> [*]
 ```
@@ -84,8 +90,11 @@ stateDiagram-v2
 | `ProviderResolved` | El provider esta registrado y disponible. |
 | `BuildingIndexes` | El provider esta construyendo indices. |
 | `IndexesBuilt` | El provider retorno salida estandar. |
+| `IndexSourceResolution` | Se decide si los indices vienen del frontend/request actual o de provider. |
+| `FrontendFieldsSelected` | Se seleccionan `Command.CamposIndexacion` como fuente. |
+| `ProviderResolution` | Se ejecuta la ruta de policy/provider cuando aplica. |
+| `EffectiveFieldsNormalized` | Los indices finales quedan en `StorageContext.EffectiveCamposIndexacion`. |
 | `DescriptorValidation` | Se valida contra descriptor del gabinete. |
 | `ResolutionCompleted` | Indices listos para persistencia. |
 | `FailBeforeTransaction` | Falla antes de abrir transaccion. |
 | `PersistCabinetIndexes` | TransactionCoordinator inserta indices. |
-

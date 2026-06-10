@@ -24,6 +24,22 @@ La salida se valida contra el descriptor del gabinete.
 La persistencia se hace dentro de la transaccion documental existente.
 ```
 
+Decision complementaria:
+
+```text
+Existen dos fuentes validas de indices:
+
+1. Frontend/request actual mediante Command.CamposIndexacion.
+2. Provider seleccionado mediante StorageCabinetIndexResolution.
+
+Ambas fuentes deben normalizarse al mismo contrato interno:
+
+StorageContext.EffectiveCamposIndexacion
+  -> IReadOnlyList<CampoIndexacionDto>
+```
+
+La fuente puede cambiar, pero el resto del StorageEngine no debe tener dos caminos tecnicos. Despues de normalizar los indices efectivos, el flujo debe ejecutar la misma validacion de gabinete, el mismo `StorageDocumentMetadataAnalyzer`, la misma insercion dinamica, el mismo XML, el mismo inventario y la misma trazabilidad.
+
 ## 3. Requerimientos funcionales
 
 | ID | Requerimiento | Descripcion |
@@ -38,6 +54,9 @@ La persistencia se hace dentro de la transaccion documental existente.
 | RF-008 | Integracion externa controlada | Si un provider consulta API externa, debe tener timeout, auditoria y politica explicita. |
 | RF-009 | Staging recomendado | Para integraciones, se recomienda consumir datos locales previamente aterrizados. |
 | RF-010 | Error por ambiguedad | Si mas de un provider aplica, el almacenamiento debe fallar con error claro. |
+| RF-011 | Contrato unico de indices | Los indices del frontend y los indices del provider deben terminar en `StorageContext.EffectiveCamposIndexacion`. |
+| RF-012 | MetadataAnalyzer comun | `StorageDocumentMetadataAnalyzer` debe ejecutarse despues de tener los indices efectivos, sin importar si vienen del frontend o del provider. |
+| RF-013 | Validacion final de gabinete comun | La validacion contra metadata de gabinete debe aplicarse sobre los campos efectivos finales. |
 
 ## 4. Requerimientos no funcionales
 
@@ -62,6 +81,9 @@ PROHIBIDO:
 - Insertar en gabinete desde el provider.
 - Llamar API externa sin timeout/politica.
 - Hacer la seleccion del provider con `switch` quemado en el orchestrator.
+- Crear dos flujos de persistencia distintos para indices de frontend e indices de provider.
+- Saltarse `StorageDocumentMetadataAnalyzer` cuando la fuente sea provider.
+- Persistir directamente `StorageCabinetIndexResolution` sin normalizar a los campos efectivos vigentes.
 
 OBLIGATORIO:
 
@@ -70,6 +92,9 @@ OBLIGATORIO:
 - Validar parametros propios del provider.
 - Validar salida contra descriptor del gabinete.
 - Guardar resultado normalizado en el contexto antes de la transaccion.
+- Mantener `Command.CamposIndexacion` como entrada actual/legacy desde frontend.
+- Mapear `StorageCabinetIndexResolution.Fields` a `CampoIndexacionDto` cuando la fuente sea provider.
+- Usar `StorageContext.EffectiveCamposIndexacion` como fuente efectiva para validacion, metadata, XML, inventario, workflow log e insercion dinamica.
 
 ## 6. Criterios de aceptacion
 
@@ -81,4 +106,5 @@ OBLIGATORIO:
 - La regla "un provider por operacion" queda documentada.
 - La regla "fuera del begin transaction" queda documentada.
 - La responsabilidad de APIs externas queda acotada al provider.
-
+- La regla "dos fuentes, un contrato interno" queda documentada.
+- La regla "`MetadataAnalyzer` es comun para frontend y provider" queda documentada.
