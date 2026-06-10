@@ -565,6 +565,51 @@ del Prompt 01.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+## CONTRATO DE ERRORES COMPATIBLE CON ALMACENAMIENTO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Los errores de policy/provider resolution deben usar codigos `CABIDX_*`, pero deben mantenerse compatibles con el contrato actual de almacenamiento.
+
+Contrato obligatorio:
+
+```text
+AppResponses<T>
+AppError
+AppMeta
+StorageErrorResponseFactory
+StorageErrorCatalog / StorageCabinetIndexErrorCatalog compatible
+```
+
+PROHIBIDO:
+
+```text
+crear respuesta JSON paralela
+devolver excepciones crudas al controller
+crear DTO de error exclusivo para CabinetIndex que no pueda mapearse a AppError
+modificar el contrato publico del endpoint de almacenamiento
+```
+
+Mapeo esperado:
+
+```text
+CABIDX_POLICY_NOT_FOUND      -> AppError.Code = CABIDX_POLICY_NOT_FOUND
+CABIDX_POLICY_AMBIGUOUS      -> AppError.Code = CABIDX_POLICY_AMBIGUOUS
+CABIDX_PROVIDER_NOT_FOUND    -> AppError.Code = CABIDX_PROVIDER_NOT_FOUND
+CABIDX_PROVIDER_DUPLICATED   -> AppError.Code = CABIDX_PROVIDER_DUPLICATED
+CABIDX_PARAMETERS_INVALID    -> AppError.Code = CABIDX_PARAMETERS_INVALID
+```
+
+Campo sugerido:
+
+```text
+field = cabinetIndexing
+```
+
+La traduccion final a `AppResponses<AlmacenarDocumentoResponse>` debe seguir el mismo patron actual del StorageEngine.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 ## OBSERVABILIDAD OBLIGATORIA
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -754,4 +799,3 @@ BuildAsync NO se implementa en este ticket.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Implementar el motor de resolucion de politicas y provider unico para Cabinet Index Providers garantizando seleccion deterministica, validacion de parametros por provider, configuracion inicial por Options/IOptions, catalogo derivado de DI, errores explicitos, observabilidad enterprise y cero cambios funcionales sobre el flujo actual de almacenamiento.
-

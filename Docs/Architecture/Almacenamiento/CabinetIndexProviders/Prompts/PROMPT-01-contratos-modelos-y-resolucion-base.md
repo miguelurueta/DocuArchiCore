@@ -535,6 +535,73 @@ CABIDX_RESOLUTION_INVALID
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+## CONTRATO DE ERRORES COMPATIBLE CON ALMACENAMIENTO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Los errores `CABIDX_*` son catalogo especializado de Cabinet Index Providers, pero NO deben crear un contrato de respuesta paralelo.
+
+Regla obligatoria:
+
+```text
+Todo error CABIDX_* debe integrarse con el contrato actual de errores de almacenamiento.
+```
+
+Contrato actual que debe respetarse:
+
+```text
+AppResponses<T>
+AppError
+AppMeta
+StorageErrorResponseFactory
+StorageErrorCatalog / catalogos especializados compatibles
+```
+
+PROHIBIDO:
+
+```text
+devolver excepciones crudas
+crear shape JSON diferente
+crear Response DTO paralelo para errores CabinetIndex
+romper ToErrorActionResult
+romper AppResponses<AlmacenarDocumentoResponse>
+```
+
+Flujo esperado futuro:
+
+```text
+CabinetIndexing
+  -> StorageCabinetIndexErrorCatalog
+  -> StorageError/AppError compatible
+  -> StorageErrorResponseFactory
+  -> AppResponses<AlmacenarDocumentoResponse>
+```
+
+Ejemplo esperado:
+
+```json
+{
+  "success": false,
+  "message": "Error de validacion de indices de gabinete",
+  "data": null,
+  "errors": [
+    {
+      "code": "CABIDX_PROVIDER_NOT_FOUND",
+      "field": "cabinetIndexing",
+      "message": "No se encontro provider de indices de gabinete."
+    }
+  ],
+  "meta": {
+    "status": "error",
+    "requestId": "..."
+  }
+}
+```
+
+Este ticket debe dejar los descriptores de error listos para esa traduccion, aunque la integracion final con `AlmacenarDocumentoUseCase` ocurra en el ticket de integracion.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 ## OBSERVABILIDAD OBLIGATORIA
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -714,4 +781,3 @@ Este ticket no debe implementar esa integracion.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Implementar la base arquitectonica completa de Cabinet Index Providers, incluyendo contratos, modelos, provider catalog derivado de DI, runtime validation estructural, error catalog, DI, observabilidad y documentacion enterprise, sin integrar aun con el flujo de almacenamiento existente, sin persistencia y sin modificar el comportamiento actual del StorageEngine.
-

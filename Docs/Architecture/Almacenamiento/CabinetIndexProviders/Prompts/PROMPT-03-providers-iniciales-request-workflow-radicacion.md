@@ -541,6 +541,60 @@ StorageCabinetIndexErrorCatalog
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+## CONTRATO DE ERRORES COMPATIBLE CON ALMACENAMIENTO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Los providers iniciales pueden producir errores `CABIDX_*`, pero esos errores deben ser compatibles con el contrato actual del endpoint de almacenamiento.
+
+Regla obligatoria:
+
+```text
+Provider.BuildAsync no debe filtrar excepciones crudas hacia el controller.
+Los errores deben representarse como errores controlados y mapeables a AppError.
+```
+
+Contrato que debe respetarse:
+
+```text
+AppResponses<T>
+AppError
+AppMeta
+StorageErrorResponseFactory
+StorageCabinetIndexErrorCatalog compatible con StorageErrorCatalog
+```
+
+PROHIBIDO:
+
+```text
+crear response paralelo para providers
+devolver errores con shape diferente
+romper AppResponses<AlmacenarDocumentoResponse>
+exponer metadata sensible del provider en details
+```
+
+Mapeo esperado:
+
+```text
+CABIDX_REQUEST_PAYLOAD_INVALID     -> AppError
+CABIDX_WORKFLOW_CONTEXT_MISSING    -> AppError
+CABIDX_RADICACION_CONTEXT_MISSING  -> AppError
+CABIDX_PROVIDER_OPTIONS_INVALID    -> AppError
+CABIDX_REQUIRED_FIELD_MISSING      -> AppError
+CABIDX_FIELD_MAPPING_INVALID       -> AppError
+CABIDX_PHYSICAL_COLUMN_FROM_METADATA -> AppError
+```
+
+Campo sugerido:
+
+```text
+field = cabinetIndexing
+```
+
+Los mensajes para usuario deben ser seguros; el detalle tecnico debe quedar en logs/observabilidad.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 ## VALIDACION CONTRA DESCRIPTOR
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -772,4 +826,3 @@ Radicacion Metadata
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Implementar los providers iniciales de Cabinet Index Providers para Request Payload, Workflow y Radicacion utilizando exclusivamente `Context.Metadata + Policy.Options` como fuente de verdad, garantizando `FieldMappings` controlados, `PhysicalColumn` no proveniente del cliente, validacion estructural, provider governance, observabilidad enterprise y cero persistencia dentro del provider.
-

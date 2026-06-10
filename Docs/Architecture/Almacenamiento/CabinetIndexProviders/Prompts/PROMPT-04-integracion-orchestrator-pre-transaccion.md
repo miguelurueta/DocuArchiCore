@@ -386,6 +386,67 @@ crear codigos nuevos equivalentes.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+## CONTRATO DE ERRORES COMPATIBLE CON ALMACENAMIENTO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+La integracion en `DocumentStorageOrchestrator` debe propagar errores `CABIDX_*` usando el contrato actual de almacenamiento.
+
+Regla obligatoria:
+
+```text
+No cambiar el shape de respuesta del endpoint.
+No crear un mecanismo paralelo de errores para CabinetIndex.
+```
+
+Flujo esperado:
+
+```text
+CabinetIndex Resolution falla
+  -> error controlado CABIDX_*
+  -> AlmacenarDocumentoUseCase captura
+  -> StorageErrorResponseFactory construye AppResponses<AlmacenarDocumentoResponse>
+  -> Controller usa ToErrorActionResult existente
+```
+
+Contrato que debe preservarse:
+
+```text
+AppResponses<AlmacenarDocumentoResponse>
+AppError
+AppMeta
+StorageErrorResponseFactory
+ToErrorActionResult
+```
+
+PROHIBIDO:
+
+```text
+devolver excepciones crudas
+devolver status/JSON ad hoc desde Orchestrator
+modificar Controller para casos CABIDX_*
+crear responses paralelos
+```
+
+Campo sugerido para errores:
+
+```text
+field = cabinetIndexing
+```
+
+Pruebas obligatorias adicionales:
+
+```text
+CABIDX_POLICY_NOT_FOUND se traduce a AppResponses actual.
+CABIDX_POLICY_AMBIGUOUS se traduce a AppResponses actual.
+CABIDX_PROVIDER_NOT_FOUND se traduce a AppResponses actual.
+CABIDX_PARAMETERS_INVALID se traduce a AppResponses actual.
+ValidationResult invalido se traduce a AppResponses actual.
+Controller no requiere ramas especiales para CABIDX_*.
+```
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 ## BUILDASYNC
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -749,4 +810,3 @@ Orchestrator
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Integrar Cabinet Index Providers dentro de `DocumentStorageOrchestrator` ejecutando Policy Resolution -> Provider Resolution -> BuildAsync -> ValidationService completamente antes de cualquier transaccion cuando `StorageCabinetIndexingOptions.Enabled = true`, almacenando la resolucion en `StorageContext` y garantizando compatibilidad total del flujo actual cuando `Enabled = false`.
-
