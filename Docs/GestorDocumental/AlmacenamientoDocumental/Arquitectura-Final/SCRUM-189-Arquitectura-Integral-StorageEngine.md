@@ -26,6 +26,7 @@
 11. Ejecutar compensación DB post-fallo físico para revertir efectos lógicos persistidos.
 12. Asociar opcionalmente el documento almacenado con `ra_respuesta_radicado` mediante `ra_anexos_respuesta` cuando el request incluya `AnexoRespuesta`.
 13. Limpiar temporales consumidos después de almacenamiento físico exitoso y limpiar `chunks` después de `CompleteAsync`.
+14. Resolver opcionalmente indices de gabinete mediante `CabinetIndexSeed` y providers configurables sin crecer el contrato raiz por modulo.
 
 ## 3. Requisitos No Funcionales
 - Consistencia transaccional DB: `IsolationLevel.Serializable`.
@@ -53,14 +54,32 @@
   - construye `StorageContext`
   - maneja `AppResponses` y traducción de excepciones
   - transporta `AnexoRespuesta` hacia el comando transaccional cuando el frontend lo envía
+  - transporta `CabinetIndexSeed` hacia el comando/contexto cuando el frontend lo envía
   - traduce errores SCRUM-250 (`STORAGE_ANEXO_RESPUESTA_*`) a respuestas seguras
 
 ## Capa Engine/Orquestación
 - `DocumentStorageOrchestrator`
   - coordina pipeline (actualmente con evolución incremental)
+  - ejecuta `CabinetIndexResolutionPoint` antes de validacion, metadata, identidad y transaccion
   - invoca analizador físico cuando está cableado
   - ejecuta compensación DB al capturar `StoragePhysicalException` post-commit
   - conserva compatibilidad cuando `AnexoRespuesta` es `null`
+
+## Capa Cabinet Index Providers
+- `CabinetIndexResolutionPoint`
+  - si `CabinetIndexSeed` no viene, construye `EffectiveCamposIndexacion` desde `CamposIndexacion`
+  - si `CabinetIndexSeed` viene, valida envelope, resuelve policy, provider y `BuildAsync`
+  - aplica `FieldOwnershipPolicy`
+  - llena `StorageContext.CabinetIndexResolution` y `StorageContext.EffectiveCamposIndexacion`
+- `StorageCabinetIndexProviderPolicyCatalog`
+  - lee `StorageCabinetIndexProviders:Providers`
+  - valida `ProviderKey + ProviderVersion`
+  - define payload permitido/prohibido y ownership
+- `StorageCabinetIndexPolicyResolver`
+  - no contiene providers hardcodeados
+  - delega en el catalogo configurable
+- `StorageCabinetIndexProviderResolver`
+  - resuelve exactamente un `IStorageCabinetIndexProvider` registrado en DI
 
 ## Capa Validación
 - `StorageValidationPipeline` + validadores:
@@ -110,6 +129,8 @@
 5. `Orchestrator -> PhysicalPhaseExecutor`: estado físico y XML.
 6. `TransactionCoordinator -> Repository`: locks/inserts/updates.
 7. `TransactionCoordinator -> RespuestaRadicadoAnexoWriteRepository`: source-of-truth, padre, duplicado e insert de anexo.
+8. `Orchestrator -> CabinetIndexResolutionPoint`: resolucion pre-validacion/pre-transaccion de indices dinamicos.
+9. `CabinetIndexResolutionPoint -> PolicyCatalog/ProviderResolver`: validacion de provider configurado y ejecucion unica de `BuildAsync`.
 
 ## 7. Atomicidad y Consistencia
 - DB: atomicidad fuerte en bloque transaccional `Serializable`.
@@ -127,6 +148,7 @@
 - Campos base: `requestId`, `usuarioId`, `alias`, `gabinete`, `idAlmacen`, `duracionMs`.
 - Para anexos de respuesta se agregan: `idRespuestaRadicado`, `nombreArchivo`, `rowsAffected`, `mutationStep`, `rollbackExecuted`, `anexoRelationCreated`, `anexoRelationDuplicated`.
 - `StorageAnexoRespuestaMutationReport` queda como evidencia operacional para logs y pruebas.
+- Para Cabinet Index Providers se agregan: `sourceModule`, `providerKey`, `payloadVersion`, `providerName`, `providerVersion`, `fieldsInputCount`, `providerFieldsCount`, `effectiveFieldsCount`, `ownershipConflicts`, `warningsCount`, `durationMs`.
 
 ## 9. Estado de Implementación vs Prompt 2-21
 - Base funcional implementada y documentada en tickets SCRUM-163..188.

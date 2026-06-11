@@ -1,0 +1,50 @@
+{
+  "runId": "scrum-267-storage-cabinet-index-seed-invalid-payload",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "SCRUM-267 E2E negativo: Payload RADICACION duplica AnexoRespuesta.IdRespuestaRadicado.",
+    "Debe fallar controlado con CABIDX_SEED_PAYLOAD_INVALID antes de provider/transaccion."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "small.pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "RADICACION",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "SCRUM-267 payload invalido",
+    "RequestId": "scrum-267-invalid-payload-{{rutaTemporalId}}",
+    "Documentos": [
+      {
+        "IdDocumento": "SCRUM-267-INVALID-PAYLOAD",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "small.pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "CamposIndexacion": [
+      {
+        "NombreCampo": "ID_TIPODOCUMENTO",
+        "Valor": "15",
+        "EsObligatorio": true
+      }
+    ],
+    "AnexoRespuesta": {
+      "IdRespuestaRadicado": 7788
+    },
+    "CabinetIndexSeed": {
+      "SourceModule": "RADICACION",
+      "ProviderKey": "RADICACION",
+      "Version": "1.0.0",
+      "Payload": {
+        "IdRespuestaRadicado": 7788
+      }
+    },
+    "NumeroPaginasDeclaradas": 1
+  },
+  "payloadOverrides": {}
+}

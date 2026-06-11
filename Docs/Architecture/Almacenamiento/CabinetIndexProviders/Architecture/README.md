@@ -2,6 +2,19 @@
 
 Esta carpeta contiene los documentos base de arquitectura para la construccion extensible de indices de gabinete.
 
+## SCRUM-267 - Contrato estable
+
+La arquitectura base ya cuenta con la extension opcional `CabinetIndexSeed`.
+Los providers especificos deben usar:
+
+```text
+CabinetIndexProviderExecutionContext = CommonContext + SpecializedPayload
+```
+
+`CabinetIndexSeed.Payload` no reemplaza datos comunes del contrato de
+almacenamiento. La salida final para el StorageEngine es
+`StorageContext.EffectiveCamposIndexacion`.
+
 ## Visor grafico
 
 Si el visor Markdown no renderiza Mermaid, abrir en navegador:

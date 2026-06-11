@@ -1,0 +1,337 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
+using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.CabinetIndexProviders;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Exceptions;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.CabinetIndexProviders;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
+{
+    public sealed class CabinetIndexContractAndFlowTests
+    {
+        [Fact]
+        public void AlmacenarDocumentoRequest_ShouldAcceptNullCabinetIndexSeed()
+        {
+            var request = BuildRequest();
+
+            Assert.Null(request.CabinetIndexSeed);
+        }
+
+        [Fact]
+        public void SeedValidation_ShouldRejectInvalidSemver()
+        {
+            var context = BuildContext(new CabinetIndexSeedEnvelope
+            {
+                ProviderKey = "RADICACION",
+                Version = "1",
+                Payload = Payload("""{ "ModoResolucion": "RespuestaRadicado" }""")
+            });
+            var sut = new CabinetIndexSeedEnvelopeValidationService();
+
+            var ex = Assert.Throws<StorageValidationException>(() => sut.Validate(context));
+
+            Assert.Contains(ex.Errors, e => e.Code == CabinetIndexErrorCatalog.SeedVersionUnsupported);
+        }
+
+        [Fact]
+        public void SeedValidation_ShouldRejectCommonContextDuplicationInPayload()
+        {
+            var context = BuildContext(new CabinetIndexSeedEnvelope
+            {
+                SourceModule = "RADICACION",
+                ProviderKey = "RADICACION",
+                Version = "1.0.0",
+                Payload = Payload("""{ "IdRespuestaRadicado": 7788 }""")
+            });
+            var policy = new StorageCabinetIndexPolicyResolver(BuildPolicyCatalog()).Resolve(context);
+            var sut = new CabinetIndexSeedEnvelopeValidationService();
+
+            var ex = Assert.Throws<StorageValidationException>(() => sut.Validate(context, policy));
+
+            Assert.Contains(ex.Errors, e => e.Code == CabinetIndexErrorCatalog.SeedPayloadInvalid);
+        }
+
+        [Fact]
+        public void ExecutionContextBuilder_ShouldSeparateCommonContextAndSpecializedPayload()
+        {
+            var context = BuildContext(new CabinetIndexSeedEnvelope
+            {
+                SourceModule = "RADICACION",
+                ProviderKey = "RADICACION",
+                Version = "1.0.0",
+                Payload = Payload("""{ "ModoResolucion": "RespuestaRadicado", "IdDocumentoOrigen": 456 }""")
+            });
+            var policy = new StorageCabinetIndexPolicyResolver(BuildPolicyCatalog()).Resolve(context);
+            var sut = new CabinetIndexProviderExecutionContextBuilder();
+
+            var result = sut.Build(context, policy);
+
+            Assert.Equal("RADICACION", result.ProviderKey);
+            Assert.Equal("REQ-001", result.CommonContext.RequestId);
+            Assert.Equal(7788, result.CommonContext.AnexoRespuesta!.IdRespuestaRadicado);
+            Assert.True(result.SpecializedPayload!.Value.TryGetProperty("IdDocumentoOrigen", out _));
+            Assert.False(result.SpecializedPayload!.Value.TryGetProperty("IdRespuestaRadicado", out _));
+        }
+
+        [Fact]
+        public void EffectiveFields_ShouldKeepFrontendOwnedRadicacionTypeFields()
+        {
+            var context = BuildContext();
+            var policy = new StorageCabinetIndexProviderPolicy
+            {
+                ProviderKey = "RADICACION",
+                ProviderName = "RADICACION",
+                FieldOwnership = new Dictionary<string, CabinetIndexFieldOwnershipStrategy>
+                {
+                    ["ID_TIPODOCUMENTO"] = CabinetIndexFieldOwnershipStrategy.FrontendOwned
+                }
+            };
+            var resolution = new StorageCabinetIndexResolution
+            {
+                ProviderName = "RADICACION",
+                ProviderVersion = "1.0.0",
+                CabinetName = "RADICACION",
+                SourceModule = "RADICACION",
+                Fields = new[]
+                {
+                    new StorageCabinetIndexField
+                    {
+                        LogicalName = "ID_TIPODOCUMENTO",
+                        Value = "99"
+                    }
+                }
+            };
+            var sut = new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy());
+
+            var result = sut.Build(context, resolution, policy);
+
+            Assert.Equal("15", result.Fields.Single(f => f.NombreCampo == "ID_TIPODOCUMENTO").Valor);
+            Assert.Equal(1, result.OwnershipConflicts);
+            Assert.NotEmpty(result.Warnings);
+        }
+
+        [Fact]
+        public async Task ResolutionPoint_WithoutSeed_ShouldBuildEffectiveFieldsWithoutProvider()
+        {
+            var context = BuildContext();
+            var sut = BuildResolutionPoint([]);
+
+            await sut.ResolveAsync(context);
+
+            Assert.Equal(2, context.EffectiveCamposIndexacion.Count);
+            Assert.Null(context.CabinetIndexResolution);
+            Assert.Null(context.CabinetIndexProviderContext);
+        }
+
+        [Fact]
+        public async Task ResolutionPoint_WithSeed_ShouldExecuteProviderOnceAndFillResolution()
+        {
+            var provider = new FakeCabinetIndexProvider();
+            var context = BuildContext(new CabinetIndexSeedEnvelope
+            {
+                SourceModule = "RADICACION",
+                ProviderKey = "RADICACION",
+                Version = "1.0.0",
+                Payload = Payload("""{ "ModoResolucion": "RespuestaRadicado", "IdDocumentoOrigen": 456 }""")
+            });
+            var sut = BuildResolutionPoint([provider]);
+
+            await sut.ResolveAsync(context);
+
+            Assert.Equal(1, provider.BuildCount);
+            Assert.NotNull(context.CabinetIndexResolution);
+            Assert.NotNull(context.CabinetIndexProviderContext);
+            Assert.Contains(context.EffectiveCamposIndexacion, f => f.NombreCampo == "RADICADO_ORIGEN" && f.Valor == "2026-000123");
+        }
+
+        [Fact]
+        public async Task ResolutionPoint_WithSeedAndMissingProvider_ShouldFailBeforeResolution()
+        {
+            var context = BuildContext(new CabinetIndexSeedEnvelope
+            {
+                SourceModule = "RADICACION",
+                ProviderKey = "RADICACION",
+                Version = "1.0.0",
+                Payload = Payload("""{ "ModoResolucion": "RespuestaRadicado" }""")
+            });
+            var sut = BuildResolutionPoint([]);
+
+            var ex = await Assert.ThrowsAsync<StorageValidationException>(() => sut.ResolveAsync(context));
+
+            Assert.Contains(ex.Errors, e => e.Code == CabinetIndexErrorCatalog.ProviderNotFound);
+            Assert.Null(context.CabinetIndexResolution);
+        }
+
+        private static CabinetIndexResolutionPoint BuildResolutionPoint(IReadOnlyList<IStorageCabinetIndexProvider> providers)
+        {
+            return new CabinetIndexResolutionPoint(
+                NullLogger<CabinetIndexResolutionPoint>.Instance,
+                new CabinetIndexSeedEnvelopeValidationService(),
+                new CabinetIndexProviderExecutionContextBuilder(),
+                new StorageCabinetIndexPolicyResolver(BuildPolicyCatalog()),
+                new StorageCabinetIndexProviderResolver(providers),
+                new CabinetIndexValidationService(),
+                new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy()));
+        }
+
+        private static StorageContext BuildContext(CabinetIndexSeedEnvelope? seed = null)
+        {
+            var request = BuildRequest(seed);
+            var command = new AlmacenarDocumentoCommand
+            {
+                NombreGabinete = request.NombreGabinete,
+                RutaTemporalId = request.RutaTemporalId,
+                NombreDocumento = request.NombreDocumento,
+                RequestId = request.RequestId,
+                Documentos = request.Documentos,
+                CamposIndexacion = request.CamposIndexacion,
+                Inventario = request.Inventario,
+                Trd = request.Trd,
+                Expediente = request.Expediente,
+                Workflow = request.Workflow,
+                AnexoRespuesta = request.AnexoRespuesta,
+                CabinetIndexSeed = request.CabinetIndexSeed
+            };
+
+            return new StorageContext
+            {
+                DefaultDbAlias = "db",
+                Usuario = "usr",
+                UsuarioId = 136,
+                RequestId = request.RequestId,
+                NombreGabinete = request.NombreGabinete,
+                RutaTemporalId = request.RutaTemporalId,
+                NombreDocumento = request.NombreDocumento,
+                ArchivosTemporales = new[] { "af_1.pdf" },
+                Command = command,
+                CabinetIndexSeed = seed
+            };
+        }
+
+        private static IStorageCabinetIndexProviderPolicyCatalog BuildPolicyCatalog()
+        {
+            return new StorageCabinetIndexProviderPolicyCatalog(Options.Create(new CabinetIndexProviderCatalogOptions
+            {
+                Providers =
+                [
+                    new CabinetIndexProviderPolicyOptions
+                    {
+                        ProviderKey = "RADICACION",
+                        ProviderName = "RADICACION",
+                        ProviderVersion = "1.0.0",
+                        SourceModule = "RADICACION",
+                        AllowNullPayload = false,
+                        AllowedProperties =
+                        [
+                            "ModoResolucion",
+                            "IdDocumentoOrigen",
+                            "NombreGabineteOrigen",
+                            "IdImagenOrigen"
+                        ],
+                        ForbiddenCommonProperties =
+                        [
+                            "IdRespuestaRadicado",
+                            "IdTareaWorkflow",
+                            "IdRutaWorkflow",
+                            "IdExpediente",
+                            "IdTipoDocumento",
+                            "NombreTipoDocumento"
+                        ],
+                        FieldOwnership = new Dictionary<string, string>
+                        {
+                            ["IdTipoDocumento"] = "FrontendOwned",
+                            ["NombreTipoDocumento"] = "FrontendOwned",
+                            ["ID_TIPODOCUMENTO"] = "FrontendOwned",
+                            ["TIPODOCUMENTO"] = "FrontendOwned"
+                        }
+                    }
+                ]
+            }));
+        }
+
+        private static AlmacenarDocumentoRequest BuildRequest(CabinetIndexSeedEnvelope? seed = null)
+        {
+            return new AlmacenarDocumentoRequest
+            {
+                NombreGabinete = "RADICACION",
+                RutaTemporalId = "usr_136",
+                NombreDocumento = "respuesta.pdf",
+                RequestId = "REQ-001",
+                Documentos = new[]
+                {
+                    new DocumentoEntradaDto
+                    {
+                        IdDocumento = "doc-1",
+                        ArchivoTemporalId = "af_1.pdf",
+                        NombreOriginal = "respuesta.pdf",
+                        Extension = ".pdf",
+                        NumeroPaginas = 1
+                    }
+                },
+                CamposIndexacion = new[]
+                {
+                    new CampoIndexacionDto { NombreCampo = "ID_TIPODOCUMENTO", Valor = "15", EsObligatorio = true },
+                    new CampoIndexacionDto { NombreCampo = "TIPODOCUMENTO", Valor = "Respuesta a radicado", EsObligatorio = true }
+                },
+                Inventario = new InventarioDocumentalDto
+                {
+                    IdUsuarioGestion = 136,
+                    IdEmpresa = 1,
+                    Radicado = "2026-000123"
+                },
+                Trd = new TrdStorageDto
+                {
+                    IdTipoDocumento = 15,
+                    NombreTipoDocumento = "Respuesta a radicado"
+                },
+                AnexoRespuesta = new AnexoRespuestaStorageDto
+                {
+                    IdRespuestaRadicado = 7788,
+                    TipoAdjunto = "RESPUESTA"
+                },
+                CabinetIndexSeed = seed,
+                NumeroPaginasDeclaradas = 1
+            };
+        }
+
+        private static JsonElement Payload(string json)
+        {
+            using var document = JsonDocument.Parse(json);
+            return document.RootElement.Clone();
+        }
+
+        private sealed class FakeCabinetIndexProvider : IStorageCabinetIndexProvider
+        {
+            public int BuildCount { get; private set; }
+            public string ProviderName => "RADICACION";
+            public string ProviderVersion => "1.0.0";
+            public string SupportedProviderKey => "RADICACION";
+
+            public Task<StorageCabinetIndexResolution> BuildAsync(CabinetIndexProviderExecutionContext context)
+            {
+                BuildCount++;
+                return Task.FromResult(new StorageCabinetIndexResolution
+                {
+                    ProviderName = ProviderName,
+                    ProviderVersion = ProviderVersion,
+                    CabinetName = context.CommonContext.NombreGabinete,
+                    SourceModule = context.SourceModule ?? "RADICACION",
+                    Fields = new[]
+                    {
+                        new StorageCabinetIndexField
+                        {
+                            LogicalName = "RADICADO_ORIGEN",
+                            Value = context.CommonContext.Inventario?.Radicado
+                        }
+                    }
+                });
+            }
+        }
+    }
+}
