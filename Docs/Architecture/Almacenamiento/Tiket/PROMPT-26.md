@@ -249,21 +249,67 @@ Version = version del payload especializado.
 Payload = parametros privados del provider.
 ```
 
-Ejemplo RADICACION:
+Compatibilidad obligatoria con el contrato actual:
+
+| Bloque actual | Estado en este ticket | Regla |
+| --- | --- | --- |
+| `NombreGabinete` | Se conserva | No renombrar, no mover a Payload. |
+| `RutaTemporalId` | Se conserva | No renombrar, no mover a Payload. |
+| `NombreDocumento` | Se conserva | No renombrar, no mover a Payload. |
+| `RequestId` | Se conserva | No renombrar, no mover a Payload. |
+| `Documentos[]` | Se conserva con todos sus campos | No reemplazar por Payload. |
+| `CamposIndexacion[]` | Se conserva con todos sus campos | Se usa como request seed y compatibilidad actual. |
+| `Inventario` | Se conserva con todos sus campos | CommonContext. |
+| `Trd` | Se conserva con todos sus campos | CommonContext; tipo documental puede ser `FrontendOwned`. |
+| `Expediente` | Se conserva con todos sus campos | CommonContext. |
+| `Workflow` | Se conserva con todos sus campos | CommonContext. |
+| `AnexoRespuesta` | Se conserva con todos sus campos | CommonContext. |
+| `FullText` | Se conserva | No renombrar, no mover a Payload. |
+| `NumeroPaginasDeclaradas` | Se conserva | No renombrar, no mover a Payload. |
+| `CabinetIndexSeed` | Se agrega | Nueva propiedad opcional y backward-compatible. |
+
+Regla:
+
+```text
+El contrato actual no se reduce ni se reorganiza.
+Solo se agrega CabinetIndexSeed como extension opcional.
+```
+
+Ejemplo RADICACION conservando la forma actual del contrato:
 
 ```json
 {
   "NombreGabinete": "RADICACION",
-  "RutaTemporalId": "usr_136",
+  "RutaTemporalId": "usr_136_6f3430dda20a457e87bfa0674e63f08c",
   "NombreDocumento": "respuesta.pdf",
   "RequestId": "REQ-001",
-  "Documentos": [],
-  "CamposIndexacion": [],
+  "Documentos": [
+    {
+      "IdDocumento": "doc-temp-001",
+      "ArchivoTemporalId": "af_987c649310324c71818e8d68bf39d43d.pdf",
+      "NombreOriginal": "respuesta.pdf",
+      "Extension": ".pdf",
+      "NumeroPaginas": 3
+    }
+  ],
+  "CamposIndexacion": [
+    {
+      "NombreCampo": "ID_TIPODOCUMENTO",
+      "Valor": "15",
+      "EsObligatorio": true
+    },
+    {
+      "NombreCampo": "TIPODOCUMENTO",
+      "Valor": "Respuesta a radicado",
+      "EsObligatorio": true
+    }
+  ],
   "Inventario": {
     "IdUsuarioGestion": 136,
     "IdEmpresa": 1,
     "Radicado": "2026-000123",
-    "FechaElaboracion": "2026-06-10"
+    "FechaElaboracion": "2026-06-10",
+    "SegundoNombreDocumento": "Respuesta firmada"
   },
   "Trd": {
     "IdArea": 0,
@@ -276,7 +322,15 @@ Ejemplo RADICACION:
     "NombreTipoDocumento": "Respuesta a radicado"
   },
   "Expediente": {
-    "IdExpediente": 12345
+    "IdExpediente": 12345,
+    "IdTipoExpediente": 2,
+    "IdTipoUnidadConservacion": 1,
+    "IdUnidadConservacion": 88,
+    "IdTipoUnidadDocumental": 4,
+    "IdClaseDocumento": 10,
+    "NombreExpediente": "Expediente contractual 2026",
+    "ClaseDocumento": "Respuesta",
+    "NombreUnidadConservacion": "Carpeta digital"
   },
   "Workflow": {
     "IdTareaWorkflow": 991,
@@ -305,6 +359,10 @@ Ejemplo RADICACION:
 Nota:
 
 ```text
+Este ejemplo NO redefine el contrato raiz.
+El cambio permitido es agregar CabinetIndexSeed como propiedad opcional.
+Los atributos comunes actuales se conservan con su forma original.
+No reemplazar Documentos, Inventario, Trd, Expediente, Workflow ni AnexoRespuesta por Payload.
 IdRespuestaRadicado NO se duplica en Payload porque ya existe en AnexoRespuesta.
 IdDocumentoOrigen puede ir en Payload si no existe en el contrato comun y solo lo requiere RADICACION.
 ```
