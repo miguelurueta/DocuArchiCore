@@ -6,26 +6,52 @@
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/`
+- `Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/`
 
 ## Problem Statement
 
-PROMPT ARQUITECTÓNICO — TECHDEBT SCRUMCORE-[ID] — ORGANIZAR MODELOS RAÍZ DE ALMACENAMIENTODOCUMENTAL EN SUBCARPETAS POR SUBDOMINIO (ENTERPRISE FINAL — Structural Refactor + Namespace Governance + Reflection Safety + Zero Functional Change) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TIPO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Deuda técnica / Refactor estructural controlado ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ESPERADO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto de Software Senior .NET especialista en: StorageEngineV2 Clean Architecture Namespace Governance Assembly Scanning Reflection Safety Dependency Analysis Large Scale Refactors Runtime Validation Observabilidad Técnica Testing Enterprise E2E Validation Documentación Técnica ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBJETIVO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Organizar los modelos ubicados directamente en: MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/ clasificándolos por subdominio funcional. Este ticket es exclusivamente estructural. NO debe introducir: ✔ cambios funcionales ✔ cambios de comportamiento ✔ cambios de contratos ✔ cambios de endpoints ✔ cambios de SQL ✔ cambios de negocio ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRINCIPIO ARQUITECTÓNICO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Organización física
-≠
-Cambio funcional El resultado esperado es: Misma funcionalidad
+`MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/` tiene una raíz
+con demasiados modelos de subdominios diferentes. Esto dificulta mantenimiento,
+exploración y ownership.
+
+La estructura existente ya tiene subcarpetas claras. El problema no es la
+estructura completa, sino los modelos que siguen sueltos en raíz.
+
+Este cambio debe ser estrictamente estructural:
+
+```text
+organización física + namespace governance + validación de contratos
+```
+
+No debe alterar comportamiento.
+
+## Architecture Principle
+
+```text
+Organización física != Cambio funcional
+```
+
+El resultado esperado:
+
+```text
+Misma funcionalidad
 +
 Mejor organización
 +
 Namespaces coherentes
 +
-Mayor mantenibilidad ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FUERA DE ALCANCE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROHIBIDO: ❌ crear endpoints ❌ modificar DTOs públicos ❌ modificar contratos JSON ❌ modificar repositories ❌ modificar SQL ❌ modificar lógica StorageEngine ❌ modificar reglas de negocio ❌ cambiar nombres de clases ❌ cambiar nombres de propiedades ❌ cambiar constructores ❌ cambiar visibilidad ❌ eliminar modelos ❌ reorganizar carpetas existentes ❌ mezclar con tickets funcionales ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INVENTARIO OBLIGATORIO PREVIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ANTES de mover cualquier archivo: Generar inventario completo de: MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/ Listar: Archivo
-Clase
-Namespace actual
-Dependencias
-Destino propuesto Regla: Si aparece un modelo NO listado en este ticket: Debe clasificarse
-o
-Debe justificarse su permanencia PROHIBIDO: Mover únicamente la lista inicial sin validar la carpeta real. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ESTRUCTURA EXISTENTE QUE DEBE CONSERVARSE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NO modificar: CabinetIndexProviders
+Mayor mantenibilidad
+```
+
+## Existing Folders To Preserve
+
+No reorganizar ni cambiar semántica interna de:
+
+```text
+CabinetIndexProviders
 Enums
 Exceptions
 Expediente
@@ -33,111 +59,299 @@ ExpedienteXml
 Inventario
 Metadata
 Physical
-TemporaryUpload ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NUEVAS SUBCARPETAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear únicamente si son necesarias: Core
+TemporaryUpload
+```
 
+Si un modelo raíz pertenece naturalmente a una de estas carpetas, debe moverse a
+esa carpeta existente. No crear carpetas duplicadas.
+
+## Allowed New Folders
+
+Crear únicamente si son necesarias:
+
+```text
+Core
 Validation
-
 Options
-
 Identity
-
 DiskQuota
-
 Gabinete
-
 IndiceElectronico
-
 AnexosRespuesta
-
 Workflow
-
 Compensation
-
 Preindex
-
 Xml
+Naming
+```
 
-Naming ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ASIGNACIÓN PROPUESTA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Core AlmacenarDocumentoCommand.cs
-AlmacenarDocumentoResult.cs
-StorageContext.cs
-StoragePlanModel.cs
-StorageTransactionResult.cs
-StorageError.cs Validation StorageValidationResult.cs
-StorageExtensionClassificationModel.cs Options StorageOptionsModel.cs
-StorageResolvedOptionsModel.cs
-StorageResolvedDescriptorsModel.cs
-StorageSystemOptionsModel.cs
-StorageMetadataOptions.cs
-StoragePathOptions.cs Identity StorageIdentityModel.cs
-StorageIdentityReservationResult.cs
-StorageIdempotencyModel.cs
-SystemStorageRow.cs DiskQuota DiskQuotaStatusModel.cs
-DiskQuotaUpdateModel.cs
-StoragePhysicalStatusModel.cs Gabinete GabineteInsertModel.cs
-GabineteMetadataResult.cs
-GabineteFieldMetadata.cs
-StoragePhysicalColumnMetadata.cs IndiceElectronico IndiceElectronicoInsertModel.cs
-IndiceElectronicoCalculationResult.cs AnexosRespuesta StorageAnexoRespuestaExistingRow.cs
-StorageAnexoRespuestaMutationReport.cs
-StorageAnexoRespuestaParentValidationRow.cs
-StorageAnexoRespuestaSchemaColumnRow.cs Workflow WorkflowStorageLogModel.cs
-WorkflowStorageLogBuildResult.cs Compensation StorageCompensationPlan.cs
-StorageCompensationDbPlan.cs
-StorageCompensationDbResult.cs Preindex StoragePreindexFile.cs
-StoragePreindexResult.cs Xml StorageXmlModel.cs Naming StorageNamingResult.cs ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MOVER A CARPETAS EXISTENTES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ InventarioInsertModel.cs
-→ Inventario
+No crear carpetas genéricas como:
 
-StorageMetadataModel.cs
-→ Metadata
+```text
+Dtos
+Models
+Requests
+Responses
+Results
+Rows
+Data
+Common
+Shared
+Misc
+Others
+```
 
-StorageFilePlanModel.cs
-→ Physical
+salvo justificación arquitectónica explícita.
 
-ExpedienteInfoModel.cs
-→ Expediente
+## Initial Movement Matrix
 
-UnidadConservacionInfoModel.cs
-→ Expediente ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ POLÍTICA DE NAMESPACES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Regla oficial: Namespace = Ruta física Ejemplo: MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Validation PROHIBIDO: Mantener namespace raíz
-cuando el modelo fue movido salvo justificación documentada. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ AUDITORÍA DE REFLECTION OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ANTES de mover modelos: Buscar: Assembly.GetTypes()
+La matriz inicial debe validarse contra el inventario real antes de mover
+archivos.
 
-Type.GetType()
+| Archivo raíz actual | Carpeta destino propuesta | Motivo |
+|---|---|---|
+| `AlmacenarDocumentoCommand.cs` | `Core/` | Entrada interna del caso de uso. |
+| `AlmacenarDocumentoResult.cs` | `Core/` | Resultado interno principal. |
+| `StorageContext.cs` | `Core/` | Contexto transversal del StorageEngine. |
+| `StoragePlanModel.cs` | `Core/` | Plan general de almacenamiento. |
+| `StorageTransactionResult.cs` | `Core/` | Resultado transaccional principal. |
+| `StorageError.cs` | `Core/` | Error común del StorageEngine. |
+| `StorageValidationResult.cs` | `Validation/` | Resultado de validación. |
+| `StorageExtensionClassificationModel.cs` | `Validation/` | Clasificación de extensión/documento. |
+| `StorageOptionsModel.cs` | `Options/` | Opciones base. |
+| `StorageResolvedOptionsModel.cs` | `Options/` | Opciones resueltas. |
+| `StorageResolvedDescriptorsModel.cs` | `Options/` | Descriptores resueltos. |
+| `StorageSystemOptionsModel.cs` | `Options/` | Opciones de sistema/configuración. |
+| `StorageMetadataOptions.cs` | `Options/` | Opciones de metadata. |
+| `StoragePathOptions.cs` | `Options/` | Opciones de rutas. |
+| `StorageIdentityModel.cs` | `Identity/` | Identidad documental. |
+| `StorageIdentityReservationResult.cs` | `Identity/` | Resultado de reserva de identidad. |
+| `StorageIdempotencyModel.cs` | `Identity/` | Idempotencia asociada a operación/identidad. |
+| `SystemStorageRow.cs` | `Identity/` | Row legacy para reserva `system1`. |
+| `DiskQuotaStatusModel.cs` | `DiskQuota/` | Estado de cuota/disco. |
+| `DiskQuotaUpdateModel.cs` | `DiskQuota/` | Actualización de cuota/disco. |
+| `StoragePhysicalStatusModel.cs` | `DiskQuota/` | Estado físico/capacidad. |
+| `GabineteInsertModel.cs` | `Gabinete/` | Inserción en gabinete. |
+| `GabineteMetadataResult.cs` | `Gabinete/` | Metadata de gabinete. |
+| `GabineteFieldMetadata.cs` | `Gabinete/` | Metadata de campos de gabinete. |
+| `StoragePhysicalColumnMetadata.cs` | `Gabinete/` | Metadata de columnas físicas. |
+| `IndiceElectronicoInsertModel.cs` | `IndiceElectronico/` | Inserción de índice electrónico. |
+| `IndiceElectronicoCalculationResult.cs` | `IndiceElectronico/` | Resultado de cálculo índice electrónico. |
+| `StorageAnexoRespuestaExistingRow.cs` | `AnexosRespuesta/` | Row existente de anexo respuesta. |
+| `StorageAnexoRespuestaMutationReport.cs` | `AnexosRespuesta/` | Reporte de mutación. |
+| `StorageAnexoRespuestaParentValidationRow.cs` | `AnexosRespuesta/` | Validación de padre respuesta. |
+| `StorageAnexoRespuestaSchemaColumnRow.cs` | `AnexosRespuesta/` | Metadata de schema. |
+| `WorkflowStorageLogModel.cs` | `Workflow/` | Log workflow. |
+| `WorkflowStorageLogBuildResult.cs` | `Workflow/` | Resultado construcción log workflow. |
+| `StorageCompensationPlan.cs` | `Compensation/` | Plan de compensación. |
+| `StorageCompensationDbPlan.cs` | `Compensation/` | Plan de compensación DB. |
+| `StorageCompensationDbResult.cs` | `Compensation/` | Resultado de compensación DB. |
+| `StoragePreindexFile.cs` | `Preindex/` | Archivo preindexado. |
+| `StoragePreindexResult.cs` | `Preindex/` | Resultado de preindexación. |
+| `StorageXmlModel.cs` | `Xml/` | Modelo XML general. |
+| `StorageNamingResult.cs` | `Naming/` | Resultado naming legacy. |
+| `InventarioInsertModel.cs` | `Inventario/` | Carpeta existente natural. |
+| `StorageMetadataModel.cs` | `Metadata/` | Carpeta existente natural. |
+| `StorageFilePlanModel.cs` | `Physical/` | Carpeta existente natural. |
+| `ExpedienteInfoModel.cs` | `Expediente/` | Carpeta existente natural. |
+| `UnidadConservacionInfoModel.cs` | `Expediente/` | Unidad asociada a expediente. |
 
-GetType()
+## Namespace Policy
 
-AssemblyScan()
+Regla oficial:
 
-Reflection scan
+```text
+Namespace = Ruta física
+```
 
+Ejemplo:
+
+```csharp
+namespace MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Validation;
+```
+
+Prohibido mantener namespace raíz cuando el modelo fue movido, salvo excepción
+documentada.
+
+Excepción controlada:
+
+Si una clase es usada por reflection con nombre completo persistido o
+configurado, no mover hasta:
+
+- documentar mitigación,
+- adaptar lookup de forma segura, o
+- justificar permanencia temporal.
+
+## Reflection And Dynamic Lookup Audit
+
+Antes de mover modelos, buscar en la solución:
+
+```text
+Assembly.GetTypes
+Type.GetType
+GetType
+AssemblyScan
 Scrutor
+AddAutoMapper
+Profile
+CreateMap
+Activator.CreateInstance
+typeof(...).FullName
+typeof(...).Name
+GetProperty
+GetProperties
+JsonSerializer
+Newtonsoft
+System.Text.Json
+```
 
-DI scanning Validar: ✔ reflection ✔ assembly scan ✔ type lookup ✔ serialización ✔ AutoMapper ✔ DI registration Si una clase es encontrada por: Reflection documentar impacto. PROHIBIDO: Mover modelos usados por reflection sin validar. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ VALIDACIÓN RUNTIME OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar: ✔ archivo no listado ✔ clase parcial ✔ namespace inconsistente ✔ using roto ✔ referencia circular ✔ nombre duplicado ✔ carpeta destino inexistente ✔ reflection impactado ✔ serialización impactada ✔ AutoMapper impactado ✔ DI impactado Si falla: ✔ detener movimiento ✔ documentar ✔ reportar ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MATRIZ DE MOVIMIENTO OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Generar: Modelo Origen Destino Namespace Anterior Namespace Nuevo Impacto Debe quedar en documentación. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTRACT TESTS OBLIGATORIOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Validar antes/después: StorageContext
+Validar:
 
-StoragePlanModel
+- reflection
+- assembly scanning
+- type lookup
+- serialización/deserialización
+- AutoMapper
+- DI registration
+- logs/métricas por nombre de tipo
+- pruebas que validen namespace
 
-StorageTransactionResult
+## Serialization And Contract Preservation
 
-StorageValidationResult Pruebas: ✔ serialización JSON ✔ deserialización JSON ✔ igualdad de contrato ✔ mismas propiedades ✔ mismo comportamiento ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BUILD OBLIGATORIO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: dotnet build ..\MiApp.Models\MiApp.Models.csproj --no-restore dotnet build ..\MiApp.Services\MiApp.Services.csproj --no-restore dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore Reportar: ✔ passed ✔ failed ✔ warnings ✔ nuevos warnings ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBAS OBLIGATORIAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar pruebas focales de: StorageEngine
+Mover namespaces no debe cambiar contratos JSON.
 
+Revisar:
+
+- `System.Text.Json`
+- `Newtonsoft.Json`
+- `[JsonPropertyName]`
+- `[JsonProperty]`
+- `[DataContract]`
+- `[DataMember]`
+- getters/setters públicos
+- records/init setters
+- constructores usados por serializer
+
+No cambiar:
+
+- nombres de propiedades
+- atributos JSON
+- visibilidad
+- constructores
+- nullability funcional
+- default values
+- tipos de propiedades
+
+## Contract Tests
+
+Validar modelos críticos antes/después:
+
+```text
 StorageContext
+StoragePlanModel
+StorageTransactionResult
+StorageValidationResult
+AlmacenarDocumentoCommand
+AlmacenarDocumentoResult
+```
 
-StorageTransactionCoordinator
+Cobertura mínima:
 
-StorageValidationPipeline Validar: ✔ sin regresiones ✔ namespaces resueltos ✔ reflection intacta ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRUEBA E2E OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Ejecutar: Tools/e2e-agent Escenario: SCRUM-250
+- serialización JSON
+- deserialización JSON
+- mismas propiedades públicas vía reflection
+- mismos tipos públicos
+- sin propiedades faltantes
+- sin propiedades nuevas no justificadas
+- atributos JSON preservados
+
+## Technical Evidence
+
+Crear:
+
+```text
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/TECHDEBT-Model-Migration-Report.json
+```
+
+Campos mínimos:
+
+```json
+{
+  "modelMoved": 0,
+  "namespaceChanged": 0,
+  "referencesUpdated": 0,
+  "reflectionValidated": true,
+  "serializationValidated": true,
+  "automapperValidated": true,
+  "diValidated": true,
+  "testsExecuted": [],
+  "e2eReport": "",
+  "warnings": [],
+  "exceptions": []
+}
+```
+
+No dejar `migration-report.json` suelto en raíz.
+
+## Documentation
+
+Crear/actualizar:
+
+```text
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/TECHDEBT-Organizacion-Modelos-AlmacenamientoDocumental.md
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/TECHDEBT-Model-Namespace-Policy.md
+```
+
+Debe incluir estructura anterior, estructura final, matriz de movimientos,
+política de namespaces, auditorías, comandos ejecutados, builds, pruebas, E2E,
+riesgos y excepciones.
+
+## Validation Plan
+
+Builds obligatorios:
+
+```powershell
+dotnet build ..\MiApp.Models\MiApp.Models.csproj --no-restore
+dotnet build ..\MiApp.Services\MiApp.Services.csproj --no-restore
+dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore
+```
+
+Pruebas focales:
+
+```powershell
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~StorageEngine"
+```
+
+E2E:
+
+```text
+Tools/e2e-agent
+```
+
+Escenario recomendado:
+
+```text
+SCRUM-250
 o
-SCRUM-267 Validar: ✔ login ✔ upload init ✔ upload chunk ✔ status ✔ complete ✔ almacenamiento ✔ cleanup ✔ sin regresión ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ OBSERVABILIDAD TÉCNICA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Generar: migration-report.json Campos: modelMoved
+SCRUM-267 sin CabinetIndexSeed
+```
 
-namespaceChanged
+El E2E debe validar login, upload init, chunk, status, complete, almacenamiento
+y cleanup.
 
-referencesUpdated
+## Risks
 
-reflectionValidated
+- Referencias rotas por namespace.
+- Reflection usando full type name.
+- AutoMapper profiles que dependan de tipos movidos.
+- Tests con `using` antiguos.
+- Ruido de Git por movimientos.
 
-testsExecuted ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN TÉCNICA OBLIGATORIA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear/Actualizar: Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/
-TECHDEBT-Organizacion-Modelos-AlmacenamientoDocumental.md Debe incluir: ✔ estructura anterior ✔ estructura final ✔ matriz movimientos ✔ política namespaces ✔ auditoría reflection ✔ comandos ejecutados ✔ builds ✔ pruebas ✔ E2E ✔ riesgos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DOCUMENTACIÓN ADICIONAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Crear: TECHDEBT-Model-Namespace-Policy.md Debe definir: ✔ reglas namespace ✔ estructura futura ✔ ejemplos ✔ convenciones ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CRITERIOS DE ACEPTACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ✔ carpetas existentes respetadas ✔ modelos clasificados ✔ namespaces alineados ✔ reflection validada ✔ serialización validada ✔ sin cambios funcionales ✔ sin cambios contratos JSON ✔ sin cambios SQL ✔ sin cambios endpoints ✔ builds verdes ✔ pruebas verdes ✔ E2E verde ✔ documentación completa ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ INSTRUCCIÓN FINAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Realizar exclusivamente una reorganización estructural de modelos de AlmacenamientoDocumental, clasificando los modelos raíz por subdominio funcional, alineando namespaces con la estructura física, validando reflection y serialización, ejecutando pruebas y E2E para garantizar cero regresiones funcionales en StorageEngine.
+Mitigación:
 
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-268-organizar-modelos-almacenamiento.
+- Inventario previo.
+- Matriz de movimiento.
+- Auditoría reflection.
+- Contract tests.
+- Builds por proyecto.
+- E2E real.
