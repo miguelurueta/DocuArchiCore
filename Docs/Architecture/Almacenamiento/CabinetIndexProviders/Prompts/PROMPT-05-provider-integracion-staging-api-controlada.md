@@ -29,6 +29,27 @@ Actua como Arquitecto de Software Senior Backend .NET, especialista en:
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+PRECONDICION OBLIGATORIA:
+
+```text
+Antes de implementar este prompt debe estar implementado:
+
+Docs/Architecture/Almacenamiento/Tiket/PROMPT-26.md
+
+El provider de integracion debe recibir:
+
+CabinetIndexProviderExecutionContext
+  = CommonContext + SpecializedPayload
+
+externalReference y parametros especializados deben venir por SpecializedPayload
+si no existen en el contrato comun.
+
+PROHIBIDO agregar parametros de integracion al contrato raiz.
+PROHIBIDO redefinir CabinetIndexSeed.
+PROHIBIDO aplicar regla global de "staging/API gana".
+Los conflictos se resuelven por FieldOwnershipPolicy.
+```
+
 La fuente de indices puede venir de sistemas externos. La decision arquitectonica es:
 
 ```text
@@ -56,7 +77,7 @@ Requisito adicional:
 ```text
 El provider de integracion puede recibir RequestIndexSeed desde frontend.
 El seed puede aportar externalReference, Trd parcial o campos de indexacion propuestos.
-Los datos de staging/API prevalecen para los campos gobernados por el provider.
+La fuente ganadora entre seed y staging/API se decide por FieldOwnershipPolicy por campo.
 Si staging/API no retorna un campo y la politica permite seed, puede conservarse el valor del frontend.
 Los conflictos criticos deben fallar o resolverse segun politica explicita.
 ```

@@ -28,8 +28,25 @@ Actua como Arquitecto de Software Senior Backend .NET y QA tecnico, especialista
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+PRECONDICION OBLIGATORIA:
+
+```text
+Antes de ejecutar esta suite debe estar implementado y documentado:
+
+Docs/Architecture/Almacenamiento/Tiket/PROMPT-26.md
+
+La suite debe validar explicitamente:
+- CabinetIndexSeed opcional.
+- Backward compatibility del contrato actual.
+- CabinetIndexProviderExecutionContext = CommonContext + SpecializedPayload.
+- ProviderKey como hint, no seleccion directa.
+- FieldOwnershipPolicy sin regla global de provider gana.
+- StorageContext.EffectiveCamposIndexacion como source of truth.
+```
+
 La estructura Cabinet Index Providers ya fue implementada:
 
+- contrato estable PROMPT-26
 - contratos
 - politicas
 - providers iniciales

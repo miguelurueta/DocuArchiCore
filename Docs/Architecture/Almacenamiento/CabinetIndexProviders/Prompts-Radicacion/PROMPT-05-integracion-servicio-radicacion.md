@@ -24,6 +24,15 @@ Actua como Arquitecto de Software Senior Backend .NET especialista en:
 Ya deben existir o quedar disponibles:
 
 ```text
+PROMPT-26 implementado:
+  Docs/Architecture/Almacenamiento/Tiket/PROMPT-26.md
+  CabinetIndexSeed
+  CabinetIndexProviderExecutionContext
+  CommonContext + SpecializedPayload
+  StorageContext.CabinetIndexResolution
+  StorageContext.EffectiveCamposIndexacion
+  FieldOwnershipPolicy
+
 StorageCabinetIndexPolicyResolver
 StorageCabinetIndexProviderResolver
 RadicacionCabinetIndexProvider
@@ -47,6 +56,14 @@ DocumentStorageOrchestrator
 Este ticket NO rediseña ni orquesta el almacenamiento completo.
 
 Este ticket solo integra la resolucion de indices de gabinete que necesita el servicio RADICACION, dejando que el flujo de almacenamiento existente continue consumiendo el `StorageContext` ya enriquecido.
+
+Regla de contrato:
+
+```text
+El contrato raiz de almacenamiento ya fue extendido por PROMPT-26.
+Este ticket NO vuelve a extender el contrato raiz.
+Este ticket solo documenta como RADICACION debe llenar CabinetIndexSeed.
+```
 
 ## OBJETIVO
 
@@ -76,12 +93,157 @@ RadicacionService / ApplicationService
 
 El almacenamiento posterior no se modifica en este ticket.
 
+## CONTRATO FRONTEND RADICACION
+
+El frontend conserva el contrato actual de almacenamiento:
+
+```text
+NombreGabinete
+RutaTemporalId
+NombreDocumento
+RequestId
+Documentos
+CamposIndexacion
+Inventario
+Trd
+Expediente
+Workflow
+AnexoRespuesta
+FullText
+NumeroPaginasDeclaradas
+```
+
+RADICACION solo debe agregar `CabinetIndexSeed` cuando necesite activar la resolucion por provider:
+
+```json
+{
+  "CabinetIndexSeed": {
+    "SourceModule": "RADICACION",
+    "ProviderKey": "RADICACION",
+    "Version": "1.0.0",
+    "Payload": {
+      "ModoResolucion": "RespuestaRadicado",
+      "IdDocumentoOrigen": 456
+    }
+  }
+}
+```
+
+Reglas:
+
+```text
+CabinetIndexSeed es opcional.
+ProviderKey es hint para PolicyResolver; no selecciona provider directamente.
+Version usa semver estricto.
+Payload solo contiene parametros especializados que no existan en el contrato comun.
+No duplicar en Payload datos que ya existan en Inventario, Trd, Expediente, Workflow o AnexoRespuesta.
+```
+
+Ejemplo:
+
+```text
+IdRespuestaRadicado ya existe en AnexoRespuesta.
+No debe repetirse en CabinetIndexSeed.Payload.
+
+IdDocumentoOrigen no existe en el contrato comun actual.
+Puede ir en CabinetIndexSeed.Payload si RADICACION lo necesita para fallback.
+```
+
+## CAMPOS REALES REQUERIDOS POR RADICACION
+
+La integracion RADICACION debe construir el contexto del provider usando estos campos reales.
+
+### CommonContext desde contrato actual
+
+| Bloque | Campo | Uso | Requerido | Regla |
+| --- | --- | --- | --- | --- |
+| `NombreGabinete` | `NombreGabinete` | Gabinete destino para validar metadata y campos efectivos. | Si | No mover a Payload. |
+| `RequestId` | `RequestId` | Trazabilidad y correlacion. | Si | Generar si llega vacio solo si el patron actual lo permite. |
+| `Inventario` | `IdUsuarioGestion` | Auditoria/contexto usuario gestion. | Si el flujo actual lo exige | No duplicar en Payload. |
+| `Inventario` | `IdEmpresa` | Contexto tenant/empresa. | Si el flujo actual lo exige | No duplicar en Payload. |
+| `Inventario` | `Radicado` | Fallback para resolver contexto de respuesta/documento origen. | Condicional | Usar si no hay referencia mas fuerte. |
+| `Inventario` | `FechaElaboracion` | Campo documental comun; no gobierna TRD. | Condicional | No usar como llave de provider. |
+| `Inventario` | `SegundoNombreDocumento` | Metadato comun. | No | No usar para resolver TRD. |
+| `Trd` | `IdTipoDocumento` | Tipo documental autorizado por frontend. | Si | `FrontendOwned`. |
+| `Trd` | `NombreTipoDocumento` | Nombre tipo documental autorizado por frontend. | Si | `FrontendOwned`. |
+| `Trd` | `IdArea`, `IdSerie`, `IdSubSerie` | Seed fallback si no hay expediente ni documento origen. | No | `ProviderOwnedWhenSourceExists`. |
+| `Trd` | `NombreArea`, `NombreSerie`, `NombreSubSerie` | Seed fallback si no hay expediente ni documento origen. | No | `ProviderOwnedWhenSourceExists`. |
+| `Expediente` | `IdExpediente` | Primera fuente para TRD heredable. | Condicional | Si `> 0`, tiene prioridad sobre documento origen. |
+| `Expediente` | Demas campos actuales | Contexto documental comun. | No para resolver TRD | No mover a Payload. |
+| `Workflow` | `IdTareaWorkflow` | Resolver documento/gabinete origen si no hay expediente. | Condicional | Entrada para `IRadicacionWorkflowDocumentoOrigenRepository`. |
+| `Workflow` | `IdRutaWorkflow` | Apoya resolucion de documento/gabinete origen. | Condicional | Entrada para `IRadicacionWorkflowDocumentoOrigenRepository`. |
+| `AnexoRespuesta` | `IdRespuestaRadicado` | Resolver contexto respuesta/radicado/documento origen. | Condicional | No duplicar en Payload. |
+| `AnexoRespuesta` | `TipoAdjunto` | Seleccionar modo funcional si aplica. | No | Puede apoyar validacion de `ModoResolucion`. |
+| `CamposIndexacion` | `ID_TIPODOCUMENTO`, `TIPODOCUMENTO` | Compatibilidad request seed. | Condicional | Deben alinearse con `Trd`. |
+
+### SpecializedPayload RADICACION
+
+`CabinetIndexSeed.Payload` queda acotado a estos campos:
+
+| Campo | Tipo | Uso | Requerido | Regla |
+| --- | --- | --- | --- | --- |
+| `ModoResolucion` | `string` | Indica el caso funcional: `RespuestaRadicado`, `DocumentoOrigen`, `Expediente`, `SeedOnly`. | Si se envia `CabinetIndexSeed` | Debe validarse contra valores permitidos. |
+| `IdDocumentoOrigen` | `long?` | Referencia explicita al documento/imagen origen cuando no pueda resolverse desde `Workflow`, `AnexoRespuesta` o `Radicado`. | Condicional | No duplicar si ya existe una referencia equivalente en CommonContext. |
+| `NombreGabineteOrigen` | `string?` | Gabinete origen explicito para fallback TRD. | Solo excepcion controlada | Requiere validacion contra metadata; no aceptar nombres arbitrarios sin whitelist/catalogo. |
+| `IdImagenOrigen` | `long?` | Imagen/documento origen explicito para leer TRD heredable. | Solo excepcion controlada | Si se envia junto con `NombreGabineteOrigen`, validar ambos. |
+
+PROHIBIDO en `CabinetIndexSeed.Payload`:
+
+```text
+IdRespuestaRadicado
+IdTareaWorkflow
+IdRutaWorkflow
+IdExpediente
+IdTipoDocumento
+NombreTipoDocumento
+IdArea
+IdSerie
+IdSubSerie
+NombreArea
+NombreSerie
+NombreSubSerie
+```
+
+porque ya existen en el contrato comun o pertenecen a ownership de TRD.
+
+### Orden de resolucion con campos reales
+
+```text
+1. Validar Trd.IdTipoDocumento y Trd.NombreTipoDocumento desde frontend.
+2. Si Expediente.IdExpediente > 0:
+     usar expediente como fuente primaria.
+3. Si no hay expediente:
+     intentar resolver documento origen con:
+       AnexoRespuesta.IdRespuestaRadicado
+       Workflow.IdTareaWorkflow
+       Workflow.IdRutaWorkflow
+       Inventario.Radicado
+       Payload.IdDocumentoOrigen si fue enviado
+4. Si se obtiene NombreGabineteOrigen + IdImagenOrigen:
+     leer TRD heredable desde documento origen.
+5. Si no hay fuente heredable:
+     usar Trd area/serie/subserie como fallback permitido.
+6. Siempre conservar tipo documental desde frontend.
+```
+
+La API/backend debe construir:
+
+```text
+CabinetIndexProviderExecutionContext
+  = CommonContext del contrato actual
+  + SpecializedPayload de CabinetIndexSeed.Payload
+```
+
 ## RESTRICCIONES CRITICAS
 
 PROHIBIDO:
 
 - modificar controllers;
 - modificar endpoints;
+- agregar propiedades raiz especificas de RADICACION al contrato de almacenamiento;
+- redefinir CabinetIndexSeed;
+- crear otro ProviderExecutionContext equivalente;
+- duplicar datos comunes dentro de CabinetIndexSeed.Payload;
 - modificar upload temporal;
 - abrir transaccion durante resolucion;
 - ejecutar mas de un provider;

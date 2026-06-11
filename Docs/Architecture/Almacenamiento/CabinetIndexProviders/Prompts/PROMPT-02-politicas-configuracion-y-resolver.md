@@ -28,6 +28,21 @@ Actua como Arquitecto de Software Senior Backend .NET especialista en:
 Nota importante:
 
 ```text
+PRECONDICION OBLIGATORIA:
+
+Antes de implementar este prompt debe estar implementado:
+
+Docs/Architecture/Almacenamiento/Tiket/PROMPT-26.md
+
+Este prompt debe resolver politicas usando el contexto base:
+
+CabinetIndexProviderExecutionContext
+  = CommonContext + SpecializedPayload
+
+ProviderKey es solo un hint para PolicyResolver.
+PROHIBIDO seleccionar provider directamente desde ProviderKey.
+PROHIBIDO redefinir CabinetIndexSeed o crear otro envelope.
+
 Este ticket NO ejecuta providers.
 
 Este ticket NO integra con:

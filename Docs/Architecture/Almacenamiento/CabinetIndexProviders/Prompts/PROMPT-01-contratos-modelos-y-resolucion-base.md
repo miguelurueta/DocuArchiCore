@@ -28,6 +28,23 @@ Actua como Arquitecto de Software Senior Backend .NET especialista en:
 Nota importante:
 
 ```text
+PRECONDICION OBLIGATORIA:
+
+Antes de implementar este prompt debe estar implementado:
+
+Docs/Architecture/Almacenamiento/Tiket/PROMPT-26.md
+
+PROMPT-26 define:
+- CabinetIndexSeed como extension opcional del contrato de almacenamiento.
+- CabinetIndexProviderExecutionContext = CommonContext + SpecializedPayload.
+- StorageContext.EffectiveCamposIndexacion como fuente final interna.
+- FieldOwnershipPolicy.
+- Version Policy semver.
+
+Este prompt NO debe redefinir CabinetIndexSeed.
+Este prompt NO debe crear otro ProviderExecutionContext equivalente.
+Este prompt debe reutilizar o extender los modelos base ya creados por PROMPT-26.
+
 DapperCrudEngine y QueryOptions solo aplican cuando exista persistencia.
 Este ticket NO debe crear consultas, repositories ni acceso a base de datos.
 ```
@@ -126,7 +143,7 @@ Decision adicional aprobada:
 ```text
 Cuando la fuente final sea provider, el frontend puede enviar todos los campos como valores semilla.
 El provider recibe esos valores como insumo para resolver, completar o normalizar indices.
-Para los campos que el provider gobierna, prevalece el valor resuelto por provider.
+La fuente ganadora se decide por FieldOwnershipPolicy por campo.
 Los conflictos criticos entre request seed y provider deben resolverse por politica explicita.
 El resultado final vuelve siempre a StorageContext.EffectiveCamposIndexacion.
 ```

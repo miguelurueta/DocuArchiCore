@@ -28,7 +28,32 @@ Actua como Arquitecto de Software Senior Backend .NET especialista en:
 Nota importante:
 
 ```text
+PRECONDICION OBLIGATORIA:
+
+Antes de implementar este prompt debe estar implementado:
+
+Docs/Architecture/Almacenamiento/Tiket/PROMPT-26.md
+
+Este prompt integra la resolucion usando:
+
+CabinetIndexSeed
+CabinetIndexProviderExecutionContext
+StorageContext.CabinetIndexResolution
+StorageContext.EffectiveCamposIndexacion
+FieldOwnershipPolicy
+
+PROHIBIDO redisenar el contrato de almacenamiento.
+PROHIBIDO agregar parametros de providers al contrato raiz.
+PROHIBIDO crear otro ProviderExecutionContext equivalente.
+
 Este ticket integra los componentes creados en:
+
+Prompt 26
+  -> CabinetIndexSeed
+  -> CommonContext + SpecializedPayload
+  -> ProviderExecutionContext
+  -> EffectiveCamposIndexacion
+  -> FieldOwnershipPolicy
 
 Prompt 01
   -> Contratos

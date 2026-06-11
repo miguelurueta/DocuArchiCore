@@ -29,6 +29,22 @@ Actua como Arquitecto de Software Senior Backend .NET especialista en:
 Nota importante:
 
 ```text
+PRECONDICION OBLIGATORIA:
+
+Antes de implementar este prompt debe estar implementado:
+
+Docs/Architecture/Almacenamiento/Tiket/PROMPT-26.md
+
+Los providers deben recibir:
+
+CabinetIndexProviderExecutionContext
+  = CommonContext + SpecializedPayload
+
+PROHIBIDO agregar parametros especificos de provider al contrato raiz de almacenamiento.
+PROHIBIDO redefinir CabinetIndexSeed.
+PROHIBIDO aplicar una regla global de "provider gana".
+Los conflictos se resuelven exclusivamente con FieldOwnershipPolicy por campo.
+
 Este ticket NO crea persistencia.
 
 Este ticket NO crea repositories.
@@ -92,8 +108,15 @@ Requisito adicional aprobado:
 Los providers Workflow y Radicacion pueden recibir campos enviados por frontend como RequestIndexSeed.
 El seed puede incluir todos los campos de indexacion y bloques como Trd.
 El provider debe usar el seed como insumo, no como fuente final automatica.
-Para los campos que el provider gobierna, prevalece el valor resuelto por provider.
-Si hay conflicto en identificadores criticos, debe reportar error segun politica.
+La fuente ganadora se decide por FieldOwnershipPolicy por campo.
+Si hay conflicto en identificadores criticos, debe reportar error o warning segun politica.
+
+RADICACION debe poder declarar como FrontendOwned:
+
+IdTipoDocumento
+NombreTipoDocumento
+ID_TIPODOCUMENTO
+TIPODOCUMENTO
 ```
 
 Regla obligatoria:
