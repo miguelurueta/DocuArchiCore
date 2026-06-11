@@ -97,7 +97,7 @@ stateDiagram-v2
 | `BuildingIndexes` | El provider esta construyendo indices. |
 | `RequestSeedRead` | El provider recibe campos frontend como valores semilla cuando la politica lo permite. |
 | `IndexesBuilt` | El provider retorno salida estandar. |
-| `SeedProviderMerge` | Se consolidan valores semilla y salida del provider con precedencia del provider. |
+| `SeedProviderMerge` | Se consolidan valores semilla y salida del provider con `FieldOwnershipPolicy`. |
 | `ConflictDetected` | Existe conflicto no permitido entre request seed y provider. |
 | `IndexSourceResolution` | Se decide si los indices vienen del frontend/request actual o de provider. |
 | `FrontendFieldsSelected` | Se seleccionan `Command.CamposIndexacion` como fuente. |

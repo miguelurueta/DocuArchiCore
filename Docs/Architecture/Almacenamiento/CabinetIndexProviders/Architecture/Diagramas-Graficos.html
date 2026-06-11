@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cabinet Index Providers - Diagramas graficos</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f6f8fb;
+      color: #1f2937;
+    }
+
+    header {
+      padding: 24px 32px;
+      background: #0f172a;
+      color: #fff;
+    }
+
+    main {
+      padding: 24px 32px 48px;
+    }
+
+    section {
+      margin: 0 0 28px;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #d7dde8;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0;
+      color: #d1d5db;
+    }
+
+    .note {
+      margin: 0 0 20px;
+      padding: 12px 14px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 6px;
+      color: #7c2d12;
+    }
+
+    .mermaid {
+      min-width: 760px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cabinet Index Providers - Diagramas graficos</h1>
+    <p>Visor HTML para renderizar los diagramas Mermaid principales.</p>
+  </header>
+
+  <main>
+    <div class="note">
+      Abrir este archivo en un navegador. Requiere acceso al CDN de Mermaid. Si el entorno no permite internet,
+      usar una extension Mermaid del visor Markdown o generar SVG con mermaid-cli.
+    </div>
+
+    <section>
+      <h2>Casos de uso</h2>
+      <pre class="mermaid">
+flowchart LR
+    A[Cliente API] --> CU1[CU-001 Construir indices desde request]
+    R[Radicacion] --> CU2[CU-002 Construir indices desde radicacion]
+    W[Workflow] --> CU3[CU-003 Construir indices desde workflow]
+    I[Integracion externa] --> CU4[CU-004 Construir indices desde staging]
+    I --> CU5[CU-005 Construir indices desde API externa controlada]
+    CU1 --> N[CU-009 Normalizar a EffectiveCamposIndexacion]
+    A --> SEED[CU-011 Request seed para provider]
+    SEED --> MERGE[CU-012 Ownership y conflicto]
+    CU2 --> MERGE
+    CU3 --> MERGE
+    CU4 --> MERGE
+    CU5 --> MERGE
+    MERGE --> N
+    N --> V[CU-008 Validar contra descriptor]
+    V --> M[CU-010 MetadataAnalyzer comun]
+    S[StorageEngine] --> CU6[CU-006 Fallar provider no configurado]
+    S --> CU7[CU-007 Fallar configuracion ambigua]
+    M --> T[StorageTransactionCoordinator persiste indices]
+      </pre>
+    </section>
+
+    <section>
+      <h2>Clases principales</h2>
+      <pre class="mermaid">
+classDiagram
+    class CabinetIndexResolutionPoint {
+        +ExecuteAsync(StorageContext context)
+    }
+    class IStorageCabinetIndexPolicyResolver {
+        +ResolveAsync(context)
+    }
+    class StorageCabinetIndexProviderPolicy {
+        +ProviderName
+        +Gabinete
+        +SourceModule
+        +Parameters
+    }
+    class IStorageCabinetIndexProviderResolver {
+        +ResolveAsync(policy)
+    }
+    class IStorageCabinetIndexProvider {
+        +ProviderName
+        +BuildAsync(context)
+    }
+    class StorageCabinetIndexResolution {
+        +ProviderName
+        +Gabinete
+        +Fields
+        +Warnings
+    }
+    class StorageContext {
+        +RequestIndexSeed
+        +EffectiveCamposIndexacion
+        +GabineteFieldsMetadata
+        +CabinetIndexResolution
+    }
+    class CabinetIndexMergeService {
+        +Merge(seed, resolution, policy)
+    }
+    class CabinetIndexValidationService {
+        +ValidateEffectiveFields(context)
+    }
+    class CampoIndexacionDto {
+        +NombreCampo
+        +Valor
+        +EsObligatorio
+    }
+    class ExistingStorageFlow {
+        +ExecuteAsync(context)
+    }
+
+    CabinetIndexResolutionPoint --> IStorageCabinetIndexPolicyResolver
+    IStorageCabinetIndexPolicyResolver --> StorageCabinetIndexProviderPolicy
+    CabinetIndexResolutionPoint --> IStorageCabinetIndexProviderResolver
+    IStorageCabinetIndexProviderResolver --> IStorageCabinetIndexProvider
+    IStorageCabinetIndexProvider --> StorageCabinetIndexResolution
+    CabinetIndexResolutionPoint --> CabinetIndexMergeService
+    CabinetIndexMergeService --> StorageCabinetIndexResolution
+    CabinetIndexMergeService --> CampoIndexacionDto
+    CabinetIndexResolutionPoint --> CabinetIndexValidationService
+    CabinetIndexValidationService --> StorageContext
+    StorageContext --> StorageCabinetIndexResolution
+    StorageContext --> CampoIndexacionDto
+    ExistingStorageFlow --> StorageContext
+      </pre>
+    </section>
+
+    <section>
+      <h2>Secuencia principal</h2>
+      <pre class="mermaid">
+sequenceDiagram
+    participant UC as AlmacenarDocumentoUseCase
+    participant O as CabinetIndexResolutionPoint
+    participant V as StorageValidationPipeline
+    participant IDX as IndexSourceResolver
+    participant PR as CabinetIndexPolicyResolver
+    participant RR as CabinetIndexProviderResolver
+    participant P as CabinetIndexProvider
+    participant MG as CabinetIndexMergeService
+    participant MAP as CabinetIndexResolutionMapper
+    participant CV as CabinetIndexValidationService
+    participant M as StorageDocumentMetadataAnalyzer
+    participant IR as StorageIdentityReservationCoordinator
+    participant TX as StorageTransactionCoordinator
+    participant PHY as StoragePhysicalPhaseExecutor
+
+    UC->>O: ExecuteAsync StorageContext
+    O->>V: ValidateAsync context
+    V-->>O: OK
+    O->>IDX: ResolveIndexSource context
+    alt indices vienen del frontend
+        IDX-->>O: Command CamposIndexacion
+        O->>MAP: Normalize request fields
+    else indices vienen de provider
+        O->>IDX: Build RequestIndexSeed
+        O->>PR: ResolveAsync context
+        PR-->>O: ProviderPolicy
+        O->>RR: ResolveAsync provider name
+        RR-->>O: Provider
+        O->>P: BuildAsync context seed parameters
+        P-->>O: StorageCabinetIndexResolution
+        O->>MG: Merge seed plus resolution
+        MG-->>O: Consolidated fields
+        O->>MAP: Map consolidated fields
+    end
+    MAP-->>O: EffectiveCamposIndexacion
+    O->>CV: Validate effective fields
+    CV-->>O: OK
+    O->>M: AnalyzeAsync context archivos
+    M-->>O: PhysicalMetadata
+    O->>IR: ReserveAsync context
+    IR-->>O: Reservation
+    O->>TX: ExecuteAsync context indices reservation
+    TX-->>O: TransactionResult
+    O->>PHY: ExecuteAsync context result
+    PHY-->>O: Completed
+      </pre>
+    </section>
+
+    <section>
+      <h2>Estados frente a la transaccion</h2>
+      <pre class="mermaid">
+stateDiagram-v2
+    [*] --> ValidationPipelineCompleted
+    ValidationPipelineCompleted --> IndexSourceResolution
+    IndexSourceResolution --> FrontendFieldsSelected
+    IndexSourceResolution --> ProviderResolution
+    FrontendFieldsSelected --> EffectiveFieldsNormalized
+    ProviderResolution --> ProviderIndexesBuilt
+    ProviderIndexesBuilt --> SeedProviderMerge
+    SeedProviderMerge --> EffectiveFieldsNormalized
+    EffectiveFieldsNormalized --> CabinetIndexValidation
+    CabinetIndexValidation --> CabinetIndexesReady
+    CabinetIndexesReady --> PhysicalMetadataAnalysis
+    PhysicalMetadataAnalysis --> IdentityReservation
+    IdentityReservation --> TransactionBegin
+    TransactionBegin --> PersistCabinetIndexes
+    PersistCabinetIndexes --> Commit
+    Commit --> PhysicalPhase
+    PhysicalPhase --> [*]
+    IndexSourceResolution --> FailBeforeTransaction
+    ProviderResolution --> FailBeforeTransaction
+    CabinetIndexValidation --> FailBeforeTransaction
+    FailBeforeTransaction --> [*]
+      </pre>
+    </section>
+  </main>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'loose',
+      theme: 'default',
+      flowchart: { useMaxWidth: false, htmlLabels: true },
+      sequence: { useMaxWidth: false }
+    });
+  </script>
+</body>
+</html>

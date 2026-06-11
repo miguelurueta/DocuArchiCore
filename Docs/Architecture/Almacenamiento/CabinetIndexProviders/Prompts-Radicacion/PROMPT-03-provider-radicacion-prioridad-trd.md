@@ -35,7 +35,7 @@ StorageCabinetIndexProviderOptionsValidationService
 
 Este ticket implementa el provider RADICACION.
 
-No integra todavia el orchestrator si ese trabajo esta reservado para otro ticket.
+No integra todavia el servicio RADICACION ni el punto de resolucion que invoca almacenamiento; ese trabajo pertenece al ticket de integracion acotada del servicio.
 
 ## OBJETIVO
 
@@ -305,4 +305,3 @@ Crear:
 ## INSTRUCCION FINAL
 
 Implementar `RadicacionCabinetIndexProvider` para construir indices de gabinete RADICACION antes de transaccion, heredando TRD desde expediente si existe, usando documento origen solo como fallback, y preservando siempre `IdTipoDocumento` y `NombreTipoDocumento` del frontend.
-

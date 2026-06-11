@@ -107,12 +107,12 @@ Regla adicional de request seed:
 Si WinningRule.SourceKind = provider:
   el request puede aportar RequestIndexSeed
   la politica debe indicar si se permite usar seed del frontend
-  la politica debe indicar precedencia del provider
+  la politica debe indicar ownership por campo
   la politica debe indicar comportamiento ante conflictos criticos
 
 Si WinningRule.SourceKind = frontend.request:
   Command.CamposIndexacion se normaliza directamente
-  no aplicar merge provider wins
+  no aplicar merge de provider
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

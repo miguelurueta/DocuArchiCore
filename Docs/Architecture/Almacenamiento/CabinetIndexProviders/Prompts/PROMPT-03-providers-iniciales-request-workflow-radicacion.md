@@ -126,7 +126,7 @@ respetando:
 - observabilidad
 - provider catalog
 - request seed como insumo opcional
-- precedencia del provider para campos gobernados
+- ownership por campo para campos gobernados
 
 SIN persistencia.
 
@@ -942,4 +942,4 @@ Radicacion Metadata
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Implementar los providers iniciales de Cabinet Index Providers para Request Payload, Workflow y Radicacion utilizando `Context.Metadata + Policy.Options + RequestIndexSeed permitido por politica` como insumos de resolucion, garantizando `FieldMappings` controlados, precedencia del provider en campos gobernados, `PhysicalColumn` no proveniente del cliente, validacion estructural, provider governance, observabilidad enterprise y cero persistencia dentro del provider.
+Implementar los providers iniciales de Cabinet Index Providers para Request Payload, Workflow y Radicacion utilizando `Context.Metadata + Policy.Options + RequestIndexSeed permitido por politica` como insumos de resolucion, garantizando `FieldMappings` controlados, ownership por campo, `PhysicalColumn` no proveniente del cliente, validacion estructural, provider governance, observabilidad enterprise y cero persistencia dentro del provider.

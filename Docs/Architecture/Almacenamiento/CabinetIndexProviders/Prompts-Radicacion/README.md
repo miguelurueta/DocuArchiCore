@@ -30,7 +30,7 @@ La construccion ocurre antes del begin transaction.
 | `PROMPT-02-repositorios-fuentes-radicacion.md` | `SCRUMCORE-[ID]` | Fuentes internas para expediente, documento origen, plantilla/gabinete y estructura. |
 | `PROMPT-03-provider-radicacion-prioridad-trd.md` | `SCRUMCORE-[ID]` | Provider RADICACION con prioridad TRD oficial. |
 | `PROMPT-04-merge-validacion-campos-gobernados.md` | `SCRUMCORE-[ID]` | Merge de seed/provider, campos gobernados y validacion final. |
-| `PROMPT-05-integracion-orchestrator-radicacion.md` | `SCRUMCORE-[ID]` | Integracion pre-transaccion en `DocumentStorageOrchestrator`. |
+| `PROMPT-05-integracion-servicio-radicacion.md` | `SCRUMCORE-[ID]` | Integracion acotada del servicio RADICACION antes de invocar almacenamiento. |
 | `PROMPT-06-pruebas-radicacion-provider.md` | `SCRUMCORE-[ID]` | Pruebas enterprise unitarias, integracion controlada y regresion. |
 | `PROMPT-07-validacion-contra-legacy-y-documentacion.md` | `SCRUMCORE-[ID]` | Validacion contra legacy, ADR, diagramas y changelog. |
 
@@ -72,4 +72,3 @@ Si el agente no encuentra estas piezas en el codigo actual, debe detenerse y ped
 - mapping entre campos logicos TRD y columnas fisicas de gabinete;
 - reglas de obligatoriedad por gabinete;
 - nombres oficiales de campos fisicos para `ID_TIPODOCUMENTO` y `TIPODOCUMENTO`.
-

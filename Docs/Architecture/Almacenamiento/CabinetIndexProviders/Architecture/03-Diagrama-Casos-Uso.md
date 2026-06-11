@@ -15,7 +15,7 @@
 | CU-009 | Normalizar indices efectivos desde frontend o provider | StorageEngine |
 | CU-010 | Ejecutar MetadataAnalyzer con indices efectivos | StorageEngine |
 | CU-011 | Usar campos del request como semilla para provider | StorageEngine |
-| CU-012 | Aplicar precedencia del provider y politica de conflicto | StorageEngine |
+| CU-012 | Aplicar ownership por campo y politica de conflicto | StorageEngine |
 
 ## Diagrama
 
@@ -29,7 +29,7 @@ flowchart LR
 
     CU1 --> N[CU-009 Normalizar a EffectiveCamposIndexacion]
     A --> SEED[CU-011 Request seed para provider]
-    SEED --> MERGE[CU-012 Provider wins + conflicto]
+    SEED --> MERGE[CU-012 Ownership y conflicto]
     CU2 --> MERGE
     CU3 --> MERGE
     CU4 --> MERGE
@@ -76,15 +76,17 @@ Ambas deben terminar como:
 StorageContext.EffectiveCamposIndexacion
 ```
 
-Si se ejecuta provider, antes de normalizar debe aplicarse merge entre `RequestIndexSeed` y `StorageCabinetIndexResolution.Fields`, con precedencia del provider.
+Si se ejecuta provider, antes de normalizar debe aplicarse merge entre `RequestIndexSeed` y `StorageCabinetIndexResolution.Fields`, usando `FieldOwnershipPolicy`.
 
 ### CU-011 - Usar campos del request como semilla para provider
 
 El frontend puede enviar todos los campos de indexacion, incluyendo estructuras como `Trd`. El provider recibe esos valores como insumo para resolver los indices finales.
 
-### CU-012 - Aplicar precedencia del provider y politica de conflicto
+### CU-012 - Aplicar ownership por campo y politica de conflicto
 
-El provider prevalece para los campos que gobierna. Si hay conflicto en identificadores criticos, como `IdTipoDocumento`, la politica debe definir si falla o sobrescribe. La recomendacion es fallar para identificadores y normalizar para nombres descriptivos.
+La politica de ownership define la fuente ganadora por campo. Si hay conflicto en identificadores criticos, la politica debe definir si falla, conserva frontend o conserva provider.
+
+RADICACION declara `IdTipoDocumento` y `NombreTipoDocumento` como `FrontendOwned`, por lo que el provider no los sobrescribe.
 
 ### CU-010 - Ejecutar MetadataAnalyzer con indices efectivos
 

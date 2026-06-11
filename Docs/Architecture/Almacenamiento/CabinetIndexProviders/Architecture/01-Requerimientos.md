@@ -67,7 +67,14 @@ Ejemplo TRD:
 }
 ```
 
-El provider puede completar area, serie y subserie, y puede normalizar `NombreTipoDocumento` con el nombre oficial. Si el provider resuelve un `IdTipoDocumento` distinto al enviado por frontend, la politica de conflicto debe decidir si falla o si permite sobrescritura. Para identificadores criticos se recomienda `Fail`.
+El provider puede completar area, serie y subserie, y puede normalizar campos que gobierna. Si el provider resuelve un identificador critico distinto al enviado por frontend, la politica de conflicto debe decidir si falla o si permite sobrescritura. Para identificadores criticos se recomienda `Fail`.
+
+Excepcion por ownership:
+
+```text
+Un modulo puede declarar campos FrontendOwned.
+En RADICACION, IdTipoDocumento y NombreTipoDocumento son FrontendOwned.
+```
 
 ## 3. Requerimientos funcionales
 
@@ -112,7 +119,7 @@ PROHIBIDO:
 - Permitir columnas SQL desde payload externo.
 - Insertar en gabinete desde el provider.
 - Llamar API externa sin timeout/politica.
-- Hacer la seleccion del provider con `switch` quemado en el orchestrator.
+- Hacer la seleccion del provider con `switch` quemado en el punto de resolucion.
 - Crear dos flujos de persistencia distintos para indices de frontend e indices de provider.
 - Saltarse `StorageDocumentMetadataAnalyzer` cuando la fuente sea provider.
 - Persistir directamente `StorageCabinetIndexResolution` sin normalizar a los campos efectivos vigentes.
@@ -131,7 +138,7 @@ OBLIGATORIO:
 - Usar `StorageContext.EffectiveCamposIndexacion` como fuente efectiva para validacion, metadata, XML, inventario, workflow log e insercion dinamica.
 - Preservar los campos enviados por frontend como `RequestIndexSeed` o estructura equivalente disponible para el provider.
 - Registrar trazabilidad de origen por campo: request seed, provider, default, staging, workflow, radicacion o integracion.
-- Aplicar merge con precedencia del provider antes de la validacion final de gabinete.
+- Aplicar merge con `FieldOwnershipPolicy` antes de la validacion final de gabinete.
 
 ## 6. Criterios de aceptacion
 

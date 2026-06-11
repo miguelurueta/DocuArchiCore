@@ -110,7 +110,7 @@ Archivos:
 ```text
 01-Arquitectura.md
 02-Diagrama-Secuencia.md
-03-Diagrama-Orchestrator.md
+03-Diagrama-Servicio-Radicacion.md
 04-Diagrama-Clases.md
 05-ADR-Radicacion-Trd-Priority.md
 06-Pruebas.md
@@ -172,8 +172,7 @@ Frontend
   -> DocumentoOrigenSource fallback
   -> Merge
   -> CabinetIndexValidationService
-  -> MetadataAnalyzer
-  -> TransactionCoordinator
+  -> ExistingStorageFlow
 ```
 
 ### Prioridad TRD
@@ -202,7 +201,7 @@ Crear tabla:
 
 | Legacy | Nuevo | Decision |
 | --- | --- | --- |
-| `Guardar_Documento_Respuesta` | `StorageTransactionCoordinator` | Persistencia sigue separada. |
+| `Guardar_Documento_Respuesta` | ExistingStorageFlow / persistencia posterior | Persistencia sigue separada. |
 | `Obtiene_Valores_Campos_Documento_Enlazados` | `CabinetIndexValidationService + metadata` | Orden/estructura de gabinete validada. |
 | `Solicita_datos_gestion_estructura_base_datos` | DocumentoOrigenSource | Fallback si no hay expediente. |
 | `Class_Ra_gabexp...` | ExpedienteSource | Primera fuente RADICACION. |
@@ -255,7 +254,8 @@ La documentacion debe listar:
 
 - pruebas provider;
 - pruebas merge;
-- pruebas orchestrator;
+- pruebas servicio RADICACION;
+- pruebas E2E con `Tools/e2e-agent`;
 - pruebas fail-fast;
 - pruebas regression;
 - pruebas warnings;
@@ -276,4 +276,3 @@ La documentacion debe listar:
 ## INSTRUCCION FINAL
 
 Documentar la implementacion RADICACION Cabinet Index Provider con trazabilidad legacy, ADR de prioridad TRD, diagramas, runtime validation, observabilidad, pruebas y changelog, dejando explicita la decision final: expediente primero, documento origen como fallback, tipo documental siempre desde frontend.
-

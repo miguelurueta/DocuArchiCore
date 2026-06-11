@@ -120,7 +120,7 @@ garantizando:
 - provider unico
 - validacion previa
 - request seed disponible para providers
-- merge con precedencia del provider
+- merge con `FieldOwnershipPolicy`
 - transporte de resolucion
 - rollout compatible
 - cero cambios en controller, endpoints y upload temporal
@@ -158,7 +158,7 @@ Enabled = true
   -> resolver fuente de indices
   -> si fuente = frontend/request, usar Command.CamposIndexacion
   -> si fuente = provider, construir RequestIndexSeed y ejecutar politica/provider/resolution obligatoria
-  -> si fuente = provider, aplicar merge con provider wins antes de normalizar
+  -> si fuente = provider, aplicar merge con FieldOwnershipPolicy antes de normalizar
   -> siempre producir StorageContext.EffectiveCamposIndexacion
 ```
 
@@ -850,7 +850,7 @@ Crear:
 ```text
 01-Arquitectura.md
 02-Diagrama-Secuencia.md
-03-Diagrama-Orchestrator.md
+03-Diagrama-Punto-Resolucion.md
 04-Diagrama-Clases.md
 05-ADR-Integration.md
 06-Pruebas.md

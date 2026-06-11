@@ -4,7 +4,7 @@
 
 ```mermaid
 classDiagram
-    class DocumentStorageOrchestrator {
+    class CabinetIndexResolutionPoint {
         +ExecuteAsync(StorageContext context)
     }
 
@@ -68,6 +68,11 @@ classDiagram
         +AllowedSeedFields
     }
 
+    class FieldOwnershipPolicy {
+        +Rules
+        +Resolve(fieldName)
+    }
+
     class CampoIndexacionDto {
         +NombreCampo
         +Valor
@@ -86,28 +91,29 @@ classDiagram
         +IsRequired
     }
 
-    class StorageTransactionCoordinator {
-        +ExecuteAsync(context, reservation)
+    class ExistingStorageFlow {
+        +ExecuteAsync(context)
     }
 
-    DocumentStorageOrchestrator --> IStorageCabinetIndexPolicyResolver
+    CabinetIndexResolutionPoint --> IStorageCabinetIndexPolicyResolver
     IStorageCabinetIndexPolicyResolver --> StorageCabinetIndexProviderPolicy
-    DocumentStorageOrchestrator --> IStorageCabinetIndexProviderResolver
+    CabinetIndexResolutionPoint --> IStorageCabinetIndexProviderResolver
     IStorageCabinetIndexProviderResolver --> IStorageCabinetIndexProvider
     IStorageCabinetIndexProvider --> StorageCabinetIndexResolution
     IStorageCabinetIndexProvider --> IStorageCabinetIndexProviderOptionsValidator
-    DocumentStorageOrchestrator --> CabinetIndexValidationService
+    CabinetIndexResolutionPoint --> CabinetIndexValidationService
     CabinetIndexValidationService --> StorageCabinetIndexResolution
     StorageCabinetIndexResolution --> StorageCabinetIndexField
-    DocumentStorageOrchestrator --> CabinetIndexMergeService
+    CabinetIndexResolutionPoint --> CabinetIndexMergeService
     CabinetIndexMergeService --> RequestIndexSeed
     CabinetIndexMergeService --> StorageCabinetIndexResolution
     CabinetIndexMergeService --> CabinetIndexConflictPolicy
-    DocumentStorageOrchestrator --> CabinetIndexResolutionMapper
+    CabinetIndexMergeService --> FieldOwnershipPolicy
+    CabinetIndexResolutionPoint --> CabinetIndexResolutionMapper
     CabinetIndexResolutionMapper --> CampoIndexacionDto
     CabinetIndexResolutionMapper --> StorageContext
     StorageContext --> CampoIndexacionDto
-    DocumentStorageOrchestrator --> StorageTransactionCoordinator
+    ExistingStorageFlow --> StorageContext
 ```
 
 ## Providers iniciales sugeridos
@@ -136,7 +142,7 @@ RequestIndexSeed
   -> conserva campos enviados por frontend como insumo del provider
 
 CabinetIndexMergeService
-  -> aplica precedencia del provider y politica de conflicto antes de normalizar
+  -> aplica precedencia, ownership y politica de conflicto antes de normalizar
 
 CabinetIndexValidationService
   -> valida EffectiveCamposIndexacion contra GabineteFieldMetadata
@@ -156,4 +162,4 @@ StorageContext.EffectiveCamposIndexacion
 | OCP | Nueva fuente = nuevo provider, no cambio del flujo. |
 | LSP | Todos los providers devuelven la misma resolucion. |
 | ISP | Interfaces separadas para policy, provider y validacion. |
-| DIP | Orchestrator depende de abstracciones. |
+| DIP | El punto de resolucion depende de abstracciones. |

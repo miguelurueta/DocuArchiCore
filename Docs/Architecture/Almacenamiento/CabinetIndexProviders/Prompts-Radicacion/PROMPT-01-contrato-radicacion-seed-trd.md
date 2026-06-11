@@ -9,7 +9,7 @@
 Actua como Arquitecto de Software Senior Backend .NET especialista en:
 
 - StorageEngineV2
-- DocumentStorageOrchestrator
+- CabinetIndexResolutionPoint
 - Dynamic Cabinets
 - Dynamic Indexes
 - Cabinet Index Providers
@@ -264,4 +264,3 @@ Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/05-Diagramas
 ## INSTRUCCION FINAL
 
 Implementar el contrato de seed RADICACION y TRD como insumo pre-transaccion para Cabinet Index Providers, dejando claro que `IdTipoDocumento` y `NombreTipoDocumento` pertenecen al frontend y que area/serie/subserie quedan disponibles para resolucion posterior por provider.
-

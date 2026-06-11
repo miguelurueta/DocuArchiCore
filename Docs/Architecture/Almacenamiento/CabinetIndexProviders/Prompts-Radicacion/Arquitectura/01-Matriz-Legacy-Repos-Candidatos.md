@@ -251,7 +251,7 @@ Regla moderna:
 Repositorio: solo lectura de datos.
 Provider: construccion de `StorageCabinetIndexResolution`.
 ValidationService: validacion de campos requeridos y consistencia.
-Orchestrator: orden de ejecucion.
+Servicio RADICACION / punto de resolucion: orden de ejecucion.
 TransactionCoordinator: persistencia posterior.
 ```
 
@@ -317,7 +317,7 @@ MiApp.Models\Models\GestorDocumental\
 
 ```text
 La responsabilidad sigue siendo una sola.
-No introduce dependencias a StorageOrchestrator.
+No introduce dependencias al StorageOrchestrator ni a coordinadores de persistencia.
 No mezcla escritura con lectura.
 No obliga al provider a conocer tablas legacy.
 ```
@@ -356,4 +356,3 @@ Estas preguntas deben resolverse con codigo moderno o estructura de tablas antes
 3. Existe metadata provider moderno para `DETALLE_GABIENETE` o debe reutilizarse uno del StorageEngine?
 4. El gabinete destino llega siempre en `StorageContext` o debe resolverse por plantilla?
 5. El flujo RADICACION requiere auto-registro de expediente en este primer servicio, o solo herencia desde expediente existente?
-

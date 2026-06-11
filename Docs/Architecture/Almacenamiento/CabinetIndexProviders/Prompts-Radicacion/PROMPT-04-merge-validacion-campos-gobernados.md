@@ -55,7 +55,7 @@ sin romper otros providers.
 
 PROHIBIDO:
 
-- hardcodear RADICACION dentro del orchestrator;
+- hardcodear RADICACION dentro del punto de resolucion;
 - modificar controllers;
 - modificar endpoints;
 - modificar upload temporal;
@@ -242,4 +242,3 @@ Crear:
 ## INSTRUCCION FINAL
 
 Implementar la politica de merge y validacion de campos gobernados para RADICACION, protegiendo tipo documental del frontend y permitiendo que provider complete TRD heredable sin romper la regla general de provider-wins para otros providers.
-

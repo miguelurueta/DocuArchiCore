@@ -5,7 +5,7 @@
 ```mermaid
 sequenceDiagram
     participant UC as AlmacenarDocumentoUseCase
-    participant O as DocumentStorageOrchestrator
+    participant O as CabinetIndexResolutionPoint
     participant V as StorageValidationPipeline
     participant IDX as IndexSourceResolver
     participant PR as CabinetIndexPolicyResolver
@@ -19,22 +19,22 @@ sequenceDiagram
     participant TX as StorageTransactionCoordinator
     participant PHY as StoragePhysicalPhaseExecutor
 
-    UC->>O: ExecuteAsync(StorageContext)
-    O->>V: ValidateAsync(context) / validacion base
+    UC->>O: ExecuteAsync StorageContext
+    O->>V: ValidateAsync context validacion base
     V-->>O: OK
     O->>IDX: ResolveIndexSource(context)
     alt indices vienen del frontend
         IDX-->>O: Command.CamposIndexacion
         O->>MAP: Normalize request fields to EffectiveCamposIndexacion
     else indices vienen de provider
-        O->>IDX: Build RequestIndexSeed from Command.CamposIndexacion / request blocks
+        O->>IDX: Build RequestIndexSeed from command and request blocks
         O->>PR: ResolveAsync(context)
         PR-->>O: ProviderPolicy
         O->>RR: ResolveAsync(policy.ProviderName)
         RR-->>O: Provider
         O->>P: BuildAsync(context + RequestIndexSeed, policy.Parameters)
         P-->>O: StorageCabinetIndexResolution
-        O->>MG: Merge seed + resolution using provider precedence
+        O->>MG: Merge seed + resolution using ownership policy
         MG-->>O: Consolidated fields
         O->>MAP: Map consolidated fields to CampoIndexacionDto
     end
@@ -57,7 +57,7 @@ La secuencia conserva una sola salida interna: `StorageContext.EffectiveCamposIn
 
 ```mermaid
 sequenceDiagram
-    participant O as DocumentStorageOrchestrator
+    participant O as CabinetIndexResolutionPoint
     participant CMD as Command.CamposIndexacion
     participant MAP as IndexFieldsNormalizer
     participant CV as CabinetIndexValidationService
@@ -65,7 +65,7 @@ sequenceDiagram
     participant TX as StorageTransactionCoordinator
 
     O->>CMD: Leer campos enviados por frontend
-    CMD-->>O: IReadOnlyList<CampoIndexacionDto>
+    CMD-->>O: Lista CampoIndexacionDto
     O->>MAP: Normalizar a campos efectivos
     MAP-->>O: StorageContext.EffectiveCamposIndexacion
     O->>CV: Validar contra GabineteFieldMetadata
@@ -79,7 +79,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant O as DocumentStorageOrchestrator
+    participant O as CabinetIndexResolutionPoint
     participant SEED as RequestIndexSeed
     participant P as CabinetIndexProvider
     participant MG as CabinetIndexMergeService
@@ -92,7 +92,7 @@ sequenceDiagram
     SEED-->>O: RequestIndexSeed
     O->>P: BuildAsync(context + seed, policy)
     P-->>O: StorageCabinetIndexResolution
-    O->>MG: Aplicar provider wins y politica de conflicto
+    O->>MG: Aplicar ownership y politica de conflicto
     MG-->>O: Campos consolidados
     O->>MAP: Convertir campos consolidados a CampoIndexacionDto
     MAP-->>O: StorageContext.EffectiveCamposIndexacion
@@ -108,14 +108,14 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant FE as Frontend
-    participant O as DocumentStorageOrchestrator
+    participant O as CabinetIndexResolutionPoint
     participant P as TrdCabinetIndexProvider
     participant MG as CabinetIndexMergeService
     participant CV as CabinetIndexValidationService
 
     FE->>O: Trd parcial + CamposIndexacion
     O->>P: BuildAsync(context con RequestIndexSeed)
-    P-->>O: TRD resuelta / normalizada
+    P-->>O: TRD resuelta y normalizada
     O->>MG: Merge seed + provider fields
     MG-->>O: Provider prevalece en campos TRD gobernados
     O->>CV: Validar campos efectivos contra descriptor
@@ -126,7 +126,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant O as DocumentStorageOrchestrator
+    participant O as CabinetIndexResolutionPoint
     participant PR as CabinetIndexPolicyResolver
     participant P as IntegrationCabinetIndexProvider
     participant ST as IntegrationIndexStagingRepository
@@ -146,7 +146,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant O as DocumentStorageOrchestrator
+    participant O as CabinetIndexResolutionPoint
     participant PR as CabinetIndexPolicyResolver
     participant P as IntegrationCabinetIndexProvider
     participant API as External Integration API
@@ -168,7 +168,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant O as DocumentStorageOrchestrator
+    participant O as CabinetIndexResolutionPoint
     participant PR as CabinetIndexPolicyResolver
 
     O->>PR: ResolveAsync(context)
@@ -180,13 +180,13 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant O as DocumentStorageOrchestrator
+    participant O as CabinetIndexResolutionPoint
     participant P as CabinetIndexProvider
     participant CV as CabinetIndexValidationService
 
     O->>P: BuildAsync
     P-->>O: indices resueltos
     O->>CV: Validate
-    CV--xO: missing required field / invalid type
+    CV--xO: missing required field or invalid type
     O--xO: FAIL CABINET_INDEX_VALIDATION_FAILED
 ```

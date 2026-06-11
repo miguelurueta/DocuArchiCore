@@ -152,7 +152,7 @@ Creando:
 - catalogo de providers disponibles
 - resolver base de providers registrados
 - modelos para request seed y politica de conflicto
-- contrato para merge con precedencia del provider
+- contrato para merge con `FieldOwnershipPolicy`
 - validadores estructurales
 - catalogo de errores
 - observabilidad
@@ -511,7 +511,7 @@ StorageCabinetIndexResolution.Fields
 
 `StorageCabinetIndexResolution` no reemplaza a `EffectiveCamposIndexacion`; lo complementa como salida tecnica del provider, trazabilidad, version, warnings y errores especializados.
 
-### Request seed y provider wins
+### Request seed y ownership policy
 
 Agregar modelos o extensiones equivalentes para soportar:
 
@@ -525,6 +525,12 @@ CabinetIndexConflictPolicy
   -> providerPrecedence
   -> allowedSeedFields
   -> criticalConflictPolicy
+
+FieldOwnershipPolicy
+  -> FrontendOwned
+  -> ProviderOwned
+  -> ProviderOwnedWhenSourceExists
+  -> SeedFallback
 
 CabinetIndexFieldOrigin
   -> RequestSeed
@@ -540,7 +546,8 @@ Reglas:
 
 ```text
 Request seed no es una fuente final cuando se ejecuta provider.
-Provider wins para campos gobernados por provider.
+ProviderOwned gana para campos gobernados por provider.
+FrontendOwned gana para campos declarados como propiedad del frontend.
 Identificadores criticos no deben sobrescribirse silenciosamente.
 ```
 
