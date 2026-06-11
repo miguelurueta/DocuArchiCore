@@ -1,0 +1,69 @@
+{
+  "runId": "scrum-267-storage-with-cabinet-index-seed-radicacion-shape",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "SCRUM-267 E2E contrato nuevo: CabinetIndexSeed con shape RADICACION.",
+    "Mientras no exista provider RADICACION registrado, el resultado esperado es error controlado CABIDX_PROVIDER_NOT_FOUND antes de transaccion."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "small.pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "RADICACION",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "SCRUM-267 respuesta radicado con seed",
+    "RequestId": "scrum-267-radicacion-seed-{{rutaTemporalId}}",
+    "Documentos": [
+      {
+        "IdDocumento": "SCRUM-267-RADICACION-SEED",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "small.pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "CamposIndexacion": [
+      {
+        "NombreCampo": "ID_TIPODOCUMENTO",
+        "Valor": "15",
+        "EsObligatorio": true
+      },
+      {
+        "NombreCampo": "TIPODOCUMENTO",
+        "Valor": "Respuesta a radicado",
+        "EsObligatorio": true
+      }
+    ],
+    "Inventario": {
+      "IdUsuarioGestion": 136,
+      "IdEmpresa": 1,
+      "Radicado": "2026-000123",
+      "FechaElaboracion": "2026-06-11"
+    },
+    "Trd": {
+      "IdTipoDocumento": 15,
+      "NombreTipoDocumento": "Respuesta a radicado"
+    },
+    "AnexoRespuesta": {
+      "IdRespuestaRadicado": 7788,
+      "NombreArchivo": "small.pdf",
+      "TipoAdjunto": "RESPUESTA",
+      "Observacion": "SCRUM-267 seed RADICACION"
+    },
+    "CabinetIndexSeed": {
+      "SourceModule": "RADICACION",
+      "ProviderKey": "RADICACION",
+      "Version": "1.0.0",
+      "Payload": {
+        "ModoResolucion": "RespuestaRadicado",
+        "IdDocumentoOrigen": 456
+      }
+    },
+    "NumeroPaginasDeclaradas": 1
+  },
+  "payloadOverrides": {}
+}

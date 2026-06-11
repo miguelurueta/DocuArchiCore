@@ -33,3 +33,13 @@
   - Soporte no final: `../StorageEngine/SCRUM-250-*`
 - Nuevo PlantUML de secuencia:
   - `PlantUML/SCRUM-189/Sequence-SCRUM-250-AnexosRespuesta.puml`
+- Se incorporó actualización `SCRUM-267` de contrato estable para Cabinet Index Providers:
+  - `CabinetIndexSeed` opcional en el contrato de almacenamiento.
+  - `ProviderKey + Version` se valida contra `StorageCabinetIndexProviders:Providers`.
+  - `StorageCabinetIndexPolicyResolver` no contiene providers hardcodeados.
+  - `StorageContext.EffectiveCamposIndexacion` queda como fuente interna final de indices.
+- Documentación asociada:
+  - `SCRUM-267-Documento-Tecnico-Publicable-CabinetIndexSeed.md`
+  - Soporte no final: `../StorageEngine/SCRUM-267-*`
+- Nuevo PlantUML de secuencia:
+  - `PlantUML/SCRUM-189/Sequence-SCRUM-267-CabinetIndexSeed.puml`

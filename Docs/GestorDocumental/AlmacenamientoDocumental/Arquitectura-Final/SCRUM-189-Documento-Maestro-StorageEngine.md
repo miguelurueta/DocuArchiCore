@@ -18,6 +18,7 @@ Este índice consolida la documentación integral solicitada para auditoría y a
 - `../StorageEngine/SCRUM-193-Regresion-Legacy-Compensacion-DB-Fallo-Fisico.md`
 - `SCRUM-250-Documento-Tecnico-Publicable-AnexosRespuesta.md`
 - `SCRUM-250-Integracion-Frontend-AnexosRespuesta.md`
+- `SCRUM-267-Documento-Tecnico-Publicable-CabinetIndexSeed.md`
 
 ## Estado
 - Ticket: `SCRUM-189`
@@ -37,3 +38,18 @@ Puntos integrados al cierre arquitectónico:
 - `NombreArchivo` se recorta a 120 caracteres antes de persistirse en `ra_anexos_respuesta.nombre_archivo`.
 - El repositorio nuevo usa `IDapperCrudEngine` y `QueryOptions`; no usa SQL manual.
 - El upload temporal completado se limpia después de consumo exitoso y los `chunks` se limpian al completar el upload.
+
+## Evolución SCRUM-267
+
+SCRUM-267 extiende StorageEngineV2 con un contrato estable para Cabinet Index Providers mediante `CabinetIndexSeed`.
+
+Puntos integrados al cierre arquitectónico:
+
+- `AlmacenarDocumentoRequest` acepta `CabinetIndexSeed` como envelope opcional.
+- El contrato raiz conserva datos comunes; parametros especializados van en `CabinetIndexSeed.Payload`.
+- `ProviderKey` y `Version` se validan contra el catalogo configurable `StorageCabinetIndexProviders:Providers`.
+- `StorageCabinetIndexPolicyResolver` no contiene providers hardcodeados.
+- Providers concretos se registran en DI como multiples implementaciones de `IStorageCabinetIndexProvider`.
+- `CabinetIndexResolutionPoint` se ejecuta antes de `StorageValidationPipeline`, metadata, identidad y transaccion.
+- `StorageContext.EffectiveCamposIndexacion` es la fuente interna final para validacion y persistencia.
+- `StorageTransactionCoordinator` no resuelve providers ni recalcula indices.

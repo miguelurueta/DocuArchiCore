@@ -1,0 +1,43 @@
+@startuml
+title SCRUM-267 - CabinetIndexSeed y Provider Resolution
+
+participant "Frontend" as FE
+participant "AlmacenamientoDocumentalController" as C
+participant "AlmacenarDocumentoUseCase" as UC
+participant "DocumentStorageOrchestrator" as OR
+participant "CabinetIndexResolutionPoint" as RP
+participant "SeedEnvelopeValidation" as SV
+participant "PolicyResolver" as PR
+participant "ProviderPolicyCatalog\n(appsettings)" as PC
+participant "ProviderResolver" as PVR
+participant "IStorageCabinetIndexProvider" as P
+participant "StorageValidationPipeline" as VP
+participant "StorageTransactionCoordinator" as TX
+
+FE -> C : POST /almacenamiento\nAlmacenarDocumentoRequest
+C -> UC : ExecuteAsync(request)
+UC -> UC : map CabinetIndexSeed\ninto command/context
+UC -> OR : ExecuteAsync(StorageContext)
+OR -> RP : ResolveAsync(context)
+
+alt CabinetIndexSeed ausente
+  RP -> RP : EffectiveCamposIndexacion\n= CamposIndexacion
+else CabinetIndexSeed presente
+  RP -> SV : Validate(context)
+  RP -> PR : Resolve(context)
+  PR -> PC : Resolve(ProviderKey, Version)
+  PC --> PR : StorageCabinetIndexProviderPolicy
+  PR --> RP : Policy
+  RP -> PVR : Resolve(policy)
+  PVR --> RP : provider unico
+  RP -> P : BuildAsync(ProviderExecutionContext)
+  P --> RP : StorageCabinetIndexResolution
+  RP -> RP : Validate resolution\nApply FieldOwnership\nBuild EffectiveCamposIndexacion
+end
+
+RP --> OR : CabinetIndexResolution?\nEffectiveCamposIndexacion
+OR -> VP : ValidateAsync(context)
+OR -> TX : ExecuteAsync(context)
+TX -> TX : consume EffectiveCamposIndexacion\n(no provider resolution)
+
+@enduml

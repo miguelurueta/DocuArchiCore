@@ -7,6 +7,7 @@ Documento de diagramas en formato UML compatible con PlantUML para publicacion t
 - Documento actualizado para cierre arquitectonico SCRUM-192.
 - Los diagramas reflejan el flujo objetivo implementado en StorageEngineV2 y su separacion DB/FS/XML con compensacion.
 - Riesgo residual fuera de diagrama funcional: cuando `StorageEngineV2=false` no hay fallback legacy operativo activo.
+- SCRUM-267 agrega el diagrama de resolucion `CabinetIndexSeed` antes de validacion, metadata, identidad y transaccion.
 
 ## 1) Diagrama de Casos de Uso
 ```plantuml
@@ -27,6 +28,27 @@ Usuario --> UC3
 Usuario --> UC4
 Usuario --> UC5
 Usuario --> UC6
+@enduml
+```
+
+## 1.1) Caso de Uso Cabinet Index Providers
+
+```plantuml
+@startuml
+left to right direction
+actor "Frontend / Modulo funcional" as Front
+rectangle "Storage Engine" {
+  usecase "Almacenar documento" as UC1
+  usecase "Enviar CabinetIndexSeed opcional" as UC2
+  usecase "Resolver policy configurada" as UC3
+  usecase "Ejecutar provider de indices" as UC4
+  usecase "Generar EffectiveCamposIndexacion" as UC5
+}
+Front --> UC1
+Front --> UC2
+UC2 --> UC3
+UC3 --> UC4
+UC4 --> UC5
 @enduml
 ```
 
@@ -1254,6 +1276,67 @@ Controller --> Frontend : JSON
 | Nombre de archivo | Viene del frontend, no de `DIG...`; se trunca a 120. |
 | Repositorio | Usa `DapperCrudEngine` + `QueryOptions`, con conexión y transacción activas. |
 | Temporales | `chunks` se limpian en `CompleteAsync`; la sesión completada se limpia post-consumo físico exitoso. |
+
+## 9) Diagrama de Secuencia Complementario (SCRUM-267)
+Fuente PlantUML:
+`Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/PlantUML/SCRUM-189/Sequence-SCRUM-267-CabinetIndexSeed.puml`
+
+```plantuml
+@startuml
+title SCRUM-267 - CabinetIndexSeed y Provider Resolution
+
+participant "Frontend" as FE
+participant "AlmacenamientoDocumentalController" as C
+participant "AlmacenarDocumentoUseCase" as UC
+participant "DocumentStorageOrchestrator" as OR
+participant "CabinetIndexResolutionPoint" as RP
+participant "SeedEnvelopeValidation" as SV
+participant "PolicyResolver" as PR
+participant "ProviderPolicyCatalog\n(appsettings)" as PC
+participant "ProviderResolver" as PVR
+participant "IStorageCabinetIndexProvider" as P
+participant "StorageValidationPipeline" as VP
+participant "StorageTransactionCoordinator" as TX
+
+FE -> C : POST /almacenamiento\nAlmacenarDocumentoRequest
+C -> UC : ExecuteAsync(request)
+UC -> UC : map CabinetIndexSeed\ninto command/context
+UC -> OR : ExecuteAsync(StorageContext)
+OR -> RP : ResolveAsync(context)
+
+alt CabinetIndexSeed ausente
+  RP -> RP : EffectiveCamposIndexacion\n= CamposIndexacion
+else CabinetIndexSeed presente
+  RP -> SV : Validate(context)
+  RP -> PR : Resolve(context)
+  PR -> PC : Resolve(ProviderKey, Version)
+  PC --> PR : StorageCabinetIndexProviderPolicy
+  PR --> RP : Policy
+  RP -> PVR : Resolve(policy)
+  PVR --> RP : provider unico
+  RP -> P : BuildAsync(ProviderExecutionContext)
+  P --> RP : StorageCabinetIndexResolution
+  RP -> RP : Validate resolution\nApply FieldOwnership\nBuild EffectiveCamposIndexacion
+end
+
+RP --> OR : CabinetIndexResolution?\nEffectiveCamposIndexacion
+OR -> VP : ValidateAsync(context)
+OR -> TX : ExecuteAsync(context)
+TX -> TX : consume EffectiveCamposIndexacion\n(no provider resolution)
+
+@enduml
+```
+
+### Cambios arquitectónicos SCRUM-267 reflejados
+
+| Punto | Descripción |
+|---|---|
+| Contrato | `AlmacenarDocumentoRequest.CabinetIndexSeed` es opcional. |
+| Catalogo | `ProviderKey + Version` se valida contra `StorageCabinetIndexProviders:Providers`. |
+| Anti-hardcode | `StorageCabinetIndexPolicyResolver` no contiene condiciones por provider. |
+| DI | Providers concretos se registran como `IStorageCabinetIndexProvider`. |
+| Pre-transacción | La resolucion ocurre antes de metadata, identidad y transacción. |
+| Fuente final | `StorageContext.EffectiveCamposIndexacion` es la fuente de indices para validacion/persistencia. |
 
 ## Nota de compatibilidad
 - Formato: `PlantUML`.
