@@ -1,0 +1,132 @@
+{
+  "ticket": "SCRUM-268",
+  "type": "technical-debt",
+  "implementedAt": "2026-06-11",
+  "scope": "Structural model reorganization for MiApp.Models GestorDocumental AlmacenamientoDocumental",
+  "zeroFunctionalChange": true,
+  "modelMoved": 45,
+  "namespaceChanged": 45,
+  "rootCsFilesRemaining": 0,
+  "existingFoldersPreserved": [
+    "CabinetIndexProviders",
+    "Enums",
+    "Exceptions",
+    "Expediente",
+    "ExpedienteXml",
+    "Inventario",
+    "Metadata",
+    "Physical",
+    "TemporaryUpload"
+  ],
+  "newFoldersCreated": [
+    "AnexosRespuesta",
+    "Compensation",
+    "Core",
+    "DiskQuota",
+    "Gabinete",
+    "Identity",
+    "IndiceElectronico",
+    "Naming",
+    "Options",
+    "Preindex",
+    "Validation",
+    "Workflow",
+    "Xml"
+  ],
+  "referencesUpdated": {
+    "MiApp.Models": true,
+    "MiApp.Services": true,
+    "MiApp.Repository": true,
+    "DocuArchi.Api": true,
+    "TramiteDiasVencimiento.Tests": true
+  },
+  "reflectionValidated": {
+    "validated": true,
+    "fullNameLookupFoundForMovedModels": false,
+    "propertyReflectionFound": true,
+    "propertyReflectionRisk": "Low; property names were not changed.",
+    "mitigation": "StorageModelContractTests validates public properties and JSON roundtrip for critical models."
+  },
+  "serializationValidated": {
+    "validated": true,
+    "jsonContractChanged": false,
+    "tests": [
+      "StorageModelContractTests"
+    ]
+  },
+  "autoMapperValidated": {
+    "validated": true,
+    "impactFound": false
+  },
+  "diValidated": {
+    "validated": true,
+    "impactFound": false
+  },
+  "buildsExecuted": [
+    {
+      "command": "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\MiApp.Models.csproj --no-restore",
+      "status": "passed",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\MiApp.Services.csproj --no-restore",
+      "status": "passed",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "command": "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore",
+      "status": "passed",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "testsExecuted": [
+    {
+      "command": "dotnet test D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageModelContractTests\"",
+      "status": "passed",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "dotnet test D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageEngine|FullyQualifiedName~StorageTransactionCoordinator|FullyQualifiedName~StorageValidationPipeline|FullyQualifiedName~StorageContext\"",
+      "status": "passed",
+      "passed": 62,
+      "failed": 0,
+      "skipped": 2,
+      "skipReason": "Existing Docker environment dependent parity tests."
+    }
+  ],
+  "e2e": {
+    "status": "passed",
+    "fixture": "Tools/e2e-agent/fixtures/scrum-267-storage-without-cabinet-index-seed.inputs.json",
+    "binaryFixture": "smallPdf",
+    "reportJson": "Tools/e2e-agent/reports/api-e2e-auto-20260611T235820Z-almacenamiento/api-e2e-auto-20260611T235820Z.summary.json",
+    "reportHtml": "Tools/e2e-agent/reports/api-e2e-auto-20260611T235820Z-almacenamiento/api-e2e-auto-20260611T235820Z.report.html",
+    "steps": {
+      "login": "passed",
+      "uploadInit": 200,
+      "uploadChunk": 200,
+      "status": 200,
+      "complete": 200,
+      "storagePost": 200,
+      "cleanup": "passed"
+    }
+  },
+  "risks": [
+    {
+      "risk": "Namespace references broken in consumers",
+      "mitigation": "Cross-repo builds and focused tests passed."
+    },
+    {
+      "risk": "JSON contract regression",
+      "mitigation": "Public property and JSON roundtrip tests added."
+    },
+    {
+      "risk": "Reflection by full type name",
+      "mitigation": "No full-name lookup found for moved models."
+    }
+  ]
+}
