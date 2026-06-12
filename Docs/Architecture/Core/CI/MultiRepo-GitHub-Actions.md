@@ -202,7 +202,7 @@ Accion:
 
 - no usar `url.insteadOf` para inyectar tokens en GitHub Actions;
 - autenticar con `http.https://github.com/.extraheader`;
-- configurar checkout con `persist-credentials: false` para evitar doble header `Authorization`;
+- limpiar el `http.https://github.com/.extraheader` local que deja `actions/checkout` antes de configurar el header global;
 - mantener las URLs remotas iguales al catalogo OPSXJ;
 - normalizar `DocuArchiCore` a `https://github.com/miguelurueta/DocuArchiCore.git` antes de `workspace:reconstruct`.
 
