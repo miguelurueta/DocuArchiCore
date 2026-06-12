@@ -43,14 +43,15 @@ Docs/Architecture/Core/CI/GitHub-Branch-Protection-Guide.md
 Cuando el PR pertenece a `DocuArchiCore`, el workflow:
 
 1. hace checkout de `DocuArchiCore` usando el SHA del PR;
-2. valida que exista `MULTIREPO_READ_TOKEN`;
-3. instala .NET `10.0.x`;
-4. instala Node.js `22`;
-5. configura acceso privado a repos hermanos usando `MULTIREPO_READ_TOKEN` mediante `http.extraheader`;
-6. ejecuta reconstruccion de workspace;
-7. ejecuta restore;
-8. ejecuta build;
-9. publica artifacts de reportes.
+2. normaliza `origin` de `DocuArchiCore` a la URL canonica del catalogo OPSXJ;
+3. valida que exista `MULTIREPO_READ_TOKEN`;
+4. instala .NET `10.0.x`;
+5. instala Node.js `22`;
+6. configura acceso privado a repos hermanos usando `MULTIREPO_READ_TOKEN` mediante `http.extraheader`;
+7. ejecuta reconstruccion de workspace;
+8. ejecuta restore;
+9. ejecuta build;
+10. publica artifacts de reportes.
 
 ## Flujo en Repos Satelite
 
@@ -201,7 +202,8 @@ Accion:
 
 - no usar `url.insteadOf` para inyectar tokens en GitHub Actions;
 - autenticar con `http.https://github.com/.extraheader`;
-- mantener las URLs remotas iguales al catalogo OPSXJ.
+- mantener las URLs remotas iguales al catalogo OPSXJ;
+- normalizar `DocuArchiCore` a `https://github.com/miguelurueta/DocuArchiCore.git` antes de `workspace:reconstruct`.
 
 ### Falta DocuArchiCore.Abstractions
 

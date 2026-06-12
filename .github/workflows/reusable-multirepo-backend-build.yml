@@ -51,6 +51,12 @@ jobs:
           token: ${{ secrets.MULTIREPO_READ_TOKEN || github.token }}
           fetch-depth: 0
 
+      - name: Normalize DocuArchiCore origin
+        shell: pwsh
+        run: |
+          git -C DocuArchiCore remote set-url origin https://github.com/miguelurueta/DocuArchiCore.git
+          git -C DocuArchiCore remote get-url origin
+
       - name: Validate multi-repo read token
         shell: pwsh
         run: |
