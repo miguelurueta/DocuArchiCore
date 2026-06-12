@@ -48,8 +48,15 @@ jobs:
           repository: miguelurueta/DocuArchiCore
           ref: ${{ inputs.changed_repo == 'DocuArchiCore' && inputs.changed_ref || 'main' }}
           path: DocuArchiCore
-          token: ${{ secrets.MULTIREPO_READ_TOKEN }}
+          token: ${{ secrets.MULTIREPO_READ_TOKEN || github.token }}
           fetch-depth: 0
+
+      - name: Validate multi-repo read token
+        shell: pwsh
+        run: |
+          if ("${{ secrets.MULTIREPO_READ_TOKEN }}" -eq "") {
+            throw "Missing GitHub Actions secret MULTIREPO_READ_TOKEN. Configure it with read access to every backend repository before enabling this workflow as a required check."
+          }
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4

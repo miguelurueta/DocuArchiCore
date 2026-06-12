@@ -43,13 +43,14 @@ Docs/Architecture/Core/CI/GitHub-Branch-Protection-Guide.md
 Cuando el PR pertenece a `DocuArchiCore`, el workflow:
 
 1. hace checkout de `DocuArchiCore` usando el SHA del PR;
-2. instala .NET `10.0.x`;
-3. instala Node.js `22`;
-4. configura acceso privado a repos hermanos usando `MULTIREPO_READ_TOKEN`;
-5. ejecuta reconstruccion de workspace;
-6. ejecuta restore;
-7. ejecuta build;
-8. publica artifacts de reportes.
+2. valida que exista `MULTIREPO_READ_TOKEN`;
+3. instala .NET `10.0.x`;
+4. instala Node.js `22`;
+5. configura acceso privado a repos hermanos usando `MULTIREPO_READ_TOKEN`;
+6. ejecuta reconstruccion de workspace;
+7. ejecuta restore;
+8. ejecuta build;
+9. publica artifacts de reportes.
 
 ## Flujo en Repos Satelite
 
@@ -175,6 +176,7 @@ Estos artifacts permiten diagnosticar fallos de reconstruccion, restore, build o
 Sintoma:
 
 ```text
+Missing GitHub Actions secret MULTIREPO_READ_TOKEN
 Repository not found
 Authentication failed
 Resource not accessible by integration
