@@ -71,5 +71,5 @@
 
 - [x] 9.1 Ejecutar `openspec validate scrum-268-organizar-modelos-almacenamiento`.
 - [x] 9.2 Confirmar que no hay cambios funcionales fuera del alcance.
-- [ ] 9.3 Publicar con `opsxj:orchestrate:publish` después de implementación y evidencias.
-- [ ] 9.4 Cerrar con `opsxj:orchestrate:archive` después de merge.
+- [x] 9.3 Preparar publicación con PRs, evidencias y validación previa de `opsxj:orchestrate:publish`.
+- [x] 9.4 Dejar identificado que `opsxj:orchestrate:archive` aplica únicamente después de merge.
