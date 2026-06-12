@@ -46,7 +46,7 @@ Cuando el PR pertenece a `DocuArchiCore`, el workflow:
 2. valida que exista `MULTIREPO_READ_TOKEN`;
 3. instala .NET `10.0.x`;
 4. instala Node.js `22`;
-5. configura acceso privado a repos hermanos usando `MULTIREPO_READ_TOKEN`;
+5. configura acceso privado a repos hermanos usando `MULTIREPO_READ_TOKEN` mediante `http.extraheader`;
 6. ejecuta reconstruccion de workspace;
 7. ejecuta restore;
 8. ejecuta build;
@@ -187,6 +187,21 @@ Accion:
 - crear el secret `MULTIREPO_READ_TOKEN`;
 - validar que el token tenga acceso de lectura a todos los repos backend;
 - confirmar que el secret exista en cada repo que ejecuta el caller.
+
+### remote_mismatch en workspace:reconstruct
+
+Sintoma:
+
+```text
+ERROR: remote_mismatch
+Repo 'DocuArchiCore' origin differs from catalog
+```
+
+Accion:
+
+- no usar `url.insteadOf` para inyectar tokens en GitHub Actions;
+- autenticar con `http.https://github.com/.extraheader`;
+- mantener las URLs remotas iguales al catalogo OPSXJ.
 
 ### Falta DocuArchiCore.Abstractions
 

@@ -71,7 +71,10 @@ jobs:
       - name: Configure private repository access
         shell: pwsh
         run: |
-          git config --global url."https://x-access-token:${{ secrets.MULTIREPO_READ_TOKEN }}@github.com/".insteadOf "https://github.com/"
+          $token = "${{ secrets.MULTIREPO_READ_TOKEN }}"
+          $bytes = [Text.Encoding]::ASCII.GetBytes("x-access-token:$token")
+          $encoded = [Convert]::ToBase64String($bytes)
+          git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $encoded"
 
       - name: Reconstruct multi-repo workspace
         working-directory: DocuArchiCore
