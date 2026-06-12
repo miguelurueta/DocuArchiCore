@@ -1,0 +1,46 @@
+# Copy this file to: .github/workflows/multirepo-backend-build.yml
+# Replace <REPO_NAME> with the exact GitHub repository name that owns the workflow.
+#
+# Valid backend repository names:
+# - DocuArchi.Api
+# - DocuArchiCore.Abstractions
+# - MiApp.DTOs
+# - MiApp.Models
+# - MiApp.Repository
+# - MiApp.Services
+#
+# Example for DocuArchi.Api:
+#   changed_repo: DocuArchi.Api
+#
+# Example for MiApp.Services:
+#   changed_repo: MiApp.Services
+
+name: Multi Repo Backend Build
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: Run .NET tests after build.
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  multirepo-build:
+    uses: miguelurueta/DocuArchiCore/.github/workflows/reusable-multirepo-backend-build.yml@main
+    with:
+      changed_repo: <REPO_NAME>
+      changed_ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      run_tests: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests || false }}
+    secrets:
+      MULTIREPO_READ_TOKEN: ${{ secrets.MULTIREPO_READ_TOKEN }}
