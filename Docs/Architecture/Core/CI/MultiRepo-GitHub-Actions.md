@@ -75,24 +75,25 @@ y reemplazar:
 
 por el nombre exacto del repo, por ejemplo:
 
-```yaml
-changed_repo: MiApp.Services
+```powershell
+$changedRepo = "MiApp.Services"
 ```
 
-El caller satelite invoca:
+El workflow satelite es autocontenido. No invoca el reusable workflow privado de `DocuArchiCore` porque GitHub puede bloquear reusable workflows privados entre repos segun plan/configuracion:
 
 ```text
-miguelurueta/DocuArchiCore/.github/workflows/reusable-multirepo-backend-build.yml@main
+workflow was not found
+See https://docs.github.com/actions/learn-github-actions/reusing-workflows#access-to-reusable-workflows
 ```
 
-con:
+El satelite ejecuta el mismo contrato operativo:
 
 ```text
 changed_repo = repo satelite del PR
 changed_ref = SHA del PR o push
 ```
 
-Luego el workflow reusable reconstruye el workspace, cambia solo el repo satelite afectado al SHA del PR y deja los demas repos en `main`.
+Luego reconstruye el workspace, cambia solo el repo satelite afectado al SHA del PR y deja los demas repos en `main`.
 
 ## Comando OPSXJ Usado
 
@@ -126,7 +127,7 @@ Esto valida referencias entre proyectos, paquetes, compilacion C# y coherencia b
 
 ## Pruebas Reales
 
-El reusable workflow tiene el input opcional:
+El workflow tiene el input opcional:
 
 ```yaml
 run_tests: true
@@ -248,6 +249,10 @@ Accion:
 
 ## Regla Futura
 
-Todo repo backend debe tener un caller de este reusable workflow antes de activar branch protection.
+Todo repo backend debe tener el workflow multi-repo antes de activar branch protection.
 
-Ningun repo satelite debe implementar su propio build integrado paralelo mientras exista este contrato oficial. Si requiere parametros adicionales, debe proponerse un cambio al reusable workflow de `DocuArchiCore`.
+`DocuArchiCore` mantiene el reusable workflow y su caller local.
+
+Los repos satelite deben usar la plantilla autocontenida mientras los reusable workflows privados entre repos no esten habilitados por plan/configuracion de GitHub.
+
+Ningun repo satelite debe implementar un build integrado con contrato distinto. Si requiere parametros adicionales, debe proponerse un cambio al contrato oficial y reflejarse tanto en el reusable de `DocuArchiCore` como en la plantilla satelite.

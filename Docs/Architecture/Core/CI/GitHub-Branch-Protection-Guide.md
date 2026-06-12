@@ -43,6 +43,14 @@ Actions
 New repository secret
 ```
 
+Alternativa por CLI, sin guardar el token en disco:
+
+```powershell
+.\Tools\github\set-multirepo-read-token.ps1
+```
+
+El script solicita el token como entrada segura y lo configura en todos los repos backend.
+
 Reglas:
 
 - no usar tokens personales con permisos amplios si existe alternativa fine-grained;
@@ -50,9 +58,29 @@ Reglas:
 - rotar el token si cambia el equipo responsable;
 - validar que incluya todos los repos backend, incluido `DocuArchiCore.Abstractions`.
 
-## Permitir Reusable Workflows
+## Reusable Workflows Privados
 
-Si GitHub bloquea el uso del workflow reusable desde repos privados, revisar:
+`DocuArchiCore` usa un reusable workflow interno.
+
+Los repos satelite deben usar la plantilla autocontenida:
+
+```text
+Docs/Architecture/Core/CI/Templates/satellite-multirepo-backend-build.yml
+```
+
+Motivo:
+
+```text
+GitHub puede bloquear reusable workflows privados entre repos segun plan/configuracion.
+```
+
+Sintoma:
+
+```text
+workflow was not found
+```
+
+Si en el futuro se habilita reusable workflow access entre repos privados, revisar:
 
 ```text
 Settings
@@ -68,11 +96,13 @@ Workflow permissions
 Access to reusable workflows
 ```
 
-La organizacion o repos deben permitir que los repos satelite invoquen:
+La organizacion o repos deberian permitir que los repos satelite invoquen:
 
 ```text
 miguelurueta/DocuArchiCore/.github/workflows/reusable-multirepo-backend-build.yml@main
 ```
+
+Mientras eso no este disponible, no usar callers cross-repo.
 
 ## Instalacion en DocuArchiCore
 
@@ -117,12 +147,12 @@ por el repo exacto.
 
 Ejemplos:
 
-```yaml
-changed_repo: DocuArchi.Api
+```powershell
+$changedRepo = "DocuArchi.Api"
 ```
 
-```yaml
-changed_repo: MiApp.Services
+```powershell
+$changedRepo = "MiApp.Services"
 ```
 
 ## Branch Protection

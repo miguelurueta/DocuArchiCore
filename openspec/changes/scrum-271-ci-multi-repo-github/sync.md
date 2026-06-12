@@ -12,21 +12,28 @@ Use this template at the start of each Jira ticket (`SCRUM-271`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/344 | pending | in_review |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
+| DocuArchi.Api | yes | implementation_required | workflow satelite autocontenido instalado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | secret_pending |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central y reusable/local workflow | done | https://github.com/miguelurueta/DocuArchiCore/pull/344 | pending | merged |
+| DocuArchiCore.Abstractions | yes | implementation_required | workflow satelite autocontenido instalado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | secret_pending |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | workflow satelite autocontenido instalado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | secret_pending |
+| MiApp.Services | yes | implementation_required | workflow satelite autocontenido instalado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | secret_pending |
+| MiApp.Repository | yes | implementation_required | workflow satelite autocontenido instalado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | secret_pending |
+| MiApp.Models | yes | implementation_required | workflow satelite autocontenido instalado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | secret_pending |
 
 ## Operating Rule
 
 Run `opsxj:new SCRUM-271` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
+Only repos marked `implementation_required` should open branch/commit/PR unless the required change is an infrastructure bootstrap committed directly before branch protection exists.
 Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
 Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+
+## Current Residual Configuration
+
+- Satellite workflows were installed directly on `main` because branch protection was not yet available.
+- Satellite runs currently fail at `Validate multi-repo read token` until `MULTIREPO_READ_TOKEN` exists in each satellite repo.
+- Branch protection API returned `403` for private repositories: `Upgrade to GitHub Pro or make this repository public to enable this feature`.
+- Once the plan/configuration supports branch protection, require check `multirepo-build / Multi Repo Backend Build` on every backend repo.
 
 ## Typical API Change Pattern
 

@@ -35,7 +35,7 @@
 - [x] 4.2 Documentar placeholder `<REPO_NAME>`.
 - [x] 4.3 Incluir ejemplo para `DocuArchi.Api`.
 - [x] 4.4 Incluir ejemplo para `MiApp.Services`.
-- [x] 4.5 Asegurar que el caller use `miguelurueta/DocuArchiCore/.github/workflows/reusable-multirepo-backend-build.yml@main`.
+- [x] 4.5 Documentar que los repos satelite usan workflow autocontenido cuando GitHub bloquea reusable workflows privados entre repos.
 
 ## 5. Documentation
 
@@ -59,22 +59,22 @@
 
 ## 7. GitHub Configuration
 
-- [ ] 7.1 Crear/configurar secret `MULTIREPO_READ_TOKEN` en `DocuArchiCore`.
+- [x] 7.1 Crear/configurar secret `MULTIREPO_READ_TOKEN` en `DocuArchiCore`.
 - [ ] 7.2 Configurar `MULTIREPO_READ_TOKEN` en repos satelite cuando se copien callers.
-- [ ] 7.3 Activar branch protection en `DocuArchiCore/main`.
-- [ ] 7.4 Activar branch protection en `DocuArchi.Api/main`.
-- [ ] 7.5 Activar branch protection en `DocuArchiCore.Abstractions/main`.
-- [ ] 7.6 Activar branch protection en `MiApp.DTOs/main`.
-- [ ] 7.7 Activar branch protection en `MiApp.Models/main`.
-- [ ] 7.8 Activar branch protection en `MiApp.Repository/main`.
-- [ ] 7.9 Activar branch protection en `MiApp.Services/main`.
+- [ ] 7.3 Activar branch protection en `DocuArchiCore/main` cuando el plan GitHub lo permita.
+- [ ] 7.4 Activar branch protection en `DocuArchi.Api/main` cuando el plan GitHub lo permita.
+- [ ] 7.5 Activar branch protection en `DocuArchiCore.Abstractions/main` cuando el plan GitHub lo permita.
+- [ ] 7.6 Activar branch protection en `MiApp.DTOs/main` cuando el plan GitHub lo permita.
+- [ ] 7.7 Activar branch protection en `MiApp.Models/main` cuando el plan GitHub lo permita.
+- [ ] 7.8 Activar branch protection en `MiApp.Repository/main` cuando el plan GitHub lo permita.
+- [ ] 7.9 Activar branch protection en `MiApp.Services/main` cuando el plan GitHub lo permita.
 
 ## 8. Real GitHub Tests
 
-- [ ] 8.1 Ejecutar `workflow_dispatch` real en `DocuArchiCore`.
-- [ ] 8.2 Validar que el run de `DocuArchiCore` reconstruye todos los repos y compila `DocuArchiCore.sln`.
+- [x] 8.1 Ejecutar run real en `DocuArchiCore`.
+- [x] 8.2 Validar que el run de `DocuArchiCore` reconstruye todos los repos y compila `DocuArchiCore.sln`.
 - [ ] 8.3 Crear PR o draft PR real en `DocuArchiCore` con cambio inocuo y validar check.
-- [ ] 8.4 Copiar caller a un repo satelite critico, minimo `MiApp.Services`.
+- [x] 8.4 Instalar workflow satelite en todos los repos backend.
 - [ ] 8.5 Crear PR o draft PR real en `MiApp.Services` con cambio inocuo y validar check integrado.
 - [ ] 8.6 Confirmar en logs que `MiApp.Services` usa la rama/SHA del PR.
 - [ ] 8.7 Confirmar en logs que repos hermanos usan `main`.
@@ -85,7 +85,7 @@
 
 ## 9. Evidence And Closure
 
-- [ ] 9.1 Registrar URL del run `workflow_dispatch` de `DocuArchiCore`.
+- [x] 9.1 Registrar URL del run real de `DocuArchiCore`.
 - [ ] 9.2 Registrar URL del PR/draft PR de `DocuArchiCore`.
 - [ ] 9.3 Registrar URL del PR/draft PR satelite.
 - [ ] 9.4 Registrar evidencia del fallo controlado.

@@ -1,6 +1,12 @@
 param(
     [string[]] $Repositories = @(
-        "miguelurueta/DocuArchiCore"
+        "miguelurueta/DocuArchiCore",
+        "miguelurueta/DocuArchi.Api",
+        "miguelurueta/DocuArchiCore.Abstractions",
+        "miguelurueta/MiApp.DTOs",
+        "miguelurueta/MiApp.Models",
+        "miguelurueta/MiApp.Repository",
+        "miguelurueta/MiApp.Services"
     ),
 
     [string] $SecretName = "MULTIREPO_READ_TOKEN"
