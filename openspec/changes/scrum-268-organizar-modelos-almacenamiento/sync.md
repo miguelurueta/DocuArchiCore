@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-268`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | actualizar referencias/usings si los modelos movidos son usados por API, validar build API y E2E | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/137 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central, pruebas, fixtures E2E y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/343 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | validar que no cambian DTOs publicos ni contratos JSON; sin diff esperado salvo evidencia documental | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | actualizar referencias/usings por namespaces nuevos y ejecutar pruebas focales StorageEngine | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | actualizar referencias/usings si repositorios consumen modelos movidos y validar build | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | mover modelos raiz, alinear namespaces, agregar contract tests y documentar matriz de migracion | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/91 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/176 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/101 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/68 | pending | in_review |
 
 ## Operating Rule
 
