@@ -1,0 +1,233 @@
+# CI Multi-Repo Backend en GitHub Actions
+
+## Objetivo
+
+El objetivo del CI multi-repo es impedir que un cambio en cualquier repo backend rompa la compilacion integrada de `DocuArchiCore.sln`.
+
+El contrato oficial es:
+
+```text
+repo del PR o push = changed_repo en la rama/SHA del cambio
+repos hermanos = main
+workspace = reconstruido por OPSXJ
+gate = dotnet restore + dotnet build
+```
+
+## Repositorios Cubiertos
+
+El flujo backend cubre los repos que intervienen en la solucion integrada:
+
+```text
+DocuArchiCore
+DocuArchi.Api
+DocuArchiCore.Abstractions
+MiApp.DTOs
+MiApp.Models
+MiApp.Repository
+MiApp.Services
+```
+
+## Archivos Oficiales
+
+```text
+.github/workflows/reusable-multirepo-backend-build.yml
+.github/workflows/multirepo-backend-build.yml
+Docs/Architecture/Core/CI/Templates/satellite-multirepo-backend-build.yml
+Docs/Architecture/Core/CI/GitHub-Branch-Protection-Guide.md
+```
+
+## Flujo en DocuArchiCore
+
+`DocuArchiCore` contiene el reusable workflow y su caller local.
+
+Cuando el PR pertenece a `DocuArchiCore`, el workflow:
+
+1. hace checkout de `DocuArchiCore` usando el SHA del PR;
+2. instala .NET `10.0.x`;
+3. instala Node.js `22`;
+4. configura acceso privado a repos hermanos usando `MULTIREPO_READ_TOKEN`;
+5. ejecuta reconstruccion de workspace;
+6. ejecuta restore;
+7. ejecuta build;
+8. publica artifacts de reportes.
+
+## Flujo en Repos Satelite
+
+Cada repo satelite debe copiar el template:
+
+```text
+Docs/Architecture/Core/CI/Templates/satellite-multirepo-backend-build.yml
+```
+
+hacia:
+
+```text
+.github/workflows/multirepo-backend-build.yml
+```
+
+y reemplazar:
+
+```text
+<REPO_NAME>
+```
+
+por el nombre exacto del repo, por ejemplo:
+
+```yaml
+changed_repo: MiApp.Services
+```
+
+El caller satelite invoca:
+
+```text
+miguelurueta/DocuArchiCore/.github/workflows/reusable-multirepo-backend-build.yml@main
+```
+
+con:
+
+```text
+changed_repo = repo satelite del PR
+changed_ref = SHA del PR o push
+```
+
+Luego el workflow reusable reconstruye el workspace, cambia solo el repo satelite afectado al SHA del PR y deja los demas repos en `main`.
+
+## Comando OPSXJ Usado
+
+El workflow ejecuta:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
+  -WorkspaceRoot "${{ github.workspace }}" `
+  -SyncMode fetch `
+  -SkipApiValidation `
+  -NonInteractive
+```
+
+Notas:
+
+- `-WorkspaceRoot` apunta al workspace efimero de GitHub Actions.
+- `-SyncMode fetch` permite traer repos hermanos desde GitHub.
+- `-SkipApiValidation` evita exigir Swagger durante el gate de compilacion.
+- `-NonInteractive` elimina pasos manuales.
+
+## Contrato de Build
+
+El gate obligatorio ejecuta:
+
+```powershell
+dotnet restore DocuArchiCore.sln
+dotnet build DocuArchiCore.sln --configuration Release --no-restore
+```
+
+Esto valida referencias entre proyectos, paquetes, compilacion C# y coherencia basica de la solucion integrada.
+
+## Pruebas Reales
+
+El reusable workflow tiene el input opcional:
+
+```yaml
+run_tests: true
+```
+
+Cuando se activa desde `workflow_dispatch`, ejecuta:
+
+```powershell
+dotnet test DocuArchiCore.sln --configuration Release --no-build --logger trx --results-directory TestResults
+```
+
+Por defecto queda en `false` para no bloquear la primera adopcion por pruebas que dependan de ambiente, datos, secretos o servicios externos. Si una suite queda estable para CI, debe activarse progresivamente desde el caller correspondiente.
+
+## E2E Fuera de Alcance
+
+`Tools/e2e-agent` queda fuera de alcance de esta fase.
+
+Motivo:
+
+- el objetivo inmediato es evitar merges que rompan restore/build multi-repo;
+- E2E puede requerir datos, servicios, puertos, secretos o ambiente funcional completo;
+- mezclar E2E en el primer gate aumenta el riesgo de falsos negativos.
+
+La incorporacion de E2E debe hacerse como cambio posterior, con ambiente controlado y criterio de estabilidad propio.
+
+## Artifacts
+
+El workflow publica artifacts con `if: always()`:
+
+```text
+multirepo-build-reports
+```
+
+Contenido esperado:
+
+```text
+DocuArchiCore/Tools/jira-open/.opsxj/reports/*.json
+DocuArchiCore/TestResults/*.trx
+**/TestResults/*.trx
+```
+
+Estos artifacts permiten diagnosticar fallos de reconstruccion, restore, build o pruebas sin depender solo del log plano de GitHub Actions.
+
+## Troubleshooting
+
+### Falta MULTIREPO_READ_TOKEN
+
+Sintoma:
+
+```text
+Repository not found
+Authentication failed
+Resource not accessible by integration
+```
+
+Accion:
+
+- crear el secret `MULTIREPO_READ_TOKEN`;
+- validar que el token tenga acceso de lectura a todos los repos backend;
+- confirmar que el secret exista en cada repo que ejecuta el caller.
+
+### Falta DocuArchiCore.Abstractions
+
+Sintoma:
+
+```text
+NU1104: Unable to find project DocuArchiCore.Abstractions.csproj
+```
+
+Accion:
+
+- confirmar que el repo existe en GitHub;
+- confirmar que contiene `DocuArchiCore.Abstractions.csproj`;
+- confirmar que `workspace:reconstruct` lo materializa en el workspace.
+
+### Falla workspace:reconstruct
+
+Accion:
+
+- revisar artifact `workspace-reconstruction-report.json`;
+- revisar si el repo esperado quedo en `main`;
+- revisar acceso del token;
+- revisar version de catalogo OPSXJ.
+
+### Falla dotnet restore
+
+Accion:
+
+- revisar `ProjectReference`;
+- revisar paquetes privados;
+- revisar SDK instalado;
+- revisar rutas relativas entre repos.
+
+### Falla dotnet build
+
+Accion:
+
+- validar que el cambio compile integrado;
+- confirmar que el repo afectado usa el SHA del PR;
+- confirmar que los repos hermanos estan en `main`.
+
+## Regla Futura
+
+Todo repo backend debe tener un caller de este reusable workflow antes de activar branch protection.
+
+Ningun repo satelite debe implementar su propio build integrado paralelo mientras exista este contrato oficial. Si requiere parametros adicionales, debe proponerse un cambio al reusable workflow de `DocuArchiCore`.

@@ -1,0 +1,145 @@
+name: Reusable Multi Repo Backend Build
+
+on:
+  workflow_call:
+    inputs:
+      changed_repo:
+        description: Repository that owns the pull request or pushed change.
+        required: true
+        type: string
+      changed_ref:
+        description: Branch, tag, or commit SHA to validate for changed_repo.
+        required: false
+        type: string
+        default: main
+      dotnet_version:
+        description: .NET SDK version used by the backend solution.
+        required: false
+        type: string
+        default: 10.0.x
+      node_version:
+        description: Node.js version used by OPSXJ tooling.
+        required: false
+        type: string
+        default: "22"
+      run_tests:
+        description: Run .NET tests after build.
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      MULTIREPO_READ_TOKEN:
+        description: Fine-grained token with read access to every backend repository.
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  multirepo-build:
+    name: Multi Repo Backend Build
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout DocuArchiCore
+        uses: actions/checkout@v4
+        with:
+          repository: miguelurueta/DocuArchiCore
+          ref: ${{ inputs.changed_repo == 'DocuArchiCore' && inputs.changed_ref || 'main' }}
+          path: DocuArchiCore
+          token: ${{ secrets.MULTIREPO_READ_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ inputs.dotnet_version }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node_version }}
+
+      - name: Configure private repository access
+        shell: pwsh
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.MULTIREPO_READ_TOKEN }}@github.com/".insteadOf "https://github.com/"
+
+      - name: Reconstruct multi-repo workspace
+        working-directory: DocuArchiCore
+        shell: pwsh
+        run: |
+          npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
+            -WorkspaceRoot "${{ github.workspace }}" `
+            -SyncMode fetch `
+            -SkipApiValidation `
+            -NonInteractive
+
+      - name: Checkout changed satellite repository ref
+        if: ${{ inputs.changed_repo != 'DocuArchiCore' }}
+        shell: pwsh
+        run: |
+          $repo = "${{ inputs.changed_repo }}"
+          $ref = "${{ inputs.changed_ref }}"
+          $repoPath = Join-Path "${{ github.workspace }}" $repo
+
+          if (-not (Test-Path (Join-Path $repoPath ".git"))) {
+            throw "Changed repository was not materialized by workspace reconstruction: $repoPath"
+          }
+
+          git -C $repoPath fetch origin $ref --depth=1
+          git -C $repoPath checkout --detach FETCH_HEAD
+          git -C $repoPath log -1 --oneline
+
+      - name: Print reconstructed repository heads
+        shell: pwsh
+        run: |
+          $repos = @(
+            "DocuArchiCore",
+            "DocuArchi.Api",
+            "DocuArchiCore.Abstractions",
+            "MiApp.DTOs",
+            "MiApp.Models",
+            "MiApp.Repository",
+            "MiApp.Services"
+          )
+
+          foreach ($repo in $repos) {
+            $repoPath = Join-Path "${{ github.workspace }}" $repo
+            if (Test-Path (Join-Path $repoPath ".git")) {
+              Write-Host "## $repo"
+              git -C $repoPath status --short --branch
+              git -C $repoPath log -1 --oneline
+            }
+            else {
+              Write-Host "## $repo not found"
+            }
+          }
+
+      - name: Restore backend solution
+        working-directory: DocuArchiCore
+        shell: pwsh
+        run: dotnet restore DocuArchiCore.sln
+
+      - name: Build backend solution
+        working-directory: DocuArchiCore
+        shell: pwsh
+        run: dotnet build DocuArchiCore.sln --configuration Release --no-restore
+
+      - name: Test backend solution
+        if: ${{ inputs.run_tests }}
+        working-directory: DocuArchiCore
+        shell: pwsh
+        run: dotnet test DocuArchiCore.sln --configuration Release --no-build --logger trx --results-directory TestResults
+
+      - name: Upload validation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multirepo-build-reports
+          if-no-files-found: ignore
+          path: |
+            DocuArchiCore/Tools/jira-open/.opsxj/reports/*.json
+            DocuArchiCore/TestResults/*.trx
+            **/TestResults/*.trx
