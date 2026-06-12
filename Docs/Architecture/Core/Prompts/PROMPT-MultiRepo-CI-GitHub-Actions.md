@@ -364,6 +364,20 @@ como validacion minima bloqueante.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+ALCANCE DE ESTA FASE:
+
+```text
+No incluir Tools/e2e-agent en este ticket.
+```
+
+Razon:
+
+```text
+Este CI gobierna restauracion multi-repo, ProjectReference, restore y build integrado.
+Los E2E requieren API levantada, base de datos, secrets, usuarios de prueba y datos semilla.
+Se dejan fuera para evitar fragilidad inicial del gate obligatorio.
+```
+
 Si el repo tiene tests disponibles y restaurables en CI, ejecutar:
 
 ```powershell
@@ -382,6 +396,127 @@ plan posterior para test suites focales
 ```
 
 No ocultar fallos de tests si se ejecutan.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## PRUEBAS REALES OBLIGATORIAS EN GITHUB
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ademas de validar YAML localmente, se deben ejecutar pruebas reales en GitHub.
+
+Estas pruebas son obligatorias antes de considerar cerrado el cambio.
+
+### 1. Workflow dispatch real en DocuArchiCore
+
+Ejecutar manualmente:
+
+```text
+DocuArchiCore
+Actions
+Multi Repo Backend Build
+Run workflow
+branch: main
+```
+
+Validar:
+
+- el workflow inicia correctamente
+- configura .NET
+- configura Node
+- configura token para repos privados
+- reconstruye workspace multi-repo
+- encuentra todos los repos obligatorios
+- encuentra `DocuArchiCore.Abstractions.csproj`
+- ejecuta `dotnet restore`
+- ejecuta `dotnet build`
+- publica artifacts de diagnostico
+
+### 2. PR real o draft PR en DocuArchiCore
+
+Crear un PR real o draft PR con un cambio inocuo de documentacion.
+
+Validar:
+
+- se dispara `pull_request`
+- `changed_repo = DocuArchiCore`
+- se usa la rama/SHA del PR para `DocuArchiCore`
+- repos hermanos se reconstruyen desde `main`
+- build integrado pasa
+- artifacts quedan disponibles
+
+### 3. PR real o draft PR en un repo satelite
+
+Usar como minimo un repo satelite critico:
+
+```text
+MiApp.Services
+```
+
+Crear PR real o draft PR con un cambio inocuo de documentacion o comentario no funcional.
+
+Validar:
+
+- se dispara el caller del repo satelite
+- llama el reusable de `DocuArchiCore`
+- `changed_repo = MiApp.Services`
+- se usa la rama/SHA del PR para `MiApp.Services`
+- `DocuArchiCore`, `DocuArchi.Api`, `MiApp.Models`, `MiApp.DTOs`, `MiApp.Repository` y `DocuArchiCore.Abstractions` usan `main`
+- build integrado de `DocuArchiCore.sln` pasa
+
+### 4. Validacion de fallo controlado por ProjectReference
+
+Crear una rama temporal de prueba.
+
+Introducir un cambio controlado que rompa un `ProjectReference`, por ejemplo apuntar temporalmente a un `.csproj` inexistente.
+
+Validar:
+
+- el workflow falla
+- el log muestra fallo de restore/build por referencia invalida
+- artifacts de diagnostico se publican
+- el PR queda bloqueado por status check fallido
+
+Luego revertir el cambio en la rama de prueba.
+
+PROHIBIDO:
+
+- mergear la rama de fallo controlado
+- dejar el `ProjectReference` roto
+- hacer push de secretos o rutas locales
+
+### 5. Validacion de branch protection
+
+Despues de configurar branch protection:
+
+Validar en cada repo protegido:
+
+- GitHub exige PR antes de merge
+- GitHub exige status check exitoso
+- GitHub bloquea merge si `Multi Repo Backend Build` falla
+- GitHub permite merge cuando el check pasa
+
+Required check esperado:
+
+```text
+Multi Repo Backend Build / multirepo-build
+```
+
+Si GitHub muestra otro nombre exacto, documentarlo en la guia.
+
+### 6. Evidencia obligatoria
+
+Documentar en el entregable final:
+
+```text
+workflow run URL DocuArchiCore workflow_dispatch
+PR URL DocuArchiCore
+PR URL repo satelite
+workflow run URL repo satelite
+resultado de fallo controlado
+captura o descripcion del branch protection bloqueando merge
+artifacts publicados
+```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -631,6 +766,8 @@ No duplicar documentacion si ya existe una guia oficial; enlazarla o actualizarl
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+Estas pruebas complementan las pruebas reales en GitHub.
+
 Validar en GitHub:
 
 1. Ejecutar `workflow_dispatch` en `DocuArchiCore`.
@@ -677,6 +814,19 @@ rg "reusable-multirepo-backend-build|multirepo-backend-build" .github Docs/Archi
 
 Debe encontrar workflows y documentacion.
 
+Validar que no se incluya `e2e-agent` en esta fase:
+
+```powershell
+rg "e2e-agent|Tools/e2e-agent|Tools\\e2e-agent" .github Docs/Architecture/Core/CI
+```
+
+Resultado esperado:
+
+```text
+0 coincidencias en workflows.
+Solo se permite mencion documental indicando que queda fuera de alcance.
+```
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## CRITERIOS DE ACEPTACION
@@ -695,7 +845,13 @@ Debe encontrar workflows y documentacion.
 - Workflow configura Node 22.
 - Workflow usa `workspace:reconstruct`.
 - Workflow ejecuta restore/build integrado.
+- Workflow dispatch real ejecutado.
+- PR real o draft PR en DocuArchiCore validado.
+- PR real o draft PR en un repo satelite validado.
+- Fallo controlado por ProjectReference validado.
+- Branch protection validado.
 - Artifacts publicados.
+- `Tools/e2e-agent` queda fuera de alcance en esta fase.
 - Branch protection documentado.
 - Repos satelite documentados.
 - Pruebas manuales documentadas.
@@ -716,6 +872,8 @@ Entregar:
 - como configurar `MULTIREPO_READ_TOKEN`
 - como activar branch protection
 - comandos/acciones de prueba
+- evidencias de pruebas reales en GitHub
+- evidencia de fallo controlado
 - resultado de validaciones locales
 - riesgos residuales
 - siguientes pasos para copiar callers a repos satelite
