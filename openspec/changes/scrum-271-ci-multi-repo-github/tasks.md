@@ -60,7 +60,7 @@
 ## 7. GitHub Configuration
 
 - [x] 7.1 Crear/configurar secret `MULTIREPO_READ_TOKEN` en `DocuArchiCore`.
-- [ ] 7.2 Configurar `MULTIREPO_READ_TOKEN` en repos satelite cuando se copien callers.
+- [x] 7.2 Configurar `MULTIREPO_READ_TOKEN` en repos satelite cuando se copien callers.
 - [ ] 7.3 Activar branch protection en `DocuArchiCore/main` cuando el plan GitHub lo permita.
 - [ ] 7.4 Activar branch protection en `DocuArchi.Api/main` cuando el plan GitHub lo permita.
 - [ ] 7.5 Activar branch protection en `DocuArchiCore.Abstractions/main` cuando el plan GitHub lo permita.
@@ -75,6 +75,8 @@
 - [x] 8.2 Validar que el run de `DocuArchiCore` reconstruye todos los repos y compila `DocuArchiCore.sln`.
 - [ ] 8.3 Crear PR o draft PR real en `DocuArchiCore` con cambio inocuo y validar check.
 - [x] 8.4 Instalar workflow satelite en todos los repos backend.
+- [x] 8.4.1 Ejecutar workflows satelite reales en `DocuArchi.Api`, `DocuArchiCore.Abstractions`, `MiApp.DTOs`, `MiApp.Models`, `MiApp.Repository` y `MiApp.Services`.
+- [x] 8.4.2 Validar que los workflows satelite reconstruyen workspace, ejecutan restore y compilan `DocuArchiCore.sln`.
 - [ ] 8.5 Crear PR o draft PR real en `MiApp.Services` con cambio inocuo y validar check integrado.
 - [ ] 8.6 Confirmar en logs que `MiApp.Services` usa la rama/SHA del PR.
 - [ ] 8.7 Confirmar en logs que repos hermanos usan `main`.
@@ -86,6 +88,7 @@
 ## 9. Evidence And Closure
 
 - [x] 9.1 Registrar URL del run real de `DocuArchiCore`.
+- [x] 9.1.1 Registrar URLs de runs reales satelite.
 - [ ] 9.2 Registrar URL del PR/draft PR de `DocuArchiCore`.
 - [ ] 9.3 Registrar URL del PR/draft PR satelite.
 - [ ] 9.4 Registrar evidencia del fallo controlado.
