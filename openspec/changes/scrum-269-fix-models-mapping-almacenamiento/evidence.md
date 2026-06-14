@@ -113,6 +113,8 @@ Results:
 | `DocuArchi.Api` | https://github.com/miguelurueta/DocuArchi.Api/pull/139 | merged; extracted Storage Engine DI |
 | `DocuArchiCore` | https://github.com/miguelurueta/DocuArchiCore/pull/351 | open; coordinator documentation and OpenSpec evidence; latest CI success |
 
+`opsxj:orchestrate:publish -- SCRUM-269 -NonInteractive -ForceIncompleteTasks` completed successfully after review confirmation. The override was used only because `tasks.md` still contained the meta archive task that must run after merge.
+
 Skipped tests:
 
 ```text
