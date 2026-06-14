@@ -1,0 +1,25 @@
+$ErrorActionPreference = "Stop"
+
+$tests = @(
+    "test-opsxj-pr-composition-strategy.ps1",
+    "test-opsxj-orchestrate-impact-classification.ps1",
+    "test-opsxj-orchestrate-worktree-flow.ps1",
+    "test-opsxj-orchestrate-publish-flow.ps1",
+    "test-opsxj-orchestrate-archive-flow.ps1",
+    "test-opsxj-workspace-guard-cli-flow.ps1"
+)
+
+foreach ($test in $tests) {
+    $path = Join-Path $PSScriptRoot $test
+    if (-not (Test-Path -LiteralPath $path)) {
+        throw "OPSXJ test not found: $test"
+    }
+
+    Write-Output "RUN $test"
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $path
+    if ($LASTEXITCODE -ne 0) {
+        throw "OPSXJ test failed: $test"
+    }
+}
+
+Write-Output "PASS: opsxj orchestrated suite completed."

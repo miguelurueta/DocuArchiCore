@@ -43,6 +43,41 @@ function Complete-TasksForChange {
     Set-Content -Path $tasksPath -Value $tasksText -NoNewline
 }
 
+function Complete-PrCompositionStrategyForChange {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $designPath = Join-Path $RepoRoot ("openspec/changes/{0}/design.md" -f $ChangeName)
+    $designText = Get-Content -Path $designPath -Raw
+    $replacement = @'
+## PR Composition Strategy
+
+Strategy: multi_repo_independent
+
+Allowed values:
+- docs_only
+- single_repo
+- multi_repo_independent
+- multi_repo_compatible_sequence
+- multi_repo_breaking_sequence
+
+Final integration PR: DocuArchiCore coordinator PR
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | DocuArchiCore | final_integration | full_reconstruct | satellite PRs merged | multi-repo build success |
+| 2 | MiApp.Services | implementation | repo_build | none | compiles against main |
+'@
+    $designText = [regex]::Replace($designText, '(?s)## PR Composition Strategy.*$', $replacement)
+    Set-Content -Path $designPath -Value $designText -NoNewline
+}
+
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("opsxj-orchestrate-publish-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 
@@ -218,8 +253,9 @@ try {
 
             $changeName = "opsxj-3000-publish-only-real-satellite-diffs"
             Complete-TasksForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"))
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 complete tasks before publish")
+            Complete-PrCompositionStrategyForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 complete OpenSpec gates before publish")
             $satelliteBranch = (git -C $satelliteRoot branch --show-current | Out-String).Trim()
             if ($satelliteBranch -ne $changeName) {
                 throw "Expected orchestrate:new to prepare the primary satellite checkout on '$changeName'. Actual: '$satelliteBranch'"
