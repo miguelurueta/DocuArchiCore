@@ -286,6 +286,7 @@ Debe quedar explicito:
 - Alto riesgo si se toca SQL o reglas de negocio junto con el refactor estructural.
 - Riesgo de pruebas E2E bloqueadas por ambiente nuevo, DB, secrets o datos semilla.
 - Riesgo de scope creep si Repository split se trata como obligatorio aunque no aporte al objetivo principal.
+- La eliminacion completa del `ProjectReference` de `MiApp.Models` a `MiApp.DTOs` esta bloqueada por referencias no-storage en autenticacion y radicacion. Ese cleanup debe tratarse fuera de este cambio si se quiere dejar `MiApp.Models` totalmente independiente a nivel proyecto.
 
 ## Decisions
 
@@ -294,3 +295,4 @@ Debe quedar explicito:
 - Prioridad 3: DI de Storage en `AddStorageEngine(...)`.
 - Repository split es condicionado y puede diferirse.
 - DTOs publicos deben permanecer intactos.
+- Para SCRUM-269, la regla verificable principal queda acotada a `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental`; no se migran modelos de autenticacion ni radicacion.

@@ -2,6 +2,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Metadata;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Inventario;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Expediente;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -133,15 +134,15 @@ namespace TramiteDiasVencimiento.Tests
                     NombreDocumento = "documento.pdf",
                     RequestId = "req-1",
                     NumeroPaginasDeclaradas = 4,
-                    Trd = new TrdStorageDto
+                    Trd = new StorageTrdInputModel
                     {
                         IdTipoDocumento = idTipoDocumento,
                         NombreTipoDocumento = nombreTipoDocumento
                     },
-                    Inventario = new InventarioDocumentalDto { IdEmpresa = 1, IdUsuarioGestion = 1, Radicado = "RAD-1" },
+                    Inventario = new StorageInventoryInputModel { IdEmpresa = 1, IdUsuarioGestion = 1, Radicado = "RAD-1" },
                     Documentos = new[]
                     {
-                        new DocumentoEntradaDto
+                        new StorageDocumentInputModel
                         {
                             IdDocumento = "1",
                             ArchivoTemporalId = "tmp-1",

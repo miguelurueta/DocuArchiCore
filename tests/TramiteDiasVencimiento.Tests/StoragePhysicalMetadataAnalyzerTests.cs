@@ -4,6 +4,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Inventario;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Expediente;
 using Microsoft.Extensions.Logging;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -201,7 +202,7 @@ namespace TramiteDiasVencimiento.Tests
                     NumeroPaginasDeclaradas = numeroPaginasDeclaradas,
                     Documentos =
                     [
-                        new DocumentoEntradaDto
+                        new StorageDocumentInputModel
                         {
                             IdDocumento = "1",
                             ArchivoTemporalId = "tmp-1",

@@ -6,6 +6,7 @@ using System.Data;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -42,7 +43,7 @@ namespace TramiteDiasVencimiento.Tests
         public async Task ExecuteAsync_ShouldInsertAnexoRespuestaBeforeCommit_WhenMetadataIsValid()
         {
             var fixture = BuildFixture();
-            var context = BuildContext(new AnexoRespuestaStorageDto
+            var context = BuildContext(new StorageAnexoRespuestaInputModel
             {
                 IdRespuestaRadicado = 777,
                 NombreArchivo = " documento-usuario.pdf "
@@ -71,7 +72,7 @@ namespace TramiteDiasVencimiento.Tests
         {
             var fixture = BuildFixture();
             var longName = new string('a', 150) + ".pdf";
-            var context = BuildContext(new AnexoRespuestaStorageDto
+            var context = BuildContext(new StorageAnexoRespuestaInputModel
             {
                 IdRespuestaRadicado = 777,
                 NombreArchivo = longName
@@ -275,7 +276,7 @@ namespace TramiteDiasVencimiento.Tests
             return new Fixture(coordinator, anexoRepository, connection, transaction);
         }
 
-        private static StorageContext BuildContext(AnexoRespuestaStorageDto? anexoRespuesta)
+        private static StorageContext BuildContext(StorageAnexoRespuestaInputModel? anexoRespuesta)
         {
             return new StorageContext
             {
@@ -302,10 +303,10 @@ namespace TramiteDiasVencimiento.Tests
                     NombreDocumento = "doc.pdf",
                     RequestId = "SCRUM-250-tx",
                     NumeroPaginasDeclaradas = 1,
-                    Trd = new TrdStorageDto { IdTipoDocumento = 10 },
+                    Trd = new StorageTrdInputModel { IdTipoDocumento = 10 },
                     Documentos = new[]
                     {
-                        new DocumentoEntradaDto
+                        new StorageDocumentInputModel
                         {
                             IdDocumento = "1",
                             ArchivoTemporalId = "af_1.pdf",
@@ -317,9 +318,9 @@ namespace TramiteDiasVencimiento.Tests
             };
         }
 
-        private static AnexoRespuestaStorageDto ValidAnexo()
+        private static StorageAnexoRespuestaInputModel ValidAnexo()
         {
-            return new AnexoRespuestaStorageDto
+            return new StorageAnexoRespuestaInputModel
             {
                 IdRespuestaRadicado = 777,
                 NombreArchivo = "documento-usuario.pdf"

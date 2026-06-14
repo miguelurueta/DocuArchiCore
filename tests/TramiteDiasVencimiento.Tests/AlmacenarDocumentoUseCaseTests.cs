@@ -14,6 +14,7 @@ using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.DiskQuota;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Gabinete;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Identity;
@@ -369,9 +370,9 @@ namespace TramiteDiasVencimiento.Tests
                     RutaTemporalId = "tmp-1",
                     NombreDocumento = "doc.pdf",
                     RequestId = "req-phys-fail",
-                    Documentos = new List<DocumentoEntradaDto>
+                    Documentos = new List<StorageDocumentInputModel>
                     {
-                        new DocumentoEntradaDto
+                        new StorageDocumentInputModel
                         {
                             IdDocumento = "1",
                             ArchivoTemporalId = "f-1",

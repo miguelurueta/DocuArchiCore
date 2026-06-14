@@ -61,8 +61,8 @@ Fuera de alcance:
 
 ## Acceptance Summary
 
-- `rg "MiApp.DTOs" MiApp.Models -g "*.cs"` retorna 0 coincidencias.
-- `MiApp.Models.csproj` no referencia `MiApp.DTOs.csproj`.
+- `rg "MiApp.DTOs" MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental -g "*.cs"` retorna 0 coincidencias.
+- `MiApp.Models.csproj` no referencia `MiApp.DTOs.csproj` solo si no existen dependencias no-storage pendientes; si existen, quedan documentadas como bloqueo externo.
 - DTOs publicos y JSON HTTP se preservan.
 - Mapping oficial vive en `MiApp.Services/Service/Mapping/GestorDocumental/AlmacenamientoDocumental/`.
 - `Program.cs` delega DI de Storage en `AddStorageEngine(...)`.

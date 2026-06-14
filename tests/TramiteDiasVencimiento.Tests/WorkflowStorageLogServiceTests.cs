@@ -1,3 +1,4 @@
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Metadata;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Inventario;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Expediente;
@@ -64,7 +65,7 @@ namespace TramiteDiasVencimiento.Tests
                         RutaTemporalId = "tmp",
                         NombreDocumento = "doc.pdf",
                         RequestId = "req",
-                        Documentos = new[] { new MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental.DocumentoEntradaDto { IdDocumento = "1", ArchivoTemporalId = "doc.pdf" } }
+                        Documentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "doc.pdf" } }
                     }
                 },
                 new StorageIdentityModel { IdAlmacen = 1, Disco = 1, Carpeta = 1, NumeroPaginasCarpeta = 1 },
@@ -135,7 +136,7 @@ namespace TramiteDiasVencimiento.Tests
                         RutaTemporalId = "tmp",
                         NombreDocumento = "doc.pdf",
                         RequestId = "req",
-                        Documentos = new[] { new MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental.DocumentoEntradaDto { IdDocumento = "1", ArchivoTemporalId = "doc.pdf" } }
+                        Documentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "doc.pdf" } }
                     }
                 },
                 new StorageIdentityModel { IdAlmacen = 10, Disco = 1, Carpeta = 1, NumeroPaginasCarpeta = 1 },

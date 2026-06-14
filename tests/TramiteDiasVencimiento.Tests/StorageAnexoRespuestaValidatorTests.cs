@@ -4,6 +4,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Inventario;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Expediente;
 using System.Linq;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -39,7 +40,7 @@ namespace TramiteDiasVencimiento.Tests
         public void ValidatePayload_ShouldRejectInvalidRequiredFields()
         {
             var errors = _validator.ValidatePayload(
-                new AnexoRespuestaStorageDto { IdRespuestaRadicado = 0, NombreArchivo = "doc.pdf" },
+                new StorageAnexoRespuestaInputModel { IdRespuestaRadicado = 0, NombreArchivo = "doc.pdf" },
                 idAlmacen: 0,
                 nombreGabinete: "",
                 nombreArchivo: "");
@@ -52,7 +53,7 @@ namespace TramiteDiasVencimiento.Tests
         public void ValidatePayload_ShouldRejectGabineteLongerThanSourceOfTruth()
         {
             var errors = _validator.ValidatePayload(
-                new AnexoRespuestaStorageDto { IdRespuestaRadicado = 1, NombreArchivo = "doc.pdf" },
+                new StorageAnexoRespuestaInputModel { IdRespuestaRadicado = 1, NombreArchivo = "doc.pdf" },
                 idAlmacen: 11,
                 nombreGabinete: "GABINETE_123",
                 nombreArchivo: "doc.pdf");
@@ -66,7 +67,7 @@ namespace TramiteDiasVencimiento.Tests
         public void ValidatePayload_ShouldRejectPathCharactersInFrontendFilename()
         {
             var errors = _validator.ValidatePayload(
-                new AnexoRespuestaStorageDto { IdRespuestaRadicado = 1, NombreArchivo = @"folder\doc.pdf" },
+                new StorageAnexoRespuestaInputModel { IdRespuestaRadicado = 1, NombreArchivo = @"folder\doc.pdf" },
                 idAlmacen: 11,
                 nombreGabinete: "Contabil",
                 nombreArchivo: @"folder\doc.pdf");
@@ -82,7 +83,7 @@ namespace TramiteDiasVencimiento.Tests
             var longName = new string('a', 121) + ".pdf";
 
             var errors = _validator.ValidatePayload(
-                new AnexoRespuestaStorageDto { IdRespuestaRadicado = 1, NombreArchivo = longName },
+                new StorageAnexoRespuestaInputModel { IdRespuestaRadicado = 1, NombreArchivo = longName },
                 idAlmacen: 11,
                 nombreGabinete: "Contabil",
                 nombreArchivo: longName);

@@ -1,15 +1,16 @@
 ## ADDED Requirements
 
 ### Requirement: Storage Models Must Be Independent From Public DTOs
-`MiApp.Models` MUST NOT reference `MiApp.DTOs` for the storage document module.
+`MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental` MUST NOT reference `MiApp.DTOs` for the storage document module.
 
-#### Scenario: Models project has no DTO namespace usage
-- **WHEN** architecture validation runs `rg "MiApp.DTOs" MiApp.Models -g "*.cs"`
+#### Scenario: Storage models have no DTO namespace usage
+- **WHEN** architecture validation runs `rg "MiApp.DTOs" MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental -g "*.cs"`
 - **THEN** the command returns zero matches.
 
-#### Scenario: Models project has no DTO project reference
+#### Scenario: Project-level DTO reference is only removed when non-storage blockers are gone
 - **WHEN** `MiApp.Models/MiApp.Models.csproj` is inspected
-- **THEN** it does not contain a `ProjectReference` to `MiApp.DTOs.csproj`.
+- **THEN** `ProjectReference` to `MiApp.DTOs.csproj` is removed only if no non-storage model still depends on DTOs.
+- **AND** any remaining non-storage blocker is documented with file, domain and follow-up scope.
 
 #### Scenario: Storage internal models replace DTO usage
 - **WHEN** `AlmacenarDocumentoCommand`, `StorageContext`, `CabinetIndexCommonContext` and `CabinetIndexEffectiveFieldsResult` are inspected

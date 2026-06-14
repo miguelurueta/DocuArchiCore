@@ -1,6 +1,7 @@
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Physical;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Inventario;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -28,7 +29,7 @@ namespace TramiteDiasVencimiento.Tests
         [Fact]
         public void Build_ShouldReturnNoExecution_WhenOptionDisabled()
         {
-            var context = BuildContext(false, new ExpedienteStorageDto { IdExpediente = 10, IdClaseDocumento = 20 });
+            var context = BuildContext(false, new StorageExpedienteInputModel { IdExpediente = 10, IdClaseDocumento = 20 });
 
             var plan = _builder.Build(context);
 
@@ -40,7 +41,7 @@ namespace TramiteDiasVencimiento.Tests
         [Fact]
         public void Build_ShouldReturnPlan_WhenExpedienteAndUnidadProvided()
         {
-            var context = BuildContext(true, new ExpedienteStorageDto { IdExpediente = 10, IdUnidadConservacion = 20, IdClaseDocumento = 30 });
+            var context = BuildContext(true, new StorageExpedienteInputModel { IdExpediente = 10, IdUnidadConservacion = 20, IdClaseDocumento = 30 });
 
             var plan = _builder.Build(context);
 
@@ -56,7 +57,7 @@ namespace TramiteDiasVencimiento.Tests
         public void Build_ShouldReturnNoExecution_WhenExpedienteIsNullOrEmpty()
         {
             var nullPlan = _builder.Build(BuildContext(true, null));
-            var emptyPlan = _builder.Build(BuildContext(true, new ExpedienteStorageDto()));
+            var emptyPlan = _builder.Build(BuildContext(true, new StorageExpedienteInputModel()));
 
             Assert.False(nullPlan.TieneExpediente);
             Assert.False(nullPlan.TieneUnidadConservacion);
@@ -69,7 +70,7 @@ namespace TramiteDiasVencimiento.Tests
         [Fact]
         public void Build_ShouldReturnExpedientePlan_WhenOnlyExpedienteProvided()
         {
-            var context = BuildContext(true, new ExpedienteStorageDto { IdExpediente = 10, IdClaseDocumento = 30 });
+            var context = BuildContext(true, new StorageExpedienteInputModel { IdExpediente = 10, IdClaseDocumento = 30 });
 
             var plan = _builder.Build(context);
 
@@ -82,7 +83,7 @@ namespace TramiteDiasVencimiento.Tests
         [Fact]
         public void Build_ShouldReturnUnidadPlan_WhenOnlyUnidadProvided()
         {
-            var context = BuildContext(true, new ExpedienteStorageDto { IdUnidadConservacion = 20, IdClaseDocumento = 30 });
+            var context = BuildContext(true, new StorageExpedienteInputModel { IdUnidadConservacion = 20, IdClaseDocumento = 30 });
 
             var plan = _builder.Build(context);
 
@@ -92,7 +93,7 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal(5, plan.NumeroFolios);
         }
 
-        private static StorageContext BuildContext(bool aplicaUnidad, ExpedienteStorageDto? expediente)
+        private static StorageContext BuildContext(bool aplicaUnidad, StorageExpedienteInputModel? expediente)
         {
             return new StorageContext
             {
@@ -123,7 +124,7 @@ namespace TramiteDiasVencimiento.Tests
                     RutaTemporalId = "tmp",
                     NombreDocumento = "doc",
                     RequestId = "req",
-                    Documentos = new[] { new DocumentoEntradaDto { IdDocumento = "1", ArchivoTemporalId = "tmp-1", NumeroPaginas = 5 } },
+                    Documentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "tmp-1", NumeroPaginas = 5 } },
                     Expediente = expediente
                 }
             };

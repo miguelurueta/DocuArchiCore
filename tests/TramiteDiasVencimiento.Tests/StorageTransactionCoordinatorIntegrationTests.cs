@@ -7,6 +7,7 @@ using System.Data;
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -239,8 +240,8 @@ public sealed class StorageTransactionCoordinatorIntegrationTests
                 NombreDocumento = "doc.pdf",
                 RequestId = requestId,
                 NumeroPaginasDeclaradas = 2,
-                Trd = new TrdStorageDto { IdTipoDocumento = 5 },
-                Inventario = new InventarioDocumentalDto
+                Trd = new StorageTrdInputModel { IdTipoDocumento = 5 },
+                Inventario = new StorageInventoryInputModel
                 {
                     IdUsuarioGestion = 1,
                     IdEmpresa = 10,
@@ -248,7 +249,7 @@ public sealed class StorageTransactionCoordinatorIntegrationTests
                 },
                 Documentos =
                 [
-                    new DocumentoEntradaDto
+                    new StorageDocumentInputModel
                     {
                         IdDocumento = "1",
                         ArchivoTemporalId = "tmp-1",

@@ -11,6 +11,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.DiskQuota;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Gabinete;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Identity;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.IndiceElectronico;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Naming;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Options;
@@ -58,8 +59,23 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = request.RutaTemporalId,
                 NombreDocumento = request.NombreDocumento,
                 RequestId = request.RequestId,
-                Documentos = request.Documentos,
-                CamposIndexacion = request.CamposIndexacion
+                Documentos = new List<StorageDocumentInputModel>
+                {
+                    new StorageDocumentInputModel
+                    {
+                        IdDocumento = request.Documentos[0].IdDocumento,
+                        ArchivoTemporalId = request.Documentos[0].ArchivoTemporalId,
+                        NumeroPaginas = request.Documentos[0].NumeroPaginas
+                    }
+                },
+                CamposIndexacion = new List<StorageIndexFieldInputModel>
+                {
+                    new StorageIndexFieldInputModel
+                    {
+                        NombreCampo = request.CamposIndexacion[0].NombreCampo,
+                        Valor = request.CamposIndexacion[0].Valor
+                    }
+                }
             };
 
             Assert.Equal("file-1", request.Documentos[0].ArchivoTemporalId);

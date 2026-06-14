@@ -10,6 +10,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.DiskQuota;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Gabinete;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Identity;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.IndiceElectronico;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Naming;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Options;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Preindex;
@@ -45,10 +46,10 @@ public sealed class StorageEngineTestDataSeeder
                 NumeroPaginasDeclaradas = 3,
                 CamposIndexacion =
                 [
-                    new CampoIndexacionDto { NombreCampo = "CAMPO_A", Valor = "VALOR_A" },
-                    new CampoIndexacionDto { NombreCampo = "CAMPO_B", Valor = "VALOR_B" }
+                    new StorageIndexFieldInputModel { NombreCampo = "CAMPO_A", Valor = "VALOR_A" },
+                    new StorageIndexFieldInputModel { NombreCampo = "CAMPO_B", Valor = "VALOR_B" }
                 ],
-                Trd = new TrdStorageDto
+                Trd = new StorageTrdInputModel
                 {
                     IdArea = 10,
                     IdSerie = 20,
@@ -56,20 +57,20 @@ public sealed class StorageEngineTestDataSeeder
                     IdTipoDocumento = 40,
                     NombreTipoDocumento = "TIPO-40"
                 },
-                Expediente = new ExpedienteStorageDto
+                Expediente = new StorageExpedienteInputModel
                 {
                     IdExpediente = 55,
                     IdClaseDocumento = 7,
                     ClaseDocumento = "ACTA"
                 },
                 Workflow = includeWorkflow
-                    ? new WorkflowStorageDto
+                    ? new StorageWorkflowInputModel
                     {
                         IdTareaWorkflow = 3001,
                         IdRutaWorkflow = 11
                     }
                     : null,
-                Inventario = new InventarioDocumentalDto
+                Inventario = new StorageInventoryInputModel
                 {
                     IdUsuarioGestion = 99,
                     IdEmpresa = 1,
@@ -78,7 +79,7 @@ public sealed class StorageEngineTestDataSeeder
                 },
                 Documentos =
                 [
-                    new DocumentoEntradaDto
+                    new StorageDocumentInputModel
                     {
                         IdDocumento = "1",
                         ArchivoTemporalId = "tmp-001.pdf",

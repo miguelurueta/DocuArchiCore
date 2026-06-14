@@ -25,6 +25,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Xml;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.CabinetIndexProviders;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Exceptions;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.CabinetIndexProviders;
+using MiApp.Services.Service.Mapping.GestorDocumental.AlmacenamientoDocumental;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
@@ -199,21 +200,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
         private static StorageContext BuildContext(CabinetIndexSeedEnvelope? seed = null)
         {
             var request = BuildRequest(seed);
-            var command = new AlmacenarDocumentoCommand
-            {
-                NombreGabinete = request.NombreGabinete,
-                RutaTemporalId = request.RutaTemporalId,
-                NombreDocumento = request.NombreDocumento,
-                RequestId = request.RequestId,
-                Documentos = request.Documentos,
-                CamposIndexacion = request.CamposIndexacion,
-                Inventario = request.Inventario,
-                Trd = request.Trd,
-                Expediente = request.Expediente,
-                Workflow = request.Workflow,
-                AnexoRespuesta = request.AnexoRespuesta,
-                CabinetIndexSeed = request.CabinetIndexSeed
-            };
+            var command = StorageCommandManualMapper.MapToCommand(request, request.RequestId);
 
             return new StorageContext
             {
@@ -226,7 +213,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                 NombreDocumento = request.NombreDocumento,
                 ArchivosTemporales = new[] { "af_1.pdf" },
                 Command = command,
-                CabinetIndexSeed = seed
+                CabinetIndexSeed = command.CabinetIndexSeed
             };
         }
 

@@ -3,6 +3,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Inventario;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Expediente;
 using Microsoft.Extensions.Logging;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -121,9 +122,9 @@ namespace TramiteDiasVencimiento.Tests
                     RutaTemporalId = "tmp-1",
                     NombreDocumento = "doc.pdf",
                     RequestId = "req-1",
-                    Documentos = new List<DocumentoEntradaDto>
+                    Documentos = new List<StorageDocumentInputModel>
                     {
-                        new DocumentoEntradaDto
+                        new StorageDocumentInputModel
                         {
                             IdDocumento = "d1",
                             ArchivoTemporalId = "file-1",

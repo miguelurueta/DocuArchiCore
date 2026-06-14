@@ -6,6 +6,7 @@ using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Enums;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Identity;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Metadata;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Validation;
 using Xunit;
@@ -44,7 +45,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine
                 RequestId = "REQ-268",
                 Documentos = new[]
                 {
-                    new DocumentoEntradaDto
+                    new StorageDocumentInputModel
                     {
                         IdDocumento = "doc-1",
                         ArchivoTemporalId = "af_1.pdf",
@@ -55,7 +56,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine
                 },
                 CamposIndexacion = new[]
                 {
-                    new CampoIndexacionDto { NombreCampo = "ID_TIPODOCUMENTO", Valor = "15", EsObligatorio = true }
+                    new StorageIndexFieldInputModel { NombreCampo = "ID_TIPODOCUMENTO", Valor = "15", EsObligatorio = true }
                 }
             };
 
