@@ -75,10 +75,11 @@ try {
             [string]$Body
         )
 
-        if ($Method -ieq "Get" -and $Uri -like "*/rest/api/3/issue/*?fields=summary,description") {
+        if ($Method -ieq "Get" -and $Uri -like "*/rest/api/3/issue/*?fields=summary,description*") {
             return @{
                 fields = @{
                     summary = "Archive guard"
+                    status = @{ name = "Por hacer" }
                     description = @{
                         type = "doc"
                         content = @(
@@ -92,6 +93,29 @@ try {
                     }
                 }
             }
+        }
+
+        if ($Method -ieq "Get" -and $Uri -like "*/rest/api/3/issue/*/transitions") {
+            return @{
+                transitions = @(
+                    @{
+                        id = "21"
+                        to = @{ name = "En curso" }
+                    },
+                    @{
+                        id = "31"
+                        to = @{ name = "En revision" }
+                    }
+                )
+            }
+        }
+
+        if ($Method -ieq "Post" -and $Uri -like "*/rest/api/3/issue/*/transitions") {
+            return @{}
+        }
+
+        if ($Method -ieq "Post" -and $Uri -like "*/rest/api/3/issue/*/comment") {
+            return @{}
         }
 
         throw "Unexpected Invoke-RestMethod call: $Method $Uri"

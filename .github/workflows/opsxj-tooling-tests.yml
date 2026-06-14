@@ -43,3 +43,6 @@ jobs:
 
       - name: Run opsxj:test-stability
         run: npm run opsxj:test-stability
+
+      - name: Run opsxj:test-ci-pr-validation
+        run: npm run opsxj:test-ci-pr-validation

@@ -231,7 +231,7 @@ try {
                     }
                     return @{
                         fields = @{
-                            summary = "MIGRACIÓN-NET-Formatea_fecha_time_framework"
+                            summary = "MIGRACION-NET-Formatea_fecha_time_framework"
                             description = @{
                                 type = "doc"
                                 content = @(
@@ -339,7 +339,7 @@ try {
                         [string]$Body
                     }
 
-                    Assert-Contains -Value $decodedBody -Expected "MIGRACIÓN-NET-Formatea_fecha_time_framework"
+                    Assert-Contains -Value $decodedBody -Expected "MIGRACION-NET-Formatea_fecha_time_framework"
 
                     return @{
                         html_url = "https://github.com/example/repo/pull/1002"
