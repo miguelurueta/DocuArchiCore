@@ -4,35 +4,61 @@
 - Jira summary: OPTIMISAR-WORKFLOW-GIT
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-274
 
-## Context Reference
+## Problem
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+The backend CI currently pays the full multi-repo reconstruct cost for every build-relevant PR. This is correct for final integration and `main`, but inefficient for controlled intermediate PRs such as bridge, consumer and cleanup PRs.
 
-## Problem Statement
+SCRUM-273 added `PR Composition Strategy` to OPSXJ artifacts. SCRUM-274 consumes the resulting metadata in GitHub Actions. The CI must use explicit OPSXJ intent, not fragile file-path heuristics, to select validation depth.
 
-PROMPT ARQUITECTÓNICO — GITHUB WORKFLOW OPTIMIZATION SCRUMCORE-[ID] — OPTIMIZAR CI MULTI-REPO USANDO PR COMPOSITION STRATEGY ROL ESPERADO Actúa como Arquitecto Senior DevOps / GitHub Actions / .NET Enterprise / Platform Engineering. Tu responsabilidad es optimizar el workflow multi-repo de GitHub Actions sin debilitar la garantía principal: todo merge a main debe poder reconstruir el workspace multi-repo desde Git y compilar la solución backend
+## Goals
 
-## PRECONDICIÓN
+- Preserve current behavior when `.opsxj/pr-validation.json` is absent.
+- Preserve full reconstruct on `push` to `main`.
+- Preserve full reconstruct for final integration PRs.
+- Reduce cost for docs-only, fast-check, repo-build and architecture-guard PRs.
+- Fail clearly when metadata exists but is invalid.
+- Keep validation modes auditable and documented.
 
-Este cambio depende de la fase 1:
+## Non-Goals
 
-OPSXJ PR Composition Strategy
+- No E2E execution in this SCRUM.
+- No branch protection automation.
+- No arbitrary command execution from metadata.
+- No companion branch strategy.
+- No weakening of `MSB9008` handling.
 
-Debe existir metadata generada por opsxj que declare:
+## PR Composition Strategy
 
-strategy
-prType
-validationMode
-finalIntegration
-fullReconstructRequired
+Strategy: single_repo
 
-Fuente esperada:
+Allowed values:
+- docs_only
+- single_repo
+- multi_repo_independent
+- multi_repo_compatible_sequence
+- multi_repo_breaking_sequence
 
+Final integration PR: DocuArchiCore coordinator PR
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | workflow decision tests and OpenSpec validation pass |
+
+## Metadata Contract
+
+GitHub Actions must read this file when present:
+
+```text
 .opsxj/pr-validation.json
+```
 
-Ejemplo:
+Minimum shape:
 
+```json
 {
   "strategy": "multi_repo_compatible_sequence",
   "repo": "MiApp.Services",
@@ -41,157 +67,105 @@ Ejemplo:
   "finalIntegration": false,
   "fullReconstructRequired": false
 }
+```
 
-Si esta metadata no existe, el workflow debe conservar el comportamiento actual.
+Optional allowlisted guards:
 
-## CONTEXTO
+```json
+{
+  "guards": ["models_no_storage_dtos"]
+}
+```
 
-Actualmente el workflow:
+Invalid JSON or invalid values must fail the workflow with:
 
-.github/workflows/multirepo-backend-build.yml
-.github/workflows/reusable-multirepo-backend-build.yml
+```text
+Invalid .opsxj/pr-validation.json
+```
 
-ejecuta validación pesada:
+## Allowed Values
 
-workspace:reconstruct
-dotnet restore DocuArchiCore.sln
-dotnet build DocuArchiCore.sln
+### validationMode
 
-Esto protege main, pero genera alto consumo en PRs intermedios de SCRUMs multi-repo.
+- `docs_only`
+- `fast_check`
+- `repo_build`
+- `architecture_guard`
+- `full_reconstruct`
 
-Caso observado:
+### strategy
 
-SCRUM-269
-Models bridge
-Services migration
-Models cleanup
-Core coordinator/archive
+- `docs_only`
+- `single_repo`
+- `multi_repo_independent`
+- `multi_repo_compatible_sequence`
+- `multi_repo_breaking_sequence`
 
-Todos los PRs tienden a pagar el costo del reconstruct completo, aunque solo el PR final necesita garantizar reconstrucción completa.
+### prType
 
-## OBJETIVO
+- `coordinator`
+- `bridge`
+- `consumer`
+- `cleanup`
+- `implementation`
+- `final_integration`
+- `documentation`
 
-Optimizar GitHub Actions para ejecutar validaciones proporcionales al tipo de PR declarado por OPSXJ.
+## Decision Matrix
 
-Resultado esperado:
+| Event | Metadata | Condition | Effective Validation |
+|---|---|---|---|
+| `push` to `main` | any | always | `full_reconstruct` |
+| PR | missing | n/a | current behavior |
+| PR | exists | `validationMode=docs_only` | `docs_only` |
+| PR | exists | `validationMode=fast_check` | `fast_check` |
+| PR | exists | `validationMode=repo_build` | `repo_build` |
+| PR | exists | `validationMode=architecture_guard` | `architecture_guard` |
+| PR | exists | `validationMode=full_reconstruct` | `full_reconstruct` |
+| PR | exists | `finalIntegration=true` | `full_reconstruct` |
+| PR | exists | `fullReconstructRequired=true` | `full_reconstruct` |
 
-docs_only
-→ no build backend
-
-fast_check
-→ guards livianos
-
-repo_build
-→ restore/build del proyecto afectado
-
-architecture_guard
-→ rg/static checks + build focal
-
-full_reconstruct
-→ workspace:reconstruct + restore/build solución completa
-
-## PRINCIPIO ARQUITECTÓNICO
-
-GitHub Actions no debe inferir intención por heurística frágil.
-
-Debe usar:
-
-.opsxj/pr-validation.json
-
-como fuente de intención cuando exista.
-
-Si no existe metadata:
-
-mantener comportamiento actual
-
-## ARCHIVOS AFECTADOS
-
-Modificar:
-
-.github/workflows/multirepo-backend-build.yml
-.github/workflows/reusable-multirepo-backend-build.yml
-
-Crear si aplica:
-
-.github/workflows/reusable-dotnet-repo-build.yml
-.github/workflows/reusable-architecture-guard.yml
-
-Actualizar documentación:
-
-Docs/Architecture/MultiRepo/*
-Docs/Codex-Agent-Strategy.md
-Tools/jira-open/README.md
-
-Actualizar pruebas/harness si existe:
-
-Tools/jira-open/test-*.ps1
-
-## MODOS DE VALIDACIÓN
+## Validation Modes
 
 ### docs_only
 
-Debe ejecutarse cuando:
-
-"validationMode": "docs_only"
-
-Debe hacer:
-
-- checkout
-- validar formato básico si existe
-- opcional openspec validate <change> si aplica
-
-No debe hacer:
-
-- workspace:reconstruct
-- dotnet restore
-- dotnet build
+Must run checkout and metadata validation. It may run `openspec validate` when the change is present. It must not run `workspace:reconstruct`, `dotnet restore`, or `dotnet build`.
 
 ### fast_check
 
-Debe hacer:
-
-- checkout
-- validaciones rápidas
-- guards de archivos
-- rg de restricciones si aplica
-
-No debe hacer reconstruct.
+Must run checkout, metadata validation and lightweight file/guard checks. It must not run full reconstruct.
 
 ### repo_build
 
-Debe hacer:
+Must build the affected project when possible:
 
-- checkout repo afectado
-- restore del proyecto afectado
-- build del proyecto afectado
+| Repo | Build target |
+|---|---|
+| `DocuArchiCore` | `DocuArchiCore.sln` or `DocuArchiCore.csproj` |
+| `DocuArchi.Api` | `DocuArchi.Api.csproj` |
+| `DocuArchiCore.Abstractions` | `DocuArchiCore.Abstractions.csproj` |
+| `MiApp.DTOs` | `MiApp.DTOs.csproj` |
+| `MiApp.Models` | `MiApp.Models.csproj` |
+| `MiApp.Repository` | `MiApp.Repository.csproj` |
+| `MiApp.Services` | `MiApp.Services.csproj` |
 
-Ejemplos:
-
-MiApp.Models -> dotnet build MiApp.Models.csproj
-MiApp.Services -> dotnet build MiApp.Services.csproj
-MiApp.Repository -> dotnet build MiApp.Repository.csproj
-DocuArchi.Api -> dotnet build DocuArchi.Api.csproj
-
-No debe ejecutar full reconstruct salvo que:
-
-"fullReconstructRequired": true
+If focal build cannot compile because the project requires sibling repos, the implementation must either use a minimal reconstruct path or document the repo as requiring `full_reconstruct`. It must not hardcode local machine paths.
 
 ### architecture_guard
 
-Debe hacer:
+Must run predefined guard checks and a focal build when applicable. It must not execute arbitrary commands from JSON metadata.
 
-- rg de reglas arquitectónicas declaradas
-- build focal si aplica
-- no reconstruct completo
+Initial allowlisted guards:
 
-Ejemplo para Models:
-
-rg "MiApp.DTOs" MiApp.Models\Models\GestorDocumental\AlmacenamientoDocumental -g "*.cs"
+- `models_no_storage_dtos`
+- `program_no_storage_di`
+- `no_project_reference_missing`
 
 ### full_reconstruct
 
-Debe conservar comportamiento actual:
+Must preserve current behavior:
 
+```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
   -WorkspaceRoot "${{ github.workspace }}" `
   -SyncMode fetch `
@@ -200,236 +174,39 @@ npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
 
 dotnet restore DocuArchiCore.sln
 dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
+```
 
-## REGLA DE DEFAULT
+## GitHub Workflow Design
 
-Si .opsxj/pr-validation.json no existe:
+The workflow should split validation into explicit decision and execution phases:
 
-usar comportamiento actual
+1. Checkout coordinator repo.
+2. Read `.opsxj/pr-validation.json` if present.
+3. Validate JSON schema and allowed values.
+4. Compute effective validation mode.
+5. Execute only the selected validation path.
+6. Upload diagnostics for every path.
 
-Esto es obligatorio para compatibilidad hacia atrás.
+The reusable workflow should expose outputs or logs:
 
-## REGLA DE MAIN
+- `metadata_found`
+- `strategy`
+- `repo`
+- `pr_type`
+- `validation_mode`
+- `final_integration`
+- `full_reconstruct_required`
+- `effective_validation_mode`
 
-En eventos:
+## Backward Compatibility
 
-push to main
+If `.opsxj/pr-validation.json` is absent, the workflow must run the current build behavior for PRs. This prevents old branches or manual PRs from silently skipping reconstruct.
 
-debe ejecutarse siempre:
+## Examples
 
-full_reconstruct
+### SCRUM-269 cleanup PR
 
-Aunque metadata indique otra cosa.
-
-## REGLA DE FINAL INTEGRATION
-
-Si metadata contiene:
-
-"finalIntegration": true
-
-o:
-
-"fullReconstructRequired": true
-
-debe ejecutarse:
-
-full_reconstruct
-
-## REGLA DE SATELLITE PR
-
-Para PRs en repos satélite:
-
-MiApp.Models
-MiApp.Services
-MiApp.Repository
-MiApp.DTOs
-DocuArchi.Api
-DocuArchiCore.Abstractions
-
-debe permitirse:
-
-repo_build
-architecture_guard
-full_reconstruct
-
-según metadata.
-
-## DETECCIÓN DE METADATA
-
-Agregar paso inicial:
-
-- name: Read OPSXJ PR validation metadata
-
-Debe producir outputs:
-
-validation_mode
-strategy
-repo
-pr_type
-final_integration
-full_reconstruct_required
-metadata_found
-
-Si JSON inválido:
-
-fallar el workflow
-
-Mensaje esperado:
-
-Invalid .opsxj/pr-validation.json
-
-## MATRIZ DE DECISIÓN
-
- Evento       Metadata      validationMode                  Acción
-━━━━━━━━━━━  ━━━━━━━━━━━━  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━━━━━━━━━
- push main    cualquiera    cualquiera                      full_reconstruct
-───────────  ────────────  ──────────────────────────────  ───────────────────────
- PR           no existe     n/a                             comportamiento actual
-───────────  ────────────  ──────────────────────────────  ───────────────────────
- PR           existe        docs_only                       docs_only
-───────────  ────────────  ──────────────────────────────  ───────────────────────
- PR           existe        fast_check                      fast_check
-───────────  ────────────  ──────────────────────────────  ───────────────────────
- PR           existe        repo_build                      build proyecto
-───────────  ────────────  ──────────────────────────────  ───────────────────────
- PR           existe        architecture_guard              guards + build focal
-───────────  ────────────  ──────────────────────────────  ───────────────────────
- PR           existe        full_reconstruct                full_reconstruct
-───────────  ────────────  ──────────────────────────────  ───────────────────────
- PR           existe        finalIntegration=true           full_reconstruct
-───────────  ────────────  ──────────────────────────────  ───────────────────────
- PR           existe        fullReconstructRequired=true    full_reconstruct
-
-## OPTIMIZACIÓN DEL CHECKOUT
-
-Reducir costo donde sea seguro:
-
-### Para full_reconstruct
-
-Mantener reconstrucción completa.
-
-Evaluar cambiar:
-
-fetch-depth: 0
-
-a:
-
-fetch-depth: 1
-
-solo si no rompe:
-
-- branch checkout
-- reconstruct
-- diff detection
-- archive validation
-
-Si no hay seguridad, documentar y no cambiar.
-
-### Para repo_build
-
-Usar checkout focal del repo afectado.
-
-No clonar todos los repos si no es necesario.
-
-## BUILD FOCAL POR REPO
-
-Implementar mapping:
-
-DocuArchiCore -> DocuArchiCore.sln o DocuArchiCore.csproj
-DocuArchi.Api -> DocuArchi.Api.csproj
-DocuArchiCore.Abstractions -> DocuArchiCore.Abstractions.csproj
-MiApp.DTOs -> MiApp.DTOs.csproj
-MiApp.Models -> MiApp.Models.csproj
-MiApp.Repository -> MiApp.Repository.csproj
-MiApp.Services -> MiApp.Services.csproj
-
-Si el proyecto focal requiere referencias de otros repos:
-
-- usar reconstruct mínimo
-- o documentar que ese repo requiere full_reconstruct
-
-No usar hacks de rutas.
-
-## GUARDS ARQUITECTÓNICOS
-
-Permitir metadata opcional:
-
-{
-  "guards": [
-    {
-      "name": "models_no_storage_dtos",
-      "command": "rg \"MiApp.DTOs\" MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental -g \"*.cs\"",
-      "expect": "no_matches"
-    }
-  ]
-}
-
-Reglas:
-
-- comandos permitidos deben ser limitados
-- no ejecutar comandos arbitrarios sin allowlist
-- soportar inicialmente solo guards predefinidos
-
-Guards predefinidos mínimos:
-
-models_no_storage_dtos
-program_no_storage_di
-no_project_reference_missing
-
-## TESTS
-
-Agregar pruebas de workflow logic si existe harness.
-
-Si no existe harness, agregar documentación y pruebas PowerShell para validar metadata parsing.
-
-Casos mínimos:
-
-### Metadata missing
-
-Debe usar:
-
-full_reconstruct / comportamiento actual
-
-### docs_only
-
-No ejecuta:
-
-workspace:reconstruct
-dotnet build
-
-### repo_build
-
-Ejecuta:
-
-dotnet build <repo>.csproj
-
-No ejecuta reconstruct.
-
-### finalIntegration true
-
-Ejecuta full reconstruct aunque validationMode sea repo_build.
-
-### push main
-
-Ejecuta full reconstruct siempre.
-
-### JSON inválido
-
-Falla con mensaje claro.
-
-## DOCUMENTACIÓN OBLIGATORIA
-
-Actualizar documentación con:
-
-CI Validation Modes
-OPSXJ Metadata Contract
-Full Reconstruct Guarantee
-Fast PR Feedback
-Satellite Repo Validation
-Final Integration PR
-
-Incluir ejemplo SCRUM-269:
-
+```json
 {
   "strategy": "multi_repo_compatible_sequence",
   "repo": "MiApp.Models",
@@ -439,9 +216,11 @@ Incluir ejemplo SCRUM-269:
   "fullReconstructRequired": false,
   "guards": ["models_no_storage_dtos"]
 }
+```
 
-Y PR final:
+### SCRUM-269 final integration PR
 
+```json
 {
   "strategy": "multi_repo_compatible_sequence",
   "repo": "DocuArchiCore",
@@ -450,79 +229,17 @@ Y PR final:
   "finalIntegration": true,
   "fullReconstructRequired": true
 }
+```
 
-## RESTRICCIONES CRÍTICAS
+## Risks
 
-Prohibido:
+- Focal builds can be misleading if project references require sibling repos.
+- YAML branching can become difficult to audit if conditions are scattered.
+- Metadata creation must remain governed by OPSXJ; manual metadata should still be validated strictly.
 
-- eliminar full reconstruct
-- cambiar push main para que use fast check
-- aceptar JSON inválido
-- permitir comandos arbitrarios desde metadata
-- permitir merge final sin full reconstruct
-- romper compatibilidad si metadata no existe
-- depender de companion branches
-- ocultar fallas de build
-- ignorar MSB9008
-- modificar secretos
-- cambiar branch protection automáticamente
+## Validation
 
-## CRITERIOS DE ACEPTACIÓN
-
-- PR sin metadata conserva comportamiento actual.
-- PR con docs_only evita reconstruct/build.
-- PR con repo_build ejecuta build focal.
-- PR con architecture_guard ejecuta guards predefinidos.
-- PR con finalIntegration=true ejecuta full reconstruct.
-- Push a main siempre ejecuta full reconstruct.
-- Metadata inválida falla.
-- Documentación actualizada.
-- Ejemplo SCRUM-269 documentado.
-- No se debilita la garantía de reconstrucción final.
-
-## ENTREGABLE FINAL
-
-Entregar:
-
-- workflows modificados
-- contrato JSON documentado
-- matriz de decisión
-- pruebas ejecutadas
-- evidencia de caso docs_only
-- evidencia de caso repo_build
-- evidencia de caso full_reconstruct
-- riesgos residuales
-- recomendaciones de branch protection
-
-## INSTRUCCIÓN FINAL
-
-Optimizar GitHub Actions para consumir la metadata de OPSXJ PR Composition Strategy, reduciendo el costo de PRs intermedios sin debilitar la
-garantía obligatoria: todo merge a main debe poder reconstruir el workspace multi-repo desde Git y compilar la solución backend completa.
-
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-274-optimisar-workflow-git.
-
-## PR Composition Strategy
-
-Strategy: pending
-
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
-
-PR Plan:
-
-| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
-|---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+- Workflow decision tests for metadata missing, invalid JSON, docs-only, repo-build, architecture-guard, final integration and push-main behavior.
+- `openspec.cmd validate scrum-274-optimisar-workflow-git --strict`
+- Targeted YAML/static validation where feasible.
+- No `dotnet build` is required for the OpenSpec refinement itself; implementation may require workflow/harness tests instead.
