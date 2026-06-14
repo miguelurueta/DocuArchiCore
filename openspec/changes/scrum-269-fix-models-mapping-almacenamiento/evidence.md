@@ -111,7 +111,7 @@ Results:
 | `MiApp.Services` | https://github.com/miguelurueta/MiApp.Services/pull/182 | merged; removed remaining internal legacy command usage |
 | `MiApp.Models` | https://github.com/miguelurueta/MiApp.Models/pull/72 | merged; removed storage DTO bridge |
 | `DocuArchi.Api` | https://github.com/miguelurueta/DocuArchi.Api/pull/139 | merged; extracted Storage Engine DI |
-| `DocuArchiCore` | https://github.com/miguelurueta/DocuArchiCore/pull/351 | open; coordinator documentation and OpenSpec evidence |
+| `DocuArchiCore` | https://github.com/miguelurueta/DocuArchiCore/pull/351 | open; coordinator documentation and OpenSpec evidence; latest CI success |
 
 Skipped tests:
 

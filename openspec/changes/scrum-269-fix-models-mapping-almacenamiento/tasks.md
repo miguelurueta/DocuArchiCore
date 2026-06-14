@@ -80,7 +80,7 @@
 ## 10. Closeout
 
 - [x] 10.1 Actualizar `sync.md` con PRs reales por repo.
-- [ ] 10.2 Confirmar builds/checks de GitHub en todos los repos impactados.
+- [x] 10.2 Confirmar builds/checks de GitHub en todos los repos impactados.
 - [ ] 10.3 Ejecutar `opsxj:orchestrate:publish` cuando los cambios esten listos.
 - [ ] 10.4 Ejecutar `opsxj:orchestrate:archive` despues del merge, sincronizar repos locales y cerrar Jira.
 - [x] 10.5 Despues de mergear `MiApp.Services`, ejecutar fase final en `MiApp.Models` para eliminar propiedades legacy DTO de almacenamiento y validar 0 referencias storage a `MiApp.DTOs`.
