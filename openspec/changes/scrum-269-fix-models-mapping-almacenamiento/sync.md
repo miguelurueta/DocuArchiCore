@@ -12,14 +12,14 @@ Use this plan for Jira ticket `SCRUM-269` to decide where code changes, PRs and 
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | `AddStorageEngine(...)`, DI de Storage y Program.cs | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/139 | pending | merged |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/139 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | OpenSpec coordinador, documentacion y validacion multi-repo | done | https://github.com/miguelurueta/DocuArchiCore/pull/351 | pending | pr_open_checks_pending |
 | DocuArchiCore.Abstractions | no | no_code_change | no se espera cambio; solo tocar si una necesidad real aparece | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | UI fuera de alcance | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | contract_validation_only | contratos publicos deben preservarse; no modificar salvo necesidad justificada | pending | n/a_no_diff | pending | validated_no_diff |
-| MiApp.Services | yes | implementation_required | mapping oficial y migracion de flujo interno de almacenamiento | pending | https://github.com/miguelurueta/MiApp.Services/pull/181, https://github.com/miguelurueta/MiApp.Services/pull/182 | pending | merged |
-| MiApp.Repository | yes | conditional_implementation | ajustes internos si firmas cambian; SQL intacto; repository split condicionado | pending | n/a_no_diff | pending | validated_no_diff |
-| MiApp.Models | yes | implementation_required | crear modelos internos, puente temporal aciclico, compatibilidad de CI y cleanup final de propiedades DTO storage; `ProjectReference` completo bloqueado por deuda no-storage documentada | pending | https://github.com/miguelurueta/MiApp.Models/pull/70, https://github.com/miguelurueta/MiApp.Models/pull/71, https://github.com/miguelurueta/MiApp.Models/pull/72 | pending | merged |
+| MiApp.DTOs | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/181 | pending | in_review |
+| MiApp.Repository | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/70 | pending | in_review |
 
 ## Current Implementation Notes
 
