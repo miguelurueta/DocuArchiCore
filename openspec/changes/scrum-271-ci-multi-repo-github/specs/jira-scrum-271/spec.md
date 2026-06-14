@@ -15,6 +15,7 @@ GitHub Actions MUST provide a CI gate that validates the integrated backend work
 - **THEN** it reconstructs the multi-repo workspace
 - **AND** restores `DocuArchiCore.sln`
 - **AND** builds `DocuArchiCore.sln` in Release configuration
+- **AND** treats `MSB9008` missing project references as errors
 
 #### Scenario: Missing sibling project fails the gate
 - **WHEN** a required sibling project such as `DocuArchiCore.Abstractions.csproj` is missing
@@ -86,9 +87,10 @@ The change MUST provide a reusable caller template for satellite backend reposit
 
 #### Scenario: Template is copied to satellite repository
 - **WHEN** the template is copied to `MiApp.Services`
-- **THEN** it calls `miguelurueta/DocuArchiCore/.github/workflows/reusable-multirepo-backend-build.yml@main`
-- **AND** passes `changed_repo: MiApp.Services`
-- **AND** passes `changed_ref: ${{ github.sha }}`
+- **THEN** it runs as a self-contained satellite workflow when private cross-repo reusable workflows are unavailable
+- **AND** sets `changed_repo` internally to `MiApp.Services`
+- **AND** uses the PR head SHA or push SHA as `changed_ref`
+- **AND** preserves the same reconstruct, restore, build, artifact, and `MSB9008` failure contract as the central workflow
 
 ### Requirement: GitHub configuration guide
 The change MUST document required GitHub repository configuration.
@@ -99,6 +101,11 @@ The change MUST document required GitHub repository configuration.
 - **AND** require successful status checks before merge
 - **AND** require the multi-repo backend build check
 - **AND** prevent bypassing by default unless explicitly approved
+
+#### Scenario: GitHub plan blocks branch protection
+- **WHEN** GitHub returns `403` because branch protection is unavailable for the current private repository plan
+- **THEN** the limitation is recorded as residual configuration evidence
+- **AND** the guide remains the official procedure to apply once the plan or visibility supports it
 
 #### Scenario: Reviewer configures secret
 - **WHEN** a maintainer follows the guide
@@ -119,14 +126,14 @@ The implementation MUST be validated with real GitHub workflow executions before
 
 #### Scenario: Satellite pull request validation
 - **WHEN** a PR or draft PR is opened in a satellite repo such as `MiApp.Services`
-- **THEN** the satellite caller invokes the reusable workflow
-- **AND** the integrated build runs
+- **THEN** the satellite workflow checks out the satellite PR SHA
+- **AND** the integrated build runs against sibling repos from `main`
 - **AND** the PR URL and workflow run URL are recorded in the final evidence
 
 #### Scenario: Controlled ProjectReference failure
 - **WHEN** a temporary branch introduces an invalid `ProjectReference`
-- **THEN** the workflow fails
-- **AND** branch protection blocks merge
+- **THEN** the workflow fails with `MSB9008` treated as error
+- **AND** branch protection blocks merge when enabled, or the GitHub plan limitation is recorded when branch protection cannot be enabled
 - **AND** the temporary change is reverted or discarded
 
 ### Requirement: E2E exclusion

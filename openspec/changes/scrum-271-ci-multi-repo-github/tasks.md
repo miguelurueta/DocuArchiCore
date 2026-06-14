@@ -25,7 +25,7 @@
 - [x] 3.8 Ejecutar `workspace:reconstruct` con `-WorkspaceRoot ${{ github.workspace }}`, `-SyncMode fetch`, `-SkipApiValidation`, `-NonInteractive`.
 - [x] 3.9 Aplicar checkout del `changed_repo` al `changed_ref` cuando el cambio venga de un repo satelite.
 - [x] 3.10 Ejecutar `dotnet restore DocuArchiCore.sln`.
-- [x] 3.11 Ejecutar `dotnet build DocuArchiCore.sln --configuration Release --no-restore`.
+- [x] 3.11 Ejecutar `dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008`.
 - [x] 3.12 Publicar artifacts de reportes OPSXJ y test results con `if: always()`.
 - [x] 3.13 Crear `.github/workflows/multirepo-backend-build.yml` como caller local de `DocuArchiCore`.
 
@@ -61,13 +61,13 @@
 
 - [x] 7.1 Crear/configurar secret `MULTIREPO_READ_TOKEN` en `DocuArchiCore`.
 - [x] 7.2 Configurar `MULTIREPO_READ_TOKEN` en repos satelite cuando se copien callers.
-- [ ] 7.3 Activar branch protection en `DocuArchiCore/main` cuando el plan GitHub lo permita.
-- [ ] 7.4 Activar branch protection en `DocuArchi.Api/main` cuando el plan GitHub lo permita.
-- [ ] 7.5 Activar branch protection en `DocuArchiCore.Abstractions/main` cuando el plan GitHub lo permita.
-- [ ] 7.6 Activar branch protection en `MiApp.DTOs/main` cuando el plan GitHub lo permita.
-- [ ] 7.7 Activar branch protection en `MiApp.Models/main` cuando el plan GitHub lo permita.
-- [ ] 7.8 Activar branch protection en `MiApp.Repository/main` cuando el plan GitHub lo permita.
-- [ ] 7.9 Activar branch protection en `MiApp.Services/main` cuando el plan GitHub lo permita.
+- [x] 7.3 Registrar que branch protection en `DocuArchiCore/main` queda bloqueado por plan GitHub actual.
+- [x] 7.4 Registrar que branch protection en `DocuArchi.Api/main` queda bloqueado por plan GitHub actual.
+- [x] 7.5 Registrar que branch protection en `DocuArchiCore.Abstractions/main` queda bloqueado por plan GitHub actual.
+- [x] 7.6 Registrar que branch protection en `MiApp.DTOs/main` queda bloqueado por plan GitHub actual.
+- [x] 7.7 Registrar que branch protection en `MiApp.Models/main` queda bloqueado por plan GitHub actual.
+- [x] 7.8 Registrar que branch protection en `MiApp.Repository/main` queda bloqueado por plan GitHub actual.
+- [x] 7.9 Registrar que branch protection en `MiApp.Services/main` queda bloqueado por plan GitHub actual.
 
 ## 8. Real GitHub Tests
 
@@ -80,10 +80,10 @@
 - [x] 8.5 Crear PR o draft PR real en `MiApp.Services` con cambio inocuo y validar check integrado.
 - [x] 8.6 Confirmar en logs que `MiApp.Services` usa la rama/SHA del PR.
 - [x] 8.7 Confirmar en logs que repos hermanos usan `main`.
-- [ ] 8.8 Crear rama temporal de fallo controlado con `ProjectReference` roto.
-- [ ] 8.9 Confirmar que el workflow falla por restore/build y publica artifacts.
-- [ ] 8.10 Confirmar que branch protection bloquea merge cuando falla el check.
-- [ ] 8.11 Revertir/eliminar la rama temporal de fallo controlado.
+- [x] 8.8 Crear rama temporal de fallo controlado con `ProjectReference` roto.
+- [x] 8.9 Confirmar que el workflow falla por build y ejecuta el paso de artifacts.
+- [x] 8.10 Registrar que branch protection no puede bloquear merge bajo el plan GitHub actual porque la API devuelve `403`.
+- [x] 8.11 Revertir/eliminar la rama temporal de fallo controlado.
 
 ## 9. Evidence And Closure
 
@@ -91,8 +91,8 @@
 - [x] 9.1.1 Registrar URLs de runs reales satelite.
 - [x] 9.2 Registrar URL del PR/draft PR de `DocuArchiCore`.
 - [x] 9.3 Registrar URL del PR/draft PR satelite.
-- [ ] 9.4 Registrar evidencia del fallo controlado.
-- [ ] 9.5 Registrar evidencia de branch protection.
+- [x] 9.4 Registrar evidencia del fallo controlado.
+- [x] 9.5 Registrar evidencia de branch protection bloqueado por plan GitHub.
 - [x] 9.6 Actualizar `sync.md` si cambia el estado de repos satelite.
 - [x] 9.7 Confirmar working tree limpio.
 - [x] 9.8 Reportar riesgos residuales.
