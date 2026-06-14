@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -87,7 +88,7 @@ namespace TramiteDiasVencimiento.Tests
                 });
 
             var integrator = new StoragePreindexIntegrator();
-            var context = BuildContext(TipoAlmacenamientoEnum.BatchPreindex, campos: new List<CampoIndexacionDto>
+            var context = BuildContext(TipoAlmacenamientoEnum.BatchPreindex, campos: new List<StorageIndexFieldInputModel>
             {
                 new() { NombreCampo = "campo1", Valor = "" },
                 new() { NombreCampo = "campo2", Valor = "" }
@@ -118,9 +119,9 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp1",
                 NombreDocumento = "doc",
                 RequestId = "req-1",
-                Documentos = new List<DocumentoEntradaDto>
+                Documentos = new List<StorageDocumentInputModel>
                 {
-                    new DocumentoEntradaDto
+                    new StorageDocumentInputModel
                     {
                         IdDocumento = "1",
                         ArchivoTemporalId = "file1",
@@ -184,7 +185,7 @@ namespace TramiteDiasVencimiento.Tests
                 provider.Object,
                 new Mock<ILogger<GabineteRequiredFieldsValidator>>().Object);
             var errors = new List<StorageError>();
-            var context = BuildContext(campos: new List<CampoIndexacionDto>
+            var context = BuildContext(campos: new List<StorageIndexFieldInputModel>
             {
                 new() { NombreCampo = "campoX", Valor = "v1" }
             });
@@ -209,7 +210,7 @@ namespace TramiteDiasVencimiento.Tests
                 new Mock<ILogger<GabineteRequiredFieldsValidator>>().Object);
 
             var errors = new List<StorageError>();
-            await validator.ValidateAsync(BuildContext(evaluaObligatorios: true, campos: new List<CampoIndexacionDto>
+            await validator.ValidateAsync(BuildContext(evaluaObligatorios: true, campos: new List<StorageIndexFieldInputModel>
             {
                 new() { NombreCampo = "campo1", Valor = "" }
             }), errors);
@@ -232,7 +233,7 @@ namespace TramiteDiasVencimiento.Tests
                 new Mock<ILogger<GabineteRequiredFieldsValidator>>().Object);
 
             var errors = new List<StorageError>();
-            await validator.ValidateAsync(BuildContext(campos: new List<CampoIndexacionDto>
+            await validator.ValidateAsync(BuildContext(campos: new List<StorageIndexFieldInputModel>
             {
                 new() { NombreCampo = "campo1", Valor = "abc" }
             }), errors);
@@ -255,7 +256,7 @@ namespace TramiteDiasVencimiento.Tests
                 new Mock<ILogger<GabineteRequiredFieldsValidator>>().Object);
 
             var errors = new List<StorageError>();
-            await validator.ValidateAsync(BuildContext(campos: new List<CampoIndexacionDto>
+            await validator.ValidateAsync(BuildContext(campos: new List<StorageIndexFieldInputModel>
             {
                 new() { NombreCampo = "campo1", Valor = "012345678901234567890" }
             }), errors);
@@ -278,7 +279,7 @@ namespace TramiteDiasVencimiento.Tests
                 new Mock<ILogger<GabineteRequiredFieldsValidator>>().Object);
 
             var errors = new List<StorageError>();
-            await validator.ValidateAsync(BuildContext(campos: new List<CampoIndexacionDto>
+            await validator.ValidateAsync(BuildContext(campos: new List<StorageIndexFieldInputModel>
             {
                 new() { NombreCampo = "campo1", Valor = "100.20" }
             }), errors);
@@ -310,7 +311,7 @@ namespace TramiteDiasVencimiento.Tests
                 new Mock<ILogger<GabineteRequiredFieldsValidator>>().Object);
 
             var errors = new List<StorageError>();
-            await validator.ValidateAsync(BuildContext(campos: new List<CampoIndexacionDto>
+            await validator.ValidateAsync(BuildContext(campos: new List<StorageIndexFieldInputModel>
             {
                 new() { NombreCampo = "campo1", Valor = "valor" }
             }), errors);
@@ -359,7 +360,7 @@ namespace TramiteDiasVencimiento.Tests
                 NombreDocumento = "doc.pdf",
                 RequestId = "req-1",
                 Documentos = context.Command!.Documentos,
-                Trd = new TrdStorageDto { IdArea = -1, IdSerie = -1, IdSubSerie = -1, IdTipoDocumento = -1 }
+                Trd = new StorageTrdInputModel { IdArea = -1, IdSerie = -1, IdSubSerie = -1, IdTipoDocumento = -1 }
             };
 
             var validator = new TrdRulesValidator(resolver.Object);
@@ -414,7 +415,7 @@ namespace TramiteDiasVencimiento.Tests
                 NombreDocumento = "doc.pdf",
                 RequestId = "req-1",
                 Documentos = context.Command!.Documentos,
-                Expediente = new ExpedienteStorageDto { IdExpediente = 10, IdUnidadConservacion = 20, IdClaseDocumento = null }
+                Expediente = new StorageExpedienteInputModel { IdExpediente = 10, IdUnidadConservacion = 20, IdClaseDocumento = null }
             };
 
             var validator = new ExpedienteUnidadRulesValidator(resolver.Object);
@@ -459,7 +460,7 @@ namespace TramiteDiasVencimiento.Tests
                 NombreDocumento = "doc.pdf",
                 RequestId = "req-1",
                 Documentos = context.Command!.Documentos,
-                Expediente = new ExpedienteStorageDto()
+                Expediente = new StorageExpedienteInputModel()
             };
 
             await validator.ValidateAsync(context, errors);
@@ -470,7 +471,7 @@ namespace TramiteDiasVencimiento.Tests
         private static StorageContext BuildContext(
             TipoAlmacenamientoEnum tipo = TipoAlmacenamientoEnum.Manual,
             bool evaluaObligatorios = false,
-            IReadOnlyList<CampoIndexacionDto>? campos = null)
+            IReadOnlyList<StorageIndexFieldInputModel>? campos = null)
         {
             return new StorageContext
             {
@@ -490,9 +491,9 @@ namespace TramiteDiasVencimiento.Tests
                     RequestId = "req-1",
                     TipoAlmacenamiento = tipo,
                     EvaluarCamposObligatorios = evaluaObligatorios,
-                    Documentos = new List<DocumentoEntradaDto>
+                    Documentos = new List<StorageDocumentInputModel>
                     {
-                        new DocumentoEntradaDto
+                        new StorageDocumentInputModel
                         {
                             IdDocumento = "1",
                             ArchivoTemporalId = "file1",
@@ -500,9 +501,9 @@ namespace TramiteDiasVencimiento.Tests
                             NumeroPaginas = 1
                         }
                     },
-                    CamposIndexacion = campos ?? new List<CampoIndexacionDto>
+                    CamposIndexacion = campos ?? new List<StorageIndexFieldInputModel>
                     {
-                        new CampoIndexacionDto { NombreCampo = "campo1", Valor = "valor1" }
+                        new StorageIndexFieldInputModel { NombreCampo = "campo1", Valor = "valor1" }
                     }
                 }
             };

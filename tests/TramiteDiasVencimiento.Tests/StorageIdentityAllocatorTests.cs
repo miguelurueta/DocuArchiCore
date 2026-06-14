@@ -5,6 +5,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Expediente;
 using System.Data;
 using Microsoft.Extensions.Logging;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -187,7 +188,7 @@ namespace TramiteDiasVencimiento.Tests
                     RequestId = "req",
                     Documentos = new[]
                     {
-                        new DocumentoEntradaDto { IdDocumento = "1", ArchivoTemporalId = "f1", NumeroPaginas = 2 }
+                        new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "f1", NumeroPaginas = 2 }
                     }
                 }
             };

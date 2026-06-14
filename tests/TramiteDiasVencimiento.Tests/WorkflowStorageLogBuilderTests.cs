@@ -2,6 +2,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Metadata;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Inventario;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Expediente;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -110,26 +111,26 @@ namespace TramiteDiasVencimiento.Tests
                     NombreDocumento = "doc-1.pdf",
                     RequestId = "req-1",
                     NumeroPaginasDeclaradas = 2,
-                    Trd = new TrdStorageDto { IdTipoDocumento = 10, NombreTipoDocumento = "TIPO-10" },
-                    Inventario = new InventarioDocumentalDto
+                    Trd = new StorageTrdInputModel { IdTipoDocumento = 10, NombreTipoDocumento = "TIPO-10" },
+                    Inventario = new StorageInventoryInputModel
                     {
                         IdUsuarioGestion = 1,
                         IdEmpresa = 1,
                         Radicado = "RAD-1"
                     },
-                    Workflow = new WorkflowStorageDto
+                    Workflow = new StorageWorkflowInputModel
                     {
                         IdTareaWorkflow = idTareaWorkflow,
                         IdRutaWorkflow = 9
                     },
                     CamposIndexacion = new[]
                     {
-                        new CampoIndexacionDto { NombreCampo = "campoA", Valor = "valorA" },
-                        new CampoIndexacionDto { NombreCampo = "campoB", Valor = "valorB" }
+                        new StorageIndexFieldInputModel { NombreCampo = "campoA", Valor = "valorA" },
+                        new StorageIndexFieldInputModel { NombreCampo = "campoB", Valor = "valorB" }
                     },
                     Documentos = new[]
                     {
-                        new DocumentoEntradaDto
+                        new StorageDocumentInputModel
                         {
                             IdDocumento = "1",
                             ArchivoTemporalId = "doc-1.pdf",

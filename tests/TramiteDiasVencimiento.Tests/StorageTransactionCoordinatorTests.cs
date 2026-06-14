@@ -3,6 +3,7 @@ using System.Data;
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -416,7 +417,7 @@ namespace TramiteDiasVencimiento.Tests
                 NumeroPaginasDeclaradas = baseCommand.NumeroPaginasDeclaradas,
                 TipoAlmacenamiento = baseCommand.TipoAlmacenamiento,
                 EvaluarCamposObligatorios = baseCommand.EvaluarCamposObligatorios,
-                Expediente = new ExpedienteStorageDto
+                Expediente = new StorageExpedienteInputModel
                 {
                     IdExpediente = 77,
                     IdClaseDocumento = 9
@@ -575,12 +576,12 @@ namespace TramiteDiasVencimiento.Tests
                     NombreDocumento = "doc",
                     RequestId = "req",
                     NumeroPaginasDeclaradas = numeroPaginasDeclaradas,
-                    Trd = new TrdStorageDto { IdTipoDocumento = 10 },
-                    Inventario = new InventarioDocumentalDto { IdUsuarioGestion = 1, IdEmpresa = 20, Radicado = "RAD-1" },
-                    Workflow = workflowTaskId.HasValue ? new WorkflowStorageDto { IdTareaWorkflow = workflowTaskId } : null,
+                    Trd = new StorageTrdInputModel { IdTipoDocumento = 10 },
+                    Inventario = new StorageInventoryInputModel { IdUsuarioGestion = 1, IdEmpresa = 20, Radicado = "RAD-1" },
+                    Workflow = workflowTaskId.HasValue ? new StorageWorkflowInputModel { IdTareaWorkflow = workflowTaskId } : null,
                     Documentos = new[]
                     {
-                        new DocumentoEntradaDto { IdDocumento = "1", ArchivoTemporalId = "f1", NumeroPaginas = 2 }
+                        new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "f1", NumeroPaginas = 2 }
                     }
                 }
             };

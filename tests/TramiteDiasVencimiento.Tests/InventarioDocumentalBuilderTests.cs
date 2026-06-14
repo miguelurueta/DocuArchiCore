@@ -1,6 +1,7 @@
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Physical;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Inventario;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -46,7 +47,7 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp",
                 NombreDocumento = "doc.pdf",
                 RequestId = context.RequestId,
-                Documentos = new[] { new DocumentoEntradaDto { IdDocumento = "1", ArchivoTemporalId = "tmp-1", NumeroPaginas = 2 } },
+                Documentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "tmp-1", NumeroPaginas = 2 } },
                 Inventario = null
             };
 
@@ -103,7 +104,7 @@ namespace TramiteDiasVencimiento.Tests
                 FullText = "FULLTEXT-CMD",
                 Documentos = new[]
                 {
-                    new DocumentoEntradaDto
+                    new StorageDocumentInputModel
                     {
                         IdDocumento = "1",
                         ArchivoTemporalId = "tmp-1",
@@ -111,8 +112,8 @@ namespace TramiteDiasVencimiento.Tests
                         Extension = ".pdf"
                     }
                 },
-                Inventario = new InventarioDocumentalDto { IdUsuarioGestion = 1, IdEmpresa = 10 },
-                Expediente = new ExpedienteStorageDto()
+                Inventario = new StorageInventoryInputModel { IdUsuarioGestion = 1, IdEmpresa = 10 },
+                Expediente = new StorageExpedienteInputModel()
             };
 
             var result = _builder.Build(
@@ -156,7 +157,7 @@ namespace TramiteDiasVencimiento.Tests
                 RequestId = "req",
                 Documentos =
                 [
-                    new DocumentoEntradaDto
+                    new StorageDocumentInputModel
                     {
                         IdDocumento = "1",
                         ArchivoTemporalId = "tmp-1",
@@ -164,21 +165,21 @@ namespace TramiteDiasVencimiento.Tests
                         Extension = ".pdf"
                     }
                 ],
-                Inventario = new InventarioDocumentalDto
+                Inventario = new StorageInventoryInputModel
                 {
                     IdUsuarioGestion = 1,
                     IdEmpresa = 10,
                     FechaElaboracion = "2025-12-24",
                     Radicado = "RAD-1"
                 },
-                Trd = new TrdStorageDto
+                Trd = new StorageTrdInputModel
                 {
                     IdArea = 11,
                     IdSerie = 22,
                     IdSubSerie = 33,
                     IdTipoDocumento = 44
                 },
-                Expediente = new ExpedienteStorageDto
+                Expediente = new StorageExpedienteInputModel
                 {
                     IdExpediente = 55,
                     IdClaseDocumento = 99
@@ -218,7 +219,7 @@ namespace TramiteDiasVencimiento.Tests
                 TipoAlmacenamiento = original.TipoAlmacenamiento,
                 EvaluarCamposObligatorios = original.EvaluarCamposObligatorios,
                 Expediente = original.Expediente,
-                Trd = new TrdStorageDto
+                Trd = new StorageTrdInputModel
                 {
                     IdArea = original.Trd!.IdArea,
                     IdSerie = original.Trd.IdSerie,
@@ -232,7 +233,7 @@ namespace TramiteDiasVencimiento.Tests
             };
             context.EffectiveCamposIndexacion = new[]
             {
-                new CampoIndexacionDto { NombreCampo = "TIPODOCUMENTO", Valor = "FACTURA ELECTRONICA" }
+                new StorageIndexFieldInputModel { NombreCampo = "TIPODOCUMENTO", Valor = "FACTURA ELECTRONICA" }
             };
 
             var result = _builder.Build(
@@ -270,8 +271,8 @@ namespace TramiteDiasVencimiento.Tests
                 },
                 EffectiveCamposIndexacion = new[]
                 {
-                    new CampoIndexacionDto { NombreCampo = "A", Valor = "v1" },
-                    new CampoIndexacionDto { NombreCampo = "B", Valor = "v2" }
+                    new StorageIndexFieldInputModel { NombreCampo = "A", Valor = "v1" },
+                    new StorageIndexFieldInputModel { NombreCampo = "B", Valor = "v2" }
                 },
                 Command = new AlmacenarDocumentoCommand
                 {
@@ -281,7 +282,7 @@ namespace TramiteDiasVencimiento.Tests
                     RequestId = "req",
                     Documentos = new[]
                     {
-                        new DocumentoEntradaDto
+                        new StorageDocumentInputModel
                         {
                             IdDocumento = "1",
                             ArchivoTemporalId = "tmp-1",
@@ -289,14 +290,14 @@ namespace TramiteDiasVencimiento.Tests
                             Extension = ".pdf"
                         }
                     },
-                    Inventario = new InventarioDocumentalDto
+                    Inventario = new StorageInventoryInputModel
                     {
                         IdUsuarioGestion = 1,
                         IdEmpresa = 10,
                         FechaElaboracion = "2025-12-24",
                         Radicado = "RAD-1"
                     },
-                    Trd = new TrdStorageDto
+                    Trd = new StorageTrdInputModel
                     {
                         IdArea = 11,
                         IdSerie = 22,
@@ -307,7 +308,7 @@ namespace TramiteDiasVencimiento.Tests
                         NombreSubSerie = "Subserie",
                         NombreTipoDocumento = "TipoDoc"
                     },
-                    Expediente = new ExpedienteStorageDto
+                    Expediente = new StorageExpedienteInputModel
                     {
                         IdExpediente = 55,
                         IdTipoExpediente = 66,

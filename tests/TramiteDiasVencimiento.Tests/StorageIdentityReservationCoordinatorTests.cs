@@ -5,6 +5,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Expediente;
 using System.Data;
 using Microsoft.Extensions.Logging;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Core;
@@ -116,7 +117,7 @@ public sealed class StorageIdentityReservationCoordinatorTests
                 RequestId = "req-reservation",
                 Documentos =
                 [
-                    new DocumentoEntradaDto
+                    new StorageDocumentInputModel
                     {
                         IdDocumento = "1",
                         ArchivoTemporalId = "file.pdf",
