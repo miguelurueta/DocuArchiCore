@@ -79,7 +79,7 @@
 
 ## 10. Closeout
 
-- [ ] 10.1 Actualizar `sync.md` con PRs reales por repo.
+- [x] 10.1 Actualizar `sync.md` con PRs reales por repo.
 - [ ] 10.2 Confirmar builds/checks de GitHub en todos los repos impactados.
 - [ ] 10.3 Ejecutar `opsxj:orchestrate:publish` cuando los cambios esten listos.
 - [ ] 10.4 Ejecutar `opsxj:orchestrate:archive` despues del merge, sincronizar repos locales y cerrar Jira.

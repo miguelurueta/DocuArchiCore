@@ -12,14 +12,14 @@ Use this plan for Jira ticket `SCRUM-269` to decide where code changes, PRs and 
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | `AddStorageEngine(...)`, DI de Storage y Program.cs | pending | pending | pending | local_changes_ready |
-| DocuArchiCore | yes | implementation_required | OpenSpec coordinador, documentacion y validacion multi-repo | done | https://github.com/miguelurueta/DocuArchiCore/pull/351 | pending | local_changes_ready |
+| DocuArchi.Api | yes | implementation_required | `AddStorageEngine(...)`, DI de Storage y Program.cs | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/139 | pending | pr_open_checks_pending |
+| DocuArchiCore | yes | implementation_required | OpenSpec coordinador, documentacion y validacion multi-repo | done | https://github.com/miguelurueta/DocuArchiCore/pull/351 | pending | pr_open_checks_pending |
 | DocuArchiCore.Abstractions | no | no_code_change | no se espera cambio; solo tocar si una necesidad real aparece | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | UI fuera de alcance | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | contract_validation_only | contratos publicos deben preservarse; no modificar salvo necesidad justificada | pending | pending_if_changed | pending | planned |
-| MiApp.Services | yes | implementation_required | mapping oficial y migracion de flujo interno de almacenamiento | pending | pending | pending | local_changes_ready |
-| MiApp.Repository | yes | conditional_implementation | ajustes internos si firmas cambian; SQL intacto; repository split condicionado | pending | pending_if_changed | pending | planned |
-| MiApp.Models | yes | implementation_required | eliminar dependencia a DTOs en almacenamiento y crear modelos internos; `ProjectReference` completo bloqueado por deuda no-storage documentada | pending | pending | pending | local_changes_ready |
+| MiApp.DTOs | yes | contract_validation_only | contratos publicos deben preservarse; no modificar salvo necesidad justificada | pending | n/a_no_diff | pending | validated_no_diff |
+| MiApp.Services | yes | implementation_required | mapping oficial y migracion de flujo interno de almacenamiento | pending | https://github.com/miguelurueta/MiApp.Services/pull/181 | pending | pr_open_checks_pending |
+| MiApp.Repository | yes | conditional_implementation | ajustes internos si firmas cambian; SQL intacto; repository split condicionado | pending | n/a_no_diff | pending | validated_no_diff |
+| MiApp.Models | yes | implementation_required | eliminar dependencia a DTOs en almacenamiento y crear modelos internos; `ProjectReference` completo bloqueado por deuda no-storage documentada | pending | https://github.com/miguelurueta/MiApp.Models/pull/70 | pending | pr_open_checks_pending |
 
 ## Current Implementation Notes
 
@@ -27,6 +27,12 @@ Use this plan for Jira ticket `SCRUM-269` to decide where code changes, PRs and 
 - Full removal of `MiApp.Models.csproj` reference to `MiApp.DTOs.csproj` is blocked by authentication/radicacion model debt outside Storage.
 - `DocuArchi.Api` now delegates Storage DI through `AddStorageEngine(...)`.
 - `MiApp.Repository` has no local diff so far; repository split remains conditional/fase 2 unless a concrete compile or architecture blocker appears.
+- Pull requests opened for implementation repos:
+  - `DocuArchiCore`: https://github.com/miguelurueta/DocuArchiCore/pull/351
+  - `DocuArchi.Api`: https://github.com/miguelurueta/DocuArchi.Api/pull/139
+  - `MiApp.Services`: https://github.com/miguelurueta/MiApp.Services/pull/181
+  - `MiApp.Models`: https://github.com/miguelurueta/MiApp.Models/pull/70
+- `MiApp.DTOs` and `MiApp.Repository` did not require file changes for this scoped correction.
 
 ## Operating Rule
 
