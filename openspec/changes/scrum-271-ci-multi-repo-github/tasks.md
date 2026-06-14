@@ -73,13 +73,13 @@
 
 - [x] 8.1 Ejecutar run real en `DocuArchiCore`.
 - [x] 8.2 Validar que el run de `DocuArchiCore` reconstruye todos los repos y compila `DocuArchiCore.sln`.
-- [ ] 8.3 Crear PR o draft PR real en `DocuArchiCore` con cambio inocuo y validar check.
+- [x] 8.3 Crear PR o draft PR real en `DocuArchiCore` con cambio inocuo y validar check.
 - [x] 8.4 Instalar workflow satelite en todos los repos backend.
 - [x] 8.4.1 Ejecutar workflows satelite reales en `DocuArchi.Api`, `DocuArchiCore.Abstractions`, `MiApp.DTOs`, `MiApp.Models`, `MiApp.Repository` y `MiApp.Services`.
 - [x] 8.4.2 Validar que los workflows satelite reconstruyen workspace, ejecutan restore y compilan `DocuArchiCore.sln`.
-- [ ] 8.5 Crear PR o draft PR real en `MiApp.Services` con cambio inocuo y validar check integrado.
-- [ ] 8.6 Confirmar en logs que `MiApp.Services` usa la rama/SHA del PR.
-- [ ] 8.7 Confirmar en logs que repos hermanos usan `main`.
+- [x] 8.5 Crear PR o draft PR real en `MiApp.Services` con cambio inocuo y validar check integrado.
+- [x] 8.6 Confirmar en logs que `MiApp.Services` usa la rama/SHA del PR.
+- [x] 8.7 Confirmar en logs que repos hermanos usan `main`.
 - [ ] 8.8 Crear rama temporal de fallo controlado con `ProjectReference` roto.
 - [ ] 8.9 Confirmar que el workflow falla por restore/build y publica artifacts.
 - [ ] 8.10 Confirmar que branch protection bloquea merge cuando falla el check.
@@ -89,10 +89,10 @@
 
 - [x] 9.1 Registrar URL del run real de `DocuArchiCore`.
 - [x] 9.1.1 Registrar URLs de runs reales satelite.
-- [ ] 9.2 Registrar URL del PR/draft PR de `DocuArchiCore`.
-- [ ] 9.3 Registrar URL del PR/draft PR satelite.
+- [x] 9.2 Registrar URL del PR/draft PR de `DocuArchiCore`.
+- [x] 9.3 Registrar URL del PR/draft PR satelite.
 - [ ] 9.4 Registrar evidencia del fallo controlado.
 - [ ] 9.5 Registrar evidencia de branch protection.
-- [ ] 9.6 Actualizar `sync.md` si cambia el estado de repos satelite.
-- [ ] 9.7 Confirmar working tree limpio.
-- [ ] 9.8 Reportar riesgos residuales.
+- [x] 9.6 Actualizar `sync.md` si cambia el estado de repos satelite.
+- [x] 9.7 Confirmar working tree limpio.
+- [x] 9.8 Reportar riesgos residuales.

@@ -17,7 +17,7 @@ Use this template at the start of each Jira ticket (`SCRUM-271`) to decide exact
 | DocuArchiCore.Abstractions | yes | implementation_required | workflow satelite autocontenido instalado y validado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | ci_passed |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | workflow satelite autocontenido instalado y validado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | ci_passed |
-| MiApp.Services | yes | implementation_required | workflow satelite autocontenido instalado y validado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | ci_passed |
+| MiApp.Services | yes | implementation_required | workflow satelite autocontenido instalado y validado en `.github/workflows/multirepo-backend-build.yml`; PR satelite real validado | n/a | https://github.com/miguelurueta/MiApp.Services/pull/177 | pending | merged |
 | MiApp.Repository | yes | implementation_required | workflow satelite autocontenido instalado y validado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | ci_passed |
 | MiApp.Models | yes | implementation_required | workflow satelite autocontenido instalado y validado en `.github/workflows/multirepo-backend-build.yml` | n/a | direct_main_commit | pending | ci_passed |
 
@@ -39,12 +39,23 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 
 | Repo | Run |
 |---|---|
+| DocuArchiCore PR evidence | https://github.com/miguelurueta/DocuArchiCore/pull/346 |
 | DocuArchi.Api | https://github.com/miguelurueta/DocuArchi.Api/actions/runs/27481830461 |
 | DocuArchiCore.Abstractions | https://github.com/miguelurueta/DocuArchiCore.Abstractions/actions/runs/27481831399 |
 | MiApp.DTOs | https://github.com/miguelurueta/MiApp.DTOs/actions/runs/27481830941 |
 | MiApp.Models | https://github.com/miguelurueta/MiApp.Models/actions/runs/27481830812 |
 | MiApp.Repository | https://github.com/miguelurueta/MiApp.Repository/actions/runs/27481831119 |
 | MiApp.Services | https://github.com/miguelurueta/MiApp.Services/actions/runs/27481830649 |
+| MiApp.Services PR evidence | https://github.com/miguelurueta/MiApp.Services/pull/177 |
+| MiApp.Services PR run | https://github.com/miguelurueta/MiApp.Services/actions/runs/27482258494 |
+| MiApp.Services post-merge main run | https://github.com/miguelurueta/MiApp.Services/actions/runs/27482352039 |
+
+## Residual Risks
+
+- Branch protection cannot be enabled in the current private repository plan. GitHub returned `403`: `Upgrade to GitHub Pro or make this repository public to enable this feature`.
+- Controlled failure validation was not executed to avoid intentionally breaking restore/build on active repositories without a protected branch gate.
+- `dotnet test` remains available through `workflow_dispatch` with `run_tests=true`, but it is not required for the reconstruction gate.
+- GitHub Actions emits Node.js 20 deprecation warnings for current official actions; monitor action version updates before September 16, 2026.
 
 ## Typical API Change Pattern
 
