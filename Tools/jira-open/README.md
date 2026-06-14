@@ -61,6 +61,17 @@ Publish satellite PRs from real diffs:
 npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- <ISSUE-KEY> -NonInteractive
 ```
 
+Before publishing, complete the generated `## PR Composition Strategy` section in `design.md`.
+
+Required values:
+
+- `Strategy`: `docs_only`, `single_repo`, `multi_repo_independent`, `multi_repo_compatible_sequence`, or `multi_repo_breaking_sequence`
+- `Final integration PR`: explicit PR, coordinator PR reference, or `n/a` for `docs_only`
+- `Full reconstruct policy`: `not_required`, `final_pr_only`, `every_backend_pr`, or `manual_dispatch_only`
+- `PR Plan`: concrete rows with `Repo`, `PR Type`, `Validation Mode`, dependencies and merge gate
+
+`opsxj:orchestrate:publish` blocks while the strategy is `pending`, while the final integration PR or full reconstruct policy is unresolved, or when plan values are invalid. `opsxj:orchestrate:archive` revalidates the plan against `sync.md` and requires final integration evidence with `Validation Mode = full_reconstruct` unless the strategy is `docs_only`.
+
 Orchestrated multi-repo archive from `DocuArchiCore`:
 
 ```powershell
@@ -160,6 +171,12 @@ Run orchestrated publish flow tests:
 npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-publish
 ```
 
+Run PR Composition Strategy gate tests:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:test-pr-composition
+```
+
 Run orchestrated impact classification tests:
 
 ```powershell
@@ -251,6 +268,7 @@ npm.cmd --prefix Tools/jira-open run opsxj:jira-pending -- [PROJECT-KEY|ISSUE-KE
 - `opsxj:orchestrate:new -NonInteractive` must run from `DocuArchiCore`, keeps OpenSpec centralized there, opens only the coordinator PR, and prepares clean satellite primary checkouts on the ticket branch before deferring PR creation to `opsxj:orchestrate:publish`.
 - `opsxj:orchestrate:publish -NonInteractive` promotes only satellite repos with real diffs to `implementation_required`, publishes from the prepared primary checkout when available, creates/reuses managed worktrees only as fallback, and opens PRs only for those repos.
 - `opsxj:orchestrate:publish` now enforces OpenSpec gates before publishing: `tasks.md` must have no pending `- [ ]` items and review confirmation must be provided.
+- `opsxj:orchestrate:publish` now enforces PR Composition Strategy before satellite PR publication. This is the integration point between OPSXJ planning and GitHub workflow expectations; GitHub Actions optimization remains a separate phase.
 - Managed satellite worktrees persist across reruns for the same issue/repo only when fallback isolation is required, and their metadata is tracked under `.opsxj/orchestrator/worktrees/<ISSUE>/`.
 - `sync.md` now records both `Impacta?` and `Tipo impacto` with `implementation_required`, `traceability_only`, and `no_code_change`.
 - `opsxj:orchestrate:new` now leaves impacted satellites deferred/tracked until `opsxj:orchestrate:publish` detects a real implementation diff.
@@ -258,6 +276,7 @@ npm.cmd --prefix Tools/jira-open run opsxj:jira-pending -- [PROJECT-KEY|ISSUE-KE
 - `OPSXJ_TRACEABILITY_REPOS` remains available as an explicit label for repos that should stay traceability-only in `sync.md`.
 - `opsxj:orchestrate:archive -NonInteractive` must run from `DocuArchiCore` and archives only after validating merge real del branch del cambio y del PR asociado en cada repo impactado.
 - `opsxj:archive` / `opsxj:orchestrate:archive` now enforce OpenSpec gates before archive: completed `tasks.md` and explicit review confirmation.
+- `opsxj:orchestrate:archive` now validates PR Composition Strategy consistency with `sync.md` and requires the final integration row to declare `full_reconstruct`.
 - `opsxj:orchestrate:archive` now uses merged satellite PRs as the primary signal and tolerates deleted remote branches after merge.
 - `opsxj:orchestrate:archive` cleans managed worktrees, worktree metadata, and issue logs created by the current orchestrated issue.
 - `opsxj:new` requires a valid Jira issue. If Jira lookup fails, the command stops and does not create artifacts.

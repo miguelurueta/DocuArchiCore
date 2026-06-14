@@ -681,6 +681,279 @@ function ConvertFrom-SyncRow {
     return $null
 }
 
+function Get-PrCompositionStrategyTemplate {
+    return @(
+        "## PR Composition Strategy",
+        "",
+        "Strategy: pending",
+        "",
+        "Allowed values:",
+        "- docs_only",
+        "- single_repo",
+        "- multi_repo_independent",
+        "- multi_repo_compatible_sequence",
+        "- multi_repo_breaking_sequence",
+        "",
+        "Final integration PR: pending",
+        "",
+        "Full reconstruct policy: pending",
+        "",
+        "PR Plan:",
+        "",
+        "| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |",
+        "|---|---|---|---|---|---|",
+        "| 1 | pending | pending | pending | pending | pending |"
+    ) -join "`n"
+}
+
+function Normalize-PrCompositionValue {
+    param([string]$Value)
+
+    $text = [string]$Value
+    if ([string]::IsNullOrWhiteSpace($text)) {
+        return ""
+    }
+
+    return $text.Trim().Replace([string][char]96, "").Trim()
+}
+
+function Get-ChangePrCompositionStrategy {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $changeRoot = Join-Path $RepoRoot ("openspec\changes\{0}" -f $ChangeName)
+    $candidatePaths = @(
+        (Join-Path $changeRoot "design.md"),
+        (Join-Path $changeRoot "sync.md")
+    )
+
+    $sourcePath = $null
+    $raw = ""
+    foreach ($path in $candidatePaths) {
+        if (-not (Test-Path -LiteralPath $path)) { continue }
+        $candidate = Get-Content -LiteralPath $path -Raw
+        if ($candidate -match '(?im)^\s*##\s+PR Composition Strategy\s*$') {
+            $sourcePath = $path
+            $raw = $candidate
+            break
+        }
+    }
+
+    if ([string]::IsNullOrWhiteSpace($sourcePath)) {
+        return [pscustomobject]@{
+            exists = $false
+            sourcePath = ""
+            strategy = ""
+            finalIntegrationPr = ""
+            fullReconstructPolicy = ""
+            plan = @()
+        }
+    }
+
+    $strategy = ""
+    $finalIntegrationPr = ""
+    $fullReconstructPolicy = ""
+    if ($raw -match '(?im)^\s*Strategy\s*:\s*(?<value>.+?)\s*$') {
+        $strategy = Normalize-PrCompositionValue -Value $Matches["value"]
+    }
+    if ($raw -match '(?im)^\s*Final integration PR\s*:\s*(?<value>.+?)\s*$') {
+        $finalIntegrationPr = Normalize-PrCompositionValue -Value $Matches["value"]
+    }
+    if ($raw -match '(?im)^\s*Full reconstruct policy\s*:\s*(?<value>.+?)\s*$') {
+        $fullReconstructPolicy = Normalize-PrCompositionValue -Value $Matches["value"]
+    }
+
+    $plan = New-Object System.Collections.Generic.List[object]
+    $lines = @($raw -split "`r?`n")
+    $inPlan = $false
+    foreach ($line in $lines) {
+        $text = [string]$line
+        if (-not $inPlan) {
+            if ($text -match '(?i)^\s*PR Plan\s*:') {
+                $inPlan = $true
+            }
+            continue
+        }
+
+        if ($text -match '^\s*##\s+') { break }
+        if ([string]::IsNullOrWhiteSpace($text)) { continue }
+        if ($text -notmatch '^\s*\|') { continue }
+
+        $cells = @($text.Trim().Trim("|").Split("|") | ForEach-Object { Normalize-PrCompositionValue -Value $_ })
+        if ($cells.Count -lt 6) { continue }
+        if ($cells[0] -match '(?i)^order$') { continue }
+        if ($cells[0] -match '^-+$') { continue }
+
+        [void]$plan.Add([pscustomobject]@{
+            order = [string]$cells[0]
+            repo = [string]$cells[1]
+            prType = [string]$cells[2]
+            validationMode = [string]$cells[3]
+            dependsOn = [string]$cells[4]
+            mergeGate = [string]$cells[5]
+        })
+    }
+
+    return [pscustomobject]@{
+        exists = $true
+        sourcePath = $sourcePath
+        strategy = $strategy
+        finalIntegrationPr = $finalIntegrationPr
+        fullReconstructPolicy = $fullReconstructPolicy
+        plan = @($plan.ToArray())
+    }
+}
+
+function Assert-PrCompositionStrategy {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [string]$IssueKey,
+        [string]$Mode,
+        [ValidateSet("publish", "archive")]
+        [string]$Stage
+    )
+
+    $composition = Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $ChangeName
+    $errors = New-Object System.Collections.Generic.List[string]
+
+    $allowedStrategies = @("docs_only", "single_repo", "multi_repo_independent", "multi_repo_compatible_sequence", "multi_repo_breaking_sequence")
+    $allowedPrTypes = @("coordinator", "bridge", "consumer", "cleanup", "implementation", "final_integration", "documentation")
+    $allowedValidationModes = @("docs_only", "fast_check", "repo_build", "architecture_guard", "full_reconstruct")
+    $allowedFullPolicies = @("not_required", "final_pr_only", "every_backend_pr", "manual_dispatch_only")
+    $placeholderValues = @("", "pending")
+
+    if (-not $composition.exists) {
+        [void]$errors.Add("PR Composition Strategy section is missing.")
+    }
+    else {
+        $strategy = ([string]$composition.strategy).ToLowerInvariant()
+        $finalIntegrationPr = ([string]$composition.finalIntegrationPr).ToLowerInvariant()
+        $fullPolicy = ([string]$composition.fullReconstructPolicy).ToLowerInvariant()
+
+        if ($placeholderValues -contains $strategy) {
+            [void]$errors.Add("Strategy remains pending.")
+        }
+        elseif ($allowedStrategies -notcontains $strategy) {
+            [void]$errors.Add("Invalid strategy '$($composition.strategy)'.")
+        }
+
+        if ($placeholderValues -contains $finalIntegrationPr) {
+            [void]$errors.Add("Final integration PR remains pending.")
+        }
+
+        if ($placeholderValues -contains $fullPolicy) {
+            [void]$errors.Add("Full reconstruct policy remains pending.")
+        }
+        elseif ($allowedFullPolicies -notcontains $fullPolicy) {
+            [void]$errors.Add("Invalid full reconstruct policy '$($composition.fullReconstructPolicy)'.")
+        }
+
+        $plan = @($composition.plan)
+        if ($plan.Count -eq 0) {
+            [void]$errors.Add("PR Plan is empty.")
+        }
+
+        $nonPlaceholderRows = @($plan | Where-Object {
+                $row = $_
+                ($placeholderValues -notcontains ([string]$row.repo).ToLowerInvariant()) -and
+                ($placeholderValues -notcontains ([string]$row.prType).ToLowerInvariant()) -and
+                ($placeholderValues -notcontains ([string]$row.validationMode).ToLowerInvariant())
+            })
+        if ($nonPlaceholderRows.Count -eq 0) {
+            [void]$errors.Add("PR Plan only contains placeholder rows.")
+        }
+
+        foreach ($row in $nonPlaceholderRows) {
+            $prType = ([string]$row.prType).ToLowerInvariant()
+            $validationMode = ([string]$row.validationMode).ToLowerInvariant()
+            if ($allowedPrTypes -notcontains $prType) {
+                [void]$errors.Add("Invalid PR Type '$($row.prType)' for repo '$($row.repo)'.")
+            }
+            if ($allowedValidationModes -notcontains $validationMode) {
+                [void]$errors.Add("Invalid Validation Mode '$($row.validationMode)' for repo '$($row.repo)'.")
+            }
+        }
+
+        if ($strategy -eq "docs_only") {
+            if ($fullPolicy -and $fullPolicy -ne "not_required") {
+                [void]$errors.Add("docs_only must use Full reconstruct policy not_required.")
+            }
+            $invalidDocsRows = @($nonPlaceholderRows | Where-Object { ([string]$_.validationMode).ToLowerInvariant() -ne "docs_only" })
+            if ($invalidDocsRows.Count -gt 0) {
+                [void]$errors.Add("docs_only must use Validation Mode docs_only.")
+            }
+        }
+
+        if ($strategy -in @("multi_repo_compatible_sequence", "multi_repo_breaking_sequence")) {
+            $orders = New-Object System.Collections.Generic.List[int]
+            foreach ($row in $nonPlaceholderRows) {
+                $orderValue = 0
+                if (-not [int]::TryParse([string]$row.order, [ref]$orderValue)) {
+                    [void]$errors.Add("Sequence strategy requires numeric order for repo '$($row.repo)'.")
+                }
+                else {
+                    [void]$orders.Add($orderValue)
+                }
+            }
+            if ($orders.Count -eq 0) {
+                [void]$errors.Add("Sequence strategy requires ordered PR rows.")
+            }
+        }
+
+        if ($strategy -eq "multi_repo_breaking_sequence") {
+            $types = @($nonPlaceholderRows | ForEach-Object { ([string]$_.prType).ToLowerInvariant() })
+            foreach ($requiredType in @("bridge", "cleanup", "final_integration")) {
+                if ($types -notcontains $requiredType) {
+                    [void]$errors.Add("multi_repo_breaking_sequence requires PR Type '$requiredType'.")
+                }
+            }
+        }
+
+        if ($Stage -eq "archive") {
+            $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
+            $syncByRepo = @{}
+            foreach ($entry in $entries) {
+                if (-not [string]::IsNullOrWhiteSpace([string]$entry.repo)) {
+                    $syncByRepo[([string]$entry.repo).ToLowerInvariant()] = $entry
+                }
+            }
+
+            foreach ($row in $nonPlaceholderRows) {
+                $repoKey = ([string]$row.repo).ToLowerInvariant()
+                if (-not $syncByRepo.ContainsKey($repoKey)) {
+                    [void]$errors.Add("PR Plan repo '$($row.repo)' is not present in sync.md.")
+                    continue
+                }
+                $entry = $syncByRepo[$repoKey]
+                $prType = ([string]$row.prType).ToLowerInvariant()
+                if ($prType -notin @("documentation", "coordinator", "final_integration") -and ([string]$entry.impactType).ToLowerInvariant() -eq "no_code_change") {
+                    [void]$errors.Add("PR Plan repo '$($row.repo)' declares implementation work but sync.md marks no_code_change.")
+                }
+            }
+
+            if ($strategy -ne "docs_only") {
+                $finalRows = @($nonPlaceholderRows | Where-Object { ([string]$_.prType).ToLowerInvariant() -eq "final_integration" })
+                $fullRows = @($finalRows | Where-Object { ([string]$_.validationMode).ToLowerInvariant() -eq "full_reconstruct" })
+                if ($fullRows.Count -eq 0) {
+                    [void]$errors.Add("Final integration PR must declare Validation Mode full_reconstruct before archive.")
+                }
+            }
+        }
+    }
+
+    if ($errors.Count -gt 0) {
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "pr_composition_strategy" -Status "error" -Message "PR Composition Strategy validation failed." -Data @{ change = $ChangeName; stage = $Stage; errors = @($errors) } -Mode $Mode
+        $flowName = if ($Stage -eq "archive") { "opsxj:orchestrate:archive" } else { "opsxj:orchestrate:publish" }
+        throw "Policy enforced: PR Composition Strategy must be completed before $flowName.`n$($errors -join "`n")"
+    }
+
+    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "pr_composition_strategy" -Status "ok" -Message "PR Composition Strategy validation passed." -Data @{ change = $ChangeName; stage = $Stage; strategy = [string]$composition.strategy; fullReconstructPolicy = [string]$composition.fullReconstructPolicy; planRows = @($composition.plan).Count } -Mode $Mode
+    return $composition
+}
+
 function Resolve-RepoRootForCatalogName {
     param(
         [string]$WorkspaceRoot,
@@ -3855,7 +4128,9 @@ function Write-ChangeArtifacts {
         "- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.",
         "- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.",
         "- Definir alcance y no-alcance antes de implementar.",
-        "- Validar con openspec.cmd validate $ChangeName."
+        "- Validar con openspec.cmd validate $ChangeName.",
+        "",
+        (Get-PrCompositionStrategyTemplate)
     ) -join "`n"
 
     $tasks = @(
@@ -4270,6 +4545,7 @@ function Invoke-OrchestratePublish {
     Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:publish" -GuardMode "strict" -ChangedOnly -Required -Mode $Mode | Out-Null
     Assert-TasksCompletedForFlow -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish" -ForceIncompleteTasks:$ForceIncompleteTasks
     Assert-OpenSpecReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish" -ForceIncompleteTasks:$ForceIncompleteTasks
+    Assert-PrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -Stage "publish" | Out-Null
 
     $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
     if ($entries.Count -eq 0) {
@@ -4628,6 +4904,7 @@ function Invoke-OrchestrateArchive {
     Ensure-ArchiveWorkingBranch -RepoRoot $RepoRoot -ChangeName $changeName
     Assert-TasksCompletedForFlow -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:orchestrate:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
     Assert-OpenSpecReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:orchestrate:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
+    Assert-PrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -Stage "archive" | Out-Null
     Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issueKey -FlowName "opsxj:orchestrate:archive" -GuardMode "strict" -Required -Mode $Mode | Out-Null
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_archive_start" -Status "ok" -Message "Orchestrated archive flow started." -Data @{ change = $changeName } -Mode $Mode
 

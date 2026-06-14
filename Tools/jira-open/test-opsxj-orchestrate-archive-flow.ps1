@@ -31,6 +31,24 @@ function Run-Git {
     }
 }
 
+function Invoke-ExpectedFailure {
+    param([scriptblock]$ScriptBlock)
+
+    $previousEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        try {
+            return (& $ScriptBlock 2>&1 | Out-String)
+        }
+        catch {
+            return ($_.Exception.Message | Out-String)
+        }
+    }
+    finally {
+        $ErrorActionPreference = $previousEap
+    }
+}
+
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("opsxj-orchestrate-archive-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 
@@ -57,7 +75,33 @@ try {
     Set-Content -Path (Join-Path $orchestratorRoot "README.md") -Value "orchestrator repo" -NoNewline
     Set-Content -Path (Join-Path $orchestratorRoot "openspec/changes/$changeName/.openspec.yaml") -Value "schema: spec-driven`ncreated: 2026-03-24" -NoNewline
     Set-Content -Path (Join-Path $orchestratorRoot "openspec/changes/$changeName/proposal.md") -Value "proposal" -NoNewline
-    Set-Content -Path (Join-Path $orchestratorRoot "openspec/changes/$changeName/design.md") -Value "design" -NoNewline
+    Set-Content -Path (Join-Path $orchestratorRoot "openspec/changes/$changeName/design.md") -Value @'
+## Context
+
+Archive test design.
+
+## PR Composition Strategy
+
+Strategy: multi_repo_independent
+
+Allowed values:
+- docs_only
+- single_repo
+- multi_repo_independent
+- multi_repo_compatible_sequence
+- multi_repo_breaking_sequence
+
+Final integration PR: https://github.com/example/DocuArchiCore/pull/500
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | MiApp.Services | implementation | repo_build | none | compiles against main |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services merged | multi-repo build success |
+'@ -NoNewline
     Set-Content -Path (Join-Path $orchestratorRoot "openspec/changes/$changeName/specs/jira-opsxj-4000/spec.md") -Value "## ADDED Requirements" -NoNewline
     Set-Content -Path (Join-Path $orchestratorRoot "openspec/changes/$changeName/tasks.md") -Value @'
 ## 1. Discovery
@@ -191,6 +235,25 @@ try {
     Push-Location $orchestratorRoot
     try {
         $scriptPath = Join-Path $toolDir "opsxj.ps1"
+        $designPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/design.md"
+        $validDesign = Get-Content -Path $designPath -Raw
+        $invalidDesign = $validDesign.Replace("| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services merged | multi-repo build success |", "| 2 | DocuArchiCore | final_integration | repo_build | MiApp.Services merged | multi-repo build success |")
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", $changeName)
+        Set-Content -Path $designPath -Value $invalidDesign -NoNewline
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", "openspec/changes/$changeName/design.md")
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-4000 invalid final integration fixture")
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", "main")
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("merge", "--no-ff", $changeName, "-m", "merge invalid final integration fixture")
+        $invalidArchiveOutput = Invoke-ExpectedFailure { & $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive }
+        Assert-Contains -Value $invalidArchiveOutput -Expected "Final integration PR must declare Validation Mode full_reconstruct before archive."
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", "--", "openspec/logs/$issueKey.log.jsonl")
+
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", $changeName)
+        Set-Content -Path $designPath -Value $validDesign -NoNewline
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", "openspec/changes/$changeName/design.md")
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-4000 restore final integration evidence")
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", "main")
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("merge", "--no-ff", $changeName, "-m", "merge restored final integration evidence")
         $output = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive 2>&1 | Out-String)
         Assert-Contains -Value $output -Expected "Archived change: $changeName"
         Assert-Contains -Value $output -Expected "Jira issue transitioned: $issueKey -> Done"

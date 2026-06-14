@@ -27,6 +27,27 @@ OPSXJ needs to declare the PR composition strategy before `orchestrate:publish` 
 - Do not weaken required build/reconstruct validation.
 - Do not automatically configure branch protection.
 
+## PR Composition Strategy
+
+Strategy: single_repo
+
+Allowed values:
+- docs_only
+- single_repo
+- multi_repo_independent
+- multi_repo_compatible_sequence
+- multi_repo_breaking_sequence
+
+Final integration PR: DocuArchiCore coordinator PR
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OPSXJ orchestrated suite passes |
+
 ## PR Composition Strategy Contract
 
 `opsxj:orchestrate:new` must generate this section in `design.md` and/or `sync.md`:

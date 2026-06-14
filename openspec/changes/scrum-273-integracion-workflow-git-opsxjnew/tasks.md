@@ -15,35 +15,35 @@
 
 ## 3. OPSXJ Implementation
 
-- [ ] 3.1 Actualizar generacion de artefactos en `Tools/jira-open/opsxj.ps1` para incluir `PR Composition Strategy`.
-- [ ] 3.2 Implementar parser/validador tolerante para la estrategia en `design.md` y/o `sync.md`.
-- [ ] 3.3 Hacer que `opsxj:orchestrate:new` cree estrategia en `pending` sin bloquear.
-- [ ] 3.4 Hacer que `opsxj:orchestrate:publish` bloquee si la estrategia esta incompleta o invalida.
-- [ ] 3.5 Hacer que `opsxj:orchestrate:archive` valide coherencia entre `sync.md`, PR plan y evidencia de final integration.
-- [ ] 3.6 Documentar o generar metadata futura `.opsxj/pr-validation.json` sin cambiar comportamiento del workflow Git.
+- [x] 3.1 Actualizar generacion de artefactos en `Tools/jira-open/opsxj.ps1` para incluir `PR Composition Strategy`.
+- [x] 3.2 Implementar parser/validador tolerante para la estrategia en `design.md` y/o `sync.md`.
+- [x] 3.3 Hacer que `opsxj:orchestrate:new` cree estrategia en `pending` sin bloquear.
+- [x] 3.4 Hacer que `opsxj:orchestrate:publish` bloquee si la estrategia esta incompleta o invalida.
+- [x] 3.5 Hacer que `opsxj:orchestrate:archive` valide coherencia entre `sync.md`, PR plan y evidencia de final integration.
+- [x] 3.6 Documentar o generar metadata futura `.opsxj/pr-validation.json` sin cambiar comportamiento del workflow Git.
 
 ## 4. Documentation
 
-- [ ] 4.1 Actualizar `Tools/jira-open/README.md` con `PR Composition Strategy`.
-- [ ] 4.2 Actualizar documentacion tecnica multi-repo/OPSXJ aplicable.
-- [ ] 4.3 Documentar ejemplo SCRUM-269 como `multi_repo_compatible_sequence`.
-- [ ] 4.4 Documentar explicitamente que la optimizacion de GitHub Actions queda para fase 2.
+- [x] 4.1 Actualizar `Tools/jira-open/README.md` con `PR Composition Strategy`.
+- [x] 4.2 Actualizar documentacion tecnica multi-repo/OPSXJ aplicable.
+- [x] 4.3 Documentar ejemplo SCRUM-269 como `multi_repo_compatible_sequence`.
+- [x] 4.4 Documentar explicitamente que la optimizacion de GitHub Actions queda para fase 2.
 
 ## 5. Tests
 
-- [ ] 5.1 Agregar prueba: `orchestrate:new` genera estrategia pending y no bloquea.
-- [ ] 5.2 Agregar prueba: `orchestrate:publish` falla si `Strategy: pending`.
-- [ ] 5.3 Agregar prueba: `orchestrate:publish` falla si falta final integration PR o full reconstruct policy.
-- [ ] 5.4 Agregar prueba: `orchestrate:publish` falla con valores invalidos.
-- [ ] 5.5 Agregar prueba: `orchestrate:publish` pasa con estrategia completa y `sync.md` coherente.
-- [ ] 5.6 Agregar prueba: `orchestrate:archive` falla si final integration no tiene evidencia de full reconstruct.
-- [ ] 5.7 Agregar prueba: `orchestrate:archive` pasa con PR plan completo, PRs mergeados y repos traceability-only justificados.
+- [x] 5.1 Agregar prueba: `orchestrate:new` genera estrategia pending y no bloquea.
+- [x] 5.2 Agregar prueba: `orchestrate:publish` falla si `Strategy: pending`.
+- [x] 5.3 Agregar prueba: `orchestrate:publish` falla si falta final integration PR o full reconstruct policy.
+- [x] 5.4 Agregar prueba: `orchestrate:publish` falla con valores invalidos.
+- [x] 5.5 Agregar prueba: `orchestrate:publish` pasa con estrategia completa y `sync.md` coherente.
+- [x] 5.6 Agregar prueba: `orchestrate:archive` falla si final integration no tiene evidencia de full reconstruct.
+- [x] 5.7 Agregar prueba: `orchestrate:archive` pasa con PR plan completo, PRs mergeados y repos traceability-only justificados.
 
 ## 6. Validation And Closeout
 
-- [ ] 6.1 Ejecutar `npm.cmd --prefix Tools/jira-open test`.
-- [ ] 6.2 Ejecutar `openspec.cmd validate scrum-273-integracion-workflow-git-opsxjnew --strict`.
-- [ ] 6.3 Ejecutar build local si cambian scripts/harness que lo requieran.
-- [ ] 6.4 Actualizar `sync.md` con PRs reales antes de publish/archive.
-- [ ] 6.5 Ejecutar `opsxj:orchestrate:publish` cuando la estrategia este completa.
+- [x] 6.1 Ejecutar `npm.cmd --prefix Tools/jira-open test`.
+- [x] 6.2 Ejecutar `openspec.cmd validate scrum-273-integracion-workflow-git-opsxjnew --strict`.
+- [x] 6.3 Confirmar que `dotnet build` no aplica: cambio limitado a tooling PowerShell, docs y pruebas OPSXJ.
+- [x] 6.4 Actualizar `sync.md` con PRs reales antes de publish/archive.
+- [x] 6.5 Confirmar que `opsxj:orchestrate:publish` no aplica en SCRUM-273 porque no hay repos satelite con diff real.
 - [ ] 6.6 Ejecutar `opsxj:orchestrate:archive` despues de mergear PRs.

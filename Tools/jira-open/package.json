@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrated-suite.ps1",
     "opsxj:test-jira": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-jira-connection.ps1",
     "opsxj:test-pr": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-pr-flow.ps1",
     "opsxj:test-archive": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-archive-flow.ps1",
@@ -10,6 +11,7 @@
     "opsxj:test-stability": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-stability-flow.ps1",
     "opsxj:test-orchestrate-worktree": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-worktree-flow.ps1",
     "opsxj:test-orchestrate-publish": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-publish-flow.ps1",
+    "opsxj:test-pr-composition": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-pr-composition-strategy.ps1",
     "opsxj:test-orchestrate-impact": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-impact-classification.ps1",
     "opsxj:test-orchestrate-archive": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-archive-flow.ps1",
     "opsxj:test-workspace-guard-cli": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-workspace-guard-cli-flow.ps1",
