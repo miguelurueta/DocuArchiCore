@@ -59,6 +59,23 @@ All moved registrations preserved their previous lifetime.
 builder.Services.AddStorageEngine(builder.Configuration);
 ```
 
+## Multi-Repo Compatibility Bridge
+
+Because each repository validates independently against published/default refs, the migration cannot remove the storage DTO properties and migrate `MiApp.Services` in the same atomic commit without either changing CI workflow behavior or creating a cross-repo merge cycle.
+
+Current controlled state:
+
+- `MiApp.Models` exposes internal `Storage*` properties and keeps legacy DTO properties temporarily.
+- `MiApp.Services` consumes `Storage*` properties after the mapping boundary.
+- `StorageCommandManualMapper` populates both sets during transition.
+- No dependency from `MiApp.Models` to `MiApp.Services` was introduced.
+- No GitHub workflow change is part of SCRUM-269.
+
+Required final cleanup:
+
+- After `MiApp.Services` is merged, remove the legacy DTO properties from storage models in `MiApp.Models`.
+- Re-run `rg "MiApp.DTOs" ..\MiApp.Models\Models\GestorDocumental\AlmacenamientoDocumental -g "*.cs"` and require 0 matches for the storage area.
+
 ## Validation Executed
 
 ```powershell
@@ -77,7 +94,8 @@ Results:
 - `MiApp.Services` build: passed with existing warnings.
 - `DocuArchi.Api` build: passed with existing warnings.
 - `DocuArchiCore.sln` build: passed with existing warnings.
-- Storage-specific DTO search in `MiApp.Models`: 0 matches.
+- Storage-specific DTO search in `MiApp.Models`: bridge properties still produce matches by design during the transition.
+- Internal Services legacy property search: 0 matches for `Command.Documentos`, `Command.CamposIndexacion`, `Command.Inventario`, `Command.Trd`, `Command.Expediente`, `Command.Workflow`, `Command.AnexoRespuesta`, `Command.CabinetIndexSeed` and `EffectiveCamposIndexacion` outside the mapper/legacy compatibility surface.
 - `Program.cs` storage DI search: only `AddStorageEngine(...)`.
 - Focused Storage/Delete test run: 382 passed, 3 skipped, 2 failed. The test project now compiles against the internal storage input models.
 

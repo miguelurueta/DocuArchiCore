@@ -15,6 +15,7 @@ acopla modelos internos, modelos de tabla/proceso y resultados de gabinete al co
 - Eliminar la dependencia `MiApp.Models -> MiApp.DTOs` dentro de `GestorDocumental/AlmacenamientoDocumental`.
 - Crear modelos internos minimos en `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Input/`.
 - Migrar `AlmacenarDocumentoCommand`, `StorageContext`, `CabinetIndexCommonContext` y `CabinetIndexEffectiveFieldsResult` para que usen modelos internos.
+- Aplicar la migracion entre repos en fases aciclicas: primero agregar propiedades internas paralelas en `MiApp.Models`, luego migrar `MiApp.Services` a `Storage*`, y finalmente retirar propiedades legacy DTO cuando Services ya este mergeado.
 - Centralizar mapping DTO publico -> modelo interno en `MiApp.Services/Service/Mapping/GestorDocumental/AlmacenamientoDocumental/`.
 - Registrar mappings en `MiApp.Services/Service/Mapping/AutoMapperProfile.cs`.
 - Eliminar `ProjectReference` de `MiApp.Models` hacia `MiApp.DTOs` solo despues de compilar sin DTOs.
@@ -62,6 +63,7 @@ Fuera de alcance:
 ## Acceptance Summary
 
 - `rg "MiApp.DTOs" MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental -g "*.cs"` retorna 0 coincidencias.
+- Durante la fase de compatibilidad multi-repo, `MiApp.Models` puede mantener propiedades legacy DTO paralelas solo para permitir merge lineal. La aceptacion final exige retirarlas despues de mergear Services.
 - `MiApp.Models.csproj` no referencia `MiApp.DTOs.csproj` solo si no existen dependencias no-storage pendientes; si existen, quedan documentadas como bloqueo externo.
 - DTOs publicos y JSON HTTP se preservan.
 - Mapping oficial vive en `MiApp.Services/Service/Mapping/GestorDocumental/AlmacenamientoDocumental/`.

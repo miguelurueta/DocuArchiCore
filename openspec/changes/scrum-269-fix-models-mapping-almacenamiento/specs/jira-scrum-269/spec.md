@@ -1,11 +1,18 @@
 ## ADDED Requirements
 
-### Requirement: Storage Models Must Be Independent From Public DTOs
-`MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental` MUST NOT reference `MiApp.DTOs` for the storage document module.
+### Requirement: Storage Models Must Be Migrated Away From Public DTOs
+`MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental` MUST end the migration without `MiApp.DTOs` references for the storage document module.
 
 #### Scenario: Storage models have no DTO namespace usage
-- **WHEN** architecture validation runs `rg "MiApp.DTOs" MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental -g "*.cs"`
+- **WHEN** the final cleanup phase has been merged and architecture validation runs `rg "MiApp.DTOs" MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental -g "*.cs"`
 - **THEN** the command returns zero matches.
+
+#### Scenario: Multi-repo transition remains acyclic
+- **WHEN** `MiApp.Models` and `MiApp.Services` are merged through independent repository PRs
+- **THEN** `MiApp.Models` may temporarily expose legacy DTO properties beside `Storage*` properties only as a compatibility bridge.
+- **AND** `MiApp.Services` uses `Storage*` properties for internal storage flow after mapping.
+- **AND** no dependency from `MiApp.Models` to `MiApp.Services` or workflow branch coupling is introduced.
+- **AND** a final cleanup removes the legacy DTO bridge after Services is merged.
 
 #### Scenario: Project-level DTO reference is only removed when non-storage blockers are gone
 - **WHEN** `MiApp.Models/MiApp.Models.csproj` is inspected
@@ -14,7 +21,8 @@
 
 #### Scenario: Storage internal models replace DTO usage
 - **WHEN** `AlmacenarDocumentoCommand`, `StorageContext`, `CabinetIndexCommonContext` and `CabinetIndexEffectiveFieldsResult` are inspected
-- **THEN** they use storage internal models instead of `DocumentoEntradaDto`, `CampoIndexacionDto`, `InventarioDocumentalDto`, `TrdStorageDto`, `ExpedienteStorageDto`, `WorkflowStorageDto`, `AnexoRespuestaStorageDto` or `CabinetIndexSeedEnvelope`.
+- **THEN** their internal `Storage*` properties use storage internal models instead of `DocumentoEntradaDto`, `CampoIndexacionDto`, `InventarioDocumentalDto`, `TrdStorageDto`, `ExpedienteStorageDto`, `WorkflowStorageDto`, `AnexoRespuestaStorageDto` or `CabinetIndexSeedEnvelope`.
+- **AND** any legacy DTO property that remains during transition is not consumed by internal `MiApp.Services` storage flow.
 
 ### Requirement: Storage Internal Input Models
 The system MUST define minimal internal input models under `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Input/` for storage processing.
@@ -99,7 +107,8 @@ Technical documentation MUST be updated to describe storage model independence, 
 
 #### Scenario: Documentation states the structural rule
 - **WHEN** storage technical documentation is reviewed
-- **THEN** it states that `MiApp.Models` does not reference `MiApp.DTOs`.
+- **THEN** it states the final target that `MiApp.Models` storage models do not reference `MiApp.DTOs`.
+- **AND** if the migration is still in bridge phase, it documents the temporary compatibility properties and the required cleanup order.
 
 #### Scenario: Documentation states official mapping and DI locations
 - **WHEN** storage technical documentation is reviewed

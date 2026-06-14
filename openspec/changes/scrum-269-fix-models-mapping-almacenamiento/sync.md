@@ -19,11 +19,14 @@ Use this plan for Jira ticket `SCRUM-269` to decide where code changes, PRs and 
 | MiApp.DTOs | yes | contract_validation_only | contratos publicos deben preservarse; no modificar salvo necesidad justificada | pending | n/a_no_diff | pending | validated_no_diff |
 | MiApp.Services | yes | implementation_required | mapping oficial y migracion de flujo interno de almacenamiento | pending | https://github.com/miguelurueta/MiApp.Services/pull/181 | pending | pr_open_checks_pending |
 | MiApp.Repository | yes | conditional_implementation | ajustes internos si firmas cambian; SQL intacto; repository split condicionado | pending | n/a_no_diff | pending | validated_no_diff |
-| MiApp.Models | yes | implementation_required | eliminar dependencia a DTOs en almacenamiento y crear modelos internos; `ProjectReference` completo bloqueado por deuda no-storage documentada | pending | https://github.com/miguelurueta/MiApp.Models/pull/70 | pending | pr_open_checks_pending |
+| MiApp.Models | yes | implementation_required | crear modelos internos y puente temporal aciclico; cleanup final elimina propiedades DTO storage despues de mergear Services; `ProjectReference` completo bloqueado por deuda no-storage documentada | pending | https://github.com/miguelurueta/MiApp.Models/pull/70 | pending | pr_open_checks_pending |
 
 ## Current Implementation Notes
 
-- Storage-specific `MiApp.Models -> MiApp.DTOs` usage was removed under `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental`.
+- Storage-specific internal `Storage*` models were added under `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental`.
+- `MiApp.Models` currently keeps legacy DTO properties beside `Storage*` properties as a temporary compatibility bridge so independent repo CI can merge in a linear order without changing workflows or introducing circular dependencies.
+- `MiApp.Services` now consumes `Storage*` properties for the internal storage flow after the mapping boundary.
+- Final cleanup after the Services merge must remove the legacy DTO properties from `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental`.
 - Full removal of `MiApp.Models.csproj` reference to `MiApp.DTOs.csproj` is blocked by authentication/radicacion model debt outside Storage.
 - `DocuArchi.Api` now delegates Storage DI through `AddStorageEngine(...)`.
 - `MiApp.Repository` has no local diff so far; repository split remains conditional/fase 2 unless a concrete compile or architecture blocker appears.
@@ -33,6 +36,15 @@ Use this plan for Jira ticket `SCRUM-269` to decide where code changes, PRs and 
   - `MiApp.Services`: https://github.com/miguelurueta/MiApp.Services/pull/181
   - `MiApp.Models`: https://github.com/miguelurueta/MiApp.Models/pull/70
 - `MiApp.DTOs` and `MiApp.Repository` did not require file changes for this scoped correction.
+
+## Merge Order
+
+To avoid circular PR dependencies:
+
+1. Merge `MiApp.Models` bridge PR after checks pass.
+2. Re-run and merge `MiApp.Services` PR, which consumes the new `Storage*` properties.
+3. Merge `DocuArchi.Api` and `DocuArchiCore` PRs after checks pass.
+4. Open the final `MiApp.Models` cleanup PR to remove legacy DTO properties in storage.
 
 ## Operating Rule
 

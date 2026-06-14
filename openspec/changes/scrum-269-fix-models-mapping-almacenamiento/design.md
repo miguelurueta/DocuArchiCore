@@ -75,6 +75,17 @@ HTTP JSON
 
 Despues del mapping inicial, el flujo interno de almacenamiento debe trabajar con modelos internos, no con DTOs publicos.
 
+## Multi-Repo Migration Strategy
+
+La implementacion se aplica en fases para evitar dependencia circular entre PRs y no modificar el workflow de CI:
+
+1. `MiApp.Models` agrega modelos internos `Storage*` y propiedades internas paralelas en los modelos de almacenamiento.
+2. `MiApp.Models` conserva temporalmente propiedades legacy DTO en los mismos modelos para que los repos que aun esten en `main` sigan compilando.
+3. `MiApp.Services` migra el flujo interno a las propiedades `Storage*`; el mapper inicial alimenta tanto las propiedades internas como las legacy durante la transicion.
+4. Despues de mergear `MiApp.Services`, una fase final elimina las propiedades legacy DTO del area de almacenamiento en `MiApp.Models`.
+
+Esta estrategia es aciclica: `MiApp.Services` depende de `MiApp.Models`, pero `MiApp.Models` no depende de `MiApp.Services`. No se debe introducir ninguna dependencia circular ni cambios al workflow para acoplar ramas entre repos.
+
 ## Internal Models
 
 Ruta esperada:
@@ -240,7 +251,7 @@ Arquitectura:
 rg "MiApp.DTOs" MiApp.Models -g "*.cs"
 ```
 
-Resultado esperado: 0 coincidencias.
+Resultado final esperado: 0 coincidencias en el area de almacenamiento despues de la fase de limpieza legacy. Durante la fase puente, las coincidencias storage deben estar limitadas a propiedades de compatibilidad documentadas y no deben ser usadas por el flujo interno de `MiApp.Services`.
 
 Tambien validar:
 
