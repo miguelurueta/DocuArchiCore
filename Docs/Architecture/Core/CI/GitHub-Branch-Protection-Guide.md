@@ -217,10 +217,12 @@ Antes de considerar cerrada la configuracion:
 4. Crear PR o draft PR inocuo en el repo satelite.
 5. Confirmar que el log usa el SHA del PR para `changed_repo`.
 6. Confirmar que los repos hermanos quedan en `main`.
-7. Crear una rama temporal con fallo controlado de restore/build.
-8. Confirmar que el workflow falla.
-9. Confirmar que branch protection bloquea el merge.
+7. Crear una rama temporal con fallo controlado de restore/build, por ejemplo un `ProjectReference` inexistente.
+8. Confirmar que el workflow falla; `MSB9008` debe tratarse como error.
+9. Confirmar que branch protection bloquea el merge cuando el plan GitHub permita branch protection.
 10. Eliminar la rama temporal de fallo controlado.
+
+Si GitHub devuelve `403` indicando que branch protection no esta disponible para repos privados en el plan actual, registrar esa evidencia y aplicar esta guia cuando el repo sea publico o el plan soporte reglas de proteccion.
 
 ## Activacion de Pruebas .NET
 

@@ -130,18 +130,13 @@ Cada repo satelite debe reemplazar:
 <REPO_NAME>
 ```
 
-por su nombre real y llamar:
-
-```text
-miguelurueta/DocuArchiCore/.github/workflows/reusable-multirepo-backend-build.yml@main
-```
+por su nombre real. Mientras GitHub bloquee reusable workflows privados entre repos por plan/configuracion, el satelite debe ejecutar un workflow autocontenido con el mismo contrato operativo del reusable central.
 
 ## Workflow Flow
 
 ```text
 PR en MiApp.Services
-  -> caller MiApp.Services
-  -> reusable DocuArchiCore@main
+  -> workflow satelite autocontenido MiApp.Services
   -> checkout workspace
   -> DocuArchiCore/main
   -> DocuArchi.Api/main
@@ -230,7 +225,7 @@ Comandos obligatorios:
 
 ```powershell
 dotnet restore DocuArchiCore.sln
-dotnet build DocuArchiCore.sln --configuration Release --no-restore
+dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
 ```
 
 El workflow debe fallar si:
@@ -242,6 +237,8 @@ El workflow debe fallar si:
 - falla build;
 - falta .NET SDK esperado;
 - falla resolucion de paquetes.
+
+`MSB9008` debe tratarse como error porque un `ProjectReference` inexistente puede quedar como warning en MSBuild y aun asi permitir un build verde.
 
 ## Tests
 
@@ -268,7 +265,7 @@ Antes de cerrar el cambio se debe evidenciar:
 - validacion de que el repo satelite usa la rama/SHA del PR;
 - validacion de que los repos hermanos usan `main`;
 - fallo controlado por `ProjectReference` roto en rama temporal;
-- branch protection bloqueando merge cuando falla el check;
+- branch protection bloqueando merge cuando falla el check, o evidencia explicita de bloqueo por plan GitHub cuando no se pueda activar;
 - artifacts publicados.
 
 ## Documentation

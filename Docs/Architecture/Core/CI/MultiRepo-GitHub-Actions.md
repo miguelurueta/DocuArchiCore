@@ -120,10 +120,12 @@ El gate obligatorio ejecuta:
 
 ```powershell
 dotnet restore DocuArchiCore.sln
-dotnet build DocuArchiCore.sln --configuration Release --no-restore
+dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
 ```
 
 Esto valida referencias entre proyectos, paquetes, compilacion C# y coherencia basica de la solucion integrada.
+
+`MSB9008` se trata como error porque MSBuild puede reportar un `ProjectReference` inexistente como warning. Sin esta regla, un repo reconstruido con una referencia de proyecto rota puede quedar en verde.
 
 ## Pruebas Reales
 
@@ -246,6 +248,7 @@ Accion:
 - validar que el cambio compile integrado;
 - confirmar que el repo afectado usa el SHA del PR;
 - confirmar que los repos hermanos estan en `main`.
+- si aparece `MSB9008`, corregir el `ProjectReference`; el workflow lo trata como error.
 
 ## Regla Futura
 
