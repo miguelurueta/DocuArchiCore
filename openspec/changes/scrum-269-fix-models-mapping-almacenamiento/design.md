@@ -3,970 +3,294 @@
 - Jira issue key: SCRUM-269
 - Jira summary: FIX-MODELS-MAPPING-ALMACENAMIENTO
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-269
+- Change name: `scrum-269-fix-models-mapping-almacenamiento`
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
 
 ## Problem Statement
 
-ENTERPRISE FINAL — Models Independence + Internal Storage Models + Mapping Governance + Layered Multi-Repo Architecture ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ROL ESPERADO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Actúa como Arquitecto Senior .NET / Backend Enterprise y responsable de refactor estructural controlado. Tu responsabilidad es corregir deuda técnica estructural del módulo de almacenamiento documental sin modificar: comportamiento funcional observable; contratos HTTP; contratos JSON públicos; rutas; SQL funcional; reglas de negocio; compensaciones; carga temporal; workflow; anexos; inventario; expediente; gabinete; XML. Debes respetar: arquitectura multi-repo por capas del proyecto; convenciones actuales del sistema; StorageEngineV2; AutoMapper existente; estructura actual DTO / Models / Services / Repository / Api; documentación técnica existente. IMPORTANTE: Este proyecto no debe forzarse a una Clean Architecture pura si eso implica sobre-refactorizar. El objetivo es corregir la dirección de dependencias y deuda estructural dentro del estilo real del proyecto. ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CONTEXTO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ El sistema DocuArchiCore usa arquitectura multi-repo: DocuArchi.Api
-DocuArchiCore
-MiApp.DTOs
-MiApp.Models
-MiApp.Services
-MiApp.Repository
-DocuArchiCore.Abstractions
+El flujo de almacenamiento documental usa DTOs publicos de `MiApp.DTOs` dentro de modelos internos de `MiApp.Models`.
 
-En este proyecto:
+La deuda conocida aparece especialmente en:
 
-MiApp.DTOs
-→ contratos externos de API.
+- `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Core/AlmacenarDocumentoCommand.cs`
+- `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Core/StorageContext.cs`
+- `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/CabinetIndexCommonContext.cs`
+- `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/CabinetIndexEffectiveFieldsResult.cs`
 
-MiApp.Models
-→ representación de tablas/persistencia y modelos internos de negocio/proceso.
+La dependencia actual:
 
-MiApp.Services
-→ casos de uso, orquestación, reglas, validaciones, mapping y coordinación.
+```text
+MiApp.Models -> MiApp.DTOs
+```
 
-MiApp.Repository
-→ SQL, Dapper, transacciones y acceso a datos.
+convierte contratos HTTP en parte del modelo interno y del proceso de almacenamiento. El objetivo no es imponer una Clean Architecture pura ni reescribir el modulo, sino corregir la direccion de dependencias dentro del estilo real del proyecto.
 
+## Target Architecture
+
+Direccion permitida:
+
+```text
 DocuArchi.Api
-→ controllers, DI, auth, feature flags y frontera HTTP.
-
-El módulo de almacenamiento documental ya existe y está distribuido en:
-
-MiApp.DTOs/DTOs/GestorDocumental/AlmacenamientoDocumental
-
-MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental
-
-MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental
-
-MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental
-
-DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental
-
-DocuArchi.Api/Program.cs
-
-También existe infraestructura oficial de mapping en:
-
-MiApp.Services/Service/Mapping
-
-MiApp.Services/Service/Mapping/AutoMapperProfile.cs
-
-No crear infraestructura paralela de mapping.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## OBJETIVO
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Eliminar completamente la dependencia:
-
-MiApp.Models
-    →
-MiApp.DTOs
-
-dentro del módulo:
-
-GestorDocumental/AlmacenamientoDocumental
-
-y reemplazar DTOs internos por modelos internos propios.
-
-Resultado esperado:
-
-DTOs
-→ frontera API
-
-Models
-→ tablas / persistencia / dominio / proceso interno
-
-Services
-→ mapping DTO → Model + orquestación + reglas
-
-Repository
-→ persistencia / SQL / Dapper
-
-Api
-→ HTTP / auth / feature flag / traducción de respuesta
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## PROBLEMA ACTUAL
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Actualmente existen modelos internos que dependen de:
-
-using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
-
-especialmente en:
-
-AlmacenarDocumentoCommand
-
-StorageContext
-
-CabinetIndexCommonContext
-
-CabinetIndexEffectiveFieldsResult
-
-Esto genera:
-
-MiApp.Models
-↓
-MiApp.DTOs
-
-rompiendo la dirección arquitectónica esperada.
-
-Impacto:
-
-- cambios de contrato API pueden romper modelos internos;
-- DTOs públicos se vuelven contratos de dominio;
-- Services y Repository quedan acoplados indirectamente al shape externo;
-- se dificulta evolucionar StorageEngineV2 sin arrastrar cambios de API;
-- se consolida deuda estructural en un módulo crítico.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## PRINCIPIO ARQUITECTÓNICO
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Regla obligatoria:
-
-DTOs
-=
-Contratos externos
-
-Models
-=
-Modelos internos, modelos de tabla, modelos de proceso, rows, inserts, results
-
-Services
-=
-Mapping + Orquestación + Reglas + Validación
-
-Repository
-=
-Persistencia + SQL + Dapper + transacciones
-
-PROHIBIDO:
-
-Models → DTOs
-
-Permitido:
-
-DTOs
-↓
-Services
-↓
-Models
-
-El mapping es frontera de traducción. Después del UseCase, el flujo interno de almacenamiento debe trabajar con modelos internos.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## RESTRICCIONES CRÍTICAS
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-PROHIBIDO:
-
-❌ cambiar endpoints
-
-❌ cambiar rutas
-
-❌ cambiar JSON público
-
-❌ cambiar AppResponses
-
-❌ cambiar DTOs públicos
-
-❌ cambiar SQL funcional
-
-❌ cambiar nombres de tablas
-
-❌ cambiar reglas de negocio
-
-❌ cambiar FeatureFlag StorageEngineV2
-
-❌ cambiar TemporaryUpload
-
-❌ cambiar Workflow
-
-❌ cambiar Expediente
-
-❌ cambiar AnexoRespuesta
-
-❌ cambiar Inventario
-
-❌ cambiar Gabinete
-
-❌ cambiar XML
-
-❌ crear infraestructura paralela de mapping
-
-❌ usar AutoMapper fuera de Services
-
-❌ introducir Entity Framework
-
-❌ tocar DocuArchiCore.Abstractions salvo necesidad comprobada y justificada
-
-❌ hacer refactor cosmético fuera de almacenamiento documental
-
-❌ modificar módulos no relacionados
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## ORDEN OFICIAL DE EJECUCIÓN
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Ejecutar el trabajo en este orden:
-
-1. Inventario de dependencias Models → DTOs.
-2. Crear modelos internos mínimos.
-3. Crear mappings oficiales en MiApp.Services/Service/Mapping.
-4. Migrar MiApp.Models para dejar de usar DTOs.
-5. Migrar Services internos afectados.
-6. Eliminar ProjectReference MiApp.Models → MiApp.DTOs.
-7. Extraer DI de Storage a AddStorageEngine.
-8. Separar Repository interface/implementation solo si aplica sin aumentar riesgo.
-9. Ejecutar build y pruebas.
-10. Ejecutar/evaluar E2E.
-11. Actualizar documentación técnica existente.
-12. Reportar evidencias y riesgos residuales.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## AUDITORÍA OBLIGATORIA PREVIA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Antes de modificar, ejecutar:
-
-rg "MiApp.DTOs" MiApp.Models -g "*.cs"
-
-Generar inventario:
-
- Archivo    DTO usado    Modelo requerido
-━━━━━━━━━  ━━━━━━━━━━━  ━━━━━━━━━━━━━━━━━━
-
-Validar:
-
-✔ todas las dependencias;
-
-✔ modelos afectados;
-
-✔ contratos preservados;
-
-✔ tests impactados;
-
-✔ documentación impactada.
-
-También buscar documentación relacionada:
-
-rg "AlmacenarDocumentoCommand|StorageContext|MiApp.DTOs|MiApp.Models|AlmacenamientoDocumental|Storage Engine|StorageEngine|DTOs|Models" Docs openspec -g "*.md"
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## ESTRUCTURA AFECTADA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-### MiApp.Models
-
-Archivos con deuda conocida:
-
-MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Core/AlmacenarDocumentoCommand.cs
-
-MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Core/StorageContext.cs
-
-MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/CabinetIndexCommonContext.cs
-
-MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/CabinetIndexEffectiveFieldsResult.cs
-
-Eliminar cualquier:
-
-using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## MODELOS INTERNOS OBLIGATORIOS
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Crear:
-
+  -> MiApp.DTOs
+  -> MiApp.Services
+  -> MiApp.Models
+  -> MiApp.Repository
+```
+
+Regla estructural:
+
+```text
+DTOs       = contratos externos/API
+Models     = tablas, rows, inserts, results, dominio/proceso interno
+Services   = mapping, casos de uso, reglas, validacion, orquestacion
+Repository = SQL, Dapper, transacciones, persistencia
+Api        = HTTP, auth, feature flags, DI, traduccion de respuesta
+```
+
+Prohibido:
+
+```text
+MiApp.Models -> MiApp.DTOs
+```
+
+## Official Flow
+
+Flujo esperado para `AlmacenarDocumento`:
+
+```text
+HTTP JSON
+  -> AlmacenarDocumentoRequest / DTOs publicos
+  -> DocuArchi.Api controller
+  -> MiApp.Services mapping oficial
+  -> AlmacenarDocumentoCommand + modelos internos
+  -> StorageEngineV2 services/orchestrators
+  -> MiApp.Repository
+  -> SQL/Dapper
+  -> AppResponses<AlmacenarDocumentoResponse>
+```
+
+Despues del mapping inicial, el flujo interno de almacenamiento debe trabajar con modelos internos, no con DTOs publicos.
+
+## Internal Models
+
+Ruta esperada:
+
+```text
 MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Input/
-
-Modelos mínimos esperados:
-
-StorageDocumentInputModel.cs
-
-StorageIndexFieldInputModel.cs
-
-StorageInventoryInputModel.cs
-
-StorageTrdInputModel.cs
-
-StorageExpedienteInputModel.cs
-
-StorageWorkflowInputModel.cs
-
-StorageAnexoRespuestaInputModel.cs
-
-StorageCabinetIndexSeedModel.cs
-
-StorageCabinetIndexPayloadModel.cs
-
-Regla:
-
-Crear únicamente propiedades realmente utilizadas.
-
-PROHIBIDO:
-
-propiedades especulativas
-
-Estos modelos deben reemplazar DTOs usados dentro de:
-
-AlmacenarDocumentoCommand
-
-StorageContext
-
-CabinetIndexCommonContext
-
-CabinetIndexEffectiveFieldsResult
-
-Services internos de StorageEngineV2
-
-Los modelos nuevos:
-
-- viven en MiApp.Models;
-- no usan MiApp.DTOs;
-- representan contrato interno;
-- pueden representar input interno de proceso, no contrato HTTP;
-- deben mantener semántica actual del flujo.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## MATRIZ DTO → MODEL OBLIGATORIA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Documentar:
-
- DTO Público    Modelo Interno    Mapper
-━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━━  ━━━━━━━━
-
-Mínimo:
-
-AlmacenarDocumentoRequest
-→ AlmacenarDocumentoCommand
-
-DocumentoEntradaDto
-→ StorageDocumentInputModel
-
-CampoIndexacionDto
-→ StorageIndexFieldInputModel
-
-InventarioDocumentalDto
-→ StorageInventoryInputModel
-
-TrdStorageDto
-→ StorageTrdInputModel
-
-ExpedienteStorageDto
-→ StorageExpedienteInputModel
-
-WorkflowStorageDto
-→ StorageWorkflowInputModel
-
-AnexoRespuestaStorageDto
-→ StorageAnexoRespuestaInputModel
-
-CabinetIndexSeedEnvelope
-→ StorageCabinetIndexSeedModel
-
-Si un DTO no se usa realmente dentro del flujo interno, no crear modelo especulativo. Documentar la decisión.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## MAPPING OFICIAL
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Ubicación obligatoria:
-
-MiApp.Services/Service/Mapping/GestorDocumental/AlmacenamientoDocumental/
-
-Crear según necesidad real:
-
-StorageCommandMapping.cs
-
-StorageCabinetIndexMapping.cs
-
-StorageTemporaryUploadMapping.cs
-
-StorageTemporaryUploadMapping.cs solo debe crearse si existe uso real de DTOs de TemporaryUpload como modelos internos. Si no aplica, documentar que no fue necesario.
-
-Registrar en:
-
-MiApp.Services/Service/Mapping/AutoMapperProfile.cs
-
-Ejemplo:
-
-StorageCommandMapping.Register(this);
-
-StorageCabinetIndexMapping.Register(this);
-
-PROHIBIDO:
-
-MiApp.Services/.../AlmacenamientoDocumental/Mapping
-
-Si AutoMapper no es conveniente para un subgrafo complejo, se permite mapper manual, pero debe vivir bajo la misma carpeta oficial de mapping y estar justificado por
-simplicidad/testabilidad.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## MODELS.CSPROJ
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Validar:
-
-<ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
-
-Debe eliminarse.
-
-SOLO después de:
-
-MiApp.Models compila sin DTOs.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## VALIDACIÓN ARQUITECTÓNICA OBLIGATORIA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Ejecutar:
-
-rg "MiApp.DTOs" MiApp.Models -g "*.cs"
-
-Resultado esperado:
-
-0 coincidencias
-
-Validar:
-
-MiApp.Models.csproj
-
-NO contiene:
-
-ProjectReference MiApp.DTOs
-
-También validar que no aparezcan DTOs de almacenamiento dentro de modelos internos:
-
-rg "DocumentoEntradaDto|CampoIndexacionDto|InventarioDocumentalDto|TrdStorageDto|ExpedienteStorageDto|WorkflowStorageDto|AnexoRespuestaStorageDto|CabinetIndexSeedEnvelope"
-MiApp.Models -g "*.cs"
-
-Resultado esperado:
-
-0 coincidencias
-
-salvo casos justificados y documentados.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## REPOSITORY
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Revisar repositorios de almacenamiento que mezclan interfaz e implementación.
-
-Separar cuando aplique sin aumentar riesgo y sin cambiar namespaces:
-
-IStorageDbCompensationRepository
-
-IGabineteStorageRepository
-
-IStorageDescriptorCatalogRepository
-
-IInventarioDocumentalRepository
-
-IStorageGabineteMetadataRepository
-
-IExpedienteRepository
-
-IExpedienteLegacyRepository
-
-IUnidadConservacionLegacyRepository
-
-IIndiceElectronicoRepository
-
-IExpedienteIndiceXmlRepository
-
-IStorageExtensionRepository
-
-IUnidadConservacionRepository
-
-Ejemplo:
-
-IGabineteStorageRepository.cs
-
-GabineteStorageRepository.cs
+```
+
+Modelos esperados, sujetos a uso real:
+
+- `StorageDocumentInputModel`
+- `StorageIndexFieldInputModel`
+- `StorageInventoryInputModel`
+- `StorageTrdInputModel`
+- `StorageExpedienteInputModel`
+- `StorageWorkflowInputModel`
+- `StorageAnexoRespuestaInputModel`
+- `StorageCabinetIndexSeedModel`
+- `StorageCabinetIndexPayloadModel`
 
 Reglas:
 
-Mantener namespaces.
+- Crear solo propiedades realmente usadas.
+- No crear campos especulativos.
+- Mantener semantica actual.
+- No usar `MiApp.DTOs`.
 
-No cambiar SQL.
+## Mapping Design
 
-No cambiar firmas públicas si no es estrictamente necesario.
+Ruta oficial:
 
-No mezclar este refactor con cambios funcionales.
+```text
+MiApp.Services/Service/Mapping/GestorDocumental/AlmacenamientoDocumental/
+```
 
-Si separar algún archivo eleva el riesgo, dejarlo documentado como fase 2.
+Archivos previstos:
 
-Este punto es alcance condicionado. La prioridad principal es eliminar Models → DTOs.
+- `StorageCommandMapping.cs`
+- `StorageCabinetIndexMapping.cs`
+- `StorageTemporaryUploadMapping.cs` solo si existe necesidad real.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Registro:
 
-## DI OBLIGATORIA
+```csharp
+StorageCommandMapping.Register(this);
+StorageCabinetIndexMapping.Register(this);
+```
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+en:
+
+```text
+MiApp.Services/Service/Mapping/AutoMapperProfile.cs
+```
+
+Si un subgrafo complejo no conviene para AutoMapper, se permite mapping manual bajo la misma carpeta oficial, con justificacion por simplicidad o testabilidad.
+
+## DTO To Model Matrix
+
+| Public DTO | Internal Model | Mapping Owner |
+|---|---|---|
+| `AlmacenarDocumentoRequest` | `AlmacenarDocumentoCommand` | `StorageCommandMapping` |
+| `DocumentoEntradaDto` | `StorageDocumentInputModel` | `StorageCommandMapping` |
+| `CampoIndexacionDto` | `StorageIndexFieldInputModel` | `StorageCommandMapping` |
+| `InventarioDocumentalDto` | `StorageInventoryInputModel` | `StorageCommandMapping` |
+| `TrdStorageDto` | `StorageTrdInputModel` | `StorageCommandMapping` |
+| `ExpedienteStorageDto` | `StorageExpedienteInputModel` | `StorageCommandMapping` |
+| `WorkflowStorageDto` | `StorageWorkflowInputModel` | `StorageCommandMapping` |
+| `AnexoRespuestaStorageDto` | `StorageAnexoRespuestaInputModel` | `StorageCommandMapping` |
+| `CabinetIndexSeedEnvelope` | `StorageCabinetIndexSeedModel` | `StorageCabinetIndexMapping` |
+
+Si un DTO no se usa realmente en el flujo interno, no debe crearse modelo especulativo; se documenta la decision.
+
+## Dependency Injection Design
 
 Crear:
 
+```text
 DocuArchi.Api/Infrastructure/DependencyInjection/StorageServiceCollectionExtensions.cs
+```
 
-Método:
+Metodo:
 
+```csharp
 public static IServiceCollection AddStorageEngine(
     this IServiceCollection services,
     IConfiguration configuration)
+```
 
-Mover:
+Debe mover registros exclusivos de almacenamiento documental:
 
-✔ Configure<StoragePathOptions>
+- `Configure<StoragePathOptions>`
+- `Configure<StorageUploadOptions>`
+- `Configure<StorageMetadataOptions>`
+- `Configure<CabinetIndexProviderCatalogOptions>`
+- services Storage
+- repositories Storage
+- TemporaryUpload
+- CabinetIndex
+- Physical infrastructure
+- Compensation
+- Validators
+- Metadata
+- Identity
+- Transaction
+- Workflow storage
 
-✔ Configure<StorageUploadOptions>
+`Program.cs` debe quedar como bootstrap de alto nivel:
 
-✔ Configure<StorageMetadataOptions>
+```csharp
+builder.Services.AddStorageEngine(builder.Configuration);
+```
 
-✔ Configure<CabinetIndexProviderCatalogOptions>
+Los lifetimes actuales deben preservarse.
 
-✔ AddScoped Storage
+## Repository Design
 
-✔ Repositories Storage
+La revision de repositorios es alcance condicionado.
 
-✔ TemporaryUpload
+Se permite separar interface/implementation cuando:
 
-✔ CabinetIndex
+- reduce deuda clara;
+- no cambia namespace;
+- no cambia firmas publicas salvo necesidad estricta;
+- no cambia SQL;
+- no aumenta riesgo funcional.
 
-✔ Physical
+Si la separacion no es necesaria para eliminar `Models -> DTOs`, debe quedar documentada como fase 2.
 
-✔ Compensation
+## Constraints
 
-✔ Validators
+No cambiar:
 
-✔ Metadata
+- endpoints;
+- rutas;
+- JSON publico;
+- DTOs publicos;
+- `AppResponses`;
+- SQL funcional;
+- nombres de tablas;
+- reglas de negocio;
+- `StorageEngineV2`;
+- TemporaryUpload;
+- Workflow;
+- Expediente;
+- AnexoRespuesta;
+- Inventario;
+- Gabinete;
+- XML;
+- observabilidad existente.
 
-✔ Identity
+No introducir:
 
-✔ Transaction
+- Entity Framework;
+- infraestructura paralela de mapping;
+- AutoMapper fuera de Services;
+- refactor cosmetico fuera del modulo.
 
-✔ Workflow storage
+## Validation Strategy
 
-Program.cs:
+Arquitectura:
 
-builder.Services.AddStorageEngine(
-    builder.Configuration);
+```powershell
+rg "MiApp.DTOs" MiApp.Models -g "*.cs"
+```
 
-No alterar lifetimes salvo que exista justificación técnica clara.
+Resultado esperado: 0 coincidencias.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Tambien validar:
 
-## CONTRACT TESTS OBLIGATORIOS
+```powershell
+rg "DocumentoEntradaDto|CampoIndexacionDto|InventarioDocumentalDto|TrdStorageDto|ExpedienteStorageDto|WorkflowStorageDto|AnexoRespuestaStorageDto|CabinetIndexSeedEnvelope" MiApp.Models -g "*.cs"
+```
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Resultado esperado: 0 coincidencias o excepcion documentada.
 
-Validar antes/después:
+Build:
 
-AlmacenarDocumentoRequest
-
-AlmacenarDocumentoResponse
-
-AppResponses<AlmacenarDocumentoResponse>
+```powershell
+dotnet build DocuArchiCore.sln
+```
 
 Pruebas:
 
-✔ serialización;
+- mapping DTO -> command/model;
+- contract tests de request/response/AppResponses;
+- use case/controller para feature flag, claims, status codes y errores;
+- transaction coordinator y compensation;
+- repository DI/namespaces/compilacion;
+- E2E con `Tools/e2e-agent` si el ambiente lo permite.
 
-✔ deserialización;
+## Documentation Strategy
 
-✔ igualdad contrato;
+Actualizar documentacion tecnica existente relacionada con:
 
-✔ misma shape JSON;
+- `Docs/GestorDocumental/AlmacenamientoDocumental/*`
+- `Docs/Architecture/MultiRepo/*`
+- runbooks/storage engine/e2e/integraciones si contienen referencias al flujo.
 
-✔ mismas propiedades;
+Debe quedar explicito:
 
-✔ compatibilidad con nullability actual;
+- `MiApp.Models` no referencia `MiApp.DTOs`;
+- mapping oficial vive en `MiApp.Services/Service/Mapping/GestorDocumental/AlmacenamientoDocumental/`;
+- DI oficial de Storage vive en `AddStorageEngine(...)`;
+- no cambia contrato HTTP/JSON/SQL/comportamiento.
 
-✔ compatibilidad con AnexoRespuesta;
+## Risks
 
-✔ compatibilidad con CabinetIndexSeed.
+- Alto riesgo de regresion si se crean modelos internos con propiedades incompletas.
+- Alto riesgo si se toca SQL o reglas de negocio junto con el refactor estructural.
+- Riesgo de pruebas E2E bloqueadas por ambiente nuevo, DB, secrets o datos semilla.
+- Riesgo de scope creep si Repository split se trata como obligatorio aunque no aporte al objetivo principal.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## Decisions
 
-## PRUEBAS OBLIGATORIAS
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-### Mapping
-
-✔ Request → Command
-
-✔ CabinetIndexSeed
-
-✔ Inventario
-
-✔ Workflow
-
-✔ Expediente
-
-✔ Trd
-
-✔ AnexoRespuesta
-
-✔ CamposIndexacion
-
-✔ DocumentoEntrada
-
-### Arquitectura
-
-✔ Models no referencia DTOs
-
-✔ Models.csproj sin DTOs
-
-✔ Models no contiene nombres de DTOs de almacenamiento
-
-### UseCase
-
-✔ contratos existentes
-
-✔ errores existentes
-
-✔ response existente
-
-✔ requestId preservado
-
-✔ validation flow preservado
-
-### Controller
-
-✔ FeatureFlag
-
-✔ Claims
-
-✔ Status Codes
-
-✔ AppResponses
-
-✔ rutas intactas
-
-### Repository
-
-✔ namespaces
-
-✔ DI
-
-✔ compilación
-
-✔ SQL intacto
-
-### Transaction Coordinator
-
-✔ flujo transaccional preservado
-
-✔ compensación preservada
-
-✔ anexos preservados
-
-✔ expediente/inventario/workflow preservados
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## E2E OBLIGATORIO
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Usar/evaluar:
-
-Tools/e2e-agent
-
-Validar:
-
-✔ mismo JSON request
-
-✔ mismo JSON response
-
-✔ success flow
-
-✔ validation flow
-
-✔ TemporaryUpload
-
-✔ AnexoRespuesta
-
-✔ FeatureFlag
-
-✔ Claims
-
-Si no puede ejecutarse por ambiente nuevo, falta de DB, falta de secrets, falta de datos semilla o infraestructura externa:
-
-Documentar:
-
-✔ motivo;
-
-✔ cobertura alternativa;
-
-✔ pruebas focales ejecutadas;
-
-✔ riesgo residual.
-
-No inventar resultado E2E si no fue ejecutado.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## OBSERVABILIDAD OBLIGATORIA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Mantener:
-
-requestId
-usuarioId
-nombreGabinete
-idAlmacen
-fase
-errorCode
-metaStatus
-durationMs
-
-Agregar si aplica:
-
-mapping.requestToCommand
-
-Si se agregan pasos/facades:
-
-transaction.gabinete
-transaction.inventario
-transaction.expediente
-transaction.workflow
-transaction.anexoRespuesta
-
-PROHIBIDO loguear:
-
-FullText
-Tokens
-Passwords
-ConnectionStrings
-Contenido documental
-SQL con datos sensibles
-Rutas físicas sensibles completas
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## DOCUMENTACIÓN TÉCNICA OBLIGATORIA
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Actualizar toda documentación técnica existente tocada por el cambio.
-
-Buscar referencias con:
-
-rg "AlmacenamientoDocumental|Storage Engine|StorageEngine|StorageContext|AlmacenarDocumentoCommand|AlmacenarDocumentoRequest|MiApp.DTOs|MiApp.Models|DTOs|Models|Repository|
-Service|StorageTransactionCoordinator|CabinetIndex|AnexoRespuesta|TemporaryUpload" Docs openspec Tools -g "*.md"
-
-Actualizar, según aplique:
-
-Docs/Architecture/MultiRepo/*
-
-Docs/GestorDocumental/AlmacenamientoDocumental/*
-
-Docs/Opsxj/Manual-Usuario.md
-
-Runbooks
-
-StorageEngine
-
-E2E
-
-Integraciones
-
-OpenSpec changes/specs/tasks relacionados
-
-Agregar sección:
-
-Reglas estructurales de almacenamiento documental
-
-Documentar:
-
-DTOs
-→ contratos externos
-
-Models
-→ modelos internos, tablas, rows, inserts, results y proceso
-
-Services
-→ mapping + reglas + orquestación
-
-Repository
-→ persistencia
-
-Api
-→ frontera HTTP
-
-Documentar explícitamente:
-
-MiApp.Models no referencia MiApp.DTOs
-
-Mapping oficial:
-MiApp.Services/Service/Mapping/GestorDocumental/AlmacenamientoDocumental
-
-AddStorageEngine
-
-No se cambia contrato HTTP ni JSON público
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## BUILD OBLIGATORIO
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Ejecutar:
-
-dotnet build DocuArchiCore.sln
-
-Validar:
-
-✔ Models
-
-✔ Services
-
-✔ Repository
-
-✔ Api
-
-✔ solución completa
-
-Si falla por ambiente, SDK o configuración local, documentar causa exacta y ejecutar build focal cuando sea posible.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## CRITERIOS DE ACEPTACIÓN
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-✔ MiApp.Models sin DTOs
-
-✔ Models.csproj sin referencia DTOs
-
-✔ DTOs públicos intactos
-
-✔ JSON público intacto
-
-✔ Models internos creados
-
-✔ Mapping oficial implementado
-
-✔ AutoMapperProfile actualizado
-
-✔ AddStorageEngine implementado
-
-✔ Repository split ejecutado donde aplique sin aumentar riesgo, o documentado como fase 2
-
-✔ SQL intacto
-
-✔ Endpoints intactos
-
-✔ AppResponses intacto
-
-✔ StorageEngineV2 intacto
-
-✔ TemporaryUpload intacto
-
-✔ AnexoRespuesta intacto
-
-✔ CabinetIndex intacto
-
-✔ Workflow intacto
-
-✔ Expediente intacto
-
-✔ Inventario intacto
-
-✔ Gabinete intacto
-
-✔ XML intacto
-
-✔ Observabilidad preservada
-
-✔ Build validado
-
-✔ Pruebas focales validadas
-
-✔ E2E ejecutado o justificado
-
-✔ Documentación técnica actualizada
-
-✔ Working tree limpio
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## ENTREGABLE FINAL
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Entregar:
-
-✔ archivos modificados por repo
-
-✔ deuda eliminada
-
-✔ matriz DTO → Model
-
-✔ validaciones ejecutadas
-
-✔ builds
-
-✔ pruebas
-
-✔ E2E
-
-✔ documentación actualizada
-
-✔ riesgos residuales
-
-✔ decisiones diferidas a fase 2, si existen
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-## INSTRUCCIÓN FINAL
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Eliminar completamente la dependencia MiApp.Models → MiApp.DTOs dentro del módulo de almacenamiento documental, creando modelos internos propios, centralizando el mapping en
-MiApp.Services/Service/Mapping/GestorDocumental/AlmacenamientoDocumental, extrayendo DI a AddStorageEngine y preservando al 100% los contratos HTTP, JSON, SQL y comportamiento
-funcional existente.
-
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-269-fix-models-mapping-almacenamiento.
+- Prioridad 1: eliminar `MiApp.Models -> MiApp.DTOs`.
+- Prioridad 2: mapping oficial en Services.
+- Prioridad 3: DI de Storage en `AddStorageEngine(...)`.
+- Repository split es condicionado y puede diferirse.
+- DTOs publicos deben permanecer intactos.

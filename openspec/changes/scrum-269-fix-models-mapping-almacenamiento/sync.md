@@ -1,6 +1,6 @@
-# Repo Impact Plan Template
+# Repo Impact Plan
 
-Use this template at the start of each Jira ticket (`SCRUM-269`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+Use this plan for Jira ticket `SCRUM-269` to decide where code changes, PRs and archive steps are required.
 
 ## Ticket
 
@@ -12,27 +12,25 @@ Use this template at the start of each Jira ticket (`SCRUM-269`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/351 | pending | in_review |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | `AddStorageEngine(...)`, DI de Storage y Program.cs | pending | pending | pending | planned |
+| DocuArchiCore | yes | implementation_required | OpenSpec coordinador, documentacion y validacion multi-repo | done | https://github.com/miguelurueta/DocuArchiCore/pull/351 | pending | in_review |
+| DocuArchiCore.Abstractions | no | no_code_change | no se espera cambio; solo tocar si una necesidad real aparece | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | UI fuera de alcance | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | yes | contract_validation_only | contratos publicos deben preservarse; no modificar salvo necesidad justificada | pending | pending_if_changed | pending | planned |
+| MiApp.Services | yes | implementation_required | mapping oficial y migracion de flujo interno de almacenamiento | pending | pending | pending | planned |
+| MiApp.Repository | yes | conditional_implementation | ajustes internos si firmas cambian; SQL intacto; repository split condicionado | pending | pending_if_changed | pending | planned |
+| MiApp.Models | yes | implementation_required | eliminar dependencia a DTOs y crear modelos internos | pending | pending | pending | planned |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-269` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+Run `opsxj:new SCRUM-269` in repos with `Impacta? = yes` when code or documentation changes are required there.
 
-## Typical API Change Pattern
+Only open PRs for repos that receive real diffs. Repos marked `pending_if_changed` must remain without PR if contract validation confirms no file changes are needed.
 
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+Rows with `Impacta? = no` must stay `n/a` unless a concrete implementation need appears and is documented before changing scope.
+
+## Required Closeout
+
+- Update this matrix with real PR URLs before `opsxj:orchestrate:publish`.
+- Mark each impacted repo as merged/archived before `opsxj:orchestrate:archive`.
+- After merge, synchronize every local repo to `main` with `git pull --ff-only`.
