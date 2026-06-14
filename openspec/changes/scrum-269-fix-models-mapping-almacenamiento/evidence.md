@@ -59,22 +59,24 @@ All moved registrations preserved their previous lifetime.
 builder.Services.AddStorageEngine(builder.Configuration);
 ```
 
-## Multi-Repo Compatibility Bridge
+## Multi-Repo Compatibility Bridge And Final Cleanup
 
 Because each repository validates independently against published/default refs, the migration cannot remove the storage DTO properties and migrate `MiApp.Services` in the same atomic commit without either changing CI workflow behavior or creating a cross-repo merge cycle.
 
-Current controlled state:
+Controlled sequence executed:
 
-- `MiApp.Models` exposes internal `Storage*` properties and keeps legacy DTO properties temporarily.
-- `MiApp.Services` consumes `Storage*` properties after the mapping boundary.
-- `StorageCommandManualMapper` populates both sets during transition.
+- `MiApp.Models` bridge PR introduced internal `Storage*` properties while keeping legacy DTO properties temporarily.
+- `MiApp.Services` migrated storage internals to consume `Storage*` properties after the mapping boundary.
+- `MiApp.Models` compatibility PR made the temporary legacy `Documentos` property optional so Services could stop assigning DTO bridge properties without workflow changes.
+- `MiApp.Services` cleanup PR removed remaining internal usage/assignment of legacy DTO bridge properties.
+- `MiApp.Models` final cleanup PR removed the legacy DTO properties from storage models.
 - No dependency from `MiApp.Models` to `MiApp.Services` was introduced.
 - No GitHub workflow change is part of SCRUM-269.
 
-Required final cleanup:
+Final cleanup result:
 
-- After `MiApp.Services` is merged, remove the legacy DTO properties from storage models in `MiApp.Models`.
-- Re-run `rg "MiApp.DTOs" ..\MiApp.Models\Models\GestorDocumental\AlmacenamientoDocumental -g "*.cs"` and require 0 matches for the storage area.
+- `rg "MiApp.DTOs|DocumentoEntradaDto|CampoIndexacionDto|InventarioDocumentalDto|TrdStorageDto|ExpedienteStorageDto|WorkflowStorageDto|AnexoRespuestaStorageDto|CabinetIndexSeedEnvelope" ..\MiApp.Models\Models\GestorDocumental\AlmacenamientoDocumental -g "*.cs"` returns 0 matches.
+- `MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental` no longer depends on storage DTO types.
 
 ## Validation Executed
 
@@ -94,10 +96,22 @@ Results:
 - `MiApp.Services` build: passed with existing warnings.
 - `DocuArchi.Api` build: passed with existing warnings.
 - `DocuArchiCore.sln` build: passed with existing warnings.
-- Storage-specific DTO search in `MiApp.Models`: bridge properties still produce matches by design during the transition.
+- Storage-specific DTO search in `MiApp.Models`: 0 matches after final cleanup.
 - Internal Services legacy property search: 0 matches for `Command.Documentos`, `Command.CamposIndexacion`, `Command.Inventario`, `Command.Trd`, `Command.Expediente`, `Command.Workflow`, `Command.AnexoRespuesta`, `Command.CabinetIndexSeed` and `EffectiveCamposIndexacion` outside the mapper/legacy compatibility surface.
 - `Program.cs` storage DI search: only `AddStorageEngine(...)`.
 - Focused Storage/Delete test run: 382 passed, 3 skipped, 2 failed. The test project now compiles against the internal storage input models.
+
+## GitHub PR Evidence
+
+| Repo | PR | Result |
+|---|---|---|
+| `MiApp.Models` | https://github.com/miguelurueta/MiApp.Models/pull/70 | merged; added internal `Storage*` models and temporary bridge |
+| `MiApp.Models` | https://github.com/miguelurueta/MiApp.Models/pull/71 | merged; relaxed temporary bridge requirement for independent CI |
+| `MiApp.Services` | https://github.com/miguelurueta/MiApp.Services/pull/181 | merged; migrated main storage flow to internal models |
+| `MiApp.Services` | https://github.com/miguelurueta/MiApp.Services/pull/182 | merged; removed remaining internal legacy command usage |
+| `MiApp.Models` | https://github.com/miguelurueta/MiApp.Models/pull/72 | merged; removed storage DTO bridge |
+| `DocuArchi.Api` | https://github.com/miguelurueta/DocuArchi.Api/pull/139 | merged; extracted Storage Engine DI |
+| `DocuArchiCore` | https://github.com/miguelurueta/DocuArchiCore/pull/351 | open; coordinator documentation and OpenSpec evidence |
 
 Skipped tests:
 
