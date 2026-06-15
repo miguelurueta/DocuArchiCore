@@ -83,21 +83,21 @@ IStorageFolderLegacyPolicy
 
 ## 8. Validation
 
-- [ ] 8.1 Ejecutar:
+- [x] 8.1 Ejecutar:
 
 ```powershell
 dotnet build DocuArchiCore.sln
 ```
 
-Bloqueado: el proyecto de tests no compila por errores existentes en tests que usan propiedades antiguas de `AlmacenarDocumentoCommand`.
+Resultado: correcto con warnings existentes.
 
-- [ ] 8.2 Ejecutar pruebas focales:
+- [x] 8.2 Ejecutar pruebas focales:
 
 ```powershell
 dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-build --filter "FullyQualifiedName~StorageDelete|FullyQualifiedName~DeleteDocumento|FullyQualifiedName~EliminarDocumento|FullyQualifiedName~AlmacenarDocumento|FullyQualifiedName~Storage"
 ```
 
-Bloqueado: `dotnet test` no llega a ejecutar filtros porque la compilacion completa del proyecto falla por deuda previa de tests de Storage.
+Resultado: 310 superadas, 3 omitidas, 0 fallas.
 
 - [x] 8.3 Ejecutar validaciones estaticas post-cambio:
 

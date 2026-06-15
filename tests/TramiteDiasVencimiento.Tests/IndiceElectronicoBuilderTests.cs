@@ -134,13 +134,13 @@ namespace TramiteDiasVencimiento.Tests
                     NombreDocumento = "documento.pdf",
                     RequestId = "req-1",
                     NumeroPaginasDeclaradas = 4,
-                    Trd = new StorageTrdInputModel
+                    StorageTrd = new StorageTrdInputModel
                     {
                         IdTipoDocumento = idTipoDocumento,
                         NombreTipoDocumento = nombreTipoDocumento
                     },
-                    Inventario = new StorageInventoryInputModel { IdEmpresa = 1, IdUsuarioGestion = 1, Radicado = "RAD-1" },
-                    Documentos = new[]
+                    StorageInventario = new StorageInventoryInputModel { IdEmpresa = 1, IdUsuarioGestion = 1, Radicado = "RAD-1" },
+                    StorageDocumentos = new[]
                     {
                         new StorageDocumentInputModel
                         {

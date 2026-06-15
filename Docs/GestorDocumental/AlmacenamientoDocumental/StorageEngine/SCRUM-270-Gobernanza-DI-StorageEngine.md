@@ -64,6 +64,26 @@ Se agrego `StorageEngineDependencyInjectionTests` para validar por descriptor:
 
 La prueba no ejecuta logica funcional, no abre DB y no escribe filesystem.
 
-## Riesgo conocido
+## Validacion
 
-El proyecto de tests tiene errores de compilacion previos por desalineacion de tests con el modelo actual `AlmacenarDocumentoCommand`. SCRUM-270 no debe resolver esa deuda salvo autorizacion explicita porque pertenece al frente de modelos/mapping de almacenamiento.
+Validaciones SCRUM-270:
+
+```powershell
+dotnet build DocuArchiCore.sln
+```
+
+Resultado: correcto con warnings existentes.
+
+```powershell
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-build --filter "FullyQualifiedName~StorageDelete|FullyQualifiedName~DeleteDocumento|FullyQualifiedName~EliminarDocumento|FullyQualifiedName~AlmacenarDocumento|FullyQualifiedName~Storage"
+```
+
+Resultado:
+
+```text
+310 superadas
+3 omitidas
+0 fallas
+```
+
+Los tests internos de Storage fueron alineados al modelo actual con propiedades `Storage*`. Los DTOs publicos conservan su contrato externo.

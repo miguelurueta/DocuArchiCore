@@ -104,8 +104,8 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.Empty(errors);
             Assert.Equal(2, context.PreindexValues.Count);
-            Assert.Equal("a", context.EffectiveCamposIndexacion[0].Valor);
-            Assert.Equal("b", context.EffectiveCamposIndexacion[1].Valor);
+            Assert.Equal("a", context.StorageEffectiveCamposIndexacion[0].Valor);
+            Assert.Equal("b", context.StorageEffectiveCamposIndexacion[1].Valor);
         }
 
         [Fact]
@@ -119,7 +119,7 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp1",
                 NombreDocumento = "doc",
                 RequestId = "req-1",
-                Documentos = new List<StorageDocumentInputModel>
+                StorageDocumentos = new List<StorageDocumentInputModel>
                 {
                     new StorageDocumentInputModel
                     {
@@ -333,8 +333,8 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp1",
                 NombreDocumento = "doc.pdf",
                 RequestId = "req-1",
-                Documentos = context.Command!.Documentos,
-                Inventario = null
+                StorageDocumentos = context.Command!.StorageDocumentos,
+                StorageInventario = null
             };
 
             var validator = new StorageOptionsValidator(resolver.Object, new Mock<ILogger<StorageOptionsValidator>>().Object);
@@ -359,8 +359,8 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp1",
                 NombreDocumento = "doc.pdf",
                 RequestId = "req-1",
-                Documentos = context.Command!.Documentos,
-                Trd = new StorageTrdInputModel { IdArea = -1, IdSerie = -1, IdSubSerie = -1, IdTipoDocumento = -1 }
+                StorageDocumentos = context.Command!.StorageDocumentos,
+                StorageTrd = new StorageTrdInputModel { IdArea = -1, IdSerie = -1, IdSubSerie = -1, IdTipoDocumento = -1 }
             };
 
             var validator = new TrdRulesValidator(resolver.Object);
@@ -388,8 +388,8 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp1",
                 NombreDocumento = "doc.pdf",
                 RequestId = "req-1",
-                Documentos = context.Command!.Documentos,
-                Trd = null
+                StorageDocumentos = context.Command!.StorageDocumentos,
+                StorageTrd = null
             };
 
             var validator = new TrdRulesValidator(resolver.Object);
@@ -414,8 +414,8 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp1",
                 NombreDocumento = "doc.pdf",
                 RequestId = "req-1",
-                Documentos = context.Command!.Documentos,
-                Expediente = new StorageExpedienteInputModel { IdExpediente = 10, IdUnidadConservacion = 20, IdClaseDocumento = null }
+                StorageDocumentos = context.Command!.StorageDocumentos,
+                StorageExpediente = new StorageExpedienteInputModel { IdExpediente = 10, IdUnidadConservacion = 20, IdClaseDocumento = null }
             };
 
             var validator = new ExpedienteUnidadRulesValidator(resolver.Object);
@@ -442,8 +442,8 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp1",
                 NombreDocumento = "doc.pdf",
                 RequestId = "req-1",
-                Documentos = context.Command!.Documentos,
-                Expediente = null
+                StorageDocumentos = context.Command!.StorageDocumentos,
+                StorageExpediente = null
             };
 
             var validator = new ExpedienteUnidadRulesValidator(resolver.Object);
@@ -459,8 +459,8 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp1",
                 NombreDocumento = "doc.pdf",
                 RequestId = "req-1",
-                Documentos = context.Command!.Documentos,
-                Expediente = new StorageExpedienteInputModel()
+                StorageDocumentos = context.Command!.StorageDocumentos,
+                StorageExpediente = new StorageExpedienteInputModel()
             };
 
             await validator.ValidateAsync(context, errors);
@@ -491,7 +491,7 @@ namespace TramiteDiasVencimiento.Tests
                     RequestId = "req-1",
                     TipoAlmacenamiento = tipo,
                     EvaluarCamposObligatorios = evaluaObligatorios,
-                    Documentos = new List<StorageDocumentInputModel>
+                    StorageDocumentos = new List<StorageDocumentInputModel>
                     {
                         new StorageDocumentInputModel
                         {
@@ -501,7 +501,7 @@ namespace TramiteDiasVencimiento.Tests
                             NumeroPaginas = 1
                         }
                     },
-                    CamposIndexacion = campos ?? new List<StorageIndexFieldInputModel>
+                    StorageCamposIndexacion = campos ?? new List<StorageIndexFieldInputModel>
                     {
                         new StorageIndexFieldInputModel { NombreCampo = "campo1", Valor = "valor1" }
                     }

@@ -240,14 +240,14 @@ public sealed class StorageTransactionCoordinatorIntegrationTests
                 NombreDocumento = "doc.pdf",
                 RequestId = requestId,
                 NumeroPaginasDeclaradas = 2,
-                Trd = new StorageTrdInputModel { IdTipoDocumento = 5 },
-                Inventario = new StorageInventoryInputModel
+                StorageTrd = new StorageTrdInputModel { IdTipoDocumento = 5 },
+                StorageInventario = new StorageInventoryInputModel
                 {
                     IdUsuarioGestion = 1,
                     IdEmpresa = 10,
                     Radicado = radicado
                 },
-                Documentos =
+                StorageDocumentos =
                 [
                     new StorageDocumentInputModel
                     {

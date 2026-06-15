@@ -39,7 +39,7 @@ public sealed class StorageEngineLegacyExpectedBuilder
             TamanoLegacy = physical.TamanoLegacy,
             NombreDig = naming.NombreArchivoPrincipal,
             NombreFxl = naming.NombreXml,
-            WorkflowActivo = context.Command?.Workflow?.IdTareaWorkflow > 0,
+            WorkflowActivo = context.Command?.StorageWorkflow?.IdTareaWorkflow > 0,
             IdRegistroProduccionDocumental = null
         };
     }

@@ -122,7 +122,7 @@ namespace TramiteDiasVencimiento.Tests
                     RutaTemporalId = "tmp-1",
                     NombreDocumento = "doc.pdf",
                     RequestId = "req-1",
-                    Documentos = new List<StorageDocumentInputModel>
+                    StorageDocumentos = new List<StorageDocumentInputModel>
                     {
                         new StorageDocumentInputModel
                         {

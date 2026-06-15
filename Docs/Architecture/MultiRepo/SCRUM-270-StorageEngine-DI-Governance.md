@@ -114,27 +114,36 @@ tests/TramiteDiasVencimiento.Tests/StorageEngineDependencyInjectionTests.cs
 
 La prueba valida registros, lifetimes, orden de validators/restrictions y ausencia de registros directos en `Program.cs` sin resolver servicios ni tocar DB/filesystem.
 
-## Bloqueo de validacion de tests
+## Validacion de tests
 
-La ejecucion focal:
+La ejecucion focal obligatoria:
 
 ```powershell
-dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~StorageEngineDependencyInjectionTests"
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-build --filter "FullyQualifiedName~StorageDelete|FullyQualifiedName~DeleteDocumento|FullyQualifiedName~EliminarDocumento|FullyQualifiedName~AlmacenarDocumento|FullyQualifiedName~Storage"
 ```
 
-no alcanza a ejecutar la prueba nueva porque el proyecto de tests completo no compila por errores existentes en otros tests que siguen usando propiedades antiguas de `AlmacenarDocumentoCommand`, por ejemplo:
+resultado SCRUM-270:
 
 ```text
-Documentos
-CamposIndexacion
-Inventario
-Trd
-Workflow
-Expediente
-AnexoRespuesta
+310 superadas
+3 omitidas
+0 fallas
 ```
 
-Ese bloqueo corresponde a la linea de trabajo de modelos/mapping de almacenamiento y no debe corregirse dentro de SCRUM-270 salvo que se incorpore explicitamente al alcance.
+Para habilitar esta validacion se alinearon tests internos de Storage con los nombres actuales del modelo interno `AlmacenarDocumentoCommand`:
+
+```text
+StorageDocumentos
+StorageCamposIndexacion
+StorageInventario
+StorageTrd
+StorageExpediente
+StorageWorkflow
+StorageAnexoRespuesta
+StorageCabinetIndexSeed
+```
+
+Los DTOs publicos mantienen sus nombres contractuales sin prefijo `Storage`.
 
 ## Guard futuro
 

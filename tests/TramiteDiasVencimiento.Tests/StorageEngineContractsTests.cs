@@ -59,7 +59,7 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = request.RutaTemporalId,
                 NombreDocumento = request.NombreDocumento,
                 RequestId = request.RequestId,
-                Documentos = new List<StorageDocumentInputModel>
+                StorageDocumentos = new List<StorageDocumentInputModel>
                 {
                     new StorageDocumentInputModel
                     {
@@ -68,7 +68,7 @@ namespace TramiteDiasVencimiento.Tests
                         NumeroPaginas = request.Documentos[0].NumeroPaginas
                     }
                 },
-                CamposIndexacion = new List<StorageIndexFieldInputModel>
+                StorageCamposIndexacion = new List<StorageIndexFieldInputModel>
                 {
                     new StorageIndexFieldInputModel
                     {

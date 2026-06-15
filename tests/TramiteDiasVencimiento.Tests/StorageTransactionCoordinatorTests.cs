@@ -408,16 +408,16 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = baseCommand.RutaTemporalId,
                 NombreDocumento = baseCommand.NombreDocumento,
                 RequestId = baseCommand.RequestId,
-                Documentos = baseCommand.Documentos,
-                CamposIndexacion = baseCommand.CamposIndexacion,
-                Inventario = baseCommand.Inventario,
-                Trd = baseCommand.Trd,
-                Workflow = baseCommand.Workflow,
+                StorageDocumentos = baseCommand.StorageDocumentos,
+                StorageCamposIndexacion = baseCommand.StorageCamposIndexacion,
+                StorageInventario = baseCommand.StorageInventario,
+                StorageTrd = baseCommand.StorageTrd,
+                StorageWorkflow = baseCommand.StorageWorkflow,
                 FullText = baseCommand.FullText,
                 NumeroPaginasDeclaradas = baseCommand.NumeroPaginasDeclaradas,
                 TipoAlmacenamiento = baseCommand.TipoAlmacenamiento,
                 EvaluarCamposObligatorios = baseCommand.EvaluarCamposObligatorios,
-                Expediente = new StorageExpedienteInputModel
+                StorageExpediente = new StorageExpedienteInputModel
                 {
                     IdExpediente = 77,
                     IdClaseDocumento = 9
@@ -576,10 +576,10 @@ namespace TramiteDiasVencimiento.Tests
                     NombreDocumento = "doc",
                     RequestId = "req",
                     NumeroPaginasDeclaradas = numeroPaginasDeclaradas,
-                    Trd = new StorageTrdInputModel { IdTipoDocumento = 10 },
-                    Inventario = new StorageInventoryInputModel { IdUsuarioGestion = 1, IdEmpresa = 20, Radicado = "RAD-1" },
-                    Workflow = workflowTaskId.HasValue ? new StorageWorkflowInputModel { IdTareaWorkflow = workflowTaskId } : null,
-                    Documentos = new[]
+                    StorageTrd = new StorageTrdInputModel { IdTipoDocumento = 10 },
+                    StorageInventario = new StorageInventoryInputModel { IdUsuarioGestion = 1, IdEmpresa = 20, Radicado = "RAD-1" },
+                    StorageWorkflow = workflowTaskId.HasValue ? new StorageWorkflowInputModel { IdTareaWorkflow = workflowTaskId } : null,
+                    StorageDocumentos = new[]
                     {
                         new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "f1", NumeroPaginas = 2 }
                     }

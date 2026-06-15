@@ -200,7 +200,7 @@ namespace TramiteDiasVencimiento.Tests
                     NombreDocumento = "doc.pdf",
                     RequestId = "req-1",
                     NumeroPaginasDeclaradas = numeroPaginasDeclaradas,
-                    Documentos =
+                    StorageDocumentos =
                     [
                         new StorageDocumentInputModel
                         {

@@ -44,12 +44,12 @@ public sealed class StorageEngineTestDataSeeder
                 NombreDocumento = "DIG00000011.pdf",
                 RequestId = requestId,
                 NumeroPaginasDeclaradas = 3,
-                CamposIndexacion =
+                StorageCamposIndexacion =
                 [
                     new StorageIndexFieldInputModel { NombreCampo = "CAMPO_A", Valor = "VALOR_A" },
                     new StorageIndexFieldInputModel { NombreCampo = "CAMPO_B", Valor = "VALOR_B" }
                 ],
-                Trd = new StorageTrdInputModel
+                StorageTrd = new StorageTrdInputModel
                 {
                     IdArea = 10,
                     IdSerie = 20,
@@ -57,27 +57,27 @@ public sealed class StorageEngineTestDataSeeder
                     IdTipoDocumento = 40,
                     NombreTipoDocumento = "TIPO-40"
                 },
-                Expediente = new StorageExpedienteInputModel
+                StorageExpediente = new StorageExpedienteInputModel
                 {
                     IdExpediente = 55,
                     IdClaseDocumento = 7,
                     ClaseDocumento = "ACTA"
                 },
-                Workflow = includeWorkflow
+                StorageWorkflow = includeWorkflow
                     ? new StorageWorkflowInputModel
                     {
                         IdTareaWorkflow = 3001,
                         IdRutaWorkflow = 11
                     }
                     : null,
-                Inventario = new StorageInventoryInputModel
+                StorageInventario = new StorageInventoryInputModel
                 {
                     IdUsuarioGestion = 99,
                     IdEmpresa = 1,
                     Radicado = "RAD-001",
                     SegundoNombreDocumento = "DOC-ALTERNO.pdf"
                 },
-                Documentos =
+                StorageDocumentos =
                 [
                     new StorageDocumentInputModel
                     {

@@ -213,7 +213,7 @@ namespace TramiteDiasVencimiento.Tests
                     RutaTemporalId = "tmp-1",
                     NombreDocumento = "doc.pdf",
                     RequestId = "req-1",
-                    Documentos = new[]
+                    StorageDocumentos = new[]
                     {
                         new StorageDocumentInputModel
                         {
@@ -222,7 +222,7 @@ namespace TramiteDiasVencimiento.Tests
                             NumeroPaginas = 2
                         }
                     },
-                    Expediente = new StorageExpedienteInputModel
+                    StorageExpediente = new StorageExpedienteInputModel
                     {
                         IdExpediente = 77,
                         IdClaseDocumento = 9

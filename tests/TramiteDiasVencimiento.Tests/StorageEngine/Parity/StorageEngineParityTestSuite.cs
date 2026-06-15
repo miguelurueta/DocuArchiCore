@@ -68,11 +68,11 @@ public sealed class StorageEngineParityTestSuite : IClassFixture<StorageEnginePa
             Campos = "|VALOR_A|VALOR_B",
             IpTrans = context.IpTrans ?? string.Empty,
             HoraRegistro = "10:20:30",
-            Radicado = context.Command?.Inventario?.Radicado,
-            IdTareaWorkflow = context.Command?.Workflow?.IdTareaWorkflow ?? 0,
-            IdRutaWorkflow = context.Command?.Workflow?.IdRutaWorkflow ?? 0,
+            Radicado = context.Command?.StorageInventario?.Radicado,
+            IdTareaWorkflow = context.Command?.StorageWorkflow?.IdTareaWorkflow ?? 0,
+            IdRutaWorkflow = context.Command?.StorageWorkflow?.IdRutaWorkflow ?? 0,
             UserPropietario = context.Usuario,
-            TipologiaDocumental = context.Command?.Trd?.NombreTipoDocumento
+            TipologiaDocumental = context.Command?.StorageTrd?.NombreTipoDocumento
         };
 
         var expected = _fixture.LegacyExpectedBuilder.BuildWorkflow(coreExpected, log);
