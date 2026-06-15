@@ -44,17 +44,23 @@ El flujo ya soporta `CamposIndexacion`, `Trd`, `CabinetIndexSeed`, `StorageConte
 
 ## PR Composition Strategy
 
-Strategy: `single_repo`
+Strategy: docs_only
 
 Rationale:
 
 - La implementacion de contrato, mapping y pruebas ya existe en los repos satelite.
-- Este SCRUM debe consolidar OpenSpec y documentacion tecnica en el repo coordinador.
+- Este SCRUM consolida OpenSpec y documentacion tecnica en el repo coordinador.
 - No se requieren PRs satelite mientras no haya cambios funcionales nuevos en `MiApp.DTOs`, `MiApp.Models`, `MiApp.Services`, `MiApp.Repository` o `DocuArchi.Api`.
 
-Final integration PR: `DocuArchiCore`
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: no requerido para este refinamiento documental; si se toca codigo satelite o contrato compilable, ejecutar reconstruct antes de publish.
+Full reconstruct policy: not_required
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | DocuArchiCore | documentation | docs_only | none | openspec_validate + prompt/manual_review |
 
 ## Validation
 

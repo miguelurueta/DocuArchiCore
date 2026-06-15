@@ -198,8 +198,14 @@ Actualizar documentacion arquitectonica existente si el cambio altera reglas gen
 
 ## PR Composition Strategy
 
-Strategy: `single_repo`
+Strategy: docs_only
 
-Final integration PR: `DocuArchiCore`
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: condicional. Ejecutar reconstruct solo si se modifican proyectos compilables satelite o contratos usados por la solucion.
+Full reconstruct policy: not_required
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | DocuArchiCore | documentation | docs_only | none | openspec_validate + prompt/manual_review |
