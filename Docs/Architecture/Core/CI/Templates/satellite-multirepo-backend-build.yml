@@ -60,6 +60,15 @@ jobs:
           token: ${{ secrets.MULTIREPO_READ_TOKEN }}
           fetch-depth: 0
 
+      - name: Checkout changed repository metadata
+        uses: actions/checkout@v4
+        with:
+          repository: miguelurueta/<REPO_NAME>
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: .opsxj-changed-repo
+          token: ${{ secrets.MULTIREPO_READ_TOKEN }}
+          fetch-depth: 1
+
       - name: Normalize DocuArchiCore origin
         shell: pwsh
         run: |
@@ -85,7 +94,19 @@ jobs:
           $encoded = [Convert]::ToBase64String($bytes)
           git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $encoded"
 
+      - name: Read OPSXJ PR validation metadata
+        id: opsxj_validation
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File "DocuArchiCore\Tools\jira-open\ci-pr-validation.ps1" `
+            -MetadataPath ".opsxj-changed-repo\.opsxj\pr-validation.json" `
+            -EventName "${{ github.event_name }}" `
+            -RefName "${{ github.ref_name }}" `
+            -ChangedRepo "<REPO_NAME>" `
+            -Output github
+
       - name: Reconstruct multi-repo workspace
+        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
         working-directory: DocuArchiCore
         shell: pwsh
         run: |
@@ -96,6 +117,7 @@ jobs:
             -NonInteractive
 
       - name: Checkout changed satellite repository ref
+        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
         shell: pwsh
         run: |
           $changedRepo = "<REPO_NAME>"
@@ -111,6 +133,7 @@ jobs:
           git -C $repoPath log -1 --oneline
 
       - name: Print reconstructed repository heads
+        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
         shell: pwsh
         run: |
           $repos = @(
@@ -136,17 +159,93 @@ jobs:
           }
 
       - name: Restore backend solution
+        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
         working-directory: DocuArchiCore
         shell: pwsh
         run: dotnet restore DocuArchiCore.sln
 
       - name: Build backend solution
+        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
         working-directory: DocuArchiCore
         shell: pwsh
         run: dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
 
+      - name: Docs-only validation
+        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'docs_only' }}
+        shell: pwsh
+        run: Write-Host "docs_only selected. Skipping workspace:reconstruct, dotnet restore and dotnet build."
+
+      - name: Fast check validation
+        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'fast_check' }}
+        shell: pwsh
+        run: |
+          Write-Host "fast_check selected. Running lightweight repository checks."
+          git -C .opsxj-changed-repo status --short
+
+      - name: Build changed repository
+        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'repo_build' }}
+        shell: pwsh
+        run: |
+          $repo = "${{ steps.opsxj_validation.outputs.repo }}"
+          if ([string]::IsNullOrWhiteSpace($repo)) { $repo = "<REPO_NAME>" }
+          $projectByRepo = @{
+            "DocuArchi.Api" = "DocuArchi.Api.csproj"
+            "DocuArchiCore.Abstractions" = "DocuArchiCore.Abstractions.csproj"
+            "MiApp.DTOs" = "MiApp.DTOs.csproj"
+            "MiApp.Models" = "MiApp.Models.csproj"
+            "MiApp.Repository" = "MiApp.Repository.csproj"
+            "MiApp.Services" = "MiApp.Services.csproj"
+          }
+          if (-not $projectByRepo.ContainsKey($repo)) {
+            throw "Unsupported repo_build repo: $repo"
+          }
+          $projectPath = Join-Path ".opsxj-changed-repo" $projectByRepo[$repo]
+          if (-not (Test-Path $projectPath)) {
+            throw "Focal build target not found: $projectPath"
+          }
+          dotnet restore $projectPath
+          dotnet build $projectPath --configuration Release --no-restore -warnaserror:MSB9008
+
+      - name: Architecture guard validation
+        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'architecture_guard' }}
+        shell: pwsh
+        run: |
+          $repoPath = ".opsxj-changed-repo"
+          $guards = "${{ steps.opsxj_validation.outputs.guards }}" -split "," | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+          foreach ($guard in $guards) {
+            switch ($guard) {
+              "models_no_storage_dtos" {
+                $path = Join-Path $repoPath "Models\GestorDocumental\AlmacenamientoDocumental"
+                if (Test-Path $path) {
+                  $matches = @(Get-ChildItem -Path $path -Recurse -Filter *.cs | Select-String -Pattern "MiApp.DTOs")
+                  if ($matches.Count -gt 0) { throw "Guard failed: models_no_storage_dtos" }
+                }
+              }
+              "program_no_storage_di" {
+                $programPath = Join-Path $repoPath "Program.cs"
+                if (Test-Path $programPath) {
+                  $matches = @(Select-String -Path $programPath -Pattern "AlmacenamientoDocumental|EliminarDocumento|StorageDelete")
+                  if ($matches.Count -gt 0) { throw "Guard failed: program_no_storage_di" }
+                }
+              }
+              "no_project_reference_missing" {
+                $csprojs = @(Get-ChildItem -Path $repoPath -Recurse -Filter *.csproj)
+                foreach ($csproj in $csprojs) {
+                  [xml]$xml = Get-Content -LiteralPath $csproj.FullName
+                  $refs = @($xml.Project.ItemGroup.ProjectReference.Include)
+                  foreach ($ref in $refs) {
+                    if ([string]::IsNullOrWhiteSpace($ref)) { continue }
+                    $resolved = Join-Path (Split-Path -Parent $csproj.FullName) $ref
+                    if (-not (Test-Path $resolved)) { throw "Guard failed: no_project_reference_missing ($resolved)" }
+                  }
+                }
+              }
+              default { throw "Unsupported architecture guard: $guard" }
+            }
+          }
+
       - name: Test backend solution
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests && steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
         working-directory: DocuArchiCore
         shell: pwsh
         run: dotnet test DocuArchiCore.sln --configuration Release --no-build --logger trx --results-directory TestResults

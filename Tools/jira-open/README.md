@@ -177,6 +177,12 @@ Run PR Composition Strategy gate tests:
 npm.cmd --prefix Tools/jira-open run opsxj:test-pr-composition
 ```
 
+Run GitHub workflow metadata decision tests:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:test-ci-pr-validation
+```
+
 Run orchestrated impact classification tests:
 
 ```powershell
@@ -269,6 +275,10 @@ npm.cmd --prefix Tools/jira-open run opsxj:jira-pending -- [PROJECT-KEY|ISSUE-KE
 - `opsxj:orchestrate:publish -NonInteractive` promotes only satellite repos with real diffs to `implementation_required`, publishes from the prepared primary checkout when available, creates/reuses managed worktrees only as fallback, and opens PRs only for those repos.
 - `opsxj:orchestrate:publish` now enforces OpenSpec gates before publishing: `tasks.md` must have no pending `- [ ]` items and review confirmation must be provided.
 - `opsxj:orchestrate:publish` now enforces PR Composition Strategy before satellite PR publication. This is the integration point between OPSXJ planning and GitHub workflow expectations; GitHub Actions optimization remains a separate phase.
+- GitHub Actions can now consume `.opsxj/pr-validation.json` to choose proportional PR validation. Missing metadata keeps current full reconstruct behavior.
+- CI validation modes are `docs_only`, `fast_check`, `repo_build`, `architecture_guard`, and `full_reconstruct`.
+- `push` to `main`, `finalIntegration=true`, and `fullReconstructRequired=true` always force `full_reconstruct`.
+- Metadata guards are allowlisted. The workflow must not execute arbitrary commands from JSON.
 - Managed satellite worktrees persist across reruns for the same issue/repo only when fallback isolation is required, and their metadata is tracked under `.opsxj/orchestrator/worktrees/<ISSUE>/`.
 - `sync.md` now records both `Impacta?` and `Tipo impacto` with `implementation_required`, `traceability_only`, and `no_code_change`.
 - `opsxj:orchestrate:new` now leaves impacted satellites deferred/tracked until `opsxj:orchestrate:publish` detects a real implementation diff.

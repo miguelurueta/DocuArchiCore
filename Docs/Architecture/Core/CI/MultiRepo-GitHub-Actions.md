@@ -127,6 +127,132 @@ Esto valida referencias entre proyectos, paquetes, compilacion C# y coherencia b
 
 `MSB9008` se trata como error porque MSBuild puede reportar un `ProjectReference` inexistente como warning. Sin esta regla, un repo reconstruido con una referencia de proyecto rota puede quedar en verde.
 
+## Optimizacion Por Metadata OPSXJ
+
+SCRUM-274 permite que el workflow reduzca el costo de PRs intermedios usando metadata declarada por OPSXJ:
+
+```text
+.opsxj/pr-validation.json
+```
+
+Si el archivo no existe, el workflow conserva el comportamiento anterior: reconstruccion completa del workspace y build de `DocuArchiCore.sln`.
+
+Ejemplo:
+
+```json
+{
+  "strategy": "multi_repo_compatible_sequence",
+  "repo": "MiApp.Services",
+  "prType": "consumer",
+  "validationMode": "repo_build",
+  "finalIntegration": false,
+  "fullReconstructRequired": false
+}
+```
+
+Valores permitidos de `validationMode`:
+
+```text
+docs_only
+fast_check
+repo_build
+architecture_guard
+full_reconstruct
+```
+
+Reglas obligatorias:
+
+- `push` a `main` siempre ejecuta `full_reconstruct`.
+- `finalIntegration=true` siempre ejecuta `full_reconstruct`.
+- `fullReconstructRequired=true` siempre ejecuta `full_reconstruct`.
+- JSON invalido falla con `Invalid .opsxj/pr-validation.json`.
+- La metadata no puede ejecutar comandos arbitrarios.
+- Branch protection y secrets no se modifican automaticamente.
+
+## Matriz De Decision CI
+
+| Evento | Metadata | Condicion | Validacion efectiva |
+|---|---|---|---|
+| `push` a `main` | cualquiera | siempre | `full_reconstruct` |
+| PR | no existe | n/a | comportamiento anterior |
+| PR | existe | `validationMode=docs_only` | `docs_only` |
+| PR | existe | `validationMode=fast_check` | `fast_check` |
+| PR | existe | `validationMode=repo_build` | `repo_build` |
+| PR | existe | `validationMode=architecture_guard` | `architecture_guard` |
+| PR | existe | `validationMode=full_reconstruct` | `full_reconstruct` |
+| PR | existe | `finalIntegration=true` | `full_reconstruct` |
+| PR | existe | `fullReconstructRequired=true` | `full_reconstruct` |
+
+## Modos De Validacion
+
+### docs_only
+
+Valida checkout y metadata. No ejecuta `workspace:reconstruct`, `dotnet restore` ni `dotnet build`.
+
+### fast_check
+
+Ejecuta validaciones livianas de repositorio. No ejecuta reconstruccion completa.
+
+### repo_build
+
+Ejecuta restore/build focal del repo declarado cuando el proyecto puede compilar en checkout focal. Si el repo requiere referencias entre repos, debe documentarse y usar `full_reconstruct`.
+
+### architecture_guard
+
+Ejecuta solo guards predefinidos. La metadata puede nombrar guards permitidos, pero no comandos arbitrarios.
+
+Guards iniciales:
+
+```text
+models_no_storage_dtos
+program_no_storage_di
+no_project_reference_missing
+```
+
+### full_reconstruct
+
+Conserva el contrato historico de reconstruccion:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
+  -WorkspaceRoot "${{ github.workspace }}" `
+  -SyncMode fetch `
+  -SkipApiValidation `
+  -NonInteractive
+
+dotnet restore DocuArchiCore.sln
+dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
+```
+
+## Ejemplo SCRUM-269
+
+PR intermedio de cleanup:
+
+```json
+{
+  "strategy": "multi_repo_compatible_sequence",
+  "repo": "MiApp.Models",
+  "prType": "cleanup",
+  "validationMode": "architecture_guard",
+  "finalIntegration": false,
+  "fullReconstructRequired": false,
+  "guards": ["models_no_storage_dtos"]
+}
+```
+
+PR final de integracion:
+
+```json
+{
+  "strategy": "multi_repo_compatible_sequence",
+  "repo": "DocuArchiCore",
+  "prType": "final_integration",
+  "validationMode": "full_reconstruct",
+  "finalIntegration": true,
+  "fullReconstructRequired": true
+}
+```
+
 ## Pruebas Reales
 
 El workflow tiene el input opcional:

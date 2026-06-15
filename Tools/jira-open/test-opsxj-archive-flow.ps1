@@ -42,11 +42,16 @@ try {
 
     New-Item -ItemType Directory -Path $toolDir -Force | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $repoRoot "openspec/changes/$changeName") -Force | Out-Null
+    New-Item -ItemType Directory -Path (Join-Path $repoRoot "openspec/changes/$changeName/specs/jira-opsxj-321") -Force | Out-Null
     New-Item -ItemType Directory -Path $fakeBin -Force | Out-Null
     Copy-Item -Path (Join-Path $PSScriptRoot "opsxj.ps1") -Destination (Join-Path $toolDir "opsxj.ps1") -Force
 
     Set-Content -Path (Join-Path $repoRoot "README.md") -Value "archive test repo" -NoNewline
     Set-Content -Path (Join-Path $repoRoot "openspec/changes/$changeName/.openspec.yaml") -Value "schema: spec-driven`ncreated: 2026-02-27" -NoNewline
+    Set-Content -Path (Join-Path $repoRoot "openspec/changes/$changeName/proposal.md") -Value "## Why`nArchive fixture" -NoNewline
+    Set-Content -Path (Join-Path $repoRoot "openspec/changes/$changeName/design.md") -Value "## Design`nArchive fixture" -NoNewline
+    Set-Content -Path (Join-Path $repoRoot "openspec/changes/$changeName/tasks.md") -Value "- [x] Archive fixture ready" -NoNewline
+    Set-Content -Path (Join-Path $repoRoot "openspec/changes/$changeName/specs/jira-opsxj-321/spec.md") -Value "## ADDED Requirements`n`n### Requirement: Archive fixture`nThe fixture SHALL archive." -NoNewline
     Set-Content -Path (Join-Path $repoRoot "openspec/changes/$changeName/sync.md") -Value @'
 ## Repo Impact Plan
 
@@ -80,6 +85,8 @@ try {
     $env:GIT_BASE_BRANCH = "main"
     $env:GITHUB_TOKEN = "test-token"
     $env:OPSXJ_TEST_SKIP_REMOTE_FETCH = "1"
+    $env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED = "1"
+    $env:OPSXJ_OPENSPEC_REVIEWED_BY = "opsxj-test"
 
     $script:TransitionedToDone = $false
     $script:PullRequestMerged = $false
@@ -321,6 +328,8 @@ Set-Location '$repoRoot'
         Remove-Item Env:GIT_BASE_BRANCH -ErrorAction SilentlyContinue
         Remove-Item Env:GITHUB_TOKEN -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_TEST_SKIP_REMOTE_FETCH -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_OPENSPEC_REVIEWED_BY -ErrorAction SilentlyContinue
     }
 
     Write-Output "PASS: opsxj:archive validates git merge and transitions Jira to Done."

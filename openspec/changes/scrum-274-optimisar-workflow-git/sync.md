@@ -1,19 +1,19 @@
 # Repo Impact Plan Template
 
-Use this template at the start of each Jira ticket (`SCRUM-273`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+Use this template at the start of each Jira ticket (`SCRUM-274`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
 
 ## Ticket
 
-- Jira key: `SCRUM-273`
-- Summary: `INTEGRACION-WORKFLOW-GIT-OPSXJNEW`
-- Coordinator change: `openspec/changes/scrum-273-integracion-workflow-git-opsxjnew/`
+- Jira key: `SCRUM-274`
+- Summary: `OPTIMISAR-WORKFLOW-GIT`
+- Coordinator change: `openspec/changes/scrum-274-optimisar-workflow-git/`
 
 ## Impact Matrix
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/352 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/353 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
@@ -23,7 +23,7 @@ Use this template at the start of each Jira ticket (`SCRUM-273`) to decide exact
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-273` only in rows with `Impacta? = yes`.
+Run `opsxj:new SCRUM-274` only in rows with `Impacta? = yes`.
 Only repos marked `implementation_required` should open branch/commit/PR.
 Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
 Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
