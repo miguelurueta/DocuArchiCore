@@ -57,4 +57,4 @@
 - [x] 7.3 Validar que no se cambien secretos ni branch protection.
 - [x] 7.4 Validar que PR sin metadata mantiene full reconstruct.
 - [x] 7.5 Validar working tree limpio antes de publish/archive.
-- [ ] 7.6 Ejecutar `opsxj:orchestrate:archive` despues del merge.
+- [x] 7.6 Ejecutar `opsxj:orchestrate:archive` despues del merge.
