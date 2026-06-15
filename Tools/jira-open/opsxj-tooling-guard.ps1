@@ -56,18 +56,29 @@ function Get-EvidenceText {
     return (($parts | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }) -join "`n")
 }
 
+function Get-RepositoryRoot {
+    $root = & git rev-parse --show-toplevel 2>$null
+    if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($root)) {
+        return $root.Trim()
+    }
+
+    return (Get-Location).Path
+}
+
 function Get-ToolingGovernanceEvidence {
     param([string[]]$ChangedFiles)
 
+    $repoRoot = Get-RepositoryRoot
     $candidatePaths = New-Object System.Collections.Generic.List[string]
     foreach ($file in @($ChangedFiles)) {
         if ($file -match "^openspec[\\/]+changes[\\/]+[^\\/]+[\\/]tooling-governance\.json$") {
-            [void]$candidatePaths.Add($file)
+            [void]$candidatePaths.Add((Join-Path $repoRoot $file))
         }
     }
 
-    if ($candidatePaths.Count -eq 0 -and (Test-Path -LiteralPath "openspec/changes")) {
-        $files = Get-ChildItem -Path "openspec/changes" -Filter "tooling-governance.json" -Recurse -File -ErrorAction SilentlyContinue
+    $changesRoot = Join-Path $repoRoot "openspec/changes"
+    if ($candidatePaths.Count -eq 0 -and (Test-Path -LiteralPath $changesRoot)) {
+        $files = Get-ChildItem -Path $changesRoot -Filter "tooling-governance.json" -Recurse -File -ErrorAction SilentlyContinue
         foreach ($file in @($files)) {
             [void]$candidatePaths.Add($file.FullName)
         }

@@ -68,17 +68,17 @@ try {
     Run-Git -RepoRoot $repoRoot -CliArgs @("add", ".")
     Run-Git -RepoRoot $repoRoot -CliArgs @("commit", "-m", "init")
 
-    Push-Location $repoRoot
+    Push-Location $toolDir
     try {
-        Add-Content -Path "Tools/jira-open/opsxj-tooling-guard.ps1" -Value "`n# tooling change without governance"
+        Add-Content -Path (Join-Path $repoRoot "Tools/jira-open/opsxj-tooling-guard.ps1") -Value "`n# tooling change without governance"
         Run-Git -RepoRoot $repoRoot -CliArgs @("add", "Tools/jira-open/opsxj-tooling-guard.ps1")
         Run-Git -RepoRoot $repoRoot -CliArgs @("commit", "-m", "tooling change without structured evidence")
 
-        $missingEvidenceOutput = Invoke-ExpectedFailure { & powershell -NoProfile -ExecutionPolicy Bypass -File "Tools/jira-open/opsxj-tooling-guard.ps1" }
+        $missingEvidenceOutput = Invoke-ExpectedFailure { & powershell -NoProfile -ExecutionPolicy Bypass -File ".\opsxj-tooling-guard.ps1" }
         Assert-Contains -Value $missingEvidenceOutput -Expected "Guard blocked tooling change"
 
-        Add-Content -Path "Tools/jira-open/opsxj-tooling-guard.ps1" -Value "`n# tooling change with governance"
-        Set-Content -Path "openspec/changes/scrum-277-opsxj-merger/tooling-governance.json" -Value @'
+        Add-Content -Path (Join-Path $repoRoot "Tools/jira-open/opsxj-tooling-guard.ps1") -Value "`n# tooling change with governance"
+        Set-Content -Path (Join-Path $repoRoot "openspec/changes/scrum-277-opsxj-merger/tooling-governance.json") -Value @'
 {
   "mode": "opsx:explore",
   "authorized": true,
@@ -89,7 +89,7 @@ try {
         Run-Git -RepoRoot $repoRoot -CliArgs @("add", "Tools/jira-open/opsxj-tooling-guard.ps1", "openspec/changes/scrum-277-opsxj-merger/tooling-governance.json")
         Run-Git -RepoRoot $repoRoot -CliArgs @("commit", "-m", "tooling change with structured evidence")
 
-        $validOutput = (& powershell -NoProfile -ExecutionPolicy Bypass -File "Tools/jira-open/opsxj-tooling-guard.ps1" 2>&1 | Out-String)
+        $validOutput = (& powershell -NoProfile -ExecutionPolicy Bypass -File ".\opsxj-tooling-guard.ps1" 2>&1 | Out-String)
         Assert-Contains -Value $validOutput -Expected "Guard passed for Tools/jira-open changes using tooling governance evidence"
     }
     finally {
