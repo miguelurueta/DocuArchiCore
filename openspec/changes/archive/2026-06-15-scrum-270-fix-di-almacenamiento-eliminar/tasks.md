@@ -117,4 +117,4 @@ rg "IStorageDeleteRestriction" ..\DocuArchi.Api\Infrastructure\DependencyInjecti
 - [x] 9.2 Entregar matriz de registros DI/lifetimes.
 - [x] 9.3 Entregar validaciones, build, tests y riesgos residuales.
 - [x] 9.4 Confirmar working tree limpio.
-- [ ] 9.5 Ejecutar `opsxj:orchestrate:archive` despues del merge.
+- [x] 9.5 Ejecutar `opsxj:orchestrate:archive` despues del merge.
