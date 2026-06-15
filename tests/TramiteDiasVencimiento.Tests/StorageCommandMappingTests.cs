@@ -49,16 +49,16 @@ namespace TramiteDiasVencimiento.Tests
             var command = StorageCommandManualMapper.MapToCommand(request, "normalized-request");
 
             Assert.Equal("normalized-request", command.RequestId);
-            Assert.Single(command.Documentos);
-            Assert.Equal("tmp-1", command.Documentos[0].ArchivoTemporalId);
-            Assert.Single(command.CamposIndexacion);
-            Assert.True(command.CamposIndexacion[0].EsObligatorio);
-            Assert.Equal(10, command.Inventario!.IdUsuarioGestion);
-            Assert.Equal(4, command.Trd!.IdTipoDocumento);
-            Assert.Equal(7, command.Expediente!.IdClaseDocumento);
-            Assert.Equal(8, command.Workflow!.IdTareaWorkflow);
-            Assert.Equal(11, command.AnexoRespuesta!.IdRespuestaRadicado);
-            Assert.Equal("provider", command.CabinetIndexSeed!.ProviderKey);
+            Assert.Single(command.StorageDocumentos);
+            Assert.Equal("tmp-1", command.StorageDocumentos[0].ArchivoTemporalId);
+            Assert.Single(command.StorageCamposIndexacion);
+            Assert.True(command.StorageCamposIndexacion[0].EsObligatorio);
+            Assert.Equal(10, command.StorageInventario!.IdUsuarioGestion);
+            Assert.Equal(4, command.StorageTrd!.IdTipoDocumento);
+            Assert.Equal(7, command.StorageExpediente!.IdClaseDocumento);
+            Assert.Equal(8, command.StorageWorkflow!.IdTareaWorkflow);
+            Assert.Equal(11, command.StorageAnexoRespuesta!.IdRespuestaRadicado);
+            Assert.Equal("provider", command.StorageCabinetIndexSeed!.ProviderKey);
         }
     }
 }

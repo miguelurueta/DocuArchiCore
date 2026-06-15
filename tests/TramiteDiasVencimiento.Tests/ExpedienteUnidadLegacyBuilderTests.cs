@@ -124,8 +124,8 @@ namespace TramiteDiasVencimiento.Tests
                     RutaTemporalId = "tmp",
                     NombreDocumento = "doc",
                     RequestId = "req",
-                    Documentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "tmp-1", NumeroPaginas = 5 } },
-                    Expediente = expediente
+                    StorageDocumentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "tmp-1", NumeroPaginas = 5 } },
+                    StorageExpediente = expediente
                 }
             };
         }

@@ -115,7 +115,7 @@ public sealed class StorageIdentityReservationCoordinatorTests
                 RutaTemporalId = "tmp",
                 NombreDocumento = "doc.pdf",
                 RequestId = "req-reservation",
-                Documentos =
+                StorageDocumentos =
                 [
                     new StorageDocumentInputModel
                     {

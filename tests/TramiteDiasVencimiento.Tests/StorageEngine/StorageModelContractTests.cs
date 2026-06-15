@@ -16,11 +16,11 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine
     public sealed class StorageModelContractTests
     {
         [Theory]
-        [InlineData(typeof(StorageContext), "DefaultDbAlias", "Usuario", "UsuarioId", "RequestId", "NombreGabinete", "RutaTemporalId", "NombreDocumento", "ArchivosTemporales", "Command", "EffectiveCamposIndexacion")]
+        [InlineData(typeof(StorageContext), "DefaultDbAlias", "Usuario", "UsuarioId", "RequestId", "NombreGabinete", "RutaTemporalId", "NombreDocumento", "ArchivosTemporales", "Command", "StorageEffectiveCamposIndexacion")]
         [InlineData(typeof(StoragePlanModel), "Identity", "Metadata", "RutaFinal")]
         [InlineData(typeof(StorageTransactionResult), "IdAlmacen", "IdentityReservation", "Success", "Estado", "RequestId", "FechaEjecucion", "DuracionMs")]
         [InlineData(typeof(StorageValidationResult), "IsValid", "Errors")]
-        [InlineData(typeof(AlmacenarDocumentoCommand), "NombreGabinete", "RutaTemporalId", "NombreDocumento", "RequestId", "Documentos", "CamposIndexacion", "CabinetIndexSeed", "TipoAlmacenamiento")]
+        [InlineData(typeof(AlmacenarDocumentoCommand), "NombreGabinete", "RutaTemporalId", "NombreDocumento", "RequestId", "StorageDocumentos", "StorageCamposIndexacion", "StorageCabinetIndexSeed", "TipoAlmacenamiento")]
         [InlineData(typeof(AlmacenarDocumentoResult), "IdAlmacen", "IdRegistroProduccionDocumental", "NombreArchivoFinal", "RequestId", "Estado")]
         public void CriticalStorageModels_ShouldPreservePublicProperties(Type type, params string[] expectedProperties)
         {
@@ -43,7 +43,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine
                 RutaTemporalId = "usr_136",
                 NombreDocumento = "respuesta.pdf",
                 RequestId = "REQ-268",
-                Documentos = new[]
+                StorageDocumentos = new[]
                 {
                     new StorageDocumentInputModel
                     {
@@ -54,7 +54,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine
                         NumeroPaginas = 1
                     }
                 },
-                CamposIndexacion = new[]
+                StorageCamposIndexacion = new[]
                 {
                     new StorageIndexFieldInputModel { NombreCampo = "ID_TIPODOCUMENTO", Valor = "15", EsObligatorio = true }
                 }
@@ -66,8 +66,8 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine
             Assert.NotNull(result);
             Assert.Equal(command.NombreGabinete, result!.NombreGabinete);
             Assert.Equal(command.RequestId, result.RequestId);
-            Assert.Single(result.Documentos);
-            Assert.Single(result.CamposIndexacion);
+            Assert.Single(result.StorageDocumentos);
+            Assert.Single(result.StorageCamposIndexacion);
         }
 
         [Fact]

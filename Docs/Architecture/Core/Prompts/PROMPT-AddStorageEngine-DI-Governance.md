@@ -64,6 +64,29 @@ GestorDocumental/EliminarDocumento
 
 Ambos pertenecen al mismo bounded context operativo.
 
+Nota SCRUM-270:
+
+Si al iniciar la implementacion ya existe:
+
+```text
+DocuArchi.Api/Infrastructure/DependencyInjection/StorageServiceCollectionExtensions.cs
+```
+
+y `Program.cs` ya llama:
+
+```csharp
+builder.Services.AddStorageEngine(builder.Configuration);
+```
+
+no reescribir la composicion desde cero. En ese caso el cambio debe tratarse como refactor controlado de verificacion y cierre:
+
+- auditar que no queden registros directos Storage/Delete en `Program.cs`;
+- validar que todos los registros obligatorios esten en `AddStorageEngine(...)`;
+- preservar lifetimes y orden;
+- agregar pruebas de descriptors;
+- documentar la regla de gobernanza;
+- activar o diferir explicitamente el guard futuro.
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## OBJETIVO
@@ -551,6 +574,21 @@ La prueba:
 - no toca filesystem
 
 Si la resolucion real requiere conexiones, configuracion externa o filesystem, validar presencia de `ServiceDescriptor`, lifetime e implementacion registrada sin construir el servicio.
+
+Prueba recomendada:
+
+```text
+tests/TramiteDiasVencimiento.Tests/StorageEngineDependencyInjectionTests.cs
+```
+
+Debe cubrir:
+
+- servicios principales de almacenamiento;
+- servicios principales de delete;
+- orden de `IStorageValidator`;
+- orden de `IStorageDeleteRestriction`;
+- `StorageUploadCleanupHostedService` registrado una sola vez;
+- `Program.cs` delega en `AddStorageEngine(...)` y no registra Storage/Delete directamente.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

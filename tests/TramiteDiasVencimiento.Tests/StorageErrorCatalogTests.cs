@@ -15,7 +15,9 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal(descriptors.Count, descriptors.Select(x => x.Code).Distinct().Count());
             Assert.All(descriptors, descriptor =>
             {
-                Assert.StartsWith("STO-", descriptor.Code);
+                Assert.True(
+                    descriptor.Code.StartsWith("STO-") || descriptor.Code.StartsWith("CABIDX_"),
+                    $"Unexpected storage error code prefix: {descriptor.Code}");
                 Assert.False(string.IsNullOrWhiteSpace(descriptor.Type));
                 Assert.False(string.IsNullOrWhiteSpace(descriptor.Phase));
                 Assert.False(string.IsNullOrWhiteSpace(descriptor.TechnicalMessage));

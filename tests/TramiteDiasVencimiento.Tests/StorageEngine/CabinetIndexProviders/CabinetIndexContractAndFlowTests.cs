@@ -91,7 +91,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
 
             Assert.Equal("RADICACION", result.ProviderKey);
             Assert.Equal("REQ-001", result.CommonContext.RequestId);
-            Assert.Equal(7788, result.CommonContext.AnexoRespuesta!.IdRespuestaRadicado);
+            Assert.Equal(7788, result.CommonContext.StorageAnexoRespuesta!.IdRespuestaRadicado);
             Assert.True(result.SpecializedPayload!.Value.TryGetProperty("IdDocumentoOrigen", out _));
             Assert.False(result.SpecializedPayload!.Value.TryGetProperty("IdRespuestaRadicado", out _));
         }
@@ -128,7 +128,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
 
             var result = sut.Build(context, resolution, policy);
 
-            Assert.Equal("15", result.Fields.Single(f => f.NombreCampo == "ID_TIPODOCUMENTO").Valor);
+            Assert.Equal("15", result.StorageFields.Single(f => f.NombreCampo == "ID_TIPODOCUMENTO").Valor);
             Assert.Equal(1, result.OwnershipConflicts);
             Assert.NotEmpty(result.Warnings);
         }
@@ -141,7 +141,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
 
             await sut.ResolveAsync(context);
 
-            Assert.Equal(2, context.EffectiveCamposIndexacion.Count);
+            Assert.Equal(2, context.StorageEffectiveCamposIndexacion.Count);
             Assert.Null(context.CabinetIndexResolution);
             Assert.Null(context.CabinetIndexProviderContext);
         }
@@ -164,7 +164,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             Assert.Equal(1, provider.BuildCount);
             Assert.NotNull(context.CabinetIndexResolution);
             Assert.NotNull(context.CabinetIndexProviderContext);
-            Assert.Contains(context.EffectiveCamposIndexacion, f => f.NombreCampo == "RADICADO_ORIGEN" && f.Valor == "2026-000123");
+            Assert.Contains(context.StorageEffectiveCamposIndexacion, f => f.NombreCampo == "RADICADO_ORIGEN" && f.Valor == "2026-000123");
         }
 
         [Fact]
@@ -213,7 +213,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                 NombreDocumento = request.NombreDocumento,
                 ArchivosTemporales = new[] { "af_1.pdf" },
                 Command = command,
-                CabinetIndexSeed = command.CabinetIndexSeed
+                StorageCabinetIndexSeed = command.StorageCabinetIndexSeed
             };
         }
 
@@ -330,7 +330,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                         new StorageCabinetIndexField
                         {
                             LogicalName = "RADICADO_ORIGEN",
-                            Value = context.CommonContext.Inventario?.Radicado
+                            Value = context.CommonContext.StorageInventario?.Radicado
                         }
                     }
                 });

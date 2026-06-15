@@ -65,7 +65,7 @@ namespace TramiteDiasVencimiento.Tests
                         RutaTemporalId = "tmp",
                         NombreDocumento = "doc.pdf",
                         RequestId = "req",
-                        Documentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "doc.pdf" } }
+                        StorageDocumentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "doc.pdf" } }
                     }
                 },
                 new StorageIdentityModel { IdAlmacen = 1, Disco = 1, Carpeta = 1, NumeroPaginasCarpeta = 1 },
@@ -136,7 +136,7 @@ namespace TramiteDiasVencimiento.Tests
                         RutaTemporalId = "tmp",
                         NombreDocumento = "doc.pdf",
                         RequestId = "req",
-                        Documentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "doc.pdf" } }
+                        StorageDocumentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "doc.pdf" } }
                     }
                 },
                 new StorageIdentityModel { IdAlmacen = 10, Disco = 1, Carpeta = 1, NumeroPaginasCarpeta = 1 },

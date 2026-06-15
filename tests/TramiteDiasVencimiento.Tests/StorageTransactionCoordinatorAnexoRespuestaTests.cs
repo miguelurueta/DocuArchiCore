@@ -303,8 +303,8 @@ namespace TramiteDiasVencimiento.Tests
                     NombreDocumento = "doc.pdf",
                     RequestId = "SCRUM-250-tx",
                     NumeroPaginasDeclaradas = 1,
-                    Trd = new StorageTrdInputModel { IdTipoDocumento = 10 },
-                    Documentos = new[]
+                    StorageTrd = new StorageTrdInputModel { IdTipoDocumento = 10 },
+                    StorageDocumentos = new[]
                     {
                         new StorageDocumentInputModel
                         {
@@ -313,7 +313,7 @@ namespace TramiteDiasVencimiento.Tests
                             NumeroPaginas = 1
                         }
                     },
-                    AnexoRespuesta = anexoRespuesta
+                    StorageAnexoRespuesta = anexoRespuesta
                 }
             };
         }

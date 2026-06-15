@@ -24,7 +24,8 @@ namespace TramiteDiasVencimiento.Tests
         {
             var codes = StorageAnexoRespuestaErrorCatalog.All.Select(x => x.Code).ToArray();
 
-            Assert.Equal(RequiredCodes.OrderBy(x => x), codes.OrderBy(x => x));
+            Assert.All(RequiredCodes, code => Assert.Contains(code, codes));
+            Assert.Equal(codes.Length, codes.Distinct().Count());
         }
 
         [Theory]

@@ -47,8 +47,8 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp",
                 NombreDocumento = "doc.pdf",
                 RequestId = context.RequestId,
-                Documentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "tmp-1", NumeroPaginas = 2 } },
-                Inventario = null
+                StorageDocumentos = new[] { new StorageDocumentInputModel { IdDocumento = "1", ArchivoTemporalId = "tmp-1", NumeroPaginas = 2 } },
+                StorageInventario = null
             };
 
             Assert.Throws<InvalidOperationException>(() =>
@@ -102,7 +102,7 @@ namespace TramiteDiasVencimiento.Tests
                 NombreDocumento = "doc.pdf",
                 RequestId = "req",
                 FullText = "FULLTEXT-CMD",
-                Documentos = new[]
+                StorageDocumentos = new[]
                 {
                     new StorageDocumentInputModel
                     {
@@ -112,8 +112,8 @@ namespace TramiteDiasVencimiento.Tests
                         Extension = ".pdf"
                     }
                 },
-                Inventario = new StorageInventoryInputModel { IdUsuarioGestion = 1, IdEmpresa = 10 },
-                Expediente = new StorageExpedienteInputModel()
+                StorageInventario = new StorageInventoryInputModel { IdUsuarioGestion = 1, IdEmpresa = 10 },
+                StorageExpediente = new StorageExpedienteInputModel()
             };
 
             var result = _builder.Build(
@@ -155,7 +155,7 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = "tmp",
                 NombreDocumento = "doc.pdf",
                 RequestId = "req",
-                Documentos =
+                StorageDocumentos =
                 [
                     new StorageDocumentInputModel
                     {
@@ -165,21 +165,21 @@ namespace TramiteDiasVencimiento.Tests
                         Extension = ".pdf"
                     }
                 ],
-                Inventario = new StorageInventoryInputModel
+                StorageInventario = new StorageInventoryInputModel
                 {
                     IdUsuarioGestion = 1,
                     IdEmpresa = 10,
                     FechaElaboracion = "2025-12-24",
                     Radicado = "RAD-1"
                 },
-                Trd = new StorageTrdInputModel
+                StorageTrd = new StorageTrdInputModel
                 {
                     IdArea = 11,
                     IdSerie = 22,
                     IdSubSerie = 33,
                     IdTipoDocumento = 44
                 },
-                Expediente = new StorageExpedienteInputModel
+                StorageExpediente = new StorageExpedienteInputModel
                 {
                     IdExpediente = 55,
                     IdClaseDocumento = 99
@@ -210,28 +210,28 @@ namespace TramiteDiasVencimiento.Tests
                 RutaTemporalId = original.RutaTemporalId,
                 NombreDocumento = original.NombreDocumento,
                 RequestId = original.RequestId,
-                Documentos = original.Documentos,
-                Inventario = original.Inventario,
-                CamposIndexacion = original.CamposIndexacion,
-                Workflow = original.Workflow,
+                StorageDocumentos = original.StorageDocumentos,
+                StorageInventario = original.StorageInventario,
+                StorageCamposIndexacion = original.StorageCamposIndexacion,
+                StorageWorkflow = original.StorageWorkflow,
                 FullText = original.FullText,
                 NumeroPaginasDeclaradas = original.NumeroPaginasDeclaradas,
                 TipoAlmacenamiento = original.TipoAlmacenamiento,
                 EvaluarCamposObligatorios = original.EvaluarCamposObligatorios,
-                Expediente = original.Expediente,
-                Trd = new StorageTrdInputModel
+                StorageExpediente = original.StorageExpediente,
+                StorageTrd = new StorageTrdInputModel
                 {
-                    IdArea = original.Trd!.IdArea,
-                    IdSerie = original.Trd.IdSerie,
-                    IdSubSerie = original.Trd.IdSubSerie,
-                    IdTipoDocumento = original.Trd.IdTipoDocumento,
-                    NombreArea = original.Trd.NombreArea,
-                    NombreSerie = original.Trd.NombreSerie,
-                    NombreSubSerie = original.Trd.NombreSubSerie,
+                    IdArea = original.StorageTrd!.IdArea,
+                    IdSerie = original.StorageTrd.IdSerie,
+                    IdSubSerie = original.StorageTrd.IdSubSerie,
+                    IdTipoDocumento = original.StorageTrd.IdTipoDocumento,
+                    NombreArea = original.StorageTrd.NombreArea,
+                    NombreSerie = original.StorageTrd.NombreSerie,
+                    NombreSubSerie = original.StorageTrd.NombreSubSerie,
                     NombreTipoDocumento = null
                 }
             };
-            context.EffectiveCamposIndexacion = new[]
+            context.StorageEffectiveCamposIndexacion = new[]
             {
                 new StorageIndexFieldInputModel { NombreCampo = "TIPODOCUMENTO", Valor = "FACTURA ELECTRONICA" }
             };
@@ -269,7 +269,7 @@ namespace TramiteDiasVencimiento.Tests
                     NumeroPaginas = 7,
                     PaginasCalculadasDesdeArchivo = true
                 },
-                EffectiveCamposIndexacion = new[]
+                StorageEffectiveCamposIndexacion = new[]
                 {
                     new StorageIndexFieldInputModel { NombreCampo = "A", Valor = "v1" },
                     new StorageIndexFieldInputModel { NombreCampo = "B", Valor = "v2" }
@@ -280,7 +280,7 @@ namespace TramiteDiasVencimiento.Tests
                     RutaTemporalId = "tmp",
                     NombreDocumento = "doc.pdf",
                     RequestId = "req",
-                    Documentos = new[]
+                    StorageDocumentos = new[]
                     {
                         new StorageDocumentInputModel
                         {
@@ -290,14 +290,14 @@ namespace TramiteDiasVencimiento.Tests
                             Extension = ".pdf"
                         }
                     },
-                    Inventario = new StorageInventoryInputModel
+                    StorageInventario = new StorageInventoryInputModel
                     {
                         IdUsuarioGestion = 1,
                         IdEmpresa = 10,
                         FechaElaboracion = "2025-12-24",
                         Radicado = "RAD-1"
                     },
-                    Trd = new StorageTrdInputModel
+                    StorageTrd = new StorageTrdInputModel
                     {
                         IdArea = 11,
                         IdSerie = 22,
@@ -308,7 +308,7 @@ namespace TramiteDiasVencimiento.Tests
                         NombreSubSerie = "Subserie",
                         NombreTipoDocumento = "TipoDoc"
                     },
-                    Expediente = new StorageExpedienteInputModel
+                    StorageExpediente = new StorageExpedienteInputModel
                     {
                         IdExpediente = 55,
                         IdTipoExpediente = 66,
