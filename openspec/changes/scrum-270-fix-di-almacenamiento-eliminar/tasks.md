@@ -108,7 +108,7 @@ rg "IStorageDeleteRestriction" ..\DocuArchi.Api\Infrastructure\DependencyInjecti
 ```
 
 - [x] 8.4 Ejecutar `openspec.cmd validate scrum-270-fix-di-almacenamiento-eliminar --strict`.
-- [ ] 8.5 Confirmar que GitHub Actions ejecuta `full_reconstruct` para el PR final.
+- [x] 8.5 Confirmar que GitHub Actions ejecuta `full_reconstruct` para el PR final.
 - [x] 8.6 Documentar cualquier prueba no ejecutada con motivo y cobertura alternativa.
 
 ## 9. Closeout
