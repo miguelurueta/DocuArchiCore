@@ -246,6 +246,9 @@ PR Plan:
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("merge", "--no-ff", $changeName, "-m", "merge invalid final integration fixture")
         $invalidArchiveOutput = Invoke-ExpectedFailure { & $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive }
         Assert-Contains -Value $invalidArchiveOutput -Expected "Final integration PR must declare Validation Mode full_reconstruct before archive."
+        if (-not (Test-Path (Join-Path $orchestratorRoot "openspec/logs/$issueKey.log.jsonl"))) {
+            throw "Issue log should remain when archive preflight fails."
+        }
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", "--", "openspec/logs/$issueKey.log.jsonl")
 
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", $changeName)
@@ -253,7 +256,8 @@ PR Plan:
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", "openspec/changes/$changeName/design.md")
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-4000 restore final integration evidence")
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", "main")
-        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("merge", "--no-ff", $changeName, "-m", "merge restored final integration evidence")
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("merge", "--squash", $changeName)
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "squash restored final integration evidence")
         $output = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive 2>&1 | Out-String)
         Assert-Contains -Value $output -Expected "Archived change: $changeName"
         Assert-Contains -Value $output -Expected "Jira issue transitioned: $issueKey -> Done"

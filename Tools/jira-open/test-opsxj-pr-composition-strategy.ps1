@@ -280,6 +280,15 @@ try {
             $missingFinalOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-6000 -NonInteractive }
             Assert-Contains -Value $missingFinalOutput -Expected "Final integration PR remains pending."
 
+            Set-PrCompositionStrategy -RepoRoot $orchestratorRoot -ChangeName $changeName -PlanRows @'
+| 1 | DocuArchiCore | final_integration | repo_build | satellite PRs merged | multi-repo build success |
+| 2 | MiApp.Services | implementation | repo_build | none | compiles against main |
+'@
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "design.md"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-6000 missing publish full reconstruct fixture")
+            $missingFullReconstructOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-6000 -NonInteractive }
+            Assert-Contains -Value $missingFullReconstructOutput -Expected "Final integration PR must declare Validation Mode full_reconstruct before publish."
+
             Set-PrCompositionStrategy -RepoRoot $orchestratorRoot -ChangeName $changeName
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "design.md"))
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-6000 complete PR composition strategy")

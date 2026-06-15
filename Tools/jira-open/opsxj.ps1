@@ -912,6 +912,14 @@ function Assert-PrCompositionStrategy {
             }
         }
 
+        if ($Stage -in @("publish", "archive") -and $strategy -ne "docs_only") {
+            $finalRows = @($nonPlaceholderRows | Where-Object { ([string]$_.prType).ToLowerInvariant() -eq "final_integration" })
+            $fullRows = @($finalRows | Where-Object { ([string]$_.validationMode).ToLowerInvariant() -eq "full_reconstruct" })
+            if ($fullRows.Count -eq 0) {
+                [void]$errors.Add("Final integration PR must declare Validation Mode full_reconstruct before $Stage.")
+            }
+        }
+
         if ($Stage -eq "archive") {
             $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
             $syncByRepo = @{}
@@ -934,13 +942,6 @@ function Assert-PrCompositionStrategy {
                 }
             }
 
-            if ($strategy -ne "docs_only") {
-                $finalRows = @($nonPlaceholderRows | Where-Object { ([string]$_.prType).ToLowerInvariant() -eq "final_integration" })
-                $fullRows = @($finalRows | Where-Object { ([string]$_.validationMode).ToLowerInvariant() -eq "full_reconstruct" })
-                if ($fullRows.Count -eq 0) {
-                    [void]$errors.Add("Final integration PR must declare Validation Mode full_reconstruct before archive.")
-                }
-            }
         }
     }
 
@@ -1515,6 +1516,15 @@ function Ensure-ArchiveWorkingBranch {
     try {
         $currentBranch = Invoke-Git -CliArgs @("rev-parse", "--abbrev-ref", "HEAD")
         if ($currentBranch -eq $ChangeName) {
+            return
+        }
+
+        $toolConfig = Get-ToolConfig
+        $remoteName = [string]$toolConfig.gitRemoteName
+        if ([string]::IsNullOrWhiteSpace($remoteName)) { $remoteName = "origin" }
+        $baseBranch = Get-DefaultBaseBranch -RemoteName $remoteName -ConfiguredBaseBranch $toolConfig.gitBaseBranch
+        $changePath = Join-Path $RepoRoot ("openspec\changes\{0}" -f $ChangeName)
+        if ($currentBranch -eq $baseBranch -and (Test-Path -LiteralPath $changePath)) {
             return
         }
 
@@ -3198,7 +3208,9 @@ function Invoke-OrchestratedRepoPublish {
 function Assert-ChangeMergedInGit {
     param(
         [string]$RepoRoot,
-        [string]$ChangeName
+        [string]$ChangeName,
+        [string]$PrReference,
+        [string]$Repo
     )
 
     Push-Location $RepoRoot
@@ -3218,6 +3230,19 @@ function Assert-ChangeMergedInGit {
         $localChangeRef = "refs/heads/$ChangeName"
         $localBaseRef = "refs/heads/$baseBranch"
 
+        if ([string]::IsNullOrWhiteSpace($PrReference)) {
+            $PrReference = Resolve-ChangePullRequestReferenceForRepo -RepoRoot $RepoRoot -ChangeName $ChangeName -Repo $Repo
+        }
+        if ([string]::IsNullOrWhiteSpace($Repo)) {
+            try {
+                $repoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
+                $Repo = [string]$repoContext.githubRepo
+            }
+            catch {
+                $Repo = ""
+            }
+        }
+
         & git show-ref --verify --quiet $remoteChangeRef
         $hasRemoteChange = ($LASTEXITCODE -eq 0)
         & git show-ref --verify --quiet $remoteBaseRef
@@ -3228,6 +3253,9 @@ function Assert-ChangeMergedInGit {
 
         & git show-ref --verify --quiet $changeRef
         if ($LASTEXITCODE -ne 0) {
+            if (Test-PullRequestMergedForGitFallback -PrReference $PrReference -Repo $Repo) {
+                return $baseBranch
+            }
             throw "Change branch '$ChangeName' does not exist (checked '$changeRef')."
         }
 
@@ -3238,6 +3266,9 @@ function Assert-ChangeMergedInGit {
 
         & git merge-base --is-ancestor $changeRef $baseRef
         if ($LASTEXITCODE -ne 0) {
+            if (Test-PullRequestMergedForGitFallback -PrReference $PrReference -Repo $Repo) {
+                return $baseBranch
+            }
             throw "Change branch '$ChangeName' is not merged into '$baseBranch' (checked '$changeRef' -> '$baseRef')."
         }
 
@@ -3246,6 +3277,61 @@ function Assert-ChangeMergedInGit {
     finally {
         Pop-Location
     }
+}
+
+function Test-PullRequestMergedForGitFallback {
+    param(
+        [string]$PrReference,
+        [string]$Repo
+    )
+
+    if ([string]::IsNullOrWhiteSpace($PrReference)) {
+        return $false
+    }
+
+    try {
+        $status = Get-PullRequestMergeStatus -PrReference $PrReference -Repo $Repo
+        return [bool]$status.merged
+    }
+    catch {
+        return $false
+    }
+}
+
+function Resolve-ChangePullRequestReferenceForRepo {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [string]$Repo
+    )
+
+    try {
+        $syncPath = Get-ChangeSyncPath -RepoRoot $RepoRoot -ChangeName $ChangeName
+        if (-not (Test-Path -LiteralPath $syncPath)) {
+            return ""
+        }
+
+        $repoName = Split-Path -Leaf $RepoRoot
+        $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
+        foreach ($entry in $entries) {
+            $entryRepo = [string]$entry.repo
+            $entryPr = [string]$entry.pr
+            if ([string]::IsNullOrWhiteSpace($entryPr)) { continue }
+            if ($entryRepo -ieq $repoName) {
+                return $entryPr
+            }
+
+            $prRef = Parse-GitHubPullRequestReference -PrReference $entryPr
+            if ($prRef -and -not [string]::IsNullOrWhiteSpace($Repo) -and ([string]$prRef.repo) -ieq $Repo) {
+                return $entryPr
+            }
+        }
+    }
+    catch {
+        return ""
+    }
+
+    return ""
 }
 
 function Get-JiraAuthContext {
@@ -3806,7 +3892,7 @@ function Assert-OrchestratedReposReadyForArchive {
         $baseBranch = [string]$repoContext.baseBranch
         if ($entry.impactType -ne "traceability_only" -and $entry.impactType -ne "no_code_change") {
             try {
-                $baseBranch = Assert-ChangeMergedInGit -RepoRoot $targetRepoRoot -ChangeName $ChangeName
+                $baseBranch = Assert-ChangeMergedInGit -RepoRoot $targetRepoRoot -ChangeName $ChangeName -PrReference ([string]$entry.pr) -Repo ([string]$repoContext.githubRepo)
             }
             catch {
                 # In orchestrated archive, a merged PR is the source of truth.
@@ -5094,9 +5180,6 @@ function Invoke-OrchestrateArchive {
     Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issueKey -FlowName "opsxj:orchestrate:archive" -GuardMode "strict" -Required -Mode $Mode | Out-Null
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_archive_start" -Status "ok" -Message "Orchestrated archive flow started." -Data @{ change = $changeName } -Mode $Mode
 
-    $preCleanup = Remove-OrchestratedIssueArtifacts -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeName $changeName
-    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_cleanup_pre" -Status "ok" -Message "Pre-archive orchestrated artifacts cleanup executed." -Data $preCleanup -Mode $Mode
-
     try {
         try {
             $readyRepos = @(Assert-OrchestratedReposReadyForArchive -RepoRoot $RepoRoot -ChangeName $changeName)
@@ -5106,6 +5189,9 @@ function Invoke-OrchestrateArchive {
             Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_merge_validation" -Status "error" -Message "Orchestrated merge validation failed." -Data @{ change = $changeName; error = $_.Exception.Message } -Mode $Mode
             throw
         }
+
+        $preCleanup = Remove-OrchestratedIssueArtifacts -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeName $changeName
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_cleanup_pre" -Status "ok" -Message "Pre-archive orchestrated artifacts cleanup executed after preflight validation." -Data $preCleanup -Mode $Mode
 
         $repoUpdates = @{}
         foreach ($repo in $readyRepos) {
