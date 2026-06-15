@@ -12,7 +12,7 @@
 - [x] 2.2 Reemplazar `specs/jira-scrum-270/spec.md` con requisitos verificables.
 - [x] 2.3 Reemplazar `tasks.md` generico por tareas reales de auditoria, wiring, docs y validacion.
 - [x] 2.4 Ejecutar `openspec.cmd validate scrum-270-fix-di-almacenamiento-eliminar --strict`.
-- [ ] 2.5 Commit/push del refinamiento OpenSpec al PR coordinador.
+- [x] 2.5 Commit/push del refinamiento OpenSpec al PR coordinador.
 
 ## 3. Pre-Implementation Audit
 
