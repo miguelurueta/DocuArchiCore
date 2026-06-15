@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "archive", "orchestrate:archive", "jira-done", "doctor", "jira-pending")]
+    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "archive", "orchestrate:archive", "jira-done", "doctor", "jira-pending", "prompt-review")]
     [string]$Command,
 
     [Parameter(Position = 1)]
@@ -209,6 +209,10 @@ function Write-CodexAgentHint {
         }
         "jira-done" {
             Write-Output "  - Recomendado: principal. Este comando es operacion de gobierno sobre Jira."
+        }
+        "prompt-review" {
+            Write-Output "  - Recomendado: principal. Este comando valida texto local del prompt antes de llevarlo a Jira."
+            Write-Output "  - No consulta Jira, no consulta GitHub y no modifica el prompt evaluado."
         }
         "doctor" {
             Write-Output "  - Recomendado: mini para revisar reportes, logs y contexto operativo."
@@ -1629,6 +1633,13 @@ function Invoke-Preflight {
     $insideWorkTree = Invoke-Git -CliArgs @("rev-parse", "--is-inside-work-tree")
     if ($insideWorkTree -ne "true") {
         throw "Current path is not inside a git repository."
+    }
+
+    if ($CommandName -eq "prompt-review") {
+        if ([string]::IsNullOrWhiteSpace($IssueOrChange)) {
+            throw "Prompt path or SCRUM key is required for prompt-review."
+        }
+        return
     }
 
     $toolConfig = Get-ToolConfig
@@ -5232,6 +5243,401 @@ function Invoke-OrchestrateArchive {
     }
 }
 
+function New-PromptReviewFinding {
+    param(
+        [ValidateSet("BLOCKER", "MAJOR", "MINOR", "INFO")]
+        [string]$Severity,
+        [string]$Code,
+        [string]$Message,
+        [string]$Expected,
+        [string]$Evidence
+    )
+
+    return [pscustomobject]@{
+        severity = $Severity
+        code = $Code
+        message = $Message
+        expected = $Expected
+        evidence = $Evidence
+    }
+}
+
+function Test-PromptContainsAny {
+    param(
+        [string]$Text,
+        [string[]]$Patterns
+    )
+
+    foreach ($pattern in @($Patterns)) {
+        if ($Text -match $pattern) {
+            return $true
+        }
+    }
+
+    return $false
+}
+
+function Add-PromptReviewFinding {
+    param(
+        [System.Collections.Generic.List[object]]$Findings,
+        [ValidateSet("BLOCKER", "MAJOR", "MINOR", "INFO")]
+        [string]$Severity,
+        [string]$Code,
+        [string]$Message,
+        [string]$Expected,
+        [string]$Evidence
+    )
+
+    [void]$Findings.Add((New-PromptReviewFinding -Severity $Severity -Code $Code -Message $Message -Expected $Expected -Evidence $Evidence))
+}
+
+function Resolve-PromptReviewInput {
+    param(
+        [string]$RepoRoot,
+        [string]$PromptInput
+    )
+
+    if ([string]::IsNullOrWhiteSpace($PromptInput)) {
+        throw "Prompt path or SCRUM key is required."
+    }
+
+    $trimmed = $PromptInput.Trim()
+    if ($trimmed -match "^[A-Za-z]+-\d+$") {
+        $promptRoot = Join-Path $RepoRoot "Docs\Architecture\Core\Prompts"
+        if (-not (Test-Path -LiteralPath $promptRoot)) {
+            throw "Prompt directory not found: Docs/Architecture/Core/Prompts."
+        }
+
+        $candidates = @(Get-ChildItem -Path $promptRoot -File -Recurse -Include "*.md", "*.txt" | Where-Object {
+                $_.Name -match [regex]::Escape($trimmed) -or ((Get-Content -Path $_.FullName -Raw -ErrorAction SilentlyContinue) -match [regex]::Escape($trimmed))
+            })
+
+        if ($candidates.Count -eq 0) {
+            throw "No prompt found for '$trimmed'. Provide a prompt file path."
+        }
+        if ($candidates.Count -gt 1) {
+            $paths = ($candidates | ForEach-Object { $_.FullName }) -join "; "
+            throw "Multiple prompts found for '$trimmed'. Provide an explicit path. Candidates: $paths"
+        }
+
+        return $candidates[0].FullName
+    }
+
+    $candidate = if ([System.IO.Path]::IsPathRooted($trimmed)) { $trimmed } else { Join-Path $RepoRoot $trimmed }
+    if (-not (Test-Path -LiteralPath $candidate)) {
+        throw "Prompt file not found: $trimmed"
+    }
+    if ((Get-Item -LiteralPath $candidate).PSIsContainer) {
+        throw "Prompt path points to a directory: $trimmed"
+    }
+
+    $extension = ([System.IO.Path]::GetExtension($candidate)).ToLowerInvariant()
+    if ($extension -notin @(".md", ".txt")) {
+        throw "Unsupported prompt extension '$extension'. Supported extensions: .md, .txt."
+    }
+
+    return (Resolve-Path -LiteralPath $candidate).Path
+}
+
+function Read-PromptReviewText {
+    param([string]$PromptPath)
+
+    $text = Get-Content -Path $PromptPath -Raw
+    if ([string]::IsNullOrWhiteSpace($text)) {
+        throw "Prompt file is empty: $PromptPath"
+    }
+
+    return $text
+}
+
+function Test-PromptReview {
+    param(
+        [string]$PromptText
+    )
+
+    $findings = New-Object System.Collections.Generic.List[object]
+    $text = [string]$PromptText
+    $lower = $text.ToLowerInvariant()
+
+    $requiredBlockerSections = @(
+        @{ name = "ROL ESPERADO"; pattern = "(?i)\brol\s+esperado\b" },
+        @{ name = "OBJETIVO"; pattern = "(?i)\bobjetivo\b" },
+        @{ name = "RESTRICCIONES CRITICAS"; pattern = "(?i)\brestricciones?\s+criticas?\b|\brestricciones?\s+cr[ií]ticas?\b" },
+        @{ name = "CRITERIOS DE ACEPTACION"; pattern = "(?i)\bcriterios?\s+de\s+aceptaci[oó]n\b|\bcriterios?\s+de\s+aceptacion\b" }
+    )
+    foreach ($section in $requiredBlockerSections) {
+        if ($text -notmatch $section.pattern) {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "ENTERPRISE_SECTION_REQUIRED" -Message "Falta seccion obligatoria: $($section.name)." -Expected $section.name -Evidence $null
+        }
+    }
+
+    $requiredMajorSections = @(
+        @{ name = "CONTEXTO"; pattern = "(?i)\bcontexto\b" },
+        @{ name = "PRUEBAS OBLIGATORIAS"; pattern = "(?i)\bpruebas?\s+obligatorias?\b" },
+        @{ name = "DOCUMENTACION TECNICA"; pattern = "(?i)\bdocumentaci[oó]n\s+t[eé]cnica\b|\bdocumentacion\s+tecnica\b" },
+        @{ name = "ENTREGABLE FINAL"; pattern = "(?i)\bentregable\s+final\b" }
+    )
+    foreach ($section in $requiredMajorSections) {
+        if ($text -notmatch $section.pattern) {
+            Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "ENTERPRISE_SECTION_RECOMMENDED" -Message "Falta seccion recomendada: $($section.name)." -Expected $section.name -Evidence $null
+        }
+    }
+
+    $mentionsComponentCreation = Test-PromptContainsAny -Text $lower -Patterns @(
+        "crear\s+(api|endpoint|controller|controlador|dto|modelo|model|service|servicio|repository|repositorio|componente)",
+        "implementar\s+(api|endpoint|controller|controlador|dto|modelo|model|service|servicio|repository|repositorio|componente)",
+        "nuevo\s+(api|endpoint|controller|controlador|dto|modelo|model|service|servicio|repository|repositorio|componente)"
+    )
+    if ($mentionsComponentCreation) {
+        $hasCanonicalLayerRoute = Test-PromptContainsAny -Text $text -Patterns @(
+            "DocuArchi\.Api[\\/]+Controllers[\\/]+<Dominio>[\\/]+<Componente>",
+            "MiApp\.DTOs[\\/]+DTOs[\\/]+<Dominio>[\\/]+<Componente>",
+            "MiApp\.Models[\\/]+Models[\\/]+<Dominio>[\\/]+<Componente>",
+            "MiApp\.Services[\\/]+Service[\\/]+<Dominio>[\\/]+<Componente>",
+            "MiApp\.Repository[\\/]+Repositorio[\\/]+<Dominio>[\\/]+<Componente>",
+            "Tools[\\/]+jira-open"
+        )
+        if (-not $hasCanonicalLayerRoute) {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "ROUTES_REQUIRED" -Message "El prompt pide crear componentes pero no define rutas canonicas esperadas." -Expected "Rutas por repo o ruta de tooling explicita." -Evidence $null
+        }
+    }
+
+    if ($text -match "(?i)((?<!blocker si )permite|permitir|sugiere)\s+(documentos?|archivos?)\s+en\s+ra[ií]z|Docs[\\/]+[^\\/]+\.(md|txt)") {
+        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "ROOT_DOCS_FORBIDDEN" -Message "El prompt permite o sugiere documentos en raiz." -Expected "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/ o Docs/Architecture/Core/<Tema>/." -Evidence $Matches[0]
+    }
+
+    if ($text -notmatch "(?i)Docs[\\/]+<Dominio>[\\/]+<Componente>[\\/]+Core[\\/]+SCRUM-000-resumen-del-asunto|Docs[\\/]+Architecture[\\/]+Core[\\/]+Opsxj[\\/]+SCRUM-\[ID\]-prompt-review-before-jira") {
+        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "DOCS_REQUIRED" -Message "Falta ruta obligatoria de documentacion tecnica." -Expected "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/" -Evidence $null
+    }
+
+    foreach ($docName in @("01-Resumen.md", "02-Cambios-Tecnicos.md", "05-Pruebas.md")) {
+        if ($text -notmatch [regex]::Escape($docName)) {
+            Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "DOCS_FILE_REQUIRED" -Message "Falta documento tecnico esperado: $docName." -Expected $docName -Evidence $null
+        }
+    }
+    if (-not (Test-PromptContainsAny -Text $lower -Patterns @("funciones?.*parametros?.*retorn", "par[aá]metros?.*retorn", "errores?.*funciones?"))) {
+        Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "FUNCTION_DOC_REQUIRED" -Message "Falta exigir documentacion de funciones, parametros, retorno y errores." -Expected "Funciones, parametros, retorno y errores." -Evidence $null
+    }
+
+    $isFix = Test-PromptContainsAny -Text $lower -Patterns @("fix", "correcci[oó]n|correcion", "actualizaci[oó]n|actualizacion", "deuda\s+t[eé]cnica|deuda\s+tecnica", "refactor")
+    if ($isFix -and -not (Test-PromptContainsAny -Text $lower -Patterns @("ubicar\s+documentaci[oó]n\s+existente", "actualizar\s+documentaci[oó]n\s+existente", "solicitar\s+ruta\s+al\s+usuario"))) {
+        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "FIX_DOC_UPDATE_REQUIRED" -Message "FIX/actualizacion debe exigir ubicar y actualizar documentacion existente o solicitar ruta." -Expected "Ubicar documentacion existente, actualizarla y solicitar ruta si no se encuentra." -Evidence $null
+    }
+
+    $touchesApi = Test-PromptContainsAny -Text $lower -Patterns @("api\s+nueva", "endpoint\s+nuevo", "controller\s+nuevo", "controlador\s+nuevo", "end\s+to\s+end", "\be2e\b", "flujo\s+completo", "\bapi\b", "controller|controlador")
+    if ($touchesApi) {
+        if ($text -notmatch "DocuArchi\.Api[\\/]+Controllers[\\/]+<Dominio>[\\/]+<Componente>") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "CONTROLLER_ROUTE_REQUIRED" -Message "API/controller debe exigir ruta fisica canonica." -Expected "DocuArchi.Api/Controllers/<Dominio>/<Componente>/" -Evidence $null
+        }
+        foreach ($required in @("[ApiController]", "[Authorize]", "AppResponses<T>")) {
+            if ($text -notmatch [regex]::Escape($required)) {
+                Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "CONTROLLER_CONTRACT_REQUIRED" -Message "Controller debe exigir $required." -Expected $required -Evidence $null
+            }
+        }
+        if (-not (Test-PromptContainsAny -Text $lower -Patterns @("no\s+sql", "no\s+acceso\s+directo\s+a\s+repositories|no\s+acceso\s+directo\s+a\s+repositorios", "delegar\s+a\s+service|delegar\s+a\s+use\s+case"))) {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "CONTROLLER_BOUNDARY_REQUIRED" -Message "Controller debe prohibir SQL/acceso directo a repositorios y delegar a service/use case." -Expected "No SQL, no repository directo, delegar a service/use case." -Evidence $null
+        }
+        if (-not (Test-PromptContainsAny -Text $lower -Patterns @("swagger", "openapi"))) {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "SWAGGER_REQUIRED" -Message "API nueva debe exigir Swagger/OpenAPI." -Expected "Swagger/OpenAPI, request/response, codigos HTTP y AppResponses<T>." -Evidence $null
+        }
+        foreach ($apiDoc in @("05-Contratos-Api.md", "06-Documento-Tecnico-Frontend.md")) {
+            if ($text -notmatch [regex]::Escape($apiDoc)) {
+                Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_DOC_REQUIRED" -Message "API/end-to-end debe exigir $apiDoc." -Expected $apiDoc -Evidence $null
+            }
+        }
+        foreach ($diagram in @("Diagramas/01-Casos-De-Uso.md", "Diagramas/02-Secuencia.md", "Diagramas/03-Estados.md", "Diagramas/04-Clases.md")) {
+            if ($text -notmatch [regex]::Escape($diagram)) {
+                Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "API_DIAGRAM_REQUIRED" -Message "API/end-to-end debe exigir diagrama: $diagram." -Expected "$diagram con Mermaid o representacion renderizable." -Evidence $null
+            }
+        }
+    }
+
+    $touchesCriticalApi = $touchesApi -and (Test-PromptContainsAny -Text $lower -Patterns @("api\s+critica|api\s+cr[ií]tica", "almacenamiento", "eliminar\s+documento", "workflow", "radicaci[oó]n|radicacion", "seguridad", "claims", "permisos"))
+    if ($touchesCriticalApi) {
+        foreach ($required in @("ErrorCatalog", "ErrorDescriptor", "ErrorResponseFactory", "Sanitizacion")) {
+            if ($text -notmatch [regex]::Escape($required)) {
+                Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_ERROR_PATTERN_REQUIRED" -Message "API critica debe exigir patron de errores: $required." -Expected "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion." -Evidence $null
+            }
+        }
+        foreach ($required in @("requestId", "Code", "UserMessage")) {
+            if ($text -notmatch $required) {
+                Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_ERROR_CONTRACT_REQUIRED" -Message "API critica debe exigir $required en errores/metadata." -Expected "requestId, Code funcional y UserMessage." -Evidence $null
+            }
+        }
+    }
+
+    $touchesRepository = Test-PromptContainsAny -Text $lower -Patterns @("repository|repositories|repositorio|repositorios|persistencia")
+    if ($touchesRepository) {
+        if ($text -notmatch "DapperCrudEngine") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "REPOSITORY_DAPPERCRUD_REQUIRED" -Message "Repository debe exigir DapperCrudEngine." -Expected "DapperCrudEngine + QueryOptions." -Evidence $null
+        }
+        if ($text -notmatch "QueryOptions") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "REPOSITORY_QUERYOPTIONS_REQUIRED" -Message "Repository debe exigir QueryOptions." -Expected "DapperCrudEngine + QueryOptions." -Evidence $null
+        }
+        if ($lower -match "((?<!blocker si )permite|permitir|sugiere|usar|utilizar)\s+(sql\s+concatenado|concatenar\s+sql)") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "SQL_CONCAT_FORBIDDEN" -Message "El prompt permite SQL concatenado." -Expected "SQL parametrizado." -Evidence $Matches[0]
+        }
+        if ($lower -match "(?<!blocker si )(?<!no )(permite|permitir|sugiere|usar|utilizar|introducir)\s+entity\s+framework") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "ENTITY_FRAMEWORK_FORBIDDEN" -Message "El prompt introduce Entity Framework." -Expected "No introducir Entity Framework." -Evidence $Matches[0]
+        }
+    }
+
+    $touchesDi = Test-PromptContainsAny -Text $lower -Patterns @("\bdi\b", "dependency\s+injection", "inyecci[oó]n\s+de\s+dependencias", "addscoped", "addtransient", "addsingleton", "program\.cs")
+    if ($touchesDi) {
+        if ($text -notmatch "DocuArchi\.Api[\\/]+Infrastructure[\\/]+DependencyInjection[\\/]+<Modulo>ServiceCollectionExtensions\.cs") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "DI_EXTENSION_REQUIRED" -Message "DI debe exigir extension method modular." -Expected "DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs" -Evidence $null
+        }
+        if ($text -notmatch "builder\.Services\.Add<Modulo>\(builder\.Configuration\)") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "DI_PROGRAM_HIGH_LEVEL_ONLY" -Message "DI debe limitar Program.cs a llamada de alto nivel." -Expected "builder.Services.Add<Modulo>(builder.Configuration)" -Evidence $null
+        }
+        if ($lower -match "((?<!blocker si )permite|permitir|sugiere|registrar)\s+.*(addscoped|addtransient|addsingleton|addhostedservice).*program\.cs") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "DI_PROGRAM_REGISTRATION_FORBIDDEN" -Message "El prompt permite registros DI directos en Program.cs." -Expected "Solo llamada de alto nivel en Program.cs." -Evidence $Matches[0]
+        }
+    }
+
+    foreach ($requiredTest in @("build", "unit", "focal")) {
+        if ($lower -notmatch $requiredTest) {
+            Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "TEST_REQUIRED" -Message "Falta exigir prueba $requiredTest segun impacto." -Expected "build, unit/focal, contract/DI/repository/E2E segun aplique." -Evidence $null
+        }
+    }
+    $requiresE2E = Test-PromptContainsAny -Text $lower -Patterns @("implementaci[oó]n\s+grande|implementacion\s+grande", "end\s+to\s+end", "\be2e\b", "flujo\s+completo")
+    if ($requiresE2E -and -not (Test-PromptContainsAny -Text $text -Patterns @("Tools[\\/]+e2e-agent", "justificaci[oó]n|justificacion"))) {
+        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "E2E_REQUIRED" -Message "Implementacion grande/end-to-end debe exigir E2E en Tools/e2e-agent o justificacion formal." -Expected "Tools/e2e-agent/ o justificacion." -Evidence $null
+    }
+
+    if ($touchesCriticalApi) {
+        foreach ($field in @("requestId", "usuarioId", "durationMs", "errorCode", "metaStatus")) {
+            if ($text -notmatch $field) {
+                Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "OBSERVABILITY_REQUIRED" -Message "Falta observabilidad requerida: $field." -Expected "requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus." -Evidence $null
+            }
+        }
+        foreach ($secret in @("tokens", "passwords", "connection strings", "contenido documental", "SQL sensible")) {
+            if ($lower -notmatch [regex]::Escape($secret.ToLowerInvariant())) {
+                Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "LOG_SANITIZATION_REQUIRED" -Message "Falta prohibir logs de $secret." -Expected "No registrar secretos ni contenido sensible." -Evidence $null
+            }
+        }
+    }
+
+    if ($findings.Count -eq 0) {
+        Add-PromptReviewFinding -Findings $findings -Severity "INFO" -Code "MANUAL_REVIEW_RECOMMENDED" -Message "Validacion automatica sin bloqueantes; revisar manualmente coherencia semantica antes de Jira." -Expected "Revision humana del prompt." -Evidence $null
+    }
+
+    return @($findings.ToArray())
+}
+
+function Write-PromptReviewReport {
+    param(
+        [string]$RepoRoot,
+        [string]$PromptPath,
+        [string]$SkillSource,
+        [object[]]$Findings
+    )
+
+    $blockers = @($Findings | Where-Object { $_.severity -eq "BLOCKER" }).Count
+    $major = @($Findings | Where-Object { $_.severity -eq "MAJOR" }).Count
+    $minor = @($Findings | Where-Object { $_.severity -eq "MINOR" }).Count
+    $info = @($Findings | Where-Object { $_.severity -eq "INFO" }).Count
+    $status = if ($blockers -gt 0) { "fail" } else { "pass" }
+
+    $report = [pscustomobject]@{
+        status = $status
+        promptPath = $PromptPath
+        skillSource = $SkillSource
+        reviewedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+        summary = [pscustomobject]@{
+            blockers = $blockers
+            major = $major
+            minor = $minor
+            info = $info
+        }
+        findings = @($Findings)
+    }
+
+    $reportDir = Join-Path $RepoRoot "Tools\jira-open\.opsxj\reports"
+    New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+    $reportPath = Join-Path $reportDir "prompt-review-report.json"
+    $report | ConvertTo-Json -Depth 10 | Set-Content -Path $reportPath -Encoding UTF8
+
+    if ($status -eq "pass") {
+        Write-Output "PASS prompt-review"
+    }
+    else {
+        Write-Output "FAIL prompt-review"
+    }
+    Write-Output "Prompt: $PromptPath"
+    Write-Output "Skill: $SkillSource"
+    Write-Output ("Report: {0}" -f $reportPath)
+    Write-Output ("Findings: {0} blockers, {1} major, {2} minor, {3} info" -f $blockers, $major, $minor, $info)
+
+    foreach ($severity in @("BLOCKER", "MAJOR", "MINOR", "INFO")) {
+        $items = @($Findings | Where-Object { $_.severity -eq $severity })
+        if ($items.Count -eq 0) { continue }
+        $heading = if ($severity -eq "INFO") { "INFO" } else { $severity + "S" }
+        Write-Output ""
+        Write-Output ("{0}:" -f $heading)
+        foreach ($item in $items) {
+            Write-Output ("- [{0}] {1}" -f $item.code, $item.message)
+        }
+    }
+
+    return
+}
+
+function Invoke-PromptReview {
+    param(
+        [string]$RepoRoot,
+        [string]$PromptInput
+    )
+
+    $skillSource = "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md"
+    $skillPath = Join-Path $RepoRoot $skillSource
+
+    try {
+        if (-not (Test-Path -LiteralPath $skillPath)) {
+            $findings = @((New-PromptReviewFinding -Severity "BLOCKER" -Code "SKILL_DRAFT_NOT_FOUND" -Message "Skill draft not found." -Expected $skillSource -Evidence $null))
+            Write-PromptReviewReport -RepoRoot $RepoRoot -PromptPath "" -SkillSource $skillSource -Findings $findings
+            exit 1
+        }
+
+        $promptPath = Resolve-PromptReviewInput -RepoRoot $RepoRoot -PromptInput $PromptInput
+        $promptText = Read-PromptReviewText -PromptPath $promptPath
+        $findings = @(Test-PromptReview -PromptText $promptText)
+        Write-PromptReviewReport -RepoRoot $RepoRoot -PromptPath $promptPath -SkillSource $skillSource -Findings $findings
+        $blockers = @($findings | Where-Object { $_.severity -eq "BLOCKER" }).Count
+        if ($blockers -gt 0) {
+            exit 1
+        }
+
+        exit 0
+    }
+    catch {
+        $reportDir = Join-Path $RepoRoot "Tools\jira-open\.opsxj\reports"
+        New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+        $reportPath = Join-Path $reportDir "prompt-review-report.json"
+        [pscustomobject]@{
+            status = "error"
+            promptPath = [string]$PromptInput
+            skillSource = $skillSource
+            reviewedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+            summary = [pscustomobject]@{
+                blockers = 0
+                major = 0
+                minor = 0
+                info = 0
+            }
+            findings = @()
+            error = $_.Exception.Message
+        } | ConvertTo-Json -Depth 8 | Set-Content -Path $reportPath -Encoding UTF8
+
+        Write-Output "ERROR prompt-review"
+        Write-Output "Prompt: $PromptInput"
+        Write-Output "Skill: $skillSource"
+        Write-Output "Report: $reportPath"
+        Write-Output $_.Exception.Message
+        exit 2
+    }
+}
+
 function Get-JiraPendingJql {
     param(
         [string]$Scope
@@ -5374,6 +5780,9 @@ try {
     }
     elseif ($Command -eq "jira-pending") {
         Invoke-JiraPending -Scope $IssueOrChange
+    }
+    elseif ($Command -eq "prompt-review") {
+        Invoke-PromptReview -RepoRoot $repoRoot -PromptInput $IssueOrChange
     }
     elseif ($Command -eq "doctor") {
         Invoke-Doctor -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Mode $executionMode
