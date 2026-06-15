@@ -123,10 +123,10 @@ Allowed values:
 
 Final integration PR: DocuArchiCore coordinator PR https://github.com/miguelurueta/DocuArchiCore/pull/355
 
-Full reconstruct policy: not_required
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | implementation | full_reconstruct | none | tooling tests, multi-repo build and OpenSpec validation |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | tooling tests, multi-repo build and OpenSpec validation |
