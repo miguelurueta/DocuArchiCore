@@ -128,6 +128,7 @@ try {
     $env:GITHUB_TOKEN = "test-token"
     $env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED = "1"
     $env:OPSXJ_OPENSPEC_REVIEWED_BY = "opsxj-test"
+    $env:OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE = "off"
 
     $global:IssueStates = @{}
     $global:CreatedPullRequests = @{}
@@ -313,6 +314,7 @@ try {
         Remove-Item Env:GITHUB_TOKEN -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_OPENSPEC_REVIEWED_BY -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE -ErrorAction SilentlyContinue
     }
 
     Write-Output "PASS: orchestrated publish isolates busy repos, reuses managed worktrees, and only opens PRs after real diffs."

@@ -1,0 +1,309 @@
+$ErrorActionPreference = "Stop"
+
+function Assert-Contains {
+    param(
+        [string]$Value,
+        [string]$Expected
+    )
+    if (-not $Value.Contains($Expected)) {
+        throw "Expected output to contain '$Expected'. Actual: $Value"
+    }
+}
+
+function Run-Git {
+    param(
+        [string]$RepoRoot,
+        [string[]]$CliArgs
+    )
+    Push-Location $RepoRoot
+    try {
+        $previousEap = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        $output = & git @CliArgs 2>&1
+        $exitCode = $LASTEXITCODE
+        $ErrorActionPreference = $previousEap
+        if ($exitCode -ne 0) {
+            $text = ($output | ForEach-Object { "$_" }) -join "`n"
+            throw "git $($CliArgs -join ' ') failed. $text"
+        }
+        return (($output | ForEach-Object { "$_" }) -join "`n").Trim()
+    }
+    finally {
+        Pop-Location
+    }
+}
+
+function Complete-TasksForChange {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+    $tasksPath = Join-Path $RepoRoot ("openspec/changes/{0}/tasks.md" -f $ChangeName)
+    $tasksText = Get-Content -Path $tasksPath -Raw
+    $tasksText = $tasksText -replace "- \[ \]", "- [x]"
+    Set-Content -Path $tasksPath -Value $tasksText -NoNewline
+}
+
+function Set-PrCompositionStrategy {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $designPath = Join-Path $RepoRoot ("openspec/changes/{0}/design.md" -f $ChangeName)
+    $designText = Get-Content -Path $designPath -Raw
+    $replacement = @"
+## PR Composition Strategy
+
+Strategy: docs_only
+
+Allowed values:
+- docs_only
+- single_repo
+- multi_repo_independent
+- multi_repo_compatible_sequence
+- multi_repo_breaking_sequence
+
+Final integration PR: DocuArchiCore coordinator PR
+
+Full reconstruct policy: not_required
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | DocuArchiCore | documentation | docs_only | none | architecture review |
+"@
+    $designText = [regex]::Replace($designText, '(?s)## PR Composition Strategy.*$', $replacement)
+    Set-Content -Path $designPath -Value $designText -NoNewline
+}
+
+function Write-ArchitectureReview {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [string]$IssueKey,
+        [string]$CommitSha,
+        [string]$Status = "passed",
+        [bool]$RequiredE2E = $false,
+        [object]$E2EEvidence = $null
+    )
+
+    $reviewPath = Join-Path $RepoRoot ("openspec/changes/{0}/architecture-review.json" -f $ChangeName)
+    $payload = [ordered]@{
+        schemaVersion = "1.0.0"
+        changeName = $ChangeName
+        issueKey = $IssueKey
+        skill = "backend-architecture-review"
+        skillSource = "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md"
+        reviewedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+        reviewedBy = "opsxj-test"
+        commitSha = $CommitSha
+        status = $Status
+        findings = @()
+        requiredE2E = $RequiredE2E
+        e2eEvidence = $E2EEvidence
+    }
+
+    $payload | ConvertTo-Json -Depth 8 | Set-Content -Path $reviewPath -NoNewline
+}
+
+function Commit-ArchitectureReview {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [string]$Message
+    )
+
+    Run-Git -RepoRoot $RepoRoot -CliArgs @("add", "openspec/changes/$ChangeName/architecture-review.json") | Out-Null
+    Run-Git -RepoRoot $RepoRoot -CliArgs @("commit", "-m", $Message) | Out-Null
+}
+
+function Invoke-ExpectedFailure {
+    param([scriptblock]$ScriptBlock)
+
+    $previousEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        try {
+            return (& $ScriptBlock 2>&1 | Out-String)
+        }
+        catch {
+            return ($_.Exception.Message | Out-String)
+        }
+    }
+    finally {
+        $ErrorActionPreference = $previousEap
+    }
+}
+
+$tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("opsxj-architecture-gate-" + [System.Guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
+
+try {
+    $workspaceRoot = Join-Path $tempRoot "workspace"
+    $repoGroupRoot = Join-Path $workspaceRoot "DocuArchiCore"
+    $orchestratorRoot = Join-Path $repoGroupRoot "DocuArchiCore"
+    $toolDir = Join-Path $orchestratorRoot "Tools/jira-open"
+    $fakeBin = Join-Path $tempRoot "fake-bin"
+
+    New-Item -ItemType Directory -Path $toolDir -Force | Out-Null
+    New-Item -ItemType Directory -Path (Join-Path $orchestratorRoot "openspec/context") -Force | Out-Null
+    New-Item -ItemType Directory -Path $fakeBin -Force | Out-Null
+
+    Copy-Item -Path (Join-Path $PSScriptRoot "opsxj.ps1") -Destination (Join-Path $toolDir "opsxj.ps1") -Force
+    Set-Content -Path (Join-Path $fakeBin "openspec.cmd") -Value "@echo off`r`nexit /b 0" -NoNewline
+    Set-Content -Path (Join-Path $orchestratorRoot "README.md") -Value "orchestrator repo" -NoNewline
+    Set-Content -Path (Join-Path $orchestratorRoot "openspec/context/OPSXJ_BACKEND_RULES.md") -Value "# backend rules" -NoNewline
+
+    Run-Git -RepoRoot $orchestratorRoot -CliArgs @("init") | Out-Null
+    Run-Git -RepoRoot $orchestratorRoot -CliArgs @("config", "user.email", "opsxj-test@example.com") | Out-Null
+    Run-Git -RepoRoot $orchestratorRoot -CliArgs @("config", "user.name", "opsxj-test") | Out-Null
+    Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", ".") | Out-Null
+    Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "init") | Out-Null
+    Run-Git -RepoRoot $orchestratorRoot -CliArgs @("branch", "-M", "main") | Out-Null
+    Run-Git -RepoRoot $orchestratorRoot -CliArgs @("remote", "add", "origin", "https://github.com/example/DocuArchiCore.git") | Out-Null
+
+    $previousPath = $env:PATH
+    $env:PATH = "$fakeBin;$previousPath"
+    $env:OPSXJ_TEST_SKIP_GIT_PUSH = "1"
+    $env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE = "0"
+    $env:JIRA_BASE_URL = "https://example.atlassian.net"
+    $env:JIRA_EMAIL = "bot@example.com"
+    $env:JIRA_API_TOKEN = "token"
+    $env:GITHUB_TOKEN = "test-token"
+    $env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED = "1"
+    $env:OPSXJ_OPENSPEC_REVIEWED_BY = "opsxj-test"
+    $env:OPSXJ_TEST_FAKE_PR_URL = "https://github.com/example/DocuArchiCore/pull/710"
+    $env:OPSXJ_IMPACT_REPOS = "DocuArchiCore"
+    Remove-Item Env:OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE -ErrorAction SilentlyContinue
+
+    $global:IssueStates = @{}
+    $global:CreatedPullRequests = @{}
+    function global:Invoke-RestMethod {
+        param(
+            [string]$Method,
+            [string]$Uri,
+            [hashtable]$Headers,
+            [object]$Body,
+            [string]$ContentType
+        )
+
+        if ($Uri -match "/rest/api/3/issue/(?<issue>[A-Z]+-\d+)") {
+            $issueKey = $Matches["issue"]
+        }
+
+        if ($Method -ieq "Get" -and $Uri -like "*/rest/api/3/issue/*?fields=summary,description,status") {
+            if (-not $global:IssueStates.ContainsKey($issueKey)) {
+                $global:IssueStates[$issueKey] = "Por hacer"
+            }
+            return @{
+                fields = @{
+                    summary = "Architecture review gate"
+                    description = @{
+                        type = "doc"
+                        content = @(
+                            @{
+                                type = "paragraph"
+                                content = @(
+                                    @{ type = "text"; text = "Validate architecture review before publish." }
+                                )
+                            }
+                        )
+                    }
+                    status = @{ name = $global:IssueStates[$issueKey] }
+                }
+            }
+        }
+
+        if ($Method -ieq "Get" -and $Uri -like "*/rest/api/3/issue/*/transitions") {
+            return @{ transitions = @( @{ id = "11"; to = @{ name = "En curso" } }, @{ id = "21"; to = @{ name = "En Revision" } } ) }
+        }
+
+        if ($Method -ieq "Post" -and $Uri -like "*/rest/api/3/issue/*/transitions") {
+            $bodyText = if ($Body -is [byte[]]) { [System.Text.Encoding]::UTF8.GetString($Body) } else { [string]$Body }
+            if ($bodyText -like '*"11"*') { $global:IssueStates[$issueKey] = "En curso" }
+            if ($bodyText -like '*"21"*') { $global:IssueStates[$issueKey] = "En Revision" }
+            return @{}
+        }
+
+        if ($Method -ieq "Post" -and $Uri -like "*/rest/api/3/issue/*/comment") {
+            return @{ id = "10001" }
+        }
+
+        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=all*") {
+            return @()
+        }
+
+        if ($Method -ieq "Post" -and $Uri -like "https://api.github.com/repos/*/pulls") {
+            return @{ html_url = "https://github.com/example/repo/pull/900" }
+        }
+
+        throw "Unexpected Invoke-RestMethod call: $Method $Uri"
+    }
+
+    try {
+        $scriptPath = Join-Path $toolDir "opsxj.ps1"
+        Push-Location $orchestratorRoot
+        try {
+            $newRun = (& $scriptPath orchestrate:new OPSXJ-7100 -NonInteractive 2>&1 | Out-String)
+            Assert-Contains -Value $newRun -Expected "Created/updated OpenSpec change"
+
+            $changeName = "opsxj-7100-architecture-review-gate"
+            Complete-TasksForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
+            Set-PrCompositionStrategy -RepoRoot $orchestratorRoot -ChangeName $changeName
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", "openspec/changes/$changeName/tasks.md", "openspec/changes/$changeName/design.md") | Out-Null
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-7100 prepare publish fixtures") | Out-Null
+
+            $missingOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive }
+            Assert-Contains -Value $missingOutput -Expected "Policy enforced: backend architecture review is required before opsxj:orchestrate:publish."
+            Assert-Contains -Value $missingOutput -Expected "architecture-review.json is missing"
+
+            $head = Run-Git -RepoRoot $orchestratorRoot -CliArgs @("rev-parse", "HEAD")
+            Write-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -IssueKey "OPSXJ-7100" -CommitSha $head -Status "failed"
+            Commit-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -Message "OPSXJ-7100 failed architecture review fixture"
+            $failedOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive }
+            Assert-Contains -Value $failedOutput -Expected "status must be passed"
+
+            Write-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -IssueKey "OPSXJ-7100" -CommitSha "0000000000000000000000000000000000000000" -Status "passed"
+            Commit-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -Message "OPSXJ-7100 stale architecture review fixture"
+            $staleOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive }
+            Assert-Contains -Value $staleOutput -Expected "commitSha does not match current HEAD or the parent of an evidence-only HEAD commit"
+
+            $head = Run-Git -RepoRoot $orchestratorRoot -CliArgs @("rev-parse", "HEAD")
+            Write-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -IssueKey "OPSXJ-7100" -CommitSha $head -Status "passed" -RequiredE2E $true
+            Commit-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -Message "OPSXJ-7100 missing e2e architecture review fixture"
+            $e2eOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive }
+            Assert-Contains -Value $e2eOutput -Expected "requiredE2E is true but e2eEvidence is empty"
+
+            $head = Run-Git -RepoRoot $orchestratorRoot -CliArgs @("rev-parse", "HEAD")
+            Write-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -IssueKey "OPSXJ-7100" -CommitSha $head -Status "passed"
+            Commit-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -Message "OPSXJ-7100 valid architecture review fixture"
+            $validOutput = (& $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive 2>&1 | Out-String)
+            Assert-Contains -Value $validOutput -Expected "Codex agent hint [orchestrate:publish] OPSXJ-7100"
+        }
+        finally {
+            Pop-Location
+        }
+    }
+    finally {
+        Remove-Item Function:\Invoke-RestMethod -ErrorAction SilentlyContinue
+        $env:PATH = $previousPath
+        Remove-Item Env:OPSXJ_TEST_SKIP_GIT_PUSH -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE -ErrorAction SilentlyContinue
+        Remove-Item Env:JIRA_BASE_URL -ErrorAction SilentlyContinue
+        Remove-Item Env:JIRA_EMAIL -ErrorAction SilentlyContinue
+        Remove-Item Env:JIRA_API_TOKEN -ErrorAction SilentlyContinue
+        Remove-Item Env:GITHUB_TOKEN -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_OPENSPEC_REVIEWED_BY -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_TEST_FAKE_PR_URL -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_IMPACT_REPOS -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE -ErrorAction SilentlyContinue
+    }
+
+    Write-Output "PASS: opsxj architecture review gate validates publish evidence."
+}
+finally {
+    Remove-Item -Path $tempRoot -Recurse -Force -ErrorAction SilentlyContinue
+}
