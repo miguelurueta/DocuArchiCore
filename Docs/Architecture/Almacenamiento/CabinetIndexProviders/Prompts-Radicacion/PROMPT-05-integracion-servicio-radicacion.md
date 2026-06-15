@@ -271,6 +271,18 @@ OBLIGATORIO:
 
 ## ESTRUCTURA AFECTADA
 
+Rutas canonicas permitidas si el codigo real exige crear o ajustar archivos:
+
+```text
+DocuArchi.Api/Controllers/<Dominio>/<Componente>/ = NO APLICA salvo evidencia de contrato HTTP existente que obligue ajuste.
+MiApp.DTOs/DTOs/<Dominio>/<Componente>/ = NO APLICA salvo contrato externo existente por PROMPT-26.
+MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/ = modelos internos de StorageContext, CabinetIndexSeed, resolution y effective fields.
+MiApp.Services/Service/GestorDocumental/Radicacion/ = punto de entrada RADICACION que construye StorageContext.
+MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/ = policy resolver, provider resolver, merge y validation.
+MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/ = NO APLICA salvo excepcion aprobada.
+MiApp.Repository/Repositorio/Radicacion/ = NO APLICA salvo excepcion aprobada.
+```
+
 Services:
 
 ```text
@@ -291,7 +303,8 @@ StorageContext.cs
 DI:
 
 ```text
-DocuArchi.Api/Program.cs
+DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs
+Program.cs solo llamada de alto nivel
 ```
 
 Tests:
@@ -304,7 +317,110 @@ Docs:
 
 ```text
 Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-[ID]/
+Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
+Docs/GestorDocumental/AlmacenamientoDocumental/Core/SCRUMCORE-[ID]-integracion-servicio-radicacion/
 ```
+
+No crear documentos en raiz del repo ni documentos sueltos directamente en `Docs`.
+
+## CONTROLLERS / API / SWAGGER
+
+Este ticket NO debe crear controller nuevo ni endpoint nuevo.
+
+Si durante la implementacion se detecta que es inevitable tocar API/controller, aplicar obligatoriamente:
+
+```text
+DocuArchi.Api/Controllers/<Dominio>/<Componente>/
+[ApiController]
+[Authorize]
+AppResponses<T>
+Swagger/OpenAPI
+05-Contratos-Api.md
+06-Documento-Tecnico-Frontend.md
+```
+
+Reglas API obligatorias si aplica:
+
+- carpeta fisica, ruta HTTP y Swagger doc coherentes;
+- no caer en `cross-cutting` por accidente;
+- documentar request/response success/error;
+- documentar codigos HTTP;
+- documentar `AppResponses<T>`;
+- `OperationFilter` si hay archivos, streams, octet-stream, multipart o headers especiales;
+- no SQL en controller;
+- no acceso directo a repositories/repositorios desde controller;
+- delegar a service/use case.
+
+## MANEJO DE ERRORES API
+
+Este ticket no debe modificar el manejo HTTP si no toca API.
+
+Si toca API critica o validacion expuesta al frontend, debe usar o extender el patron:
+
+```text
+ErrorCatalog
+ErrorDescriptor
+ErrorResponseFactory
+Tests de catalogo
+Tests de controller
+Sanitizacion
+```
+
+La respuesta publica debe conservar:
+
+```text
+requestId
+Code
+UserMessage
+```
+
+Prohibido exponer:
+
+```text
+ex.Message crudo
+stack trace
+SQL
+tokens
+passwords
+connection strings
+contenido documental
+SQL sensible
+```
+
+## REPOSITORIES / PERSISTENCIA
+
+Este ticket NO debe crear repositories ni tocar persistencia.
+
+Si por excepcion aprobada se crea o ajusta repository, debe usar obligatoriamente:
+
+```text
+DapperCrudEngine + QueryOptions
+```
+
+Reglas obligatorias si aplica:
+
+- SQL parametrizado;
+- prohibido SQL concatenado;
+- prohibido agregar EF u otro ORM nuevo;
+- repository sin reglas de negocio;
+- repository sin `AppResponses<T>`;
+- repository sin contratos HTTP;
+- repository retorna modelos/resultados internos tipados;
+- repository diferencia NotFound de error tecnico.
+
+## DEPENDENCY INJECTION
+
+Si se registra resolver, provider, merge service, validation service o integrador RADICACION nuevo, registrar DI en extension method modular:
+
+```text
+DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs
+builder.Services.Add<Modulo>(builder.Configuration)
+```
+
+`Program.cs` solo puede recibir una llamada de alto nivel.
+
+Las altas concretas de servicios (`AddScoped`, `AddTransient`, `AddSingleton`, `AddHostedService`) deben vivir en el extension method modular.
+No declarar bindings de servicios concretos en `Program.cs`; esos bindings pertenecen al extension method modular.
 
 ## SOURCE OF TRUTH DEL SERVICIO
 
@@ -384,6 +500,7 @@ Campos minimos:
 
 ```text
 requestId
+usuarioId
 providerName
 providerVersion
 cabinetName
@@ -391,6 +508,18 @@ sourceModule
 fieldsResolved
 warningsCount
 durationMs
+errorCode
+metaStatus
+```
+
+Prohibido registrar:
+
+```text
+tokens
+passwords
+connection strings
+contenido documental
+SQL sensible
 ```
 
 ## PRUEBAS OBLIGATORIAS
@@ -425,20 +554,130 @@ Regression:
 17. StorageTransactionCoordinator no cambia salvo adaptacion minima de consumo si ya era necesaria.
 18. StoragePhysicalPhaseExecutor no cambia.
 
+Pruebas tecnicas obligatorias:
+
+```text
+build
+unit
+focal
+integration
+service
+mapping si toca DTO/Model
+DI si registra servicios nuevos
+repository si por excepcion toca persistencia
+contract si cambia API/JSON
+controller si toca API
+```
+
+Validaciones minimas:
+
+- `dotnet build` sobre la solucion o proyecto afectado;
+- unit tests de policy resolver, provider resolver, merge y validation si se tocan;
+- pruebas focales del servicio RADICACION que prepara `StorageContext`;
+- prueba de que `BuildAsync` se ejecuta una sola vez;
+- prueba de fail-fast por policy/provider/parameters/validation;
+- prueba de no regresion request-only sin provider;
+- prueba de que coordinadores posteriores no recalculan indices;
+- pruebas de DI si se agrega registro nuevo.
+
+E2E:
+
+```text
+Tools/e2e-agent/
+```
+
+Este ticket integra un flujo end-to-end del servicio RADICACION hacia almacenamiento. Debe ejecutarse E2E con `Tools/e2e-agent/` cuando exista API/flujo automatizable disponible para RADICACION o almacenamiento documental.
+
+Escenarios E2E obligatorios si existe ambiente/datos:
+
+1. RADICACION con `CabinetIndexSeed.ProviderKey = RADICACION`.
+2. RADICACION con `Trd.IdTipoDocumento` y `Trd.NombreTipoDocumento` enviados desde frontend.
+3. Expediente presente: TRD heredable se resuelve desde expediente.
+4. Expediente ausente y documento origen resoluble: TRD heredable se resuelve desde documento origen.
+5. Sin fuente heredable: seed frontend completa faltantes permitidos.
+6. `IdTipoDocumento` y `NombreTipoDocumento` se preservan desde frontend en todos los casos.
+7. `StorageContext.EffectiveCamposIndexacion` llega al flujo de almacenamiento.
+8. El almacenamiento finaliza sin recalcular indices en coordinadores posteriores.
+9. Validation fail retorna error controlado con `Code`, `UserMessage` y `requestId`.
+10. Request legacy/request-only sin provider mantiene compatibilidad.
+
+Evidencia E2E obligatoria:
+
+```text
+comando ejecutado
+ambiente usado
+request JSON sanitizado
+response JSON sanitizado
+status HTTP
+requestId
+providerName
+providerVersion
+fieldsResolved
+warningsCount
+resultado final
+ruta del reporte generado
+```
+
+Prohibido incluir en evidencia:
+
+```text
+tokens
+passwords
+connection strings
+contenido documental
+SQL sensible
+```
+
+Si no puede ejecutarse E2E:
+
+- documentar motivo tecnico concreto;
+- documentar brecha funcional no cubierta;
+- documentar cobertura alternativa con pruebas focales e integracion;
+- dejar recomendacion accionable para habilitar el escenario en `Tools/e2e-agent/`;
+- no marcar el ticket como validado E2E.
+
 ## DOCUMENTACION TECNICA OBLIGATORIA
 
 Crear:
 
 ```text
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-[ID]/
+Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
+Docs/GestorDocumental/AlmacenamientoDocumental/Core/SCRUMCORE-[ID]-integracion-servicio-radicacion/
+```
+
+Con:
+
+```text
+01-Resumen.md
+02-Cambios-Tecnicos.md
 01-Arquitectura.md
 02-Diagrama-Secuencia.md
 03-Diagrama-Servicio-Radicacion.md
 04-Diagrama-Clases.md
+04-Contratos.md
 05-ADR-Integracion-Servicio.md
-06-Pruebas.md
+05-Pruebas.md
+06-Observabilidad.md
 07-Metadata.md
 08-Changelog.md
 ```
+
+Si toca API o contrato HTTP, agregar:
+
+```text
+02-Modelo-De-Requerimientos.md
+05-Contratos-Api.md
+06-Documento-Tecnico-Frontend.md
+Diagramas/01-Casos-De-Uso.md
+Diagramas/02-Secuencia.md
+Diagramas/03-Estados.md
+Diagramas/04-Clases.md
+```
+
+Los diagramas deben incluir Mermaid o representacion grafica renderizable.
+
+Documentar funciones, parametros, retorno y errores para toda funcion nueva o modificada relevante.
 
 Actualizar:
 
@@ -459,6 +698,27 @@ Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/05-Diagramas
 - Controller/endpoints/upload intactos.
 - Tests verdes.
 - Documentacion creada.
+
+## ENTREGABLE FINAL
+
+Entregar:
+
+- archivos modificados por repo;
+- punto de integracion RADICACION implementado o ajustado;
+- matriz de componentes invocados en el flujo;
+- matriz de validaciones fail-fast;
+- evidencia de `BuildAsync` una sola vez;
+- evidencia de `StorageContext` enriquecido antes de almacenamiento;
+- pruebas ejecutadas con comando y resultado;
+- documentacion tecnica creada o actualizada;
+- confirmacion de endpoints intactos;
+- confirmacion de JSON publico intacto;
+- confirmacion de upload temporal intacto;
+- confirmacion de TransactionCoordinator/PhysicalPhaseExecutor sin recalculo de indices;
+- confirmacion de SQL/persistencia intacta;
+- confirmacion de DI modular si aplica;
+- riesgos residuales;
+- justificacion si no se ejecuta E2E.
 
 ## INSTRUCCION FINAL
 

@@ -82,6 +82,17 @@ OBLIGATORIO:
 
 ## ESTRUCTURA AFECTADA
 
+Rutas canonicas permitidas si el codigo real exige crear o ajustar archivos:
+
+```text
+DocuArchi.Api/Controllers/<Dominio>/<Componente>/ = NO APLICA salvo evidencia de contrato HTTP existente que obligue ajuste.
+MiApp.DTOs/DTOs/<Dominio>/<Componente>/ = NO APLICA salvo contrato externo existente.
+MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/ = modelos internos de provider, resolucion, diagnosticos y warnings.
+MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/ = provider RADICACION, validacion runtime y composicion de resolucion.
+MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/ = NO APLICA salvo que falte contrato del ticket anterior.
+MiApp.Repository/Repositorio/Radicacion/ = NO APLICA salvo que falte contrato del ticket anterior.
+```
+
 Services:
 
 ```text
@@ -97,7 +108,8 @@ MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/
 DI:
 
 ```text
-DocuArchi.Api/Program.cs
+DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs
+Program.cs solo llamada de alto nivel
 ```
 
 Tests:
@@ -110,7 +122,111 @@ Docs:
 
 ```text
 Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-[ID]/
+Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
+Docs/GestorDocumental/AlmacenamientoDocumental/Core/SCRUMCORE-[ID]-radicacion-provider-prioridad-trd/
 ```
+
+No crear documentos en raiz del repo ni documentos sueltos directamente en `Docs`.
+
+## CONTROLLERS / API / SWAGGER
+
+Este ticket NO debe crear controller nuevo ni endpoint nuevo.
+
+Si durante la implementacion se detecta que es inevitable tocar API/controller, aplicar obligatoriamente:
+
+```text
+DocuArchi.Api/Controllers/<Dominio>/<Componente>/
+[ApiController]
+[Authorize]
+AppResponses<T>
+Swagger/OpenAPI
+05-Contratos-Api.md
+06-Documento-Tecnico-Frontend.md
+```
+
+Reglas API obligatorias si aplica:
+
+- carpeta fisica, ruta HTTP y Swagger doc coherentes;
+- no caer en `cross-cutting` por accidente;
+- documentar request/response success/error;
+- documentar codigos HTTP;
+- documentar `AppResponses<T>`;
+- `OperationFilter` si hay archivos, streams, octet-stream, multipart o headers especiales;
+- no SQL en controller;
+- no acceso directo a repositories/repositorios desde controller;
+- delegar a service/use case.
+
+## MANEJO DE ERRORES API
+
+Este ticket no debe modificar el manejo HTTP si no toca API.
+
+Si toca API critica o validacion expuesta al frontend, debe usar o extender el patron:
+
+```text
+ErrorCatalog
+ErrorDescriptor
+ErrorResponseFactory
+Tests de catalogo
+Tests de controller
+Sanitizacion
+```
+
+La respuesta publica debe conservar:
+
+```text
+requestId
+Code
+UserMessage
+```
+
+Prohibido exponer:
+
+```text
+ex.Message crudo
+stack trace
+SQL
+tokens
+passwords
+connection strings
+contenido documental
+SQL sensible
+```
+
+## REPOSITORIES / PERSISTENCIA
+
+Este ticket NO debe crear repositories ni tocar persistencia. El provider debe consumir contratos ya existentes del ticket anterior.
+
+Si por excepcion aprobada se crea o ajusta repository, debe usar obligatoriamente:
+
+```text
+DapperCrudEngine + QueryOptions
+```
+
+Reglas obligatorias si aplica:
+
+- SQL parametrizado;
+- validacion explicita de metadata antes de tabla dinamica;
+- prohibido SQL concatenado;
+- prohibido agregar EF u otro ORM nuevo;
+- repository sin reglas de negocio;
+- repository sin `AppResponses<T>`;
+- repository sin contratos HTTP;
+- repository retorna modelos/resultados internos tipados;
+- repository diferencia NotFound de error tecnico.
+
+## DEPENDENCY INJECTION
+
+Si se registra el provider RADICACION o un servicio auxiliar nuevo, registrar DI en extension method modular:
+
+```text
+DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs
+builder.Services.Add<Modulo>(builder.Configuration)
+```
+
+`Program.cs` solo puede recibir una llamada de alto nivel.
+
+Las altas concretas de servicios (`AddScoped`, `AddTransient`, `AddSingleton`, `AddHostedService`) deben vivir en el extension method modular.
+No declarar bindings de servicios concretos en `Program.cs`; esos bindings pertenecen al extension method modular.
 
 ## FLUJO OFICIAL DEL PROVIDER
 
@@ -253,6 +369,7 @@ Campos minimos:
 
 ```text
 requestId
+usuarioId
 providerName
 providerVersion
 cabinetName
@@ -262,6 +379,18 @@ documentoOrigenFound
 fieldsResolved
 warningsCount
 durationMs
+errorCode
+metaStatus
+```
+
+Prohibido registrar:
+
+```text
+tokens
+passwords
+connection strings
+contenido documental
+SQL sensible
 ```
 
 ## PRUEBAS OBLIGATORIAS
@@ -278,18 +407,86 @@ durationMs
 10. Provider no abre transaccion.
 11. Provider no usa controller ni HTTP.
 
+Pruebas tecnicas obligatorias:
+
+```text
+build
+unit
+focal
+provider
+mapping si toca DTO/Model
+DI si registra provider o servicios auxiliares
+repository si por excepcion toca persistencia
+contract si cambia API/JSON
+controller si toca API
+```
+
+Validaciones minimas:
+
+- `dotnet build` sobre la solucion o proyecto afectado;
+- unit tests de prioridad TRD;
+- pruebas focales de `RadicacionCabinetIndexProvider`;
+- pruebas de document type frontend-owned;
+- pruebas de warnings no bloqueantes;
+- pruebas de runtime validation;
+- pruebas de DI si se agrega registro nuevo.
+
+E2E:
+
+```text
+Tools/e2e-agent/
+```
+
+No ejecutar E2E si el cambio se limita al provider interno sin endpoint nuevo ni flujo funcional end-to-end. Si se toca API, StorageEngineV2 funcional, frontend o flujo completo, ejecutar E2E o documentar justificacion formal.
+
 ## DOCUMENTACION TECNICA OBLIGATORIA
 
 Crear:
 
 ```text
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-[ID]/
+Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
+Docs/GestorDocumental/AlmacenamientoDocumental/Core/SCRUMCORE-[ID]-radicacion-provider-prioridad-trd/
+```
+
+Con:
+
+```text
+01-Resumen.md
+02-Cambios-Tecnicos.md
 01-Arquitectura.md
 02-Prioridad-TRD.md
 03-Diagrama-Secuencia.md
 04-Diagrama-Clases.md
+04-Contratos.md
 05-Runtime-Validation.md
-06-Pruebas.md
+05-Pruebas.md
+06-Observabilidad.md
 07-Changelog.md
+```
+
+Si toca API o contrato HTTP, agregar:
+
+```text
+02-Modelo-De-Requerimientos.md
+05-Contratos-Api.md
+06-Documento-Tecnico-Frontend.md
+Diagramas/01-Casos-De-Uso.md
+Diagramas/02-Secuencia.md
+Diagramas/03-Estados.md
+Diagramas/04-Clases.md
+```
+
+Los diagramas deben incluir Mermaid o representacion grafica renderizable.
+
+Documentar funciones, parametros, retorno y errores para toda funcion nueva o modificada relevante.
+
+Actualizar si aplica:
+
+```text
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/02-Arquitectura.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/04-Diagrama-Clases.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/05-Diagramas-Secuencia.md
 ```
 
 ## CRITERIOS DE ACEPTACION
@@ -301,6 +498,25 @@ Crear:
 - Runtime validation implementada.
 - Tests verdes.
 - Documentacion creada.
+
+## ENTREGABLE FINAL
+
+Entregar:
+
+- archivos modificados por repo;
+- provider implementado o ajustado;
+- matriz de fuentes aplicadas por prioridad;
+- matriz de campos frontend-owned y provider-owned;
+- validaciones runtime implementadas;
+- warnings funcionales implementados;
+- pruebas ejecutadas con comando y resultado;
+- documentacion tecnica creada o actualizada;
+- confirmacion de endpoints intactos;
+- confirmacion de JSON publico intacto;
+- confirmacion de SQL/persistencia intacta;
+- confirmacion de DI modular si aplica;
+- riesgos residuales;
+- justificacion si no se ejecuta E2E.
 
 ## INSTRUCCION FINAL
 
