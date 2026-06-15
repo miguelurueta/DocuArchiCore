@@ -4104,7 +4104,8 @@ function Write-ChangeArtifacts {
         "",
         "- Jira issue: $($Issue.url)",
         "- OpenSpec change path: openspec/changes/$ChangeName/",
-        "- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md"
+        "- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md",
+        "- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md"
     ) -join "`n"
 
     $design = @(
@@ -4118,6 +4119,7 @@ function Write-ChangeArtifacts {
         "",
         "- openspec/context/multi-repo-context.md",
         "- openspec/context/OPSXJ_BACKEND_RULES.md",
+        "- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
         "",
         "## Problem Statement",
         "",
@@ -4127,6 +4129,7 @@ function Write-ChangeArtifacts {
         "",
         "- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.",
         "- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.",
+        "- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.",
         "- Definir alcance y no-alcance antes de implementar.",
         "- Validar con openspec.cmd validate $ChangeName.",
         "",
@@ -4140,23 +4143,54 @@ function Write-ChangeArtifacts {
         "- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.",
         "- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.",
         "",
-        "## 2. Specs",
+        "## 2. Validacion Arquitectonica Inicial",
         "",
-        "- [ ] 2.1 Completar specs/$capability/spec.md con requisitos finales.",
-        "- [ ] 2.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.",
-        "- [ ] 2.3 Verificar escenarios testables por requisito.",
+        "- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.",
+        "- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.",
+        "- [ ] 2.3 Confirmar rutas destino antes de crear archivos.",
+        "- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.",
+        "- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.",
         "",
-        "## 3. Application",
+        "## 3. Especificacion",
         "",
-        "- [ ] 3.1 Aplicar patron ApiController + Service + AutoMapper + Repository con AppResponses y try/catch.",
-        "- [ ] 3.2 Registrar interfaces en Program.cs (Services L / Repositories R).",
-        "- [ ] 3.3 Integrar cambios de aplicacion y verificar compilacion local.",
+        "- [ ] 3.1 Completar specs/$capability/spec.md con requisitos finales.",
+        "- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.",
+        "- [ ] 3.3 Verificar escenarios testables por requisito.",
         "",
-        "## 4. Test",
+        "## 4. Implementacion Por Repo",
         "",
-        "- [ ] 4.1 Implementar Unit/Integration/Contract tests y documentar evidencia.",
-        "- [ ] 4.2 Ejecutar dotnet test (o skipped explicito si Docker no disponible).",
-        "- [ ] 4.3 Validar y archivar con OpenSpec."
+        "- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.",
+        "- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.",
+        "- [ ] 4.3 Models solo en MiApp.Models si aplica.",
+        "- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.",
+        "- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.",
+        "- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.",
+        "",
+        "## 5. Documentacion Tecnica",
+        "",
+        "- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.",
+        "- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.",
+        "- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.",
+        "- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.",
+        "",
+        "## 6. Pruebas",
+        "",
+        "- [ ] 6.1 Ejecutar build.",
+        "- [ ] 6.2 Ejecutar tests unitarios/focales.",
+        "- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.",
+        "- [ ] 6.4 Ejecutar DI tests si toca composicion.",
+        "- [ ] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end.",
+        "",
+        "## 7. Revision Arquitectonica Antes De Publish",
+        "",
+        "- [ ] 7.1 Ejecutar revision contra backend-architecture-review.",
+        "- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.",
+        "- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.",
+        "",
+        "## 8. Publicacion",
+        "",
+        "- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.",
+        "- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales."
     ) -join "`n"
 
     $spec = @(
@@ -4366,6 +4400,157 @@ function Assert-OpenSpecReviewGate {
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "openspec_review_gate" -Status "ok" -Message "OpenSpec review gate confirmed." -Data @{ change = $ChangeName; flow = $FlowName; reviewedBy = $reviewedBy; reviewedAt = $reviewedAt; confirmed = $true; forceOverride = [bool]$ForceIncompleteTasks } -Mode $Mode
 }
 
+function Get-ArchitectureReviewGateMode {
+    $raw = [string]$env:OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE
+    if ([string]::IsNullOrWhiteSpace($raw)) {
+        return "required"
+    }
+
+    $value = $raw.Trim().ToLowerInvariant()
+    if ($value -in @("required", "advisory", "off")) {
+        return $value
+    }
+
+    throw "Invalid OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE '$raw'. Allowed values: required, advisory, off."
+}
+
+function Test-ArchitectureReviewHasBlockingFindings {
+    param([object]$Findings)
+
+    if ($null -eq $Findings) { return $false }
+    foreach ($finding in @($Findings)) {
+        if ($null -eq $finding) { continue }
+
+        $blocking = $false
+        if ($finding.PSObject.Properties.Name -contains "blocking") {
+            $blocking = Test-BoolText -Value ([string]$finding.blocking)
+        }
+        if ($blocking) { return $true }
+
+        $severity = ""
+        if ($finding.PSObject.Properties.Name -contains "severity") {
+            $severity = ([string]$finding.severity).Trim().ToLowerInvariant()
+        }
+        if ($severity -in @("blocker", "blocking", "critical", "error")) {
+            return $true
+        }
+    }
+
+    return $false
+}
+
+function Test-ArchitectureReviewEvidenceCommit {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [string]$ReviewedCommitSha,
+        [string]$CurrentHead
+    )
+
+    if ([string]::IsNullOrWhiteSpace($ReviewedCommitSha) -or [string]::IsNullOrWhiteSpace($CurrentHead)) {
+        return $false
+    }
+
+    $parent = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "$CurrentHead^") -IgnoreExitCode
+    if ([string]::IsNullOrWhiteSpace($parent) -or $parent.Trim() -ne $ReviewedCommitSha.Trim()) {
+        return $false
+    }
+
+    $changedFilesRaw = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("diff-tree", "--no-commit-id", "--name-only", "-r", $CurrentHead)
+    $changedFiles = @($changedFilesRaw -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+    if ($changedFiles.Count -ne 1) {
+        return $false
+    }
+
+    $expectedPath = ("openspec/changes/{0}/architecture-review.json" -f $ChangeName)
+    $normalized = ([string]$changedFiles[0]).Replace("\", "/")
+    return ($normalized -eq $expectedPath)
+}
+
+function Assert-ArchitectureReviewGate {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [string]$IssueKey,
+        [string]$Mode,
+        [string]$FlowName
+    )
+
+    $gateMode = Get-ArchitectureReviewGateMode
+    if ($gateMode -eq "off") {
+        Write-Output "Warning: backend architecture review gate is off by OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE."
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "architecture_review_gate" -Status "warning" -Message "Architecture review gate disabled." -Data @{ change = $ChangeName; flow = $FlowName; gateMode = $gateMode } -Mode $Mode
+        return
+    }
+
+    $changeRoot = Join-Path $RepoRoot ("openspec\changes\{0}" -f $ChangeName)
+    $reviewPath = Join-Path $changeRoot "architecture-review.json"
+    $errors = New-Object System.Collections.Generic.List[string]
+
+    if (-not (Test-Path -LiteralPath $reviewPath)) {
+        [void]$errors.Add("architecture-review.json is missing.")
+    }
+    else {
+        try {
+            $review = Get-Content -Path $reviewPath -Raw | ConvertFrom-Json
+        }
+        catch {
+            [void]$errors.Add("architecture-review.json is not valid JSON.")
+            $review = $null
+        }
+
+        if ($null -ne $review) {
+            if ([string]$review.skill -ne "backend-architecture-review") {
+                [void]$errors.Add("skill must be backend-architecture-review.")
+            }
+            if ([string]::IsNullOrWhiteSpace([string]$review.reviewedAtUtc)) {
+                [void]$errors.Add("reviewedAtUtc is required.")
+            }
+            if ([string]::IsNullOrWhiteSpace([string]$review.commitSha)) {
+                [void]$errors.Add("commitSha is required.")
+            }
+            if ([string]$review.status -ne "passed") {
+                [void]$errors.Add("status must be passed.")
+            }
+
+            $currentHead = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "HEAD")
+            if (-not [string]::IsNullOrWhiteSpace([string]$review.commitSha) -and ([string]$review.commitSha).Trim() -ne $currentHead.Trim()) {
+                $isEvidenceCommit = Test-ArchitectureReviewEvidenceCommit -RepoRoot $RepoRoot -ChangeName $ChangeName -ReviewedCommitSha ([string]$review.commitSha) -CurrentHead $currentHead
+                if (-not $isEvidenceCommit) {
+                    [void]$errors.Add("commitSha does not match current HEAD or the parent of an evidence-only HEAD commit.")
+                }
+            }
+
+            $requiredE2E = $false
+            if ($review.PSObject.Properties.Name -contains "requiredE2E") {
+                $requiredE2E = Test-BoolText -Value ([string]$review.requiredE2E)
+            }
+            if ($requiredE2E -and [string]::IsNullOrWhiteSpace([string]$review.e2eEvidence)) {
+                [void]$errors.Add("requiredE2E is true but e2eEvidence is empty.")
+            }
+
+            if (Test-ArchitectureReviewHasBlockingFindings -Findings $review.findings) {
+                [void]$errors.Add("architecture review contains blocking findings.")
+            }
+        }
+    }
+
+    if ($errors.Count -gt 0) {
+        $message = "Policy enforced: backend architecture review is required before opsxj:orchestrate:publish."
+        $details = ($errors.ToArray() -join " ")
+        if ($gateMode -eq "advisory") {
+            Write-Output ("Warning: {0} {1}" -f $message, $details)
+            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "architecture_review_gate" -Status "warning" -Message $message -Data @{ change = $ChangeName; flow = $FlowName; gateMode = $gateMode; errors = @($errors.ToArray()) } -Mode $Mode
+            return
+        }
+
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "architecture_review_gate" -Status "error" -Message $message -Data @{ change = $ChangeName; flow = $FlowName; gateMode = $gateMode; errors = @($errors.ToArray()) } -Mode $Mode
+        throw ("{0} {1}" -f $message, $details)
+    }
+
+    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "architecture_review_gate" -Status "ok" -Message "Architecture review gate passed." -Data @{ change = $ChangeName; flow = $FlowName; gateMode = $gateMode; reviewPath = $reviewPath } -Mode $Mode
+}
+
 function Resolve-ChangeNameFromIssueKey {
     param(
         [string]$RepoRoot,
@@ -4545,6 +4730,7 @@ function Invoke-OrchestratePublish {
     Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:publish" -GuardMode "strict" -ChangedOnly -Required -Mode $Mode | Out-Null
     Assert-TasksCompletedForFlow -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish" -ForceIncompleteTasks:$ForceIncompleteTasks
     Assert-OpenSpecReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish" -ForceIncompleteTasks:$ForceIncompleteTasks
+    Assert-ArchitectureReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish"
     Assert-PrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -Stage "publish" | Out-Null
 
     $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)

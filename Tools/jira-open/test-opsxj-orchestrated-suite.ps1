@@ -5,6 +5,8 @@ $tests = @(
     "test-opsxj-orchestrate-impact-classification.ps1",
     "test-opsxj-orchestrate-worktree-flow.ps1",
     "test-opsxj-orchestrate-publish-flow.ps1",
+    "test-opsxj-orchestrate-new-architecture-tasks.ps1",
+    "test-opsxj-architecture-review-gate.ps1",
     "test-opsxj-orchestrate-archive-flow.ps1",
     "test-opsxj-workspace-guard-cli-flow.ps1"
 )

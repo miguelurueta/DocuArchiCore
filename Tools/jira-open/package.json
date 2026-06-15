@@ -11,6 +11,8 @@
     "opsxj:test-stability": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-stability-flow.ps1",
     "opsxj:test-orchestrate-worktree": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-worktree-flow.ps1",
     "opsxj:test-orchestrate-publish": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-publish-flow.ps1",
+    "opsxj:test-orchestrate-new-architecture-tasks": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-new-architecture-tasks.ps1",
+    "opsxj:test-architecture-review-gate": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-architecture-review-gate.ps1",
     "opsxj:test-pr-composition": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-pr-composition-strategy.ps1",
     "opsxj:test-ci-pr-validation": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-ci-pr-validation.ps1",
     "opsxj:test-orchestrate-impact": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-impact-classification.ps1",
