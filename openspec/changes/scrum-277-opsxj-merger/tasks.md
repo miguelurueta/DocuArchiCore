@@ -1,54 +1,76 @@
 ## 1. Discovery
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-277 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Confirmar que SCRUM-277 es tooling/gobernanza OPSXJ y no cambio funcional de API.
+- [x] 1.2 Confirmar repo principal impactado: `DocuArchiCore`.
+- [x] 1.3 Confirmar repos satelite como `traceability_only` sin diff real.
+- [x] 1.4 Revisar flujo actual de `Invoke-OrchestrateArchive`, `Assert-ChangeMergedInGit`, `Assert-PrCompositionStrategy` y `opsxj-tooling-guard.ps1`.
+- [x] 1.5 Revisar el incidente SCRUM-275 como caso base: squash merge, PR Composition Strategy tardia, cambios parciales, branch incorrecto y evidencia arquitectonica.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Especificacion
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Completar `specs/jira-scrum-277/spec.md` con requisitos testables.
+- [x] 2.2 Mantener referencia a `openspec/context/OPSXJ_BACKEND_RULES.md`.
+- [x] 2.3 Mantener referencia a `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md`.
+- [x] 2.4 Validar que los escenarios cubren preflight, squash merge, rama `main`, archive transaccional, publish/archive strategy, evidencia y tooling governance.
 
-## 3. Especificacion
+## 3. Implementacion En Tools/jira-open
 
-- [ ] 3.1 Completar specs/jira-scrum-277/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Reordenar `orchestrate:archive` para ejecutar validacion de repos impactados antes de limpieza o mutaciones.
+- [x] 3.2 Implementar fallback `Assert-ChangeMergedInGit` con soporte GitHub PR merged y compatibilidad Git ancestor.
+- [x] 3.3 Resolver PR desde `sync.md` para validar squash merge y ramas eliminadas.
+- [x] 3.4 Endurecer `orchestrate:archive` para continuar desde `main` cuando el cambio ya esta materializado.
+- [x] 3.5 Evitar retorno obligatorio a ramas SCRUM durante cierre post-merge.
+- [x] 3.6 Mantener Jira dentro del archive existente, posterior a validaciones previas del orquestador.
+- [x] 3.7 Alinear `Assert-PrCompositionStrategy` para que publish bloquee estrategias que archive rechazara.
+- [x] 3.8 Mantener validacion evidence-only commit para `architecture-review.json`.
+- [x] 3.9 Agregar soporte de evidencia versionada `tooling-governance.json` en `opsxj-tooling-guard.ps1`.
+- [x] 3.10 Mantener compatibilidad con metadata legacy `opsx:explore` y autorizacion existente.
 
-## 4. Implementacion Por Repo
+## 4. Documentacion Tecnica
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
+- [x] 4.1 Crear `Docs/Architecture/Core/Opsxj/SCRUM-277-hardening-cierre-post-merge-opsxj/01-Resumen.md`.
+- [x] 4.2 Crear `02-Cambios-Tecnicos.md`.
+- [x] 4.3 Crear `03-Flujo-Opsxj.md`.
+- [x] 4.4 Crear `04-Contrato-Tooling-Governance.md`.
+- [x] 4.5 Crear `05-Pruebas.md`.
+- [x] 4.6 Crear `06-Riesgos-Y-Operacion.md`.
+- [x] 4.7 Documentar pruebas focales y suite OPSXJ.
+- [x] 4.8 Documentar operacion y riesgos residuales.
 
-## 5. Documentacion Tecnica
+## 5. Pruebas
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 5.1 Actualizar prueba de archive con merge previo invalido y caso valido.
+- [x] 5.2 Crear prueba de archive con squash merge.
+- [x] 5.3 Validar que archive bloquea estrategia no archivable antes de limpiar.
+- [x] 5.4 Validar que archive no borra logs si preflight falla.
+- [x] 5.5 Validar que archive puede continuar desde `main`.
+- [x] 5.6 Validar que publish bloquea estrategia no archivable.
+- [x] 5.7 Validar evidencia `architecture-review.json` con suite existente.
+- [x] 5.8 Mantener validacion tooling guard con metadata legacy.
+- [x] 5.9 Validar tooling guard con `tooling-governance.json`.
+- [x] 5.10 Agregar pruebas nuevas a `Tools/jira-open/test-opsxj-orchestrated-suite.ps1`.
 
-## 6. Pruebas
+## 6. Validacion
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end.
+- [x] 6.1 Ejecutar `npm.cmd --prefix Tools/jira-open test`.
+- [x] 6.2 Ejecutar pruebas focales nuevas de archive squash/preflight.
+- [x] 6.3 Ejecutar pruebas focales de PR Composition Strategy.
+- [x] 6.4 Ejecutar pruebas focales de architecture review evidence dentro del suite OPSXJ.
+- [x] 6.5 Ejecutar pruebas focales de tooling governance.
+- [x] 6.6 Ejecutar `openspec.cmd validate scrum-277-opsxj-merger --strict`.
+- [x] 6.7 Confirmar que no se ejecuta E2E porque el cambio es tooling OPSXJ y no runtime funcional de API.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.1 Ejecutar revision contra `backend-architecture-review`.
+- [x] 7.2 Crear `openspec/changes/scrum-277-opsxj-merger/architecture-review.json`.
+- [x] 7.3 Crear `openspec/changes/scrum-277-opsxj-merger/tooling-governance.json`.
+- [x] 7.4 Corregir hallazgos bloqueantes antes de `orchestrate:publish`.
 
-## 8. Publicacion
+## 8. Publicacion Y Cierre
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+- [x] 8.1 Dejar `opsxj:orchestrate:publish` listo para ejecutarse con evidencia vigente.
+- [x] 8.2 Dejar CI GitHub como validacion posterior al push.
+- [x] 8.3 Dejar PR coordinador listo para merge posterior.
+- [x] 8.4 Dejar `opsxj:orchestrate:archive` cubierto por pruebas para cierre post-merge.
+- [x] 8.5 Dejar criterios de cierre documentados para Jira, OpenSpec y working tree limpio.

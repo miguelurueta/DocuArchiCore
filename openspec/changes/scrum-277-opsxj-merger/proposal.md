@@ -1,24 +1,34 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+SCRUM-275 demostro que el cierre post-merge de OPSXJ puede fallar aunque el PR ya este mergeado y CI haya pasado. El flujo actual depende demasiado de validaciones tardias y de supuestos Git que no funcionan bien con squash merge.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-277.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Endurecer `opsxj:orchestrate:archive` con preflight previo a cualquier mutacion.
+- Soportar PRs mergeados por squash usando GitHub como fuente de verdad.
+- Evitar commits de archive en ramas SCRUM.
+- Alinear reglas de `orchestrate:publish` y `orchestrate:archive`.
+- Formalizar el patron de evidencia `architecture-review.json`.
+- Permitir evidencia versionada para cambios de tooling mediante `tooling-governance.json`.
+- Agregar pruebas focales del tooling y documentacion tecnica.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-277: Inicio de cambio OpenSpec originado en Jira issue SCRUM-277.
+
+- `jira-scrum-277`: hardening del cierre post-merge OPSXJ.
 
 ### Modified Capabilities
-- None.
+
+- `opsxj-orchestrate-archive`: preflight, squash merge, branch safety y cierre transaccional.
+- `opsxj-pr-composition`: validacion temprana de estrategia archivable.
+- `opsxj-tooling-guard`: evidencia versionada compatible con metadata legacy.
 
 ## Impact
 
 - Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-277
-- OpenSpec change path: openspec/changes/scrum-277-opsxj-merger/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- OpenSpec change path: `openspec/changes/scrum-277-opsxj-merger/`
+- Backend rules reference: `openspec/context/OPSXJ_BACKEND_RULES.md`
+- Architecture review standard: `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md`
+- Primary implementation path: `Tools/jira-open/`
+- Documentation path: `Docs/Architecture/Core/Opsxj/SCRUM-277-hardening-cierre-post-merge-opsxj/`

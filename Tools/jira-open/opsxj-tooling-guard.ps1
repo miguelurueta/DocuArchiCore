@@ -56,6 +56,51 @@ function Get-EvidenceText {
     return (($parts | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }) -join "`n")
 }
 
+function Get-ToolingGovernanceEvidence {
+    param([string[]]$ChangedFiles)
+
+    $candidatePaths = New-Object System.Collections.Generic.List[string]
+    foreach ($file in @($ChangedFiles)) {
+        if ($file -match "^openspec[\\/]+changes[\\/]+[^\\/]+[\\/]tooling-governance\.json$") {
+            [void]$candidatePaths.Add($file)
+        }
+    }
+
+    if ($candidatePaths.Count -eq 0 -and (Test-Path -LiteralPath "openspec/changes")) {
+        $files = Get-ChildItem -Path "openspec/changes" -Filter "tooling-governance.json" -Recurse -File -ErrorAction SilentlyContinue
+        foreach ($file in @($files)) {
+            [void]$candidatePaths.Add($file.FullName)
+        }
+    }
+
+    foreach ($path in @($candidatePaths)) {
+        if (-not (Test-Path -LiteralPath $path)) { continue }
+        try {
+            $json = Get-Content -Raw -Path $path | ConvertFrom-Json
+            $mode = [string]$json.mode
+            $authorized = [bool]$json.authorized
+            $authorizedBy = [string]$json.authorizedBy
+            $reason = [string]$json.reason
+            if ($authorized -and $mode.ToLowerInvariant() -eq $RequiredModeMarker.ToLowerInvariant() -and -not [string]::IsNullOrWhiteSpace($authorizedBy) -and -not [string]::IsNullOrWhiteSpace($reason)) {
+                return @{
+                    valid = $true
+                    path = $path
+                    mode = $mode
+                    authorizedBy = $authorizedBy
+                }
+            }
+        }
+        catch {
+            throw "Guard blocked tooling change: invalid tooling governance evidence '$path'. $($_.Exception.Message)"
+        }
+    }
+
+    return @{
+        valid = $false
+        path = ""
+    }
+}
+
 $changedFiles = Get-ChangedFiles
 $toolingTouched = @($changedFiles | Where-Object { $_ -match "^Tools/jira-open/" })
 if ($toolingTouched.Count -eq 0) {
@@ -66,6 +111,12 @@ if ($toolingTouched.Count -eq 0) {
 $evidenceText = Get-EvidenceText
 $hasKey = $evidenceText -match [regex]::Escape($RequiredKey)
 $hasMode = $evidenceText.ToLowerInvariant() -match [regex]::Escape($RequiredModeMarker.ToLowerInvariant())
+$governanceEvidence = Get-ToolingGovernanceEvidence -ChangedFiles $changedFiles
+
+if ($governanceEvidence.valid) {
+    Write-Output "Guard passed for Tools/jira-open changes using tooling governance evidence: $($governanceEvidence.path)"
+    exit 0
+}
 
 if (-not $hasMode) {
     throw "Guard blocked tooling change: include '$RequiredModeMarker' in PR/commit metadata to confirm OpenSpec explore mode."
