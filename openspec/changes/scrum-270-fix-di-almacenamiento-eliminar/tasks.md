@@ -113,8 +113,8 @@ rg "IStorageDeleteRestriction" ..\DocuArchi.Api\Infrastructure\DependencyInjecti
 
 ## 9. Closeout
 
-- [ ] 9.1 Entregar archivos modificados por repo.
-- [ ] 9.2 Entregar matriz de registros DI/lifetimes.
-- [ ] 9.3 Entregar validaciones, build, tests y riesgos residuales.
-- [ ] 9.4 Confirmar working tree limpio.
+- [x] 9.1 Entregar archivos modificados por repo.
+- [x] 9.2 Entregar matriz de registros DI/lifetimes.
+- [x] 9.3 Entregar validaciones, build, tests y riesgos residuales.
+- [x] 9.4 Confirmar working tree limpio.
 - [ ] 9.5 Ejecutar `opsxj:orchestrate:archive` despues del merge.
