@@ -129,4 +129,4 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | implementation | architecture_guard | none | tooling tests and OpenSpec validation |
+| 1 | DocuArchiCore | implementation | full_reconstruct | none | tooling tests, multi-repo build and OpenSpec validation |
