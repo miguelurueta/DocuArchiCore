@@ -16,6 +16,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.DiskQuota;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Gabinete;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Identity;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.IndiceElectronico;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Input;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Naming;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Options;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Preindex;
@@ -134,6 +135,176 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
         }
 
         [Fact]
+        public void EffectiveFields_ShouldKeepFrontendOwnedRadicacionTypeName()
+        {
+            var context = BuildContext();
+            var policy = new StorageCabinetIndexProviderPolicy
+            {
+                ProviderKey = "RADICACION",
+                ProviderName = "RADICACION",
+                FieldOwnership = new Dictionary<string, CabinetIndexFieldOwnershipStrategy>
+                {
+                    ["TIPODOCUMENTO"] = CabinetIndexFieldOwnershipStrategy.FrontendOwned
+                }
+            };
+            var resolution = new StorageCabinetIndexResolution
+            {
+                ProviderName = "RADICACION",
+                ProviderVersion = "1.0.0",
+                CabinetName = "RADICACION",
+                SourceModule = "RADICACION",
+                Fields = new[]
+                {
+                    new StorageCabinetIndexField
+                    {
+                        LogicalName = "TIPODOCUMENTO",
+                        Value = "Documento origen"
+                    }
+                }
+            };
+            var sut = new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy());
+
+            var result = sut.Build(context, resolution, policy);
+
+            Assert.Equal("Respuesta a radicado", result.StorageFields.Single(f => f.NombreCampo == "TIPODOCUMENTO").Valor);
+            Assert.Equal(1, result.OwnershipConflicts);
+            Assert.Contains(result.Warnings, warning => warning.Contains("conserva request"));
+        }
+
+        [Fact]
+        public void EffectiveFields_ShouldUseProviderOwnedWhenSourceExists()
+        {
+            var context = BuildContextWithFields(
+            [
+                new StorageIndexFieldInputModel { NombreCampo = "ID_AREA", Valor = "101" }
+            ]);
+            var policy = new StorageCabinetIndexProviderPolicy
+            {
+                ProviderKey = "RADICACION",
+                ProviderName = "RADICACION",
+                FieldOwnership = new Dictionary<string, CabinetIndexFieldOwnershipStrategy>
+                {
+                    ["ID_AREA"] = CabinetIndexFieldOwnershipStrategy.ProviderOwnedWhenSourceExists
+                }
+            };
+            var resolution = BuildResolution(new StorageCabinetIndexField
+            {
+                LogicalName = "ID_AREA",
+                Value = "11",
+                Source = "EXPEDIENTE"
+            });
+            var sut = new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy());
+
+            var result = sut.Build(context, resolution, policy);
+
+            Assert.Equal("11", result.StorageFields.Single(f => f.NombreCampo == "ID_AREA").Valor);
+            Assert.Contains(result.Warnings, warning => warning.Contains("conserva provider"));
+        }
+
+        [Fact]
+        public void EffectiveFields_ShouldUseSeedFallbackWhenConditionalProviderHasNoValue()
+        {
+            var context = BuildContextWithFields(
+            [
+                new StorageIndexFieldInputModel { NombreCampo = "ID_SERIE", Valor = "201" }
+            ]);
+            var policy = new StorageCabinetIndexProviderPolicy
+            {
+                ProviderKey = "RADICACION",
+                ProviderName = "RADICACION",
+                FieldOwnership = new Dictionary<string, CabinetIndexFieldOwnershipStrategy>
+                {
+                    ["ID_SERIE"] = CabinetIndexFieldOwnershipStrategy.ProviderOwnedWhenSourceExists
+                }
+            };
+            var resolution = BuildResolution(new StorageCabinetIndexField
+            {
+                LogicalName = "ID_SERIE",
+                Value = ""
+            });
+            var sut = new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy());
+
+            var result = sut.Build(context, resolution, policy);
+
+            Assert.Equal("201", result.StorageFields.Single(f => f.NombreCampo == "ID_SERIE").Valor);
+            Assert.Contains(result.Warnings, warning => warning.Contains("provider sin valor"));
+        }
+
+        [Fact]
+        public void EffectiveFields_ShouldKeepProviderWinsForNonRadicacionProviderOwnedField()
+        {
+            var context = BuildContextWithFields(
+            [
+                new StorageIndexFieldInputModel { NombreCampo = "CAMPO_PROVIDER", Valor = "seed" }
+            ]);
+            var policy = new StorageCabinetIndexProviderPolicy
+            {
+                ProviderKey = "OTHER",
+                ProviderName = "OTHER",
+                FieldOwnership = new Dictionary<string, CabinetIndexFieldOwnershipStrategy>
+                {
+                    ["CAMPO_PROVIDER"] = CabinetIndexFieldOwnershipStrategy.ProviderOwned
+                }
+            };
+            var resolution = BuildResolution(new StorageCabinetIndexField
+            {
+                LogicalName = "CAMPO_PROVIDER",
+                Value = "provider"
+            });
+            var sut = new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy());
+
+            var result = sut.Build(context, resolution, policy);
+
+            Assert.Equal("provider", result.StorageFields.Single(f => f.NombreCampo == "CAMPO_PROVIDER").Valor);
+        }
+
+        [Fact]
+        public void EffectiveFields_ShouldRejectDuplicateSeedFields()
+        {
+            var context = BuildContextWithFields(
+            [
+                new StorageIndexFieldInputModel { NombreCampo = "ID_AREA", Valor = "101" },
+                new StorageIndexFieldInputModel { NombreCampo = "ID_AREA", Valor = "102" }
+            ]);
+            var sut = new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy());
+
+            var ex = Assert.Throws<StorageValidationException>(() => sut.Build(context, null, null));
+
+            Assert.Contains(ex.Errors, error => error.Code == CabinetIndexErrorCatalog.EffectiveFieldsInvalid);
+        }
+
+        [Fact]
+        public void EffectiveFields_ShouldRejectDuplicateProviderFields()
+        {
+            var context = BuildContextWithFields(
+            [
+                new StorageIndexFieldInputModel { NombreCampo = "ID_AREA", Valor = "101" }
+            ]);
+            var resolution = BuildResolution(
+                new StorageCabinetIndexField { LogicalName = "NOMBREAREA", Value = "Gestion" },
+                new StorageCabinetIndexField { LogicalName = "NOMBREAREA", Value = "Gestion 2" });
+            var sut = new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy());
+
+            var ex = Assert.Throws<StorageValidationException>(() => sut.Build(context, resolution, null));
+
+            Assert.Contains(ex.Errors, error => error.Code == CabinetIndexErrorCatalog.EffectiveFieldsInvalid);
+        }
+
+        [Fact]
+        public void EffectiveFields_ShouldRejectRequiredEmptyField()
+        {
+            var context = BuildContextWithFields(
+            [
+                new StorageIndexFieldInputModel { NombreCampo = "ID_AREA", Valor = "", EsObligatorio = true }
+            ]);
+            var sut = new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy());
+
+            var ex = Assert.Throws<StorageValidationException>(() => sut.Build(context, null, null));
+
+            Assert.Contains(ex.Errors, error => error.Code == CabinetIndexErrorCatalog.EffectiveFieldsInvalid);
+        }
+
+        [Fact]
         public async Task ResolutionPoint_WithoutSeed_ShouldBuildEffectiveFieldsWithoutProvider()
         {
             var context = BuildContext();
@@ -214,6 +385,41 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                 ArchivosTemporales = new[] { "af_1.pdf" },
                 Command = command,
                 StorageCabinetIndexSeed = command.StorageCabinetIndexSeed
+            };
+        }
+
+        private static StorageContext BuildContextWithFields(IReadOnlyList<StorageIndexFieldInputModel> fields)
+        {
+            return new StorageContext
+            {
+                DefaultDbAlias = "db",
+                Usuario = "usr",
+                UsuarioId = 136,
+                RequestId = "REQ-001",
+                NombreGabinete = "RADICACION",
+                RutaTemporalId = "usr_136",
+                NombreDocumento = "respuesta.pdf",
+                ArchivosTemporales = new[] { "af_1.pdf" },
+                Command = new AlmacenarDocumentoCommand
+                {
+                    NombreGabinete = "RADICACION",
+                    RutaTemporalId = "usr_136",
+                    NombreDocumento = "respuesta.pdf",
+                    RequestId = "REQ-001",
+                    StorageCamposIndexacion = fields
+                }
+            };
+        }
+
+        private static StorageCabinetIndexResolution BuildResolution(params StorageCabinetIndexField[] fields)
+        {
+            return new StorageCabinetIndexResolution
+            {
+                ProviderName = "RADICACION",
+                ProviderVersion = "1.0.0",
+                CabinetName = "RADICACION",
+                SourceModule = "RADICACION",
+                Fields = fields
             };
         }
 

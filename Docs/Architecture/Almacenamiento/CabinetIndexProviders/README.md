@@ -43,6 +43,15 @@ Para los campos que el provider gobierna, prevalece el valor resuelto por el pro
 El resultado final siempre se normaliza en StorageContext.EffectiveCamposIndexacion.
 ```
 
+Decision de ownership por campo:
+
+```text
+La prevalencia provider-wins no es una regla global ciega.
+Cada conflicto se resuelve con StorageCabinetIndexProviders:Providers[*].FieldOwnership.
+RADICACION protege ID_TIPODOCUMENTO, TIPODOCUMENTO, IdTipoDocumento y NombreTipoDocumento como FrontendOwned.
+Los campos de area, serie y subserie de RADICACION usan ProviderOwnedWhenSourceExists.
+```
+
 El resto del StorageEngine debe operar sobre los campos efectivos, incluyendo validacion de gabinete, `StorageDocumentMetadataAnalyzer`, XML, inventario, workflow log e insercion dinamica.
 
 ## Documentos
@@ -52,6 +61,7 @@ El resto del StorageEngine debe operar sobre los campos efectivos, incluyendo va
 | `Architecture/` | Documentos base de arquitectura, requerimientos y diagramas. |
 | `Prompts/` | Prompts generales de implementacion de Cabinet Index Providers. |
 | `Prompts-Radicacion/` | Prompts de implementacion para el primer provider RADICACION y reglas TRD. |
+| `Tickets/SCRUMCORE-281/` | Matriz y diagrama de ownership merge para campos gobernados RADICACION. |
 
 ## Regla critica
 
