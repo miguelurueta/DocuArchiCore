@@ -112,5 +112,5 @@
 ## 11. Publish
 
 - [x] 11.1 Confirmar PR composition strategy final en `design.md` si la implementacion real cambia los repos impactados.
-- [ ] 11.2 Ejecutar `opsxj:orchestrate:publish` solo con OpenSpec valido, tests verdes y architecture review vigente.
-- [ ] 11.3 Entregar archivos modificados por repo, pruebas ejecutadas, documentacion creada/actualizada, riesgos residuales y justificacion E2E.
+- [x] 11.2 Ejecutar `opsxj:orchestrate:publish` solo con OpenSpec valido, tests verdes y architecture review vigente.
+- [x] 11.3 Entregar archivos modificados por repo, pruebas ejecutadas, documentacion creada/actualizada, riesgos residuales y justificacion E2E.
