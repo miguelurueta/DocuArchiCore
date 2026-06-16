@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-280-trd-provider-radicacion",
+  "issueKey": "SCRUM-280",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-16T02:22:11Z",
+  "reviewedBy": "Codex",
+  "commitSha": "4c86f19a7f9f9fb01f98474d2cd428de5ef271f3",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": false,
+  "e2eEvidence": null,
+  "scopeValidation": {
+    "apiChanged": false,
+    "publicDtosChanged": false,
+    "swaggerChanged": false,
+    "sqlChanged": false,
+    "repositoriesChanged": false,
+    "programCsChanged": false,
+    "storageEngineDiChanged": true,
+    "internalProviderChanged": true
+  },
+  "validations": [
+    {
+      "command": "openspec.cmd validate scrum-280-trd-provider-radicacion --strict",
+      "result": "passed"
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln --no-restore",
+      "result": "passed"
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RadicacionCabinetIndexProvider|FullyQualifiedName~RadicacionDependencyInjection|FullyQualifiedName~CabinetIndexContractAndFlow\"",
+      "result": "passed",
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    }
+  ]
+}
