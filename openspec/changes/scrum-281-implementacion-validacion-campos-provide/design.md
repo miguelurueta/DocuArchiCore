@@ -283,16 +283,15 @@ Reason: implementation likely spans service/model satellites plus coordinator te
 
 Final integration PR: coordinator PR validates OpenSpec, tests and documentation after satellite implementation PRs exist.
 
-Full reconstruct policy: run reconstruct/check only before publish if satellite implementation diffs exist.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Models | compatible model/policy support if required | build + focused tests | none | no API/JSON break |
-| 2 | MiApp.Services | merge, ownership and validation behavior | build + CabinetIndexProviders tests | MiApp.Models if changed | tests green |
-| 3 | DocuArchi.Api | DI modular registration only if required | build + DI tests | MiApp.Services if changed | no controller/endpoint diff |
-| 4 | DocuArchiCore | OpenSpec, tests and docs | OpenSpec strict + focused tests | implementation PRs | architecture review passed |
+| 1 | MiApp.Services | implementation | repo_build | none | CabinetIndexProviders tests green |
+| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | no controller or endpoint drift |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api | OpenSpec, tests, docs and architecture review passed |
 
 ## Architecture Review Gate
 
