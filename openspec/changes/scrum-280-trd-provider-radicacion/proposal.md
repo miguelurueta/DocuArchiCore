@@ -62,10 +62,11 @@ Strategy: `multi_repo_compatible_sequence`
 
 Rationale:
 
+- `MiApp.Models` agrega el contrato interno minimo para transportar `DefaultDbAlias`.
 - `MiApp.Services` contiene el provider y la validacion runtime.
 - `DocuArchi.Api` registra el provider en DI modular.
 - `DocuArchiCore` contiene OpenSpec, documentacion y pruebas.
-- `MiApp.Models`, `MiApp.Repository` y `MiApp.DTOs` no deben cambiar salvo hallazgo bloqueante.
+- `MiApp.Repository` y `MiApp.DTOs` no deben cambiar.
 
 Final integration PR: `DocuArchiCore`
 
@@ -75,6 +76,7 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Services | implementation | repo_build + focal_tests | SCRUM-279 merged | Provider compila y tests provider pasan |
-| 2 | DocuArchi.Api | implementation | architecture_guard | MiApp.Services | DI modular sin Program.cs directo |
-| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api | OpenSpec, docs, tests y evidencia arquitectonica |
+| 1 | MiApp.Models | implementation | repo_build | SCRUM-279 merged | Contexto interno compila sin DTO/SQL/API |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Models | Provider compila y tests provider pasan en final integration |
+| 3 | DocuArchi.Api | implementation | architecture_guard | MiApp.Services | DI modular sin Program.cs directo |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Services, DocuArchi.Api | OpenSpec, docs, tests y evidencia arquitectonica |
