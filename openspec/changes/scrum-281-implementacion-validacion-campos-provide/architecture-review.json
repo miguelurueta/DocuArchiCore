@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-281-implementacion-validacion-campos-provide",
+  "issueKey": "SCRUM-281",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-16T14:05:11.9667662Z",
+  "reviewedBy": "Codex",
+  "commitSha": "6b4570ed7471be5192f0890c2dfa7644c441de3f",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": false,
+  "e2eEvidence": null,
+  "scopeValidation": {
+    "controllersChanged": false,
+    "swaggerChanged": false,
+    "publicJsonContractChanged": false,
+    "dtoChanged": false,
+    "repositoryChanged": false,
+    "sqlOrPersistenceChanged": false,
+    "programCsDiChanged": false,
+    "serviceLayerChanged": true,
+    "configurationChanged": true,
+    "testsChanged": true,
+    "documentationChanged": true,
+    "notes": [
+      "Runtime changes are limited to CabinetIndexEffectiveFieldsService in MiApp.Services.",
+      "RADICACION field ownership is configured through StorageCabinetIndexProviders policy in DocuArchi.Api appsettings.json.",
+      "No controller, endpoint, Swagger, public DTO/JSON, repository, SQL, persistence or Program.cs DI drift was introduced.",
+      "E2E is not required because the change stays internal to Cabinet Index Providers merge/validation behavior."
+    ]
+  },
+  "multiRepoCommits": [
+    {
+      "repository": "MiApp.Services",
+      "commitSha": "495f401ffefea6f757dda7e06714df2e0710e127",
+      "scope": "Cabinet index effective field merge validation and observability"
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "commitSha": "4c174f862a16b372c69d7ddd51f0abae274e157d",
+      "scope": "RADICACION field ownership configuration"
+    },
+    {
+      "repository": "DocuArchiCore",
+      "commitSha": "6b4570ed7471be5192f0890c2dfa7644c441de3f",
+      "scope": "OpenSpec refinement, focused tests, documentation, architecture review evidence, task closure and PR composition strategy"
+    }
+  ],
+  "validations": [
+    {
+      "command": "openspec.cmd validate scrum-281-implementacion-validacion-campos-provide --strict",
+      "status": "passed",
+      "notes": "OpenSpec validation passed; PostHog telemetry flush emitted network errors after the validation result because network access is restricted."
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln",
+      "status": "passed",
+      "notes": "Build passed with existing warnings and 0 errors."
+    },
+    {
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~CabinetIndexProviders\"",
+      "status": "passed",
+      "notes": "Focused CabinetIndexProviders suite passed: 33/33 tests."
+    }
+  ]
+}
