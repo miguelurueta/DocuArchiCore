@@ -84,5 +84,5 @@
 
 ## 11. Publicacion
 
-- [ ] 11.1 Ejecutar `opsxj:orchestrate:publish` solo con revision arquitectonica aprobada y vigente.
-- [ ] 11.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+- [x] 11.1 Ejecutar `opsxj:orchestrate:publish` solo con revision arquitectonica aprobada y vigente.
+- [x] 11.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
