@@ -31,6 +31,11 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                 descriptor.ServiceType == typeof(IRadicacionDocumentoOrigenIndexRepository)
                 && descriptor.ImplementationType == typeof(RadicacionDocumentoOrigenIndexRepository)
                 && descriptor.Lifetime == ServiceLifetime.Scoped);
+
+            Assert.Contains(services, descriptor =>
+                descriptor.ServiceType == typeof(MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.CabinetIndexProviders.IStorageCabinetIndexProvider)
+                && descriptor.ImplementationType == typeof(RadicacionCabinetIndexProvider)
+                && descriptor.Lifetime == ServiceLifetime.Scoped);
         }
     }
 }

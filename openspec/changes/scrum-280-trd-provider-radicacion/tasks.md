@@ -21,40 +21,40 @@
 
 ## 4. Implementacion Por Repo
 
-- [ ] 4.1 Confirmar que no aplica Controller nuevo en `DocuArchi.Api`.
-- [ ] 4.2 Confirmar que no aplica DTO publico nuevo en `MiApp.DTOs`.
-- [ ] 4.3 Confirmar que no aplica Model nuevo en `MiApp.Models` salvo hallazgo de contrato interno faltante.
-- [ ] 4.4 Crear `RadicacionCabinetIndexProvider` en `MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/Radicacion/`.
-- [ ] 4.5 Consumir `IRadicacionCabinetIndexSourceService` sin SQL ni repositories directos.
-- [ ] 4.6 Implementar prioridad expediente -> documento origen -> seed fallback.
-- [ ] 4.7 Preservar `ID_TIPODOCUMENTO` y `TIPODOCUMENTO` desde frontend.
-- [ ] 4.8 Implementar runtime validation y warnings no bloqueantes.
-- [ ] 4.9 Confirmar que no se crean repositories ni SQL en `MiApp.Repository`.
-- [ ] 4.10 Registrar provider en `DocuArchi.Api/Infrastructure/DependencyInjection/StorageServiceCollectionExtensions.cs`.
-- [ ] 4.11 Confirmar que no se agregan registros directos en `Program.cs`.
+- [x] 4.1 Confirmar que no aplica Controller nuevo en `DocuArchi.Api`.
+- [x] 4.2 Confirmar que no aplica DTO publico nuevo en `MiApp.DTOs`.
+- [x] 4.3 Confirmar que no aplica Model nuevo en `MiApp.Models` salvo hallazgo de contrato interno faltante.
+- [x] 4.4 Crear `RadicacionCabinetIndexProvider` en `MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/Radicacion/`.
+- [x] 4.5 Consumir `IRadicacionCabinetIndexSourceService` sin SQL ni repositories directos.
+- [x] 4.6 Implementar prioridad expediente -> documento origen -> seed fallback.
+- [x] 4.7 Preservar `ID_TIPODOCUMENTO` y `TIPODOCUMENTO` desde frontend.
+- [x] 4.8 Implementar runtime validation y warnings no bloqueantes.
+- [x] 4.9 Confirmar que no se crean repositories ni SQL en `MiApp.Repository`.
+- [x] 4.10 Registrar provider en `DocuArchi.Api/Infrastructure/DependencyInjection/StorageServiceCollectionExtensions.cs`.
+- [x] 4.11 Confirmar que no se agregan registros directos en `Program.cs`.
 
 ## 5. Documentacion Tecnica
 
-- [ ] 5.1 Crear documentacion en `Docs/GestorDocumental/AlmacenamientoDocumental/Core/SCRUM-280-trd-provider-radicacion/`.
-- [ ] 5.2 Crear `01-Resumen.md`.
-- [ ] 5.3 Crear `02-Cambios-Tecnicos.md`.
-- [ ] 5.4 Crear `03-Funciones.md`.
-- [ ] 5.5 Crear `04-Contratos.md`.
-- [ ] 5.6 Crear `05-Runtime-Validation.md`.
-- [ ] 5.7 Crear `06-Pruebas.md`.
-- [ ] 5.8 Crear `07-Observabilidad.md`.
-- [ ] 5.9 Crear `08-Changelog.md`.
-- [ ] 5.10 Documentar que no se ejecuta E2E si no se toca API ni flujo end-to-end.
+- [x] 5.1 Crear documentacion en `Docs/GestorDocumental/AlmacenamientoDocumental/Core/SCRUM-280-trd-provider-radicacion/`.
+- [x] 5.2 Crear `01-Resumen.md`.
+- [x] 5.3 Crear `02-Cambios-Tecnicos.md`.
+- [x] 5.4 Crear `03-Funciones.md`.
+- [x] 5.5 Crear `04-Contratos.md`.
+- [x] 5.6 Crear `05-Runtime-Validation.md`.
+- [x] 5.7 Crear `06-Pruebas.md`.
+- [x] 5.8 Crear `07-Observabilidad.md`.
+- [x] 5.9 Crear `08-Changelog.md`.
+- [x] 5.10 Documentar que no se ejecuta E2E si no se toca API ni flujo end-to-end.
 
 ## 6. Pruebas
 
-- [ ] 6.1 Ejecutar `openspec.cmd validate scrum-280-trd-provider-radicacion --strict`.
-- [ ] 6.2 Ejecutar `dotnet build DocuArchiCore.sln`.
-- [ ] 6.3 Ejecutar tests unitarios/focales de `RadicacionCabinetIndexProvider`.
-- [ ] 6.4 Ejecutar tests de document type frontend-owned.
-- [ ] 6.5 Ejecutar tests de runtime validation.
-- [ ] 6.6 Ejecutar tests DI si se registra provider.
-- [ ] 6.7 Confirmar que no aplican contract/controller tests porque no cambia API/DTO/JSON.
+- [x] 6.1 Ejecutar `openspec.cmd validate scrum-280-trd-provider-radicacion --strict`.
+- [x] 6.2 Ejecutar `dotnet build DocuArchiCore.sln`.
+- [x] 6.3 Ejecutar tests unitarios/focales de `RadicacionCabinetIndexProvider`.
+- [x] 6.4 Ejecutar tests de document type frontend-owned.
+- [x] 6.5 Ejecutar tests de runtime validation.
+- [x] 6.6 Ejecutar tests DI si se registra provider.
+- [x] 6.7 Confirmar que no aplican contract/controller tests porque no cambia API/DTO/JSON.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
