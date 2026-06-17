@@ -1,0 +1,61 @@
+{
+  "runId": "scrum-282-storage-radicacion-provider-specific-external",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "SCRUM-282 E2E: fuerza ProviderSpecificExternalStrategy usando RadicadoExterno real.",
+    "RadicadoExterno=S002193503 existe en ra_relacion_radicado_externo_expediente y resuelve IdExpediente=573.",
+    "CamposIndexacion queda vacio: los campos del indice y el expediente estructurado deben salir del provider."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "small.pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "ESAL",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "SCRUM-282 provider RADICACION externo ESAL",
+    "RequestId": "scrum-282-radicacion-provider-external-{{rutaTemporalId}}",
+    "Documentos": [
+      {
+        "IdDocumento": "15416",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "small.pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "CamposIndexacion": [],
+    "Inventario": {
+      "IdUsuarioGestion": 169,
+      "IdEmpresa": 1,
+      "Radicado": "S002189729",
+      "FechaElaboracion": "2026-04-20"
+    },
+    "Trd": {
+      "IdArea": 49,
+      "IdSerie": 5,
+      "IdSubSerie": 9,
+      "IdTipoDocumento": 43,
+      "NombreTipoDocumento": "Comprobante De Egreso"
+    },
+    "CabinetIndexSeed": {
+      "SourceModule": "RADICACION",
+      "ProviderKey": "RADICACION",
+      "Version": "1.0.0",
+      "Payload": {
+        "ModoResolucion": "RadicadoExterno",
+        "ProveedorExterno": "SII",
+        "RadicadoExterno": "S002189729"
+      }
+    },
+    "Expediente": {
+      "IdClaseDocumento": 10,
+      "ClaseDocumento": "DOCUMENTO DIGITALIZADO"
+    },
+    "NumeroPaginasDeclaradas": 1
+  },
+  "payloadOverrides": {}
+}

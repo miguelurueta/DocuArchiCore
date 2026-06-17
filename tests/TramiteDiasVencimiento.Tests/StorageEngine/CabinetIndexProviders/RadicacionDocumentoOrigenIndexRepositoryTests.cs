@@ -24,6 +24,10 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                 Column("NOMBRESERIE"),
                 Column("ID_SUB_SERIE"),
                 Column("NOMBRESUBSERIE"),
+                Column("ID_EXPEDIENTE"),
+                Column("ID_CLASE_DOCUMENTO"),
+                Column("CLASEDOCUMENTO"),
+                Column("FECHAELABORACION"),
                 Column("ID_TIPODOCUMENTO")
             ]);
             var sut = new RadicacionDocumentoOrigenIndexRepository(engine, metadata);
@@ -35,14 +39,22 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                 Set(row, "NombreSerie", "Serie Central");
                 Set(row, "IdSubSerie", 30);
                 Set(row, "NombreSubSerie", "Subserie Central");
+                Set(row, "IdExpediente", 77L);
+                Set(row, "IdClaseDocumento", 8);
+                Set(row, "ClaseDocumento", "Respuesta");
+                Set(row, "FechaElaboracion", "2026-04-20");
             });
 
             var result = await sut.TryGetTrdHeredableAsync("RAD_ENTRADA", 991, "DA");
 
             Assert.Equal(RadicacionCabinetIndexSourceStatus.Found, result.Status);
             Assert.Equal(10, result.IdArea);
+            Assert.Equal(77L, result.IdExpediente);
             Assert.Equal(20, result.IdSerie);
             Assert.Equal(30, result.IdSubSerie);
+            Assert.Equal("8", result.IndexFields["ID_CLASE_DOCUMENTO"]);
+            Assert.Equal("Respuesta", result.IndexFields["CLASEDOCUMENTO"]);
+            Assert.Equal("2026-04-20", result.IndexFields["FECHAELABORACION"]);
             Assert.Equal("RAD_ENTRADA", engine.LastOptions!.TableName);
             Assert.Equal(991L, engine.LastOptions.Filters["ID"]);
             Assert.Contains(result.Warnings, warning => warning.Contains("TIPODOCUMENTO"));
@@ -118,6 +130,20 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             public int PhysicalColumnCalls { get; private set; }
 
             public Task<IReadOnlyList<MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Gabinete.GabineteFieldMetadata>> GetFieldsAsync(
+                string nombreGabinete,
+                string alias)
+            {
+                throw new NotSupportedException();
+            }
+
+            public Task<IReadOnlyList<MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Gabinete.GabineteFieldMetadata>> GetIndexableFieldsAsync(
+                string nombreGabinete,
+                string alias)
+            {
+                throw new NotSupportedException();
+            }
+
+            public Task<IReadOnlyList<MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Gabinete.GabineteFieldMetadata>> GetVisibleFieldsAsync(
                 string nombreGabinete,
                 string alias)
             {

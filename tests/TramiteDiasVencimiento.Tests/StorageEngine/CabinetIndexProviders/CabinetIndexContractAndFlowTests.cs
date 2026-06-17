@@ -26,6 +26,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Xml;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.CabinetIndexProviders;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Exceptions;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.CabinetIndexProviders;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Metadata;
 using MiApp.Services.Service.Mapping.GestorDocumental.AlmacenamientoDocumental;
 using Xunit;
 
@@ -95,6 +96,22 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             Assert.Equal(7788, result.CommonContext.StorageAnexoRespuesta!.IdRespuestaRadicado);
             Assert.True(result.SpecializedPayload!.Value.TryGetProperty("IdDocumentoOrigen", out _));
             Assert.False(result.SpecializedPayload!.Value.TryGetProperty("IdRespuestaRadicado", out _));
+        }
+
+        [Fact]
+        public void SeedValidation_ShouldAllowProviderSpecificExternalPayload()
+        {
+            var context = BuildContext(new CabinetIndexSeedEnvelope
+            {
+                SourceModule = "RADICACION",
+                ProviderKey = "RADICACION",
+                Version = "1.0.0",
+                Payload = Payload("""{ "ModoResolucion": "RadicadoExterno", "ProveedorExterno": "SII", "RadicadoExterno": "S002193503", "MatriculaSII": "453942" }""")
+            });
+            var policy = new StorageCabinetIndexPolicyResolver(BuildPolicyCatalog()).Resolve(context);
+            var sut = new CabinetIndexSeedEnvelopeValidationService();
+
+            sut.Validate(context, policy);
         }
 
         [Fact]
@@ -356,7 +373,115 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             Assert.Null(context.CabinetIndexResolution);
         }
 
-        private static CabinetIndexResolutionPoint BuildResolutionPoint(IReadOnlyList<IStorageCabinetIndexProvider> providers)
+        [Fact]
+        public void PolicyCatalog_WithDuplicatePolicy_ShouldFailFast()
+        {
+            var catalog = new StorageCabinetIndexProviderPolicyCatalog(Options.Create(new CabinetIndexProviderCatalogOptions
+            {
+                Providers =
+                [
+                    new CabinetIndexProviderPolicyOptions
+                    {
+                        ProviderKey = "RADICACION",
+                        ProviderName = "RADICACION",
+                        ProviderVersion = "1.0.0"
+                    },
+                    new CabinetIndexProviderPolicyOptions
+                    {
+                        ProviderKey = "RADICACION",
+                        ProviderName = "RADICACION",
+                        ProviderVersion = "1.0.0"
+                    }
+                ]
+            }));
+
+            var ex = Assert.Throws<StorageValidationException>(() => catalog.Resolve("RADICACION", "1.0.0"));
+
+            Assert.Contains(ex.Errors, e => e.Code == CabinetIndexErrorCatalog.PolicyAmbiguous);
+        }
+
+        [Fact]
+        public void ProviderResolver_WithDuplicateProvider_ShouldFailFast()
+        {
+            var resolver = new StorageCabinetIndexProviderResolver(new IStorageCabinetIndexProvider[]
+            {
+                new FakeCabinetIndexProvider(),
+                new FakeCabinetIndexProvider()
+            });
+
+            var ex = Assert.Throws<StorageValidationException>(() => resolver.Resolve(new StorageCabinetIndexProviderPolicy
+            {
+                ProviderKey = "RADICACION",
+                ProviderName = "RADICACION",
+                ProviderVersion = "1.0.0"
+            }));
+
+            Assert.Contains(ex.Errors, e => e.Code == CabinetIndexErrorCatalog.ProviderDuplicated);
+        }
+
+        [Fact]
+        public async Task ResolutionPoint_WhenProviderReturnsNull_ShouldFailBeforeStorage()
+        {
+            var context = BuildContext(new CabinetIndexSeedEnvelope
+            {
+                SourceModule = "RADICACION",
+                ProviderKey = "RADICACION",
+                Version = "1.0.0",
+                Payload = Payload("""{ "ModoResolucion": "RespuestaRadicado" }""")
+            });
+            var sut = BuildResolutionPoint([new NullCabinetIndexProvider()]);
+
+            var ex = await Assert.ThrowsAsync<StorageValidationException>(() => sut.ResolveAsync(context));
+
+            Assert.Contains(ex.Errors, e => e.Code == CabinetIndexErrorCatalog.EffectiveFieldsInvalid);
+            Assert.Null(context.CabinetIndexResolution);
+        }
+
+        [Fact]
+        public async Task ResolutionPoint_WhenProviderReturnsIncompleteResolution_ShouldFailBeforeStorage()
+        {
+            var context = BuildContext(new CabinetIndexSeedEnvelope
+            {
+                SourceModule = "RADICACION",
+                ProviderKey = "RADICACION",
+                Version = "1.0.0",
+                Payload = Payload("""{ "ModoResolucion": "RespuestaRadicado" }""")
+            });
+            var sut = BuildResolutionPoint([new IncompleteCabinetIndexProvider()]);
+
+            var ex = await Assert.ThrowsAsync<StorageValidationException>(() => sut.ResolveAsync(context));
+
+            Assert.Contains(ex.Errors, e => e.Code == CabinetIndexErrorCatalog.EffectiveFieldsInvalid);
+            Assert.Null(context.CabinetIndexResolution);
+        }
+
+        [Fact]
+        public async Task ResolutionPoint_ShouldSkipProviderOnlyFieldsNotPresentInTargetMetadata()
+        {
+            var context = BuildContext(new CabinetIndexSeedEnvelope
+            {
+                SourceModule = "RADICACION",
+                ProviderKey = "RADICACION",
+                Version = "1.0.0",
+                Payload = Payload("""{ "ModoResolucion": "RespuestaRadicado" }""")
+            });
+            var provider = new MultiFieldCabinetIndexProvider(
+                new StorageCabinetIndexField { LogicalName = "RADICADO_ORIGEN", Value = "2026-000123" },
+                new StorageCabinetIndexField { LogicalName = "CAMPO_NO_DESTINO", Value = "no debe persistir" });
+            var sut = BuildResolutionPoint(
+                [provider],
+                ["ID_TIPODOCUMENTO", "TIPODOCUMENTO", "RADICADO_ORIGEN"]);
+
+            await sut.ResolveAsync(context);
+
+            Assert.Contains(context.StorageEffectiveCamposIndexacion, f => f.NombreCampo == "RADICADO_ORIGEN");
+            Assert.DoesNotContain(context.StorageEffectiveCamposIndexacion, f => f.NombreCampo == "CAMPO_NO_DESTINO");
+            Assert.DoesNotContain(context.CabinetIndexResolution!.Fields, f => f.LogicalName == "CAMPO_NO_DESTINO");
+        }
+
+        private static CabinetIndexResolutionPoint BuildResolutionPoint(
+            IReadOnlyList<IStorageCabinetIndexProvider> providers,
+            IReadOnlyList<string>? metadataFields = null)
         {
             return new CabinetIndexResolutionPoint(
                 NullLogger<CabinetIndexResolutionPoint>.Instance,
@@ -365,7 +490,8 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                 new StorageCabinetIndexPolicyResolver(BuildPolicyCatalog()),
                 new StorageCabinetIndexProviderResolver(providers),
                 new CabinetIndexValidationService(),
-                new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy()));
+                new CabinetIndexEffectiveFieldsService(new CabinetIndexFieldOwnershipPolicy()),
+                new FakeStorageGabineteMetadataProvider(metadataFields ?? ["ID_TIPODOCUMENTO", "TIPODOCUMENTO", "RADICADO_ORIGEN"]));
         }
 
         private static StorageContext BuildContext(CabinetIndexSeedEnvelope? seed = null)
@@ -441,7 +567,13 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                             "ModoResolucion",
                             "IdDocumentoOrigen",
                             "NombreGabineteOrigen",
-                            "IdImagenOrigen"
+                            "IdImagenOrigen",
+                            "ProveedorExterno",
+                            "proveedorExterno",
+                            "MatriculaSII",
+                            "matriculaSii",
+                            "RadicadoExterno",
+                            "radicadoExterno"
                         ],
                         ForbiddenCommonProperties =
                         [
@@ -539,6 +671,86 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                             Value = context.CommonContext.StorageInventario?.Radicado
                         }
                     }
+                });
+            }
+        }
+
+        private sealed class MultiFieldCabinetIndexProvider : IStorageCabinetIndexProvider
+        {
+            private readonly IReadOnlyList<StorageCabinetIndexField> _fields;
+
+            public MultiFieldCabinetIndexProvider(params StorageCabinetIndexField[] fields)
+            {
+                _fields = fields;
+            }
+
+            public string ProviderName => "RADICACION";
+            public string ProviderVersion => "1.0.0";
+            public string SupportedProviderKey => "RADICACION";
+
+            public Task<StorageCabinetIndexResolution> BuildAsync(CabinetIndexProviderExecutionContext context)
+            {
+                return Task.FromResult(new StorageCabinetIndexResolution
+                {
+                    ProviderName = ProviderName,
+                    ProviderVersion = ProviderVersion,
+                    CabinetName = context.CommonContext.NombreGabinete,
+                    SourceModule = context.SourceModule ?? "RADICACION",
+                    Fields = _fields
+                });
+            }
+        }
+
+        private sealed class FakeStorageGabineteMetadataProvider : IStorageGabineteMetadataProvider
+        {
+            private readonly IReadOnlyList<GabineteFieldMetadata> _fields;
+
+            public FakeStorageGabineteMetadataProvider(IReadOnlyList<string> fieldNames)
+            {
+                _fields = fieldNames
+                    .Select(name => new GabineteFieldMetadata
+                    {
+                        FieldName = name,
+                        DeclaredType = "VARCHAR",
+                        NormalizedType = "VARCHAR",
+                        IsPhysicalColumnPresent = true
+                    })
+                    .ToList();
+            }
+
+            public Task<IReadOnlyList<GabineteFieldMetadata>> GetFieldsAsync(string nombreGabinete, string defaultDbAlias)
+            {
+                return Task.FromResult(_fields);
+            }
+        }
+
+        private sealed class NullCabinetIndexProvider : IStorageCabinetIndexProvider
+        {
+            public string ProviderName => "RADICACION";
+            public string ProviderVersion => "1.0.0";
+            public string SupportedProviderKey => "RADICACION";
+
+            public Task<StorageCabinetIndexResolution> BuildAsync(CabinetIndexProviderExecutionContext context)
+            {
+                return Task.FromResult<StorageCabinetIndexResolution>(null!);
+            }
+        }
+
+        private sealed class IncompleteCabinetIndexProvider : IStorageCabinetIndexProvider
+        {
+            public string ProviderName => "RADICACION";
+            public string ProviderVersion => "1.0.0";
+            public string SupportedProviderKey => "RADICACION";
+
+            public Task<StorageCabinetIndexResolution> BuildAsync(CabinetIndexProviderExecutionContext context)
+            {
+                return Task.FromResult(new StorageCabinetIndexResolution
+                {
+                    ProviderName = "RADICACION",
+                    ProviderVersion = "1.0.0",
+                    CabinetName = context.CommonContext.NombreGabinete,
+                    SourceModule = "RADICACION",
+                    Fields = []
                 });
             }
         }

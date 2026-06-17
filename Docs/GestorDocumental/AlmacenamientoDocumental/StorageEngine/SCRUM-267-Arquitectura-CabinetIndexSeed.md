@@ -113,10 +113,10 @@ sequenceDiagram
 
     Front->>Api: POST /almacenamiento
     Api->>UseCase: AlmacenarDocumentoRequest
-    UseCase->>Orch: StorageContext
-    Orch->>RP: ResolveAsync(context)
+    UseCase->>UseCase: BuildStorageContext
+    UseCase->>RP: ResolveAsync(context)
     alt Sin CabinetIndexSeed
-        RP-->>Orch: EffectiveCamposIndexacion desde request
+        RP-->>UseCase: EffectiveCamposIndexacion desde request
     else Con CabinetIndexSeed
         RP->>RP: Validate envelope
         RP->>Policy: Resolve policy
@@ -126,8 +126,9 @@ sequenceDiagram
         RP->>Provider: BuildAsync(context)
         Provider-->>RP: StorageCabinetIndexResolution
         RP->>RP: Validate resolution + ownership merge
-        RP-->>Orch: CabinetIndexResolution + EffectiveCamposIndexacion
+        RP-->>UseCase: CabinetIndexResolution + EffectiveCamposIndexacion
     end
+    UseCase->>Orch: StorageContext enriquecido
     Orch->>Validation: ValidateAsync(context)
     Orch->>Tx: ExecuteAsync(context)
 ```
@@ -156,3 +157,6 @@ especializados que no existan en el contrato comun, por ejemplo:
 Queda prohibido duplicar en payload campos comunes como `IdRespuestaRadicado`,
 `IdTipoDocumento`, `NombreTipoDocumento`, `IdExpediente`, `IdTareaWorkflow` o
 `IdRutaWorkflow`.
+
+La integracion concreta de RADICACION quedo formalizada en SCRUM-282. Ver:
+`Docs/GestorDocumental/AlmacenamientoDocumental/Core/ProviderRadicacion/SCRUM-282-integracion-provider-radicacion/Integracion-Frontend/README.md`.
