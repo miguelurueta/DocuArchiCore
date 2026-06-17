@@ -172,4 +172,4 @@
 - [x] 17.5 Validar y publicar el puente de `MiApp.Repository`, rerun CI de PR #106 y mergear solo si queda verde.
 - [x] 17.6 Rerun CI de `MiApp.Services` PR #186 despues de mergear Repository y mergear solo si queda verde.
 - [x] 17.7 Rerun CI de `DocuArchi.Api` PR #143 despues de mergear Services/Repository y mergear solo si queda verde.
-- [ ] 17.8 Crear o actualizar follow-up coordinador en `DocuArchiCore` con estado real, full reconstruct final y ejecutar `opsxj:orchestrate:archive`.
+- [x] 17.8 Crear o actualizar follow-up coordinador en `DocuArchiCore` con estado real, full reconstruct final y ejecutar `opsxj:orchestrate:archive`.
