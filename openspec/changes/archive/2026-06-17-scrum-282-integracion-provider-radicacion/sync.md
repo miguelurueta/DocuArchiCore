@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-282`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | registro DI/configuracion de integracion RADICACION provider | done | https://github.com/miguelurueta/DocuArchi.Api/pull/143 | n/a | merged |
-| DocuArchiCore | yes | implementation_required | orquestador OpenSpec, documentacion, evidencia E2E y cierre final multi-repo | done | https://github.com/miguelurueta/DocuArchiCore/pull/363 | pending | merged_premature_followup_required |
+| DocuArchiCore | yes | implementation_required | orquestador OpenSpec, documentacion, evidencia E2E y cierre final multi-repo | done | https://github.com/miguelurueta/DocuArchiCore/pull/363; https://github.com/miguelurueta/DocuArchiCore/pull/364 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | trazabilidad documentada en ProviderRadicacion; sin diff funcional para publish | n/a | n/a | n/a | n_a |
@@ -44,7 +44,7 @@ Ordered merge plan:
 2. `MiApp.Repository` bridge PR #106: merged after compatibility bridge and green CI.
 3. `MiApp.Services` consumer PR #186: merged after Repository reached main and green CI.
 4. `DocuArchi.Api` consumer PR #143: merged after Services/Repository reached main and green CI.
-5. `DocuArchiCore` final integration follow-up: validate OpenSpec, docs, E2E evidence and archive only after all satellite PRs are merged.
+5. `DocuArchiCore` final integration follow-up PR #364: merged after all satellite PRs reached main.
 
 `DocuArchiCore` PR #363 was merged before the satellite sequence was closed. That PR is treated as premature coordinator evidence; a follow-up coordinator commit/PR is required before archive so `sync.md`, `design.md`, PR status and final reconstruct evidence match the real delivery.
 
