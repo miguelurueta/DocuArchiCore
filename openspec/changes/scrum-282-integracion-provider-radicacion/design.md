@@ -398,11 +398,11 @@ E2E in `Tools/e2e-agent/` is mandatory because this integrates RADICACION with s
 
 ## PR Composition Strategy
 
-Strategy: single_repo
+Strategy: multi_repo_compatible_sequence
 
-Reason: the final delivery for SCRUM-282 is coordinated from `DocuArchiCore`. The functional/provider implementation, OpenSpec artifacts, technical documentation, prompts, diagrams and E2E evidence are carried by the coordinator repo. `DocuArchi.Api`, `MiApp.Services`, `MiApp.DTOs`, `MiApp.Repository` and `MiApp.Models` remain traceability-only/no-code-change in `sync.md` for this publish/archive cycle, because no final PR evidence is required in those repos.
+Reason: implementation evidence proved that SCRUM-282 changes the RADICACION provider through the backend graph. `MiApp.Models` adds internal resolution models, `MiApp.Repository` adds/adjusts read-only legacy repositories, `MiApp.Services` integrates the provider and strategies before storage orchestration, `DocuArchi.Api` registers the integration, and `DocuArchiCore` carries OpenSpec, documentation, E2E evidence and final integration governance. The sequence must be compatible with `main` at every satellite PR; no PR may require companion branches to compile.
 
-Final integration PR: DocuArchiCore
+Final integration PR: DocuArchiCore coordinator follow-up after satellite PRs are merged
 
 Full reconstruct policy: final_pr_only
 
@@ -410,9 +410,15 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OpenSpec, docs, tests, mandatory E2E persistence evidence and architecture review passed |
+| 1 | MiApp.Models | bridge | repo_build | none | PR #76 merged and compiles against main |
+| 2 | MiApp.Repository | bridge | repo_build | MiApp.Models merged | PR #106 compiles against current MiApp.Services/main; compatibility bridge preserves the existing two-argument repository consumer |
+| 3 | MiApp.Services | consumer | repo_build | MiApp.Repository merged | PR #186 compiles against Repository/main and provider tests remain green |
+| 4 | DocuArchi.Api | consumer | repo_build | MiApp.Repository and MiApp.Services merged | PR #143 compiles with DI registration against main dependencies |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | all satellite PRs merged | OpenSpec, docs, tests, mandatory E2E persistence evidence, architecture review and full reconstruct passed |
 
-Traceability-only/no-code-change repositories are listed in `sync.md` and intentionally excluded from the PR Plan so `opsxj:orchestrate:archive` does not require empty implementation PRs.
+`MiApp.DTOs`, `DocuArchiCore.Abstractions` and `DocuArchiCore.Web` remain `no_code_change`. They stay in `sync.md` for explicit traceability and do not require empty PRs.
+
+Operational correction: `DocuArchiCore` PR #363 was merged before the satellite sequence was fully closed. That merge is retained as coordinator evidence, but archive must wait for a follow-up coordinator update that records the real multi-repo PR plan, satellite merge status and final reconstruct evidence.
 
 ## Architecture Review Gate
 
