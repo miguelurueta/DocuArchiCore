@@ -112,8 +112,8 @@
 
 ## 12. Publish
 
-- [ ] 12.1 Ejecutar `opsxj:orchestrate:publish` solo con OpenSpec valido, tests verdes, E2E obligatoria documentada y architecture review vigente.
-- [ ] 12.2 Entregar archivos modificados por repo, pruebas ejecutadas, documentacion creada/actualizada, riesgos residuales y justificacion E2E.
+- [x] 12.1 Ejecutar `opsxj:orchestrate:publish` solo con OpenSpec valido, tests verdes, E2E obligatoria documentada y architecture review vigente.
+- [x] 12.2 Entregar archivos modificados por repo, pruebas ejecutadas, documentacion creada/actualizada, riesgos residuales y justificacion E2E.
 
 ## 13. Legacy RADICACION Rework
 
