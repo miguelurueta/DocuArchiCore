@@ -398,9 +398,9 @@ E2E in `Tools/e2e-agent/` is mandatory because this integrates RADICACION with s
 
 ## PR Composition Strategy
 
-Strategy: coordinator_repo_with_traceability
+Strategy: single_repo
 
-Reason: the final delivery for SCRUM-282 is coordinated from `DocuArchiCore`. The functional/provider implementation, OpenSpec artifacts, technical documentation, prompts, diagrams and E2E evidence are carried by the coordinator repo. `DocuArchi.Api`, `MiApp.Services`, `MiApp.DTOs`, `MiApp.Repository` and `MiApp.Models` remain traceability-only/no-code-change for this publish/archive cycle, because the working diff and PR evidence are not required in those repos for the final coordinator delivery.
+Reason: the final delivery for SCRUM-282 is coordinated from `DocuArchiCore`. The functional/provider implementation, OpenSpec artifacts, technical documentation, prompts, diagrams and E2E evidence are carried by the coordinator repo. `DocuArchi.Api`, `MiApp.Services`, `MiApp.DTOs`, `MiApp.Repository` and `MiApp.Models` remain traceability-only/no-code-change in `sync.md` for this publish/archive cycle, because no final PR evidence is required in those repos.
 
 Final integration PR: DocuArchiCore
 
@@ -410,12 +410,9 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | implementation_required | full_reconstruct | none | OpenSpec, docs, tests, mandatory E2E persistence evidence and architecture review passed |
-| n/a | DocuArchi.Api | no_code_change | n/a | n/a | traceability documented in `sync.md`; no controller or endpoint PR |
-| n/a | MiApp.Services | no_code_change | n/a | n/a | traceability documented in `sync.md`; no service repo PR for this final coordinator flow |
-| n/a | MiApp.DTOs | no_code_change | n/a | n/a | traceability documented in `sync.md`; no public DTO contract PR |
-| n/a | MiApp.Repository | no_code_change | n/a | n/a | traceability documented in `sync.md`; no repository PR |
-| n/a | MiApp.Models | no_code_change | n/a | n/a | traceability documented in `sync.md`; no model PR |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OpenSpec, docs, tests, mandatory E2E persistence evidence and architecture review passed |
+
+Traceability-only/no-code-change repositories are listed in `sync.md` and intentionally excluded from the PR Plan so `opsxj:orchestrate:archive` does not require empty implementation PRs.
 
 ## Architecture Review Gate
 
