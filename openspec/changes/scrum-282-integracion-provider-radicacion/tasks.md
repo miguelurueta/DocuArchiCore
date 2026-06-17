@@ -162,3 +162,14 @@
 - [x] 16.2 Actualizar documentacion SCRUM-282 core con deuda tecnica cerrada, compatibilidad SQL sin `JSON_OBJECT`, warnings observables y matriz E2E.
 - [x] 16.3 Actualizar README/arquitectura Cabinet Index Providers con la regla: `VISIBLE=0` no impide llenado backend.
 - [x] 16.4 Regenerar o actualizar `architecture-review.json` despues de pruebas finales.
+
+## 17. Corrective Multi-Repo Closure
+
+- [x] 17.1 Releer `Docs/Architecture/DevWorkflow/` y `Docs/Architecture/MultiRepo/` para validar el flujo oficial multi-repo antes de mergear satelites restantes.
+- [x] 17.2 Corregir `sync.md` para declarar impacto real en `MiApp.Models`, `MiApp.Repository`, `MiApp.Services`, `DocuArchi.Api` y `DocuArchiCore`.
+- [x] 17.3 Corregir `design.md` para cambiar `single_repo` por `multi_repo_compatible_sequence` y registrar el PR plan real.
+- [x] 17.4 Aplicar puente compatible en `MiApp.Repository` para que PR #106 compile contra consumidores actuales en `main`.
+- [x] 17.5 Validar y publicar el puente de `MiApp.Repository`, rerun CI de PR #106 y mergear solo si queda verde.
+- [x] 17.6 Rerun CI de `MiApp.Services` PR #186 despues de mergear Repository y mergear solo si queda verde.
+- [x] 17.7 Rerun CI de `DocuArchi.Api` PR #143 despues de mergear Services/Repository y mergear solo si queda verde.
+- [ ] 17.8 Crear o actualizar follow-up coordinador en `DocuArchiCore` con estado real, full reconstruct final y ejecutar `opsxj:orchestrate:archive`.
