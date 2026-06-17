@@ -27,6 +27,9 @@ using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Naming;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Options;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Preindex;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation;
+using MiApp.Repository.DataAccess;
+using MiApp.Repository.Repositorio.GestorDocumental.AlmacenamientoDocumental.GabineteMetadata;
+using System.Data;
 using Moq;
 using Xunit;
 
@@ -320,6 +323,35 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
+        public async Task StorageGabineteMetadataRepository_ShouldNotFilterByVisible_WhenResolvingValidationMetadata()
+        {
+            var engine = new CapturingDapperCrudEngine();
+            var repository = new StorageGabineteMetadataRepository(engine);
+
+            await repository.GetIndexableFieldsAsync("RADICACION", "db");
+
+            Assert.NotNull(engine.MetadataQuery);
+            Assert.Equal("DETALLE_GABIENETE", engine.MetadataQuery!.TableName);
+            Assert.True(engine.MetadataQuery.Filters.ContainsKey("GABINETE"));
+            Assert.False(engine.MetadataQuery.Filters.ContainsKey("VISIBLE"));
+        }
+
+        [Fact]
+        public async Task StorageGabineteMetadataRepository_ShouldFilterByVisible_WhenResolvingUiMetadata()
+        {
+            var engine = new CapturingDapperCrudEngine();
+            var repository = new StorageGabineteMetadataRepository(engine);
+
+            await repository.GetVisibleFieldsAsync("RADICACION", "db");
+
+            Assert.NotNull(engine.MetadataQuery);
+            Assert.Equal("DETALLE_GABIENETE", engine.MetadataQuery!.TableName);
+            Assert.True(engine.MetadataQuery.Filters.ContainsKey("GABINETE"));
+            Assert.True(engine.MetadataQuery.Filters.ContainsKey("VISIBLE"));
+            Assert.Equal(1, engine.MetadataQuery.Filters["VISIBLE"]);
+        }
+
+        [Fact]
         public async Task StorageOptionsValidator_ShouldRequireInventario_WhenOptionApplies()
         {
             var resolver = new Mock<IStorageOptionsResolver>();
@@ -507,6 +539,38 @@ namespace TramiteDiasVencimiento.Tests
                     }
                 }
             };
+        }
+
+        private sealed class CapturingDapperCrudEngine : IDapperCrudEngine
+        {
+            public QueryOptions? MetadataQuery { get; private set; }
+
+            public Task<QueryResult<T>> GetAllAsync<T>(QueryOptions option) where T : class
+            {
+                if (option.TableName == "DETALLE_GABIENETE")
+                {
+                    MetadataQuery = option;
+                }
+
+                return Task.FromResult(new QueryResult<T>
+                {
+                    Success = true,
+                    ErrorMessage = "YES",
+                    Message = "YES",
+                    Data = new List<T>()
+                });
+            }
+
+            public QueryOptions CreateQuery() => new();
+            public Task<QueryResult<int>> InsertBeginTrandAsync<T>(QueryOptions option, T entity, string usuario, IDbConnection conn, IDbTransaction trans, bool returnKey = true, string keyName = "") => throw new NotSupportedException();
+            public Task<QueryResult<T>> GetAllBeginTransAsync<T>(QueryOptions option, IDbConnection conn, IDbTransaction trans, bool optionForUpdate) => throw new NotSupportedException();
+            public Task<QueryResult<bool>> UpdateBeginTransAsync(QueryOptions option, IDbConnection conn, IDbTransaction trans, string usuario) => throw new NotSupportedException();
+            public Task<QueryResult<int>> InsertAsync<T>(QueryOptions option, T entity, string usuario, bool returnKey = true) => throw new NotSupportedException();
+            public Task<QueryResult<int>> InsertDynamicWithValidationAsync(QueryOptions option, string usuario, bool returnKey = false, string keyName = "") => throw new NotSupportedException();
+            public Task<QueryResult<bool>> UpdateAsync<T>(QueryOptions option, T entity, string usuario) => throw new NotSupportedException();
+            public Task<QueryResult<bool>> UpdateDynamicWithValidationAsync(QueryOptions option, string usuario) => throw new NotSupportedException();
+            public Task<QueryResult<bool>> DeleteBeginTransAsync<T>(QueryOptions option, IDbConnection conn, IDbTransaction trans) => throw new NotSupportedException();
+            public Task<QueryResult<bool>> DeleteAsync<T>(QueryOptions option) => throw new NotSupportedException();
         }
     }
 }

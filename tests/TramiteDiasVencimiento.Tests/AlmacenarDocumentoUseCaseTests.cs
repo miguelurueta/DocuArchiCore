@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.DependencyInjection;
 using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.GestorDocumental.AlmacenamientoDocumental;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;
@@ -28,7 +29,9 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Xml;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Enums;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Exceptions;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Metadata;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.CabinetIndexProviders;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.CabinetIndexProviders;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Errors;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Identity;
@@ -202,6 +205,187 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
+        public async Task ExecuteAsync_ShouldResolveCabinetIndexBeforeOrchestrator_WhenSeedIsPresent()
+        {
+            var steps = new List<string>();
+            var resolutionPoint = new Mock<ICabinetIndexResolutionPoint>(MockBehavior.Strict);
+            resolutionPoint
+                .Setup(x => x.ResolveAsync(It.IsAny<StorageContext>()))
+                .Callback<StorageContext>(ctx =>
+                {
+                    steps.Add("cabinet-index");
+                    ctx.CabinetIndexResolution = new StorageCabinetIndexResolution
+                    {
+                        ProviderName = "RADICACION",
+                        ProviderVersion = "1.0.0",
+                        CabinetName = ctx.NombreGabinete,
+                        SourceModule = "RADICACION",
+                        Fields = new[]
+                        {
+                            new StorageCabinetIndexField
+                            {
+                                LogicalName = "RADICADO_ORIGEN",
+                                Value = "2026-000123"
+                            }
+                        },
+                        ResolvedExpediente = new StorageExpedienteInputModel
+                        {
+                            IdExpediente = 575,
+                            IdTipoExpediente = 12,
+                            IdTipoUnidadDocumental = 3,
+                            NombreExpediente = "EGRESOS 2026 ABRIL"
+                        },
+                        SourceTrace = "expediente_archivo"
+                    };
+                    ctx.StorageEffectiveCamposIndexacion = new[]
+                    {
+                        new StorageIndexFieldInputModel
+                        {
+                            NombreCampo = "RADICADO_ORIGEN",
+                            Valor = "2026-000123"
+                        }
+                    };
+                })
+                .Returns(Task.CompletedTask);
+
+            var orchestrator = new Mock<IDocumentStorageOrchestrator>(MockBehavior.Strict);
+            orchestrator
+                .Setup(x => x.ExecuteAsync(It.IsAny<StorageContext>()))
+                .Callback<StorageContext>(ctx =>
+                {
+                    steps.Add("orchestrator");
+                    Assert.NotNull(ctx.CabinetIndexResolution);
+                    Assert.NotNull(ctx.Command?.StorageExpediente);
+                    Assert.Equal(575, ctx.Command!.StorageExpediente!.IdExpediente);
+                    Assert.Equal(12, ctx.Command.StorageExpediente.IdTipoExpediente);
+                    Assert.Equal(3, ctx.Command.StorageExpediente.IdTipoUnidadDocumental);
+                    Assert.Equal("EGRESOS 2026 ABRIL", ctx.Command.StorageExpediente.NombreExpediente);
+                    Assert.Contains(ctx.StorageEffectiveCamposIndexacion, field =>
+                        field.NombreCampo == "RADICADO_ORIGEN"
+                        && field.Valor == "2026-000123");
+                })
+                .ReturnsAsync((StorageContext ctx) => new AlmacenarDocumentoResult
+                {
+                    IdAlmacen = 99,
+                    IdRegistroProduccionDocumental = 77,
+                    NombreArchivoFinal = "final.pdf",
+                    RequestId = ctx.RequestId,
+                    Estado = StorageDocumentState.Completed
+                });
+
+            var useCase = new AlmacenarDocumentoUseCase(
+                orchestrator.Object,
+                resolutionPoint.Object,
+                NullLogger<AlmacenarDocumentoUseCase>.Instance);
+
+            var result = await useCase.ExecuteAsync(BuildValidRequestWithCabinetIndexSeed("req-cab"), "db", "usr", 1);
+
+            Assert.True(result.success);
+            Assert.Equal(new[] { "cabinet-index", "orchestrator" }, steps);
+            resolutionPoint.Verify(x => x.ResolveAsync(It.IsAny<StorageContext>()), Times.Once);
+            orchestrator.Verify(x => x.ExecuteAsync(It.IsAny<StorageContext>()), Times.Once);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldStopBeforeOrchestrator_WhenCabinetIndexResolutionFails()
+        {
+            var resolutionPoint = new Mock<ICabinetIndexResolutionPoint>(MockBehavior.Strict);
+            resolutionPoint
+                .Setup(x => x.ResolveAsync(It.IsAny<StorageContext>()))
+                .ThrowsAsync(new StorageValidationException(new[]
+                {
+                    new StorageError
+                    {
+                        Code = "CABIDX_POLICY_NOT_FOUND",
+                        Message = "Policy RADICACION requerida"
+                    }
+                }));
+
+            var orchestrator = new Mock<IDocumentStorageOrchestrator>(MockBehavior.Strict);
+            var useCase = new AlmacenarDocumentoUseCase(
+                orchestrator.Object,
+                resolutionPoint.Object,
+                NullLogger<AlmacenarDocumentoUseCase>.Instance);
+
+            var result = await useCase.ExecuteAsync(BuildValidRequestWithCabinetIndexSeed("req-cab-fail"), "db", "usr", 1);
+
+            Assert.False(result.success);
+            Assert.Equal("validation", result.meta?.Status);
+            orchestrator.Verify(x => x.ExecuteAsync(It.IsAny<StorageContext>()), Times.Never);
+            resolutionPoint.Verify(x => x.ResolveAsync(It.IsAny<StorageContext>()), Times.Once);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldKeepLegacyFlow_WhenSeedAndIndexFieldsAreMissing()
+        {
+            var resolutionPoint = new Mock<ICabinetIndexResolutionPoint>(MockBehavior.Strict);
+            var orchestrator = new Mock<IDocumentStorageOrchestrator>(MockBehavior.Strict);
+            orchestrator
+                .Setup(x => x.ExecuteAsync(It.IsAny<StorageContext>()))
+                .ReturnsAsync((StorageContext ctx) => new AlmacenarDocumentoResult
+                {
+                    IdAlmacen = 99,
+                    IdRegistroProduccionDocumental = 77,
+                    NombreArchivoFinal = "final.pdf",
+                    RequestId = ctx.RequestId,
+                    Estado = StorageDocumentState.Completed
+                });
+
+            var useCase = new AlmacenarDocumentoUseCase(
+                orchestrator.Object,
+                resolutionPoint.Object,
+                NullLogger<AlmacenarDocumentoUseCase>.Instance);
+
+            var result = await useCase.ExecuteAsync(BuildValidRequest("req-legacy"), "db", "usr", 1);
+
+            Assert.True(result.success);
+            resolutionPoint.Verify(x => x.ResolveAsync(It.IsAny<StorageContext>()), Times.Never);
+            orchestrator.Verify(x => x.ExecuteAsync(It.IsAny<StorageContext>()), Times.Once);
+        }
+
+        [Fact]
+        public async Task ServiceProvider_ShouldInjectCabinetIndexResolutionPoint_WhenRegistered()
+        {
+            var resolutionPoint = new Mock<ICabinetIndexResolutionPoint>(MockBehavior.Strict);
+            resolutionPoint
+                .Setup(x => x.ResolveAsync(It.IsAny<StorageContext>()))
+                .Returns(Task.CompletedTask);
+
+            var largeUpload = new Mock<IStorageLargeUploadService>(MockBehavior.Strict);
+            largeUpload
+                .Setup(x => x.EnsureCompletedAsync("tmp-1", It.IsAny<IReadOnlyList<string>>(), 1))
+                .Returns(Task.CompletedTask);
+
+            var orchestrator = new Mock<IDocumentStorageOrchestrator>(MockBehavior.Strict);
+            orchestrator
+                .Setup(x => x.ExecuteAsync(It.IsAny<StorageContext>()))
+                .ReturnsAsync((StorageContext ctx) => new AlmacenarDocumentoResult
+                {
+                    IdAlmacen = 99,
+                    IdRegistroProduccionDocumental = 77,
+                    NombreArchivoFinal = "final.pdf",
+                    RequestId = ctx.RequestId,
+                    Estado = StorageDocumentState.Completed
+                });
+
+            var services = new ServiceCollection();
+            services.AddSingleton(orchestrator.Object);
+            services.AddSingleton(largeUpload.Object);
+            services.AddSingleton(resolutionPoint.Object);
+            services.AddSingleton<ILogger<AlmacenarDocumentoUseCase>>(NullLogger<AlmacenarDocumentoUseCase>.Instance);
+            services.AddTransient<AlmacenarDocumentoUseCase>();
+
+            var useCase = services.BuildServiceProvider().GetRequiredService<AlmacenarDocumentoUseCase>();
+
+            var result = await useCase.ExecuteAsync(BuildValidRequestWithCabinetIndexSeed("req-di"), "db", "usr", 1);
+
+            Assert.True(result.success);
+            largeUpload.Verify(x => x.EnsureCompletedAsync("tmp-1", It.IsAny<IReadOnlyList<string>>(), 1), Times.Once);
+            resolutionPoint.Verify(x => x.ResolveAsync(It.IsAny<StorageContext>()), Times.Once);
+            orchestrator.Verify(x => x.ExecuteAsync(It.IsAny<StorageContext>()), Times.Once);
+        }
+
+        [Fact]
         public async Task Orchestrator_ShouldThrowValidationException_WhenPipelineIsInvalid()
         {
             var logger = new Mock<ILogger<DocumentStorageOrchestrator>>();
@@ -251,6 +435,108 @@ namespace TramiteDiasVencimiento.Tests
                 It.IsAny<StorageContext>(),
                 It.IsAny<StorageIdentityReservationResult>()), Times.Never);
             physicalExecutor.Verify(x => x.ExecuteAsync(It.IsAny<StorageContext>(), It.IsAny<StorageTransactionResult>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task Orchestrator_ShouldNotResolveCabinetIndex_WhenContextAlreadyResolved()
+        {
+            var logger = new Mock<ILogger<DocumentStorageOrchestrator>>();
+            var pipeline = new Mock<IStorageValidationPipeline>();
+            var metadata = new Mock<IStorageDocumentMetadataAnalyzer>();
+            var pathResolver = new Mock<IStoragePathResolver>();
+            var cabinetIndexResolutionPoint = new Mock<ICabinetIndexResolutionPoint>(MockBehavior.Strict);
+            var identityReservation = new Mock<IStorageIdentityReservationCoordinator>();
+            var txCoordinator = new Mock<IStorageTransactionCoordinator>();
+            var physicalExecutor = new Mock<IStoragePhysicalPhaseExecutor>();
+            var dbCompensation = new Mock<IStorageDbCompensationService>();
+
+            pipeline
+                .Setup(x => x.ValidateAsync(It.IsAny<StorageContext>()))
+                .ReturnsAsync(new StorageValidationResult
+                {
+                    IsValid = false,
+                    Errors = new List<StorageError>
+                    {
+                        new StorageError { Code = "TEST", Message = "validation failed" }
+                    }
+                });
+
+            var orchestrator = new DocumentStorageOrchestrator(
+                logger.Object,
+                pipeline.Object,
+                metadata.Object,
+                pathResolver.Object,
+                cabinetIndexResolutionPoint.Object,
+                identityReservation.Object,
+                txCoordinator.Object,
+                physicalExecutor.Object,
+                dbCompensation.Object);
+
+            await Assert.ThrowsAsync<StorageValidationException>(() => orchestrator.ExecuteAsync(new StorageContext
+            {
+                DefaultDbAlias = "db",
+                Usuario = "usr",
+                UsuarioId = 1,
+                RequestId = "req-cab-resolved",
+                NombreGabinete = "RADICACION",
+                RutaTemporalId = "tmp-1",
+                NombreDocumento = "doc.pdf",
+                ArchivosTemporales = new List<string> { "f-1" },
+                StorageCabinetIndexSeed = new StorageCabinetIndexSeedModel
+                {
+                    SourceModule = "RADICACION",
+                    ProviderKey = "RADICACION",
+                    Version = "1.0.0"
+                },
+                CabinetIndexResolution = new StorageCabinetIndexResolution
+                {
+                    ProviderName = "RADICACION",
+                    ProviderVersion = "1.0.0",
+                    CabinetName = "RADICACION",
+                    SourceModule = "RADICACION",
+                    Fields = new[]
+                    {
+                        new StorageCabinetIndexField
+                        {
+                            LogicalName = "RADICADO_ORIGEN",
+                            Value = "2026-000123"
+                        }
+                    }
+                },
+                StorageEffectiveCamposIndexacion = new[]
+                {
+                    new StorageIndexFieldInputModel
+                    {
+                        NombreCampo = "RADICADO_ORIGEN",
+                        Valor = "2026-000123"
+                    }
+                },
+                Command = new AlmacenarDocumentoCommand
+                {
+                    NombreGabinete = "RADICACION",
+                    RutaTemporalId = "tmp-1",
+                    NombreDocumento = "doc.pdf",
+                    RequestId = "req-cab-resolved",
+                    StorageCabinetIndexSeed = new StorageCabinetIndexSeedModel
+                    {
+                        SourceModule = "RADICACION",
+                        ProviderKey = "RADICACION",
+                        Version = "1.0.0"
+                    },
+                    StorageDocumentos = new List<StorageDocumentInputModel>
+                    {
+                        new StorageDocumentInputModel
+                        {
+                            IdDocumento = "1",
+                            ArchivoTemporalId = "f-1",
+                            NumeroPaginas = 1
+                        }
+                    }
+                }
+            }));
+
+            cabinetIndexResolutionPoint.Verify(x => x.ResolveAsync(It.IsAny<StorageContext>()), Times.Never);
+            pipeline.Verify(x => x.ValidateAsync(It.IsAny<StorageContext>()), Times.Once);
         }
 
         [Fact]
@@ -502,6 +788,43 @@ namespace TramiteDiasVencimiento.Tests
                         Extension = ".pdf",
                         NumeroPaginas = 1
                     }
+                }
+            };
+        }
+
+        private static AlmacenarDocumentoRequest BuildValidRequestWithCabinetIndexSeed(string requestId)
+        {
+            return new AlmacenarDocumentoRequest
+            {
+                RequestId = requestId,
+                NombreGabinete = "RADICACION",
+                RutaTemporalId = "tmp-1",
+                NombreDocumento = "doc.pdf",
+                Documentos = new List<DocumentoEntradaDto>
+                {
+                    new DocumentoEntradaDto
+                    {
+                        IdDocumento = "1",
+                        ArchivoTemporalId = "f-1",
+                        NombreOriginal = "doc.pdf",
+                        Extension = ".pdf",
+                        NumeroPaginas = 1
+                    }
+                },
+                CamposIndexacion = new List<CampoIndexacionDto>
+                {
+                    new CampoIndexacionDto
+                    {
+                        NombreCampo = "ID_TIPODOCUMENTO",
+                        Valor = "15",
+                        EsObligatorio = true
+                    }
+                },
+                CabinetIndexSeed = new CabinetIndexSeedEnvelope
+                {
+                    SourceModule = "RADICACION",
+                    ProviderKey = "RADICACION",
+                    Version = "1.0.0"
                 }
             };
         }

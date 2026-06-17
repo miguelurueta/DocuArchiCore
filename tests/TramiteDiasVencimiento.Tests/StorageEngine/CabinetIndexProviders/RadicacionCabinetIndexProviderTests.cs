@@ -16,12 +16,23 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             {
                 Status = RadicacionCabinetIndexSourceStatus.Found,
                 SourceName = "expediente_archivo",
+                IdExpediente = 57,
+                IdTipoExpediente = 4,
+                IdTipoUnidadDocumental = 6,
+                Expediente = "EGRESOS 2026 ABRIL",
                 IdArea = 11,
                 IdSerie = 22,
                 IdSubSerie = 33,
                 NombreArea = "Gestion",
                 NombreSerie = "Contratos",
-                NombreSubSerie = "Prestacion"
+                NombreSubSerie = "Prestacion",
+                IndexFields = new Dictionary<string, string>
+                {
+                    ["ID_EXPEDIENTE"] = "57",
+                    ["ID_CLASE_DOCUMENTO"] = "8",
+                    ["CLASEDOCUMENTO"] = "Respuesta",
+                    ["ID_TIPODOCUMENTO"] = "999"
+                }
             });
             var sut = CreateSut(sourceService);
 
@@ -33,9 +44,19 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             Assert.Equal("22", ValueOf(result, "ID_SERIE"));
             Assert.Equal("33", ValueOf(result, "ID_SUB_SERIE"));
             Assert.Equal("Gestion", ValueOf(result, "NOMBREAREA"));
+            Assert.Equal("57", ValueOf(result, "ID_EXPEDIENTE"));
+            Assert.Equal("Respuesta", ValueOf(result, "CLASEDOCUMENTO"));
             Assert.Equal("901", ValueOf(result, "ID_TIPODOCUMENTO"));
             Assert.Equal("Derecho de peticion", ValueOf(result, "TIPODOCUMENTO"));
             Assert.Equal("REQUEST_SEED", SourceOf(result, "ID_TIPODOCUMENTO"));
+            Assert.NotNull(result.ResolvedExpediente);
+            Assert.Equal(57, result.ResolvedExpediente!.IdExpediente);
+            Assert.Equal(4, result.ResolvedExpediente.IdTipoExpediente);
+            Assert.Equal(6, result.ResolvedExpediente.IdTipoUnidadDocumental);
+            Assert.Equal(8, result.ResolvedExpediente.IdClaseDocumento);
+            Assert.Equal("EGRESOS 2026 ABRIL", result.ResolvedExpediente.NombreExpediente);
+            Assert.Equal("Respuesta", result.ResolvedExpediente.ClaseDocumento);
+            Assert.Equal("expediente_archivo", result.SourceTrace);
         }
 
         [Fact]

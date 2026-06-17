@@ -24,7 +24,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             });
             var sut = new RadicacionExpedienteValueRepository(engine);
 
-            var result = await sut.TryGetTrdHeredableAsync(57, "DA");
+            var result = await sut.TryGetTrdHeredableAsync(57, "RAD_SALIDA", "DA");
 
             Assert.Equal(RadicacionCabinetIndexSourceStatus.Found, result.Status);
             Assert.True(result.Found);
@@ -32,8 +32,8 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             Assert.Equal("Gestion", result.NombreArea);
             Assert.Equal(34, result.IdSerie);
             Assert.Equal(56, result.IdSubSerie);
-            Assert.Equal("expediente_archivo", engine.LastOptions!.TableName);
-            Assert.Equal(57L, engine.LastOptions.Filters["ID_EXPEDIENTE"]);
+            Assert.Equal("expediente_archivo", engine.OptionsHistory[0].TableName);
+            Assert.Equal(57L, engine.OptionsHistory[0].Filters["ID_EXPEDIENTE"]);
         }
 
         [Fact]
@@ -41,7 +41,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
         {
             var sut = new RadicacionExpedienteValueRepository(FakeDapperCrudEngine.Empty());
 
-            var result = await sut.TryGetTrdHeredableAsync(57, "DA");
+            var result = await sut.TryGetTrdHeredableAsync(57, "RAD_SALIDA", "DA");
 
             Assert.Equal(RadicacionCabinetIndexSourceStatus.NotFound, result.Status);
             Assert.False(result.Found);
@@ -54,7 +54,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             var engine = FakeDapperCrudEngine.Empty();
             var sut = new RadicacionExpedienteValueRepository(engine);
 
-            var result = await sut.TryGetTrdHeredableAsync(0, "DA");
+            var result = await sut.TryGetTrdHeredableAsync(0, "RAD_SALIDA", "DA");
 
             Assert.Equal(RadicacionCabinetIndexSourceStatus.InvalidInput, result.Status);
             Assert.Null(engine.LastOptions);
@@ -66,11 +66,47 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             var sut = new RadicacionExpedienteValueRepository(
                 FakeDapperCrudEngine.Failure("db unavailable"));
 
-            var result = await sut.TryGetTrdHeredableAsync(57, "DA");
+            var result = await sut.TryGetTrdHeredableAsync(57, "RAD_SALIDA", "DA");
 
             Assert.Equal(RadicacionCabinetIndexSourceStatus.TechnicalError, result.Status);
             Assert.Equal("RADICACION_EXPEDIENTE_TRD_QUERY_FAILED", result.ErrorCode);
             Assert.Equal("db unavailable", result.ErrorMessage);
+        }
+
+        [Fact]
+        public async Task TryGetTrdHeredableAsync_ShouldReadMappedExpedienteFieldsWithoutJsonObject()
+        {
+            var engine = FakeDapperCrudEngine.ByType(new Dictionary<string, Action<object>>
+            {
+                ["ExpedienteTrdRow"] = row =>
+                {
+                    Set(row, "IdExpediente", 57L);
+                    Set(row, "IdArea", 12);
+                    Set(row, "IdSerie", 34);
+                    Set(row, "IdSubSerie", 0);
+                    Set(row, "Expediente", "BASE");
+                },
+                ["IdGabineteRow"] = row => Set(row, "IdGabinete", 9),
+                ["RelacionGabineteExpedienteRow"] = row => Set(row, "IdRelacion", 3),
+                ["RelacionCampoExpedienteGabineteRow"] = row =>
+                {
+                    Set(row, "NombreCampoExpediente", "CODIGO_UNICO");
+                    Set(row, "NombreCampoGabinete", "EXPEDIENTE");
+                },
+                ["DynamicTemplateValueRow"] = row => Set(row, "F0", "EXP-MAPEADO")
+            });
+            var sut = new RadicacionExpedienteValueRepository(engine);
+
+            var result = await sut.TryGetTrdHeredableAsync(57, "CORRESPO", "DA");
+
+            Assert.Equal(RadicacionCabinetIndexSourceStatus.Found, result.Status);
+            Assert.Equal("EXP-MAPEADO", result.IndexFields["EXPEDIENTE"]);
+            var mappedQuery = Assert.Single(engine.OptionsHistory, option =>
+                option.TableName == "expediente_archivo"
+                && !string.IsNullOrWhiteSpace(option.RawSelect)
+                && option.RawSelect.Contains("CODIGO_UNICO", StringComparison.OrdinalIgnoreCase));
+            Assert.DoesNotContain("JSON_OBJECT", mappedQuery.RawSelect, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("CODIGO_UNICO AS F0", mappedQuery.RawSelect);
         }
 
         private static void Set(object target, string propertyName, object? value)
@@ -94,6 +130,7 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
             }
 
             public QueryOptions? LastOptions { get; private set; }
+            public List<QueryOptions> OptionsHistory { get; } = new();
 
             public static FakeDapperCrudEngine Success(Action<object> configureRow)
             {
@@ -115,9 +152,25 @@ namespace TramiteDiasVencimiento.Tests.StorageEngine.CabinetIndexProviders
                 return new FakeDapperCrudEngine(_ => null, false, message);
             }
 
+            public static FakeDapperCrudEngine ByType(IReadOnlyDictionary<string, Action<object>> rowConfigurers)
+            {
+                return new FakeDapperCrudEngine(type =>
+                {
+                    if (!rowConfigurers.TryGetValue(type.Name, out var configureRow))
+                    {
+                        return null;
+                    }
+
+                    var row = Activator.CreateInstance(type, nonPublic: true)!;
+                    configureRow(row);
+                    return row;
+                }, true, "YES");
+            }
+
             public Task<QueryResult<T>> GetAllAsync<T>(QueryOptions option) where T : class
             {
                 LastOptions = option;
+                OptionsHistory.Add(option);
                 var row = _rowFactory(typeof(T)) as T;
                 return Task.FromResult(new QueryResult<T>
                 {

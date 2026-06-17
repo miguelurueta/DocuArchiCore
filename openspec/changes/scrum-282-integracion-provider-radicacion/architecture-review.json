@@ -1,0 +1,39 @@
+{
+  "change": "scrum-282-integracion-provider-radicacion",
+  "reviewedBy": "Codex",
+  "reviewedAt": "2026-06-16",
+  "head": {
+    "DocuArchiCore": "e4ae336eff3108fd6e6684c98e1204930daf6cef",
+    "MiApp.Services": "495f401ffefea6f757dda7e06714df2e0710e127"
+  },
+  "verdict": "approved_with_notes",
+  "blockingFindings": [],
+  "notes": [
+    {
+      "severity": "info",
+      "area": "e2e",
+      "message": "E2E obligatorio ejecutado con Tools/e2e-agent: api-e2e-auto-20260616T192951Z-almacenamiento status=passed, 6/6 steps, 0 failures, 0 warnings. POST almacenamiento termino en HTTP 200; logs prueban provider RADICACION resuelto una sola vez en usecase.cabinetIndexResolution, documento_origen -> expediente_archivo, validacion con cantidadErrores=0 y persistencia real con idAlmacen=16176, idRegistroProduccion=23029, id_anexo_respuesta=145."
+    },
+    {
+      "severity": "info",
+      "area": "warnings",
+      "message": "dotnet build and dotnet test pass with pre-existing warnings and NU1900 vulnerability metadata warnings caused by restricted NuGet network access."
+    }
+  ],
+  "checks": {
+    "routes": "No new controllers, endpoints, Swagger documents or public JSON contracts were added.",
+    "layers": "Cabinet Index integration stays in MiApp.Services use case; no controller, transaction coordinator or physical executor drift. Read-only repository/service exceptions are documented: hidden gabinete metadata is not filtered by VISIBLE, and provider-only fields are filtered against target cabinet metadata before merge.",
+    "di": "Constructor selection is covered by ServiceProvider_ShouldInjectCabinetIndexResolutionPoint_WhenRegistered.",
+    "documentation": "SCRUM-282 documentation is under Docs/GestorDocumental/AlmacenamientoDocumental/Core and the CabinetIndexProviders architecture README links SCRUMCORE-282.",
+    "tests": [
+      "openspec.cmd validate scrum-282-integracion-provider-radicacion --strict",
+      "dotnet build DocuArchiCore.sln",
+      "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~AlmacenarDocumentoUseCaseTests\"",
+      "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~CabinetIndexProviders|FullyQualifiedName~AlmacenarDocumentoUseCaseTests\"",
+      "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~CabinetIndexProviders|FullyQualifiedName~Almacenamiento\"",
+      "npm.cmd --prefix Tools/e2e-agent run flow:dry -- --target almacenamiento --input-file fixtures/scrum-282-storage-radicacion-provider-correspo.inputs.json",
+      "npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target almacenamiento --input-file \"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\reports\\api-e2e-auto-20260616T192939Z-almacenamiento\\api-e2e-auto-20260616T192939Z.inputs.json\" --fixture smallPdf --allow-mutations --allow-destructive",
+      "DB verification: CONTABIL.ID=16176, registro_producion_documental.ID_REGISTRO_PRODUCION_DOCUMENTAL=23029, ra_anexos_respuesta.id_anexo_respuesta=145"
+    ]
+  }
+}

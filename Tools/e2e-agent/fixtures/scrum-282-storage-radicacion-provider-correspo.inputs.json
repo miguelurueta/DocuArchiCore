@@ -1,0 +1,66 @@
+{
+  "runId": "scrum-282-storage-radicacion-provider-correspo",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "SCRUM-282 E2E obligatorio: flujo real upload temporal -> almacenamiento con CabinetIndexSeed RADICACION y persistencia final esperada.",
+    "Usa gabinete CORRESPO con radicado interno 2600466700021.",
+    "Valida que InternalRadicadoPlantillaStrategy resuelve expediente 576 desde RAD_GESTION.id_Expediente.",
+    "Valida registro real como AnexoRespuesta con IdRespuestaRadicado conocido; sin payload externo ni expediente manual."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "small.pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "CORRESPO",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "SCRUM-282 provider RADICACION CORRESPO interno",
+    "RequestId": "scrum-282-radicacion-provider-{{rutaTemporalId}}",
+    "Documentos": [
+      {
+        "IdDocumento": "15416",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "small.pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "CamposIndexacion": [],
+    "Inventario": {
+      "IdUsuarioGestion": 169,
+      "IdEmpresa": 1,
+      "Radicado": "2600466700021",
+      "FechaElaboracion": "2026-04-20"
+    },
+    "Trd": {
+      "IdArea": 45,
+      "IdSerie": 11,
+      "IdSubSerie": 0,
+      "IdTipoDocumento": 43,
+      "NombreTipoDocumento": "Comprobante De Egreso"
+    },
+    "CabinetIndexSeed": {
+      "SourceModule": "RADICACION",
+      "ProviderKey": "RADICACION",
+      "Version": "1.0.0",
+      "Payload": {
+        "ModoResolucion": "RespuestaRadicado"
+      }
+    },
+    "AnexoRespuesta": {
+      "IdRespuestaRadicado": 672,
+      "NombreArchivo": "small.pdf",
+      "TipoAdjunto": "respuesta",
+      "Observacion": "SCRUM-282 E2E provider RADICACION interno CORRESPO con anexo real"
+    },
+    "Expediente": {
+      "IdClaseDocumento": 10,
+      "ClaseDocumento": "DOCUMENTO DIGITALIZADO"
+    },
+    "NumeroPaginasDeclaradas": 1
+  },
+  "payloadOverrides": {}
+}

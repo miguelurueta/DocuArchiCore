@@ -1,0 +1,59 @@
+{
+  "runId": "scrum-282-storage-radicacion-provider-radicado-only",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "SCRUM-282 E2E: variante sin AnexoRespuesta.IdRespuestaRadicado.",
+    "Valida si el provider RADICACION puede ubicar expediente usando solo Inventario.Radicado.",
+    "CamposIndexacion queda vacio: los campos del indice deben salir del provider."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "small.pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "CONTABIL",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "SCRUM-282 provider RADICACION CONTABIL solo radicado",
+    "RequestId": "scrum-282-radicacion-provider-radicado-only-{{rutaTemporalId}}",
+    "Documentos": [
+      {
+        "IdDocumento": "15416",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "small.pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "CamposIndexacion": [],
+    "Inventario": {
+      "IdUsuarioGestion": 169,
+      "IdEmpresa": 1,
+      "Radicado": "2600466700019",
+      "FechaElaboracion": "2026-04-20"
+    },
+    "Trd": {
+      "IdArea": 49,
+      "IdSerie": 5,
+      "IdSubSerie": 9,
+      "IdTipoDocumento": 43,
+      "NombreTipoDocumento": "Comprobante De Egreso"
+    },
+    "Expediente": {
+      "IdClaseDocumento": 10,
+      "ClaseDocumento": "DOCUMENTO DIGITALIZADO"
+    },
+    "CabinetIndexSeed": {
+      "SourceModule": "RADICACION",
+      "ProviderKey": "RADICACION",
+      "Version": "1.0.0",
+      "Payload": {
+        "ModoResolucion": "Radicado"
+      }
+    },
+    "NumeroPaginasDeclaradas": 1
+  },
+  "payloadOverrides": {}
+}

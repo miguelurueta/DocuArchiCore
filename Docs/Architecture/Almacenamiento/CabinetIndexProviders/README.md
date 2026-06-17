@@ -54,6 +54,12 @@ Los campos de area, serie y subserie de RADICACION usan ProviderOwnedWhenSourceE
 
 El resto del StorageEngine debe operar sobre los campos efectivos, incluyendo validacion de gabinete, `StorageDocumentMetadataAnalyzer`, XML, inventario, workflow log e insercion dinamica.
 
+## Metadata De Gabinete
+
+La metadata usada por almacenamiento y providers es indexable/backend. Debe listar todos los campos reales del gabinete, incluyendo campos `VISIBLE=0`, porque un campo no visible para UI puede ser llenado por frontend oculto o por backend.
+
+La metadata visible UI es un contrato distinto y debe filtrar `VISIBLE=1`. No se debe usar metadata visible para validar ni persistir `CamposIndexacion` del provider.
+
 ## Documentos
 
 | Archivo | Proposito |
@@ -62,6 +68,7 @@ El resto del StorageEngine debe operar sobre los campos efectivos, incluyendo va
 | `Prompts/` | Prompts generales de implementacion de Cabinet Index Providers. |
 | `Prompts-Radicacion/` | Prompts de implementacion para el primer provider RADICACION y reglas TRD. |
 | `Tickets/SCRUMCORE-281/` | Matriz y diagrama de ownership merge para campos gobernados RADICACION. |
+| `Tickets/SCRUMCORE-282/` | Decision de integracion service-scoped del provider RADICACION antes del orquestador. |
 
 ## Regla critica
 

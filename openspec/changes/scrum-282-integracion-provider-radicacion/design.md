@@ -3,142 +3,298 @@
 - Jira issue key: SCRUM-282
 - Jira summary: INTEGRACION-PROVIDER-RADICACION
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-282
+- Source prompt scope: integrar la resolucion Cabinet Index Providers en el flujo RADICACION antes de invocar almacenamiento.
 
 ## Context Reference
 
 - openspec/context/multi-repo-context.md
 - openspec/context/OPSXJ_BACKEND_RULES.md
 - Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Docs/Architecture/Almacenamiento/CabinetIndexProviders/README.md
+- Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-281/01-Ownership-Merge.md
+- Docs/GestorDocumental/AlmacenamientoDocumental/Core/ProviderRadicacion/SCRUM-281-merge-validacion-campos-gobernados/
+- MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Core/StorageContext.cs
+- MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Core/AlmacenarDocumentoCommand.cs
+- MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Input/StorageCabinetIndexSeedModel.cs
+- MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs
+- MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/CabinetIndexResolutionPoint.cs
+- MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/Radicacion/RadicacionCabinetIndexProvider.cs
+- tests/TramiteDiasVencimiento.Tests/StorageEngine/CabinetIndexProviders/CabinetIndexContractAndFlowTests.cs
 
 ## Problem Statement
 
-PROMPT ARQUITECTONICO - TICKET BE SCRUMCORE-[ID] - INTEGRACION DEL SERVICIO RADICACION CON CABINET INDEX PROVIDERS ENTERPRISE FINAL - Service-Scoped Cabinet Index Resolution + Runtime Validation + No Storage Orchestration ROL ESPERADO Actua como Arquitecto de Software Senior Backend .NET especialista en: StorageEngineV2 Radicacion Storage Service StorageContext Cabinet Index Providers Dynamic Cabinets Runtime Validation Dependency Injection Observabilidad Enterprise Testing Enterprise Documentacion Tecnica CONTEXTO Ya deben existir o quedar disponibles: PROMPT-26 implementado:
-  Docs/Architecture/Almacenamiento/Tiket/PROMPT-26.md
-  CabinetIndexSeed
-  CabinetIndexProviderExecutionContext
-  CommonContext + SpecializedPayload
-  StorageContext.CabinetIndexResolution
-  StorageContext.EffectiveCamposIndexacion
-  FieldOwnershipPolicy
+SCRUM-280 and SCRUM-281 left the Cabinet Index Provider pieces available: seed envelope, provider execution context, RADICACION provider, policy/provider resolvers, merge service, validation service and effective fields on `StorageContext`.
 
-StorageCabinetIndexPolicyResolver
-StorageCabinetIndexProviderResolver
-RadicacionCabinetIndexProvider
-CabinetIndexMergeService
-ICabinetIndexValidationService
-StorageCabinetIndexResolution
-StorageContext.EffectiveCamposIndexacion Flujo actual de almacenamiento, solo como contexto: DocumentStorageOrchestrator
-  -> StorageValidationPipeline
-  -> StorageDocumentMetadataAnalyzer
-  -> StorageIdentityReservationCoordinator
-  -> StorageTransactionCoordinator
-  -> StoragePhysicalPhaseExecutor Este ticket NO rediseña ni orquesta el almacenamiento completo. Este ticket solo integra la resolucion de indices de gabinete que necesita el servicio RADICACION, dejando que el flujo de almacenamiento existente continue consumiendo el StorageContext ya enriquecido. Regla de contrato: El contrato raiz de almacenamiento ya fue extendido por PROMPT-26.
-Este ticket NO vuelve a extender el contrato raiz.
-Este ticket solo documenta como RADICACION debe llenar CabinetIndexSeed. OBJETIVO Integrar la resolucion de indices RADICACION en el servicio/punto de entrada especifico de RADICACION que construye el StorageContext para almacenar el documento. El objetivo es enriquecer el contexto con: StorageContext.CabinetIndexResolution
-StorageContext.EffectiveCamposIndexacion antes de invocar el flujo de almacenamiento existente. Flujo objetivo acotado al servicio RADICACION: RadicacionService / ApplicationService
-  -> build StorageContext
-  -> PolicyResolver
-  -> ProviderResolver
-  -> Provider.BuildAsync()
-  -> Merge/EffectiveCamposIndexacion
-  -> ICabinetIndexValidationService
-  -> call existing storage flow with enriched StorageContext El almacenamiento posterior no se modifica en este ticket. CONTRATO FRONTEND RADICACION El frontend conserva el contrato actual de almacenamiento: NombreGabinete
-RutaTemporalId
-NombreDocumento
-RequestId
-Documentos
-CamposIndexacion
-Inventario
-Trd
-Expediente
-Workflow
-AnexoRespuesta
-FullText
-NumeroPaginasDeclaradas RADICACION solo debe agregar CabinetIndexSeed cuando necesite activar la resolucion por provider: {
-  "CabinetIndexSeed": {
-    "SourceModule": "RADICACION",
-    "ProviderKey": "RADICACION",
-    "Version": "1.0.0",
-    "Payload": {
-      "ModoResolucion": "RespuestaRadicado",
-      "IdDocumentoOrigen": 456
-    }
+The missing integration is the service-level invocation point. When RADICACION stores a document through the existing storage use case, the Cabinet Index resolution must run after `StorageContext` is built and before the storage orchestrator is invoked, so downstream storage phases consume `StorageContext.CabinetIndexResolution` and `StorageContext.StorageEffectiveCamposIndexacion` already resolved and validated.
+
+This ticket must not move Cabinet Index logic into controllers, transaction coordinators, physical storage or persistence. It is an integration boundary change around the existing storage use case/service flow.
+
+## Goals
+
+- Resolve Cabinet Index data before invoking the existing storage orchestrator when `CabinetIndexSeed` is present.
+- Preserve request-only behavior when `CabinetIndexSeed` is absent.
+- Execute a single provider resolved from policy, and execute `BuildAsync` exactly once.
+- Persist resolution only in memory on `StorageContext`; no database write during resolution.
+- Validate provider resolution and effective fields before storage orchestration.
+- Ensure RADICACION preserves frontend-owned document type fields and allows TRD inherited fields through existing ownership policy.
+- Keep controllers, endpoints, Swagger, upload temporal, transaction coordinator, physical executor and persistence unchanged unless implementation evidence requires a documented exception.
+- Add focused tests, documentation, mandatory E2E with real persistence evidence, and architecture-review evidence.
+
+## Non-Goals
+
+- Do not create controllers or endpoints.
+- Do not change public HTTP routes or Swagger docs.
+- Do not add RADICACION-specific root properties to the storage request contract.
+- Do not redefine `StorageCabinetIndexSeedModel`, `CabinetIndexProviderExecutionContext` or equivalent models.
+- Do not duplicate common contract data inside `CabinetIndexSeed.Payload`.
+- Do not execute more than one provider for one request.
+- Do not retry provider execution automatically.
+- Do not persist, open transactions or read/write physical files during Cabinet Index resolution.
+- Do not recalculate Cabinet Index fields in `StorageTransactionCoordinator`, `StoragePhysicalPhaseExecutor`, `StorageIdentityReservationCoordinator` or `StorageDocumentMetadataAnalyzer`.
+- Do not create repositories unless a reviewed implementation blocker proves that the existing RADICACION source service cannot resolve required data.
+
+## Repos and Responsibilities
+
+| Repo | Responsibility for this SCRUM |
+|---|---|
+| MiApp.Services | Main implementation. Integrate `ICabinetIndexResolutionPoint` into the RADICACION/storage entry path before storage orchestration; add any small service adapter if needed. |
+| MiApp.Models | Only if an internal model is missing. Current evidence suggests models already exist. |
+| DocuArchi.Api | DI modular registration only if a new service or adapter is introduced. No controller or endpoint changes. |
+| MiApp.Repository | Controlled exception: adjust gabinete metadata read query used by storage validation so field existence is not limited to `VISIBLE = 1`; keep DapperCrudEngine + QueryOptions and cover with repository test. |
+| MiApp.DTOs | No planned change. Public contract should remain as already extended by prior Cabinet Index work. |
+| DocuArchiCore | OpenSpec, tests, docs and coordinator PR. |
+
+## Existing System Anchor
+
+Known existing components:
+
+- `StorageContext.StorageCabinetIndexSeed`
+- `StorageContext.CabinetIndexProviderContext`
+- `StorageContext.CabinetIndexResolution`
+- `StorageContext.StorageEffectiveCamposIndexacion`
+- `AlmacenarDocumentoCommand.StorageCabinetIndexSeed`
+- `StorageCabinetIndexSeedModel`
+- `CabinetIndexResolutionPoint.ResolveAsync(StorageContext)`
+- `CabinetIndexProviderExecutionContextBuilder`
+- `StorageCabinetIndexPolicyResolver`
+- `StorageCabinetIndexProviderResolver`
+- `RadicacionCabinetIndexProvider`
+- `CabinetIndexEffectiveFieldsService`
+- `CabinetIndexValidationService`
+- `AlmacenarDocumentoUseCase.BuildStorageContext(...)`
+- `AlmacenarDocumentoUseCase.ExecuteAsync(...)`
+
+The preferred implementation is to call `ICabinetIndexResolutionPoint.ResolveAsync(context)` immediately after `BuildStorageContext(...)` and before `_orchestrator.ExecuteAsync(context)`, or to introduce a small service-scoped RADICACION/storage integrator that does the same without duplicating provider logic.
+
+## Target Flow
+
+```text
+AlmacenarDocumentoUseCase / RADICACION service entry
+  -> ValidateRequest
+  -> Ensure upload completed when configured
+  -> BuildStorageContext(request)
+      - Command
+      - StorageCabinetIndexSeed
+      - request/common storage fields
+  -> ICabinetIndexResolutionPoint.ResolveAsync(context)
+      - if no seed: build effective fields from request seed only
+      - if seed: validate seed, resolve policy, build execution context
+      - resolve provider
+      - provider.BuildAsync once
+      - validate resolution
+      - merge effective fields
+      - populate StorageContext.CabinetIndexResolution
+      - populate StorageContext.StorageEffectiveCamposIndexacion
+  -> existing _orchestrator.ExecuteAsync(context)
+  -> downstream storage phases consume context only
+```
+
+## RADICACION Seed Contract
+
+No new public endpoint or root contract is planned. The existing `CabinetIndexSeed` envelope is optional.
+
+Expected RADICACION seed:
+
+```json
+{
+  "SourceModule": "RADICACION",
+  "ProviderKey": "RADICACION",
+  "Version": "1.0.0",
+  "Payload": {
+    "ModoResolucion": "RespuestaRadicado"
   }
-} Reglas: CabinetIndexSeed es opcional.
-ProviderKey es hint para PolicyResolver; no selecciona provider directamente.
-Version usa semver estricto.
-Payload solo contiene parametros especializados que no existan en el contrato comun.
-No duplicar en Payload datos que ya existan en Inventario, Trd, Expediente, Workflow o AnexoRespuesta. Ejemplo: IdRespuestaRadicado ya existe en AnexoRespuesta.
-No debe repetirse en CabinetIndexSeed.Payload.
+}
+```
 
-IdDocumentoOrigen no existe en el contrato comun actual.
-Puede ir en CabinetIndexSeed.Payload si RADICACION lo necesita para fallback. CAMPOS REALES REQUERIDOS POR RADICACION La integracion RADICACION debe construir el contexto del provider usando estos campos reales. CommonContext desde contrato actual Bloque Campo Uso Requerido Regla NombreGabinete NombreGabinete Gabinete destino para validar metadata y campos efectivos. Si No mover a Payload. RequestId RequestId Trazabilidad y correlacion. Si Generar si llega vacio solo si el patron actual lo permite. Inventario IdUsuarioGestion Auditoria/contexto usuario gestion. Si el flujo actual lo exige No duplicar en Payload. Inventario IdEmpresa Contexto tenant/empresa. Si el flujo actual lo exige No duplicar en Payload. Inventario Radicado Fallback para resolver contexto de respuesta/documento origen. Condicional Usar si no hay referencia mas fuerte. Inventario FechaElaboracion Campo documental comun; no gobierna TRD. Condicional No usar como llave de provider. Inventario SegundoNombreDocumento Metadato comun. No No usar para resolver TRD. Trd IdTipoDocumento Tipo documental autorizado por frontend. Si FrontendOwned . Trd NombreTipoDocumento Nombre tipo documental autorizado por frontend. Si FrontendOwned . Trd IdArea , IdSerie , IdSubSerie Seed fallback si no hay expediente ni documento origen. No ProviderOwnedWhenSourceExists . Trd NombreArea , NombreSerie , NombreSubSerie Seed fallback si no hay expediente ni documento origen. No ProviderOwnedWhenSourceExists . Expediente IdExpediente Primera fuente para TRD heredable. Condicional Si > 0 , tiene prioridad sobre documento origen. Expediente Demas campos actuales Contexto documental comun. No para resolver TRD No mover a Payload. Workflow IdTareaWorkflow Resolver documento/gabinete origen si no hay expediente. Condicional Entrada para IRadicacionWorkflowDocumentoOrigenRepository . Workflow IdRutaWorkflow Apoya resolucion de documento/gabinete origen. Condicional Entrada para IRadicacionWorkflowDocumentoOrigenRepository . AnexoRespuesta IdRespuestaRadicado Resolver contexto respuesta/radicado/documento origen. Condicional No duplicar en Payload. AnexoRespuesta TipoAdjunto Seleccionar modo funcional si aplica. No Puede apoyar validacion de ModoResolucion . CamposIndexacion ID_TIPODOCUMENTO , TIPODOCUMENTO Compatibilidad request seed. Condicional Deben alinearse con Trd . SpecializedPayload RADICACION CabinetIndexSeed.Payload queda acotado a estos campos: Campo Tipo Uso Requerido Regla ModoResolucion string Indica el caso funcional: RespuestaRadicado , DocumentoOrigen , Expediente , SeedOnly . Si se envia CabinetIndexSeed Debe validarse contra valores permitidos. IdDocumentoOrigen long? Referencia explicita al documento/imagen origen cuando no pueda resolverse desde Workflow , AnexoRespuesta o Radicado . Condicional No duplicar si ya existe una referencia equivalente en CommonContext. NombreGabineteOrigen string? Gabinete origen explicito para fallback TRD. Solo excepcion controlada Requiere validacion contra metadata; no aceptar nombres arbitrarios sin whitelist/catalogo. IdImagenOrigen long? Imagen/documento origen explicito para leer TRD heredable. Solo excepcion controlada Si se envia junto con NombreGabineteOrigen , validar ambos. PROHIBIDO en CabinetIndexSeed.Payload : IdRespuestaRadicado
-IdTareaWorkflow
-IdRutaWorkflow
-IdExpediente
-IdTipoDocumento
-NombreTipoDocumento
-IdArea
-IdSerie
-IdSubSerie
-NombreArea
-NombreSerie
-NombreSubSerie porque ya existen en el contrato comun o pertenecen a ownership de TRD. Orden de resolucion con campos reales 1. Validar Trd.IdTipoDocumento y Trd.NombreTipoDocumento desde frontend.
-2. Si Expediente.IdExpediente > 0:
-     usar expediente como fuente primaria.
-3. Si no hay expediente:
-     intentar resolver documento origen con:
-       AnexoRespuesta.IdRespuestaRadicado
-       Workflow.IdTareaWorkflow
-       Workflow.IdRutaWorkflow
-       Inventario.Radicado
-       Payload.IdDocumentoOrigen si fue enviado
-4. Si se obtiene NombreGabineteOrigen + IdImagenOrigen:
-     leer TRD heredable desde documento origen.
-5. Si no hay fuente heredable:
-     usar Trd area/serie/subserie como fallback permitido.
-6. Siempre conservar tipo documental desde frontend. La API/backend debe construir: CabinetIndexProviderExecutionContext
-  = CommonContext del contrato actual
-  + SpecializedPayload de CabinetIndexSeed.Payload RESTRICCIONES CRITICAS PROHIBIDO: modificar controllers; modificar endpoints; agregar propiedades raiz especificas de RADICACION al contrato de almacenamiento; redefinir CabinetIndexSeed; crear otro ProviderExecutionContext equivalente; duplicar datos comunes dentro de CabinetIndexSeed.Payload; modificar upload temporal; abrir transaccion durante resolucion; ejecutar mas de un provider; ejecutar BuildAsync dos veces; reintentos automaticos; persistir durante resolucion; orquestar almacenamiento fisico; modificar StorageTransactionCoordinator ; modificar StoragePhysicalPhaseExecutor ; modificar StorageIdentityReservationCoordinator ; modificar StorageDocumentMetadataAnalyzer ; llamar APIs externas; crear repositories nuevos; recalcular indices en StorageTransactionCoordinator . OBLIGATORIO: provider unico; resolucion antes de invocar almacenamiento; fail-fast; warnings no bloqueantes; transporte en StorageContext ; validacion antes de enviar al flujo de almacenamiento; no regression del flujo request-only. ESTRUCTURA AFECTADA Rutas canonicas permitidas si el codigo real exige crear o ajustar archivos: DocuArchi.Api/Controllers/<Dominio>/<Componente>/ = NO APLICA salvo evidencia de contrato HTTP existente que obligue ajuste.
-MiApp.DTOs/DTOs/<Dominio>/<Componente>/ = NO APLICA salvo contrato externo existente por PROMPT-26.
-MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/ = modelos internos de StorageContext, CabinetIndexSeed, resolution y effective fields.
-MiApp.Services/Service/GestorDocumental/Radicacion/ = punto de entrada RADICACION que construye StorageContext.
-MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/ = policy resolver, provider resolver, merge y validation.
-MiApp.Repository/Repositorio/GestorDocumental/AlmacenamientoDocumental/ = NO APLICA salvo excepcion aprobada.
-MiApp.Repository/Repositorio/Radicacion/ = NO APLICA salvo excepcion aprobada. Services: MiApp.Services/Service/GestorDocumental/Radicacion/
-MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/CabinetIndexProviders/ Modificar DocumentStorageOrchestrator.cs solo si el codigo actual no ofrece otro punto de extension para recibir StorageContext.CabinetIndexResolution y StorageContext.EffectiveCamposIndexacion . Si se modifica, debe ser una adaptacion minima para consumir datos ya resueltos, no para orquestar RADICACION. Models: StorageContext.cs DI: DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs
-Program.cs solo llamada de alto nivel Tests: tests/TramiteDiasVencimiento.Tests/StorageEngine/ Docs: Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-[ID]/
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
-Docs/GestorDocumental/AlmacenamientoDocumental/Core/SCRUMCORE-[ID]-integracion-servicio-radicacion/ No crear documentos en raiz del repo ni documentos sueltos directamente en Docs . CONTROLLERS / API / SWAGGER Este ticket NO debe crear controller nuevo ni endpoint nuevo. Si durante la implementacion se detecta que es inevitable tocar API/controller, aplicar obligatoriamente: DocuArchi.Api/Controllers/<Dominio>/<Componente>/
-[ApiController]
-[Authorize]
-AppResponses<T>
-Swagger/OpenAPI
-05-Contratos-Api.md
-06-Documento-Tecnico-Frontend.md Reglas API obligatorias si aplica: carpeta fisica, ruta HTTP y Swagger doc coherentes; no caer en cross-cutting por accidente; documentar request/response success/error; documentar codigos HTTP; documentar AppResponses<T> ; OperationFilter si hay archivos, streams, octet-stream, multipart o headers especiales; no SQL en controller; no acceso directo a repositories/repositorios desde controller; delegar a service/use case. MANEJO DE ERRORES API Este ticket no debe modificar el manejo HTTP si no toca API. Si toca API critica o validacion expuesta al frontend, debe usar o extender el patron: ErrorCatalog
-ErrorDescriptor
-ErrorResponseFactory
-Tests de catalogo
-Tests de controller
-Sanitizacion La respuesta publica debe conservar: requestId
-Code
-UserMessage Prohibido exponer: ex.Message crudo
-stack trace
-SQL
-tokens
-passwords
-connection strings
-contenido documental
-SQL sensible REPOSITORIES / PERSISTENCIA Este ticket NO debe crear repositories ni tocar persistencia. Si por excepcion aprobada se crea o ajusta repository, debe usar obligatoriamente: DapperCrudEngine + QueryOptions Reglas obligatorias si aplica: SQL parametrizado; prohibido SQL concatenado; prohibido agregar EF u otro ORM nuevo; repository sin reglas de negocio; repository sin AppResponses<T> ; repository sin contratos HTTP; repository retorna modelos/resultados internos tipados; repository diferencia NotFound de error tecnico. DEPENDENCY INJECTION Si se registra resolver, provider, merge service, validation service o integrador RADICACION nuevo, registrar DI en extension method modular: DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs
-builder.Services.Add<Modulo>(builder.Configuration) Program.cs solo puede recibir una llamada de alto nivel. Las altas concretas de servicios ( AddScoped , AddTransient , AddSingleton , AddHostedService ) deben vivir en el extension method modular. No declarar bindings de servicios concretos en Program.cs ; esos bindings pertenecen al extension method modular. SOURCE OF TRUTH DEL SERVICIO Antes de invocar almacenamiento desde RADICACION: StorageContext.CabinetIndexResolution
-StorageContext.EffectiveCamposIndexacion Regla: El servicio RADICACION resuelve y valida indices.
-El flujo de almacenamiento existente consume indices ya resueltos.
-Ningun coordinador posterior reconstruye indices. RUNTIME VALIDATION OBLIGATORIA Validar: StorageContext null; Command null; policy null; policy ambigua; provider null; provider duplicado; options invalidas; BuildAsync devuelve null; resolution null; resolution fields null; resolution fields vacio; provider name/version vacios; merge devuelve null; effective fields vacio; validation result null; validation result inconsistente; warnings inconsistentes. Errores: reutilizar Error Catalog:
-CABIDX_POLICY_NOT_FOUND
-CABIDX_POLICY_AMBIGUOUS
-CABIDX_PROVIDER_NOT_FOUND
-CABIDX_PROVIDER_DUPLICATED
-CABIDX_PARAMETERS_INVALID OBSERVABILIDAD OBLIGATORIA Logs Information: policy resolved; provider resolved; build executed; merge completed; validation passed. Logs Warning: provider warnings; seed fallback used; optional fields missing. Logs Error: policy fail; provider fail; build fail; merge fail; validation fail. Campos minimos: requestId
+Rules:
+
+- `CabinetIndexSeed` is optional.
+- `ProviderKey` is a policy/provider hint; provider selection still goes through the resolver.
+- `Version` must be strict semver, currently `1.0.0`.
+- `Payload` contains specialized values only.
+- Common data must remain in existing request blocks: `Inventario`, `Trd`, `Expediente`, `Workflow`, `AnexoRespuesta`, `CamposIndexacion`.
+- `Payload` must not duplicate `IdRespuestaRadicado`, `IdTareaWorkflow`, `IdRutaWorkflow`, `IdExpediente`, `IdTipoDocumento`, `NombreTipoDocumento`, area/serie/subserie ids or names.
+
+Allowed specialized payload fields for this scope:
+
+| Field | Use | Rule |
+|---|---|---|
+| `ModoResolucion` | Functional resolution mode such as `RespuestaRadicado`, `DocumentoOrigen`, `Expediente`, `SeedOnly`. | Required when seed is sent if policy requires non-null payload. |
+| `IdDocumentoOrigen` | Explicit origin document fallback when not resolvable from common context. | Optional; must not duplicate an equivalent common reference. |
+| `NombreGabineteOrigen` | Explicit origin cabinet fallback. | Controlled exception; must be validated if used. |
+| `IdImagenOrigen` | Explicit origin image/document id fallback. | Controlled exception; if paired with origin cabinet, validate both. |
+
+## Legacy RADICACION Sources
+
+SCRUM-282 must implement the storage-index portion of legacy `workflow/ClassAlmacenamiento.vb::AlmacenaDocumentosRadicacion` without moving file handling, physical storage or workflow updates into the provider.
+
+Legacy functions that define the provider behavior:
+
+| Legacy function | Provider responsibility | Tables / fields |
+|---|---|---|
+| `Class_system1.SolicitaIdGabineteDocuarchi` | Resolve target cabinet id. | `system1.NOMBRE -> system1.id_gabinete`. |
+| `Class_ra_registro_general_radicacion.SolicitaNombrePlantillaRadicado` | Resolve radication template from radicado. | `ra_registro_general_radicacion.Consecutivo_Rad -> Nombre_plantilla_radicado`. |
+| `Class_system_plantilla_radicado.SolicitaIdPlantillaRadicado` | Resolve template id. | `system_plantilla_radicado.Nombre_Plantilla_Radicado -> id_Plantilla`. |
+| `Class_ra_relacion_plantilla_gabinete.SolicitaCamposRelacionPlantillaGabinete` | Map radication template fields into target cabinet fields. | `ra_relacion_plantilla_gabinete`, `ra_campos_relacionados_plantilla_gabinete`, `system_plantilla_radicado_id_Plantilla`, `system1_id_gabinete`. |
+| `Class_plantillas_radicacion.AsignaDatosCamposPlantillaRadicadoGabinete` | Read values from the dynamic radication template table by radicado. | `<NombrePlantillaRadicado>.Consecutivo_Rad`. |
+| `ClassGaExpediente.SolicitaEstructuraExpedienteDocumentoVinculante` | Locate linked expediente. | Internal/external workflow, radicado, SII cache, workflow-expediente relation, document-origin fallback. |
+| `Class_ra_rel_copia_wf_produccion.SolicitaUltimaRelacionExpedienteIdTareaWorkflow` | Fallback expediente from workflow relation. | `ra_rel_copia_wf_produccion.id_tarea_wf`, `id_ruta_wf`, `estado_copia_vincula=2`, latest `id_relacion_wf_produccion`. |
+| `ClassRaRelacionRadicadoExternoExpediente.SolicitaExpedienteRadicadoExterno` | External radicado expediente fallback. | `ra_relacion_radicado_externo_expediente.RadicadoExterno -> expediente_archivo_ID_EXPEDIENTE`. |
+| `ClassRaSIiCacheExpediente.SolicitaCacheCreacionExpedienteSII` | SII matricula expediente fallback. | `ra_sii_cache_exepediente.Matricula`, `NombreGabinete`, `IdExpediente`. |
+| `ClassRadicador.Retorna_nombre_expediente_id_expediente_radicado` | Internal radicado expediente from dynamic template. | `<NombrePlantillaRadicado>.id_Expediente`, `Expediente`, `expediente_archivo.RA_TIP_EXPE_ID_TIPO_EXPEDIENTE`. |
+| `ClassGaExpediente.Solicita_datos_expediente_relacion` | Basic expediente identity. | `expediente_archivo.RA_TIP_EXPE_ID_TIPO_EXPEDIENTE`, `CODIGO_UNICO`. |
+| `ClassDaGabinete.Solicita_datos_expediente_relacion_gabinete` | Document-origin fallback expediente. | `<NombreGabinete>.ID_EXPEDIENTE`, `ID_TIPO_EXPEDIENTE`, `EXPEDIENTE` by `ID`. |
+| `ClassGaExpediente.SolicitaDatosEstructuraExpediente` | Inherit expediente TRD fields. | `expediente_archivo.CODIGO_AREA_TRD`, `NOMBRE_AREA_TRD`, `CODIGO_SERIE_TRD`, `NOMBRE_SERIE_TRD`, `CODIGO_SUB_SERIE_TRD`, `NOMBRE_SUBSERIE_TRD`, `ID_TIPO_UNIDAD_DOCUMENTAL`. |
+| `Class_DETALLE_GABIENETE.SolicitaNombreCampoRadicadoGabinete` | Populate target cabinet radicado field. | `detalle_gabienete.CAMPO_RADICADO=1`. |
+| `Class_DETALLE_GABIENETE.SolicitaValoresCamposDocumentoGabinete` | Normalize values against target cabinet metadata order. | Modern implementation uses effective fields and full metadata; hidden backend fields remain valid. |
+
+Database validation and all new read repositories must use the existing repository provider: `IDapperCrudEngine` + `QueryOptions` + `DefaultAlias`. No ad hoc MySQL client, raw connection string or out-of-band DB access is allowed in product code.
+
+## RADICACION Resolution Order
+
+1. Validate frontend document type from `Trd.IdTipoDocumento` and `Trd.NombreTipoDocumento`.
+2. Resolve target cabinet id through `system1.NOMBRE = NombreGabinete`.
+3. Populate radicado field and `ENLASE` from the common radicado context when available.
+4. Resolve radication template by radicado and apply template-field to cabinet-field mapping.
+5. Resolve expediente through the legacy order:
+   - direct `Expediente.IdExpediente` from request;
+   - internal radicado dynamic template (`id_Expediente`, `Expediente`);
+   - external/SII routes when applicable;
+   - latest workflow-expediente relation;
+   - document-origin fallback using `ID_EXPEDIENTE`, `ID_TIPO_EXPEDIENTE`, `EXPEDIENTE` from the source cabinet row.
+6. If expediente is found, read `expediente_archivo` and inherit TRD/expediente fields as the primary source.
+7. Apply default expediente -> gabinete relation when configured for target cabinet through `ra_gabexp_relacion_index_gabinete_expediente.system1_id_gabinete = system1.id_gabinete`.
+8. If no inheritable source exists, use request/seed area, serie and subserie values only as allowed fallback with warnings.
+9. Always preserve document type fields from frontend through `FrontendOwned` policy.
+10. Filter provider-only fields against target cabinet metadata before effective-field merge. Hidden metadata fields are valid; fields absent from target metadata are not emitted by the provider path.
+
+## External Provider Strategy
+
+RADICACION must not hardcode every future external radicado integration into one monolithic resolver. The legacy behavior remains the baseline, but external routes must be modeled as ordered strategies so SII, future external providers and provider-specific business rules can evolve independently.
+
+Introduce a provider-scoped strategy contract inside the RADICACION provider boundary, for example:
+
+```text
+IRadicacionExpedienteResolverStrategy
+  Name
+  Priority
+  CanResolve(context)
+  ResolveAsync(context)
+```
+
+Initial strategies:
+
+| Strategy | Source | Notes |
+|---|---|---|
+| `ExplicitExpedienteStrategy` | `StorageExpediente.IdExpediente` | Highest priority; request/common context wins. |
+| `InternalRadicadoPlantillaStrategy` | RADICACION dynamic template by `Consecutivo_Rad` | Applies to internal radicado flow when context supports it. |
+| `ProviderSpecificExternalStrategy` | `CabinetIndexSeed.Payload.ProveedorExterno` plus provider-specific values | Required for SCRUM-282 rework; first implementation must cover the existing SII/radicado externo routes without preventing future providers. |
+| `WorkflowRelationStrategy` | `ra_rel_copia_wf_produccion` | Uses latest relation for workflow/ruta. |
+| `DocumentoOrigenGabineteStrategy` | respuesta/workflow/payload origin document | Last fallback; inherits expediente from source cabinet row. |
+
+`ProviderSpecificExternalStrategy` owns provider-specific external resolution. For the current implementation it must support:
+
+- `ProveedorExterno = "SII"` with `MatriculaSII` using `ra_sii_cache_exepediente`.
+- External radicado relation using `ra_relacion_radicado_externo_expediente`.
+
+Future providers must be added as new provider-specific strategy implementations or sub-strategies, not by adding unrelated conditional branches to storage, transaction, physical storage or controller code.
+
+Allowed specialized payload additions for this strategy:
+
+| Field | Use | Rule |
+|---|---|---|
+| `ProveedorExterno` | Selects external-provider behavior such as `SII`, future `VENTANILLA`, `PQR`, `EMAIL`, etc. | Optional; when absent, legacy generic external fallback may run only if enough common context exists. |
+| `MatriculaSII` / `matriculaSii` | SII expediente lookup. | Optional and provider-specific; must not be copied to root storage contract. |
+| `RadicadoExterno` / `radicadoExterno` | External radicado lookup when different from common `Inventario.Radicado`. | Optional; common radicado remains the default when absent. |
+
+Provider strategy output must be structured. A resolved expediente is not just a dynamic field. The provider result must expose, directly or through an internal provider result model:
+
+```text
+CamposIndexacion          -> target gabinete fields
+ExpedienteResolved        -> IdExpediente, IdTipoExpediente, Expediente, TRD/unidad fields
+DocumentoOrigenResolved   -> optional source cabinet/document trace
+SourceTrace               -> strategy name, source table family, warnings
+```
+
+The service integration point may then copy `ExpedienteResolved` into the storage context before orchestration, using a narrow provider-result adapter. This is the controlled integration point that keeps storage coherent without moving RADICACION-specific lookup logic into base storage.
+
+## Runtime Validation
+
+The integration must fail fast before storage orchestration for:
+
+- `StorageContext` null.
+- `StorageContext.Command` null.
+- Invalid or duplicated seed/payload data.
+- Policy not found or ambiguous.
+- Provider not found or duplicated.
+- Provider `BuildAsync` returning null.
+- Resolution null, incomplete, empty fields or fields without logical name.
+- Merge returning null or empty effective fields.
+- Cabinet Index validation exception.
+- Required effective field empty.
+
+Use existing Cabinet Index error patterns:
+
+- `CABIDX_POLICY_NOT_FOUND`
+- `CABIDX_POLICY_AMBIGUOUS`
+- `CABIDX_PROVIDER_NOT_FOUND`
+- `CABIDX_PROVIDER_DUPLICATED`
+- `CABIDX_PARAMETERS_INVALID`
+- `CABIDX_EFFECTIVE_FIELDS_INVALID`
+
+Public API errors, if surfaced by the existing storage use case, must continue to use the established storage `AppResponses<T>` error factory and must not leak raw SQL, secrets, file paths or document content.
+
+## Observability
+
+Log at `Information`:
+
+- seed absent/request-only effective fields built;
+- policy resolved;
+- provider resolved;
+- provider build executed;
+- merge completed;
+- validation passed;
+- storage orchestrator invoked with enriched context.
+
+Log at `Warning`:
+
+- provider warnings;
+- seed fallback used;
+- optional source fields missing;
+- non-blocking ownership conflicts.
+
+Log at `Error`:
+
+- policy fail;
+- provider fail;
+- provider build fail;
+- merge fail;
+- validation fail.
+
+Minimum structured fields:
+
+```text
+requestId
 usuarioId
 providerName
 providerVersion
@@ -148,82 +304,122 @@ fieldsResolved
 warningsCount
 durationMs
 errorCode
-metaStatus Prohibido registrar: tokens
-passwords
-connection strings
-contenido documental
-SQL sensible PRUEBAS OBLIGATORIAS Servicio RADICACION: Construye StorageContext . Ejecuta resolucion antes de invocar el flujo de almacenamiento. Ejecuta BuildAsync una sola vez. Ejecuta validation despues de merge. Fail-fast: Policy not found detiene flujo. Policy ambiguous detiene flujo. Provider not found detiene flujo. Parameters invalid detiene flujo. Validation invalid detiene flujo. Success: El flujo de almacenamiento recibe StorageContext enriquecido. Los coordinadores posteriores consumen indices efectivos sin recalcular. StorageContext transporta resolution. Regression: Controller no cambia. Endpoint no cambia. Upload temporal no cambia. Fuente frontend/request sin provider sigue funcionando. StorageTransactionCoordinator no cambia salvo adaptacion minima de consumo si ya era necesaria. StoragePhysicalPhaseExecutor no cambia. Pruebas tecnicas obligatorias: build
-unit
-focal
-integration
-service
-mapping si toca DTO/Model
-DI si registra servicios nuevos
-repository si por excepcion toca persistencia
-contract si cambia API/JSON
-controller si toca API Validaciones minimas: dotnet build sobre la solucion o proyecto afectado; unit tests de policy resolver, provider resolver, merge y validation si se tocan; pruebas focales del servicio RADICACION que prepara StorageContext ; prueba de que BuildAsync se ejecuta una sola vez; prueba de fail-fast por policy/provider/parameters/validation; prueba de no regresion request-only sin provider; prueba de que coordinadores posteriores no recalculan indices; pruebas de DI si se agrega registro nuevo. E2E: Tools/e2e-agent/ Este ticket integra un flujo end-to-end del servicio RADICACION hacia almacenamiento. Debe ejecutarse E2E con Tools/e2e-agent/ cuando exista API/flujo automatizable disponible para RADICACION o almacenamiento documental. Escenarios E2E obligatorios si existe ambiente/datos: RADICACION con CabinetIndexSeed.ProviderKey = RADICACION . RADICACION con Trd.IdTipoDocumento y Trd.NombreTipoDocumento enviados desde frontend. Expediente presente: TRD heredable se resuelve desde expediente. Expediente ausente y documento origen resoluble: TRD heredable se resuelve desde documento origen. Sin fuente heredable: seed frontend completa faltantes permitidos. IdTipoDocumento y NombreTipoDocumento se preservan desde frontend en todos los casos. StorageContext.EffectiveCamposIndexacion llega al flujo de almacenamiento. El almacenamiento finaliza sin recalcular indices en coordinadores posteriores. Validation fail retorna error controlado con Code , UserMessage y requestId . Request legacy/request-only sin provider mantiene compatibilidad. Evidencia E2E obligatoria: comando ejecutado
-ambiente usado
-request JSON sanitizado
-response JSON sanitizado
-status HTTP
-requestId
-providerName
-providerVersion
-fieldsResolved
-warningsCount
-resultado final
-ruta del reporte generado Prohibido incluir en evidencia: tokens
-passwords
-connection strings
-contenido documental
-SQL sensible Si no puede ejecutarse E2E: documentar motivo tecnico concreto; documentar brecha funcional no cubierta; documentar cobertura alternativa con pruebas focales e integracion; dejar recomendacion accionable para habilitar el escenario en Tools/e2e-agent/ ; no marcar el ticket como validado E2E. DOCUMENTACION TECNICA OBLIGATORIA Crear: Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-[ID]/
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
-Docs/GestorDocumental/AlmacenamientoDocumental/Core/SCRUMCORE-[ID]-integracion-servicio-radicacion/ Con: 01-Resumen.md
-02-Cambios-Tecnicos.md
-01-Arquitectura.md
-02-Diagrama-Secuencia.md
-03-Diagrama-Servicio-Radicacion.md
-04-Diagrama-Clases.md
-04-Contratos.md
-05-ADR-Integracion-Servicio.md
-05-Pruebas.md
-06-Observabilidad.md
-07-Metadata.md
-08-Changelog.md Si toca API o contrato HTTP, agregar: 02-Modelo-De-Requerimientos.md
-05-Contratos-Api.md
-06-Documento-Tecnico-Frontend.md
-Diagramas/01-Casos-De-Uso.md
-Diagramas/02-Secuencia.md
-Diagramas/03-Estados.md
-Diagramas/04-Clases.md Los diagramas deben incluir Mermaid o representacion grafica renderizable. Documentar funciones, parametros, retorno y errores para toda funcion nueva o modificada relevante. Actualizar: Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/02-Arquitectura.md
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/04-Diagrama-Clases.md
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/05-Diagramas-Secuencia.md CRITERIOS DE ACEPTACION Resolucion integrada antes de invocar almacenamiento desde RADICACION. Provider unico. BuildAsync una vez. Resolution transportada. Effective fields validados. TransactionCoordinator no se modifica para resolver ni recalcular indices. Controller/endpoints/upload intactos. Tests verdes. Documentacion creada. ENTREGABLE FINAL Entregar: archivos modificados por repo; punto de integracion RADICACION implementado o ajustado; matriz de componentes invocados en el flujo; matriz de validaciones fail-fast; evidencia de BuildAsync una sola vez; evidencia de StorageContext enriquecido antes de almacenamiento; pruebas ejecutadas con comando y resultado; documentacion tecnica creada o actualizada; confirmacion de endpoints intactos; confirmacion de JSON publico intacto; confirmacion de upload temporal intacto; confirmacion de TransactionCoordinator/PhysicalPhaseExecutor sin recalculo de indices; confirmacion de SQL/persistencia intacta; confirmacion de DI modular si aplica; riesgos residuales; justificacion si no se ejecuta E2E. INSTRUCCION FINAL Integrar la resolucion de Cabinet Index Providers solamente en el servicio RADICACION que prepara el StorageContext , antes de invocar el flujo de almacenamiento existente, almacenando la resolucion y los campos efectivos en StorageContext y garantizando que el almacenamiento posterior solo consuma datos ya resueltos y validados sin orquestar ni modificar la persistencia.
+metaStatus
+```
 
-## Approach
+Never log tokens, passwords, connection strings, document content, raw SQL or sensitive SQL values.
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-282-integracion-provider-radicacion.
+## API and Contract Impact
+
+Expected impact: no public HTTP or JSON contract changes in this SCRUM.
+
+`CabinetIndexSeed` already exists from prior work. This ticket may document how RADICACION should populate it, but must not add new RADICACION-specific root properties.
+
+If implementation evidence proves a public API/DTO change is unavoidable, stop implementation and update design, spec and tasks first. Any API change must follow `DocuArchi.Api/Controllers/<Dominio>/<Componente>/`, `[ApiController]`, `[Authorize]`, `AppResponses<T>`, Swagger documentation, error catalog/factory and frontend contract docs.
+
+## Repository and Persistence Impact
+
+Controlled read-only exception: storage validation must compare effective fields against the full gabinete field metadata, not only fields visible to the user. `DETALLE_GABIENETE.VISIBLE` controls UI visibility; it is not a field-existence rule. The metadata read used by `GabineteRequiredFieldsValidator` therefore must not filter by `VISIBLE = 1`.
+
+This exception does not write data, open transactions, change physical storage execution or persist Cabinet Index resolution. It remains a DapperCrudEngine + QueryOptions read and is covered by a repository regression test.
+
+Controlled service read-only exception: before merging provider fields, `CabinetIndexResolutionPoint` reads target cabinet metadata through `IStorageGabineteMetadataProvider` and removes provider-only fields that are absent from target metadata. This preserves strict validation for request fields while preventing inherited source fields such as `NOMBREAREA` from being persisted into cabinets that do not define them.
+
+## Documentation Plan
+
+Create or update:
+
+```text
+Docs/GestorDocumental/AlmacenamientoDocumental/Core/ProviderRadicacion/SCRUM-282-integracion-provider-radicacion/
+  README.md
+  Tecnico/
+    01-Modelo-De-Requerimientos.md
+    02-Cambios-Tecnicos.md
+    03-Funciones.md
+    04-Contratos.md
+    05-Observabilidad.md
+    06-Riesgos-Y-Compatibilidad.md
+  Integracion-Frontend/
+    README.md
+  Pruebas/
+    README.md
+  Diagramas/
+    README.md
+    Integracion-Almacenamiento/
+    Provider-RADICACION/
+  Prompts/
+```
+
+Update architecture docs when behavior changes:
+
+```text
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/README.md
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-282/
+Docs/Architecture/Almacenamiento/CabinetIndexProviders/Architecture/05-Diagramas-Secuencia.md
+```
+
+Do not create documents in repo root or directly under `Docs`.
+
+## Test Strategy
+
+Required focused tests under:
+
+```text
+tests/TramiteDiasVencimiento.Tests/StorageEngine/CabinetIndexProviders/
+tests/TramiteDiasVencimiento.Tests/StorageEngine/
+```
+
+Minimum cases:
+
+- Request without `CabinetIndexSeed` keeps request-only compatibility and still populates effective fields from request fields.
+- Request with RADICACION seed calls `ICabinetIndexResolutionPoint` before `_orchestrator.ExecuteAsync`.
+- Provider `BuildAsync` executes exactly once.
+- `StorageContext.CabinetIndexResolution` is populated before storage orchestration.
+- `StorageContext.StorageEffectiveCamposIndexacion` is populated before storage orchestration.
+- Policy not found fails before storage orchestration.
+- Policy ambiguous fails before storage orchestration.
+- Provider not found/duplicated fails before storage orchestration.
+- Invalid payload/common duplication fails before storage orchestration.
+- Validation failure fails before storage orchestration.
+- Frontend document type fields are preserved.
+- TRD source/fallback behavior remains covered by provider and merge tests.
+- Controller/endpoints/upload temporal are not changed.
+- DI test if a new integrator/service registration is introduced.
+
+Validation commands:
+
+```powershell
+openspec.cmd validate scrum-282-integracion-provider-radicacion --strict
+dotnet build DocuArchiCore.sln
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~CabinetIndexProviders|FullyQualifiedName~Almacenamiento"
+```
+
+E2E in `Tools/e2e-agent/` is mandatory because this integrates RADICACION with storage. A valid E2E result requires HTTP 200 on `POST /api/gestor-documental/almacenamiento` and direct evidence of rows persisted in the target gabinete table, inventory table and `ra_anexos_respuesta` when `AnexoRespuesta` is sent. A flow-run summary alone is not sufficient if the storage POST returns 4xx/5xx.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
+Reason: implementation is expected to touch service behavior first and coordinator tests/docs second. API/models/repository/DTOs are not planned, but the final coordinator PR must validate the multi-repo integration state.
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Services | implementation | repo_build | none | focused service tests green |
+| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services if DI/config changed | no controller or endpoint drift |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api if changed | OpenSpec, docs, tests, mandatory E2E persistence evidence and architecture review passed |
+
+## Architecture Review Gate
+
+Before `opsxj:orchestrate:publish`:
+
+- run backend architecture review against the final implementation diff;
+- write `architecture-review.json` tied to current HEAD;
+- resolve blocking findings;
+- confirm endpoints, JSON public contract, upload temporal, SQL/persistence and storage coordinators are intact;
+- confirm E2E executed with persistence/anexo evidence.
