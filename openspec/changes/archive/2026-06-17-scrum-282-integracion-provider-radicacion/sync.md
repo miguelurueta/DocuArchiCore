@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-282`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | registro DI/configuracion de integracion RADICACION provider | done | https://github.com/miguelurueta/DocuArchi.Api/pull/143 | n/a | merged |
-| DocuArchiCore | yes | implementation_required | orquestador OpenSpec, documentacion, evidencia E2E y cierre final multi-repo | done | https://github.com/miguelurueta/DocuArchiCore/pull/363; https://github.com/miguelurueta/DocuArchiCore/pull/364 | pending | coordinator_followup_merged_archive_pending |
+| DocuArchiCore | yes | implementation_required | orquestador OpenSpec, documentacion, evidencia E2E y cierre final multi-repo | done | https://github.com/miguelurueta/DocuArchiCore/pull/363; https://github.com/miguelurueta/DocuArchiCore/pull/364 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | trazabilidad documentada en ProviderRadicacion; sin diff funcional para publish | n/a | n/a | n/a | n_a |
