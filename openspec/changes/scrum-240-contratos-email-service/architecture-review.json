@@ -1,0 +1,18 @@
+﻿{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-06-18T19:40:00Z",
+  "commitSha": "4f5dc40264c5a0c3de81dcb17fbdae36988a2c41",
+  "status": "passed",
+  "requiredE2E": false,
+  "e2eEvidence": "",
+  "summary": "SCRUM-240 creates versioned Email DTO contracts, Email table models, OpenSpec requirements, documentation and focal contract tests. No controller, service, repository, DI or executable SQL is introduced in this ticket.",
+  "findings": [
+    {
+      "severity": "info",
+      "code": "SATELLITE_PRS_REQUIRED",
+      "message": "MiApp.DTOs and MiApp.Models changes must be published as satellite PRs before archive.",
+      "blocking": false
+    }
+  ]
+}
+
