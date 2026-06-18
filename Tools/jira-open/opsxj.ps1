@@ -6609,6 +6609,9 @@ try {
         $effectiveIssueKey = if (-not [string]::IsNullOrWhiteSpace($IssueKey)) { $IssueKey } else { $IssueOrChange }
         Invoke-ValidationEvidence -RepoRoot $repoRoot -IssueKey $effectiveIssueKey -Type $Type -Scope $Scope -Status $Status -Source $Source
     }
+    elseif ($Command -eq "orchestrate:status") {
+        Invoke-OrchestrateStatus -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Output $Output
+    }
     elseif ($Command -eq "archive") {
         Invoke-Archive -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Yes:$Yes -SkipSpecs:$SkipSpecs -NoValidate:$NoValidate -SkipJira:$SkipJira -ForceIncompleteTasks:$ForceIncompleteTasks -Mode $executionMode
     }
