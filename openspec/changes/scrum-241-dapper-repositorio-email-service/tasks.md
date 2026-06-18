@@ -1,35 +1,35 @@
 ## 1. Discovery
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-241 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Revisar el issue Jira SCRUM-241 y confirmar alcance.
+- [x] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
+- [x] 1.3 Confirmar que no se requiere nuevo modelo ni nueva estructura de tabla.
 
 ## 2. Validacion Arquitectonica Inicial
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
+- [x] 2.2 Confirmar repos impactados y responsabilidad por repo.
+- [x] 2.3 Confirmar rutas destino antes de crear archivos.
+- [x] 2.4 Confirmar que el cambio es Repository Layer, no API nueva ni proceso end to end.
+- [x] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/EmailDispatch/SCRUMCORE-EMAIL-02/.
 
 ## 3. Especificacion
 
-- [ ] 3.1 Completar specs/jira-scrum-241/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Completar specs/jira-scrum-241/spec.md con requisitos finales.
+- [x] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
+- [x] 3.3 Verificar escenarios testables por requisito.
 
 ## 4. Implementacion Por Repo
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
+- [ ] 4.1 No crear Controller/API salvo ampliacion explicita del alcance.
+- [ ] 4.2 DTOs solo en MiApp.DTOs si se detecta brecha contractual real.
+- [ ] 4.3 Models solo en MiApp.Models si se detecta brecha real contra SCRUMCORE-EMAIL-240.
+- [ ] 4.4 Services/UseCases fuera de alcance salvo dependencia explicitamente aprobada.
 - [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
 - [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
 
 ## 5. Documentacion Tecnica
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [ ] 5.1 Crear/actualizar documentacion en Docs/EmailDispatch/SCRUMCORE-EMAIL-02/.
 - [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
 - [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
 - [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.

@@ -22,9 +22,23 @@ PROMPT ARQUITECTÓNICO — Ticket BE SCRUMCORE-EMAIL-02 — Crear RepositorioCor
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-241-dapper-repositorio-email-service.
 
+## Scope Alignment
+
+- SCRUM-241 / SCRUMCORE-EMAIL-02 implementa la capa Repository del Email Dispatch Engine.
+- El repositorio principal de implementacion es `MiApp.Repository/Repositorio/Email/`.
+- El registro DI modular aplica en `DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs`.
+- `Program.cs` solo puede invocar una llamada de alto nivel como `builder.Services.AddEmailDispatchEngine(builder.Configuration)`.
+- No se implementan controller/API, worker, queue producer, Azure ACS, Certimail, webhooks ni envio real de correos en este ticket.
+- No se crean, alteran ni borran tablas; el DDL/seed queda solo como referencia documental en `Docs/DataModel/StorageEngine-Tables.md`.
+- No se permite SQL manual, SQL concatenado, SQL interpolado, `QueryAsync`, `ExecuteAsync`, `connection.Query`, `connection.Execute` ni Dapper directo fuera de `DapperCrudEngine`.
+- Si `DapperCrudEngine` no soporta escrituras, transacciones, UnitOfWork o CancellationToken, se documenta deuda tecnica critica y no se reemplaza por SQL manual.
+- La documentacion tecnica canonica del ticket debe quedar en `Docs/EmailDispatch/SCRUMCORE-EMAIL-02/`.
+- La estructura enterprise equivalente para tooling queda trazada como `Docs/EmailDispatch/Core/SCRUM-241-repositorio-correo/`.
+- Las referencias de contratos/modelos se mantienen en `MiApp.DTOs/DTOs/Email/Core/`, `MiApp.DTOs/DTOs/Email/Queue/`, `MiApp.DTOs/DTOs/Email/Dlq/`, `MiApp.DTOs/DTOs/Email/Webhook/`, `MiApp.DTOs/DTOs/Email/Evidencia/` y `MiApp.Models/Models/Email/`.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -33,12 +47,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore PR #375 after MiApp.Repository and DocuArchi.Api PRs are merged
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Repository | implementation | repo_build | none | build + repository focal tests |
+| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Repository | build + DI tests |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository, DocuArchi.Api | OpenSpec validate + full reconstruct evidence |

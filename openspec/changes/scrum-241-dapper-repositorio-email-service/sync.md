@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-241`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | <definir alcance> | pending | pending | pending | todo |
+| DocuArchi.Api | yes | implementation_required | DI modular `AddEmailDispatchEngine` y registro de health check sin controller/API | pending | pending | pending | todo |
+| DocuArchiCore | yes | implementation_required | OpenSpec, documentacion tecnica, pruebas focales y PR coordinador final | done | https://github.com/miguelurueta/DocuArchiCore/pull/375 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
+| MiApp.Services | yes | traceability_only | fuera de alcance salvo brecha contractual confirmada | n/a | n/a | pending | tracked |
+| MiApp.Repository | yes | implementation_required | `IRepositorioCorreo`, `RepositorioCorreo` y `RepositorioCorreoHealthCheck` usando `DapperCrudEngine` + `QueryOptions` | pending | pending | pending | todo |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
 
 ## Operating Rule
