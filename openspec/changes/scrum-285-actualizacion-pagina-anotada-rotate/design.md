@@ -353,7 +353,7 @@ Reportar:
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -362,12 +362,24 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore PR https://github.com/miguelurueta/DocuArchiCore/pull/368
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Services | implementation | repo_build | none | PdfPageReplacementServiceTests passing |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services implementation | OpenSpec validate, architecture review, focused tests passing |
+
+## Implementation Summary
+
+- FIX backend sobre `PdfPageReplacementService`.
+- No se crea Controller, DTO, Model ni Repository nuevo.
+- No se cambia DI: el servicio ya estaba registrado como `IPdfPageReplacementService`.
+- El constructor mantiene compatibilidad con tests mediante `ILogger<PdfPageReplacementService>?` opcional.
+- Se preservan `/MediaBox`, `/CropBox`, `/TrimBox`, `/BleedBox`, `/ArtBox` y `/Rotate` desde la pagina original.
+- Se agregan pruebas focales para rotacion `90`, rotacion `270`, `CropBox`, `MediaBox`, `GetPageSizeWithRotation()` y reemplazo multipagina con orientaciones distintas.
+- Documentacion tecnica nueva: `Docs/GestorDocumental/Documentos/Core/SCRUM-285-preservar-rotacion-reemplazo-pdf/`.
+- Documentacion vigente actualizada: `Docs/GestorDocumental/Documentos/ReemplazoPdfPaginasAnotadas/`.
