@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-286-implementacion-eliminar-archivo-temporal",
+  "issueKey": "SCRUM-286",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-18T00:00:00.0000000Z",
+  "reviewedBy": "Codex",
+  "commitSha": "83f9d87d38098eb90fcfc0976a78467e6d3757bc",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "npm.cmd --prefix Tools/e2e-agent run test -- test/scrum286FirmaTemporalWorkflow.e2e.test.js => 1/1 passed; npm.cmd --prefix Tools/e2e-agent test => 80/80 passed"
+}
