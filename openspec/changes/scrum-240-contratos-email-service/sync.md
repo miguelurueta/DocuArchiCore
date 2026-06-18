@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-240`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | consumidor futuro de contratos Email; sin controller en SCRUM-240 | n/a | n/a | pending | tracked |
+| DocuArchi.Api | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
 | DocuArchiCore | yes | implementation_required | coordinacion OpenSpec, documentacion y PR final de integracion | done | https://github.com/miguelurueta/DocuArchiCore/pull/370 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | DTOs y contratos Email base: request/response, queue, DLQ, webhook y evidencia | pending | pending | pending | todo |
-| MiApp.Services | yes | traceability_only | consumidor futuro SCRUMCORE-EMAIL-03; sin service en SCRUM-240 | n/a | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | consumidor futuro SCRUMCORE-EMAIL-02; sin repository en SCRUM-240 | n/a | n/a | pending | tracked |
-| MiApp.Models | yes | implementation_required | modelos C# base alineados a tablas MySQL creadas manualmente | pending | pending | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/94 | pending | in_review |
+| MiApp.Services | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
+| MiApp.Repository | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/77 | pending | in_review |
 
 ## Operating Rule
 
