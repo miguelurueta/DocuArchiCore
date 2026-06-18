@@ -24,7 +24,7 @@ PROMPT ARQUITECTÓNICO — Ticket BE SCRUMCORE-EMAIL-01 — Crear / Actualizar M
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -33,12 +33,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR #370 validates the OpenSpec plan and closes the multi-repo sequence after DTO/model PRs are merged.
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO contracts compile and JSON contract tests pass. |
+| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs | Models compile with table/key mappings and UTC date fields. |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models | OpenSpec, sync.md, documentation and full backend reconstruct validation pass. |
