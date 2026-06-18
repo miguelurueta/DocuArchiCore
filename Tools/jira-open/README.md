@@ -55,6 +55,18 @@ Orchestrated multi-repo mode from `DocuArchiCore`:
 npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:new -- <ISSUE-KEY> -NonInteractive
 ```
 
+Inspect orchestrated ticket status without changing Jira, GitHub, Git, or OpenSpec:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:status -- <ISSUE-KEY>
+npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:status -- <ISSUE-KEY> -Output json
+npm.cmd --silent --prefix Tools/jira-open run opsxj:orchestrate:status -- <ISSUE-KEY> -Output json
+```
+
+`opsxj:orchestrate:status` reads the active OpenSpec change, `tasks.md`, `sync.md`, `PR Composition Strategy`, OpenSpec review environment variables, and PR references when available. It reports a single `Next action` so humans and agents can resume the correct flow without relying on conversation memory.
+
+Use `npm.cmd --silent` when a machine consumer needs raw JSON without the npm run banner.
+
 Publish satellite PRs from real diffs:
 
 ```powershell
