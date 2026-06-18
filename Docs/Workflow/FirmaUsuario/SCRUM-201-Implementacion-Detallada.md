@@ -53,6 +53,7 @@
   - normaliza salida a `PNG` y aplica transparencia en píxeles cercanos a blanco
   - genera archivo temporal en `signatures` con extensión `.png`
   - genera token aleatorio y guarda cache con expiración absoluta
+  - registra callback de eviction para eliminar el PNG físico cuando el token sale del cache
   - retorna DTO de metadata
 - `TryResolveFirmaTemporal`:
   - valida token + id workflow + expiración + existencia de archivo
@@ -78,6 +79,11 @@
 - Subcarpeta de firmas: `signatures`.
 - TTL token: 15 minutos.
 - Tamaño máximo firma: 5 MB.
+- Lifecycle físico desde SCRUM-286:
+  - la descarga no elimina el archivo para mantener la URL reutilizable durante el TTL
+  - la eviction de `IMemoryCache` intenta borrar `signatures/firma_workflow_*.png`
+  - `StorageUploadCleanupService` elimina firmas antiguas como red de seguridad ante reinicio o pérdida del cache
+  - solo se borran archivos `.png` bajo `signatures` con prefijo `firma_workflow_`
 
 ## 6. Trazabilidad de errores
 - `validation`:
@@ -92,3 +98,4 @@
 2. `GET /firma-temporal` retorna `success=true`.
 3. `UrlTemporal` responde binario con `200`.
 4. Al expirar TTL, `download` retorna `404`.
+5. Al salir el token del cache o ejecutar cleanup vencido, el archivo temporal se elimina del disco.

@@ -1,0 +1,19 @@
+{
+  "flow": "scrum-286-firma-temporal-workflow",
+  "mode": "declared",
+  "target": "workflow",
+  "defaults": {
+    "metadataPath": "/api/workflow/usuarios/firma-temporal"
+  },
+  "requestDefaults": {
+    "requiredClaims": [
+      "defaulaliaswf",
+      "IdUsuarioWorkflow"
+    ]
+  },
+  "notes": [
+    "SCRUM-286 E2E: valida metadata + descarga binaria de firma temporal workflow.",
+    "La URL temporal debe ser reutilizable durante el TTL; la descarga no elimina el archivo.",
+    "El archivo fisico debe eliminarse por eviction del cache o cleanup global de signatures/firma_workflow_*.png."
+  ]
+}

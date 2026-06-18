@@ -26,6 +26,7 @@ Exponer una API segura para que el frontend obtenga la firma del usuario workflo
 - Escribir temporal en disco.
 - Generar token temporal y TTL en cache memoria.
 - Resolver token para descarga.
+- Eliminar el temporal físico mediante callback de eviction del cache.
 
 ## 3.3 Repository
 `MiApp.Repository/Repositorio/Workflow/usuario/UsuarioWorkflowR.cs`
@@ -95,7 +96,7 @@ sequenceDiagram
     REP-->>SRV: firma bytes
     SRV->>SRV: Validar blob + detectar formato
     SRV->>FS: Escribir archivo temporal signatures/*
-    SRV->>MC: Guardar token con TTL
+    SRV->>MC: Guardar token con TTL + callback de eliminación
     SRV-->>API: AppResponses<FirmaTemporalUsuarioWorkflowDto>
     API-->>FE: 200 + metadata (UrlTemporal)
 
@@ -106,6 +107,8 @@ sequenceDiagram
     SRV->>FS: Validar existencia archivo
     SRV-->>API: path + contentType + fileName
     API-->>FE: 200 File(binary)
+
+    MC-->>FS: Eviction token -> borrar signatures/firma_workflow_*.png
 ```
 
 ## 6. Diagrama de estados del token temporal
@@ -113,11 +116,12 @@ sequenceDiagram
 stateDiagram-v2
     [*] --> Created: Token generado
     Created --> Active: Guardado en cache
-    Active --> Consumed: Descarga exitosa
+    Active --> Downloaded: Descarga exitosa
+    Downloaded --> Active: URL reutilizable hasta TTL
     Active --> Expired: TTL vencido
     Active --> Invalid: Claim no coincide o token no existe
-    Consumed --> [*]
-    Expired --> [*]
+    Expired --> Deleted: Eviction/cleanup elimina archivo físico
+    Deleted --> [*]
     Invalid --> [*]
 ```
 
@@ -155,3 +159,7 @@ erDiagram
 - Cache en memoria:
   - key: `workflow-signature:{token}`
   - value: path + contentType + fileName + idUsuarioWorkflow + expiresAt
+- Cleanup:
+  - eviction de `IMemoryCache` borra el archivo asociado si está bajo `signatures`
+  - cleanup global remueve `firma_workflow_*.png` vencidos según TTL configurado
+  - `replacement-versions` y archivos no relacionados dentro de `signatures` se conservan
