@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "archive", "orchestrate:archive", "jira-done", "doctor", "jira-pending", "prompt-review")]
+    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "archive", "orchestrate:archive", "jira-done", "doctor", "jira-pending", "prompt-review")]
     [string]$Command,
 
     [Parameter(Position = 1)]
@@ -13,7 +13,9 @@ param(
     [switch]$NoValidate,
     [switch]$Reopen,
     [switch]$NonInteractive,
-    [switch]$ForceIncompleteTasks
+    [switch]$ForceIncompleteTasks,
+    [ValidateSet("text", "json")]
+    [string]$Output = "text"
 )
 
 $ErrorActionPreference = "Stop"
@@ -959,6 +961,117 @@ function Assert-PrCompositionStrategy {
     return $composition
 }
 
+function Get-PrCompositionStrategyStatus {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $composition = Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $ChangeName
+    $errors = New-Object System.Collections.Generic.List[string]
+
+    $allowedStrategies = @("docs_only", "single_repo", "multi_repo_independent", "multi_repo_compatible_sequence", "multi_repo_breaking_sequence")
+    $allowedPrTypes = @("coordinator", "bridge", "consumer", "cleanup", "implementation", "final_integration", "documentation")
+    $allowedValidationModes = @("docs_only", "fast_check", "repo_build", "architecture_guard", "full_reconstruct")
+    $allowedFullPolicies = @("not_required", "final_pr_only", "every_backend_pr", "manual_dispatch_only")
+    $placeholderValues = @("", "pending")
+
+    if (-not $composition.exists) {
+        [void]$errors.Add("PR Composition Strategy section is missing.")
+    }
+    else {
+        $strategy = ([string]$composition.strategy).ToLowerInvariant()
+        $finalIntegrationPr = ([string]$composition.finalIntegrationPr).ToLowerInvariant()
+        $fullPolicy = ([string]$composition.fullReconstructPolicy).ToLowerInvariant()
+        $plan = @($composition.plan)
+        $nonPlaceholderRows = @($plan | Where-Object {
+                $row = $_
+                ($placeholderValues -notcontains ([string]$row.repo).ToLowerInvariant()) -and
+                ($placeholderValues -notcontains ([string]$row.prType).ToLowerInvariant()) -and
+                ($placeholderValues -notcontains ([string]$row.validationMode).ToLowerInvariant())
+            })
+
+        if ($placeholderValues -contains $strategy) {
+            [void]$errors.Add("Strategy remains pending.")
+        }
+        elseif ($allowedStrategies -notcontains $strategy) {
+            [void]$errors.Add("Invalid strategy '$($composition.strategy)'.")
+        }
+
+        if ($placeholderValues -contains $finalIntegrationPr) {
+            [void]$errors.Add("Final integration PR remains pending.")
+        }
+
+        if ($placeholderValues -contains $fullPolicy) {
+            [void]$errors.Add("Full reconstruct policy remains pending.")
+        }
+        elseif ($allowedFullPolicies -notcontains $fullPolicy) {
+            [void]$errors.Add("Invalid full reconstruct policy '$($composition.fullReconstructPolicy)'.")
+        }
+
+        if ($plan.Count -eq 0) {
+            [void]$errors.Add("PR Plan is empty.")
+        }
+        if ($nonPlaceholderRows.Count -eq 0) {
+            [void]$errors.Add("PR Plan only contains placeholder rows.")
+        }
+
+        foreach ($row in $nonPlaceholderRows) {
+            $prType = ([string]$row.prType).ToLowerInvariant()
+            $validationMode = ([string]$row.validationMode).ToLowerInvariant()
+            if ($allowedPrTypes -notcontains $prType) {
+                [void]$errors.Add("Invalid PR Type '$($row.prType)' for repo '$($row.repo)'.")
+            }
+            if ($allowedValidationModes -notcontains $validationMode) {
+                [void]$errors.Add("Invalid Validation Mode '$($row.validationMode)' for repo '$($row.repo)'.")
+            }
+        }
+
+        if ($strategy -eq "docs_only") {
+            if ($fullPolicy -and $fullPolicy -ne "not_required") {
+                [void]$errors.Add("docs_only must use Full reconstruct policy not_required.")
+            }
+            $invalidDocsRows = @($nonPlaceholderRows | Where-Object { ([string]$_.validationMode).ToLowerInvariant() -ne "docs_only" })
+            if ($invalidDocsRows.Count -gt 0) {
+                [void]$errors.Add("docs_only must use Validation Mode docs_only.")
+            }
+        }
+
+        if ($strategy -in @("multi_repo_compatible_sequence", "multi_repo_breaking_sequence")) {
+            $orderedRows = @($nonPlaceholderRows | Where-Object {
+                    $orderValue = 0
+                    [int]::TryParse([string]$_.order, [ref]$orderValue)
+                })
+            if ($orderedRows.Count -eq 0) {
+                [void]$errors.Add("Sequence strategy requires ordered PR rows.")
+            }
+        }
+
+        if ($strategy -eq "multi_repo_breaking_sequence") {
+            $types = @($nonPlaceholderRows | ForEach-Object { ([string]$_.prType).ToLowerInvariant() })
+            foreach ($requiredType in @("bridge", "cleanup", "final_integration")) {
+                if ($types -notcontains $requiredType) {
+                    [void]$errors.Add("multi_repo_breaking_sequence requires PR Type '$requiredType'.")
+                }
+            }
+        }
+
+        if ($strategy -ne "docs_only") {
+            $finalRows = @($nonPlaceholderRows | Where-Object { ([string]$_.prType).ToLowerInvariant() -eq "final_integration" })
+            $fullRows = @($finalRows | Where-Object { ([string]$_.validationMode).ToLowerInvariant() -eq "full_reconstruct" })
+            if ($fullRows.Count -eq 0) {
+                [void]$errors.Add("Final integration PR must declare Validation Mode full_reconstruct.")
+            }
+        }
+    }
+
+    return [pscustomobject]@{
+        valid = ($errors.Count -eq 0)
+        errors = @($errors.ToArray())
+        strategy = $composition
+    }
+}
+
 function Resolve-RepoRootForCatalogName {
     param(
         [string]$WorkspaceRoot,
@@ -1626,7 +1739,7 @@ function Invoke-Preflight {
     }
 
     Assert-ToolAvailable -ToolName "git"
-    if ($CommandName -in @("new", "orchestrate:new", "orchestrate:publish", "archive", "orchestrate:archive", "doctor")) {
+    if ($CommandName -in @("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "archive", "orchestrate:archive", "doctor")) {
         Assert-ToolAvailable -ToolName "openspec.cmd"
     }
 
@@ -1638,6 +1751,13 @@ function Invoke-Preflight {
     if ($CommandName -eq "prompt-review") {
         if ([string]::IsNullOrWhiteSpace($IssueOrChange)) {
             throw "Prompt path or SCRUM key is required for prompt-review."
+        }
+        return
+    }
+
+    if ($CommandName -eq "orchestrate:status") {
+        if ([string]::IsNullOrWhiteSpace($IssueOrChange)) {
+            throw "Issue key or change name is required for orchestrate:status."
         }
         return
     }
@@ -3716,6 +3836,7 @@ function Get-SyncImpactEntries {
         if ($null -eq $row) { continue }
         $repo = [string]$row.repo
         if ($repo -eq "Repo") { continue }
+        if ($repo.Trim() -match "^-+$") { continue }
         [void]$entries.Add([pscustomobject]@{
                 repo = $repo.Trim()
                 impact = ([string]$row.impact).ToLowerInvariant()
@@ -4909,6 +5030,290 @@ function Invoke-OrchestratePublish {
     }
 }
 
+function New-OrchestrateStatusCheck {
+    param(
+        [string]$Id,
+        [ValidateSet("PASS", "WARN", "FAIL", "PENDING", "UNKNOWN")]
+        [string]$Status,
+        [string]$Message,
+        [bool]$Blocking = $false
+    )
+
+    return [pscustomobject]@{
+        id = $Id
+        status = $Status
+        message = $Message
+        blocking = [bool]$Blocking
+    }
+}
+
+function Get-OrchestrateStatusPrState {
+    param(
+        [string]$PrReference,
+        [string]$Repo
+    )
+
+    if ([string]::IsNullOrWhiteSpace($PrReference) -or $PrReference.Trim().ToLowerInvariant() -in @("n/a", "na", "-", "pending")) {
+        return [pscustomobject]@{
+            state = "missing"
+            url = [string]$PrReference
+            merged = $false
+            error = ""
+        }
+    }
+
+    try {
+        $status = Get-PullRequestMergeStatus -PrReference $PrReference -Repo $Repo
+        $state = if ([bool]$status.merged) { "merged" } elseif ([string]::IsNullOrWhiteSpace([string]$status.state)) { "unknown" } else { ([string]$status.state).ToLowerInvariant() }
+        return [pscustomobject]@{
+            state = $state
+            url = [string]$status.url
+            merged = [bool]$status.merged
+            error = ""
+        }
+    }
+    catch {
+        return [pscustomobject]@{
+            state = "unknown"
+            url = [string]$PrReference
+            merged = $false
+            error = $_.Exception.Message
+        }
+    }
+}
+
+function Invoke-OrchestrateStatus {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueOrChange,
+        [ValidateSet("text", "json")]
+        [string]$Output = "text"
+    )
+
+    if ((Split-Path -Leaf $RepoRoot) -ne "DocuArchiCore") {
+        throw "opsxj:orchestrate:status must run from the DocuArchiCore orchestrator repository."
+    }
+    if ([string]::IsNullOrWhiteSpace($IssueOrChange)) {
+        throw "Issue key or change name is required for orchestrate:status."
+    }
+
+    $issueKey = if ($IssueOrChange -match "^[A-Za-z]+-\d+$") { $IssueOrChange.ToUpperInvariant() } else { Get-IssueKeyFromChangeName -ChangeName $IssueOrChange }
+    $changeName = $IssueOrChange
+    if ($IssueOrChange -match "^[A-Za-z]+-\d+$") {
+        try {
+            $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $issueKey
+        }
+        catch {
+            $changeName = ""
+        }
+    }
+
+    $checks = New-Object System.Collections.Generic.List[object]
+    $repos = New-Object System.Collections.Generic.List[object]
+    $blockers = New-Object System.Collections.Generic.List[string]
+    $warnings = New-Object System.Collections.Generic.List[string]
+
+    if ([string]::IsNullOrWhiteSpace($changeName)) {
+        $next = "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:new -- $issueKey -NonInteractive"
+        $result = [pscustomobject]@{
+            issueKey = $issueKey
+            changeName = ""
+            status = "NOT_STARTED"
+            nextAction = $next
+            checks = @((New-OrchestrateStatusCheck -Id "openspec_change" -Status "PENDING" -Message "No active OpenSpec change was found for '$issueKey'." -Blocking $false))
+            repos = @()
+        }
+        if ($Output -eq "json") {
+            $result | ConvertTo-Json -Depth 8
+            return
+        }
+        Write-Output ("OPSXJ Orchestrated Status: {0}" -f $issueKey)
+        Write-Output "Change: <not started>"
+        Write-Output "Status: NOT_STARTED"
+        Write-Output ("Next action: {0}" -f $next)
+        Write-Output ""
+        Write-Output "Checks:"
+        Write-Output "[PENDING] OpenSpec change: no active change found"
+        return
+    }
+
+    if ([string]::IsNullOrWhiteSpace($issueKey)) {
+        $issueKey = Get-IssueKeyFromChangeName -ChangeName $changeName
+    }
+
+    $changeRoot = Join-Path $RepoRoot ("openspec\changes\{0}" -f $changeName)
+    $requiredArtifacts = @(
+        @{ id = "proposal"; path = Join-Path $changeRoot "proposal.md" },
+        @{ id = "design"; path = Join-Path $changeRoot "design.md" },
+        @{ id = "tasks"; path = Join-Path $changeRoot "tasks.md" },
+        @{ id = "sync"; path = Join-Path $changeRoot "sync.md" }
+    )
+    $missingArtifacts = New-Object System.Collections.Generic.List[string]
+    foreach ($artifact in $requiredArtifacts) {
+        if (-not (Test-Path -LiteralPath $artifact.path)) {
+            [void]$missingArtifacts.Add([string]$artifact.id)
+        }
+    }
+    $specFiles = @(Get-ChildItem -LiteralPath (Join-Path $changeRoot "specs") -Filter "spec.md" -Recurse -ErrorAction SilentlyContinue)
+    if ($specFiles.Count -eq 0) {
+        [void]$missingArtifacts.Add("specs")
+    }
+    if ($missingArtifacts.Count -gt 0) {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "openspec_artifacts" -Status "FAIL" -Message ("Missing artifacts: {0}" -f ($missingArtifacts -join ", ")) -Blocking $true))
+        [void]$blockers.Add("OpenSpec artifacts are incomplete.")
+    }
+    else {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "openspec_artifacts" -Status "PASS" -Message "Required OpenSpec artifacts exist." -Blocking $false))
+    }
+
+    $pendingTasks = @(Get-OpenSpecPendingTasks -RepoRoot $RepoRoot -ChangeName $changeName)
+    if ($pendingTasks.Count -gt 0) {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "tasks" -Status "FAIL" -Message ("tasks.md has {0} pending task(s)." -f $pendingTasks.Count) -Blocking $true))
+        [void]$blockers.Add("tasks.md has pending tasks.")
+    }
+    else {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "tasks" -Status "PASS" -Message "tasks.md has no pending tasks." -Blocking $false))
+    }
+
+    $reviewConfirmed = Test-BoolText -Value ([string]$env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED)
+    $reviewedBy = [string]$env:OPSXJ_OPENSPEC_REVIEWED_BY
+    if ([string]::IsNullOrWhiteSpace($reviewedBy)) { $reviewedBy = [string]$env:USERNAME }
+    if ($reviewConfirmed) {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "openspec_review" -Status "PASS" -Message ("OpenSpec review confirmed by {0}." -f $reviewedBy) -Blocking $false))
+    }
+    else {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "openspec_review" -Status "FAIL" -Message "OpenSpec review confirmation is missing." -Blocking $true))
+        [void]$blockers.Add("OpenSpec review confirmation is missing.")
+    }
+
+    $compositionStatus = Get-PrCompositionStrategyStatus -RepoRoot $RepoRoot -ChangeName $changeName
+    if ($compositionStatus.valid) {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "pr_composition_strategy" -Status "PASS" -Message ("Strategy: {0}" -f [string]$compositionStatus.strategy.strategy) -Blocking $false))
+    }
+    else {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "pr_composition_strategy" -Status "FAIL" -Message ($compositionStatus.errors -join " ") -Blocking $true))
+        [void]$blockers.Add("PR Composition Strategy is incomplete or invalid.")
+    }
+
+    $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
+    if ($entries.Count -eq 0) {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "sync" -Status "FAIL" -Message "sync.md has no repo impact rows." -Blocking $true))
+        [void]$blockers.Add("sync.md has no repo impact rows.")
+    }
+    else {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "sync" -Status "PASS" -Message ("sync.md has {0} repo row(s)." -f $entries.Count) -Blocking $false))
+    }
+
+    $requiredPrs = New-Object System.Collections.Generic.List[object]
+    foreach ($entry in $entries) {
+        $impactType = ([string]$entry.impactType).ToLowerInvariant()
+        $pr = [string]$entry.pr
+        $prState = "not_required"
+        $prError = ""
+        $merged = $false
+        if ([string]$entry.impact -eq "yes" -and $impactType -notin @("traceability_only", "no_code_change")) {
+            $prStatus = Get-OrchestrateStatusPrState -PrReference $pr -Repo ""
+            $prState = [string]$prStatus.state
+            $prError = [string]$prStatus.error
+            $merged = [bool]$prStatus.merged
+            [void]$requiredPrs.Add([pscustomobject]@{
+                    repo = [string]$entry.repo
+                    pr = $pr
+                    prState = $prState
+                    merged = $merged
+                })
+            if ($prState -eq "unknown") {
+                [void]$warnings.Add(("PR state is unknown for {0}: {1}" -f [string]$entry.repo, $prError))
+            }
+        }
+
+        [void]$repos.Add([pscustomobject]@{
+                repo = [string]$entry.repo
+                impact = [string]$entry.impact
+                impactType = [string]$entry.impactType
+                pr = $pr
+                prState = $prState
+            })
+    }
+
+    $unmergedRequired = @($requiredPrs | Where-Object { -not [bool]$_.merged })
+    if ($requiredPrs.Count -gt 0 -and $unmergedRequired.Count -eq 0) {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "required_prs" -Status "PASS" -Message "Required implementation PRs are merged." -Blocking $false))
+    }
+    elseif ($requiredPrs.Count -gt 0) {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "required_prs" -Status "PENDING" -Message ("{0} required PR(s) are not merged or could not be confirmed." -f $unmergedRequired.Count) -Blocking $false))
+    }
+    else {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "required_prs" -Status "PASS" -Message "No satellite implementation PRs are required." -Blocking $false))
+    }
+
+    $nextAction = ""
+    if ($missingArtifacts.Count -gt 0) {
+        $nextAction = "Completar artefactos OpenSpec faltantes."
+    }
+    elseif (-not $compositionStatus.valid) {
+        $nextAction = "Completar PR Composition Strategy en design.md."
+    }
+    elseif ($pendingTasks.Count -gt 0) {
+        $nextAction = "Completar tasks.md."
+    }
+    elseif (-not $reviewConfirmed) {
+        $nextAction = "Confirmar revision OpenSpec con OPSXJ_OPENSPEC_REVIEW_CONFIRMED=1."
+    }
+    elseif ($requiredPrs.Count -gt 0 -and $unmergedRequired.Count -gt 0) {
+        $nextAction = "Mergear PRs segun PR Plan."
+    }
+    elseif ($entries.Count -gt 0) {
+        $archivePending = @($entries | Where-Object { [string]$_.impact -eq "yes" -and [string]$_.opsArchive -ne "done" })
+        if ($archivePending.Count -gt 0 -and ($requiredPrs.Count -eq 0 -or $unmergedRequired.Count -eq 0)) {
+            $nextAction = "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:archive -- $issueKey -NonInteractive"
+        }
+        else {
+            $nextAction = "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- $issueKey -NonInteractive"
+        }
+    }
+    else {
+        $nextAction = "Revisar sync.md y artefactos OpenSpec."
+    }
+
+    $globalStatus = "PASS"
+    if ($blockers.Count -gt 0) {
+        $globalStatus = "BLOCKED"
+    }
+    elseif ($warnings.Count -gt 0) {
+        $globalStatus = "WARN"
+    }
+
+    $result = [pscustomobject]@{
+        issueKey = $issueKey
+        changeName = $changeName
+        status = $globalStatus
+        nextAction = $nextAction
+        checks = @($checks.ToArray())
+        repos = @($repos.ToArray())
+    }
+
+    if ($Output -eq "json") {
+        $result | ConvertTo-Json -Depth 8
+        return
+    }
+
+    Write-Output ("OPSXJ Orchestrated Status: {0}" -f $issueKey)
+    Write-Output ("Change: {0}" -f $changeName)
+    Write-Output ("Status: {0}" -f $globalStatus)
+    Write-Output ("Next action: {0}" -f $nextAction)
+    Write-Output ""
+    Write-Output "Checks:"
+    foreach ($check in @($checks.ToArray())) {
+        Write-Output ("[{0}] {1}: {2}" -f [string]$check.status, [string]$check.id, [string]$check.message)
+    }
+    Write-Output ""
+    Write-Output "Repos:"
+    foreach ($repo in @($repos.ToArray())) {
+        Write-Output ("- {0}: {1}, PR {2}" -f [string]$repo.repo, [string]$repo.impactType, [string]$repo.prState)
+    }
+}
+
 function Invoke-New {
     param(
         [string]$RepoRoot,
@@ -5746,10 +6151,15 @@ if ([string]::IsNullOrWhiteSpace($lockIssueKey)) {
     }
 }
 
-Acquire-IssueLock -RepoRoot $repoRoot -IssueKey $lockIssueKey
+$usesIssueLock = ($Command -ne "orchestrate:status")
+if ($usesIssueLock) {
+    Acquire-IssueLock -RepoRoot $repoRoot -IssueKey $lockIssueKey
+}
 try {
     Invoke-Preflight -RepoRoot $repoRoot -CommandName $Command -IssueOrChange $IssueOrChange -Mode $executionMode
-    Write-CodexAgentHint -CommandName $Command -IssueOrChange $IssueOrChange
+    if (-not ($Command -eq "orchestrate:status" -and $Output -eq "json")) {
+        Write-CodexAgentHint -CommandName $Command -IssueOrChange $IssueOrChange
+    }
 
     if ($Command -eq "new") {
         if ($SkipJira) {
@@ -5768,6 +6178,9 @@ try {
             throw "Policy enforced: -SkipJira is not allowed in opsxj:orchestrate:publish."
         }
         Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -Mode $executionMode
+    }
+    elseif ($Command -eq "orchestrate:status") {
+        Invoke-OrchestrateStatus -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Output $Output
     }
     elseif ($Command -eq "archive") {
         Invoke-Archive -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Yes:$Yes -SkipSpecs:$SkipSpecs -NoValidate:$NoValidate -SkipJira:$SkipJira -ForceIncompleteTasks:$ForceIncompleteTasks -Mode $executionMode
@@ -5789,5 +6202,7 @@ try {
     }
 }
 finally {
-    Release-IssueLock
+    if ($usesIssueLock) {
+        Release-IssueLock
+    }
 }
