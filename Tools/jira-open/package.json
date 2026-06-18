@@ -19,6 +19,7 @@
     "opsxj:test-orchestrate-impact": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-impact-classification.ps1",
     "opsxj:test-orchestrate-archive": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-archive-flow.ps1",
     "opsxj:test-orchestrate-status": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-status.ps1",
+    "opsxj:test-validation-evidence": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-validation-evidence.ps1",
     "opsxj:test-tooling-governance": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-tooling-governance-guard.ps1",
     "opsxj:test-workspace-guard-cli": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-workspace-guard-cli-flow.ps1",
     "opsxj:test-repo-catalog": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-repo-catalog.ps1",
@@ -44,6 +45,7 @@
     "opsxj:orchestrate:new": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 orchestrate:new",
     "opsxj:orchestrate:publish": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 orchestrate:publish",
     "opsxj:orchestrate:status": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 orchestrate:status",
+    "opsxj:validation:evidence": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 validation:evidence",
     "opsxj:orchestrate:archive": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 orchestrate:archive",
     "opsxj:archive": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 archive",
     "opsxj:jira-done": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 jira-done"

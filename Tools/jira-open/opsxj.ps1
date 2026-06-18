@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "archive", "orchestrate:archive", "jira-done", "doctor", "jira-pending", "prompt-review")]
+    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "validation:evidence", "archive", "orchestrate:archive", "jira-done", "doctor", "jira-pending", "prompt-review")]
     [string]$Command,
 
     [Parameter(Position = 1)]
@@ -14,6 +14,15 @@ param(
     [switch]$Reopen,
     [switch]$NonInteractive,
     [switch]$ForceIncompleteTasks,
+    [switch]$RequireValidationEvidence,
+    [string]$IssueKey,
+    [ValidateSet("workspace_guard", "dotnet_build", "api_run")]
+    [string]$Type,
+    [ValidateSet("changed_only", "repo_build", "full_reconstruct", "swagger_validate")]
+    [string]$Scope,
+    [ValidateSet("PASS", "FAIL")]
+    [string]$Status,
+    [string]$Source = "manual",
     [ValidateSet("text", "json")]
     [string]$Output = "text"
 )
@@ -1072,6 +1081,387 @@ function Get-PrCompositionStrategyStatus {
     }
 }
 
+function Get-ValidationEvidencePath {
+    param([string]$RepoRoot)
+    return (Join-Path $RepoRoot "Tools\jira-open\.opsxj\reports\validation-evidence.json")
+}
+
+function Get-CurrentHeadSha {
+    param([string]$RepoRoot)
+    return (Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "HEAD"))
+}
+
+function Read-ValidationEvidence {
+    param([string]$RepoRoot)
+
+    $path = Get-ValidationEvidencePath -RepoRoot $RepoRoot
+    if (-not (Test-Path -LiteralPath $path)) {
+        return [pscustomobject]@{
+            exists = $false
+            path = $path
+            error = ""
+            data = $null
+        }
+    }
+
+    try {
+        $raw = Get-Content -LiteralPath $path -Raw
+        $data = $raw | ConvertFrom-Json
+        return [pscustomobject]@{
+            exists = $true
+            path = $path
+            error = ""
+            data = $data
+        }
+    }
+    catch {
+        return [pscustomobject]@{
+            exists = $true
+            path = $path
+            error = $_.Exception.Message
+            data = $null
+        }
+    }
+}
+
+function Test-ValidationScopeSatisfies {
+    param(
+        [string]$ActualScope,
+        [string[]]$AcceptedScopes
+    )
+
+    $actual = ([string]$ActualScope).ToLowerInvariant()
+    if ($AcceptedScopes -contains $actual) { return $true }
+    if ($actual -eq "full_reconstruct" -and ($AcceptedScopes -contains "repo_build" -or $AcceptedScopes -contains "changed_only")) { return $true }
+    return $false
+}
+
+function Test-ValidationEvidenceCommitCurrent {
+    param(
+        [string]$RepoRoot,
+        [string]$EvidenceCommitSha,
+        [string]$CurrentHeadSha
+    )
+
+    if ([string]::IsNullOrWhiteSpace($EvidenceCommitSha)) { return $false }
+    if ($EvidenceCommitSha -eq $CurrentHeadSha) { return $true }
+
+    $mergeBaseCheck = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("merge-base", "--is-ancestor", $EvidenceCommitSha, $CurrentHeadSha) -IgnoreExitCode
+    if ($LASTEXITCODE -ne 0) { return $false }
+
+    $changed = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("diff", "--name-only", "$EvidenceCommitSha..$CurrentHeadSha") -IgnoreExitCode
+    $changedPaths = @($changed -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { ([string]$_).Replace("\", "/") })
+    if ($changedPaths.Count -eq 0) { return $true }
+
+    foreach ($path in $changedPaths) {
+        if ($path -ne "Tools/jira-open/.opsxj/reports/validation-evidence.json") {
+            return $false
+        }
+    }
+    return $true
+}
+
+function Test-BackendApiImpact {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $backendRepos = @("docuarchi.api")
+    $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
+    foreach ($entry in $entries) {
+        $repo = ([string]$entry.repo).ToLowerInvariant()
+        $impact = ([string]$entry.impact).ToLowerInvariant()
+        $impactType = ([string]$entry.impactType).ToLowerInvariant()
+        if ($impact -eq "yes" -and $impactType -eq "implementation_required" -and $backendRepos -contains $repo) {
+            return $true
+        }
+    }
+    return $false
+}
+
+function Get-RequiredValidationEvidenceChecks {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [object]$Composition
+    )
+
+    $required = New-Object System.Collections.Generic.List[object]
+    $rows = @($Composition.plan | Where-Object {
+            $mode = ([string]$_.validationMode).ToLowerInvariant()
+            -not [string]::IsNullOrWhiteSpace($mode) -and $mode -ne "pending"
+        })
+
+    $hasBackendApiImpact = Test-BackendApiImpact -RepoRoot $RepoRoot -ChangeName $ChangeName
+    foreach ($row in $rows) {
+        $mode = ([string]$row.validationMode).ToLowerInvariant()
+        switch ($mode) {
+            "docs_only" { }
+            "fast_check" {
+                [void]$required.Add([pscustomobject]@{ type = "workspace_guard"; acceptedScopes = @("changed_only", "full_reconstruct"); label = "workspace_guard changed_only PASS"; validationMode = $mode })
+            }
+            "architecture_guard" {
+                [void]$required.Add([pscustomobject]@{ type = "workspace_guard"; acceptedScopes = @("changed_only", "full_reconstruct"); label = "workspace_guard changed_only PASS"; validationMode = $mode })
+            }
+            "repo_build" {
+                [void]$required.Add([pscustomobject]@{ type = "dotnet_build"; acceptedScopes = @("repo_build", "full_reconstruct"); label = "dotnet_build repo_build PASS"; validationMode = $mode })
+            }
+            "full_reconstruct" {
+                [void]$required.Add([pscustomobject]@{ type = "dotnet_build"; acceptedScopes = @("full_reconstruct"); label = "dotnet_build full_reconstruct PASS"; validationMode = $mode })
+                if ($hasBackendApiImpact) {
+                    [void]$required.Add([pscustomobject]@{ type = "api_run"; acceptedScopes = @("swagger_validate"); label = "api_run swagger_validate PASS"; validationMode = $mode })
+                }
+            }
+        }
+    }
+
+    $unique = @{}
+    foreach ($item in $required) {
+        $key = "{0}:{1}" -f [string]$item.type, ((@($item.acceptedScopes) | Sort-Object) -join ",")
+        $unique[$key] = $item
+    }
+    return @($unique.Values)
+}
+
+function Get-ValidationEvidenceStatus {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$ChangeName,
+        [object]$Composition
+    )
+
+    $evidence = Read-ValidationEvidence -RepoRoot $RepoRoot
+    $required = @(Get-RequiredValidationEvidenceChecks -RepoRoot $RepoRoot -ChangeName $ChangeName -Composition $Composition)
+    $missing = New-Object System.Collections.Generic.List[string]
+    $failed = New-Object System.Collections.Generic.List[string]
+    $stale = New-Object System.Collections.Generic.List[string]
+    $mismatched = New-Object System.Collections.Generic.List[string]
+    $matched = New-Object System.Collections.Generic.List[object]
+    $headSha = Get-CurrentHeadSha -RepoRoot $RepoRoot
+
+    if ($required.Count -eq 0) {
+        return [pscustomobject]@{
+            exists = [bool]$evidence.exists
+            path = [string]$evidence.path
+            error = [string]$evidence.error
+            valid = [string]::IsNullOrWhiteSpace([string]$evidence.error)
+            issueKey = if ($evidence.data) { [string]$evidence.data.issueKey } else { "" }
+            changeName = if ($evidence.data) { [string]$evidence.data.changeName } else { "" }
+            commitSha = if ($evidence.data) { [string]$evidence.data.commitSha } else { "" }
+            currentHead = $headSha
+            required = @()
+            matched = @()
+            missing = @()
+            failed = @()
+            stale = @()
+            mismatched = @()
+            checks = if ($evidence.data -and $evidence.data.checks) { @($evidence.data.checks) } else { @() }
+        }
+    }
+
+    if (-not $evidence.exists) {
+        foreach ($item in $required) { [void]$missing.Add([string]$item.label) }
+    }
+    elseif (-not [string]::IsNullOrWhiteSpace([string]$evidence.error)) {
+        foreach ($item in $required) { [void]$missing.Add([string]$item.label) }
+    }
+    else {
+        if (([string]$evidence.data.issueKey).ToUpperInvariant() -ne $IssueKey.ToUpperInvariant()) {
+            [void]$mismatched.Add(("issueKey expected {0}, found {1}" -f $IssueKey.ToUpperInvariant(), [string]$evidence.data.issueKey))
+        }
+        if (([string]$evidence.data.changeName) -ne $ChangeName) {
+            [void]$mismatched.Add(("changeName expected {0}, found {1}" -f $ChangeName, [string]$evidence.data.changeName))
+        }
+
+        $checks = @($evidence.data.checks)
+        foreach ($item in $required) {
+            $candidates = @($checks | Where-Object {
+                    ([string]$_.type).ToLowerInvariant() -eq ([string]$item.type).ToLowerInvariant() -and
+                    (Test-ValidationScopeSatisfies -ActualScope ([string]$_.scope) -AcceptedScopes @($item.acceptedScopes))
+                })
+            if ($candidates.Count -eq 0) {
+                [void]$missing.Add([string]$item.label)
+                continue
+            }
+
+            $passCandidates = @($candidates | Where-Object { ([string]$_.status).ToUpperInvariant() -eq "PASS" })
+            if ($passCandidates.Count -eq 0) {
+                [void]$failed.Add([string]$item.label)
+                continue
+            }
+
+            $candidate = $passCandidates | Select-Object -First 1
+            $candidateCommit = [string]$candidate.commitSha
+            if ([string]::IsNullOrWhiteSpace($candidateCommit)) {
+                [void]$stale.Add(("{0} has no commitSha" -f [string]$item.label))
+                continue
+            }
+            if (([string]$item.type) -in @("dotnet_build", "api_run") -and -not (Test-ValidationEvidenceCommitCurrent -RepoRoot $RepoRoot -EvidenceCommitSha $candidateCommit -CurrentHeadSha $headSha)) {
+                [void]$stale.Add(("{0} commitSha {1} does not match HEAD {2}" -f [string]$item.label, $candidateCommit, $headSha))
+                continue
+            }
+
+            [void]$matched.Add($candidate)
+        }
+    }
+
+    $isValid = (
+        [string]::IsNullOrWhiteSpace([string]$evidence.error) -and
+        $missing.Count -eq 0 -and
+        $failed.Count -eq 0 -and
+        $stale.Count -eq 0 -and
+        $mismatched.Count -eq 0
+    )
+
+    return [pscustomobject]@{
+        exists = [bool]$evidence.exists
+        path = [string]$evidence.path
+        error = [string]$evidence.error
+        valid = [bool]$isValid
+        issueKey = if ($evidence.data) { [string]$evidence.data.issueKey } else { "" }
+        changeName = if ($evidence.data) { [string]$evidence.data.changeName } else { "" }
+        commitSha = if ($evidence.data) { [string]$evidence.data.commitSha } else { "" }
+        currentHead = $headSha
+        required = @($required)
+        matched = @($matched.ToArray())
+        missing = @($missing.ToArray())
+        failed = @($failed.ToArray())
+        stale = @($stale.ToArray())
+        mismatched = @($mismatched.ToArray())
+        checks = if ($evidence.data -and $evidence.data.checks) { @($evidence.data.checks) } else { @() }
+    }
+}
+
+function Assert-ValidationEvidenceGate {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$ChangeName,
+        [object]$Composition,
+        [string]$Mode = "legacy"
+    )
+
+    $status = Get-ValidationEvidenceStatus -RepoRoot $RepoRoot -IssueKey $IssueKey -ChangeName $ChangeName -Composition $Composition
+    if ($status.valid) {
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "validation_evidence" -Status "ok" -Message "Validation evidence gate passed." -Data @{ change = $ChangeName; required = @($status.required).Count; matched = @($status.matched).Count } -Mode $Mode
+        return
+    }
+
+    $lines = New-Object System.Collections.Generic.List[string]
+    [void]$lines.Add("Policy enforced: validation evidence is required before opsxj:orchestrate:publish.")
+    [void]$lines.Add("")
+    [void]$lines.Add("Issue:")
+    [void]$lines.Add($IssueKey)
+    [void]$lines.Add("")
+    [void]$lines.Add("Change:")
+    [void]$lines.Add($ChangeName)
+    if (-not [string]::IsNullOrWhiteSpace([string]$status.error)) {
+        [void]$lines.Add("")
+        [void]$lines.Add("Invalid evidence JSON:")
+        [void]$lines.Add([string]$status.error)
+    }
+    if (@($status.mismatched).Count -gt 0) {
+        [void]$lines.Add("")
+        [void]$lines.Add("Mismatch:")
+        foreach ($item in @($status.mismatched)) { [void]$lines.Add("- $item") }
+    }
+    if (@($status.missing).Count -gt 0) {
+        [void]$lines.Add("")
+        [void]$lines.Add("Missing:")
+        foreach ($item in @($status.missing)) { [void]$lines.Add("- $item") }
+    }
+    if (@($status.failed).Count -gt 0) {
+        [void]$lines.Add("")
+        [void]$lines.Add("Failed:")
+        foreach ($item in @($status.failed)) { [void]$lines.Add("- $item") }
+    }
+    if (@($status.stale).Count -gt 0) {
+        [void]$lines.Add("")
+        [void]$lines.Add("Stale:")
+        foreach ($item in @($status.stale)) { [void]$lines.Add("- $item") }
+    }
+    [void]$lines.Add("")
+    [void]$lines.Add("Run validation manually, then record evidence:")
+    [void]$lines.Add("npm.cmd --prefix Tools/jira-open run opsxj:validation:evidence -- -IssueKey $IssueKey -Type dotnet_build -Scope full_reconstruct -Status PASS")
+    [void]$lines.Add("npm.cmd --prefix Tools/jira-open run opsxj:validation:evidence -- -IssueKey $IssueKey -Type api_run -Scope swagger_validate -Status PASS")
+    [void]$lines.Add("")
+    [void]$lines.Add("Then retry:")
+    [void]$lines.Add("npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- $IssueKey -NonInteractive -RequireValidationEvidence")
+
+    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "validation_evidence" -Status "error" -Message "Validation evidence gate failed." -Data @{ change = $ChangeName; missing = @($status.missing); failed = @($status.failed); stale = @($status.stale); mismatched = @($status.mismatched); error = [string]$status.error } -Mode $Mode
+    throw ($lines -join "`n")
+}
+
+function Invoke-ValidationEvidence {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$Type,
+        [string]$Scope,
+        [string]$Status,
+        [string]$Source = "manual"
+    )
+
+    if ([string]::IsNullOrWhiteSpace($IssueKey) -or $IssueKey -notmatch "^[A-Za-z]+-\d+$") {
+        throw "IssueKey is required and must match format ABC-123."
+    }
+    if ([string]::IsNullOrWhiteSpace($Type)) { throw "Type is required." }
+    if ([string]::IsNullOrWhiteSpace($Scope)) { throw "Scope is required." }
+    if ([string]::IsNullOrWhiteSpace($Status)) { throw "Status is required." }
+
+    $normalizedIssueKey = $IssueKey.ToUpperInvariant()
+    $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $normalizedIssueKey
+    if ([string]::IsNullOrWhiteSpace($changeName)) {
+        throw "Active change could not be resolved for '$normalizedIssueKey'. Run opsxj:orchestrate:new first."
+    }
+
+    $path = Get-ValidationEvidencePath -RepoRoot $RepoRoot
+    $reportsRoot = Split-Path -Parent $path
+    New-Item -ItemType Directory -Path $reportsRoot -Force | Out-Null
+
+    $now = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+    $headSha = Get-CurrentHeadSha -RepoRoot $RepoRoot
+    $existing = Read-ValidationEvidence -RepoRoot $RepoRoot
+    $checks = New-Object System.Collections.Generic.List[object]
+    if ($existing.exists -and [string]::IsNullOrWhiteSpace([string]$existing.error) -and $existing.data -and
+        ([string]$existing.data.issueKey).ToUpperInvariant() -eq $normalizedIssueKey -and
+        ([string]$existing.data.changeName) -eq $changeName) {
+        foreach ($check in @($existing.data.checks)) {
+            if (([string]$check.type).ToLowerInvariant() -eq $Type.ToLowerInvariant() -and
+                ([string]$check.scope).ToLowerInvariant() -eq $Scope.ToLowerInvariant()) {
+                continue
+            }
+            [void]$checks.Add($check)
+        }
+    }
+
+    [void]$checks.Add([pscustomobject]@{
+            type = $Type.ToLowerInvariant()
+            scope = $Scope.ToLowerInvariant()
+            status = $Status.ToUpperInvariant()
+            source = if ([string]::IsNullOrWhiteSpace($Source)) { "manual" } else { $Source }
+            generatedAtUtc = $now
+            commitSha = $headSha
+        })
+
+    $payload = [ordered]@{
+        schemaVersion = 1
+        generatedAtUtc = $now
+        issueKey = $normalizedIssueKey
+        changeName = $changeName
+        commitSha = $headSha
+        checks = @($checks.ToArray())
+    }
+
+    $json = $payload | ConvertTo-Json -Depth 8
+    Set-Content -LiteralPath $path -Value $json -NoNewline
+    Write-Output ("Validation evidence recorded: {0} {1} {2}" -f $Type.ToLowerInvariant(), $Scope.ToLowerInvariant(), $Status.ToUpperInvariant())
+    Write-Output ("Path: {0}" -f $path)
+    Write-Output ("Commit: {0}" -f $headSha)
+}
+
 function Resolve-RepoRootForCatalogName {
     param(
         [string]$WorkspaceRoot,
@@ -1759,6 +2149,10 @@ function Invoke-Preflight {
         if ([string]::IsNullOrWhiteSpace($IssueOrChange)) {
             throw "Issue key or change name is required for orchestrate:status."
         }
+        return
+    }
+
+    if ($CommandName -eq "validation:evidence") {
         return
     }
 
@@ -4932,6 +5326,7 @@ function Invoke-OrchestratePublish {
         [string]$IssueKey,
         [switch]$SelectRepos,
         [switch]$ForceIncompleteTasks,
+        [switch]$RequireValidationEvidence,
         [string]$Mode = "legacy"
     )
 
@@ -4949,7 +5344,10 @@ function Invoke-OrchestratePublish {
     Assert-TasksCompletedForFlow -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish" -ForceIncompleteTasks:$ForceIncompleteTasks
     Assert-OpenSpecReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish" -ForceIncompleteTasks:$ForceIncompleteTasks
     Assert-ArchitectureReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish"
-    Assert-PrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -Stage "publish" | Out-Null
+    $composition = Assert-PrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -Stage "publish"
+    if ($RequireValidationEvidence) {
+        Assert-ValidationEvidenceGate -RepoRoot $RepoRoot -IssueKey $issue.key -ChangeName $changeName -Composition $composition -Mode $Mode
+    }
 
     $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
     if ($entries.Count -eq 0) {
@@ -5195,6 +5593,30 @@ function Invoke-OrchestrateStatus {
         [void]$blockers.Add("PR Composition Strategy is incomplete or invalid.")
     }
 
+    $validationEvidenceStatus = $null
+    if ($compositionStatus.strategy) {
+        $validationEvidenceStatus = Get-ValidationEvidenceStatus -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeName $changeName -Composition $compositionStatus.strategy
+        if (-not [string]::IsNullOrWhiteSpace([string]$validationEvidenceStatus.error)) {
+            [void]$checks.Add((New-OrchestrateStatusCheck -Id "validation_evidence" -Status "WARN" -Message ("Validation evidence JSON is invalid: {0}" -f [string]$validationEvidenceStatus.error) -Blocking $false))
+            [void]$warnings.Add("Validation evidence JSON is invalid.")
+        }
+        elseif (@($validationEvidenceStatus.required).Count -eq 0) {
+            [void]$checks.Add((New-OrchestrateStatusCheck -Id "validation_evidence" -Status "PASS" -Message "No validation evidence is required by PR Composition Strategy." -Blocking $false))
+        }
+        elseif (-not $validationEvidenceStatus.exists) {
+            [void]$checks.Add((New-OrchestrateStatusCheck -Id "validation_evidence" -Status "WARN" -Message ("Validation evidence is missing: {0}" -f (@($validationEvidenceStatus.missing) -join ", ")) -Blocking $false))
+            [void]$warnings.Add("Validation evidence is missing.")
+        }
+        elseif ($validationEvidenceStatus.valid) {
+            [void]$checks.Add((New-OrchestrateStatusCheck -Id "validation_evidence" -Status "PASS" -Message "Required validation evidence is present." -Blocking $false))
+        }
+        else {
+            $problems = @(@($validationEvidenceStatus.missing) + @($validationEvidenceStatus.failed) + @($validationEvidenceStatus.stale) + @($validationEvidenceStatus.mismatched))
+            [void]$checks.Add((New-OrchestrateStatusCheck -Id "validation_evidence" -Status "WARN" -Message ("Validation evidence is incomplete: {0}" -f ($problems -join ", ")) -Blocking $false))
+            [void]$warnings.Add("Validation evidence is incomplete.")
+        }
+    }
+
     $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
     if ($entries.Count -eq 0) {
         [void]$checks.Add((New-OrchestrateStatusCheck -Id "sync" -Status "FAIL" -Message "sync.md has no repo impact rows." -Blocking $true))
@@ -5291,6 +5713,7 @@ function Invoke-OrchestrateStatus {
         nextAction = $nextAction
         checks = @($checks.ToArray())
         repos = @($repos.ToArray())
+        validationEvidence = $validationEvidenceStatus
     }
 
     if ($Output -eq "json") {
@@ -6177,10 +6600,14 @@ try {
         if ($SkipJira) {
             throw "Policy enforced: -SkipJira is not allowed in opsxj:orchestrate:publish."
         }
-        Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -Mode $executionMode
+        Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -Mode $executionMode
     }
     elseif ($Command -eq "orchestrate:status") {
         Invoke-OrchestrateStatus -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Output $Output
+    }
+    elseif ($Command -eq "validation:evidence") {
+        $effectiveIssueKey = if (-not [string]::IsNullOrWhiteSpace($IssueKey)) { $IssueKey } else { $IssueOrChange }
+        Invoke-ValidationEvidence -RepoRoot $repoRoot -IssueKey $effectiveIssueKey -Type $Type -Scope $Scope -Status $Status -Source $Source
     }
     elseif ($Command -eq "archive") {
         Invoke-Archive -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Yes:$Yes -SkipSpecs:$SkipSpecs -NoValidate:$NoValidate -SkipJira:$SkipJira -ForceIncompleteTasks:$ForceIncompleteTasks -Mode $executionMode

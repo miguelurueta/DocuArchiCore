@@ -63,7 +63,7 @@ npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:status -- <ISSUE-KEY> -Ou
 npm.cmd --silent --prefix Tools/jira-open run opsxj:orchestrate:status -- <ISSUE-KEY> -Output json
 ```
 
-`opsxj:orchestrate:status` reads the active OpenSpec change, `tasks.md`, `sync.md`, `PR Composition Strategy`, OpenSpec review environment variables, and PR references when available. It reports a single `Next action` so humans and agents can resume the correct flow without relying on conversation memory.
+`opsxj:orchestrate:status` reads the active OpenSpec change, `tasks.md`, `sync.md`, `PR Composition Strategy`, OpenSpec review environment variables, PR references, and validation evidence when available. It reports a single `Next action` so humans and agents can resume the correct flow without relying on conversation memory.
 
 Use `npm.cmd --silent` when a machine consumer needs raw JSON without the npm run banner.
 
@@ -72,6 +72,25 @@ Publish satellite PRs from real diffs:
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- <ISSUE-KEY> -NonInteractive
 ```
+
+Default publish stays lightweight: it does not run `dotnet build`, does not run `opsxj:api:run`, and does not require local build/API evidence.
+
+Strict local evidence mode is explicit:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- <ISSUE-KEY> -NonInteractive -RequireValidationEvidence
+```
+
+`-RequireValidationEvidence` reads existing evidence and blocks publish when required checks are missing, failed, stale, or tied to another issue/change. It still does not execute build/API. Run validation manually, then record evidence:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:validation:evidence -- -IssueKey <ISSUE-KEY> -Type workspace_guard -Scope changed_only -Status PASS
+npm.cmd --prefix Tools/jira-open run opsxj:validation:evidence -- -IssueKey <ISSUE-KEY> -Type dotnet_build -Scope repo_build -Status PASS
+npm.cmd --prefix Tools/jira-open run opsxj:validation:evidence -- -IssueKey <ISSUE-KEY> -Type dotnet_build -Scope full_reconstruct -Status PASS
+npm.cmd --prefix Tools/jira-open run opsxj:validation:evidence -- -IssueKey <ISSUE-KEY> -Type api_run -Scope swagger_validate -Status PASS
+```
+
+Evidence is stored at `Tools/jira-open/.opsxj/reports/validation-evidence.json` with `schemaVersion`, `generatedAtUtc`, `issueKey`, `changeName`, `commitSha`, and `checks[]`. `commitSha` is captured from `git rev-parse HEAD` when evidence is recorded. Build/API evidence is current when it matches `HEAD`, or when it points to an ancestor and the only later committed change is the evidence JSON itself.
 
 Before publishing, complete the generated `## PR Composition Strategy` section in `design.md`.
 
@@ -83,6 +102,14 @@ Required values:
 - `PR Plan`: concrete rows with `Repo`, `PR Type`, `Validation Mode`, dependencies and merge gate
 
 `opsxj:orchestrate:publish` blocks while the strategy is `pending`, while the final integration PR or full reconstruct policy is unresolved, or when plan values are invalid. `opsxj:orchestrate:archive` revalidates the plan against `sync.md` and requires final integration evidence with `Validation Mode = full_reconstruct` unless the strategy is `docs_only`.
+
+Strict evidence maps to `Validation Mode`:
+
+- `docs_only`: no build/API evidence.
+- `fast_check`: `workspace_guard` PASS with `changed_only` or stronger.
+- `repo_build`: `dotnet_build` PASS with `repo_build` or `full_reconstruct`.
+- `architecture_guard`: `workspace_guard` PASS with `changed_only` or stronger.
+- `full_reconstruct`: `dotnet_build` PASS with `full_reconstruct`; if `sync.md` clearly marks `DocuArchi.Api` as `implementation_required`, also requires `api_run` PASS with `swagger_validate`.
 
 Orchestrated multi-repo archive from `DocuArchiCore`:
 
@@ -187,6 +214,12 @@ Run PR Composition Strategy gate tests:
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:test-pr-composition
+```
+
+Run validation evidence gate tests:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:test-validation-evidence
 ```
 
 Run GitHub workflow metadata decision tests:
