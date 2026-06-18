@@ -1,4 +1,4 @@
-# SCRUMCORE-EMAIL-01 Arquitectura
+# SCRUMCORE-EMAIL-240 Arquitectura
 
 ## Alcance
 
