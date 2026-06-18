@@ -93,6 +93,74 @@ public sealed class FirmaTemporalUsuarioWorkflowControllerTests
         Assert.IsType<NotFoundResult>(result);
     }
 
+    [Fact]
+    public void Download_CuandoTokenValido_RetornaArchivoSinEliminarTemporal()
+    {
+        var tempRoot = Path.Combine(Path.GetTempPath(), "docuarchi-controller-signatures", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempRoot);
+        var filePath = Path.Combine(tempRoot, "firma_workflow_77_test.png");
+        var fileBytes = new byte[] { 1, 2, 3, 4 };
+        File.WriteAllBytes(filePath, fileBytes);
+
+        try
+        {
+            var claimValidation = new Mock<IClaimValidationService>();
+            claimValidation.Setup(c => c.ValidateClaim<string>("IdUsuarioWorkflow"))
+                .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "77", Response = null });
+
+            var service = new Mock<IServiceFirmaTemporalUsuarioWorkflow>();
+            var outPath = filePath;
+            var outContentType = "image/png";
+            var outFileName = "firma.png";
+            service.Setup(s => s.TryResolveFirmaTemporal(
+                    "token-ok",
+                    77,
+                    out outPath,
+                    out outContentType,
+                    out outFileName))
+                .Returns(true);
+
+            var controller = BuildController(claimValidation.Object, service.Object);
+            var result = controller.Download("token-ok");
+
+            var fileResult = Assert.IsType<FileContentResult>(result);
+            Assert.Equal(fileBytes, fileResult.FileContents);
+            Assert.Equal("image/png", fileResult.ContentType);
+            Assert.Equal("firma.png", fileResult.FileDownloadName);
+            Assert.True(File.Exists(filePath));
+        }
+        finally
+        {
+            if (Directory.Exists(tempRoot))
+            {
+                Directory.Delete(tempRoot, true);
+            }
+        }
+    }
+
+    [Fact]
+    public void Download_CuandoClaimIdUsuarioWorkflowInvalido_RetornaBadRequest()
+    {
+        var claimValidation = new Mock<IClaimValidationService>();
+        claimValidation.Setup(c => c.ValidateClaim<string>("IdUsuarioWorkflow"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "abc", Response = null });
+
+        var service = new Mock<IServiceFirmaTemporalUsuarioWorkflow>();
+        var controller = BuildController(claimValidation.Object, service.Object);
+
+        var result = controller.Download("token-1");
+
+        Assert.IsType<BadRequestObjectResult>(result);
+        service.Verify(
+            s => s.TryResolveFirmaTemporal(
+                It.IsAny<string>(),
+                It.IsAny<int>(),
+                out It.Ref<string>.IsAny,
+                out It.Ref<string>.IsAny,
+                out It.Ref<string>.IsAny),
+            Times.Never);
+    }
+
     private static FirmaTemporalUsuarioWorkflowController BuildController(
         IClaimValidationService claimValidationService,
         IServiceFirmaTemporalUsuarioWorkflow service)
