@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "skill": "backend-architecture-review",
+  "issueKey": "SCRUM-285",
+  "changeName": "scrum-285-actualizacion-pagina-anotada-rotate",
+  "commitSha": "befeb1b8979c4f1452ad6787eb25ea488c796dcc",
+  "relatedRepoCommits": {
+    "MiApp.Services": "7d1cd8edf41ab85c26b39a918bcf8ac3625a697d"
+  },
+  "reviewedAtUtc": "2026-06-18T00:00:00Z",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "requiredE2E": false,
+  "scope": {
+    "type": "backend_fix",
+    "repos": [
+      "MiApp.Services",
+      "DocuArchiCore"
+    ],
+    "apiChanged": false,
+    "dtoChanged": false,
+    "modelsChanged": false,
+    "servicesChanged": true,
+    "repositoryChanged": false,
+    "diChanged": false
+  },
+  "checks": [
+    {
+      "id": "controller-boundary",
+      "status": "passed",
+      "details": "ReemplazoPdfController.PostPaginasAnotadas remains a thin HTTP layer with ApiController, Authorize and AppResponses; no PDF logic was moved into the controller."
+    },
+    {
+      "id": "contract-stability",
+      "status": "passed",
+      "details": "No endpoint, request, response, DTO or AppResponses shape changed."
+    },
+    {
+      "id": "service-boundary",
+      "status": "passed",
+      "details": "The functional fix is limited to PdfPageReplacementService in MiApp.Services. No repository/model/DTO changes were introduced."
+    },
+    {
+      "id": "pdf-geometry-preservation",
+      "status": "passed",
+      "details": "Replacement pages preserve MediaBox, CropBox, TrimBox, BleedBox, ArtBox and Rotate when present on the original page."
+    },
+    {
+      "id": "observability",
+      "status": "passed",
+      "details": "Debug logging captures page geometry without PDF content, passwords or full physical paths."
+    },
+    {
+      "id": "documentation",
+      "status": "passed",
+      "details": "SCRUM-285 documentation was created under Docs/GestorDocumental/Documentos/Core and existing ReemplazoPdfPaginasAnotadas docs were updated."
+    }
+  ],
+  "findings": [],
+  "tests": [
+    "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter PdfPageReplacementServiceTests",
+    "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter PdfPageReplacementServiceTests --no-restore"
+  ],
+  "limitations": [
+    "Unit tests validate deterministic iText metadata and geometry; exact PDFium rendering for CORRESPO:8871 still requires a real fixture or environment validation.",
+    "E2E was not executed because this is a focused backend PDF processing fix with no public API, DTO, DI or frontend contract change.",
+    "dotnet test emitted pre-existing nullable/platform warnings and NU1900 vulnerability-feed warnings due restricted access to api.nuget.org; focused tests passed."
+  ]
+}

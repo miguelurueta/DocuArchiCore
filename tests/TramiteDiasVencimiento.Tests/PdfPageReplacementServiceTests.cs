@@ -1,6 +1,7 @@
 using iText.Kernel.Pdf;
 using MiApp.Services.Service.GestorDocumental.Documentos.PdfTools;
 using PdfPageSize = iText.Kernel.Geom.PageSize;
+using Rectangle = iText.Kernel.Geom.Rectangle;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests
@@ -224,6 +225,120 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
+        public async Task ReplacePagesWithPdfPagesAsync_ShouldPreserveOriginalRotationAndCropBox()
+        {
+            var mediaBox = new Rectangle(0, 0, 612, 792);
+            var cropBox = new Rectangle(18, 24, 576, 720);
+            var source = CreatePdfWithPageGeometry("source-rotated-crop.pdf", mediaBox, cropBox, 90);
+            var annotated = CreatePdf("annotated-landscape.pdf", [new PdfPageSize(792, 612)]);
+            var output = Path.Combine(_tempDir, "output-rotated-crop.pdf");
+            var sut = new PdfPageReplacementService();
+
+            await sut.ReplacePagesWithPdfPagesAsync(new PdfPageReplacementCommand
+            {
+                SourcePdfPath = source,
+                OutputPdfPath = output,
+                Pages =
+                [
+                    new PdfPageReplacementItem
+                    {
+                        PageNumber = 1,
+                        AnnotatedSinglePagePdfPath = annotated
+                    }
+                ]
+            });
+
+            using var originalDocument = new PdfDocument(new PdfReader(source));
+            using var outputDocument = new PdfDocument(new PdfReader(output));
+            var originalPage = originalDocument.GetPage(1);
+            var outputPage = outputDocument.GetPage(1);
+
+            Assert.Equal(originalPage.GetRotation(), outputPage.GetRotation());
+            AssertSameRectangle(originalPage.GetMediaBox(), outputPage.GetMediaBox());
+            AssertSameRectangle(originalPage.GetCropBox(), outputPage.GetCropBox());
+            AssertSameRectangle(originalPage.GetPageSizeWithRotation(), outputPage.GetPageSizeWithRotation());
+        }
+
+        [Theory]
+        [InlineData(90)]
+        [InlineData(270)]
+        public async Task ReplacePagesWithPdfPagesAsync_ShouldPreserveEffectiveRotatedSize(int rotation)
+        {
+            var source = CreatePdfWithPageGeometry(
+                $"source-rotation-{rotation}.pdf",
+                new Rectangle(0, 0, 612, 792),
+                cropBox: null,
+                rotation);
+            var annotated = CreatePdf($"annotated-rotation-{rotation}.pdf", [new PdfPageSize(792, 612)]);
+            var output = Path.Combine(_tempDir, $"output-rotation-{rotation}.pdf");
+            var sut = new PdfPageReplacementService();
+
+            await sut.ReplacePagesWithPdfPagesAsync(new PdfPageReplacementCommand
+            {
+                SourcePdfPath = source,
+                OutputPdfPath = output,
+                Pages =
+                [
+                    new PdfPageReplacementItem
+                    {
+                        PageNumber = 1,
+                        AnnotatedSinglePagePdfPath = annotated
+                    }
+                ]
+            });
+
+            using var document = new PdfDocument(new PdfReader(output));
+            var page = document.GetPage(1);
+
+            Assert.Equal(rotation, page.GetRotation());
+            Assert.Equal(792, page.GetPageSizeWithRotation().GetWidth(), precision: 2);
+            Assert.Equal(612, page.GetPageSizeWithRotation().GetHeight(), precision: 2);
+        }
+
+        [Fact]
+        public async Task ReplacePagesWithPdfPagesAsync_ShouldPreserveEachPageGeometryWhenReplacingMultipleOrientations()
+        {
+            var source = CreatePdfWithPageGeometries(
+                "source-multiple-orientations.pdf",
+                [
+                    new PageGeometry(new Rectangle(0, 0, 612, 792), null, 90),
+                    new PageGeometry(new Rectangle(0, 0, 792, 612), new Rectangle(12, 18, 720, 540), 0),
+                    new PageGeometry(new Rectangle(0, 0, 612, 792), null, 270)
+                ]);
+            var annotated1 = CreatePdf("annotated-page-1-visual-landscape.pdf", [new PdfPageSize(792, 612)]);
+            var annotated2 = CreatePdf("annotated-page-2-landscape.pdf", [new PdfPageSize(792, 612)]);
+            var annotated3 = CreatePdf("annotated-page-3-visual-landscape.pdf", [new PdfPageSize(792, 612)]);
+            var output = Path.Combine(_tempDir, "output-multiple-orientations.pdf");
+            var sut = new PdfPageReplacementService();
+
+            await sut.ReplacePagesWithPdfPagesAsync(new PdfPageReplacementCommand
+            {
+                SourcePdfPath = source,
+                OutputPdfPath = output,
+                Pages =
+                [
+                    new PdfPageReplacementItem { PageNumber = 1, AnnotatedSinglePagePdfPath = annotated1 },
+                    new PdfPageReplacementItem { PageNumber = 2, AnnotatedSinglePagePdfPath = annotated2 },
+                    new PdfPageReplacementItem { PageNumber = 3, AnnotatedSinglePagePdfPath = annotated3 }
+                ]
+            });
+
+            using var originalDocument = new PdfDocument(new PdfReader(source));
+            using var outputDocument = new PdfDocument(new PdfReader(output));
+
+            Assert.Equal(originalDocument.GetNumberOfPages(), outputDocument.GetNumberOfPages());
+            for (var pageNumber = 1; pageNumber <= originalDocument.GetNumberOfPages(); pageNumber++)
+            {
+                var originalPage = originalDocument.GetPage(pageNumber);
+                var outputPage = outputDocument.GetPage(pageNumber);
+                Assert.Equal(originalPage.GetRotation(), outputPage.GetRotation());
+                AssertSameRectangle(originalPage.GetMediaBox(), outputPage.GetMediaBox());
+                AssertSameRectangle(originalPage.GetCropBox(), outputPage.GetCropBox());
+                AssertSameRectangle(originalPage.GetPageSizeWithRotation(), outputPage.GetPageSizeWithRotation());
+            }
+        }
+
+        [Fact]
         public async Task ReplacePagesWithPdfPagesAsync_ShouldPreserveUnchangedPagesAndOriginalSizeForReplacement()
         {
             var source = CreatePdf("source.pdf", [PdfPageSize.A4, PdfPageSize.A5, PdfPageSize.A4.Rotate()]);
@@ -327,6 +442,28 @@ namespace TramiteDiasVencimiento.Tests
             return path;
         }
 
+        private string CreatePdfWithPageGeometry(string fileName, Rectangle mediaBox, Rectangle? cropBox, int rotation)
+        {
+            return CreatePdfWithPageGeometries(fileName, [new PageGeometry(mediaBox, cropBox, rotation)]);
+        }
+
+        private string CreatePdfWithPageGeometries(string fileName, IReadOnlyList<PageGeometry> pageGeometries)
+        {
+            var path = Path.Combine(_tempDir, fileName);
+            using var document = new PdfDocument(new PdfWriter(path));
+            foreach (var geometry in pageGeometries)
+            {
+                var page = document.AddNewPage(new PdfPageSize(geometry.MediaBox));
+                page.SetRotation(geometry.Rotation);
+                if (geometry.CropBox != null)
+                {
+                    page.SetCropBox(geometry.CropBox);
+                }
+            }
+
+            return path;
+        }
+
         private string CreateEncryptedPdf(string fileName, int pageCount, string password)
         {
             var path = Path.Combine(_tempDir, fileName);
@@ -369,6 +506,16 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal(expected.GetWidth(), actual.GetWidth(), precision: 2);
             Assert.Equal(expected.GetHeight(), actual.GetHeight(), precision: 2);
         }
+
+        private static void AssertSameRectangle(Rectangle expected, Rectangle actual)
+        {
+            Assert.Equal(expected.GetLeft(), actual.GetLeft(), precision: 2);
+            Assert.Equal(expected.GetBottom(), actual.GetBottom(), precision: 2);
+            Assert.Equal(expected.GetWidth(), actual.GetWidth(), precision: 2);
+            Assert.Equal(expected.GetHeight(), actual.GetHeight(), precision: 2);
+        }
+
+        private sealed record PageGeometry(Rectangle MediaBox, Rectangle? CropBox, int Rotation);
 
         public void Dispose()
         {

@@ -21,6 +21,18 @@ Si `OriginalPdfPassword` llega en el request, el PDF preparado se escribe con `W
 
 Cuando una pagina anotada tiene tamaño u orientacion diferente a la pagina original que reemplaza, el servicio no adopta el tamaño del temporal. Crea la pagina de salida con la caja original y encaja el contenido anotado dentro de ese rectangulo, para conservar el formato fisico del documento.
 
+## Actualizacion SCRUM-285
+
+El reemplazo fisico ahora preserva la geometria efectiva de la pagina original antes de pintar el PDF temporal anotado:
+
+- Crea la pagina destino desde el `MediaBox` original.
+- Copia `/MediaBox`, `/CropBox`, `/TrimBox`, `/BleedBox` y `/ArtBox` si existen en el diccionario de pagina.
+- Aplica `SetRotation(originalPage.GetRotation())` para conservar `/Rotate`.
+- Mantiene `GetPageSizeWithRotation()` para casos donde la caja interna es portrait pero la visualizacion efectiva es landscape por rotacion.
+- Registra en debug dimensiones originales, temporales y de salida, sin rutas completas ni contenido documental.
+
+La correccion evita que una pagina original con geometria interna `612x792` y orientacion visual efectiva `792x612` pierda metadata durante el reemplazo por una pagina nueva limpia.
+
 ## Restricciones
 
 - No usar QuestPDF para importar/copiar paginas existentes.

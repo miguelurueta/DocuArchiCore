@@ -45,6 +45,8 @@ Cuando `originalPdfPassword` es valido, el PDF final se escribe cifrado con esa 
 
 Las paginas reemplazadas conservan el tamaño y orientacion de la pagina original del documento. Si el temporal anotado viene en otro tamaño, la API ajusta su contenido dentro de la caja original.
 
+Actualizacion SCRUM-285: esta garantia incluye preservacion de `/Rotate`, `MediaBox`, `CropBox`, `TrimBox`, `BleedBox`, `ArtBox` y tamaño efectivo con rotacion. No se modifica el request, response, ruta, metodo HTTP ni wrapper `AppResponses<T>`.
+
 ## Validacion Anti-Desfase
 
 Ademas de validar el PDF temporal, el documento fisico actual y el rango de pagina, el backend soporta validacion anti-desfase opcional. Si el frontend envia la metadata capturada al renderizar, la API compara esos valores contra el PDF fisico actual antes de generar el PDF preparado.

@@ -17,6 +17,7 @@ Resultado focal final actualizado: 41 pruebas pasaron, 0 fallaron, 0 omitidas.
 
 - Controller: success, alias faltante, usuario invalido y falla de servicio para `paginas-anotadas`.
 - PDF service: reemplazo de una pagina, multiples paginas, pagina fuera de rango, duplicados, PDF temporal multipagina, PDF temporal corrupto, portrait/landscape, preservacion de tamaño/orientacion original de paginas reemplazadas y PDF original protegido con password.
+- SCRUM-285: preservacion de `MediaBox`, `CropBox`, `GetRotation()` y `GetPageSizeWithRotation()`; casos `rotation=90`, `rotation=270`; reemplazo multipagina con orientaciones distintas.
 - PDF protegido: valida que sin password falla, con password procesa, y la salida queda cifrada y legible solo con la clave suministrada.
 - Contrato: el request multipagina debe enviar `RutaTemporalId` por item de `Paginas`; el campo raiz queda como fallback compatible.
 - Temporales: valida borrado de sesiones completadas consumidas y limpieza TTL limitada a `usr_*`/`replacement-prepared`, conservando `replacement-versions`.
