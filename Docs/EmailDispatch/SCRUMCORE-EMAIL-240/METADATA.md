@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Jira | SCRUM-240 |
-| Ticket tecnico | SCRUMCORE-EMAIL-01 |
+| Ticket tecnico | SCRUMCORE-EMAIL-240 |
 | Fecha | 2026-06-18 |
 | Autor | opsxj / Codex |
 | OpenSpec change | `scrum-240-contratos-email-service` |

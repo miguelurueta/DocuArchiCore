@@ -1,13 +1,18 @@
-# SCRUMCORE-EMAIL-01 Implementacion Detallada
+# SCRUMCORE-EMAIL-240 Implementacion Detallada
 
-## DTOs
+## DTOs Core
 
-Ruta base: `MiApp.DTOs/DTOs/Email/`.
+Ruta base: `MiApp.DTOs/DTOs/Email/Core/`.
 
 - `SolicitudEnvioCorreoDto`
 - `RespuestaEnvioCorreoDto`
 - `CorreoDestinatarioDto`
 - `TrazabilidadCorreoReferenciaDto`
+
+## DTOs Especializados
+
+Ruta base: `MiApp.DTOs/DTOs/Email/`.
+
 - `Queue/EmailQueueMessageV1`
 - `Dlq/SolicitudReprocesoDlqCorreoDto`
 - `Dlq/RespuestaReprocesoDlqCorreoDto`

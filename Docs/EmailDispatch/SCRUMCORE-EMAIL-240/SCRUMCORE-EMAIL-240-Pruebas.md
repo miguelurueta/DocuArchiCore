@@ -1,4 +1,4 @@
-# SCRUMCORE-EMAIL-01 Pruebas
+# SCRUMCORE-EMAIL-240 Pruebas
 
 ## Validacion Ejecutada
 

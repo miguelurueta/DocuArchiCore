@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection;
 using System.Text.Json;
+using MiApp.DTOs.DTOs.Email.Core;
 using MiApp.DTOs.DTOs.Email.Queue;
 using MiApp.Models.Models.Email;
 using Xunit;
@@ -48,6 +49,28 @@ public sealed class EmailContractsTests
         Assert.Contains("\"CorrelationId\":\"corr-123\"", json);
         Assert.Contains("\"CodigoProceso\":\"LOGIN_OTP\"", json);
         Assert.Contains("\"ReferenciaFuncional\":\"usuario:42\"", json);
+    }
+
+    [Fact]
+    public void Core_email_request_contract_serializes_recipients()
+    {
+        var request = new SolicitudEnvioCorreoDto
+        {
+            CodigoProceso = "LOGIN_OTP",
+            EntidadNegocio = "usuarios",
+            IdEntidadNegocio = "42",
+            CorrelationId = "corr-123",
+            FromEmail = "no-reply@example.com",
+            To = new[] { new CorreoDestinatarioDto { Email = "user@example.com", Name = "User" } },
+            Subject = "OTP",
+            TextBody = "123456"
+        };
+
+        var json = JsonSerializer.Serialize(request);
+
+        Assert.Contains("\"CodigoProceso\":\"LOGIN_OTP\"", json);
+        Assert.Contains("\"To\":[", json);
+        Assert.Equal("MiApp.DTOs.DTOs.Email.Core", typeof(SolicitudEnvioCorreoDto).Namespace);
     }
 
     [Theory]

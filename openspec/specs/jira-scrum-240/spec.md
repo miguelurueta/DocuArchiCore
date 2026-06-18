@@ -18,7 +18,7 @@ Backend update requests MUST follow repository, architecture and testing constra
 - **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch and test requirements
 
 ### Requirement: Email DTO contracts
-The system MUST add Email DTO contracts in `MiApp.DTOs/DTOs/Email/` and subfolders for base send requests, responses, traceability, queue, DLQ, webhook and certified evidence.
+The system MUST add Email DTO contracts in `MiApp.DTOs/DTOs/Email/Core/` for base send requests, responses and traceability, plus `DTOs/Email/` subfolders for queue, DLQ, webhook and certified evidence.
 
 #### Scenario: DTO contract coverage
 - **WHEN** SCRUM-240 is implemented
@@ -63,7 +63,7 @@ Email DTOs and models MUST document and model all date/time fields as UTC.
 - **AND** implementation avoids `DateTime.Now`.
 
 ### Requirement: Documentation for Email dispatch contracts
-The system MUST document SCRUMCORE-EMAIL-01 under `Docs/EmailDispatch/SCRUMCORE-EMAIL-01/`.
+The system MUST document SCRUMCORE-EMAIL-240 under `Docs/EmailDispatch/SCRUMCORE-EMAIL-240/`.
 
 #### Scenario: Documentation package exists
 - **WHEN** SCRUM-240 is ready for publish
