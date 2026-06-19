@@ -49,6 +49,15 @@ SCRUM-241 MUST NOT create, alter or drop database tables.
 - **THEN** no migration, DDL, `CREATE TABLE`, `ALTER TABLE` or `DROP TABLE` is added for Email Dispatch
 - **AND** existing table references are documented against `Docs/DataModel/StorageEngine-Tables.md`
 
+### Requirement: Email models align with canonical DDL
+Email table models MUST map to the canonical DDL documented in `Docs/DataModel/StorageEngine-Tables.md` when the user explicitly requests model correction.
+
+#### Scenario: Email model columns match DDL
+- **WHEN** `MiApp.Models/Models/Email/` is reviewed
+- **THEN** model classes map their `[Table]` and `[Column]` attributes to the documented `ra_email_*` table and column names
+- **AND** `RaEmailWebhookEvento` exists for `ra_email_webhook_evento`
+- **AND** no database DDL or migration is introduced by the model update
+
 ### Requirement: AppResponses and repository contracts
 Repository operations MUST return the existing `AppResponses<T>` or `AppResponses` contract according to local project conventions, without changing global response contracts.
 

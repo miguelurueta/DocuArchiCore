@@ -22,7 +22,7 @@
 
 - [ ] 4.1 No crear Controller/API salvo ampliacion explicita del alcance.
 - [ ] 4.2 DTOs solo en MiApp.DTOs si se detecta brecha contractual real.
-- [ ] 4.3 Models solo en MiApp.Models si se detecta brecha real contra SCRUMCORE-EMAIL-240.
+- [x] 4.3 Models actualizados en MiApp.Models por brecha real contra el DDL canonico de `Docs/DataModel/StorageEngine-Tables.md`.
 - [ ] 4.4 Services/UseCases fuera de alcance salvo dependencia explicitamente aprobada.
 - [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
 - [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
