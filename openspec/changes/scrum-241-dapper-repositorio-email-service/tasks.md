@@ -20,23 +20,23 @@
 
 ## 4. Implementacion Por Repo
 
-- [ ] 4.1 No crear Controller/API salvo ampliacion explicita del alcance.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si se detecta brecha contractual real.
+- [x] 4.1 No crear Controller/API salvo ampliacion explicita del alcance.
+- [x] 4.2 DTOs solo en MiApp.DTOs si se detecta brecha contractual real.
 - [x] 4.3 Models actualizados en MiApp.Models por brecha real contra el DDL canonico de `Docs/DataModel/StorageEngine-Tables.md`.
-- [ ] 4.4 Services/UseCases fuera de alcance salvo dependencia explicitamente aprobada.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
+- [x] 4.4 Services/UseCases fuera de alcance salvo dependencia explicitamente aprobada.
+- [x] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
+- [x] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
 
 ## 5. Documentacion Tecnica
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/EmailDispatch/SCRUMCORE-EMAIL-02/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 5.1 Crear/actualizar documentacion en Docs/EmailDispatch/SCRUMCORE-EMAIL-02/.
+- [x] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
+- [x] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
+- [x] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
 
 ## 6. Pruebas
 
-- [ ] 6.1 Ejecutar build.
+- [x] 6.1 Ejecutar build.
 - [ ] 6.2 Ejecutar tests unitarios/focales.
 - [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
 - [ ] 6.4 Ejecutar DI tests si toca composicion.
