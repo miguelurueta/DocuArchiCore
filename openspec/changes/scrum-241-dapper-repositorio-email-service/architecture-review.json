@@ -7,7 +7,7 @@
     "MiApp.Models": "4870776",
     "MiApp.Repository": "e935eaf",
     "DocuArchi.Api": "c39dc20",
-    "DocuArchiCore": "74ebef55"
+    "DocuArchiCore": "76811f6f"
   },
   "checks": [
     {
@@ -56,7 +56,7 @@
   ],
   "residualRisk": [
     "DapperCrudEngine does not expose CancellationToken-aware methods; repository checks cancellation before invoking the engine.",
-    "No focal unit test project exists for Email Repository/DI in the current workspace."
+    "No focal unit test project exists for Email Repository/DI in the current workspace; validation was limited to build, static compliance searches, DI registration review, and OpenSpec strict validation."
   ],
   "blockingFindings": []
 }

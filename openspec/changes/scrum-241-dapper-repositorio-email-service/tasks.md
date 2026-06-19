@@ -37,10 +37,10 @@
 ## 6. Pruebas
 
 - [x] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end.
+- [x] 6.2 Evaluar tests unitarios/focales: no existe proyecto focal Email Repository/DI; brecha documentada en `Docs/EmailDispatch/SCRUMCORE-EMAIL-02/05-Pruebas.md`.
+- [x] 6.3 Contract tests no aplican: no se modifico API/DTO/JSON en SCRUM-241.
+- [x] 6.4 DI validada por build de `DocuArchi.Api` y verificacion de wiring modular; no existe proyecto automatizado focal DI.
+- [x] 6.5 E2E no aplica: no se implemento flujo end-to-end, controller, worker, queue ni proveedor externo.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
