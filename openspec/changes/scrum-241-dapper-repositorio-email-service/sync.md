@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-241`) to decide exact
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
 | MiApp.Services | yes | traceability_only | fuera de alcance salvo brecha contractual confirmada | n/a | n/a | pending | tracked |
 | MiApp.Repository | yes | implementation_required | `IRepositorioCorreo`, `RepositorioCorreo` y `RepositorioCorreoHealthCheck` usando `DapperCrudEngine` + `QueryOptions` | pending | pending | pending | todo |
-| MiApp.Models | yes | implementation_required | modelos Email alineados al DDL canonico de `Docs/DataModel/StorageEngine-Tables.md` por instruccion explicita del usuario | pending | pending | pending | todo |
+| MiApp.Models | yes | implementation_required | modelos Email alineados al DDL canonico de `Docs/DataModel/StorageEngine-Tables.md` por instruccion explicita del usuario | done | https://github.com/miguelurueta/MiApp.Models/pull/78 | pending | in_review |
 
 ## Operating Rule
 
