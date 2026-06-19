@@ -1,0 +1,62 @@
+{
+  "ticket": "SCRUM-241",
+  "change": "scrum-241-dapper-repositorio-email-service",
+  "reviewedAt": "2026-06-19",
+  "status": "approved_with_documented_test_gap",
+  "headCommits": {
+    "MiApp.Models": "4870776",
+    "MiApp.Repository": "e935eaf",
+    "DocuArchi.Api": "c39dc20",
+    "DocuArchiCore": "74ebef55"
+  },
+  "checks": [
+    {
+      "name": "repository_layer_scope",
+      "status": "pass",
+      "evidence": "No controller, service, worker, webhook, provider integration or queue producer was added for SCRUM-241."
+    },
+    {
+      "name": "canonical_paths",
+      "status": "pass",
+      "evidence": "Repository files are under MiApp.Repository/Repositorio/Email. DI is under DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs. Documentation is under Docs/EmailDispatch/SCRUMCORE-EMAIL-02."
+    },
+    {
+      "name": "dapper_crud_engine_only",
+      "status": "pass",
+      "evidence": "Repositorio/Email uses IDapperCrudEngine + QueryOptions. Static searches found no QueryAsync, ExecuteAsync, connection.Query, connection.Execute, or manual SQL in the new repository folder."
+    },
+    {
+      "name": "global_contracts_unchanged",
+      "status": "pass",
+      "evidence": "No changes were made to AppResponses<T>, AppError, AppMeta, ErrorCatalog, ErrorDescriptor, or ErrorResponseFactory."
+    },
+    {
+      "name": "di_modular",
+      "status": "pass",
+      "evidence": "Program.cs only calls builder.Services.AddEmailDispatchEngine(builder.Configuration). Granular Email registration is encapsulated in EmailServiceCollectionExtensions."
+    },
+    {
+      "name": "documentation",
+      "status": "pass",
+      "evidence": "Docs/EmailDispatch/SCRUMCORE-EMAIL-02 includes summary, technical changes, architecture, observability, tests, API contract note, frontend note, and metadata."
+    },
+    {
+      "name": "automated_tests",
+      "status": "warning",
+      "evidence": "Builds passed for impacted repos, but no focal Email Repository/DI unit test project exists. This gap is documented in 05-Pruebas.md."
+    }
+  ],
+  "commands": [
+    "dotnet build MiApp.Models.csproj --no-restore",
+    "dotnet build MiApp.Repository.csproj --no-restore",
+    "dotnet build DocuArchi.Api.csproj --no-restore",
+    "rg \"QueryAsync|ExecuteAsync|connection\\\\.Query|connection\\\\.Execute|conn\\\\.Query|conn\\\\.Execute|SqlConnection|IDbConnection|Dapper\" Repositorio/Email -n",
+    "rg \"SELECT|INSERT|UPDATE|DELETE| WHERE | FROM \" Repositorio/Email -n",
+    "openspec.cmd validate scrum-241-dapper-repositorio-email-service --strict"
+  ],
+  "residualRisk": [
+    "DapperCrudEngine does not expose CancellationToken-aware methods; repository checks cancellation before invoking the engine.",
+    "No focal unit test project exists for Email Repository/DI in the current workspace."
+  ],
+  "blockingFindings": []
+}
