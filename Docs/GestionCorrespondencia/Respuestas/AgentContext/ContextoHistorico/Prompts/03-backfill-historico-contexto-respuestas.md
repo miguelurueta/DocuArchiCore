@@ -1,0 +1,233 @@
+# Prompt 03 - Backfill historico del contexto de respuestas
+
+## ROL ESPERADO
+
+Actua como arquitecto senior .NET/C# especializado en procesos batch, indexacion documental y aplicaciones de IA generativa. Debes implementar un proceso seguro, reentrante y observable.
+
+## CONTEXTO
+
+`ra_respuesta_radicado` tiene aproximadamente 500.000 registros y sigue creciendo. El componente requiere un backfill inicial para poblar el read model sin bloquear APIs.
+
+Reglas funcionales:
+
+- `TRAMITE_DOCUMENTO` agrupa por tipo de tramite.
+- `FECHA_RESPUESTA != NULL` identifica respuestas efectivas.
+- Respuestas efectivas tienen documento de respuesta.
+- Documento de respuesta se resuelve con `ID_IMAGEN_RESPUESTA` sobre gabinete `IMP03GESTIONTMP` por `ID`.
+
+Funciones reutilizables:
+
+- `IReemplazoPdfDocumentLocationRepository.GetLocationByIdAsync("IMP03GESTIONTMP", idImagenRespuesta, alias)`
+- `SolicitaDocumentosAdjuntosRespuestaRadicadoRepository`
+- `ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(...)` si aplica para documentos de solicitud.
+
+## OBJETIVO
+
+Crear un worker/proceso de backfill inicial que:
+
+- lea respuestas por lotes;
+- identifique respuestas efectivas;
+- ubique documentos principales;
+- ubique anexos;
+- cree/actualice registros del read model;
+- deje eventos/checkpoints;
+- no extraiga OCR ni texto pesado salvo que ya exista extractor disponible y sea configurado.
+
+## RESTRICCIONES CRITICAS
+
+- No ejecutar backfill dentro de una request HTTP.
+- No leer todos los documentos en memoria.
+- No bloquear tablas fuente.
+- No reprocesar documentos si hash/fuente no cambio.
+- No fallar todo el lote por un registro defectuoso.
+- No devolver bytes ni guardar paths fisicos.
+- No crear dependencia fuerte con servicios HTTP internos.
+- Reutilizar repositorios/servicios, no llamar endpoints REST internos.
+
+## ESTRUCTURA AFECTADA
+
+Rutas canonicas enterprise que deben respetarse:
+
+- `DocuArchi.Api/Controllers/<Dominio>/<Componente>/`
+- `MiApp.DTOs/DTOs/<Dominio>/<Componente>/`
+- `MiApp.Models/Models/<Dominio>/<Componente>/`
+- `MiApp.Services/Service/<Dominio>/<Componente>/`
+- `MiApp.Repository/Repositorio/<Dominio>/<Componente>/`
+- `Tools/e2e-agent/`
+
+Para este cambio:
+
+- `<Dominio>`: `GestionCorrespondencia`
+- `<Componente>`: `GestionRespuesta/AgentContext`
+
+Services:
+
+- `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/Backfill/`
+
+Repository:
+
+- `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/`
+
+Models:
+
+- `MiApp.Models/Models/GestionCorrespondencia/AgentContext/`
+
+API/Tool opcional administrativo:
+
+- no crear endpoint publico salvo autorizacion explicita.
+- si se crea controller administrativo en tarea separada, debe estar en `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/`, usar `[ApiController]`, `[Authorize]`, `AppResponses<T>`, Swagger/OpenAPI, no SQL, no acceso directo a repositorios y delegar a service/use case.
+
+Repository:
+
+- Usar `IDapperCrudEngine`, `DapperCrudEngine` y `QueryOptions`.
+- Toda consulta debe ser parametrizada.
+- SQL parametrizado obligatorio.
+- No introducir Entity Framework.
+
+## RUTA ESPERADA
+
+- `IRespuestaHistoricalBackfillService`
+- `RespuestaHistoricalBackfillService`
+- `RespuestaHistoricalBackfillOptions`
+- `RespuestaHistoricalBackfillCheckpoint`
+
+## FLUJO OFICIAL
+
+```text
+BackfillService
+  -> lee checkpoint
+  -> lee lote de ra_respuesta_radicado
+  -> filtra/identifica FECHA_RESPUESTA != NULL
+  -> resuelve documento principal con IMP03GESTIONTMP + ID_IMAGEN_RESPUESTA
+  -> consulta anexos por IdRespuestaRadicado
+  -> guarda read model
+  -> guarda eventos
+  -> actualiza checkpoint
+```
+
+## OBSERVABILIDAD OBLIGATORIA
+
+Logs por lote:
+
+- `batchId`
+- `fromId`
+- `toId`
+- `requestId` o `correlationId`
+- cantidad leida
+- cantidad indexada
+- cantidad con error
+- cantidad con documento principal
+- cantidad con anexos
+- `durationMs`
+- `metaStatus`
+
+Logs por error:
+
+- `idRespuestaRadicado`
+- `errorCode`
+- etapa
+
+No loguear:
+
+- contenido documental.
+- paths fisicos.
+- tokens.
+- passwords.
+- connection strings.
+- SQL sensible.
+
+## PRUEBAS OBLIGATORIAS
+
+Unit tests:
+
+- procesa lote vacio.
+- procesa respuesta sin `FECHA_RESPUESTA`.
+- procesa respuesta con `FECHA_RESPUESTA` y `ID_IMAGEN_RESPUESTA`.
+- usa gabinete `IMP03GESTIONTMP`.
+- continua si un documento falla.
+- actualiza checkpoint.
+- no reprocesa si ya existe hash/fuente.
+
+Integration tests:
+
+- lectura controlada de `ra_respuesta_radicado` mock/DB test.
+- persistencia en read model.
+
+Pruebas de impacto obligatorias:
+
+- Ejecutar `dotnet build` del proyecto/solucion impactada.
+- Ejecutar pruebas unitarias relacionadas.
+- Ejecutar prueba focal del backfill.
+- Ejecutar prueba focal de repositorios con `DapperCrudEngine` y `QueryOptions`.
+- Si algun test existente falla por causa no relacionada, reportarlo con evidencia.
+
+## E2E
+
+En `Tools/e2e-agent` crear flujo que simule:
+
+- 3 respuestas historicas.
+- 1 con documento.
+- 1 con anexos.
+- 1 sin respuesta efectiva.
+- ejecutar backfill.
+- consultar read model.
+
+## DOCUMENTACION TECNICA OBLIGATORIA
+
+Ubicar documentacion existente, actualizar documentacion existente y solicitar ruta al usuario si no se encuentra la documentacion canonica.
+
+Crear:
+
+- `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/01-Resumen.md`
+- `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/02-Cambios-Tecnicos.md`
+- `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/05-Pruebas.md`
+- `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/05-Contratos-Api.md`
+- `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/06-Documento-Tecnico-Frontend.md`
+- `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/Diagramas/01-Casos-De-Uso.md`
+- `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/Diagramas/02-Secuencia.md`
+- `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/Diagramas/03-Estados.md`
+- `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/Diagramas/04-Clases.md`
+- `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Backfill-Historico-Contexto-Respuestas.md`
+
+Debe incluir:
+
+- algoritmo.
+- checkpoints.
+- manejo de errores.
+- funciones, parametros, retorno y errores.
+- limites de lote.
+- recuperacion/reintentos.
+- regla `FECHA_RESPUESTA`.
+- regla `IMP03GESTIONTMP`.
+- Swagger/OpenAPI esperado solo si se habilita API administrativa.
+- impacto esperado sobre API/tool calling.
+
+## CRITERIOS DE ACEPTACION
+
+- Existe servicio de backfill reentrante y observable.
+- El backfill no se ejecuta dentro de una request HTTP.
+- El backfill procesa por lotes y usa checkpoint.
+- Solo considera respuestas efectivas con `FECHA_RESPUESTA != NULL`.
+- El documento principal se resuelve con `ID_IMAGEN_RESPUESTA` contra gabinete `IMP03GESTIONTMP`.
+- Los anexos se consultan reutilizando repositorios existentes.
+- El proceso no lee todos los documentos en memoria.
+- Un registro defectuoso no detiene todo el lote.
+- No se guardan bytes documentales ni paths fisicos.
+- Los repositorios usan `IDapperCrudEngine`, `DapperCrudEngine` y `QueryOptions`.
+- Las consultas quedan parametrizadas y no se introduce Entity Framework.
+- Si se crea API administrativa, mantiene `[ApiController]`, `[Authorize]`, `AppResponses<T>`, Swagger/OpenAPI, no SQL, no acceso directo a repositorios y delegar a service/use case.
+- La observabilidad incluye `batchId`, `requestId`/`correlationId`, `durationMs`, `errorCode` y `metaStatus`.
+- Los logs no exponen contenido documental, paths fisicos, tokens, passwords, connection strings ni SQL sensible.
+- Pasan build, unit tests, prueba focal y E2E.
+
+## ENTREGABLE FINAL
+
+Entregar:
+
+- Archivos creados/modificados.
+- Resumen del algoritmo de backfill.
+- Estrategia de checkpoint y reintentos.
+- Resultado de `dotnet build`.
+- Resultado de pruebas unitarias, focales y E2E.
+- Ruta de documentacion tecnica actualizada.
+- Riesgos residuales.
