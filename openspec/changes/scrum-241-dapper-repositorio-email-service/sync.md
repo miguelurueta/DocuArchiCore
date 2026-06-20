@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-241`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | DI modular `AddEmailDispatchEngine` y registro de health check sin controller/API | done | https://github.com/miguelurueta/DocuArchi.Api/pull/144 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/144 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | OpenSpec, documentacion tecnica, pruebas focales y PR coordinador final | done | https://github.com/miguelurueta/DocuArchiCore/pull/375 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | n/a | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | fuera de alcance salvo brecha contractual confirmada | n/a | n/a | pending | tracked |
-| MiApp.Repository | yes | implementation_required | `IRepositorioCorreo`, `RepositorioCorreo` y `RepositorioCorreoHealthCheck` usando `DapperCrudEngine` + `QueryOptions` | done | https://github.com/miguelurueta/MiApp.Repository/pull/107 | pending | in_review |
-| MiApp.Models | yes | implementation_required | modelos Email alineados al DDL canonico de `Docs/DataModel/StorageEngine-Tables.md` por instruccion explicita del usuario | done | https://github.com/miguelurueta/MiApp.Models/pull/78 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/96 | pending | in_review |
+| MiApp.Services | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/107 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/79 | pending | in_review |
 
 ## Operating Rule
 
