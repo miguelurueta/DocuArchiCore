@@ -5,13 +5,14 @@
 - OpenSpec change: `scrum-241-dapper-repositorio-email-service`
 - Estado OpenSpec: validado con `openspec.cmd validate scrum-241-dapper-repositorio-email-service --strict`
 - Progreso funcional: implementacion, documentacion, build y revision arquitectonica completadas
-- Publicacion opsxj: pendiente porque `opsxj:orchestrate:publish` no esta disponible como comando en el shell local
+- Publicacion opsxj: ejecutada con `npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-241 -NonInteractive -ForceIncompleteTasks`
 
 ## PRs
 
 | Repo | PR | Estado |
 |---|---|---|
-| MiApp.Models | https://github.com/miguelurueta/MiApp.Models/pull/78 | abierto |
+| MiApp.Models | https://github.com/miguelurueta/MiApp.Models/pull/79 | abierto |
+| MiApp.DTOs | https://github.com/miguelurueta/MiApp.DTOs/pull/96 | abierto |
 | MiApp.Repository | https://github.com/miguelurueta/MiApp.Repository/pull/107 | abierto |
 | DocuArchi.Api | https://github.com/miguelurueta/DocuArchi.Api/pull/144 | abierto |
 | DocuArchiCore | https://github.com/miguelurueta/DocuArchiCore/pull/375 | abierto |
@@ -80,4 +81,4 @@
 
 - `DapperCrudEngine` no expone sobrecargas con `CancellationToken`; el repository valida cancelacion antes de invocar el engine, pero la cancelacion durante IO requiere extension del engine.
 - No existe proyecto de pruebas focal para Email Repository/DI; la validacion automatizada queda cubierta por build, busquedas de cumplimiento, revision DI y OpenSpec strict.
-- `opsxj:orchestrate:publish` no esta disponible en este shell; queda pendiente ejecutar ese paso desde el entorno donde el comando exista.
+- `opsxj:orchestrate:publish` no es un cmdlet directo de PowerShell; debe invocarse mediante `npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- <ISSUE>`.
