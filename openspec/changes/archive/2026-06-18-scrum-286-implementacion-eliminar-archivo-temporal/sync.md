@@ -13,11 +13,11 @@ Use this template at the start of each Jira ticket (`SCRUM-286`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | no | no_code_change | contrato verificado sin cambios funcionales | n/a | n/a | n/a | n_a |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/369 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/369 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | sin cambios de DTO | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/188 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/188 | done | archived |
 | MiApp.Repository | no | no_code_change | sin cambios de persistencia | n/a | n/a | n/a | n_a |
 | MiApp.Models | no | no_code_change | sin cambios de modelos | n/a | n/a | n/a | n_a |
 
