@@ -29,7 +29,7 @@ AppResponses<SolicitudDocumentalContextResponseDto>
 - No leer archivos fisicos masivamente.
 - No devolver bytes.
 - No devolver paths fisicos.
-- No devolver URLs temporales salvo flag explicito y seguro.
+- No devolver URLs temporales en el contrato de contexto IA.
 - No retornar texto completo sin limites.
 - No SQL en controller.
 - No repository directo en controller.
@@ -84,6 +84,64 @@ Controller
      -> arma contrato tool-calling
   -> AppResponses<T>
 ```
+
+## CONTRATO DE RESPUESTA TOOL-CALLING
+
+El contrato debe retornar arrays vacios y nunca `null` en colecciones. Debe incluir como minimo:
+
+```json
+{
+  "contextStatus": "ready|partial|empty|failed|stale",
+  "requestId": "ctx-solic-...",
+  "solicitud": {
+    "radicado": "...",
+    "idTareaWf": 0,
+    "idSolicitud": 0
+  },
+  "documents": [
+    {
+      "sourceType": "solicitud",
+      "documentId": 0,
+      "stableSourceId": "solicitud:{gabinete}:{idDocumento}",
+      "cabinet": "...",
+      "fileName": "...",
+      "documentType": "...",
+      "extension": ".pdf",
+      "extractionStatus": "ready|partial|pending|failed|unsupported",
+      "summary": "Texto sanitizado y limitado",
+      "fragments": [
+        {
+          "fragmentId": "solicitud:{gabinete}:{idDocumento}:{sequence}",
+          "page": 1,
+          "text": "Fragmento sanitizado y limitado"
+        }
+      ]
+    }
+  ],
+  "missingData": [],
+  "warnings": [],
+  "limits": {
+    "maxDocuments": 20,
+    "maxFragmentsPerDocument": 5,
+    "truncated": false
+  },
+  "sourceCoverage": {
+    "documentsFound": 0,
+    "documentsReturned": 0,
+    "documentsWithFragments": 0,
+    "documentsPending": 0,
+    "documentsFailed": 0
+  }
+}
+```
+
+Reglas de uso por agentes:
+
+- La solicitud actual es fuente factual primaria del caso.
+- Cada hecho relevante usado en un borrador debe poder rastrearse a `stableSourceId` y, cuando aplique, `fragmentId`.
+- No afirmar detalles no incluidos en fragmentos o metadata.
+- No concluir que hubo vulneracion, responsabilidad, cumplimiento o incumplimiento juridico; redactar como alegacion, solicitud, manifestacion o informacion disponible.
+- No mezclar antecedentes historicos como hechos del caso actual.
 
 Controller:
 

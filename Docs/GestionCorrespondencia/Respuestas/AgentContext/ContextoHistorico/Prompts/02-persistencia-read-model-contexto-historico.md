@@ -16,7 +16,9 @@ Implementar la persistencia base del read model:
 
 - `ra_context_history_context_index`
 - `ra_context_history_document_index`
+- `ra_context_history_document_fragment`
 - `ra_context_history_context_events`
+- `ra_context_history_index_operation`
 - `ra_context_history_context_checkpoint`
 
 Crear modelos/DTOs internos si aplica, repositorios de lectura/escritura y scripts SQL de instalacion.
@@ -28,6 +30,7 @@ Crear modelos/DTOs internos si aplica, repositorios de lectura/escritura y scrip
 - No almacenar paths fisicos.
 - No almacenar secretos.
 - No guardar decisiones finales ni respuestas generadas por IA en estas tablas.
+- No usar claves unicas compuestas por columnas nullable como identidad principal.
 - No usar Entity Framework.
 - Usar patrones actuales del repo: `IDapperCrudEngine`, `QueryOptions`, repositorios.
 - Toda consulta debe ser parametrizada.
@@ -87,6 +90,8 @@ Ese controller, cuando sea implementado o actualizado por tareas dependientes, d
 - `RespuestaHistoricalDocumentIndexRepository`
 - `IRespuestaHistoricalContextEventRepository`
 - `RespuestaHistoricalContextEventRepository`
+- `IRespuestaHistoricalIndexOperationRepository`
+- `RespuestaHistoricalIndexOperationRepository`
 
 ## FLUJO OFICIAL
 
@@ -96,6 +101,7 @@ Worker / Service
      -> ra_context_history_context_index
      -> ra_context_history_document_index
      -> ra_context_history_context_events
+     -> ra_context_history_index_operation
      -> ra_context_history_context_checkpoint
 
 API Contexto
@@ -111,6 +117,7 @@ Usar el archivo SQL:
 
 Validar que tenga indices para:
 
+- `stable_source_id`
 - `tramite_documento`
 - `radicado`
 - `id_tarea_wf`
@@ -120,6 +127,28 @@ Validar que tenga indices para:
 - `source_updated_at`
 - `content_hash`
 - `extraction_status`
+- `operation_id`
+- `operation_type`
+- `operation_status`
+- `request_id`
+
+Reglas obligatorias de operacion:
+
+- `ra_context_history_index_operation.operation_id` debe ser no nullable y unico.
+- `ra_context_history_index_operation` agrupa una ejecucion administrativa completa: `backfill`, `reindex`, `reconciliation`, `retry_failed` o `status`.
+- `ra_context_history_context_events.operation_id` debe permitir relacionar eventos detallados con la ejecucion operativa.
+- `dry_run=true` no debe avanzar checkpoints ni modificar read model.
+- `force=true` exige `reason`.
+- No guardar texto documental completo, paths, bytes ni URLs temporales en `payload_json`.
+
+Reglas obligatorias de identidad:
+
+- `ra_context_history_document_index.stable_source_id` debe ser no nullable y unico.
+- El `stable_source_id` debe ser deterministico:
+  - `historico:principal:{idRespuestaRadicado}:{gabinete}:{idDocumento}`
+  - `historico:anexo:{idRespuestaRadicado}:{idAnexoRespuesta}:{gabinete}:{idDocumento}`
+- No depender de `UNIQUE(source_type, id_respuesta_radicado, id_anexo_respuesta, id_documento, gabinete)` porque MySQL/MariaDB permite duplicados cuando `id_anexo_respuesta` es `NULL`.
+- Si se persisten fragmentos, cada fragmento debe tener `fragment_id` estable para citacion y auditoria.
 
 ## OBSERVABILIDAD OBLIGATORIA
 
@@ -178,6 +207,7 @@ Escenario minimo:
 - preparar dataset controlado del read model.
 - insertar contexto historico.
 - insertar documentos indexados.
+- insertar fragmentos historicos con `fragment_id`.
 - consultar por `idRespuestaRadicado` o `idTareaWf`.
 - validar que no se exponen bytes ni paths fisicos.
 - validar que el resultado queda listo para consumo por la API de contexto.
@@ -207,6 +237,7 @@ Debe explicar:
 
 - por que existe read model.
 - claves.
+- `stable_source_id` y `fragment_id`.
 - indices.
 - estrategia de crecimiento.
 - estrategia de limpieza/retencion.
@@ -223,6 +254,8 @@ Debe explicar:
 - No se introduce Entity Framework.
 - No existe SQL concatenado.
 - No se almacenan bytes documentales, paths fisicos, secretos ni respuestas generadas por IA.
+- Las claves estables no nullable evitan duplicados por columnas nullable en MySQL/MariaDB.
+- El read model permite citacion por fuente y fragmento.
 - El read model soporta crecimiento de `ra_respuesta_radicado` sin obligar a escanear 500.000 registros en tiempo online.
 - La documentacion tecnica canonica queda actualizada.
 - El contrato de integracion API preserva `[ApiController]`, `[Authorize]`, `AppResponses<T>` y Swagger/OpenAPI.

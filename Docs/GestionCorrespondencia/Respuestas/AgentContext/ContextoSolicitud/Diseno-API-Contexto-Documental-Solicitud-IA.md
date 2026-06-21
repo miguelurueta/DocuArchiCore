@@ -35,6 +35,32 @@ Uso esperado:
 - Respetar validaciones existentes de gabinete/campos.
 - Evitar duplicar SQL o reglas documentales.
 
+Correccion arquitectonica:
+
+La API de contexto no puede invocar esta funcion solamente con `idTareaWf` o `idSolicitud`, porque el repositorio real requiere:
+
+- `NombreGabinete`.
+- `CampoRadicado`.
+- `Radicado`.
+- paginacion.
+- filtros estructurados.
+
+Por tanto, antes de llamar `SolicitaDocumentosRelacionadosAsync(...)` debe existir un adaptador de dominio que resuelva esos valores desde el identificador funcional recibido.
+
+Flujo obligatorio de resolucion:
+
+```text
+radicado / idTareaWf / idSolicitud
+  -> resolver gabinete documental aplicable
+  -> resolver CampoRadicado: RADICADO o ENLASE
+  -> resolver radicado efectivo
+  -> construir ListaDocumentosRadicadosTreeQueryRequestDto
+  -> llamar ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(...)
+  -> mapear salida legacy a contrato AgentContext
+```
+
+Si la API recibe `idTareaWf` o `idSolicitud` y no puede resolver gabinete/campo/radicado, debe retornar `contextStatus=failed` o error de validacion segun corresponda. No debe inferir gabinete por convencion fija sin una fuente funcional confirmada.
+
 ## Relacion con contexto historico
 
 Se recomienda reutilizar piezas del componente de contexto historico cuando existan:
@@ -76,6 +102,22 @@ Endpoint:
 ```http
 POST api/GestionCorrespondencia/solicitudes/contexto-documental
 ```
+
+## Integracion transversal AgentContext
+
+Este componente debe cumplir la guia transversal:
+
+```text
+Docs/GestionCorrespondencia/Respuestas/AgentContext/Integracion-AgentContext-Respuestas-IA.md
+```
+
+Reglas obligatorias:
+
+- Incluir `schemaVersion` en la respuesta.
+- Usar estados normalizados: `ready`, `partial`, `empty`, `stale`, `failed`.
+- Exponer fuentes con `stableSourceId` y `fragmentId` compatibles con el `SourceRef` comun.
+- Incluir `defaultDbAlias` o `tenantKey` en identidades persistidas cuando el despliegue opere sobre multiples aliases o bases.
+- Mantener la responsabilidad limitada a evidencia documental de la solicitud actual; no redacta ni decide.
 
 ## Estructura propuesta
 
@@ -119,10 +161,12 @@ SolicitudDocumentalContextController
   -> valida claims: defaulalias, usuarioid
   -> valida request
   -> SolicitudDocumentalContextService
+     -> resuelve gabinete/campo/radicado efectivo mediante adapter de dominio
      -> llama ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(...)
      -> normaliza metadata documental
      -> aplica limites
-     -> llama extractor documental si esta habilitado
+     -> consulta contexto preparado si existe
+     -> llama extractor documental solo en proceso offline o bajo demanda controlada
      -> arma resumen/fragmentos seguros
      -> calcula contextStatus
      -> retorna AppResponses<SolicitudDocumentalContextResponseDto>
@@ -155,6 +199,7 @@ Reglas:
 
 ```json
 {
+  "schemaVersion": "solicitud-document-context-v1",
   "contextStatus": "ready",
   "requestId": "uuid",
   "solicitud": {
@@ -219,6 +264,12 @@ failed
 
 Error tecnico impide entregar contexto confiable.
 
+```text
+stale
+```
+
+Existe contexto documental indexado, pero el hash, fecha de fuente o reconciliacion indica que puede estar desactualizado.
+
 ## Reglas para tool-calling
 
 El contrato debe ser estable y facil de consumir por un agente:
@@ -246,6 +297,24 @@ Prohibido exponer:
 - contenido no solicitado.
 - SQL sensible.
 - texto completo si excede limites.
+
+Regla de extraccion:
+
+`VisualizacionDocumentoService` no debe ser usado como contrato de extraccion para IA. Ese servicio esta orientado a UI y descarga: resuelve documento, genera token temporal y permite obtener bytes. Para AgentContext se debe crear una abstraccion interna, por ejemplo `DocumentContextResolver` o `DocumentExtractionLocator`, que pueda reutilizar piezas de ubicacion/rutas, pero que nunca entregue en contratos publicos:
+
+- path fisico.
+- bytes.
+- URL temporal.
+- tokens de descarga.
+
+Piezas reutilizables permitidas internamente:
+
+- `IReemplazoPdfDocumentLocationRepository`.
+- `IStorageRouteRepository`.
+- `IStorageFolderLegacyPolicy`.
+- `IStoragePathResolver`.
+
+La salida publica debe limitarse a metadata, estado de extraccion, resumen, fragmentos sanitizados e identificadores estables.
 
 Si se generan URLs temporales:
 
@@ -306,7 +375,9 @@ Errores:
 Decision actual:
 
 - El contexto documental de solicitud debe tener persistencia propia.
-- Las tablas deben usar el prefijo `ra_contex_solic_`.
+- Las tablas propuestas usan actualmente el prefijo `ra_contex_solic_`.
+- Si no existe implementacion productiva, se recomienda corregir antes de crear tablas a `ra_context_solic_` para alinear con `ra_context_history_*` y `ra_context_solicitante_*`.
+- Si ya existe dependencia sobre `ra_contex_solic_*`, mantenerlo como prefijo heredado documentado y no mezclar ambos nombres.
 - La API online debe consultar contexto preparado cuando exista.
 - La lectura/extraccion pesada debe quedar fuera del request online, mediante backfill, incremental, worker o indexacion bajo demanda controlada.
 
@@ -358,6 +429,8 @@ Columnas conceptuales:
 - `radicado`.
 - `id_tarea_wf`.
 - `id_solicitud`.
+- `context_key`: clave estable no nullable, por ejemplo `solicitud:{radicado|none}:{idTareaWf|0}:{idSolicitud|0}`.
+- `default_db_alias` o `tenant_key`: particion logica obligatoria cuando la misma estructura pueda operar sobre varias bases/aliases.
 - `context_status`: `ready`, `partial`, `empty`, `failed`, `stale`.
 - `documents_found`.
 - `documents_indexed`.
@@ -387,6 +460,7 @@ Columnas conceptuales:
 - `id_documento`.
 - `gabinete`.
 - `stable_source_id`.
+- `default_db_alias` o `tenant_key`.
 - `nombre_archivo`.
 - `tipo_documento`.
 - `extension`.
@@ -499,7 +573,9 @@ Si se permite indexacion bajo demanda, debe estar limitada por:
 
 ## Reglas de integridad
 
+- `context_key` debe ser unico y no nullable para identificar el contexto consolidado.
 - `stable_source_id` debe ser unico por documento fuente.
+- Las claves unicas deben incluir `default_db_alias` o `tenant_key` si el sistema opera con multiples bases/aliases. No se debe asumir que `radicado`, `gabinete` o `id_documento` son globalmente unicos.
 - `content_hash` permite evitar reproceso.
 - `context_version` permite reconstruir cuando cambie el algoritmo.
 - `extractor_version` permite saber con que extractor se produjo el resumen.
@@ -546,6 +622,7 @@ Ese archivo debe declarar:
 
 Indices minimos:
 
+- `context_key`.
 - `radicado`.
 - `id_tarea_wf`.
 - `id_solicitud`.
@@ -563,6 +640,15 @@ Opcion recomendada si se habilita extraccion/resumen:
 - Guardar hash, estado de extraccion, resumen y fragmentos por documento.
 - No guardar paths fisicos.
 - No guardar bytes.
+
+Advertencia MySQL/MariaDB:
+
+No se deben usar claves `UNIQUE` compuestas por columnas nullable como mecanismo principal de identidad, porque MySQL/MariaDB permite multiples filas con `NULL` dentro de claves unicas. Para evitar duplicados, usar claves estables no nullable:
+
+```text
+context_key = {defaultDbAlias}:solicitud:{radicado|none}:{idTareaWf|0}:{idSolicitud|0}
+stable_source_id = {defaultDbAlias}:solicitud:{gabinete}:{idDocumento}
+```
 
 ## Relacion con el agente generador
 

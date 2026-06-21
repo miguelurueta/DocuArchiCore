@@ -18,7 +18,7 @@ La extraccion no debe ocurrir masivamente en la API online.
 
 Implementar un servicio de extraccion documental controlado para worker/indexacion:
 
-- resolver archivo fisico;
+- resolver archivo fisico mediante abstraccion interna;
 - extraer texto cuando sea posible;
 - fragmentar;
 - calcular hash;
@@ -29,12 +29,14 @@ Implementar un servicio de extraccion documental controlado para worker/indexaci
 
 - No devolver bytes.
 - No guardar paths fisicos en read model publico.
+- No guardar URLs temporales de visualizacion.
 - No extraer archivos gigantes sin limite.
 - No bloquear API online.
 - No OCR en esta fase salvo decision explicita.
 - No agregar dependencias externas pesadas sin aprobacion.
 - Sanitizar nombres/gabinetes.
 - No registrar texto completo en logs.
+- No depender del contrato publico de `VisualizacionDocumentoService`; reutilizar solo repositorios internos de ubicacion/rutas cuando aplique.
 
 ## ESTRUCTURA AFECTADA
 
@@ -82,7 +84,7 @@ Repository:
 ```text
 DocumentExtractionService
   -> recibe referencia documental
-  -> resuelve ubicacion con repositorios existentes
+  -> resuelve ubicacion con repositorios internos existentes
   -> valida tipo/tamano
   -> extrae texto
   -> divide en fragmentos
@@ -97,6 +99,12 @@ Tipos iniciales:
 - DOCX solo si hay dependencia existente.
 - Imagen/TIF queda `pending_ocr` o `unsupported` si no hay OCR.
 
+Persistencia de fragmentos:
+
+- Si existe tabla `ra_context_history_document_fragment`, guardar fragmentos alli con `fragment_id` estable.
+- Si se usa `fragments_json` como MVP, debe mantenerse limitado, sanitizado y con IDs de fragmento trazables.
+- `extracted_text` completo solo puede guardarse si esta limitado, sanitizado y clasificado como campo interno; el contrato de API no debe devolver texto completo.
+
 ## OBSERVABILIDAD OBLIGATORIA
 
 Logs por documento:
@@ -110,6 +118,8 @@ Logs por documento:
 - extension
 - estado extraccion
 - cantidad fragmentos
+- `stableSourceId`
+- `fragmentId` cuando aplique
 - `durationMs`
 - `errorCode`
 - `metaStatus`
@@ -132,6 +142,7 @@ Unit tests:
 - documento inexistente -> `failed`.
 - extension no soportada -> `unsupported`.
 - texto grande -> fragmenta y limita.
+- genera `fragment_id` estable.
 - hash igual -> no reprocesa.
 - error de lector -> no rompe lote.
 
@@ -195,6 +206,7 @@ Debe incluir:
 - No se devuelven bytes.
 - No se guardan paths fisicos en el read model publico.
 - Se aplican limites de tamano, formatos y fragmentos.
+- Los fragmentos quedan trazables con `fragment_id`.
 - Los errores por documento no detienen el lote completo.
 - Se calcula hash para evitar reproceso innecesario.
 - Los estados `ready`, `failed`, `unsupported`, `pending` y `pending_ocr` quedan definidos.

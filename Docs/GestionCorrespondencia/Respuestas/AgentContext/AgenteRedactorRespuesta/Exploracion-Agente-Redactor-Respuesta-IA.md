@@ -24,11 +24,31 @@ SolicitudDocumentalContext
 RespuestaHistoricalContext
   -> memoria historica institucional
 
+SolicitanteRelatedContext
+  -> antecedentes asociados al mismo solicitante
+
 AgenteRedactorRespuesta
   -> consumidor/orquestador que redacta borradores
 ```
 
 No se recomienda mezclar la generacion de respuesta dentro de `ContextoSolicitud` ni dentro de `ContextoHistorico`, porque esos componentes deben conservar una responsabilidad acotada: preparar y entregar evidencia.
+
+Correccion de secuencia:
+
+El agente no debe ser la primera pieza implementada. Debe construirse despues de tener proveedores de contexto estables, con contratos versionados y pruebas de seguridad.
+
+Orden recomendado:
+
+```text
+1. SolicitudDocumentalContext metadata-only
+2. Persistencia/read model de contexto de solicitud
+3. Extraccion documental offline o bajo demanda controlada
+4. RespuestaHistoricalContext con backfill/checkpoint
+5. SolicitanteRelatedContext gobernado
+6. RespuestaDraftAgent
+```
+
+La primera entrega debe validar la frontera arquitectonica: obtener evidencia estructurada sin leer PDFs masivamente, sin URLs temporales, sin paths fisicos y sin generar respuesta.
 
 ## Clasificacion de la solucion
 
@@ -75,6 +95,12 @@ El diagrama de alto nivel representa a `DocuArchi Core` como contenedor funciona
    |      - resume respuestas previas
    |      - entrega contexto por filtros
    |
+   +-- SolicitanteRelatedContext
+   |      - ubica radicados del mismo solicitante
+   |      - prioriza coincidencia por identificacion
+   |      - resume antecedentes directos
+   |      - advierte coincidencias debiles
+   |
    +-- RespuestaDraftAgent
           - consume ambos contextos
           - razona sobre la solicitud
@@ -87,6 +113,7 @@ Lectura arquitectonica del diagrama:
 
 - `SolicitudDocumentalContext` prepara evidencia de la solicitud actual.
 - `RespuestaHistoricalContext` prepara memoria institucional reutilizable.
+- `SolicitanteRelatedContext` prepara antecedentes asociados al mismo ciudadano/solicitante, sin asumir que sean los mismos hechos.
 - `RespuestaDraftAgent` no indexa ni extrae documentos directamente en el flujo online; consume contexto preparado, razona sobre el caso y genera un borrador trazable.
 - La aprobacion humana queda fuera del agente y es obligatoria antes de documento final, radicacion o envio.
 
@@ -137,6 +164,32 @@ Responsabilidad:
 - no ejecutar acciones transaccionales.
 
 ### 3. Agente redactor de respuesta
+
+### 3. Contexto relacionado del solicitante
+
+Documento de diseno relacionado:
+
+```text
+Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoSolicitante/Diseno-Contexto-Solicitante-Respuestas-IA.md
+```
+
+Tool propuesta:
+
+```text
+get_solicitante_related_context
+```
+
+Responsabilidad:
+
+- ubicar radicados, solicitudes, respuestas o antecedentes asociados al mismo solicitante;
+- priorizar coincidencias exactas por documento de identidad o identificador interno;
+- usar correo, nombre normalizado y direccion solo como senales secundarias;
+- entregar razones de relacion y nivel de confianza;
+- advertir que `misma persona` no significa `mismos hechos`;
+- no modificar estado del tramite;
+- no exponer datos sensibles fuera del contrato autorizado.
+
+### 4. Agente redactor de respuesta
 
 Nombre tecnico sugerido:
 
@@ -351,6 +404,8 @@ AgenteRedactorRespuesta
   |
   +--> get_historical_response_context
   |
+  +--> get_solicitante_related_context
+  |
   v
 Evalua suficiencia y coherencia del contexto
   |
@@ -363,6 +418,17 @@ Evalua suficiencia y coherencia del contexto
   +--> contexto insuficiente
          -> solicita datos faltantes o escala a usuario
 ```
+
+Precondiciones para habilitar `RespuestaDraftAgent`:
+
+- `get_solicitud_document_context` debe entregar `requestId`, `contextStatus`, fuentes estables y limites.
+- `get_historical_response_context` debe entregar historicos acotados, no consultas amplias sobre tablas crudas.
+- `get_solicitante_related_context` debe entregar antecedentes con `relationshipReason`, `confidence` y advertencias cuando la coincidencia sea debil.
+- Ambos proveedores deben garantizar que no exponen paths fisicos, bytes, secretos ni SQL sensible.
+- Debe existir una politica de persistencia/auditoria para ejecuciones del agente.
+- Debe existir validacion contra fuentes antes de presentar el borrador.
+
+Si alguna precondicion falla, el agente debe retornar `insufficient_context`, `partial` o `failed`; no debe compensar con conocimiento general de IA.
 
 ## Flujo de salida operativa
 
@@ -398,9 +464,10 @@ El agente debe respetar esta prioridad:
 ```text
 1. Evidencia de la solicitud actual
 2. Metadata actual del tramite
-3. Contexto historico institucional
-4. Normas, plantillas o politicas internas
-5. Conocimiento general de IA
+3. Antecedentes directos del mismo solicitante
+4. Contexto historico institucional por similitud/tramite
+5. Normas, plantillas o politicas internas
+6. Conocimiento general de IA
 ```
 
 Regla clave:
@@ -476,6 +543,29 @@ No se recomienda devolver solo texto plano. El agente debe retornar una respuest
 }
 ```
 
+### SourceRef comun para validacion
+
+El campo `fundamento` debe normalizarse internamente como referencias de fuente resolubles. La forma minima recomendada es:
+
+```json
+{
+  "sourceType": "solicitud|historico|solicitante|plantilla|politica|general",
+  "stableSourceId": "solicitud:IMP01:501",
+  "fragmentId": "solicitud:IMP01:501:001",
+  "contextRequestId": "ctx-solic-tutela-001",
+  "confidence": "alta|media|baja",
+  "usage": "Hecho central usado para redactar el borrador."
+}
+```
+
+La validacion del borrador debe poder resolver cada fuente por:
+
+```text
+contextRequestId + sourceType + stableSourceId + fragmentId
+```
+
+Si una fuente citada no puede recuperarse, la validacion debe reportar `source_not_found`. Si la fuente proviene de un contexto truncado, debe reportar `truncated_context`.
+
 Campos recomendados:
 
 - `estado`: resultado operativo del agente.
@@ -489,6 +579,8 @@ Campos recomendados:
 - `contextRequestIds`: identificadores de las llamadas de contexto usadas.
 - `validacion`: resultado de una validacion del borrador contra las fuentes.
 
+El response debe incluir `responseSchemaVersion` o `schemaVersion` para versionar el contrato del borrador y permitir evolucionar el agente sin romper consumidores.
+
 ## Tools del agente
 
 Tools minimas recomendadas como configuracion inicial:
@@ -496,6 +588,7 @@ Tools minimas recomendadas como configuracion inicial:
 ```text
 get_solicitud_document_context
 get_historical_response_context
+get_solicitante_related_context
 validate_response_against_context
 register_agent_context_usage
 ```
@@ -545,6 +638,7 @@ Responsabilidad:
 - revisar que el borrador no afirme hechos sin soporte;
 - detectar fechas, entidades o obligaciones no respaldadas;
 - verificar que las fuentes citadas existan en los contextos usados;
+- resolver fuentes por `contextRequestId`, `sourceType`, `stableSourceId` y `fragmentId`;
 - marcar afirmaciones debiles;
 - devolver hallazgos estructurados.
 
@@ -848,13 +942,17 @@ Decisiones que debe tomar el usuario:
 
 ### Fase 1: borrador con contexto parcial controlado
 
-- Consumir API de contexto documental de solicitud.
+- Consumir API de contexto documental de solicitud en modo metadata-only o contexto preparado.
 - Consumir API de contexto historico.
 - Generar salida estructurada.
 - No OCR avanzado.
 - No envio automatico.
 - No documento final automatico.
 - Incluir advertencias y datos faltantes.
+
+Restriccion adicional:
+
+Esta fase solo debe habilitarse cuando los proveedores de contexto ya tengan contratos estables y pruebas que demuestren que no filtran paths fisicos, bytes, URLs temporales ni contenido fuera de limites.
 
 ### Fase 2: extraccion documental robusta
 
@@ -887,6 +985,18 @@ Decisiones que debe tomar el usuario:
 
 Una respuesta anterior puede parecer similar pero no aplicar al caso actual. El agente debe tratar historicos como precedentes, no como verdad.
 
+### Uso indebido de antecedentes del solicitante
+
+Un antecedente del mismo solicitante puede corresponder a otro hecho, otro tramite, otra entidad o una situacion ya cerrada. El agente debe tratarlo como contexto de continuidad y no como prueba automatica del caso actual.
+
+Regla:
+
+```text
+misma persona != mismos hechos
+```
+
+Solo se puede afirmar que existe relacion directa entre casos cuando el contexto estructurado lo soporte con radicado, expediente, tarea, respuesta o documento relacionado.
+
 ### Clasificacion incorrecta de tramite
 
 `TRAMITE_DOCUMENTO` puede estar mal asignado. El agente debe advertir baja confianza cuando el historico recuperado no coincida con el contenido real de la solicitud.
@@ -909,11 +1019,186 @@ La respuesta final debe quedar bajo aprobacion humana. La IA asiste, no reemplaz
 - Donde vive la interfaz de revision del borrador?
 - Existen plantillas institucionales versionadas para respuestas?
 - Que campos del tramite son obligatorios para generar un borrador confiable?
+- Que identificador maestro del solicitante debe usarse: documento, idTercero, idRemitente, correo u otro?
+- Que nivel de confianza minimo permite incluir antecedentes del solicitante en el borrador?
 - Se requiere persistir el texto completo del borrador o solo versiones aprobadas?
 - Como se representara una edicion humana sobre un borrador generado por IA?
 - Quien puede aprobar un borrador y bajo que permisos?
 - La validacion contra fuentes se hara con el mismo modelo o con un paso/modelo separado?
 - Se requiere firma o sello de uso de IA en auditoria interna?
+
+## Ejemplo de salida de referencia
+
+El siguiente ejemplo ilustra una salida esperada para una accion de tutela de salud. No es un contrato cerrado de implementacion; sirve como referencia funcional para validar trazabilidad, advertencias, fuentes y datos faltantes.
+
+```json
+{
+  "contextoSolicitud": {
+    "contextStatus": "ready",
+    "requestId": "ctx-solic-tutela-001",
+    "solicitud": {
+      "radicado": "RAD-2026-EJEMPLO",
+      "idTareaWf": 10245,
+      "idSolicitud": 7781
+    },
+    "documents": [
+      {
+        "sourceType": "solicitud",
+        "documentId": 501,
+        "stableSourceId": "solicitud:IMP01:501",
+        "cabinet": "IMP01",
+        "fileName": "accion_tutela_salud.pdf",
+        "documentType": "ACCION_TUTELA",
+        "extension": ".pdf",
+        "extractionStatus": "ready",
+        "summary": "Accion de tutela presentada por Maria Fernanda Gomez Perez contra EPS Salud Vida por presunta vulneracion de los derechos fundamentales a la salud, vida digna y seguridad social, derivada de la negativa de autorizacion de un examen especializado y un medicamento formulados por medico tratante.",
+        "fragments": [
+          {
+            "fragmentId": "solicitud:IMP01:501:001",
+            "page": 1,
+            "text": "La accionante Maria Fernanda Gomez Perez interpone accion de tutela contra EPS Salud Vida por vulneracion de sus derechos fundamentales a la salud y vida digna."
+          },
+          {
+            "fragmentId": "solicitud:IMP01:501:002",
+            "page": 1,
+            "text": "El medico tratante ordeno un examen especializado y un medicamento indispensable para tratar su enfermedad."
+          },
+          {
+            "fragmentId": "solicitud:IMP01:501:003",
+            "page": 1,
+            "text": "La EPS nego la autorizacion argumentando falta de disponibilidad presupuestal."
+          }
+        ]
+      }
+    ],
+    "missingData": [
+      "Diagnostico medico especifico.",
+      "Nombre del examen especializado.",
+      "Nombre del medicamento formulado.",
+      "Fecha exacta de la respuesta negativa de la EPS."
+    ],
+    "warnings": [
+      "El documento contiene datos personales sensibles y de salud; debe tratarse con reserva.",
+      "No se debe afirmar informacion medica no incluida en el documento.",
+      "La respuesta debe limitarse a gestionar, remitir o contestar el requerimiento; no debe sustituir criterio juridico."
+    ]
+  },
+  "contextoHistorico": {
+    "contextStatus": "ready",
+    "requestId": "ctx-hist-tutela-001",
+    "query": {
+      "tramiteDocumento": "ACCION_TUTELA_SALUD",
+      "radicado": "RAD-2026-EJEMPLO",
+      "idTareaWf": 10245,
+      "maxRespuestas": 1
+    },
+    "resumenOperativo": {
+      "totalRespuestas": 1,
+      "observaciones": [
+        "Se encontro una respuesta institucional previa sobre tutela por negacion de servicios de salud."
+      ],
+      "clasificacion": {
+        "tramiteDocumentoDeclarado": "ACCION_TUTELA_SALUD",
+        "confianza": "alta",
+        "posibleMalaClasificacion": false
+      }
+    },
+    "respuestas": [
+      {
+        "idRespuestaRadicado": 88012,
+        "radicado": "2025-004512",
+        "radicadoRespuesta": "2025-RESP-001204",
+        "tramiteDocumento": "ACCION_TUTELA_SALUD",
+        "fechaRespuesta": "2025-09-16T14:30:00Z",
+        "asunto": "Respuesta a accion de tutela por autorizacion de medicamento",
+        "documentoPrincipal": {
+          "stableSourceId": "historico:principal:88012:IMP03GESTIONTMP:71022",
+          "estadoIndexacion": "ready",
+          "resumen": "Respuesta institucional en la que se informa gestion prioritaria frente a tutela relacionada con autorizacion de medicamento y continuidad de tratamiento.",
+          "fragmentos": [
+            {
+              "fragmentId": "historico:principal:88012:001",
+              "page": 1,
+              "text": "Se informa que la solicitud fue revisada con caracter prioritario por involucrar presuntos derechos fundamentales a la salud y vida digna."
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [
+      "El historico sirve como referencia de estructura y tono, no como prueba del caso actual."
+    ]
+  },
+  "borradorRespuesta": {
+    "estado": "partial",
+    "tituloSugerido": "Respuesta a accion de tutela por presunta vulneracion del derecho fundamental a la salud",
+    "resumenSolicitud": "La senora Maria Fernanda Gomez Perez interpone accion de tutela contra EPS Salud Vida por la negativa de autorizacion de un examen especializado y un medicamento ordenados por su medico tratante.",
+    "borrador": "Senor Juez Constitucional:\n\nEn atencion a la accion de tutela presentada por la senora Maria Fernanda Gomez Perez contra EPS Salud Vida, relacionada con la presunta vulneracion de sus derechos fundamentales a la salud, vida digna y seguridad social, se deja constancia de que la solicitud expone la negativa de autorizacion de un examen especializado y de un medicamento formulados por el medico tratante.\n\nDe acuerdo con el documento aportado, la accionante manifiesta que presento la orden medica ante la EPS el dia 5 de mayo de 2026 y que la autorizacion fue negada bajo el argumento de falta de disponibilidad presupuestal.\n\nCon base en la informacion disponible, esta entidad realizara la revision prioritaria de los soportes anexos, validara la orden medica, la respuesta negativa emitida por la EPS y la historia clinica aportada, con el fin de remitir o contestar oportunamente el requerimiento dentro de los terminos aplicables.\n\nLa presente respuesta se formula como borrador de apoyo y debe ser revisada por el funcionario competente antes de su radicacion o envio.\n\nCordialmente,\n\n[Nombre del funcionario]\n[Cargo]\n[Dependencia]",
+    "fundamento": [
+      {
+        "tipo": "solicitud",
+        "sourceId": "solicitud:IMP01:501",
+        "fragmentId": "solicitud:IMP01:501:001",
+        "uso": "Identificacion de accionante, accionado y derechos invocados."
+      },
+      {
+        "tipo": "solicitud",
+        "sourceId": "solicitud:IMP01:501",
+        "fragmentId": "solicitud:IMP01:501:003",
+        "uso": "Hecho central: negativa de autorizacion por parte de la EPS."
+      },
+      {
+        "tipo": "historico",
+        "sourceId": "historico:principal:88012:IMP03GESTIONTMP:71022",
+        "fragmentId": "historico:principal:88012:001",
+        "uso": "Referencia de tono y tratamiento prioritario en casos similares."
+      }
+    ],
+    "advertencias": [
+      "El borrador no debe enviarse sin revision humana.",
+      "No se identifica en el documento el nombre del examen ni del medicamento.",
+      "No se debe afirmar que la EPS vulnero derechos; solo que la accionante alega la vulneracion.",
+      "El documento contiene informacion sensible de salud."
+    ],
+    "datosFaltantes": [
+      "Nombre exacto del examen especializado.",
+      "Nombre exacto del medicamento formulado.",
+      "Diagnostico o condicion medica relevante.",
+      "Fecha y numero de la respuesta negativa de la EPS.",
+      "Funcionario o dependencia responsable de responder."
+    ],
+    "nivelConfianza": "media",
+    "contextRequestIds": [
+      "ctx-solic-tutela-001",
+      "ctx-hist-tutela-001"
+    ],
+    "sourceCoverage": {
+      "currentRequestUsed": true,
+      "historicalContextUsed": true,
+      "unsupportedClaims": false
+    },
+    "validacion": {
+      "estado": "warning",
+      "hallazgos": [
+        {
+          "tipo": "unsupported_detail",
+          "mensaje": "No se puede redactar una orden o conclusion medica especifica porque faltan el nombre del examen, medicamento y diagnostico."
+        },
+        {
+          "tipo": "legal_review_required",
+          "mensaje": "Por tratarse de una accion de tutela, el borrador debe ser revisado por el area juridica o funcionario competente."
+        }
+      ]
+    }
+  }
+}
+```
+
+Regla que valida el ejemplo:
+
+```text
+El agente puede redactar un borrador operativo, pero no debe concluir juridicamente que hubo vulneracion ni inventar detalles medicos que el documento no trae.
+```
 
 ## Recomendacion actual
 

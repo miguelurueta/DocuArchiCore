@@ -10,6 +10,8 @@ El componente de contexto historico ya debe contar con read model o repositories
 
 El componente no formula respuestas. Solo entrega contexto historico y evidencia.
 
+Esta API es de consulta para tool-calling. No construye, reindexa, reconcilia ni reintenta contexto historico. Las operaciones de construccion pertenecen a APIs administrativas internas definidas en `09-api-operativa-indexacion-contexto-historico.md`.
+
 ## OBJETIVO
 
 Implementar endpoint:
@@ -26,7 +28,9 @@ Debe retornar `AppResponses<RespuestaHistoricalContextResponseDto>`.
 - No OCR online.
 - No devolver bytes.
 - No devolver paths fisicos.
+- No devolver URLs temporales de visualizacion como contexto para IA.
 - No ejecutar acciones transaccionales.
+- No iniciar backfill, reindexacion, reconciliacion ni reintentos.
 - No usar `TRAMITE_DOCUMENTO` como identificador unico.
 - No superar limites de respuesta.
 - No incluir contenido sensible innecesario.
@@ -57,6 +61,7 @@ Controller:
 - No SQL.
 - No acceso directo a repositorios.
 - Delegar a service/use case.
+- No debe invocar servicios de backfill, incremental, reconciliacion ni reintentos.
 
 Service:
 
@@ -96,12 +101,20 @@ Controller
 
 La respuesta debe ser deterministica y estructurada:
 
+- `requestId`.
 - `contextStatus`: `ready`, `partial`, `empty`, `stale`.
 - `clasificacion.posibleMalaClasificacion`.
-- `fuentes[]` con IDs estables.
+- `fuentes[]` con IDs estables: `sourceId`, `stableSourceId`, `fragmentId` cuando aplique.
 - `respuestas[]` con metadata.
 - `documentos[]` con resumen/fragmentos si existen.
 - `datosFaltantes[]`.
+- `warnings[]`.
+- `limits`.
+- `sourceCoverage` o equivalente para indicar si el contexto fue usado, truncado o si existen afirmaciones sin soporte.
+
+Regla de consumo:
+
+El contexto historico es referencia institucional/precedente operativo. No prueba los hechos del caso actual y no debe usarse como unica fuente para afirmaciones facticas del borrador.
 
 ## OBSERVABILIDAD OBLIGATORIA
 
@@ -150,6 +163,8 @@ Service:
 - marca posible mala clasificacion si repository lo indica.
 - no retorna texto si `incluirFragmentos=false`.
 - no retorna URLs si `incluirUrlsTemporales=false`.
+- retorna `stableSourceId` y `fragmentId` cuando existan fragmentos.
+- incluye advertencia de uso del historico como referencia, no prueba del caso actual.
 
 Pruebas de impacto obligatorias:
 
@@ -167,6 +182,8 @@ En `Tools/e2e-agent`:
 - llamar tool/API.
 - verificar schema estable.
 - verificar que no hay bytes ni paths.
+- verificar que no hay URLs temporales por defecto.
+- verificar trazabilidad por `stableSourceId`/`fragmentId`.
 - verificar caso partial.
 
 ## DOCUMENTACION TECNICA OBLIGATORIA
@@ -209,9 +226,11 @@ Incluir:
 - La API no lee documentos fisicos durante la request.
 - La API no ejecuta OCR online.
 - La API no devuelve bytes ni paths fisicos.
+- La API no devuelve URLs temporales como evidencia para IA por defecto.
 - La API no ejecuta acciones transaccionales.
 - `TRAMITE_DOCUMENTO` se trata como clasificador por tipo de tramite, no como identificador unico.
 - La respuesta incluye `contextStatus`, fuentes estables, respuestas, documentos, datos faltantes y advertencias.
+- La respuesta permite auditar fuente y fragmento usados por tool-calling.
 - Los repositorios usan `IDapperCrudEngine`, `DapperCrudEngine` y `QueryOptions`.
 - Las consultas quedan parametrizadas y no se introduce Entity Framework.
 - Los errores usan `ErrorCatalog`, `ErrorDescriptor`, `ErrorResponseFactory`, `Sanitizacion`, `requestId`, `Code` y `UserMessage`.

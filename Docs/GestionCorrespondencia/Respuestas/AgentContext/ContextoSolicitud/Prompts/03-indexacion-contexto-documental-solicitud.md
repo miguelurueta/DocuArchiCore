@@ -65,6 +65,13 @@ Options:
 ## REPOSITORIOS
 
 - Reutilizar `ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(...)`.
+- Resolver antes los parametros legacy mediante adapter de dominio:
+  - `NombreGabinete`.
+  - `CampoRadicado`: `RADICADO` o `ENLASE`.
+  - `Radicado` efectivo.
+  - paginacion.
+  - filtros estructurados.
+- Construir `ListaDocumentosRadicadosTreeQueryRequestDto` y no duplicar la consulta documental existente.
 - Usar repositorios `ra_contex_solic_*`.
 - Usar `IDapperCrudEngine`, `DapperCrudEngine` y `QueryOptions`.
 - Toda consulta debe ser parametrizada.
@@ -75,6 +82,8 @@ Options:
 ```text
 SolicitudDocumentalContextIndexingService
   -> recibe radicado/idTareaWf/idSolicitud
+  -> resuelve gabinete/campo/radicado efectivo
+  -> construye ListaDocumentosRadicadosTreeQueryRequestDto
   -> lista documentos relacionados
   -> calcula stableSourceId
   -> upsert context_index
@@ -114,8 +123,12 @@ Unit tests:
 
 - solicitud sin documentos -> `empty`.
 - solicitud con documentos -> indexa metadata.
+- request con solo `idTareaWf` -> resuelve gabinete/campo/radicado efectivo.
+- request con solo `idSolicitud` -> resuelve gabinete/campo/radicado efectivo o retorna error funcional trazable.
+- fallo resolviendo `NombreGabinete` o `CampoRadicado` -> no llama repositorio legacy y registra evento.
 - documento defectuoso -> evento `failed` sin romper lote.
 - calcula `stableSourceId`.
+- no crea `stableSourceId` inestable basado en URL temporal, path o nombre de archivo cambiante.
 - respeta limites.
 - no guarda bytes ni paths fisicos.
 

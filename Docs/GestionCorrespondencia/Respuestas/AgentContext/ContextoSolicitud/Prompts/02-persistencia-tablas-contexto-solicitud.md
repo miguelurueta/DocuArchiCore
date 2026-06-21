@@ -36,6 +36,11 @@ Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoSolicitud/Sql/estruc
 
 ## RESTRICCIONES CRITICAS
 
+- Usar `context_key` no nullable como identidad estable del contexto consolidado.
+- No usar `UNIQUE(radicado, id_tarea_wf, id_solicitud)` como identidad principal, porque MySQL/MariaDB permite duplicados cuando alguna columna es `NULL`.
+- Usar `stable_source_id` no nullable y unico para cada documento fuente.
+- Usar `fragment_id` no nullable y unico para cada fragmento.
+- Guardar `stable_source_id` tambien en fragmentos para permitir citas RAG sin depender solo de joins.
 - No guardar bytes.
 - No guardar paths fisicos.
 - No guardar URLs temporales.
@@ -92,7 +97,7 @@ SQL:
 Indexer / Service
   -> upsert ra_contex_solic_context_index
   -> upsert ra_contex_solic_document_index
-  -> replace/merge ra_contex_solic_document_fragment
+  -> replace/merge ra_contex_solic_document_fragment con stable_source_id y fragment_id
   -> insert ra_contex_solic_document_event
   -> update ra_contex_solic_checkpoint
 
@@ -100,6 +105,38 @@ API online
   -> lee read model
   -> retorna contexto persistido
 ```
+
+## CAMPOS MINIMOS DE TRAZABILIDAD
+
+`ra_contex_solic_context_index` debe incluir:
+
+- `context_key`.
+- `context_status`.
+- `quality_score`.
+- `completeness_score`.
+- `freshness_score`.
+- `source_hash`.
+- `source_updated_at`.
+
+`ra_contex_solic_document_index` debe incluir:
+
+- `stable_source_id`.
+- `id_documento`.
+- `gabinete`.
+- `extraction_status`.
+- `content_hash`.
+- `summary_text` limitado y sanitizado.
+
+`ra_contex_solic_document_fragment` debe incluir:
+
+- `stable_source_id`.
+- `fragment_id`.
+- `page_number`.
+- `sequence`.
+- `text` limitado y sanitizado.
+- `token_estimate`.
+
+El texto persistido es material de apoyo RAG, no expediente completo ni sustituto del repositorio documental oficial.
 
 Si existe API relacionada, debe usar `[ApiController]`, `[Authorize]`, `AppResponses<T>`, Swagger/OpenAPI, no SQL, no acceso directo a repositorios y delegar a service/use case.
 

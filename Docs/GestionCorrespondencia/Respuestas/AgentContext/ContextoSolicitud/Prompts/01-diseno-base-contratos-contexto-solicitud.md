@@ -110,6 +110,14 @@ DI:
 ## REPOSITORIOS
 
 - Reutilizar `ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(...)`.
+- No invocar `SolicitaDocumentosRelacionadosAsync(...)` solo con `radicado`, `idTareaWf` o `idSolicitud`.
+- Implementar un adapter de dominio que resuelva antes los parametros reales requeridos por el repositorio legacy:
+  - `NombreGabinete`.
+  - `CampoRadicado`: `RADICADO` o `ENLASE`.
+  - `Radicado` efectivo.
+  - paginacion.
+  - filtros estructurados.
+- Construir el `ListaDocumentosRadicadosTreeQueryRequestDto` desde ese adapter y mapear la salida legacy al contrato AgentContext.
 - Si se crea adapter, usar `IDapperCrudEngine`, `DapperCrudEngine` y `QueryOptions`.
 - Toda consulta debe ser parametrizada.
 - No introducir Entity Framework.
@@ -122,6 +130,7 @@ SolicitudDocumentalContextController
   -> valida claims defaulalias/usuarioid
   -> valida request
   -> SolicitudDocumentalContextService
+     -> resuelve gabinete/campo/radicado efectivo mediante adapter de dominio
      -> llama funcion existente de documentos relacionados
      -> aplica limites
      -> consulta contexto persistido si existe
@@ -138,6 +147,29 @@ El controller debe:
 - no contener SQL.
 - no acceder directo a repositorios.
 - delegar a service/use case.
+
+## CONTRATO TOOL-CALLING OBLIGATORIO
+
+El response debe ser estable y apto para RAG. Debe incluir como minimo:
+
+- `requestId`.
+- `contextStatus`: `ready`, `partial`, `empty`, `failed` o `stale`.
+- `documents`.
+- `documents[].stableSourceId`.
+- `documents[].fragments[].fragmentId` cuando existan fragmentos.
+- `missingData`.
+- `warnings`.
+- `limits`.
+- `sourceCoverage`.
+
+Reglas:
+
+- `stableSourceId` debe ser deterministico, por ejemplo `solicitud:{gabinete}:{idDocumento}`.
+- `fragmentId` debe derivarse del `stableSourceId`, por ejemplo `solicitud:{gabinete}:{idDocumento}:{sequence}`.
+- El contexto de solicitud es fuente factual primaria del caso actual.
+- No concluir juridicamente que hubo vulneracion.
+- No inventar datos medicos, fechas, nombres de anexos, funcionarios ni actuaciones no soportadas por fragmentos.
+- El agente redactor debe poder citar cada afirmacion relevante con `stableSourceId` y `fragmentId`.
 
 Errores:
 

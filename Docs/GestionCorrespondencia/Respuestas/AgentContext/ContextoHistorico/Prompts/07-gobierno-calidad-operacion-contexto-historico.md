@@ -46,6 +46,7 @@ Disenar e implementar la capa de gobierno, calidad y operacion del contexto hist
 - politica de retencion y versionado.
 - controles de reindexacion y reconstruccion.
 - tablero/auditoria tecnica de operacion si aplica.
+- reglas de gobierno para APIs administrativas internas de construccion, reindexacion, reconciliacion, estado y reintentos.
 
 ## RESTRICCIONES CRITICAS
 
@@ -58,7 +59,7 @@ Disenar e implementar la capa de gobierno, calidad y operacion del contexto hist
 - No guardar paths fisicos en contratos publicos.
 - No exponer contenido documental sensible en logs.
 - No introducir busqueda semantica/embeddings como dependencia obligatoria en esta fase.
-- Si se propone busqueda semantica, debe quedar como fase opcional y desacoplada.
+- Si se propone busqueda semantica, debe quedar como fase opcional, desacoplada y gobernada por filtros estructurados/permisos/read model.
 
 ## ESTRUCTURA AFECTADA
 
@@ -95,8 +96,11 @@ Repository:
 
 API administrativa opcional:
 
-- No crear endpoint publico salvo autorizacion explicita.
-- Si se crea controller administrativo, debe estar en `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/`, usar `[ApiController]`, `[Authorize]`, `AppResponses<T>`, Swagger/OpenAPI, no SQL, no acceso directo a repositorios y delegar a service/use case.
+- No exponer endpoints administrativos como tools del agente.
+- No mezclar operaciones administrativas con la API de consulta `POST api/GestionCorrespondencia/respuestas/contexto-historico`.
+- Si se habilita controller administrativo, debe seguir el prompt `09-api-operativa-indexacion-contexto-historico.md`.
+- Debe estar en `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/`, usar `[ApiController]`, `[Authorize]`, `AppResponses<T>`, Swagger/OpenAPI, no SQL, no acceso directo a repositorios y delegar a service/use case.
+- Debe exigir rol/permiso tecnico y auditar `reason`, `operationId`, `requestId`, usuario y alias.
 
 Errores:
 
@@ -171,7 +175,9 @@ Busqueda semantica/embeddings:
 
 - queda como fase opcional.
 - no debe ser dependencia para el MVP.
-- si se disena, debe indicar que texto se vectoriza, donde se almacena, como se versiona y como se combina con filtros relacionales.
+- si se disena, debe implementarse como RAG hibrido gobernado: primero se delimita el universo por permisos, metadata, `TRAMITE_DOCUMENTO`, radicado, tarea o respuesta; despues se aplica recuperacion semantica sobre fragmentos autorizados.
+- debe indicar que texto se vectoriza, donde se almacena, como se versiona y como se combina con filtros relacionales.
+- no debe recuperar libremente sobre todo el corpus documental.
 - no requiere motor especial en esta fase; el MVP puede operar con read model relacional y reglas deterministicas.
 
 ## RETENCION Y VERSIONADO
@@ -198,6 +204,7 @@ Logs/eventos:
 - `freshnessScore`.
 - `classificationConfidence`.
 - `possibleMisclassification`.
+- `stableSourceId` y `fragmentId` en eventos donde aplique.
 - `durationMs`.
 - `errorCode`.
 - `metaStatus`.
@@ -306,6 +313,7 @@ Debe incluir:
 - `TRAMITE_DOCUMENTO` no se usa como identificador unico.
 - Existe deteccion de posible mala clasificacion sin modificar la fuente.
 - La busqueda semantica queda definida como fase opcional, no obligatoria para MVP.
+- La busqueda semantica, si se habilita, queda definida como RAG hibrido gobernado y acotado por filtros estructurados.
 - Existe politica de retencion, versionado y reindexacion.
 - Los repositorios usan `IDapperCrudEngine`, `DapperCrudEngine` y `QueryOptions`.
 - Las consultas quedan parametrizadas y no se introduce Entity Framework.

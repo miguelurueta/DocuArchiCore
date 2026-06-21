@@ -114,12 +114,21 @@ Casos minimos:
 - `partial`.
 - `empty`.
 - `failed`.
+- `stale`.
 - documento no soportado.
 - documento pendiente.
 - request sin identificador.
+- request con solo `idTareaWf` resuelve `NombreGabinete`, `CampoRadicado` y `Radicado` efectivo.
+- request con solo `idSolicitud` resuelve `NombreGabinete`, `CampoRadicado` y `Radicado` efectivo o falla con error funcional sanitizado.
+- fallo de adapter antes de llamar `SolicitaDocumentosRelacionadosAsync(...)`.
 - claim faltante.
 - truncamiento por limites.
 - sin bytes ni paths.
+- sin URLs temporales.
+- `stableSourceId` presente en documentos.
+- `fragmentId` presente en fragmentos.
+- `sourceCoverage` consistente con documentos y fragmentos retornados.
+- no hay afirmaciones sin fuente en ejemplos de salida.
 
 Pruebas de impacto:
 
@@ -150,10 +159,16 @@ Escenarios:
    - validar `partial`.
 
 4. Seguridad:
-   - validar sin bytes ni paths fisicos.
+   - validar sin bytes, paths fisicos ni URLs temporales.
 
 5. Tool-calling:
-   - validar schema estable, arrays vacios y limites.
+   - validar schema estable, arrays vacios, limites, `stableSourceId`, `fragmentId`, `missingData`, `warnings` y `sourceCoverage`.
+
+6. Adapter documental:
+   - preparar solicitud con `idTareaWf`/`idSolicitud`.
+   - resolver gabinete/campo/radicado efectivo.
+   - verificar que el request legacy se construye como `ListaDocumentosRadicadosTreeQueryRequestDto`.
+   - verificar que no se duplica la consulta documental existente.
 
 ## DOCUMENTACION TECNICA OBLIGATORIA
 

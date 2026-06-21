@@ -30,8 +30,11 @@ Crear un worker/proceso de backfill inicial que:
 - ubique documentos principales;
 - ubique anexos;
 - cree/actualice registros del read model;
+- cree `stable_source_id` deterministico para documento principal y anexos;
+- cree `fragment_id` estable si hay fragmentacion disponible;
 - deje eventos/checkpoints;
 - no extraiga OCR ni texto pesado salvo que ya exista extractor disponible y sea configurado.
+- pueda ser disparado por worker/job y, si se aprueba, por API administrativa interna.
 
 ## RESTRICCIONES CRITICAS
 
@@ -41,8 +44,10 @@ Crear un worker/proceso de backfill inicial que:
 - No reprocesar documentos si hash/fuente no cambio.
 - No fallar todo el lote por un registro defectuoso.
 - No devolver bytes ni guardar paths fisicos.
+- No guardar URLs temporales de visualizacion.
 - No crear dependencia fuerte con servicios HTTP internos.
 - Reutilizar repositorios/servicios, no llamar endpoints REST internos.
+- No depender del contrato publico de `VisualizacionDocumentoService`; reutilizar repositorios internos de ubicacion/rutas.
 
 ## ESTRUCTURA AFECTADA
 
@@ -72,10 +77,18 @@ Models:
 
 - `MiApp.Models/Models/GestionCorrespondencia/AgentContext/`
 
-API/Tool opcional administrativo:
+API operativa administrativa:
 
-- no crear endpoint publico salvo autorizacion explicita.
-- si se crea controller administrativo en tarea separada, debe estar en `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/`, usar `[ApiController]`, `[Authorize]`, `AppResponses<T>`, Swagger/OpenAPI, no SQL, no acceso directo a repositorios y delegar a service/use case.
+- no exponer el backfill como tool del agente.
+- no ejecutar backfill desde `POST api/GestionCorrespondencia/respuestas/contexto-historico`.
+- si se habilita control HTTP, usar el prompt `09-api-operativa-indexacion-contexto-historico.md`.
+- endpoint administrativo esperado:
+
+```text
+POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/backfill
+```
+
+- el controller administrativo debe estar en `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/`, usar `[ApiController]`, `[Authorize]`, `AppResponses<T>`, Swagger/OpenAPI, no SQL, no acceso directo a repositorios y delegar a service/use case.
 
 Repository:
 
@@ -100,10 +113,23 @@ BackfillService
   -> filtra/identifica FECHA_RESPUESTA != NULL
   -> resuelve documento principal con IMP03GESTIONTMP + ID_IMAGEN_RESPUESTA
   -> consulta anexos por IdRespuestaRadicado
+  -> construye stable_source_id por documento
   -> guarda read model
   -> guarda eventos
   -> actualiza checkpoint
 ```
+
+Reglas de identidad documental:
+
+```text
+documento principal:
+  historico:principal:{idRespuestaRadicado}:{gabinete}:{idDocumento}
+
+anexo:
+  historico:anexo:{idRespuestaRadicado}:{idAnexoRespuesta}:{gabinete}:{idDocumento}
+```
+
+Estas claves son obligatorias para evitar duplicados y soportar trazabilidad/citacion posterior.
 
 ## OBSERVABILIDAD OBLIGATORIA
 
@@ -146,6 +172,7 @@ Unit tests:
 - usa gabinete `IMP03GESTIONTMP`.
 - continua si un documento falla.
 - actualiza checkpoint.
+- construye `stable_source_id` esperado.
 - no reprocesa si ya existe hash/fuente.
 
 Integration tests:
@@ -210,6 +237,7 @@ Debe incluir:
 - Solo considera respuestas efectivas con `FECHA_RESPUESTA != NULL`.
 - El documento principal se resuelve con `ID_IMAGEN_RESPUESTA` contra gabinete `IMP03GESTIONTMP`.
 - Los anexos se consultan reutilizando repositorios existentes.
+- Cada documento historico queda persistido con `stable_source_id` no nullable.
 - El proceso no lee todos los documentos en memoria.
 - Un registro defectuoso no detiene todo el lote.
 - No se guardan bytes documentales ni paths fisicos.

@@ -92,6 +92,18 @@ Requerimiento de incrementalidad:
   - metadata funcional relevante.
 - Si no se implementa inicialmente, el worker debe operar con `ID_RESPUESTA_RADICADO > ultimo_id_procesado` y una reconciliacion periodica de registros antiguos.
 
+Correccion arquitectonica:
+
+Mientras no exista una marca confiable de modificacion, el componente no debe presentarse como incremental completo. El comportamiento correcto en fase inicial es:
+
+```text
+backfill por ID_RESPUESTA_RADICADO
+  + checkpoint por ultimo ID procesado
+  + reconciliacion periodica de ventanas antiguas
+```
+
+Solo despues de agregar y poblar `UPDATED_AT` o `FECHA_ACTUALIZACION_CONTEXTO` puede migrarse a incrementalidad real por fecha de modificacion.
+
 Regla funcional de documento de respuesta:
 
 - Cuando `FECHA_RESPUESTA` es diferente de `NULL`, el registro representa una respuesta efectiva.
@@ -178,7 +190,7 @@ Reutilizable como logica/repository para anexos de una respuesta.
 POST api/gestor-documental/documentos/visualizacion/resolve
 ```
 
-Reutilizable para resolver ubicacion/URL temporal de un documento. Para IA no debe usarse para devolver bytes; debe usarse como base para ubicar documentos o generar acceso controlado.
+Referencia arquitectonica de reglas de ubicacion documental. Para IA no debe usarse como contrato publico de extraccion, no debe devolver URL temporal al agente y no debe exponer bytes ni paths. La extraccion debe reutilizar repositorios internos de ubicacion/rutas mediante una abstraccion propia del contexto historico.
 
 ## Principio de diseno
 
@@ -287,6 +299,8 @@ Responsabilidad:
 
 Debe ser invocado por worker, no por peticion online ordinaria.
 
+No debe depender del contrato publico de `VisualizacionDocumentoService`. Ese servicio esta orientado a UI y descarga temporal. La extraccion para contexto historico debe usar una abstraccion interna de ubicacion/extraccion que pueda reutilizar repositorios de ruta y gabinete, pero que no propague paths, bytes ni URLs temporales al contrato de tool-calling.
+
 ### 5. RespuestaHistoricalContextIndexer
 
 Responsabilidad:
@@ -336,10 +350,28 @@ Responsabilidad:
 Endpoint recomendado:
 
 ```text
-POST api/GestionCorrespondencia/respuestas/contexto-agente
+POST api/GestionCorrespondencia/respuestas/contexto-historico
 ```
 
 Se recomienda `POST` porque el request puede crecer e incluir filtros, flags y modo de consumo.
+
+La ruta `contexto-agente` queda descartada como contrato canonico porque este componente no es el agente redactor; es un proveedor de memoria historica. El endpoint oficial para implementacion debe ser `POST api/GestionCorrespondencia/respuestas/contexto-historico`.
+
+## Integracion transversal AgentContext
+
+Este componente debe cumplir la guia transversal:
+
+```text
+Docs/GestionCorrespondencia/Respuestas/AgentContext/Integracion-AgentContext-Respuestas-IA.md
+```
+
+Reglas obligatorias:
+
+- Incluir `schemaVersion` en la respuesta.
+- Usar estados normalizados: `ready`, `partial`, `empty`, `stale`, `failed`.
+- Exponer fuentes historicas con `stableSourceId` y `fragmentId` compatibles con el `SourceRef` comun.
+- Incluir `defaultDbAlias` o `tenantKey` en identidades persistidas cuando el despliegue opere sobre multiples aliases o bases.
+- Mantener la responsabilidad limitada a memoria historica institucional; no redacta ni decide.
 
 ## Contrato conceptual
 
@@ -380,7 +412,8 @@ Reglas:
       "radicado": "string",
       "idTareaWf": 0
     },
-    "contextStatus": "ready|partial|empty|stale",
+    "schemaVersion": "historical-context-v1",
+    "contextStatus": "ready|partial|empty|stale|failed",
     "resumenOperativo": {
       "totalRespuestas": 0,
       "ultimaRespuestaFecha": "2026-06-19T00:00:00Z",
@@ -422,7 +455,12 @@ Reglas:
     ],
     "fuentes": [
       {
-        "sourceId": "string",
+        "sourceType": "historico",
+        "stableSourceId": "string",
+        "fragmentId": "string",
+        "contextRequestId": "uuid",
+        "confidence": "alta|media|baja",
+        "usage": "Referencia de estructura, tono o antecedente institucional.",
         "tipo": "respuesta|documento|anexo",
         "idDocumento": 0,
         "gabinete": "string",
@@ -472,6 +510,7 @@ id_respuesta_radicado
 id_anexo_respuesta
 id_documento
 gabinete
+stable_source_id
 nombre_archivo
 content_hash
 extraction_status
@@ -483,6 +522,24 @@ indexed_at
 error_message
 version
 ```
+
+Regla:
+
+- `extracted_text` es interno, opcional, limitado y sanitizado; no debe devolverse completo por la API de contexto.
+- Para citacion/auditoria fina se recomienda tabla separada de fragmentos con `fragment_id`.
+
+Regla de identidad:
+
+`stable_source_id` debe ser no nullable y unico. Debe construirse de forma deterministica para evitar duplicados aun cuando `id_anexo_respuesta` sea `NULL`.
+
+Ejemplos:
+
+```text
+historico:principal:{idRespuestaRadicado}:{gabinete}:{idDocumento}
+historico:anexo:{idRespuestaRadicado}:{idAnexoRespuesta}:{gabinete}:{idDocumento}
+```
+
+No se recomienda depender de un `UNIQUE` compuesto que incluya columnas nullable, porque MySQL/MariaDB permite multiples filas con `NULL` en claves unicas.
 
 ### ra_context_history_context_events
 
@@ -503,6 +560,63 @@ created_at
 processed_at
 error_message
 ```
+
+### ra_context_history_index_operation
+
+Auditoria de ejecuciones administrativas de construccion/indexacion.
+
+Esta tabla agrupa una ejecucion operativa completa y no reemplaza eventos ni checkpoints:
+
+```text
+id
+operation_id
+operation_type
+operation_status
+request_id
+default_db_alias
+triggered_by_user_id
+triggered_by_user_name
+reason
+dry_run
+force
+tramite_documento
+desde_id_respuesta_radicado
+hasta_id_respuesta_radicado
+desde_fecha
+hasta_fecha
+batch_size
+max_registros
+processed_count
+skipped_count
+failed_count
+stale_count
+enqueued_count
+previous_checkpoint_json
+current_checkpoint_json
+payload_json
+warnings_json
+error_code
+error_message
+started_at
+finished_at
+created_at
+updated_at
+```
+
+Valores esperados:
+
+```text
+operation_type: backfill, reindex, reconciliation, retry_failed, status
+operation_status: accepted, running, completed, failed, rejected, cancelled
+```
+
+Reglas:
+
+- `operation_id` debe ser unico y aparecer en logs/respuestas administrativas.
+- `dry_run=true` no debe avanzar checkpoints ni modificar read model.
+- `force=true` exige `reason`.
+- Los eventos detallados deben poder referenciar `operation_id`.
+- No guardar texto documental completo, paths, bytes ni URLs temporales en `payload_json`.
 
 ## Estrategia de carga historica
 
@@ -542,6 +656,193 @@ Disparadores posibles:
 Si no hay eventos disponibles inicialmente, usar job polling por fechas/IDs.
 
 Como la tabla crece continuamente, la actualizacion incremental debe ser parte permanente del sistema, no una tarea eventual posterior al backfill inicial.
+
+Politica por fase:
+
+```text
+Fase inicial sin UPDATED_AT:
+  - procesar nuevos IDs
+  - reconciliar ventanas antiguas
+  - marcar registros dudosos como stale si hay diferencias de hash/fuente
+
+Fase con UPDATED_AT:
+  - checkpoint por fecha de modificacion
+  - reprocesar registros modificados
+  - conservar eventos de reindexacion
+```
+
+## APIs operativas de construccion
+
+La construccion del contexto historico debe exponerse, si se requiere control por API, mediante endpoints administrativos internos. Estas APIs no son tools del agente y no deben ser consumidas por el flujo de redaccion.
+
+Regla de frontera:
+
+```text
+POST api/GestionCorrespondencia/respuestas/contexto-historico
+  -> consulta rapida para tool-calling
+
+POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/*
+  -> operacion interna de construccion, reproceso y monitoreo
+```
+
+Todas las APIs operativas deben:
+
+- usar `[Authorize]`;
+- exigir rol/permiso tecnico de administracion;
+- validar `defaulalias` y `usuarioid`;
+- retornar `AppResponses<T>`;
+- registrar auditoria con `requestId`/`correlationId`;
+- aplicar limites estrictos;
+- delegar a servicios/use cases;
+- no contener SQL en controller;
+- no devolver texto documental completo, bytes, paths fisicos ni URLs temporales.
+- registrar cada ejecucion en `ra_context_history_index_operation`;
+- asociar eventos detallados con `operation_id` cuando aplique.
+
+### Iniciar backfill
+
+```http
+POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/backfill
+```
+
+Uso:
+
+- iniciar carga historica por lotes;
+- continuar desde checkpoint;
+- acotar por rango de `ID_RESPUESTA_RADICADO`;
+- acotar opcionalmente por `TRAMITE_DOCUMENTO`.
+
+Request conceptual:
+
+```json
+{
+  "desdeIdRespuestaRadicado": 0,
+  "hastaIdRespuestaRadicado": 0,
+  "batchSize": 500,
+  "tramiteDocumento": "ACCION_TUTELA_SALUD",
+  "force": false,
+  "dryRun": false,
+  "reason": "Backfill inicial controlado"
+}
+```
+
+Response conceptual:
+
+```json
+{
+  "requestId": "uuid",
+  "operationId": "ctx-hist-build-001",
+  "status": "accepted|running|completed|failed|rejected",
+  "mode": "backfill",
+  "checkpoint": {
+    "fromId": 0,
+    "toId": 0,
+    "lastProcessedId": 0
+  },
+  "limits": {
+    "batchSize": 500,
+    "dryRun": false
+  },
+  "warnings": []
+}
+```
+
+### Reindexar respuesta
+
+```http
+POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/reindexar
+```
+
+Uso:
+
+- reprocesar una respuesta especifica;
+- recalcular hash;
+- reextraer documentos;
+- regenerar resumenes/fragmentos;
+- registrar evento `reindexed`.
+
+Request conceptual:
+
+```json
+{
+  "idRespuestaRadicado": 88012,
+  "force": true,
+  "includeDocuments": true,
+  "includeAttachments": true,
+  "reason": "Cambio de documento o version de extractor"
+}
+```
+
+### Reconciliar ventana
+
+```http
+POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/reconciliar
+```
+
+Uso:
+
+- comparar fuente contra read model;
+- detectar faltantes;
+- detectar cambios por hash/fuente;
+- marcar registros `stale`;
+- encolar reprocesos.
+
+Request conceptual:
+
+```json
+{
+  "desde": "2026-01-01T00:00:00Z",
+  "hasta": "2026-06-21T23:59:59Z",
+  "desdeIdRespuestaRadicado": 0,
+  "hastaIdRespuestaRadicado": 0,
+  "maxRegistros": 10000,
+  "dryRun": true,
+  "reason": "Reconciliacion programada"
+}
+```
+
+### Estado de indexacion
+
+```http
+GET api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/estado
+```
+
+Debe devolver:
+
+- ultimo checkpoint;
+- operaciones recientes;
+- registros procesados;
+- pendientes;
+- fallidos;
+- `stale`;
+- lag de indexacion;
+- errores recientes;
+- duracion promedio por lote.
+
+### Reintentar fallidos
+
+```http
+POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/reintentar-fallidos
+```
+
+Uso:
+
+- tomar registros con `failed`;
+- aplicar limite de reintentos;
+- reprocesar errores recuperables;
+- preservar eventos de error anteriores;
+- no reintentar errores no recuperables sin `force`.
+
+Request conceptual:
+
+```json
+{
+  "maxRegistros": 500,
+  "errorCode": "DOCUMENT_EXTRACTION_FAILED",
+  "force": false,
+  "reason": "Reintento operativo controlado"
+}
+```
 
 ## Seguridad
 

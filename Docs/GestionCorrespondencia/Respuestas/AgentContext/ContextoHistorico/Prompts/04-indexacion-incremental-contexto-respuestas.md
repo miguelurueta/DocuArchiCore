@@ -20,15 +20,20 @@ Fallback inicial:
 - `ID_RESPUESTA_RADICADO > ultimo_id_procesado`
 - reconciliacion periodica de registros antiguos.
 
+Precision arquitectonica:
+
+Sin `UPDATED_AT` o `FECHA_ACTUALIZACION_CONTEXTO`, el proceso no debe presentarse como incrementalidad completa. En esa fase solo detecta inserciones nuevas por ID y cambios antiguos mediante reconciliacion programada.
+
 ## OBJETIVO
 
 Implementar la estrategia incremental:
 
 - detectar nuevos registros;
-- detectar cambios cuando exista campo de actualizacion;
+- detectar cambios solo cuando exista campo confiable de actualizacion;
 - procesar anexos/documentos nuevos;
 - actualizar read model;
 - reconciliar registros antiguos.
+- soportar disparo por worker/job y, si se aprueba, por APIs administrativas internas de reindexacion, reconciliacion y reintentos.
 
 ## RESTRICCIONES CRITICAS
 
@@ -67,10 +72,21 @@ SQL:
 
 - scripts para campo de modificacion si se aprueba.
 
-API/Tool administrativo:
+API operativa administrativa:
 
-- No crear endpoint publico salvo autorizacion explicita.
-- Si se crea controller administrativo en tarea separada, debe estar en `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/`, usar `[ApiController]`, `[Authorize]`, `AppResponses<T>`, Swagger/OpenAPI, no SQL, no acceso directo a repositorios y delegar a service/use case.
+- No crear tool del agente para indexacion.
+- No mezclar estas operaciones con `POST api/GestionCorrespondencia/respuestas/contexto-historico`, que es solo consulta.
+- Si se habilita control HTTP, implementar segun el prompt `09-api-operativa-indexacion-contexto-historico.md`.
+- Endpoints administrativos esperados:
+
+```text
+POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/reindexar
+POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/reconciliar
+POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/reintentar-fallidos
+GET  api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/estado
+```
+
+- El controller administrativo debe estar en `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/`, usar `[ApiController]`, `[Authorize]`, `AppResponses<T>`, Swagger/OpenAPI, no SQL, no acceso directo a repositorios y delegar a service/use case.
 
 Repository:
 
@@ -83,7 +99,8 @@ Repository:
 ```text
 IncrementalWorker
   -> lee checkpoint
-  -> busca nuevos por ID o actualizados por UPDATED_AT
+  -> busca nuevos por ID si no existe UPDATED_AT
+  -> busca nuevos/modificados por UPDATED_AT cuando el campo exista
   -> procesa lote
   -> guarda read model
   -> registra evento
@@ -112,6 +129,7 @@ Si no se implementa:
 
 - usar checkpoint por `ID_RESPUESTA_RADICADO`.
 - ejecutar reconciliacion programada.
+- marcar esta modalidad como `by_id_plus_reconciliation`, no como incrementalidad completa por modificacion.
 
 ## OBSERVABILIDAD OBLIGATORIA
 
@@ -120,6 +138,7 @@ Logs:
 - `requestId` o `correlationId`.
 - checkpoint anterior/nuevo.
 - modo: `by_id`, `by_updated_at`, `reconciliation`.
+- capacidad: `insert_only`, `updated_at_incremental`, `reconciliation`.
 - cantidad detectada.
 - cantidad actualizada.
 - cantidad omitida por hash igual.
@@ -150,6 +169,7 @@ Unit tests:
 
 - detecta nuevos por ID.
 - detecta actualizados por fecha si existe.
+- no promete deteccion de modificaciones sin `UPDATED_AT`.
 - no reprocesa hash igual.
 - procesa cambios de anexos.
 - reconciliacion detecta cambio antiguo.
@@ -211,8 +231,9 @@ Incluir:
 ## CRITERIOS DE ACEPTACION
 
 - Existe estrategia incremental para alimentar el contexto historico despues del backfill.
-- El proceso detecta nuevos registros por `ID_RESPUESTA_RADICADO`.
-- El proceso soporta deteccion por `UPDATED_AT` o `FECHA_ACTUALIZACION_CONTEXTO` cuando el campo sea aprobado.
+- El proceso detecta nuevos registros por `ID_RESPUESTA_RADICADO` en fase inicial.
+- El proceso declara explicitamente que, sin `UPDATED_AT`, no detecta todos los cambios antiguos salvo por reconciliacion.
+- El proceso soporta deteccion real de modificaciones por `UPDATED_AT` o `FECHA_ACTUALIZACION_CONTEXTO` solo cuando el campo sea aprobado e implementado.
 - Existe reconciliacion periodica para cubrir cambios antiguos o fuentes sin fecha confiable.
 - No se hacen scans completos frecuentes sobre `ra_respuesta_radicado`.
 - No se bloquea la escritura operativa.

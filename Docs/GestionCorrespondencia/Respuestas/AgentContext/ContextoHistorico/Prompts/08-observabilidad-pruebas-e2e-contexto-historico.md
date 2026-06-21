@@ -8,6 +8,8 @@ Actua como arquitecto senior .NET/C# especializado en calidad, observabilidad, p
 
 El componente de contexto historico sera usado por agentes o consumidores mediante tool calling. Debe ser trazable, medible y testeable. Como no formula respuestas, la calidad se mide por completitud, estabilidad del contrato, seguridad y latencia.
 
+Adicionalmente, si se habilitan APIs administrativas internas de construccion/indexacion, deben probarse como superficie separada de la API de consulta. Esas APIs no son tools del agente.
+
 ## OBJETIVO
 
 Implementar/validar estrategia completa de observabilidad y pruebas:
@@ -54,6 +56,20 @@ Contrato API que las pruebas deben verificar:
 - No acceso directo a repositorios.
 - Delegar a service/use case.
 
+Contrato API administrativo que las pruebas deben verificar si se implementa:
+
+- Controller en `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextIndexacionController.cs` o nombre equivalente.
+- Endpoints bajo `api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/*`.
+- `[ApiController]`.
+- `[Authorize]`.
+- rol/permiso tecnico obligatorio.
+- `AppResponses<T>`.
+- Swagger/OpenAPI con ejemplos sanitizados.
+- No SQL.
+- No acceso directo a repositorios.
+- No devuelve texto documental completo, bytes, paths fisicos ni URLs temporales.
+- No es invocado por el agente redactor.
+
 Repository:
 
 - Usar `IDapperCrudEngine`, `DapperCrudEngine` y `QueryOptions`.
@@ -82,6 +98,7 @@ Incremental:
 
 - checkpoint anterior/nuevo
 - modo de deteccion
+- capacidad de deteccion: `insert_only`, `updated_at_incremental`, `reconciliation`
 - lag
 - errores
 - `durationMs`
@@ -105,6 +122,23 @@ API:
 - filtros
 - contextStatus
 - conteos
+- `stableSourceId` y `fragmentId` en trazas/auditoria cuando aplique
+- `durationMs`
+- `errorCode`
+- `metaStatus`
+
+API administrativa de indexacion:
+
+- `operationId`
+- `requestId` o `correlationId`
+- usuario/alias
+- endpoint operativo
+- modo: `backfill`, `reindex`, `reconciliation`, `retry_failed`, `status`
+- `dryRun`
+- `force`
+- `reason`
+- registros solicitados/procesados/omitidos/fallidos
+- checkpoint anterior/nuevo
 - `durationMs`
 - `errorCode`
 - `metaStatus`
@@ -115,6 +149,7 @@ Prohibido loguear:
 - contenido documental.
 - bytes.
 - paths fisicos.
+- URLs temporales de visualizacion por defecto.
 - tokens.
 - passwords.
 - connection strings.
@@ -147,8 +182,17 @@ Casos minimos:
 - documento pendiente.
 - documento fallido.
 - anexo presente.
+- `stable_source_id` obligatorio.
+- `fragment_id` estable cuando hay fragmentos.
 - respuesta sin `FECHA_RESPUESTA`.
 - respuesta con `FECHA_RESPUESTA`.
+- incremental sin `UPDATED_AT` solo detecta nuevos por ID y cambios por reconciliacion.
+- API administrativa de backfill valida limites y retorna `operationId`.
+- API administrativa de reindexacion exige `idRespuestaRadicado`.
+- API administrativa de reconciliacion soporta `dryRun`.
+- API administrativa de estado no expone contenido documental.
+- API administrativa de reintento respeta limite de registros y errores recuperables.
+- API de consulta no invoca servicios administrativos.
 
 Pruebas de impacto obligatorias:
 
@@ -179,11 +223,23 @@ Escenarios:
    - valida que aparece en contexto.
 
 3. Seguridad:
-   - confirma que no hay paths fisicos ni bytes.
+   - confirma que no hay paths fisicos, bytes ni URLs temporales por defecto.
 
 4. Clasificacion:
    - caso con `TRAMITE_DOCUMENTO` posiblemente incorrecto.
    - valida advertencia.
+
+5. Trazabilidad:
+   - valida `stableSourceId`.
+   - valida `fragmentId` cuando hay fragmentos.
+   - valida advertencia de que historico no prueba hechos del caso actual.
+
+6. APIs administrativas:
+   - dispara backfill en modo controlado o simulado.
+   - consulta estado de indexacion.
+   - ejecuta reconciliacion `dryRun`.
+   - reintenta fallidos sobre dataset simulado.
+   - verifica que ninguna respuesta administrativa expone texto documental completo, bytes, paths o URLs temporales.
 
 ## DOCUMENTACION TECNICA OBLIGATORIA
 
@@ -219,12 +275,14 @@ Debe incluir:
 - Los logs incluyen `requestId`, `usuarioId`, `durationMs`, `errorCode` y `metaStatus` cuando aplique.
 - Los logs de backfill, incremental, extraccion y API tienen campos estables y trazables.
 - Los logs no exponen texto documental completo, contenido documental, bytes, paths fisicos, tokens, passwords, connection strings ni SQL sensible.
+- Los logs y respuestas no exponen URLs temporales por defecto.
 - Las pruebas verifican contrato API con `[ApiController]`, `[Authorize]`, `AppResponses<T>` y Swagger/OpenAPI.
 - Las pruebas verifican que el controller no contiene SQL, no accede directo a repositorios y delega a service/use case.
 - Las pruebas verifican errores con `ErrorCatalog`, `ErrorDescriptor`, `ErrorResponseFactory`, `Sanitizacion`, `requestId`, `Code` y `UserMessage`.
 - Las pruebas de repository cubren `IDapperCrudEngine`, `DapperCrudEngine` y `QueryOptions`.
 - Existen unit tests, integration tests y E2E en `Tools/e2e-agent`.
 - Los escenarios E2E cubren backfill + API, incremental, seguridad y clasificacion.
+- Los escenarios E2E cubren trazabilidad por fuente/fragmento e incrementalidad por fases.
 - La documentacion tecnica canonica queda actualizada.
 - Pasan build, unit tests, pruebas focales y E2E o se reportan fallos no relacionados con evidencia.
 

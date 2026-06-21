@@ -23,7 +23,7 @@ Funciones existentes a reutilizar:
 - `SolicitaEstructuraRespuestaIdTarea`
 - `SolicitaDocumentosAdjuntosRespuestaRadicado`
 - `IReemplazoPdfDocumentLocationRepository.GetLocationByIdAsync(...)`
-- `VisualizacionDocumentoService` solo como referencia para resolver ubicacion/URL, no para bytes en contexto.
+- `VisualizacionDocumentoService` solo como referencia arquitectonica de reglas de ubicacion. No debe usarse como contrato publico de extraccion, no debe devolver URL temporal al agente y no debe exponer bytes ni paths.
 - `ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(...)` para documentos relacionados a solicitud cuando aplique.
 
 Documentos de referencia:
@@ -46,8 +46,9 @@ Definir e implementar la base contractual del componente de contexto historico:
 
 - No implementar extraccion documental pesada en este prompt.
 - No implementar worker/backfill en este prompt.
-- No implementar busqueda semantica en este prompt.
+- No implementar busqueda semantica en este prompt. Si se disena a futuro, debe ser RAG hibrido gobernado: primero filtros estructurados/read model/permisos, despues recuperacion semantica acotada.
 - No crear endpoints que devuelvan bytes o paths fisicos.
+- No crear endpoints que devuelvan URL temporal de visualizacion como evidencia para IA.
 - No permitir que `TRAMITE_DOCUMENTO` sea usado como identificador unico del caso.
 - No ejecutar acciones transaccionales: no registrar respuestas, no cambiar estados, no adjuntar documentos, no enviar notificaciones.
 - No SQL en controller.
@@ -167,6 +168,8 @@ Reglas:
 - Si solo llega `tramiteDocumento`, aplicar limites estrictos y advertir que es clasificador por tipo de tramite.
 - `maxRespuestas` y `maxDocumentos` deben tener topes internos.
 - `incluirUrlsTemporales` debe ser opcional y por defecto `false`.
+- La respuesta debe incluir identificadores trazables: `requestId`, `sourceId`, `stableSourceId`, `fragmentId` cuando aplique, `warnings`, `limits` y cobertura de fuentes.
+- El historico debe tratarse como referencia/precedente operativo, no como prueba del caso actual.
 
 ## OBSERVABILIDAD OBLIGATORIA
 
@@ -290,7 +293,9 @@ Si esta tarea se interpreta como fix, correccion, actualizacion, deuda tecnica o
 - El service aplica validaciones y limites de consulta.
 - `TRAMITE_DOCUMENTO` se trata como clasificador por tipo de tramite, no como identificador unico.
 - No se devuelven bytes documentales ni paths fisicos.
+- No se devuelven URLs temporales como mecanismo de contexto para IA.
 - La respuesta incluye `contextStatus`, metadata de limites y advertencias cuando aplique.
+- La respuesta incluye fuentes trazables con `stableSourceId` y `fragmentId` cuando exista fragmentacion.
 - Los errores usan `ErrorCatalog`, `ErrorDescriptor`, `ErrorResponseFactory`, `Sanitizacion`, `Code` y `UserMessage`.
 - La observabilidad incluye `requestId`, `usuarioId`, `durationMs`, `errorCode` y `metaStatus`.
 - Los logs no exponen tokens, passwords, connection strings, contenido documental ni SQL sensible.

@@ -20,6 +20,8 @@ Implementar extraccion documental controlada para `ra_contex_solic_document_inde
 - guardar resumen/fragmentos.
 - marcar estado `ready`, `partial`, `failed` o `unsupported`.
 
+La extraccion debe producir evidencia consumible por IA mediante `stableSourceId` y `fragmentId`, no mediante URLs temporales, rutas fisicas ni contenido completo sin limites.
+
 ## RESTRICCIONES CRITICAS
 
 - No usar agente IA para abrir archivos fisicos.
@@ -28,8 +30,23 @@ Implementar extraccion documental controlada para `ra_contex_solic_document_inde
 - No bloquear API online.
 - No guardar bytes.
 - No guardar paths fisicos.
+- No guardar URLs temporales.
+- No exponer rutas internas ni tokens de visualizacion en contratos publicos.
 - No loguear texto completo.
 - No agregar dependencias pesadas sin aprobacion.
+
+## RESOLUCION DOCUMENTAL
+
+`VisualizacionDocumentoService` no es contrato de extraccion para IA. Puede servir como referencia arquitectonica para entender resolucion documental existente, pero AgentContext debe usar una abstraccion interna, por ejemplo `DocumentContextResolver` o `DocumentExtractionLocator`, que reutilice piezas existentes de ubicacion/rutas sin devolverlas al agente.
+
+La abstraccion interna puede apoyarse en servicios existentes como repositorios de ubicacion, storage route, politicas legacy de carpetas y resolucion de path, pero sus salidas persistidas/publicas deben limitarse a:
+
+- metadata documental segura.
+- `stableSourceId`.
+- `contentHash`.
+- estado de extraccion.
+- resumen sanitizado.
+- fragmentos sanitizados y limitados.
 
 ## ESTRUCTURA AFECTADA
 
@@ -72,6 +89,7 @@ SolicitudDocumentalExtractionService
   -> valida extension/tamano
   -> extrae texto con parser deterministico
   -> fragmenta y sanitiza
+  -> calcula fragmentId por cada fragmento
   -> calcula contentHash
   -> persiste fragmentos
   -> actualiza extractionStatus

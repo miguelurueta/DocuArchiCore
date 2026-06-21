@@ -151,11 +151,13 @@ Limitacion para tool calling:
 
 ### API propuesta
 
-Endpoint exploratorio:
+Endpoint canonico recomendado:
 
 ```text
-GET api/GestionCorrespondencia/respuestas/contexto-agente
+POST api/GestionCorrespondencia/respuestas/contexto-historico
 ```
+
+La ruta `contexto-agente` queda descartada para evitar ambiguedad: este componente es proveedor de contexto historico, no el agente redactor. Se recomienda `POST` porque el request puede incluir filtros, limites y flags de consumo.
 
 Parametros posibles:
 

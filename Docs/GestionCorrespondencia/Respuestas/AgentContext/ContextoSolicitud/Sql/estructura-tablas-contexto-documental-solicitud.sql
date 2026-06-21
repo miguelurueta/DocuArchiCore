@@ -5,6 +5,7 @@
 
 CREATE TABLE IF NOT EXISTS ra_contex_solic_context_index (
     id BIGINT NOT NULL AUTO_INCREMENT,
+    context_key VARCHAR(300) NOT NULL,
     radicado VARCHAR(120) NULL,
     id_tarea_wf BIGINT NULL,
     id_solicitud BIGINT NULL,
@@ -15,6 +16,7 @@ CREATE TABLE IF NOT EXISTS ra_contex_solic_context_index (
     documents_pending INT NOT NULL DEFAULT 0,
     quality_score DECIMAL(5,2) NULL,
     completeness_score DECIMAL(5,2) NULL,
+    freshness_score DECIMAL(5,2) NULL,
     source_hash CHAR(64) NULL,
     source_updated_at DATETIME NULL,
     indexed_at DATETIME NULL,
@@ -23,7 +25,7 @@ CREATE TABLE IF NOT EXISTS ra_contex_solic_context_index (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
-    UNIQUE KEY ux_ra_ctx_solic_context_source (radicado, id_tarea_wf, id_solicitud),
+    UNIQUE KEY ux_ra_ctx_solic_context_key (context_key),
     KEY ix_ra_ctx_solic_context_radicado (radicado),
     KEY ix_ra_ctx_solic_context_tarea (id_tarea_wf),
     KEY ix_ra_ctx_solic_context_solicitud (id_solicitud),
@@ -31,6 +33,14 @@ CREATE TABLE IF NOT EXISTS ra_contex_solic_context_index (
     KEY ix_ra_ctx_solic_context_indexed_at (indexed_at),
     KEY ix_ra_ctx_solic_context_src_updated (source_updated_at)
 );
+
+-- context_key debe construirse de forma deterministica y no nullable.
+-- Ejemplo:
+--   solicitud:{radicado|none}:{idTareaWf|0}:{idSolicitud|0}
+-- No usar UNIQUE(radicado, id_tarea_wf, id_solicitud) como identidad principal,
+-- porque MySQL/MariaDB permite duplicados cuando alguna columna es NULL.
+-- freshness_score permite marcar contexto vigente, stale o pendiente de reproceso
+-- cuando cambian anexos, metadata fuente o extracciones relacionadas.
 
 CREATE TABLE IF NOT EXISTS ra_contex_solic_document_index (
     id BIGINT NOT NULL AUTO_INCREMENT,
@@ -82,6 +92,7 @@ CREATE TABLE IF NOT EXISTS ra_contex_solic_document_index (
 CREATE TABLE IF NOT EXISTS ra_contex_solic_document_fragment (
     id BIGINT NOT NULL AUTO_INCREMENT,
     document_context_id BIGINT NOT NULL,
+    stable_source_id VARCHAR(250) NOT NULL,
     fragment_id VARCHAR(250) NOT NULL,
     page_number INT NULL,
     sequence INT NOT NULL,
@@ -91,6 +102,7 @@ CREATE TABLE IF NOT EXISTS ra_contex_solic_document_fragment (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     UNIQUE KEY ux_ra_ctx_solic_frag_fragment (fragment_id),
+    KEY ix_ra_ctx_solic_frag_stable_source (stable_source_id),
     KEY ix_ra_ctx_solic_frag_document (document_context_id),
     KEY ix_ra_ctx_solic_frag_sequence (document_context_id, sequence),
     CONSTRAINT fk_ra_ctx_solic_frag_document
@@ -98,6 +110,13 @@ CREATE TABLE IF NOT EXISTS ra_contex_solic_document_fragment (
         REFERENCES ra_contex_solic_document_index (id)
         ON DELETE CASCADE
 );
+
+-- stable_source_id se duplica intencionalmente en fragmentos para facilitar
+-- citas RAG, auditoria y reconstruccion de fundamento sin depender solo de joins.
+-- fragment_id debe derivarse de stable_source_id y sequence:
+--   solicitud:{gabinete}:{idDocumento}:{sequence}
+-- El texto de fragmentos debe estar sanitizado y limitado; no representa el
+-- expediente completo ni reemplaza el repositorio documental oficial.
 
 CREATE TABLE IF NOT EXISTS ra_contex_solic_document_event (
     id BIGINT NOT NULL AUTO_INCREMENT,
