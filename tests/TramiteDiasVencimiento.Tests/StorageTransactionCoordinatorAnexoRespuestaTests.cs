@@ -24,7 +24,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Enums;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Exceptions;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Metadata;
 using MiApp.Repository.Repositorio.DataAccess;
-using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta;
+using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core;
 using MiApp.Repository.Repositorio.GestorDocumental.AlmacenamientoDocumental.Disk;
 using MiApp.Repository.Repositorio.GestorDocumental.AlmacenamientoDocumental.Gabinete;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.AnexosRespuesta;

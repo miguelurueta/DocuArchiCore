@@ -5,8 +5,8 @@ Se implementó API GET para listar adjuntos de respuesta radicado por `idRespues
 
 ## archivos creados
 - `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/SolicitaDocumentosAdjuntosRespuestaRadicadoController.cs`
-- `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/ServiceSolicitaDocumentosAdjuntosRespuestaRadicado.cs`
-- `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/SolicitaDocumentosAdjuntosRespuestaRadicadoRepository.cs`
+- `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/ServiceSolicitaDocumentosAdjuntosRespuestaRadicado.cs`
+- `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/SolicitaDocumentosAdjuntosRespuestaRadicadoRepository.cs`
 - `DocuArchiCore/tests/TramiteDiasVencimiento.Tests/SolicitaDocumentosAdjuntosRespuestaRadicadoControllerTests.cs`
 - `DocuArchiCore/tests/TramiteDiasVencimiento.Tests/ServiceSolicitaDocumentosAdjuntosRespuestaRadicadoTests.cs`
 
@@ -17,7 +17,7 @@ Se implementó API GET para listar adjuntos de respuesta radicado por `idRespues
 - controller: `DocuArchi.Api/.../SolicitaDocumentosAdjuntosRespuestaRadicadoController.cs`
 - service: `MiApp.Services/.../ServiceSolicitaDocumentosAdjuntosRespuestaRadicado.cs`
 - repository: `MiApp.Repository/.../SolicitaDocumentosAdjuntosRespuestaRadicadoRepository.cs`
-- DTO: `MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/DocumentoAdjuntoRespuestaRadicadoDto.cs`
+- DTO: `MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/Core/DocumentoAdjuntoRespuestaRadicadoDto.cs`
 - DI: `DocuArchi.Api/Program.cs`
 
 ## método del controller

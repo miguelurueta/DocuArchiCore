@@ -114,7 +114,7 @@ RaRespuestaRadicado
 
 Archivo:
 
-MiApp.Models/Models/GestionCorrespondencia/RaRespuestaRadicado.cs
+MiApp.Models/Models/GestionCorrespondencia/Core/RaRespuestaRadicado.cs
 
 REGLA DE MODELO
 
@@ -296,7 +296,7 @@ Pruebas de integración / calidad si aplican en el proyecto:
 ENTREGABLES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-- MiApp.Models/Models/GestionCorrespondencia/RaRespuestaRadicado.cs
+- MiApp.Models/Models/GestionCorrespondencia/Core/RaRespuestaRadicado.cs
 - MiApp.Repository/Repositorio/GestionCorrespondencia/SolicitaEstructuraRespuestaIdTareaRepository.cs
 - interface ISolicitaEstructuraRespuestaIdTareaRepository
 - registro en DI si es obligatorio

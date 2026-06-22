@@ -510,6 +510,64 @@ Dependencias
 Fuera de alcance
 ```
 
+#### Cambios Tecnicos
+
+`03-Cambios-Tecnicos.md` debe permitir entender el cambio sin abrir el codigo. Para APIs, procesos end to end o cambios multi-repo, el documento debe iniciar con una tabla general de cambios.
+
+Tabla obligatoria:
+
+```text
+| Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
+|---|---|---|---|---|---|---|
+```
+
+Cada fila debe describir una pieza tecnica relevante:
+
+- Controller/API.
+- Extension DI o registro de composicion.
+- DTO request/response.
+- Model interno o modelo de persistencia.
+- Service/use case.
+- Repository.
+- Mapper/profile.
+- Error catalog/factory.
+- Observabilidad.
+- Tests.
+- Documentacion/OpenSpec cuando aplique.
+
+Despues de la tabla, el documento debe ampliar cada pieza con detalle suficiente:
+
+```text
+Nombre:
+Repo:
+Ubicacion dentro del repo:
+Namespace:
+Clase/interfaz:
+Funcion o metodo principal:
+Firma:
+Responsabilidad:
+Parametros:
+Retorno:
+Errores/excepciones:
+Validaciones:
+Dependencias:
+Observabilidad:
+Alcance:
+Fuera de alcance:
+Pruebas que lo cubren:
+```
+
+Reglas:
+
+- No basta listar nombres de archivos.
+- No basta decir "se agrega service/repository/DTO".
+- Cada funcion publica nueva o modificada debe indicar parametros y retorno.
+- Cada repository debe indicar tabla, columnas relevantes, filtros y mecanismo de acceso.
+- Cada controller debe indicar metodo HTTP, ruta, claims/permisos, request, response y codigos HTTP.
+- Cada extension DI debe indicar interfaces registradas, implementaciones y lifetime.
+- Si una pieza no tiene pruebas ejecutadas, debe indicarse el motivo y el riesgo residual.
+- Si el cambio es multi-repo, la tabla debe incluir todos los repos tocados o justificar los repos sin cambio de codigo.
+
 #### Diagramas Obligatorios
 
 Casos de uso:
@@ -569,35 +627,141 @@ Compatibilidad hacia atras
 
 #### Documento Tecnico Para Frontend
 
-Debe explicar el minimo detalle necesario para integrar sin leer codigo backend:
+Debe explicar con suficiente detalle para que frontend pueda integrar sin leer codigo backend.
+
+Usar como referencia de calidad documental:
 
 ```text
-Endpoint
+Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/SCRUM-250-Integracion-Frontend-AnexosRespuesta.md
+```
+
+Para flujos con UI, APIs consumidas por frontend, formularios, listados, asistentes paso a paso o procesos asincronos, `06-Documento-Tecnico-Frontend.md` debe incluir como minimo:
+
+```text
+1. Objetivo Frontend
+2. Alcance Funcional Para UI
+3. Seguridad Y Permisos
+4. Tabla De Flujo Frontend
+5. Contratos Por Endpoint
+6. Tabla General De Campos
+7. Relacion Entre Pasos
+8. Valores Que Frontend Debe Conservar
+9. Reglas De Validacion Y Negocio
+10. Estados De UI Recomendados
+11. Manejo De Errores
+12. Ejemplos End To End
+13. Tipos/Helpers Frontend
+14. Checklist De Integracion Y Debug
+15. Compatibilidad Y Restricciones
+```
+
+La tabla de flujo frontend es obligatoria cuando exista mas de un paso, mas de un endpoint o un dato de una respuesta alimente una solicitud posterior:
+
+```markdown
+| Paso | Accion UI | Endpoint/Funcion | Entrada | Salida | Alimenta A | Estado UI |
+|---|---|---|---|---|---|---|
+```
+
+Cada contrato por endpoint debe documentar:
+
+```text
 Metodo
-Headers
+Ruta
+Controller/accion backend
+Autenticacion requerida
 Claims/permisos esperados
 Feature flags
-Request completo
+Headers
+Content-Type
+Path params
+Query params
+Body completo
 Campos obligatorios
 Campos opcionales
 Tipos de dato
 Longitudes/formato
 Valores permitidos
+Reglas condicionales
 Ejemplo request success
 Ejemplo response success
+Ejemplo response empty/no data cuando aplique
 Ejemplo response error
-Mensajes esperados
 Codigos HTTP
-Codigos funcionales
-Reglas de validacion
-Estados de UI recomendados
-Manejo de loading
-Manejo de errores
-Manejo de permisos
-Manejo de datos vacios
-Impacto en formularios
-Impacto en tablas/listados
-Notas de compatibilidad
+Codigos funcionales/AppResponses
+Mensajes esperados
+```
+
+La tabla general de campos es obligatoria y debe permitir que frontend sepa de donde sale cada dato y como usarlo:
+
+```markdown
+| Campo | Tipo/Formato | Requerido | Fuente | Regla | Donde Se Usa | Comportamiento UI |
+|---|---|---|---|---|---|---|
+```
+
+Cuando el flujo sea multi-paso, agregar una tabla de relacion entre pasos:
+
+```markdown
+| Dato | Producido En | Debe Conservarse | Consumido En | Riesgo Si Falta |
+|---|---|---|---|---|
+```
+
+La seccion de estados de UI debe cubrir, segun aplique:
+
+```text
+Loading inicial
+Loading por accion
+Success
+Datos vacios
+Validacion cliente
+Error funcional recuperable
+Error funcional bloqueante
+Error tecnico
+Sin permisos
+Feature deshabilitada
+Reintento
+Cancelacion
+Procesos asincronos/en progreso
+```
+
+La seccion de errores debe incluir una matriz:
+
+```markdown
+| Codigo HTTP | Codigo Funcional | Escenario | Mensaje UI Sugerido | Accion UI |
+|---|---|---|---|---|
+```
+
+Cuando frontend consuma directamente la API, agregar ejemplos TypeScript o equivalentes:
+
+```text
+Tipos de request
+Tipos de response
+Tipo de error funcional
+Helper HTTP o ejemplo de consumo
+Ejemplo de mapeo response -> estado UI
+```
+
+Cuando el response alimente componentes visuales, agregar mapeo de UI:
+
+```text
+Formulario
+Tabla/listado
+Modal
+Wizard/pasos
+Botones habilitados/deshabilitados
+Mensajes inline
+Mensajes globales
+Permisos visibles/no visibles
+```
+
+La seccion de compatibilidad y restricciones debe declarar explicitamente:
+
+```text
+Campos que no deben duplicarse
+Campos que frontend debe preservar
+Campos que backend calcula y frontend no debe enviar
+Datos sensibles que no deben persistirse ni loguearse
+Compatibilidad con payloads existentes
+Cambios breaking o confirmacion de no breaking change
 ```
 
 #### Reglas De Bloqueo Del Skill
@@ -605,14 +769,26 @@ Notas de compatibilidad
 El skill debe bloquear implementaciones de API o cierre end to end cuando:
 
 - No existe `02-Modelo-De-Requerimientos.md`.
+- No existe tabla general de cambios en `03-Cambios-Tecnicos.md` para APIs, procesos end to end o cambios multi-repo.
+- `03-Cambios-Tecnicos.md` solo lista archivos sin describir funciones, parametros, retornos, ubicacion por repo y alcance.
 - No existen diagramas de casos de uso, secuencia, estados y clases.
 - Los diagramas no tienen representacion grafica Mermaid o equivalente textual claramente renderizable.
 - No existe `05-Contratos-Api.md`.
 - No existe `06-Documento-Tecnico-Frontend.md`.
 - El documento frontend no incluye ejemplos success y error.
+- El documento frontend no incluye objetivo frontend, alcance UI o secuencia de consumo.
+- El documento frontend no incluye tabla de flujo cuando hay multiples pasos, multiples endpoints o dependencias entre respuestas y requests posteriores.
+- El documento frontend no incluye tabla general de campos con tipo/formato, obligatoriedad, fuente, regla, uso y comportamiento UI.
+- El documento frontend no documenta headers, claims/permisos, feature flags o autenticacion requerida.
 - No se documentan codigos HTTP y `AppResponses`.
 - No se documentan posibles errores funcionales.
+- No existe matriz de errores con codigo HTTP, codigo funcional, escenario, mensaje UI sugerido y accion UI.
 - No se documentan parametros/campos obligatorios y opcionales.
+- No se documentan estados UI para loading, success, datos vacios, validacion, errores, permisos y reintentos cuando apliquen.
+- No se documentan valores que frontend debe conservar entre pasos o campos que backend calcula y frontend no debe enviar.
+- No se incluyen tipos TypeScript, helper HTTP o ejemplo de consumo cuando frontend consume directamente la API.
+- No se documenta el mapeo response -> formulario, tabla, modal, wizard, botones o mensajes cuando el response alimenta componentes visuales.
+- No se declaran restricciones de datos sensibles, logging, persistencia local y compatibilidad/no breaking change.
 - No se documentan rutas de funciones, services, repositories y DTOs/modelos afectados.
 
 ### Patron Recomendado De Manejo De Errores Para APIs Criticas

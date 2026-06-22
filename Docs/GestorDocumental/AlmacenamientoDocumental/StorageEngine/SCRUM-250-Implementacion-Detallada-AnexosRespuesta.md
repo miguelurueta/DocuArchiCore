@@ -105,7 +105,7 @@ Campos:
 Ruta:
 
 ```text
-MiApp.Models/Models/GestionCorrespondencia/RaAnexoRespuesta.cs
+MiApp.Models/Models/GestionCorrespondencia/Core/RaAnexoRespuesta.cs
 ```
 
 Representa la tabla real `ra_anexos_respuesta`.
@@ -169,7 +169,7 @@ Campos principales:
 Ruta:
 
 ```text
-MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/RespuestaRadicadoAnexoWriteRepository.cs
+MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs
 ```
 
 Interfaz:
