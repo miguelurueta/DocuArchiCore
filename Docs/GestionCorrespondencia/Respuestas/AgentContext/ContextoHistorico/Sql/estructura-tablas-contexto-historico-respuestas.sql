@@ -20,32 +20,42 @@ CREATE TABLE IF NOT EXISTS ra_context_history_context_index (
     destinatario VARCHAR(500) NULL,
     area_responsable VARCHAR(250) NULL,
     usuario_responsable VARCHAR(250) NULL,
+
     context_status VARCHAR(30) NOT NULL DEFAULT 'pending',
     quality_score DECIMAL(5,2) NULL,
     completeness_score DECIMAL(5,2) NULL,
     freshness_score DECIMAL(5,2) NULL,
     classification_confidence VARCHAR(20) NULL,
     possible_misclassification TINYINT(1) NOT NULL DEFAULT 0,
-    candidate_tramites_json JSON NULL,
+
+    candidate_tramites_json LONGTEXT NULL,
     summary_text MEDIUMTEXT NULL,
-    decision_hints_json JSON NULL,
+    decision_hints_json LONGTEXT NULL,
+
     source_hash CHAR(64) NULL,
     source_updated_at DATETIME NULL,
-    indexed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    indexed_at DATETIME NOT NULL,
     expires_at DATETIME NULL,
     version INT NOT NULL DEFAULT 1,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NULL,
+
     PRIMARY KEY (id),
     UNIQUE KEY ux_ra_ctx_hist_context_respuesta (id_respuesta_radicado),
+
     KEY ix_ra_ctx_hist_context_tramite (tramite_documento),
     KEY ix_ra_ctx_hist_context_radicado (radicado),
     KEY ix_ra_ctx_hist_context_tarea (id_tarea_wf),
     KEY ix_ra_ctx_hist_context_status (context_status),
     KEY ix_ra_ctx_hist_context_fecha_resp (fecha_respuesta),
     KEY ix_ra_ctx_hist_context_indexed_at (indexed_at),
-    KEY ix_ra_ctx_hist_context_src_updated (source_updated_at)
-);
+    KEY ix_ra_ctx_hist_context_src_updated (source_updated_at),
+
+    KEY ix_ra_ctx_hist_context_estado_fecha (context_status, fecha_respuesta),
+    KEY ix_ra_ctx_hist_context_area (area_responsable),
+    KEY ix_ra_ctx_hist_context_usuario (usuario_responsable)
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 CREATE TABLE IF NOT EXISTS ra_context_history_document_index (
     id BIGINT NOT NULL AUTO_INCREMENT,
@@ -63,19 +73,21 @@ CREATE TABLE IF NOT EXISTS ra_context_history_document_index (
     extraction_status VARCHAR(30) NOT NULL DEFAULT 'pending',
     extraction_error_code VARCHAR(80) NULL,
     extraction_error_message VARCHAR(1000) NULL,
-    -- Campo interno opcional. Debe guardarse limitado y sanitizado; la API de contexto no debe devolver texto completo.
+
     extracted_text MEDIUMTEXT NULL,
     summary_text MEDIUMTEXT NULL,
-    -- MVP compatible. Para citacion/auditoria fina usar ra_context_history_document_fragment.
-    fragments_json JSON NULL,
-    metadata_json JSON NULL,
+
+    fragments_json LONGTEXT NULL,
+    metadata_json LONGTEXT NULL,
+
     page_count INT NULL,
     fragment_count INT NULL,
     indexed_at DATETIME NULL,
     last_attempt_at DATETIME NULL,
     version INT NOT NULL DEFAULT 1,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NULL,
+
     PRIMARY KEY (id),
     UNIQUE KEY ux_ra_ctx_hist_doc_stable_source (stable_source_id),
     KEY ix_ra_ctx_hist_doc_respuesta (id_respuesta_radicado),
@@ -84,7 +96,7 @@ CREATE TABLE IF NOT EXISTS ra_context_history_document_index (
     KEY ix_ra_ctx_hist_doc_status (extraction_status),
     KEY ix_ra_ctx_hist_doc_hash (content_hash),
     KEY ix_ra_ctx_hist_doc_indexed_at (indexed_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- stable_source_id debe construirse de forma deterministica y no nullable.
 -- Ejemplos:
@@ -102,18 +114,20 @@ CREATE TABLE IF NOT EXISTS ra_context_history_document_fragment (
     sequence INT NOT NULL,
     fragment_text MEDIUMTEXT NOT NULL,
     token_estimate INT NULL,
-    metadata_json JSON NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    metadata_json LONGTEXT NULL,
+    created_at DATETIME NOT NULL,
+
     PRIMARY KEY (id),
     UNIQUE KEY ux_ra_ctx_hist_frag_fragment (fragment_id),
     KEY ix_ra_ctx_hist_frag_document (document_context_id),
     KEY ix_ra_ctx_hist_frag_source (stable_source_id),
     KEY ix_ra_ctx_hist_frag_sequence (document_context_id, sequence),
+
     CONSTRAINT fk_ra_ctx_hist_frag_document
         FOREIGN KEY (document_context_id)
         REFERENCES ra_context_history_document_index (id)
         ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- fragment_id debe construirse de forma deterministica para soportar citacion.
 -- Ejemplo:
@@ -131,13 +145,17 @@ CREATE TABLE IF NOT EXISTS ra_context_history_context_events (
     id_anexo_respuesta BIGINT NULL,
     id_documento BIGINT NULL,
     gabinete VARCHAR(120) NULL,
-    payload_json JSON NULL,
+
+    payload_json LONGTEXT NULL,
+
     error_code VARCHAR(80) NULL,
     error_message VARCHAR(1000) NULL,
     retry_count INT NOT NULL DEFAULT 0,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    created_at DATETIME NOT NULL,
     processed_at DATETIME NULL,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL,
+
     PRIMARY KEY (id),
     KEY ix_ra_ctx_hist_event_operation (operation_id),
     KEY ix_ra_ctx_hist_event_status (event_status),
@@ -146,7 +164,7 @@ CREATE TABLE IF NOT EXISTS ra_context_history_context_events (
     KEY ix_ra_ctx_hist_event_documento (id_documento, gabinete),
     KEY ix_ra_ctx_hist_event_created_at (created_at),
     KEY ix_ra_ctx_hist_event_processed_at (processed_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- Auditoria de ejecuciones administrativas de construccion/indexacion.
 -- No reemplaza eventos ni checkpoints: agrupa una ejecucion operativa
@@ -175,16 +193,19 @@ CREATE TABLE IF NOT EXISTS ra_context_history_index_operation (
     failed_count INT NOT NULL DEFAULT 0,
     stale_count INT NOT NULL DEFAULT 0,
     enqueued_count INT NOT NULL DEFAULT 0,
-    previous_checkpoint_json JSON NULL,
-    current_checkpoint_json JSON NULL,
-    payload_json JSON NULL,
-    warnings_json JSON NULL,
+
+    previous_checkpoint_json LONGTEXT NULL,
+    current_checkpoint_json LONGTEXT NULL,
+    payload_json LONGTEXT NULL,
+    warnings_json LONGTEXT NULL,
+
     error_code VARCHAR(80) NULL,
     error_message VARCHAR(1000) NULL,
     started_at DATETIME NULL,
     finished_at DATETIME NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NULL,
+
     PRIMARY KEY (id),
     UNIQUE KEY ux_ra_ctx_hist_idx_operation_id (operation_id),
     KEY ix_ra_ctx_hist_idx_operation_type (operation_type),
@@ -195,8 +216,7 @@ CREATE TABLE IF NOT EXISTS ra_context_history_index_operation (
     KEY ix_ra_ctx_hist_idx_operation_created (created_at),
     KEY ix_ra_ctx_hist_idx_operation_started (started_at),
     KEY ix_ra_ctx_hist_idx_operation_finished (finished_at)
-);
-
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 -- Valores esperados:
 -- operation_type: backfill, reindex, reconciliation, retry_failed, status.
 -- operation_status: accepted, running, completed, failed, rejected, cancelled.
@@ -211,15 +231,16 @@ CREATE TABLE IF NOT EXISTS ra_context_history_context_checkpoint (
     last_source_updated_at DATETIME NULL,
     last_event_id BIGINT NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'active',
-    metadata_json JSON NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    metadata_json LONGTEXT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NULL,
+
     PRIMARY KEY (id),
     UNIQUE KEY ux_ra_ctx_hist_checkpoint_process (process_name, checkpoint_type),
     KEY ix_ra_ctx_hist_checkpoint_status (status),
     KEY ix_ra_ctx_hist_checkpoint_last_id (last_id_respuesta_radicado),
     KEY ix_ra_ctx_hist_checkpoint_last_updated (last_source_updated_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- Requerimiento recomendado sobre tabla fuente, si se aprueba migracion:
 -- ALTER TABLE ra_respuesta_radicado
