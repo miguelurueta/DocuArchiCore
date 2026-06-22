@@ -40,7 +40,7 @@ Prompt 01 - Diseno base y contratos del componente de contexto historico ROL ESP
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -49,12 +49,27 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Rationale:
 
-Full reconstruct policy: pending
+- `DocuArchiCore` is the coordinator repository and owns the OpenSpec change, technical documentation, tests and final integration evidence for SCRUM-287.
+- Satellite repositories are tracked in `sync.md` as `traceability_only` for this orchestrated publish pass, without opening empty PRs.
+- No breaking sequence is required because this change introduces a new read-only API contract and does not change existing public endpoints.
+- The implementation preserves compatibility by using additive DTOs, additive service/repository contracts and a new controller route.
+
+Final integration PR: DocuArchiCore PR https://github.com/miguelurueta/DocuArchiCore/pull/376
+
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OpenSpec strict validation, architecture review approved, no blocking findings, required PR review/checks green |
+
+Full reconstruct validation means the final integration PR must be reviewable from the repository state without relying on hidden local context. The PR must include or reference:
+
+- OpenSpec artifacts under `openspec/changes/scrum-287-agente-resp-context-history-contrato/`.
+- Sync matrix for impacted repositories.
+- Architecture review evidence.
+- Technical documentation under `Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-287-agente-resp-context-history-contrato/`.
+- Validation notes for build/tests, including the pre-existing `EmailContractsTests.cs` blocker when reproducing focal tests.

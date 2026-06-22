@@ -1,0 +1,28 @@
+{
+  "change": "scrum-287-agente-resp-context-history-contrato",
+  "scrum": "SCRUM-287",
+  "reviewedBy": "Codex",
+  "verdict": "approved_with_observations",
+  "scope": "Base contract API for historical response context",
+  "checks": {
+    "controllerRoute": "DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext",
+    "controllerBoundary": "No SQL and no repository access in controller",
+    "serviceBoundary": "Validation, limits and response composition in MiApp.Services",
+    "repositoryBoundary": "Read model access in MiApp.Repository using IDapperCrudEngine and QueryOptions",
+    "dtoBoundary": "Public contracts in MiApp.DTOs",
+    "modelBoundary": "Read model/query classes in MiApp.Models",
+    "dependencyInjection": "Modular extension AddRespuestaHistoricalContext invoked from Program.cs",
+    "documentation": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-287-agente-resp-context-history-contrato",
+    "openspec": "openspec validate scrum-287-agente-resp-context-history-contrato --strict passed"
+  },
+  "validation": {
+    "build": "dotnet build DocuArchi.Api.csproj passed with 0 errors; existing warnings remain",
+    "tests": "dotnet test --filter RespuestaHistoricalContext blocked by pre-existing EmailContractsTests.cs namespace errors"
+  },
+  "observations": [
+    "The API depends on the read model being created and populated by later prompts.",
+    "Document fragments are parsed as simple string arrays in this base contract phase.",
+    "E2E was documented but not implemented in this turn because operational backfill/indexing is out of scope for Prompt 01."
+  ],
+  "blockingFindings": []
+}
