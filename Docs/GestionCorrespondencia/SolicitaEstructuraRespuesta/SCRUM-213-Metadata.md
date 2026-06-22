@@ -12,9 +12,9 @@
 1. API:
    - `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/SolicitaEstructuraRespuestaIdTareaController.cs`
 2. Service:
-   - `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/ServiceSolicitaEstructuraRespuesta.cs`
+   - `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/ServiceSolicitaEstructuraRespuesta.cs`
 3. Repository:
-   - `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/SolicitaEstructuraRespuestaIdTareaRepository.cs`
+   - `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/SolicitaEstructuraRespuestaIdTareaRepository.cs`
 4. Tests:
    - `tests/TramiteDiasVencimiento.Tests/ServiceSolicitaEstructuraRespuestaTests.cs`
    - `tests/TramiteDiasVencimiento.Tests/SolicitaEstructuraRespuestaIdTareaRepositoryTests.cs`

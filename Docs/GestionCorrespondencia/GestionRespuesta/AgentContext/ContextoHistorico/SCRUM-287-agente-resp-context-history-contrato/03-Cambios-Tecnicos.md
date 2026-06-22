@@ -37,18 +37,18 @@ No incluye:
 | `DocuArchi.Api` | `Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextController.cs` | Controller | Expone `POST api/GestionCorrespondencia/respuestas/contexto-historico`, valida claims y delega al service. | `RespuestaHistoricalContextRequestDto`, claims `defaulalias`, `usuarioid`, header `X-Request-Id`. | `ActionResult<AppResponses<RespuestaHistoricalContextResponseDto>>` | Frontera HTTP de consulta. No SQL, no repositorio directo, no procesos batch. |
 | `DocuArchi.Api` | `Infrastructure/DependencyInjection/RespuestaHistoricalContextServiceCollectionExtensions.cs` | DI modular | Registra dependencias del componente con `AddRespuestaHistoricalContext`. | `IServiceCollection`, `IConfiguration`. | `IServiceCollection` | Composicion modular del componente. |
 | `DocuArchi.Api` | `Program.cs` | Composicion | Invoca `builder.Services.AddRespuestaHistoricalContext(builder.Configuration)`. | `builder.Configuration`. | Registro activo en contenedor DI. | Solo llamada de alto nivel; no registra detalles internos. |
-| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextRequestDto.cs` | DTO request | Define filtros y opciones de consulta. | `tramiteDocumento`, `radicado`, `idTareaWf`, `idRespuestaRadicado`, limites y flags. | Contrato JSON de entrada. | Contrato publico para tool-calling. |
-| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextResponseDto.cs` | DTO response | Define respuesta consolidada de contexto historico. | Datos mapeados desde service. | `requestId`, `contextStatus`, `respuestas`, `documentos`, `warnings`, `limits`, `sourceCoverage`. | Contrato publico de salida. |
-| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextItemDto.cs` | DTO item | Representa una respuesta historica individual. | Fila de `ra_context_history_context_index`. | Item trazable con metadata de respuesta. | Evidencia historica de respuesta. |
-| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalDocumentContextDto.cs` | DTO documento | Representa documento historico preparado sin exponer ubicacion fisica. | Fila de `ra_context_history_document_index`. | Documento con `stableSourceId`, estado y resumen/fragmentos preparados. | Evidencia documental segura. |
-| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalClassificationDto.cs` | DTO clasificacion | Expone señales de clasificacion y posible mala clasificacion. | Metadata del read model. | `posibleMalaClasificacion`, `classificationConfidence`, `candidateTramites`. | Advertencias para consumo IA. |
-| `MiApp.Models` | `Models/GestionCorrespondencia/AgentContext/RespuestaHistoricalContextReadModel.cs` | Model interno | Mapea filas de contexto historico. | Columnas de `ra_context_history_context_index`. | Modelo interno para service. | Read model relacional. |
-| `MiApp.Models` | `Models/GestionCorrespondencia/AgentContext/RespuestaHistoricalDocumentReadModel.cs` | Model interno | Mapea filas de documentos historicos. | Columnas de `ra_context_history_document_index`. | Modelo interno para service. | Read model documental. |
-| `MiApp.Models` | `Models/GestionCorrespondencia/AgentContext/RespuestaHistoricalContextQuery.cs` | Query interna | Normaliza filtros, limites y flags entre service y repository. | Request validado. | Query para repository. | Evita pasar DTO publico a persistencia. |
-| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextService.cs` | Service | Valida request, aplica limites, consulta read model y compone respuesta. | Request, `defaultDbAlias`, `usuarioId`, `requestId`. | `AppResponses<RespuestaHistoricalContextResponseDto>`. | Regla funcional de consulta. |
-| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextService.cs` | Error catalog/factory | Centraliza codigos funcionales y sanitiza detalles tecnicos. | Codigo, `requestId`, detalle tecnico. | `AppResponses<RespuestaHistoricalContextResponseDto>` error. | Manejo uniforme de errores. |
-| `MiApp.Repository` | `Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextReadRepository.cs` | Repository | Consulta respuestas historicas preparadas usando `IDapperCrudEngine` y `QueryOptions`. | `RespuestaHistoricalContextQuery`, `defaultDbAlias`, `requestId`. | Lista de `RespuestaHistoricalContextReadModel`. | Lectura parametrizada del read model. |
-| `MiApp.Repository` | `Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextReadRepository.cs` | Repository | Consulta documentos historicos preparados asociados a respuestas encontradas. | IDs de respuesta, query, `defaultDbAlias`, `requestId`. | Lista de `RespuestaHistoricalDocumentReadModel`. | Lectura documental segura, sin bytes ni paths. |
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalContextRequestDto.cs` | DTO request | Define filtros y opciones de consulta. | `tramiteDocumento`, `radicado`, `idTareaWf`, `idRespuestaRadicado`, limites y flags. | Contrato JSON de entrada. | Contrato publico para tool-calling. |
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalContextResponseDto.cs` | DTO response | Define respuesta consolidada de contexto historico. | Datos mapeados desde service. | `requestId`, `contextStatus`, `respuestas`, `documentos`, `warnings`, `limits`, `sourceCoverage`. | Contrato publico de salida. |
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalContextItemDto.cs` | DTO item | Representa una respuesta historica individual. | Fila de `ra_context_history_context_index`. | Item trazable con metadata de respuesta. | Evidencia historica de respuesta. |
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalDocumentContextDto.cs` | DTO documento | Representa documento historico preparado sin exponer ubicacion fisica. | Fila de `ra_context_history_document_index`. | Documento con `stableSourceId`, estado y resumen/fragmentos preparados. | Evidencia documental segura. |
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalClassificationDto.cs` | DTO clasificacion | Expone señales de clasificacion y posible mala clasificacion. | Metadata del read model. | `posibleMalaClasificacion`, `classificationConfidence`, `candidateTramites`. | Advertencias para consumo IA. |
+| `MiApp.Models` | `Models/GestionCorrespondencia/AgentContext/ContextoHistorico/RespuestaHistoricalContextReadModel.cs` | Model interno | Mapea filas de contexto historico. | Columnas de `ra_context_history_context_index`. | Modelo interno para service. | Read model relacional. |
+| `MiApp.Models` | `Models/GestionCorrespondencia/AgentContext/ContextoHistorico/RespuestaHistoricalDocumentReadModel.cs` | Model interno | Mapea filas de documentos historicos. | Columnas de `ra_context_history_document_index`. | Modelo interno para service. | Read model documental. |
+| `MiApp.Models` | `Models/GestionCorrespondencia/AgentContext/ContextoHistorico/RespuestaHistoricalContextQuery.cs` | Query interna | Normaliza filtros, limites y flags entre service y repository. | Request validado. | Query para repository. | Evita pasar DTO publico a persistencia. |
+| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs` | Service | Valida request, aplica limites, consulta read model y compone respuesta. | Request, `defaultDbAlias`, `usuarioId`, `requestId`. | `AppResponses<RespuestaHistoricalContextResponseDto>`. | Regla funcional de consulta. |
+| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs` | Error catalog/factory | Centraliza codigos funcionales y sanitiza detalles tecnicos. | Codigo, `requestId`, detalle tecnico. | `AppResponses<RespuestaHistoricalContextResponseDto>` error. | Manejo uniforme de errores. |
+| `MiApp.Repository` | `Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextReadRepository.cs` | Repository | Consulta respuestas historicas preparadas usando `IDapperCrudEngine` y `QueryOptions`. | `RespuestaHistoricalContextQuery`, `defaultDbAlias`, `requestId`. | Lista de `RespuestaHistoricalContextReadModel`. | Lectura parametrizada del read model. |
+| `MiApp.Repository` | `Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextReadRepository.cs` | Repository | Consulta documentos historicos preparados asociados a respuestas encontradas. | IDs de respuesta, query, `defaultDbAlias`, `requestId`. | Lista de `RespuestaHistoricalDocumentReadModel`. | Lectura documental segura, sin bytes ni paths. |
 | `DocuArchiCore` | `Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-287-agente-resp-context-history-contrato/` | Documentacion | Documenta requerimientos, cambios, funciones, contratos, pruebas, observabilidad y riesgos. | Implementacion SCRUM-287. | Documentos tecnicos y diagramas Mermaid. | Evidencia tecnica del cambio. |
 | `DocuArchiCore` | `tests/TramiteDiasVencimiento.Tests/RespuestaHistoricalContextServiceTests.cs` | Tests | Cubre validaciones, limites por `tramiteDocumento` y respuesta empty. | Service con repository mock. | Tests xUnit. | Pruebas focales de service. |
 | `DocuArchiCore` | `tests/TramiteDiasVencimiento.Tests/RespuestaHistoricalContextDependencyInjectionTests.cs` | Tests | Verifica registro DI modular. | `ServiceCollection`. | Tests xUnit. | Pruebas focales de composicion. |
@@ -136,7 +136,7 @@ MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/
 Archivo:
 
 ```text
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextRequestDto.cs
+MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalContextRequestDto.cs
 ```
 
 Responsabilidad:
@@ -166,7 +166,7 @@ Validacion funcional:
 Archivo:
 
 ```text
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextResponseDto.cs
+MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalContextResponseDto.cs
 ```
 
 Responsabilidad:
@@ -198,7 +198,7 @@ Estados posibles:
 Archivo:
 
 ```text
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextItemDto.cs
+MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalContextItemDto.cs
 ```
 
 Responsabilidad:
@@ -227,7 +227,7 @@ Campos relevantes:
 Archivo:
 
 ```text
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalDocumentContextDto.cs
+MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalDocumentContextDto.cs
 ```
 
 Responsabilidad:
@@ -260,7 +260,7 @@ Restricciones:
 Archivo:
 
 ```text
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalClassificationDto.cs
+MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalClassificationDto.cs
 ```
 
 Responsabilidad:
@@ -286,7 +286,7 @@ MiApp.Models/Models/GestionCorrespondencia/AgentContext/
 Archivo:
 
 ```text
-MiApp.Models/Models/GestionCorrespondencia/AgentContext/RespuestaHistoricalContextReadModel.cs
+MiApp.Models/Models/GestionCorrespondencia/AgentContext/ContextoHistorico/RespuestaHistoricalContextReadModel.cs
 ```
 
 Responsabilidad:
@@ -320,7 +320,7 @@ Campos principales:
 Archivo:
 
 ```text
-MiApp.Models/Models/GestionCorrespondencia/AgentContext/RespuestaHistoricalDocumentReadModel.cs
+MiApp.Models/Models/GestionCorrespondencia/AgentContext/ContextoHistorico/RespuestaHistoricalDocumentReadModel.cs
 ```
 
 Responsabilidad:
@@ -348,7 +348,7 @@ Campos principales:
 Archivo:
 
 ```text
-MiApp.Models/Models/GestionCorrespondencia/AgentContext/RespuestaHistoricalContextQuery.cs
+MiApp.Models/Models/GestionCorrespondencia/AgentContext/ContextoHistorico/RespuestaHistoricalContextQuery.cs
 ```
 
 Responsabilidad:
@@ -378,7 +378,7 @@ MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/
 Archivo:
 
 ```text
-MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextService.cs
+MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs
 ```
 
 Firma:
@@ -407,7 +407,7 @@ Retorno:
 Archivo:
 
 ```text
-MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextService.cs
+MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs
 ```
 
 Responsabilidad:
@@ -447,7 +447,7 @@ Reglas de estado:
 Archivo:
 
 ```text
-MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextService.cs
+MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs
 ```
 
 Responsabilidad:
@@ -468,7 +468,7 @@ Codigos:
 Archivo:
 
 ```text
-MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextService.cs
+MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs
 ```
 
 Responsabilidad:
@@ -496,7 +496,7 @@ MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContex
 Archivo:
 
 ```text
-MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextReadRepository.cs
+MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextReadRepository.cs
 ```
 
 Firmas:

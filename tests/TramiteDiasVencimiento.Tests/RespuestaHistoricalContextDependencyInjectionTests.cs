@@ -1,6 +1,6 @@
 using DocuArchi.Api.Infrastructure.DependencyInjection;
-using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.AgentContext;
-using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext;
+using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;

@@ -19,7 +19,7 @@ La intencion no es solo listar respuestas, sino entregar un contexto operativo c
 
 Existe modelo actual:
 
-- `MiApp.Models/Models/GestionCorrespondencia/RaRespuestaRadicado.cs`
+- `MiApp.Models/Models/GestionCorrespondencia/Core/RaRespuestaRadicado.cs`
 
 Campos relevantes identificados:
 
@@ -66,8 +66,8 @@ GET api/GestionCorrespondencia/solicita-estructura-respuesta-id-tarea?idTareaWf=
 Archivos:
 
 - `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/SolicitaEstructuraRespuestaIdTareaController.cs`
-- `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/ServiceSolicitaEstructuraRespuesta.cs`
-- `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/SolicitaEstructuraRespuestaIdTareaRepository.cs`
+- `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/ServiceSolicitaEstructuraRespuesta.cs`
+- `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/SolicitaEstructuraRespuestaIdTareaRepository.cs`
 
 Uso actual:
 
@@ -96,9 +96,9 @@ GET api/GestionCorrespondencia/solicita-documentos-adjuntos-respuesta-radicado?i
 Archivos:
 
 - `DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/SolicitaDocumentosAdjuntosRespuestaRadicadoController.cs`
-- `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/ServiceSolicitaDocumentosAdjuntosRespuestaRadicado.cs`
-- `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/SolicitaDocumentosAdjuntosRespuestaRadicadoRepository.cs`
-- `MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/DocumentoAdjuntoRespuestaRadicadoDto.cs`
+- `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/ServiceSolicitaDocumentosAdjuntosRespuestaRadicado.cs`
+- `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/SolicitaDocumentosAdjuntosRespuestaRadicadoRepository.cs`
+- `MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/Core/DocumentoAdjuntoRespuestaRadicadoDto.cs`
 
 Uso actual:
 

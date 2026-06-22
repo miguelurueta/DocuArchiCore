@@ -1,7 +1,7 @@
 using MiApp.DTOs.DTOs.Utilidades;
-using MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta;
-using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta;
-using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta;
+using MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.Core;
+using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core;
 using Moq;
 using Xunit;
 

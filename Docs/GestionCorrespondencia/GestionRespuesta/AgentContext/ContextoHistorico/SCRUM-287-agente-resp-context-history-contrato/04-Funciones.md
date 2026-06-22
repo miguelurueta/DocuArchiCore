@@ -8,18 +8,18 @@
 
 ## RespuestaHistoricalContextService.GetContextAsync
 
-- Ruta: `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextService.cs`
+- Ruta: `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs`
 - Responsabilidad: validar request, normalizar limites, consultar read model, calcular `contextStatus`, warnings y cobertura.
 - Retorno: `AppResponses<RespuestaHistoricalContextResponseDto>`.
 
 ## RespuestaHistoricalContextReadRepository.SearchContextAsync
 
-- Ruta: `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextReadRepository.cs`
+- Ruta: `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextReadRepository.cs`
 - Responsabilidad: consultar `ra_context_history_context_index` con `QueryOptions`.
 
 ## RespuestaHistoricalContextReadRepository.SearchDocumentsAsync
 
-- Ruta: `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextReadRepository.cs`
+- Ruta: `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextReadRepository.cs`
 - Responsabilidad: consultar `ra_context_history_document_index` por respuestas encontradas.
 
 ## AddRespuestaHistoricalContext

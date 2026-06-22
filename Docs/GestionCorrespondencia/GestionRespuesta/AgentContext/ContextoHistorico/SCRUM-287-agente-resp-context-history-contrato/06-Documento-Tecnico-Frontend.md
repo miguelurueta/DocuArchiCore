@@ -686,10 +686,10 @@ Uso esperado:
 | Repo | Archivo | Uso Para Frontend |
 |---|---|---|
 | `DocuArchi.Api` | `Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextController.cs` | Ruta, auth, claims y HTTP status |
-| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextRequestDto.cs` | Body de entrada |
-| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextResponseDto.cs` | Estructura principal de respuesta |
-| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextItemDto.cs` | Items de respuestas historicas |
-| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalDocumentContextDto.cs` | Items documentales preparados |
-| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalClassificationDto.cs` | Senales de clasificacion |
-| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/IRespuestaHistoricalContextService.cs` | Validaciones, limites, estados y errores |
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalContextRequestDto.cs` | Body de entrada |
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalContextResponseDto.cs` | Estructura principal de respuesta |
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalContextItemDto.cs` | Items de respuestas historicas |
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalDocumentContextDto.cs` | Items documentales preparados |
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalClassificationDto.cs` | Senales de clasificacion |
+| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs` | Validaciones, limites, estados y errores |
 

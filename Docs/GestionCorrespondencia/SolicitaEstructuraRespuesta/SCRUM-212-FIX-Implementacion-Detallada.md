@@ -30,17 +30,17 @@
 - API:
   - `D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\Controllers\GestionCorrespondencia\GestionRespuesta\SolicitaEstructuraRespuestaIdTareaController.cs`
 - Service principal:
-  - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestionCorrespondencia\GestionRespuesta\ServiceSolicitaEstructuraRespuesta.cs`
+  - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestionCorrespondencia\GestionRespuesta\Core\ServiceSolicitaEstructuraRespuesta.cs`
 - Interface service principal:
-  - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestionCorrespondencia\GestionRespuesta\ServiceSolicitaEstructuraRespuesta.cs` (`IServiceSolicitaEstructuraRespuesta`)
+  - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\GestionCorrespondencia\GestionRespuesta\Core\ServiceSolicitaEstructuraRespuesta.cs` (`IServiceSolicitaEstructuraRespuesta`)
 - Service workflow consumido por fallback:
   - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\Workflow\RutaTrabajo\SolicitaGabineteRadicadoWorkflowService.cs`
 - Interface workflow consumida:
   - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\Workflow\RutaTrabajo\SolicitaGabineteRadicadoWorkflowService.cs` (`ISolicitaGabineteRadicadoWorkflowService`)
 - Repository principal:
-  - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\GestionCorrespondencia\GestionRespuesta\SolicitaEstructuraRespuestaIdTareaRepository.cs`
+  - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\GestionCorrespondencia\GestionRespuesta\Core\SolicitaEstructuraRespuestaIdTareaRepository.cs`
 - Interface repository principal:
-  - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\GestionCorrespondencia\GestionRespuesta\SolicitaEstructuraRespuestaIdTareaRepository.cs` (`ISolicitaEstructuraRespuestaIdTareaRepository`)
+  - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\GestionCorrespondencia\GestionRespuesta\Core\SolicitaEstructuraRespuestaIdTareaRepository.cs` (`ISolicitaEstructuraRespuestaIdTareaRepository`)
 - Repository workflow de soporte:
   - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\Workflow\RutaTrabajo\SolicitaGabineteRadicadoWorkflowRepository.cs`
 
@@ -56,7 +56,7 @@
 ### Service
 
 - Archivo:
-  - `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/ServiceSolicitaEstructuraRespuesta.cs`
+  - `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/ServiceSolicitaEstructuraRespuesta.cs`
 - Dependencias nuevas en la orquestacion del FIX:
   - `ISolicitaGabineteRadicadoWorkflowService`
   - `ISolicitaEstructuraRespuestaIdTareaRepository.ActualizaIdTareaWfPorRadicadoAsync(...)`
@@ -70,7 +70,7 @@
 ### Repository
 
 - Archivo:
-  - `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/SolicitaEstructuraRespuestaIdTareaRepository.cs`
+  - `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/SolicitaEstructuraRespuestaIdTareaRepository.cs`
 - Nuevo artefacto tecnico:
   - `UpdateIdTareaWfResult`
 - Nuevo contrato tecnico:

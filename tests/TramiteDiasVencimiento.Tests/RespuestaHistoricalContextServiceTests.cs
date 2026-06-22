@@ -1,9 +1,9 @@
-using MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext;
+using MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico;
 using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.Utilidades;
-using MiApp.Models.Models.GestionCorrespondencia.AgentContext;
-using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.AgentContext;
-using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext;
+using MiApp.Models.Models.GestionCorrespondencia.AgentContext.ContextoHistorico;
+using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Xunit;
