@@ -17,9 +17,9 @@ Use this template at the start of each Jira ticket (`SCRUM-291`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no se agregan DTOs publicos ni contratos API | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | servicio interno de extraccion documental en ContextoHistorico | pending | pending | pending | in_progress |
-| MiApp.Repository | yes | implementation_required | actualizacion controlada del indice documental historico por stable_source_id | pending | pending | pending | in_progress |
-| MiApp.Models | yes | implementation_required | modelos internos de opciones/resultados/estados de extraccion documental | pending | pending | pending | in_progress |
+| MiApp.Services | yes | implementation_required | servicio interno de extraccion documental en ContextoHistorico | done | https://github.com/miguelurueta/MiApp.Services/pull/195 | pending | merged |
+| MiApp.Repository | yes | implementation_required | actualizacion controlada del indice documental historico por stable_source_id | done | https://github.com/miguelurueta/MiApp.Repository/pull/113 | pending | merged |
+| MiApp.Models | yes | implementation_required | modelos internos de opciones/resultados/estados de extraccion documental | done | https://github.com/miguelurueta/MiApp.Models/pull/86 | pending | merged |
 
 ## Operating Rule
 
