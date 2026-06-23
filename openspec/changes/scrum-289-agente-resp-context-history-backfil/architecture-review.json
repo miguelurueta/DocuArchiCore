@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "change": "scrum-289-agente-resp-context-history-backfil",
+  "issueKey": "SCRUM-289",
+  "skill": "backend-architecture-review",
+  "status": "passed",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-06-23T15:47:00Z",
+  "commitSha": "0571c947df687d9ee386572443762cd1f25cf844",
+  "requiredE2E": false,
+  "e2eEvidence": "No aplica en SCRUM-289: no se crea endpoint HTTP ni worker ejecutable en este ticket; el servicio batch queda listo para ser invocado por host operativo futuro.",
+  "scope": "Backfill batch core for historical response context across MiApp.Models, MiApp.Repository, MiApp.Services and DocuArchiCore coordinator documentation/tests.",
+  "checks": {
+    "routePolicy": "ContextoHistorico domain routes used for docs, models, repository and service.",
+    "apiBoundary": "No API controller or public DTO added in this ticket.",
+    "serviceBoundary": "Backfill orchestration in MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Backfill.",
+    "repositoryBoundary": "Source access in MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico using DapperCrudEngine and QueryOptions without modifying the engine.",
+    "modelBoundary": "Internal models in MiApp.Models/Models/GestionCorrespondencia/AgentContext/ContextoHistorico.",
+    "documentation": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-289-agente-resp-context-history-backfil.",
+    "openspec": "openspec.cmd validate scrum-289-agente-resp-context-history-backfil --strict passed."
+  },
+  "validation": {
+    "modelsBuild": "MiApp.Models PR #84 merged with repo build checks passing.",
+    "repositoryBuild": "MiApp.Repository PR #111 merged with repo build checks passing.",
+    "servicesBuild": "MiApp.Services PR #191 merged with repo build checks passing.",
+    "focusedTests": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter RespuestaHistoricalBackfill passed 3/3.",
+    "openspec": "Change is valid."
+  },
+  "findings": [],
+  "observations": [
+    "The service is intentionally not exposed through HTTP in SCRUM-289.",
+    "The consuming worker or future API host must register dependencies in its composition root.",
+    "Operational E2E must be added when a scheduler or administrative API is implemented."
+  ]
+}
