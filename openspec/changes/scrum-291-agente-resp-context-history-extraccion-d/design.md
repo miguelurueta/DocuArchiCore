@@ -265,7 +265,7 @@ Allowed values:
 
 Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/384
 
-Full reconstruct policy: required
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
