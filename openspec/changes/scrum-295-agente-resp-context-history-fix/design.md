@@ -80,7 +80,7 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: to_be_created_after_repo_prs
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/379
 
 Full reconstruct policy: final_pr_only
 
@@ -93,6 +93,7 @@ PR Plan:
 | 3 | MiApp.Repository | implementation | repo_build | MiApp.DTOs, MiApp.Models | required |
 | 4 | MiApp.Services | cleanup | repo_build | MiApp.Repository | required |
 | 5 | DocuArchiCore | final_integration | full_reconstruct | all previous | required |
+
 
 
 
