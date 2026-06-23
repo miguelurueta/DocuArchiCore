@@ -13,13 +13,13 @@ Use this template at the start of each Jira ticket (`SCRUM-291`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | no | no_code_change | no se crea API publica en SCRUM-291 | n/a | n/a | n/a | n_a |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/384 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/384 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no se agregan DTOs publicos ni contratos API | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | servicio interno de extraccion documental en ContextoHistorico | done | https://github.com/miguelurueta/MiApp.Services/pull/195 | pending | merged |
-| MiApp.Repository | yes | implementation_required | actualizacion controlada del indice documental historico por stable_source_id | done | https://github.com/miguelurueta/MiApp.Repository/pull/113 | pending | merged |
-| MiApp.Models | yes | implementation_required | modelos internos de opciones/resultados/estados de extraccion documental | done | https://github.com/miguelurueta/MiApp.Models/pull/86 | pending | merged |
+| MiApp.Services | yes | implementation_required | servicio interno de extraccion documental en ContextoHistorico | done | https://github.com/miguelurueta/MiApp.Services/pull/195 | done | archived |
+| MiApp.Repository | yes | implementation_required | actualizacion controlada del indice documental historico por stable_source_id | done | https://github.com/miguelurueta/MiApp.Repository/pull/113 | done | archived |
+| MiApp.Models | yes | implementation_required | modelos internos de opciones/resultados/estados de extraccion documental | done | https://github.com/miguelurueta/MiApp.Models/pull/86 | done | archived |
 
 ## Operating Rule
 
