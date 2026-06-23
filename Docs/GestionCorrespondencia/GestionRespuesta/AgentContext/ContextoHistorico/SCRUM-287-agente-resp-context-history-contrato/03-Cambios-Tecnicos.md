@@ -45,8 +45,10 @@ No incluye:
 | `MiApp.Models` | `Models/GestionCorrespondencia/AgentContext/ContextoHistorico/RespuestaHistoricalContextReadModel.cs` | Model interno | Mapea filas de contexto historico. | Columnas de `ra_context_history_context_index`. | Modelo interno para service. | Read model relacional. |
 | `MiApp.Models` | `Models/GestionCorrespondencia/AgentContext/ContextoHistorico/RespuestaHistoricalDocumentReadModel.cs` | Model interno | Mapea filas de documentos historicos. | Columnas de `ra_context_history_document_index`. | Modelo interno para service. | Read model documental. |
 | `MiApp.Models` | `Models/GestionCorrespondencia/AgentContext/ContextoHistorico/RespuestaHistoricalContextQuery.cs` | Query interna | Normaliza filtros, limites y flags entre service y repository. | Request validado. | Query para repository. | Evita pasar DTO publico a persistencia. |
-| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs` | Service | Valida request, aplica limites, consulta read model y compone respuesta. | Request, `defaultDbAlias`, `usuarioId`, `requestId`. | `AppResponses<RespuestaHistoricalContextResponseDto>`. | Regla funcional de consulta. |
-| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs` | Error catalog/factory | Centraliza codigos funcionales y sanitiza detalles tecnicos. | Codigo, `requestId`, detalle tecnico. | `AppResponses<RespuestaHistoricalContextResponseDto>` error. | Manejo uniforme de errores. |
+| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/IRespuestaHistoricalContextService.cs` | Interface | Define contrato funcional de consulta. | Request, `defaultDbAlias`, `usuarioId`, `requestId`. | `AppResponses<RespuestaHistoricalContextResponseDto>`. | Contrato del caso de uso consulta. |
+| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextService.cs` | Service | Valida request, aplica limites, consulta read model y compone respuesta. | Request validado y dependencias de repository. | `AppResponses<RespuestaHistoricalContextResponseDto>`. | Regla funcional de consulta. |
+| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorCatalog.cs` | Error catalog | Centraliza codigos funcionales. | Codigo funcional. | Descriptor de error. | Catalogo uniforme de errores. |
+| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorResponseFactory.cs` | Error factory | Sanitiza detalles tecnicos y construye respuesta funcional de error. | Codigo, `requestId`, detalle tecnico. | `AppResponses<RespuestaHistoricalContextResponseDto>` error. | Manejo uniforme de errores. |
 | `MiApp.Repository` | `Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextReadRepository.cs` | Repository | Consulta respuestas historicas preparadas usando `IDapperCrudEngine` y `QueryOptions`. | `RespuestaHistoricalContextQuery`, `defaultDbAlias`, `requestId`. | Lista de `RespuestaHistoricalContextReadModel`. | Lectura parametrizada del read model. |
 | `MiApp.Repository` | `Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextReadRepository.cs` | Repository | Consulta documentos historicos preparados asociados a respuestas encontradas. | IDs de respuesta, query, `defaultDbAlias`, `requestId`. | Lista de `RespuestaHistoricalDocumentReadModel`. | Lectura documental segura, sin bytes ni paths. |
 | `DocuArchiCore` | `Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-287-agente-resp-context-history-contrato/` | Documentacion | Documenta requerimientos, cambios, funciones, contratos, pruebas, observabilidad y riesgos. | Implementacion SCRUM-287. | Documentos tecnicos y diagramas Mermaid. | Evidencia tecnica del cambio. |
@@ -378,7 +380,7 @@ MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/
 Archivo:
 
 ```text
-MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs
+MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/IRespuestaHistoricalContextService.cs
 ```
 
 Firma:
@@ -407,7 +409,7 @@ Retorno:
 Archivo:
 
 ```text
-MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs
+MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextService.cs
 ```
 
 Responsabilidad:
@@ -447,7 +449,7 @@ Reglas de estado:
 Archivo:
 
 ```text
-MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs
+MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorCatalog.cs
 ```
 
 Responsabilidad:
@@ -468,7 +470,7 @@ Codigos:
 Archivo:
 
 ```text
-MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs
+MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorResponseFactory.cs
 ```
 
 Responsabilidad:

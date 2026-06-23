@@ -8,7 +8,7 @@
 
 ## RespuestaHistoricalContextService.GetContextAsync
 
-- Ruta: `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs`
+- Ruta: `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextService.cs`
 - Responsabilidad: validar request, normalizar limites, consultar read model, calcular `contextStatus`, warnings y cobertura.
 - Retorno: `AppResponses<RespuestaHistoricalContextResponseDto>`.
 
