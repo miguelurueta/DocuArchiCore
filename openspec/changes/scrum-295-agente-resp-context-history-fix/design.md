@@ -1,4 +1,4 @@
-## Context
+﻿## Context
 
 - Jira issue key: SCRUM-295
 - Jira summary: AGENTE-RESP-CONTEXT-HISTORY-FIX
@@ -71,7 +71,7 @@ GestionRespuesta/AgentContext/ContextoHistorico La documentacion tecnica debe in
 
 ## PR Composition Strategy
 
-Strategy: single_repo
+Strategy: multi_repo_breaking_sequence
 
 Allowed values:
 - docs_only
@@ -80,7 +80,7 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/378
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/379
 
 Full reconstruct policy: final_pr_only
 
@@ -88,4 +88,14 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | final_integration | full_reconstruct | n/a | required |
+| 1 | MiApp.Services | cleanup | repo_build | n/a | required |
+| 2 | MiApp.Repository | cleanup | repo_build | MiApp.Services main actualizado | required |
+| 3 | MiApp.DTOs | cleanup | repo_build | MiApp.Repository main actualizado | required |
+| 4 | MiApp.Models | cleanup | repo_build | MiApp.Repository main actualizado | required |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | all previous | required |
+
+Execution note: no bridge PRs, compatibility wrappers, workflow edits or admin bypass were used. The sequence starts at `MiApp.Services` because deleting its wrapper is independent; after that `MiApp.Repository` validates against `main` without the services wrapper, and finally DTOs/Models validate after the repository wrapper has been removed from `main`.
+
+
+
+

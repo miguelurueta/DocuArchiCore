@@ -681,3 +681,115 @@ No se implementa lectura directa de documentos fisicos.
 - Documentacion tecnica.
 - OpenSpec.
 - Pruebas focales.
+
+## Actualizacion SCRUM-295 - Eliminacion De Compatibilidad Core
+
+### Resumen Ejecutivo
+
+SCRUM-295 retira la compatibilidad temporal creada durante SCRUM-287 para sostener namespaces antiguos mientras se completaban merges multi-repo. El cambio deja como unica superficie valida las rutas canonicas `Core` para contratos base de `GestionRespuesta` y mantiene `AgentContext/ContextoHistorico` para el dominio propio del agente historico.
+
+La implementacion no cambia contratos HTTP, SQL, tablas, columnas ni comportamiento funcional. Es una limpieza arquitectonica de wrappers, namespaces obsoletos y clases duplicadas de transicion.
+
+### Problema Arquitectonico Resuelto
+
+Los archivos `CoreCompatibility.cs` y `*.Compatibility.cs` permitian compilar consumidores antiguos, pero mantenian deuda tecnica: tipos duplicados, interfaces delegadas, atributos `[Obsolete]` y riesgo de que nuevos consumidores importaran namespaces no canonicos. SCRUM-295 elimina esa capa temporal y obliga a que el codigo activo use los namespaces finales.
+
+### Alcance Exacto Por Repo
+
+| Repo | Archivo | Tipo de cambio | Namespace anterior | Namespace final | Consumidores actualizados | Validacion |
+|---|---|---|---|---|---|---|
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/DocumentoAdjuntoRespuestaRadicadoDto.Compatibility.cs` | Eliminado | `MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta` | `MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.Core` | API, services, repositories y tests ya usan `Core` | `dotnet build MiApp.DTOs.csproj` PASS |
+| `MiApp.Models` | `Models/GestionCorrespondencia/CoreCompatibility.cs` | Eliminado | `MiApp.Models.Models.GestionCorrespondencia` | `MiApp.Models.Models.GestionCorrespondencia.Core` | API, services, repositories y tests ya usan `Core` | `dotnet build MiApp.Models.csproj` PASS |
+| `MiApp.Repository` | `Repositorio/GestionCorrespondencia/GestionRespuesta/CoreCompatibility.cs` | Eliminado | `MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta` | `MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core` | DI, services, storage transaction y tests usan `Core` | `dotnet build MiApp.Repository.csproj` PASS |
+| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/CoreCompatibility.cs` | Eliminado | `MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta` | `MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core` | Controllers, editor service, DI y tests usan `Core` | `dotnet build MiApp.Services.csproj` PASS |
+| `DocuArchi.Api` | `Program.cs` y controllers de `GestionRespuesta` | Verificado | Usings antiguos de services/repositories | Usings `GestionRespuesta.Core` | Registros DI resuelven interfaces finales | `dotnet build DocuArchi.Api.csproj` PASS |
+| `DocuArchiCore` | `Docs/.../03-Cambios-Tecnicos.md` y `06-Documento-Tecnico-Frontend.md` | Actualizado | Documentacion sin evidencia de retiro | Documentacion con evidencia SCRUM-295 | Arquitectura, QA y frontend | Revision documental |
+
+### Archivos Eliminados
+
+| Repo | Archivo eliminado | Motivo |
+|---|---|---|
+| `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/DocumentoAdjuntoRespuestaRadicadoDto.Compatibility.cs` | Duplicaba el DTO final y mantenia namespace anterior. |
+| `MiApp.Models` | `Models/GestionCorrespondencia/CoreCompatibility.cs` | Reexportaba/duplicaba modelos base desde namespace raiz. |
+| `MiApp.Repository` | `Repositorio/GestionCorrespondencia/GestionRespuesta/CoreCompatibility.cs` | Mantenia interfaces y clases delegadas hacia repositories finales. |
+| `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/CoreCompatibility.cs` | Mantenia interfaces y services duplicados en namespace antiguo. |
+
+### Namespaces Finales
+
+| Tipo | Namespace final |
+|---|---|
+| `DocumentoAdjuntoRespuestaRadicadoDto` | `MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.Core` |
+| `RaRespuestaRadicado` | `MiApp.Models.Models.GestionCorrespondencia.Core` |
+| `RaAnexoRespuesta` | `MiApp.Models.Models.GestionCorrespondencia.Core` |
+| `ISolicitaEstructuraRespuestaIdTareaRepository` | `MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core` |
+| `SolicitaEstructuraRespuestaIdTareaRepository` | `MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core` |
+| `ISolicitaDocumentosAdjuntosRespuestaRadicadoRepository` | `MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core` |
+| `SolicitaDocumentosAdjuntosRespuestaRadicadoRepository` | `MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core` |
+| `IRespuestaRadicadoAnexoWriteRepository` | `MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core` |
+| `RespuestaRadicadoAnexoWriteRepository` | `MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core` |
+| `IServiceSolicitaEstructuraRespuesta` | `MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core` |
+| `ServiceSolicitaEstructuraRespuesta` | `MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core` |
+| `IServiceSolicitaDocumentosAdjuntosRespuestaRadicado` | `MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core` |
+| `ServiceSolicitaDocumentosAdjuntosRespuestaRadicado` | `MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core` |
+
+### Impacto En DI, API, Services Y Repository
+
+| Area | Impacto |
+|---|---|
+| API | No cambia rutas, verbos, parametros, auth ni formato JSON. Controllers ya consumen services finales bajo `GestionRespuesta.Core`. |
+| DI | Los registros de `Program.cs` resuelven interfaces/clases finales importadas desde `Core`. No quedan registros hacia wrappers antiguos. |
+| Services | Se retiran interfaces/clases duplicadas. Los consumidores deben importar `MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core`. |
+| Repository | Se retiran interfaces/clases delegadas. La implementacion final permanece en `GestionRespuesta.Core` usando `IDapperCrudEngine` y `QueryOptions` donde corresponde. |
+| DTOs | Se retira el DTO duplicado de namespace raiz. El contrato valido vive en `GestionRespuesta.Core`. |
+| Models | Se retiran modelos duplicados/reexportados de namespace raiz. Los modelos base validos viven en `GestionCorrespondencia.Core`. |
+
+### Evidencia De Busqueda
+
+Comandos ejecutados contra codigo activo:
+
+```powershell
+rg -n "CoreCompatibility|\.Compatibility|Compatibility\.cs" D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests
+rg -n "using MiApp\.DTOs\.DTOs\.GestionCorrespondencia\.GestionRespuesta;|using MiApp\.Models\.Models\.GestionCorrespondencia;|using MiApp\.Repository\.Repositorio\.GestionCorrespondencia\.GestionRespuesta;|using MiApp\.Services\.Service\.GestionCorrespondencia\.GestionRespuesta;" D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests --glob "*.cs"
+Get-ChildItem -Path D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs,D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models,D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository,D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services,D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api -Recurse -Include *CoreCompatibility.cs,*.Compatibility.cs -File
+```
+
+Resultado: sin coincidencias en codigo activo de los repos principales despues de eliminar los wrappers.
+
+### Validaciones Ejecutadas
+
+| Comando | Resultado |
+|---|---|
+| `dotnet build D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs\MiApp.DTOs.csproj` | PASS con warnings preexistentes |
+| `dotnet build D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models\MiApp.Models.csproj` | PASS con warnings preexistentes |
+| `dotnet build D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\MiApp.Repository.csproj` | PASS |
+| `dotnet build D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj` | PASS |
+| `dotnet build D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\DocuArchi.Api.csproj` | PASS con warnings preexistentes |
+
+Nota: una ejecucion paralela inicial produjo `CS2012` por lock de `MiApp.Repository.dll`. Se ejecuto `dotnet build-server shutdown` y se repitieron builds secuenciales de Repository y Services con resultado PASS.
+
+### Validacion GitHub Actions Multi-Repo
+
+| Orden | Repo | PR | Resultado | Observacion |
+|---|---|---|---|---|
+| 1 | `MiApp.Services` | https://github.com/miguelurueta/MiApp.Services/pull/190 | PASS y merged | Se elimino `Service/GestionCorrespondencia/GestionRespuesta/CoreCompatibility.cs`. |
+| 2 | `MiApp.Repository` | https://github.com/miguelurueta/MiApp.Repository/pull/109 | PASS y merged | Se re-ejecuto despues de actualizar `main` de Services; se elimino `Repositorio/GestionCorrespondencia/GestionRespuesta/CoreCompatibility.cs`. |
+| 3 | `MiApp.DTOs` | https://github.com/miguelurueta/MiApp.DTOs/pull/99 | PASS y merged | Se re-ejecuto despues de actualizar `main` de Repository; se elimino `DocumentoAdjuntoRespuestaRadicadoDto.Compatibility.cs`. |
+| 4 | `MiApp.Models` | https://github.com/miguelurueta/MiApp.Models/pull/81 | PASS y merged | Se re-ejecuto despues de actualizar `main` de Repository; se elimino `Models/GestionCorrespondencia/CoreCompatibility.cs`. |
+
+No se modifico `multirepo-backend-build.yml`, no se creo PR de puente, no se agregaron wrappers nuevos y no se uso force merge, admin bypass ni omision de validaciones.
+
+### Riesgos Residuales
+
+- No hay cambio funcional esperado en endpoints ni contratos JSON.
+- El riesgo principal es que algun consumidor externo compile contra los namespaces antiguos; queda mitigado al fallar compilacion y obligar migracion al namespace final.
+- Las carpetas locales historicas `DocuArchi.Api.scrum205-local` y `DocuArchi.Api.scrum250-anexo` pueden contener referencias antiguas, pero no forman parte de los repos activos compilados en esta validacion.
+
+### Pruebas Focales
+
+| Comando | Resultado | Observacion |
+|---|---|---|
+| `dotnet test D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore` | BLOCKED | El proyecto no compila por `EmailContractsTests.cs(7,27): CS0234`, falta `MiApp.Models.Models.Email`. El bloqueo no corresponde a SCRUM-295 ni a los namespaces `GestionRespuesta.Core`. |
+
+### E2E
+
+No se ejecuto E2E HTTP local porque SCRUM-295 no modifica rutas, contratos JSON, controllers ni comportamiento de endpoints; la validacion de compilacion de `DocuArchi.Api` confirma que DI y tipos finales resuelven. Riesgo residual: un consumidor externo compilado contra namespaces antiguos debera migrar a `Core`.

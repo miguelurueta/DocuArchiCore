@@ -52,3 +52,15 @@
 
 - [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
 - [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+
+## 9. Evidencia SCRUM-295 Reabierto
+
+- [x] 9.1 Desarchivar cambio SCRUM-295 restaurando `openspec/changes/scrum-295-agente-resp-context-history-fix/`.
+- [x] 9.2 Eliminar `DocumentoAdjuntoRespuestaRadicadoDto.Compatibility.cs` en `MiApp.DTOs`.
+- [x] 9.3 Eliminar `CoreCompatibility.cs` en `MiApp.Models`.
+- [x] 9.4 Eliminar `CoreCompatibility.cs` en `MiApp.Repository`.
+- [x] 9.5 Eliminar `CoreCompatibility.cs` en `MiApp.Services`.
+- [x] 9.6 Validar que codigo activo no conserve `CoreCompatibility`, `*.Compatibility.cs` ni usings antiguos.
+- [x] 9.7 Ejecutar builds focales DTOs, Models, Repository, Services y API.
+- [x] 9.8 Actualizar documentacion tecnica existente con alcance, parametros, rutas, namespaces, pruebas y riesgos.
+- [x] 9.9 Mergear PRs satelite con GitHub Actions multi-repo PASS, sin bridge, sin editar workflows y sin bypass.

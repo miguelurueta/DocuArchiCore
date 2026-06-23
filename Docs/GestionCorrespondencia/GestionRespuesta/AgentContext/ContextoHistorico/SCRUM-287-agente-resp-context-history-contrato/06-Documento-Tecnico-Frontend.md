@@ -693,3 +693,31 @@ Uso esperado:
 | `MiApp.DTOs` | `DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalClassificationDto.cs` | Senales de clasificacion |
 | `MiApp.Services` | `Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextService.cs` | Validaciones, limites, estados y errores |
 
+
+## Actualizacion SCRUM-295 - Impacto Frontend
+
+SCRUM-295 no cambia el contrato HTTP de contexto historico ni las rutas consumidas por frontend. El cambio elimina wrappers internos de compatibilidad en backend y normaliza namespaces C# hacia las rutas `Core` finales.
+
+| Elemento frontend | Impacto |
+|---|---|
+| Ruta `POST api/GestionCorrespondencia/respuestas/contexto-historico` | Sin cambio |
+| Request JSON | Sin cambio |
+| Response JSON | Sin cambio |
+| Auth Bearer y claims | Sin cambio |
+| Estados `ready`, `partial`, `empty`, `stale`, `failed` | Sin cambio |
+| Manejo de warnings y limits | Sin cambio |
+| Acciones UI/E2E | No requiere ajuste por SCRUM-295 |
+
+### Evidencia Tecnica Para Frontend
+
+| Repo | Cambio | Consecuencia para UI |
+|---|---|---|
+| `MiApp.DTOs` | Eliminado `DocumentoAdjuntoRespuestaRadicadoDto.Compatibility.cs` | No afecta JSON; el DTO final sigue en `GestionRespuesta.Core`. |
+| `MiApp.Models` | Eliminado `CoreCompatibility.cs` | Sin impacto directo en UI. |
+| `MiApp.Repository` | Eliminado `CoreCompatibility.cs` | Sin impacto directo en UI. |
+| `MiApp.Services` | Eliminado `CoreCompatibility.cs` | Sin cambio de comportamiento esperado para endpoints. |
+| `DocuArchi.Api` | Verificado consumo de services finales | Endpoints siguen resolviendo DI con namespaces finales. |
+
+### Validacion Relevante Para Frontend
+
+Se ejecuto `dotnet build` de `DocuArchi.Api`, `MiApp.Services`, `MiApp.Repository`, `MiApp.DTOs` y `MiApp.Models` con resultado PASS. Como no se modifican rutas ni contratos JSON, el frontend debe mantener el consumo documentado en las secciones anteriores.
