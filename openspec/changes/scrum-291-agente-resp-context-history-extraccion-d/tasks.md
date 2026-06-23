@@ -10,7 +10,7 @@
 - [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
 - [ ] 2.3 Confirmar rutas destino antes de crear archivos.
 - [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/ContextoHistorico/SCRUM-000-resumen-del-asunto/.
 
 ## 3. Especificacion
 
@@ -29,7 +29,7 @@
 
 ## 5. Documentacion Tecnica
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/ContextoHistorico/SCRUM-000-resumen-del-asunto/.
 - [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
 - [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
 - [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
