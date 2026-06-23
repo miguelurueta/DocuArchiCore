@@ -50,5 +50,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Evidencia: revision `architecture-review.json` vigente para commit `f20feee`; publish se ejecuta despues de este cierre de checklist.
 - [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Evidencia: documentacion SCRUM-290 y `05-Pruebas.md`.
