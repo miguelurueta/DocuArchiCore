@@ -26,5 +26,30 @@ public sealed class RespuestaHistoricalContextDependencyInjectionTests
             x.ServiceType == typeof(IRespuestaHistoricalContextReadRepository)
             && x.ImplementationType == typeof(RespuestaHistoricalContextReadRepository)
             && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalContextIndexRepository)
+            && x.ImplementationType == typeof(RespuestaHistoricalContextIndexRepository)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalDocumentIndexRepository)
+            && x.ImplementationType == typeof(RespuestaHistoricalDocumentIndexRepository)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalContextEventRepository)
+            && x.ImplementationType == typeof(RespuestaHistoricalContextEventRepository)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalIndexOperationRepository)
+            && x.ImplementationType == typeof(RespuestaHistoricalIndexOperationRepository)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalContextCheckpointRepository)
+            && x.ImplementationType == typeof(RespuestaHistoricalContextCheckpointRepository)
+            && x.Lifetime == ServiceLifetime.Scoped);
     }
 }
