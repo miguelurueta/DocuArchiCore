@@ -71,7 +71,7 @@ GestionRespuesta/AgentContext/ContextoHistorico La documentacion tecnica debe in
 
 ## PR Composition Strategy
 
-Strategy: multi_repo_breaking_sequence
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
