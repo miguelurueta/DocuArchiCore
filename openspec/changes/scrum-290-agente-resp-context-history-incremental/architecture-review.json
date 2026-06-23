@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "change": "scrum-290-agente-resp-context-history-incremental",
+  "issueKey": "SCRUM-290",
+  "skill": "backend-architecture-review",
+  "status": "passed",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-06-23T20:23:00Z",
+  "commitSha": "f20feee",
+  "requiredE2E": false,
+  "e2eEvidence": "No aplica en este ticket: no se crea endpoint HTTP administrativo, worker ejecutable ni UI. El nucleo batch queda listo para host operativo futuro.",
+  "scope": {
+    "summary": "Implementacion incremental por lotes para contexto historico de respuestas, con fallback por ID, soporte por updated-at aprobado, reconciliacion por ventana y organizacion del caso de uso de consulta en carpeta Consulta.",
+    "repos": [
+      {
+        "name": "MiApp.Models",
+        "prs": ["https://github.com/miguelurueta/MiApp.Models/pull/85"],
+        "status": "merged"
+      },
+      {
+        "name": "MiApp.Repository",
+        "prs": ["https://github.com/miguelurueta/MiApp.Repository/pull/112"],
+        "status": "merged"
+      },
+      {
+        "name": "MiApp.Services",
+        "prs": [
+          "https://github.com/miguelurueta/MiApp.Services/pull/192",
+          "https://github.com/miguelurueta/MiApp.Services/pull/194"
+        ],
+        "status": "merged"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "prs": ["https://github.com/miguelurueta/DocuArchi.Api/pull/149"],
+        "status": "merged"
+      },
+      {
+        "name": "DocuArchiCore",
+        "prs": ["https://github.com/miguelurueta/DocuArchiCore/pull/383"],
+        "status": "in_review"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "openspec strict validation",
+      "command": "openspec.cmd validate scrum-290-agente-resp-context-history-incremental --strict",
+      "result": "passed"
+    },
+    {
+      "name": "incremental focal tests",
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"RespuestaHistoricalIncremental\"",
+      "result": "passed",
+      "evidence": "3/3 passed"
+    },
+    {
+      "name": "context/DI namespace tests",
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"RespuestaHistoricalContext\" /p:UseSharedCompilation=false",
+      "result": "passed",
+      "evidence": "7/7 passed"
+    },
+    {
+      "name": "MiApp.Services build",
+      "command": "dotnet build MiApp.Services.csproj /p:UseSharedCompilation=false",
+      "result": "passed",
+      "evidence": "warnings preexistentes"
+    },
+    {
+      "name": "DocuArchi.Api build",
+      "command": "dotnet build DocuArchi.Api.csproj /p:UseSharedCompilation=false",
+      "result": "passed",
+      "evidence": "warnings preexistentes"
+    }
+  ],
+  "validation": {
+    "apiAdministrativeScope": "No se crea API administrativa incremental.",
+    "dtoScope": "No se crean DTOs publicos nuevos para SCRUM-290.",
+    "dapperCrudEngine": "No se modifica DapperCrudEngine.",
+    "workflow": "No se modifica multirepo-backend-build.yml.",
+    "documentationRoute": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-290-agente-resp-context-history-incremental/"
+  },
+  "findings": [],
+  "observations": [
+    "Sin columna confiable updated-at, el modo queda declarado como by_id_plus_reconciliation con capacidad insert_only.",
+    "La deteccion completa por fecha solo se habilita con UPDATED_AT o FECHA_ACTUALIZACION_CONTEXTO aprobado.",
+    "El movimiento de consulta a ContextoHistorico/Consulta corrige deuda de ubicacion sin alterar contrato HTTP."
+  ]
+}

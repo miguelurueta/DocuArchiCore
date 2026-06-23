@@ -45,7 +45,7 @@
 ## 7. Revision Arquitectonica Antes De Publish
 
 - [x] 7.1 Ejecutar revision contra backend-architecture-review. Evidencia: revision arquitectonica sin hallazgos bloqueantes.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
+- [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json. Evidencia: `architecture-review.json` ligado al commit `f20feee`.
 - [x] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish. Evidencia: no hubo hallazgos bloqueantes.
 
 ## 8. Publicacion
