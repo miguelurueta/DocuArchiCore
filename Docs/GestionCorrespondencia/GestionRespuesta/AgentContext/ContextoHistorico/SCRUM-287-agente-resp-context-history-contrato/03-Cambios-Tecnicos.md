@@ -767,6 +767,17 @@ Resultado: sin coincidencias en codigo activo de los repos principales despues d
 
 Nota: una ejecucion paralela inicial produjo `CS2012` por lock de `MiApp.Repository.dll`. Se ejecuto `dotnet build-server shutdown` y se repitieron builds secuenciales de Repository y Services con resultado PASS.
 
+### Validacion GitHub Actions Multi-Repo
+
+| Orden | Repo | PR | Resultado | Observacion |
+|---|---|---|---|---|
+| 1 | `MiApp.Services` | https://github.com/miguelurueta/MiApp.Services/pull/190 | PASS y merged | Se elimino `Service/GestionCorrespondencia/GestionRespuesta/CoreCompatibility.cs`. |
+| 2 | `MiApp.Repository` | https://github.com/miguelurueta/MiApp.Repository/pull/109 | PASS y merged | Se re-ejecuto despues de actualizar `main` de Services; se elimino `Repositorio/GestionCorrespondencia/GestionRespuesta/CoreCompatibility.cs`. |
+| 3 | `MiApp.DTOs` | https://github.com/miguelurueta/MiApp.DTOs/pull/99 | PASS y merged | Se re-ejecuto despues de actualizar `main` de Repository; se elimino `DocumentoAdjuntoRespuestaRadicadoDto.Compatibility.cs`. |
+| 4 | `MiApp.Models` | https://github.com/miguelurueta/MiApp.Models/pull/81 | PASS y merged | Se re-ejecuto despues de actualizar `main` de Repository; se elimino `Models/GestionCorrespondencia/CoreCompatibility.cs`. |
+
+No se modifico `multirepo-backend-build.yml`, no se creo PR de puente, no se agregaron wrappers nuevos y no se uso force merge, admin bypass ni omision de validaciones.
+
 ### Riesgos Residuales
 
 - No hay cambio funcional esperado en endpoints ni contratos JSON.

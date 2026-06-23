@@ -63,3 +63,4 @@
 - [x] 9.6 Validar que codigo activo no conserve `CoreCompatibility`, `*.Compatibility.cs` ni usings antiguos.
 - [x] 9.7 Ejecutar builds focales DTOs, Models, Repository, Services y API.
 - [x] 9.8 Actualizar documentacion tecnica existente con alcance, parametros, rutas, namespaces, pruebas y riesgos.
+- [x] 9.9 Mergear PRs satelite con GitHub Actions multi-repo PASS, sin bridge, sin editar workflows y sin bypass.

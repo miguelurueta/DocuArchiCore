@@ -88,11 +88,13 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | bridge | repo_build | n/a | required |
-| 2 | MiApp.Models | bridge | repo_build | n/a | required |
-| 3 | MiApp.Repository | implementation | repo_build | MiApp.DTOs, MiApp.Models | required |
-| 4 | MiApp.Services | cleanup | repo_build | MiApp.Repository | required |
+| 1 | MiApp.Services | cleanup | repo_build | n/a | required |
+| 2 | MiApp.Repository | cleanup | repo_build | MiApp.Services main actualizado | required |
+| 3 | MiApp.DTOs | cleanup | repo_build | MiApp.Repository main actualizado | required |
+| 4 | MiApp.Models | cleanup | repo_build | MiApp.Repository main actualizado | required |
 | 5 | DocuArchiCore | final_integration | full_reconstruct | all previous | required |
+
+Execution note: no bridge PRs, compatibility wrappers, workflow edits or admin bypass were used. The sequence starts at `MiApp.Services` because deleting its wrapper is independent; after that `MiApp.Repository` validates against `main` without the services wrapper, and finally DTOs/Models validate after the repository wrapper has been removed from `main`.
 
 
 

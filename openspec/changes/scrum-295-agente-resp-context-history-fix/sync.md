@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-295`) to decide exact
 | DocuArchiCore | yes | documentation_and_orchestration | orquestador OpenSpec y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/379 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | elimina DTO de compatibilidad y mantiene contrato final en Core | done | https://github.com/miguelurueta/MiApp.DTOs/pull/99 | pending | in_review |
-| MiApp.Services | yes | implementation_required | elimina services/interfaces de compatibilidad y usa Core | done | https://github.com/miguelurueta/MiApp.Services/pull/190 | pending | in_review |
-| MiApp.Repository | yes | implementation_required | elimina repositories/interfaces de compatibilidad y usa Core | done | https://github.com/miguelurueta/MiApp.Repository/pull/109 | pending | in_review |
-| MiApp.Models | yes | implementation_required | elimina modelos de compatibilidad y mantiene modelos finales en Core | done | https://github.com/miguelurueta/MiApp.Models/pull/81 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | elimina DTO de compatibilidad y mantiene contrato final en Core | done | https://github.com/miguelurueta/MiApp.DTOs/pull/99 | pending | merged |
+| MiApp.Services | yes | implementation_required | elimina services/interfaces de compatibilidad y usa Core | done | https://github.com/miguelurueta/MiApp.Services/pull/190 | pending | merged |
+| MiApp.Repository | yes | implementation_required | elimina repositories/interfaces de compatibilidad y usa Core | done | https://github.com/miguelurueta/MiApp.Repository/pull/109 | pending | merged |
+| MiApp.Models | yes | implementation_required | elimina modelos de compatibilidad y mantiene modelos finales en Core | done | https://github.com/miguelurueta/MiApp.Models/pull/81 | pending | merged |
 
 ## Operating Rule
 
