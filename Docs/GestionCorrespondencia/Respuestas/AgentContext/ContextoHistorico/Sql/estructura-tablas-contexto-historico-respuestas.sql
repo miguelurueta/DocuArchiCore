@@ -74,7 +74,6 @@ CREATE TABLE IF NOT EXISTS ra_context_history_document_index (
     extraction_error_code VARCHAR(80) NULL,
     extraction_error_message VARCHAR(1000) NULL,
 
-    extracted_text MEDIUMTEXT NULL,
     summary_text MEDIUMTEXT NULL,
 
     fragments_json LONGTEXT NULL,
@@ -135,7 +134,7 @@ CREATE TABLE IF NOT EXISTS ra_context_history_document_fragment (
 
 CREATE TABLE IF NOT EXISTS ra_context_history_context_events (
     id BIGINT NOT NULL AUTO_INCREMENT,
-    operation_id VARCHAR(120) NULL,
+    operation_id VARCHAR(120) NOT NULL,
     event_type VARCHAR(80) NOT NULL,
     event_status VARCHAR(30) NOT NULL DEFAULT 'pending',
     tramite_documento VARCHAR(150) NULL,

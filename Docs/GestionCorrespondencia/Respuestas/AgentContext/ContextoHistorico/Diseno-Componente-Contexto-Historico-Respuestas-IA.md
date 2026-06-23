@@ -35,6 +35,19 @@ Por tanto, el diseno debe separar:
 - actualizacion incremental;
 - consumo rapido por agente.
 
+## Actualizacion SCRUM-288 - Persistencia base
+
+SCRUM-288 materializa la base de persistencia del read model con tablas `ra_context_history_*`, modelos internos y repositorios dedicados.
+
+Decisiones aplicadas:
+
+- `ra_context_history_document_index` no almacena texto documental completo; el indice conserva resumen, metadata y estado de extraccion.
+- Los fragmentos citables se almacenan en `ra_context_history_document_fragment` mediante `fragment_id` estable.
+- `operation_id` es obligatorio para eventos y operaciones, permitiendo correlacion de backfill, reindex, reconciliacion y reintentos.
+- `force=true` en operaciones administrativas exige `reason`.
+- La API mantiene delegacion a servicios y repositorios mediante DI; no se agrega SQL en controllers ni services.
+- La documentacion tecnica de detalle queda en `Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-288-agente-resp-context-history-persistencia/`.
+
 ## Fuentes de datos
 
 ### Fuente principal
