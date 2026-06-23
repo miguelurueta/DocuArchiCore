@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-291`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | no | no_code_change | no se crea API publica en SCRUM-291 | n/a | n/a | n/a | n_a |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/384 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | no | no_code_change | no se agregan DTOs publicos ni contratos API | n/a | n/a | n/a | n_a |
+| MiApp.Services | yes | implementation_required | servicio interno de extraccion documental en ContextoHistorico | pending | pending | pending | in_progress |
+| MiApp.Repository | yes | implementation_required | actualizacion controlada del indice documental historico por stable_source_id | pending | pending | pending | in_progress |
+| MiApp.Models | yes | implementation_required | modelos internos de opciones/resultados/estados de extraccion documental | pending | pending | pending | in_progress |
 
 ## Operating Rule
 
