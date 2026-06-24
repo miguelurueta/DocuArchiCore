@@ -1,22 +1,22 @@
 ## 1. Discovery
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-292 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
+- [x] 1.1 Revisar el issue Jira SCRUM-292 y confirmar alcance.
+- [x] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
 - [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
 
 ## 2. Validacion Arquitectonica Inicial
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/AgentContext/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
+- [x] 2.2 Confirmar repos impactados y responsabilidad por repo.
+- [x] 2.3 Confirmar rutas destino antes de crear archivos.
+- [x] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
+- [x] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/AgentContext/SCRUM-000-resumen-del-asunto/.
 
 ## 3. Especificacion
 
-- [ ] 3.1 Completar specs/jira-scrum-292/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Completar specs/jira-scrum-292/spec.md con requisitos finales.
+- [x] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
+- [x] 3.3 Verificar escenarios testables por requisito.
 
 ## 4. Implementacion Por Repo
 
@@ -29,10 +29,10 @@
 
 ## 5. Documentacion Tecnica
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/AgentContext/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/AgentContext/SCRUM-000-resumen-del-asunto/.
+- [x] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva. No aplica: SCRUM-292 no esta clasificado como FIX.
+- [x] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
+- [x] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
 
 ## 6. Pruebas
 
