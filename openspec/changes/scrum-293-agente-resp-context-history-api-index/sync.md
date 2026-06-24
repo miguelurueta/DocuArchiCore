@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-293`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | controller administrativo y DI modular | done | pending | pending | in_progress |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/151 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/386 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | DTOs HTTP administrativos de indexacion | done | pending | pending | in_progress |
-| MiApp.Services | yes | implementation_required | fachada administrativa de orquestacion | done | pending | pending | in_progress |
-| MiApp.Repository | yes | implementation_required | consultas operativas acotadas | done | pending | pending | in_progress |
-| MiApp.Models | yes | no_code_change | modelos operativos existentes reutilizados sin diff | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/102 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/196 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/114 | pending | in_review |
+| MiApp.Models | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
 
 ## Operating Rule
 
