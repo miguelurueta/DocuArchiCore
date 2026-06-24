@@ -1,6 +1,9 @@
 using DocuArchi.Api.Infrastructure.DependencyInjection;
 using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Backfill;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Consulta;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Incremental;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Indexacion;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
@@ -23,8 +26,33 @@ public sealed class RespuestaHistoricalContextDependencyInjectionTests
             && x.Lifetime == ServiceLifetime.Scoped);
 
         Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalContextIndexacionAdminService)
+            && x.ImplementationType == typeof(RespuestaHistoricalContextIndexacionAdminService)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalBackfillService)
+            && x.ImplementationType == typeof(RespuestaHistoricalBackfillService)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalIncrementalService)
+            && x.ImplementationType == typeof(RespuestaHistoricalIncrementalService)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
             x.ServiceType == typeof(IRespuestaHistoricalContextReadRepository)
             && x.ImplementationType == typeof(RespuestaHistoricalContextReadRepository)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalBackfillSourceRepository)
+            && x.ImplementationType == typeof(RespuestaHistoricalBackfillSourceRepository)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalIncrementalSourceRepository)
+            && x.ImplementationType == typeof(RespuestaHistoricalIncrementalSourceRepository)
             && x.Lifetime == ServiceLifetime.Scoped);
 
         Assert.Contains(services, x =>
