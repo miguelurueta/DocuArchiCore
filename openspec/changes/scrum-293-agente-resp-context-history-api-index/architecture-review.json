@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-293-agente-resp-context-history-api-index",
+  "issueKey": "SCRUM-293",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-24T22:18:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "04db9ae5291fb4c19f7614a489585b21f1264985",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "PREEXISTING_WARNINGS",
+      "message": "El build integrado queda en 0 errores; los warnings restantes pertenecen a codigo existente fuera de SCRUM-293.",
+      "evidence": "dotnet build DocuArchi.Api.csproj --no-restore PASS; warnings nuevos del controller SCRUM-293 corregidos antes de publish."
+    },
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "LOCAL_LAUNCHSETTINGS_INVALID",
+      "message": "api:run por launch profile falla por launchSettings.json local invalido; Swagger valida correctamente con URL explicita.",
+      "evidence": "npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -ValidateOnly -Output json -Urls http://localhost:5023 PASS."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "RUN_SCRUM293_LIVE_E2E=1 node Tools/e2e-agent/test/scrum293ContextHistoryIndexacion.live.e2e.test.js PASS; 7 pasos: estado, backfill dry-run, backfill real, reindexar, reconciliar dry-run, reconciliar real y reintentar fallidos; valida AppResponses y no expone payload sensible.",
+  "checks": [
+    {
+      "command": "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore",
+      "status": "PASS",
+      "summary": "0 errores; warnings restantes preexistentes fuera de SCRUM-293."
+    },
+    {
+      "command": "dotnet test D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RespuestaHistorical\"",
+      "status": "PASS",
+      "summary": "17/17 pruebas focales superadas."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -ValidateOnly -Output json -Urls http://localhost:5023",
+      "status": "PASS",
+      "summary": "swaggerValidated=true."
+    },
+    {
+      "command": "opsxj:test-prompt-review prompts 11 y 12",
+      "status": "PASS",
+      "summary": "Prompts operativos de permisos y E2E full pipeline validados."
+    }
+  ],
+  "layerReview": {
+    "api": "Controller nuevo en DocuArchi.Api, con [Authorize], AppResponses<T>, validacion de claims, permisos tecnicos y delegacion a service.",
+    "dtos": "Contratos request/response en MiApp.DTOs sin logica de negocio.",
+    "services": "Orquestacion administrativa en MiApp.Services; no contiene SQL directo.",
+    "repositories": "Persistencia acotada a MiApp.Repository; consultas parametrizadas y reglas de ubicacion documental segun contexto historico.",
+    "di": "Registro en extension method modular existente, no en Program.cs.",
+    "docs": "OpenSpec, documentacion tecnica, prompts, SQL de permisos y E2E quedan bajo rutas funcionales de contexto historico."
+  }
+}
