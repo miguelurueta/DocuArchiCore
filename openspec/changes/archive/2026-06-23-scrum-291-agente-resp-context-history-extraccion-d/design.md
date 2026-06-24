@@ -254,7 +254,7 @@ Entregar:
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -263,12 +263,15 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/384
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | full_reconstruct | none | https://github.com/miguelurueta/MiApp.Models/pull/86 merged |
+| 2 | MiApp.Repository | implementation | full_reconstruct | MiApp.Models | https://github.com/miguelurueta/MiApp.Repository/pull/113 merged |
+| 3 | MiApp.Services | implementation | full_reconstruct | MiApp.Models, MiApp.Repository | https://github.com/miguelurueta/MiApp.Services/pull/195 merged |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services | https://github.com/miguelurueta/DocuArchiCore/pull/384 merged |
