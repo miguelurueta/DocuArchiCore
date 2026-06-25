@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-296-agente-resp-context-history-permisos-ope",
+  "issueKey": "SCRUM-296",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-25T00:00:00.0000000Z",
+  "reviewedBy": "Codex",
+  "commitSha": "ca571fbf79613f91ea85b2e5f176645f509bce3a",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "status": "blocked_by_environment",
+    "reason": "La E2E viva con permiso real requiere aplicar el SQL de SCRUM-296, activar UTIL_GCOR_CTX_HIST_INDEX_OPERAR=1 en el perfil del usuario E2E y hacer login nuevo para emitir perm=gcor.ctxhist.index.operar.",
+    "coveredBy": [
+      {
+        "type": "build",
+        "command": "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore",
+        "result": "PASS"
+      },
+      {
+        "type": "unit",
+        "command": "dotnet test D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RespuestaHistoricalIndexacionPermissionTests\"",
+        "result": "PASS 14 tests"
+      },
+      {
+        "type": "e2e-runner-syntax",
+        "command": "node --check D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\test\\scrum293ContextHistoryIndexacion.live.e2e.test.js",
+        "result": "PASS"
+      },
+      {
+        "type": "openspec",
+        "command": "openspec.cmd validate scrum-296-agente-resp-context-history-permisos-ope --strict",
+        "result": "PASS"
+      }
+    ]
+  }
+}
