@@ -14,6 +14,7 @@ Esta prueba no usa servidor simulado. Hace login real, obtiene JWT real y llama 
 
 ```text
 Tools/e2e-agent/test/scrum293ContextHistoryIndexacion.live.e2e.test.js
+Tools/e2e-agent/test/scrum293ContextHistoryFullPipeline.live.e2e.test.js
 ```
 
 ## Prerrequisitos
@@ -46,9 +47,10 @@ $env:E2E_DEFAULT_ALIAS='DA'
 $env:SCRUM293_FROM_ID='1'
 $env:SCRUM293_TO_ID='14'
 $env:SCRUM293_REINDEX_ID='14'
+$env:SCRUM293_DOC_EXTRACTION_ID='615'
 $env:SCRUM293_REQUIRED_PERMISSION='gcor.ctxhist.index.operar'
 
-node .\test\scrum293ContextHistoryIndexacion.live.e2e.test.js
+node .\test\scrum293ContextHistoryFullPipeline.live.e2e.test.js
 ```
 
 Opcional si la API no usa la URL de `config.local.json`:
@@ -90,14 +92,21 @@ Esta emulacion existe para ejecutar la prueba real antes de asignar el permiso e
 5. `POST /reindexar` con `idRespuestaRadicado=14`.
 6. `POST /reconciliar` con rango `1..14` y `dryRun=true`.
 7. `POST /reconciliar` con rango `1..14` y `dryRun=false`.
-8. `GET /estado`.
-9. `POST /reintentar-fallidos` con `maxRegistros=1`.
+8. `GET /estado` con filtros por rango.
+9. `POST /extraer-documentos` con `idRespuestaRadicado=SCRUM293_DOC_EXTRACTION_ID`.
+10. `GET /estado` por respuesta y validacion de `documentosPendientes=0`.
+11. `POST /reintentar-fallidos` con `maxRegistros=1`.
+12. `POST /reintentar-fallidos` con `scope=document_extraction`.
 
 ## Validaciones
 
 - Todos los pasos deben retornar HTTP 2xx.
 - Todos los pasos deben cumplir `AppResponses<T>`.
 - Operaciones mutables deben retornar `operationId`.
+- `extraer-documentos` debe retornar `operationId`.
+- Despues de `extraer-documentos` con `dryRun=false`, los documentos seleccionados no deben quedar en `pending`.
+- Si hay TXT/PDF extraible, debe existir `ready` y `fragmentCount > 0`.
+- Si todos los documentos son imagenes o formatos no soportados, se valida `pending_ocr` o `unsupported` sin fragmentos.
 - No debe aparecer contenido sensible en payloads:
   - tokens
   - passwords
@@ -129,4 +138,12 @@ El SQL y la documentacion final de permisos estan en:
 ```text
 Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql
 Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Permisos-Indexacion-Contexto-Historico.md
+```
+
+## Referencia SCRUM-297
+
+La documentacion tecnica de extraccion documental operativa queda en:
+
+```text
+Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-297-agente-resp-context-history-extraccion-operativa/
 ```

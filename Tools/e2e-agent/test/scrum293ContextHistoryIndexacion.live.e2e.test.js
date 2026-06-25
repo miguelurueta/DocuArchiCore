@@ -1,8 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const path = require('node:path');
-const fs = require('node:fs');
-const crypto = require('node:crypto');
 const { login } = require('../src/auth');
 const { loadConfig } = require('../src/config');
 const { createHttpClient } = require('../src/httpClient');
@@ -13,10 +11,10 @@ const DEFAULT_ALIAS = process.env.E2E_DEFAULT_ALIAS || 'DA';
 const FROM_ID = Number(process.env.SCRUM293_FROM_ID || 1);
 const TO_ID = Number(process.env.SCRUM293_TO_ID || 14);
 const REINDEX_ID = Number(process.env.SCRUM293_REINDEX_ID || TO_ID);
+const DOC_EXTRACTION_ID = Number(process.env.SCRUM293_DOC_EXTRACTION_ID || REINDEX_ID);
 const RETRY_ERROR_CODE = process.env.SCRUM293_RETRY_ERROR_CODE || 'DOCUMENT_EXTRACTION_FAILED';
 const REQUIRED_PERMISSION = process.env.SCRUM293_REQUIRED_PERMISSION || 'gcor.ctxhist.index.operar';
-const EMULATE_PERMISSION = process.env.SCRUM293_EMULATE_PERMISSION === '1';
-const EMULATED_PERM = process.env.SCRUM293_EMULATED_PERM || REQUIRED_PERMISSION;
+const EXPECT_PENDING_OCR = process.env.SCRUM293_EXPECT_PENDING_OCR !== '0';
 
 function loadLiveConfig() {
   const configPath = process.env.E2E_CONFIG
@@ -81,115 +79,6 @@ function decodeJwtPayload(token) {
 
   const payload = parts[1].replace(/-/g, '+').replace(/_/g, '/');
   return JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
-}
-
-function base64UrlJson(value) {
-  return Buffer.from(JSON.stringify(value), 'utf8').toString('base64url');
-}
-
-function stripJsonLineComments(text) {
-  let result = '';
-  let inString = false;
-  let escaped = false;
-
-  for (let i = 0; i < text.length; i += 1) {
-    const current = text[i];
-    const next = text[i + 1];
-
-    if (!inString && current === '/' && next === '/') {
-      while (i < text.length && text[i] !== '\n') {
-        i += 1;
-      }
-      result += '\n';
-      continue;
-    }
-
-    result += current;
-
-    if (escaped) {
-      escaped = false;
-      continue;
-    }
-
-    if (current === '\\') {
-      escaped = true;
-      continue;
-    }
-
-    if (current === '"') {
-      inString = !inString;
-    }
-  }
-
-  return result;
-}
-
-function readJwtSettingsFromApi() {
-  const appSettingsPath = process.env.SCRUM293_JWT_APPSETTINGS
-    || path.resolve(__dirname, '..', '..', '..', '..', 'DocuArchi.Api', 'appsettings.json');
-
-  if (!fs.existsSync(appSettingsPath)) {
-    return {};
-  }
-
-  const rawSettings = stripJsonLineComments(fs.readFileSync(appSettingsPath, 'utf8'))
-    .replace(/,\s*([}\]])/g, '$1');
-  const appSettings = JSON.parse(rawSettings);
-  return {
-    key: appSettings?.Jwt?.Key,
-    issuer: appSettings?.Jwt?.Issuer,
-    audience: appSettings?.Jwt?.Audience
-  };
-}
-
-function loadJwtSettings() {
-  const fileSettings = readJwtSettingsFromApi();
-  return {
-    key: process.env.SCRUM293_JWT_KEY || fileSettings.key,
-    issuer: process.env.SCRUM293_JWT_ISSUER || fileSettings.issuer,
-    audience: process.env.SCRUM293_JWT_AUDIENCE || fileSettings.audience
-  };
-}
-
-function normalizeArray(value) {
-  if (Array.isArray(value)) {
-    return value.map(String);
-  }
-
-  if (value == null) {
-    return [];
-  }
-
-  return [String(value)];
-}
-
-function createEmulatedPermissionToken(originalToken) {
-  const jwtSettings = loadJwtSettings();
-  assert.ok(jwtSettings.key, 'SCRUM293_JWT_KEY requerido para emular permiso');
-
-  const payload = decodeJwtPayload(originalToken);
-  const now = Math.floor(Date.now() / 1000);
-  const perms = new Set(normalizeArray(payload.perm));
-  perms.add(EMULATED_PERM);
-
-  const emulatedPayload = {
-    ...payload,
-    iss: jwtSettings.issuer || payload.iss,
-    aud: jwtSettings.audience || payload.aud,
-    iat: now,
-    nbf: now - 5,
-    exp: now + Number(process.env.SCRUM293_EMULATED_TOKEN_SECONDS || 3600),
-    perm: [...perms]
-  };
-
-  const header = { alg: 'HS256', typ: 'JWT' };
-  const signingInput = `${base64UrlJson(header)}.${base64UrlJson(emulatedPayload)}`;
-  const signature = crypto
-    .createHmac('sha256', jwtSettings.key)
-    .update(signingInput)
-    .digest('base64url');
-
-  return `${signingInput}.${signature}`;
 }
 
 function extractPermissions(token) {
@@ -303,15 +192,60 @@ function livePlan() {
       {
         name: 'estado-despues-operaciones',
         method: 'GET',
-        path: `${base}/estado`,
+        path: `${base}/estado?desdeIdRespuestaRadicado=${FROM_ID}&hastaIdRespuestaRadicado=${TO_ID}&maxDocumentos=20`,
         requiresAuth: true,
         save: {
           fallidosFinales: ['data.fallidos', 'data.Fallidos'],
-          checkpointFinal: ['data.ultimoCheckpoint.current', 'data.UltimoCheckpoint.Current']
+          checkpointFinal: ['data.ultimoCheckpoint.current', 'data.UltimoCheckpoint.Current'],
+          documentosPendientesAntesExtraccion: ['data.documentosPendientes', 'data.DocumentosPendientes'],
+          documentosFallidosAntesExtraccion: ['data.documentosFallidos', 'data.DocumentosFallidos']
         }
       },
       {
-        name: 'reintento-fallidos-real-limitado',
+        name: 'extraccion-documental-respuesta-real',
+        method: 'POST',
+        path: `${base}/extraer-documentos`,
+        mutating: true,
+        requiresAuth: true,
+        body: {
+          idRespuestaRadicado: DOC_EXTRACTION_ID,
+          estados: ['pending', 'failed', 'ready', 'unsupported', 'pending_ocr', 'skipped_duplicate'],
+          maxDocumentos: 20,
+          batchSize: 20,
+          maxFileBytes: 10485760,
+          maxExtractedChars: 120000,
+          fragmentMaxChars: 2000,
+          maxFragments: 80,
+          dryRun: false,
+          force: true,
+          reason: `${reasonPrefix} extraccion documental id=${DOC_EXTRACTION_ID}`
+        },
+        save: {
+          documentExtractionOperationId: ['data.operationId', 'data.OperationId'],
+          documentExtractionProcessed: ['data.processed', 'data.Processed'],
+          documentExtractionReady: ['data.ready', 'data.Ready'],
+          documentExtractionPendingOcr: ['data.pendingOcr', 'data.PendingOcr'],
+          documentExtractionUnsupported: ['data.unsupported', 'data.Unsupported'],
+          documentExtractionFailed: ['data.failed', 'data.Failed'],
+          documentExtractionSkipped: ['data.skipped', 'data.Skipped'],
+          documentExtractionFragments: ['data.fragmentCount', 'data.FragmentCount']
+        }
+      },
+      {
+        name: 'estado-documental-despues-extraccion',
+        method: 'GET',
+        path: `${base}/estado?idRespuestaRadicado=${DOC_EXTRACTION_ID}&maxDocumentos=20`,
+        requiresAuth: true,
+        save: {
+          documentosPendientesDespuesExtraccion: ['data.documentosPendientes', 'data.DocumentosPendientes'],
+          documentosListosDespuesExtraccion: ['data.documentosListos', 'data.DocumentosListos'],
+          documentosPendientesOcrDespuesExtraccion: ['data.documentosPendientesOcr', 'data.DocumentosPendientesOcr'],
+          fragmentosDespuesExtraccion: ['data.fragmentos', 'data.Fragmentos'],
+          fragmentosPersistidosDespuesExtraccion: ['data.fragmentosPersistidos', 'data.FragmentosPersistidos']
+        }
+      },
+      {
+        name: 'reintento-fallidos-indexacion-real-limitado',
         method: 'POST',
         path: `${base}/reintentar-fallidos`,
         mutating: true,
@@ -325,6 +259,24 @@ function livePlan() {
         save: {
           retryOperationId: ['data.operationId', 'data.OperationId']
         }
+      },
+      {
+        name: 'reintento-fallidos-extraccion-documental-real-limitado',
+        method: 'POST',
+        path: `${base}/reintentar-fallidos`,
+        mutating: true,
+        requiresAuth: true,
+        body: {
+          scope: 'document_extraction',
+          desdeIdRespuestaRadicado: DOC_EXTRACTION_ID,
+          hastaIdRespuestaRadicado: DOC_EXTRACTION_ID,
+          maxRegistros: 1,
+          force: false,
+          reason: `${reasonPrefix} reintento extraccion documental`
+        },
+        save: {
+          retryDocumentExtractionOperationId: ['data.operationId', 'data.OperationId']
+        }
       }
     ],
     missingInputs: []
@@ -336,18 +288,18 @@ test('SCRUM-293 E2E live contra DocuArchi.Api y alias DA', { skip: RUN_LIVE ? fa
   assert.ok(FROM_ID > 0, 'SCRUM293_FROM_ID debe ser mayor que cero');
   assert.ok(TO_ID >= FROM_ID, 'SCRUM293_TO_ID debe ser mayor o igual a SCRUM293_FROM_ID');
   assert.ok(REINDEX_ID >= FROM_ID && REINDEX_ID <= TO_ID, 'SCRUM293_REINDEX_ID debe estar dentro del rango');
+  assert.ok(DOC_EXTRACTION_ID > 0, 'SCRUM293_DOC_EXTRACTION_ID debe ser mayor que cero');
 
   const config = loadLiveConfig();
   const httpClient = createHttpClient(config);
   const loginResult = await login(config, httpClient);
   assert.ok(loginResult.token, 'login debe retornar token');
-  const token = EMULATE_PERMISSION
-    ? createEmulatedPermissionToken(loginResult.token)
-    : loginResult.token;
+  const token = loginResult.token;
   const permissions = extractPermissions(token);
   assert.ok(
     permissions.includes(REQUIRED_PERMISSION),
-    `JWT debe contener perm=${REQUIRED_PERMISSION}. Permisos actuales: ${permissions.length}.`
+    `JWT real emitido por login debe contener perm=${REQUIRED_PERMISSION}. Permisos actuales: ${permissions.length}. ` +
+      'No use emulacion: active el permiso en base de datos y haga login nuevo.'
   );
 
   const result = await runFlow({
@@ -372,7 +324,7 @@ test('SCRUM-293 E2E live contra DocuArchi.Api y alias DA', { skip: RUN_LIVE ? fa
       executedSteps: result.executedSteps
     }, null, 2)
   );
-  assert.equal(result.executedSteps.length, 7);
+  assert.equal(result.executedSteps.length, 10);
   for (const step of result.executedSteps) {
     assertAppResponseStep(step);
     assertNoSensitivePayload(step);
@@ -383,4 +335,52 @@ test('SCRUM-293 E2E live contra DocuArchi.Api y alias DA', { skip: RUN_LIVE ? fa
   assert.ok(result.context.reconcileDryRunOperationId, 'reconciliacion dryRun debe retornar operationId');
   assert.ok(result.context.reconcileOperationId, 'reconciliacion efectiva debe retornar operationId');
   assert.ok(result.context.retryOperationId, 'reintento debe retornar operationId');
+  assert.ok(result.context.documentExtractionOperationId, 'extraccion documental debe retornar operationId');
+  assert.ok(result.context.retryDocumentExtractionOperationId, 'reintento documental debe retornar operationId');
+  assert.ok(
+    Number(result.context.documentExtractionProcessed || 0) > 0,
+    'extraer-documentos debe procesar documentos reales en la corrida live'
+  );
+  assert.ok(
+    Number(result.context.documentExtractionReady || 0) > 0,
+    'la corrida live debe dejar al menos un documento real en ready'
+  );
+  if (EXPECT_PENDING_OCR) {
+    assert.ok(
+      Number(result.context.documentExtractionPendingOcr || 0) > 0,
+      'la corrida live debe marcar texto ilegible o digitalizado como pending_ocr'
+    );
+  }
+  assert.equal(
+    Number(result.context.documentExtractionFailed || 0),
+    0,
+    'la corrida live no debe dejar documentos reales en failed'
+  );
+  assert.ok(
+    Number(result.context.documentExtractionFragments || 0) > 0,
+    'documentos ready deben generar fragmentos reales'
+  );
+  assert.ok(
+    Number(result.context.documentosListosDespuesExtraccion || 0) > 0,
+    'estado posterior debe reportar documentos ready'
+  );
+  if (EXPECT_PENDING_OCR) {
+    assert.ok(
+      Number(result.context.documentosPendientesOcrDespuesExtraccion || 0) > 0,
+      'estado posterior debe reportar documentos pendientes de OCR'
+    );
+  }
+  assert.ok(
+    Number(result.context.fragmentosDespuesExtraccion || 0) > 0,
+    'estado posterior debe reportar fragmentos persistidos'
+  );
+  assert.ok(
+    Number(result.context.fragmentosPersistidosDespuesExtraccion || 0) > 0,
+    'estado posterior debe confirmar filas reales en ra_context_history_document_fragment'
+  );
+  assert.equal(
+    Number(result.context.documentosPendientesDespuesExtraccion || 0),
+    0,
+    'extraer-documentos no debe dejar documentos seleccionados en pending'
+  );
 });

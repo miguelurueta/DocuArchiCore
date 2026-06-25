@@ -142,6 +142,70 @@ public sealed class RespuestaHistoricalDocumentExtractionServiceTests : IDisposa
             Times.Never);
     }
 
+    [Fact]
+    public async Task RunBatchAsync_CuandoTextoExtraidoEsIlegible_DejaPendienteOcrSinFragmentos()
+    {
+        var stableSourceId = "historico:principal:10:gab:15416";
+        var finalFolder = Path.Combine(_tempRoot, "gab2", "00015");
+        Directory.CreateDirectory(finalFolder);
+        File.WriteAllText(Path.Combine(finalFolder, "DIG00015416.txt"), string.Concat(Enumerable.Repeat("ï¡ï¢ï£ï¤ï¥ï¦ ", 40)));
+
+        var documentIndex = BuildDocumentIndex(stableSourceId);
+        documentIndex
+            .Setup(x => x.CountFragmentsByDocumentContextIdsAsync(
+                It.Is<IReadOnlyCollection<long>>(ids => ids.Contains(123)),
+                "DA",
+                "req-low-quality"))
+            .ReturnsAsync(Success(1, "success", "req"));
+        var events = BuildEventRepository();
+        var service = CreateService(
+            documentIndex: documentIndex,
+            events: events,
+            operations: BuildOperationRepository(),
+            locationRepository: BuildLocationRepository(15416, disco: 2, carpeta: 15, paginas: 1).Object,
+            routeRepository: BuildRouteRepository(Route(_tempRoot, orden: 1, id: 10)).Object);
+
+        var result = await service.RunBatchAsync(new RespuestaHistoricalDocumentExtractionOptions
+        {
+            DefaultDbAlias = "DA",
+            RequestId = "req-low-quality",
+            OperationId = "op-low-quality",
+            Documents = [new() { StableSourceId = stableSourceId }]
+        });
+
+        Assert.True(result.success);
+        Assert.Equal(1, result.data.PendingOcrCount);
+        Assert.Equal(0, result.data.ReadyCount);
+        Assert.Equal(RespuestaHistoricalDocumentExtractionStatuses.PendingOcr, result.data.Items[0].ExtractionStatus);
+        Assert.Equal("CTX_HIST_DOC_LOW_TEXT_QUALITY", result.data.Items[0].ErrorCode);
+        Assert.Equal(0, result.data.Items[0].FragmentCount);
+        documentIndex.Verify(
+            x => x.UpdateExtractionAsync(
+                It.Is<RespuestaHistoricalDocumentIndexRecord>(r =>
+                    r.extraction_status == RespuestaHistoricalDocumentExtractionStatuses.PendingOcr
+                    && r.extraction_error_code == "CTX_HIST_DOC_LOW_TEXT_QUALITY"
+                    && r.fragment_count == 0
+                    && string.IsNullOrWhiteSpace(r.fragments_json)),
+                "DA",
+                "req-low-quality"),
+            Times.Once);
+        documentIndex.Verify(
+            x => x.InsertFragmentAsync(It.IsAny<RespuestaHistoricalDocumentFragmentRecord>(), It.IsAny<string>(), It.IsAny<string>()),
+            Times.Never);
+        documentIndex.Verify(
+            x => x.DeleteFragmentsByDocumentContextIdAsync(123, "DA", "req-low-quality"),
+            Times.Once);
+        events.Verify(
+            x => x.InsertAsync(
+                It.Is<RespuestaHistoricalContextEventRecord>(r =>
+                    r.event_type == "document_extraction"
+                    && r.event_status == RespuestaHistoricalDocumentExtractionStatuses.PendingOcr
+                    && r.error_code == "CTX_HIST_DOC_LOW_TEXT_QUALITY"),
+                "DA",
+                "req-low-quality"),
+            Times.Once);
+    }
+
     public void Dispose()
     {
         if (Directory.Exists(_tempRoot))
@@ -196,6 +260,12 @@ public sealed class RespuestaHistoricalDocumentExtractionServiceTests : IDisposa
             .ReturnsAsync(Success(1, "success", "req"));
         repository
             .Setup(x => x.InsertFragmentAsync(It.IsAny<RespuestaHistoricalDocumentFragmentRecord>(), "DA", It.IsAny<string>()))
+            .ReturnsAsync(Success(1, "success", "req"));
+        repository
+            .Setup(x => x.CountFragmentsByDocumentContextIdsAsync(It.IsAny<IReadOnlyCollection<long>>(), "DA", It.IsAny<string>()))
+            .ReturnsAsync(Success(0, "success", "req"));
+        repository
+            .Setup(x => x.DeleteFragmentsByDocumentContextIdAsync(It.IsAny<long>(), "DA", It.IsAny<string>()))
             .ReturnsAsync(Success(1, "success", "req"));
         return repository;
     }

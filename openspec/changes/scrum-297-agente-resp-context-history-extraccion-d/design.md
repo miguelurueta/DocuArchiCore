@@ -191,7 +191,7 @@ DocuArchiCore/Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistor
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -200,12 +200,12 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR https://github.com/miguelurueta/DocuArchiCore/pull/388
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OpenSpec validation, backend architecture review, documentation review, focused build/tests and live E2E evidence |

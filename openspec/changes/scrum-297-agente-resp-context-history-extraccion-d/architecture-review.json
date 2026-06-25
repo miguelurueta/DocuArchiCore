@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-297-agente-resp-context-history-extraccion-d",
+  "issueKey": "SCRUM-297",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-25T14:45:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "6bf3c14de84c3175b4c7f5525779cb1b1166781d",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "DOCUMENTATION_COMPLETED",
+      "message": "La documentacion tecnica SCRUM-297 fue completada contra el estandar backend-architecture-review para API/proceso end-to-end.",
+      "evidence": "Carpeta Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-297-agente-resp-context-history-extraccion-operativa contiene 01-09, SQL adicional y Diagramas/ con Mermaid."
+    },
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "JWT_REAL_E2E",
+      "message": "El E2E live ya no usa permisos hardcodeados ni tokens firmados localmente.",
+      "evidence": "Tools/e2e-agent/test/scrum293ContextHistoryIndexacion.live.e2e.test.js valida perm=gcor.ctxhist.index.operar desde el JWT real emitido por login."
+    },
+    {
+      "severity": "warning",
+      "blocking": false,
+      "code": "LOCAL_EVENTLOG_PERMISSION",
+      "message": "En ejecucion local, DocuArchi.Api puede fallar al escribir Windows EventLog sin permisos.",
+      "evidence": "La corrida live se ejecuto con Logging__EventLog__LogLevel__Default=None y ASPNETCORE_ENVIRONMENT=Development; no afecta el contrato de la API."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "RUN_SCRUM293_LIVE_E2E=1 con SCRUM293_DOC_EXTRACTION_ID=615 PASS usando JWT real; RUN_SCRUM293_LIVE_E2E=1 con SCRUM293_DOC_EXTRACTION_ID=573 y SCRUM293_EXPECT_PENDING_OCR=0 PASS usando JWT real.",
+  "checks": [
+    {
+      "command": "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore",
+      "status": "PASS",
+      "summary": "0 errores; warnings existentes."
+    },
+    {
+      "command": "dotnet test D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"RespuestaHistoricalDocumentExtractionServiceTests\"",
+      "status": "PASS",
+      "summary": "4/4 pruebas focales del extractor superadas."
+    },
+    {
+      "command": "node Tools/e2e-agent/test/scrum293ContextHistoryFullPipeline.live.e2e.test.js",
+      "status": "PASS",
+      "summary": "E2E live full pipeline contra API y BD reales, con JWT real y permiso gcor.ctxhist.index.operar."
+    },
+    {
+      "command": "openspec.cmd status --change scrum-297-agente-resp-context-history-extraccion-d --json",
+      "status": "PASS",
+      "summary": "OpenSpec artifacts completos; PostHog telemetry fallo por red restringida sin afectar salida."
+    }
+  ],
+  "layerReview": {
+    "api": "La frontera HTTP queda en DocuArchi.Api y delega a servicios; las pruebas live validan claims y permiso real.",
+    "dtos": "Los contratos administrativos documentados pertenecen a MiApp.DTOs y no exponen paths, bytes, URLs ni texto documental completo.",
+    "services": "La orquestacion operativa queda en MiApp.Services y reutiliza IRespuestaHistoricalDocumentExtractionService.",
+    "repositories": "La persistencia se mantiene en MiApp.Repository y las consultas documentadas operan sobre ra_context_history_*.",
+    "di": "La composicion del modulo se documenta como extension method modular, no registro directo en Program.cs.",
+    "tests": "Build, pruebas focales y E2E real quedan documentados; la variante 573 cubre datasets sin pending_ocr.",
+    "docs": "La documentacion tecnica ahora incluye requerimientos, cambios, funciones, contratos API, frontend, pruebas, observabilidad, riesgos, SQL y diagramas."
+  },
+  "verdict": "approved_with_non_blocking_observations"
+}

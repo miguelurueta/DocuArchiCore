@@ -58,7 +58,8 @@ function createScrum293Server() {
 
   const server = http.createServer(async (req, res) => {
     try {
-      const path = req.url;
+      const path = req.url.split('?')[0];
+      const query = new URL(req.url, 'http://127.0.0.1').searchParams;
       const method = req.method;
       const requestId = req.headers['x-request-id'] || 'scrum-293-e2e';
 
@@ -163,7 +164,7 @@ function createScrum293Server() {
       }
 
       if (method === 'GET' && path === `${base}/estado`) {
-        calls.push({ method, path, body: null });
+        calls.push({ method, path, query: Object.fromEntries(query.entries()), body: null });
         jsonResponse(res, 200, appResponse({
           requestId,
           data: {
@@ -178,7 +179,61 @@ function createScrum293Server() {
             lagIndexacion: '2026-06-24T00:00:00.000Z',
             duracionPromedioMsPorLote: 25,
             recentOperations: [],
-            recentSanitizedErrors: ['DOCUMENT_EXTRACTION_FAILED']
+            recentSanitizedErrors: ['DOCUMENT_EXTRACTION_FAILED'],
+            documentos: 2,
+            documentosPendientes: query.has('idRespuestaRadicado') ? 0 : 2,
+            documentosListos: query.has('idRespuestaRadicado') ? 1 : 0,
+            documentosFallidos: 0,
+            documentosPendientesOcr: 1,
+            documentosNoSoportados: 0,
+            documentosOmitidos: 0,
+            fragmentos: query.has('idRespuestaRadicado') ? 2 : 0,
+            documentosPorEstado: query.has('idRespuestaRadicado')
+              ? [{ estado: 'ready', total: 1 }, { estado: 'pending_ocr', total: 1 }]
+              : [{ estado: 'pending', total: 2 }]
+          }
+        }));
+        return;
+      }
+
+      if (method === 'POST' && path === `${base}/extraer-documentos`) {
+        const body = await readJson(req);
+        calls.push({ method, path, body });
+        assert.equal(body.idRespuestaRadicado, 102);
+        assert.equal(body.maxDocumentos, 20);
+        assert.equal(body.batchSize, 20);
+        assert.equal(body.dryRun, false);
+        assert.equal(body.force, false);
+        jsonResponse(res, 200, appResponse({
+          requestId,
+          data: {
+            requestId,
+            operationId: 'ctx-hist-index-doc-extract-e2e',
+            status: 'completed',
+            mode: 'document_extraction',
+            dryRun: false,
+            force: false,
+            requested: 2,
+            processed: 2,
+            ready: 1,
+            pendingOcr: 1,
+            unsupported: 0,
+            failed: 0,
+            skipped: 0,
+            fragmentCount: 2,
+            durationMs: 25,
+            items: [
+              {
+                stableSourceId: 'historico:principal:102:CORRESPO:9705',
+                idRespuestaRadicado: 102,
+                idDocumento: 9705,
+                gabinete: 'CORRESPO',
+                extension: '.pdf',
+                extractionStatus: 'ready',
+                fragmentCount: 2
+              }
+            ],
+            warnings: []
           }
         }));
         return;
@@ -188,14 +243,19 @@ function createScrum293Server() {
         const body = await readJson(req);
         calls.push({ method, path, body });
         assert.equal(body.maxRegistros, 1);
-        assert.equal(body.errorCode, 'DOCUMENT_EXTRACTION_FAILED');
+        if (body.scope === 'document_extraction') {
+          assert.equal(body.desdeIdRespuestaRadicado, 102);
+          assert.equal(body.hastaIdRespuestaRadicado, 102);
+        } else {
+          assert.equal(body.errorCode, 'DOCUMENT_EXTRACTION_FAILED');
+        }
         jsonResponse(res, 200, appResponse({
           requestId,
           data: {
             requestId,
-            operationId: 'ctx-hist-index-retry-e2e',
+            operationId: body.scope === 'document_extraction' ? 'ctx-hist-index-retry-doc-e2e' : 'ctx-hist-index-retry-e2e',
             status: 'completed',
-            mode: 'retry_failed',
+            mode: body.scope === 'document_extraction' ? 'retry_failed_document_extraction' : 'retry_failed',
             dryRun: false,
             force: false,
             processed: 1,
@@ -330,9 +390,47 @@ function scrum293Plan() {
       {
         name: 'estado-operativo',
         method: 'GET',
-        path: `${base}/estado`,
+        path: `${base}/estado?desdeIdRespuestaRadicado=100&hastaIdRespuestaRadicado=102&maxDocumentos=20`,
         requiresAuth: true,
-        save: { fallidos: 'data.fallidos' }
+        save: {
+          fallidos: 'data.fallidos',
+          documentosPendientesAntesExtraccion: 'data.documentosPendientes'
+        }
+      },
+      {
+        name: 'extraccion-documental',
+        method: 'POST',
+        path: `${base}/extraer-documentos`,
+        mutating: true,
+        requiresAuth: true,
+        body: {
+          idRespuestaRadicado: 102,
+          estados: ['pending', 'failed'],
+          maxDocumentos: 20,
+          batchSize: 20,
+          maxFileBytes: 10485760,
+          maxExtractedChars: 120000,
+          fragmentMaxChars: 2000,
+          maxFragments: 80,
+          dryRun: false,
+          force: false,
+          reason: 'SCRUM-293 E2E extraccion documental'
+        },
+        save: {
+          documentExtractionOperationId: 'data.operationId',
+          documentExtractionProcessed: 'data.processed',
+          documentExtractionFragments: 'data.fragmentCount'
+        }
+      },
+      {
+        name: 'estado-documental-despues-extraccion',
+        method: 'GET',
+        path: `${base}/estado?idRespuestaRadicado=102&maxDocumentos=20`,
+        requiresAuth: true,
+        save: {
+          documentosPendientesDespuesExtraccion: 'data.documentosPendientes',
+          fragmentosDespuesExtraccion: 'data.fragmentos'
+        }
       },
       {
         name: 'reintento-fallidos',
@@ -345,6 +443,21 @@ function scrum293Plan() {
           errorCode: 'DOCUMENT_EXTRACTION_FAILED',
           force: false,
           reason: 'SCRUM-293 E2E reintento recuperable'
+        }
+      },
+      {
+        name: 'reintento-fallidos-extraccion-documental',
+        method: 'POST',
+        path: `${base}/reintentar-fallidos`,
+        mutating: true,
+        requiresAuth: true,
+        body: {
+          scope: 'document_extraction',
+          desdeIdRespuestaRadicado: 102,
+          hastaIdRespuestaRadicado: 102,
+          maxRegistros: 1,
+          force: false,
+          reason: 'SCRUM-293 E2E reintento documental'
         }
       }
     ],
@@ -369,8 +482,11 @@ test('SCRUM-293 ejecuta E2E real de API operativa de indexacion y seguridad', as
     });
 
     assert.equal(result.status, 'passed');
-    assert.equal(result.executedSteps.length, 6);
+    assert.equal(result.executedSteps.length, 9);
     assert.deepEqual(result.executedSteps.map((step) => step.classification), [
+      'passed',
+      'passed',
+      'passed',
       'passed',
       'passed',
       'passed',
@@ -381,7 +497,11 @@ test('SCRUM-293 ejecuta E2E real de API operativa de indexacion y seguridad', as
     assert.equal(result.context.backfillOperationId, 'ctx-hist-index-backfill-e2e');
     assert.equal(result.context.checkpoint, '102');
     assert.equal(result.context.fallidos, 1);
-    assert.equal(calls.length, 6);
+    assert.equal(result.context.documentExtractionOperationId, 'ctx-hist-index-doc-extract-e2e');
+    assert.equal(result.context.documentExtractionProcessed, 2);
+    assert.equal(result.context.documentExtractionFragments, 2);
+    assert.equal(result.context.documentosPendientesDespuesExtraccion, 0);
+    assert.equal(calls.length, 9);
 
     for (const step of result.executedSteps) {
       assertNoSensitivePayload(step);
