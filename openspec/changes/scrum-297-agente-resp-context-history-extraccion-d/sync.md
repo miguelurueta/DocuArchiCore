@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-297`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | controller administrativo extraer-documentos, estado extendido y DI del flujo de extraccion documental | done | pending | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/153 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central, documentacion tecnica, prompts y E2E live | done | https://github.com/miguelurueta/DocuArchiCore/pull/388 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contratos administrativos de extraccion documental, estado operativo y reintento | done | pending | pending | tracked |
-| MiApp.Services | yes | implementation_required | servicio administrativo de extraccion, calidad textual, deduplicacion y reporte operativo | done | pending | pending | tracked |
-| MiApp.Repository | yes | implementation_required | consultas persistentes sobre indice documental, fragmentos, estados y limpieza de reintentos | done | pending | pending | tracked |
-| MiApp.Models | yes | implementation_required | modelos de persistencia y estados documentales usados por el extractor historico | done | pending | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/103 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/198 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/115 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/88 | pending | in_review |
 
 ## Operating Rule
 
