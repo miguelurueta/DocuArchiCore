@@ -191,7 +191,7 @@ DocuArchiCore/Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistor
 
 ## PR Composition Strategy
 
-Strategy: single_repo
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -208,4 +208,9 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OpenSpec validation, backend architecture review, documentation review, focused build/tests and live E2E evidence |
+| 1 | MiApp.Models | backend_contract | repo_build | none | Model diff reviewed; extraction states and persistence fields compile |
+| 2 | MiApp.DTOs | api_contract | repo_build | MiApp.Models | Administrative request/response contracts compile and do not expose content, paths, bytes or URLs |
+| 3 | MiApp.Repository | backend_persistence | repo_build | MiApp.Models, MiApp.DTOs | Parameterized document index, fragment and status queries compile |
+| 4 | MiApp.Services | backend_service | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository | Extraction admin orchestration, quality alerts, deduplication and retry/status behavior compile and pass focused tests |
+| 5 | DocuArchi.Api | api_integration | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository, MiApp.Services | Controller authorization, DI and administrative endpoints compile |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | OpenSpec validation, backend architecture review, documentation review, focused build/tests and live E2E evidence |
