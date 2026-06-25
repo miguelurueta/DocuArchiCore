@@ -151,7 +151,7 @@ DocuArchiCore/Tools/e2e-agent/docs/SCRUM-293-E2E-MANUAL.md CRITERIOS DE ACEPTACI
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -160,12 +160,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR https://github.com/miguelurueta/DocuArchiCore/pull/389
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Services | implementation | repo_build | n/a | Office extraction services compile; .docx and .doc fallback tests pass |
+| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | DI and configuration compile without Program.cs direct registration |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api | OpenSpec validation, documentation review, focused build/tests and E2E instructions |

@@ -1,3 +1,4 @@
+using System.Text;
 using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.GestionCorrespondencia.AgentContext.ContextoHistorico;
@@ -7,8 +8,10 @@ using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Agent
 using MiApp.Repository.Repositorio.GestorDocumental.AlmacenamientoDocumental.StorageRoute;
 using MiApp.Repository.Repositorio.GestorDocumental.Documentos.ReemplazoPdf;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Office;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Physical;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Moq;
 using Xunit;
 
@@ -206,6 +209,100 @@ public sealed class RespuestaHistoricalDocumentExtractionServiceTests : IDisposa
             Times.Once);
     }
 
+    [Fact]
+    public async Task RunBatchAsync_ExtraeDocxYGeneraFragmentos()
+    {
+        var stableSourceId = "historico:principal:10:gab:15416";
+        var finalFolder = Path.Combine(_tempRoot, "gab2", "00015");
+        Directory.CreateDirectory(finalFolder);
+        WriteDocx(
+            Path.Combine(finalFolder, "DIG00015416.docx"),
+            "Primer parrafo de contexto historico para prueba office.",
+            "Segundo parrafo con suficiente texto extraible para generar fragmentos reales.");
+
+        var documentIndex = BuildDocumentIndex(stableSourceId);
+        var service = CreateService(
+            documentIndex: documentIndex,
+            events: BuildEventRepository(),
+            operations: BuildOperationRepository(),
+            locationRepository: BuildLocationRepository(15416, disco: 2, carpeta: 15, paginas: 1).Object,
+            routeRepository: BuildRouteRepository(Route(_tempRoot, orden: 1, id: 10)).Object,
+            officeTextExtractor: CreateOfficeTextExtractor());
+
+        var result = await service.RunBatchAsync(new RespuestaHistoricalDocumentExtractionOptions
+        {
+            DefaultDbAlias = "DA",
+            RequestId = "req-docx",
+            OperationId = "op-docx",
+            Documents = [new() { StableSourceId = stableSourceId }],
+            FragmentMaxChars = 80
+        });
+
+        Assert.True(result.success);
+        Assert.Equal(1, result.data.ReadyCount);
+        Assert.Equal(RespuestaHistoricalDocumentExtractionStatuses.Ready, result.data.Items[0].ExtractionStatus);
+        Assert.True(result.data.Items[0].FragmentCount > 0);
+        documentIndex.Verify(
+            x => x.UpdateExtractionAsync(
+                It.Is<RespuestaHistoricalDocumentIndexRecord>(r =>
+                    r.extraction_status == RespuestaHistoricalDocumentExtractionStatuses.Ready
+                    && r.extension == ".docx"
+                    && r.fragment_count > 0),
+                "DA",
+                "req-docx"),
+            Times.Once);
+        documentIndex.Verify(
+            x => x.InsertFragmentAsync(
+                It.Is<RespuestaHistoricalDocumentFragmentRecord>(r =>
+                    r.fragment_text.Contains("contexto historico", StringComparison.OrdinalIgnoreCase)),
+                "DA",
+                "req-docx"),
+            Times.AtLeastOnce);
+    }
+
+    [Fact]
+    public async Task RunBatchAsync_CuandoDocLegacySinLibreOffice_DejaUnsupported()
+    {
+        var stableSourceId = "historico:principal:10:gab:15416";
+        var finalFolder = Path.Combine(_tempRoot, "gab2", "00015");
+        Directory.CreateDirectory(finalFolder);
+        File.WriteAllBytes(Path.Combine(finalFolder, "DIG00015416.doc"), [0xD0, 0xCF, 0x11, 0xE0]);
+
+        var documentIndex = BuildDocumentIndex(stableSourceId);
+        var service = CreateService(
+            documentIndex: documentIndex,
+            events: BuildEventRepository(),
+            operations: BuildOperationRepository(),
+            locationRepository: BuildLocationRepository(15416, disco: 2, carpeta: 15, paginas: 1).Object,
+            routeRepository: BuildRouteRepository(Route(_tempRoot, orden: 1, id: 10)).Object,
+            officeTextExtractor: CreateOfficeTextExtractor());
+
+        var result = await service.RunBatchAsync(new RespuestaHistoricalDocumentExtractionOptions
+        {
+            DefaultDbAlias = "DA",
+            RequestId = "req-doc",
+            OperationId = "op-doc",
+            Documents = [new() { StableSourceId = stableSourceId }]
+        });
+
+        Assert.True(result.success);
+        Assert.Equal(1, result.data.UnsupportedCount);
+        Assert.Equal(RespuestaHistoricalDocumentExtractionStatuses.Unsupported, result.data.Items[0].ExtractionStatus);
+        Assert.Equal("CTX_HIST_DOC_LEGACY_DOC_CONVERTER_UNAVAILABLE", result.data.Items[0].ErrorCode);
+        documentIndex.Verify(
+            x => x.UpdateExtractionAsync(
+                It.Is<RespuestaHistoricalDocumentIndexRecord>(r =>
+                    r.extraction_status == RespuestaHistoricalDocumentExtractionStatuses.Unsupported
+                    && r.extraction_error_code == "CTX_HIST_DOC_LEGACY_DOC_CONVERTER_UNAVAILABLE"
+                    && r.fragment_count == 0),
+                "DA",
+                "req-doc"),
+            Times.Once);
+        documentIndex.Verify(
+            x => x.InsertFragmentAsync(It.IsAny<RespuestaHistoricalDocumentFragmentRecord>(), It.IsAny<string>(), It.IsAny<string>()),
+            Times.Never);
+    }
+
     public void Dispose()
     {
         if (Directory.Exists(_tempRoot))
@@ -219,7 +316,8 @@ public sealed class RespuestaHistoricalDocumentExtractionServiceTests : IDisposa
         Mock<IRespuestaHistoricalContextEventRepository>? events = null,
         Mock<IRespuestaHistoricalIndexOperationRepository>? operations = null,
         IReemplazoPdfDocumentLocationRepository? locationRepository = null,
-        IStorageRouteRepository? routeRepository = null)
+        IStorageRouteRepository? routeRepository = null,
+        IRespuestaHistoricalOfficeTextExtractor? officeTextExtractor = null)
     {
         documentIndex ??= new Mock<IRespuestaHistoricalDocumentIndexRepository>();
         events ??= new Mock<IRespuestaHistoricalContextEventRepository>();
@@ -233,7 +331,48 @@ public sealed class RespuestaHistoricalDocumentExtractionServiceTests : IDisposa
             routeRepository ?? Mock.Of<IStorageRouteRepository>(),
             new StorageFolderLegacyPolicy(),
             new StoragePathResolver(),
+            officeTextExtractor ?? Mock.Of<IRespuestaHistoricalOfficeTextExtractor>(),
             NullLogger<RespuestaHistoricalDocumentExtractionService>.Instance);
+    }
+
+    private static IRespuestaHistoricalOfficeTextExtractor CreateOfficeTextExtractor()
+    {
+        var options = Options.Create(new RespuestaHistoricalOfficeExtractionOptions
+        {
+            EnableDocxExtraction = true,
+            EnableXlsxExtraction = true,
+            EnableLegacyDocConversion = false,
+            CleanupArtifacts = true
+        });
+
+        return new RespuestaHistoricalOfficeTextExtractor(
+            new RespuestaHistoricalLibreOfficeDocConverter(
+                options,
+                NullLogger<RespuestaHistoricalLibreOfficeDocConverter>.Instance),
+            options,
+            NullLogger<RespuestaHistoricalOfficeTextExtractor>.Instance);
+    }
+
+    private static void WriteDocx(string filePath, params string[] paragraphs)
+    {
+        using var archive = System.IO.Compression.ZipFile.Open(filePath, System.IO.Compression.ZipArchiveMode.Create);
+        var document = archive.CreateEntry("word/document.xml");
+        using var writer = new StreamWriter(document.Open(), Encoding.UTF8);
+        writer.Write("""
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+""");
+        foreach (var paragraph in paragraphs)
+        {
+            writer.Write("<w:p><w:r><w:t>");
+            writer.Write(System.Security.SecurityElement.Escape(paragraph));
+            writer.WriteLine("</w:t></w:r></w:p>");
+        }
+        writer.Write("""
+  </w:body>
+</w:document>
+""");
     }
 
     private static Mock<IRespuestaHistoricalDocumentIndexRepository> BuildDocumentIndex(string stableSourceId)

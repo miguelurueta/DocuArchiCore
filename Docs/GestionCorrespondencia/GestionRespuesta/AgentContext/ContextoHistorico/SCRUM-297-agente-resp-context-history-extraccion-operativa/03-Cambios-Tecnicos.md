@@ -2,6 +2,8 @@
 
 ## Tabla General De Cambios
 
+> Actualizacion SCRUM-298: el extractor documental historico fue extendido para soportar `.docx`, `.xlsx` y `.doc` legacy mediante servicios Office en `MiApp.Services/.../DocumentExtraction/Office`. La API administrativa y los contratos de `extraer-documentos` no cambian; los nuevos estados/codigos se documentan en `Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-298-agente-resp-context-history-extraccion-office/`.
+
 | Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
 |---|---|---|---|---|---|---|
 | `DocuArchi.Api` | `Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext` | `RespuestaHistoricalContextIndexacionController` | Expone endpoints administrativos de estado, extraccion y reintento | JWT, query/body DTO | `AppResponses<T>` | API, claims, permisos |

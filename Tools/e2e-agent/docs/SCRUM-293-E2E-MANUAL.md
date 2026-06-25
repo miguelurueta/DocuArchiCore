@@ -147,3 +147,11 @@ La documentacion tecnica de extraccion documental operativa queda en:
 ```text
 Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-297-agente-resp-context-history-extraccion-operativa/
 ```
+
+## Referencia SCRUM-298
+
+La extraccion Office mantiene el mismo flujo E2E `scrum293ContextHistoryFullPipeline.live.e2e.test.js`. Para validar un caso real Office, use una respuesta que tenga `.docx`, `.xlsx` o `.doc` en `ra_context_history_document_index` y ejecute con JWT real y permiso `gcor.ctxhist.index.operar`.
+
+```text
+Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-298-agente-resp-context-history-extraccion-office/
+```
