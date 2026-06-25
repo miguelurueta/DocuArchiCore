@@ -4,6 +4,7 @@ using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Indexacion;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.GestorDocumental.usuario;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Indexacion;
 using MiApp.Services.Service.Seguridad.Autorizacion.Claims;
 using MiApp.Services.Service.Seguridad.Autorizacion.Constructoras;
@@ -26,7 +27,7 @@ public sealed class RespuestaHistoricalIndexacionPermissionTests
     {
         var service = new Mock<IRespuestaHistoricalContextIndexacionAdminService>(MockBehavior.Strict);
         service
-            .Setup(x => x.GetStatusAsync(It.IsAny<RespuestaHistoricalIndexacionAdminContext>()))
+            .Setup(x => x.GetStatusAsync(It.IsAny<RespuestaHistoricalIndexacionAdminContext>(), It.IsAny<RespuestaHistoricalIndexacionStatusRequestDto>()))
             .ReturnsAsync(Success(new RespuestaHistoricalIndexacionStatusResponseDto()));
 
         var controller = CreateController(service, [permission]);
@@ -36,7 +37,7 @@ public sealed class RespuestaHistoricalIndexacionPermissionTests
         var ok = Assert.IsType<OkObjectResult>(result.Result);
         var response = Assert.IsType<AppResponses<RespuestaHistoricalIndexacionStatusResponseDto>>(ok.Value);
         Assert.True(response.success);
-        service.Verify(x => x.GetStatusAsync(It.IsAny<RespuestaHistoricalIndexacionAdminContext>()), Times.Once);
+        service.Verify(x => x.GetStatusAsync(It.IsAny<RespuestaHistoricalIndexacionAdminContext>(), It.IsAny<RespuestaHistoricalIndexacionStatusRequestDto>()), Times.Once);
     }
 
     [Fact]
@@ -102,6 +103,25 @@ public sealed class RespuestaHistoricalIndexacionPermissionTests
 
         AssertForbidden<RespuestaHistoricalIndexacionOperationResponseDto>(result.Result);
         service.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task ExtraerDocumentos_CuandoTienePermisoOperar_DelegaServicioDocumental()
+    {
+        var service = new Mock<IRespuestaHistoricalContextIndexacionAdminService>(MockBehavior.Strict);
+        var documentExtraction = new Mock<IRespuestaHistoricalDocumentExtractionAdminService>(MockBehavior.Strict);
+        documentExtraction
+            .Setup(x => x.RunAsync(It.IsAny<RespuestaHistoricalDocumentExtractionRunRequestDto>(), It.IsAny<RespuestaHistoricalIndexacionAdminContext>()))
+            .ReturnsAsync(Success(new RespuestaHistoricalDocumentExtractionRunResponseDto()));
+
+        var controller = CreateController(service, [DocuArchiPermissionsGD.GCOR_CTX_HIST_INDEX_OPERAR], documentExtraction: documentExtraction);
+
+        var result = await controller.ExtraerDocumentos(new RespuestaHistoricalDocumentExtractionRunRequestDto { IdRespuestaRadicado = 615 });
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var response = Assert.IsType<AppResponses<RespuestaHistoricalDocumentExtractionRunResponseDto>>(ok.Value);
+        Assert.True(response.success);
+        documentExtraction.Verify(x => x.RunAsync(It.IsAny<RespuestaHistoricalDocumentExtractionRunRequestDto>(), It.IsAny<RespuestaHistoricalIndexacionAdminContext>()), Times.Once);
     }
 
     [Fact]
@@ -185,7 +205,8 @@ public sealed class RespuestaHistoricalIndexacionPermissionTests
         Mock<IRespuestaHistoricalContextIndexacionAdminService> service,
         IEnumerable<string> permissions,
         string alias = "DA",
-        string usuarioId = "141")
+        string usuarioId = "141",
+        Mock<IRespuestaHistoricalDocumentExtractionAdminService>? documentExtraction = null)
     {
         var claims = permissions.Select(x => new Claim(DocuArchiClaimTypes.permisos, x)).ToList();
         var identity = new ClaimsIdentity(claims, "test");
@@ -200,10 +221,15 @@ public sealed class RespuestaHistoricalIndexacionPermissionTests
         SetupClaimValidation<RespuestaHistoricalIndexacionStatusResponseDto>(claimValidation, "usuarioid", usuarioId);
         SetupClaimValidation<RespuestaHistoricalIndexacionOperationResponseDto>(claimValidation, "defaulalias", alias);
         SetupClaimValidation<RespuestaHistoricalIndexacionOperationResponseDto>(claimValidation, "usuarioid", usuarioId);
+        SetupClaimValidation<RespuestaHistoricalDocumentExtractionRunResponseDto>(claimValidation, "defaulalias", alias);
+        SetupClaimValidation<RespuestaHistoricalDocumentExtractionRunResponseDto>(claimValidation, "usuarioid", usuarioId);
+
+        documentExtraction ??= new Mock<IRespuestaHistoricalDocumentExtractionAdminService>();
 
         return new RespuestaHistoricalContextIndexacionController(
             claimValidation.Object,
             service.Object,
+            documentExtraction.Object,
             NullLogger<RespuestaHistoricalContextIndexacionController>.Instance)
         {
             ControllerContext = new ControllerContext

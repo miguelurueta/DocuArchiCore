@@ -2,6 +2,7 @@ using MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.AgentContext.Conte
 using MiApp.DTOs.DTOs.Errors;
 using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Backfill;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Incremental;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Indexacion;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -44,13 +45,17 @@ public sealed class RespuestaHistoricalIndexacionAdminServiceTests
         Mock<IRespuestaHistoricalIncrementalService>? incremental = null,
         Mock<IRespuestaHistoricalIndexOperationRepository>? operations = null,
         Mock<IRespuestaHistoricalContextEventRepository>? events = null,
-        Mock<IRespuestaHistoricalContextCheckpointRepository>? checkpoints = null)
+        Mock<IRespuestaHistoricalContextCheckpointRepository>? checkpoints = null,
+        Mock<IRespuestaHistoricalDocumentIndexRepository>? documents = null,
+        Mock<IRespuestaHistoricalDocumentExtractionAdminService>? documentExtraction = null)
     {
         backfill ??= new Mock<IRespuestaHistoricalBackfillService>();
         incremental ??= new Mock<IRespuestaHistoricalIncrementalService>();
         operations ??= new Mock<IRespuestaHistoricalIndexOperationRepository>();
         events ??= new Mock<IRespuestaHistoricalContextEventRepository>();
         checkpoints ??= new Mock<IRespuestaHistoricalContextCheckpointRepository>();
+        documents ??= new Mock<IRespuestaHistoricalDocumentIndexRepository>();
+        documentExtraction ??= new Mock<IRespuestaHistoricalDocumentExtractionAdminService>();
 
         return new RespuestaHistoricalContextIndexacionAdminService(
             backfill.Object,
@@ -58,6 +63,8 @@ public sealed class RespuestaHistoricalIndexacionAdminServiceTests
             operations.Object,
             events.Object,
             checkpoints.Object,
+            documents.Object,
+            documentExtraction.Object,
             NullLogger<RespuestaHistoricalContextIndexacionAdminService>.Instance);
     }
 }

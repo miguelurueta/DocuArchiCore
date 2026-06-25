@@ -1,3 +1,4 @@
+
 # Cambios tecnicos
 
 | Repo | Ubicacion | Pieza | Responsabilidad | Entradas principales | Salida | Alcance |
