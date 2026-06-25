@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-296`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | controller valida permisos por endpoint usando claims `perm` | pending | n/a | pending | in_progress |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/152 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | OpenSpec, SQL, documentacion tecnica, E2E y pruebas focales | done | https://github.com/miguelurueta/DocuArchiCore/pull/387 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | contratos DTO existentes no cambian | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | catalogo de permisos y builder de claims `perm` | pending | n/a | pending | in_progress |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/197 | pending | in_review |
 | MiApp.Repository | no | no_code_change | no requiere consultas nuevas ni repositorios nuevos | n/a | n/a | n/a | n_a |
-| MiApp.Models | yes | implementation_required | modelo de perfil de produccion expone nuevas columnas | pending | n/a | pending | in_progress |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/87 | pending | in_review |
 
 ## Operating Rule
 
