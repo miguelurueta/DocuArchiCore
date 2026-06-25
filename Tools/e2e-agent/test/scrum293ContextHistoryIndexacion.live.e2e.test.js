@@ -16,7 +16,6 @@ const REINDEX_ID = Number(process.env.SCRUM293_REINDEX_ID || TO_ID);
 const RETRY_ERROR_CODE = process.env.SCRUM293_RETRY_ERROR_CODE || 'DOCUMENT_EXTRACTION_FAILED';
 const REQUIRED_PERMISSION = process.env.SCRUM293_REQUIRED_PERMISSION || 'gcor.ctxhist.index.operar';
 const EMULATE_PERMISSION = process.env.SCRUM293_EMULATE_PERMISSION === '1';
-const EMULATED_LEGACY_PERMISSION = process.env.SCRUM293_EMULATED_PERMISSION || 'ctx-hist-index-admin';
 const EMULATED_PERM = process.env.SCRUM293_EMULATED_PERM || REQUIRED_PERMISSION;
 
 function loadLiveConfig() {
@@ -180,8 +179,7 @@ function createEmulatedPermissionToken(originalToken) {
     iat: now,
     nbf: now - 5,
     exp: now + Number(process.env.SCRUM293_EMULATED_TOKEN_SECONDS || 3600),
-    perm: [...perms],
-    permission: EMULATED_LEGACY_PERMISSION
+    perm: [...perms]
   };
 
   const header = { alg: 'HS256', typ: 'JWT' };

@@ -34,11 +34,10 @@ No incluye:
 | Proteccion controller | `[Authorize]` |
 | Claim obligatorio | `defaulalias` |
 | Claim obligatorio | `usuarioid` entero mayor que cero |
-| Permiso/rol tecnico | `ctx-hist-index-admin` |
-| Permiso/rol tecnico | `contexto-historico-indexacion-admin` |
-| Permiso/rol tecnico | `gestion-correspondencia-contexto-historico-indexacion` |
-| Rol administrativo | `admin` |
-| Claims evaluados para permiso | `permission`, `permissions`, `role`, `rol`, `esadmin`, `isadmin` |
+| Permiso estado | `perm=gcor.ctxhist.index.estado` |
+| Permiso reindexacion | `perm=gcor.ctxhist.index.reindexar` |
+| Permiso operativo | `perm=gcor.ctxhist.index.operar` |
+| Claims evaluados para permiso | Solo `perm` (`DocuArchiClaimTypes.permisos`) |
 | Header opcional | `X-Request-Id` |
 | Content-Type | `application/json` en POST |
 | Feature flag | No definido en esta entrega |
@@ -47,7 +46,11 @@ Reglas para frontend:
 
 - Enviar token Bearer por el mecanismo estandar de la aplicacion.
 - No enviar `defaulalias` ni `usuarioid` en el body; backend los toma de claims.
-- Ocultar acciones mutables si el usuario no tiene permiso tecnico.
+- Ocultar acciones mutables si el usuario no tiene `perm=gcor.ctxhist.index.operar`.
+- Permitir `GET estado` con `perm=gcor.ctxhist.index.estado` o `perm=gcor.ctxhist.index.operar`.
+- Permitir `POST reindexar` con `perm=gcor.ctxhist.index.reindexar` o `perm=gcor.ctxhist.index.operar`.
+- No usar `ctx-hist-index-admin`, `permission`, `permissions`, `role`, `rol`, `admin` ni `gd.manager.configuracion` como autorizacion final.
+- Despues de activar columnas en `remit_dest_interno_perfil_produccion`, exigir login nuevo para que el JWT contenga los nuevos claims `perm`.
 - Mostrar `requestId` solo en detalle tecnico o soporte.
 - No loguear headers completos, tokens, cookies, SQL, paths, connection strings ni contenido documental.
 - No persistir en local storage/session storage respuestas completas de operaciones administrativas.
