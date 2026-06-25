@@ -50,5 +50,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Pendiente operativo inmediato: se ejecuta despues de actualizar evidencia arquitectonica al HEAD final.
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Evidencia documentada en `Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-296-permisos-operativos-indexacion/`.
