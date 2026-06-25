@@ -73,14 +73,13 @@ $env:SCRUM293_JWT_ISSUER='DocuArchiCore'
 $env:SCRUM293_JWT_AUDIENCE='DocuArchiCore.Client'
 ```
 
-El token emulado agrega:
+El token emulado agrega solo el permiso final:
 
 ```text
-permission=ctx-hist-index-admin
 perm=gcor.ctxhist.index.operar
 ```
 
-Esta emulacion existe para ejecutar la prueba real antes de integrar el flujo definitivo de permisos en `remit_dest_interno_perfil_produccion`. No reemplaza la prueba final con el permiso real emitido desde base de datos y `GestionDocumentalClaimsBuilder`.
+Esta emulacion existe para ejecutar la prueba real antes de asignar el permiso en `remit_dest_interno_perfil_produccion`. No reemplaza la prueba final con el permiso real emitido desde base de datos y `GestionDocumentalClaimsBuilder`.
 
 ## Flujo validado
 
@@ -121,4 +120,13 @@ Si el controller aun no valida `perm`, pero el usuario no tiene permisos antiguo
 ```text
 HTTP 403
 CTX_HIST_INDEX_FORBIDDEN
+```
+
+## Referencia SCRUM-296
+
+El SQL y la documentacion final de permisos estan en:
+
+```text
+Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql
+Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Permisos-Indexacion-Contexto-Historico.md
 ```

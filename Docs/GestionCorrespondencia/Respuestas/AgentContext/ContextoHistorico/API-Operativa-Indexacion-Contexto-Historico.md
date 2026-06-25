@@ -20,7 +20,9 @@ Superficie HTTP interna para operar la construccion del contexto historico de re
 
 ## Seguridad
 
-Requiere JWT/sesion autenticada, `defaulalias`, `usuarioid` y permiso tecnico emitido como claim `perm` desde `remit_dest_interno_perfil_produccion`.
+Requiere JWT/sesion autenticada, claim `defaulalias`, claim `usuarioid` y permiso tecnico emitido como claim `perm` desde `remit_dest_interno_perfil_produccion`.
+
+La autorizacion final no acepta claims genericos `permission`, `permissions`, `role`, `rol`, `admin` ni `gd.manager.configuracion`. Esos valores no sustituyen los permisos nuevos.
 
 Permisos esperados:
 
@@ -28,7 +30,7 @@ Permisos esperados:
 |---|---|
 | `gcor.ctxhist.index.estado` | Consulta de estado operativo. |
 | `gcor.ctxhist.index.reindexar` | Reindexacion puntual. |
-| `gcor.ctxhist.index.operar` | Backfill, reconciliacion y reintento de fallidos; tambien habilita estado y reindexacion. |
+| `gcor.ctxhist.index.operar` | Backfill, reconciliacion, reintento de fallidos y extraccion documental cuando el endpoint exista; tambien habilita estado y reindexacion. |
 
 Columnas de origen:
 
@@ -43,6 +45,19 @@ SQL asociado:
 ```text
 Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql
 ```
+
+Despues de aplicar el SQL y actualizar el perfil, se debe hacer login nuevo para que el JWT incluya los nuevos claims `perm`.
+
+## Reglas por endpoint
+
+| Endpoint | Permisos validos |
+|---|---|
+| `GET /estado` | `gcor.ctxhist.index.estado` o `gcor.ctxhist.index.operar` |
+| `POST /reindexar` | `gcor.ctxhist.index.reindexar` o `gcor.ctxhist.index.operar` |
+| `POST /backfill` | `gcor.ctxhist.index.operar` |
+| `POST /reconciliar` | `gcor.ctxhist.index.operar` |
+| `POST /reintentar-fallidos` | `gcor.ctxhist.index.operar` |
+| `POST /extraer-documentos` | `gcor.ctxhist.index.operar` si el endpoint esta implementado |
 
 ## Diferencia frente a API tool-calling
 
@@ -62,3 +77,8 @@ Las respuestas y logs no deben incluir texto documental completo, bytes, paths f
 
 - `dotnet build D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\DocuArchi.Api.csproj --no-restore`: PASS.
 - `dotnet test D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter RespuestaHistorical`: PASS, 17 tests.
+
+## Evidencia de validacion SCRUM-296
+
+- `dotnet test D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~RespuestaHistoricalIndexacionPermissionTests"`: PASS, 14 tests.
+- Casos cubiertos: permisos positivos por endpoint, rechazos `403` por permiso insuficiente, claims obligatorios `defaulalias`/`usuarioid`, regla `force=true` sin `reason`, y emision de claims `perm` desde `GestionDocumentalClaimsBuilder`.

@@ -41,7 +41,6 @@ $env:E2E_DEFAULT_ALIAS='DA'
 $env:SCRUM293_FROM_ID='1'
 $env:SCRUM293_TO_ID='14'
 $env:SCRUM293_REINDEX_ID='14'
-$env:SCRUM293_EMULATE_PERMISSION='1'
 node D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum293ContextHistoryIndexacion.live.e2e.test.js
 ```
 
@@ -51,7 +50,7 @@ Prerequisitos:
 - Login activo por `/api/accout/ValidaUserAplicacion`.
 - `.env` del agente E2E con `E2E_USER` y `E2E_PASSWORD`.
 - Usuario con claims `defaulalias=DA`, `usuarioid` y `perm=gcor.ctxhist.index.operar`.
-- Para ejecucion local antes de implementar permisos reales, `SCRUM293_EMULATE_PERMISSION=1` firma un JWT local de prueba con `permission=ctx-hist-index-admin` y `perm=gcor.ctxhist.index.operar`.
+- El permiso debe salir de `remit_dest_interno_perfil_produccion.UTIL_GCOR_CTX_HIST_INDEX_OPERAR=1` mediante `GestionDocumentalClaimsBuilder`; despues de asignarlo se requiere login nuevo para regenerar el JWT.
 
 Guia manual:
 
@@ -95,27 +94,29 @@ $env:E2E_DEFAULT_ALIAS='DA'
 $env:SCRUM293_FROM_ID='1'
 $env:SCRUM293_TO_ID='14'
 $env:SCRUM293_REINDEX_ID='14'
-$env:SCRUM293_EMULATE_PERMISSION='1'
 $env:E2E_BASE_URL='http://localhost:5000'
 node D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum293ContextHistoryIndexacion.live.e2e.test.js
 ```
 
-Resultado: PASS con permiso emulado localmente.
+Resultado SCRUM-293 historico: PASS con permiso emulado localmente.
 
 Evidencia:
 
 - Login real PASS contra `http://localhost:5000/api/accout/ValidaUserAplicacion`.
 - JWT contiene `usuarioid=141` y `defaulalias=DA`.
-- La prueba emula solo el permiso tecnico local con `SCRUM293_EMULATE_PERMISSION=1`; no imprime token ni cabeceras.
+- La corrida historica emulo solo el permiso tecnico local con `SCRUM293_EMULATE_PERMISSION=1`; no imprimio token ni cabeceras.
 - `GET estado`, `POST backfill`, `POST reindexar`, `POST reconciliar` dry-run, `POST reconciliar` efectivo, `GET estado` y `POST reintentar-fallidos` retornaron HTTP 2xx y `AppResponses<T>`.
 - Salida del runner: `pass 1`, `fail 0`, duracion aproximada `1094 ms`.
 - Durante la ejecucion real se corrigio el acceso SQL a la fuente legacy `ra_respuesta_radicado` para usar columnas fisicas reales: `ID_RESPUESTA_RADICADO`, `FECHA_RESPUETA`, `UPDATED_AT`.
 
-Accion requerida para completar la E2E real sin emulacion:
+Actualizacion SCRUM-296:
 
-- Implementar el prompt de permisos y habilitar al usuario E2E con `UTIL_GCOR_CTX_HIST_INDEX_OPERAR=1` para que el login emita `perm=gcor.ctxhist.index.operar`.
+- El prompt de permisos operativos queda implementado por SCRUM-296.
+- La E2E final debe ejecutarse sin `SCRUM293_EMULATE_PERMISSION`.
+- SQL de permisos: `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql`.
+- Documento de permisos: `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Permisos-Indexacion-Contexto-Historico.md`.
 
 ## Pruebas no ejecutadas
 
-- Corrida completa del E2E vivo con permiso real emitido por login: pendiente hasta implementar/asignar `UTIL_GCOR_CTX_HIST_INDEX_OPERAR`.
+- Corrida completa del E2E vivo con permiso real emitido por login: pendiente de aplicar SQL/asignar `UTIL_GCOR_CTX_HIST_INDEX_OPERAR=1` en el ambiente E2E y hacer login nuevo.
 - Validacion Swagger runtime: cubierta parcialmente por build y atributos `ProducesResponseType`; queda pendiente prueba sobre instancia viva si el pipeline lo exige.
