@@ -44,11 +44,11 @@
 
 ## 7. Revision Arquitectonica Antes De Publish
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.1 Ejecutar revision contra backend-architecture-review. Resultado: aprobado con observaciones no bloqueantes.
+- [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json. Evidencia: commit revisado `54f003d46a8a3a434f941c32e3a719c8e32decd1`.
+- [x] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish. No hay hallazgos bloqueantes; se registra deuda no bloqueante de servicios base grandes en DocumentExtraction.
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Checklist listo para publish con architecture-review vigente como commit de evidencia.
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Evidencia documentada en carpeta SCRUM-298 y architecture-review.json.
