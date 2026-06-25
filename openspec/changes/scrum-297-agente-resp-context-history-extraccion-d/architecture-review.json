@@ -14,7 +14,7 @@
       "blocking": false,
       "code": "MULTI_REPO_PR_PLAN_ALIGNED",
       "message": "La estrategia de PR fue corregida a multi_repo_compatible_sequence porque SCRUM-297 contiene cambios funcionales en API, Services, Repository, DTOs y Models.",
-      "evidence": "design.md y sync.md declaran PRs requeridos por capa y dejan DocuArchiCore como final integration PR con full_reconstruct."
+      "evidence": "design.md y sync.md declaran PRs implementation por capa y dejan DocuArchiCore como final_integration con full_reconstruct."
     },
     {
       "severity": "info",
