@@ -15,6 +15,8 @@ const DOC_EXTRACTION_ID = Number(process.env.SCRUM293_DOC_EXTRACTION_ID || REIND
 const RETRY_ERROR_CODE = process.env.SCRUM293_RETRY_ERROR_CODE || 'DOCUMENT_EXTRACTION_FAILED';
 const REQUIRED_PERMISSION = process.env.SCRUM293_REQUIRED_PERMISSION || 'gcor.ctxhist.index.operar';
 const EXPECT_PENDING_OCR = process.env.SCRUM293_EXPECT_PENDING_OCR !== '0';
+const INCLUDE_OCR = process.env.SCRUM293_INCLUDE_OCR === '1';
+const OCR_PROVIDER = process.env.SCRUM293_OCR_PROVIDER || 'TesseractLocal';
 
 function loadLiveConfig() {
   const configPath = process.env.E2E_CONFIG
@@ -101,7 +103,7 @@ function extractPermissions(token) {
 
 function livePlan() {
   const base = '/api/GestionCorrespondencia/respuestas/contexto-historico/indexacion';
-  const reasonPrefix = `SCRUM-293 live E2E alias=${DEFAULT_ALIAS} rango=${FROM_ID}-${TO_ID}`;
+  const reasonPrefix = `SCRUM-293 live E2E alias=${DEFAULT_ALIAS} rango=${FROM_ID}-${TO_ID} doc=${DOC_EXTRACTION_ID}`;
 
   return {
     flow: 'scrum-293-context-history-indexacion-live',
@@ -216,9 +218,11 @@ function livePlan() {
           maxExtractedChars: 120000,
           fragmentMaxChars: 2000,
           maxFragments: 80,
+          includeOcr: INCLUDE_OCR,
+          ocrProvider: INCLUDE_OCR ? OCR_PROVIDER : null,
           dryRun: false,
           force: true,
-          reason: `${reasonPrefix} extraccion documental id=${DOC_EXTRACTION_ID}`
+          reason: `${reasonPrefix} extraccion documental id=${DOC_EXTRACTION_ID} includeOcr=${INCLUDE_OCR}`
         },
         save: {
           documentExtractionOperationId: ['data.operationId', 'data.OperationId'],
@@ -228,7 +232,11 @@ function livePlan() {
           documentExtractionUnsupported: ['data.unsupported', 'data.Unsupported'],
           documentExtractionFailed: ['data.failed', 'data.Failed'],
           documentExtractionSkipped: ['data.skipped', 'data.Skipped'],
-          documentExtractionFragments: ['data.fragmentCount', 'data.FragmentCount']
+          documentExtractionFragments: ['data.fragmentCount', 'data.FragmentCount'],
+          documentExtractionOcrProcessed: ['data.ocrProcessed', 'data.OcrProcessed'],
+          documentExtractionOcrReady: ['data.ocrReady', 'data.OcrReady'],
+          documentExtractionOcrPending: ['data.ocrPending', 'data.OcrPending'],
+          documentExtractionOcrFailed: ['data.ocrFailed', 'data.OcrFailed']
         }
       },
       {
@@ -350,6 +358,18 @@ test('SCRUM-293 E2E live contra DocuArchi.Api y alias DA', { skip: RUN_LIVE ? fa
       Number(result.context.documentExtractionPendingOcr || 0) > 0,
       'la corrida live debe marcar texto ilegible o digitalizado como pending_ocr'
     );
+  }
+  if (INCLUDE_OCR) {
+    assert.ok(
+      Number(result.context.documentExtractionOcrProcessed || 0) > 0,
+      'la corrida live con SCRUM293_INCLUDE_OCR=1 debe intentar OCR real sobre documentos elegibles'
+    );
+    if (!EXPECT_PENDING_OCR) {
+      assert.ok(
+        Number(result.context.documentExtractionOcrReady || 0) > 0,
+        'la corrida live con OCR real debe dejar al menos un documento OCR en ready'
+      );
+    }
   }
   assert.equal(
     Number(result.context.documentExtractionFailed || 0),

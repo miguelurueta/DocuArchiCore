@@ -3,6 +3,7 @@ using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Agent
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Backfill;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Consulta;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Office;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Incremental;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Indexacion;
@@ -50,6 +51,11 @@ public sealed class RespuestaHistoricalContextDependencyInjectionTests
         Assert.Contains(services, x =>
             x.ServiceType == typeof(IRespuestaHistoricalLegacyDocConverter)
             && x.ImplementationType == typeof(RespuestaHistoricalLibreOfficeDocConverter)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalOcrEngine)
+            && x.ImplementationType == typeof(TesseractRespuestaHistoricalOcrEngine)
             && x.Lifetime == ServiceLifetime.Scoped);
 
         Assert.Contains(services, x =>

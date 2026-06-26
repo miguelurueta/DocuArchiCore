@@ -8,6 +8,7 @@ using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Agent
 using MiApp.Repository.Repositorio.GestorDocumental.AlmacenamientoDocumental.StorageRoute;
 using MiApp.Repository.Repositorio.GestorDocumental.Documentos.ReemplazoPdf;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Office;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Physical;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -143,6 +144,114 @@ public sealed class RespuestaHistoricalDocumentExtractionServiceTests : IDisposa
         documentIndex.Verify(
             x => x.InsertFragmentAsync(It.IsAny<RespuestaHistoricalDocumentFragmentRecord>(), It.IsAny<string>(), It.IsAny<string>()),
             Times.Never);
+    }
+
+    [Fact]
+    public async Task RunBatchAsync_CuandoIncludeOcrYMotorDeshabilitado_MantienePendingOcrConCodigoOperativo()
+    {
+        var stableSourceId = "historico:principal:10:gab:15416";
+        var finalFolder = Path.Combine(_tempRoot, "gab2", "00015");
+        Directory.CreateDirectory(finalFolder);
+        File.WriteAllText(Path.Combine(finalFolder, "DIG00015416.tif"), "tif-content");
+
+        var ocr = new Mock<IRespuestaHistoricalOcrEngine>();
+        ocr.Setup(x => x.ExtractAsync(
+                It.IsAny<RespuestaHistoricalOcrRequest>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(RespuestaHistoricalOcrResult.Fail(
+                "CTX_HIST_OCR_DISABLED",
+                "OCR deshabilitado por configuracion",
+                "TesseractLocal",
+                "spa+eng",
+                5,
+                retryable: false));
+
+        var documentIndex = BuildDocumentIndex(stableSourceId);
+        var events = BuildEventRepository();
+        var service = CreateService(
+            documentIndex: documentIndex,
+            events: events,
+            operations: BuildOperationRepository(),
+            locationRepository: BuildLocationRepository(15416, disco: 2, carpeta: 15, paginas: 1).Object,
+            routeRepository: BuildRouteRepository(Route(_tempRoot, orden: 1, id: 10)).Object,
+            ocrEngine: ocr.Object);
+
+        var result = await service.RunBatchAsync(new RespuestaHistoricalDocumentExtractionOptions
+        {
+            DefaultDbAlias = "DA",
+            RequestId = "req-ocr-disabled",
+            OperationId = "op-ocr-disabled",
+            IncludeOcr = true,
+            Documents = [new() { StableSourceId = stableSourceId }]
+        });
+
+        Assert.True(result.success);
+        Assert.Equal(1, result.data.PendingOcrCount);
+        Assert.Equal(1, result.data.OcrProcessedCount);
+        Assert.Equal(1, result.data.OcrPendingCount);
+        Assert.True(result.data.Items[0].OcrAttempted);
+        Assert.Equal("CTX_HIST_OCR_DISABLED", result.data.Items[0].ErrorCode);
+        documentIndex.Verify(
+            x => x.UpdateExtractionAsync(
+                It.Is<RespuestaHistoricalDocumentIndexRecord>(r =>
+                    r.extraction_status == RespuestaHistoricalDocumentExtractionStatuses.PendingOcr
+                    && r.extraction_error_code == "CTX_HIST_OCR_DISABLED"
+                    && r.fragment_count == 0
+                    && r.metadata_json != null
+                    && r.metadata_json.Contains("TesseractLocal")),
+                "DA",
+                "req-ocr-disabled"),
+            Times.Once);
+        documentIndex.Verify(
+            x => x.InsertFragmentAsync(It.IsAny<RespuestaHistoricalDocumentFragmentRecord>(), It.IsAny<string>(), It.IsAny<string>()),
+            Times.Never);
+        events.Verify(
+            x => x.InsertAsync(
+                It.Is<RespuestaHistoricalContextEventRecord>(r => r.event_type == "document_extraction_ocr" && r.event_status == "ocr_started"),
+                "DA",
+                "req-ocr-disabled"),
+            Times.Once);
+        events.Verify(
+            x => x.InsertAsync(
+                It.Is<RespuestaHistoricalContextEventRecord>(r => r.event_type == "document_extraction_ocr" && r.error_code == "CTX_HIST_OCR_DISABLED"),
+                "DA",
+                "req-ocr-disabled"),
+            Times.Once);
+    }
+
+    [Fact]
+    public async Task OcrEngine_CuandoPdfYOcrMyPdfNoExiste_RetornaCodigoOperativo()
+    {
+        var pdfPath = Path.Combine(_tempRoot, "digitalizado.pdf");
+        Directory.CreateDirectory(_tempRoot);
+        await File.WriteAllTextAsync(pdfPath, "%PDF-1.4");
+
+        var engine = new TesseractRespuestaHistoricalOcrEngine(
+            Options.Create(new RespuestaHistoricalOcrOptions
+            {
+                Enabled = true,
+                Provider = "OcrMyPdfLocal",
+                OcrMyPdfExecutablePath = Path.Combine(_tempRoot, "missing-ocrmypdf.exe"),
+                ArtifactsRootPath = Path.Combine(_tempRoot, "artifacts"),
+                Languages = "eng"
+            }),
+            NullLogger<TesseractRespuestaHistoricalOcrEngine>.Instance);
+
+        var result = await engine.ExtractAsync(new RespuestaHistoricalOcrRequest
+        {
+            FilePath = pdfPath,
+            Extension = ".pdf",
+            RequestId = "req-ocrmypdf-missing",
+            StableSourceId = "historico:principal:615:CORRESPO:9706",
+            DocumentContextId = 4,
+            IdDocumento = 9706,
+            Gabinete = "CORRESPO"
+        });
+
+        Assert.False(result.Success);
+        Assert.Equal("OcrMyPdfLocal", result.Provider);
+        Assert.Equal("CTX_HIST_OCR_PDF_ENGINE_NOT_FOUND", result.ErrorCode);
+        Assert.True(result.IsRetryable);
     }
 
     [Fact]
@@ -317,7 +426,8 @@ public sealed class RespuestaHistoricalDocumentExtractionServiceTests : IDisposa
         Mock<IRespuestaHistoricalIndexOperationRepository>? operations = null,
         IReemplazoPdfDocumentLocationRepository? locationRepository = null,
         IStorageRouteRepository? routeRepository = null,
-        IRespuestaHistoricalOfficeTextExtractor? officeTextExtractor = null)
+        IRespuestaHistoricalOfficeTextExtractor? officeTextExtractor = null,
+        IRespuestaHistoricalOcrEngine? ocrEngine = null)
     {
         documentIndex ??= new Mock<IRespuestaHistoricalDocumentIndexRepository>();
         events ??= new Mock<IRespuestaHistoricalContextEventRepository>();
@@ -332,6 +442,7 @@ public sealed class RespuestaHistoricalDocumentExtractionServiceTests : IDisposa
             new StorageFolderLegacyPolicy(),
             new StoragePathResolver(),
             officeTextExtractor ?? Mock.Of<IRespuestaHistoricalOfficeTextExtractor>(),
+            ocrEngine ?? Mock.Of<IRespuestaHistoricalOcrEngine>(),
             NullLogger<RespuestaHistoricalDocumentExtractionService>.Instance);
     }
 

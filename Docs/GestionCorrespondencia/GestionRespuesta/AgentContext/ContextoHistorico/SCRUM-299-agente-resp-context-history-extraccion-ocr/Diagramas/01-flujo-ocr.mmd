@@ -1,0 +1,18 @@
+flowchart TD
+  A[Solicitud extraer-documentos] --> B{includeOcr}
+  B -- false --> C[Extractor textual existente]
+  C --> D{Texto util}
+  D -- si --> E[Persistir ready + fragmentos]
+  D -- no --> F[pending_ocr sin fragmentos]
+  B -- true --> G[Resolver documento fisico]
+  G --> H{Tipo documento}
+  H -- imagen --> I[TesseractLocal]
+  H -- pdf escaneado --> L[OcrMyPdfLocal]
+  L --> M[PDF con capa textual]
+  M --> N[iText extrae texto OCR]
+  N --> O{OCR exitoso y calidad valida}
+  I --> O
+  O -- si --> E
+  O -- no --> J[pending_ocr + codigo operativo]
+  J --> K[Evento document_extraction_ocr]
+  E --> K
