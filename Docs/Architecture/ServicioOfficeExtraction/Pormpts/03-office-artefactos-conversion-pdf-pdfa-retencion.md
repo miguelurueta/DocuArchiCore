@@ -52,36 +52,37 @@ Observabilidad: incluir `requestId`, `usuarioId`, `operationId`, `stableSourceId
 Reportar archivos modificados, SQL/migraciones, carpeta tecnica creada, documentacion actualizada, pruebas con comandos exactos, E2E o razon si no aplica, riesgos residuales y evidencia de `opsxj prompt-review` sin blockers.
 
 
-## ORGANIZACION DE CARPETAS Y DEUDA TECNICA DE RAIZ
+## LIMITE DE ALCANCE SOBRE ESTRUCTURA EXISTENTE
 
-El repo tiene rutas existentes donde quedaron archivos grandes en la raiz del modulo junto a subcarpetas especializadas. Ejemplo real:
+Este prompt implementa artefactos, conversion documental y retencion para Office Extraction. No debe resolver deuda tecnica transversal ni reorganizar modulos no necesarios para cumplir este flujo.
 
-`MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/`
+Reglas obligatorias:
 
-En esa ruta existen archivos raiz y subcarpetas:
-
-- `IRespuestaHistoricalDocumentExtractionAdminService.cs`
-- `IRespuestaHistoricalDocumentExtractionService.cs`
-- `Ocr/`
-- `Office/`
-
-Regla obligatoria para esta implementacion:
-
-- No crear nuevos servicios, DTOs, helpers, repositories ni clases de soporte sueltos en la raiz de un directorio que ya tiene subcarpetas especializadas.
-- Crear una carpeta especializada por responsabilidad tecnica.
-- Usar `Core/` solo si el modulo ya tiene esa convencion o si se crea una capa comun claramente justificada.
-- Para OCR, nuevos componentes deben vivir bajo subcarpetas como `Ocr/Configuration/`, `Ocr/Processing/`, `Ocr/Artifacts/`, `Ocr/Workers/`, `Ocr/Reports/` o equivalente.
-- Para Office, nuevos componentes deben vivir bajo subcarpetas como `Office/Configuration/`, `Office/Extraction/`, `Office/Conversion/`, `Office/Artifacts/`, `Office/Workers/`, `Office/Reports/` o equivalente.
-- Si se modifica un archivo existente en raiz, debe ser por compatibilidad o fachada; no agregar ahi nuevas responsabilidades extensas.
+- No crear API publica Office.
+- No invocar OCRmyPDF, Tesseract ni ningun motor OCR.
+- No convertir siempre a PDF/PDF-A; la conversion depende del perfil `ra_office_profile_config`.
+- No mover ni eliminar el extractor actual de Contexto Historico en esta fase.
+- No romper consumidores existentes de `DocumentExtraction/Office`.
+- No exponer rutas fisicas directamente a consumidores externos.
+- No borrar logs de fallo ni manifiestos de auditoria.
+- No ejecutar macros.
+- No crear nuevos servicios, DTOs, helpers, repositories ni clases extensas sueltas en la raiz de un directorio que ya tiene subcarpetas especializadas.
+- Si se modifica un archivo existente en raiz, debe ser por fachada, compatibilidad o wiring minimo; no agregar ahi responsabilidades extensas.
 - Si se detecta deuda tecnica en raiz, documentarla como deuda existente y no ampliarla.
+
+Organizacion esperada para componentes Office nuevos, ajustable al patron real del repo:
+
+- `Office/Artifacts/`
+- `Office/Conversion/`
+- `Office/Retention/`
+- `Office/Manifests/`
+- `Office/Reports/` cuando aplique
 
 Regla equivalente para documentacion:
 
-- No dejar archivos tecnicos sueltos en la raiz del directorio de documentacion.
 - Cada prompt debe crear su propia carpeta tecnica.
 - Dentro de esa carpeta, usar subcarpetas especializadas cuando aplique: `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/`.
-- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/ServicioOfficeExtraction/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
-
+- La documentacion raiz del servicio `Docs/Architecture/ServicioOfficeExtraction/README.md` solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
 ## ROL ESPERADO
 Arquitecto senior de gestion documental y preservacion digital para conversion Office controlada.
 
@@ -89,7 +90,7 @@ Arquitecto senior de gestion documental y preservacion digital para conversion O
 Depende de Prompts 01 y 02. Office puede generar artefactos: plain text, converted_docx, converted_pdf, converted_pdfa, logs y manifest.
 
 ## OBJETIVO
-Implementar gestion de artefactos a_office_artifact, conversion opcional a PDF/PDF-A por perfil y politicas de retencion.
+Implementar gestion de artefactos ra_office_artifact, conversion opcional a PDF/PDF-A por perfil y politicas de retencion.
 
 ## RESTRICCIONES CRITICAS
 - No mezclar con OCRmyPDF OCR.
@@ -100,7 +101,7 @@ Implementar gestion de artefactos a_office_artifact, conversion opcional a PDF/
 
 ## ESTRUCTURA AFECTADA
 - Office service.
-- a_office_artifact.
+- ra_office_artifact.
 - LibreOffice converter.
 - Document Processing artifact reflection si aplica.
 
@@ -109,6 +110,157 @@ Implementar gestion de artefactos a_office_artifact, conversion opcional a PDF/
 - IOfficeDocumentConversionService
 - IOfficeRetentionPolicyResolver
 
+## CONTRATOS, MODELOS Y DESCRIPTORES ESPERADOS
+
+Este prompt debe acotar contratos internos para registrar artefactos y conversiones. Los nombres pueden ajustarse al patron real del repo, pero no se debe omitir la separacion de responsabilidades.
+
+### `IOfficeArtifactStore`
+
+Responsabilidad: persistir y describir artefactos generados por Office Extraction.
+
+Metodo esperado, ajustable al patron async real del repo:
+
+```csharp
+Task<OfficeArtifactStoreResult> StoreAsync(OfficeArtifactStoreRequest request, CancellationToken cancellationToken);
+```
+
+Entrada minima `OfficeArtifactStoreRequest`:
+
+- `long OfficeJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `string ArtifactType`
+- `string InternalArtifactPath`
+- `string? LogicalArtifactPath`
+- `string? MimeType`
+- `string RetentionPolicy`
+- `bool IsTemporary`
+- `Dictionary<string, string>? Metadata`
+
+Salida minima `OfficeArtifactStoreResult`:
+
+- `bool Success`
+- `long? OfficeArtifactId`
+- `string ArtifactType`
+- `string? ArtifactHash`
+- `ulong? SizeBytes`
+- `string RetentionPolicy`
+- `DateTime? ExpiresAt`
+- `string? ErrorCode`
+- `string? UserMessage`
+
+### `IOfficeDocumentConversionService`
+
+Responsabilidad: convertir documentos Office a artefactos normalizados cuando el perfil lo permita.
+
+Metodo esperado:
+
+```csharp
+Task<OfficeConversionResult> ConvertAsync(OfficeConversionRequest request, CancellationToken cancellationToken);
+```
+
+Entrada minima `OfficeConversionRequest`:
+
+- `long OfficeJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `string InputFilePath`
+- `string InputExtension`
+- `string OutputDocumentMode`
+- `string? PdfaVersion`
+- `string ArtifactsRoot`
+- `string Provider`
+- `int TimeoutSeconds`
+
+Salida minima `OfficeConversionResult`:
+
+- `bool Success`
+- `string Status`
+- `string OutputDocumentMode`
+- `string? OutputFilePath`
+- `string? OutputMimeType`
+- `bool PdfaRequested`
+- `bool PdfaValidated`
+- `string? PdfaVersion`
+- `string? StdoutLogPath`
+- `string? StderrLogPath`
+- `string? ManifestPath`
+- `string? ErrorCode`
+- `string? ErrorMessage`
+
+### `IOfficeRetentionPolicyResolver`
+
+Responsabilidad: resolver politica de retencion por tipo de artefacto y resultado operativo.
+
+Entrada minima:
+
+- `string ArtifactType`
+- `string ArtifactPolicy`
+- `string RetentionPolicy`
+- `bool IsFailureArtifact`
+- `DateTime CreatedAt`
+
+Salida minima:
+
+- `string EffectiveRetentionPolicy`
+- `bool IsTemporary`
+- `DateTime? ExpiresAt`
+- `bool PreserveFailureLogs`
+
+## TAXONOMIA DE ARTEFACTOS
+
+No usar strings libres fuera de esta taxonomia sin documentar una extension formal:
+
+- `plain_text`
+- `converted_docx`
+- `converted_pdf`
+- `converted_pdfa`
+- `conversion_stdout_log`
+- `conversion_stderr_log`
+- `conversion_manifest`
+- `failure_log`
+- `quality_report`
+
+## PDF, PDF/A Y LIMITE CON OCR
+
+PDF/PDF-A en este prompt es salida documental por conversion Office, no OCR.
+
+Reglas:
+
+- `output_document_mode = none` no genera PDF/PDF-A.
+- `output_document_mode = pdf` genera PDF si el converter esta disponible.
+- `output_document_mode = pdfa` genera PDF/A solo si el converter y la validacion disponible lo soportan.
+- Si PDF/A no esta disponible, registrar `OFFICE_PDFA_UNAVAILABLE` o `OFFICE_PDFA_VALIDATION_FAILED` segun corresponda.
+- No ejecutar OCR para convertir una imagen escaneada embebida en Office; ese flujo pertenece al servicio OCR.
+- No simular exito PDF/A: debe existir archivo, hash, tamano y evidencia de validacion o estado controlado de no disponibilidad.
+
+## ESTADOS Y ERRORES OPERATIVOS
+
+Estados minimos de conversion/artefacto:
+
+- `artifact_created`
+- `conversion_started`
+- `conversion_completed`
+- `conversion_failed`
+- `retention_applied`
+- `retention_failed`
+- `converter_unavailable`
+- `pdfa_unavailable`
+
+Errores minimos:
+
+- `OFFICE_CONVERSION_DISABLED`
+- `OFFICE_CONVERTER_UNAVAILABLE`
+- `OFFICE_CONVERSION_FAILED`
+- `OFFICE_CONVERSION_TIMEOUT`
+- `OFFICE_PDFA_UNAVAILABLE`
+- `OFFICE_PDFA_VALIDATION_FAILED`
+- `OFFICE_ARTIFACT_WRITE_FAILED`
+- `OFFICE_ARTIFACT_HASH_FAILED`
+- `OFFICE_RETENTION_POLICY_NOT_FOUND`
+- `OFFICE_RETENTION_APPLY_FAILED`
+
+Regla: los logs de fallo y el manifiesto de conversion deben conservarse segun politica, incluso cuando la conversion falle. No registrar contenido documental completo en logs ni metadata.
 ## REPOSITORIOS
 - D:\imagenesda\GestorDocumental\DocuArchiCore
 
@@ -119,18 +271,47 @@ Perfil define output_document_mode: none/docx/pdf/pdfa. Servicio genera artefact
 Eventos/logs: office_artifact_created, office_conversion_started, office_conversion_completed, office_conversion_failed, office_retention_applied con requestId/usuarioId/operationId/stableSourceId/errorCode.
 
 ## PRUEBAS OBLIGATORIAS
-Tests de politicas de artefactos, conversion disabled/unavailable, retention success/failure, registro hash/path.
+
+Pruebas unitarias/focales minimas:
+
+- politica `output_document_mode = none` no genera PDF/PDF-A.
+- politica `output_document_mode = pdf` invoca conversion y registra `converted_pdf`.
+- politica `output_document_mode = pdfa` invoca conversion PDF/A y valida disponibilidad.
+- LibreOffice/converter no disponible retorna `converter_unavailable` y no simula exito.
+- PDF/A no disponible retorna `pdfa_unavailable` o error controlado.
+- hash de artefacto se calcula y persiste.
+- rutas fisicas no se exponen en contratos externos.
+- retention success registra politica efectiva y `expires_at` cuando aplique.
+- retention failure conserva artefacto/log y registra error.
+- logs de fallo no se eliminan.
+- no se invoca OCR.
+- no se ejecutan macros.
+- DI registra `IOfficeArtifactStore`, `IOfficeDocumentConversionService`, `IOfficeRetentionPolicyResolver`.
+- repository persiste `ra_office_artifact` sin SQL concatenado.
+- build completo del proyecto afectado.
 
 ## E2E
-E2E real con conversion LibreOffice si disponible; si no, evidencia converter_unavailable sin simular exito.
 
+E2E real obligatorio con archivo Office controlado y perfil de conversion:
+
+- Con LibreOffice disponible: convertir `.docx` real a PDF, registrar `converted_pdf` en `ra_office_artifact`, validar archivo existente, `size_bytes > 0`, hash y estado final.
+- Si el perfil solicita PDF/A y el ambiente lo soporta: generar `converted_pdfa`, validar archivo, hash, tamano y evidencia de validacion PDF/A.
+- Si LibreOffice no esta disponible: validar `converter_unavailable` de forma real, con `error_code` operativo y sin artefacto final falso.
+- Si PDF/A no esta disponible: validar `OFFICE_PDFA_UNAVAILABLE` o `OFFICE_PDFA_VALIDATION_FAILED` con logs conservados.
+
+Validaciones de base de datos:
+
+- `ra_office_artifact` registra `office_job_id`, `artifact_type`, `artifact_path`, `artifact_hash`, `size_bytes`, `mime_type`, `retention_policy` y `created_at`.
+- `ra_office_job` refleja estado de conversion y error operativo cuando aplique.
+- manifiesto/logs quedan registrados si hubo conversion o fallo.
+- no hay contenido documental completo en logs, metadata ni mensajes de error.
 ## CARPETA DE DOCUMENTACION TECNICA OBLIGATORIA
 
 Cada prompt debe crear su propia carpeta de documentacion tecnica bajo:
 
 `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`
 
-Para Office Extraction, si el SCRUM real define dominio/componente, reemplazar placeholders por la ruta real. Mantener referencia cruzada en:
+Para Office Extraction, mapear el placeholder corporativo a la carpeta concreta del servicio de arquitectura: `Docs/Architecture/ServicioOfficeExtraction/SCRUM-000-artefactos-conversion-pdf-pdfa-retencion/`. Esta ruta documental no autoriza crear una carpeta `Core/` dentro del codigo del servicio ni mover archivos por deuda tecnica. Mantener referencia cruzada en:
 
 `Docs/Architecture/ServicioOfficeExtraction/README.md`
 

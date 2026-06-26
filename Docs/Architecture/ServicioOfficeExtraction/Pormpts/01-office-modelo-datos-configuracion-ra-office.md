@@ -52,35 +52,34 @@ Observabilidad: incluir `requestId`, `usuarioId`, `operationId`, `stableSourceId
 Reportar archivos modificados, SQL/migraciones, carpeta tecnica creada, documentacion actualizada, pruebas con comandos exactos, E2E o razon si no aplica, riesgos residuales y evidencia de `opsxj prompt-review` sin blockers.
 
 
-## ORGANIZACION DE CARPETAS Y DEUDA TECNICA DE RAIZ
+## LIMITE DE ALCANCE SOBRE ESTRUCTURA EXISTENTE
 
-El repo tiene rutas existentes donde quedaron archivos grandes en la raiz del modulo junto a subcarpetas especializadas. Ejemplo real:
+Este prompt no corrige deuda tecnica estructural y no debe convertirse en un refactor de carpetas.
 
-`MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/`
+Reglas obligatorias de alcance:
 
-En esa ruta existen archivos raiz y subcarpetas:
+- No mover servicios existentes como objetivo principal.
+- No reorganizar archivos raiz de `DocumentExtraction/`.
+- No tocar OCR ni rutas `Ocr/`.
+- No implementar extraccion Office real; eso pertenece al prompt de servicio interno de formatos.
+- No ejecutar LibreOffice ni convertir documentos reales en este prompt.
+- No crear API publica Office.
+- No migrar consumidores funcionales de Contexto Historico.
+- No crear una capa `Core/` nueva para resolver deuda transversal.
+- No mezclar configuracion Office con `ra_ocr_*`.
 
-- `IRespuestaHistoricalDocumentExtractionAdminService.cs`
-- `IRespuestaHistoricalDocumentExtractionService.cs`
-- `Ocr/`
-- `Office/`
+Ubicacion permitida para codigo nuevo de este prompt:
 
-Regla obligatoria para esta implementacion:
+- Subcarpetas Office especializadas existentes o equivalentes: `Office/Configuration/`, `Office/Jobs/`, `Office/Artifacts/`.
+- Si existe ruta reusable `DocumentProcessing/Office/`, usar subcarpetas equivalentes: `DocumentProcessing/Office/Configuration/`, `DocumentProcessing/Office/Jobs/`, `DocumentProcessing/Office/Artifacts/`.
 
-- No crear nuevos servicios, DTOs, helpers, repositories ni clases de soporte sueltos en la raiz de un directorio que ya tiene subcarpetas especializadas.
-- Crear una carpeta especializada por responsabilidad tecnica.
-- Usar `Core/` solo si el modulo ya tiene esa convencion o si se crea una capa comun claramente justificada.
-- Para OCR, nuevos componentes deben vivir bajo subcarpetas como `Ocr/Configuration/`, `Ocr/Processing/`, `Ocr/Artifacts/`, `Ocr/Workers/`, `Ocr/Reports/` o equivalente.
-- Para Office, nuevos componentes deben vivir bajo subcarpetas como `Office/Configuration/`, `Office/Extraction/`, `Office/Conversion/`, `Office/Artifacts/`, `Office/Workers/`, `Office/Reports/` o equivalente.
-- Si se modifica un archivo existente en raiz, debe ser por compatibilidad o fachada; no agregar ahi nuevas responsabilidades extensas.
-- Si se detecta deuda tecnica en raiz, documentarla como deuda existente y no ampliarla.
+Si se modifica un archivo existente en raiz, debe ser solo por compatibilidad minima, fachada o wiring necesario para resolver configuracion Office. No agregar ahi nuevas responsabilidades extensas.
 
 Regla equivalente para documentacion:
 
-- No dejar archivos tecnicos sueltos en la raiz del directorio de documentacion.
 - Cada prompt debe crear su propia carpeta tecnica.
 - Dentro de esa carpeta, usar subcarpetas especializadas cuando aplique: `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/`.
-- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/ServicioOfficeExtraction/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
+- La documentacion raiz del servicio `Docs/Architecture/ServicioOfficeExtraction/README.md` solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
 
 ## ROL ESPERADO
 Arquitecto senior .NET/MySQL especializado en extraccion documental Office, configuracion auditable y migraciones MySQL 5.1.
@@ -89,11 +88,11 @@ Arquitecto senior .NET/MySQL especializado en extraccion documental Office, conf
 Arquitectura base: Docs/Architecture/ServicioDocumentProcessing/README.md y Docs/Architecture/ServicioOfficeExtraction/README.md. Office Extraction es servicio interno, no API publica principal.
 
 ## OBJETIVO
-Implementar modelo a_office_ para motores, perfiles, jobs y artefactos Office, con repositorios y resolver de configuracion.
+Implementar modelo ra_office_ para motores, perfiles, jobs y artefactos Office, con repositorios y resolver de configuracion.
 
 ## RESTRICCIONES CRITICAS
 - No crear API publica Office.
-- No mezclar con a_ocr_.
+- No mezclar con ra_ocr_.
 - No ejecutar macros.
 - No ejecutar OCR.
 - Mantener fallback RespuestaHistoricalOfficeExtractionOptions.
@@ -105,6 +104,280 @@ Implementar modelo a_office_ para motores, perfiles, jobs y artefactos Office, 
 - MiApp.Repository/.../DocumentProcessing/Office/
 - DocuArchi.Api/Infrastructure/DependencyInjection/
 
+## MODELOS Y DTOS ESPERADOS
+
+Este prompt debe acotar explicitamente modelos de persistencia, modelos internos y DTOs. No debe crear DTOs de extraccion Office real; esos pertenecen a prompts posteriores.
+
+### Modelos de persistencia esperados
+
+Ruta sugerida, ajustable al patron real del repo:
+
+`MiApp.Models/Models/.../DocumentProcessing/Office/`
+
+Modelos minimos:
+
+- `OfficeEngineConfig`
+- `OfficeProfileConfig`
+- `OfficeJob`
+- `OfficeArtifact`
+
+#### `OfficeEngineConfig`
+
+Representa `ra_office_engine_config`.
+
+Campos esperados:
+
+- `long Id`
+- `string EngineKey`
+- `string Provider`
+- `string DisplayName`
+- `int TimeoutSeconds`
+- `string? ExecutableConfigJson`
+- `bool IsActive`
+- `DateTime CreatedAt`
+- `DateTime? UpdatedAt`
+
+Responsabilidad: definir motores o herramientas Office disponibles, por ejemplo `OpenXmlDirect`, `ClosedXmlDirect`, `LibreOfficeHeadless`.
+
+#### `OfficeProfileConfig`
+
+Representa `ra_office_profile_config`.
+
+Campos esperados:
+
+- `long Id`
+- `string ProfileKey`
+- `long EngineConfigId`
+- `string FileExtensions`
+- `bool EnableTextExtraction`
+- `bool EnableLegacyConversion`
+- `int MaxChars`
+- `int? MaxWorksheets`
+- `int? MaxRowsPerSheet`
+- `int? MaxCellsPerRow`
+- `ulong? MaxConvertedFileBytes`
+- `int ConversionTimeoutSeconds`
+- `string OutputDocumentMode`
+- `string? PdfaVersion`
+- `string ConversionFailureAction`
+- `string ArtifactPolicy`
+- `bool IsActive`
+- `DateTime CreatedAt`
+- `DateTime? UpdatedAt`
+
+Responsabilidad: definir perfiles por extension, limites de extraccion, conversion legacy, salida documental y politica de artefactos.
+
+#### `OfficeJob`
+
+Representa `ra_office_job`.
+
+Campos esperados:
+
+- `long Id`
+- `string OperationId`
+- `string StableSourceId`
+- `string InputFilePath`
+- `string? InputFileHash`
+- `ulong? InputFileSizeBytes`
+- `long? ProfileConfigId`
+- `string Provider`
+- `string Status`
+- `int? TextLength`
+- `int? SheetCount`
+- `int? PageCount`
+- `string? ConvertedFilePath`
+- `int AttemptCount`
+- `string? ErrorCode`
+- `string? ErrorMessage`
+- `string? SelectedConfigJson`
+- `DateTime? StartedAt`
+- `DateTime? FinishedAt`
+- `DateTime CreatedAt`
+- `DateTime? UpdatedAt`
+
+Responsabilidad: registrar preparacion o ejecucion Office. En este prompt puede crearse/prepararse sin extraer documento real.
+
+#### `OfficeArtifact`
+
+Representa `ra_office_artifact`.
+
+Campos esperados:
+
+- `long Id`
+- `long OfficeJobId`
+- `string ArtifactType`
+- `string ArtifactPath`
+- `string? ArtifactHash`
+- `ulong? SizeBytes`
+- `string? MimeType`
+- `string RetentionPolicy`
+- `DateTime CreatedAt`
+
+Responsabilidad: dejar lista la trazabilidad de artefactos Office para prompts posteriores. Este prompt no debe generar artefactos reales.
+
+### Modelos internos esperados
+
+Ruta sugerida:
+
+`MiApp.Services/Service/.../DocumentProcessing/Office/Configuration/`
+
+Modelos internos minimos:
+
+- `OfficeEffectiveConfiguration`
+- `OfficeConfigurationSnapshot`
+
+#### `OfficeEffectiveConfiguration`
+
+Configuracion efectiva devuelta por `IOfficeConfigurationResolver`.
+
+Campos esperados:
+
+- `string Provider`
+- `string ProfileKey`
+- `string FileExtensions`
+- `bool EnableTextExtraction`
+- `bool EnableLegacyConversion`
+- `int MaxChars`
+- `int? MaxWorksheets`
+- `int? MaxRowsPerSheet`
+- `int? MaxCellsPerRow`
+- `ulong? MaxConvertedFileBytes`
+- `int ConversionTimeoutSeconds`
+- `string OutputDocumentMode`
+- `string? PdfaVersion`
+- `string ConversionFailureAction`
+- `string ArtifactPolicy`
+- `string? LibreOfficeExecutablePath`
+- `string? ArtifactsRoot`
+- `bool UsedFallback`
+- `string? FallbackReason`
+
+Responsabilidad: representar la configuracion ya resuelta desde DB o fallback `RespuestaHistoricalOfficeExtractionOptions`.
+
+#### `OfficeConfigurationSnapshot`
+
+Modelo serializable para `ra_office_job.selected_config_json`.
+
+Campos esperados:
+
+- `string Provider`
+- `string ProfileKey`
+- `long? EngineConfigId`
+- `long? ProfileConfigId`
+- `string FileExtensions`
+- `bool EnableTextExtraction`
+- `bool EnableLegacyConversion`
+- `int MaxChars`
+- `int ConversionTimeoutSeconds`
+- `string OutputDocumentMode`
+- `string? PdfaVersion`
+- `string ConversionFailureAction`
+- `string ArtifactPolicy`
+- `bool UsedFallback`
+- `string? FallbackReason`
+- `DateTime ResolvedAt`
+
+Responsabilidad: auditoria de la configuracion exacta usada para crear/preparar el job Office.
+
+### DTOs internos esperados
+
+Crear DTOs solo si el repo separa contratos internos en `MiApp.DTOs`. Si el patron local prefiere modelos internos de servicios, documentar la decision y no duplicar tipos.
+
+Ruta sugerida cuando aplique:
+
+`MiApp.DTOs/DTOs/.../DocumentProcessing/Office/`
+
+DTOs minimos:
+
+- `ResolveOfficeConfigurationRequestDto`
+- `ResolveOfficeConfigurationResponseDto`
+- `CreateOfficeJobRequestDto`
+- `CreateOfficeJobResponseDto`
+- `OfficeConfigurationSnapshotDto`
+
+#### `ResolveOfficeConfigurationRequestDto`
+
+Campos esperados:
+
+- `string OperationId`
+- `string StableSourceId`
+- `string FileExtension`
+- `string? RequestedProfileKey`
+- `ulong? FileSizeBytes`
+- `Dictionary<string, string>? Metadata`
+
+#### `ResolveOfficeConfigurationResponseDto`
+
+Campos esperados:
+
+- `bool Success`
+- `string Provider`
+- `string ProfileKey`
+- `long? EngineConfigId`
+- `long? ProfileConfigId`
+- `OfficeConfigurationSnapshotDto Snapshot`
+- `bool UsedFallback`
+- `string? FallbackReason`
+- `string? ErrorCode`
+- `string? UserMessage`
+
+#### `CreateOfficeJobRequestDto`
+
+Campos esperados:
+
+- `string OperationId`
+- `string StableSourceId`
+- `string InputFilePath`
+- `string? InputFileHash`
+- `ulong? InputFileSizeBytes`
+- `string FileExtension`
+- `string? RequestedProfileKey`
+- `Dictionary<string, string>? Metadata`
+
+#### `CreateOfficeJobResponseDto`
+
+Campos esperados:
+
+- `long OfficeJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `string Status`
+- `string Provider`
+- `string ProfileKey`
+- `bool UsedFallback`
+- `string? ErrorCode`
+- `string? UserMessage`
+
+#### `OfficeConfigurationSnapshotDto`
+
+Campos esperados:
+
+- `string Provider`
+- `string ProfileKey`
+- `string FileExtensions`
+- `bool EnableTextExtraction`
+- `bool EnableLegacyConversion`
+- `int MaxChars`
+- `int ConversionTimeoutSeconds`
+- `string OutputDocumentMode`
+- `string? PdfaVersion`
+- `string ConversionFailureAction`
+- `string ArtifactPolicy`
+- `bool UsedFallback`
+- `DateTime ResolvedAt`
+
+### Tipos que NO deben crearse en este prompt
+
+No crear todavia:
+
+- `OfficeExtractionRequestDto`
+- `OfficeExtractionResultDto`
+- `OfficeTextExtractionResultDto`
+- `OfficeConversionResultDto`
+- `OfficeArtifactResultDto`
+- DTOs de lectura real, conversion real, artefactos generados o PDF/PDF-A generado.
+
+Esos pertenecen a prompts posteriores porque implican extraccion, conversion o artefactos reales.
 ## RUTA ESPERADA DE LOS NUEVOS SERVICIOS
 - IOfficeConfigurationRepository
 - IOfficeConfigurationResolver
@@ -115,10 +388,10 @@ Implementar modelo a_office_ para motores, perfiles, jobs y artefactos Office, 
 - D:\imagenesda\GestorDocumental\DocuArchiCore
 
 ## FLUJO OFICIAL
-Document Processing resuelve ruta segura y selecciona Office. Office resuelve perfil a_office_profile_config; si no hay perfil activo usa fallback options. Crea snapshot auditable.
+Document Processing resuelve ruta segura y selecciona Office. Office resuelve perfil ra_office_profile_config; si no hay perfil activo usa fallback options. Crea snapshot auditable.
 
 ## OBSERVABILIDAD OBLIGATORIA
-Loggear equestId, usuarioId, operationId, stableSourceId, profileKey, provider, durationMs, errorCode, metaStatus. No registrar contenido documental.
+Loggear requestId, usuarioId, operationId, stableSourceId, profileKey, provider, durationMs, errorCode, metaStatus. No registrar contenido documental.
 
 ## PRUEBAS OBLIGATORIAS
 Unit tests resolver DB/fallback/perfil inactivo; repository tests; DI tests; build; prueba focal.
@@ -132,7 +405,7 @@ Cada prompt debe crear su propia carpeta de documentacion tecnica bajo:
 
 `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`
 
-Para Office Extraction, si el SCRUM real define dominio/componente, reemplazar placeholders por la ruta real. Mantener referencia cruzada en:
+Para Office Extraction, mapear el placeholder corporativo a la carpeta concreta del servicio de arquitectura: `Docs/Architecture/ServicioOfficeExtraction/SCRUM-000-modelo-datos-configuracion-ra-office/`. Esta ruta documental no autoriza crear una carpeta `Core/` dentro del codigo del servicio ni mover archivos por deuda tecnica. Mantener referencia cruzada en:
 
 `Docs/Architecture/ServicioOfficeExtraction/README.md`
 
@@ -140,9 +413,9 @@ Para Office Extraction, si el SCRUM real define dominio/componente, reemplazar p
 Actualizar Docs/Architecture/ServicioOfficeExtraction/README.md. Documentar DDL final, tablas afectadas, perfiles seed, fallback, servicios, flujo, observabilidad, pruebas y rollback.
 
 ## ACTUALIZAR DOCUMENTACION TECNICA EXISTENTE POR CODIGO DOCUMENTADO
-Actualizar documentos que indiquen que Office solo se configura por appsettings o que no tiene trazabilidad a_office_.
+Actualizar documentos que indiquen que Office solo se configura por appsettings o que no tiene trazabilidad ra_office_.
 
 ## CRITERIOS DE ACEPTACION
-SQL a_office_*, repositorios, resolver, fallback, build y pruebas pasan.
+SQL ra_office_*, repositorios, resolver, fallback, build y pruebas pasan.
 
 

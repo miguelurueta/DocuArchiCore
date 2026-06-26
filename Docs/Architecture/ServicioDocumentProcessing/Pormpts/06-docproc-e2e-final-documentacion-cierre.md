@@ -45,25 +45,35 @@ Pruebas obligatorias: build, unit, focal, contract si hay API/DTO, DI si hay reg
 
 Observabilidad: incluir `requestId`, `usuarioId`, `operationId`, `stableSourceId`, `durationMs`, `errorCode`, `metaStatus`, `Code`, `UserMessage`. No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible.
 
-## ORGANIZACION DE CARPETAS Y DEUDA TECNICA DE RAIZ
+## LIMITE DE ALCANCE SOBRE ESTRUCTURA EXISTENTE
 
-No crear nuevos servicios, DTOs, helpers, repositories ni clases de soporte sueltos en la raiz de un directorio que ya tiene subcarpetas especializadas. Crear una carpeta especializada por responsabilidad tecnica.
+Este prompt es un gate final de E2E, evidencia y documentacion. No debe crear arquitectura nueva ni ocultar fallos reales de OCR, Office, permisos, almacenamiento o dependencias externas.
 
-Para Document Processing usar subcarpetas como:
+Reglas obligatorias:
 
-- `DocumentProcessing/Core/`
-- `DocumentProcessing/Api/`
-- `DocumentProcessing/Orchestration/`
-- `DocumentProcessing/Sources/`
-- `DocumentProcessing/Artifacts/`
-- `DocumentProcessing/Workers/`
-- `DocumentProcessing/Reports/`
-- `DocumentProcessing/Configuration/`
+- No simular exito E2E.
+- No usar permisos hardcodeados.
+- No ocultar fallos de OCR/Office.
+- No cerrar si no hay evidencia SQL.
+- No crear servicios nuevos salvo ajustes menores de cierre, wiring, tests o correcciones estrictamente necesarias para que el flujo real funcione.
+- No implementar upload chunk nuevo.
+- No exponer rutas fisicas en respuestas ni evidencias publicables.
+- No registrar contenido documental completo en logs.
+- Si un componente externo requerido no esta disponible, documentar fallo real bloqueante con evidencia, no marcar como exitoso.
 
-Si se modifica un archivo existente en raiz, debe ser por compatibilidad o fachada; no agregar ahi nuevas responsabilidades extensas.
+Organizacion esperada para evidencias:
 
-La documentacion debe crear carpeta propia por prompt y subcarpetas `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/` cuando aplique.
+- `Evidencias/`
+- `Sql/`
+- `Pruebas/`
+- `Logs/` si aplica y sin contenido sensible
+- `Diagramas/`
 
+Documentacion raiz a sincronizar obligatoriamente:
+
+- `Docs/Architecture/ServicioDocumentProcessing/README.md`
+- `Docs/Architecture/SevicioOCR/README.md`
+- `Docs/Architecture/ServicioOfficeExtraction/README.md`
 ## ENTREGABLE FINAL
 
 Reportar archivos modificados, SQL/migraciones, carpeta tecnica creada, documentacion actualizada, pruebas con comandos exactos, E2E o razon si no aplica, riesgos residuales y evidencia de `opsxj prompt-review` sin blockers.
@@ -91,6 +101,125 @@ Ejecutar y documentar el E2E completo de Document Processing con las tres fuente
 ## RUTA ESPERADA DE LOS NUEVOS SERVICIOS
 No crear servicios nuevos salvo ajustes de cierre. Usar componentes implementados en prompts anteriores.
 
+## MATRIZ E2E OBLIGATORIA
+
+Cada caso debe registrar `operationId`, `stableSourceId`, `sourceType`, `processorType`, estado comun, estado especializado, artefactos, eventos, comando ejecutado y evidencia SQL.
+
+| Caso | Fuente | Archivo | Processor esperado | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| 1 | `temporary-upload` | PDF/imagen | `OCR` | `ready` si OCR real disponible; fallo bloqueante documentado si no |
+| 2 | `temporary-upload` | Office | `OFFICE` | `ready` si perfil upload lo permite |
+| 3 | `stored-document` | Documento almacenado real/controlado | `OCR` u `OFFICE` segun extension | no re-subir; resolver gabinete/idDocumento/alias |
+| 4 | `physical-path` | archivo interno permitido | `OCR` u `OFFICE` segun extension | ruta segura, permiso interno |
+| 5 | OCR real | PDF/imagen | `OCR` | tabla OCR especializada y artefacto reflejado |
+| 6 | Office real | `.docx`, `.xlsx`, `.txt/.csv` o legacy si aplica | `OFFICE` | tabla Office especializada y artefacto reflejado |
+| 7 | negativo | extension unsupported o permiso/ruta invalida | `UNSUPPORTED` o error especifico | no `ready`, errorCode especifico |
+
+## QUERIES SQL OBLIGATORIAS
+
+Incluir queries reales ejecutadas y resultados resumidos por cada `operationId`.
+
+Minimas:
+
+```sql
+SELECT *
+FROM ra_docproc_job
+WHERE operation_id = @operationId;
+```
+
+```sql
+SELECT *
+FROM ra_docproc_event
+WHERE operation_id = @operationId
+ORDER BY created_at;
+```
+
+```sql
+SELECT *
+FROM ra_docproc_artifact
+WHERE docproc_job_id = @docprocJobId;
+```
+
+Segun procesador:
+
+```sql
+SELECT *
+FROM ra_ocr_job
+WHERE operation_id = @operationId;
+```
+
+```sql
+SELECT *
+FROM ra_office_job
+WHERE operation_id = @operationId;
+```
+
+Si el schema especializado usa otra llave, documentar query real equivalente y justificar.
+
+## EVIDENCIA MINIMA POR CASO
+
+Por cada caso E2E documentar:
+
+- comando/API ejecutada;
+- usuario/JWT o mecanismo real de autenticacion usado;
+- `operationId`;
+- `stableSourceId`;
+- `sourceType`;
+- `processorType`;
+- `docprocJobId`;
+- `processorJobId`;
+- estado comun;
+- estado especializado;
+- conteo de eventos;
+- conteo de artefactos comunes;
+- conteo de artefactos especializados;
+- `errorCode` cuando aplique;
+- evidencia de que artifact API no expone path fisico;
+- evidencia de reporte operativo.
+
+## CRITERIOS DE EXITO Y FALLO
+
+Caso positivo exitoso:
+
+- `ra_docproc_job.status = ready` o estado final esperado documentado.
+- `processor_type` correcto.
+- `processor_job_id` informado cuando aplica.
+- job especializado existe.
+- eventos completos existen.
+- artefactos comunes reflejados existen cuando aplica.
+- status API coincide con base de datos.
+- artifact API no expone path fisico.
+- reporte operativo incluye el job.
+
+Caso negativo exitoso:
+
+- estado final no es `ready`.
+- `errorCode` es especifico.
+- existe evento de fallo o rechazo.
+- no se crean artefactos falsos.
+- no se simula exito.
+
+Fallo bloqueante:
+
+- OCR real no disponible cuando el caso lo requiere.
+- Office real/LibreOffice no disponible cuando el caso lo requiere y no hay fallback documentado.
+- permisos reales no disponibles.
+- no hay evidencia SQL.
+- E2E usa mocks para el flujo final.
+- artifact API expone path fisico.
+
+## COMANDOS Y EVIDENCIAS
+
+La documentacion debe incluir comandos exactos de:
+
+- build;
+- unit tests;
+- focal tests;
+- contract tests si hay API;
+- DI tests;
+- repository tests;
+- E2E en `Tools/e2e-agent/` o herramienta real del repo;
+- queries SQL ejecutadas.
 ## REPOSITORIOS
 - D:\imagenesda\GestorDocumental\DocuArchiCore
 
@@ -98,28 +227,44 @@ No crear servicios nuevos salvo ajustes de cierre. Usar componentes implementado
 Ejecutar E2E: temporary-upload, stored-document, physical-path, OCR, Office, unsupported, artifacts y reportes.
 
 ## OBSERVABILIDAD OBLIGATORIA
-Evidencia cruzada: a_docproc_job, a_docproc_artifact, a_docproc_event, a_ocr_job/a_office_job, logs con operationId.
+Evidencia cruzada: ra_docproc_job, ra_docproc_artifact, ra_docproc_event, ra_ocr_job/ra_office_job, logs con operationId.
 
 ## PRUEBAS OBLIGATORIAS
-Build, unit, focal, contract, DI, repository, E2E real completo.
+
+Suite obligatoria antes de cierre:
+
+- build completo del proyecto afectado;
+- unit tests;
+- focal tests de Document Processing;
+- contract tests de API si hay endpoints;
+- DI tests;
+- repository tests;
+- pruebas de seguridad/permisos;
+- E2E real completo de la matriz obligatoria.
 
 ## E2E
+
 Casos obligatorios:
-1. temporary-upload con archivo PDF/imagen.
-2. temporary-upload con Office si perfil upload lo permite.
-3. stored-document real.
-4. physical-path interno.
+
+1. `temporary-upload` con archivo PDF/imagen.
+2. `temporary-upload` con Office si perfil upload lo permite.
+3. `stored-document` real/controlado sin re-subida.
+4. `physical-path` interno con ruta segura.
 5. OCR real.
 6. Office real.
-7. caso negativo unsupported/fail.
+7. Caso negativo `unsupported`, permiso invalido, converter unavailable, OCR unavailable o ruta insegura.
+8. Consulta status API/servicio.
+9. Consulta artifact seguro.
+10. Consulta reporte operativo.
 
+Cada caso debe anexar evidencia SQL y resultado esperado/real. Si un caso no puede ejecutarse por dependencia externa, documentar bloqueo real con evidencia y no marcar como exitoso.
 ## CARPETA DE DOCUMENTACION TECNICA OBLIGATORIA
 
 Cada prompt debe crear su propia carpeta de documentacion tecnica bajo:
 
 `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`
 
-Para Document Processing, si el SCRUM real define dominio/componente, reemplazar placeholders por la ruta real. Mantener referencia cruzada en:
+Para Document Processing, mapear el placeholder corporativo a la carpeta concreta del servicio de arquitectura: `Docs/Architecture/ServicioDocumentProcessing/SCRUM-000-e2e-final-documentacion-cierre/`. Esta ruta documental no autoriza crear una carpeta `Core/` dentro del codigo del servicio ni mover archivos por deuda tecnica. Mantener referencia cruzada en:
 
 `Docs/Architecture/ServicioDocumentProcessing/README.md`
 

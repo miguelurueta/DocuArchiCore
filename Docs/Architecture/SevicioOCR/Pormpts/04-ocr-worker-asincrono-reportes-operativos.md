@@ -130,35 +130,34 @@ El cierre del agente debe reportar:
 - Evidencia de que `opsxj prompt-review` del prompt no tiene blockers.
 
 
-## ORGANIZACION DE CARPETAS Y DEUDA TECNICA DE RAIZ
+## LIMITE DE ALCANCE SOBRE ESTRUCTURA EXISTENTE
 
-El repo tiene rutas existentes donde quedaron archivos grandes en la raiz del modulo junto a subcarpetas especializadas. Ejemplo real:
+Este prompt no corrige deuda tecnica estructural y no debe convertirse en un refactor de carpetas.
 
-`MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/`
+Reglas obligatorias de alcance:
 
-En esa ruta existen archivos raiz y subcarpetas:
+- No mover servicios existentes como objetivo principal.
+- No reorganizar archivos raiz de `DocumentExtraction/`.
+- No tocar Office ni rutas `Office/`.
+- No implementar motor OCR base; el worker debe invocar `IOcrProcessingService`.
+- No implementar artefactos PDF/A ni politicas de retencion; eso pertenece al prompt de artefactos.
+- No crear API publica ni endpoints de administracion si no estan definidos por Document Processing.
+- No migrar componentes OCR reutilizables; eso pertenece al prompt de migracion/centralizacion OCR.
+- No migrar consumidores funcionales de Contexto Historico; eso pertenece a los prompts de integracion Contexto Historico.
+- No crear una cola paralela incompatible con `ra_docproc_job`.
 
-- `IRespuestaHistoricalDocumentExtractionAdminService.cs`
-- `IRespuestaHistoricalDocumentExtractionService.cs`
-- `Ocr/`
-- `Office/`
+Ubicacion permitida para codigo nuevo de este prompt:
 
-Regla obligatoria para esta implementacion:
+- Subcarpetas OCR especializadas existentes o equivalentes: `Ocr/Workers/`, `Ocr/Queue/`, `Ocr/Reports/`.
+- Si existe ruta reusable `DocumentProcessing/Ocr/`, usar subcarpetas equivalentes: `DocumentProcessing/Ocr/Workers/`, `DocumentProcessing/Ocr/Queue/`, `DocumentProcessing/Ocr/Reports/`.
 
-- No crear nuevos servicios, DTOs, helpers, repositories ni clases de soporte sueltos en la raiz de un directorio que ya tiene subcarpetas especializadas.
-- Crear una carpeta especializada por responsabilidad tecnica.
-- Usar `Core/` solo si el modulo ya tiene esa convencion o si se crea una capa comun claramente justificada.
-- Para OCR, nuevos componentes deben vivir bajo subcarpetas como `Ocr/Configuration/`, `Ocr/Processing/`, `Ocr/Artifacts/`, `Ocr/Workers/`, `Ocr/Reports/` o equivalente.
-- Para Office, nuevos componentes deben vivir bajo subcarpetas como `Office/Configuration/`, `Office/Extraction/`, `Office/Conversion/`, `Office/Artifacts/`, `Office/Workers/`, `Office/Reports/` o equivalente.
-- Si se modifica un archivo existente en raiz, debe ser por compatibilidad o fachada; no agregar ahi nuevas responsabilidades extensas.
-- Si se detecta deuda tecnica en raiz, documentarla como deuda existente y no ampliarla.
+Si se modifica un archivo existente en raiz, debe ser solo por compatibilidad minima, fachada o wiring necesario para worker/reportes OCR. No agregar ahi nuevas responsabilidades extensas.
 
 Regla equivalente para documentacion:
 
-- No dejar archivos tecnicos sueltos en la raiz del directorio de documentacion.
 - Cada prompt debe crear su propia carpeta tecnica.
 - Dentro de esa carpeta, usar subcarpetas especializadas cuando aplique: `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/`.
-- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/ServicioOfficeExtraction/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
+- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/SevicioOCR/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
 
 ## ROL ESPERADO
 
@@ -191,6 +190,218 @@ Implementar o preparar el worker OCR asincrono para documentos grandes/costosos 
 - Hosted services o infraestructura de jobs existente.
 - Reportes admin/operativos existentes si aplican.
 
+## MODELOS Y DTOS ESPERADOS
+
+Este prompt debe acotar los tipos usados para cola, worker, retry, cancelacion y reportes operativos. No debe crear DTOs de motor OCR, PDF/A, Office, API publica ni fragmentacion.
+
+### Modelos internos esperados
+
+Ruta sugerida, ajustable al patron real del repo:
+
+`MiApp.Services/Service/.../DocumentProcessing/Ocr/Workers/`
+
+Tipos minimos:
+
+- `OcrQueuedJob`
+- `CreateOcrQueueJobRequest`
+- `OcrWorkerExecutionRequest`
+- `OcrWorkerExecutionResult`
+- `OcrRetryRequest`
+- `OcrCancelRequest`
+- `OcrOperationalReportRequest`
+- `OcrOperationalReport`
+- `OcrJobStatusItem`
+- `OcrStatusSummary`
+- `OcrErrorSummary`
+
+#### `OcrQueuedJob`
+
+Campos esperados:
+
+- `long OcrJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `string Status`
+- `string Provider`
+- `string? ProfileKey`
+- `int AttemptCount`
+- `DateTime CreatedAt`
+- `DateTime? LastAttemptAt`
+- `string? SelectedConfigJson`
+
+#### `CreateOcrQueueJobRequest`
+
+Campos esperados:
+
+- `string OperationId`
+- `string StableSourceId`
+- `string InputFilePath`
+- `string? InputFileHash`
+- `ulong? InputFileSizeBytes`
+- `string Provider`
+- `long? ProfileConfigId`
+- `string? SelectedConfigJson`
+- `string Priority`
+- `Dictionary<string, string>? Metadata`
+
+#### `OcrWorkerExecutionRequest`
+
+Campos esperados:
+
+- `long OcrJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `CancellationToken CancellationToken`
+
+#### `OcrWorkerExecutionResult`
+
+Campos esperados:
+
+- `long OcrJobId`
+- `string FinalStatus`
+- `decimal? MeanConfidence`
+- `int? TextLength`
+- `int? PageCount`
+- `string? ErrorCode`
+- `string? ErrorMessage`
+- `TimeSpan Duration`
+- `IReadOnlyList<long> ArtifactIds`
+
+#### `OcrRetryRequest`
+
+Campos esperados:
+
+- `long OcrJobId`
+- `string Reason`
+- `bool ForceRetryReady`
+- `string RequestedBy`
+
+Regla: `ForceRetryReady=true` debe requerir permiso operativo explicito y evento auditable.
+
+#### `OcrCancelRequest`
+
+Campos esperados:
+
+- `long OcrJobId`
+- `string Reason`
+- `string RequestedBy`
+
+#### `OcrOperationalReportRequest`
+
+Filtros esperados:
+
+- `DateTime? DateFrom`
+- `DateTime? DateTo`
+- `string? Status`
+- `string? Provider`
+- `string? ProfileKey`
+- `string? ErrorCode`
+- `string? OperationId`
+- `string? StableSourceId`
+
+#### `OcrOperationalReport`
+
+Campos esperados:
+
+- `int Total`
+- `OcrStatusSummary StatusSummary`
+- `IReadOnlyList<OcrErrorSummary> ErrorsByCode`
+- `IReadOnlyList<OcrProviderSummary> ByProvider`
+- `IReadOnlyList<OcrProfileSummary> ByProfile`
+- `double? AverageDurationMs`
+- `int LargeDocuments`
+- `DateTime GeneratedAt`
+
+Si `OcrProviderSummary` u `OcrProfileSummary` no existen, crearlos como modelos internos simples o documentar equivalente.
+
+#### `OcrStatusSummary`
+
+Campos esperados:
+
+- `int Queued`
+- `int Processing`
+- `int Ready`
+- `int Failed`
+- `int LowQuality`
+- `int RetryPending`
+- `int Cancelled`
+
+#### `OcrErrorSummary`
+
+Campos esperados:
+
+- `string ErrorCode`
+- `int Count`
+- `string? LastErrorMessage`
+
+### Tipos que NO deben crearse en este prompt
+
+No crear todavia:
+
+- DTOs de OCR real o extraccion textual.
+- DTOs de PDF/A o retencion.
+- DTOs de Office.
+- DTOs de API publica Document Processing.
+- DTOs de Contexto Historico o fragmentacion.
+
+## MATRIZ DE ESTADOS Y TRANSICIONES VALIDAS
+
+Estados minimos:
+
+- `queued`
+- `processing`
+- `ready`
+- `failed`
+- `low_quality`
+- `retry_pending`
+- `cancelled`
+
+Transiciones validas:
+
+- `queued -> processing`
+- `retry_pending -> processing`
+- `processing -> ready`
+- `processing -> low_quality`
+- `processing -> failed`
+- `failed -> retry_pending` solo con solicitud explicita de retry.
+- `low_quality -> retry_pending` solo con solicitud explicita de retry.
+- `ready -> retry_pending` solo con solicitud explicita, permiso operativo y evento auditable.
+- `queued -> cancelled`
+- `retry_pending -> cancelled`
+
+Transiciones prohibidas:
+
+- `ready -> processing` automatico.
+- `cancelled -> processing` automatico.
+- `failed -> processing` sin pasar por `retry_pending`.
+- reprocesar cualquier job finalizado sin solicitud explicita.
+
+## CONCURRENCIA E IDEMPOTENCIA
+
+El worker debe tomar jobs de forma atomica para evitar doble procesamiento.
+
+Estrategia minima compatible con MySQL 5.1:
+
+```sql
+UPDATE ra_ocr_job
+SET status = 'processing',
+    started_at = NOW(),
+    attempt_count = attempt_count + 1,
+    updated_at = NOW()
+WHERE id = @id
+  AND status IN ('queued', 'retry_pending');
+```
+
+Regla: si filas afectadas es `0`, el job no fue tomado y el worker debe omitirlo sin error fatal.
+
+No hardcodear concurrencia. Usar configuracion para:
+
+- `Enabled`
+- `PollingIntervalSeconds`
+- `MaxBatchSize`
+- `MaxConcurrentJobs`
+- `RetryDelaySeconds`
+- `MaxAttempts`
 ## RUTA ESPERADA DE LOS NUEVOS SERVICIOS
 
 Componentes sugeridos:
@@ -276,15 +487,15 @@ Docs/Architecture/SevicioOCR/README.md
 
 Archivos minimos obligatorios dentro de la carpeta propia del prompt:
 
--  1-Resumen.md
--  2-Cambios-Tecnicos.md
--  3-Funciones.md
--  4-Contratos.md
--  5-Pruebas.md
--  6-Observabilidad.md
--  2-Modelo-De-Requerimientos.md
--  5-Contratos-Api.md
--  6-Documento-Tecnico-Frontend.md
+- 1-Resumen.md
+- 2-Cambios-Tecnicos.md
+- 3-Funciones.md
+- 4-Contratos.md
+- 5-Pruebas.md
+- 6-Observabilidad.md
+- 2-Modelo-De-Requerimientos.md
+- 5-Contratos-Api.md
+- 6-Documento-Tecnico-Frontend.md
 - Diagramas/01-Casos-De-Uso.md
 - Diagramas/02-Secuencia.md
 - Diagramas/03-Estados.md

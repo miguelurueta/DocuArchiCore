@@ -45,25 +45,34 @@ Pruebas obligatorias: build, unit, focal, contract si hay API/DTO, DI si hay reg
 
 Observabilidad: incluir `requestId`, `usuarioId`, `operationId`, `stableSourceId`, `durationMs`, `errorCode`, `metaStatus`, `Code`, `UserMessage`. No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible.
 
-## ORGANIZACION DE CARPETAS Y DEUDA TECNICA DE RAIZ
+## LIMITE DE ALCANCE SOBRE ESTRUCTURA EXISTENTE
 
-No crear nuevos servicios, DTOs, helpers, repositories ni clases de soporte sueltos en la raiz de un directorio que ya tiene subcarpetas especializadas. Crear una carpeta especializada por responsabilidad tecnica.
+Este prompt implementa unicamente el modelo comun `ra_docproc_*`, repositorios, factory y DI base de Document Processing. No debe procesar documentos reales ni implementar routing completo hacia OCR/Office en esta fase.
 
-Para Document Processing usar subcarpetas como:
+Reglas obligatorias:
+
+- No mezclar detalle OCR en `ra_docproc_*`.
+- No mezclar detalle Office en `ra_docproc_*`.
+- No crear upload chunk nuevo.
+- No obligar a re-subir `stored-document`.
+- No crear API publica si el alcance real del SCRUM solo exige persistencia base.
+- No crear nuevos servicios, DTOs, helpers, repositories ni clases extensas sueltas en la raiz de un directorio que ya tiene subcarpetas especializadas.
+- Si se modifica un archivo existente en raiz, debe ser por fachada, compatibilidad o wiring minimo; no agregar ahi responsabilidades extensas.
+- MySQL 5.1: no usar JSON nativo, `CHECK`, generated columns, CTEs, window functions ni features modernas.
+
+Organizacion esperada para componentes nuevos, ajustable al patron real del repo:
 
 - `DocumentProcessing/Core/`
-- `DocumentProcessing/Api/`
-- `DocumentProcessing/Orchestration/`
-- `DocumentProcessing/Sources/`
+- `DocumentProcessing/Jobs/`
 - `DocumentProcessing/Artifacts/`
-- `DocumentProcessing/Workers/`
-- `DocumentProcessing/Reports/`
+- `DocumentProcessing/Events/`
 - `DocumentProcessing/Configuration/`
 
-Si se modifica un archivo existente en raiz, debe ser por compatibilidad o fachada; no agregar ahi nuevas responsabilidades extensas.
+Regla equivalente para documentacion:
 
-La documentacion debe crear carpeta propia por prompt y subcarpetas `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/` cuando aplique.
-
+- Cada prompt debe crear su propia carpeta tecnica.
+- Dentro de esa carpeta, usar subcarpetas especializadas cuando aplique: `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/`.
+- La documentacion raiz del servicio `Docs/Architecture/ServicioDocumentProcessing/README.md` solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
 ## ENTREGABLE FINAL
 
 Reportar archivos modificados, SQL/migraciones, carpeta tecnica creada, documentacion actualizada, pruebas con comandos exactos, E2E o razon si no aplica, riesgos residuales y evidencia de `opsxj prompt-review` sin blockers.
@@ -78,11 +87,11 @@ Document Processing es la capa superior aprobada sobre OCR y Office. Documentos 
 - Docs/Architecture/ServicioOfficeExtraction/README.md
 
 ## OBJETIVO
-Implementar modelo comun a_docproc_* para job padre, artefactos comunes y eventos de orquestacion.
+Implementar modelo comun ra_docproc_* para job padre, artefactos comunes y eventos de orquestacion.
 
 ## RESTRICCIONES CRITICAS
-- No mezclar detalle OCR en a_docproc_*.
-- No mezclar detalle Office en a_docproc_*.
+- No mezclar detalle OCR en ra_docproc_*.
+- No mezclar detalle Office en ra_docproc_*.
 - No crear upload chunk nuevo.
 - No obligar a re-subir stored-document.
 - MySQL 5.1: no JSON nativo, no CHECK, no features modernas.
@@ -99,28 +108,249 @@ Implementar modelo comun a_docproc_* para job padre, artefactos comunes y event
 - IDocumentProcessingEventRepository
 - IDocumentProcessingJobFactory
 
+## MODELO DE DATOS ESPERADO
+
+Tablas minimas:
+
+- `ra_docproc_job`
+- `ra_docproc_artifact`
+- `ra_docproc_event`
+
+No crear tablas adicionales salvo que exista una necesidad tecnica documentada y probada.
+
+### `ra_docproc_job`
+
+Responsabilidad: job padre comun del procesamiento documental.
+
+Campos minimos esperados, ajustables a convenciones reales del repo:
+
+- `id` bigint autoincrement
+- `operation_id` varchar(100) not null
+- `stable_source_id` varchar(300) not null
+- `source_type` varchar(50) not null
+- `source_ref` varchar(500) null
+- `source_hash` char(64) null
+- `source_size_bytes` bigint unsigned null
+- `file_extension` varchar(20) null
+- `mime_type` varchar(120) null
+- `processor_type` varchar(50) null
+- `processor_job_id` bigint null
+- `status` varchar(40) not null
+- `priority` int not null default 0
+- `request_id` varchar(100) null
+- `usuario_id` int null
+- `default_alias` varchar(50) null si el patron real lo requiere
+- `error_code` varchar(100) null
+- `error_message` varchar(1000) null
+- `metadata_json` longtext null
+- `created_at` datetime not null
+- `queued_at` datetime null
+- `started_at` datetime null
+- `finished_at` datetime null
+- `updated_at` datetime null
+
+Indices minimos:
+
+- `operation_id`
+- `stable_source_id`
+- `status`
+- `processor_type`
+- `created_at`
+
+### `ra_docproc_artifact`
+
+Responsabilidad: artefactos comunes visibles para Document Processing sin acoplarse a OCR/Office.
+
+Campos minimos esperados:
+
+- `id` bigint autoincrement
+- `docproc_job_id` bigint not null
+- `processor_type` varchar(50) not null
+- `specialized_artifact_id` bigint null
+- `artifact_type` varchar(80) not null
+- `logical_path` varchar(500) null
+- `artifact_hash` char(64) null
+- `size_bytes` bigint unsigned null
+- `mime_type` varchar(120) null
+- `retention_policy` varchar(80) null
+- `metadata_json` longtext null
+- `created_at` datetime not null
+
+Indices minimos:
+
+- `docproc_job_id`
+- `artifact_type`
+- `artifact_hash`
+
+### `ra_docproc_event`
+
+Responsabilidad: timeline operativo comun del job sin contenido documental.
+
+Campos minimos esperados:
+
+- `id` bigint autoincrement
+- `docproc_job_id` bigint not null
+- `operation_id` varchar(100) not null
+- `event_type` varchar(80) not null
+- `event_status` varchar(40) not null
+- `processor_type` varchar(50) null
+- `processor_job_id` bigint null
+- `error_code` varchar(100) null
+- `error_message` varchar(1000) null
+- `metadata_json` longtext null
+- `created_at` datetime not null
+
+Indices minimos:
+
+- `docproc_job_id`
+- `operation_id`
+- `event_type`
+- `created_at`
+
+## ESTADOS Y TIPOS CONTROLADOS
+
+Estados comunes minimos de `ra_docproc_job.status`:
+
+- `created`
+- `source_resolved`
+- `queued`
+- `processing`
+- `ready`
+- `failed`
+- `unsupported`
+- `retry_pending`
+- `cancelled`
+- `pending_dependency`
+- `warning`
+
+Tipos minimos de `processor_type`:
+
+- `OCR`
+- `OFFICE`
+- `PDF_TEXT`
+- `UNSUPPORTED`
+
+Tipos minimos de artefacto comun:
+
+- `text`
+- `ocr_pdf`
+- `office_pdf`
+- `office_pdfa`
+- `diagnostic_log`
+- `diagnostic_manifest`
+- `quality_report`
+
+Eventos minimos:
+
+- `job_created`
+- `source_resolved`
+- `processor_selected`
+- `processor_job_created`
+- `artifact_registered`
+- `processing_completed`
+- `processing_failed`
+
+## MODELOS Y CONTRATOS INTERNOS ESPERADOS
+
+Modelos de persistencia en `MiApp.Models` o ruta equivalente:
+
+- `DocumentProcessingJob`
+- `DocumentProcessingArtifact`
+- `DocumentProcessingEvent`
+
+Contratos internos de servicio, si el patron del repo los usa:
+
+- `DocumentProcessingJobCreateRequest`
+- `DocumentProcessingJobCreateResult`
+- `DocumentProcessingArtifactRegisterRequest`
+- `DocumentProcessingArtifactRegisterResult`
+- `DocumentProcessingEventRegisterRequest`
+- `DocumentProcessingEventRegisterResult`
+
+Repositorios esperados:
+
+- `IDocumentProcessingJobRepository`
+- `IDocumentProcessingArtifactRepository`
+- `IDocumentProcessingEventRepository`
+
+Factory esperada:
+
+- `IDocumentProcessingJobFactory`
+
+Responsabilidades minimas:
+
+- crear job comun;
+- actualizar estado comun;
+- enlazar `processor_type` y `processor_job_id`;
+- registrar artefactos comunes;
+- registrar eventos operativos;
+- consultar por `operation_id`, `stable_source_id`, estado y rango de fechas.
+
+## DDL Y COMPATIBILIDAD MYSQL 5.1
+
+El SQL debe quedar en archivo versionable dentro de la carpeta tecnica del prompt, por ejemplo `Sql/01-create-ra-docproc.sql`.
+
+Reglas:
+
+- usar `InnoDB`;
+- evitar `utf8mb4` si el ambiente MySQL 5.1 no lo soporta;
+- usar `longtext` para `metadata_json`;
+- no usar columnas JSON nativas;
+- no usar `CHECK`;
+- no usar `ON UPDATE CURRENT_TIMESTAMP` si el estandar del repo no lo permite;
+- crear indices explicitos para consultas operativas;
+- incluir rollback documentado si aplica.
 ## REPOSITORIOS
 - D:\imagenesda\GestorDocumental\DocuArchiCore
 
 ## FLUJO OFICIAL
-Document Processing crea a_docproc_job, luego selecciona procesador interno OCR/Office/PDF_TEXT/UNSUPPORTED y guarda processor_type + processor_job_id.
+Document Processing crea ra_docproc_job, luego selecciona procesador interno OCR/Office/PDF_TEXT/UNSUPPORTED y guarda processor_type + processor_job_id.
 
 ## OBSERVABILIDAD OBLIGATORIA
-Eventos job_created, source_resolved, processor_selected, processor_job_created, rtifact_registered, processing_completed, processing_failed.
+Eventos job_created, source_resolved, processor_selected, processor_job_created, artifact_registered, processing_completed, processing_failed.
 
 ## PRUEBAS OBLIGATORIAS
-Repository tests, DI tests, unit factory tests, build, prueba focal.
+
+Pruebas unitarias/focales minimas:
+
+- crear `ra_docproc_job` con `operation_id` y `stable_source_id`.
+- registrar evento `job_created`.
+- registrar evento `source_resolved`.
+- registrar evento `processor_selected`.
+- enlazar `processor_type` + `processor_job_id`.
+- actualizar estado comun.
+- registrar `artifact_registered` en `ra_docproc_event`.
+- registrar artefacto comun en `ra_docproc_artifact`.
+- consultar job por `operation_id`.
+- consultar job por `stable_source_id`.
+- consultar jobs por estado/rango.
+- validar que metadata se persiste en `longtext` sin JSON nativo.
+- DI registra repositorios y factory mediante extension modular.
+- repository usa `DapperCrudEngine`, `QueryOptions` y SQL parametrizado.
+- build completo del proyecto afectado.
 
 ## E2E
-No procesa documentos reales en este prompt. Validar creacion de job/event/artifact comun con datos controlados.
 
+No procesa documentos reales en este prompt. El E2E de esta fase es persistencia comun controlada con base de datos real o entorno equivalente del repo.
+
+Validaciones minimas:
+
+1. Crear job comun con datos controlados.
+2. Registrar eventos `job_created`, `source_resolved`, `processor_selected`.
+3. Enlazar `processor_type = OFFICE` o `OCR` con `processor_job_id` ficticio/controlado.
+4. Registrar artefacto comun `text` o `diagnostic_log`.
+5. Consultar `ra_docproc_job`, `ra_docproc_event`, `ra_docproc_artifact` por `operation_id`.
+6. Validar indices/consultas operativas usadas por repositorios.
+7. Validar que no se invoque OCR, Office, upload chunk ni lectura real de documentos.
+
+No cerrar la tarea si solo compila pero no demuestra insercion/consulta real de job, evento y artefacto comun.
 ## CARPETA DE DOCUMENTACION TECNICA OBLIGATORIA
 
 Cada prompt debe crear su propia carpeta de documentacion tecnica bajo:
 
 `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`
 
-Para Document Processing, si el SCRUM real define dominio/componente, reemplazar placeholders por la ruta real. Mantener referencia cruzada en:
+Para Document Processing, mapear el placeholder corporativo a la carpeta concreta del servicio de arquitectura: `Docs/Architecture/ServicioDocumentProcessing/SCRUM-000-modelo-datos-ra-docproc/`. Esta ruta documental no autoriza crear una carpeta `Core/` dentro del codigo del servicio ni mover archivos por deuda tecnica. Mantener referencia cruzada en:
 
 `Docs/Architecture/ServicioDocumentProcessing/README.md`
 
@@ -128,7 +358,7 @@ Para Document Processing, si el SCRUM real define dominio/componente, reemplazar
 Actualizar Docs/Architecture/ServicioDocumentProcessing/README.md con DDL final, tablas, relaciones, indices, consultas operativas, rollback y compatibilidad.
 
 ## ACTUALIZAR DOCUMENTACION TECNICA EXISTENTE POR CODIGO DOCUMENTADO
-Actualizar documentos que no mencionen a_docproc_* como capa comun.
+Actualizar documentos que no mencionen ra_docproc_* como capa comun.
 
 ## CRITERIOS DE ACEPTACION
 SQL, repositorios, modelos, DI y pruebas pasan.

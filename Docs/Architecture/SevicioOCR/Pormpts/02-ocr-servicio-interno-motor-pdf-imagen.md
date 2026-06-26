@@ -130,35 +130,31 @@ El cierre del agente debe reportar:
 - Evidencia de que `opsxj prompt-review` del prompt no tiene blockers.
 
 
-## ORGANIZACION DE CARPETAS Y DEUDA TECNICA DE RAIZ
+## LIMITE DE ALCANCE SOBRE ESTRUCTURA EXISTENTE
 
-El repo tiene rutas existentes donde quedaron archivos grandes en la raiz del modulo junto a subcarpetas especializadas. Ejemplo real:
+Este prompt no corrige deuda tecnica estructural del modulo `DocumentExtraction` y no debe convertirse en un refactor de carpetas.
 
-`MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/`
+Reglas obligatorias de alcance:
 
-En esa ruta existen archivos raiz y subcarpetas:
+- No mover servicios existentes como objetivo principal.
+- No reorganizar archivos raiz de `DocumentExtraction/` como parte de este prompt.
+- No tocar Office ni rutas `Office/` salvo para confirmar que OCR no procesa Office.
+- No crear una capa `Core/` nueva para resolver deuda transversal.
+- No corregir deuda tecnica de raiz; si se detecta, documentarla como riesgo o pendiente para otro prompt.
+- No ampliar el alcance a migrar consumidores funcionales de Contexto Historico hacia Document Processing; eso pertenece a los prompts de integracion Contexto Historico.
 
-- `IRespuestaHistoricalDocumentExtractionAdminService.cs`
-- `IRespuestaHistoricalDocumentExtractionService.cs`
-- `Ocr/`
-- `Office/`
+Ubicacion permitida para codigo nuevo de este prompt:
 
-Regla obligatoria para esta implementacion:
+- Subcarpetas OCR existentes o equivalentes, por ejemplo `DocumentExtraction/Ocr/Processing/`, `DocumentExtraction/Ocr/Engines/`, `DocumentExtraction/Ocr/Quality/`, `DocumentExtraction/Ocr/Artifacts/`.
+- Si el repo ya tiene una ruta reusable `DocumentProcessing/Ocr/`, puede usarse solo para componentes nuevos del motor OCR, no para mover codigo existente sin necesidad.
 
-- No crear nuevos servicios, DTOs, helpers, repositories ni clases de soporte sueltos en la raiz de un directorio que ya tiene subcarpetas especializadas.
-- Crear una carpeta especializada por responsabilidad tecnica.
-- Usar `Core/` solo si el modulo ya tiene esa convencion o si se crea una capa comun claramente justificada.
-- Para OCR, nuevos componentes deben vivir bajo subcarpetas como `Ocr/Configuration/`, `Ocr/Processing/`, `Ocr/Artifacts/`, `Ocr/Workers/`, `Ocr/Reports/` o equivalente.
-- Para Office, nuevos componentes deben vivir bajo subcarpetas como `Office/Configuration/`, `Office/Extraction/`, `Office/Conversion/`, `Office/Artifacts/`, `Office/Workers/`, `Office/Reports/` o equivalente.
-- Si se modifica un archivo existente en raiz, debe ser por compatibilidad o fachada; no agregar ahi nuevas responsabilidades extensas.
-- Si se detecta deuda tecnica en raiz, documentarla como deuda existente y no ampliarla.
+Si se modifica un archivo existente en raiz, debe ser solo por compatibilidad minima, fachada o wiring necesario para exponer `IOcrProcessingService`. No agregar ahi nuevas responsabilidades extensas.
 
 Regla equivalente para documentacion:
 
-- No dejar archivos tecnicos sueltos en la raiz del directorio de documentacion.
 - Cada prompt debe crear su propia carpeta tecnica.
 - Dentro de esa carpeta, usar subcarpetas especializadas cuando aplique: `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/`.
-- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/ServicioOfficeExtraction/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
+- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/SevicioOCR/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
 
 ## ROL ESPERADO
 
@@ -179,6 +175,81 @@ Hay soporte actual para:
 - OCR PDF con `force-ocr`, `redo-ocr`, `skip-text`, `deskew`.
 - Evaluacion de calidad textual.
 
+## REUTILIZACION OBLIGATORIA DE COMPONENTES EXISTENTES
+
+Este prompt no debe implementar OCR desde cero. Debe reutilizar y envolver los componentes OCR existentes del repo, dejando una fachada reusable para Document Processing.
+
+Ruta existente a revisar primero:
+
+`MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/`
+
+Componentes existentes que deben reutilizarse cuando esten disponibles:
+
+- `RespuestaHistoricalOcrOptions`
+  - Usar como fallback de configuracion desde `appsettings/env`.
+  - No reemplazarla abruptamente por DB.
+  - Mapear sus valores hacia el snapshot efectivo de ejecucion cuando no exista perfil activo en `ra_ocr_*`.
+
+- `TesseractRespuestaHistoricalOcrEngine`
+  - Reutilizar como motor base para OCR local.
+  - No crear otro wrapper de Tesseract/OCRmyPDF si este componente ya cubre la ejecucion necesaria.
+  - Adaptarlo detras de `IOcrEngine` o `IOcrProcessingService` si hace falta, manteniendo compatibilidad.
+
+- `RespuestaHistoricalOcrQualityEvaluator`
+  - Reutilizar para decidir `ready`, `low_quality` o `pending_ocr` segun texto, confianza y caracteres corruptos.
+  - No duplicar reglas de calidad textual en otra clase salvo que sea un adapter del evaluador existente.
+
+Configuraciones existentes que deben preservarse como fallback:
+
+- `Enabled`
+- `Provider`
+- `TesseractExecutablePath`
+- `OcrMyPdfExecutablePath`
+- `GhostscriptExecutablePath`
+- `Languages`
+- `TimeoutSeconds`
+- `OcrMyPdfJobs`
+- `OcrMyPdfOptimize`
+- `OcrMyPdfDeskew`
+- `OcrMyPdfForceOcr`
+- `OcrMyPdfRedoOcr`
+- `OcrMyPdfSkipText`
+- `MinMeanConfidence`
+- `MinTextLength`
+- `ArtifactsRootPath`
+- `KeepArtifactsOnSuccess`
+- `KeepArtifactsOnFailure`
+
+Componentes del Prompt 01 que debe reutilizar si ya existen:
+
+- `IOcrConfigurationResolver`
+- `IOcrConfigurationRepository`
+- `IOcrJobRepository`
+- `IOcrArtifactRepository`
+- tablas `ra_ocr_engine_config`, `ra_ocr_profile_config`, `ra_ocr_job`, `ra_ocr_artifact`
+
+Regla de composicion esperada:
+
+```text
+Document Processing
+  -> IOcrProcessingService
+     -> IOcrConfigurationResolver
+        -> ra_ocr_* o fallback RespuestaHistoricalOcrOptions
+     -> TesseractRespuestaHistoricalOcrEngine / motor existente
+     -> RespuestaHistoricalOcrQualityEvaluator
+     -> ra_ocr_job
+```
+
+Prohibiciones explicitas:
+
+- No crear un segundo motor Tesseract si `TesseractRespuestaHistoricalOcrEngine` es suficiente.
+- No duplicar evaluacion de calidad si `RespuestaHistoricalOcrQualityEvaluator` cubre el caso.
+- No eliminar `RespuestaHistoricalOcrOptions` en este prompt.
+- No cambiar la semantica de las opciones existentes sin documentar compatibilidad.
+- No mover componentes existentes por deuda tecnica estructural.
+- No acoplar el nuevo `IOcrProcessingService` a Contexto Historico; debe recibir metadata generica de Document Processing.
+
+Si algun componente existente no sirve para el nuevo contrato, el agente debe justificarlo tecnicamente, documentar el gap y crear solo el adapter minimo necesario.
 ## OBJETIVO
 
 Implementar o adaptar `IOcrProcessingService` como servicio interno reusable que reciba ruta fisica segura y metadata normalizada desde Document Processing, procese PDF/imagenes y persista `ra_ocr_job` con resultado tecnico.
@@ -203,7 +274,7 @@ Revisar y adaptar:
 - `.../DocumentExtraction/Ocr/RespuestaHistoricalOcrQualityEvaluator.cs`
 - servicios actuales de extraccion documental que invocan OCR.
 
-Crear o mover componentes a una ruta interna reusable, siguiendo convenciones del repo:
+Crear componentes nuevos bajo la ruta OCR especializada existente o una subcarpeta interna reusable, siguiendo convenciones del repo. No mover componentes existentes salvo que sea estrictamente necesario y este justificado como compatibilidad minima:
 
 - `MiApp.Services/Service/.../DocumentProcessing/Ocr/`
 
@@ -308,15 +379,15 @@ Docs/Architecture/SevicioOCR/README.md
 
 Archivos minimos obligatorios dentro de la carpeta propia del prompt:
 
--  1-Resumen.md
--  2-Cambios-Tecnicos.md
--  3-Funciones.md
--  4-Contratos.md
--  5-Pruebas.md
--  6-Observabilidad.md
--  2-Modelo-De-Requerimientos.md
--  5-Contratos-Api.md
--  6-Documento-Tecnico-Frontend.md
+- 1-Resumen.md
+- 2-Cambios-Tecnicos.md
+- 3-Funciones.md
+- 4-Contratos.md
+- 5-Pruebas.md
+- 6-Observabilidad.md
+- 2-Modelo-De-Requerimientos.md
+- 5-Contratos-Api.md
+- 6-Documento-Tecnico-Frontend.md
 - Diagramas/01-Casos-De-Uso.md
 - Diagramas/02-Secuencia.md
 - Diagramas/03-Estados.md

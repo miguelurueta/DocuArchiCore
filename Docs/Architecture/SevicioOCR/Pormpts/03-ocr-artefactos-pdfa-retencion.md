@@ -130,35 +130,34 @@ El cierre del agente debe reportar:
 - Evidencia de que `opsxj prompt-review` del prompt no tiene blockers.
 
 
-## ORGANIZACION DE CARPETAS Y DEUDA TECNICA DE RAIZ
+## LIMITE DE ALCANCE SOBRE ESTRUCTURA EXISTENTE
 
-El repo tiene rutas existentes donde quedaron archivos grandes en la raiz del modulo junto a subcarpetas especializadas. Ejemplo real:
+Este prompt no corrige deuda tecnica estructural del modulo `DocumentExtraction` y no debe convertirse en un refactor de carpetas.
 
-`MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/`
+Reglas obligatorias de alcance:
 
-En esa ruta existen archivos raiz y subcarpetas:
+- No mover servicios existentes como objetivo principal.
+- No reorganizar archivos raiz de `DocumentExtraction/`.
+- No tocar Office ni rutas `Office/`.
+- No implementar conversion Office a PDF/PDF-A.
+- No crear API publica ni endpoints de descarga directa por ruta fisica.
+- No modificar el worker asincrono OCR; eso pertenece al prompt de worker/reportes.
+- No implementar motor OCR base; eso pertenece al prompt 02.
+- No modificar el modelo base `ra_ocr_*`; eso pertenece al prompt 01 salvo ajuste estrictamente necesario y documentado.
+- No migrar consumidores funcionales de Contexto Historico; eso pertenece a los prompts de integracion Contexto Historico.
 
-- `IRespuestaHistoricalDocumentExtractionAdminService.cs`
-- `IRespuestaHistoricalDocumentExtractionService.cs`
-- `Ocr/`
-- `Office/`
+Ubicacion permitida para codigo nuevo de este prompt:
 
-Regla obligatoria para esta implementacion:
+- Subcarpetas OCR especializadas existentes o equivalentes, por ejemplo `Ocr/Artifacts/`, `Ocr/Delivery/`, `Ocr/Pdfa/`, `Ocr/Retention/`.
+- Si existe ruta reusable `DocumentProcessing/Ocr/`, usar subcarpetas equivalentes: `DocumentProcessing/Ocr/Artifacts/`, `DocumentProcessing/Ocr/Delivery/`, `DocumentProcessing/Ocr/Pdfa/`, `DocumentProcessing/Ocr/Retention/`.
 
-- No crear nuevos servicios, DTOs, helpers, repositories ni clases de soporte sueltos en la raiz de un directorio que ya tiene subcarpetas especializadas.
-- Crear una carpeta especializada por responsabilidad tecnica.
-- Usar `Core/` solo si el modulo ya tiene esa convencion o si se crea una capa comun claramente justificada.
-- Para OCR, nuevos componentes deben vivir bajo subcarpetas como `Ocr/Configuration/`, `Ocr/Processing/`, `Ocr/Artifacts/`, `Ocr/Workers/`, `Ocr/Reports/` o equivalente.
-- Para Office, nuevos componentes deben vivir bajo subcarpetas como `Office/Configuration/`, `Office/Extraction/`, `Office/Conversion/`, `Office/Artifacts/`, `Office/Workers/`, `Office/Reports/` o equivalente.
-- Si se modifica un archivo existente en raiz, debe ser por compatibilidad o fachada; no agregar ahi nuevas responsabilidades extensas.
-- Si se detecta deuda tecnica en raiz, documentarla como deuda existente y no ampliarla.
+Si se modifica un archivo existente en raiz, debe ser solo por compatibilidad minima, fachada o wiring necesario para artefactos OCR. No agregar ahi nuevas responsabilidades extensas.
 
 Regla equivalente para documentacion:
 
-- No dejar archivos tecnicos sueltos en la raiz del directorio de documentacion.
 - Cada prompt debe crear su propia carpeta tecnica.
 - Dentro de esa carpeta, usar subcarpetas especializadas cuando aplique: `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/`.
-- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/ServicioOfficeExtraction/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
+- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/SevicioOCR/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
 
 ## ROL ESPERADO
 
@@ -198,6 +197,154 @@ Implementar gestion de artefactos OCR y PDF/A por perfil, registrando todo en `r
 - Configuracion/perfiles `ra_ocr_profile_config`.
 - Documentacion `Docs/Architecture/SevicioOCR/README.md`.
 
+## MODELOS Y DTOS ESPERADOS
+
+Este prompt debe acotar los tipos usados para artefactos, PDF/A, delivery y retencion. No debe crear DTOs de API publica ni DTOs generales de Document Processing.
+
+### Modelos internos esperados
+
+Ruta sugerida, ajustable al patron real del repo:
+
+`MiApp.Services/Service/.../DocumentProcessing/Ocr/Artifacts/`
+
+Tipos minimos:
+
+- `OcrArtifactDescriptor`
+- `OcrArtifactStoreRequest`
+- `OcrArtifactStoreResult`
+- `OcrPdfDeliveryPolicyRequest`
+- `OcrPdfDeliveryPolicyResult`
+- `OcrPdfaValidationRequest`
+- `OcrPdfaValidationResult`
+- `OcrRetentionDecision`
+- `OcrArtifactManifest`
+
+#### `OcrArtifactDescriptor`
+
+Responsabilidad: describir un artefacto OCR registrado sin exponerlo como ruta publica.
+
+Campos esperados:
+
+- `long? ArtifactId`
+- `long OcrJobId`
+- `string ArtifactType`
+- `string InternalPath`
+- `string? ArtifactHash`
+- `long? SizeBytes`
+- `string? MimeType`
+- `string RetentionPolicy`
+- `bool IsPubliclyAddressable`
+- `DateTime CreatedAt`
+
+Regla: `InternalPath` no debe devolverse a clientes externos. Document Processing debe reflejarlo mediante descriptor seguro o endpoint autorizado.
+
+#### `OcrArtifactStoreRequest`
+
+Campos esperados:
+
+- `long OcrJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `string ArtifactType`
+- `string SourceFilePath`
+- `string RetentionPolicy`
+- `string? MimeType`
+- `Dictionary<string, string>? Metadata`
+
+#### `OcrArtifactStoreResult`
+
+Campos esperados:
+
+- `bool Success`
+- `OcrArtifactDescriptor? Artifact`
+- `string? ErrorCode`
+- `string? ErrorMessage`
+
+#### `OcrPdfDeliveryPolicyRequest`
+
+Campos esperados:
+
+- `long OcrJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `string OutputPdfMode`
+- `string? PdfaVersion`
+- `bool ValidatePdfa`
+- `string PdfaFailureAction`
+- `string? OcrPdfPath`
+- `string? PlainTextPath`
+- `string? QualityReportPath`
+
+#### `OcrPdfDeliveryPolicyResult`
+
+Campos esperados:
+
+- `string Status`
+- `bool PdfaRequested`
+- `bool PdfaReady`
+- `bool HasAlert`
+- `string? AlertCode`
+- `string? ErrorCode`
+- `IReadOnlyList<OcrArtifactDescriptor> Artifacts`
+
+#### `OcrPdfaValidationResult`
+
+Campos esperados:
+
+- `bool IsValid`
+- `string? PdfaVersion`
+- `string? ValidationTool`
+- `string? ReportPath`
+- `string? ErrorCode`
+- `string? ErrorMessage`
+
+#### `OcrRetentionDecision`
+
+Campos esperados:
+
+- `string RetentionPolicy`
+- `bool KeepOcrPdf`
+- `bool KeepPdfaPdf`
+- `bool KeepPlainText`
+- `bool KeepQualityReport`
+- `bool KeepStdoutLog`
+- `bool KeepStderrLog`
+- `bool KeepTemporaryFiles`
+- `string? Reason`
+
+#### `OcrArtifactManifest`
+
+Campos esperados:
+
+- `long OcrJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `IReadOnlyList<OcrArtifactDescriptor> Artifacts`
+- `DateTime GeneratedAt`
+
+### Tipos de artefacto permitidos
+
+Usar valores controlados, documentados y probados:
+
+- `ocr_pdf`
+- `pdfa_pdf`
+- `plain_text`
+- `quality_report`
+- `artifact_manifest`
+- `stdout_log`
+- `stderr_log`
+- `normalized_image`
+- `pdfa_validation_report`
+
+### Tipos que NO deben crearse en este prompt
+
+No crear todavia:
+
+- DTOs de API publica de descarga.
+- DTOs generales `DocumentProcessingArtifactDto` salvo que ya existan y solo se haga mapping minimo.
+- DTOs de Office.
+- DTOs de fragmentacion o indexacion Contexto Historico.
+- DTOs de worker asincrono o cola.
 ## RUTA ESPERADA DE LOS NUEVOS SERVICIOS
 
 Componentes sugeridos:
@@ -288,15 +435,15 @@ Docs/Architecture/SevicioOCR/README.md
 
 Archivos minimos obligatorios dentro de la carpeta propia del prompt:
 
--  1-Resumen.md
--  2-Cambios-Tecnicos.md
--  3-Funciones.md
--  4-Contratos.md
--  5-Pruebas.md
--  6-Observabilidad.md
--  2-Modelo-De-Requerimientos.md
--  5-Contratos-Api.md
--  6-Documento-Tecnico-Frontend.md
+- 1-Resumen.md
+- 2-Cambios-Tecnicos.md
+- 3-Funciones.md
+- 4-Contratos.md
+- 5-Pruebas.md
+- 6-Observabilidad.md
+- 2-Modelo-De-Requerimientos.md
+- 5-Contratos-Api.md
+- 6-Documento-Tecnico-Frontend.md
 - Diagramas/01-Casos-De-Uso.md
 - Diagramas/02-Secuencia.md
 - Diagramas/03-Estados.md
