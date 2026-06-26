@@ -1,0 +1,61 @@
+{
+    "schemaVersion":  "1.0.0",
+    "changeName":  "scrum-299-agente-resp-context-history-extraccion-o",
+    "issueKey":  "SCRUM-299",
+    "skill":  "backend-architecture-review",
+    "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc":  "2026-06-26T16:16:40.2754808Z",
+    "reviewedBy":  "Codex",
+    "commitSha":  "16fa86f28c1c00758d275503f7bb1476d17f30b2",
+    "status":  "passed",
+    "findings":  [
+                     {
+                         "evidence":  "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-299-agente-resp-context-history-extraccion-ocr/",
+                         "message":  "La documentacion tecnica de SCRUM-299 se ubica en la raiz funcional ContextoHistorico por decision explicita del usuario, prevaleciendo sobre la plantilla generica Core del skill.",
+                         "code":  "CTX_HIST_DOC_ROUTE_EXCEPTION_CONFIRMED",
+                         "blocking":  false,
+                         "severity":  "warning"
+                     },
+                     {
+                         "evidence":  "RespuestaHistoricalOcrOptions, TesseractRespuestaHistoricalOcrEngine y appsettings OCR.",
+                         "message":  "El flujo integra OCR local por configuracion y quality gate; la ejecucion E2E con OCR real depende de binarios externos instalados/configurados en el ambiente de prueba.",
+                         "code":  "CTX_HIST_OCR_EXTERNAL_ENGINE_RUNTIME",
+                         "blocking":  false,
+                         "severity":  "warning"
+                     }
+                 ],
+    "requiredE2E":  true,
+    "e2eEvidence":  {
+                        "status":  "partial_pass",
+                        "command":  "openspec.cmd validate scrum-299-agente-resp-context-history-extraccion-o --strict; dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore; dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"RespuestaHistoricalDocumentExtractionServiceTests|RespuestaHistoricalContextDependencyInjectionTests\"",
+                        "agentPath":  "Tools/e2e-agent/test/scrum293ContextHistoryIndexacion.live.e2e.test.js",
+                        "dataset":  "id_respuesta_radicado=527/573/615 segun pruebas vivas previas; SCRUM-299 requiere ambiente OCR real para corrida completa",
+                        "result":  "OpenSpec PASS; build PASS 0 warnings 0 errors; tests focales PASS 9/9; E2E real OCR queda condicionado a runtime OCR local externo."
+                    },
+    "checks":  [
+                   {
+                       "command":  "openspec.cmd validate scrum-299-agente-resp-context-history-extraccion-o --strict",
+                       "result":  "PASS",
+                       "type":  "openspec"
+                   },
+                   {
+                       "command":  "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore",
+                       "result":  "PASS, 0 warnings, 0 errors",
+                       "type":  "build"
+                   },
+                   {
+                       "command":  "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"RespuestaHistoricalDocumentExtractionServiceTests|RespuestaHistoricalContextDependencyInjectionTests\"",
+                       "result":  "PASS, 9/9",
+                       "type":  "test"
+                   }
+               ],
+    "layerReview":  {
+                        "api":  "Registra opciones OCR por configuracion y mantiene frontera API existente.",
+                        "dtos":  "Agrega metricas/campos OCR en respuesta de indexacion historica.",
+                        "models":  "Agrega campos internos de OCR para resultado de extraccion documental.",
+                        "repository":  "Sin nuevo SQL runtime en SCRUM-299; persistencia usa tablas existentes de contexto historico.",
+                        "services":  "Agrega motor OCR local bajo DocumentExtraction/Ocr e integra quality gate sin indexar fragmentos corruptos.",
+                        "documentation":  "Documentacion tecnica SCRUM-299 y arquitectura OCR/Office/DocumentProcessing actualizada."
+                    },
+    "verdict":  "approved_with_non_blocking_observations"
+}
