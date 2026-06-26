@@ -1,4 +1,4 @@
-# Prompt 02 - Contexto Historico persistencia de estados, fragmentos y eventos
+﻿# Prompt 02 - Contexto Historico persistencia de estados, fragmentos y eventos
 
 ## ESTANDAR ENTERPRISE OPSXJ OBLIGATORIO COMPLETO
 
@@ -212,6 +212,193 @@ Crear o adaptar componentes con nombres equivalentes a:
 - `RespuestaHistoricalDocumentProcessingStatusMapper`
 - `RespuestaHistoricalDocumentFragmentQualityGuard`
 
+## CONTRATOS INTERNOS ESPERADOS
+
+Este prompt debe implementar una capa de persistencia idempotente entre Document Processing y Contexto Historico.
+
+### `IRespuestaHistoricalDocumentProcessingPersistenceService`
+
+Metodo esperado, ajustable al patron async real:
+
+```csharp
+Task<RespuestaHistoricalDocumentProcessingPersistenceResult> PersistAsync(RespuestaHistoricalDocumentProcessingPersistenceRequest request, CancellationToken cancellationToken);
+```
+
+### `RespuestaHistoricalDocumentProcessingPersistenceRequest`
+
+Campos minimos:
+
+- `long IdRespuestaRadicado`
+- `long? IdAnexoRespuesta`
+- `long? DocumentContextId`
+- `string OperationId`
+- `string StableSourceId`
+- `long? DocprocJobId`
+- `string? ProcessorType`
+- `long? ProcessorJobId`
+- `string DocumentProcessingStatus`
+- `string? ExtractedText`
+- `IReadOnlyList<DocumentProcessingArtifactRef> Artifacts`
+- `string? ErrorCode`
+- `string? UserMessage`
+- `int UsuarioId`
+- `string RequestId`
+- `Dictionary<string, string>? Metadata`
+
+### `RespuestaHistoricalDocumentProcessingPersistenceResult`
+
+Campos minimos:
+
+- `bool Success`
+- `long? DocumentContextId`
+- `string ExtractionStatus`
+- `int FragmentCount`
+- `bool ContextSummaryUpdated`
+- `string? ErrorCode`
+- `string? UserMessage`
+
+### `RespuestaHistoricalDocumentFragmentQualityGuard`
+
+Debe retornar un resultado explicito:
+
+- `bool IsAccepted`
+- `string? RejectionCode`
+- `string? RejectionReason`
+- `int TextLength`
+- `decimal? InvalidCharacterRatio`
+- `bool LooksBinary`
+
+Errores minimos:
+
+- `CTX_HIST_DOC_TEXT_EMPTY`
+- `CTX_HIST_DOC_TEXT_TOO_SHORT`
+- `CTX_HIST_DOC_TEXT_BINARY`
+- `CTX_HIST_DOC_TEXT_CORRUPT_RATIO`
+- `CTX_HIST_DOC_TEXT_REPETITIVE_NOISE`
+- `CTX_HIST_DOC_FRAGMENT_DUPLICATE`
+
+## MAPEO COMPLETO DE ESTADOS
+
+Mapeo obligatorio desde Document Processing hacia Contexto Historico:
+
+- `ready` -> `ready`, fragmentos solo si calidad valida.
+- `pending_dependency` -> `pending_ocr`, sin fragmentos.
+- `pending_ocr` -> `pending_ocr`, sin fragmentos.
+- `warning` -> `low_quality`, sin fragmentos por defecto salvo politica documentada.
+- `low_quality` -> `low_quality`, sin fragmentos.
+- `unsupported` -> `unsupported`, sin fragmentos.
+- `failed` -> `failed`, sin fragmentos.
+- `cancelled` -> `failed` o `cancelled` solo si el modelo historico soporta `cancelled`.
+- `skipped_duplicate` -> `skipped_duplicate`, sin fragmentos nuevos.
+
+Regla: solo `ready` con texto aceptado por quality guard puede generar fragmentos.
+
+## POLITICA DE FRAGMENTOS E IDEMPOTENCIA
+
+Reglas obligatorias:
+
+- `stable_source_hash` debe calcularse siempre desde `stableSourceId` o fuente estable equivalente.
+- `fragment_hash` debe calcularse desde texto normalizado + `stableSourceId` + secuencia.
+- `fragment_id` debe ser deterministico: `stableSourceId:fragment:{sequence}` o formato equivalente.
+- `sequence` debe iniciar en 1 y ser estable para el mismo texto.
+- No insertar fragmentos duplicados si ya existe `fragment_hash`.
+- No borrar fragmentos previos sin politica explicita de reproceso.
+- En reproceso, si el texto cambia, registrar evento y decidir si reemplaza o versiona segun patron existente.
+- No persistir fragmentos si quality guard rechaza el texto.
+
+Campos obligatorios al insertar `ra_context_history_document_fragment`:
+
+- `document_context_id`
+- `stable_source_id`
+- `stable_source_hash`
+- `fragment_id`
+- `fragment_hash`
+- `sequence`
+- `fragment_text`
+- `token_estimate`
+- `metadata_json`
+- `created_at`
+
+## REFERENCIA CRUZADA CON DOCUMENT PROCESSING
+
+La implementacion debe preservar trazabilidad hacia Document Processing.
+
+Opciones permitidas:
+
+1. Usar columnas existentes si existen.
+2. Usar `metadata_json` si es patron vigente.
+3. Crear columna o tabla puente solo si no existe alternativa segura, con DDL MySQL 5.1 documentado.
+
+Datos minimos a persistir o dejar consultables:
+
+- `docprocJobId`
+- `processorType`
+- `processorJobId`
+- `operationId`
+- `stableSourceId`
+- `errorCode`
+- `UserMessage` sanitizado
+
+No almacenar contenido documental completo en metadata de diagnostico.
+
+## POLITICA AGREGADA DE `ra_context_history_context_index`
+
+No marcar `context_status = indexed` si el lote no esta coherente.
+
+Politica minima sugerida:
+
+- Todos los documentos requeridos `ready` con fragmentos validos -> `indexed`.
+- Al menos un documento `ready` con fragmentos y otros con alerta controlada -> `indexed_with_warnings` o estado equivalente si existe.
+- Algun documento requerido `pending_ocr` -> `pending_ocr` o `partial` segun politica documentada.
+- Todos fallidos o sin fragmentos utiles -> `failed`.
+- Existen documentos `low_quality` sin aceptacion explicita -> `partial` o `indexed_with_warnings`, no `indexed` pleno.
+
+Si la tabla actual solo soporta estados existentes, documentar el mapeo conservador y no inventar estados sin DDL aprobado.
+
+## SQL DE EVIDENCIA MINIMO
+
+La documentacion tecnica debe incluir queries reales o equivalentes:
+
+```sql
+SELECT *
+FROM ra_context_history_document_index
+WHERE id_respuesta_radicado = @idRespuestaRadicado
+ORDER BY id;
+```
+
+```sql
+SELECT *
+FROM ra_context_history_document_fragment
+WHERE document_context_id = @documentContextId
+ORDER BY sequence;
+```
+
+```sql
+SELECT *
+FROM ra_context_history_context_event
+WHERE id_respuesta_radicado = @idRespuestaRadicado
+ORDER BY created_at;
+```
+
+```sql
+SELECT *
+FROM ra_docproc_job
+WHERE operation_id = @operationId;
+```
+
+Si aplica:
+
+```sql
+SELECT *
+FROM ra_ocr_job
+WHERE operation_id = @operationId;
+```
+
+```sql
+SELECT *
+FROM ra_office_job
+WHERE operation_id = @operationId;
+```
 ## REPOSITORIOS
 
 Repos afectados esperados:
@@ -283,16 +470,20 @@ Campos obligatorios:
 
 E2E real con `id_respuesta_radicado=615` si esta disponible:
 
-1. Ejecutar procesamiento completo desde Contexto Historico.
-2. Verificar `ra_docproc_job`.
+1. Ejecutar procesamiento completo desde Contexto Historico pasando por `IDocumentProcessingService`.
+2. Verificar `ra_docproc_job` por `operationId`.
 3. Verificar tabla especializada `ra_ocr_job` o `ra_office_job` segun documentos.
-4. Verificar `ra_context_history_document_index`.
+4. Verificar `ra_context_history_document_index` con estados mapeados.
 5. Verificar `ra_context_history_document_fragment` solo para documentos `ready` con texto valido.
-6. Verificar que documentos `pending_ocr`, `low_quality`, `unsupported`, `failed` o `skipped_duplicate` no tengan fragmentos nuevos.
-7. Verificar eventos.
+6. Verificar que documentos `pending_ocr`, `pending_dependency`, `low_quality`, `unsupported`, `failed` o `skipped_duplicate` no tengan fragmentos nuevos.
+7. Verificar que fragmentos listos tienen `stable_source_hash` y `fragment_hash` no nulos.
+8. Verificar que un reproceso no duplica fragmentos por `fragment_hash`.
+9. Verificar eventos `ctx_hist_docproc_result_received`, `ctx_hist_status_updated`, `ctx_hist_fragment_persisted` o `ctx_hist_fragment_skipped` segun caso.
+10. Verificar que `ra_context_history_context_index` no queda `indexed` pleno si hay documentos requeridos sin fragmentos validos.
 
 Consultas SQL de evidencia deben quedar en documentacion.
 
+No cerrar la tarea si el E2E crea fragmentos para estados no listos, si faltan hashes obligatorios o si se simula Document Processing con mocks.
 ## DOCUMENTACION TECNICA OBLIGATORIA DEL CAMBIO
 
 Crear carpeta tecnica:

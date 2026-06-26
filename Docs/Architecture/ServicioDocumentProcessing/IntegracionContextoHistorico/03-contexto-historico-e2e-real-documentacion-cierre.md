@@ -1,4 +1,4 @@
-# Prompt 03 - Contexto Historico E2E real, permisos y cierre documental
+﻿# Prompt 03 - Contexto Historico E2E real, permisos y cierre documental
 
 ## ESTANDAR ENTERPRISE OPSXJ OBLIGATORIO COMPLETO
 
@@ -185,6 +185,131 @@ No crear nuevos servicios salvo ajustes de cierre. Usar los componentes implemen
 
 Si se requiere helper de prueba, ubicarlo bajo ruta de pruebas o fixtures, no en servicios productivos.
 
+## MATRIZ DE RESULTADO POR DOCUMENTO
+
+La evidencia final debe incluir una fila por cada documento descubierto por Contexto Historico.
+
+Campos minimos por documento:
+
+- `idRespuestaRadicado`
+- `idAnexoRespuesta` cuando aplique
+- `sourceType`
+- `gabinete`
+- `idDocumento`
+- `stableSourceId`
+- `operationId`
+- `docprocJobId`
+- `processorType`
+- `ocrJobId` si aplica
+- `officeJobId` si aplica
+- `documentContextId`
+- `extractionStatus`
+- `fragmentCount`
+- `errorCode`
+- causa tecnica si no queda `ready`
+
+Criterios por estado:
+
+- `ready`: debe tener texto util o artefacto valido y, si el flujo requiere indexacion textual, fragmentos con hashes no nulos.
+- `pending_ocr`: no debe tener fragmentos nuevos; debe tener causa OCR pendiente o dependencia documentada.
+- `low_quality`: no debe tener fragmentos nuevos salvo politica explicita; debe tener evento de rechazo de calidad.
+- `unsupported`: no debe tener fragmentos nuevos; debe tener extension/tipo causante.
+- `failed`: no debe tener fragmentos falsos; debe tener `errorCode` especifico.
+- `skipped_duplicate`: no debe crear fragmentos nuevos; debe indicar fuente cubierta por duplicado.
+
+## VALIDACIONES DE HASHES Y FRAGMENTOS
+
+Para cada documento `ready` con fragmentos, validar:
+
+- `stable_source_hash IS NOT NULL`.
+- `fragment_hash IS NOT NULL`.
+- `fragment_id IS NOT NULL`.
+- `sequence` inicia en 1 y no tiene duplicados por `document_context_id`.
+- no existen duplicados por `fragment_hash`.
+- `fragment_text` no esta vacio ni corrupto.
+
+Consulta sugerida:
+
+```sql
+SELECT document_context_id,
+       COUNT(*) AS fragment_count,
+       SUM(CASE WHEN stable_source_hash IS NULL THEN 1 ELSE 0 END) AS missing_source_hash,
+       SUM(CASE WHEN fragment_hash IS NULL THEN 1 ELSE 0 END) AS missing_fragment_hash
+FROM ra_context_history_document_fragment
+WHERE document_context_id IN (...)
+GROUP BY document_context_id;
+```
+
+Para estados no listos, validar ausencia de fragmentos nuevos:
+
+```sql
+SELECT d.id,
+       d.extraction_status,
+       COUNT(f.id) AS fragment_count
+FROM ra_context_history_document_index d
+LEFT JOIN ra_context_history_document_fragment f
+       ON f.document_context_id = d.id
+WHERE d.id_respuesta_radicado = @idRespuestaRadicado
+GROUP BY d.id, d.extraction_status;
+```
+
+## DEPENDENCIAS EXTERNAS NO DISPONIBLES
+
+Si una dependencia real no esta disponible, no simular exito.
+
+Casos esperados:
+
+- OCR/Tesseract/OCRmyPDF no disponible -> documentar bloqueo o estado `pending_ocr`/`failed` segun politica implementada.
+- LibreOffice no disponible para Office legacy -> documentar `converter_unavailable`.
+- permisos JWT insuficientes -> documentar rechazo real y configuracion requerida.
+- documento almacenado no encontrado -> documentar `source_not_found` o error equivalente.
+
+La documentacion debe incluir:
+
+- comando o evidencia que demuestra la no disponibilidad;
+- `errorCode` registrado;
+- estado final en `ra_docproc_job`;
+- estado final en `ra_context_history_document_index`;
+- accion requerida para desbloquear.
+
+## REPORTE FINAL POR TABLA
+
+La documentacion debe incluir resumen por tabla con conteos:
+
+- total de `ra_docproc_job` creados por el E2E;
+- total de `ra_docproc_artifact` reflejados;
+- total de eventos `ra_docproc_event`;
+- total de jobs OCR/Office especializados;
+- total de documentos en `ra_context_history_document_index` por `extraction_status`;
+- total de fragmentos creados;
+- total de documentos sin fragmentos por causa.
+
+Consulta sugerida para estados historicos:
+
+```sql
+SELECT extraction_status, COUNT(*) AS total
+FROM ra_context_history_document_index
+WHERE id_respuesta_radicado = @idRespuestaRadicado
+GROUP BY extraction_status;
+```
+
+## VERIFICACION DE NO LLAMADAS DIRECTAS NUEVAS A OCR/OFFICE
+
+El cierre debe demostrar que el nuevo flujo de Contexto Historico consume `IDocumentProcessingService`.
+
+Validaciones minimas:
+
+- busqueda en codigo de nuevas dependencias directas desde Contexto Historico hacia servicios OCR/Office especializados;
+- prueba focal o DI test que valide que el adapter depende de `IDocumentProcessingService`;
+- documentar excepciones permitidas: servicios OCR/Office existentes pueden permanecer como motores internos, pero no como orquestacion principal nueva.
+
+Comandos sugeridos, ajustables al repo:
+
+```powershell
+rg -n "IOcr|Ocr|IOffice|OfficeExtraction|IDocumentProcessingService" MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico
+```
+
+La evidencia debe explicar cada coincidencia relevante.
 ## REPOSITORIOS
 
 Repos esperados:
@@ -266,17 +391,31 @@ Ejecutar y reportar comandos exactos:
 Casos minimos:
 
 1. `stored-document` real desde Contexto Historico con `id_respuesta_radicado=615` o fixture real documentado.
-2. Documento PDF/imagen que vaya a OCR o quede `pending_ocr/low_quality` con causa real.
+2. Documento PDF/imagen que vaya a OCR o quede `pending_ocr`/`low_quality` con causa real.
 3. Documento Office que vaya a Office Extraction si existe en el fixture.
 4. Documento `unsupported` si existe o fixture controlado.
 5. Duplicado fisico con `skipped_duplicate` si el conjunto lo presenta.
 6. Caso de permiso insuficiente con JWT real si el ambiente permite usuario sin permiso.
+
+Validaciones obligatorias del E2E:
+
+- matriz de resultado por documento completa;
+- SQL de `ra_docproc_job`, `ra_docproc_artifact`, `ra_docproc_event`;
+- SQL de `ra_ocr_job` o `ra_office_job` cuando aplique;
+- SQL de `ra_context_history_document_index`;
+- SQL de `ra_context_history_document_fragment`;
+- SQL de eventos de Contexto Historico;
+- hashes `stable_source_hash` y `fragment_hash` no nulos para fragmentos `ready`;
+- no hay fragmentos nuevos para `pending_ocr`, `low_quality`, `unsupported`, `failed` o `skipped_duplicate`;
+- reporte final por tabla;
+- verificacion de no llamadas directas nuevas a OCR/Office desde la orquestacion principal de Contexto Historico.
 
 Evidencia SQL minima:
 
 ```sql
 SELECT * FROM ra_docproc_job WHERE operation_id = '<operationId>';
 SELECT * FROM ra_docproc_artifact WHERE docproc_job_id IN (...);
+SELECT * FROM ra_docproc_event WHERE operation_id = '<operationId>' ORDER BY created_at;
 SELECT * FROM ra_ocr_job WHERE operation_id = '<operationId>';
 SELECT * FROM ra_office_job WHERE operation_id = '<operationId>';
 SELECT * FROM ra_context_history_document_index WHERE id_respuesta_radicado = 615;
@@ -286,6 +425,7 @@ SELECT * FROM ra_context_history_context_event WHERE operation_id = '<operationI
 
 Ajustar nombres de columnas si el esquema final difiere; documentar el ajuste.
 
+No cerrar la tarea si el E2E usa mocks, permisos hardcodeados, JWT manipulado manualmente, no valida SQL o no pasa por `IDocumentProcessingService`.
 ## DOCUMENTACION TECNICA OBLIGATORIA DEL CAMBIO
 
 Crear carpeta tecnica:

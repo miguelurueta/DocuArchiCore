@@ -52,49 +52,49 @@ Observabilidad: incluir `requestId`, `usuarioId`, `operationId`, `stableSourceId
 Reportar archivos modificados, SQL/migraciones, carpeta tecnica creada, documentacion actualizada, pruebas con comandos exactos, E2E o razon si no aplica, riesgos residuales y evidencia de `opsxj prompt-review` sin blockers.
 
 
-## ORGANIZACION DE CARPETAS Y DEUDA TECNICA DE RAIZ
+## LIMITE DE ALCANCE SOBRE ESTRUCTURA EXISTENTE
 
-El repo tiene rutas existentes donde quedaron archivos grandes en la raiz del modulo junto a subcarpetas especializadas. Ejemplo real:
+Este prompt implementa worker asincrono, retry/cancelacion y reportes operativos para Office Extraction. No debe resolver deuda tecnica transversal ni reorganizar modulos que no sean necesarios para cumplir este flujo.
 
-`MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/`
+Reglas obligatorias:
 
-En esa ruta existen archivos raiz y subcarpetas:
+- No crear API publica Office salvo que Document Processing ya exponga un endpoint operativo y requiera integracion documentada.
+- No bloquear HTTP con conversiones o extracciones largas.
+- No duplicar la orquestacion global de Document Processing.
+- No ignorar `ra_docproc_job`; Office debe reflejar su estado o entregar eventos/resultado para que Document Processing lo actualice.
+- No reprocesar jobs `ready` sin retry explicito y auditable.
+- No cancelar procesos en ejecucion matando procesos externos sin control.
+- No mover ni eliminar el extractor actual de Contexto Historico en esta fase.
+- No romper consumidores existentes de `DocumentExtraction/Office`.
+- No crear nuevos servicios, DTOs, helpers, repositories ni clases extensas sueltas en la raiz de un directorio que ya tiene subcarpetas especializadas.
+- Si se modifica un archivo existente en raiz, debe ser por fachada, compatibilidad o wiring minimo; no agregar ahi responsabilidades extensas.
 
-- `IRespuestaHistoricalDocumentExtractionAdminService.cs`
-- `IRespuestaHistoricalDocumentExtractionService.cs`
-- `Ocr/`
-- `Office/`
+Organizacion esperada para componentes Office nuevos, ajustable al patron real del repo:
 
-Regla obligatoria para esta implementacion:
-
-- No crear nuevos servicios, DTOs, helpers, repositories ni clases de soporte sueltos en la raiz de un directorio que ya tiene subcarpetas especializadas.
-- Crear una carpeta especializada por responsabilidad tecnica.
-- Usar `Core/` solo si el modulo ya tiene esa convencion o si se crea una capa comun claramente justificada.
-- Para OCR, nuevos componentes deben vivir bajo subcarpetas como `Ocr/Configuration/`, `Ocr/Processing/`, `Ocr/Artifacts/`, `Ocr/Workers/`, `Ocr/Reports/` o equivalente.
-- Para Office, nuevos componentes deben vivir bajo subcarpetas como `Office/Configuration/`, `Office/Extraction/`, `Office/Conversion/`, `Office/Artifacts/`, `Office/Workers/`, `Office/Reports/` o equivalente.
-- Si se modifica un archivo existente en raiz, debe ser por compatibilidad o fachada; no agregar ahi nuevas responsabilidades extensas.
-- Si se detecta deuda tecnica en raiz, documentarla como deuda existente y no ampliarla.
+- `Office/Workers/`
+- `Office/Queue/`
+- `Office/Reports/`
+- `Office/Retry/`
+- `Office/Status/`
 
 Regla equivalente para documentacion:
 
-- No dejar archivos tecnicos sueltos en la raiz del directorio de documentacion.
 - Cada prompt debe crear su propia carpeta tecnica.
 - Dentro de esa carpeta, usar subcarpetas especializadas cuando aplique: `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/`.
-- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/ServicioOfficeExtraction/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
-
+- La documentacion raiz del servicio `Docs/Architecture/ServicioOfficeExtraction/README.md` solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
 ## ROL ESPERADO
 Arquitecto backend senior para procesos asincronos de documentos Office y reportes operativos.
 
 ## CONTEXTO
-Depende de Prompts 01-03. Document Processing maneja job comun a_docproc_job; Office conserva detalle a_office_job.
+Depende de Prompts 01-03. Document Processing maneja job comun ra_docproc_job; Office conserva detalle ra_office_job.
 
 ## OBJETIVO
 Implementar worker/retry/reportes Office alineados con Document Processing para documentos grandes o conversiones costosas.
 
 ## RESTRICCIONES CRITICAS
 - No bloquear HTTP largo.
-- No reprocesar eady sin retry explicito.
-- No ignorar a_docproc_job.
+- No reprocesar ready sin retry explicito.
+- No ignorar ra_docproc_job.
 - No perder errores de conversion.
 
 ## ESTRUCTURA AFECTADA
@@ -107,28 +107,259 @@ Implementar worker/retry/reportes Office alineados con Document Processing para 
 - IOfficeJobWorker
 - IOfficeOperationalReportService
 
+## CONTRATOS, MODELOS Y DTOS ESPERADOS
+
+Este prompt debe acotar contratos asincronos y reportes. Los nombres pueden ajustarse al patron real del repo, pero no se debe omitir la separacion de responsabilidades.
+
+### `IOfficeJobQueueService`
+
+Responsabilidad: crear jobs Office en cola, programar retries y cancelar jobs en estados seguros.
+
+Metodos esperados, ajustables al patron async real del repo:
+
+```csharp
+Task<OfficeQueueJobResult> QueueAsync(OfficeQueueJobRequest request, CancellationToken cancellationToken);
+Task<OfficeRetryResult> ScheduleRetryAsync(OfficeRetryRequest request, CancellationToken cancellationToken);
+Task<OfficeCancelResult> CancelAsync(OfficeCancelRequest request, CancellationToken cancellationToken);
+```
+
+Entrada minima `OfficeQueueJobRequest`:
+
+- `string OperationId`
+- `long? DocprocJobId`
+- `string StableSourceId`
+- `string InputFilePath`
+- `string? InputFileHash`
+- `ulong? InputFileSizeBytes`
+- `string FileExtension`
+- `string? RequestedProfileKey`
+- `int? UsuarioId`
+- `string? RequestId`
+- `Dictionary<string, string>? Metadata`
+
+Salida minima `OfficeQueueJobResult`:
+
+- `bool Success`
+- `long? OfficeJobId`
+- `long? DocprocJobId`
+- `string Status`
+- `bool AlreadyExists`
+- `string? ErrorCode`
+- `string? UserMessage`
+
+### `IOfficeJobWorker`
+
+Responsabilidad: tomar jobs `queued`/`retry_pending`, ejecutar extraccion/conversion/artefactos y persistir estado final.
+
+Metodo esperado:
+
+```csharp
+Task<OfficeWorkerExecutionResult> ExecuteNextAsync(OfficeWorkerExecutionRequest request, CancellationToken cancellationToken);
+```
+
+Entrada minima `OfficeWorkerExecutionRequest`:
+
+- `int MaxJobs`
+- `string? WorkerId`
+- `DateTime? Now`
+- `bool IncludeRetryPending`
+
+Salida minima `OfficeWorkerExecutionResult`:
+
+- `int PickedCount`
+- `int CompletedCount`
+- `int FailedCount`
+- `int RetryScheduledCount`
+- `int CancelledCount`
+- `IReadOnlyList<OfficeJobStatusItem> Items`
+
+### `IOfficeOperationalReportService`
+
+Responsabilidad: entregar reportes operativos por estado, rango, error, extension, proveedor y relacion con Document Processing.
+
+Metodos esperados:
+
+```csharp
+Task<OfficeOperationalReport> GetReportAsync(OfficeOperationalReportRequest request, CancellationToken cancellationToken);
+Task<IReadOnlyList<OfficeJobStatusItem>> GetPendingAsync(OfficePendingJobsRequest request, CancellationToken cancellationToken);
+```
+
+DTOs/modelos minimos:
+
+- `OfficeOperationalReportRequest`
+- `OfficeOperationalReport`
+- `OfficeJobStatusItem`
+- `OfficeStatusSummary`
+- `OfficeErrorSummary`
+- `OfficeRetrySummary`
+
+## ESTADOS, TRANSICIONES E IDEMPOTENCIA
+
+Estados minimos de `ra_office_job.status`:
+
+- `queued`
+- `processing`
+- `ready`
+- `failed`
+- `retry_pending`
+- `cancelled`
+- `unsupported`
+- `low_quality`
+- `converter_unavailable`
+- `conversion_failed`
+
+Transiciones permitidas:
+
+- `queued -> processing -> ready`
+- `queued -> processing -> failed`
+- `queued -> processing -> retry_pending`
+- `retry_pending -> processing -> ready`
+- `retry_pending -> processing -> failed`
+- `queued -> cancelled`
+- `retry_pending -> cancelled`
+- `failed -> retry_pending` solo con retry explicito
+- `ready -> retry_pending` solo con retry explicito, motivo auditable y usuario/operacion
+
+No permitidas:
+
+- `ready -> processing` directo.
+- `cancelled -> processing`.
+- `unsupported -> retry_pending` salvo cambio explicito de configuracion y decision documentada.
+
+Toma atomica compatible con MySQL 5.1:
+
+```sql
+UPDATE ra_office_job
+SET status = 'processing',
+    started_at = NOW(),
+    attempt_count = attempt_count + 1,
+    updated_at = NOW()
+WHERE id = @id
+  AND status IN ('queued', 'retry_pending');
+```
+
+Regla: si `affected_rows = 0`, el worker no procesa ese job porque otro worker lo tomo o el estado cambio.
+
+## RETRY Y CANCELACION
+
+Retry debe distinguir errores recuperables y no recuperables.
+
+Errores recuperables tipicos:
+
+- `OFFICE_CONVERTER_UNAVAILABLE`
+- `OFFICE_PROVIDER_TIMEOUT`
+- `OFFICE_ARTIFACT_WRITE_FAILED`
+- `OFFICE_CONVERSION_FAILED`
+
+Errores no recuperables tipicos:
+
+- `OFFICE_UNSUPPORTED_EXTENSION`
+- `OFFICE_INVALID_SAFE_PATH`
+- `OFFICE_FILE_NOT_FOUND`
+
+Campos/requisitos minimos:
+
+- `attempt_count`
+- maximo de intentos configurable
+- motivo de retry
+- usuario/operacion que solicita retry cuando sea manual
+- fecha de proximo intento si el modelo actual lo soporta; si no existe, documentar limitacion y no simular scheduler
+- preservar ultimo `error_code` y `error_message`
+
+Cancelacion:
+
+- permitir cancelar `queued` y `retry_pending`.
+- para `processing`, solo marcar cancelacion solicitada si existe soporte real; no matar procesos externos sin supervision.
+
+## RELACION CON DOCUMENT PROCESSING
+
+Office no debe duplicar la orquestacion global.
+
+Flujo esperado:
+
+1. Document Processing crea o mantiene `ra_docproc_job`.
+2. Document Processing determina que el procesador es Office.
+3. Office crea o enlaza `ra_office_job` con `docprocJobId` cuando exista.
+4. Worker Office procesa y actualiza `ra_office_job`.
+5. Office retorna evento/resultado para que Document Processing refleje estado global en `ra_docproc_job`, o actualiza mediante repositorio autorizado si ese es el patron ya existente.
+6. Reportes Office deben mostrar `officeJobId`, `docprocJobId`, `operationId`, `stableSourceId`, estado y error.
+
+Regla: no marcar un job global como exitoso si Office termino `failed`, `low_quality`, `converter_unavailable` o `conversion_failed`.
+
+## REPORTES OPERATIVOS MINIMOS
+
+El reporte debe permitir ver:
+
+- jobs pendientes;
+- jobs en procesamiento;
+- jobs listos;
+- jobs fallidos;
+- retries pendientes;
+- jobs cancelados;
+- errores por codigo;
+- conteo por extension;
+- conteo por proveedor;
+- duracion promedio;
+- jobs con converter no disponible;
+- jobs grandes o costosos si existe metadata de tamano/duracion.
 ## REPOSITORIOS
 - D:\imagenesda\GestorDocumental\DocuArchiCore
 
 ## FLUJO OFICIAL
-Jobs queued/retry_pending son procesados por worker, actualizan a_office_job, artefactos y permiten a Document Processing actualizar a_docproc_job.
+Jobs queued/retry_pending son procesados por worker, actualizan ra_office_job, artefactos y permiten a Document Processing actualizar ra_docproc_job.
 
 ## OBSERVABILIDAD OBLIGATORIA
 office_job_queued, office_job_started, office_job_completed, office_job_failed, office_job_retry_scheduled, office_job_cancelled.
 
 ## PRUEBAS OBLIGATORIAS
-Unit de transiciones, retry, cancel, idempotencia, reportes por estado/rango/error. Build/focal.
+
+Pruebas unitarias/focales minimas:
+
+- transicion `queued -> processing -> ready`.
+- transicion `queued -> processing -> failed`.
+- transicion `failed -> retry_pending -> processing` con retry explicito.
+- cancelacion de `queued`.
+- cancelacion de `retry_pending`.
+- no reprocesar `ready` sin retry explicito.
+- idempotencia con dos workers intentando tomar el mismo job.
+- errores recuperables programan retry cuando la politica lo permita.
+- errores no recuperables no programan retry automatico.
+- reportes por estado.
+- reportes por rango de fechas.
+- reportes por `error_code`.
+- reportes por extension/proveedor si existen columnas o metadata.
+- relacion con `ra_docproc_job` queda reflejada o reportada.
+- DI registra `IOfficeJobQueueService`, `IOfficeJobWorker`, `IOfficeOperationalReportService`.
+- repository usa `DapperCrudEngine`, `QueryOptions` y SQL parametrizado.
+- build completo del proyecto afectado.
 
 ## E2E
-Crear job queued real, ejecutar worker o metodo equivalente, validar estado final y reporte operativo.
 
+E2E real obligatorio con base de datos y archivo Office controlado:
+
+1. Crear o reutilizar `ra_docproc_job` real para el caso de prueba.
+2. Crear `ra_office_job` real en estado `queued`, enlazado a `docprocJobId` cuando exista.
+3. Ejecutar worker real o metodo equivalente de aplicacion, no simulacion aislada.
+4. Procesar un archivo Office real soportado.
+5. Validar `ra_office_job.status` final y `attempt_count`.
+6. Validar artefactos en `ra_office_artifact` si el perfil exige conversion/artefactos.
+7. Validar reflejo o evento de estado para `ra_docproc_job`.
+8. Consultar `IOfficeOperationalReportService` y verificar que el job aparece con estado final, error y tiempos coherentes.
+
+Casos E2E minimos:
+
+- exito: `queued -> processing -> ready`.
+- fallo controlado: converter no disponible, extension no soportada o archivo invalido.
+- retry: `failed -> retry_pending -> processing` cuando el error sea recuperable.
+
+No cerrar la tarea si el E2E solo valida mocks o datos hardcodeados sin persistencia real.
 ## CARPETA DE DOCUMENTACION TECNICA OBLIGATORIA
 
 Cada prompt debe crear su propia carpeta de documentacion tecnica bajo:
 
 `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`
 
-Para Office Extraction, si el SCRUM real define dominio/componente, reemplazar placeholders por la ruta real. Mantener referencia cruzada en:
+Para Office Extraction, mapear el placeholder corporativo a la carpeta concreta del servicio de arquitectura: `Docs/Architecture/ServicioOfficeExtraction/SCRUM-000-worker-reportes-operativos/`. Esta ruta documental no autoriza crear una carpeta `Core/` dentro del codigo del servicio ni mover archivos por deuda tecnica. Mantener referencia cruzada en:
 
 `Docs/Architecture/ServicioOfficeExtraction/README.md`
 

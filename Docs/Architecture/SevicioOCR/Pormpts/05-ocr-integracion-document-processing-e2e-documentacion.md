@@ -130,35 +130,35 @@ El cierre del agente debe reportar:
 - Evidencia de que `opsxj prompt-review` del prompt no tiene blockers.
 
 
-## ORGANIZACION DE CARPETAS Y DEUDA TECNICA DE RAIZ
+## LIMITE DE ALCANCE SOBRE ESTRUCTURA EXISTENTE
 
-El repo tiene rutas existentes donde quedaron archivos grandes en la raiz del modulo junto a subcarpetas especializadas. Ejemplo real:
+Este prompt no corrige deuda tecnica estructural y no debe convertirse en un refactor de carpetas.
 
-`MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/`
+Reglas obligatorias de alcance:
 
-En esa ruta existen archivos raiz y subcarpetas:
+- No mover servicios existentes como objetivo principal.
+- No reorganizar archivos raiz de `DocumentExtraction/`.
+- No tocar Office ni rutas `Office/` salvo pruebas de routing `Office -> no OCR`.
+- No implementar motor OCR base; debe consumir `IOcrProcessingService` ya existente.
+- No implementar artefactos/PDF-A base; debe consumir el contrato de artefactos OCR ya existente.
+- No implementar worker asincrono base; solo integrarlo si ya existe y el perfil/tamano lo requiere.
+- No crear API publica OCR separada.
+- No crear nueva API chunk ni recibir binarios desde OCR.
+- No migrar componentes OCR reutilizables; eso pertenece al prompt de migracion/centralizacion OCR.
+- No migrar consumidores funcionales de Contexto Historico; eso pertenece a los prompts de integracion Contexto Historico.
 
-- `IRespuestaHistoricalDocumentExtractionAdminService.cs`
-- `IRespuestaHistoricalDocumentExtractionService.cs`
-- `Ocr/`
-- `Office/`
+Ubicacion permitida para codigo nuevo de este prompt:
 
-Regla obligatoria para esta implementacion:
+- Subcarpetas de Document Processing para adapters/routing/reflection, por ejemplo `DocumentProcessing/Orchestration/`, `DocumentProcessing/Processors/Ocr/`, `DocumentProcessing/Artifacts/`.
+- Subcarpetas OCR solo para wiring minimo de adapter si el patron real del repo lo exige.
 
-- No crear nuevos servicios, DTOs, helpers, repositories ni clases de soporte sueltos en la raiz de un directorio que ya tiene subcarpetas especializadas.
-- Crear una carpeta especializada por responsabilidad tecnica.
-- Usar `Core/` solo si el modulo ya tiene esa convencion o si se crea una capa comun claramente justificada.
-- Para OCR, nuevos componentes deben vivir bajo subcarpetas como `Ocr/Configuration/`, `Ocr/Processing/`, `Ocr/Artifacts/`, `Ocr/Workers/`, `Ocr/Reports/` o equivalente.
-- Para Office, nuevos componentes deben vivir bajo subcarpetas como `Office/Configuration/`, `Office/Extraction/`, `Office/Conversion/`, `Office/Artifacts/`, `Office/Workers/`, `Office/Reports/` o equivalente.
-- Si se modifica un archivo existente en raiz, debe ser por compatibilidad o fachada; no agregar ahi nuevas responsabilidades extensas.
-- Si se detecta deuda tecnica en raiz, documentarla como deuda existente y no ampliarla.
+Si se modifica un archivo existente en raiz, debe ser solo por compatibilidad minima, fachada o wiring necesario para integrar OCR con Document Processing. No agregar ahi nuevas responsabilidades extensas.
 
 Regla equivalente para documentacion:
 
-- No dejar archivos tecnicos sueltos en la raiz del directorio de documentacion.
 - Cada prompt debe crear su propia carpeta tecnica.
 - Dentro de esa carpeta, usar subcarpetas especializadas cuando aplique: `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/`.
-- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/ServicioOfficeExtraction/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
+- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/SevicioOCR/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
 
 ## ROL ESPERADO
 
@@ -201,6 +201,149 @@ Integrar OCR como procesador interno de Document Processing, soportando fuentes 
 - Repositorios `ra_docproc_*` y `ra_ocr_*`.
 - Pruebas E2E existentes.
 
+## MODELOS, ADAPTERS Y DTOS ESPERADOS
+
+Este prompt debe acotar solo los tipos de integracion OCR con Document Processing. No debe crear DTOs de motor OCR, Office, Contexto Historico ni API publica OCR.
+
+### Componentes de integracion esperados
+
+Componentes sugeridos, ajustables al patron real del repo:
+
+- `IDocumentProcessorAdapter`
+- `OcrDocumentProcessorAdapter`
+- `OcrProcessorAdapterRequest`
+- `OcrProcessorAdapterResult`
+- `OcrArtifactReflectionRequest`
+- `OcrArtifactReflectionResult`
+- `OcrProcessorStatusMapper`
+- `OcrProcessorErrorMapper`
+
+#### `OcrDocumentProcessorAdapter`
+
+Responsabilidad: adaptar una solicitud ya resuelta por Document Processing hacia `IOcrProcessingService`.
+
+Reglas:
+
+- Debe recibir ruta fisica segura ya validada.
+- No debe resolver `temporary-upload`, `stored-document` ni `physical-path`.
+- No debe decidir ownership/permisos; eso ocurre antes en source resolvers.
+- No debe implementar OCR; debe invocar `IOcrProcessingService`.
+- Debe devolver resultado normalizado para `ra_docproc_job`.
+
+#### `OcrProcessorAdapterRequest`
+
+Campos esperados:
+
+- `long DocprocJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `string SourceType`
+- `string InputFilePath`
+- `string FileExtension`
+- `string? DetectedMimeType`
+- `ulong? FileSizeBytes`
+- `string? RequestedProfileKey`
+- `IReadOnlyDictionary<string, string>? Metadata`
+
+#### `OcrProcessorAdapterResult`
+
+Campos esperados:
+
+- `long DocprocJobId`
+- `long? OcrJobId`
+- `string ProcessorType`
+- `string Status`
+- `string? ErrorCode`
+- `string? ErrorMessage`
+- `decimal? MeanConfidence`
+- `int? TextLength`
+- `int? PageCount`
+- `IReadOnlyList<OcrArtifactReflectionRequest> Artifacts`
+- `IReadOnlyDictionary<string, string>? Metadata`
+
+#### `OcrArtifactReflectionRequest`
+
+Campos esperados:
+
+- `long DocprocJobId`
+- `long OcrArtifactId`
+- `string ArtifactType`
+- `string InternalArtifactPath`
+- `string? ArtifactHash`
+- `ulong? SizeBytes`
+- `string? MimeType`
+- `string AccessPolicy`
+
+Regla: `InternalArtifactPath` no debe exponerse a cliente externo. Document Processing debe reflejarlo como artefacto comun o endpoint seguro.
+
+#### `OcrArtifactReflectionResult`
+
+Campos esperados:
+
+- `bool Success`
+- `long? DocprocArtifactId`
+- `string? ErrorCode`
+- `string? ErrorMessage`
+
+#### `OcrProcessorStatusMapper`
+
+Responsabilidad: mapear estados OCR hacia estados comunes Document Processing.
+
+Mapeo minimo esperado:
+
+- `ready -> ready`
+- `low_quality -> low_quality`
+- `failed -> failed`
+- `unsupported -> unsupported`
+- `pending_ocr -> retry_pending` o estado comun equivalente, segun modelo final.
+- `queued -> queued`
+- `processing -> processing`
+- `cancelled -> cancelled`
+
+#### `OcrProcessorErrorMapper`
+
+Responsabilidad: mapear errores especializados OCR hacia error comun Document Processing sin perder detalle tecnico.
+
+Debe conservar:
+
+- `ocrErrorCode`
+- `docprocErrorCode`
+- `userMessage` sanitizado
+- `technicalMessage` solo en logs internos si aplica
+
+### Tipos que NO deben crearse en este prompt
+
+No crear:
+
+- `OcrProcessingRequestDto` o DTOs de motor OCR si pertenecen al prompt 02.
+- DTOs de PDF/A/retencion si pertenecen al prompt 03.
+- DTOs de worker/cola si pertenecen al prompt 04.
+- DTOs de Office.
+- DTOs de Contexto Historico.
+- API publica OCR.
+- Nueva API de upload/chunks.
+
+## CONTRATO DE INTEGRACION CON DOCUMENT PROCESSING
+
+Entrada esperada al adapter OCR:
+
+```text
+DocprocJob + fuente resuelta + ruta fisica segura + metadata normalizada
+```
+
+Salida esperada del adapter OCR:
+
+```text
+processorType=OCR + processorJobId=ra_ocr_job.id + status comun + artefactos reflejables + errores normalizados
+```
+
+Responsabilidades que permanecen fuera del adapter OCR:
+
+- Source resolving.
+- Validacion de ownership.
+- Validacion de permisos JWT.
+- Creacion de API publica Document Processing.
+- Persistencia de fragmentos de Contexto Historico.
 ## RUTA ESPERADA DE LOS NUEVOS SERVICIOS
 
 Consumidor comun:
@@ -328,15 +471,15 @@ Docs/Architecture/SevicioOCR/README.md
 
 Archivos minimos obligatorios dentro de la carpeta propia del prompt:
 
--  1-Resumen.md
--  2-Cambios-Tecnicos.md
--  3-Funciones.md
--  4-Contratos.md
--  5-Pruebas.md
--  6-Observabilidad.md
--  2-Modelo-De-Requerimientos.md
--  5-Contratos-Api.md
--  6-Documento-Tecnico-Frontend.md
+- 1-Resumen.md
+- 2-Cambios-Tecnicos.md
+- 3-Funciones.md
+- 4-Contratos.md
+- 5-Pruebas.md
+- 6-Observabilidad.md
+- 2-Modelo-De-Requerimientos.md
+- 5-Contratos-Api.md
+- 6-Documento-Tecnico-Frontend.md
 - Diagramas/01-Casos-De-Uso.md
 - Diagramas/02-Secuencia.md
 - Diagramas/03-Estados.md

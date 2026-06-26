@@ -201,6 +201,306 @@ Revisar y respetar patrones existentes en:
 - `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/`
 - ubicacion existente de scripts SQL/migraciones del repo.
 
+## MODELOS Y DTOS ESPERADOS
+
+Este prompt debe acotar explicitamente modelos de persistencia, modelos internos y DTOs. No debe crear DTOs de ejecucion OCR real; esos pertenecen a prompts posteriores.
+
+### Modelos de persistencia esperados
+
+Ruta sugerida, ajustable al patron real del repo:
+
+`MiApp.Models/Models/.../DocumentProcessing/Ocr/`
+
+Modelos minimos:
+
+- `OcrEngineConfig`
+- `OcrProfileConfig`
+- `OcrJob`
+- `OcrArtifact`
+
+#### `OcrEngineConfig`
+
+Representa `ra_ocr_engine_config`.
+
+Campos esperados:
+
+- `long Id`
+- `string EngineKey`
+- `string Provider`
+- `string DisplayName`
+- `string Languages`
+- `int TimeoutSeconds`
+- `int MaxParallelJobs`
+- `string? ExecutableConfigJson`
+- `bool IsActive`
+- `DateTime CreatedAt`
+- `DateTime? UpdatedAt`
+
+Responsabilidad: definir motores OCR disponibles, por ejemplo `ocrmypdf-local`, `tesseract-local` o proveedor externo futuro.
+
+#### `OcrProfileConfig`
+
+Representa `ra_ocr_profile_config`.
+
+Campos esperados:
+
+- `long Id`
+- `string ProfileKey`
+- `long EngineConfigId`
+- `string SourceKind`
+- `string FileExtensions`
+- `bool ForceOcr`
+- `bool RedoOcr`
+- `bool SkipText`
+- `bool Deskew`
+- `int OptimizeLevel`
+- `int MinTextLength`
+- `decimal MinMeanConfidence`
+- `ulong? MaxFileBytes`
+- `int? MaxPages`
+- `string OutputPdfMode`
+- `string? PdfaVersion`
+- `bool ValidatePdfa`
+- `string PdfaFailureAction`
+- `string? RetryPolicyJson`
+- `bool IsActive`
+- `DateTime CreatedAt`
+- `DateTime? UpdatedAt`
+
+Responsabilidad: definir perfiles OCR por tipo de fuente, extension, calidad minima, limites y politica PDF/PDF-A.
+
+#### `OcrJob`
+
+Representa `ra_ocr_job`.
+
+Campos esperados:
+
+- `long Id`
+- `string OperationId`
+- `string StableSourceId`
+- `string InputFilePath`
+- `string? InputFileHash`
+- `ulong? InputFileSizeBytes`
+- `long? ProfileConfigId`
+- `string Provider`
+- `string Status`
+- `decimal? MeanConfidence`
+- `int? TextLength`
+- `int? PageCount`
+- `int AttemptCount`
+- `string? ErrorCode`
+- `string? ErrorMessage`
+- `string? SelectedConfigJson`
+- `DateTime? StartedAt`
+- `DateTime? FinishedAt`
+- `DateTime CreatedAt`
+- `DateTime? UpdatedAt`
+
+Responsabilidad: registrar preparacion o ejecucion OCR. En este prompt puede crearse/prepararse sin ejecutar motor OCR.
+
+#### `OcrArtifact`
+
+Representa `ra_ocr_artifact`.
+
+Campos esperados:
+
+- `long Id`
+- `long OcrJobId`
+- `string ArtifactType`
+- `string ArtifactPath`
+- `string? ArtifactHash`
+- `ulong? SizeBytes`
+- `string? MimeType`
+- `string RetentionPolicy`
+- `DateTime CreatedAt`
+
+Responsabilidad: dejar lista la trazabilidad de artefactos OCR para prompts posteriores. Este prompt no debe generar artefactos reales.
+
+### Modelos internos esperados
+
+Ruta sugerida:
+
+`MiApp.Services/Service/.../DocumentProcessing/Ocr/Configuration/`
+
+Modelos internos minimos:
+
+- `OcrEffectiveConfiguration`
+- `OcrConfigurationSnapshot`
+
+#### `OcrEffectiveConfiguration`
+
+Configuracion efectiva devuelta por `IOcrConfigurationResolver`.
+
+Campos esperados:
+
+- `string Provider`
+- `string ProfileKey`
+- `string SourceKind`
+- `string Languages`
+- `int TimeoutSeconds`
+- `int MaxParallelJobs`
+- `bool ForceOcr`
+- `bool RedoOcr`
+- `bool SkipText`
+- `bool Deskew`
+- `int OptimizeLevel`
+- `int MinTextLength`
+- `decimal MinMeanConfidence`
+- `ulong? MaxFileBytes`
+- `int? MaxPages`
+- `string OutputPdfMode`
+- `string? PdfaVersion`
+- `bool ValidatePdfa`
+- `string PdfaFailureAction`
+- `string? TesseractExecutablePath`
+- `string? OcrMyPdfExecutablePath`
+- `string? GhostscriptExecutablePath`
+- `bool UsedFallback`
+- `string? FallbackReason`
+
+Responsabilidad: representar la configuracion ya resuelta desde DB o fallback `RespuestaHistoricalOcrOptions`.
+
+#### `OcrConfigurationSnapshot`
+
+Modelo serializable para `ra_ocr_job.selected_config_json`.
+
+Campos esperados:
+
+- `string Provider`
+- `string ProfileKey`
+- `long? EngineConfigId`
+- `long? ProfileConfigId`
+- `string SourceKind`
+- `string FileExtensions`
+- `string Languages`
+- `int TimeoutSeconds`
+- `int MaxParallelJobs`
+- `bool ForceOcr`
+- `bool RedoOcr`
+- `bool SkipText`
+- `bool Deskew`
+- `int OptimizeLevel`
+- `int MinTextLength`
+- `decimal MinMeanConfidence`
+- `ulong? MaxFileBytes`
+- `int? MaxPages`
+- `string OutputPdfMode`
+- `string? PdfaVersion`
+- `bool ValidatePdfa`
+- `string PdfaFailureAction`
+- `bool UsedFallback`
+- `string? FallbackReason`
+- `DateTime ResolvedAt`
+
+Responsabilidad: auditoria de la configuracion exacta que se uso para crear/preparar el job OCR.
+
+### DTOs internos esperados
+
+Crear DTOs solo si el repo separa contratos internos en `MiApp.DTOs`. Si el patron local prefiere modelos internos de servicios, documentar la decision y no duplicar tipos.
+
+Ruta sugerida cuando aplique:
+
+`MiApp.DTOs/DTOs/.../DocumentProcessing/Ocr/`
+
+DTOs minimos:
+
+- `ResolveOcrConfigurationRequestDto`
+- `ResolveOcrConfigurationResponseDto`
+- `CreateOcrJobRequestDto`
+- `CreateOcrJobResponseDto`
+- `OcrConfigurationSnapshotDto`
+
+#### `ResolveOcrConfigurationRequestDto`
+
+Campos esperados:
+
+- `string OperationId`
+- `string StableSourceId`
+- `string FileExtension`
+- `string SourceKind`
+- `string? RequestedProfileKey`
+- `ulong? FileSizeBytes`
+- `int? PageCount`
+- `Dictionary<string, string>? Metadata`
+
+#### `ResolveOcrConfigurationResponseDto`
+
+Campos esperados:
+
+- `bool Success`
+- `string Provider`
+- `string ProfileKey`
+- `long? EngineConfigId`
+- `long? ProfileConfigId`
+- `OcrConfigurationSnapshotDto Snapshot`
+- `bool UsedFallback`
+- `string? FallbackReason`
+- `string? ErrorCode`
+- `string? UserMessage`
+
+#### `CreateOcrJobRequestDto`
+
+Campos esperados:
+
+- `string OperationId`
+- `string StableSourceId`
+- `string InputFilePath`
+- `string? InputFileHash`
+- `ulong? InputFileSizeBytes`
+- `string FileExtension`
+- `string SourceKind`
+- `string? RequestedProfileKey`
+- `Dictionary<string, string>? Metadata`
+
+#### `CreateOcrJobResponseDto`
+
+Campos esperados:
+
+- `long OcrJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `string Status`
+- `string Provider`
+- `string ProfileKey`
+- `bool UsedFallback`
+- `string? ErrorCode`
+- `string? UserMessage`
+
+#### `OcrConfigurationSnapshotDto`
+
+Campos esperados:
+
+- `string Provider`
+- `string ProfileKey`
+- `string SourceKind`
+- `string Languages`
+- `int TimeoutSeconds`
+- `bool ForceOcr`
+- `bool RedoOcr`
+- `bool SkipText`
+- `bool Deskew`
+- `int OptimizeLevel`
+- `int MinTextLength`
+- `decimal MinMeanConfidence`
+- `string OutputPdfMode`
+- `string? PdfaVersion`
+- `bool ValidatePdfa`
+- `string PdfaFailureAction`
+- `bool UsedFallback`
+- `DateTime ResolvedAt`
+
+### Tipos que NO deben crearse en este prompt
+
+No crear todavia:
+
+- `OcrProcessingRequestDto`
+- `OcrProcessingResultDto`
+- `OcrTextExtractionResultDto`
+- `OcrPageResultDto`
+- `OcrArtifactResultDto`
+- DTOs de OCR real, fragmentos, paginas, texto extraido o PDF/A generado.
+
+Esos pertenecen a prompts posteriores porque implican ejecucion OCR, artefactos reales o fragmentacion.
 ## RUTA ESPERADA DE LOS NUEVOS SERVICIOS
 
 Crear componentes equivalentes, ajustando nombres al patron real del repo:
@@ -299,15 +599,15 @@ Docs/Architecture/SevicioOCR/README.md
 
 Archivos minimos obligatorios dentro de la carpeta propia del prompt:
 
--  1-Resumen.md
--  2-Cambios-Tecnicos.md
--  3-Funciones.md
--  4-Contratos.md
--  5-Pruebas.md
--  6-Observabilidad.md
--  2-Modelo-De-Requerimientos.md
--  5-Contratos-Api.md
--  6-Documento-Tecnico-Frontend.md
+- 1-Resumen.md
+- 2-Cambios-Tecnicos.md
+- 3-Funciones.md
+- 4-Contratos.md
+- 5-Pruebas.md
+- 6-Observabilidad.md
+- 2-Modelo-De-Requerimientos.md
+- 5-Contratos-Api.md
+- 6-Documento-Tecnico-Frontend.md
 - Diagramas/01-Casos-De-Uso.md
 - Diagramas/02-Secuencia.md
 - Diagramas/03-Estados.md

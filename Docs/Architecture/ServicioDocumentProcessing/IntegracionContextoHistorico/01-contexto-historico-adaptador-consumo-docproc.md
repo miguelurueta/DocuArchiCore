@@ -1,4 +1,4 @@
-# Prompt 01 - Contexto Historico adaptador de consumo Document Processing
+﻿# Prompt 01 - Contexto Historico adaptador de consumo Document Processing
 
 ## ESTANDAR ENTERPRISE OPSXJ OBLIGATORIO COMPLETO
 
@@ -226,6 +226,179 @@ Crear o adaptar componentes con nombres equivalentes a:
 
 Estos componentes deben depender de `IDocumentProcessingService`, no de OCR/Office directamente.
 
+## CONTRATOS INTERNOS ESPERADOS
+
+Este prompt debe implementar una capa adaptadora incremental. Los nombres pueden ajustarse al patron real del repo, pero no se debe omitir la separacion entre factory, adapter y mapper.
+
+### `IRespuestaHistoricalDocumentProcessingAdapter`
+
+Responsabilidad: enviar documentos descubiertos por Contexto Historico hacia `IDocumentProcessingService` y devolver un resultado normalizado para el flujo historico.
+
+Metodo esperado, ajustable al patron async real:
+
+```csharp
+Task<RespuestaHistoricalDocumentProcessingResult> ProcessAsync(RespuestaHistoricalDocumentProcessingRequest request, CancellationToken cancellationToken);
+```
+
+### `RespuestaHistoricalDocumentProcessingRequest`
+
+Campos minimos:
+
+- `long IdRespuestaRadicado`
+- `long? IdAnexoRespuesta`
+- `string OperationId`
+- `string StableSourceId`
+- `string SourceType`
+- `string? Gabinete`
+- `long? IdDocumento`
+- `string? DefaultAlias`
+- `string? SafePhysicalPath`
+- `string? SourceKind`
+- `int UsuarioId`
+- `string RequestId`
+- `Dictionary<string, string>? Metadata`
+
+### `RespuestaHistoricalDocumentProcessingResult`
+
+Campos minimos:
+
+- `bool Success`
+- `long IdRespuestaRadicado`
+- `long? IdAnexoRespuesta`
+- `string StableSourceId`
+- `long? DocprocJobId`
+- `string? ProcessorType`
+- `long? ProcessorJobId`
+- `string NormalizedStatus`
+- `string? ErrorCode`
+- `string? UserMessage`
+- `IReadOnlyList<RespuestaHistoricalDocumentProcessingArtifactRef> Artifacts`
+
+### `RespuestaHistoricalDocumentProcessingArtifactRef`
+
+Campos minimos:
+
+- `long? DocprocArtifactId`
+- `string ArtifactType`
+- `string? LogicalRef`
+- `string? ArtifactHash`
+- `ulong? SizeBytes`
+
+## REQUEST FACTORY
+
+`RespuestaHistoricalDocumentProcessingRequestFactory` debe construir requests desde el documento funcional descubierto por Contexto Historico.
+
+Mapeo esperado:
+
+- Documento en gabinete -> `sourceType = stored-document`.
+- Documento con ruta interna validada -> `sourceType = physical-path`.
+- `id_respuesta_radicado` siempre debe viajar en metadata.
+- `id_anexo_respuesta` debe viajar cuando aplique.
+- `gabinete`, `idDocumento` y `defaultAlias` deben viajar para `stored-document`.
+- `stableSourceId` debe mantenerse compatible con el usado por Contexto Historico para deduplicacion.
+
+Regla: Contexto Historico no debe decidir `processorType`; esa decision queda en Document Processing.
+
+## MAPPER DE RESULTADOS
+
+`RespuestaHistoricalDocumentProcessingResultMapper` debe mapear estados comunes hacia estados de Contexto Historico sin crear fragmentos falsos.
+
+Mapeo minimo:
+
+- `ready` -> `ready`
+- `pending_dependency` -> `pending_ocr`
+- `pending_ocr` -> `pending_ocr` si Document Processing conserva ese estado por compatibilidad
+- `warning` -> `low_quality`
+- `low_quality` -> `low_quality`
+- `unsupported` -> `unsupported`
+- `failed` -> `failed`
+- `cancelled` -> `failed` o `cancelled` solo si el modelo historico lo soporta
+- `skipped_duplicate` -> `skipped_duplicate`
+
+Reglas:
+
+- No indexar texto corrupto.
+- No crear `ra_context_history_document_fragment` si el estado no es `ready` con texto util.
+- No marcar contexto como totalmente indexado si existen documentos `pending_ocr`, `low_quality`, `unsupported` o `failed` sin politica documentada.
+- Preservar `errorCode`, `UserMessage`, `docprocJobId`, `processorType`, `processorJobId` y `stableSourceId` para diagnostico.
+
+## REFERENCIA CRUZADA Y PERSISTENCIA
+
+La implementacion debe dejar trazabilidad entre Contexto Historico y Document Processing.
+
+Opciones permitidas, en orden de preferencia:
+
+1. Usar columnas existentes si ya hay lugar para metadata operativa.
+2. Usar `metadata_json` existente si existe y es patron del repo.
+3. Crear columna o tabla puente solo si no existe forma segura de persistir la referencia, con DDL MySQL 5.1 documentado.
+
+Datos minimos a persistir o reportar:
+
+- `id_respuesta_radicado`
+- `id_anexo_respuesta` cuando aplique
+- `stableSourceId`
+- `docprocJobId`
+- `processorType`
+- `processorJobId`
+- `operationId`
+- `normalizedStatus`
+- `errorCode`
+
+Regla: no duplicar contenido documental ni almacenar texto completo en metadata de diagnostico.
+
+## MODO COMPATIBILIDAD Y ROLLBACK
+
+Esta integracion debe ser incremental.
+
+Requisitos:
+
+- Mantener contratos existentes de `IRespuestaHistoricalDocumentExtractionService`.
+- No eliminar servicios actuales `Ocr/` ni `Office/` en este prompt.
+- Permitir fallback operativo al flujo anterior si Document Processing no esta habilitado, solo si el repo ya maneja patron de feature flag/configuracion.
+- Si se agrega feature flag, documentar nombre, default y riesgo.
+- Rollback debe consistir en desactivar el adapter o volver al consumo anterior sin perder datos ya registrados.
+
+No se permite borrar codigo historico probado como parte de este prompt.
+
+## EVIDENCIA SQL OBLIGATORIA
+
+El E2E debe documentar queries reales o equivalentes segun schema final:
+
+```sql
+SELECT *
+FROM ra_docproc_job
+WHERE operation_id = @operationId;
+```
+
+```sql
+SELECT *
+FROM ra_docproc_event
+WHERE operation_id = @operationId
+ORDER BY created_at;
+```
+
+```sql
+SELECT *
+FROM ra_docproc_artifact
+WHERE docproc_job_id = @docprocJobId;
+```
+
+```sql
+SELECT *
+FROM ra_context_history_document_index
+WHERE id_respuesta_radicado = @idRespuestaRadicado;
+```
+
+Si existen fragmentos listos:
+
+```sql
+SELECT *
+FROM ra_context_history_document_fragment
+WHERE document_context_id = @documentContextId
+ORDER BY sequence;
+```
+
+Si el procesador especializado aplica, incluir query a `ra_ocr_job` o `ra_office_job` por `operationId` o relacion equivalente.
 ## REPOSITORIOS
 
 Repos afectados esperados:
@@ -291,11 +464,17 @@ E2E real obligatorio con documento existente:
 - `id_respuesta_radicado=615` como fixture principal si existe en el entorno.
 - Debe procesar documentos de `CORRESPO` e `IMP03GESTIONTMP` si estan presentes.
 - Debe validar que se crea job en `ra_docproc_job`.
+- Debe validar que se crean eventos en `ra_docproc_event`.
+- Debe validar que se reflejan artefactos en `ra_docproc_artifact` cuando aplique.
 - Debe validar que el procesador especializado seleccionado sea OCR, OFFICE, PDF_TEXT o UNSUPPORTED segun tipo real.
-- Debe validar que Contexto Historico recibe resultado normalizado sin llamar OCR/Office directamente.
+- Debe validar tabla especializada `ra_ocr_job` o `ra_office_job` cuando aplique.
+- Debe validar que Contexto Historico recibe resultado normalizado sin llamar OCR/Office directamente desde el nuevo flujo.
+- Debe validar que documentos `low_quality`, `pending_ocr`, `unsupported` o `failed` no generan fragmentos falsos.
+- Debe anexar evidencia SQL de Contexto Historico y Document Processing.
 
 Si `615` no existe, usar otro `id_respuesta_radicado` real documentado en evidencia.
 
+No cerrar la tarea si el E2E usa mocks, permisos hardcodeados o no pasa por `IDocumentProcessingService`.
 ## DOCUMENTACION TECNICA OBLIGATORIA DEL CAMBIO
 
 Actualizar o crear:

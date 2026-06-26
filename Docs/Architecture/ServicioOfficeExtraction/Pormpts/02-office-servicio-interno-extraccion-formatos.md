@@ -52,36 +52,36 @@ Observabilidad: incluir `requestId`, `usuarioId`, `operationId`, `stableSourceId
 Reportar archivos modificados, SQL/migraciones, carpeta tecnica creada, documentacion actualizada, pruebas con comandos exactos, E2E o razon si no aplica, riesgos residuales y evidencia de `opsxj prompt-review` sin blockers.
 
 
-## ORGANIZACION DE CARPETAS Y DEUDA TECNICA DE RAIZ
+## LIMITE DE ALCANCE SOBRE ESTRUCTURA EXISTENTE
 
-El repo tiene rutas existentes donde quedaron archivos grandes en la raiz del modulo junto a subcarpetas especializadas. Ejemplo real:
+Este prompt implementa el servicio interno de extraccion Office por formatos. No debe resolver deuda tecnica transversal ni reorganizar modulos que no sean necesarios para cumplir el flujo.
 
-`MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/`
+Reglas obligatorias:
 
-En esa ruta existen archivos raiz y subcarpetas:
-
-- `IRespuestaHistoricalDocumentExtractionAdminService.cs`
-- `IRespuestaHistoricalDocumentExtractionService.cs`
-- `Ocr/`
-- `Office/`
-
-Regla obligatoria para esta implementacion:
-
-- No crear nuevos servicios, DTOs, helpers, repositories ni clases de soporte sueltos en la raiz de un directorio que ya tiene subcarpetas especializadas.
-- Crear una carpeta especializada por responsabilidad tecnica.
-- Usar `Core/` solo si el modulo ya tiene esa convencion o si se crea una capa comun claramente justificada.
-- Para OCR, nuevos componentes deben vivir bajo subcarpetas como `Ocr/Configuration/`, `Ocr/Processing/`, `Ocr/Artifacts/`, `Ocr/Workers/`, `Ocr/Reports/` o equivalente.
-- Para Office, nuevos componentes deben vivir bajo subcarpetas como `Office/Configuration/`, `Office/Extraction/`, `Office/Conversion/`, `Office/Artifacts/`, `Office/Workers/`, `Office/Reports/` o equivalente.
-- Si se modifica un archivo existente en raiz, debe ser por compatibilidad o fachada; no agregar ahi nuevas responsabilidades extensas.
+- No crear API publica Office.
+- No recibir ni procesar chunks; la subida o almacenamiento por chunks pertenece a Document Processing o al servicio de almacenamiento existente.
+- No mover ni eliminar el extractor actual de Contexto Historico en esta fase.
+- No romper consumidores existentes de `DocumentExtraction/Office`.
+- No crear nuevos servicios, DTOs, helpers, repositories ni clases extensas sueltas en la raiz de un directorio que ya tiene subcarpetas especializadas.
+- Si se modifica un archivo existente en raiz, debe ser por fachada, compatibilidad o wiring minimo; no agregar ahi responsabilidades extensas.
 - Si se detecta deuda tecnica en raiz, documentarla como deuda existente y no ampliarla.
+- No invocar OCR para Office cuando el documento tiene texto valido.
+- No mezclar configuracion Office con `ra_ocr_*`.
+
+Organizacion esperada para componentes Office nuevos, ajustable al patron real del repo:
+
+- `Office/Configuration/`
+- `Office/Extraction/`
+- `Office/Conversion/`
+- `Office/Quality/`
+- `Office/Artifacts/`
+- `Office/Reports/` cuando aplique
 
 Regla equivalente para documentacion:
 
-- No dejar archivos tecnicos sueltos en la raiz del directorio de documentacion.
 - Cada prompt debe crear su propia carpeta tecnica.
 - Dentro de esa carpeta, usar subcarpetas especializadas cuando aplique: `Sql/`, `Diagramas/`, `Evidencias/`, `Contratos/`, `Pruebas/`.
-- La documentacion raiz del servicio, por ejemplo `Docs/Architecture/ServicioOfficeExtraction/README.md`, solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
-
+- La documentacion raiz del servicio `Docs/Architecture/ServicioOfficeExtraction/README.md` solo debe actuar como indice/arquitectura viva, no como contenedor unico de evidencia del prompt.
 ## ROL ESPERADO
 Ingeniero senior .NET especializado en lectura Office segura, OpenXML, ClosedXML y conversion LibreOffice headless.
 
@@ -112,6 +112,115 @@ Adaptar/implementar IOfficeExtractionService interno para extraer texto de Offic
 - IOfficeLegacyConverter
 - IOfficeTextQualityEvaluator
 
+
+## CONTRATOS INTERNOS ESPERADOS
+
+Este prompt debe acotar contratos operativos de extraccion Office. Los nombres pueden ajustarse al patron real, pero no se debe omitir la separacion de responsabilidades.
+
+### `IOfficeExtractionService`
+
+Responsabilidad: orquestar una extraccion Office desde una ruta segura ya resuelta por Document Processing.
+
+Metodo esperado, ajustable al patron async real del repo:
+
+```csharp
+Task<OfficeExtractionResult> ExtractAsync(OfficeExtractionRequest request, CancellationToken cancellationToken);
+```
+
+Entrada minima `OfficeExtractionRequest`:
+
+- `string OperationId`
+- `string StableSourceId`
+- `string InputFilePath`
+- `string? InputFileHash`
+- `ulong? InputFileSizeBytes`
+- `string FileExtension`
+- `string? RequestedProfileKey`
+- `int? UsuarioId`
+- `string? RequestId`
+- `Dictionary<string, string>? Metadata`
+
+Salida minima `OfficeExtractionResult`:
+
+- `bool Success`
+- `long? OfficeJobId`
+- `string OperationId`
+- `string StableSourceId`
+- `string Status`
+- `string Provider`
+- `string FileExtension`
+- `string? ExtractedText`
+- `int? TextLength`
+- `int? SheetCount`
+- `int? PageCount`
+- `bool TextWasTruncated`
+- `bool UsedLegacyConversion`
+- `string? ConvertedFilePath`
+- `string? ErrorCode`
+- `string? ErrorMessage`
+- `string? UserMessage`
+
+### `IOfficeTextExtractor`
+
+Responsabilidad: extraer texto de formatos nativos con proveedor directo, sin conversion legacy.
+
+Debe cubrir:
+
+- `.docx`, `.docm`, `.dotx`, `.dotm` con OpenXML o libreria existente.
+- `.xlsx`, `.xlsm` con ClosedXML/OpenXML o libreria existente.
+- `.txt`, `.csv`, `.tsv` con lectura directa controlada.
+
+### `IOfficeLegacyConverter`
+
+Responsabilidad: convertir temporalmente formatos legacy solo cuando el perfil lo permita.
+
+Debe cubrir como minimo estado controlado para:
+
+- `.doc`
+- `.rtf`
+- `.xls`
+- `.ppt`
+
+Si LibreOffice no esta disponible o no esta configurado, debe retornar estado operativo `converter_unavailable`, no excepcion sin clasificar.
+
+### `IOfficeTextQualityEvaluator`
+
+Responsabilidad: evaluar si el texto extraido es apto para indexacion/consumo posterior.
+
+Validaciones minimas:
+
+- texto no vacio;
+- longitud minima configurable;
+- ratio maximo de caracteres invalidos/corruptos;
+- deteccion de texto aparentemente binario;
+- limites de filas/hojas aplicados para Excel;
+- truncamiento por `MaxChars` reportado explicitamente.
+
+## ESTADOS Y ERRORES OPERATIVOS
+
+Estados minimos de `ra_office_job.status`:
+
+- `pending`
+- `processing`
+- `ready`
+- `unsupported`
+- `failed`
+- `low_quality`
+- `converter_unavailable`
+
+Errores minimos:
+
+- `OFFICE_UNSUPPORTED_EXTENSION`
+- `OFFICE_LEGACY_CONVERTER_UNAVAILABLE`
+- `OFFICE_EXTRACTION_FAILED`
+- `OFFICE_TEXT_QUALITY_LOW`
+- `OFFICE_FILE_NOT_FOUND`
+- `OFFICE_FILE_TOO_LARGE`
+- `OFFICE_INVALID_SAFE_PATH`
+- `OFFICE_PROFILE_NOT_FOUND`
+- `OFFICE_PROVIDER_TIMEOUT`
+
+Regla: no persistir `ready` si la evaluacion de calidad falla. No registrar contenido documental completo en `error_message`, logs ni metadata.
 ## REPOSITORIOS
 - D:\imagenesda\GestorDocumental\DocuArchiCore
 
@@ -119,21 +228,45 @@ Adaptar/implementar IOfficeExtractionService interno para extraer texto de Offic
 Document Processing entrega ruta. Office detecta extension. .docx/.docm/.dotx/.dotm por OpenXML; .xlsx/.xlsm por ClosedXML/OpenXML; .doc/.rtf/.xls/.ppt por LibreOffice si perfil lo permite; .txt/.csv/.tsv lectura directa.
 
 ## OBSERVABILIDAD OBLIGATORIA
-equestId, usuarioId, operationId, stableSourceId, extension, provider, limits applied, durationMs, errorCode, metaStatus.
+requestId, usuarioId, operationId, stableSourceId, extension, provider, limits applied, durationMs, errorCode, metaStatus.
 
 ## PRUEBAS OBLIGATORIAS
-Unit/focal para docx, xlsx, txt/csv, legacy converter unavailable, extension unsupported, low text quality. Build y DI.
+
+Pruebas unitarias/focales minimas:
+
+- `.docx` extrae texto con proveedor directo.
+- `.xlsx` extrae texto y respeta limites de hojas/filas/celdas.
+- `.txt`, `.csv` y `.tsv` extraen texto con encoding controlado.
+- `.doc` legacy sin LibreOffice disponible queda `converter_unavailable`.
+- extension no soportada queda `unsupported` con `OFFICE_UNSUPPORTED_EXTENSION`.
+- texto vacio/corrupto queda `low_quality` con `OFFICE_TEXT_QUALITY_LOW`.
+- archivo inexistente queda `failed` con `OFFICE_FILE_NOT_FOUND`.
+- DI registra `IOfficeExtractionService`, extractores, converter y quality evaluator.
+- Repository persiste `ra_office_job` sin SQL concatenado.
+- Build completo del proyecto afectado.
 
 ## E2E
-E2E real con archivos Office controlados: .docx, .xlsx, .txt o .csv; si LibreOffice disponible, .doc real. Validar a_office_job y texto.
 
+E2E real obligatorio con archivos controlados en `Tools/e2e-agent/` o ruta de evidencias equivalente del repo:
+
+- `.docx` con texto conocido: debe terminar `ready`, `text_length > 0` y texto esperado en resultado interno.
+- `.xlsx` con al menos dos hojas: debe terminar `ready`, reportar `sheet_count` y respetar limites configurados.
+- `.txt` o `.csv`: debe terminar `ready` con lectura directa.
+- `.doc` real solo si LibreOffice esta disponible; si no esta disponible, el E2E debe validar `converter_unavailable` de forma controlada.
+
+Validaciones de base de datos:
+
+- `ra_office_job` creado por `operation_id` y `stable_source_id`.
+- `status`, `provider`, `text_length`, `error_code`, `started_at`, `finished_at` coherentes.
+- `selected_config_json` conserva snapshot sin secretos.
+- No hay contenido documental completo en logs ni errores.
 ## CARPETA DE DOCUMENTACION TECNICA OBLIGATORIA
 
 Cada prompt debe crear su propia carpeta de documentacion tecnica bajo:
 
 `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`
 
-Para Office Extraction, si el SCRUM real define dominio/componente, reemplazar placeholders por la ruta real. Mantener referencia cruzada en:
+Para Office Extraction, mapear el placeholder corporativo a la carpeta concreta del servicio de arquitectura: `Docs/Architecture/ServicioOfficeExtraction/SCRUM-000-servicio-interno-extraccion-formatos/`. Esta ruta documental no autoriza crear una carpeta `Core/` dentro del codigo del servicio ni mover archivos por deuda tecnica. Mantener referencia cruzada en:
 
 `Docs/Architecture/ServicioOfficeExtraction/README.md`
 
