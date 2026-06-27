@@ -94,12 +94,12 @@ focal Pruebas unitarias: Mapper de response: Documento siempre presente. Mapper 
 dependencia faltante
 riesgo residual
 prueba alternativa ejecutada
-comando exacto pendiente DOCUMENTACION TECNICA OBLIGATORIA DEL CAMBIO Crear o actualizar: Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/01-Resumen.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/02-Cambios-Tecnicos.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/05-Contratos-Api.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/05-Pruebas.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/06-Documento-Tecnico-Frontend.md
+comando exacto pendiente DOCUMENTACION TECNICA OBLIGATORIA DEL CAMBIO Crear o actualizar: Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/01-Resumen.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/02-Cambios-Tecnicos.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/05-Contratos-Api.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/05-Pruebas.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/06-Documento-Tecnico-Frontend.md
 Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-[ID]-Response-Bloques-Versionables.md
 Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/SCRUM-[ID]-Contrato-Response-Almacenamiento.md La documentacion debe incluir: Contrato response versionado. Ejemplo de data.Documento . Ejemplo de data.AnexoRespuesta . Ejemplo de data.Indice . Ejemplo de data.Workflow . Reglas de compatibilidad. Tabla de errores. Observabilidad. Pruebas ejecutadas. Evidencia E2E o justificacion. Documentacion de funciones, parametros, retorno y errores para servicios, mappers y DTOs publicos modificados. ACTUALIZAR DOCUMENTACION TECNICA EXISTENTE Actualizar por cambio de codigo documentado: Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/SCRUM-250-Integracion-Frontend-AnexosRespuesta.md
 Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-250-Implementacion-Detallada-AnexosRespuesta.md

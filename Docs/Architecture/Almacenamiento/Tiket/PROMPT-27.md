@@ -367,12 +367,12 @@ comando exacto pendiente
 Crear o actualizar:
 
 ```text
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/01-Resumen.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/02-Cambios-Tecnicos.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/05-Contratos-Api.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/05-Pruebas.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/06-Documento-Tecnico-Frontend.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/01-Resumen.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/02-Cambios-Tecnicos.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/05-Contratos-Api.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/05-Pruebas.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/06-Documento-Tecnico-Frontend.md
 Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-[ID]-Response-Bloques-Versionables.md
 Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/SCRUM-[ID]-Contrato-Response-Almacenamiento.md
 ```
