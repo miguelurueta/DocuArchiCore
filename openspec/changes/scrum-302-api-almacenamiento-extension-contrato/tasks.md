@@ -50,5 +50,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Ejecutado con revision confirmada por Codex; PRs satelite creados: MiApp.DTOs#105, MiApp.Services#201, MiApp.Models#90.
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Entrega preparada con evidencia E2E real, contratos/documentacion SCRUM-302 y riesgos residuales: PRs requeridos pendientes de merge/confirmacion y 4 fallos preexistentes no relacionados en prueba amplia.
