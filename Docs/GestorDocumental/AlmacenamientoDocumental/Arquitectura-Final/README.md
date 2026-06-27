@@ -43,3 +43,13 @@
   - Soporte no final: `../StorageEngine/SCRUM-267-*`
 - Nuevo PlantUML de secuencia:
   - `PlantUML/SCRUM-189/Sequence-SCRUM-267-CabinetIndexSeed.puml`
+- Se incorporó actualización `SCRUM-302` de contrato de salida versionado por bloques:
+  - El request de almacenamiento no cambia.
+  - La respuesta exitosa expone `data.Documento` como bloque obligatorio.
+  - `data.AnexoRespuesta`, `data.Indice` y `data.Workflow` son bloques opcionales segun evidencia del flujo.
+  - `meta.ResponseVersion` queda en `1.1`.
+  - Para frontend, el identificador resultante se lee desde `data.Documento.IdAlmacen`.
+- Documentación asociada:
+  - `SCRUM-250-Integracion-Frontend-AnexosRespuesta.md` se actualiza con el contrato de salida vigente.
+  - `SCRUM-250-Documento-Tecnico-Frontend-AnexosRespuesta-Workflow.md` contiene el caso especifico workflow/RADICACION.
+  - `../StorageEngine/SCRUM-302-extension-contrato-almacenamiento/`
