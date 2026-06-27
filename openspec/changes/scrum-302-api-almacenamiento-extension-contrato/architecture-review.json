@@ -6,17 +6,18 @@
     "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
     "reviewedAtUtc":  "2026-06-27T17:40:07.7569292Z",
     "reviewedBy":  "Codex",
-    "commitSha":  "3f6b493bd04e7502ab679001cd2dd66739d87bea",
+    "commitSha":  "6ad32364f7842a8d31364fd93f456d676f247134",
     "status":  "passed",
     "findings":  [
 
                  ],
-    "requiredE2E":  false,
-    "e2eEvidence":  "No aplica: extension de contrato de salida sin cambio funcional del flujo; cobertura focal/contract en AlmacenarDocumentoUseCaseTests y StorageEngineContractsTests.",
+    "requiredE2E":  true,
+    "e2eEvidence":  "E2E real ejecutado contra API local http://localhost:5022 con Tools/e2e-agent. Dry-run PASS: Tools/e2e-agent/reports/api-e2e-auto-20260627T175319Z-almacenamiento/api-e2e-auto-20260627T175319Z.summary.json. Flujo mutante CORRESPO/RADICACION PASS con upload temporal, chunk, status, complete, POST /api/gestor-documental/almacenamiento HTTP 200 y limpieza temporal: Tools/e2e-agent/reports/api-e2e-auto-20260627T175634Z-almacenamiento/api-e2e-auto-20260627T175634Z.summary.json.",
     "validation":  {
                        "openspec":  "openspec.cmd validate scrum-302-api-almacenamiento-extension-contrato --strict PASS",
                        "fullTests":  "dotnet test ... --no-build FAIL por 4 pruebas existentes no relacionadas",
                        "focalTests":  "dotnet test ... --filter AlmacenarDocumentoUseCaseTests PASS 15/15",
-                       "promptReview":  "opsxj.ps1 prompt-review Docs/Architecture/Almacenamiento/Tiket/PROMPT-27.md -NonInteractive PASS"
+                       "promptReview":  "opsxj.ps1 prompt-review Docs/Architecture/Almacenamiento/Tiket/PROMPT-27.md -NonInteractive PASS",
+                       "e2e":  "npm.cmd --prefix Tools/e2e-agent run flow:auto -- --config .tmp/config.scrum302.destructive.local.json --target almacenamiento --input-file Tools/e2e-agent/fixtures/scrum-282-storage-radicacion-provider-correspo.inputs.json --fixture smallPdf --allow-mutations --allow-destructive PASS"
                    }
 }

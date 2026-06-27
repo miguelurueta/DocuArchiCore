@@ -40,7 +40,7 @@
 - [x] 6.2 Ejecutar tests unitarios/focales.
 - [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
 - [x] 6.4 Ejecutar DI tests si toca composicion. No aplica: sin composicion DI.
-- [x] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end. No aplica: extension de respuesta sin cambio funcional.
+- [x] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end. Ejecutado real contra API local `http://localhost:5022` con fixture CORRESPO/RADICACION y `--allow-mutations --allow-destructive`: `Tools/e2e-agent/reports/api-e2e-auto-20260627T175634Z-almacenamiento/api-e2e-auto-20260627T175634Z.summary.json` PASS.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
