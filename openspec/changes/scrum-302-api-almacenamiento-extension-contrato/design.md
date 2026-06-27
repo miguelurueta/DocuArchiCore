@@ -129,13 +129,13 @@ Allowed values:
 
 Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/393
 
-Full reconstruct policy: required before merge
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | implementation | focal_contract | none | response DTO contract pushed in branch `scrum-302-api-almacenamiento-extension-contrato` |
-| 2 | MiApp.Models | implementation | focal_contract | MiApp.DTOs | internal result evidence pushed in branch `scrum-302-api-almacenamiento-extension-contrato` |
-| 3 | MiApp.Services | implementation | focal_contract | MiApp.DTOs, MiApp.Models | response block mapping pushed in branch `scrum-302-api-almacenamiento-extension-contrato` |
+| 1 | MiApp.DTOs | implementation | repo_build | none | response DTO contract pushed in branch `scrum-302-api-almacenamiento-extension-contrato` |
+| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs | internal result evidence pushed in branch `scrum-302-api-almacenamiento-extension-contrato` |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models | response block mapping pushed in branch `scrum-302-api-almacenamiento-extension-contrato` |
 | 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Services | PR 393, OpenSpec strict validation and tests evidence |
