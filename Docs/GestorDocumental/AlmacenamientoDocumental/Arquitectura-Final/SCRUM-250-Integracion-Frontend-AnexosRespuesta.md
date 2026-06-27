@@ -4,6 +4,12 @@
 
 Este documento describe el flujo completo que debe ejecutar el frontend para almacenar un archivo y asociarlo opcionalmente como anexo de una respuesta de radicado mediante `AnexoRespuesta`.
 
+Para el caso especifico de anexos cargados desde workflow con generacion de indices mediante `CabinetIndexSeed.ProviderKey=RADICACION`, consultar tambien:
+
+```text
+Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/SCRUM-250-Documento-Tecnico-Frontend-AnexosRespuesta-Workflow.md
+```
+
 El flujo no inicia en `POST /api/gestor-documental/almacenamiento`. Antes de esa llamada, el frontend debe crear y completar un upload temporal:
 
 ```text
@@ -642,6 +648,8 @@ Reglas:
 - Si viene `IdExpediente` o `IdUnidadConservacion`, `IdClaseDocumento` debe venir mayor a cero.
 
 ## 11. Respuesta Esperada del Almacenamiento Final
+
+Nota: para el contrato versionado por bloques usado por workflow, ver `SCRUM-250-Documento-Tecnico-Frontend-AnexosRespuesta-Workflow.md`.
 
 ```json
 {
