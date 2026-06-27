@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-302`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/393 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato publico de salida y meta versionado | done | https://github.com/miguelurueta/MiApp.DTOs/pull/new/scrum-302-api-almacenamiento-extension-contrato | pending | branch_pushed |
-| MiApp.Services | yes | implementation_required | mapeo de bloques y propagacion de evidencia existente | done | https://github.com/miguelurueta/MiApp.Services/pull/new/scrum-302-api-almacenamiento-extension-contrato | pending | branch_pushed |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/105 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/201 | pending | in_review |
 | MiApp.Repository | no | no_code_change | no se cambia persistencia ni repositorios | n/a | n/a | n/a | n_a |
-| MiApp.Models | yes | implementation_required | resultado interno y reporte de anexo respuesta | done | https://github.com/miguelurueta/MiApp.Models/pull/new/scrum-302-api-almacenamiento-extension-contrato | pending | branch_pushed |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/90 | pending | in_review |
 
 ## Operating Rule
 
