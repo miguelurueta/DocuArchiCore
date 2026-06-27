@@ -164,7 +164,10 @@ namespace TramiteDiasVencimiento.Tests
                 {
                     success = true,
                     message = "OK",
-                    data = new AlmacenarDocumentoResponse { IdAlmacen = 10, RequestId = "req-1" }
+                    data = new AlmacenarDocumentoResponse
+                    {
+                        Documento = new AlmacenarDocumentoInfo { IdAlmacen = 10 }
+                    }
                 });
 
             var controller = BuildController(claimValidation.Object, useCase.Object, usuarioId: 99, login: "LUZ.AGUILERA");

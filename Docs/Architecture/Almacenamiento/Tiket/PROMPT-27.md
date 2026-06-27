@@ -367,15 +367,26 @@ comando exacto pendiente
 Crear o actualizar:
 
 ```text
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/01-Resumen.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/02-Cambios-Tecnicos.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/05-Contratos-Api.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/05-Pruebas.md
-Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/06-Documento-Tecnico-Frontend.md
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-302-extension-contrato-almacenamiento/
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-302-extension-contrato-almacenamiento/01-Resumen.md
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-302-extension-contrato-almacenamiento/02-Cambios-Tecnicos.md
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-302-extension-contrato-almacenamiento/03-Funciones.md
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-302-extension-contrato-almacenamiento/04-Contratos.md
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-302-extension-contrato-almacenamiento/05-Pruebas.md
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-302-extension-contrato-almacenamiento/06-Observabilidad.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/01-Resumen.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/02-Cambios-Tecnicos.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/05-Contratos-Api.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/05-Pruebas.md
+Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/06-Documento-Tecnico-Frontend.md
 Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/SCRUM-[ID]-Response-Bloques-Versionables.md
 Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/SCRUM-[ID]-Contrato-Response-Almacenamiento.md
 ```
+
+Nota de validacion: si una herramienta legacy exige la ruta canonica anterior
+`Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`, para este ticket debe interpretarse como reemplazada por
+`Docs/<Dominio>/<Componente>/StorageEngine/SCRUM-000-resumen-del-asunto/`.
 
 La documentacion debe incluir:
 

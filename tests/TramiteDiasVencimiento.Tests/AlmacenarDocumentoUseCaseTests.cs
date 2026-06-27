@@ -188,9 +188,11 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.True(result.success);
             Assert.NotNull(result.data);
-            Assert.Equal(99, result.data!.IdAlmacen);
-            Assert.Equal("final.pdf", result.data.NombreArchivoFinal);
-            Assert.Equal("req-164", result.data.RequestId);
+            Assert.Equal(99, result.data!.Documento.IdAlmacen);
+            Assert.Equal(77, result.data.Documento.IdRegistroProduccionDocumental);
+            Assert.Equal("final.pdf", result.data.Documento.NombreArchivoFinal);
+            Assert.Equal("req-164", result.meta?.RequestId);
+            Assert.Equal("1.1", result.meta?.ResponseVersion);
 
             orchestrator.Verify(x => x.ExecuteAsync(It.Is<StorageContext>(ctx =>
                 ctx.RequestId == "req-164"
@@ -202,6 +204,75 @@ namespace TramiteDiasVencimiento.Tests
                 && ctx.NombreDocumento == "doc.pdf"
                 && ctx.ArchivosTemporales.Count == 1
                 && ctx.ArchivosTemporales[0] == "f-1")), Times.Once);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldMapVersionedBlocks_WhenResultContainsExtensionEvidence()
+        {
+            var orchestrator = new Mock<IDocumentStorageOrchestrator>();
+            orchestrator
+                .Setup(x => x.ExecuteAsync(It.IsAny<StorageContext>()))
+                .ReturnsAsync((StorageContext ctx) => new AlmacenarDocumentoResult
+                {
+                    IdAlmacen = 9967,
+                    IdRegistroProduccionDocumental = 23040,
+                    NombreArchivoFinal = "DIG00009967.pdf",
+                    RequestId = ctx.RequestId,
+                    Estado = StorageDocumentState.Completed,
+                    AnexoRespuestaMutationReport = new StorageAnexoRespuestaMutationReport
+                    {
+                        RequestId = ctx.RequestId,
+                        IdAnexoRespuesta = 150,
+                        IdRespuestaRadicado = 672,
+                        IdAlmacen = 9967,
+                        NombreGabinete = "CORRESPO",
+                        NombreArchivo = "soporte-respuesta.pdf",
+                        RowsAffected = 1,
+                        AnexoRespuestaCreated = true,
+                        MutationStep = "insert_completed"
+                    },
+                    IndexProviderKey = "RADICACION",
+                    IndexResolved = true,
+                    IndexSourceTrace = "ra_respuesta_radicado",
+                    WorkflowLogInserted = true,
+                    IdTareaWorkflow = 933,
+                    IdRutaWorkflow = 9
+                });
+
+            var useCase = new AlmacenarDocumentoUseCase(
+                orchestrator.Object,
+                NullLogger<AlmacenarDocumentoUseCase>.Instance);
+
+            var result = await useCase.ExecuteAsync(BuildValidRequest("workflow-anexo-2600466700021-001"), "db", "usr", 1);
+
+            Assert.True(result.success);
+            Assert.Equal("OK", result.message);
+            Assert.Equal("success", result.meta?.Status);
+            Assert.Equal("workflow-anexo-2600466700021-001", result.meta?.RequestId);
+            Assert.Equal("1.1", result.meta?.ResponseVersion);
+
+            Assert.NotNull(result.data);
+            Assert.Equal(9967, result.data!.Documento.IdAlmacen);
+            Assert.Equal(23040, result.data.Documento.IdRegistroProduccionDocumental);
+            Assert.Equal("DIG00009967.pdf", result.data.Documento.NombreArchivoFinal);
+
+            Assert.NotNull(result.data.AnexoRespuesta);
+            Assert.Equal(150, result.data.AnexoRespuesta!.IdAnexoRespuesta);
+            Assert.Equal(672, result.data.AnexoRespuesta.IdRespuestaRadicado);
+            Assert.Equal(9967, result.data.AnexoRespuesta.IdAlmacen);
+            Assert.Equal("CORRESPO", result.data.AnexoRespuesta.NombreGabinete);
+            Assert.Equal("soporte-respuesta.pdf", result.data.AnexoRespuesta.NombreArchivo);
+            Assert.True(result.data.AnexoRespuesta.Created);
+
+            Assert.NotNull(result.data.Indice);
+            Assert.Equal("RADICACION", result.data.Indice!.ProviderKey);
+            Assert.True(result.data.Indice.Resolved);
+            Assert.Equal("ra_respuesta_radicado", result.data.Indice.SourceTrace);
+
+            Assert.NotNull(result.data.Workflow);
+            Assert.True(result.data.Workflow!.LogInserted);
+            Assert.Equal(933, result.data.Workflow.IdTareaWorkflow);
+            Assert.Equal(9, result.data.Workflow.IdRutaWorkflow);
         }
 
         [Fact]
@@ -758,7 +829,7 @@ namespace TramiteDiasVencimiento.Tests
 
                 Assert.True(result.success);
                 Assert.NotNull(result.data);
-                Assert.Equal(5000, result.data!.IdAlmacen);
+                Assert.Equal(5000, result.data!.Documento.IdAlmacen);
                 orchestrator.Verify(x => x.ExecuteAsync(It.IsAny<StorageContext>()), Times.Once);
             }
             finally
