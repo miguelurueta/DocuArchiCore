@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-303`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | controller HTTP y composicion DI del endpoint | pending | pending | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/156 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central, pruebas y documentacion | done | https://github.com/miguelurueta/DocuArchiCore/pull/396 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | request DTO del endpoint | pending | pending | pending | tracked |
-| MiApp.Services | yes | implementation_required | caso de uso, validaciones y errores sanitizados | pending | pending | pending | tracked |
-| MiApp.Repository | yes | implementation_required | consultas parametrizadas por contexto | pending | pending | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/106 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/202 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/116 | pending | in_review |
 | MiApp.Models | no | no_code_change | no se requieren modelos nuevos | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
