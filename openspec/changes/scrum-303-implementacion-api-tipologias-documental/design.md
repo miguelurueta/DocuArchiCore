@@ -110,7 +110,7 @@ Diagramas/04-Clases.md Usar Mermaid o representacion renderizable. CRITERIOS DE 
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -119,12 +119,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/396
 
-Full reconstruct policy: pending
+Full reconstruct policy: required
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | satellite | repo_build | none | DTO branch pushed |
+| 2 | MiApp.Repository | satellite | repo_build | MiApp.DTOs compatible | repository branch pushed |
+| 3 | MiApp.Services | satellite | repo_build | MiApp.DTOs and MiApp.Repository compatible | service branch pushed |
+| 4 | DocuArchi.Api | satellite | repo_build | MiApp.DTOs, MiApp.Services and MiApp.Repository compatible | API branch pushed |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | all satellite branches available | multi-repo build success |
