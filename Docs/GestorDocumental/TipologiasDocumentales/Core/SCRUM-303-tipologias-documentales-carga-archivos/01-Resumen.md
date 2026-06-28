@@ -50,10 +50,11 @@ Estandarizar la consulta de tipologias documentales para carga de archivos en lo
 
 - `dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore`: PASS, 0 errores.
 - `dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter TipologiasDocumentales`: PASS, 16/16.
+- `npm.cmd --prefix Tools/e2e-agent run test -- test/scrum303TipologiasDocumentales.live.e2e.test.js`: PASS, 1/1, login real y datos reales.
 - `openspec.cmd validate scrum-303-implementacion-api-tipologias-documental --strict`: PASS.
 
 ## Riesgos residuales
 
 - La paridad exacta con legacy depende de datos reales en `tipo_doc_series`, `ra_dig_tipos_docum_lista_chequeo` y `expediente_archivo`.
 - El contexto `MIGRACION` prioriza `idSubSerie` cuando llegan `idSerie` e `idSubSerie`.
-- No se ejecuto E2E real por falta de fixture/autenticacion viva documentada para este endpoint; se cubre con pruebas focales de controller, service, contrato, DI y SQL por inspeccion.
+- El E2E real valida datos vivos para `TRD_SERIE` y `RADICACION`; quedan pendientes escenarios vivos adicionales para `PRODUCCION`, `WORKFLOW`, `TRD_SUBSERIE` y `MIGRACION`.

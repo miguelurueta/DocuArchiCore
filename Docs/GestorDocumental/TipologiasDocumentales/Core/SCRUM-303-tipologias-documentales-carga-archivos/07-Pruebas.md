@@ -2,7 +2,7 @@
 
 ## Resumen
 
-Se agregaron pruebas focales en `DocuArchiCore/tests/TramiteDiasVencimiento.Tests` para controller, service, contrato, DI y SQL por inspeccion. No se agrego E2E vivo porque no existe fixture autenticado documentado para este endpoint y el cambio no incluye pantalla nueva.
+Se agregaron pruebas focales en `DocuArchiCore/tests/TramiteDiasVencimiento.Tests` para controller, service, contrato, DI y SQL por inspeccion. Tambien se agrego y ejecuto E2E vivo en `Tools/e2e-agent` contra `DocuArchi.Api` local y base documental real.
 
 ## Comandos ejecutados
 
@@ -38,6 +38,47 @@ Resultado:
 ```text
 PASS, 16/16
 ```
+
+### E2E live
+
+Comando:
+
+```powershell
+$env:RUN_SCRUM303_LIVE_E2E='1'
+$env:E2E_BASE_URL='http://localhost:5000'
+$env:E2E_DEFAULT_ALIAS='DA'
+npm.cmd --prefix Tools/e2e-agent run test -- test/scrum303TipologiasDocumentales.live.e2e.test.js
+```
+
+Resultado:
+
+```text
+PASS, 1/1
+```
+
+Evidencia generada:
+
+```text
+Tools/e2e-agent/reports/scrum-303-tipologias-documentales-live/summary.json
+```
+
+Datos reales obtenidos:
+
+| Contexto | Parametros reales | HTTP | Filas | Muestra |
+|---|---|---|---|---|
+| `TRD_SERIE` | `idSerie=5` | 200 | 1 | `id=49`, `descripcion=Documento Extremo` |
+| `RADICACION` | `idTipoTramite=1`, `tipoPlantillaTramite=RADICACION ENTRANTE` | 200 | 2 | `id=85`, `descripcion=Derecho De Petición`; `id=86`, `descripcion=Respuesta` |
+
+Validaciones del E2E:
+
+- Login real retorna HTTP 200 y token.
+- El endpoint real retorna HTTP 200.
+- `success=true`.
+- `data.length > 0`.
+- Cada fila tiene `id > 0`.
+- Cada fila tiene `descripcion` no vacia.
+- La respuesta no contiene `ID_TIPO_DOCUMENTAL_CHEQUEO`.
+- La respuesta no contiene `IdTipoDocumentalChequeo`.
 
 ### OpenSpec
 
@@ -90,41 +131,27 @@ Archivo: `tests/TramiteDiasVencimiento.Tests/SolicitaListaTipologiasDocumentales
 
 ## E2E
 
-Ruta oficial evaluada: `Tools/e2e-agent/`
+Ruta oficial: `Tools/e2e-agent/test/scrum303TipologiasDocumentales.live.e2e.test.js`
 
-Estado: no ejecutado.
+Estado: ejecutado y aprobado.
 
-Motivo tecnico:
+La prueba es opt-in para evitar llamadas vivas accidentales:
 
-- No se encontro fixture documentado para autenticacion real del endpoint SCRUM-303.
-- El endpoint depende de datos reales en base documental (`tipo_doc_series`, `ra_dig_tipos_docum_lista_chequeo`, `expediente_archivo`) que no estan versionados como dataset E2E del cambio.
-- Ejecutar E2E sin dataset controlado podria validar datos accidentales del ambiente.
-
-Cobertura alternativa:
-
-- Controller con claims simulados.
-- Service con repository mockeado.
-- Repository SQL por inspeccion estatica.
-- DI test.
-- Build completo de `DocuArchi.Api`.
-
-Comando pendiente si se habilita dataset:
-
-```powershell
-npm.cmd --prefix Tools/e2e-agent test -- --grep "SCRUM-303 tipologias documentales"
+```text
+RUN_SCRUM303_LIVE_E2E=1
 ```
 
-Escenarios E2E recomendados:
+La prueba no usa mocks. Hace login real con `Tools/e2e-agent/config.local.json`, obtiene token y consulta el endpoint real. Para no depender de IDs quemados, busca el primer `idSerie` y `idTipoTramite` dentro de un rango configurable que retorne filas reales.
+
+Escenarios cubiertos:
 
 | Escenario | Request | Validacion |
 |---|---|---|
-| TRD serie | `contexto=TRD_SERIE&idSerie=<serie_valida>` | HTTP 200, `success=true`, `data[*].id > 0` |
-| Radicacion entrante | `contexto=RADICACION&idTipoTramite=<tramite>&tipoPlantillaTramite=RADICACION ENTRANTE` | HTTP 200, sin `ID_TIPO_DOCUMENTAL_CHEQUEO` |
-| Empty controlado | Contexto valido sin datos | `meta.status=empty` |
-| Parametro faltante | `contexto=TRD_SERIE` | Error `TIPDOC-VAL-PARAM-REQUIRED` |
+| TRD serie | `contexto=TRD_SERIE&idSerie=5` | HTTP 200, `success=true`, `data[*].id > 0`, filas reales |
+| Radicacion entrante | `contexto=RADICACION&idTipoTramite=1&tipoPlantillaTramite=RADICACION ENTRANTE` | HTTP 200, `success=true`, filas reales, sin `ID_TIPO_DOCUMENTAL_CHEQUEO` |
 
 ## Riesgo residual de pruebas
 
-- No se valida conectividad real contra base documental.
 - No se valida Swagger renderizado mediante cliente OpenAPI.
 - No se valida que datos reales de legacy y nuevo endpoint coincidan fila a fila.
+- No se ejecutaron aun escenarios vivos de `PRODUCCION`, `WORKFLOW`, `TRD_SUBSERIE` y `MIGRACION`.
