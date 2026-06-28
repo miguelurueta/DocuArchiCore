@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-303",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-06-28T18:31:51.1875468Z",
+  "reviewedAtUtc": "2026-06-28T18:55:59.2347365Z",
   "reviewedBy": "Codex",
-  "commitSha": "8041e5d9f6284121f92511950b5ca2c5ed930234",
+  "commitSha": "6a40dbef19293517c00f2e7b68c7780b58da4ffb",
   "status": "passed",
   "findings": [
     {
@@ -17,10 +17,44 @@
       "evidence": "MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/SolicitaListaTipologiasDocumentalesRepository.cs"
     }
   ],
-  "requiredE2E": false,
+  "requiredE2E": true,
   "e2eEvidence": {
-    "status": "not_required",
-    "reason": "Cambio backend de endpoint y contrato sin pantalla nueva; cobertura focal incluye controller, service, DI, contrato DTO y SQL por inspeccion."
+    "status": "passed",
+    "command": "$env:RUN_SCRUM303_LIVE_E2E='1'; $env:E2E_BASE_URL='http://localhost:5000'; $env:E2E_DEFAULT_ALIAS='DA'; npm.cmd --prefix Tools/e2e-agent run test -- test/scrum303TipologiasDocumentales.live.e2e.test.js",
+    "agentPath": "Tools/e2e-agent/test/scrum303TipologiasDocumentales.live.e2e.test.js",
+    "baseUrl": "http://localhost:5000",
+    "result": "PASS 1/1, login real HTTP 200, consulta real contra DocuArchi.Api y base documental",
+    "dataEvidence": [
+      {
+        "context": "TRD_SERIE",
+        "idSerie": 5,
+        "statusCode": 200,
+        "rows": 1,
+        "sample": [
+          {
+            "id": 49,
+            "descripcion": "Documento Extremo"
+          }
+        ]
+      },
+      {
+        "context": "RADICACION",
+        "idTipoTramite": 1,
+        "tipoPlantillaTramite": "RADICACION ENTRANTE",
+        "statusCode": 200,
+        "rows": 2,
+        "sample": [
+          {
+            "id": 85,
+            "descripcion": "Derecho De Petición"
+          },
+          {
+            "id": 86,
+            "descripcion": "Respuesta"
+          }
+        ]
+      }
+    ]
   },
   "checks": [
     {
@@ -32,6 +66,11 @@
       "type": "test",
       "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter TipologiasDocumentales",
       "result": "PASS, 16/16"
+    },
+    {
+      "type": "e2e",
+      "command": "$env:RUN_SCRUM303_LIVE_E2E='1'; $env:E2E_BASE_URL='http://localhost:5000'; $env:E2E_DEFAULT_ALIAS='DA'; npm.cmd --prefix Tools/e2e-agent run test -- test/scrum303TipologiasDocumentales.live.e2e.test.js",
+      "result": "PASS, 1/1, datos reales: TRD_SERIE idSerie=5 rows=1; RADICACION idTipoTramite=1 rows=2"
     },
     {
       "type": "openspec",
@@ -49,7 +88,7 @@
     "documentation": "Documentacion tecnica creada en Docs/GestorDocumental/TipologiasDocumentales/Core/SCRUM-303-tipologias-documentales-carga-archivos/."
   },
   "multiRepoCommits": {
-    "DocuArchiCore": "8041e5d9f6284121f92511950b5ca2c5ed930234",
+    "DocuArchiCore": "6a40dbef19293517c00f2e7b68c7780b58da4ffb",
     "DocuArchi.Api": "b7215d2afdae3241d52273adc14796e1d3bb91c8",
     "MiApp.DTOs": "b9d63b4d4689cac765db4f0c438139f72efb96a7",
     "MiApp.Services": "be6f16c6c63d1e8d31170f754916e26cc1ea611e",
