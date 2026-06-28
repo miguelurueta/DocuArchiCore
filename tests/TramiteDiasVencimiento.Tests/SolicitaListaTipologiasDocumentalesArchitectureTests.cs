@@ -1,0 +1,89 @@
+using DocuArchi.Api.Infrastructure.DependencyInjection;
+using MiApp.DTOs.DTOs.GestorDocumental.TipologiasDocumentales;
+using MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales;
+using MiApp.Services.Service.GestorDocumental.TipologiasDocumentales;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests;
+
+public sealed class SolicitaListaTipologiasDocumentalesArchitectureTests
+{
+    [Fact]
+    public void AddGestorDocumental_RegistraServicioYRepositorioComoScoped()
+    {
+        var services = new ServiceCollection();
+        services.AddGestorDocumental(new ConfigurationBuilder().Build());
+
+        var serviceDescriptor = services.Single(s => s.ServiceType == typeof(IServiceSolicitaListaTipologiasDocumentales));
+        var repositoryDescriptor = services.Single(s => s.ServiceType == typeof(ISolicitaListaTipologiasDocumentalesRepository));
+
+        Assert.Equal(ServiceLifetime.Scoped, serviceDescriptor.Lifetime);
+        Assert.Equal(typeof(ServiceSolicitaListaTipologiasDocumentales), serviceDescriptor.ImplementationType);
+        Assert.Equal(ServiceLifetime.Scoped, repositoryDescriptor.Lifetime);
+        Assert.Equal(typeof(SolicitaListaTipologiasDocumentalesRepository), repositoryDescriptor.ImplementationType);
+    }
+
+    [Fact]
+    public void Program_UsaExtensionModularSinRegistrarTipologiasDirectamente()
+    {
+        var root = FindDocuArchiCoreRoot();
+        var program = File.ReadAllText(Path.Combine(root.Parent!.FullName, "DocuArchi.Api", "Program.cs"));
+
+        Assert.Contains("builder.Services.AddGestorDocumental(builder.Configuration);", program);
+        Assert.DoesNotContain("AddScoped<IServiceSolicitaListaTipologiasDocumentales", program);
+        Assert.DoesNotContain("AddScoped<ISolicitaListaTipologiasDocumentalesRepository", program);
+    }
+
+    [Fact]
+    public void Dto_NoExponeIdLegacyDeListaChequeo()
+    {
+        var properties = typeof(SolicitaListaTipologiasDocumentalesRequest)
+            .GetProperties()
+            .Select(p => p.Name)
+            .ToArray();
+
+        Assert.DoesNotContain("ID_TIPO_DOCUMENTAL_CHEQUEO", properties);
+        Assert.DoesNotContain("IdTipoDocumentalChequeo", properties);
+    }
+
+    [Fact]
+    public void RepositorySql_UsaIdCanonicoYPrecedenciaTrd()
+    {
+        var root = FindDocuArchiCoreRoot();
+        var repository = File.ReadAllText(Path.Combine(
+            root.Parent!.FullName,
+            "MiApp.Repository",
+            "Repositorio",
+            "GestorDocumental",
+            "TipologiasDocumentales",
+            "SolicitaListaTipologiasDocumentalesRepository.cs"));
+
+        Assert.Contains("tds.Id_Tipo_Doc_Series AS Id", repository);
+        Assert.Contains("tds.Descripcion_Documento AS Descripcion", repository);
+        Assert.Contains("ON tds.Id_Tipo_Doc_Series = rdt.tipo_doc_series_Id_Tipo_Doc_Series", repository);
+        Assert.Contains("WHERE (tds.Series_Documentales_Id_Series = @idSerie", repository);
+        Assert.Contains("WHERE (tds.sub_serie_id_serie = @idSubSerie AND tds.Estado_Tipo = 1)", repository);
+        Assert.Contains("ORDER BY tds.Descripcion_Documento", repository);
+        Assert.DoesNotContain("ID_TIPO_DOCUMENTAL_CHEQUEO AS Id", repository);
+        Assert.DoesNotContain("@\"SELECT", repository);
+    }
+
+    private static DirectoryInfo FindDocuArchiCoreRoot()
+    {
+        var current = new DirectoryInfo(Directory.GetCurrentDirectory());
+        while (current != null)
+        {
+            if (File.Exists(Path.Combine(current.FullName, "DocuArchiCore.csproj"))
+                && Directory.Exists(Path.Combine(current.FullName, "Docs")))
+            {
+                return current;
+            }
+
+            current = current.Parent;
+        }
+
+        throw new DirectoryNotFoundException("No se encontro la raiz DocuArchiCore.");
+    }
+}

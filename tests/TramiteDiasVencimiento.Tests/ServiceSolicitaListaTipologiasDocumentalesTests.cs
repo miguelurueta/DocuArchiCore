@@ -1,0 +1,119 @@
+using MiApp.DTOs.DTOs.Common;
+using MiApp.DTOs.DTOs.GestorDocumental.TipologiasDocumentales;
+using MiApp.Repository.Repositorio.GestorDocumental.TipologiasDocumentales;
+using MiApp.Services.Service.GestorDocumental.TipologiasDocumentales;
+using Microsoft.Extensions.Logging;
+using Moq;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests;
+
+public sealed class ServiceSolicitaListaTipologiasDocumentalesTests
+{
+    [Theory]
+    [InlineData("PRODUCCION", "idExpediente")]
+    [InlineData("RADICACION", "idTipoTramite")]
+    [InlineData("TRD_SERIE", "idSerie")]
+    [InlineData("TRD_SUBSERIE", "idSubSerie")]
+    [InlineData("MIGRACION", "idSerie|idSubSerie")]
+    public async Task SolicitaListaTipologiasDocumentalesAsync_ValidaParametrosPorContexto(string contexto, string field)
+    {
+        var service = BuildService(Mock.Of<ISolicitaListaTipologiasDocumentalesRepository>());
+
+        var result = await service.SolicitaListaTipologiasDocumentalesAsync(
+            new SolicitaListaTipologiasDocumentalesRequest { Contexto = contexto },
+            "DA",
+            "req-1");
+
+        Assert.False(result.success);
+        Assert.Equal("error", result.meta?.Status);
+        Assert.Contains(result.errors!.OfType<MiApp.DTOs.DTOs.Errors.AppError>(), e => e.Field == field);
+    }
+
+    [Fact]
+    public async Task SolicitaListaTipologiasDocumentalesAsync_ContextoInvalido_RetornaError()
+    {
+        var service = BuildService(Mock.Of<ISolicitaListaTipologiasDocumentalesRepository>());
+
+        var result = await service.SolicitaListaTipologiasDocumentalesAsync(
+            new SolicitaListaTipologiasDocumentalesRequest { Contexto = "radicacion-tramite", IdTipoTramite = 1 },
+            "DA",
+            "req-1");
+
+        Assert.False(result.success);
+        Assert.Contains(result.errors!.OfType<MiApp.DTOs.DTOs.Errors.AppError>(), e => e.Code == TipologiasDocumentalesErrorCatalog.ContextInvalid);
+    }
+
+    [Fact]
+    public async Task SolicitaListaTipologiasDocumentalesAsync_DeduplicaOrdenaYConservaIdCanonico()
+    {
+        var repository = new Mock<ISolicitaListaTipologiasDocumentalesRepository>();
+        repository.Setup(r => r.SolicitaPorSerieAsync(10, "DA", "req-1"))
+            .ReturnsAsync(
+            [
+                new ResponseDropdownDto { Id = 20, Descripcion = "Zeta" },
+                new ResponseDropdownDto { Id = 10, Descripcion = "Acta" },
+                new ResponseDropdownDto { Id = 10, Descripcion = "Acta duplicada" }
+            ]);
+
+        var service = BuildService(repository.Object);
+
+        var result = await service.SolicitaListaTipologiasDocumentalesAsync(
+            new SolicitaListaTipologiasDocumentalesRequest { Contexto = "TRD_SERIE", IdSerie = 10 },
+            "DA",
+            "req-1");
+
+        Assert.True(result.success);
+        Assert.Equal("YES", result.message);
+        Assert.Equal("success", result.meta?.Status);
+        Assert.Equal([10L, 20L], result.data.Select(x => x.Id).ToArray());
+        Assert.DoesNotContain(result.data, item => item.Id <= 0);
+    }
+
+    [Fact]
+    public async Task SolicitaListaTipologiasDocumentalesAsync_SinDatos_RetornaEmpty()
+    {
+        var repository = new Mock<ISolicitaListaTipologiasDocumentalesRepository>();
+        repository.Setup(r => r.SolicitaPorSubSerieAsync(30, "DA", "req-1"))
+            .ReturnsAsync([]);
+
+        var service = BuildService(repository.Object);
+
+        var result = await service.SolicitaListaTipologiasDocumentalesAsync(
+            new SolicitaListaTipologiasDocumentalesRequest { Contexto = "TRD_SUBSERIE", IdSubSerie = 30 },
+            "DA",
+            "req-1");
+
+        Assert.True(result.success);
+        Assert.Empty(result.data);
+        Assert.Equal("Sin resultados", result.message);
+        Assert.Equal("empty", result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task SolicitaListaTipologiasDocumentalesAsync_RepositoryThrow_RetornaErrorSanitizado()
+    {
+        var repository = new Mock<ISolicitaListaTipologiasDocumentalesRepository>();
+        repository.Setup(r => r.SolicitaPorSerieAsync(10, "DA", "req-1"))
+            .ThrowsAsync(new InvalidOperationException("SELECT * FROM secreto"));
+
+        var service = BuildService(repository.Object);
+
+        var result = await service.SolicitaListaTipologiasDocumentalesAsync(
+            new SolicitaListaTipologiasDocumentalesRequest { Contexto = "TRD_SERIE", IdSerie = 10 },
+            "DA",
+            "req-1");
+
+        Assert.False(result.success);
+        Assert.Equal("error", result.meta?.Status);
+        Assert.DoesNotContain("SELECT", result.message, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static ServiceSolicitaListaTipologiasDocumentales BuildService(
+        ISolicitaListaTipologiasDocumentalesRepository repository)
+    {
+        return new ServiceSolicitaListaTipologiasDocumentales(
+            repository,
+            Mock.Of<ILogger<ServiceSolicitaListaTipologiasDocumentales>>());
+    }
+}
