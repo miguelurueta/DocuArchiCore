@@ -40,7 +40,7 @@
 - [x] 6.2 Ejecutar tests unitarios/focales.
 - [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
 - [x] 6.4 Ejecutar DI tests si toca composicion.
-- [x] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end. No aplica: cambio backend sin pantalla nueva.
+- [x] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end. Ejecutado con login real, consulta real a `GET /api/gestor-documental/tipologias-documentales` y datos vivos para `TRD_SERIE` y `RADICACION`.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
