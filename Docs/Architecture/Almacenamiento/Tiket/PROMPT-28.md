@@ -76,14 +76,16 @@ GET /api/gestor-documental/tipologias-documentales
 
 Debe recibir un contexto de consulta y los parametros necesarios para ese contexto.
 
-Contextos minimos requeridos:
+Contextos minimos requeridos.
 
-- `produccion-expediente`
-- `radicacion-tramite`
-- `workflow-tramite`
-- `trd-serie`
-- `trd-subserie`
-- `migracion`
+El parametro `contexto` debe normalizarse a valores canonicos en mayuscula. No usar slugs con guiones como contrato publico.
+
+- `PRODUCCION`
+- `RADICACION`
+- `WORKFLOW`
+- `TRD_SERIE`
+- `TRD_SUBSERIE`
+- `MIGRACION`
 
 Respuesta obligatoria:
 
@@ -203,13 +205,13 @@ Queda prohibido agregar registros directos `AddScoped` en `Program.cs`.
 Query params:
 
 ```http
-GET /api/gestor-documental/tipologias-documentales?contexto=produccion-expediente&idExpediente=123
-GET /api/gestor-documental/tipologias-documentales?contexto=radicacion-tramite&idTipoTramite=10&tipoPlantillaTramite=RADICACION%20ENTRANTE
-GET /api/gestor-documental/tipologias-documentales?contexto=workflow-tramite&idTipoTramite=10&tipoPlantillaTramite=RADICACION%20ENTRANTE
-GET /api/gestor-documental/tipologias-documentales?contexto=trd-serie&idSerie=20
-GET /api/gestor-documental/tipologias-documentales?contexto=trd-subserie&idSubSerie=30
-GET /api/gestor-documental/tipologias-documentales?contexto=migracion&idSerie=20
-GET /api/gestor-documental/tipologias-documentales?contexto=migracion&idSubSerie=30
+GET /api/gestor-documental/tipologias-documentales?contexto=PRODUCCION&idExpediente=123
+GET /api/gestor-documental/tipologias-documentales?contexto=RADICACION&idTipoTramite=10&tipoPlantillaTramite=RADICACION%20ENTRANTE
+GET /api/gestor-documental/tipologias-documentales?contexto=WORKFLOW&idTipoTramite=10&tipoPlantillaTramite=RADICACION%20ENTRANTE
+GET /api/gestor-documental/tipologias-documentales?contexto=TRD_SERIE&idSerie=20
+GET /api/gestor-documental/tipologias-documentales?contexto=TRD_SUBSERIE&idSubSerie=30
+GET /api/gestor-documental/tipologias-documentales?contexto=MIGRACION&idSerie=20
+GET /api/gestor-documental/tipologias-documentales?contexto=MIGRACION&idSubSerie=30
 ```
 
 DTO sugerido:
@@ -259,7 +261,7 @@ Debe:
 1. Validar `defaultDbAlias`.
 2. Validar contexto.
 3. Validar parametros requeridos por contexto.
-4. Normalizar contexto en minuscula.
+4. Normalizar contexto a mayuscula invariante y aceptar solo los valores canonicos `PRODUCCION`, `RADICACION`, `WORKFLOW`, `TRD_SERIE`, `TRD_SUBSERIE`, `MIGRACION`.
 5. Normalizar `tipoPlantillaTramite`.
 6. Llamar al repository correcto.
 7. Deduplicar por `Id`.
@@ -304,7 +306,7 @@ tipo_doc_trasversal = 1 agrega tipologias transversales sin romper la precedenci
 
 Entrada:
 
-- `contexto = produccion-expediente`
+- `contexto = PRODUCCION`
 - `idExpediente` requerido
 
 Flujo:
@@ -320,7 +322,7 @@ Debe devolver siempre `tipo_doc_series.Id_Tipo_Doc_Series`.
 
 Entrada:
 
-- `contexto = radicacion-tramite` o `workflow-tramite`
+- `contexto = RADICACION` o `WORKFLOW`
 - `idTipoTramite` requerido
 - `tipoPlantillaTramite` requerido o default equivalente a `RADICACION ENTRANTE`
 
@@ -463,11 +465,11 @@ Pruebas minimas de controller:
 
 Pruebas minimas de service:
 
-1. `produccion-expediente` exige `idExpediente`.
-2. `radicacion-tramite` exige `idTipoTramite`.
-3. `trd-serie` exige `idSerie`.
-4. `trd-subserie` exige `idSubSerie`.
-5. `migracion` exige `idSerie` o `idSubSerie`.
+1. `PRODUCCION` exige `idExpediente`.
+2. `RADICACION` exige `idTipoTramite`.
+3. `TRD_SERIE` exige `idSerie`.
+4. `TRD_SUBSERIE` exige `idSubSerie`.
+5. `MIGRACION` exige `idSerie` o `idSubSerie`.
 6. Deduplica por `Id`.
 7. Devuelve empty cuando no hay datos.
 8. No transforma `Id` a ningun valor diferente de `Id_Tipo_Doc_Series`.
@@ -502,8 +504,8 @@ Si existe infraestructura E2E disponible en el repo, agregar o actualizar prueba
 
 Escenarios minimos:
 
-1. `GET /api/gestor-documental/tipologias-documentales?contexto=trd-serie&idSerie=...`
-2. `GET /api/gestor-documental/tipologias-documentales?contexto=radicacion-tramite&idTipoTramite=...&tipoPlantillaTramite=RADICACION%20ENTRANTE`
+1. `GET /api/gestor-documental/tipologias-documentales?contexto=TRD_SERIE&idSerie=...`
+2. `GET /api/gestor-documental/tipologias-documentales?contexto=RADICACION&idTipoTramite=...&tipoPlantillaTramite=RADICACION%20ENTRANTE`
 
 Validar:
 
