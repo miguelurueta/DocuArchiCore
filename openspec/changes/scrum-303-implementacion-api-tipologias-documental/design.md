@@ -121,14 +121,14 @@ Allowed values:
 
 Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/396
 
-Full reconstruct policy: required
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | satellite | repo_build | none | DTO branch pushed |
-| 2 | MiApp.Repository | satellite | repo_build | MiApp.DTOs compatible | repository branch pushed |
-| 3 | MiApp.Services | satellite | repo_build | MiApp.DTOs and MiApp.Repository compatible | service branch pushed |
-| 4 | DocuArchi.Api | satellite | repo_build | MiApp.DTOs, MiApp.Services and MiApp.Repository compatible | API branch pushed |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO branch pushed |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs compatible | repository branch pushed |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs and MiApp.Repository compatible | service branch pushed |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services and MiApp.Repository compatible | API branch pushed |
 | 5 | DocuArchiCore | final_integration | full_reconstruct | all satellite branches available | multi-repo build success |
