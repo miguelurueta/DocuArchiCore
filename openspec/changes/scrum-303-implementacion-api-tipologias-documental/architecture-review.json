@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-303-implementacion-api-tipologias-documental",
+  "issueKey": "SCRUM-303",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-28T17:54:13.1545319Z",
+  "reviewedBy": "Codex",
+  "commitSha": "4238858cbc1f219bae1d2c59fd67568caf27ac3a",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "TIPDOC_REPOSITORY_DAPPER_DIRECT_EXCEPTION",
+      "message": "El repositorio usa Dapper directo con SQL parametrizado porque los filtros TRD requieren precedencia explicita con OR para incluir tipologias transversales; QueryOptions no expresa esa condicion con suficiente claridad.",
+      "evidence": "MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/SolicitaListaTipologiasDocumentalesRepository.cs"
+    }
+  ],
+  "requiredE2E": false,
+  "e2eEvidence": {
+    "status": "not_required",
+    "reason": "Cambio backend de endpoint y contrato sin pantalla nueva; cobertura focal incluye controller, service, DI, contrato DTO y SQL por inspeccion."
+  },
+  "checks": [
+    {
+      "type": "build",
+      "command": "dotnet build ..\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore",
+      "result": "PASS, 0 errors"
+    },
+    {
+      "type": "test",
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter TipologiasDocumentales",
+      "result": "PASS, 16/16"
+    },
+    {
+      "type": "openspec",
+      "command": "openspec.cmd validate scrum-303-implementacion-api-tipologias-documental --strict",
+      "result": "PASS; PostHog telemetry flush failed because network is restricted after validation completed"
+    }
+  ],
+  "layerReview": {
+    "api": "Controller nuevo en DocuArchi.Api/Controllers/GestorDocumental/TipologiasDocumentales con Authorize, ApiController, ruta gestor-documental, validacion de defaulalias y delegacion a service.",
+    "dtos": "Request DTO nuevo en MiApp.DTOs/DTOs/GestorDocumental/TipologiasDocumentales; no expone ID_TIPO_DOCUMENTAL_CHEQUEO.",
+    "models": "Sin modelos nuevos; se reutiliza ResponseDropdownDto.",
+    "repository": "Repositorio nuevo en MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales con SQL parametrizado, Id canonico de tipo_doc_series y precedencia TRD documentada.",
+    "services": "Servicio nuevo en MiApp.Services/Service/GestorDocumental/TipologiasDocumentales con validacion por contexto, deduplicacion, ordenamiento, catalogo/factory de errores y sanitizacion.",
+    "dependencyInjection": "Registro scoped desde DocuArchi.Api/Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs y llamada modular en Program.cs.",
+    "documentation": "Documentacion tecnica creada en Docs/GestorDocumental/TipologiasDocumentales/Core/SCRUM-303-tipologias-documentales-carga-archivos/."
+  },
+  "multiRepoCommits": {
+    "DocuArchiCore": "4238858cbc1f219bae1d2c59fd67568caf27ac3a",
+    "DocuArchi.Api": "b7215d2afdae3241d52273adc14796e1d3bb91c8",
+    "MiApp.DTOs": "b9d63b4d4689cac765db4f0c438139f72efb96a7",
+    "MiApp.Services": "be6f16c6c63d1e8d31170f754916e26cc1ea611e",
+    "MiApp.Repository": "6d02cff601a1d2d351ad2c47bb6719cdf00fe35f"
+  },
+  "verdict": "approved_with_non_blocking_observations"
+}
