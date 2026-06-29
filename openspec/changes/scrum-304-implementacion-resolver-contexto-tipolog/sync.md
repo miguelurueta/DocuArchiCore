@@ -11,13 +11,13 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Controller boundary y DI modular del nuevo resolver | pending | pending | pending | pending |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/157 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | OpenSpec, documentacion tecnica, pruebas/E2E y coordinacion | done | https://github.com/miguelurueta/DocuArchiCore/pull/399 | pending | in_progress |
 | DocuArchiCore.Abstractions | no | no_code_change | No hay contrato compartido identificado | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | No hay cambio frontend confirmado; solo contrato API compatible | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | Extender request publico sin cambiar response publico | pending | pending | pending | pending |
-| MiApp.Services | yes | implementation_required | Resolver de contexto, errores funcionales y observabilidad | pending | pending | pending | pending |
-| MiApp.Repository | yes | implementation_required | Repositories con `DapperCrudEngine + QueryOptions`, fuentes externas y tabla dinamica segura | pending | pending | pending | pending |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/107 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/203 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/117 | pending | in_review |
 | MiApp.Models | conditional | no_code_change | Preferir modelos internos privados; impacta solo si se necesita modelo compartido | n/a | n/a | n/a | watch |
 
 ## Operating Rule
