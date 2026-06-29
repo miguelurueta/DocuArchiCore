@@ -35,8 +35,11 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.Repository | implementation | repo_build | n/a | `DapperCrudEngine + QueryOptions` en `ra_ocr_artifact` |
-| 2 | MiApp.Services | implementation | repo_build + unit_tests | MiApp.Repository | servicios internos sin SQL ni API publica |
-| 3 | DocuArchi.Api | implementation | api_build + DI tests | MiApp.Services | DI modular, sin cambios en `Program.cs` |
-| 4 | DocuArchiCore | final_integration | full_reconstruct + E2E | all implementation repos | OpenSpec, docs, E2E, architecture review |
-| n/a | MiApp.DTOs | no_code_change | n/a | n/a | No se crean DTOs publicos |
-| n/a | MiApp.Models | no_code_change | n/a | n/a | Se reutiliza modelo base `OcrArtifact` de SCRUM-300 |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | servicios internos sin SQL ni API publica |
+| 3 | DocuArchi.Api | implementation | repo_build | MiApp.Services | DI modular, sin cambios en `Program.cs` |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | all implementation repos | OpenSpec, docs, E2E, architecture review |
+
+Repos sin PR en este SCRUM:
+
+- MiApp.DTOs: no_code_change; no se crean DTOs publicos.
+- MiApp.Models: no_code_change; se reutiliza modelo base `OcrArtifact` de SCRUM-300.
