@@ -118,6 +118,14 @@ npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility public
 npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility public -ConfirmVisibilityChange
 ```
 
+Preferred integrated flow for publish when GitHub Actions is blocked by private-repository minute limits:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-000 -NonInteractive -TemporaryPublicRepos
+```
+
+`-TemporaryPublicRepos` is explicit opt-in. It reads impacted repositories from `sync.md`, changes only those repositories to `PUBLIC` for the validation window, runs the normal publish flow, and restores them to `PRIVATE` in a `finally` block even if publish fails.
+
 The first command is a dry run. The second command applies the change to the standard backend repositories:
 
 - `miguelurueta/DocuArchiCore`

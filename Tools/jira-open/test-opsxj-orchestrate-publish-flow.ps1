@@ -88,6 +88,7 @@ try {
     $satelliteRoot = Join-Path $repoGroupRoot "MiApp.Services"
     $toolDir = Join-Path $orchestratorRoot "Tools/jira-open"
     $fakeBin = Join-Path $tempRoot "fake-bin"
+    $visibilityLogPath = Join-Path $tempRoot "repo-visibility.log"
 
     New-Item -ItemType Directory -Path $toolDir -Force | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $orchestratorRoot "openspec/context") -Force | Out-Null
@@ -95,6 +96,22 @@ try {
     New-Item -ItemType Directory -Path $fakeBin -Force | Out-Null
 
     Copy-Item -Path (Join-Path $PSScriptRoot "opsxj.ps1") -Destination (Join-Path $toolDir "opsxj.ps1") -Force
+    Set-Content -Path (Join-Path $toolDir "repo-visibility.ps1") -Value @'
+param(
+    [Parameter(Mandatory = $true)]
+    [ValidateSet("public", "private")]
+    [string]$Visibility,
+    [string[]]$Repos,
+    [switch]$ConfirmVisibilityChange
+)
+
+if (-not $ConfirmVisibilityChange) {
+    throw "Expected explicit visibility confirmation."
+}
+
+$line = "{0}|{1}" -f $Visibility, ($Repos -join ",")
+Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
+'@ -NoNewline
     Set-Content -Path (Join-Path $fakeBin "openspec.cmd") -Value "@echo off`r`nexit /b 0" -NoNewline
 
     Set-Content -Path (Join-Path $orchestratorRoot "README.md") -Value "orchestrator repo" -NoNewline
@@ -127,6 +144,7 @@ try {
     $env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED = "1"
     $env:OPSXJ_OPENSPEC_REVIEWED_BY = "opsxj-test"
     $env:OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE = "off"
+    $env:OPSXJ_TEST_REPO_VISIBILITY_LOG = $visibilityLogPath
 
     $global:IssueStates = @{}
     $global:CreatedPullRequests = @{}
@@ -277,12 +295,18 @@ try {
                 Pop-Location
             }
 
-            $publishRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive 2>&1 | Out-String)
+            $publishRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -TemporaryPublicRepos 2>&1 | Out-String)
             Assert-Contains -Value $publishRun -Expected "Satellite PR created [MiApp.Services]"
+            Assert-Contains -Value $publishRun -Expected "Temporary repository visibility [public]"
+            Assert-Contains -Value $publishRun -Expected "Temporary repository visibility [private]"
 
             $syncPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/sync.md"
             $syncText = Get-Content -Path $syncPath -Raw
             Assert-Contains -Value $syncText -Expected '| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/example/repo/pull/'
+
+            $visibilityLog = Get-Content -Path $visibilityLogPath -Raw
+            Assert-Contains -Value $visibilityLog -Expected "public|example/DocuArchiCore,example/MiApp.Services"
+            Assert-Contains -Value $visibilityLog -Expected "private|example/DocuArchiCore,example/MiApp.Services"
         }
         finally {
             Pop-Location
@@ -301,9 +325,10 @@ try {
         Remove-Item Env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_OPENSPEC_REVIEWED_BY -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_ARCHITECTURE_REVIEW_GATE_MODE -ErrorAction SilentlyContinue
+        Remove-Item Env:OPSXJ_TEST_REPO_VISIBILITY_LOG -ErrorAction SilentlyContinue
     }
 
-    Write-Output "PASS: opsxj:orchestrate:publish opens satellite PRs only after real implementation diffs exist."
+    Write-Output "PASS: opsxj:orchestrate:publish opens satellite PRs only after real implementation diffs exist and restores temporary public repositories."
 }
 finally {
     Remove-Item -Path $tempRoot -Recurse -Force -ErrorAction SilentlyContinue

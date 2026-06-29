@@ -15,6 +15,7 @@ param(
     [switch]$NonInteractive,
     [switch]$ForceIncompleteTasks,
     [switch]$RequireValidationEvidence,
+    [switch]$TemporaryPublicRepos,
     [string]$IssueKey,
     [ValidateSet("workspace_guard", "dotnet_build", "api_run")]
     [string]$Type,
@@ -209,6 +210,7 @@ function Write-CodexAgentHint {
         "orchestrate:publish" {
             Write-Output "  - Recomendado: mini para revisar diffs, pruebas focales y documentacion satelite."
             Write-Output "  - Principal: ejecutar publish, abrir PRs, validar repos impactados y consistencia multi-repo."
+            Write-Output "  - Si GitHub Actions esta bloqueado por minutos en repos privados, usar -TemporaryPublicRepos para abrir y restaurar la ventana publica controlada."
         }
         "archive" {
             Write-Output "  - Recomendado: mini para revisar tasks/specs pendientes y preparar cierre documental."
@@ -1527,6 +1529,75 @@ function Resolve-GitHubRepoForRepoRoot {
     }
     finally {
         Pop-Location
+    }
+}
+
+function Resolve-GitHubOwnerFromRepo {
+    param(
+        [string]$RepoRoot
+    )
+
+    $repoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
+    $githubRepo = [string]$repoContext.githubRepo
+    if ($githubRepo -match "^(?<owner>[^/]+)/(?<repo>[^/]+)$") {
+        return $Matches["owner"]
+    }
+
+    throw "GitHub owner could not be resolved from repository '$githubRepo'."
+}
+
+function Resolve-TemporaryPublicRepoNames {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $owner = Resolve-GitHubOwnerFromRepo -RepoRoot $RepoRoot
+    $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
+    $repos = New-Object System.Collections.ArrayList
+
+    foreach ($entry in $entries) {
+        if ($entry.impact -ne "yes") { continue }
+
+        $repoName = ([string]$entry.repo).Trim()
+        if ([string]::IsNullOrWhiteSpace($repoName)) { continue }
+        if ($repoName -match "/") {
+            [void]$repos.Add($repoName)
+        }
+        else {
+            [void]$repos.Add(("{0}/{1}" -f $owner, $repoName))
+        }
+    }
+
+    return @($repos.ToArray() | Select-Object -Unique)
+}
+
+function Invoke-TemporaryRepositoryVisibility {
+    param(
+        [string]$RepoRoot,
+        [ValidateSet("public", "private")]
+        [string]$Visibility,
+        [string[]]$Repos,
+        [string]$IssueKey,
+        [string]$Mode = "legacy"
+    )
+
+    if ($Repos.Count -eq 0) {
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "repo_visibility_skip" -Status "warning" -Message "No impacted repositories were resolved for temporary visibility." -Data @{ visibility = $Visibility } -Mode $Mode
+        return
+    }
+
+    $scriptPath = Join-Path $PSScriptRoot "repo-visibility.ps1"
+    if (-not (Test-Path -LiteralPath $scriptPath)) {
+        throw "repo-visibility.ps1 was not found at '$scriptPath'."
+    }
+
+    Write-Output ("Temporary repository visibility [{0}]: {1}" -f $Visibility, ($Repos -join ", "))
+    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "repo_visibility_$Visibility" -Status "ok" -Message "Changing repository visibility for controlled validation window." -Data @{ visibility = $Visibility; repos = @($Repos) } -Mode $Mode
+
+    & $scriptPath -Visibility $Visibility -ConfirmVisibilityChange -Repos $Repos
+    if ($LASTEXITCODE -ne 0) {
+        throw "repo-visibility.ps1 failed while setting repositories to '$Visibility'."
     }
 }
 
@@ -5327,6 +5398,7 @@ function Invoke-OrchestratePublish {
         [switch]$SelectRepos,
         [switch]$ForceIncompleteTasks,
         [switch]$RequireValidationEvidence,
+        [switch]$TemporaryPublicRepos,
         [string]$Mode = "legacy"
     )
 
@@ -5354,77 +5426,95 @@ function Invoke-OrchestratePublish {
         throw "sync.md does not contain impacted repos for '$changeName'."
     }
 
-    $repoUpdates = @{}
-    $publishedResults = @()
-    $trackedResults = @()
-    foreach ($entry in $entries) {
-        if ($entry.impact -ne "yes") { continue }
-
-        $repoName = [string]$entry.repo
-        if ($repoName -eq "DocuArchiCore") {
-            continue
-        }
-
-        $result = Invoke-OrchestratedRepoPublish -WorkspaceRoot $workspaceRoot -RepoName $repoName -ChangeName $changeName -Issue $issue -CoordinatorRepoRoot $RepoRoot -Mode $Mode
-        if ($result.published) {
-            $publishedResults += $result
-            $repoUpdates[$repoName] = @{
-                impact = "yes"
-                impactType = "implementation_required"
-                reason = "implementacion publicada desde diff real"
-                opsNew = "done"
-                pr = [string]$result.url
-                opsArchive = "pending"
-                status = "in_review"
-            }
-            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_pr" -Status "ok" -Message "Satellite PR published from real implementation diff." -Data @{ repo = $repoName; url = $result.url; created = [bool]$result.created; executionMode = [string]$result.executionMode; executionRoot = [string]$result.executionRoot } -Mode $Mode
-        }
-        else {
-            $trackedResults += $repoName
-            $repoUpdates[$repoName] = @{
-                impact = "yes"
-                impactType = "traceability_only"
-                reason = "sin diff real publicado"
-                opsNew = "n/a"
-                pr = "n/a"
-                opsArchive = "pending"
-                status = "tracked"
-            }
-            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_skip" -Status "ok" -Message "Satellite repo kept as traceability only because no diff was detected." -Data @{ repo = $repoName; executionMode = [string]$result.executionMode; executionRoot = [string]$result.executionRoot } -Mode $Mode
-        }
+    $visibilityRepos = @()
+    $visibilityOpened = $false
+    if ($TemporaryPublicRepos) {
+        $visibilityRepos = @(Resolve-TemporaryPublicRepoNames -RepoRoot $RepoRoot -ChangeName $changeName)
+        $visibilityOpened = $true
     }
 
-    $syncPath = Join-Path $RepoRoot "openspec\changes\$changeName\sync.md"
-    $syncChanged = Update-SyncRows -SyncPath $syncPath -RepoUpdates $repoUpdates
-    if ($syncChanged) {
-        Invoke-OpenSpec -RepoRoot $RepoRoot -CliArgs @("validate", $changeName)
-        Push-Location $RepoRoot
-        try {
-            $coordinatorRepoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
-            $commitMessage = "$($issue.key): publish orchestrated repo PRs"
-            if ($commitMessage.Length -gt 120) {
-                $commitMessage = $commitMessage.Substring(0, 120)
-            }
-            $createdCommit = Ensure-CommitForChangeArtifacts -ChangeName $changeName -CommitMessage $commitMessage
-            if ($createdCommit -and $env:OPSXJ_TEST_SKIP_GIT_PUSH -ne "1") {
-                Invoke-Git -CliArgs @("push", "--set-upstream", $coordinatorRepoContext.remoteName, $changeName) | Out-Null
-            }
+    try {
+        if ($TemporaryPublicRepos) {
+            Invoke-TemporaryRepositoryVisibility -RepoRoot $RepoRoot -Visibility "public" -Repos $visibilityRepos -IssueKey $issue.key -Mode $Mode
         }
-        finally {
-            Pop-Location
-        }
-    }
 
-    foreach ($result in $publishedResults) {
-        if ($result.created) {
-            Write-Output ("Satellite PR created [{0}]: {1}" -f $result.repo, $result.url)
+        $repoUpdates = @{}
+        $publishedResults = @()
+        $trackedResults = @()
+        foreach ($entry in $entries) {
+            if ($entry.impact -ne "yes") { continue }
+
+            $repoName = [string]$entry.repo
+            if ($repoName -eq "DocuArchiCore") {
+                continue
+            }
+
+            $result = Invoke-OrchestratedRepoPublish -WorkspaceRoot $workspaceRoot -RepoName $repoName -ChangeName $changeName -Issue $issue -CoordinatorRepoRoot $RepoRoot -Mode $Mode
+            if ($result.published) {
+                $publishedResults += $result
+                $repoUpdates[$repoName] = @{
+                    impact = "yes"
+                    impactType = "implementation_required"
+                    reason = "implementacion publicada desde diff real"
+                    opsNew = "done"
+                    pr = [string]$result.url
+                    opsArchive = "pending"
+                    status = "in_review"
+                }
+                Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_pr" -Status "ok" -Message "Satellite PR published from real implementation diff." -Data @{ repo = $repoName; url = $result.url; created = [bool]$result.created; executionMode = [string]$result.executionMode; executionRoot = [string]$result.executionRoot } -Mode $Mode
+            }
+            else {
+                $trackedResults += $repoName
+                $repoUpdates[$repoName] = @{
+                    impact = "yes"
+                    impactType = "traceability_only"
+                    reason = "sin diff real publicado"
+                    opsNew = "n/a"
+                    pr = "n/a"
+                    opsArchive = "pending"
+                    status = "tracked"
+                }
+                Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_skip" -Status "ok" -Message "Satellite repo kept as traceability only because no diff was detected." -Data @{ repo = $repoName; executionMode = [string]$result.executionMode; executionRoot = [string]$result.executionRoot } -Mode $Mode
+            }
         }
-        else {
-            Write-Output ("Satellite PR already exists [{0}]: {1}" -f $result.repo, $result.url)
+
+        $syncPath = Join-Path $RepoRoot "openspec\changes\$changeName\sync.md"
+        $syncChanged = Update-SyncRows -SyncPath $syncPath -RepoUpdates $repoUpdates
+        if ($syncChanged) {
+            Invoke-OpenSpec -RepoRoot $RepoRoot -CliArgs @("validate", $changeName)
+            Push-Location $RepoRoot
+            try {
+                $coordinatorRepoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
+                $commitMessage = "$($issue.key): publish orchestrated repo PRs"
+                if ($commitMessage.Length -gt 120) {
+                    $commitMessage = $commitMessage.Substring(0, 120)
+                }
+                $createdCommit = Ensure-CommitForChangeArtifacts -ChangeName $changeName -CommitMessage $commitMessage
+                if ($createdCommit -and $env:OPSXJ_TEST_SKIP_GIT_PUSH -ne "1") {
+                    Invoke-Git -CliArgs @("push", "--set-upstream", $coordinatorRepoContext.remoteName, $changeName) | Out-Null
+                }
+            }
+            finally {
+                Pop-Location
+            }
+        }
+
+        foreach ($result in $publishedResults) {
+            if ($result.created) {
+                Write-Output ("Satellite PR created [{0}]: {1}" -f $result.repo, $result.url)
+            }
+            else {
+                Write-Output ("Satellite PR already exists [{0}]: {1}" -f $result.repo, $result.url)
+            }
+        }
+        foreach ($repoName in $trackedResults) {
+            Write-Output ("Satellite repo tracked without PR [{0}]: no diff detected" -f $repoName)
         }
     }
-    foreach ($repoName in $trackedResults) {
-        Write-Output ("Satellite repo tracked without PR [{0}]: no diff detected" -f $repoName)
+    finally {
+        if ($visibilityOpened) {
+            Invoke-TemporaryRepositoryVisibility -RepoRoot $RepoRoot -Visibility "private" -Repos $visibilityRepos -IssueKey $issue.key -Mode $Mode
+        }
     }
 }
 
@@ -6600,7 +6690,7 @@ try {
         if ($SkipJira) {
             throw "Policy enforced: -SkipJira is not allowed in opsxj:orchestrate:publish."
         }
-        Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -Mode $executionMode
+        Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -TemporaryPublicRepos:$TemporaryPublicRepos -Mode $executionMode
     }
     elseif ($Command -eq "orchestrate:status") {
         Invoke-OrchestrateStatus -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Output $Output
