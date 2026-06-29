@@ -1,5 +1,6 @@
 using DocuArchi.Api.Infrastructure.DependencyInjection;
 using MiApp.Repository.Repositorio.DocumentProcessing.Ocr.Configuration;
+using MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts;
 using MiApp.Services.Service.DocumentProcessing.Ocr.Configuration;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -34,6 +35,18 @@ public sealed class OcrDependencyInjectionTests
             && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrConfigurationResolver)
             && d.ImplementationType == typeof(OcrConfigurationResolver)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrArtifactStore)
+            && d.ImplementationType == typeof(OcrArtifactStore)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrPdfaValidator)
+            && d.ImplementationType == typeof(OcrPdfaValidator)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrRetentionPolicyResolver)
+            && d.ImplementationType == typeof(OcrRetentionPolicyResolver)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrPdfDeliveryPolicy)
+            && d.ImplementationType == typeof(OcrPdfDeliveryPolicy)
             && d.Lifetime == ServiceLifetime.Scoped);
     }
 }

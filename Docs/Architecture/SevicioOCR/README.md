@@ -3,6 +3,7 @@
 ## Cambios Implementados
 
 - SCRUM-300 implementa la base `ra_ocr_*` de configuracion, perfiles, jobs y artefactos OCR sin exponer API publica. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-300-servicio-ocr-modelo-dtos/`.
+- SCRUM-305 implementa el servicio interno de artefactos OCR, politica de entrega PDF/PDF-A y decision de retencion sobre `ra_ocr_artifact`, sin API publica ni exposicion de rutas fisicas. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-305-servicio-ocr-artefactos/`.
 
 ## Proposito
 
@@ -279,7 +280,7 @@ Responsabilidad: registrar archivos generados por OCR.
 Contenido sugerido:
 
 - Job asociado.
-- Tipo de artefacto: `ocr_pdf`, `pdfa_pdf`, `plain_text`, `stdout_log`, `stderr_log`, `manifest`, `normalized_image`, `pdfa_validation_report`.
+- Tipo de artefacto: `ocr_pdf`, `pdfa_pdf`, `plain_text`, `quality_report`, `artifact_manifest`, `stdout_log`, `stderr_log`, `normalized_image`, `pdfa_validation_report`.
 - Ruta.
 - Hash.
 - Tamano.
