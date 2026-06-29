@@ -32,6 +32,22 @@ No se agregan headers funcionales nuevos. Se mantiene autenticacion Bearer exist
 | `idSerie` | long | Condicional | `TRD_SERIE`, `MIGRACION` | Mayor a 0; en migracion requerido si no hay subserie |
 | `idSubSerie` | long | Condicional | `TRD_SUBSERIE`, `MIGRACION` | Mayor a 0; en migracion tiene prioridad |
 
+## Extension SCRUM-304
+
+SCRUM-304 extiende este request de forma aditiva para resolver tipologias externas cuando no existe `idTipoTramite` explicito. La respuesta publica no cambia.
+
+| Parametro | Tipo | Requerido | Contexto | Regla |
+|---|---|---|---|---|
+| `idTareaWf` | long | Condicional | `WORKFLOW` | Mayor a 0 para resolver tabla dinamica |
+| `idRutaWf` | int | Condicional | `WORKFLOW` | Mayor a 0; backend consulta `rutas_workflow` y luego `configuracion_listado_ruta` |
+| `nombreRutaWorkflow` | string | No | `WORKFLOW` | Compatibilidad legacy solamente. Frontend no debe enviarlo |
+| `radicado` | string | No | `RADICACION`, `WORKFLOW` | Trazabilidad o fuentes existentes |
+| `radicadoExterno` | string | Condicional | `RADICACION`, `WORKFLOW` | Permite resolver expediente externo |
+| `matricula` | string | Condicional | `RADICACION`, `WORKFLOW` | Llave funcional SII/cache |
+| `nombreGabinete` | string | Condicional | `RADICACION`, `WORKFLOW` | Requerido con `matricula` para SII/cache |
+
+Si SCRUM-304 no puede resolver tramite o expediente, debe retornar error funcional `TIPDOC-CTX-NOT-RESOLVED`; no debe responder `success=true` con lista vacia.
+
 ## Contextos validos
 
 ```text
@@ -123,6 +139,7 @@ Nota: el factory contiene `HttpStatus`, pero el controller actual trata `success
 | `TIPDOC-VAL-CONTEXT-REQUIRED` | 400 | Falta `contexto` | Debe indicar un contexto valido | Corregir integracion |
 | `TIPDOC-VAL-CONTEXT-INVALID` | 400 | Contexto no soportado | El contexto indicado no esta soportado | Enviar contexto canonico |
 | `TIPDOC-VAL-PARAM-REQUIRED` | 400 | Falta parametro por contexto | Debe completar los parametros requeridos | Revisar formulario/origen |
+| `TIPDOC-CTX-NOT-RESOLVED` | 400 | SCRUM-304 no pudo resolver tramite/expediente | No fue posible resolver el contexto documental para consultar tipologias | Revisar origen de datos o integracion |
 | `TIPDOC-DB-QUERY-FAILED` | 500 catalogado, 400 actual en controller | Falla repository | No fue posible consultar las tipologias documentales | Mostrar error y permitir reintento |
 | `TIPDOC-UNEXPECTED-ERROR` | 500 catalogado, 400 actual en controller | Falla no clasificada | Ocurrio un error inesperado | Registrar soporte |
 

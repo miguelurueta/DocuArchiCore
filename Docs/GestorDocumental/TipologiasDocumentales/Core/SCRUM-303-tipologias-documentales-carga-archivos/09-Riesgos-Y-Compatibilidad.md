@@ -61,6 +61,14 @@ Mitigaciones:
 - Prueba estatica verifica `tds.Id_Tipo_Doc_Series AS Id`.
 - Prueba estatica verifica que no exista `ID_TIPO_DOCUMENTAL_CHEQUEO AS Id`.
 
+### Actualizacion SCRUM-304
+
+La excepcion anterior pertenece al alcance historico de SCRUM-303. Para SCRUM-304, cualquier consulta nueva o ruta modificada en tipologias debe usar `DapperCrudEngine + QueryOptions`.
+
+Si `SolicitaListaTipologiasDocumentalesRepository` se toca para resolver contexto externo, la parte tocada debe migrarse al estandar. No se permite ampliar el patron de Dapper directo ni crear un segundo repository con SQL ad hoc para evitar el estandar.
+
+La tabla dinamica `dat_adic_tar{NombreRutaWorkflow}` debe construirse mediante helper central con whitelist estricta. La ausencia de ese helper es deuda tecnica bloqueante para SCRUM-304.
+
 ## Fuera de alcance
 
 - Crear pantalla nueva.

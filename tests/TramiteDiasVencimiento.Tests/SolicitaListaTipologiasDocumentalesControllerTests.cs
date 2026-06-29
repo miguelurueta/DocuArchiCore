@@ -32,7 +32,8 @@ public sealed class SolicitaListaTipologiasDocumentalesControllerTests
             It.IsAny<SolicitaListaTipologiasDocumentalesRequest>(),
             It.IsAny<string>(),
             It.IsAny<string>(),
-            It.IsAny<int?>()), Times.Never);
+            It.IsAny<int?>(),
+            It.IsAny<string?>()), Times.Never);
     }
 
     [Fact]
@@ -44,7 +45,8 @@ public sealed class SolicitaListaTipologiasDocumentalesControllerTests
                 It.IsAny<SolicitaListaTipologiasDocumentalesRequest>(),
                 "DA",
                 It.IsAny<string>(),
-                12))
+                12,
+                It.IsAny<string?>()))
             .ReturnsAsync(new AppResponses<List<ResponseDropdownDto>>
             {
                 success = true,
@@ -70,7 +72,8 @@ public sealed class SolicitaListaTipologiasDocumentalesControllerTests
                 It.IsAny<SolicitaListaTipologiasDocumentalesRequest>(),
                 "DA",
                 It.IsAny<string>(),
-                12))
+                12,
+                It.IsAny<string?>()))
             .ReturnsAsync(new AppResponses<List<ResponseDropdownDto>>
             {
                 success = false,

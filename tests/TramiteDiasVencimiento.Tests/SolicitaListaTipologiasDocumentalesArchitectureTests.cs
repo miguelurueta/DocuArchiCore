@@ -18,11 +18,17 @@ public sealed class SolicitaListaTipologiasDocumentalesArchitectureTests
 
         var serviceDescriptor = services.Single(s => s.ServiceType == typeof(IServiceSolicitaListaTipologiasDocumentales));
         var repositoryDescriptor = services.Single(s => s.ServiceType == typeof(ISolicitaListaTipologiasDocumentalesRepository));
+        var resolverDescriptor = services.Single(s => s.ServiceType == typeof(IContextoTipologiaResolverService));
+        var resolverRepositoryDescriptor = services.Single(s => s.ServiceType == typeof(IContextoTipologiaResolverRepository));
 
         Assert.Equal(ServiceLifetime.Scoped, serviceDescriptor.Lifetime);
         Assert.Equal(typeof(ServiceSolicitaListaTipologiasDocumentales), serviceDescriptor.ImplementationType);
         Assert.Equal(ServiceLifetime.Scoped, repositoryDescriptor.Lifetime);
         Assert.Equal(typeof(SolicitaListaTipologiasDocumentalesRepository), repositoryDescriptor.ImplementationType);
+        Assert.Equal(ServiceLifetime.Scoped, resolverDescriptor.Lifetime);
+        Assert.Equal(typeof(ContextoTipologiaResolverService), resolverDescriptor.ImplementationType);
+        Assert.Equal(ServiceLifetime.Scoped, resolverRepositoryDescriptor.Lifetime);
+        Assert.Equal(typeof(SolicitaListaTipologiasDocumentalesRepository), resolverRepositoryDescriptor.ImplementationType);
     }
 
     [Fact]
@@ -34,6 +40,7 @@ public sealed class SolicitaListaTipologiasDocumentalesArchitectureTests
         Assert.Contains("builder.Services.AddGestorDocumental(builder.Configuration);", program);
         Assert.DoesNotContain("AddScoped<IServiceSolicitaListaTipologiasDocumentales", program);
         Assert.DoesNotContain("AddScoped<ISolicitaListaTipologiasDocumentalesRepository", program);
+        Assert.DoesNotContain("AddScoped<IContextoTipologiaResolverService", program);
     }
 
     [Fact]
@@ -46,6 +53,12 @@ public sealed class SolicitaListaTipologiasDocumentalesArchitectureTests
 
         Assert.DoesNotContain("ID_TIPO_DOCUMENTAL_CHEQUEO", properties);
         Assert.DoesNotContain("IdTipoDocumentalChequeo", properties);
+        Assert.Contains("IdTareaWf", properties);
+        Assert.Contains("IdRutaWf", properties);
+        Assert.Contains("NombreRutaWorkflow", properties);
+        Assert.Contains("RadicadoExterno", properties);
+        Assert.Contains("Matricula", properties);
+        Assert.Contains("NombreGabinete", properties);
     }
 
     [Fact]
@@ -63,11 +76,15 @@ public sealed class SolicitaListaTipologiasDocumentalesArchitectureTests
         Assert.Contains("tds.Id_Tipo_Doc_Series AS Id", repository);
         Assert.Contains("tds.Descripcion_Documento AS Descripcion", repository);
         Assert.Contains("ON tds.Id_Tipo_Doc_Series = rdt.tipo_doc_series_Id_Tipo_Doc_Series", repository);
-        Assert.Contains("WHERE (tds.Series_Documentales_Id_Series = @idSerie", repository);
-        Assert.Contains("WHERE (tds.sub_serie_id_serie = @idSubSerie AND tds.Estado_Tipo = 1)", repository);
-        Assert.Contains("ORDER BY tds.Descripcion_Documento", repository);
+        Assert.Contains("IDapperCrudEngine", repository);
+        Assert.Contains("QueryOptions", repository);
+        Assert.Contains("DynamicTableQueryOptions", repository);
+        Assert.Contains("rutas_workflow", repository);
+        Assert.Contains("SolicitaNombreRutaWorkflowAsync", repository);
+        Assert.Contains("dat_adic_tar", repository);
         Assert.DoesNotContain("ID_TIPO_DOCUMENTAL_CHEQUEO AS Id", repository);
         Assert.DoesNotContain("@\"SELECT", repository);
+        Assert.DoesNotContain("QueryAsync<ResponseDropdownDto>", repository);
     }
 
     private static DirectoryInfo FindDocuArchiCoreRoot()
