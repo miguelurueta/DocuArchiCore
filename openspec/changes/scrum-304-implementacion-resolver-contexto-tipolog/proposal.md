@@ -6,12 +6,12 @@ Ese supuesto no cubre radicados externos ni integraciones: hay tramites que no n
 
 ## What Changes
 
-- Extender el request de tipologias para admitir datos de resolucion externa: `IdTareaWf`, `IdRutaWf`, `NombreRutaWorkflow`, `Radicado`, `RadicadoExterno`, `Matricula` y `NombreGabinete`.
+- Extender el request de tipologias para admitir datos de resolucion externa: `IdTareaWf`, `IdRutaWf`, `Radicado`, `RadicadoExterno`, `Matricula` y `NombreGabinete`. `NombreRutaWorkflow` queda solo como compatibilidad opcional; frontend no debe enviarlo porque backend lo resuelve desde `rutas_workflow` por `IdRutaWf`.
 - Incorporar un resolver de contexto previo al dispatch de tipologias.
 - Mantener compatibilidad con consultas directas por `IdTipoTramite`, `IdExpediente`, `IdSerie` e `IdSubSerie`.
 - Reutilizar providers/repositorios existentes de almacenamiento documental cuando ya resuelvan expediente externo o SII.
 - Refactorizar accesos de datos tocados hacia `DapperCrudEngine + QueryOptions`.
-- Centralizar la validacion de tablas dinamicas `dat_adic_tar{NombreRutaWorkflow}` y columnas dinamicas antes de construir `QueryOptions`.
+- Centralizar la resolucion y validacion de tablas dinamicas `dat_adic_tar{NombreRutaWorkflow}` y columnas dinamicas antes de construir `QueryOptions`.
 - Agregar observabilidad estructurada para fuente de resolucion, contexto final, errores funcionales y conteos.
 - Agregar pruebas unitarias/focales y E2E viva opt-in con datos reales.
 - Crear documentacion tecnica completa en la ruta de SCRUM-304 y actualizar la documentacion existente afectada por SCRUM-303 y provider RADICACION.

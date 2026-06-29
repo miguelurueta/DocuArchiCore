@@ -39,8 +39,8 @@ SCRUM-304 extiende este request de forma aditiva para resolver tipologias extern
 | Parametro | Tipo | Requerido | Contexto | Regla |
 |---|---|---|---|---|
 | `idTareaWf` | long | Condicional | `WORKFLOW` | Mayor a 0 para resolver tabla dinamica |
-| `idRutaWf` | int | Condicional | `WORKFLOW` | Mayor a 0 para consultar `configuracion_listado_ruta` |
-| `nombreRutaWorkflow` | string | Condicional | `WORKFLOW` | Debe cumplir `^[A-Za-z0-9_]+$` |
+| `idRutaWf` | int | Condicional | `WORKFLOW` | Mayor a 0; backend consulta `rutas_workflow` y luego `configuracion_listado_ruta` |
+| `nombreRutaWorkflow` | string | No | `WORKFLOW` | Compatibilidad legacy solamente. Frontend no debe enviarlo |
 | `radicado` | string | No | `RADICACION`, `WORKFLOW` | Trazabilidad o fuentes existentes |
 | `radicadoExterno` | string | Condicional | `RADICACION`, `WORKFLOW` | Permite resolver expediente externo |
 | `matricula` | string | Condicional | `RADICACION`, `WORKFLOW` | Llave funcional SII/cache |

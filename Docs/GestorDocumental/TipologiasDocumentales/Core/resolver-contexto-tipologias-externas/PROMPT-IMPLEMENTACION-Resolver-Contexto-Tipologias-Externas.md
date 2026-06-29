@@ -29,6 +29,8 @@ idTareaWorkflow + idRutaWorkflow + nombreRutaWorkflow
 -> ra_dig_tipos_docum_lista_chequeo / tipo_doc_series
 ```
 
+Decision vigente SCRUM-304: `nombreRutaWorkflow` es un dato legacy interno. El frontend no lo tiene y no debe enviarlo. El nuevo backend debe recibir `idTareaWf` + `idRutaWf`, consultar `rutas_workflow.Nombre_Ruta` por `idRutaWf`, validar ese valor y usarlo para construir `dat_adic_tar{NombreRutaWorkflow}`.
+
 Para tramites externos/SII usaba:
 
 ```sql
@@ -55,7 +57,7 @@ Implementar un resolver de contexto documental para tipologias que permita resol
 El cambio debe soportar:
 
 - Consulta directa por `idTipoTramite`.
-- Resolucion por workflow usando `idTareaWf`, `idRutaWf` y `nombreRutaWorkflow`.
+- Resolucion por workflow usando `idTareaWf` e `idRutaWf`; backend resuelve `nombreRutaWorkflow` desde `rutas_workflow`.
 - Resolucion de tramite externo por `tipo_doc_entrante.nombre_tramite` y `tipo_tramite = 2`.
 - Resolucion por `radicadoExterno` hacia `idExpediente`.
 - Resolucion SII por `matricula` y `nombreGabinete` si existe cache de expediente.
@@ -125,7 +127,7 @@ public long? IdSerie { get; set; }
 public long? IdSubSerie { get; set; }
 public long? IdTareaWf { get; set; }
 public int? IdRutaWf { get; set; }
-public string? NombreRutaWorkflow { get; set; }
+public string? NombreRutaWorkflow { get; set; } // Solo compatibilidad legacy; frontend no debe enviarlo.
 public string? Radicado { get; set; }
 public string? RadicadoExterno { get; set; }
 public string? Matricula { get; set; }
@@ -219,6 +221,7 @@ Interfaz sugerida:
 ```csharp
 public interface IContextoTipologiaResolverRepository
 {
+    Task<string?> SolicitaNombreRutaWorkflowAsync(int idRutaWf, string alias, CancellationToken cancellationToken = default);
     Task<string?> SolicitaNombreCampoTramiteRutaAsync(int idRutaWf, string alias, CancellationToken cancellationToken = default);
     Task<string?> SolicitaNombreTramiteWorkflowAsync(long idTareaWf, string nombreRutaWorkflow, string nombreCampoTramite, string alias, CancellationToken cancellationToken = default);
     Task<long?> SolicitaIdTipoTramitePorDescripcionAsync(string nombreTramite, string alias, CancellationToken cancellationToken = default);
@@ -232,6 +235,7 @@ Tablas esperadas:
 
 | Tabla | Uso |
 |---|---|
+| `rutas_workflow` | Resolver `Nombre_Ruta` por `id_Ruta` recibido como `idRutaWf` |
 | `configuracion_listado_ruta` | Resolver campo de tramite de la ruta workflow |
 | `dat_adic_tar{NombreRutaWorkflow}` | Leer valor del tramite por tarea workflow |
 | `tipo_doc_entrante` | Resolver `id_Tipo_Doc_Entrante` por descripcion o nombre externo |
@@ -251,12 +255,14 @@ El flujo oficial del service debe ser:
 3. Si IdTipoTramite > 0:
    3.1 Contexto final = RADICACION o WORKFLOW segun request.
    3.2 FuenteResolucion = explicit-idTipoTramite.
-4. Si no hay IdTipoTramite y hay IdTareaWf + IdRutaWf + NombreRutaWorkflow:
-   4.1 Consultar configuracion_listado_ruta para obtener Nombre_Campo donde campo_tramite = 1.
-   4.2 Consultar dat_adic_tar{NombreRutaWorkflow} por INICIO_TAREAS_WORKFLOW_ID_TAREA.
-   4.3 Resolver tipo_doc_entrante por Descripcion_Doc.
-   4.4 Si no existe, resolver externo por nombre_tramite y tipo_tramite = 2.
-   4.5 Si resuelve, ContextoFinal = WORKFLOW y FuenteResolucion = workflow-dat-adic-tar.
+4. Si no hay IdTipoTramite y hay IdTareaWf + IdRutaWf:
+   4.1 Consultar rutas_workflow para obtener Nombre_Ruta.
+   4.2 Validar Nombre_Ruta como identificador seguro y tratarlo como NombreRutaWorkflow interno.
+   4.3 Consultar configuracion_listado_ruta para obtener Nombre_Campo donde campo_tramite = 1.
+   4.4 Consultar dat_adic_tar{NombreRutaWorkflow} por INICIO_TAREAS_WORKFLOW_ID_TAREA.
+   4.5 Resolver tipo_doc_entrante por Descripcion_Doc.
+   4.6 Si no existe, resolver externo por nombre_tramite y tipo_tramite = 2.
+   4.7 Si resuelve, ContextoFinal = WORKFLOW y FuenteResolucion = workflow-dat-adic-tar.
 5. Si no resolvio tramite y viene RadicadoExterno:
    5.1 Consultar ra_relacion_radicado_externo_expediente.
    5.2 Si resuelve expediente, ContextoFinal = PRODUCCION y FuenteResolucion = radicado-externo-expediente.
@@ -385,7 +391,7 @@ Escenarios E2E minimos:
 | Escenario | Datos | Validacion |
 |---|---|---|
 | Compatibilidad directa | `contexto=RADICACION&idTipoTramite=...` | HTTP 200, `success=true`, filas reales |
-| Workflow sin `idTipoTramite` | `contexto=WORKFLOW&idTareaWf=...&idRutaWf=...&nombreRutaWorkflow=...` | Resuelve tramite y retorna filas reales |
+| Workflow sin `idTipoTramite` | `contexto=WORKFLOW&idTareaWf=...&idRutaWf=...` | Backend resuelve la ruta desde `rutas_workflow`, resuelve tramite y retorna filas reales |
 | Externo por expediente | `radicadoExterno=...` existente | Despacha por expediente o retorna tipologias de expediente |
 | SII/cache expediente | `contexto=RADICACION` o `WORKFLOW` con `matricula=...&nombreGabinete=...` | Resuelve `idExpediente` desde cache SII y despacha como `PRODUCCION` |
 | Error controlado | `WORKFLOW` sin datos suficientes | HTTP 400, codigo funcional esperado |
@@ -496,7 +502,7 @@ builder.Services.Add<Modulo>(builder.Configuration)
 ## Criterios de aceptacion
 
 - El endpoint actual sigue funcionando para SCRUM-303.
-- `WORKFLOW` puede resolver tipologias sin `idTipoTramite` explicito cuando hay tarea, ruta y nombre de ruta.
+- `WORKFLOW` puede resolver tipologias sin `idTipoTramite` explicito cuando hay tarea y ruta; el nombre de ruta se resuelve en backend.
 - Casos externos pueden resolver por `tipo_doc_entrante.nombre_tramite` y `tipo_tramite = 2`.
 - Casos con `radicadoExterno` asociado a expediente pueden consultar por `PRODUCCION`.
 - No se exponen IDs legacy de lista de chequeo.

@@ -99,6 +99,13 @@ $env:RUN_TIPDOC_CONTEXT_LIVE_E2E='1'
 npm.cmd --prefix Tools/e2e-agent run test -- test/tipologiasContextoResolver.live.e2e.test.js
 .\Tools\jira-open\opsxj.ps1 prompt-review Docs\GestorDocumental\TipologiasDocumentales\Core\resolver-contexto-tipologias-externas\PROMPT-IMPLEMENTACION-Resolver-Contexto-Tipologias-Externas.md
 
+## Decision Update 2026-06-29
+
+- `NombreRutaWorkflow` no es parametro esperado del frontend. Se conserva en DTO solo por compatibilidad legacy.
+- Para `WORKFLOW`, el consumidor debe enviar `contexto=WORKFLOW`, `idTareaWf` e `idRutaWf`.
+- El backend resuelve `NombreRutaWorkflow` consultando `rutas_workflow.Nombre_Ruta` por `id_Ruta = idRutaWf`, valida el identificador y usa ese valor para `dat_adic_tar{NombreRutaWorkflow}`.
+- Las pruebas E2E vivas deben consumir el endpoint sin `nombreRutaWorkflow`.
+
 ## Approach
 
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
@@ -120,17 +127,17 @@ Allowed values:
 
 Final integration PR: DocuArchiCore coordinator PR after functional repos are merged and evidence is attached.
 
-Full reconstruct policy: rebuild from OpenSpec artifacts, implementation diffs, E2E report and prompt-review evidence. Do not archive from documentation-only evidence.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | additive_contract | build + contract review | none | Request fields are additive and response is unchanged |
-| 2 | MiApp.Repository | data_access | build + repository tests | DTO contract known | `DapperCrudEngine + QueryOptions` only, dynamic identifiers validated |
-| 3 | MiApp.Services | service_logic | build + service tests | DTOs + Repository | Resolver returns functional errors and preserves SCRUM-303 behavior |
-| 4 | DocuArchi.Api | api_wiring | build + DI/API tests | DTOs + Services + Repository | Modular DI only, no SQL in controller |
-| 5 | DocuArchiCore | coordinator_docs_tests | openspec validate + prompt-review + E2E evidence | functional PRs | Documentation, E2E report and architecture review complete |
+| 1 | MiApp.DTOs | implementation | repo_build | none | Request fields are additive and response is unchanged |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs merged | `DapperCrudEngine + QueryOptions` only, dynamic identifiers validated |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs and MiApp.Repository merged | Resolver returns functional errors and preserves SCRUM-303 behavior |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Repository and MiApp.Services merged | Modular DI only, no SQL in controller |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | functional PRs merged | OpenSpec validation, prompt-review, E2E evidence and full reconstruct pass |
 
 ## Debt Decisions
 

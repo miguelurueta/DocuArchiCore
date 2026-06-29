@@ -148,10 +148,9 @@ test('SCRUM-304 E2E live resolver contexto tipologias externas', { skip: RUN_LIV
     {
       contexto: 'WORKFLOW',
       idTareaWf: process.env.TIPDOC_E2E_ID_TAREA_WF,
-      idRutaWf: process.env.TIPDOC_E2E_ID_RUTA_WF,
-      nombreRutaWorkflow: process.env.TIPDOC_E2E_NOMBRE_RUTA_WORKFLOW
+      idRutaWf: process.env.TIPDOC_E2E_ID_RUTA_WF
     },
-    ['idTareaWf', 'idRutaWf', 'nombreRutaWorkflow']));
+    ['idTareaWf', 'idRutaWf']));
 
   checks.push(await runRequiredScenario(
     config,

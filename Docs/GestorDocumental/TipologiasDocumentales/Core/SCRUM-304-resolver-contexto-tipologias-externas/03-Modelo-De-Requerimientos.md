@@ -5,7 +5,7 @@
 | ID | Requerimiento | Verificacion |
 |---|---|---|
 | RF-01 | Mantener compatibilidad con SCRUM-303 | Tests directos por contexto |
-| RF-02 | Resolver `WORKFLOW` sin `IdTipoTramite` | Test con `IdTareaWf`, `IdRutaWf`, `NombreRutaWorkflow` |
+| RF-02 | Resolver `WORKFLOW` sin `IdTipoTramite` | Test con `IdTareaWf`, `IdRutaWf`; backend resuelve `NombreRutaWorkflow` |
 | RF-03 | Resolver tramite externo por `nombre_tramite` y `tipo_tramite = 2` | Test de fallback |
 | RF-04 | Resolver expediente por `RadicadoExterno` | Test de produccion por expediente |
 | RF-05 | Resolver expediente por `Matricula` y `NombreGabinete` | Test SII/cache |

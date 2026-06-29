@@ -19,7 +19,7 @@
 
 ## 3. DTO y contrato API
 
-- [x] 3.1 Extender `SolicitaListaTipologiasDocumentalesRequest` con `IdTareaWf`, `IdRutaWf`, `NombreRutaWorkflow`, `Radicado`, `RadicadoExterno`, `Matricula` y `NombreGabinete`.
+- [x] 3.1 Extender `SolicitaListaTipologiasDocumentalesRequest` con `IdTareaWf`, `IdRutaWf`, `NombreRutaWorkflow` opcional por compatibilidad legacy, `Radicado`, `RadicadoExterno`, `Matricula` y `NombreGabinete`.
 - [x] 3.2 Mantener respuesta publica `AppResponses<List<ResponseDropdownDto>>`.
 - [x] 3.3 Verificar Swagger/ProducesResponseType sin introducir DTO publico extendido de metadata.
 - [x] 3.4 Validar que no se expone `ID_TIPO_DOCUMENTAL_CHEQUEO` ni `IdTipoDocumentalChequeo`.
@@ -39,19 +39,20 @@
 - [x] 5.1 Crear o reutilizar `IContextoTipologiaResolverRepository` en `MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/`.
 - [x] 5.2 Migrar accesos tocados de tipologias a `DapperCrudEngine + QueryOptions`.
 - [x] 5.3 Implementar consulta a `configuracion_listado_ruta` para campo tramite.
-- [x] 5.4 Implementar consulta segura a `dat_adic_tar{NombreRutaWorkflow}`.
-- [x] 5.5 Implementar lookup primario en `tipo_doc_entrante` por descripcion.
-- [x] 5.6 Implementar fallback externo en `tipo_doc_entrante.nombre_tramite` con `tipo_tramite = 2`.
-- [x] 5.7 Reutilizar o adaptar fuente de `ra_relacion_radicado_externo_expediente`.
-- [x] 5.8 Reutilizar o adaptar fuente de `ra_sii_cache_exepediente`.
-- [x] 5.9 Documentar cualquier limite de `QueryOptions` resuelto dentro del estandar.
+- [x] 5.4 Implementar consulta a `rutas_workflow` para resolver `NombreRutaWorkflow` desde `IdRutaWf`.
+- [x] 5.5 Implementar consulta segura a `dat_adic_tar{NombreRutaWorkflow}` con nombre resuelto en backend.
+- [x] 5.6 Implementar lookup primario en `tipo_doc_entrante` por descripcion.
+- [x] 5.7 Implementar fallback externo en `tipo_doc_entrante.nombre_tramite` con `tipo_tramite = 2`.
+- [x] 5.8 Reutilizar o adaptar fuente de `ra_relacion_radicado_externo_expediente`.
+- [x] 5.9 Reutilizar o adaptar fuente de `ra_sii_cache_exepediente`.
+- [x] 5.10 Documentar cualquier limite de `QueryOptions` resuelto dentro del estandar.
 
 ## 6. DynamicTableQueryOptions
 
 - [x] 6.1 Crear helper reutilizable `DynamicTableQueryOptions` o equivalente local ya existente.
 - [x] 6.2 Validar tabla/ruta con regex `^[A-Za-z0-9_]+$`.
 - [x] 6.3 Validar columnas dinamicas con regex de identificador.
-- [x] 6.4 Centralizar construccion fisica de `dat_adic_tar{NombreRutaWorkflow}`.
+- [x] 6.4 Centralizar construccion fisica de `dat_adic_tar{NombreRutaWorkflow}` a partir del nombre resuelto desde `rutas_workflow`.
 - [x] 6.5 Rechazar espacio, punto y coma, comillas, guion, slash, punto y comentarios SQL.
 
 ## 7. DI

@@ -23,15 +23,17 @@ Fuente: `explicit-idTipoTramite`.
 
 ### 2. Workflow dinamico
 
-Si no hay `IdTipoTramite` y llegan `IdTareaWf`, `IdRutaWf`, `NombreRutaWorkflow`:
+Si no hay `IdTipoTramite` y llegan `IdTareaWf`, `IdRutaWf`:
 
 1. Consultar `configuracion_listado_ruta`.
 2. Obtener `Nombre_Campo` con `campo_tramite = 1`.
-3. Validar `NombreRutaWorkflow`.
-4. Validar `Nombre_Campo`.
-5. Consultar `dat_adic_tar{NombreRutaWorkflow}` por `INICIO_TAREAS_WORKFLOW_ID_TAREA`.
-6. Resolver tramite en `tipo_doc_entrante` por descripcion.
-7. Si falla, resolver por `nombre_tramite` y `tipo_tramite = 2`.
+3. Consultar `rutas_workflow` por `IdRutaWf`.
+4. Obtener `Nombre_Ruta` como `NombreRutaWorkflow`.
+5. Validar `NombreRutaWorkflow`.
+6. Validar `Nombre_Campo`.
+7. Consultar `dat_adic_tar{NombreRutaWorkflow}` por `INICIO_TAREAS_WORKFLOW_ID_TAREA`.
+8. Resolver tramite en `tipo_doc_entrante` por descripcion.
+9. Si falla, resolver por `nombre_tramite` y `tipo_tramite = 2`.
 
 Fuente: `workflow-dat-adic-tar`.
 

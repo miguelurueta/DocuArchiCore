@@ -79,6 +79,8 @@ public sealed class SolicitaListaTipologiasDocumentalesArchitectureTests
         Assert.Contains("IDapperCrudEngine", repository);
         Assert.Contains("QueryOptions", repository);
         Assert.Contains("DynamicTableQueryOptions", repository);
+        Assert.Contains("rutas_workflow", repository);
+        Assert.Contains("SolicitaNombreRutaWorkflowAsync", repository);
         Assert.Contains("dat_adic_tar", repository);
         Assert.DoesNotContain("ID_TIPO_DOCUMENTAL_CHEQUEO AS Id", repository);
         Assert.DoesNotContain("@\"SELECT", repository);

@@ -21,9 +21,9 @@ The tipologias endpoint MUST accept only the canonical context values `PRODUCCIO
 ### Requirement: Public request supports external resolution
 The request contract MUST support workflow and external resolution inputs without changing the public response contract.
 
-#### Scenario: Workflow resolution parameters are supplied
-- **WHEN** the request includes `Contexto=WORKFLOW`, `IdTareaWf`, `IdRutaWf` and `NombreRutaWorkflow`
-- **THEN** the service can resolve the missing `IdTipoTramite` before querying tipologias
+#### Scenario: Workflow resolution parameters are supplied by frontend
+- **WHEN** the request includes `Contexto=WORKFLOW`, `IdTareaWf` and `IdRutaWf` without `NombreRutaWorkflow`
+- **THEN** the service resolves `NombreRutaWorkflow` from `rutas_workflow` and can resolve the missing `IdTipoTramite` before querying tipologias
 
 #### Scenario: External expediente parameters are supplied
 - **WHEN** the request includes `RadicadoExterno`
@@ -64,14 +64,18 @@ The system MUST NOT use `IdTipoTramite = 0` as a valid value, fallback or silent
 - **THEN** the service tries the configured fallbacks and returns `TIPDOC-CTX-NOT-RESOLVED` if none apply
 
 ### Requirement: Workflow resolver reads dynamic route safely
-The resolver MUST support workflow tramite resolution through `configuracion_listado_ruta` and `dat_adic_tar{NombreRutaWorkflow}` using validated identifiers and `DapperCrudEngine + QueryOptions`.
+The resolver MUST support workflow tramite resolution through `rutas_workflow`, `configuracion_listado_ruta` and `dat_adic_tar{NombreRutaWorkflow}` using validated identifiers and `DapperCrudEngine + QueryOptions`.
+
+#### Scenario: Workflow route name is resolved by backend
+- **WHEN** `IdRutaWf` points to a row in `rutas_workflow`
+- **THEN** the resolver reads `Nombre_Ruta`, validates it as a safe identifier and uses it as `NombreRutaWorkflow`
 
 #### Scenario: Workflow field is configured
 - **WHEN** `IdRutaWf` points to a row in `configuracion_listado_ruta` with `campo_tramite = 1`
 - **THEN** the resolver reads the configured `Nombre_Campo` after identifier validation
 
 #### Scenario: Workflow value is read from dynamic table
-- **WHEN** `NombreRutaWorkflow` passes `^[A-Za-z0-9_]+$`
+- **WHEN** backend-resolved `NombreRutaWorkflow` passes `^[A-Za-z0-9_]+$`
 - **THEN** the resolver builds the physical table `dat_adic_tar{NombreRutaWorkflow}` through the centralized dynamic table helper and queries by `INICIO_TAREAS_WORKFLOW_ID_TAREA`
 
 #### Scenario: Invalid dynamic table is rejected

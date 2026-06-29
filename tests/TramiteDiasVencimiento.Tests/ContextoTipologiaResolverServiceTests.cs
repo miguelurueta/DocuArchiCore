@@ -15,6 +15,39 @@ public sealed class ContextoTipologiaResolverServiceTests
         var repository = new Mock<IContextoTipologiaResolverRepository>();
         repository.Setup(r => r.SolicitaNombreCampoTramiteRutaAsync(7, "WF", "req-1"))
             .ReturnsAsync("TRAMITE");
+        repository.Setup(r => r.SolicitaNombreRutaWorkflowAsync(7, "WF", "req-1"))
+            .ReturnsAsync("PQRS");
+        repository.Setup(r => r.SolicitaNombreTramiteWorkflowAsync(123, "PQRS", "TRAMITE", "WF", "req-1"))
+            .ReturnsAsync("Solicitud externa");
+        repository.Setup(r => r.SolicitaIdTipoTramitePorDescripcionAsync("Solicitud externa", "DA", "req-1"))
+            .ReturnsAsync(55);
+
+        var service = BuildService(repository.Object);
+
+        var result = await service.ResolverAsync(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "WORKFLOW",
+                IdTareaWf = 123,
+                IdRutaWf = 7
+            },
+            "WORKFLOW",
+            "DA",
+            "WF",
+            "req-1");
+
+        Assert.True(result.Resuelto);
+        Assert.Equal("WORKFLOW", result.ContextoFinal);
+        Assert.Equal(55, result.IdTipoTramite);
+        Assert.Equal("workflow-dat-adic-tar", result.FuenteResolucion);
+    }
+
+    [Fact]
+    public async Task ResolverAsync_WorkflowConNombreRutaLegacy_NoConsultaNombreRuta()
+    {
+        var repository = new Mock<IContextoTipologiaResolverRepository>();
+        repository.Setup(r => r.SolicitaNombreCampoTramiteRutaAsync(7, "WF", "req-1"))
+            .ReturnsAsync("TRAMITE");
         repository.Setup(r => r.SolicitaNombreTramiteWorkflowAsync(123, "PQRS", "TRAMITE", "WF", "req-1"))
             .ReturnsAsync("Solicitud externa");
         repository.Setup(r => r.SolicitaIdTipoTramitePorDescripcionAsync("Solicitud externa", "DA", "req-1"))
@@ -36,9 +69,7 @@ public sealed class ContextoTipologiaResolverServiceTests
             "req-1");
 
         Assert.True(result.Resuelto);
-        Assert.Equal("WORKFLOW", result.ContextoFinal);
-        Assert.Equal(55, result.IdTipoTramite);
-        Assert.Equal("workflow-dat-adic-tar", result.FuenteResolucion);
+        repository.Verify(r => r.SolicitaNombreRutaWorkflowAsync(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
     }
 
     [Fact]
@@ -47,6 +78,8 @@ public sealed class ContextoTipologiaResolverServiceTests
         var repository = new Mock<IContextoTipologiaResolverRepository>();
         repository.Setup(r => r.SolicitaNombreCampoTramiteRutaAsync(7, "WF", "req-1"))
             .ReturnsAsync("TRAMITE");
+        repository.Setup(r => r.SolicitaNombreRutaWorkflowAsync(7, "WF", "req-1"))
+            .ReturnsAsync("PQRS");
         repository.Setup(r => r.SolicitaNombreTramiteWorkflowAsync(123, "PQRS", "TRAMITE", "WF", "req-1"))
             .ReturnsAsync("Solicitud externa");
         repository.Setup(r => r.SolicitaIdTipoTramitePorDescripcionAsync("Solicitud externa", "DA", "req-1"))
@@ -61,8 +94,7 @@ public sealed class ContextoTipologiaResolverServiceTests
             {
                 Contexto = "WORKFLOW",
                 IdTareaWf = 123,
-                IdRutaWf = 7,
-                NombreRutaWorkflow = "PQRS"
+                IdRutaWf = 7
             },
             "WORKFLOW",
             "DA",

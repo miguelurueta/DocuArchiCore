@@ -5,7 +5,7 @@ stateDiagram-v2
     [*] --> Recibido
     Recibido --> ValidandoContexto
     ValidandoContexto --> Directo: ids positivos
-    ValidandoContexto --> ResolviendoWorkflow: IdTareaWf + IdRutaWf + NombreRutaWorkflow
+    ValidandoContexto --> ResolviendoWorkflow: IdTareaWf + IdRutaWf
     ValidandoContexto --> ResolviendoExterno: RadicadoExterno
     ValidandoContexto --> ResolviendoSii: Matricula + NombreGabinete
     Directo --> ConsultandoTipologias
