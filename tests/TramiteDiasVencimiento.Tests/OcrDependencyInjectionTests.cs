@@ -1,0 +1,39 @@
+using DocuArchi.Api.Infrastructure.DependencyInjection;
+using MiApp.Repository.Repositorio.DocumentProcessing.Ocr.Configuration;
+using MiApp.Services.Service.DocumentProcessing.Ocr.Configuration;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests;
+
+public sealed class OcrDependencyInjectionTests
+{
+    [Fact]
+    public void AddRespuestaHistoricalContext_RegistraServiciosOcr()
+    {
+        var services = new ServiceCollection();
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["RespuestaHistoricalContext:DocumentExtraction:Ocr:Provider"] = "TesseractLocal"
+            })
+            .Build();
+
+        services.AddLogging();
+        services.AddRespuestaHistoricalContext(configuration);
+
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrConfigurationRepository)
+            && d.ImplementationType == typeof(OcrConfigurationRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrJobRepository)
+            && d.ImplementationType == typeof(OcrJobRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrArtifactRepository)
+            && d.ImplementationType == typeof(OcrArtifactRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrConfigurationResolver)
+            && d.ImplementationType == typeof(OcrConfigurationResolver)
+            && d.Lifetime == ServiceLifetime.Scoped);
+    }
+}

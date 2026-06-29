@@ -1,5 +1,9 @@
 ﻿# Servicio OCR
 
+## Cambios Implementados
+
+- SCRUM-300 implementa la base `ra_ocr_*` de configuracion, perfiles, jobs y artefactos OCR sin exponer API publica. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-300-servicio-ocr-modelo-dtos/`.
+
 ## Proposito
 
 Consolidar la arquitectura propuesta para un servicio OCR reutilizable dentro de DocuArchiCore. El servicio debe recibir desde el orquestador Document Processing una ruta fisica segura de un archivo OCR-aplicable, procesarlo y entregar resultados estructurados para que la capa superior decida si indexa, alerta, reintenta o escala operativamente.
