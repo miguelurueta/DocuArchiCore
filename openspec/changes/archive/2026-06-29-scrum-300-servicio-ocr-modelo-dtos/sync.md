@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-300`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | registra DI modular para resolver configuracion OCR sin crear API publica | done | https://github.com/miguelurueta/DocuArchi.Api/pull/158 | pending | in_review |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/401 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | registra DI modular para resolver configuracion OCR sin crear API publica | done | https://github.com/miguelurueta/DocuArchi.Api/pull/158 | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/401 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | agrega DTOs internos para resolver configuracion OCR y preparar jobs | done | https://github.com/miguelurueta/MiApp.DTOs/pull/108 | pending | in_review |
-| MiApp.Services | yes | implementation_required | agrega resolver OCR con snapshot auditable y fallback appsettings | done | https://github.com/miguelurueta/MiApp.Services/pull/204 | pending | in_review |
-| MiApp.Repository | yes | implementation_required | agrega repositorios OCR con DapperCrudEngine y QueryOptions | done | https://github.com/miguelurueta/MiApp.Repository/pull/118 | pending | in_review |
-| MiApp.Models | yes | implementation_required | agrega modelos de persistencia ra_ocr_* | done | https://github.com/miguelurueta/MiApp.Models/pull/91 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | agrega DTOs internos para resolver configuracion OCR y preparar jobs | done | https://github.com/miguelurueta/MiApp.DTOs/pull/108 | done | archived |
+| MiApp.Services | yes | implementation_required | agrega resolver OCR con snapshot auditable y fallback appsettings | done | https://github.com/miguelurueta/MiApp.Services/pull/204 | done | archived |
+| MiApp.Repository | yes | implementation_required | agrega repositorios OCR con DapperCrudEngine y QueryOptions | done | https://github.com/miguelurueta/MiApp.Repository/pull/118 | done | archived |
+| MiApp.Models | yes | implementation_required | agrega modelos de persistencia ra_ocr_* | done | https://github.com/miguelurueta/MiApp.Models/pull/91 | done | archived |
 
 ## Operating Rule
 
