@@ -53,3 +53,15 @@ El E2E ejecuta desde Node:
 En esta estacion `ocrmypdf --version` responde `17.7.0`. Se ejecuto conversion real contra `Tools/e2e-agent/fixtures/files/small.pdf` y la herramienta reporto salida `PDF/A-2b`.
 
 Si `ocrmypdf` no esta instalado, la validacion PDF/A completa no ejecutada queda documentada como limitacion tecnica. No se simula exito PDF/A.
+
+## Swagger local
+
+Comando ejecutado:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -NoBrowser
+```
+
+Resultado obtenido: `FAIL api:run`, error `swagger_unreachable` para `http://localhost:5022/swagger/v1/swagger.json`.
+
+Impacto sobre SCRUM-305: no bloquea los contratos OCR porque este SCRUM no crea API publica, controller ni Swagger nuevo. El fallo queda como validacion local pendiente del entorno API general.
