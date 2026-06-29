@@ -111,6 +111,30 @@ Strict evidence maps to `Validation Mode`:
 - `architecture_guard`: `workspace_guard` PASS with `changed_only` or stronger.
 - `full_reconstruct`: `dotnet_build` PASS with `full_reconstruct`; if `sync.md` clearly marks `DocuArchi.Api` as `implementation_required`, also requires `api_run` PASS with `swagger_validate`.
 
+Temporary repository visibility for GitHub Actions billing/minute blocks:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility public
+npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility public -ConfirmVisibilityChange
+```
+
+The first command is a dry run. The second command applies the change to the standard backend repositories:
+
+- `miguelurueta/DocuArchiCore`
+- `miguelurueta/DocuArchi.Api`
+- `miguelurueta/MiApp.DTOs`
+- `miguelurueta/MiApp.Repository`
+- `miguelurueta/MiApp.Services`
+
+After Actions validation and manual merge/archive finish, restore private visibility:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility private
+npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility private -ConfirmVisibilityChange
+```
+
+This command uses `gh repo edit --visibility <public|private> --accept-visibility-change-consequences` and requires an authenticated GitHub CLI with repository administration permission. Public visibility exposes source code, Git history, public repository metadata and any visible collaboration surface while the window remains open. Do not leave the repositories public after the validation window.
+
 Orchestrated multi-repo archive from `DocuArchiCore`:
 
 ```powershell
@@ -250,6 +274,12 @@ Run workspace reconstruction tests:
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:test-workspace-reconstruct
+```
+
+Run repository visibility tooling tests:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:test-repo-visibility
 ```
 
 Validate configuration catalog and secret governance:
