@@ -120,4 +120,4 @@
 - [x] 12.3 Ejecutar E2E viva con `RUN_TIPDOC_CONTEXT_LIVE_E2E=1`.
 - [x] 12.4 Ejecutar `opsxj prompt-review` sobre la documentacion tecnica del cambio.
 - [x] 12.5 Ejecutar revision arquitectonica y registrar evidencia.
-- [ ] 12.6 Publicar con `opsxj:orchestrate:publish` solo si no hay blockers.
+- [x] 12.6 Publicar con `opsxj:orchestrate:publish` solo si no hay blockers. Evidencia: PRs satelite creados para DocuArchi.Api #157, MiApp.DTOs #107, MiApp.Services #203 y MiApp.Repository #117.
