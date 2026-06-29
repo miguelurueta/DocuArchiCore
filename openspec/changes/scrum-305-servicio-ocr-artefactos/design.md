@@ -24,21 +24,19 @@ Prompt 03 - Artefactos OCR, PDF/A y politica de retencion ESTANDAR ENTERPRISE OP
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/403
 
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Repository | implementation | repo_build | n/a | `DapperCrudEngine + QueryOptions` en `ra_ocr_artifact` |
+| 2 | MiApp.Services | implementation | repo_build + unit_tests | MiApp.Repository | servicios internos sin SQL ni API publica |
+| 3 | DocuArchi.Api | implementation | api_build + DI tests | MiApp.Services | DI modular, sin cambios en `Program.cs` |
+| 4 | DocuArchiCore | final_integration | full_reconstruct + E2E | all implementation repos | OpenSpec, docs, E2E, architecture review |
+| n/a | MiApp.DTOs | no_code_change | n/a | n/a | No se crean DTOs publicos |
+| n/a | MiApp.Models | no_code_change | n/a | n/a | Se reutiliza modelo base `OcrArtifact` de SCRUM-300 |
