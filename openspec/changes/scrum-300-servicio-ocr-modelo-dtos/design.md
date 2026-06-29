@@ -24,7 +24,7 @@ Prompt 01 - Modelo de datos y configuracion OCR ra_ocr_ ESTANDAR ENTERPRISE OPSX
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -33,12 +33,17 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR #401
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | n/a | Modelos OCR compilan |
+| 2 | MiApp.DTOs | implementation | repo_build | MiApp.Models | DTOs internos OCR compilan |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models, MiApp.DTOs | Repositorios DapperCrudEngine + QueryOptions compilan |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Repository | Resolver OCR y pruebas focales pasan |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.Services | DI modular compila |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | todos | Tests, E2E tecnico, documentacion y OpenSpec validados |
