@@ -205,6 +205,15 @@ Regla no negociable:
 - Si una consulta legacy requiere tabla dinamica o agrupacion compleja, primero se debe buscar una pieza existente en el repo; si no existe, crear una extension reutilizable del patron `DapperCrudEngine + QueryOptions` y documentarla.
 - Cualquier limitacion encontrada en `QueryOptions` debe resolverse dentro del estandar, no rodearlo.
 
+Contrato obligatorio para tablas dinamicas:
+
+- Antes de consultar `dat_adic_tar{NombreRutaWorkflow}` debe existir una pieza reusable, por ejemplo `DynamicTableQueryOptions` o equivalente del repo, integrada con `DapperCrudEngine + QueryOptions`.
+- Esa pieza debe recibir el nombre logico de ruta, validarlo con regex estricta `^[A-Za-z0-9_]+$`, resolver el nombre fisico final y rechazar cualquier caracter fuera de whitelist.
+- La resolucion de tabla dinamica debe quedar centralizada; no puede repetirse como interpolacion local en cada repository.
+- Los nombres de columna dinamica como `Nombre_Campo` deben provenir de `configuracion_listado_ruta`, pasar validacion de identificador y usarse solo como identificadores validados, nunca como valores de usuario.
+- Deben existir pruebas unitarias para tabla valida, tabla invalida, columna valida, columna invalida y rechazo de caracteres como espacio, punto y coma, comillas, guion, slash y comentario SQL.
+- La documentacion tecnica debe explicar como esta extension preserva el estandar `DapperCrudEngine + QueryOptions`.
+
 Interfaz sugerida:
 
 ```csharp
@@ -261,28 +270,33 @@ El flujo oficial del service debe ser:
 10. Retornar AppResponses exitoso o error funcional.
 ```
 
-## Contrato de respuesta recomendado
+## Contrato de respuesta oficial
 
-Si el contrato publico actual solo retorna `List<ResponseDropdownDto>`, no romperlo sin revisar dependencias frontend. Preferir metadata interna en logs. Si se decide extender el contrato, hacerlo de forma compatible.
+El contrato publico actual debe conservar `AppResponses<List<ResponseDropdownDto>>`. No crear respuesta extendida ni DTO publico nuevo para metadata de resolucion en esta iteracion. La metadata de resolucion debe quedar en logs estructurados y, si el patron actual lo permite, en metadata interna no disruptiva de `AppResponses<T>` sin romper frontend ni Swagger existente.
 
-Respuesta extendida opcional:
+Ejemplo de payload exitoso esperado:
 
 ```json
 {
-  "contextoSolicitado": "WORKFLOW",
-  "contextoFinal": "WORKFLOW",
-  "fuenteResolucion": "workflow-dat-adic-tar",
-  "idTipoTramite": 55,
-  "idExpediente": null,
-  "nombreTramite": "INSCRIPCION DOCUMENTO EXTERNO",
-  "tipologias": [
+  "success": true,
+  "data": [
     {
       "id": 101,
       "descripcion": "Solicitud"
     }
-  ]
+  ],
+  "message": "OK"
 }
 ```
+
+Metadata obligatoria en logs, no en DTO publico:
+
+- `contextoSolicitado`.
+- `contextoFinal`.
+- `fuenteResolucion`.
+- `idTipoTramite` cuando aplique.
+- `idExpediente` cuando aplique.
+- `nombreTramite` sanitizado cuando aplique.
 
 Error funcional obligatorio:
 
@@ -373,7 +387,10 @@ Escenarios E2E minimos:
 | Compatibilidad directa | `contexto=RADICACION&idTipoTramite=...` | HTTP 200, `success=true`, filas reales |
 | Workflow sin `idTipoTramite` | `contexto=WORKFLOW&idTareaWf=...&idRutaWf=...&nombreRutaWorkflow=...` | Resuelve tramite y retorna filas reales |
 | Externo por expediente | `radicadoExterno=...` existente | Despacha por expediente o retorna tipologias de expediente |
+| SII/cache expediente | `contexto=RADICACION` o `WORKFLOW` con `matricula=...&nombreGabinete=...` | Resuelve `idExpediente` desde cache SII y despacha como `PRODUCCION` |
 | Error controlado | `WORKFLOW` sin datos suficientes | HTTP 400, codigo funcional esperado |
+
+Si no existen datos vivos para SII/cache en el ambiente, el E2E debe registrar una justificacion formal en el reporte y ejecutar una consulta diagnostica real que demuestre ausencia de datos. No se permite reemplazar este escenario con mock.
 
 El reporte debe incluir:
 
@@ -397,18 +414,21 @@ Documentos minimos del cambio:
 
 - `01-Resumen.md`
 - `02-Cambios-Tecnicos.md`
-- `02-Modelo-De-Requerimientos.md`
-- `03-Cambios-Tecnicos.md`
-- `04-Contratos-Api.md`
+- `03-Modelo-De-Requerimientos.md`
+- `04-Flujo-Oficial.md`
 - `05-Contratos-Api.md`
-- `05-Flujo-Oficial.md`
 - `05-Pruebas.md`
-- `06-Observabilidad.md`
 - `06-Documento-Tecnico-Frontend.md`
-- `07-Pruebas.md`
+- `07-Observabilidad.md`
 - `08-E2E.md`
 - `09-Riesgos-Y-Compatibilidad.md`
 - `10-Recopilacion-Legacy.md`
+- `11-ADR-DynamicTableQueryOptions.md`
+
+Regla anti-deuda documental:
+
+- No duplicar contenido entre `05-Pruebas.md` y `08-E2E.md`: `05-Pruebas.md` cubre matriz, unitarias, integracion y criterios; `08-E2E.md` contiene ejecucion viva, datos usados, reporte y evidencia.
+- No crear documentos con numeracion duplicada adicional. La lista anterior es la fuente unica para este cambio.
 
 Ruta obligatoria de documentacion tecnica para nuevos cambios:
 
