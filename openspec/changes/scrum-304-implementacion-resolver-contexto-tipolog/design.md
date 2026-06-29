@@ -109,7 +109,7 @@ npm.cmd --prefix Tools/e2e-agent run test -- test/tipologiasContextoResolver.liv
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -118,12 +118,23 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR after functional repos are merged and evidence is attached.
 
-Full reconstruct policy: pending
+Full reconstruct policy: rebuild from OpenSpec artifacts, implementation diffs, E2E report and prompt-review evidence. Do not archive from documentation-only evidence.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | additive_contract | build + contract review | none | Request fields are additive and response is unchanged |
+| 2 | MiApp.Repository | data_access | build + repository tests | DTO contract known | `DapperCrudEngine + QueryOptions` only, dynamic identifiers validated |
+| 3 | MiApp.Services | service_logic | build + service tests | DTOs + Repository | Resolver returns functional errors and preserves SCRUM-303 behavior |
+| 4 | DocuArchi.Api | api_wiring | build + DI/API tests | DTOs + Services + Repository | Modular DI only, no SQL in controller |
+| 5 | DocuArchiCore | coordinator_docs_tests | openspec validate + prompt-review + E2E evidence | functional PRs | Documentation, E2E report and architecture review complete |
+
+## Debt Decisions
+
+- `SolicitaListaTipologiasDocumentalesRepository` currently uses direct Dapper via `IDbConnectionFactory`. SCRUM-304 must not extend that pattern. Any touched query in this repository must be migrated to `IDapperCrudEngine.GetAllAsync` with `QueryOptions`.
+- Dynamic workflow tables must be resolved through a centralized helper compatible with `QueryOptions`; local string interpolation of `dat_adic_tar{nombreRuta}` is not acceptable for new SCRUM-304 code.
+- Provider RADICACION already has reusable lookups for `ra_sii_cache_exepediente` and `ra_relacion_radicado_externo_expediente`; reuse or adapt those sources before duplicating SQL.
+- `MiApp.Models` remains conditional. Prefer private repository/service row classes unless the model is consumed across repositories.
