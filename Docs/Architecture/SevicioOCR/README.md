@@ -4,6 +4,7 @@
 
 - SCRUM-300 implementa la base `ra_ocr_*` de configuracion, perfiles, jobs y artefactos OCR sin exponer API publica. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-300-servicio-ocr-modelo-dtos/`.
 - SCRUM-305 implementa el servicio interno de artefactos OCR, politica de entrega PDF/PDF-A y decision de retencion sobre `ra_ocr_artifact`, sin API publica ni exposicion de rutas fisicas. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-305-servicio-ocr-artefactos/`.
+- SCRUM-306 implementa la capa interna de cola, worker asincrono y reporte operativo OCR sobre `ra_ocr_job`, sin API publica ni hosted service productivo. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-306-servicio-ocr-worker-reporte-operativo/`.
 
 ## Proposito
 
@@ -144,6 +145,41 @@ Estados adicionales relacionados:
 - `pdfa_ready`: PDF/A generado y validado.
 - `pdfa_validation_failed`: OCR exitoso, pero salida PDF/A no valida.
 - `pdfa_generation_failed`: fallo al generar la variante PDF/A.
+
+## Worker asincrono y reportes operativos
+
+SCRUM-306 agrega una capa interna para jobs OCR costosos o grandes.
+
+Estados oficiales del worker:
+
+- `queued`
+- `processing`
+- `ready`
+- `failed`
+- `low_quality`
+- `retry_pending`
+- `cancelled`
+
+Transiciones validas:
+
+- `queued -> processing`
+- `retry_pending -> processing`
+- `processing -> ready`
+- `processing -> low_quality`
+- `processing -> failed`
+- `failed -> retry_pending` con solicitud explicita.
+- `low_quality -> retry_pending` con solicitud explicita.
+- `ready -> retry_pending` solo con `ForceRetryReady=true`.
+- `queued -> cancelled`
+- `retry_pending -> cancelled`
+
+Reglas:
+
+- El worker no procesa jobs `ready` automaticamente.
+- La toma del job se hace por filtro `id + status` para evitar doble procesamiento.
+- No se crea cola paralela distinta a `ra_ocr_job`.
+- La ejecucion real del motor OCR queda desacoplada por `IOcrJobProcessor`.
+- Los reportes operativos son internos y agrupan estados, errores, provider, perfil, duracion y documentos grandes.
 
 ## Estados operativos
 
