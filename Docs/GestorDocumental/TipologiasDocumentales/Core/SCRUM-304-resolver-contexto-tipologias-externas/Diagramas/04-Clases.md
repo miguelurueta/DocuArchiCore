@@ -35,11 +35,16 @@ classDiagram
         +long? IdExpediente
         +long? IdSerie
         +long? IdSubSerie
+        +int? IdRutaWf
         +string FuenteResolucion
+        +string? ErrorCode
+        +string? ErrorField
     }
 
     class IContextoTipologiaResolverRepository {
+        +SolicitaIdRutaWorkflowPorTareaAsync()
         +SolicitaNombreCampoTramiteRutaAsync()
+        +SolicitaNombreRutaWorkflowAsync()
         +SolicitaNombreTramiteWorkflowAsync()
         +SolicitaIdTipoTramitePorDescripcionAsync()
         +SolicitaIdTipoTramiteExternoPorNombreAsync()

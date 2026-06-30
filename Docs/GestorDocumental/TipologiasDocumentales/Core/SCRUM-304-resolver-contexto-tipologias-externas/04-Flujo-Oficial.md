@@ -23,17 +23,21 @@ Fuente: `explicit-idTipoTramite`.
 
 ### 2. Workflow dinamico
 
-Si no hay `IdTipoTramite` y llegan `IdTareaWf`, `IdRutaWf`:
+Si no hay `IdTipoTramite` y llega `IdTareaWf`:
 
-1. Consultar `configuracion_listado_ruta`.
-2. Obtener `Nombre_Campo` con `campo_tramite = 1`.
-3. Consultar `rutas_workflow` por `IdRutaWf`.
-4. Obtener `Nombre_Ruta` como `NombreRutaWorkflow`.
-5. Validar `NombreRutaWorkflow`.
-6. Validar `Nombre_Campo`.
-7. Consultar `dat_adic_tar{NombreRutaWorkflow}` por `INICIO_TAREAS_WORKFLOW_ID_TAREA`.
-8. Resolver tramite en `tipo_doc_entrante` por descripcion.
-9. Si falla, resolver por `nombre_tramite` y `tipo_tramite = 2`.
+1. Consultar `INICIO_TAREAS_WORKFLOW` por `ID_TAREA`.
+2. Obtener `Rutas_Workflow_id_Ruta` como ruta workflow efectiva.
+3. Si no existe ruta efectiva, retornar `TIPDOC-WF-ROUTE-NOT-RESOLVED`.
+4. Si el request trae `IdRutaWf > 0`, validar que coincida con la ruta efectiva; si no coincide, retornar `TIPDOC-WF-ROUTE-MISMATCH`.
+5. Consultar `configuracion_listado_ruta` con la ruta efectiva.
+6. Obtener `Nombre_Campo` con `campo_tramite = 1`.
+7. Consultar `rutas_workflow` por la ruta efectiva.
+8. Obtener `Nombre_Ruta` como `NombreRutaWorkflow`.
+9. Validar `NombreRutaWorkflow`.
+10. Validar `Nombre_Campo`.
+11. Consultar `dat_adic_tar{NombreRutaWorkflow}` por `INICIO_TAREAS_WORKFLOW_ID_TAREA`.
+12. Resolver tramite en `tipo_doc_entrante` por descripcion.
+13. Si falla, resolver por `nombre_tramite` y `tipo_tramite = 2`.
 
 Fuente: `workflow-dat-adic-tar`.
 

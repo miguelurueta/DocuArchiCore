@@ -29,8 +29,8 @@
 | `idSerie` | long | Condicional | Consulta `TRD_SERIE` o `MIGRACION` |
 | `idSubSerie` | long | Condicional | Consulta `TRD_SUBSERIE` o `MIGRACION` |
 | `idTareaWf` | long | Condicional | Resolucion workflow |
-| `idRutaWf` | int | Condicional | Resolucion workflow |
-| `nombreRutaWorkflow` | string | No | Compatibilidad legacy; frontend no debe enviarlo. Backend resuelve el nombre de ruta por `idRutaWf` |
+| `idRutaWf` | int | No | Hint opcional workflow. Si llega `null` o `0`, backend resuelve la ruta desde `idTareaWf`; si llega positivo, backend valida que coincida con la tarea |
+| `nombreRutaWorkflow` | string | No | Compatibilidad legacy; frontend no debe enviarlo. Backend resuelve el nombre de ruta por la ruta efectiva obtenida desde `idTareaWf` |
 | `radicado` | string | No | Trazabilidad o fuentes existentes |
 | `radicadoExterno` | string | Condicional | Expediente por radicado externo |
 | `matricula` | string | Condicional | SII/cache |
@@ -42,7 +42,7 @@
 |---|---|---|---|
 | RADICACION directa | `contexto=RADICACION`, `idTipoTramite > 0` | `RADICACION` | `idTipoTramite=0` o contexto invalido retorna error funcional |
 | WORKFLOW directo | `contexto=WORKFLOW`, `idTipoTramite > 0` | `WORKFLOW` | `idTipoTramite=0` o contexto invalido retorna error funcional |
-| WORKFLOW dinamico | `contexto=WORKFLOW`, `idTareaWf > 0`, `idRutaWf > 0` | `WORKFLOW` | `TIPDOC-CTX-NOT-RESOLVED` si no resuelve tramite o ruta |
+| WORKFLOW dinamico | `contexto=WORKFLOW`, `idTareaWf > 0` | `WORKFLOW` | `TIPDOC-WF-ROUTE-NOT-RESOLVED` si no resuelve ruta, `TIPDOC-WF-ROUTE-MISMATCH` si `idRutaWf` no coincide, `TIPDOC-CTX-NOT-RESOLVED` si no resuelve tramite |
 | Radicado externo | `radicadoExterno` existente | `PRODUCCION` | `TIPDOC-CTX-NOT-RESOLVED` si no hay expediente ni otro fallback |
 | SII/cache | `matricula`, `nombreGabinete` existentes | `PRODUCCION` | `TIPDOC-CTX-NOT-RESOLVED` si no hay cache ni otro fallback |
 | PRODUCCION directa | `contexto=PRODUCCION`, `idExpediente > 0` | `PRODUCCION` | Error de parametro si no hay expediente positivo |
@@ -124,7 +124,7 @@ Retorno esperado:
 ### WORKFLOW dinamico sin `idTipoTramite`
 
 ```http
-GET /api/gestor-documental/tipologias-documentales?contexto=WORKFLOW&idTareaWf=156&idRutaWf=9
+GET /api/gestor-documental/tipologias-documentales?contexto=WORKFLOW&idTareaWf=156
 Authorization: Bearer <token>
 ```
 
@@ -139,6 +139,35 @@ Retorno esperado:
   "message": "YES",
   "meta": { "status": "success" },
   "errors": []
+}
+```
+
+Variantes compatibles:
+
+```http
+GET /api/gestor-documental/tipologias-documentales?contexto=WORKFLOW&idTareaWf=156&idRutaWf=0
+GET /api/gestor-documental/tipologias-documentales?contexto=WORKFLOW&idTareaWf=156&idRutaWf=9
+```
+
+Regla: `idRutaWf` no es obligatorio para frontend. Si se envia positivo, el backend lo trata como hint y lo valida contra `INICIO_TAREAS_WORKFLOW.Rutas_Workflow_id_Ruta`.
+
+Error por ruta inconsistente:
+
+```json
+{
+  "success": false,
+  "data": [],
+  "meta": {
+    "status": "error",
+    "requestId": "0H..."
+  },
+  "errors": [
+    {
+      "code": "TIPDOC-WF-ROUTE-MISMATCH",
+      "field": "idRutaWf",
+      "userMessage": "La ruta workflow enviada no corresponde a la tarea workflow"
+    }
+  ]
 }
 ```
 

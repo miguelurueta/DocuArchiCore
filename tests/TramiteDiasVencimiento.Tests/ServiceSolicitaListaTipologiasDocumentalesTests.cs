@@ -53,6 +53,39 @@ public sealed class ServiceSolicitaListaTipologiasDocumentalesTests
     }
 
     [Fact]
+    public async Task SolicitaListaTipologiasDocumentalesAsync_WorkflowRutaMismatch_PropagaErrorEspecifico()
+    {
+        var resolver = new Mock<IContextoTipologiaResolverService>();
+        resolver.Setup(r => r.ResolverAsync(
+                It.IsAny<SolicitaListaTipologiasDocumentalesRequest>(),
+                "WORKFLOW",
+                "DA",
+                "DA",
+                "req-1",
+                null))
+            .ReturnsAsync(ContextoTipologiaResuelto.NoResuelto(
+                "WORKFLOW",
+                TipologiasDocumentalesErrorCatalog.WorkflowRouteMismatch,
+                "idRutaWf"));
+
+        var service = BuildService(Mock.Of<ISolicitaListaTipologiasDocumentalesRepository>(), resolver.Object);
+
+        var result = await service.SolicitaListaTipologiasDocumentalesAsync(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "WORKFLOW",
+                IdTareaWf = 123,
+                IdRutaWf = 99
+            },
+            "DA",
+            "req-1");
+
+        Assert.False(result.success);
+        Assert.Contains(result.errors!.OfType<MiApp.DTOs.DTOs.Errors.AppError>(), e =>
+            e.Code == TipologiasDocumentalesErrorCatalog.WorkflowRouteMismatch && e.Field == "idRutaWf");
+    }
+
+    [Fact]
     public async Task SolicitaListaTipologiasDocumentalesAsync_IdTipoTramiteCero_RetornaParametroInvalido()
     {
         var service = BuildService(Mock.Of<ISolicitaListaTipologiasDocumentalesRepository>());
@@ -206,6 +239,7 @@ public sealed class ServiceSolicitaListaTipologiasDocumentalesTests
                     IdExpediente = request.IdExpediente,
                     IdSerie = request.IdSerie,
                     IdSubSerie = request.IdSubSerie,
+                    IdRutaWf = request.IdRutaWf,
                     FuenteResolucion = "test"
                 });
 

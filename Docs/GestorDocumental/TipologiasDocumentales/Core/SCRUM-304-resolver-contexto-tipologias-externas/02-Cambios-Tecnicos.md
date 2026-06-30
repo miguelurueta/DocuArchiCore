@@ -93,8 +93,8 @@ Detalle de contrato modificado:
 
 | Campo | Tipo C# | Query parameter | Obligatorio | Regla |
 |---|---|---|---|---|
-| `IdTareaWf` | `long?` | `idTareaWf` | Condicional | Requerido con `IdRutaWf` para resolver `WORKFLOW` sin `IdTipoTramite` |
-| `IdRutaWf` | `int?` | `idRutaWf` | Condicional | Debe ser mayor a cero; busca `Nombre_Campo` en `configuracion_listado_ruta` |
+| `IdTareaWf` | `long?` | `idTareaWf` | Condicional | Dato minimo para resolver `WORKFLOW` sin `IdTipoTramite` |
+| `IdRutaWf` | `int?` | `idRutaWf` | No | Hint opcional. Si llega `null` o `0`, backend resuelve la ruta desde `INICIO_TAREAS_WORKFLOW`; si llega positivo, valida coincidencia |
 | `NombreRutaWorkflow` | `string?` | `nombreRutaWorkflow` | No | Compatibilidad legacy. Frontend no lo envia; backend lo resuelve por `IdRutaWf` |
 | `Radicado` | `string?` | `radicado` | No | Reservado para trazabilidad y compatibilidad con fuentes existentes |
 | `RadicadoExterno` | `string?` | `radicadoExterno` | Condicional | Resuelve expediente en `ra_relacion_radicado_externo_expediente` |
@@ -128,7 +128,7 @@ Detalle de funciones de services:
 | Nombre | Ruta | Firma | Responsabilidad | Parametros | Retorno | Errores | Logs | Pruebas |
 |---|---|---|---|---|---|---|---|---|
 | `IContextoTipologiaResolverService.ResolverAsync` | `MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/ContextoTipologiaResolverService.cs` | `Task<ContextoTipologiaResuelto> ResolverAsync(SolicitaListaTipologiasDocumentalesRequest request, string contextoNormalizado, string defaultDbAlias, string defaultWorkflowDbAlias, string requestId, int? usuarioId = null)` | Resolver contexto final antes de consultar tipologias | Request, contexto canonico, alias documental, alias workflow, requestId, usuarioId | `ContextoTipologiaResuelto` con ids resueltos y `FuenteResolucion` | Retorna `NoResuelto` para que el service responda `TIPDOC-CTX-NOT-RESOLVED` | `tipologias.context.resolve.start`, `not_found`, fuentes especificas | `ContextoTipologiaResolverServiceTests` |
-| `ContextoTipologiaResolverService.TryResolveWorkflowAsync` | Mismo archivo | Metodo privado asincrono | Resolver tramite desde `configuracion_listado_ruta`, `rutas_workflow` y `dat_adic_tar{ruta}` | `IdTareaWf`, `IdRutaWf`, alias `WF`, alias `DA` | `ContextoTipologiaResuelto` con `IdTipoTramite` | Si no encuentra campo/ruta/tramite/id retorna `NoResuelto` | `workflow.field`, `workflow.route`, `workflow.value`, `external.tramite` | `ResolverAsync_WorkflowSinIdTipoTramite_ResuelveDesdeTablaDinamica` |
+| `ContextoTipologiaResolverService.TryResolveWorkflowAsync` | Mismo archivo | Metodo privado asincrono | Resolver ruta efectiva desde tarea, validar hint `IdRutaWf`, resolver tramite desde `configuracion_listado_ruta`, `rutas_workflow` y `dat_adic_tar{ruta}` | `IdTareaWf`, `IdRutaWf` opcional, alias `WF`, alias `DA` | `ContextoTipologiaResuelto` con `IdRutaWf` efectivo e `IdTipoTramite` | `TIPDOC-WF-ROUTE-NOT-RESOLVED`, `TIPDOC-WF-ROUTE-MISMATCH` o `TIPDOC-CTX-NOT-RESOLVED` | `workflow.route_from_task`, `workflow.field`, `workflow.route`, `workflow.value`, `external.tramite` | `ResolverAsync_WorkflowSinIdRuta_ResuelveRutaDesdeTarea`, `ResolverAsync_WorkflowRutaEnviadaNoCoincide_RetornaMismatch` |
 | `ServiceSolicitaListaTipologiasDocumentales.SolicitaListaTipologiasDocumentalesAsync` | `MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/ServiceSolicitaListaTipologiasDocumentales.cs` | `Task<AppResponses<List<ResponseDropdownDto>>> SolicitaListaTipologiasDocumentalesAsync(SolicitaListaTipologiasDocumentalesRequest request, string defaultDbAlias, string requestId, int? usuarioId = null, string? defaultWorkflowDbAlias = null)` | Validar contexto, invocar resolver, despachar consulta final y construir response | Request publico, alias, requestId, usuarioId, alias workflow opcional | `AppResponses<List<ResponseDropdownDto>>` | `TIPDOC-CTX-NOT-RESOLVED`, contexto invalido, parametros invalidos, error sanitizado de repository | `tipologias.query.dispatch`, `tipologias.query.result` | `ServiceSolicitaListaTipologiasDocumentalesTests` |
 | `ContextoTipologiaResuelto.NoResuelto` | `ContextoTipologiaResolverService.cs` | `static ContextoTipologiaResuelto NoResuelto(string contextoSolicitado)` | Representar fallo funcional de resolucion sin lanzar excepcion | Contexto solicitado | Modelo interno con `Resuelto=false` y `FuenteResolucion=not-resolved` | No aplica | Se registra en service llamador | Tests de contexto no resuelto |
 
@@ -163,6 +163,7 @@ Detalle de funciones de repository:
 | `SolicitaPorSubSerieAsync` | `tipo_doc_series` | `idSubSerie`, alias, requestId | Filtro `sub_serie_id_serie`; condiciones raw sin valores de usuario | `List<ResponseDropdownDto>` | `RawConditions` no contiene input externo | Tests TRD_SUBSERIE |
 | `SolicitaNombreCampoTramiteRutaAsync` | `configuracion_listado_ruta` | `idRutaWf`, alias `WF`, requestId | Filtros `Rutas_Workflow_id_Ruta` y `campo_tramite=1`, `Limit=1` | `string? Nombre_Campo` | Valida columna con `DynamicTableQueryOptions.ValidateIdentifier` | Workflow dinamico |
 | `SolicitaNombreRutaWorkflowAsync` | `rutas_workflow` | `idRutaWf`, alias `WF`, requestId | Filtro `id_Ruta`, `Limit=1` | `string? Nombre_Ruta` | Valida ruta con `DynamicTableQueryOptions.ValidateIdentifier` | Workflow sin nombre de ruta enviado por frontend |
+| `SolicitaIdRutaWorkflowPorTareaAsync` | `INICIO_TAREAS_WORKFLOW` | `idTareaWf`, alias `WF`, requestId | Filtro `ID_TAREA`, `Limit=1` | `int? Rutas_Workflow_id_Ruta` | Valor parametrizado por `Filters`; retorna solo positivos | Workflow con `idRutaWf` omitido, cero o validacion de mismatch |
 | `SolicitaNombreTramiteWorkflowAsync` | `dat_adic_tar{NombreRutaWorkflow}` | `idTareaWf`, `nombreRutaWorkflow`, `nombreCampoTramite`, alias `WF`, requestId | `DynamicTableQueryOptions.ForWorkflowRoute` con filtro `INICIO_TAREAS_WORKFLOW_ID_TAREA` | `string? NombreTramite` | Ruta y columna validadas con regex estricta | Tests de identificadores dinamicos |
 | `SolicitaIdTipoTramitePorDescripcionAsync` | `tipo_doc_entrante` | `nombreTramite`, alias `DA`, requestId | Filtro `Descripcion_Doc` | `long?` positivo | Valor parametrizado por `Filters` | Workflow primario |
 | `SolicitaIdTipoTramiteExternoPorNombreAsync` | `tipo_doc_entrante` | `nombreTramite`, alias `DA`, requestId | Filtros `nombre_tramite` y `tipo_tramite=2` | `long?` positivo | Valor parametrizado por `Filters` | Fallback externo |
@@ -181,6 +182,7 @@ Detalle de helper dinamico:
 | Tabla | Uso |
 |---|---|
 | `configuracion_listado_ruta` | Resolver `Nombre_Campo` de tramite en workflow |
+| `INICIO_TAREAS_WORKFLOW` | Resolver `Rutas_Workflow_id_Ruta` desde `ID_TAREA` cuando frontend no conoce la ruta |
 | `rutas_workflow` | Resolver `Nombre_Ruta` por `IdRutaWf` cuando frontend no envia nombre de ruta |
 | `dat_adic_tar{NombreRutaWorkflow}` | Leer nombre/descripcion de tramite desde tarea workflow |
 | `tipo_doc_entrante` | Resolver `id_Tipo_Doc_Entrante` por descripcion o externo |
