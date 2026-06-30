@@ -24,21 +24,126 @@ Prompt 05 - Integracion OCR con Document Processing, E2E real y documentacion fi
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
+Rationale:
 
-Final integration PR: pending
+- SCRUM-307 integra Document Processing con OCR interno y por tanto cruza modelos, repositorios, servicios, DI/API, pruebas E2E y documentacion.
+- No es `docs_only`: debe existir contrato ejecutable para `IDocumentProcessingService` y reflejo entre `ra_docproc_*` y `ra_ocr_*`.
+- No es `single_repo`: el codigo productivo vive en repos satelite y el repo coordinador conserva OpenSpec, pruebas, E2E y documentacion.
+- La secuencia es compatible porque cada repo puede compilar con contratos agregados antes de que el siguiente consuma la pieza nueva.
 
-Full reconstruct policy: pending
+Final integration PR: DocuArchiCore
+
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | Models compile; no API exposure |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | Uses DapperCrudEngine + QueryOptions for ra_docproc_* |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.Repository | Adds IDocumentProcessingService, OCR adapter, mappers and source routing without OCR public API |
+| 4 | MiApp.DTOs | implementation | repo_build | none | Adds only Document Processing public DTOs if API contract is exposed |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services, MiApp.Repository | Adds/updates Document Processing API and modular DI only if public API is required |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | all implementation PRs | OpenSpec strict, build, focused tests, DI tests, contract tests when API applies, real E2E evidence and documentation |
+
+## Scope Decisions
+
+- API publica OCR separada: No aplica. OCR se consume internamente desde Document Processing.
+- Motor OCR base: Fuera de alcance. Se reutilizan los contratos OCR existentes y el worker de SCRUM-306.
+- Nueva API chunk: Fuera de alcance. `temporary-upload` reutiliza la API chunk de almacenamiento documental.
+- Vectorizacion/embeddings: Fuera de alcance. SCRUM-307 solo persiste chunks consultables y deja el contrato listo para una futura tabla de embeddings.
+- Office OCR: Fuera de alcance. Office con texto valido no debe invocar OCR.
+- Repositorios: cualquier acceso nuevo a `ra_docproc_*` debe usar `DapperCrudEngine + QueryOptions`; no se autoriza SQL concatenado ni Entity Framework.
+- Documentacion: se crea carpeta propia en `Docs/DocumentProcessing/Ocr/Core/SCRUM-307-servicio-ocr-integracion-e2e-documentacion/` y se actualizan los README vivos de Document Processing y OCR.
+
+## OCR Artifact Storage Extension
+
+SCRUM-307 debe reemplazar el uso operacional de rutas relativas bajo `DocuArchi.Api\App_Data` por un servicio de almacenamiento de artefactos OCR configurable. `App_Data` queda permitido solo como valor por defecto de desarrollo; despliegue debe poder mover el almacenamiento a disco externo, NAS o proveedor futuro sin reescribir filas historicas.
+
+### Storage Contract
+
+- Nuevo contrato esperado: `IOcrArtifactStorageService`.
+- Configuracion esperada: `OcrArtifactStorageOptions` o extension equivalente bajo `RespuestaHistoricalContext:DocumentExtraction:Ocr:ArtifactStorage`.
+- Proveedor inicial: `FileSystem`.
+- Identidad portable del artefacto: `storage_provider`, `storage_root_key`, `relative_path`.
+- Ruta absoluta: valor resuelto para compatibilidad operativa, no identidad canonica.
+- Layout fisico: `OCR/{yyyy}/{MM}/{dd}/{context}/{ocrJobId}/`.
+- Archivos minimos por job exitoso: `plain_text.txt` y `manifest.json`.
+
+### Database Contract
+
+`ra_ocr_artifact` debe soportar metadata portable:
+
+- `storage_provider`
+- `storage_root_key`
+- `relative_path`
+
+Se conserva `artifact_path` para compatibilidad y diagnostico, pero el consumo nuevo debe reconstruir desde `relative_path` y la configuracion.
+
+### Chunking Contract
+
+Nuevo repositorio esperado: `IOcrTextChunkRepository`, usando `DapperCrudEngine + QueryOptions`.
+
+Nueva tabla esperada: `ra_ocr_text_chunk`.
+
+Reglas:
+
+- El archivo `plain_text.txt` sigue siendo la fuente canonica completa.
+- Los chunks son una capa consultable para recuperacion rapida y futuro RAG.
+- El chunking debe ser deterministico por `ocr_job_id` y `chunk_index`.
+- No se implementan embeddings en este ticket.
+
+### Recovery Strategy
+
+Para millones de archivos, la recuperacion debe depender de:
+
+1. Consulta por `ra_ocr_job` o `ra_docproc_job`.
+2. Resolucion de `ra_ocr_artifact.relative_path`.
+3. Lectura directa del archivo canonico si se requiere texto completo.
+4. Consulta por `ra_ocr_text_chunk` si se requiere consumo parcial.
+5. Reconciliacion con `manifest.json` si se requiere reconstruir indices.
+
+## OCR Sync Execution Guard
+
+Document Processing no debe permitir que un consumidor interno bloquee una solicitud de usuario con OCR pesado solo por enviar `metadata.executionMode=sync`.
+
+Configuracion:
+
+- `RespuestaHistoricalContext:DocumentExtraction:Ocr:SyncExecution:AllowSynchronousExecution`
+- `RespuestaHistoricalContext:DocumentExtraction:Ocr:SyncExecution:MaxSyncFileBytes`
+- `RespuestaHistoricalContext:DocumentExtraction:Ocr:SyncExecution:MaxSyncDurationSeconds`
+
+Regla:
+
+- Sin `executionMode=sync`: siempre queda `queued`.
+- Con `executionMode=sync` y archivo dentro del limite: puede ejecutar worker inmediato.
+- Con `executionMode=sync` y archivo mayor al limite: queda `queued`, no ejecuta worker y registra `docproc_ocr_sync_bypassed`.
+- El PDF grande usado en E2E/performance no debe representar flujo funcional sincronico de usuario.
+
+## OCR Hosted Worker Runner
+
+SCRUM-306 implemento cola y `IOcrJobWorker`, pero SCRUM-307 necesita cerrar el flujo productivo de Document Processing para que un `queued` pueda avanzar sin bloquear la solicitud.
+
+Decision:
+
+- Agregar `OcrWorkerHostedService` en `DocuArchi.Api/Infrastructure/HostedServices/`.
+- Registrar el hosted service desde `AddDocumentProcessing`; el servicio debe quedar inerte si `DocumentProcessing:OcrWorker:Enabled=false`.
+- Mantener `Enabled=false` por defecto en `appsettings` para evitar OCR pesado accidental en ambientes no preparados.
+- El hosted service no llama directamente a repositories; llama `IDocumentProcessingOcrWorkerCoordinator`.
+- El coordinador invoca `IOcrJobWorker.ExecuteNextAsync`, luego sincroniza `ra_docproc_job` y refleja artefactos cuando OCR termina.
+
+Configuracion:
+
+- `DocumentProcessing:OcrWorker:Enabled`
+- `DocumentProcessing:OcrWorker:DefaultDbAlias`
+- `DocumentProcessing:OcrWorker:WorkerUser`
+- `DocumentProcessing:OcrWorker:PollIntervalSeconds`
+- `DocumentProcessing:OcrWorker:MaxBatchSize`
+
+Regla de cierre:
+
+- Si OCR termina `ready` o `low_quality`, reflejar `ra_ocr_artifact` en `ra_docproc_artifact`, completar `ra_docproc_job` y registrar `docproc_ocr_worker_completed`.
+- Si OCR termina fallido, marcar `ra_docproc_job` fallido y registrar `docproc_ocr_worker_failed`.
+- Si no hay job pendiente, no registrar ruido operativo.

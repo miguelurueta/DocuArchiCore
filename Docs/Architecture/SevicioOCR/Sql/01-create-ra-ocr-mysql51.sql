@@ -89,6 +89,9 @@ CREATE TABLE IF NOT EXISTS ra_ocr_artifact (
   ocr_job_id BIGINT UNSIGNED NOT NULL,
   artifact_type VARCHAR(60) NOT NULL,
   artifact_path VARCHAR(1000) NOT NULL,
+  storage_provider VARCHAR(50) NULL,
+  storage_root_key VARCHAR(100) NULL,
+  relative_path VARCHAR(1000) NULL,
   artifact_hash CHAR(64) NULL,
   size_bytes BIGINT UNSIGNED NULL,
   mime_type VARCHAR(120) NULL,
@@ -99,9 +102,37 @@ CREATE TABLE IF NOT EXISTS ra_ocr_artifact (
   KEY ix_ra_ocr_artifact_type (artifact_type),
   KEY ix_ra_ocr_artifact_hash (artifact_hash),
   KEY ix_ra_ocr_artifact_path (artifact_path(191)),
+  KEY ix_ra_ocr_artifact_storage (storage_provider, storage_root_key),
+  KEY ix_ra_ocr_artifact_relative_path (relative_path(191)),
   CONSTRAINT fk_ra_ocr_artifact_job
     FOREIGN KEY (ocr_job_id)
     REFERENCES ra_ocr_job (id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS ra_ocr_text_chunk (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  ocr_job_id BIGINT UNSIGNED NOT NULL,
+  artifact_id BIGINT UNSIGNED NOT NULL,
+  chunk_index INT NOT NULL,
+  chunk_text MEDIUMTEXT NOT NULL,
+  chunk_hash CHAR(64) NULL,
+  char_start INT NULL,
+  char_end INT NULL,
+  token_count INT NULL,
+  page_number INT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  KEY ix_ra_ocr_text_chunk_job (ocr_job_id),
+  KEY ix_ra_ocr_text_chunk_artifact (artifact_id),
+  KEY ix_ra_ocr_text_chunk_job_index (ocr_job_id, chunk_index),
+  CONSTRAINT fk_ra_ocr_text_chunk_job
+    FOREIGN KEY (ocr_job_id)
+    REFERENCES ra_ocr_job (id)
+    ON DELETE CASCADE,
+  CONSTRAINT fk_ra_ocr_text_chunk_artifact
+    FOREIGN KEY (artifact_id)
+    REFERENCES ra_ocr_artifact (id)
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 

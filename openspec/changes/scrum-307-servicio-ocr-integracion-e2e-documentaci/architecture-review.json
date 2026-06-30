@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-307-servicio-ocr-integracion-e2e-documentaci",
+  "issueKey": "SCRUM-307",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-30T15:47:47Z",
+  "reviewedBy": "Codex",
+  "commitSha": "6623e795be475f7fc3ea67483d7fe7588eee2c30",
+  "status": "passed_with_observations",
+  "scope": {
+    "publicApi": true,
+    "controllerCreated": true,
+    "dtoPublicCreated": true,
+    "modelDdlChanged": true,
+    "reposTouched": [
+      "DocuArchiCore",
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Models",
+      "MiApp.Services",
+      "MiApp.Repository"
+    ],
+    "documentationFolder": "Docs/DocumentProcessing/Ocr/Core/SCRUM-307-servicio-ocr-integracion-e2e-documentacion/"
+  },
+  "evidence": [
+    {
+      "type": "api",
+      "path": "DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
+      "result": "Expone POST/GET de jobs Document Processing con AppResponses, autorizacion Bearer, claim de alias y delegacion a IDocumentProcessingService."
+    },
+    {
+      "type": "dto",
+      "path": "MiApp.DTOs/DTOs/DocumentProcessing/Core/DocumentProcessingDtos.cs",
+      "result": "Contratos publicos CreateDocumentProcessingJobRequestDto, DocumentProcessingJobAcceptedDto y DocumentProcessingJobStatusDto quedan en repo DTO."
+    },
+    {
+      "type": "repository",
+      "path": "MiApp.Repository/Repositorio/DocumentProcessing/Core/DocumentProcessingRepository.cs",
+      "result": "Repositorios core usan DapperCrudEngine + QueryOptions para jobs, artifacts y eventos Document Processing."
+    },
+    {
+      "type": "repository",
+      "path": "MiApp.Repository/Repositorio/DocumentProcessing/Ocr/Configuration/OcrConfigurationRepository.cs",
+      "result": "ListPendingAsync evita MultiValueFilters sin binding y consulta queued/retry_pending con filtros parametrizados por QueryOptions."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingOcrJobProcessor.cs",
+      "result": "Sincroniza resultado OCR hacia ra_docproc_job y ra_docproc_artifact; conserva texto real en estado low_quality."
+    },
+    {
+      "type": "worker",
+      "path": "DocuArchi.Api/Infrastructure/HostedServices/OcrWorkerHostedService.cs",
+      "result": "Runner productivo opcional procesa jobs queued/retry_pending y emite eventos de completitud."
+    },
+    {
+      "type": "e2e",
+      "path": "Tools/e2e-agent/test/scrum307DocumentProcessingOcr.e2e.test.js",
+      "result": "Suite live real ejecutada contra API/DB: 4/4 PASS, incluye physical-path y temporary-upload con evidencias SQL reales."
+    },
+    {
+      "type": "documentation",
+      "path": "Docs/DocumentProcessing/Ocr/Core/SCRUM-307-servicio-ocr-integracion-e2e-documentacion/",
+      "result": "Documentacion tecnica incluye requerimientos, cambios, funciones, contratos API, frontend, pruebas reales, observabilidad, riesgos y diagramas."
+    }
+  ],
+  "commands": [
+    {
+      "command": "dotnet build tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore /p:UseSharedCompilation=false",
+      "result": "passed",
+      "notes": "Build focal OCR/Document Processing sin errores."
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-build --filter \"FullyQualifiedName~DocumentProcessingOcrIntegrationTests|FullyQualifiedName~OcrDependencyInjectionTests|FullyQualifiedName~OcrWorkerServicesTests|FullyQualifiedName~OcrArtifactServicesTests\"",
+      "result": "passed",
+      "notes": "35 pruebas focales superadas."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum307DocumentProcessingOcr.e2e.test.js",
+      "result": "passed",
+      "notes": "Suite deterministica local: 1 PASS, 3 skipped por variables live ausentes."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum307DocumentProcessingOcr.e2e.test.js",
+      "result": "passed",
+      "notes": "Suite live real con RUN_SCRUM307_LIVE_E2E=1, worker OCR habilitado y DB local: 4/4 PASS, duracion 346164.3849 ms."
+    },
+    {
+      "command": "openspec.cmd validate scrum-307-servicio-ocr-integracion-e2e-documentaci --strict",
+      "result": "passed",
+      "notes": "OpenSpec valido; PostHog no pudo enviar telemetria por red restringida, sin impacto en validacion."
+    }
+  ],
+  "findings": [],
+  "residualRisks": [
+    "La fuente stored-document existe como contrato, pero el resolver productivo de documento almacenado sigue dependiendo de integrar IDocumentProcessingStoredDocumentResolver con gabinete/documento real. No se marca como E2E live cubierto en SCRUM-307.",
+    "Los PDFs muy grandes deben permanecer queued y procesarse por worker; no deben forzar OCR sincronico de usuario.",
+    "El resultado low_quality es cierre funcional cuando existe texto recuperado y artifacts/chunks persistidos; consumidores deben manejarlo como resultado util con advertencia de calidad."
+  ],
+  "verdict": "approved_with_observations"
+}

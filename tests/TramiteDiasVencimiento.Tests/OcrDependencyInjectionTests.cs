@@ -1,10 +1,14 @@
 using DocuArchi.Api.Infrastructure.DependencyInjection;
+using DocuArchi.Api.Infrastructure.HostedServices;
+using MiApp.Repository.Repositorio.DocumentProcessing.Core;
 using MiApp.Repository.Repositorio.DocumentProcessing.Ocr.Configuration;
+using MiApp.Services.Service.DocumentProcessing.Core;
 using MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts;
 using MiApp.Services.Service.DocumentProcessing.Ocr.Configuration;
 using MiApp.Services.Service.DocumentProcessing.Ocr.Workers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
@@ -61,5 +65,65 @@ public sealed class OcrDependencyInjectionTests
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrOperationalReportService)
             && d.ImplementationType == typeof(OcrOperationalReportService)
             && d.Lifetime == ServiceLifetime.Scoped);
+    }
+
+    [Fact]
+    public void AddDocumentProcessing_RegistraIntegracionOcr()
+    {
+        var services = new ServiceCollection();
+        var configuration = new ConfigurationBuilder().Build();
+
+        services.AddDocumentProcessing(configuration);
+
+        Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingRepository)
+            && d.ImplementationType == typeof(DocumentProcessingRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingService)
+            && d.ImplementationType == typeof(DocumentProcessingService)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingSourceResolver)
+            && d.ImplementationType == typeof(TemporaryUploadDocumentProcessingSourceResolver)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingSourceResolver)
+            && d.ImplementationType == typeof(StoredDocumentProcessingSourceResolver)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingSourceResolver)
+            && d.ImplementationType == typeof(PhysicalPathDocumentProcessingSourceResolver)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingStoredDocumentResolver)
+            && d.ImplementationType == typeof(NotConfiguredStoredDocumentResolver)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrDocumentProcessorAdapter)
+            && d.ImplementationType == typeof(OcrDocumentProcessorAdapter)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrArtifactReflectionService)
+            && d.ImplementationType == typeof(OcrArtifactReflectionService)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingOcrWorkerCoordinator)
+            && d.ImplementationType == typeof(DocumentProcessingOcrWorkerCoordinator)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrJobProcessor)
+            && d.ImplementationType == typeof(DocumentProcessingOcrJobProcessor)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IHostedService)
+            && d.ImplementationType == typeof(OcrWorkerHostedService));
+    }
+
+    [Fact]
+    public void AddDocumentProcessing_RegistraHostedWorkerProductivo()
+    {
+        var services = new ServiceCollection();
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["DocumentProcessing:OcrWorker:Enabled"] = "true",
+                ["DocumentProcessing:OcrWorker:DefaultDbAlias"] = "DA"
+            })
+            .Build();
+
+        services.AddDocumentProcessing(configuration);
+
+        Assert.Contains(services, d => d.ServiceType == typeof(IHostedService)
+            && d.ImplementationType == typeof(OcrWorkerHostedService));
     }
 }

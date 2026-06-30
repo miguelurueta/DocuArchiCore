@@ -5,6 +5,8 @@
 - SCRUM-300 implementa la base `ra_ocr_*` de configuracion, perfiles, jobs y artefactos OCR sin exponer API publica. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-300-servicio-ocr-modelo-dtos/`.
 - SCRUM-305 implementa el servicio interno de artefactos OCR, politica de entrega PDF/PDF-A y decision de retencion sobre `ra_ocr_artifact`, sin API publica ni exposicion de rutas fisicas. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-305-servicio-ocr-artefactos/`.
 - SCRUM-306 implementa la capa interna de cola, worker asincrono y reporte operativo OCR sobre `ra_ocr_job`, sin API publica ni hosted service productivo. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-306-servicio-ocr-worker-reporte-operativo/`.
+- SCRUM-307 integra OCR como procesador interno de Document Processing mediante `IDocumentProcessingService`, `IOcrDocumentProcessorAdapter` y `ra_docproc_*`, sin API OCR separada. Extiende artefactos OCR con storage configurable, manifest y chunks consultables en `ra_ocr_text_chunk`. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-307-servicio-ocr-integracion-e2e-documentacion/`.
+- Prompt 07 define la implementacion pendiente para consumo interno formal de texto OCR completo y chunks paginados desde Document Processing, sin API OCR publica separada. Prompt: `Docs/Architecture/SevicioOCR/Pormpts/07-ocr-consumo-interno-texto-chunks-document-processing.md`.
 
 ## Proposito
 
@@ -54,6 +56,82 @@ IOcrProcessingService
 ```
 
 Ningun modulo funcional debe decidir por su cuenta si invoca OCR frente a Office. Esa decision pertenece al orquestador comun.
+
+SCRUM-307 implementa esa regla para PDF e imagenes:
+
+- `physical-path` interno resuelve ruta segura y encola OCR.
+- `temporary-upload` reutiliza upload chunk completado.
+- `stored-document` queda como contrato extensible por `IDocumentProcessingStoredDocumentResolver` para conectar la resolucion real de gabinete/idDocumento/alias sin re-subir archivo.
+- Office no invoca OCR desde este flujo.
+
+## Storage y chunks OCR
+
+SCRUM-307 agrega una estrategia portable para artefactos OCR:
+
+- El archivo completo se conserva como `plain_text.txt`.
+- El manifest se conserva como `manifest.json` y se registra como `artifact_manifest`.
+- `ra_ocr_artifact` mantiene `artifact_path` por compatibilidad, pero la ubicacion portable es `storage_provider + storage_root_key + relative_path`.
+- La ruta fisica se reconstruye con el `RootPath` activo del ambiente y `relative_path`; esto permite mover el root de storage sin reescribir todos los registros.
+- El texto OCR se segmenta en `ra_ocr_text_chunk` para consultas parciales y recuperacion rapida sin cargar archivos completos.
+
+Configuracion activa:
+
+```json
+"ArtifactStorage": {
+  "Provider": "FileSystem",
+  "RootKey": "OCR_ARTIFACTS",
+  "RootPath": "",
+  "RelativeBasePath": "OCR",
+  "CreateDirectories": true,
+  "WriteManifest": true
+},
+"TextChunking": {
+  "Enabled": true,
+  "MaxCharsPerChunk": 4000,
+  "OverlapChars": 0
+}
+```
+
+Layout esperado:
+
+```text
+<RootPath>/OCR/yyyy/MM/dd/DOCUMENT_PROCESSING/0000000007/plain_text.txt
+<RootPath>/OCR/yyyy/MM/dd/DOCUMENT_PROCESSING/0000000007/manifest.json
+```
+
+## Politica de ejecucion sincronica
+
+OCR soporta ejecucion inmediata solo para documentos pequenos y controlados. La configuracion viva es:
+
+```json
+"SyncExecution": {
+  "AllowSynchronousExecution": true,
+  "MaxSyncFileBytes": 1048576,
+  "MaxSyncDurationSeconds": 120
+}
+```
+
+Si un consumidor interno solicita `metadata.executionMode=sync` y el archivo supera `MaxSyncFileBytes`, Document Processing no ejecuta OCR en la misma solicitud: deja el job en `queued`, registra `docproc_ocr_sync_bypassed` y el worker debe procesarlo en segundo plano.
+
+## Runner OCR alojado para Document Processing
+
+SCRUM-307 agrega `OcrWorkerHostedService` como runner productivo opcional del host API. No crea API OCR publica.
+
+Configuracion:
+
+```json
+"DocumentProcessing": {
+  "OcrWorker": {
+    "Enabled": false,
+    "DefaultDbAlias": "DA",
+    "WorkerUser": "ocr-worker",
+    "PollIntervalSeconds": 10,
+    "MaxBatchSize": 1
+  }
+}
+```
+
+Con `Enabled=false`, el servicio queda inerte y permite que un scheduler externo procese la cola. Con `Enabled=true`, el runner invoca `IDocumentProcessingOcrWorkerCoordinator`, que reutiliza `IOcrJobWorker`, actualiza `ra_ocr_job`, localiza `ra_docproc_job` por `processor_job_id`, refleja artefactos y cierra el estado comun.
 
 ## Alcance funcional
 

@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-307`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | API Document Processing y DI modular si se expone consumo publico; sin API OCR separada | pending | pending | pending | implementation_required |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/405 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contratos publicos Document Processing cuando aplique API; no DTOs de motor OCR | pending | pending | pending | implementation_required |
+| MiApp.Services | yes | implementation_required | IDocumentProcessingService, orquestador, adapter OCR, mappers y reflejo de artefactos | pending | pending | pending | implementation_required |
+| MiApp.Repository | yes | implementation_required | repositorios ra_docproc_* con DapperCrudEngine + QueryOptions | pending | pending | pending | implementation_required |
+| MiApp.Models | yes | implementation_required | modelos persistentes ra_docproc_job, ra_docproc_artifact y ra_docproc_event | pending | pending | pending | implementation_required |
 
 ## Operating Rule
 

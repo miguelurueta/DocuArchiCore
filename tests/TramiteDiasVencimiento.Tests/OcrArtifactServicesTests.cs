@@ -1,7 +1,9 @@
 using MiApp.Models.Models.DocumentProcessing.Ocr;
 using MiApp.Repository.Repositorio.DocumentProcessing.Ocr.Configuration;
 using MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Xunit;
 
 public sealed class OcrArtifactServicesTests : IDisposable
@@ -132,7 +134,7 @@ public sealed class OcrArtifactServicesTests : IDisposable
         var artifactPath = Path.Combine(_tempRoot, "ocr.txt");
         await File.WriteAllTextAsync(artifactPath, "texto OCR");
         var repository = new InMemoryOcrArtifactRepository();
-        var store = new OcrArtifactStore(repository, NullLogger<OcrArtifactStore>.Instance);
+        var store = new OcrArtifactStore(repository, Options.Create(BuildOptions()), NullLogger<OcrArtifactStore>.Instance);
 
         var result = await store.StoreAsync(new OcrArtifactStoreRequest
         {
@@ -152,8 +154,40 @@ public sealed class OcrArtifactServicesTests : IDisposable
         Assert.Equal(1, result.Artifact.ArtifactId);
         Assert.False(result.Artifact.IsPubliclyAddressable);
         Assert.False(string.IsNullOrWhiteSpace(result.Artifact.ArtifactHash));
-        Assert.Equal((ulong)new FileInfo(artifactPath).Length, result.Artifact.SizeBytes);
+        Assert.Equal((ulong)new FileInfo(result.Artifact.InternalPath).Length, result.Artifact.SizeBytes);
+        Assert.Equal("FileSystem", result.Artifact.StorageProvider);
+        Assert.Equal("OCR_ARTIFACTS", result.Artifact.StorageRootKey);
+        Assert.Contains("/DOCUMENT_PROCESSING/0000000077/", result.Artifact.RelativePath);
+        Assert.True(File.Exists(result.Artifact.InternalPath));
         Assert.Single(repository.Artifacts);
+    }
+
+    [Fact]
+    public async Task TextChunkService_CreaChunksDeterministicos()
+    {
+        var repository = new InMemoryOcrTextChunkRepository();
+        var service = new OcrTextChunkService(
+            repository,
+            Options.Create(new RespuestaHistoricalOcrOptions
+            {
+                TextChunking = new OcrTextChunkOptions
+                {
+                    Enabled = true,
+                    MaxCharsPerChunk = 10,
+                    OverlapChars = 0
+                }
+            }),
+            NullLogger<OcrTextChunkService>.Instance);
+
+        var result = await service.ChunkAsync(77, 1, "0123456789ABCDEFGHIJ", "DA", "tester");
+
+        Assert.True(result.Success);
+        Assert.Equal(2, result.ChunkCount);
+        Assert.Equal(20, result.CoveredCharacters);
+        Assert.Equal("0123456789", repository.Chunks[0].ChunkText);
+        Assert.Equal("ABCDEFGHIJ", repository.Chunks[1].ChunkText);
+        Assert.Equal(0, repository.Chunks[0].ChunkIndex);
+        Assert.Equal(10, repository.Chunks[1].CharStart);
     }
 
     public void Dispose()
@@ -197,6 +231,23 @@ public sealed class OcrArtifactServicesTests : IDisposable
         };
     }
 
+    private RespuestaHistoricalOcrOptions BuildOptions()
+    {
+        return new RespuestaHistoricalOcrOptions
+        {
+            ArtifactsRootPath = _tempRoot,
+            ArtifactStorage = new OcrArtifactStorageOptions
+            {
+                Provider = "FileSystem",
+                RootKey = "OCR_ARTIFACTS",
+                RootPath = _tempRoot,
+                RelativeBasePath = "OCR",
+                CreateDirectories = true,
+                WriteManifest = true
+            }
+        };
+    }
+
     private sealed class InMemoryOcrArtifactRepository : IOcrArtifactRepository
     {
         public List<OcrArtifact> Artifacts { get; } = new();
@@ -211,6 +262,27 @@ public sealed class OcrArtifactServicesTests : IDisposable
         public Task<IReadOnlyList<OcrArtifact>> ListByJobAsync(long ocrJobId, string defaultDbAlias)
         {
             return Task.FromResult<IReadOnlyList<OcrArtifact>>(Artifacts.Where(a => a.OcrJobId == ocrJobId).ToList());
+        }
+    }
+
+    private sealed class InMemoryOcrTextChunkRepository : IOcrTextChunkRepository
+    {
+        public List<OcrTextChunk> Chunks { get; } = new();
+
+        public Task<IReadOnlyList<long>> CreateManyAsync(IReadOnlyList<OcrTextChunk> chunks, string defaultDbAlias, string usuario)
+        {
+            foreach (var chunk in chunks)
+            {
+                chunk.Id = Chunks.Count + 1;
+                Chunks.Add(chunk);
+            }
+
+            return Task.FromResult<IReadOnlyList<long>>(Chunks.Select(x => x.Id).ToList());
+        }
+
+        public Task<IReadOnlyList<OcrTextChunk>> ListByOcrJobAsync(long ocrJobId, string defaultDbAlias)
+        {
+            return Task.FromResult<IReadOnlyList<OcrTextChunk>>(Chunks.Where(x => x.OcrJobId == ocrJobId).ToList());
         }
     }
 }
