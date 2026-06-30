@@ -32,6 +32,23 @@ Regla central:
 - Integrados por API y orquestador.
 - Separados por implementacion, configuracion, tablas y responsabilidades.
 
+## Implementacion SCRUM-307
+
+SCRUM-307 agrega la primera integracion ejecutable entre Document Processing y OCR interno:
+
+- API comun: `POST /api/document-processing/jobs` y `GET /api/document-processing/jobs/{jobId}`.
+- Servicio comun: `IDocumentProcessingService`.
+- Persistencia comun: `ra_docproc_job`, `ra_docproc_artifact`, `ra_docproc_event`.
+- Procesador OCR interno: `IOcrDocumentProcessorAdapter`.
+- Cola OCR reutilizada: `IOcrJobQueueService` sobre `ra_ocr_job`.
+- Artefactos OCR: `plain_text` y `artifact_manifest` registrados en `ra_ocr_artifact` y reflejados en `ra_docproc_artifact`.
+- Chunks OCR: texto segmentado en `ra_ocr_text_chunk` para consultas reales por job sin cargar el archivo completo.
+- Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-307-servicio-ocr-integracion-e2e-documentacion/`.
+
+La API no expone OCR como recurso independiente. El cliente crea jobs Document Processing; el servicio decide si el archivo requiere OCR.
+
+Los clientes tampoco deben consumir rutas fisicas. El contrato comun expone estado y artefactos; la recuperacion interna usa `storage_provider`, `storage_root_key` y `relative_path` de `ra_ocr_artifact`.
+
 ## Relacion con documentos de arquitectura existentes
 
 Este documento queda como capa superior sobre:
@@ -93,6 +110,12 @@ El orquestador debe:
 6. Encolar o ejecutar el procesador especializado.
 
 Para OCR asincrono, SCRUM-306 define que el procesador especializado conserva detalle operativo en `ra_ocr_job` y no crea una cola paralela. Document Processing mantiene la orquestacion comun en `ra_docproc_job`; OCR solo toma y reporta sus jobs especializados mediante servicios internos.
+
+SCRUM-307 concreta este contrato: cuando el archivo es PDF o imagen, Document Processing crea `ra_docproc_job`, encola `ra_ocr_job` y guarda la referencia en `ra_docproc_job.processor_job_id`.
+
+La ejecucion sincronica OCR esta protegida por `RespuestaHistoricalContext:DocumentExtraction:Ocr:SyncExecution`. Si un consumidor interno envia `metadata.executionMode=sync` para un documento que supera `MaxSyncFileBytes`, Document Processing conserva el job en `queued`, registra `docproc_ocr_sync_bypassed` y retorna `jobId` para consulta posterior. Los documentos grandes no deben bloquear la solicitud de usuario.
+
+El procesamiento asincrono productivo queda controlado por `DocumentProcessing:OcrWorker`. El host registra `OcrWorkerHostedService` desde `AddDocumentProcessing`; si `Enabled=false`, el servicio queda inerte. Si `Enabled=true`, el runner consume `ra_ocr_job`, sincroniza el estado comun por `ra_docproc_job.processor_job_id`, refleja artefactos OCR en `ra_docproc_artifact` y registra eventos `docproc_ocr_worker_completed` o `docproc_ocr_worker_failed`.
 
 ## API propuesta
 
@@ -532,7 +555,7 @@ Los eventos comunes van en `ra_docproc_event`; los detalles tecnicos quedan en l
 ## Pendientes de diseno
 
 - Definir si `ra_docproc_job.processor_job_id` se mantiene polimorfico o si se agregan columnas separadas `ocr_job_id` y `office_job_id`.
-- Definir worker concreto: hosted service, Windows service, scheduler existente o cola externa.
+- Para SCRUM-307 el worker concreto opcional es `OcrWorkerHostedService`; tambien se permite scheduler externo dejando `DocumentProcessing:OcrWorker:Enabled=false`.
 - Definir perfiles de upload para no ampliar globalmente `StorageUpload.AllowedExtensions` sin control.
 - Definir resolver oficial para `stored-document` reutilizando servicios/repositorios existentes de almacenamiento documental.
 - Definir si el resultado `plain_text` se guarda como artefacto, campo en DB, o ambos.

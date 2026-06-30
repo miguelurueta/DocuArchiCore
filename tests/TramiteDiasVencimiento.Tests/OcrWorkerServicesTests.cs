@@ -258,6 +258,11 @@ public sealed class OcrWorkerServicesTests
                 .ToList());
         }
 
+        public Task<OcrJob?> GetByIdAsync(long ocrJobId, string defaultDbAlias)
+        {
+            return Task.FromResult(Jobs.FirstOrDefault(j => j.Id == ocrJobId));
+        }
+
         public Task<bool> TryStartAsync(OcrJob job, string defaultDbAlias, string usuario)
         {
             var current = Jobs.FirstOrDefault(j => j.Id == job.Id
