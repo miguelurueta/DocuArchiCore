@@ -30,21 +30,28 @@ WHERE id = @id
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
+Final integration PR: DocuArchiCore
 
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Repository | implementation | repo_build | none | Build repository and focused OCR worker repository consumers. |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | Build services and run focused OCR worker tests. |
+| 3 | DocuArchi.Api | implementation | repo_build | MiApp.Repository, MiApp.Services | Build API and run DI tests. |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository, MiApp.Services, DocuArchi.Api | OpenSpec strict validation, focused unit tests, E2E real in Tools/e2e-agent, architecture review evidence. |
+
+Traceability-only repos:
+
+| Repo | Reason |
+|---|---|
+| MiApp.DTOs | No public API/DTO contract is introduced in SCRUM-306. |
+| MiApp.Models | Reuses existing `OcrJob` and `OcrArtifact` persistence models; no table/model expansion. |
+| DocuArchiCore.Abstractions | No shared abstraction is required. |
+| DocuArchiCore.Web | No frontend implementation is required; documentation states no direct UI contract. |
+
+No public API is created. Consumption remains internal through Document Processing/OCR service composition; frontend-facing contracts stay deferred to the Document Processing API.

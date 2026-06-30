@@ -92,6 +92,8 @@ El orquestador debe:
 5. Crear job comun `ra_docproc_job`.
 6. Encolar o ejecutar el procesador especializado.
 
+Para OCR asincrono, SCRUM-306 define que el procesador especializado conserva detalle operativo en `ra_ocr_job` y no crea una cola paralela. Document Processing mantiene la orquestacion comun en `ra_docproc_job`; OCR solo toma y reporta sus jobs especializados mediante servicios internos.
+
 ## API propuesta
 
 Endpoints minimos:
