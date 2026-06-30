@@ -9,6 +9,8 @@ Permitir reconstruir como se resolvio el contexto de tipologias sin revisar SQL 
 | Evento | Nivel | Momento |
 |---|---|---|
 | `tipologias.context.resolve.start` | Information | Inicio de resolucion |
+| `tipologias.context.resolve.workflow.route_from_task.start` | Information | Inicio de resolucion de ruta workflow desde `idTareaWf` |
+| `tipologias.context.resolve.workflow.route_from_task.result` | Information | Resultado de `INICIO_TAREAS_WORKFLOW.Rutas_Workflow_id_Ruta` |
 | `tipologias.context.resolve.workflow.field` | Information | Campo tramite encontrado |
 | `tipologias.context.resolve.workflow.value` | Information | Valor de tramite leido |
 | `tipologias.context.resolve.external.tramite` | Information | Lookup externo por `tipo_tramite = 2` |
@@ -53,6 +55,8 @@ Permitir reconstruir como se resolvio el contexto de tipologias sin revisar SQL 
 |---|---|
 | `explicit-idTipoTramite` | Se recibio tramite directo |
 | `workflow-dat-adic-tar` | Se resolvio por tabla dinamica workflow |
+| `workflow-route-not-resolved` | La tarea workflow no resolvio ruta efectiva |
+| `workflow-route-mismatch` | La ruta enviada no coincide con la ruta real de la tarea |
 | `workflow-external-tramite` | Se resolvio por `nombre_tramite` externo |
 | `radicado-externo-expediente` | Se resolvio expediente por radicado externo |
 | `sii-cache-expediente` | Se resolvio expediente por SII/cache |

@@ -83,7 +83,7 @@ npm.cmd --prefix Tools/e2e-agent run test -- test/tipologiasContextoResolver.liv
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -92,12 +92,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR with finalIntegration=true.
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Repository | implementation | repo_build | none | Build and repository focal tests pass; DapperCrudEngine + QueryOptions preserved |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | Build and service/resolver focal tests pass; AppResponses error propagation validated |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository, MiApp.Services | OpenSpec strict validation, architecture-review.json passed, E2E live 0 skipped, final GitHub checks green |

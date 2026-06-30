@@ -18,12 +18,15 @@
 | Datos vivos insuficientes para E2E | Diagnostico real y evidencia en `summary.json` |
 | Duplicar fuentes de AlmacenamientoDocumental | Reutilizar provider RADICACION antes de crear SQL nuevo |
 | Romper frontend por metadata nueva | No cambiar DTO publico de respuesta |
+| Frontend no conoce `idRutaWf` | Resolver ruta desde `INICIO_TAREAS_WORKFLOW` usando `idTareaWf` |
+| Frontend envia `idRutaWf` incorrecto | Retornar `TIPDOC-WF-ROUTE-MISMATCH` y no consultar tabla dinamica |
 
 ## Deuda tecnica prohibida
 
 - Crear controller paralelo.
 - Registrar dependencias nuevas directamente en `Program.cs`.
 - Usar `IdTipoTramite = 0`.
+- Exigir `IdRutaWf` al frontend cuando existe `IdTareaWf`.
 - Usar Dapper directo nuevo.
 - Interpolar `NombreRutaWorkflow` sin helper central.
 - Retornar success con lista vacia cuando el contexto no fue resuelto.

@@ -119,6 +119,23 @@ async function runRequiredScenario(config, httpClient, token, name, query, requi
   return check;
 }
 
+async function runRequiredErrorScenario(config, httpClient, token, name, query, expectedCodes) {
+  const response = await callTipologias(config, httpClient, token, query);
+  const code = getCode(response.data);
+  const check = {
+    name,
+    status: response.statusCode === 400 && response.data?.success === false && expectedCodes.includes(code) ? 'passed' : 'failed',
+    query: maskQuery(query),
+    url: response.publicUrl,
+    httpStatus: response.statusCode,
+    success: response.data?.success,
+    code
+  };
+
+  assert.equal(check.status, 'passed', `${name} debe retornar error funcional real. Evidencia: ${JSON.stringify(check)}`);
+  return check;
+}
+
 function writeEvidence(evidence) {
   const outDir = path.resolve(__dirname, '..', 'reports', 'tipologias-contexto-resolver-live');
   fs.mkdirSync(outDir, { recursive: true });
@@ -144,13 +161,48 @@ test('SCRUM-304 E2E live resolver contexto tipologias externas', { skip: RUN_LIV
     config,
     httpClient,
     token,
-    'workflow-sin-idTipoTramite',
+    'workflow-sin-idTipoTramite-solo-idTareaWf',
+    {
+      contexto: 'WORKFLOW',
+      idTareaWf: process.env.TIPDOC_E2E_ID_TAREA_WF
+    },
+    ['idTareaWf']));
+
+  checks.push(await runRequiredScenario(
+    config,
+    httpClient,
+    token,
+    'workflow-sin-idTipoTramite-idRutaWf-cero',
+    {
+      contexto: 'WORKFLOW',
+      idTareaWf: process.env.TIPDOC_E2E_ID_TAREA_WF,
+      idRutaWf: 0
+    },
+    ['idTareaWf']));
+
+  checks.push(await runRequiredScenario(
+    config,
+    httpClient,
+    token,
+    'workflow-sin-idTipoTramite-idRutaWf-correcto',
     {
       contexto: 'WORKFLOW',
       idTareaWf: process.env.TIPDOC_E2E_ID_TAREA_WF,
       idRutaWf: process.env.TIPDOC_E2E_ID_RUTA_WF
     },
     ['idTareaWf', 'idRutaWf']));
+
+  checks.push(await runRequiredErrorScenario(
+    config,
+    httpClient,
+    token,
+    'workflow-ruta-inconsistente',
+    {
+      contexto: 'WORKFLOW',
+      idTareaWf: process.env.TIPDOC_E2E_ID_TAREA_WF,
+      idRutaWf: process.env.TIPDOC_E2E_ID_RUTA_WF_INVALID || 999999
+    },
+    ['TIPDOC-WF-ROUTE-MISMATCH']));
 
   checks.push(await runRequiredScenario(
     config,
@@ -175,16 +227,13 @@ test('SCRUM-304 E2E live resolver contexto tipologias externas', { skip: RUN_LIV
     },
     ['matricula', 'nombreGabinete']));
 
-  const errorResponse = await callTipologias(config, httpClient, token, { contexto: 'WORKFLOW' });
-  checks.push({
-    name: 'error-controlado-workflow-sin-datos',
-    status: errorResponse.statusCode === 400 && getCode(errorResponse.data) === 'TIPDOC-CTX-NOT-RESOLVED' ? 'passed' : 'failed',
-    query: { contexto: 'WORKFLOW' },
-    url: errorResponse.publicUrl,
-    httpStatus: errorResponse.statusCode,
-    success: errorResponse.data?.success,
-    code: getCode(errorResponse.data)
-  });
+  checks.push(await runRequiredErrorScenario(
+    config,
+    httpClient,
+    token,
+    'error-controlado-workflow-sin-datos',
+    { contexto: 'WORKFLOW' },
+    ['TIPDOC-CTX-NOT-RESOLVED']));
 
   const evidence = {
     status: checks.every((check) => check.status === 'passed') ? 'passed' : 'failed',

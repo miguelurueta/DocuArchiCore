@@ -10,9 +10,24 @@ namespace TramiteDiasVencimiento.Tests;
 public sealed class ContextoTipologiaResolverServiceTests
 {
     [Fact]
+    public void NoResuelto_ConErrorCode_ConservaMotivo()
+    {
+        var result = ContextoTipologiaResuelto.NoResuelto(
+            "WORKFLOW",
+            TipologiasDocumentalesErrorCatalog.WorkflowRouteMismatch,
+            "idRutaWf");
+
+        Assert.False(result.Resuelto);
+        Assert.Equal(TipologiasDocumentalesErrorCatalog.WorkflowRouteMismatch, result.ErrorCode);
+        Assert.Equal("idRutaWf", result.ErrorField);
+    }
+
+    [Fact]
     public async Task ResolverAsync_WorkflowSinIdTipoTramite_ResuelveDesdeTablaDinamica()
     {
         var repository = new Mock<IContextoTipologiaResolverRepository>();
+        repository.Setup(r => r.SolicitaIdRutaWorkflowPorTareaAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()))
+            .ReturnsAsync(7);
         repository.Setup(r => r.SolicitaNombreCampoTramiteRutaAsync(7, "WF", "req-1"))
             .ReturnsAsync("TRAMITE");
         repository.Setup(r => r.SolicitaNombreRutaWorkflowAsync(7, "WF", "req-1"))
@@ -43,11 +58,15 @@ public sealed class ContextoTipologiaResolverServiceTests
     }
 
     [Fact]
-    public async Task ResolverAsync_WorkflowConNombreRutaLegacy_NoConsultaNombreRuta()
+    public async Task ResolverAsync_WorkflowSinIdRuta_ResuelveRutaDesdeTarea()
     {
         var repository = new Mock<IContextoTipologiaResolverRepository>();
+        repository.Setup(r => r.SolicitaIdRutaWorkflowPorTareaAsync(123, "WF", "req-1"))
+            .ReturnsAsync(7);
         repository.Setup(r => r.SolicitaNombreCampoTramiteRutaAsync(7, "WF", "req-1"))
             .ReturnsAsync("TRAMITE");
+        repository.Setup(r => r.SolicitaNombreRutaWorkflowAsync(7, "WF", "req-1"))
+            .ReturnsAsync("PQRS");
         repository.Setup(r => r.SolicitaNombreTramiteWorkflowAsync(123, "PQRS", "TRAMITE", "WF", "req-1"))
             .ReturnsAsync("Solicitud externa");
         repository.Setup(r => r.SolicitaIdTipoTramitePorDescripcionAsync("Solicitud externa", "DA", "req-1"))
@@ -59,9 +78,7 @@ public sealed class ContextoTipologiaResolverServiceTests
             new SolicitaListaTipologiasDocumentalesRequest
             {
                 Contexto = "WORKFLOW",
-                IdTareaWf = 123,
-                IdRutaWf = 7,
-                NombreRutaWorkflow = "PQRS"
+                IdTareaWf = 123
             },
             "WORKFLOW",
             "DA",
@@ -69,13 +86,16 @@ public sealed class ContextoTipologiaResolverServiceTests
             "req-1");
 
         Assert.True(result.Resuelto);
-        repository.Verify(r => r.SolicitaNombreRutaWorkflowAsync(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+        Assert.Equal(7, result.IdRutaWf);
+        repository.Verify(r => r.SolicitaIdRutaWorkflowPorTareaAsync(123, "WF", "req-1"), Times.Once);
     }
 
     [Fact]
     public async Task ResolverAsync_WorkflowDescripcionNoResuelve_IntentaTramiteExterno()
     {
         var repository = new Mock<IContextoTipologiaResolverRepository>();
+        repository.Setup(r => r.SolicitaIdRutaWorkflowPorTareaAsync(123, "WF", "req-1"))
+            .ReturnsAsync(7);
         repository.Setup(r => r.SolicitaNombreCampoTramiteRutaAsync(7, "WF", "req-1"))
             .ReturnsAsync("TRAMITE");
         repository.Setup(r => r.SolicitaNombreRutaWorkflowAsync(7, "WF", "req-1"))
@@ -104,6 +124,121 @@ public sealed class ContextoTipologiaResolverServiceTests
         Assert.True(result.Resuelto);
         Assert.Equal(77, result.IdTipoTramite);
         Assert.Equal("workflow-external-tramite", result.FuenteResolucion);
+    }
+
+    [Fact]
+    public async Task ResolverAsync_WorkflowIdRutaCero_ResuelveRutaDesdeTarea()
+    {
+        var repository = new Mock<IContextoTipologiaResolverRepository>();
+        repository.Setup(r => r.SolicitaIdRutaWorkflowPorTareaAsync(123, "WF", "req-1"))
+            .ReturnsAsync(7);
+        repository.Setup(r => r.SolicitaNombreCampoTramiteRutaAsync(7, "WF", "req-1"))
+            .ReturnsAsync("TRAMITE");
+        repository.Setup(r => r.SolicitaNombreRutaWorkflowAsync(7, "WF", "req-1"))
+            .ReturnsAsync("PQRS");
+        repository.Setup(r => r.SolicitaNombreTramiteWorkflowAsync(123, "PQRS", "TRAMITE", "WF", "req-1"))
+            .ReturnsAsync("Solicitud externa");
+        repository.Setup(r => r.SolicitaIdTipoTramitePorDescripcionAsync("Solicitud externa", "DA", "req-1"))
+            .ReturnsAsync(55);
+
+        var service = BuildService(repository.Object);
+
+        var result = await service.ResolverAsync(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "WORKFLOW",
+                IdTareaWf = 123,
+                IdRutaWf = 0
+            },
+            "WORKFLOW",
+            "DA",
+            "WF",
+            "req-1");
+
+        Assert.True(result.Resuelto);
+        Assert.Equal(7, result.IdRutaWf);
+        Assert.Equal(55, result.IdTipoTramite);
+    }
+
+    [Fact]
+    public async Task ResolverAsync_WorkflowRutaEnviadaNoCoincide_RetornaMismatch()
+    {
+        var repository = new Mock<IContextoTipologiaResolverRepository>();
+        repository.Setup(r => r.SolicitaIdRutaWorkflowPorTareaAsync(123, "WF", "req-1"))
+            .ReturnsAsync(7);
+
+        var service = BuildService(repository.Object);
+
+        var result = await service.ResolverAsync(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "WORKFLOW",
+                IdTareaWf = 123,
+                IdRutaWf = 99
+            },
+            "WORKFLOW",
+            "DA",
+            "WF",
+            "req-1");
+
+        Assert.False(result.Resuelto);
+        repository.Verify(r => r.SolicitaIdRutaWorkflowPorTareaAsync(123, "WF", "req-1"), Times.Once);
+        Assert.Equal("workflow-route-mismatch", result.FuenteResolucion);
+        Assert.Equal(TipologiasDocumentalesErrorCatalog.WorkflowRouteMismatch, result.ErrorCode);
+        Assert.Equal("idRutaWf", result.ErrorField);
+        repository.Verify(r => r.SolicitaNombreCampoTramiteRutaAsync(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ResolverAsync_WorkflowTareaSinRuta_RetornaRouteNotResolved()
+    {
+        var repository = new Mock<IContextoTipologiaResolverRepository>();
+        repository.Setup(r => r.SolicitaIdRutaWorkflowPorTareaAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()))
+            .ReturnsAsync((int?)null);
+
+        var service = BuildService(repository.Object);
+
+        var result = await service.ResolverAsync(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "WORKFLOW",
+                IdTareaWf = 123
+            },
+            "WORKFLOW",
+            "DA",
+            "WF",
+            "req-1");
+
+        Assert.False(result.Resuelto);
+        repository.Verify(r => r.SolicitaIdRutaWorkflowPorTareaAsync(123, "WF", "req-1"), Times.Once);
+        repository.Verify(r => r.SolicitaNombreCampoTramiteRutaAsync(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+        Assert.Equal("workflow-route-not-resolved", result.FuenteResolucion);
+        Assert.Equal(TipologiasDocumentalesErrorCatalog.WorkflowRouteNotResolved, result.ErrorCode);
+        Assert.Equal("idTareaWf", result.ErrorField);
+    }
+
+    [Fact]
+    public async Task ResolverAsync_WorkflowIdTipoTramiteDirecto_NoConsultaRutaPorTarea()
+    {
+        var repository = new Mock<IContextoTipologiaResolverRepository>();
+        var service = BuildService(repository.Object);
+
+        var result = await service.ResolverAsync(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "WORKFLOW",
+                IdTipoTramite = 55,
+                IdTareaWf = 123
+            },
+            "WORKFLOW",
+            "DA",
+            "WF",
+            "req-1");
+
+        Assert.True(result.Resuelto);
+        Assert.Equal(55, result.IdTipoTramite);
+        Assert.Equal("explicit-idTipoTramite", result.FuenteResolucion);
+        repository.Verify(r => r.SolicitaIdRutaWorkflowPorTareaAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
     }
 
     [Fact]

@@ -82,8 +82,8 @@ No enviar valores legacy como:
 | `contexto` | string | Siempre | Debe ser canonico |
 | `idTipoTramite` | number | Cuando el tramite ya es conocido | Enviar solo si es mayor a cero |
 | `tipoPlantillaTramite` | string | Radicacion/workflow directo | Mantener valor del flujo actual |
-| `idTareaWf` | number | Workflow sin `idTipoTramite` | Enviar con `idRutaWf` |
-| `idRutaWf` | number | Workflow sin `idTipoTramite` | Enviar con `idTareaWf` |
+| `idTareaWf` | number | Workflow sin `idTipoTramite` | Enviar como dato minimo del workflow |
+| `idRutaWf` | number | Workflow sin `idTipoTramite` | Opcional. No es fuente de verdad; si llega `null` o `0`, backend lo resuelve desde `idTareaWf` |
 | `radicadoExterno` | string | Radicado externo/integracion | No enviar vacio |
 | `matricula` | string | Consulta SII/cache | Enviar con `nombreGabinete` |
 | `nombreGabinete` | string | Consulta SII/cache | Enviar con `matricula` |
@@ -91,7 +91,7 @@ No enviar valores legacy como:
 | `idSerie` | number | Consulta por serie TRD | Enviar solo si es mayor a cero |
 | `idSubSerie` | number | Consulta por subserie TRD | Enviar solo si es mayor a cero |
 
-El frontend no envia `nombreRutaWorkflow`. Backend obtiene ese valor con `idRutaWf`.
+El frontend no envia `nombreRutaWorkflow`. Backend obtiene ese valor con la ruta efectiva resuelta desde `idTareaWf`.
 
 ## Decision De Consumo Por Pantalla
 
@@ -99,7 +99,7 @@ El frontend no envia `nombreRutaWorkflow`. Backend obtiene ese valor con `idRuta
 |---|---|
 | Radicacion con tramite conocido | `contexto=RADICACION&idTipoTramite={id}&tipoPlantillaTramite={tipo}` |
 | Workflow con tramite conocido | `contexto=WORKFLOW&idTipoTramite={id}&tipoPlantillaTramite={tipo}` |
-| Workflow sin tramite conocido | `contexto=WORKFLOW&idTareaWf={idTarea}&idRutaWf={idRuta}` |
+| Workflow sin tramite conocido | `contexto=WORKFLOW&idTareaWf={idTarea}` |
 | Radicado externo | `contexto=RADICACION&radicadoExterno={radicado}` |
 | SII/cache | `contexto=RADICACION&matricula={matricula}&nombreGabinete={gabinete}` |
 | Expediente conocido | `contexto=PRODUCCION&idExpediente={id}` |
@@ -111,7 +111,7 @@ El frontend no envia `nombreRutaWorkflow`. Backend obtiene ese valor con `idRuta
 Regla practica:
 
 - Si existe `idTipoTramite > 0`, usar consumo directo.
-- Si no existe `idTipoTramite` en workflow, usar `idTareaWf` e `idRutaWf`.
+- Si no existe `idTipoTramite` en workflow, usar `idTareaWf`. No depender de `idRutaWf` en frontend.
 - Si el origen es una integracion externa, preferir `radicadoExterno`.
 - Si el origen es SII, usar `matricula` y `nombreGabinete`.
 - Si el origen es migracion y existen `idSerie` e `idSubSerie`, enviar `idSubSerie`.
@@ -153,7 +153,7 @@ Uso UI:
 ### WORKFLOW sin `idTipoTramite`
 
 ```http
-GET /api/gestor-documental/tipologias-documentales?contexto=WORKFLOW&idTareaWf=156&idRutaWf=9
+GET /api/gestor-documental/tipologias-documentales?contexto=WORKFLOW&idTareaWf=156
 Authorization: Bearer <token>
 ```
 
@@ -169,8 +169,56 @@ Respuesta E2E real:
 Uso UI:
 
 - La pantalla no necesita calcular ni conocer `idTipoTramite`.
-- Debe conservar y enviar los datos de workflow.
+- Debe enviar `idTareaWf`.
+- No debe calcular ni depender de `idRutaWf`.
 - Si retorna `success=true`, poblar dropdown con `data`.
+
+### WORKFLOW con `idRutaWf=0`
+
+```http
+GET /api/gestor-documental/tipologias-documentales?contexto=WORKFLOW&idTareaWf=156&idRutaWf=0
+Authorization: Bearer <token>
+```
+
+Uso UI:
+
+- Este consumo es equivalente a omitir `idRutaWf`.
+- Backend resuelve la ruta desde la tarea.
+
+### WORKFLOW con `idRutaWf` disponible
+
+```http
+GET /api/gestor-documental/tipologias-documentales?contexto=WORKFLOW&idTareaWf=156&idRutaWf=9
+Authorization: Bearer <token>
+```
+
+Uso UI:
+
+- Solo enviarlo si la pantalla ya lo tiene.
+- Backend lo valida contra la ruta real de la tarea.
+- Si no coincide, retorna error funcional.
+
+### WORKFLOW con ruta inconsistente
+
+```http
+GET /api/gestor-documental/tipologias-documentales?contexto=WORKFLOW&idTareaWf=156&idRutaWf=999999
+Authorization: Bearer <token>
+```
+
+Respuesta esperada:
+
+```json
+{
+  "success": false,
+  "errors": [
+    {
+      "code": "TIPDOC-WF-ROUTE-MISMATCH",
+      "field": "idRutaWf",
+      "userMessage": "La ruta workflow enviada no corresponde a la tarea workflow"
+    }
+  ]
+}
+```
 
 ### Radicado externo
 
@@ -413,6 +461,8 @@ Uso UI:
 | Codigo/condicion | Mensaje UI sugerido | Accion |
 |---|---|---|
 | `TIPDOC-CTX-NOT-RESOLVED` | No fue posible resolver el contexto documental para consultar tipologias. | Pedir completar datos del tramite, workflow o expediente |
+| `TIPDOC-WF-ROUTE-NOT-RESOLVED` | No fue posible resolver la ruta workflow desde la tarea. | Validar que la tarea exista y tenga ruta asociada |
+| `TIPDOC-WF-ROUTE-MISMATCH` | La ruta workflow enviada no corresponde a la tarea workflow. | No enviar `idRutaWf` desde frontend o corregir el origen del dato |
 | Contexto invalido | El contexto de tipologias no es valido. | Revisar la pantalla que construye la consulta |
 | `idTipoTramite=0` | El tipo de tramite no es valido. | No enviar cero; esperar un id real o usar datos de resolucion |
 | Sesion sin alias | No fue posible validar la sesion para consultar tipologias. | Renovar sesion |
@@ -472,7 +522,7 @@ export function toDropdownOptions(response: TipologiasResponse): TipologiaOption
 - Usar solo contextos canonicos.
 - Enviar `Authorization: Bearer <token>`.
 - No enviar ids en cero o negativos.
-- En workflow sin tramite, enviar solo `idTareaWf` e `idRutaWf`.
+- En workflow sin tramite, enviar `idTareaWf`; `idRutaWf` es opcional y no debe ser requisito de UI.
 - En SII/cache, enviar ambos campos: `matricula`, `nombreGabinete`.
 - En produccion, enviar `contexto=PRODUCCION` con `idExpediente`.
 - En TRD serie, enviar `contexto=TRD_SERIE` con `idSerie`.

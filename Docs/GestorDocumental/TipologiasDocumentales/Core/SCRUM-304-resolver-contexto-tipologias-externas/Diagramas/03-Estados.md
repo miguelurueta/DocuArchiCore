@@ -5,12 +5,15 @@ stateDiagram-v2
     [*] --> Recibido
     Recibido --> ValidandoContexto
     ValidandoContexto --> Directo: ids positivos
-    ValidandoContexto --> ResolviendoWorkflow: IdTareaWf + IdRutaWf
+    ValidandoContexto --> ResolviendoWorkflow: IdTareaWf
     ValidandoContexto --> ResolviendoExterno: RadicadoExterno
     ValidandoContexto --> ResolviendoSii: Matricula + NombreGabinete
     Directo --> ConsultandoTipologias
-    ResolviendoWorkflow --> ConsultandoTipologias: IdTipoTramite resuelto
-    ResolviendoWorkflow --> ResolviendoExterno: tramite no resuelto
+    ResolviendoWorkflow --> ResolviendoRutaWorkflow: IdRutaWf omitido/cero/hint
+    ResolviendoRutaWorkflow --> ErrorFuncional: ruta no resuelta
+    ResolviendoRutaWorkflow --> ErrorFuncional: ruta enviada no coincide
+    ResolviendoRutaWorkflow --> ConsultandoTipologias: IdTipoTramite resuelto
+    ResolviendoRutaWorkflow --> ResolviendoExterno: tramite no resuelto
     ResolviendoExterno --> ConsultandoTipologias: IdExpediente resuelto
     ResolviendoExterno --> ResolviendoSii: expediente no resuelto
     ResolviendoSii --> ConsultandoTipologias: IdExpediente resuelto

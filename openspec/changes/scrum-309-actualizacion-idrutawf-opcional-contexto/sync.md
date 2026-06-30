@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-309`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/406 | pending | in_review |
+| DocuArchi.Api | yes | no_code_change | controller existente conserva ruta y contrato; validado por build | n/a | n/a | n/a | validated |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central, pruebas, E2E y documentacion | done | https://github.com/miguelurueta/DocuArchiCore/pull/406 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | no_code_change | `IdRutaWf` ya es nullable; no requiere diff | n/a | n/a | n/a | validated |
+| MiApp.Services | yes | implementation_required | resolver workflow, errores funcionales y propagacion AppResponses | done | pending | pending | implemented |
+| MiApp.Repository | yes | implementation_required | lookup de ruta por tarea con DapperCrudEngine + QueryOptions | done | pending | pending | implemented |
+| MiApp.Models | yes | no_code_change | no requiere modelo nuevo | n/a | n/a | n/a | validated |
 
 ## Operating Rule
 
