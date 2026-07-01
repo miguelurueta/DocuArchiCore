@@ -60,6 +60,7 @@ Reglas obligatorias:
 
 - No crear endpoint publico Office separado.
 - No implementar subida por chunks en Office; debe reutilizar la capacidad existente de almacenamiento/Document Processing.
+- Si Office genera texto, debe persistirlo homologado a OCR: archivo fisico interno `plain_text.txt`, metadata en `ra_office_artifact`, chunks de texto en `ra_office_text_chunk` y reflection a `ra_docproc_artifact`.
 - No obligar a re-subir documentos ya almacenados.
 - No invocar OCR si Office entrega texto valido.
 - No usar permisos hardcodeados ni claims simulados.
@@ -94,7 +95,7 @@ Integrar Office como procesador interno de Document Processing, soportando tempo
 
 ## RESTRICCIONES CRITICAS
 - No crear endpoint publico Office separado.
-- No subir chunks desde Office.
+- No subir chunks de archivo desde Office.
 - No obligar a re-subir documentos almacenados.
 - No invocar OCR si Office entrega texto valido.
 - No usar permisos hardcodeados.
@@ -161,6 +162,7 @@ Debe:
 - invocar `IOfficeExtractionService` o `IOfficeJobQueueService`;
 - mapear estado Office a estado comun;
 - reflejar artefactos Office en `ra_docproc_artifact`;
+- conservar chunks especializados de texto en `ra_office_text_chunk` cuando el artefacto sea `plain_text`;
 - devolver errores estandarizados.
 
 ## MATRIZ DE ROUTING POR EXTENSION
@@ -190,7 +192,7 @@ Regla: si el archivo es Office y la extraccion entrega texto valido, no invocar 
 ### `temporary-upload`
 
 - Reutilizar la API/capa existente de almacenamiento por chunks.
-- Office no recibe chunks.
+- Office no recibe chunks de subida; recibe la ruta final segura del archivo ensamblado.
 - Document Processing debe resolver ruta final segura del archivo ensamblado.
 - Validar ownership/permisos antes de procesar.
 
@@ -226,6 +228,8 @@ Regla: no marcar `ra_docproc_job.ready` si Office termino en `failed`, `low_qual
 ## REFLEJO DE ARTEFACTOS
 
 Office debe reflejar artefactos relevantes en `ra_docproc_artifact` sin exponer rutas fisicas.
+
+El texto extraido se conserva en dos niveles: archivo fisico interno `plain_text.txt` registrado en `ra_office_artifact`, y chunks especializados en `ra_office_text_chunk` para lectura incremental o indexacion. `ra_docproc_artifact` solo refleja el descriptor comun; no debe duplicar chunks ni exponer rutas fisicas.
 
 Mapeo minimo:
 
@@ -284,6 +288,7 @@ Pruebas unitarias/focales minimas:
 - `OfficeDocumentProcessorAdapter` crea/enlaza `ra_office_job` con `ra_docproc_job`.
 - matriz de estados Office -> Document Processing.
 - reflejo de `ra_office_artifact` en `ra_docproc_artifact`.
+- persistencia de `ra_office_text_chunk` para `plain_text` sin usar `ra_ocr_text_chunk`.
 - caso negativo `unsupported`.
 - caso negativo `converter_unavailable`.
 - DI registra adapter/procesador Office sin registros sueltos en `Program.cs`.
@@ -315,8 +320,8 @@ E2E real obligatorio con base de datos, archivo real y permisos reales:
 
 1. Usar flujo existente de upload/chunk para dejar archivo ensamblado.
 2. Invocar Document Processing sobre el upload final.
-3. Validar que Office no recibe chunks.
-4. Validar job comun, job Office y artefactos.
+3. Validar que Office no recibe chunks de subida.
+4. Validar job comun, job Office, artefactos y chunks de texto si se genero `plain_text`.
 
 ### Caso 4: negativo controlado
 
@@ -333,6 +338,7 @@ Validaciones SQL minimas:
 - `ra_office_job` creado/enlazado con `ra_docproc_job` o metadata equivalente.
 - `ra_docproc_artifact` refleja artefactos relevantes.
 - `ra_office_artifact` conserva detalle especializado.
+- `ra_office_text_chunk` conserva chunks del texto Office con indices, hashes y rangos coherentes.
 - `operationId` y `stableSourceId` consistentes entre tablas.
 - no hay permisos hardcodeados ni contenido documental completo en logs.
 
