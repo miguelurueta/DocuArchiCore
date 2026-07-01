@@ -1,0 +1,52 @@
+{
+  "scrum": "SCRUM-308",
+  "change": "scrum-308-servicio-ocr-interno-chunks",
+  "reviewedBy": "Codex",
+  "head": "5d7763285dd6683991df6c2020fbdb33d4023cdb",
+  "status": "approved",
+  "reviewedAt": "2026-06-30",
+  "scope": [
+    "MiApp.Models/Models/DocumentProcessing/Ocr/OcrTextReadModels.cs",
+    "MiApp.Services/Service/DocumentProcessing/Ocr/Artifacts/DocumentProcessingOcrTextReadService.cs",
+    "MiApp.Repository/Repositorio/DocumentProcessing/Ocr/Configuration/OcrConfigurationRepository.cs",
+    "DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+    "DocuArchi.Api/Infrastructure/DependencyInjection/RespuestaHistoricalContextServiceCollectionExtensions.cs",
+    "DocuArchiCore/tests/TramiteDiasVencimiento.Tests",
+    "DocuArchiCore/Tools/e2e-agent/test/scrum308DocumentProcessingOcrTextRead.e2e.test.js",
+    "DocuArchiCore/Docs/DocumentProcessing/Ocr/Core/SCRUM-308-consumo-interno-texto-chunks-ocr"
+  ],
+  "rules": {
+    "noPublicOcrApi": "passed",
+    "dapperCrudEngineQueryOptions": "passed",
+    "noGroupConcat": "passed",
+    "modularDi": "passed",
+    "noProgramCsRegistration": "passed",
+    "noAbsolutePathInContract": "passed",
+    "observabilityWithoutOcrContent": "passed",
+    "technicalDocumentation": "passed",
+    "e2eWithoutSkippedTests": "passed"
+  },
+  "commands": [
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~DocumentProcessingOcrTextReadServiceTests|FullyQualifiedName~OcrDependencyInjectionTests|FullyQualifiedName~OcrArtifactServicesTests\"",
+      "result": "passed",
+      "summary": "21 passed, 0 failed, 0 skipped"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum308DocumentProcessingOcrTextRead.e2e.test.js",
+      "result": "passed",
+      "summary": "1 passed, 0 failed, 0 skipped"
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln",
+      "result": "passed",
+      "summary": "0 errors, existing warnings only"
+    },
+    {
+      "command": "openspec.cmd validate scrum-308-servicio-ocr-interno-chunks --strict",
+      "result": "passed",
+      "summary": "Change is valid"
+    }
+  ],
+  "findings": []
+}

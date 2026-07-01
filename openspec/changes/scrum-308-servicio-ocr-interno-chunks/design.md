@@ -98,7 +98,7 @@ GET /api/document-processing/jobs/{jobId}/ocr/chunks?page=1&pageSize=20 Estos en
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -107,12 +107,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR validates OpenSpec, tests, docs and E2E evidence after satellite PRs are available.
 
-Full reconstruct policy: pending
+Full reconstruct policy: full_reconstruct required before archive; publish validated locally with build, focal tests, E2E and OpenSpec strict validation.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation_required | build_and_tests | none | Models contract compiles and tests pass. |
+| 2 | MiApp.Repository | implementation_required | build_and_tests | MiApp.Models | Repository uses DapperCrudEngine + QueryOptions and no GROUP_CONCAT. |
+| 3 | MiApp.Services | implementation_required | build_and_tests | MiApp.Models, MiApp.Repository | Internal service tests pass. |
+| 4 | DocuArchi.Api | implementation_required | build_and_tests | MiApp.Services, MiApp.Repository | DI tests pass; no Program.cs registration and no public OCR API. |
+| 5 | DocuArchiCore | implementation_required | full_reconstruct | all satellites | OpenSpec strict, docs, E2E and architecture review evidence pass. |

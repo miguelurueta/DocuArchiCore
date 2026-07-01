@@ -104,3 +104,12 @@
   - `MaxSyncDurationSeconds`: limite operativo documentado para perfiles sincronicos.
 - Retorno: no aplica; es configuracion enlazada desde `RespuestaHistoricalContext:DocumentExtraction:Ocr:SyncExecution`.
 - Errores/eventos relacionados: `docproc_ocr_sync_bypassed`.
+## Extension SCRUM-308
+
+SCRUM-308 no modifica la creacion de jobs de SCRUM-307. Agrega un consumidor interno posterior al procesamiento:
+
+- `IDocumentProcessingOcrTextReadService.GetFullTextAsync` recupera el `plain_text.txt` producido por SCRUM-307.
+- `IDocumentProcessingOcrTextReadService.GetChunksAsync` pagina `ra_ocr_text_chunk`.
+- `IDocumentProcessingOcrTextReadService.ReconstructTextFromChunksAsync` reconstruye texto como fallback sin `GROUP_CONCAT`.
+
+Documentacion detallada: `Docs/DocumentProcessing/Ocr/Core/SCRUM-308-consumo-interno-texto-chunks-ocr/`.

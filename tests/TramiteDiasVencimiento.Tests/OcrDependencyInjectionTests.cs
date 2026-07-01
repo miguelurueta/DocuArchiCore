@@ -38,11 +38,20 @@ public sealed class OcrDependencyInjectionTests
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrArtifactRepository)
             && d.ImplementationType == typeof(OcrArtifactRepository)
             && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrTextChunkRepository)
+            && d.ImplementationType == typeof(OcrTextChunkRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrConfigurationResolver)
             && d.ImplementationType == typeof(OcrConfigurationResolver)
             && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrArtifactStore)
             && d.ImplementationType == typeof(OcrArtifactStore)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrTextChunkService)
+            && d.ImplementationType == typeof(OcrTextChunkService)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingOcrTextReadService)
+            && d.ImplementationType == typeof(DocumentProcessingOcrTextReadService)
             && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrPdfaValidator)
             && d.ImplementationType == typeof(OcrPdfaValidator)
@@ -78,6 +87,12 @@ public sealed class OcrDependencyInjectionTests
         Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingRepository)
             && d.ImplementationType == typeof(DocumentProcessingRepository)
             && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrArtifactRepository)
+            && d.ImplementationType == typeof(OcrArtifactRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOcrTextChunkRepository)
+            && d.ImplementationType == typeof(OcrTextChunkRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingService)
             && d.ImplementationType == typeof(DocumentProcessingService)
             && d.Lifetime == ServiceLifetime.Scoped);
@@ -92,6 +107,9 @@ public sealed class OcrDependencyInjectionTests
             && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingStoredDocumentResolver)
             && d.ImplementationType == typeof(NotConfiguredStoredDocumentResolver)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingOcrTextReadService)
+            && d.ImplementationType == typeof(DocumentProcessingOcrTextReadService)
             && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrDocumentProcessorAdapter)
             && d.ImplementationType == typeof(OcrDocumentProcessorAdapter)
