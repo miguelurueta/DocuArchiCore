@@ -44,11 +44,11 @@
 
 ## 7. Revision Arquitectonica Antes De Publish
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.1 Ejecutar revision contra backend-architecture-review.
+- [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
+- [x] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
