@@ -107,16 +107,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: DocuArchiCore coordinator PR validates OpenSpec, tests, docs and E2E evidence after satellite PRs are available.
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: full_reconstruct required before archive; publish validated locally with build, focal tests, E2E and OpenSpec strict validation.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Models | implementation_required | build_and_tests | none | Models contract compiles and tests pass. |
-| 2 | MiApp.Repository | implementation_required | build_and_tests | MiApp.Models | Repository uses DapperCrudEngine + QueryOptions and no GROUP_CONCAT. |
-| 3 | MiApp.Services | implementation_required | build_and_tests | MiApp.Models, MiApp.Repository | Internal service tests pass. |
-| 4 | DocuArchi.Api | implementation_required | build_and_tests | MiApp.Services, MiApp.Repository | DI tests pass; no Program.cs registration and no public OCR API. |
-| 5 | DocuArchiCore | implementation_required | full_reconstruct | all satellites | OpenSpec strict, docs, E2E and architecture review evidence pass. |
+| 1 | MiApp.Models | implementation | repo_build | none | Models contract compiles and tests pass. |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | Repository uses DapperCrudEngine + QueryOptions and no GROUP_CONCAT. |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.Repository | Internal service tests pass. |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.Services, MiApp.Repository | DI tests pass; no Program.cs registration and no public OCR API. |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | all satellites | OpenSpec strict, docs, E2E and architecture review evidence pass. |
