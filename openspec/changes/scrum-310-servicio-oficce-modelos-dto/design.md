@@ -35,15 +35,15 @@ Allowed values:
 
 Final integration PR: DocuArchiCore
 
-Full reconstruct policy: required before merge; validated with `dotnet build DocuArchiCore.sln` and focal tests for Office configuration/DI.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Models | implementation_required | repo_build | none | models compile |
-| 2 | MiApp.DTOs | implementation_required | repo_build | none | DTOs compile |
-| 3 | MiApp.Repository | implementation_required | repo_build | MiApp.Models | repositories compile and use QueryOptions |
-| 4 | MiApp.Services | implementation_required | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | resolver tests pass |
-| 5 | DocuArchi.Api | implementation_required | repo_build | MiApp.Services, MiApp.Repository | DI tests pass |
+| 1 | MiApp.Models | implementation | repo_build | none | models compile |
+| 2 | MiApp.DTOs | implementation | repo_build | none | DTOs compile |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | repositories compile and use QueryOptions |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | resolver tests pass |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.Services, MiApp.Repository | DI tests pass |
 | 6 | DocuArchiCore | final_integration | full_reconstruct | all previous repos | OpenSpec valid, solution build, focal tests pass |
