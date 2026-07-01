@@ -88,7 +88,7 @@ Arquitecto senior .NET/MySQL especializado en extraccion documental Office, conf
 Arquitectura base: Docs/Architecture/ServicioDocumentProcessing/README.md y Docs/Architecture/ServicioOfficeExtraction/README.md. Office Extraction es servicio interno, no API publica principal.
 
 ## OBJETIVO
-Implementar modelo ra_office_ para motores, perfiles, jobs y artefactos Office, con repositorios y resolver de configuracion.
+Implementar modelo ra_office_ para motores, perfiles, jobs, artefactos y chunks de texto Office, con repositorios y resolver de configuracion.
 
 ## RESTRICCIONES CRITICAS
 - No crear API publica Office.
@@ -120,6 +120,7 @@ Modelos minimos:
 - `OfficeProfileConfig`
 - `OfficeJob`
 - `OfficeArtifact`
+- `OfficeTextChunk`
 
 #### `OfficeEngineConfig`
 
@@ -207,13 +208,36 @@ Campos esperados:
 - `long OfficeJobId`
 - `string ArtifactType`
 - `string ArtifactPath`
+- `string? StorageProvider`
+- `string? StorageRootKey`
+- `string? RelativePath`
 - `string? ArtifactHash`
 - `ulong? SizeBytes`
 - `string? MimeType`
 - `string RetentionPolicy`
 - `DateTime CreatedAt`
 
-Responsabilidad: dejar lista la trazabilidad de artefactos Office para prompts posteriores. Este prompt no debe generar artefactos reales.
+Responsabilidad: dejar lista la trazabilidad de artefactos Office para prompts posteriores. Debe homologar el patron OCR de archivo fisico interno + ruta relativa/logica + hash + metadata, sin guardar artefactos Office en `ra_ocr_*`. Este prompt no debe generar artefactos reales.
+
+#### `OfficeTextChunk`
+
+Representa `ra_office_text_chunk`.
+
+Campos esperados:
+
+- `long Id`
+- `long OfficeJobId`
+- `long ArtifactId`
+- `int ChunkIndex`
+- `string ChunkText`
+- `string? ChunkHash`
+- `int? CharStart`
+- `int? CharEnd`
+- `int? TokenCount`
+- `int? PageNumber`
+- `DateTime CreatedAt`
+
+Responsabilidad: permitir consumo incremental del texto Office extraido, homologado al patron `ra_ocr_text_chunk`, pero persistido en tabla propia `ra_office_text_chunk`. Esta tabla guarda chunks de texto extraido; no debe confundirse con chunks de subida de archivos.
 
 ### Modelos internos esperados
 
@@ -383,6 +407,7 @@ Esos pertenecen a prompts posteriores porque implican extraccion, conversion o a
 - IOfficeConfigurationResolver
 - IOfficeJobRepository
 - IOfficeArtifactRepository
+- IOfficeTextChunkRepository
 
 ## REPOSITORIOS
 - D:\imagenesda\GestorDocumental\DocuArchiCore

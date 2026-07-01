@@ -59,7 +59,8 @@ Este prompt implementa el servicio interno de extraccion Office por formatos. No
 Reglas obligatorias:
 
 - No crear API publica Office.
-- No recibir ni procesar chunks; la subida o almacenamiento por chunks pertenece a Document Processing o al servicio de almacenamiento existente.
+- No recibir ni procesar chunks de subida; la subida o almacenamiento por chunks pertenece a Document Processing o al servicio de almacenamiento existente.
+- Si el resultado de texto se persiste, debe homologar el patron OCR: archivo fisico interno `plain_text.txt`, registro en `ra_office_artifact` y chunks de texto en `ra_office_text_chunk`. No usar `ra_ocr_*` para resultados Office.
 - No mover ni eliminar el extractor actual de Contexto Historico en esta fase.
 - No romper consumidores existentes de `DocumentExtraction/Office`.
 - No crear nuevos servicios, DTOs, helpers, repositories ni clases extensas sueltas en la raiz de un directorio que ya tiene subcarpetas especializadas.
@@ -95,7 +96,7 @@ Adaptar/implementar IOfficeExtractionService interno para extraer texto de Offic
 - No ejecutar macros.
 - No invocar OCR para Office con texto valido.
 - No crear API publica.
-- No recibir chunks.
+- No recibir chunks de subida.
 - No registrar contenido documental completo en logs.
 - No romper extractor existente.
 
@@ -111,6 +112,7 @@ Adaptar/implementar IOfficeExtractionService interno para extraer texto de Offic
 - IOfficeTextExtractor
 - IOfficeLegacyConverter
 - IOfficeTextQualityEvaluator
+- IOfficeTextChunkService si este prompt persiste texto extraido; si la persistencia queda para Prompt 03, documentar el contrato de salida para chunking posterior.
 
 
 ## CONTRATOS INTERNOS ESPERADOS
@@ -154,11 +156,14 @@ Salida minima `OfficeExtractionResult`:
 - `int? SheetCount`
 - `int? PageCount`
 - `bool TextWasTruncated`
+- `bool TextChunkingRecommended`
 - `bool UsedLegacyConversion`
 - `string? ConvertedFilePath`
 - `string? ErrorCode`
 - `string? ErrorMessage`
 - `string? UserMessage`
+
+Regla de persistencia: cuando el flujo guarde el texto extraido, `ExtractedText` debe escribirse como artefacto `plain_text` en archivo fisico interno y segmentarse en `ra_office_text_chunk`. `ra_office_job.text_length` solo conserva metadata; no debe almacenar el texto completo.
 
 ### `IOfficeTextExtractor`
 

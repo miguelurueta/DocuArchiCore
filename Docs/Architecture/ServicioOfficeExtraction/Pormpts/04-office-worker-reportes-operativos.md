@@ -280,7 +280,7 @@ Flujo esperado:
 1. Document Processing crea o mantiene `ra_docproc_job`.
 2. Document Processing determina que el procesador es Office.
 3. Office crea o enlaza `ra_office_job` con `docprocJobId` cuando exista.
-4. Worker Office procesa y actualiza `ra_office_job`.
+4. Worker Office procesa, escribe artefactos fisicos internos, crea `plain_text` en `ra_office_artifact`, segmenta texto en `ra_office_text_chunk` cuando aplique y actualiza `ra_office_job`.
 5. Office retorna evento/resultado para que Document Processing refleje estado global en `ra_docproc_job`, o actualiza mediante repositorio autorizado si ese es el patron ya existente.
 6. Reportes Office deben mostrar `officeJobId`, `docprocJobId`, `operationId`, `stableSourceId`, estado y error.
 
@@ -302,11 +302,12 @@ El reporte debe permitir ver:
 - duracion promedio;
 - jobs con converter no disponible;
 - jobs grandes o costosos si existe metadata de tamano/duracion.
+- conteo de chunks de texto por job cuando exista artefacto `plain_text`.
 ## REPOSITORIOS
 - D:\imagenesda\GestorDocumental\DocuArchiCore
 
 ## FLUJO OFICIAL
-Jobs queued/retry_pending son procesados por worker, actualizan ra_office_job, artefactos y permiten a Document Processing actualizar ra_docproc_job.
+Jobs queued/retry_pending son procesados por worker, actualizan ra_office_job, artefactos, chunks de texto y permiten a Document Processing actualizar ra_docproc_job.
 
 ## OBSERVABILIDAD OBLIGATORIA
 office_job_queued, office_job_started, office_job_completed, office_job_failed, office_job_retry_scheduled, office_job_cancelled.
@@ -328,6 +329,7 @@ Pruebas unitarias/focales minimas:
 - reportes por rango de fechas.
 - reportes por `error_code`.
 - reportes por extension/proveedor si existen columnas o metadata.
+- reportes incluyen conteo de `ra_office_text_chunk` para jobs con `plain_text`.
 - relacion con `ra_docproc_job` queda reflejada o reportada.
 - DI registra `IOfficeJobQueueService`, `IOfficeJobWorker`, `IOfficeOperationalReportService`.
 - repository usa `DapperCrudEngine`, `QueryOptions` y SQL parametrizado.
@@ -343,8 +345,9 @@ E2E real obligatorio con base de datos y archivo Office controlado:
 4. Procesar un archivo Office real soportado.
 5. Validar `ra_office_job.status` final y `attempt_count`.
 6. Validar artefactos en `ra_office_artifact` si el perfil exige conversion/artefactos.
-7. Validar reflejo o evento de estado para `ra_docproc_job`.
-8. Consultar `IOfficeOperationalReportService` y verificar que el job aparece con estado final, error y tiempos coherentes.
+7. Validar chunks en `ra_office_text_chunk` cuando el job genere texto `plain_text`.
+8. Validar reflejo o evento de estado para `ra_docproc_job`.
+9. Consultar `IOfficeOperationalReportService` y verificar que el job aparece con estado final, error, tiempos y conteo de chunks coherentes.
 
 Casos E2E minimos:
 

@@ -107,6 +107,7 @@ Implementar gestion de artefactos ra_office_artifact, conversion opcional a PDF/
 
 ## RUTA ESPERADA DE LOS NUEVOS SERVICIOS
 - IOfficeArtifactStore
+- IOfficeTextChunkService
 - IOfficeDocumentConversionService
 - IOfficeRetentionPolicyResolver
 
@@ -117,6 +118,8 @@ Este prompt debe acotar contratos internos para registrar artefactos y conversio
 ### `IOfficeArtifactStore`
 
 Responsabilidad: persistir y describir artefactos generados por Office Extraction.
+
+Debe homologar el patron de `OcrArtifactStore`: escribir archivo fisico interno, calcular SHA256, calcular tamano, registrar metadata en `ra_office_artifact`, conservar `storage_provider`, `storage_root_key` y `relative_path`, y no exponer rutas fisicas a consumidores externos.
 
 Metodo esperado, ajustable al patron async real del repo:
 
@@ -130,11 +133,15 @@ Entrada minima `OfficeArtifactStoreRequest`:
 - `string OperationId`
 - `string StableSourceId`
 - `string ArtifactType`
-- `string InternalArtifactPath`
-- `string? LogicalArtifactPath`
+- `string? SourceFilePath`
+- `string? Content`
+- `string? FileName`
+- `string Context`
 - `string? MimeType`
 - `string RetentionPolicy`
 - `bool IsTemporary`
+- `string DefaultDbAlias`
+- `string Usuario`
 - `Dictionary<string, string>? Metadata`
 
 Salida minima `OfficeArtifactStoreResult`:
@@ -142,12 +149,41 @@ Salida minima `OfficeArtifactStoreResult`:
 - `bool Success`
 - `long? OfficeArtifactId`
 - `string ArtifactType`
+- `string InternalPath`
+- `string StorageProvider`
+- `string StorageRootKey`
+- `string RelativePath`
 - `string? ArtifactHash`
 - `ulong? SizeBytes`
 - `string RetentionPolicy`
 - `DateTime? ExpiresAt`
 - `string? ErrorCode`
 - `string? UserMessage`
+
+### `IOfficeTextChunkService`
+
+Responsabilidad: segmentar el artefacto `plain_text` de Office para consumo incremental, homologado a `OcrTextChunkService`, pero persistiendo en `ra_office_text_chunk`.
+
+Metodo esperado:
+
+```csharp
+Task<OfficeTextChunkResult> ChunkAsync(long officeJobId, long artifactId, string text, string defaultDbAlias, string usuario, CancellationToken cancellationToken);
+```
+
+Salida minima `OfficeTextChunkResult`:
+
+- `bool Success`
+- `int ChunkCount`
+- `int CoveredCharacters`
+- `string? ErrorCode`
+- `string? ErrorMessage`
+
+Reglas:
+
+- Crear chunks con `chunk_index`, `chunk_text`, `chunk_hash`, `char_start`, `char_end`, `token_count` y `created_at`.
+- Usar limites configurables equivalentes al OCR (`MaxCharsPerChunk`, `OverlapChars`) o documentar valores default.
+- `ra_office_text_chunk` guarda chunks de texto extraido; no representa chunks de subida.
+- No guardar chunks Office en `ra_ocr_text_chunk`.
 
 ### `IOfficeDocumentConversionService`
 
@@ -265,7 +301,7 @@ Regla: los logs de fallo y el manifiesto de conversion deben conservarse segun p
 - D:\imagenesda\GestorDocumental\DocuArchiCore
 
 ## FLUJO OFICIAL
-Perfil define output_document_mode: none/docx/pdf/pdfa. Servicio genera artefactos, calcula hash, registra retention, retorna descriptors para Document Processing.
+Perfil define output_document_mode: none/docx/pdf/pdfa. Servicio genera artefactos, calcula hash, registra retention, segmenta `plain_text` en `ra_office_text_chunk` cuando exista texto extraido, y retorna descriptors para Document Processing.
 
 ## OBSERVABILIDAD OBLIGATORIA
 Eventos/logs: office_artifact_created, office_conversion_started, office_conversion_completed, office_conversion_failed, office_retention_applied con requestId/usuarioId/operationId/stableSourceId/errorCode.
@@ -280,14 +316,16 @@ Pruebas unitarias/focales minimas:
 - LibreOffice/converter no disponible retorna `converter_unavailable` y no simula exito.
 - PDF/A no disponible retorna `pdfa_unavailable` o error controlado.
 - hash de artefacto se calcula y persiste.
+- `plain_text` se escribe como archivo fisico interno y se registra en `ra_office_artifact`.
+- texto `plain_text` se segmenta en `ra_office_text_chunk` con hashes e indices coherentes.
 - rutas fisicas no se exponen en contratos externos.
 - retention success registra politica efectiva y `expires_at` cuando aplique.
 - retention failure conserva artefacto/log y registra error.
 - logs de fallo no se eliminan.
 - no se invoca OCR.
 - no se ejecutan macros.
-- DI registra `IOfficeArtifactStore`, `IOfficeDocumentConversionService`, `IOfficeRetentionPolicyResolver`.
-- repository persiste `ra_office_artifact` sin SQL concatenado.
+- DI registra `IOfficeArtifactStore`, `IOfficeTextChunkService`, `IOfficeDocumentConversionService`, `IOfficeRetentionPolicyResolver`.
+- repository persiste `ra_office_artifact` y `ra_office_text_chunk` sin SQL concatenado.
 - build completo del proyecto afectado.
 
 ## E2E
@@ -302,6 +340,8 @@ E2E real obligatorio con archivo Office controlado y perfil de conversion:
 Validaciones de base de datos:
 
 - `ra_office_artifact` registra `office_job_id`, `artifact_type`, `artifact_path`, `artifact_hash`, `size_bytes`, `mime_type`, `retention_policy` y `created_at`.
+- `ra_office_artifact` registra ademas `storage_provider`, `storage_root_key` y `relative_path` para homologar el storage fisico/logico de OCR.
+- `ra_office_text_chunk` registra chunks del artefacto `plain_text` con `office_job_id`, `artifact_id`, `chunk_index`, `chunk_text`, `chunk_hash`, `char_start`, `char_end`, `token_count` y `created_at`.
 - `ra_office_job` refleja estado de conversion y error operativo cuando aplique.
 - manifiesto/logs quedan registrados si hubo conversion o fallo.
 - no hay contenido documental completo en logs, metadata ni mensajes de error.

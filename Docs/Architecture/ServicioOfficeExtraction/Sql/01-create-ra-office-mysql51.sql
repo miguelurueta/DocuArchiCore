@@ -84,6 +84,9 @@ CREATE TABLE IF NOT EXISTS ra_office_artifact (
   office_job_id BIGINT UNSIGNED NOT NULL,
   artifact_type VARCHAR(60) NOT NULL,
   artifact_path VARCHAR(1000) NOT NULL,
+  storage_provider VARCHAR(60) NULL,
+  storage_root_key VARCHAR(80) NULL,
+  relative_path VARCHAR(1000) NULL,
   artifact_hash CHAR(64) NULL,
   size_bytes BIGINT UNSIGNED NULL,
   mime_type VARCHAR(120) NULL,
@@ -94,9 +97,37 @@ CREATE TABLE IF NOT EXISTS ra_office_artifact (
   KEY ix_ra_office_artifact_type (artifact_type),
   KEY ix_ra_office_artifact_hash (artifact_hash),
   KEY ix_ra_office_artifact_path (artifact_path(191)),
+  KEY ix_ra_office_artifact_relative (relative_path(191)),
   CONSTRAINT fk_ra_office_artifact_job
     FOREIGN KEY (office_job_id)
     REFERENCES ra_office_job (id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS ra_office_text_chunk (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  office_job_id BIGINT UNSIGNED NOT NULL,
+  artifact_id BIGINT UNSIGNED NOT NULL,
+  chunk_index INT NOT NULL,
+  chunk_text LONGTEXT NOT NULL,
+  chunk_hash CHAR(64) NULL,
+  char_start INT NULL,
+  char_end INT NULL,
+  token_count INT NULL,
+  page_number INT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  KEY ix_ra_office_chunk_job (office_job_id),
+  KEY ix_ra_office_chunk_artifact (artifact_id),
+  KEY ix_ra_office_chunk_index (office_job_id, chunk_index),
+  KEY ix_ra_office_chunk_hash (chunk_hash),
+  CONSTRAINT fk_ra_office_chunk_job
+    FOREIGN KEY (office_job_id)
+    REFERENCES ra_office_job (id)
+    ON DELETE CASCADE,
+  CONSTRAINT fk_ra_office_chunk_artifact
+    FOREIGN KEY (artifact_id)
+    REFERENCES ra_office_artifact (id)
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
