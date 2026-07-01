@@ -1,0 +1,43 @@
+{
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "issueKey": "SCRUM-311",
+  "changeName": "scrum-311-servicio-oficce-extraccion",
+  "reviewedAtUtc": "2026-07-01T00:00:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "3c6270097253dc5abccdfd730a58304a5106dddd",
+  "status": "passed",
+  "requiredE2E": false,
+  "e2eEvidence": "No aplica E2E real con base/LibreOffice en SCRUM-311; cobertura focal con archivos controlados documentada en Docs/DocumentProcessing/Office/SCRUM-311-servicio-interno-extraccion-formatos/05-Pruebas.md.",
+  "findings": [],
+  "checks": {
+    "publicApi": "No se crea API publica Office.",
+    "di": "DI registrado en DocumentProcessingServiceCollectionExtensions; Program.cs no fue modificado.",
+    "repositories": "No se crean repositorios nuevos; se reutilizan repositorios ra_office_* basados en DapperCrudEngine y QueryOptions.",
+    "services": "Responsabilidades separadas en Office/Extraction, Office/Conversion, Office/Quality y Office/Artifacts.",
+    "ocrSeparation": "No usa ra_ocr_* ni invoca OCR cuando Office entrega texto valido.",
+    "documentation": "Documentacion tecnica cumple estructura SCRUM numerada bajo Docs/DocumentProcessing/Office.",
+    "tests": "dotnet test focal paso 15/15 y dotnet build paso con 0 errores."
+  },
+  "commands": [
+    {
+      "command": "openspec.cmd validate scrum-311-servicio-oficce-extraccion --strict",
+      "result": "passed"
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln --no-restore",
+      "result": "passed"
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"OfficeExtractionServicesTests|OcrDependencyInjectionTests|OfficeConfigurationResolverTests\" --no-restore",
+      "result": "passed",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "residualRisks": [
+    "E2E con base de datos real y LibreOffice real queda para integracion Document Processing/Office.",
+    "Conversion Office a PDF/PDF-A queda fuera de alcance de SCRUM-311."
+  ]
+}
