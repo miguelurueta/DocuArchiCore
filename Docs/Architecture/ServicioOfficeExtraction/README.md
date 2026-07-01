@@ -1,8 +1,9 @@
-﻿# Servicio Office Extraction
+# Servicio Office Extraction
 
 ## Cambios implementados
 
-- SCRUM-310: [Modelo de datos y configuracion ra_office](SCRUM-000-modelo-datos-configuracion-ra-office/01-Resumen.md)
+- SCRUM-310: [Modelo de datos y configuracion ra_office](../../DocumentProcessing/Office/SCRUM-310-modelo-datos-configuracion-ra-office/01-Resumen.md)
+- SCRUM-311: [Servicio interno de extraccion por formatos Office](../../DocumentProcessing/Office/SCRUM-311-servicio-interno-extraccion-formatos/01-Resumen.md)
 
 ## Proposito
 

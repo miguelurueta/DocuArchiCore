@@ -1,4 +1,4 @@
-﻿# Prompt 01 - Modelo de datos y configuracion OCR ra_ocr_
+# Prompt 01 - Modelo de datos y configuracion OCR ra_ocr_
 
 
 ## ESTANDAR ENTERPRISE OPSXJ OBLIGATORIO

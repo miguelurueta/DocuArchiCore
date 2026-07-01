@@ -1,4 +1,4 @@
-﻿# Prompt 01 - Modelo de datos comun ra_docproc_
+# Prompt 01 - Modelo de datos comun ra_docproc_
 
 ## ESTANDAR ENTERPRISE OPSXJ OBLIGATORIO
 

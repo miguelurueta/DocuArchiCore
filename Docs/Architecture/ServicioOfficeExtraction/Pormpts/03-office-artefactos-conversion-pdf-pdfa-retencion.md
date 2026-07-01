@@ -1,4 +1,4 @@
-﻿# Prompt 03 - Artefactos Office, conversion y retencion
+# Prompt 03 - Artefactos Office, conversion y retencion
 
 ## ESTANDAR ENTERPRISE OPSXJ OBLIGATORIO
 
@@ -351,7 +351,7 @@ Cada prompt debe crear su propia carpeta de documentacion tecnica bajo:
 
 `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`
 
-Para Office Extraction, mapear el placeholder corporativo a la carpeta concreta del servicio de arquitectura: `Docs/Architecture/ServicioOfficeExtraction/SCRUM-000-artefactos-conversion-pdf-pdfa-retencion/`. Esta ruta documental no autoriza crear una carpeta `Core/` dentro del codigo del servicio ni mover archivos por deuda tecnica. Mantener referencia cruzada en:
+Para Office Extraction, mapear el placeholder corporativo a la carpeta concreta del servicio de arquitectura: `Docs/DocumentProcessing/Office/SCRUM-312-artefactos-conversion-pdf-pdfa-retencion/`. Esta ruta documental no autoriza crear una carpeta `Core/` dentro del codigo del servicio ni mover archivos por deuda tecnica. Mantener referencia cruzada en:
 
 `Docs/Architecture/ServicioOfficeExtraction/README.md`
 

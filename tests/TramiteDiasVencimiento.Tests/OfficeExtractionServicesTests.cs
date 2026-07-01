@@ -1,0 +1,339 @@
+using System.IO.Compression;
+using ClosedXML.Excel;
+using MiApp.DTOs.DTOs.DocumentProcessing.Office;
+using MiApp.Models.Models.DocumentProcessing.Office;
+using MiApp.Repository.Repositorio.DocumentProcessing.Office.Configuration;
+using MiApp.Services.Service.DocumentProcessing.Office.Artifacts;
+using MiApp.Services.Service.DocumentProcessing.Office.Configuration;
+using MiApp.Services.Service.DocumentProcessing.Office.Conversion;
+using MiApp.Services.Service.DocumentProcessing.Office.Extraction;
+using MiApp.Services.Service.DocumentProcessing.Office.Quality;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Office;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests;
+
+public sealed class OfficeExtractionServicesTests : IDisposable
+{
+    private readonly string _tempRoot = Path.Combine(Path.GetTempPath(), "office-extraction-" + Guid.NewGuid().ToString("N"));
+
+    public OfficeExtractionServicesTests()
+    {
+        Directory.CreateDirectory(_tempRoot);
+    }
+
+    [Fact]
+    public async Task TextExtractor_DocxExtraeTextoConProveedorDirecto()
+    {
+        var path = Path.Combine(_tempRoot, "entrada.docx");
+        CreateDocx(path, "Texto conocido SCRUM-311");
+        var extractor = BuildTextExtractor();
+
+        var result = await extractor.ExtractAsync(BuildTextRequest(path, "docx"));
+
+        Assert.True(result.Success);
+        Assert.Equal("OpenXmlDirect", result.Provider);
+        Assert.Contains("Texto conocido SCRUM-311", result.Text);
+        Assert.False(result.UsedLegacyConversion);
+    }
+
+    [Fact]
+    public async Task TextExtractor_XlsxExtraeTextoYCuentaHojas()
+    {
+        var path = Path.Combine(_tempRoot, "entrada.xlsx");
+        using (var workbook = new XLWorkbook())
+        {
+            workbook.AddWorksheet("Uno").Cell(1, 1).Value = "valor hoja uno";
+            workbook.AddWorksheet("Dos").Cell(1, 1).Value = "valor hoja dos";
+            workbook.SaveAs(path);
+        }
+
+        var extractor = BuildTextExtractor();
+        var result = await extractor.ExtractAsync(BuildTextRequest(path, "xlsx"));
+
+        Assert.True(result.Success);
+        Assert.Equal("ClosedXmlDirect", result.Provider);
+        Assert.Equal(2, result.SheetCount);
+        Assert.Contains("valor hoja uno", result.Text);
+        Assert.Contains("valor hoja dos", result.Text);
+    }
+
+    [Theory]
+    [InlineData("txt", "PlainTextDirect")]
+    [InlineData("csv", "DelimitedTextDirect")]
+    [InlineData("tsv", "DelimitedTextDirect")]
+    public async Task TextExtractor_TextoPlanoExtraeConEncodingControlado(string extension, string provider)
+    {
+        var path = Path.Combine(_tempRoot, "entrada." + extension);
+        await File.WriteAllTextAsync(path, "columna uno,columna dos");
+        var extractor = BuildTextExtractor();
+
+        var result = await extractor.ExtractAsync(BuildTextRequest(path, extension));
+
+        Assert.True(result.Success);
+        Assert.Equal(provider, result.Provider);
+        Assert.Contains("columna uno", result.Text);
+    }
+
+    [Fact]
+    public async Task TextExtractor_DocLegacySinLibreOfficeQuedaConverterUnavailable()
+    {
+        var path = Path.Combine(_tempRoot, "entrada.doc");
+        await File.WriteAllTextAsync(path, "legacy");
+        var extractor = BuildTextExtractor();
+
+        var result = await extractor.ExtractAsync(BuildTextRequest(path, "doc"));
+
+        Assert.False(result.Success);
+        Assert.Equal(OfficeJobStatuses.ConverterUnavailable, result.TerminalStatus);
+        Assert.Equal(OfficeErrorCodes.LegacyConverterUnavailable, result.ErrorCode);
+    }
+
+    [Fact]
+    public void QualityEvaluator_TextoVacioQuedaLowQuality()
+    {
+        var evaluator = new OfficeTextQualityEvaluator();
+
+        var result = evaluator.Evaluate(new OfficeTextQualityRequest { Text = " " });
+
+        Assert.False(result.IsValid);
+        Assert.Equal(OfficeErrorCodes.TextQualityLow, result.ErrorCode);
+    }
+
+    [Fact]
+    public async Task ExtractionService_GuardaPlainTextFisicoYChunksOffice()
+    {
+        var inputPath = Path.Combine(_tempRoot, "entrada.txt");
+        await File.WriteAllTextAsync(inputPath, "texto extraido para persistencia office");
+        var jobRepository = new InMemoryOfficeJobRepository();
+        var artifactRepository = new InMemoryOfficeArtifactRepository();
+        var chunkRepository = new InMemoryOfficeTextChunkRepository();
+        var options = Options.Create(new RespuestaHistoricalOfficeExtractionOptions
+        {
+            ArtifactsRoot = _tempRoot,
+            ArtifactStorage = new OfficeArtifactStorageOptions
+            {
+                RootPath = _tempRoot,
+                RelativeBasePath = "OFFICE",
+                CreateDirectories = true
+            },
+            TextChunking = new OfficeTextChunkOptions
+            {
+                Enabled = true,
+                MaxCharsPerChunk = 10,
+                OverlapChars = 0
+            }
+        });
+
+        var service = new OfficeExtractionService(
+            new StaticOfficeConfigurationResolver(),
+            jobRepository,
+            BuildTextExtractor(),
+            new OfficeTextQualityEvaluator(),
+            new OfficeArtifactStore(artifactRepository, options, NullLogger<OfficeArtifactStore>.Instance),
+            new OfficeTextChunkService(chunkRepository, options, NullLogger<OfficeTextChunkService>.Instance),
+            NullLogger<OfficeExtractionService>.Instance);
+
+        var result = await service.ExtractAsync(new OfficeExtractionRequest
+        {
+            OperationId = "op-311",
+            StableSourceId = "src-311",
+            InputFilePath = inputPath,
+            FileExtension = "txt",
+            DefaultDbAlias = "DA",
+            Usuario = "tester",
+            RequestId = "req-311"
+        });
+
+        Assert.True(result.Success);
+        Assert.Equal(OfficeJobStatuses.Ready, result.Status);
+        Assert.Equal(1, result.OfficeJobId);
+        Assert.Equal(4, result.ChunkCount);
+        Assert.Single(artifactRepository.Artifacts);
+        Assert.Equal(OfficeArtifactTypes.PlainText, artifactRepository.Artifacts[0].ArtifactType);
+        Assert.EndsWith("plain_text.txt", artifactRepository.Artifacts[0].ArtifactPath, StringComparison.OrdinalIgnoreCase);
+        Assert.True(File.Exists(artifactRepository.Artifacts[0].ArtifactPath));
+        Assert.Equal(4, chunkRepository.Chunks.Count);
+        Assert.Equal("ready", jobRepository.Jobs[0].Status);
+        Assert.Equal(result.TextLength, jobRepository.Jobs[0].TextLength);
+    }
+
+    public void Dispose()
+    {
+        if (Directory.Exists(_tempRoot))
+        {
+            Directory.Delete(_tempRoot, recursive: true);
+        }
+    }
+
+    private static OfficeTextExtractor BuildTextExtractor()
+    {
+        return new OfficeTextExtractor(
+            new DisabledLegacyConverter(),
+            NullLogger<OfficeTextExtractor>.Instance);
+    }
+
+    private static OfficeTextExtractionRequest BuildTextRequest(string path, string extension)
+    {
+        return new OfficeTextExtractionRequest
+        {
+            OperationId = "op-1",
+            StableSourceId = "src-1",
+            RequestId = "req-1",
+            FilePath = path,
+            Extension = extension,
+            MaxChars = 120_000,
+            EnableLegacyConversion = false
+        };
+    }
+
+    private static void CreateDocx(string path, string text)
+    {
+        using var archive = ZipFile.Open(path, ZipArchiveMode.Create);
+        var entry = archive.CreateEntry("word/document.xml");
+        using var writer = new StreamWriter(entry.Open());
+        writer.Write($"""
+            <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+              <w:body><w:p><w:r><w:t>{text}</w:t></w:r></w:p></w:body>
+            </w:document>
+            """);
+    }
+
+    private sealed class DisabledLegacyConverter : IOfficeLegacyConverter
+    {
+        public Task<OfficeLegacyConversionResult> ConvertToDocxAsync(
+            OfficeTextExtractionRequest request,
+            CancellationToken cancellationToken = default)
+        {
+            return Task.FromResult(OfficeLegacyConversionResult.Fail(
+                OfficeErrorCodes.LegacyConverterUnavailable,
+                "LibreOffice no configurado.",
+                OfficeJobStatuses.ConverterUnavailable));
+        }
+    }
+
+    private sealed class StaticOfficeConfigurationResolver : IOfficeConfigurationResolver
+    {
+        public Task<ResolveOfficeConfigurationResponseDto> ResolveAsync(
+            ResolveOfficeConfigurationRequestDto request,
+            CancellationToken cancellationToken = default)
+        {
+            return Task.FromResult(new ResolveOfficeConfigurationResponseDto
+            {
+                Success = true,
+                Provider = "PlainTextDirect",
+                ProfileKey = "test",
+                ProfileConfigId = 10,
+                Snapshot = new OfficeConfigurationSnapshotDto
+                {
+                    Provider = "PlainTextDirect",
+                    ProfileKey = "test",
+                    MaxChars = 120_000,
+                    EnableTextExtraction = true,
+                    EnableLegacyConversion = false,
+                    ArtifactPolicy = "default",
+                    ResolvedAt = DateTime.UtcNow
+                }
+            });
+        }
+
+        public Task<CreateOfficeJobResponseDto> CreatePreparedJobAsync(
+            CreateOfficeJobRequestDto request,
+            string usuario,
+            CancellationToken cancellationToken = default)
+        {
+            throw new NotSupportedException();
+        }
+    }
+
+    private sealed class InMemoryOfficeJobRepository : IOfficeJobRepository
+    {
+        public List<OfficeJob> Jobs { get; } = new();
+
+        public Task<long> CreatePreparedJobAsync(OfficeJob job, string defaultDbAlias, string usuario)
+        {
+            return CreateQueuedJobAsync(job, defaultDbAlias, usuario);
+        }
+
+        public Task<long> CreateQueuedJobAsync(OfficeJob job, string defaultDbAlias, string usuario)
+        {
+            job.Id = Jobs.Count + 1;
+            Jobs.Add(job);
+            return Task.FromResult(job.Id);
+        }
+
+        public Task<IReadOnlyList<OfficeJob>> ListPendingAsync(string defaultDbAlias, int maxBatchSize)
+        {
+            return Task.FromResult<IReadOnlyList<OfficeJob>>(Jobs.Where(x => x.Status == "queued").Take(maxBatchSize).ToList());
+        }
+
+        public Task<OfficeJob?> GetByIdAsync(long officeJobId, string defaultDbAlias)
+        {
+            return Task.FromResult(Jobs.FirstOrDefault(x => x.Id == officeJobId));
+        }
+
+        public Task<bool> TryStartAsync(OfficeJob job, string defaultDbAlias, string usuario)
+        {
+            job.Status = OfficeJobStatuses.Processing;
+            job.StartedAt = DateTime.UtcNow;
+            job.AttemptCount++;
+            return Task.FromResult(true);
+        }
+
+        public Task<bool> CompleteAsync(OfficeJob job, string defaultDbAlias, string usuario)
+        {
+            return Task.FromResult(true);
+        }
+
+        public Task<bool> FailAsync(OfficeJob job, string defaultDbAlias, string usuario)
+        {
+            return Task.FromResult(true);
+        }
+    }
+
+    private sealed class InMemoryOfficeArtifactRepository : IOfficeArtifactRepository
+    {
+        public List<OfficeArtifact> Artifacts { get; } = new();
+
+        public Task<long> CreateArtifactAsync(OfficeArtifact artifact, string defaultDbAlias, string usuario)
+        {
+            artifact.Id = Artifacts.Count + 1;
+            Artifacts.Add(artifact);
+            return Task.FromResult(artifact.Id);
+        }
+
+        public Task<IReadOnlyList<OfficeArtifact>> ListByJobAsync(long officeJobId, string defaultDbAlias)
+        {
+            return Task.FromResult<IReadOnlyList<OfficeArtifact>>(Artifacts.Where(x => x.OfficeJobId == officeJobId).ToList());
+        }
+    }
+
+    private sealed class InMemoryOfficeTextChunkRepository : IOfficeTextChunkRepository
+    {
+        public List<OfficeTextChunk> Chunks { get; } = new();
+
+        public Task<IReadOnlyList<long>> CreateManyAsync(IReadOnlyList<OfficeTextChunk> chunks, string defaultDbAlias, string usuario)
+        {
+            foreach (var chunk in chunks)
+            {
+                chunk.Id = Chunks.Count + 1;
+                Chunks.Add(chunk);
+            }
+
+            return Task.FromResult<IReadOnlyList<long>>(Chunks.Select(x => x.Id).ToList());
+        }
+
+        public Task<IReadOnlyList<OfficeTextChunk>> ListByOfficeJobAsync(long officeJobId, string defaultDbAlias)
+        {
+            return Task.FromResult<IReadOnlyList<OfficeTextChunk>>(Chunks.Where(x => x.OfficeJobId == officeJobId).ToList());
+        }
+
+        public Task<int> CountByOfficeJobAsync(long officeJobId, string defaultDbAlias)
+        {
+            return Task.FromResult(Chunks.Count(x => x.OfficeJobId == officeJobId));
+        }
+    }
+}
