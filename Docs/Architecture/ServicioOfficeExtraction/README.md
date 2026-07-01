@@ -1,5 +1,9 @@
 ﻿# Servicio Office Extraction
 
+## Cambios implementados
+
+- SCRUM-310: [Modelo de datos y configuracion ra_office](SCRUM-000-modelo-datos-configuracion-ra-office/01-Resumen.md)
+
 ## Proposito
 
 Consolidar la arquitectura propuesta para un servicio de extraccion Office reutilizable dentro de DocuArchiCore. El servicio debe recibir desde el orquestador Document Processing una ruta fisica segura de un archivo Office-aplicable, procesarlo segun su tipo y entregar texto, calidad, artefactos y trazabilidad operativa a la capa superior.

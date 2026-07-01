@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-310-servicio-oficce-modelos-dto",
+  "issueKey": "SCRUM-310",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-01T19:58:00.0000000Z",
+  "reviewedBy": "Codex",
+  "commitSha": "e62b4088c525c19d9ad8d3d0443c2ccf4f970dbc",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": false,
+  "e2eEvidence": "No aplica E2E: SCRUM-310 no expone API publica ni ejecuta extraccion Office real; se valido resolver/configuracion/DI con pruebas focales y build de solucion.",
+  "validation": {
+    "openspec": "openspec.cmd validate scrum-310-servicio-oficce-modelos-dto --strict",
+    "build": "dotnet build DocuArchiCore.sln",
+    "tests": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~OfficeConfigurationResolverTests|FullyQualifiedName~OcrDependencyInjectionTests\""
+  }
+}

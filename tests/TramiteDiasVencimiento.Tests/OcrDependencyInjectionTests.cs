@@ -2,9 +2,11 @@ using DocuArchi.Api.Infrastructure.DependencyInjection;
 using DocuArchi.Api.Infrastructure.HostedServices;
 using MiApp.Repository.Repositorio.DocumentProcessing.Core;
 using MiApp.Repository.Repositorio.DocumentProcessing.Ocr.Configuration;
+using MiApp.Repository.Repositorio.DocumentProcessing.Office.Configuration;
 using MiApp.Services.Service.DocumentProcessing.Core;
 using MiApp.Services.Service.DocumentProcessing.Ocr.Artifacts;
 using MiApp.Services.Service.DocumentProcessing.Ocr.Configuration;
+using MiApp.Services.Service.DocumentProcessing.Office.Configuration;
 using MiApp.Services.Service.DocumentProcessing.Ocr.Workers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -86,6 +88,21 @@ public sealed class OcrDependencyInjectionTests
 
         Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingRepository)
             && d.ImplementationType == typeof(DocumentProcessingRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeConfigurationRepository)
+            && d.ImplementationType == typeof(OfficeConfigurationRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeJobRepository)
+            && d.ImplementationType == typeof(OfficeJobRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeArtifactRepository)
+            && d.ImplementationType == typeof(OfficeArtifactRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeTextChunkRepository)
+            && d.ImplementationType == typeof(OfficeTextChunkRepository)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeConfigurationResolver)
+            && d.ImplementationType == typeof(OfficeConfigurationResolver)
             && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrArtifactRepository)
             && d.ImplementationType == typeof(OcrArtifactRepository)
