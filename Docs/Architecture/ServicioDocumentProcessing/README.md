@@ -49,6 +49,19 @@ La API no expone OCR como recurso independiente. El cliente crea jobs Document P
 
 Los clientes tampoco deben consumir rutas fisicas. El contrato comun expone estado y artefactos; la recuperacion interna usa `storage_provider`, `storage_root_key` y `relative_path` de `ra_ocr_artifact`.
 
+## Implementacion SCRUM-308
+
+SCRUM-308 agrega consumo interno de texto OCR ya producido por Document Processing:
+
+- Servicio: `IDocumentProcessingOcrTextReadService`.
+- Implementacion: `DocumentProcessingOcrTextReadService`.
+- Modelos internos: `DocumentProcessingOcrTextRequest`, `DocumentProcessingOcrTextResult`, `DocumentProcessingOcrChunkPageRequest`, `DocumentProcessingOcrChunkPageResult`, `DocumentProcessingOcrChunkView`.
+- Persistencia reutilizada: `ra_docproc_job`, `ra_ocr_artifact`, `ra_ocr_text_chunk`.
+- Consulta de chunks: `IOcrTextChunkRepository.CountByOcrJobAsync` y `ListPageByOcrJobAsync` con `DapperCrudEngine + QueryOptions`.
+- Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-308-consumo-interno-texto-chunks-ocr/`.
+
+Este cambio no crea endpoint publico. Los consumidores backend deben inyectar `IDocumentProcessingOcrTextReadService`. Frontend debe continuar usando los endpoints existentes de jobs y estado; si en el futuro requiere texto OCR visible, debe diseñarse un contrato HTTP especifico con permisos, limites y `AppResponses`.
+
 ## Relacion con documentos de arquitectura existentes
 
 Este documento queda como capa superior sobre:

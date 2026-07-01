@@ -287,3 +287,20 @@ Resultado real 2026-06-30 para PDF grande con proteccion sync:
 ```
 
 El OCR pesado no se ejecuta dentro de la solicitud de usuario. Debe quedar `queued` y ser procesado por worker/nightly segun capacidad operacional.
+## Extension SCRUM-308
+
+Las pruebas de SCRUM-308 validan el consumo interno de los artefactos y chunks producidos por SCRUM-307:
+
+```powershell
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~DocumentProcessingOcrTextReadServiceTests|FullyQualifiedName~OcrDependencyInjectionTests|FullyQualifiedName~OcrArtifactServicesTests"
+```
+
+Resultado registrado en SCRUM-308: 21 pruebas superadas, 0 fallidas, 0 omitidas.
+
+E2E:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent test -- test/scrum308DocumentProcessingOcrTextRead.e2e.test.js
+```
+
+La evidencia queda en `Tools/e2e-agent/reports/scrum-308-ocr-text-read/summary.json`.

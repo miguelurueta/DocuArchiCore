@@ -6,7 +6,7 @@
 - SCRUM-305 implementa el servicio interno de artefactos OCR, politica de entrega PDF/PDF-A y decision de retencion sobre `ra_ocr_artifact`, sin API publica ni exposicion de rutas fisicas. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-305-servicio-ocr-artefactos/`.
 - SCRUM-306 implementa la capa interna de cola, worker asincrono y reporte operativo OCR sobre `ra_ocr_job`, sin API publica ni hosted service productivo. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-306-servicio-ocr-worker-reporte-operativo/`.
 - SCRUM-307 integra OCR como procesador interno de Document Processing mediante `IDocumentProcessingService`, `IOcrDocumentProcessorAdapter` y `ra_docproc_*`, sin API OCR separada. Extiende artefactos OCR con storage configurable, manifest y chunks consultables en `ra_ocr_text_chunk`. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-307-servicio-ocr-integracion-e2e-documentacion/`.
-- Prompt 07 define la implementacion pendiente para consumo interno formal de texto OCR completo y chunks paginados desde Document Processing, sin API OCR publica separada. Prompt: `Docs/Architecture/SevicioOCR/Pormpts/07-ocr-consumo-interno-texto-chunks-document-processing.md`.
+- SCRUM-308 implementa el consumo interno formal de texto OCR completo y chunks paginados desde Document Processing mediante `IDocumentProcessingOcrTextReadService`, sin API OCR publica separada. Documentacion tecnica: `Docs/DocumentProcessing/Ocr/Core/SCRUM-308-consumo-interno-texto-chunks-ocr/`.
 
 ## Proposito
 
@@ -73,6 +73,14 @@ SCRUM-307 agrega una estrategia portable para artefactos OCR:
 - `ra_ocr_artifact` mantiene `artifact_path` por compatibilidad, pero la ubicacion portable es `storage_provider + storage_root_key + relative_path`.
 - La ruta fisica se reconstruye con el `RootPath` activo del ambiente y `relative_path`; esto permite mover el root de storage sin reescribir todos los registros.
 - El texto OCR se segmenta en `ra_ocr_text_chunk` para consultas parciales y recuperacion rapida sin cargar archivos completos.
+
+SCRUM-308 formaliza el consumo de esos datos para otros servicios backend:
+
+- `GetFullTextAsync` lee el texto canonico desde `plain_text.txt`.
+- `GetChunksAsync` consulta `ra_ocr_text_chunk` con `DapperCrudEngine + QueryOptions`, `Limit`, `Offset` y orden `chunk_index ASC, id ASC`.
+- `ReconstructTextFromChunksAsync` reconstruye texto solo como fallback, evita duplicar overlap y detecta huecos de indices o caracteres.
+- El servicio retorna metadata portable (`storageProvider`, `storageRootKey`, `relativePath`) y no expone rutas absolutas.
+- No se usa `GROUP_CONCAT` ni se agrega endpoint OCR publico.
 
 Configuracion activa:
 

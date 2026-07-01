@@ -284,5 +284,27 @@ public sealed class OcrArtifactServicesTests : IDisposable
         {
             return Task.FromResult<IReadOnlyList<OcrTextChunk>>(Chunks.Where(x => x.OcrJobId == ocrJobId).ToList());
         }
+
+        public Task<int> CountByOcrJobAsync(long ocrJobId, string defaultDbAlias)
+        {
+            return Task.FromResult(Chunks.Count(x => x.OcrJobId == ocrJobId));
+        }
+
+        public Task<IReadOnlyList<OcrTextChunk>> ListPageByOcrJobAsync(
+            long ocrJobId,
+            int page,
+            int pageSize,
+            string defaultDbAlias)
+        {
+            var rows = Chunks
+                .Where(x => x.OcrJobId == ocrJobId)
+                .OrderBy(x => x.ChunkIndex)
+                .ThenBy(x => x.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            return Task.FromResult<IReadOnlyList<OcrTextChunk>>(rows);
+        }
     }
 }
