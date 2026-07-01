@@ -24,7 +24,7 @@ Prompt 01 - Modelo de datos y configuracion Office ra_office_ ESTANDAR ENTERPRIS
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -33,12 +33,17 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: required before merge; validated with `dotnet build DocuArchiCore.sln` and focal tests for Office configuration/DI.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation_required | repo_build | none | models compile |
+| 2 | MiApp.DTOs | implementation_required | repo_build | none | DTOs compile |
+| 3 | MiApp.Repository | implementation_required | repo_build | MiApp.Models | repositories compile and use QueryOptions |
+| 4 | MiApp.Services | implementation_required | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | resolver tests pass |
+| 5 | DocuArchi.Api | implementation_required | repo_build | MiApp.Services, MiApp.Repository | DI tests pass |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | all previous repos | OpenSpec valid, solution build, focal tests pass |
