@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-310`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | registro DI Office en AddDocumentProcessing | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/163 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/408 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | DTOs internos Office configuration/job | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | resolver y modelos internos Office | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | implementation_required | repositorios ra_office_* con DapperCrudEngine y QueryOptions | pending | n/a | pending | tracked |
-| MiApp.Models | yes | implementation_required | modelos persistentes ra_office_* | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/111 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/210 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/124 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/95 | pending | in_review |
 
 ## Operating Rule
 
