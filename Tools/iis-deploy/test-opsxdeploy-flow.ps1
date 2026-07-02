@@ -92,12 +92,16 @@ try {
     $prepareOutput = (& $scriptPath prepare -SitePath $sitePath -DataPath $dataPath 2>&1 | Out-String)
     Assert-Contains -Value $prepareOutput -Expected "Prepare completed."
 
-    foreach ($folder in @("temp", "uploads", "avatars", "exports", "logs")) {
+    foreach ($folder in @("temp", "uploads", "avatars", "exports", "logs", "dataprotection-keys")) {
         $target = Join-Path $dataPath $folder
         if (-not (Test-Path $target)) {
             throw "Expected folder not found: $target"
         }
     }
+
+    $preparePermissionsOutput = (& $scriptPath prepare -SitePath $sitePath -DataPath $dataPath -AppPoolName "DocuArchiApiPool" -WhatIf 2>&1 | Out-String)
+    Assert-Contains -Value $preparePermissionsOutput -Expected 'icacls'
+    Assert-Contains -Value $preparePermissionsOutput -Expected 'IIS AppPool\DocuArchiApiPool'
 
     $generatedOutputPath = Join-Path $tempRoot "ready-generated"
     $packageOutput = (& $scriptPath publish-package -PublishPath $noWebConfigPublishPath -OutputPath $generatedOutputPath 2>&1 | Out-String)
@@ -115,6 +119,7 @@ try {
     $generatedWebConfig = Get-Content -Path (Join-Path $generatedOutputPath "web.config") -Raw
     Assert-Contains -Value $generatedWebConfig -Expected 'arguments=".\DocuArchi.Api.dll"'
     Assert-Contains -Value $generatedWebConfig -Expected 'name="ConnectionStrings__MySqlConnection_DA"'
+    Assert-Contains -Value $generatedWebConfig -Expected 'name="DataProtection__KeysPath"'
 
     if (Test-Path (Join-Path $generatedOutputPath "appsettings.Development.json")) {
         throw "appsettings.Development.json should not be copied into the package output."
@@ -132,6 +137,7 @@ try {
     $copiedWebConfig = Get-Content -Path (Join-Path $existingOutputPath "web.config") -Raw
     Assert-Contains -Value $copiedWebConfig -Expected 'name="ASPNETCORE_ENVIRONMENT"'
     Assert-Contains -Value $copiedWebConfig -Expected 'name="ConnectionStrings__MySqlConnection_DA"'
+    Assert-Contains -Value $copiedWebConfig -Expected 'name="DataProtection__KeysPath"'
 
     $sanitizedAppSettings = Get-Content -Path (Join-Path $existingOutputPath "appsettings.json") -Raw
     Assert-Contains -Value $sanitizedAppSettings -Expected "__SET_IN_IIS__"

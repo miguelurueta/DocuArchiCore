@@ -8,6 +8,7 @@ param(
     [string]$OutputPath,
     [string]$SitePath,
     [string]$DataPath,
+    [string]$AppPoolName,
     [string]$ProjectConfiguration = "Release",
     [switch]$WhatIf,
     [switch]$AllowSecrets
@@ -177,7 +178,10 @@ function Get-ExpectedWebConfigEnvironmentVariableNames {
         "StoragePaths__Uploads",
         "StoragePaths__Avatars",
         "StoragePaths__Exports",
-        "StoragePaths__Logs"
+        "StoragePaths__Logs",
+        "RuntimePaths__Root",
+        "RuntimePaths__DataProtectionKeys",
+        "DataProtection__KeysPath"
     )
 }
 
@@ -574,10 +578,43 @@ function Ensure-Directory {
     Write-Output "[PASS] Created directory: $Path"
 }
 
+function Grant-IisAppPoolPermission {
+    param(
+        [string]$Path,
+        [string]$AppPoolName,
+        [string]$Permission,
+        [switch]$WhatIf
+    )
+
+    if ([string]::IsNullOrWhiteSpace($AppPoolName)) {
+        return
+    }
+
+    if (-not (Test-Path $Path)) {
+        throw "Cannot grant permissions because path does not exist: $Path"
+    }
+
+    $identity = "IIS AppPool\$AppPoolName"
+    $grant = "{0}:(OI)(CI)({1})" -f $identity, $Permission
+
+    if ($WhatIf) {
+        Write-Output "[WHATIF] icacls `"$Path`" /grant `"$grant`" /T"
+        return
+    }
+
+    & icacls $Path /grant $grant /T | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        throw "icacls failed for $Path and identity $identity"
+    }
+
+    Write-Output "[PASS] Granted $Permission to $identity on $Path"
+}
+
 function Invoke-Prepare {
     param(
         [string]$SitePath,
         [string]$DataPath,
+        [string]$AppPoolName,
         [switch]$WhatIf
     )
 
@@ -589,8 +626,13 @@ function Invoke-Prepare {
     Ensure-Directory -Path $SitePath -WhatIf:$WhatIf
     Ensure-Directory -Path $DataPath -WhatIf:$WhatIf
 
-    foreach ($folder in @("temp", "uploads", "avatars", "exports", "logs")) {
+    foreach ($folder in @("temp", "uploads", "avatars", "exports", "logs", "dataprotection-keys")) {
         Ensure-Directory -Path (Join-Path $DataPath $folder) -WhatIf:$WhatIf
+    }
+
+    if (-not [string]::IsNullOrWhiteSpace($AppPoolName)) {
+        Grant-IisAppPoolPermission -Path $SitePath -AppPoolName $AppPoolName -Permission "RX" -WhatIf:$WhatIf
+        Grant-IisAppPoolPermission -Path $DataPath -AppPoolName $AppPoolName -Permission "M" -WhatIf:$WhatIf
     }
 
     Write-Output "Prepare completed."
@@ -723,7 +765,7 @@ switch ($Command) {
         Invoke-Doctor -PublishPath $PublishPath -AllowSecrets:$AllowSecrets
     }
     "prepare" {
-        Invoke-Prepare -SitePath $SitePath -DataPath $DataPath -WhatIf:$WhatIf
+        Invoke-Prepare -SitePath $SitePath -DataPath $DataPath -AppPoolName $AppPoolName -WhatIf:$WhatIf
     }
     "publish-package" {
         Invoke-PublishPackage -PublishPath $PublishPath -ProjectPath $ProjectPath -OutputPath $OutputPath -ProjectConfiguration $ProjectConfiguration -WhatIf:$WhatIf -AllowSecrets:$AllowSecrets

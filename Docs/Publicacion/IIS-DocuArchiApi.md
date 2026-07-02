@@ -1,175 +1,146 @@
-# Manual de Publicacion en IIS
+# Publicacion IIS - DocuArchi.Api
 
-## DocuArchi.Api
+Documento canonico operativo para publicar `DocuArchi.Api` en IIS usando `opsxdeploy`.
 
-### Objetivo
+## Variables
 
-Publicar `DocuArchi.Api` en IIS con configuracion separada por entorno, sin dejar secretos en el repositorio y sin hacer obligatorio un despliegue automatico al sitio.
+```powershell
+$ProjectPath = 'D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\DocuArchi.Api.csproj'
+$PackagePath = 'C:\publis\publis-ready'
+$SitePath = 'C:\inetpub\DocuArchiApi'
+$DataPath = 'C:\AppData\DocuArchiApi'
+$AppPool = 'DocuArchiApiPool'
+```
 
-### 1. Prerrequisitos
+## Prerrequisitos
 
 - IIS instalado.
-- ASP.NET Core Hosting Bundle compatible con la version de la app.
-- Permisos de lectura sobre la carpeta del sitio.
-- Permisos de escritura sobre carpetas operativas.
+- ASP.NET Core Hosting Bundle compatible con la version publicada.
+- `dotnet` disponible si se usa `-ProjectPath`.
+- Node.js/npm para ejecutar el wrapper.
+- App Pool con `.NET CLR Version = No Managed Code`.
 
-### 2. Publicacion desde Visual Studio
+## Flujo Recomendado
 
-1. Abrir `DocuArchi.Api`.
-2. Seleccionar `Publish`.
-3. Elegir perfil `Folder`.
-4. Publicar a una carpeta local, por ejemplo:
+1. Preparar carpetas runtime y permisos:
+
+```powershell
+npm.cmd --prefix Tools/iis-deploy run opsxdeploy:prepare -- -SitePath C:\inetpub\DocuArchiApi -DataPath C:\AppData\DocuArchiApi -AppPoolName DocuArchiApiPool
+```
+
+Este paso crea `temp`, `uploads`, `avatars`, `exports`, `logs` y `dataprotection-keys`. Tambien aplica:
 
 ```text
-C:\SalidaApiCore
+RX -> C:\inetpub\DocuArchiApi
+M  -> C:\AppData\DocuArchiApi
 ```
 
-5. Confirmar que la publicacion contiene:
-- `DocuArchi.Api.dll`
-- `DocuArchi.Api.deps.json`
-- `DocuArchi.Api.runtimeconfig.json`
-- `web.config` opcional
-
-Alternativa automatizada:
-
-En lugar de generar primero una carpeta publish manual, ahora se puede usar `opsxdeploy:publish-package` con `-ProjectPath` para que el tool ejecute `dotnet publish` y arme el paquete final listo para IIS.
-
-### 3. Validacion del publish
-
-Ejecutar:
+2. Generar paquete limpio:
 
 ```powershell
-npm.cmd --prefix Tools/iis-deploy run opsxdeploy:doctor -- -PublishPath C:\SalidaApiCore
+npm.cmd --prefix Tools/iis-deploy run opsxdeploy:publish-package -- -ProjectPath D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\DocuArchi.Api.csproj -OutputPath C:\publis\publis-ready
 ```
 
-El publish no debe incluir:
-- `appsettings.Development.json`
-- `Tools\...`
-- secretos reales en `appsettings.json`
-
-Si el publish ya incluye `web.config`, `opsxdeploy:doctor` valida como minimo:
-- `aspNetCore/processPath`
-- `aspNetCore/arguments`
-- bloque `environmentVariables`
-
-Si el publish no incluye `web.config`, el doctor informa que `opsxdeploy:publish-package` generara uno base.
-
-### 4. Preparar estructura del servidor
-
-Ejecutar:
+3. Validar paquete:
 
 ```powershell
-npm.cmd --prefix Tools/iis-deploy run opsxdeploy:prepare -- -SitePath C:\inetpub\DocuArchiApi -DataPath C:\AppData\DocuArchiApi
+npm.cmd --prefix Tools/iis-deploy run opsxdeploy:doctor -- -PublishPath C:\publis\publis-ready
 ```
 
-Esto crea:
-- `C:\inetpub\DocuArchiApi`
-- `C:\AppData\DocuArchiApi\temp`
-- `C:\AppData\DocuArchiApi\uploads`
-- `C:\AppData\DocuArchiApi\avatars`
-- `C:\AppData\DocuArchiApi\exports`
-- `C:\AppData\DocuArchiApi\logs`
-
-### 5. Generar paquete listo para IIS
-
-Ejecutar:
+4. Detener App Pool:
 
 ```powershell
-npm.cmd --prefix Tools/iis-deploy run opsxdeploy:publish-package -- -PublishPath C:\SalidaApiCore -OutputPath C:\Entrega\DocuArchiApi-ready
+Import-Module WebAdministration
+Stop-WebAppPool -Name 'DocuArchiApiPool'
 ```
 
-O publicar directamente desde el proyecto:
+5. Reemplazar contenido del sitio:
 
 ```powershell
-npm.cmd --prefix Tools/iis-deploy run opsxdeploy:publish-package -- -ProjectPath D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\DocuArchi.Api.csproj -OutputPath C:\Entrega\DocuArchiApi-ready
+Get-ChildItem C:\inetpub\DocuArchiApi -Force | Remove-Item -Recurse -Force
+Copy-Item C:\publis\publis-ready\* C:\inetpub\DocuArchiApi -Recurse -Force
 ```
 
-Este paso:
-- valida de nuevo la publicacion
-- puede ejecutar `dotnet publish` internamente cuando se usa `-ProjectPath`
-- excluye `appsettings.Development.json`
-- excluye `Tools\`
-- genera `web.config` base si falta
-- conserva `web.config` existente si ya venia en el publish
-- agrega `environmentVariables` con placeholders si el `web.config` existente no los trae o los trae incompletos
-- sanea claves sensibles conocidas en `appsettings.json` del paquete final
-- deja una carpeta limpia lista para copiar al servidor
+6. Validar o crear aplicacion IIS:
 
-La plantilla base generada incluye:
-- `AspNetCoreModuleV2`
-- `processPath="dotnet"`
-- `arguments=".\DocuArchi.Api.dll"` o el ensamblado principal detectado
-- placeholders para variables de entorno operativas obligatorias
+```powershell
+Import-Module WebAdministration
 
-### 6. Crear App Pool y sitio IIS
+if (-not (Test-Path IIS:\AppPools\DocuArchiApiPool)) {
+    New-Item IIS:\AppPools\DocuArchiApiPool
+}
 
-Configurar manualmente en IIS:
+Set-ItemProperty IIS:\AppPools\DocuArchiApiPool -Name managedRuntimeVersion -Value ''
+Set-ItemProperty IIS:\AppPools\DocuArchiApiPool -Name managedPipelineMode -Value 'Integrated'
 
-- App Pool:
-  - `Name`: `DocuArchiApiPool`
-  - `.NET CLR Version`: `No Managed Code`
-  - `Pipeline`: `Integrated`
+if (-not (Get-WebApplication -Site 'Default Web Site' -Name 'DocuArchiApi' -ErrorAction SilentlyContinue)) {
+    New-WebApplication -Site 'Default Web Site' -Name 'DocuArchiApi' -PhysicalPath 'C:\inetpub\DocuArchiApi' -ApplicationPool 'DocuArchiApiPool'
+}
+```
 
-- Sitio:
-  - `Site name`: `DocuArchiApi`
-  - `Physical path`: `C:\inetpub\DocuArchiApi`
-  - binding segun ambiente
+7. Reiniciar App Pool:
 
-### 7. Configuracion por variables de entorno
+```powershell
+Restart-WebAppPool -Name 'DocuArchiApiPool'
+```
 
-No dejar secretos reales en `appsettings.json`.
+## Configuracion Runtime
 
-Si `opsxdeploy` genero `web.config`, completar o reemplazar los placeholders antes de habilitar el trafico del sitio.
+Las rutas runtime no deben depender de `C:\inetpub\DocuArchiApi`.
 
-Si `opsxdeploy` preservo un `web.config` existente, revisar que el bloque `environmentVariables` agregado o completado tenga los valores finales correctos para el ambiente.
+Variables esperadas en `web.config` o entorno IIS:
 
-Si `opsxdeploy` saneo `appsettings.json`, reemplazar `__SET_IN_IIS__` por variables de entorno reales en IIS o completar manualmente el archivo final fuera del repositorio.
+```text
+StoragePaths__Temp=C:\AppData\DocuArchiApi\temp
+StoragePaths__Uploads=C:\AppData\DocuArchiApi\uploads
+StoragePaths__Avatars=C:\AppData\DocuArchiApi\avatars
+StoragePaths__Exports=C:\AppData\DocuArchiApi\exports
+StoragePaths__Logs=C:\AppData\DocuArchiApi\logs
+RuntimePaths__Root=C:\AppData\DocuArchiApi
+RuntimePaths__DataProtectionKeys=C:\AppData\DocuArchiApi\dataprotection-keys
+DataProtection__KeysPath=C:\AppData\DocuArchiApi\dataprotection-keys
+```
 
-Definir en `web.config` o en el sitio IIS:
-- `ASPNETCORE_ENVIRONMENT=Production`
-- `ConnectionStrings__MySqlConnection_DA`
-- `ConnectionStrings__MySqlConnection_WFR`
-- `ConnectionStrings__MySqlConnection_WF`
-- `Jwt__Key`
-- `Jwt__Issuer`
-- `Jwt__Audience`
-- `StoragePaths__Temp`
-- `StoragePaths__Uploads`
-- `StoragePaths__Avatars`
-- `StoragePaths__Exports`
-- `StoragePaths__Logs`
+`DataProtection__KeysPath` evita que ASP.NET Core intente escribir llaves bajo `C:\inetpub`.
 
-### 8. Permisos
+## Validacion
 
-La identidad del App Pool debe tener:
-- lectura y ejecucion sobre `C:\inetpub\DocuArchiApi`
-- `Modify` sobre `C:\AppData\DocuArchiApi`
+```powershell
+Invoke-WebRequest http://localhost/DocuArchiApi/swagger/index.html -UseBasicParsing
+Invoke-WebRequest 'http://localhost/DocuArchiApi/api/accout/SolicitaEstructuraEmpresa?page=1&pageSize=1' -UseBasicParsing
+```
 
-### 9. Prueba inicial
+Resultado esperado:
 
-1. Copiar el paquete limpio a `C:\inetpub\DocuArchiApi`.
-2. Iniciar el sitio en IIS.
-3. Probar `swagger` o el endpoint principal.
-4. Validar acceso a MySQL y escritura en carpetas operativas.
+```text
+Swagger -> 200
+SolicitaEstructuraEmpresa -> 200
+```
 
-### 10. Diagnostico
+## Diagnostico Rapido
 
-Si la app no arranca:
-- habilitar temporalmente `stdoutLogEnabled="true"` en `web.config`
-- crear `logs` bajo el sitio
-- revisar errores de arranque
-- confirmar que `processPath` y `arguments` siguen apuntando al ensamblado publicado correcto
-- confirmar que las variables placeholder del `web.config` generado fueron reemplazadas por valores reales en IIS o en el archivo
+Validar paquete o sitio:
 
-### 11. Checklist final
+```powershell
+npm.cmd --prefix Tools/iis-deploy run opsxdeploy:doctor -- -PublishPath C:\inetpub\DocuArchiApi
+```
 
-- publish validado
-- carpeta limpia lista para IIS
-- `web.config` generado o validado
-- `appsettings.Development.json` excluido
-- secretos fuera del repo
-- App Pool en `No Managed Code`
-- sitio creado
-- permisos aplicados
-- rutas operativas creadas
-- app responde
+Validar `web.config`:
+
+```powershell
+[xml](Get-Content C:\inetpub\DocuArchiApi\web.config -Raw) | Out-Null
+```
+
+Validar permisos efectivos:
+
+```powershell
+icacls C:\inetpub\DocuArchiApi
+icacls C:\AppData\DocuArchiApi
+```
+
+## Reglas
+
+- No copiar publish bruto a IIS.
+- No usar `C:\inetpub\DocuArchiApi` para runtime mutable.
+- No repetir `icacls` en cada publish si `prepare -AppPoolName` ya se ejecuto y no cambio el App Pool.
+- No borrar `C:\AppData\DocuArchiApi` durante despliegues.
