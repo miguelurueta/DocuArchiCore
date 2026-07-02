@@ -1,4 +1,4 @@
-﻿# Servicio Document Processing
+# Servicio Document Processing
 
 ## Proposito
 

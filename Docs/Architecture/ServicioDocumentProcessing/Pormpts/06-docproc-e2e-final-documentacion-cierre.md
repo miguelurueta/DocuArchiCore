@@ -1,4 +1,4 @@
-﻿# Prompt 06 - E2E final Document Processing y cierre documental
+# Prompt 06 - E2E final Document Processing y cierre documental
 
 ## ESTANDAR ENTERPRISE OPSXJ OBLIGATORIO
 
