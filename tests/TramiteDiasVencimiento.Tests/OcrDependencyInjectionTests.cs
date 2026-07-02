@@ -123,6 +123,18 @@ public sealed class OcrDependencyInjectionTests
         Assert.Contains(services, d => d.ServiceType == typeof(IOfficeTextChunkService)
             && d.ImplementationType == typeof(OfficeTextChunkService)
             && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeDocumentConverter)
+            && d.ImplementationType == typeof(LibreOfficeDocumentConverter)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficePdfaValidator)
+            && d.ImplementationType == typeof(ExternalProcessOfficePdfaValidator)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeDocumentConversionService)
+            && d.ImplementationType == typeof(OfficeDocumentConversionService)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeRetentionPolicyResolver)
+            && d.ImplementationType == typeof(OfficeRetentionPolicyResolver)
+            && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IOfficeExtractionService)
             && d.ImplementationType == typeof(OfficeExtractionService)
             && d.Lifetime == ServiceLifetime.Scoped);
