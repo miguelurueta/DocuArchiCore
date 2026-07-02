@@ -38,6 +38,30 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\iis-deploy\opsxdeplo
   -AppPoolName "DocuArchiApiPool"
 ```
 
+## Ejemplo Multi Sitio
+
+Para publicar otra instancia, por ejemplo `DocuArchiApiCongente`, usar rutas separadas:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\iis-deploy\opsxdeploy.ps1 prepare `
+  -SitePath "C:\inetpub\DocuArchiApiCongente" `
+  -DataPath "C:\AppData\DocuArchiApiCongente" `
+  -AppPoolName "DocuArchiApiCongentePool"
+```
+
+Generar paquete para esa instancia:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\iis-deploy\opsxdeploy.ps1 publish-package `
+  -ProjectPath "D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\DocuArchi.Api.csproj" `
+  -ProjectConfiguration "Release" `
+  -OutputPath "C:\publis\DocuArchiApiCongente"
+```
+
+Copiar luego el contenido de `C:\publis\DocuArchiApiCongente` hacia `C:\inetpub\DocuArchiApiCongente`.
+
+Cada sitio debe tener su propio `DataPath`, porque ahi viven `dataprotection-keys`, `logs`, `temp`, `uploads`, `ocr-artifacts` y `office-artifacts`.
+
 ## Prerrequisitos
 
 - IIS instalado.
