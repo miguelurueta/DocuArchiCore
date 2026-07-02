@@ -28,6 +28,30 @@ The system MUST convert Office documents only when the resolved Office profile r
 - **AND** it does not mark PDF/A as validated
 - **AND** it writes a conversion manifest for audit
 
+#### Scenario: PDF/A validates successfully
+- **WHEN** `output_document_mode` is `pdfa`, the converter generates a PDF file and the configured PDF/A validator confirms compliance
+- **THEN** the conversion result is successful
+- **AND** `PdfaValidated` is `true`
+- **AND** the validation report path is included for audit
+
+#### Scenario: PDF/A validation fails
+- **WHEN** `output_document_mode` is `pdfa`, the converter generates a PDF file and the configured PDF/A validator rejects it
+- **THEN** the system returns `OFFICE_PDFA_VALIDATION_FAILED`
+- **AND** it preserves the validation report and conversion manifest
+
+### Requirement: External conversion and validation executors
+The system MUST execute Office conversion and PDF/A validation through replaceable service contracts so the implementation can use a local process or a future external service.
+
+#### Scenario: Converter is replaceable
+- **WHEN** Office conversion is requested
+- **THEN** `OfficeDocumentConversionService` delegates document conversion to an injected converter service
+- **AND** it does not hardcode the execution mechanism in the orchestration method
+
+#### Scenario: Validator is replaceable
+- **WHEN** PDF/A validation is requested
+- **THEN** `OfficeDocumentConversionService` delegates validation to an injected PDF/A validator service
+- **AND** the validator can report unavailable, valid, or invalid states
+
 ### Requirement: Office artifact retention policy
 The system MUST resolve retention for Office artifacts without deleting failure diagnostics.
 

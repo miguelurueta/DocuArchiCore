@@ -44,3 +44,12 @@ PR Plan:
 | 1 | MiApp.Services | implementation | repo_build | none | Service build/tests pass |
 | 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | DI build/tests pass |
 | 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api | OpenSpec validate, documentation review and workspace reconstruct pass |
+
+## PDF/A Externalization Addendum
+
+The Office conversion orchestration must not hardcode the concrete execution mechanism for conversion or PDF/A validation. The implementation must introduce replaceable internal service contracts:
+
+- `IOfficeDocumentConverter`: executes Office-to-PDF/PDF/A conversion through a local process adapter now and can be replaced by a remote/external service adapter later.
+- `IOfficePdfaValidator`: validates generated PDF/A through a configurable local process adapter now and can be replaced by a remote/external validation service later.
+
+`OfficeDocumentConversionService` remains the orchestrator: it evaluates profile mode, delegates conversion, delegates PDF/A validation, writes/returns manifest/log/report paths, and never marks PDF/A as valid without validator evidence.

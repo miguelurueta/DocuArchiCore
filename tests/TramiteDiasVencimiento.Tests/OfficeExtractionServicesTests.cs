@@ -165,7 +165,7 @@ public sealed class OfficeExtractionServicesTests : IDisposable
     {
         var inputPath = Path.Combine(_tempRoot, "entrada.docx");
         CreateDocx(inputPath, "sin conversion");
-        var service = new OfficeDocumentConversionService(NullLogger<OfficeDocumentConversionService>.Instance);
+        var service = BuildConversionService(new FakeDocumentConverter(), new FakePdfaValidator(false));
 
         var result = await service.ConvertAsync(new OfficeConversionRequest
         {
@@ -188,7 +188,7 @@ public sealed class OfficeExtractionServicesTests : IDisposable
     {
         var inputPath = Path.Combine(_tempRoot, "entrada.docx");
         CreateDocx(inputPath, "pdfa");
-        var service = new OfficeDocumentConversionService(NullLogger<OfficeDocumentConversionService>.Instance);
+        var service = BuildConversionService(new FakeDocumentConverter(success: true), new FakePdfaValidator(isAvailable: false));
 
         var result = await service.ConvertAsync(new OfficeConversionRequest
         {
@@ -214,7 +214,7 @@ public sealed class OfficeExtractionServicesTests : IDisposable
     {
         var inputPath = Path.Combine(_tempRoot, "entrada.docx");
         CreateDocx(inputPath, "pdf");
-        var service = new OfficeDocumentConversionService(NullLogger<OfficeDocumentConversionService>.Instance);
+        var service = BuildConversionService(new FakeDocumentConverter(success: false, OfficeErrorCodes.ConverterUnavailable), new FakePdfaValidator(false));
 
         var result = await service.ConvertAsync(new OfficeConversionRequest
         {
@@ -231,6 +231,57 @@ public sealed class OfficeExtractionServicesTests : IDisposable
         Assert.False(result.Success);
         Assert.Equal(OfficeJobStatuses.ConverterUnavailable, result.Status);
         Assert.Equal(OfficeErrorCodes.ConverterUnavailable, result.ErrorCode);
+    }
+
+    [Fact]
+    public async Task DocumentConversion_PdfaValidoMarcaValidated()
+    {
+        var inputPath = Path.Combine(_tempRoot, "entrada.docx");
+        CreateDocx(inputPath, "pdfa valido");
+        var service = BuildConversionService(new FakeDocumentConverter(success: true), new FakePdfaValidator(isAvailable: true, isValid: true));
+
+        var result = await service.ConvertAsync(new OfficeConversionRequest
+        {
+            OfficeJobId = 4,
+            OperationId = "op-312",
+            StableSourceId = "src-312",
+            InputFilePath = inputPath,
+            InputExtension = "docx",
+            OutputDocumentMode = "pdfa",
+            PdfaVersion = "PDF/A-2b",
+            ArtifactsRoot = _tempRoot
+        });
+
+        Assert.True(result.Success);
+        Assert.True(result.PdfaValidated);
+        Assert.Equal(OfficeJobStatuses.ConversionCompleted, result.Status);
+        Assert.True(File.Exists(result.PdfaValidationReportPath));
+    }
+
+    [Fact]
+    public async Task DocumentConversion_PdfaInvalidoRetornaValidationFailed()
+    {
+        var inputPath = Path.Combine(_tempRoot, "entrada.docx");
+        CreateDocx(inputPath, "pdfa invalido");
+        var service = BuildConversionService(new FakeDocumentConverter(success: true), new FakePdfaValidator(isAvailable: true, isValid: false));
+
+        var result = await service.ConvertAsync(new OfficeConversionRequest
+        {
+            OfficeJobId = 5,
+            OperationId = "op-312",
+            StableSourceId = "src-312",
+            InputFilePath = inputPath,
+            InputExtension = "docx",
+            OutputDocumentMode = "pdfa",
+            PdfaVersion = "PDF/A-2b",
+            ArtifactsRoot = _tempRoot
+        });
+
+        Assert.False(result.Success);
+        Assert.False(result.PdfaValidated);
+        Assert.Equal(OfficeErrorCodes.PdfaValidationFailed, result.ErrorCode);
+        Assert.True(File.Exists(result.PdfaValidationReportPath));
+        Assert.True(File.Exists(result.ManifestPath));
     }
 
     [Fact]
@@ -265,6 +316,16 @@ public sealed class OfficeExtractionServicesTests : IDisposable
         return new OfficeTextExtractor(
             new DisabledLegacyConverter(),
             NullLogger<OfficeTextExtractor>.Instance);
+    }
+
+    private static OfficeDocumentConversionService BuildConversionService(
+        IOfficeDocumentConverter converter,
+        IOfficePdfaValidator validator)
+    {
+        return new OfficeDocumentConversionService(
+            converter,
+            validator,
+            NullLogger<OfficeDocumentConversionService>.Instance);
     }
 
     private static OfficeTextExtractionRequest BuildTextRequest(string path, string extension)
@@ -304,6 +365,83 @@ public sealed class OfficeExtractionServicesTests : IDisposable
                 OfficeErrorCodes.LegacyConverterUnavailable,
                 "LibreOffice no configurado.",
                 OfficeJobStatuses.ConverterUnavailable));
+        }
+    }
+
+    private sealed class FakeDocumentConverter : IOfficeDocumentConverter
+    {
+        private readonly bool _success;
+        private readonly string? _errorCode;
+
+        public FakeDocumentConverter(bool success = true, string? errorCode = null)
+        {
+            _success = success;
+            _errorCode = errorCode;
+        }
+
+        public async Task<OfficeDocumentConverterResult> ConvertAsync(
+            OfficeDocumentConverterRequest request,
+            CancellationToken cancellationToken = default)
+        {
+            if (!_success)
+            {
+                return new OfficeDocumentConverterResult
+                {
+                    Success = false,
+                    ErrorCode = _errorCode ?? OfficeErrorCodes.ConversionFailed,
+                    ErrorMessage = "conversion fake failed"
+                };
+            }
+
+            Directory.CreateDirectory(request.OutputDirectory);
+            var outputPath = Path.Combine(request.OutputDirectory, "entrada.pdf");
+            await File.WriteAllTextAsync(outputPath, "%PDF fake", cancellationToken);
+            await File.WriteAllTextAsync(request.StdoutLogPath, "stdout", cancellationToken);
+            await File.WriteAllTextAsync(request.StderrLogPath, string.Empty, cancellationToken);
+            return new OfficeDocumentConverterResult
+            {
+                Success = true,
+                OutputFilePath = outputPath,
+                OutputMimeType = "application/pdf"
+            };
+        }
+    }
+
+    private sealed class FakePdfaValidator : IOfficePdfaValidator
+    {
+        private readonly bool _isAvailable;
+        private readonly bool _isValid;
+
+        public FakePdfaValidator(bool isAvailable, bool isValid = false)
+        {
+            _isAvailable = isAvailable;
+            _isValid = isValid;
+        }
+
+        public async Task<OfficePdfaValidationResult> ValidateAsync(
+            OfficePdfaValidationRequest request,
+            CancellationToken cancellationToken = default)
+        {
+            if (!_isAvailable)
+            {
+                return new OfficePdfaValidationResult
+                {
+                    IsAvailable = false,
+                    IsValid = false,
+                    ErrorCode = OfficeErrorCodes.PdfaUnavailable,
+                    ErrorMessage = "validator unavailable"
+                };
+            }
+
+            await File.WriteAllTextAsync(request.ReportPath, _isValid ? "valid" : "invalid", cancellationToken);
+            return new OfficePdfaValidationResult
+            {
+                IsAvailable = true,
+                IsValid = _isValid,
+                ReportPath = request.ReportPath,
+                ErrorCode = _isValid ? null : OfficeErrorCodes.PdfaValidationFailed,
+                ErrorMessage = _isValid ? null : "invalid pdfa"
+            };
         }
     }
 

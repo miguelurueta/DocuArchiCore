@@ -12,8 +12,10 @@ Campos:
 - `outputDocumentMode`
 - `provider`
 - `errorCode`
+- `pdfaValidationReportPath`
 
 Reglas:
 - No registrar contenido documental.
 - No registrar rutas como contrato externo.
-- Conservar manifiesto y logs de conversion/fallo como artefactos internos.
+- Conservar manifiesto, logs de conversion/fallo y reporte PDF/A como artefactos internos.
+- PDF/A exitoso requiere reporte/evidencia del validador; si no existe validador configurado se registra `OFFICE_PDFA_UNAVAILABLE`.

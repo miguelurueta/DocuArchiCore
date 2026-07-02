@@ -52,3 +52,13 @@
 
 - [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
 - [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+
+## 9. Ampliacion PDF/A Real Desacoplada
+
+- [x] 9.1 Actualizar OpenSpec para exigir conversor y validador PDF/A desacoplados.
+- [x] 9.2 Implementar contrato de conversor Office ejecutable desde servicio externo/proceso configurable.
+- [x] 9.3 Implementar contrato de validador PDF/A ejecutable desde servicio externo/proceso configurable.
+- [x] 9.4 Integrar validacion PDF/A en `OfficeDocumentConversionService` sin simular exito.
+- [x] 9.5 Registrar DI de conversor externo y validador PDF/A.
+- [x] 9.6 Agregar pruebas focales de validador PDF/A no configurado, invalido y valido.
+- [x] 9.7 Actualizar documentacion tecnica SCRUM-312 y evidencia de arquitectura.
