@@ -160,6 +160,98 @@ public sealed class OfficeExtractionServicesTests : IDisposable
         Assert.Equal(result.TextLength, jobRepository.Jobs[0].TextLength);
     }
 
+    [Fact]
+    public async Task DocumentConversion_ModeNoneNoGeneraPdf()
+    {
+        var inputPath = Path.Combine(_tempRoot, "entrada.docx");
+        CreateDocx(inputPath, "sin conversion");
+        var service = new OfficeDocumentConversionService(NullLogger<OfficeDocumentConversionService>.Instance);
+
+        var result = await service.ConvertAsync(new OfficeConversionRequest
+        {
+            OfficeJobId = 1,
+            OperationId = "op-312",
+            StableSourceId = "src-312",
+            InputFilePath = inputPath,
+            InputExtension = "docx",
+            OutputDocumentMode = "none",
+            ArtifactsRoot = _tempRoot
+        });
+
+        Assert.False(result.Success);
+        Assert.Equal(OfficeErrorCodes.ConversionDisabled, result.ErrorCode);
+        Assert.Null(result.OutputFilePath);
+    }
+
+    [Fact]
+    public async Task DocumentConversion_PdfaSinValidadorNoSimulaExito()
+    {
+        var inputPath = Path.Combine(_tempRoot, "entrada.docx");
+        CreateDocx(inputPath, "pdfa");
+        var service = new OfficeDocumentConversionService(NullLogger<OfficeDocumentConversionService>.Instance);
+
+        var result = await service.ConvertAsync(new OfficeConversionRequest
+        {
+            OfficeJobId = 2,
+            OperationId = "op-312",
+            StableSourceId = "src-312",
+            InputFilePath = inputPath,
+            InputExtension = "docx",
+            OutputDocumentMode = "pdfa",
+            PdfaVersion = "PDF/A-2b",
+            ArtifactsRoot = _tempRoot
+        });
+
+        Assert.False(result.Success);
+        Assert.True(result.PdfaRequested);
+        Assert.False(result.PdfaValidated);
+        Assert.Equal(OfficeErrorCodes.PdfaUnavailable, result.ErrorCode);
+        Assert.True(File.Exists(result.ManifestPath));
+    }
+
+    [Fact]
+    public async Task DocumentConversion_ConverterNoConfiguradoQuedaUnavailable()
+    {
+        var inputPath = Path.Combine(_tempRoot, "entrada.docx");
+        CreateDocx(inputPath, "pdf");
+        var service = new OfficeDocumentConversionService(NullLogger<OfficeDocumentConversionService>.Instance);
+
+        var result = await service.ConvertAsync(new OfficeConversionRequest
+        {
+            OfficeJobId = 3,
+            OperationId = "op-312",
+            StableSourceId = "src-312",
+            InputFilePath = inputPath,
+            InputExtension = "docx",
+            OutputDocumentMode = "pdf",
+            ArtifactsRoot = _tempRoot,
+            ConverterExecutablePath = Path.Combine(_tempRoot, "missing-soffice.exe")
+        });
+
+        Assert.False(result.Success);
+        Assert.Equal(OfficeJobStatuses.ConverterUnavailable, result.Status);
+        Assert.Equal(OfficeErrorCodes.ConverterUnavailable, result.ErrorCode);
+    }
+
+    [Fact]
+    public void RetentionPolicyResolver_ConservaLogsDeFallo()
+    {
+        var resolver = new OfficeRetentionPolicyResolver();
+
+        var decision = resolver.Resolve(new OfficeRetentionPolicyRequest
+        {
+            ArtifactType = OfficeArtifactTypes.ConversionStderrLog,
+            RetentionPolicy = "success_minimal",
+            IsFailureArtifact = true,
+            CreatedAt = new DateTime(2026, 7, 2, 0, 0, 0, DateTimeKind.Utc)
+        });
+
+        Assert.Equal("failure_diagnostic", decision.EffectiveRetentionPolicy);
+        Assert.False(decision.IsTemporary);
+        Assert.Null(decision.ExpiresAt);
+        Assert.True(decision.PreserveFailureLogs);
+    }
+
     public void Dispose()
     {
         if (Directory.Exists(_tempRoot))

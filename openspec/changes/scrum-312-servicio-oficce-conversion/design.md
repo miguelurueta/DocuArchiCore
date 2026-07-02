@@ -24,7 +24,7 @@ Prompt 03 - Artefactos Office, conversion y retencion ESTANDAR ENTERPRISE OPSXJ 
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -33,12 +33,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator validates docs/tests and depends on service/API satellite PRs.
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Services | implementation | repo_build | none | Service build/tests pass |
+| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | DI build/tests pass |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api | OpenSpec validate, documentation review and workspace reconstruct pass |
