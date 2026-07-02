@@ -10,7 +10,7 @@
 | `MiApp.Services` | `DocumentExtraction/Office/RespuestaHistoricalOfficeExtractionOptions.cs` | Options | Agrega opciones `ArtifactStorage` y `TextChunking`. | Appsettings/env. | Configuracion tipada. | Extension compatible. |
 | `DocuArchi.Api` | `Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs` | DI | Registra servicios Office internos. | `IServiceCollection`, `IConfiguration`. | Servicios scoped. | Wiring modular. |
 | `DocuArchiCore` | `tests/TramiteDiasVencimiento.Tests/OfficeExtractionServicesTests.cs` | Tests | Cubre extraccion, calidad, persistencia y chunks. | Archivos controlados. | 15 pruebas focales pasan. | Prueba focal. |
-| `DocuArchiCore` | `Docs/DocumentProcessing/Office/SCRUM-311-servicio-interno-extraccion-formatos/` | Documentacion | Evidencia tecnica del SCRUM. | Codigo implementado y comandos. | Docs del cambio. | Documentacion obligatoria. |
+| `DocuArchiCore` | `Docs/DocumentProcessing/Office/Core/SCRUM-311-servicio-interno-extraccion-formatos/` | Documentacion | Evidencia tecnica del SCRUM. | Codigo implementado y comandos. | Docs del cambio. | Documentacion obligatoria. |
 
 ## Detalle Por Pieza
 

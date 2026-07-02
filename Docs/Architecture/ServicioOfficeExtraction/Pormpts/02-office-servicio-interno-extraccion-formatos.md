@@ -271,7 +271,7 @@ Cada prompt debe crear su propia carpeta de documentacion tecnica bajo:
 
 `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`
 
-Para Office Extraction, mapear el placeholder corporativo a la carpeta concreta del servicio de arquitectura: `Docs/DocumentProcessing/Office/SCRUM-311-servicio-interno-extraccion-formatos/`. Esta ruta documental no autoriza crear una carpeta `Core/` dentro del codigo del servicio ni mover archivos por deuda tecnica. Mantener referencia cruzada en:
+Para Office Extraction, mapear el placeholder corporativo a la carpeta concreta del servicio de arquitectura: `Docs/DocumentProcessing/Office/Core/SCRUM-311-servicio-interno-extraccion-formatos/`. Esta ruta documental no autoriza crear una carpeta `Core/` dentro del codigo del servicio ni mover archivos por deuda tecnica. Mantener referencia cruzada en:
 
 `Docs/Architecture/ServicioOfficeExtraction/README.md`
 

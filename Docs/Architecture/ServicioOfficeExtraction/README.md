@@ -2,9 +2,10 @@
 
 ## Cambios implementados
 
-- SCRUM-310: [Modelo de datos y configuracion ra_office](../../DocumentProcessing/Office/SCRUM-310-modelo-datos-configuracion-ra-office/01-Resumen.md)
-- SCRUM-311: [Servicio interno de extraccion por formatos Office](../../DocumentProcessing/Office/SCRUM-311-servicio-interno-extraccion-formatos/01-Resumen.md)
-- SCRUM-312: [Artefactos, conversion PDF/PDF-A y retencion Office](../../DocumentProcessing/Office/SCRUM-312-artefactos-conversion-pdf-pdfa-retencion/01-Resumen.md)
+- SCRUM-310: [Modelo de datos y configuracion ra_office](../../DocumentProcessing/Office/Core/SCRUM-310-modelo-datos-configuracion-ra-office/01-Resumen.md)
+- SCRUM-311: [Servicio interno de extraccion por formatos Office](../../DocumentProcessing/Office/Core/SCRUM-311-servicio-interno-extraccion-formatos/01-Resumen.md)
+- SCRUM-312: [Artefactos, conversion PDF/PDF-A y retencion Office](../../DocumentProcessing/Office/Core/SCRUM-312-artefactos-conversion-pdf-pdfa-retencion/01-Resumen.md)
+- SCRUM-313: [Worker asincrono, retry/cancelacion y reportes operativos](../../DocumentProcessing/Office/Core/SCRUM-313-worker-reportes-operativos/01-Resumen.md)
 
 ## Proposito
 

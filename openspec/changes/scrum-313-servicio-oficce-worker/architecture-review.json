@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-313-servicio-oficce-worker",
+  "issueKey": "SCRUM-313",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-02T22:35:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "c6630bbc60a57e0c23e4f6907525130c20c08002",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-313-office-worker-live/office-fast-summary.json",
+  "scope": {
+    "publicApi": false,
+    "controllerCreated": false,
+    "dtoPublicCreated": false,
+    "modelDdlChanged": false,
+    "reposTouched": [
+      "DocuArchiCore",
+      "DocuArchi.Api",
+      "MiApp.Services",
+      "MiApp.Repository"
+    ],
+    "documentationFolder": "Docs/DocumentProcessing/Office/Core/SCRUM-313-worker-reportes-operativos/"
+  },
+  "evidence": [
+    {
+      "type": "api",
+      "path": "DocuArchi.Api/Infrastructure/HostedServices/OfficeWorkerHostedService.cs",
+      "result": "Hosted service interno configurable por DocumentProcessing:OfficeWorker; no crea controller publico Office."
+    },
+    {
+      "type": "di",
+      "path": "DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+      "result": "Registros Office agregados en extension modular; Program.cs no fue modificado."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/DocumentProcessing/Office/Workers/",
+      "result": "Contratos internos de cola, worker, procesador, retry/cancel y reportes operativos separados por responsabilidad."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingOfficeServices.cs",
+      "result": "Coordinador Office sincroniza ra_office_job con ra_docproc_job y refleja artefactos."
+    },
+    {
+      "type": "repository",
+      "path": "MiApp.Repository/Repositorio/DocumentProcessing/Office/Configuration/OfficeConfigurationRepository.cs",
+      "result": "Operaciones retry/cancel/reporting implementadas sobre repositorio Office usando DapperCrudEngine y QueryOptions."
+    },
+    {
+      "type": "documentation",
+      "path": "Docs/DocumentProcessing/Office/Core/SCRUM-313-worker-reportes-operativos/",
+      "result": "Documentacion por SCRUM creada con resumen, requerimientos, cambios, funciones, contratos, frontend, pruebas, observabilidad, riesgos y diagramas."
+    },
+    {
+      "type": "e2e",
+      "path": "Tools/e2e-agent/test/scrum313OfficeWorker.live.e2e.test.js",
+      "result": "E2E live aprobado contra API local, MySQL real y archivo Office controlado CSV; jobId=22, officeJobId=4, finalOfficeStatus=ready, finalDocprocStatus=ready."
+    },
+    {
+      "type": "repository",
+      "path": "MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "result": "UpdateDynamicWithValidationAsync separa parametros de SET y WHERE para permitir transiciones atomicas cuando el campo actualizado tambien es filtro, por ejemplo status queued -> processing -> ready."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingServices.cs",
+      "result": "Document Processing enruta txt/csv/tsv a Office para el perfil text-tabular-default."
+    },
+    {
+      "type": "sql",
+      "path": "Docs/Architecture/ServicioOfficeExtraction/Sql/01-create-ra-office-mysql51.sql",
+      "result": "SQL canonico alineado con columnas consumidas por modelos/repositorio Office: supported_extensions, max_parallel_jobs y retry_policy_json."
+    }
+  ],
+  "commands": [
+    {
+      "command": "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore",
+      "result": "passed",
+      "notes": "0 errores; advertencias existentes del repositorio."
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~DocumentProcessing|FullyQualifiedName~Office|FullyQualifiedName~Ocr\"",
+      "result": "passed",
+      "notes": "74 pruebas superadas."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/iis-deploy run opsxdeploy:test",
+      "result": "passed",
+      "notes": "Validacion de variables OfficeWorker en web.config/publicacion."
+    },
+    {
+      "command": "openspec.cmd validate scrum-313-servicio-oficce-worker --strict",
+      "result": "passed",
+      "notes": "OpenSpec valido; PostHog no pudo enviar telemetria por red restringida, sin impacto en la validacion."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum313OfficeWorker.live.e2e.test.js",
+      "result": "passed",
+      "notes": "1 prueba de fixtures superada; 3 pruebas live omitidas porque RUN_SCRUM313_LIVE_E2E no esta activo."
+    },
+    {
+      "command": "RUN_SCRUM313_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum313OfficeWorker.live.e2e.test.js",
+      "result": "passed",
+      "notes": "3 pruebas superadas, 1 DOC legacy opcional omitida; jobId=22, officeJobId=4, provider=OpenXmlDirect, attemptCount=1, textLength=17033."
+    }
+  ],
+  "findings": [],
+  "residualRisks": [
+    "La cancelacion de jobs en estado processing no mata procesos externos; se mantiene fuera de alcance por seguridad operativa.",
+    "El filtro por rango de fechas del reporte se aplica en memoria para no forzar operadores no soportados por QueryOptions.",
+    "Retry conserva el motivo en error_message porque el modelo actual no tiene columnas dedicadas para usuario/motivo/proximo intento."
+  ],
+  "verdict": "approved_for_publish"
+}
