@@ -158,6 +158,7 @@ El comando `publish-package` tambien valida o agrega placeholders para estas fam
 
 ```text
 DocumentProcessing__OcrWorker__*
+DocumentProcessing__OfficeWorker__*
 RespuestaHistoricalContext__DocumentExtraction__Ocr__*
 RespuestaHistoricalContext__DocumentExtraction__Office__*
 ContextoHistorico__DocumentExtraction__Office__*

@@ -11,6 +11,7 @@ using MiApp.Services.Service.DocumentProcessing.Office.Conversion;
 using MiApp.Services.Service.DocumentProcessing.Office.Configuration;
 using MiApp.Services.Service.DocumentProcessing.Office.Extraction;
 using MiApp.Services.Service.DocumentProcessing.Office.Quality;
+using MiApp.Services.Service.DocumentProcessing.Office.Workers;
 using MiApp.Services.Service.DocumentProcessing.Ocr.Workers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -165,17 +166,40 @@ public sealed class OcrDependencyInjectionTests
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrDocumentProcessorAdapter)
             && d.ImplementationType == typeof(OcrDocumentProcessorAdapter)
             && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeDocumentProcessorAdapter)
+            && d.ImplementationType == typeof(OfficeDocumentProcessorAdapter)
+            && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrArtifactReflectionService)
             && d.ImplementationType == typeof(OcrArtifactReflectionService)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeArtifactReflectionService)
+            && d.ImplementationType == typeof(OfficeArtifactReflectionService)
             && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingOcrWorkerCoordinator)
             && d.ImplementationType == typeof(DocumentProcessingOcrWorkerCoordinator)
             && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingOfficeWorkerCoordinator)
+            && d.ImplementationType == typeof(DocumentProcessingOfficeWorkerCoordinator)
+            && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IOcrJobProcessor)
             && d.ImplementationType == typeof(DocumentProcessingOcrJobProcessor)
             && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeJobQueueService)
+            && d.ImplementationType == typeof(OfficeJobQueueService)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeJobWorker)
+            && d.ImplementationType == typeof(OfficeJobWorker)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeJobProcessor)
+            && d.ImplementationType == typeof(OfficeJobProcessor)
+            && d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, d => d.ServiceType == typeof(IOfficeOperationalReportService)
+            && d.ImplementationType == typeof(OfficeOperationalReportService)
+            && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IHostedService)
             && d.ImplementationType == typeof(OcrWorkerHostedService));
+        Assert.Contains(services, d => d.ServiceType == typeof(IHostedService)
+            && d.ImplementationType == typeof(OfficeWorkerHostedService));
     }
 
     [Fact]
@@ -194,5 +218,7 @@ public sealed class OcrDependencyInjectionTests
 
         Assert.Contains(services, d => d.ServiceType == typeof(IHostedService)
             && d.ImplementationType == typeof(OcrWorkerHostedService));
+        Assert.Contains(services, d => d.ServiceType == typeof(IHostedService)
+            && d.ImplementationType == typeof(OfficeWorkerHostedService));
     }
 }

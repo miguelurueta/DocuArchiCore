@@ -515,12 +515,93 @@ public sealed class OfficeExtractionServicesTests : IDisposable
 
         public Task<bool> CompleteAsync(OfficeJob job, string defaultDbAlias, string usuario)
         {
+            var current = Jobs.FirstOrDefault(x => x.Id == job.Id);
+            if (current != null)
+            {
+                current.Status = job.Status;
+                current.TextLength = job.TextLength;
+                current.PageCount = job.PageCount;
+                current.FinishedAt = job.FinishedAt;
+            }
+
             return Task.FromResult(true);
         }
 
         public Task<bool> FailAsync(OfficeJob job, string defaultDbAlias, string usuario)
         {
+            var current = Jobs.FirstOrDefault(x => x.Id == job.Id);
+            if (current != null)
+            {
+                current.Status = job.Status;
+                current.ErrorCode = job.ErrorCode;
+                current.ErrorMessage = job.ErrorMessage;
+                current.FinishedAt = job.FinishedAt;
+            }
+
             return Task.FromResult(true);
+        }
+
+        public Task<bool> ScheduleRetryAsync(long officeJobId, string reason, bool forceRetryReady, string defaultDbAlias, string usuario)
+        {
+            var current = Jobs.FirstOrDefault(x => x.Id == officeJobId);
+            if (current == null)
+            {
+                return Task.FromResult(false);
+            }
+
+            if (current.Status == OfficeJobStatuses.Failed || (forceRetryReady && current.Status == OfficeJobStatuses.Ready))
+            {
+                current.Status = OfficeJobStatuses.RetryPending;
+                current.ErrorCode = "OFFICE_RETRY_SCHEDULED";
+                current.ErrorMessage = reason;
+                return Task.FromResult(true);
+            }
+
+            return Task.FromResult(false);
+        }
+
+        public Task<bool> CancelAsync(long officeJobId, string reason, string defaultDbAlias, string usuario)
+        {
+            var current = Jobs.FirstOrDefault(x => x.Id == officeJobId);
+            if (current == null || (current.Status != OfficeJobStatuses.Queued && current.Status != OfficeJobStatuses.RetryPending))
+            {
+                return Task.FromResult(false);
+            }
+
+            current.Status = OfficeJobStatuses.Cancelled;
+            current.ErrorCode = "OFFICE_JOB_CANCELLED";
+            current.ErrorMessage = reason;
+            current.FinishedAt = DateTime.UtcNow;
+            return Task.FromResult(true);
+        }
+
+        public Task<IReadOnlyList<OfficeJob>> QueryOperationalAsync(
+            string defaultDbAlias,
+            DateTime? dateFrom = null,
+            DateTime? dateTo = null,
+            string? status = null,
+            string? provider = null,
+            string? errorCode = null,
+            string? operationId = null,
+            string? stableSourceId = null)
+        {
+            var query = Jobs.AsEnumerable();
+            if (!string.IsNullOrWhiteSpace(status))
+            {
+                query = query.Where(x => x.Status == status);
+            }
+
+            if (!string.IsNullOrWhiteSpace(provider))
+            {
+                query = query.Where(x => x.Provider == provider);
+            }
+
+            if (!string.IsNullOrWhiteSpace(errorCode))
+            {
+                query = query.Where(x => x.ErrorCode == errorCode);
+            }
+
+            return Task.FromResult<IReadOnlyList<OfficeJob>>(query.ToList());
         }
     }
 

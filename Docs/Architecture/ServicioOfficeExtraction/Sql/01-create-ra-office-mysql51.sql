@@ -7,7 +7,9 @@ CREATE TABLE IF NOT EXISTS ra_office_engine_config (
   engine_key VARCHAR(80) NOT NULL,
   provider VARCHAR(60) NOT NULL,
   display_name VARCHAR(160) NOT NULL,
+  supported_extensions VARCHAR(300) NOT NULL DEFAULT '*',
   timeout_seconds INT NOT NULL DEFAULT 60,
+  max_parallel_jobs INT NOT NULL DEFAULT 1,
   executable_config_json LONGTEXT NULL,
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   created_at DATETIME NOT NULL,
@@ -34,6 +36,7 @@ CREATE TABLE IF NOT EXISTS ra_office_profile_config (
   output_document_mode VARCHAR(20) NOT NULL DEFAULT 'none',
   pdfa_version VARCHAR(20) NULL,
   conversion_failure_action VARCHAR(40) NOT NULL DEFAULT 'fail_job',
+  retry_policy_json LONGTEXT NULL,
   artifact_policy VARCHAR(60) NOT NULL DEFAULT 'default',
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   created_at DATETIME NOT NULL,
@@ -132,23 +135,24 @@ CREATE TABLE IF NOT EXISTS ra_office_text_chunk (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 INSERT INTO ra_office_engine_config (
-  engine_key, provider, display_name, timeout_seconds, executable_config_json, is_active, created_at
+  engine_key, provider, display_name, supported_extensions, timeout_seconds, max_parallel_jobs, executable_config_json, is_active, created_at
 )
-SELECT 'openxml-direct-default', 'OpenXmlDirect', 'OpenXML directo Word/PowerPoint', 60, '{}', 1, NOW()
+SELECT 'openxml-direct-default', 'OpenXmlDirect', 'OpenXML directo Word/PowerPoint', '.docx,.docm,.dotx,.dotm,.txt,.csv,.tsv', 60, 1, '{}', 1, NOW()
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM ra_office_engine_config WHERE engine_key = 'openxml-direct-default');
 
 INSERT INTO ra_office_engine_config (
-  engine_key, provider, display_name, timeout_seconds, executable_config_json, is_active, created_at
+  engine_key, provider, display_name, supported_extensions, timeout_seconds, max_parallel_jobs, executable_config_json, is_active, created_at
 )
-SELECT 'closedxml-direct-default', 'ClosedXmlDirect', 'ClosedXML directo Excel', 60, '{}', 1, NOW()
+SELECT 'closedxml-direct-default', 'ClosedXmlDirect', 'ClosedXML directo Excel', '.xlsx,.xlsm,.xltx,.xltm', 60, 1, '{}', 1, NOW()
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM ra_office_engine_config WHERE engine_key = 'closedxml-direct-default');
 
 INSERT INTO ra_office_engine_config (
-  engine_key, provider, display_name, timeout_seconds, executable_config_json, is_active, created_at
+  engine_key, provider, display_name, supported_extensions, timeout_seconds, max_parallel_jobs, executable_config_json, is_active, created_at
 )
-SELECT 'libreoffice-headless-default', 'LibreOfficeHeadless', 'LibreOffice headless conversion', 120,
+SELECT 'libreoffice-headless-default', 'LibreOfficeHeadless', 'LibreOffice headless conversion',
+  '.doc,.rtf,.xls,.ppt,.pps,.pot,.odt,.ott,.ods,.ots,.odp,.otp', 120, 1,
   '{"libreOfficeExecutablePath":"C:\\\\Program Files\\\\LibreOffice\\\\program\\\\soffice.exe"}', 1, NOW()
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM ra_office_engine_config WHERE engine_key = 'libreoffice-headless-default');

@@ -70,7 +70,7 @@ public sealed class DocumentProcessingOcrIntegrationTests
             repository,
             new FakeOcrAdapter(9004, DocumentProcessingStatuses.Queued),
             worker,
-            new RespuestaHistoricalOcrOptions
+            options: new RespuestaHistoricalOcrOptions
             {
                 SyncExecution = new OcrSyncExecutionOptions
                 {
@@ -106,7 +106,7 @@ public sealed class DocumentProcessingOcrIntegrationTests
             repository,
             new FakeOcrAdapter(9005, DocumentProcessingStatuses.Queued),
             worker,
-            new RespuestaHistoricalOcrOptions
+            options: new RespuestaHistoricalOcrOptions
             {
                 SyncExecution = new OcrSyncExecutionOptions
                 {
@@ -135,13 +135,14 @@ public sealed class DocumentProcessingOcrIntegrationTests
     }
 
     [Fact]
-    public async Task CreateJob_OfficeDocx_NoInvocaOcr()
+    public async Task CreateJob_OfficeDocx_EncolaOfficeSinInvocarOcr()
     {
         var file = Path.Combine(Path.GetTempPath(), $"docproc-{Guid.NewGuid():N}.docx");
         await File.WriteAllTextAsync(file, "office text");
         var repository = new InMemoryDocumentProcessingRepository();
         var adapter = new FakeOcrAdapter(9003, DocumentProcessingStatuses.Queued);
-        var service = BuildService(repository, adapter);
+        var officeAdapter = new FakeOfficeAdapter(9901, DocumentProcessingStatuses.Queued);
+        var service = BuildService(repository, adapter, officeAdapter: officeAdapter);
 
         var result = await service.CreateJobAsync(new DocumentProcessingCreateRequest
         {
@@ -151,11 +152,12 @@ public sealed class DocumentProcessingOcrIntegrationTests
             Usuario = "tester"
         });
 
-        Assert.False(result.Accepted);
-        Assert.Equal(DocumentProcessingProcessors.Unsupported, result.ProcessorType);
-        Assert.Equal(DocumentProcessingStatuses.Unsupported, result.Status);
+        Assert.True(result.Accepted);
+        Assert.Equal(DocumentProcessingProcessors.Office, result.ProcessorType);
+        Assert.Equal(DocumentProcessingStatuses.Queued, result.Status);
         Assert.Null(adapter.LastRequest);
-        Assert.Equal("DOCPROC_PROCESSOR_UNSUPPORTED", repository.Jobs[0].ErrorCode);
+        Assert.NotNull(officeAdapter.LastRequest);
+        Assert.Equal(9901, repository.Jobs[0].ProcessorJobId);
     }
 
     [Fact]
@@ -226,6 +228,7 @@ public sealed class DocumentProcessingOcrIntegrationTests
         InMemoryDocumentProcessingRepository repository,
         FakeOcrAdapter adapter,
         FakeOcrWorker? worker = null,
+        FakeOfficeAdapter? officeAdapter = null,
         RespuestaHistoricalOcrOptions? options = null)
     {
         return new DocumentProcessingService(
@@ -235,10 +238,38 @@ public sealed class DocumentProcessingOcrIntegrationTests
                 new PhysicalPathDocumentProcessingSourceResolver()
             },
             adapter,
+            officeAdapter ?? new FakeOfficeAdapter(0, DocumentProcessingStatuses.Failed),
             worker ?? new FakeOcrWorker(),
             new FakeOcrArtifactReflectionService(),
             Options.Create(options ?? new RespuestaHistoricalOcrOptions()),
             NullLogger<DocumentProcessingService>.Instance);
+    }
+
+    private sealed class FakeOfficeAdapter : IOfficeDocumentProcessorAdapter
+    {
+        private readonly long _officeJobId;
+        private readonly string _status;
+
+        public FakeOfficeAdapter(long officeJobId, string status)
+        {
+            _officeJobId = officeJobId;
+            _status = status;
+        }
+
+        public OfficeProcessorAdapterRequest? LastRequest { get; private set; }
+
+        public Task<OfficeProcessorAdapterResult> ProcessAsync(
+            OfficeProcessorAdapterRequest request,
+            CancellationToken cancellationToken = default)
+        {
+            LastRequest = request;
+            return Task.FromResult(new OfficeProcessorAdapterResult
+            {
+                DocprocJobId = request.DocprocJobId,
+                OfficeJobId = _officeJobId,
+                Status = _status
+            });
+        }
     }
 
     private sealed class FakeOcrAdapter : IOcrDocumentProcessorAdapter

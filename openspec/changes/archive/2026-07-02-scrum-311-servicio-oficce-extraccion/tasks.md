@@ -51,4 +51,4 @@
 ## 8. Publicacion
 
 - [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Evidencia: listo para publish con `architecture-review.json` vigente, review OpenSpec confirmada y PR Composition Strategy actualizada.
-- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Evidencia: documentado en `Docs/DocumentProcessing/Office/SCRUM-311-servicio-interno-extraccion-formatos/` y `architecture-review.json`.
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Evidencia: documentado en `Docs/DocumentProcessing/Office/Core/SCRUM-311-servicio-interno-extraccion-formatos/` y `architecture-review.json`.
