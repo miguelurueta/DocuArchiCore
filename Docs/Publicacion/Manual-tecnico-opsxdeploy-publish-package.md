@@ -74,6 +74,10 @@ StoragePaths__Logs
 RuntimePaths__Root
 RuntimePaths__DataProtectionKeys
 DataProtection__KeysPath
+DocumentProcessing__OcrWorker__*
+RespuestaHistoricalContext__DocumentExtraction__Ocr__*
+RespuestaHistoricalContext__DocumentExtraction__Office__*
+ContextoHistorico__DocumentExtraction__Office__*
 ```
 
 ## doctor

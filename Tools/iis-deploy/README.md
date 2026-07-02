@@ -46,6 +46,8 @@ C:\AppData\DocuArchiApi\avatars
 C:\AppData\DocuArchiApi\exports
 C:\AppData\DocuArchiApi\logs
 C:\AppData\DocuArchiApi\dataprotection-keys
+C:\AppData\DocuArchiApi\ocr-artifacts
+C:\AppData\DocuArchiApi\office-artifacts
 ```
 
 Con `-AppPoolName DocuArchiApiPool` aplica:

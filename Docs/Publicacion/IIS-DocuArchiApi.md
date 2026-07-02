@@ -12,6 +12,32 @@ $DataPath = 'C:\AppData\DocuArchiApi'
 $AppPool = 'DocuArchiApiPool'
 ```
 
+## Ejemplo Rapido
+
+Reemplazo del comando manual:
+
+```powershell
+dotnet publish D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\DocuArchi.Api.csproj -c Release -o C:\publis\publis
+```
+
+Usar este comando desde `D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\iis-deploy\opsxdeploy.ps1 publish-package `
+  -ProjectPath "D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\DocuArchi.Api.csproj" `
+  -ProjectConfiguration "Release" `
+  -OutputPath "C:\publis\publis"
+```
+
+Preparar IIS una vez, o cuando cambie el App Pool/rutas:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\iis-deploy\opsxdeploy.ps1 prepare `
+  -SitePath "C:\inetpub\DocuArchiApi" `
+  -DataPath "C:\AppData\DocuArchiApi" `
+  -AppPoolName "DocuArchiApiPool"
+```
+
 ## Prerrequisitos
 
 - IIS instalado.
@@ -29,6 +55,7 @@ npm.cmd --prefix Tools/iis-deploy run opsxdeploy:prepare -- -SitePath C:\inetpub
 ```
 
 Este paso crea `temp`, `uploads`, `avatars`, `exports`, `logs` y `dataprotection-keys`. Tambien aplica:
+Desde el ajuste de Document Processing tambien crea `ocr-artifacts` y `office-artifacts`.
 
 ```text
 RX -> C:\inetpub\DocuArchiApi
@@ -102,6 +129,26 @@ DataProtection__KeysPath=C:\AppData\DocuArchiApi\dataprotection-keys
 ```
 
 `DataProtection__KeysPath` evita que ASP.NET Core intente escribir llaves bajo `C:\inetpub`.
+
+El comando `publish-package` tambien valida o agrega placeholders para estas familias de variables:
+
+```text
+DocumentProcessing__OcrWorker__*
+RespuestaHistoricalContext__DocumentExtraction__Ocr__*
+RespuestaHistoricalContext__DocumentExtraction__Office__*
+ContextoHistorico__DocumentExtraction__Office__*
+```
+
+Las rutas operativas recomendadas son:
+
+```text
+RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactsRootPath=C:\AppData\DocuArchiApi\ocr-artifacts
+RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactStorage__RootPath=C:\AppData\DocuArchiApi\ocr-artifacts
+RespuestaHistoricalContext__DocumentExtraction__Office__ArtifactsRoot=C:\AppData\DocuArchiApi\office-artifacts
+RespuestaHistoricalContext__DocumentExtraction__Office__ArtifactStorage__RootPath=C:\AppData\DocuArchiApi\office-artifacts
+ContextoHistorico__DocumentExtraction__Office__ArtifactsRoot=C:\AppData\DocuArchiApi\office-artifacts
+ContextoHistorico__DocumentExtraction__Office__ArtifactStorage__RootPath=C:\AppData\DocuArchiApi\office-artifacts
+```
 
 ## Validacion
 

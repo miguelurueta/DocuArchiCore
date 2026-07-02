@@ -92,7 +92,7 @@ try {
     $prepareOutput = (& $scriptPath prepare -SitePath $sitePath -DataPath $dataPath 2>&1 | Out-String)
     Assert-Contains -Value $prepareOutput -Expected "Prepare completed."
 
-    foreach ($folder in @("temp", "uploads", "avatars", "exports", "logs", "dataprotection-keys")) {
+    foreach ($folder in @("temp", "uploads", "avatars", "exports", "logs", "dataprotection-keys", "ocr-artifacts", "office-artifacts")) {
         $target = Join-Path $dataPath $folder
         if (-not (Test-Path $target)) {
             throw "Expected folder not found: $target"
@@ -120,6 +120,10 @@ try {
     Assert-Contains -Value $generatedWebConfig -Expected 'arguments=".\DocuArchi.Api.dll"'
     Assert-Contains -Value $generatedWebConfig -Expected 'name="ConnectionStrings__MySqlConnection_DA"'
     Assert-Contains -Value $generatedWebConfig -Expected 'name="DataProtection__KeysPath"'
+    Assert-Contains -Value $generatedWebConfig -Expected 'name="DocumentProcessing__OcrWorker__Enabled"'
+    Assert-Contains -Value $generatedWebConfig -Expected 'name="RespuestaHistoricalContext__DocumentExtraction__Ocr__TesseractExecutablePath"'
+    Assert-Contains -Value $generatedWebConfig -Expected 'name="RespuestaHistoricalContext__DocumentExtraction__Office__LibreOfficeExecutablePath"'
+    Assert-Contains -Value $generatedWebConfig -Expected 'name="ContextoHistorico__DocumentExtraction__Office__LibreOfficeExecutablePath"'
 
     if (Test-Path (Join-Path $generatedOutputPath "appsettings.Development.json")) {
         throw "appsettings.Development.json should not be copied into the package output."
@@ -138,6 +142,10 @@ try {
     Assert-Contains -Value $copiedWebConfig -Expected 'name="ASPNETCORE_ENVIRONMENT"'
     Assert-Contains -Value $copiedWebConfig -Expected 'name="ConnectionStrings__MySqlConnection_DA"'
     Assert-Contains -Value $copiedWebConfig -Expected 'name="DataProtection__KeysPath"'
+    Assert-Contains -Value $copiedWebConfig -Expected 'name="DocumentProcessing__OcrWorker__Enabled"'
+    Assert-Contains -Value $copiedWebConfig -Expected 'name="RespuestaHistoricalContext__DocumentExtraction__Ocr__TesseractExecutablePath"'
+    Assert-Contains -Value $copiedWebConfig -Expected 'name="RespuestaHistoricalContext__DocumentExtraction__Office__LibreOfficeExecutablePath"'
+    Assert-Contains -Value $copiedWebConfig -Expected 'name="ContextoHistorico__DocumentExtraction__Office__LibreOfficeExecutablePath"'
 
     $sanitizedAppSettings = Get-Content -Path (Join-Path $existingOutputPath "appsettings.json") -Raw
     Assert-Contains -Value $sanitizedAppSettings -Expected "__SET_IN_IIS__"
