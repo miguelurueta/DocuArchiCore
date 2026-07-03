@@ -53,7 +53,10 @@ Tools/e2e-agent/test/configuracionUpload.live.e2e.test.js
 Comando:
 
 ```powershell
+$env:ASPNETCORE_ENVIRONMENT='Development'
+$env:Logging__EventLog__LogLevel__Default='None'
 $env:RUN_CONFIG_UPLOAD_LIVE_E2E='1'
+$env:E2E_BASE_URL='http://127.0.0.1:5022'
 $env:E2E_DEFAULT_ALIAS='DA'
 $env:CONFIG_UPLOAD_NAME_PROCESO='CORRESPO'
 npm.cmd --prefix Tools/e2e-agent test -- test/configuracionUpload.live.e2e.test.js
@@ -70,11 +73,27 @@ La evidencia no debe guardar JWT, header `Authorization`, password ni connection
 Resultado local:
 
 ```text
-fail 1
-pass 0
+pass 1
+fail 0
 skipped 0
-error: Login failed with HTTP 0
-baseUrl: http://localhost:5000
+duration_ms 3243.6975
 ```
 
-El fallo ocurrio antes de invocar `configuracion-upload`: el login real no alcanzo el API local configurada en `Tools/e2e-agent/config.local.json`. Se persistio evidencia en `Tools/e2e-agent/reports/configuracion-upload-live/summary.json`.
+Retorno validado:
+
+```json
+{
+  "success": true,
+  "message": "YES",
+  "rows": 1,
+  "sample": {
+    "IdConfigUploadGestion": 3,
+    "ExtensionUpload": ".PDF,.DOC,.DOCX,.ZIP,.XLS,.XLSX",
+    "LengUpload": 600000000,
+    "NameProceso": "CORRESPO",
+    "EstadoProceso": 1
+  }
+}
+```
+
+La corrida local requirio silenciar `EventLog` con `Logging__EventLog__LogLevel__Default=None`, porque el equipo local no tiene permisos para escribir en Windows EventLog. La API se levanto en `http://127.0.0.1:5022` y el login real retorno HTTP 200 con token.

@@ -1,6 +1,6 @@
 {
-  "status": "failed",
-  "baseUrl": "http://localhost:5000",
+  "status": "passed",
+  "baseUrl": "http://127.0.0.1:5022",
   "request": {
     "method": "GET",
     "path": "/api/gestor-documental/configuracion-upload",
@@ -9,13 +9,24 @@
     }
   },
   "login": {
-    "statusCode": 0,
-    "hasToken": false,
-    "error": "Login failed with HTTP 0"
+    "statusCode": 200,
+    "hasToken": true
   },
-  "response": null,
+  "response": {
+    "statusCode": 200,
+    "success": true,
+    "message": "YES",
+    "rows": 1,
+    "sample": {
+      "IdConfigUploadGestion": 3,
+      "ExtensionUpload": ".PDF,.DOC,.DOCX,.ZIP,.XLS,.XLSX",
+      "LengUpload": 600000000,
+      "NameProceso": "CORRESPO",
+      "EstadoProceso": 1
+    }
+  },
   "assertions": {
-    "noNullFields": false,
+    "noNullFields": true,
     "frontendRequestCompatible": true
   }
 }

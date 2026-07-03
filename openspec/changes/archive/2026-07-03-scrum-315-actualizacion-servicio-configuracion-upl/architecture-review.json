@@ -4,7 +4,7 @@
   "issueKey": "SCRUM-315",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-07-03T20:00:00Z",
+  "reviewedAtUtc": "2026-07-03T21:10:00Z",
   "reviewedBy": "Codex",
   "commitSha": "3a132bcaa8fe7124cbe0ceff4bee34f4e4bf03a7",
   "workingTreeStatus": "clean_at_review",
@@ -54,7 +54,7 @@
     {
       "type": "e2e",
       "path": "Tools/e2e-agent/test/configuracionUpload.live.e2e.test.js",
-      "result": "E2E live creado con login real, llamada real y evidencia JSON; corrida local fallo en login HTTP 0 contra http://localhost:5000 antes de llegar al endpoint."
+      "result": "E2E live ejecutado con login real y llamada real contra http://127.0.0.1:5022; retorno HTTP 200 con fila CORRESPO poblada y evidencia JSON positiva."
     },
     {
       "type": "documentation",
@@ -69,9 +69,9 @@
       "notes": "20 pruebas superadas, 0 fallos, 0 omitidas."
     },
     {
-      "command": "RUN_CONFIG_UPLOAD_LIVE_E2E=1 E2E_DEFAULT_ALIAS=DA CONFIG_UPLOAD_NAME_PROCESO=CORRESPO npm.cmd --prefix Tools/e2e-agent test -- test/configuracionUpload.live.e2e.test.js",
-      "result": "failed_environment",
-      "notes": "1 prueba fallida por AuthError: Login failed with HTTP 0 contra baseUrl http://localhost:5000. No se obtuvo token ni se invoco el endpoint."
+      "command": "ASPNETCORE_ENVIRONMENT=Development Logging__EventLog__LogLevel__Default=None RUN_CONFIG_UPLOAD_LIVE_E2E=1 E2E_BASE_URL=http://127.0.0.1:5022 E2E_DEFAULT_ALIAS=DA CONFIG_UPLOAD_NAME_PROCESO=CORRESPO npm.cmd --prefix Tools/e2e-agent test -- test/configuracionUpload.live.e2e.test.js",
+      "result": "passed",
+      "notes": "1 prueba superada, 0 fallos, 0 omitidas. Login real HTTP 200; GET /api/gestor-documental/configuracion-upload?nameProceso=CORRESPO retorno success=true y datos poblados."
     },
     {
       "command": "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Radicacion/Prompt/ConfiguracionLoad/PROMPT-01-modernizacion-configuracion-upload-api.md",
@@ -96,9 +96,9 @@
   ],
   "findings": [],
   "residualRisks": [
-    "El E2E live local no valido el retorno real porque la API configurada en http://localhost:5000 no respondio al login. Queda evidencia JSON del bloqueo y el comando listo para reintento con API disponible o E2E_BASE_URL correcto.",
+    "La corrida local requiere Logging__EventLog__LogLevel__Default=None cuando el usuario no tiene permisos para escribir en Windows EventLog.",
     "El registro DI historico del modulo permanece en Program.cs; SCRUM-315 no agrega registros DI nuevos y no amplifica esa deuda.",
     "La carpeta historica Docs/GestionDocumental/CofiguracionUpload mantiene el typo legacy por compatibilidad; se actualizo y se creo documentacion nueva estandar bajo Docs/GestorDocumental/ConfiguracionUpload/Core."
   ],
-  "verdict": "approved_with_environment_e2e_blocker"
+  "verdict": "approved"
 }
