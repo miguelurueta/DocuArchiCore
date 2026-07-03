@@ -1,0 +1,21 @@
+{
+  "status": "failed",
+  "baseUrl": "http://localhost:5000",
+  "request": {
+    "method": "GET",
+    "path": "/api/gestor-documental/configuracion-upload",
+    "query": {
+      "nameProceso": "CORRESPO"
+    }
+  },
+  "login": {
+    "statusCode": 0,
+    "hasToken": false,
+    "error": "Login failed with HTTP 0"
+  },
+  "response": null,
+  "assertions": {
+    "noNullFields": false,
+    "frontendRequestCompatible": true
+  }
+}

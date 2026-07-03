@@ -177,7 +177,7 @@ Accept: application/json Validar: Status HTTP 200. response.data.success === tru
 $env:E2E_DEFAULT_ALIAS='DA'
 $env:CONFIG_UPLOAD_NAME_PROCESO='CORRESPO'
 npm.cmd --prefix Tools/e2e-agent test -- test/configuracionUpload.live.e2e.test.js 7. Build/test focal Ejecutar: dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~SolicitaEstructuraConfiguracionUpload" Si falla por lock de DLL: Reportar el bloqueo exacto. No borrar bin/obj sin autorizacion. Indicar proceso probable o comando recomendado despues de cerrar API/test runner. 8. Validacion prompt-review Antes de usar este prompt para implementar: npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Radicacion/Prompt/ConfiguracionLoad/PROMPT-01-modernizacion-configuracion-upload-api.md Tambien se puede ejecutar la prueba de la herramienta: npm.cmd --prefix Tools/jira-open run opsxj:test-prompt-review Nota: opsxj:test-prompt-review valida la herramienta con fixtures internos. opsxj:prompt-review -- <ruta> valida este prompt especifico. DOCUMENTACION TECNICA Antes de crear documentacion nueva: Buscar documentacion existente: rg "configuracion-upload|ConfiguracionUpload|ra_config_upload_gestion|SolicitaEstructuraConfiguracionUpload" Docs -n Si existe, actualizarla. Si no existe, crear documentacion en: Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
-Docs/Radicacion/ConfiguracionUpload/Core/SCRUM-000-modernizacion-configuracion-upload-api/ Documentos requeridos: 01-Resumen.md
+Docs/GestorDocumental/ConfiguracionUpload/Core/SCRUM-000-modernizacion-configuracion-upload-api/ Documentos requeridos: 01-Resumen.md
 02-Cambios-Tecnicos.md
 03-Funciones.md
 04-Contratos.md
@@ -205,7 +205,7 @@ npm.cmd --prefix Tools/e2e-agent test -- test/configuracionUpload.live.e2e.test.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -214,12 +214,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO branch pushed |
+| 2 | MiApp.Repository | implementation | repo_build | none | repository branch pushed |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs and MiApp.Repository compatible | service branch pushed |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services and MiApp.Repository compatible | API branch pushed |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | all satellite branches available | OpenSpec, docs, tests, E2E evidence and architecture review available |
