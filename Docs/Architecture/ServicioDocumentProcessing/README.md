@@ -62,6 +62,19 @@ SCRUM-308 agrega consumo interno de texto OCR ya producido por Document Processi
 
 Este cambio no crea endpoint publico. Los consumidores backend deben inyectar `IDocumentProcessingOcrTextReadService`. Frontend debe continuar usando los endpoints existentes de jobs y estado; si en el futuro requiere texto OCR visible, debe diseñarse un contrato HTTP especifico con permisos, limites y `AppResponses`.
 
+## Implementacion SCRUM-314
+
+SCRUM-314 cierra la integracion Office como procesador interno de Document Processing:
+
+- Routing Office para `.docx`, `.docm`, `.dotx`, `.dotm`, `.xlsx`, `.xlsm`, `.txt`, `.csv`, `.tsv`, `.doc`, `.rtf`, `.xls` y `.ppt`.
+- PDF e imagenes permanecen fuera de Office y se enrutan al flujo OCR/PDF.
+- `temporary-upload` reutiliza el upload temporal existente.
+- `stored-document` resuelve documentos ya almacenados mediante metadata de gabinete, rutas activas y `IStoragePathResolver`.
+- `physical-path` queda como fuente interna con ruta absoluta, archivo existente y raiz segura.
+- Office sigue sin API publica separada; el consumo entra por `POST /api/document-processing/jobs` o por `IDocumentProcessingService`.
+
+Documentacion tecnica: `Docs/Architecture/ServicioOfficeExtraction/SCRUM-314-integracion-document-processing-e2e-documentacion/`.
+
 ## Relacion con documentos de arquitectura existentes
 
 Este documento queda como capa superior sobre:
@@ -570,7 +583,7 @@ Los eventos comunes van en `ra_docproc_event`; los detalles tecnicos quedan en l
 - Definir si `ra_docproc_job.processor_job_id` se mantiene polimorfico o si se agregan columnas separadas `ocr_job_id` y `office_job_id`.
 - Para SCRUM-307 el worker concreto opcional es `OcrWorkerHostedService`; tambien se permite scheduler externo dejando `DocumentProcessing:OcrWorker:Enabled=false`.
 - Definir perfiles de upload para no ampliar globalmente `StorageUpload.AllowedExtensions` sin control.
-- Definir resolver oficial para `stored-document` reutilizando servicios/repositorios existentes de almacenamiento documental.
+- SCRUM-314 ya cuenta con E2E real DB/JWT/documentos reales y PDF/A: `physical-path` jobId `74`, `stored-document` jobId `75`, `temporary-upload` jobId `76`, todos `ready/ready` con `converted_pdfa`, mas rechazo controlado de ruta insegura.
 - Definir si el resultado `plain_text` se guarda como artefacto, campo en DB, o ambos.
 - Definir estrategia de limpieza de uploads temporales ya procesados.
 - Definir contrato de descarga segura de artefactos.

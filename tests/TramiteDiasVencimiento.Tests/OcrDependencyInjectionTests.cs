@@ -158,7 +158,7 @@ public sealed class OcrDependencyInjectionTests
             && d.ImplementationType == typeof(PhysicalPathDocumentProcessingSourceResolver)
             && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingStoredDocumentResolver)
-            && d.ImplementationType == typeof(NotConfiguredStoredDocumentResolver)
+            && d.ImplementationType == typeof(StoredDocumentDocumentProcessingResolver)
             && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, d => d.ServiceType == typeof(IDocumentProcessingOcrTextReadService)
             && d.ImplementationType == typeof(DocumentProcessingOcrTextReadService)
