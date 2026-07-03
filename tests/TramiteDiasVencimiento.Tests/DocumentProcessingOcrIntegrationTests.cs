@@ -1,8 +1,13 @@
 using MiApp.Models.Models.DocumentProcessing.Core;
+using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Physical;
+using MiApp.Models.Models.GestorDocumental.Documentos.ReemplazoPdf;
 using MiApp.Repository.Repositorio.DocumentProcessing.Core;
+using MiApp.Repository.Repositorio.GestorDocumental.AlmacenamientoDocumental.StorageRoute;
+using MiApp.Repository.Repositorio.GestorDocumental.Documentos.ReemplazoPdf;
 using MiApp.Services.Service.DocumentProcessing.Core;
 using MiApp.Services.Service.DocumentProcessing.Ocr.Workers;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr;
+using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Physical;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Xunit;
@@ -160,6 +165,37 @@ public sealed class DocumentProcessingOcrIntegrationTests
         Assert.Equal(9901, repository.Jobs[0].ProcessorJobId);
     }
 
+    [Theory]
+    [InlineData("docm")]
+    [InlineData("dotx")]
+    [InlineData("dotm")]
+    [InlineData("xlsm")]
+    [InlineData("rtf")]
+    [InlineData("csv")]
+    [InlineData("tsv")]
+    public async Task CreateJob_OfficeScrum314Extensions_EncolaOfficeSinInvocarOcr(string extension)
+    {
+        var file = Path.Combine(Path.GetTempPath(), $"docproc-{Guid.NewGuid():N}.{extension}");
+        await File.WriteAllTextAsync(file, "office text");
+        var repository = new InMemoryDocumentProcessingRepository();
+        var ocrAdapter = new FakeOcrAdapter(9003, DocumentProcessingStatuses.Queued);
+        var officeAdapter = new FakeOfficeAdapter(9902, DocumentProcessingStatuses.Queued);
+        var service = BuildService(repository, ocrAdapter, officeAdapter: officeAdapter);
+
+        var result = await service.CreateJobAsync(new DocumentProcessingCreateRequest
+        {
+            Source = DocumentProcessingSources.PhysicalPath,
+            FilePath = file,
+            DefaultDbAlias = "DA",
+            Usuario = "tester"
+        });
+
+        Assert.True(result.Accepted);
+        Assert.Equal(DocumentProcessingProcessors.Office, result.ProcessorType);
+        Assert.Null(ocrAdapter.LastRequest);
+        Assert.NotNull(officeAdapter.LastRequest);
+    }
+
     [Fact]
     public async Task StoredDocument_SinResolverConfigurado_FallaControlado()
     {
@@ -180,6 +216,34 @@ public sealed class DocumentProcessingOcrIntegrationTests
 
         Assert.False(result.Success);
         Assert.Equal("DOCPROC_STORED_RESOLVER_NOT_CONFIGURED", result.ErrorCode);
+    }
+
+    [Fact]
+    public async Task StoredDocument_ConResolverConfigurado_ResuelveRutaFisicaSegura()
+    {
+        var root = Path.Combine(Path.GetTempPath(), $"docproc-root-{Guid.NewGuid():N}");
+        var folder = Path.Combine(root, "CORRESPO1", "00002");
+        Directory.CreateDirectory(folder);
+        var file = Path.Combine(folder, "DIG00009706.docx");
+        await File.WriteAllTextAsync(file, "office text");
+
+        var resolver = new StoredDocumentDocumentProcessingResolver(
+            new FakeStoredDocumentLocationRepository(),
+            new FakeStorageRouteRepository(root),
+            new StorageFolderLegacyPolicy(),
+            new StoragePathResolver());
+
+        var result = await resolver.ResolveAsync(new StoredDocumentReference
+        {
+            Gabinete = "CORRESPO",
+            IdDocumento = 9706,
+            Alias = "DA"
+        }, "DA", 141);
+
+        Assert.True(result.Success);
+        Assert.Equal(DocumentProcessingSources.StoredDocument, result.SourceType);
+        Assert.Equal(file, result.InputFilePath);
+        Assert.Equal(".docx", result.FileExtension);
     }
 
     [Theory]
@@ -353,6 +417,54 @@ public sealed class DocumentProcessingOcrIntegrationTests
                     DocprocArtifactId = 1
                 }
             });
+        }
+    }
+
+    private sealed class FakeStoredDocumentLocationRepository : IReemplazoPdfDocumentLocationRepository
+    {
+        public Task<StorageDocumentLocationModel?> GetLocationByIdAsync(
+            string nombreGabinete,
+            long idDocumento,
+            string defaultDbAlias)
+        {
+            return Task.FromResult<StorageDocumentLocationModel?>(new StorageDocumentLocationModel
+            {
+                IdAlmacen = idDocumento,
+                Disco = 1,
+                Carpeta = 2,
+                Paginas = 1
+            });
+        }
+    }
+
+    private sealed class FakeStorageRouteRepository : IStorageRouteRepository
+    {
+        private readonly string _root;
+
+        public FakeStorageRouteRepository(string root)
+        {
+            _root = root;
+        }
+
+        public Task<StorageRouteModel?> GetRouteAsync(string nombreGabinete, string defaultDbAlias)
+        {
+            return Task.FromResult<StorageRouteModel?>(BuildRoute(nombreGabinete));
+        }
+
+        public Task<IReadOnlyList<StorageRouteModel>> GetRoutesAsync(string nombreGabinete, string defaultDbAlias)
+        {
+            return Task.FromResult<IReadOnlyList<StorageRouteModel>>(new[] { BuildRoute(nombreGabinete) });
+        }
+
+        private StorageRouteModel BuildRoute(string nombreGabinete)
+        {
+            return new StorageRouteModel
+            {
+                NombreGabinete = nombreGabinete,
+                RutaAlmacenamiento = _root,
+                OrdenRuta = 1,
+                IdRuta = 1
+            };
         }
     }
 

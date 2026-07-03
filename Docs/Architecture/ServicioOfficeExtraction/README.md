@@ -6,6 +6,7 @@
 - SCRUM-311: [Servicio interno de extraccion por formatos Office](../../DocumentProcessing/Office/Core/SCRUM-311-servicio-interno-extraccion-formatos/01-Resumen.md)
 - SCRUM-312: [Artefactos, conversion PDF/PDF-A y retencion Office](../../DocumentProcessing/Office/Core/SCRUM-312-artefactos-conversion-pdf-pdfa-retencion/01-Resumen.md)
 - SCRUM-313: [Worker asincrono, retry/cancelacion y reportes operativos](../../DocumentProcessing/Office/Core/SCRUM-313-worker-reportes-operativos/01-Resumen.md)
+- SCRUM-314: [Integracion Office con Document Processing](SCRUM-314-integracion-document-processing-e2e-documentacion/01-Resumen.md)
 
 ## Proposito
 
@@ -39,6 +40,8 @@ Office Extraction es responsable solamente de:
 - Convertir formatos legacy cuando el perfil lo permita.
 - Generar artefactos Office/PDF/PDF-A cuando la politica documental lo exija.
 - Registrar trazabilidad especializada en `ra_office_*`.
+
+SCRUM-314 deja Office integrado como procesador interno de Document Processing. El routing comun selecciona `OFFICE` para formatos Office soportados, resuelve `temporary-upload`, `stored-document` y `physical-path`, y no crea endpoints Office publicos.
 
 Regla de consumo:
 
