@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-314-servicio-oficce-integracion",
+  "issueKey": "SCRUM-314",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-03T13:55:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "5cf121c411f9c10f5dceed6b536900fa53cae62b",
+  "workingTreeStatus": "uncommitted_changes_present",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-314-office-document-processing-live/",
+  "scope": {
+    "publicApi": false,
+    "controllerCreated": false,
+    "dtoPublicCreated": false,
+    "modelDdlChanged": false,
+    "reposTouched": [
+      "DocuArchiCore",
+      "DocuArchi.Api",
+      "MiApp.Services"
+    ],
+    "documentationFolder": "Docs/Architecture/ServicioOfficeExtraction/SCRUM-314-integracion-document-processing-e2e-documentacion/"
+  },
+  "evidence": [
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingServices.cs",
+      "result": "Routing Office ampliado para extensiones SCRUM-314; PDF e imagenes siguen fuera de Office."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingServices.cs",
+      "result": "Physical-path valida ruta absoluta, archivo existente y raiz segura."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingServices.cs",
+      "result": "StoredDocumentDocumentProcessingResolver resuelve documento almacenado con metadata/rutas de almacenamiento y ResolveSafePath."
+    },
+    {
+      "type": "di",
+      "path": "DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+      "result": "AddDocumentProcessing registra resolver stored-document real y dependencias de storage en extension modular; Program.cs no fue modificado."
+    },
+    {
+      "type": "tests",
+      "path": "tests/TramiteDiasVencimiento.Tests/DocumentProcessingOcrIntegrationTests.cs",
+      "result": "Cobertura focal para routing Office SCRUM-314, no invocacion OCR y resolver stored-document."
+    },
+    {
+      "type": "documentation",
+      "path": "Docs/Architecture/ServicioOfficeExtraction/SCRUM-314-integracion-document-processing-e2e-documentacion/",
+      "result": "Documentacion tecnica por SCRUM creada con requerimientos, cambios, funciones, contratos, frontend, pruebas, observabilidad, riesgos y diagramas."
+    }
+  ],
+  "commands": [
+    {
+      "command": "dotnet build ..\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore -v:q /clp:ErrorsOnly",
+      "result": "passed",
+      "notes": "Compilacion correcta, 0 errores."
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-build --filter \"FullyQualifiedName~OfficeExtractionServicesTests|FullyQualifiedName~OcrDependencyInjectionTests|FullyQualifiedName~DocumentProcessingOcrIntegrationTests\"",
+      "result": "passed",
+      "notes": "40 pruebas superadas, 0 fallos."
+    },
+    {
+      "command": "openspec.cmd validate scrum-314-servicio-oficce-integracion --strict",
+      "result": "passed",
+      "notes": "OpenSpec valido; PostHog no pudo enviar telemetria por red restringida, sin impacto en la validacion."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum314OfficeDocumentProcessing.live.e2e.test.js",
+      "result": "skipped",
+      "notes": "Runner SCRUM-314 valido sintacticamente; 5 pruebas omitidas porque RUN_SCRUM314_LIVE_E2E no esta activo."
+    },
+    {
+      "command": "RUN_SCRUM314_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum314OfficeDocumentProcessing.live.e2e.test.js",
+      "result": "passed",
+      "notes": "5 pruebas superadas, 0 fallos, 0 omitidas, duracion 112958.3749 ms. Documento real usado: D:\\imagenes\\discos\\CORRESPO2\\00015\\DIG00007571.DOCX. Perfil PDF/A scrum-314-pdfa-live. physical-path jobId=74/officeJobId=46 ready con converted_pdfa, stored-document CORRESPO/7571 jobId=75/officeJobId=47 ready con converted_pdfa, temporary-upload jobId=76/officeJobId=48 ready con converted_pdfa, negativo path inseguro controlado."
+    },
+    {
+      "command": "RUN_SCRUM314_LIVE_E2E=1 SCRUM314_STORED_ONLY=1 SCRUM314_STORED_GABINETE=CORRESPO SCRUM314_STORED_ID_DOCUMENTO=9987 npm.cmd --prefix Tools/e2e-agent test -- test/scrum314OfficeDocumentProcessing.live.e2e.test.js",
+      "result": "passed",
+      "notes": "2 pruebas superadas, 0 fallos, 3 omitidas por modo stored-only. docprocJobId=79, officeJobId=50, ready/ready, texto extraido textLength=119339, plain_text.txt fisico 121194 bytes, 32 chunks en ra_office_text_chunk cubriendo char_start=0 a char_end=119339. La revision posterior detecto que el PDF/A generado fue fallback de texto y no conversion fiel del DOCX fuente."
+    }
+  ],
+  "findings": [],
+  "residualRisks": [
+    "La validacion granular de permisos sobre stored-document depende de repositorios/claims reales del dominio de almacenamiento.",
+    "Physical-path mantiene %TEMP% como raiz segura por defecto para pruebas internas; integraciones productivas deben enviar raiz segura explicita o usar stored-document.",
+    "La conversion PDF/A Office no queda aceptada como conversion fiel: para CORRESPO/9987 LibreOffice fallo y se genero un fallback textual de 3 paginas frente a un DOCX fuente de 47 paginas. El alcance aceptado para cierre es extraccion de texto, archivo plain_text.txt fisico y chunks."
+  ],
+  "verdict": "approved_for_publish"
+}
