@@ -29,3 +29,12 @@ Eliminar fallback silencioso en `ListaDocumentosRadicados/query` y reforzar vali
   - `Radicado requerido`
   - `NombreGabinete requerido`
   - `NombreGabinete invalido`
+
+## Actualizacion SCRUM-316
+
+El contrato fue extendido de forma compatible con `DocumentRelationScope` para controlar anexos de respuesta y se corrigio `EnablePagination=false`.
+
+- Documentacion tecnica nueva: `Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/`
+- Default compatible: `DocumentRelationScope = documentsOnly`
+- `EnablePagination=false` ya no aplica `Limit` ni `Offset`.
+- `meta.Total` y `Pagination.Total` usan el total real filtrado cuando aplica paginacion.

@@ -57,7 +57,7 @@ Docs\GestorDocumental\Documentos\ListaDocumentosRadicados\ Archivos obligatorios
 02-Cambios-Tecnicos.md
 03-Funciones.md
 05-Contratos-Api.md
-05-Pruebas.md
+07-Pruebas.md
 06-Documento-Tecnico-Frontend.md
 Diagramas/01-Casos-De-Uso.md
 Diagramas/02-Secuencia.md
@@ -144,7 +144,7 @@ dotnet build DocuArchiCore.sln --configuration Debug --no-restore Si existe E2E 
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -153,12 +153,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/414
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
+
+Full reconstruct rationale: The final integration PR must be validated from a full reconstructed workspace because the implementation spans the coordinator repository plus sibling code repositories (`MiApp.DTOs`, `MiApp.Services`, and `MiApp.Repository`) even though OPSXJ tracks the publishable PR from `DocuArchiCore`.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OpenSpec strict validation, backend architecture review approved, build passed, focal tests passed, E2E/API verification passed, PR #414 reviewed/mergeable |

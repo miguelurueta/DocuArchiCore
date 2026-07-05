@@ -29,3 +29,13 @@ Resultado:
 ## Observaciones
 
 - Se observaron warnings historicos de nulabilidad/plataforma fuera del alcance del ticket.
+
+## Actualizacion SCRUM-316
+
+Se agregaron pruebas focales para:
+
+- `EnablePagination=false` sin `Limit/Offset`.
+- `EnablePagination=true` con `TotalRecords` real.
+- `DocumentRelationScope` default `documentsOnly`.
+- `documentsOnly`, `includeResponseAttachments` y `responseAttachmentsOnly`.
+- Scope invalido con validacion controlada.

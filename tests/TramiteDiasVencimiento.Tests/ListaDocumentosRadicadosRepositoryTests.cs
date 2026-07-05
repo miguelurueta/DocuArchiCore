@@ -14,11 +14,11 @@ public sealed class ListaDocumentosRadicadosRepositoryTests
     public async Task SolicitaDocumentosRelacionadosAsync_CuandoRequestValido_ConstruyeQueryOptionsParametrizado()
     {
         var dapper = new Mock<IDapperCrudEngine>();
-        QueryOptions? captured = null;
+        var captured = new List<QueryOptions>();
 
         dapper
             .Setup(engine => engine.GetAllAsync<ListaDocumentosRadicadosLegacyRowDto>(It.IsAny<QueryOptions>()))
-            .Callback<QueryOptions>(options => captured = options)
+            .Callback<QueryOptions>(captured.Add)
             .ReturnsAsync(new QueryResult<ListaDocumentosRadicadosLegacyRowDto>
             {
                 Success = true,
@@ -59,21 +59,129 @@ public sealed class ListaDocumentosRadicadosRepositoryTests
 
         Assert.True(result.success);
         Assert.Equal("OK", result.message);
-        Assert.Single(result.data);
+        Assert.Single(result.data.Rows);
+        Assert.Equal(1, result.data.TotalRecords);
+        Assert.Equal(2, captured.Count);
+        var dataQuery = captured[0];
+        Assert.Equal("WF_DOCS", dataQuery.TableName);
+        Assert.Equal("DA", dataQuery.DefaultAlias);
+        Assert.Equal(30, dataQuery.Limit);
+        Assert.Equal(30, dataQuery.Offset);
+        Assert.Contains("ID", dataQuery.Columns);
+        Assert.Contains("ESTADO_FIRMA_DIGITAL", dataQuery.Columns);
+        Assert.Single(dataQuery.OrderByFields);
+        Assert.Equal("ID", dataQuery.OrderByFields[0].Column);
+        Assert.Equal("DESC", dataQuery.OrderByFields[0].Direction);
+        Assert.Equal("2500466700035", dataQuery.Filters["ENLASE"]);
+        Assert.Equal("Factura", dataQuery.Filters["TIPODOCUMENTO"]);
+        Assert.Contains(dataQuery.RawConditions, condition => condition.Contains("NOT EXISTS", StringComparison.OrdinalIgnoreCase));
+        Assert.Equal("WF_DOCS", dataQuery.RawParameters["NombreGabineteAnexo"]);
+        Assert.DoesNotContain("INYECCION_SQL", dataQuery.Filters.Keys, StringComparer.OrdinalIgnoreCase);
+        Assert.DoesNotContain("PAG", dataQuery.Filters.Keys, StringComparer.OrdinalIgnoreCase);
+        Assert.Null(captured[1].Limit);
+        Assert.Null(captured[1].Offset);
+    }
+
+    [Fact]
+    public async Task SolicitaDocumentosRelacionadosAsync_EnablePaginationFalse_NoAplicaLimitOffsetNiConsultaConteo()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+
+        dapper
+            .Setup(engine => engine.GetAllAsync<ListaDocumentosRadicadosLegacyRowDto>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured = options)
+            .ReturnsAsync(new QueryResult<ListaDocumentosRadicadosLegacyRowDto>
+            {
+                Success = true,
+                Data =
+                [
+                    new ListaDocumentosRadicadosLegacyRowDto { ID = 1 },
+                    new ListaDocumentosRadicadosLegacyRowDto { ID = 9964 }
+                ]
+            });
+
+        var repository = new ListaDocumentosRadicadosRepository(dapper.Object);
+
+        var result = await repository.SolicitaDocumentosRelacionadosAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035",
+                EnablePagination = false,
+                DocumentRelationScope = "includeResponseAttachments"
+            },
+            "DA");
+
+        Assert.True(result.success);
+        Assert.Equal(2, result.data.TotalRecords);
+        Assert.Equal(2, result.data.Rows.Count);
         Assert.NotNull(captured);
-        Assert.Equal("WF_DOCS", captured!.TableName);
-        Assert.Equal("DA", captured.DefaultAlias);
-        Assert.Equal(30, captured.Limit);
-        Assert.Equal(30, captured.Offset);
-        Assert.Contains("ID", captured.Columns);
-        Assert.Contains("ESTADO_FIRMA_DIGITAL", captured.Columns);
-        Assert.Single(captured.OrderByFields);
-        Assert.Equal("ID", captured.OrderByFields[0].Column);
-        Assert.Equal("DESC", captured.OrderByFields[0].Direction);
-        Assert.Equal("2500466700035", captured.Filters["ENLASE"]);
-        Assert.Equal("Factura", captured.Filters["TIPODOCUMENTO"]);
-        Assert.DoesNotContain("INYECCION_SQL", captured.Filters.Keys, StringComparer.OrdinalIgnoreCase);
-        Assert.DoesNotContain("PAG", captured.Filters.Keys, StringComparer.OrdinalIgnoreCase);
+        Assert.Null(captured!.Limit);
+        Assert.Null(captured.Offset);
+        Assert.Empty(captured.RawConditions);
+        dapper.Verify(
+            engine => engine.GetAllAsync<ListaDocumentosRadicadosLegacyRowDto>(It.IsAny<QueryOptions>()),
+            Times.Once);
+    }
+
+    [Theory]
+    [InlineData("documentsOnly", "AND NOT EXISTS")]
+    [InlineData("responseAttachmentsOnly", "AND EXISTS")]
+    public async Task SolicitaDocumentosRelacionadosAsync_AplicaScopeAnexosConParametro(string scope, string expectedCondition)
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+
+        dapper
+            .Setup(engine => engine.GetAllAsync<ListaDocumentosRadicadosLegacyRowDto>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured ??= options)
+            .ReturnsAsync(new QueryResult<ListaDocumentosRadicadosLegacyRowDto>
+            {
+                Success = true,
+                Data = []
+            });
+
+        var repository = new ListaDocumentosRadicadosRepository(dapper.Object);
+
+        var result = await repository.SolicitaDocumentosRelacionadosAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035",
+                DocumentRelationScope = scope
+            },
+            "DA");
+
+        Assert.True(result.success);
+        Assert.NotNull(captured);
+        Assert.Contains(captured!.RawConditions, condition => condition.Contains(expectedCondition, StringComparison.OrdinalIgnoreCase));
+        Assert.Equal("CORRESPO", captured.RawParameters["NombreGabineteAnexo"]);
+    }
+
+    [Fact]
+    public async Task SolicitaDocumentosRelacionadosAsync_ScopeInvalido_RetornaValidationYSinConsultarDapper()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        var repository = new ListaDocumentosRadicadosRepository(dapper.Object);
+
+        var result = await repository.SolicitaDocumentosRelacionadosAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                NombreGabinete = "WF_DOCS",
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035",
+                DocumentRelationScope = "invalid"
+            },
+            "DA");
+
+        Assert.False(result.success);
+        Assert.Equal("DocumentRelationScope invalido", result.message);
+        dapper.Verify(
+            engine => engine.GetAllAsync<ListaDocumentosRadicadosLegacyRowDto>(It.IsAny<QueryOptions>()),
+            Times.Never);
     }
 
     [Fact]

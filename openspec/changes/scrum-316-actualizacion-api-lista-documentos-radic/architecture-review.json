@@ -1,0 +1,90 @@
+{
+  "change": "scrum-316-actualizacion-api-lista-documentos-radic",
+  "jira": "SCRUM-316",
+  "reviewedBy": "Codex",
+  "head": "2ad8d89cee2646705f4fbdae1d1c235bb0c2d675",
+  "verdict": "approved_with_observations",
+  "reviewStandard": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "findings": [],
+  "observations": [
+    {
+      "severity": "info",
+      "area": "repository",
+      "message": "El total real para paginacion se calcula con una segunda consulta sin Limit/Offset. Es correcto funcionalmente, pero puede ser costoso en gabinetes grandes."
+    },
+    {
+      "severity": "info",
+      "area": "integration-tests",
+      "message": "La prueba de integracion MySQL/Testcontainers permanece omitida por requerir Docker/ambiente externo."
+    }
+  ],
+  "checks": [
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~ListaDocumentosRadicados|FullyQualifiedName~ListaDocumentosRadicado\"",
+      "result": "passed",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 1
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug --no-restore",
+      "result": "passed",
+      "warnings": 8,
+      "errors": 0
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target \"ListaDocumentosRadicados/query\" --input-file \"Tools/e2e-agent/reports/api-e2e-auto-20260705T025324Z-listadocumentosradicados-query/api-e2e-auto-20260705T025324Z.inputs.json\" --allow-mutations",
+      "result": "passed",
+      "httpStatus": 200,
+      "contractValid": true,
+      "report": "Tools/e2e-agent/reports/api-e2e-auto-20260705T025351Z-listadocumentosradicados-query/api-e2e-auto-20260705T025351Z.summary.json"
+    },
+    {
+      "command": "direct authenticated API verification for ListaDocumentosRadicados/query scopes",
+      "result": "passed",
+      "baseUrl": "https://localhost:7101",
+      "radicado": "2200466700018",
+      "nombreGabinete": "CORRESPO",
+      "includeResponseAttachments": {
+        "httpStatus": 200,
+        "success": true,
+        "total": 7,
+        "rowCount": 7,
+        "ids": ["9567", "9568", "9606", "9986", "9987", "9988", "9989"]
+      },
+      "documentsOnly": {
+        "httpStatus": 200,
+        "success": true,
+        "total": 5,
+        "rowCount": 5,
+        "ids": ["9567", "9568", "9986", "9987", "9988"]
+      },
+      "responseAttachmentsOnly": {
+        "httpStatus": 200,
+        "success": true,
+        "total": 2,
+        "rowCount": 2,
+        "ids": ["9606", "9989"]
+      },
+      "paginationEnabled": {
+        "httpStatus": 200,
+        "success": true,
+        "pageSize": 2,
+        "rowCount": 2,
+        "metaTotal": 7,
+        "paginationTotal": 7
+      }
+    }
+  ],
+  "architecture": {
+    "controllerSql": "not_applicable_no_controller_change",
+    "serviceValidation": "passed",
+    "repositoryQueryOptions": "passed",
+    "sqlValueConcatenation": "not_introduced",
+    "publicEndpointChanged": false,
+    "storageChanged": false,
+    "asmxConsumed": false,
+    "diChanged": false,
+    "documentationUpdated": true
+  }
+}
