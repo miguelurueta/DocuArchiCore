@@ -48,6 +48,14 @@ public sealed class ListaDocumentosRadicadosContractRegressionTests
     }
 
     [Fact]
+    public void ListaDocumentosRadicados_Request_DefaultDocumentRelationScope_EsDocumentsOnly()
+    {
+        var request = new ListaDocumentosRadicadosTreeQueryRequestDto();
+
+        Assert.Equal("documentsOnly", request.DocumentRelationScope);
+    }
+
+    [Fact]
     public async Task ListaDocumentosRadicados_Action_CuandoOk_RetornaEnvelopeAppResponses()
     {
         var claims = BuildClaimService("DA", "10");

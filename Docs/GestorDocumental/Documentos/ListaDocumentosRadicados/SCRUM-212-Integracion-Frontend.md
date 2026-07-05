@@ -17,3 +17,13 @@
 ## Respuestas de Validacion
 
 Cuando el request no cumple reglas, backend responde `meta.status = validation` con mensaje canónico y detalle en `errors`.
+
+## Actualizacion SCRUM-316
+
+Frontend puede enviar `DocumentRelationScope`:
+
+- `documentsOnly`: default, excluye documentos que tienen relacion en `ra_anexos_respuesta`.
+- `includeResponseAttachments`: incluye documentos base y anexos de respuesta.
+- `responseAttachmentsOnly`: retorna solo documentos relacionados como anexos de respuesta.
+
+Para refrescos completos del arbol se debe enviar `EnablePagination=false`; backend devuelve todas las filas filtradas sin `Limit/Offset`.
