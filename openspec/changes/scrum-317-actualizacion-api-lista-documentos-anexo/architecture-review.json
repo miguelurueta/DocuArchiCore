@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-317-actualizacion-api-lista-documentos-anexo",
+  "issueKey": "SCRUM-317",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-05T06:20:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "4c59532c84f489236d37bae7df9ace61caa27c0f",
+  "workingTreeStatus": "clean_at_review",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/api-e2e-auto-20260705T060701Z-respuestas-idrespuestaradicado-documentos-adjuntos/api-e2e-auto-20260705T060701Z.summary.json",
+  "scope": {
+    "publicApi": true,
+    "controllerCreated": true,
+    "dtoPublicCreated": true,
+    "modelDdlChanged": false,
+    "reposTouched": [
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Services",
+      "MiApp.Repository",
+      "DocuArchiCore"
+    ],
+    "documentationFolder": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/"
+  },
+  "evidence": [
+    {
+      "type": "api",
+      "path": "DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/DocumentosAdjuntosRespuestaController.cs",
+      "result": "Ruta canonica GET /api/gestion-correspondencia/respuestas/{idRespuestaRadicado}/documentos-adjuntos agregada con claims defaulalias y usuarioid."
+    },
+    {
+      "type": "api_legacy",
+      "path": "DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/SolicitaDocumentosAdjuntosRespuestaRadicadoController.cs",
+      "result": "Ruta legacy conservada y validacion de usuarioid agregada."
+    },
+    {
+      "type": "dto",
+      "path": "MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/Core/DocumentoAdjuntoRespuestaRadicadoDto.cs",
+      "result": "DTOs canonicos de query, lista paginada e item agregados conservando DTO legacy."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/ServiceSolicitaDocumentosAdjuntosRespuestaRadicado.cs",
+      "result": "Service normaliza paginacion y orden, valida alias/usuario/id y conserva overload legacy."
+    },
+    {
+      "type": "repository",
+      "path": "MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/SolicitaDocumentosAdjuntosRespuestaRadicadoRepository.cs",
+      "result": "Repository usa DapperCrudEngine + QueryOptions contra ra_anexos_respuesta con filtro por ra_respuesta_radicado_ID_RESPUESTA_RADICADO, limit, offset y count opcional."
+    },
+    {
+      "type": "tests",
+      "path": "tests/TramiteDiasVencimiento.Tests/",
+      "result": "Cobertura focal para controller canonico, controller legacy, service y repository."
+    },
+    {
+      "type": "documentation",
+      "path": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/",
+      "result": "Documentacion tecnica creada con resumen, modelo de requerimientos, cambios tecnicos, funciones, contratos API, frontend completo, pruebas, observabilidad, riesgos y diagramas Mermaid."
+    },
+    {
+      "type": "e2e",
+      "path": "Tools/e2e-agent/reports/api-e2e-auto-20260705T060701Z-respuestas-idrespuestaradicado-documentos-adjuntos/api-e2e-auto-20260705T060701Z.summary.json",
+      "result": "E2E real con login OK, token presente, GET /api/gestion-correspondencia/respuestas/552/documentos-adjuntos HTTP 200, contrato AppResponses valido, 0 failures y 0 warnings."
+    }
+  ],
+  "commands": [
+    {
+      "command": "dotnet build DocuArchiCore.sln --no-restore",
+      "result": "passed",
+      "notes": "Compilacion correcta; warning NU1510 existente."
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"DocumentosAdjuntosRespuesta|SolicitaDocumentosAdjuntosRespuestaRadicado\"",
+      "result": "passed",
+      "notes": "13 pruebas correctas, 0 fallos."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target \"respuestas/{idRespuestaRadicado}/documentos-adjuntos\"",
+      "result": "passed",
+      "notes": "Run api-e2e-auto-20260705T060701Z; idRespuestaRadicado real 552 derivado del radicado 2200466700018."
+    }
+  ],
+  "findings": [],
+  "observations": [
+    {
+      "severity": "info",
+      "area": "input-data-context",
+      "message": "El radicado de negocio 2200466700018 no debe enviarse como idRespuestaRadicado; la fuente real ra_respuesta_radicado resuelve ID_RESPUESTA_RADICADO=552."
+    },
+    {
+      "severity": "info",
+      "area": "local-e2e-runtime",
+      "message": "En la ejecucion local como DLL se desactivo Logging:EventLog solo por variable de entorno del proceso de prueba porque Windows EventLog rechazaba escritura para el usuario local."
+    }
+  ],
+  "residualRisks": [
+    "La validacion funcional de acceso disponible valida existencia/acceso base en ra_respuesta_radicado; si negocio exige ownership granular por usuario/tarea, debe agregarse regla especifica futura.",
+    "La API no retorna bytes ni URL temporal; visualizacion/eliminacion deben usar endpoints especializados existentes.",
+    "El endpoint ListaDocumentosRadicados/query no se modifica en este cambio."
+  ],
+  "verdict": "approved"
+}
