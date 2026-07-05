@@ -1,10 +1,93 @@
 {
-  "change": "scrum-316-actualizacion-api-lista-documentos-radic",
-  "jira": "SCRUM-316",
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-316-actualizacion-api-lista-documentos-radic",
+  "issueKey": "SCRUM-316",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-05T03:28:43Z",
   "reviewedBy": "Codex",
-  "head": "2ad8d89cee2646705f4fbdae1d1c235bb0c2d675",
-  "verdict": "approved_with_observations",
-  "reviewStandard": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "commitSha": "9e7469888965e2280c92a74539cee236a0cd46b6",
+  "workingTreeStatus": "clean_at_review",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "https://localhost:7101 direct authenticated API verification, radicado 2200466700018",
+  "scope": {
+    "publicApi": true,
+    "controllerCreated": false,
+    "dtoPublicCreated": false,
+    "modelDdlChanged": false,
+    "reposTouched": [
+      "DocuArchiCore",
+      "MiApp.DTOs",
+      "MiApp.Services",
+      "MiApp.Repository"
+    ],
+    "documentationFolder": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/"
+  },
+  "evidence": [
+    {
+      "type": "dto",
+      "path": "MiApp.DTOs/DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs",
+      "result": "Request agrega DocumentRelationScope opcional con default documentsOnly; se agrega resultado interno ListaDocumentosRadicadosQueryResultDto para filas y total real."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs",
+      "result": "Service normaliza y valida DocumentRelationScope, mantiene AppResponses<object>, propaga TotalRecords a meta.Total y Pagination.Total, y registra scope/paginacion/rowCount/totalRecords."
+    },
+    {
+      "type": "repository",
+      "path": "MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs",
+      "result": "Repository respeta EnablePagination=false sin Limit/Offset; aplica scopes con EXISTS/NOT EXISTS contra ra_anexos_respuesta usando RawParameters; calcula total real para consultas paginadas."
+    },
+    {
+      "type": "repository_infrastructure",
+      "path": "MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "result": "QueryOptions soporta RawParameters para condiciones raw parametrizadas sin concatenar valores dinamicos."
+    },
+    {
+      "type": "tests",
+      "path": "tests/TramiteDiasVencimiento.Tests/",
+      "result": "Cobertura focal para repository, service y contrato: paginacion, total real, scopes, default documentsOnly y validacion de scope invalido."
+    },
+    {
+      "type": "e2e",
+      "path": "https://localhost:7101",
+      "result": "Verificacion directa autenticada con radicado 2200466700018: documentsOnly total 5, includeResponseAttachments total 7, responseAttachmentsOnly total 2, paginacion PageSize=2 conserva total 7."
+    },
+    {
+      "type": "documentation",
+      "path": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/",
+      "result": "Documentacion tecnica creada con resumen, modelo de requerimientos, cambios tecnicos, funciones, contrato API, frontend completo, pruebas, observabilidad, riesgos y diagramas Mermaid."
+    }
+  ],
+  "commands": [
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~ListaDocumentosRadicados|FullyQualifiedName~ListaDocumentosRadicado\"",
+      "result": "passed",
+      "notes": "27 pruebas superadas, 0 fallos, 1 omitida por integracion externa MySQL/Testcontainers."
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug --no-restore",
+      "result": "passed",
+      "notes": "Compilacion correcta, 0 errores, 8 advertencias existentes."
+    },
+    {
+      "command": "openspec.cmd validate scrum-316-actualizacion-api-lista-documentos-radic --strict",
+      "result": "passed",
+      "notes": "Change valido; PostHog no pudo enviar telemetria por red restringida, sin impacto en la validacion."
+    },
+    {
+      "command": "direct authenticated API verification for ListaDocumentosRadicados/query scopes",
+      "result": "passed",
+      "notes": "Base URL https://localhost:7101, radicado 2200466700018, NombreGabinete CORRESPO, CampoRadicado ENLASE."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:validation:evidence -- -IssueKey SCRUM-316 -Type dotnet_build -Scope full_reconstruct -Status PASS",
+      "result": "passed",
+      "notes": "Evidencia full_reconstruct registrada para commit 9e7469888965e2280c92a74539cee236a0cd46b6."
+    }
+  ],
   "findings": [],
   "observations": [
     {
@@ -18,73 +101,10 @@
       "message": "La prueba de integracion MySQL/Testcontainers permanece omitida por requerir Docker/ambiente externo."
     }
   ],
-  "checks": [
-    {
-      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~ListaDocumentosRadicados|FullyQualifiedName~ListaDocumentosRadicado\"",
-      "result": "passed",
-      "passed": 27,
-      "failed": 0,
-      "skipped": 1
-    },
-    {
-      "command": "dotnet build DocuArchiCore.sln --configuration Debug --no-restore",
-      "result": "passed",
-      "warnings": 8,
-      "errors": 0
-    },
-    {
-      "command": "npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target \"ListaDocumentosRadicados/query\" --input-file \"Tools/e2e-agent/reports/api-e2e-auto-20260705T025324Z-listadocumentosradicados-query/api-e2e-auto-20260705T025324Z.inputs.json\" --allow-mutations",
-      "result": "passed",
-      "httpStatus": 200,
-      "contractValid": true,
-      "report": "Tools/e2e-agent/reports/api-e2e-auto-20260705T025351Z-listadocumentosradicados-query/api-e2e-auto-20260705T025351Z.summary.json"
-    },
-    {
-      "command": "direct authenticated API verification for ListaDocumentosRadicados/query scopes",
-      "result": "passed",
-      "baseUrl": "https://localhost:7101",
-      "radicado": "2200466700018",
-      "nombreGabinete": "CORRESPO",
-      "includeResponseAttachments": {
-        "httpStatus": 200,
-        "success": true,
-        "total": 7,
-        "rowCount": 7,
-        "ids": ["9567", "9568", "9606", "9986", "9987", "9988", "9989"]
-      },
-      "documentsOnly": {
-        "httpStatus": 200,
-        "success": true,
-        "total": 5,
-        "rowCount": 5,
-        "ids": ["9567", "9568", "9986", "9987", "9988"]
-      },
-      "responseAttachmentsOnly": {
-        "httpStatus": 200,
-        "success": true,
-        "total": 2,
-        "rowCount": 2,
-        "ids": ["9606", "9989"]
-      },
-      "paginationEnabled": {
-        "httpStatus": 200,
-        "success": true,
-        "pageSize": 2,
-        "rowCount": 2,
-        "metaTotal": 7,
-        "paginationTotal": 7
-      }
-    }
+  "residualRisks": [
+    "El E2E definitivo fue verificacion directa autenticada contra API local https://localhost:7101 y base correcta; no se ejecuto flujo completo almacenamiento + refresh por falta de dataset deterministico de escritura.",
+    "La consulta paginada ejecuta una consulta adicional para total real; si el gabinete crece mucho, conviene monitorear duracion y considerar optimizacion futura.",
+    "No se modifico almacenamiento documental ni escritura en ra_anexos_respuesta."
   ],
-  "architecture": {
-    "controllerSql": "not_applicable_no_controller_change",
-    "serviceValidation": "passed",
-    "repositoryQueryOptions": "passed",
-    "sqlValueConcatenation": "not_introduced",
-    "publicEndpointChanged": false,
-    "storageChanged": false,
-    "asmxConsumed": false,
-    "diChanged": false,
-    "documentationUpdated": true
-  }
+  "verdict": "approved"
 }
