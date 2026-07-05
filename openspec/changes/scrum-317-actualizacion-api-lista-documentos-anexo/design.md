@@ -224,7 +224,7 @@ Diagramas/04-Clases.md La documentacion debe incluir objetivo funcional, alcance
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -233,12 +233,21 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore PR https://github.com/miguelurueta/DocuArchiCore/pull/415
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
+
+Full reconstruct rationale: the final integration PR must run `full_reconstruct` because the change updates API contracts, service/repository behavior, DI, OpenSpec artifacts, tests, documentation and E2E evidence from the coordinator workspace.
+
+Composition rationale:
+
+- `DocuArchiCore` is the only repo with an implementation PR in this orchestration.
+- `DocuArchi.Api`, `MiApp.DTOs`, `MiApp.Services` and `MiApp.Repository` are tracked for traceability in `sync.md`; they must not open empty PRs for this ticket.
+- `MiApp.Models`, `DocuArchiCore.Abstractions` and `DocuArchiCore.Web` have no code change for this ticket.
+- The coordinator PR carries the final integration evidence: OpenSpec artifacts, architecture review, focused tests, contract coverage, documentation and real E2E report.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OpenSpec review confirmed, architecture review evidence present, build passed, focused tests passed, real E2E passed, documentation satisfies backend architecture skill, PR merged manually. |
