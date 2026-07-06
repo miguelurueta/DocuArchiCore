@@ -31,7 +31,7 @@ public sealed class SolicitaDocumentosAdjuntosRespuestaRadicadoControllerTests
         var result = await controller.Get(10);
 
         Assert.IsType<BadRequestObjectResult>(result.Result);
-        service.Verify(s => s.SolicitaDocumentosAdjuntosRespuestaRadicadoAsync(It.IsAny<long>(), It.IsAny<string>()), Times.Never);
+        service.Verify(s => s.SolicitaDocumentosAdjuntosRespuestaRadicadoAsync(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<string>()), Times.Never);
     }
 
     [Fact]
@@ -40,6 +40,8 @@ public sealed class SolicitaDocumentosAdjuntosRespuestaRadicadoControllerTests
         var claimValidation = new Mock<IClaimValidationService>();
         claimValidation.Setup(c => c.ValidateClaim<string>("defaulalias"))
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "WF", Response = null });
+        claimValidation.Setup(c => c.ValidateClaim<string>("usuarioid"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "77", Response = null });
 
         var service = new Mock<IServiceSolicitaDocumentosAdjuntosRespuestaRadicado>();
         var logger = new Mock<ILogger<SolicitaDocumentosAdjuntosRespuestaRadicadoController>>();
@@ -51,7 +53,7 @@ public sealed class SolicitaDocumentosAdjuntosRespuestaRadicadoControllerTests
         var result = await controller.Get(0);
 
         Assert.IsType<BadRequestObjectResult>(result.Result);
-        service.Verify(s => s.SolicitaDocumentosAdjuntosRespuestaRadicadoAsync(It.IsAny<long>(), It.IsAny<string>()), Times.Never);
+        service.Verify(s => s.SolicitaDocumentosAdjuntosRespuestaRadicadoAsync(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<string>()), Times.Never);
     }
 
     [Fact]
@@ -60,9 +62,11 @@ public sealed class SolicitaDocumentosAdjuntosRespuestaRadicadoControllerTests
         var claimValidation = new Mock<IClaimValidationService>();
         claimValidation.Setup(c => c.ValidateClaim<string>("defaulalias"))
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "WF", Response = null });
+        claimValidation.Setup(c => c.ValidateClaim<string>("usuarioid"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "77", Response = null });
 
         var service = new Mock<IServiceSolicitaDocumentosAdjuntosRespuestaRadicado>();
-        service.Setup(s => s.SolicitaDocumentosAdjuntosRespuestaRadicadoAsync(10, "WF"))
+        service.Setup(s => s.SolicitaDocumentosAdjuntosRespuestaRadicadoAsync(10, 77, "WF"))
             .ReturnsAsync(new AppResponses<List<DocumentoAdjuntoRespuestaRadicadoDto>>
             {
                 success = true,
@@ -89,5 +93,27 @@ public sealed class SolicitaDocumentosAdjuntosRespuestaRadicadoControllerTests
         var result = await controller.Get(10);
 
         Assert.IsType<OkObjectResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task Get_CuandoUsuarioIdNoEsNumerico_RetornaBadRequest()
+    {
+        var claimValidation = new Mock<IClaimValidationService>();
+        claimValidation.Setup(c => c.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "WF", Response = null });
+        claimValidation.Setup(c => c.ValidateClaim<string>("usuarioid"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "abc", Response = null });
+
+        var service = new Mock<IServiceSolicitaDocumentosAdjuntosRespuestaRadicado>();
+        var logger = new Mock<ILogger<SolicitaDocumentosAdjuntosRespuestaRadicadoController>>();
+        var controller = new SolicitaDocumentosAdjuntosRespuestaRadicadoController(claimValidation.Object, service.Object, logger.Object)
+        {
+            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
+        };
+
+        var result = await controller.Get(10);
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+        service.Verify(s => s.SolicitaDocumentosAdjuntosRespuestaRadicadoAsync(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<string>()), Times.Never);
     }
 }
