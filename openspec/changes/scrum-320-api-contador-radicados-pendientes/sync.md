@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-320`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint GET contador pendientes y DI | done | pending | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/173 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/418 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato AppResponses<RadicacionPendientesContadorDto> | done | pending | pending | in_review |
-| MiApp.Services | yes | implementation_required | orquestacion usuario radicador, plantilla default y contador | done | pending | pending | in_review |
-| MiApp.Repository | yes | implementation_required | conteo directo estado 1 con QueryOptions parametrizado | done | pending | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/117 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/220 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/131 | pending | in_review |
 | MiApp.Models | no | no_code_change | no se requiere modelo nuevo; el conteo proyecta al DTO y retorna int | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
