@@ -156,9 +156,9 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | compatible_contract_extension | repo_build | none | DTO adds only additive fields |
-| 2 | MiApp.Models | compatible_projection | repo_build | none | read-only row projection only |
-| 3 | MiApp.Repository | compatible_repository_update | repo_build + repository tests | MiApp.Models | DapperCrudEngine + QueryOptions, no SQL value concatenation |
-| 4 | MiApp.Services | compatible_service_update | repo_build + service tests | MiApp.DTOs, MiApp.Models, MiApp.Repository | DynamicUiTable contract and total validated |
-| 5 | DocuArchi.Api | compatible_api_update | api build + controller contract tests | MiApp.DTOs, MiApp.Services, MiApp.Repository | GET compatible and POST additive |
-| 6 | DocuArchiCore | final_integration | solution build + focal tests + E2E live | all satellites | final reconstruct/publish only after architecture review |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO adds only additive fields |
+| 2 | MiApp.Models | implementation | repo_build | none | read-only row projection only |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | DapperCrudEngine + QueryOptions, no SQL value concatenation |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | DynamicUiTable contract and total validated |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services, MiApp.Repository | GET compatible and POST additive |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | all satellites | final reconstruct, focal tests and E2E live passed |
