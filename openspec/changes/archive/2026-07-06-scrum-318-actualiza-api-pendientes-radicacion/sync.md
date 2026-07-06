@@ -10,14 +10,14 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/171 | pending | in_review |
-| DocuArchiCore | yes | implementation_required | OpenSpec, tests, E2E, documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/416 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/171 | done | archived |
+| DocuArchiCore | yes | implementation_required | OpenSpec, tests, E2E, documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/416 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | sin cambios requeridos | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | frontend fuera de alcance | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/115 | pending | in_review |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/218 | pending | in_review |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/129 | pending | in_review |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/97 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/115 | done | archived |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/218 | done | archived |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/129 | done | archived |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/97 | done | archived |
 
 ## Operating Rule
 
