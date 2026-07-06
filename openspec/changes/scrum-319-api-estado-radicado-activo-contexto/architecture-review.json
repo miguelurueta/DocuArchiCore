@@ -1,0 +1,98 @@
+{
+  "change": "scrum-319-api-estado-radicado-activo-contexto",
+  "issueKey": "SCRUM-319",
+  "status": "passed",
+  "commitSha": "3979c4df68b59ddf36d38a32c030b059b2106b93",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-07-06T23:50:00Z",
+  "reviewedAt": "2026-07-06T18:50:00-05:00",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "verdict": "approved",
+  "blockingFindings": [],
+  "observations": [
+    {
+      "severity": "info",
+      "area": "api",
+      "message": "GET /api/radicacion/pendientes/estado-activo is additive, authenticated, and uses claim-derived context instead of request body or query identifiers."
+    },
+    {
+      "severity": "info",
+      "area": "repository",
+      "message": "Repository uses DapperCrudEngine with QueryOptions and RawParameters for idPlantilla, idUsuarioRadicacion, and estado=0."
+    },
+    {
+      "severity": "info",
+      "area": "layers",
+      "message": "DTOs, Models, Repository, Services, API controller, DI, Core tests, and E2E evidence are separated by repository responsibility."
+    },
+    {
+      "severity": "info",
+      "area": "documentation",
+      "message": "Technical documentation exists under Docs/Radicacion/Tramite/Core/SCRUM-319-api-estado-radicado-activo-contexto with frontend contract, examples, tests, observability, risks, and Mermaid diagrams."
+    }
+  ],
+  "repos": [
+    "DocuArchi.Api",
+    "MiApp.DTOs",
+    "MiApp.Models",
+    "MiApp.Services",
+    "MiApp.Repository",
+    "DocuArchiCore"
+  ],
+  "contracts": {
+    "get": "GET /api/radicacion/pendientes/estado-activo",
+    "response": "AppResponses<RadicacionPendienteEstadoActivoDto>",
+    "claims": [
+      "defaulalias",
+      "usuarioid"
+    ],
+    "decisionFields": [
+      "tieneActivoEstado0",
+      "tieneTramiteDocumentalActivoEstado0",
+      "destinoPostRegistro",
+      "contextoDocumental"
+    ]
+  },
+  "e2e": {
+    "required": true,
+    "passed": true,
+    "evidencePath": "Tools/e2e-agent/reports/scrum-319-estado-activo-radicacion-live/summary.json",
+    "liveApiBaseUrl": "http://localhost:5022",
+    "realData": {
+      "tieneActivoEstado0": true,
+      "idEstadoRadicado": 197,
+      "idRadicado": 906,
+      "consecutivoRadicado": "2600466700013",
+      "idTareaWorkflow": 945,
+      "estadoActual": 0,
+      "tramite": "DERECHOS DE PETECION",
+      "remitente": "EMSA",
+      "plantillaId": 67,
+      "tipoPlantillaId": 67,
+      "destinoPostRegistro": "documentos",
+      "metaStatus": "multiple-active-warning"
+    }
+  },
+  "validations": [
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~RadicacionPendientesController\"",
+      "status": "passed",
+      "result": "11 passed, 0 skipped, 0 failed"
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug --no-restore",
+      "status": "passed",
+      "result": "Build succeeded, 0 errors; existing warnings remain"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum319EstadoActivoRadicacion.live.e2e.test.js",
+      "status": "passed",
+      "result": "1 passed, 0 failed against live API and real DB"
+    }
+  ],
+  "residualRisks": [
+    "The endpoint intentionally reports multiple-active-warning when more than one active estado=0 row exists for the user/template; cleanup of duplicated active rows is outside this change.",
+    "Availability of active context depends on authenticated user claims and the database alias resolved from the JWT."
+  ]
+}
