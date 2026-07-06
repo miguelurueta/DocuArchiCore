@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-321`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/419 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | controller, endpoint y DI modular | pending | n/a | pending | tracked |
+| DocuArchiCore | yes | implementation_required | OpenSpec, tests, E2E y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/419 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | request/response DTO del endpoint | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | caso de uso y validaciones funcionales | pending | n/a | pending | tracked |
+| MiApp.Repository | yes | implementation_required | consulta de registro y update estricto parametrizado | pending | n/a | pending | tracked |
+| MiApp.Models | no | no_code_change | no se requiere modelo nuevo; se usa tabla existente | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
