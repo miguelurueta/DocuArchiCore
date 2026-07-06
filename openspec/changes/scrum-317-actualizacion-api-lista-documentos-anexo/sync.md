@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-317`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | controller canonico, controller legacy y DI modular | done | pending | pending | in_progress |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/415 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | DTOs canonicos de consulta/lista/item para anexos de respuesta | done | pending | pending | in_progress |
+| MiApp.Services | yes | implementation_required | normalizacion, validacion de usuario/acceso y adaptador legacy | done | pending | pending | in_progress |
+| MiApp.Repository | yes | implementation_required | consulta paginada a ra_anexos_respuesta con QueryOptions y count opcional | done | pending | pending | in_progress |
+| MiApp.Models | no | no_code_change | no se requieren modelos nuevos ni cambios DDL | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 

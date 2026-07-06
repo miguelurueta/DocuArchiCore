@@ -224,7 +224,7 @@ Diagramas/04-Clases.md La documentacion debe incluir objetivo funcional, alcance
 
 ## PR Composition Strategy
 
-Strategy: single_repo
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -241,13 +241,17 @@ Full reconstruct rationale: the final integration PR must run `full_reconstruct`
 
 Composition rationale:
 
-- `DocuArchiCore` is the only repo with an implementation PR in this orchestration.
-- `DocuArchi.Api`, `MiApp.DTOs`, `MiApp.Services` and `MiApp.Repository` are tracked for traceability in `sync.md`; they must not open empty PRs for this ticket.
+- `MiApp.DTOs`, `MiApp.Repository`, `MiApp.Services` and `DocuArchi.Api` contain compatible implementation changes required by the canonical endpoint.
+- `DocuArchiCore` contains coordinator OpenSpec artifacts, tests, documentation and final integration evidence.
 - `MiApp.Models`, `DocuArchiCore.Abstractions` and `DocuArchiCore.Web` have no code change for this ticket.
-- The coordinator PR carries the final integration evidence: OpenSpec artifacts, architecture review, focused tests, contract coverage, documentation and real E2E report.
+- The final coordinator PR carries the full integration evidence after satellite PRs are available.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OpenSpec review confirmed, architecture review evidence present, build passed, focused tests passed, real E2E passed, documentation satisfies backend architecture skill, PR merged manually. |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO project builds and contract compatibility reviewed. |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | Repository tests/focal build pass; DapperCrudEngine + QueryOptions usage reviewed. |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | Service tests/focal build pass; legacy adapter compatibility reviewed. |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services, MiApp.Repository | API build passes; Swagger route and DI reviewed. |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | OpenSpec review confirmed, architecture review evidence present, build passed, focused tests passed, real E2E passed, documentation satisfies backend architecture skill, PR merged manually. |
