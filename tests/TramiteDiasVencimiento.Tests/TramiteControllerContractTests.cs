@@ -72,7 +72,51 @@ public sealed class TramiteControllerContractTests
     }
 
     [Fact]
-    public async Task ApListaRadicadosPendientes_CuandoUsuarioIdNoEsEntero_Retorna500Controlado()
+    public async Task ApListaRadicadosPendientes_Post_CuandoClaimsValidos_DelegaRequestAppTable()
+    {
+        var claimService = BuildClaimService("DA", "10");
+        var listaService = new Mock<IListaRadicadosPendientesService>();
+        var request = new DynamicUiTableQueryRequestDto
+        {
+            Page = 2,
+            PageSize = 10,
+            Search = "RAD",
+            SortField = "tramite",
+            SortDir = "asc"
+        };
+
+        listaService
+            .Setup(s => s.SolicitaListaRadicadosPendientes(10, "DA", request))
+            .ReturnsAsync(new AppResponses<DynamicUiTableDto>
+            {
+                success = true,
+                message = "OK",
+                data = new DynamicUiTableDto
+                {
+                    TableId = "lista-radicados-pendientes",
+                    Pagination = new PaginationDto
+                    {
+                        Page = 2,
+                        PageSize = 10,
+                        Total = 25
+                    }
+                },
+                errors = []
+            });
+
+        var controller = BuildController(claimService.Object, listaService.Object);
+
+        var result = await controller.ApListaRadicadosPendientes(request);
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<DynamicUiTableDto>>(ok.Value);
+        Assert.True(payload.success);
+        Assert.Equal(25, payload.data.Pagination!.Total);
+        listaService.Verify(s => s.SolicitaListaRadicadosPendientes(10, "DA", request), Times.Once);
+    }
+
+    [Fact]
+    public async Task ApListaRadicadosPendientes_CuandoUsuarioIdNoEsEntero_RetornaErrorSanitizadoConRequestId()
     {
         var claimService = BuildClaimService("DA", "abc");
         var controller = BuildController(claimService.Object, Mock.Of<IListaRadicadosPendientesService>());
@@ -84,6 +128,7 @@ public sealed class TramiteControllerContractTests
         var payload = Assert.IsType<AppResponses<DynamicUiTableDto>>(status.Value);
         Assert.False(payload.success);
         Assert.Equal("Error inesperado al consultar radicados pendientes", payload.message);
+        Assert.NotNull(payload.meta?.RequestId);
     }
 
     private static TramiteController BuildController(
