@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-321",
+  "change": "scrum-321-api-envia-radicado-a-pendiente",
+  "skill": "backend-architecture-review",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-07-06T23:27:00Z",
+  "status": "passed",
+  "commitSha": "c76c4ff074f3c088b29130972fb35ef677f9eda2",
+  "repoCommits": {
+    "DocuArchi.Api": "e079e04a337bae4664380848f4ff99760ef64a4e",
+    "MiApp.DTOs": "b795a44d4c9beb09d4d40fc38f318565b1525c3c",
+    "MiApp.Repository": "df7719069bf608c6b7835d68962a7344fc1b5880",
+    "MiApp.Services": "24b1ff0ff7ae7221ee63146a8b72b6e9253aa99f",
+    "DocuArchiCore": "c76c4ff074f3c088b29130972fb35ef677f9eda2"
+  },
+  "checks": [
+    {
+      "name": "controller_boundary",
+      "status": "pass",
+      "evidence": "RadicacionPendientesController validates claims and delegates to IEnviarRadicadoPendienteService; no SQL or repository access."
+    },
+    {
+      "name": "strict_state_transition",
+      "status": "pass",
+      "evidence": "Repository update filters id_estado_radicado, estado=0, id_usuario_radicado and system_plantilla_radicado_id_Plantilla."
+    },
+    {
+      "name": "no_legacy_or_document_delete",
+      "status": "pass",
+      "evidence": "Implementation does not call ASMX/WebForms/Session and does not delete documents or gabinete."
+    },
+    {
+      "name": "contracts_and_errors",
+      "status": "pass",
+      "evidence": "Endpoint returns AppResponses<EnviarRadicadoPendienteResponseDto>; controlled errors include requestId, Code and UserMessage."
+    },
+    {
+      "name": "tests",
+      "status": "pass",
+      "evidence": "dotnet test focal PASS: 19 passed, 0 failed; dotnet build PASS: 0 errors."
+    },
+    {
+      "name": "live_e2e",
+      "status": "pass",
+      "evidence": "Tools/e2e-agent/reports/scrum-321-enviar-pendiente-radicacion-live/summary.json: idEstadoRadicado 197, estado 0->1, second POST rejected."
+    },
+    {
+      "name": "technical_documentation",
+      "status": "pass",
+      "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-321-api-envia-radicado-a-pendiente includes requirements, API contract, frontend doc, tests and Mermaid diagrams."
+    }
+  ],
+  "residualRisks": [
+    "E2E real consumes one active radicado by moving it to pending; future reruns require another active estado=0 record.",
+    "The module still uses existing AppResponses conventions instead of a dedicated ErrorCatalog class; errors are controlled and sanitized in service/controller for this endpoint."
+  ]
+}

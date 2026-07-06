@@ -34,7 +34,8 @@ public sealed class RadicacionPendientesControllerTests
         var controller = new RadicacionPendientesController(
             claimService.Object,
             estadoService.Object,
-            Mock.Of<IRadicacionPendientesContadorService>());
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            Mock.Of<IEnviarRadicadoPendienteService>());
 
         var result = await controller.EstadoActivo();
 
@@ -61,7 +62,8 @@ public sealed class RadicacionPendientesControllerTests
         var controller = new RadicacionPendientesController(
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
-            Mock.Of<IRadicacionPendientesContadorService>());
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            Mock.Of<IEnviarRadicadoPendienteService>());
 
         var result = await controller.EstadoActivo();
 
@@ -75,7 +77,8 @@ public sealed class RadicacionPendientesControllerTests
         var controller = new RadicacionPendientesController(
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
-            Mock.Of<IRadicacionPendientesContadorService>());
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            Mock.Of<IEnviarRadicadoPendienteService>());
 
         var result = await controller.EstadoActivo();
 
@@ -104,7 +107,8 @@ public sealed class RadicacionPendientesControllerTests
         var controller = new RadicacionPendientesController(
             claimService.Object,
             estadoService.Object,
-            Mock.Of<IRadicacionPendientesContadorService>());
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            Mock.Of<IEnviarRadicadoPendienteService>());
 
         var result = await controller.EstadoActivo();
 
@@ -132,7 +136,8 @@ public sealed class RadicacionPendientesControllerTests
         var controller = new RadicacionPendientesController(
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
-            contadorService.Object);
+            contadorService.Object,
+            Mock.Of<IEnviarRadicadoPendienteService>());
 
         var result = await controller.Contador();
 
@@ -149,7 +154,8 @@ public sealed class RadicacionPendientesControllerTests
         var controller = new RadicacionPendientesController(
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
-            Mock.Of<IRadicacionPendientesContadorService>());
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            Mock.Of<IEnviarRadicadoPendienteService>());
 
         var result = await controller.Contador();
 
@@ -178,9 +184,93 @@ public sealed class RadicacionPendientesControllerTests
         var controller = new RadicacionPendientesController(
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
-            contadorService.Object);
+            contadorService.Object,
+            Mock.Of<IEnviarRadicadoPendienteService>());
 
         var result = await controller.Contador();
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task EnviarPendiente_CuandoClaimsValidos_RetornaOk()
+    {
+        var claimService = BuildClaimService("DA", "10");
+        var enviarService = new Mock<IEnviarRadicadoPendienteService>();
+        enviarService
+            .Setup(s => s.EnviaPendiente(99, 10, "DA", It.IsAny<EnviarRadicadoPendienteRequestDto?>(), It.IsAny<string>()))
+            .ReturnsAsync(new AppResponses<EnviarRadicadoPendienteResponseDto>
+            {
+                success = true,
+                message = "OK",
+                data = new EnviarRadicadoPendienteResponseDto
+                {
+                    IdEstadoRadicado = 99,
+                    ConsecutivoRadicado = "RAD-99",
+                    EstadoAnterior = 0,
+                    EstadoActual = 1,
+                    DestinoPostRegistro = "resumen",
+                    TieneTramiteDocumentalActivoEstado0 = false
+                },
+                errors = []
+            });
+
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            enviarService.Object);
+
+        var result = await controller.EnviarPendiente(99, new EnviarRadicadoPendienteRequestDto { Motivo = "ok" });
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<EnviarRadicadoPendienteResponseDto>>(ok.Value);
+        Assert.True(payload.success);
+        Assert.Equal(1, payload.data.EstadoActual);
+        Assert.Equal("resumen", payload.data.DestinoPostRegistro);
+    }
+
+    [Fact]
+    public async Task EnviarPendiente_CuandoUsuarioIdNoNumerico_RetornaErrorControlado()
+    {
+        var claimService = BuildClaimService("DA", "abc");
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            Mock.Of<IEnviarRadicadoPendienteService>());
+
+        var result = await controller.EnviarPendiente(99, null);
+
+        var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<EnviarRadicadoPendienteResponseDto>>(badRequest.Value);
+        Assert.False(payload.success);
+        Assert.Contains("RADICACION_ENVIAR_PENDIENTE_CLAIM_INVALID", payload.message);
+        Assert.NotNull(payload.meta?.RequestId);
+    }
+
+    [Fact]
+    public async Task EnviarPendiente_CuandoServiceRetornaError_RetornaBadRequest()
+    {
+        var claimService = BuildClaimService("DA", "10");
+        var enviarService = new Mock<IEnviarRadicadoPendienteService>();
+        enviarService
+            .Setup(s => s.EnviaPendiente(99, 10, "DA", It.IsAny<EnviarRadicadoPendienteRequestDto?>(), It.IsAny<string>()))
+            .ReturnsAsync(new AppResponses<EnviarRadicadoPendienteResponseDto>
+            {
+                success = false,
+                message = "validacion",
+                data = null!,
+                errors = []
+            });
+
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            enviarService.Object);
+
+        var result = await controller.EnviarPendiente(99, null);
 
         Assert.IsType<BadRequestObjectResult>(result.Result);
     }
