@@ -1,0 +1,29 @@
+# Cambios Tecnicos
+
+| Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
+|---|---|---|---|---|---|---|
+| DocuArchi.Api | Controllers/Radicacion/Tramite | RadicacionPendientesController | Expone `GET /api/radicacion/pendientes/estado-activo` | claims `defaulalias`, `usuarioid` | `AppResponses<RadicacionPendienteEstadoActivoDto>` | API |
+| DocuArchi.Api | Infrastructure/DependencyInjection | RadicacionPendientesServiceCollectionExtensions | Registra service/repository nuevos | IServiceCollection | DI scoped | Composicion |
+| MiApp.DTOs | DTOs/Radicacion/Tramite | RadicacionPendienteEstadoActivoDto | Contrato publico de reentrada | n/a | DTO | Contrato |
+| MiApp.Models | Models/Radicacion/Tramite | RadicacionPendienteEstadoActivoRow | Proyeccion read-only de consulta | n/a | Row interno | Persistencia |
+| MiApp.Repository | Repositorio/Radicador/Tramite | RadicacionPendienteEstadoActivoRepository | Consulta estado 0 parametrizada | plantilla, usuario radicador, alias | filas estado activo | DB |
+| MiApp.Services | Service/Radicacion/Tramite | RadicacionPendienteEstadoActivoService | Orquesta usuario, plantilla, consulta y mapeo | usuario gestion, alias, requestId | DTO de reentrada | Negocio |
+| DocuArchiCore | tests/TramiteDiasVencimiento.Tests | Tests SCRUM-319 | Cubre service/repository/controller | mocks focales | 11 PASS | Validacion |
+| DocuArchiCore | Tools/e2e-agent/test | scrum319EstadoActivoRadicacion.live.e2e.test.js | Prueba real login + endpoint | API/DB reales | evidencia JSON | E2E |
+
+## Persistencia
+
+Tabla principal: `ra_rad_estados_modulo_radicacion`.
+
+Filtros:
+
+- `estado = @estado` con valor `0`.
+- `id_usuario_radicado = @idUsuarioRadicacion`.
+- `system_plantilla_radicado_id_Plantilla = @idPlantilla`.
+
+Joins:
+
+- `tipo_doc_entrante` para tramite/gabinete.
+- `system_plantilla_radicado` para `util_estado_pendiente_rad`.
+
+La consulta usa `DapperCrudEngine.GetAllAsync<T>` con `QueryOptions.RawParameters`; no concatena valores de usuario.
