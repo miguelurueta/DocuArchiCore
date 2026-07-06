@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-320`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | endpoint GET contador pendientes y DI | done | pending | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/418 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contrato AppResponses<RadicacionPendientesContadorDto> | done | pending | pending | in_review |
+| MiApp.Services | yes | implementation_required | orquestacion usuario radicador, plantilla default y contador | done | pending | pending | in_review |
+| MiApp.Repository | yes | implementation_required | conteo directo estado 1 con QueryOptions parametrizado | done | pending | pending | in_review |
+| MiApp.Models | no | no_code_change | no se requiere modelo nuevo; el conteo proyecta al DTO y retorna int | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 

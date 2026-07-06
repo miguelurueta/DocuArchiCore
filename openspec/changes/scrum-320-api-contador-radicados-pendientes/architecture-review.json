@@ -1,0 +1,86 @@
+{
+  "change": "scrum-320-api-contador-radicados-pendientes",
+  "issueKey": "SCRUM-320",
+  "status": "passed",
+  "commitSha": "pending-final-commit",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-07-06T22:40:00Z",
+  "reviewedAt": "2026-07-06T17:40:00-05:00",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "verdict": "approved",
+  "blockingFindings": [],
+  "observations": [
+    {
+      "severity": "info",
+      "area": "api",
+      "message": "GET /api/radicacion/pendientes/contador is additive, authenticated, and uses claim-derived context only."
+    },
+    {
+      "severity": "info",
+      "area": "repository",
+      "message": "Repository uses DapperCrudEngine with QueryOptions, COUNT(*) projection, and RawParameters for estado=1, idUsuarioRadicacion, and idPlantilla."
+    },
+    {
+      "severity": "info",
+      "area": "layers",
+      "message": "DTOs, Repository, Services, API controller, DI, Core tests, and E2E evidence are separated by repository responsibility. No MiApp.Models change is required."
+    },
+    {
+      "severity": "info",
+      "area": "documentation",
+      "message": "Technical documentation exists under Docs/Radicacion/Tramite/Core/SCRUM-320-api-contador-radicados-pendientes with frontend contract, examples, tests, observability, risks, and Mermaid diagrams."
+    }
+  ],
+  "repos": [
+    "DocuArchi.Api",
+    "MiApp.DTOs",
+    "MiApp.Services",
+    "MiApp.Repository",
+    "DocuArchiCore"
+  ],
+  "contracts": {
+    "get": "GET /api/radicacion/pendientes/contador",
+    "response": "AppResponses<RadicacionPendientesContadorDto>",
+    "claims": [
+      "defaulalias",
+      "usuarioid"
+    ],
+    "decisionFields": [
+      "TotalPendientes"
+    ]
+  },
+  "e2e": {
+    "required": true,
+    "passed": true,
+    "evidencePath": "Tools/e2e-agent/reports/scrum-320-contador-pendientes-radicacion-live/summary.json",
+    "liveApiBaseUrl": "http://localhost:5022",
+    "realData": {
+      "totalPendientes": 58,
+      "message": "YES",
+      "requestId": "0HNMRLS792Q8T:00000002",
+      "metaStatus": "ok"
+    }
+  },
+  "validations": [
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~RadicacionPendientesContador|FullyQualifiedName~RadicacionPendientesController\"",
+      "status": "passed",
+      "result": "15 passed, 0 skipped, 0 failed"
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug --no-restore",
+      "status": "passed",
+      "result": "Build succeeded, 0 errors; existing warnings remain"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum320ContadorPendientesRadicacion.live.e2e.test.js",
+      "status": "passed",
+      "result": "1 passed, 0 failed against live API and real DB"
+    }
+  ],
+  "residualRisks": [
+    "The count depends on authenticated user claims and the database alias resolved from the JWT.",
+    "The endpoint intentionally returns only the count and does not replace DynamicUiTableDto.Pagination.Total when the full pending table is loaded."
+  ]
+}

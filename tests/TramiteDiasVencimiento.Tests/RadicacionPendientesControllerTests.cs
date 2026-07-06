@@ -31,7 +31,10 @@ public sealed class RadicacionPendientesControllerTests
                 errors = []
             });
 
-        var controller = new RadicacionPendientesController(claimService.Object, estadoService.Object);
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            estadoService.Object,
+            Mock.Of<IRadicacionPendientesContadorService>());
 
         var result = await controller.EstadoActivo();
 
@@ -57,7 +60,8 @@ public sealed class RadicacionPendientesControllerTests
 
         var controller = new RadicacionPendientesController(
             claimService.Object,
-            Mock.Of<IRadicacionPendienteEstadoActivoService>());
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            Mock.Of<IRadicacionPendientesContadorService>());
 
         var result = await controller.EstadoActivo();
 
@@ -70,7 +74,8 @@ public sealed class RadicacionPendientesControllerTests
         var claimService = BuildClaimService("DA", "abc");
         var controller = new RadicacionPendientesController(
             claimService.Object,
-            Mock.Of<IRadicacionPendienteEstadoActivoService>());
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            Mock.Of<IRadicacionPendientesContadorService>());
 
         var result = await controller.EstadoActivo();
 
@@ -96,9 +101,86 @@ public sealed class RadicacionPendientesControllerTests
                 errors = []
             });
 
-        var controller = new RadicacionPendientesController(claimService.Object, estadoService.Object);
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            estadoService.Object,
+            Mock.Of<IRadicacionPendientesContadorService>());
 
         var result = await controller.EstadoActivo();
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task Contador_CuandoClaimsValidos_RetornaOk()
+    {
+        var claimService = BuildClaimService("DA", "10");
+        var contadorService = new Mock<IRadicacionPendientesContadorService>();
+        contadorService
+            .Setup(s => s.SolicitaTotalPendientes(10, "DA", It.IsAny<string>()))
+            .ReturnsAsync(new AppResponses<RadicacionPendientesContadorDto>
+            {
+                success = true,
+                message = "YES",
+                data = new RadicacionPendientesContadorDto
+                {
+                    TotalPendientes = 7
+                },
+                errors = []
+            });
+
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            contadorService.Object);
+
+        var result = await controller.Contador();
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<RadicacionPendientesContadorDto>>(ok.Value);
+        Assert.True(payload.success);
+        Assert.Equal(7, payload.data.TotalPendientes);
+    }
+
+    [Fact]
+    public async Task Contador_CuandoUsuarioIdNoNumerico_RetornaErrorControlado()
+    {
+        var claimService = BuildClaimService("DA", "abc");
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            Mock.Of<IRadicacionPendientesContadorService>());
+
+        var result = await controller.Contador();
+
+        var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<RadicacionPendientesContadorDto>>(badRequest.Value);
+        Assert.False(payload.success);
+        Assert.NotNull(payload.meta?.RequestId);
+        Assert.Contains("RADICACION_CONTADOR_CLAIM_INVALID", payload.message);
+    }
+
+    [Fact]
+    public async Task Contador_CuandoServiceRetornaError_RetornaBadRequest()
+    {
+        var claimService = BuildClaimService("DA", "10");
+        var contadorService = new Mock<IRadicacionPendientesContadorService>();
+        contadorService
+            .Setup(s => s.SolicitaTotalPendientes(10, "DA", It.IsAny<string>()))
+            .ReturnsAsync(new AppResponses<RadicacionPendientesContadorDto>
+            {
+                success = false,
+                message = "validacion",
+                data = null!,
+                errors = []
+            });
+
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            contadorService.Object);
+
+        var result = await controller.Contador();
 
         Assert.IsType<BadRequestObjectResult>(result.Result);
     }

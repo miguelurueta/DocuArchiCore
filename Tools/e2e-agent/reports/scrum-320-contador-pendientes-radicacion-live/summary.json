@@ -1,0 +1,24 @@
+{
+  "issueKey": "SCRUM-320",
+  "baseUrl": "http://localhost:5022",
+  "generatedAtUtc": "2026-07-06T22:36:45.128Z",
+  "login": {
+    "statusCode": 200,
+    "durationMs": 768
+  },
+  "checks": [
+    {
+      "name": "GET-contador-pendientes-radicacion",
+      "status": "passed",
+      "httpStatus": 200,
+      "success": true,
+      "message": "YES",
+      "requestId": "0HNMRLS792Q8T:00000002",
+      "metaStatus": "ok",
+      "totalPendientes": 58,
+      "errorCode": null,
+      "errorMessage": null,
+      "rawPayload": "{\"success\":true,\"message\":\"YES\",\"data\":{\"TotalPendientes\":58},\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"ok\",\"RequestId\":\"0HNMRLS792Q8T:00000002\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[]}"
+    }
+  ]
+}
