@@ -1,6 +1,4 @@
-# Repo Impact Plan Template
-
-Use this template at the start of each Jira ticket (`SCRUM-318`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+# Repo Impact Plan
 
 ## Ticket
 
@@ -12,27 +10,28 @@ Use this template at the start of each Jira ticket (`SCRUM-318`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/416 | pending | in_review |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | GET compatible, POST AppTable, DI modular | pending | pending | pending | implemented_local |
+| DocuArchiCore | yes | implementation_required | OpenSpec, tests, E2E, documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/416 | pending | in_review |
+| DocuArchiCore.Abstractions | no | no_code_change | sin cambios requeridos | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | frontend fuera de alcance | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | yes | implementation_required | DTO agrega `tramite` e `id_tarea_workflow` | pending | pending | pending | implemented_local |
+| MiApp.Services | yes | implementation_required | service, mapping, columnas, acciones, total y tabla vacia POST | pending | pending | pending | implemented_local |
+| MiApp.Repository | yes | implementation_required | query parametrizada, join, count y paginacion | pending | pending | pending | implemented_local |
+| MiApp.Models | yes | implementation_required | proyeccion read-only `ListaRadicadosPendientesRow` | pending | pending | pending | implemented_local |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-318` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+All rows marked `implementation_required` contain local code or artifact changes and must be included in publish/merge sequencing.
 
-## Typical API Change Pattern
+## Validations
 
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+- Focal tests: `dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~ListaRadicadosPendientes|FullyQualifiedName~TramiteControllerContract"`
+- Build: `dotnet build DocuArchiCore.sln --configuration Debug --no-restore`
+- E2E live: `RUN_SCRUM318_PENDIENTES_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum318PendientesRadicacion.live.e2e.test.js`
+
+## Real E2E Evidence
+
+- Evidence file: `Tools/e2e-agent/reports/scrum-318-pendientes-radicacion-live/summary.json`
+- GET compatible: 58 rows, total 58.
+- POST AppTable: 5 rows, total 58.
+- POST search `2200466700018`: 0 rows, total 0, table contract valid.

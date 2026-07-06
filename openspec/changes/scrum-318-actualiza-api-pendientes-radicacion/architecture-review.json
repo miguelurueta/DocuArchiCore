@@ -1,0 +1,92 @@
+{
+  "change": "scrum-318-actualiza-api-pendientes-radicacion",
+  "issueKey": "SCRUM-318",
+  "reviewedBy": "Codex",
+  "reviewedAt": "2026-07-06T17:30:00-05:00",
+  "skill": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "verdict": "approved",
+  "blockingFindings": [],
+  "observations": [
+    {
+      "severity": "info",
+      "area": "api",
+      "message": "GET compatible is preserved and POST AppTable is additive on the same route."
+    },
+    {
+      "severity": "info",
+      "area": "repository",
+      "message": "Repository uses DapperCrudEngine and QueryOptions with parameterized RawParameters; base table filters are qualified to avoid ambiguous columns."
+    },
+    {
+      "severity": "info",
+      "area": "documentation",
+      "message": "Technical documentation exists under Docs/Radicacion/Tramite/Core/SCRUM-318-actualiza-api-pendientes-radicacion with frontend contracts and Mermaid diagrams."
+    }
+  ],
+  "repos": [
+    "DocuArchi.Api",
+    "MiApp.DTOs",
+    "MiApp.Models",
+    "MiApp.Services",
+    "MiApp.Repository",
+    "DocuArchiCore"
+  ],
+  "contracts": {
+    "get": "GET /api/tramite/tramites/apListaRadicadosPendientes",
+    "post": "POST /api/tramite/tramites/apListaRadicadosPendientes",
+    "response": "AppResponses<DynamicUiTableDto>",
+    "rowFields": [
+      "id_estado_radicado",
+      "id_tarea_workflow",
+      "consecutivo_radicado",
+      "remitente",
+      "tramite",
+      "fecha_registro"
+    ],
+    "actionPayloadFields": [
+      "id_estado_radicado",
+      "id_tarea_workflow",
+      "consecutivo_radicado"
+    ]
+  },
+  "e2e": {
+    "required": true,
+    "passed": true,
+    "evidencePath": "Tools/e2e-agent/reports/scrum-318-pendientes-radicacion-live/summary.json",
+    "liveApiBaseUrl": "http://localhost:5022",
+    "realData": {
+      "getRowCount": 58,
+      "getTotal": 58,
+      "postRowCount": 5,
+      "postTotal": 58,
+      "firstRadicado": "2600466700015",
+      "firstIdTareaWorkflow": 941,
+      "firstTramite": "OFICIO",
+      "contextRadicado": "2200466700018",
+      "contextRadicadoRowCount": 0,
+      "contextRadicadoTotal": 0
+    }
+  },
+  "validations": [
+    {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug --no-restore",
+      "status": "passed",
+      "result": "Build succeeded, 1 warning, 0 errors"
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~ListaRadicadosPendientes|FullyQualifiedName~TramiteControllerContract\"",
+      "status": "passed",
+      "result": "14 passed, 1 skipped, 0 failed"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum318PendientesRadicacion.live.e2e.test.js",
+      "status": "passed",
+      "result": "1 passed, 0 failed"
+    }
+  ],
+  "residualRisks": [
+    "SearchType and StructuredFilters are intentionally out of scope.",
+    "Lightweight counter endpoint is out of scope.",
+    "Availability of pending rows depends on authenticated user and DB alias."
+  ]
+}

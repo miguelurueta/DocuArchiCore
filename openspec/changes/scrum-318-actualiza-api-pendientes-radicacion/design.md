@@ -139,7 +139,7 @@ consecutivo_radicado DynamicUiTableDto.Pagination.Total refleja el total de pend
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -148,12 +148,17 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/416
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | compatible_contract_extension | repo_build | none | DTO adds only additive fields |
+| 2 | MiApp.Models | compatible_projection | repo_build | none | read-only row projection only |
+| 3 | MiApp.Repository | compatible_repository_update | repo_build + repository tests | MiApp.Models | DapperCrudEngine + QueryOptions, no SQL value concatenation |
+| 4 | MiApp.Services | compatible_service_update | repo_build + service tests | MiApp.DTOs, MiApp.Models, MiApp.Repository | DynamicUiTable contract and total validated |
+| 5 | DocuArchi.Api | compatible_api_update | api build + controller contract tests | MiApp.DTOs, MiApp.Services, MiApp.Repository | GET compatible and POST additive |
+| 6 | DocuArchiCore | final_integration | solution build + focal tests + E2E live | all satellites | final reconstruct/publish only after architecture review |
