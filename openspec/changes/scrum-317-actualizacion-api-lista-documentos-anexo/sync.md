@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-317`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | controller canonico, controller legacy y DI modular | done | pending | pending | in_progress |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/170 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/415 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | DTOs canonicos de consulta/lista/item para anexos de respuesta | done | pending | pending | in_progress |
-| MiApp.Services | yes | implementation_required | normalizacion, validacion de usuario/acceso y adaptador legacy | done | pending | pending | in_progress |
-| MiApp.Repository | yes | implementation_required | consulta paginada a ra_anexos_respuesta con QueryOptions y count opcional | done | pending | pending | in_progress |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/114 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/217 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/128 | pending | in_review |
 | MiApp.Models | no | no_code_change | no se requieren modelos nuevos ni cambios DDL | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
