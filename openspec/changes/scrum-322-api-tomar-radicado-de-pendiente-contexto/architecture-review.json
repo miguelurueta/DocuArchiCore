@@ -1,0 +1,56 @@
+{
+  "skill": "backend-architecture-review",
+  "status": "passed",
+  "reviewedBy": "Codex",
+  "reviewedAt": "2026-07-07T12:33:07.8940960Z",
+  "commitSha": "389967b0bbf9330ad0f8eed0f33993f6452785f1",
+  "summary": "Revision aprobada para SCRUM-322. La implementacion respeta separacion multi-repo, rutas canonicas, contratos DTO, orquestacion de servicio, persistencia con DapperCrudEngine/QueryOptions, DI modular, documentacion tecnica Core y prueba E2E real con datos de radicacion.",
+  "checks": [
+    {
+      "name": "Capas y rutas canonicas",
+      "status": "passed",
+      "evidence": "Controller y DI en DocuArchi.Api; DTOs en MiApp.DTOs; service/use case en MiApp.Services; repository en MiApp.Repository; pruebas/docs/OpenSpec en DocuArchiCore."
+    },
+    {
+      "name": "Contrato HTTP y AppResponses",
+      "status": "passed",
+      "evidence": "POST /api/radicacion/pendientes/{idEstadoRadicado}/tomar devuelve AppResponses<TomarRadicadoPendienteResponseDto> con errores funcionales controlados y requestId."
+    },
+    {
+      "name": "Reglas de negocio",
+      "status": "passed",
+      "evidence": "El servicio valida propiedad del radicador, plantilla default, estado pendiente 1, bloqueo por activo estado 0 y concurrencia estricta antes de activar."
+    },
+    {
+      "name": "Persistencia",
+      "status": "passed",
+      "evidence": "TomarRadicadoPendienteRepository usa DapperCrudEngine y QueryOptions; el update exige estado=1 y asigna estado=0 con id_tarea_workflow final."
+    },
+    {
+      "name": "Workflow antes de activacion",
+      "status": "passed",
+      "evidence": "TomarRadicadoPendienteWorkflowProvisioner resuelve id_tarea_workflow existente/request o crea tarea workflow antes del cambio de estado; errores detienen la actualizacion."
+    },
+    {
+      "name": "Documentacion tecnica",
+      "status": "passed",
+      "evidence": "Documentacion ubicada en Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto con resumen, requisitos, cambios, funciones, contratos, frontend, pruebas, observabilidad, riesgos y diagramas Mermaid."
+    },
+    {
+      "name": "Pruebas",
+      "status": "passed",
+      "evidence": "Build Debug sin errores; tests focales 22/22 passed; E2E real en Tools/e2e-agent validando preparacion 0->1, tomar 1->0, rechazo por ya activo y GET estado-activo final."
+    },
+    {
+      "name": "OpenSpec",
+      "status": "passed",
+      "evidence": "openspec validate scrum-322-api-tomar-radicado-de-pendiente-contexto --strict: Change is valid."
+    }
+  ],
+  "findings": [],
+  "residualRisks": [
+    {
+      "risk": "La primera corrida E2E encontro activos reales adicionales y movio cinco registros a pendiente como preparacion; el riesgo quedo documentado en 07-Pruebas.md y 09-Riesgos-Y-Compatibilidad.md."
+    }
+  ]
+}
