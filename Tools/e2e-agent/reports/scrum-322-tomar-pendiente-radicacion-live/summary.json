@@ -1,0 +1,122 @@
+{
+  "issueKey": "SCRUM-322",
+  "baseUrl": "http://localhost:5024",
+  "generatedAtUtc": "2026-07-07T12:21:59.802Z",
+  "login": {
+    "statusCode": 200,
+    "durationMs": 186
+  },
+  "target": {
+    "idEstadoRadicado": 1,
+    "idTareaWorkflow": 670,
+    "consecutivoRadicado": "2000466703307"
+  },
+  "checks": [
+    {
+      "name": "GET-estado-activo-preparacion-1",
+      "httpStatus": 200,
+      "success": true,
+      "message": "OK",
+      "requestId": "0HNMS48U0M15O:00000002",
+      "metaStatus": "ok",
+      "tieneActivoEstado0": true,
+      "idEstadoRadicado": 1,
+      "idRadicado": 551,
+      "idTareaWorkflow": 670,
+      "estadoActual": 0,
+      "consecutivoRadicado": "2000466703307",
+      "rawPayload": "{\"success\":true,\"message\":\"OK\",\"data\":{\"TieneActivoEstado0\":true,\"IdEstadoRadicado\":1,\"IdRadicado\":551,\"ConsecutivoRadicado\":\"2000466703307\",\"IdTareaWorkflow\":670,\"EstadoActual\":0,\"Tramite\":\"TUTELAS\",\"Remitente\":\"ANA ROCIO CELIS REY\",\"PlantillaId\":67,\"TipoPlantillaId\":1,\"RequiereGestionDocumental\":true,\"TieneTramiteDocumentalActivoEstado0\":true,\"DestinoPostRegistro\":\"documentos\",\"ContextoDocumental\":{\"IdGabinete\":0,\"NombreGabinete\":null,\"IdTipoTramite\":1,\"NombreTramite\":\"TUTELAS\",\"UtilEstadoPendienteRad\":true}},\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"ok\",\"RequestId\":\"0HNMS48U0M15O:00000002\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[]}"
+    },
+    {
+      "name": "POST-enviar-pendiente-preparacion",
+      "source": {
+        "name": "GET-estado-activo-preparacion-1",
+        "httpStatus": 200,
+        "success": true,
+        "message": "OK",
+        "requestId": "0HNMS48U0M15O:00000002",
+        "metaStatus": "ok",
+        "tieneActivoEstado0": true,
+        "idEstadoRadicado": 1,
+        "idRadicado": 551,
+        "idTareaWorkflow": 670,
+        "estadoActual": 0,
+        "consecutivoRadicado": "2000466703307",
+        "rawPayload": "{\"success\":true,\"message\":\"OK\",\"data\":{\"TieneActivoEstado0\":true,\"IdEstadoRadicado\":1,\"IdRadicado\":551,\"ConsecutivoRadicado\":\"2000466703307\",\"IdTareaWorkflow\":670,\"EstadoActual\":0,\"Tramite\":\"TUTELAS\",\"Remitente\":\"ANA ROCIO CELIS REY\",\"PlantillaId\":67,\"TipoPlantillaId\":1,\"RequiereGestionDocumental\":true,\"TieneTramiteDocumentalActivoEstado0\":true,\"DestinoPostRegistro\":\"documentos\",\"ContextoDocumental\":{\"IdGabinete\":0,\"NombreGabinete\":null,\"IdTipoTramite\":1,\"NombreTramite\":\"TUTELAS\",\"UtilEstadoPendienteRad\":true}},\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"ok\",\"RequestId\":\"0HNMS48U0M15O:00000002\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[]}"
+      },
+      "httpStatus": 200,
+      "success": true,
+      "message": "OK",
+      "requestId": "0HNMS48U0M15O:00000003",
+      "idEstadoRadicado": 1,
+      "consecutivoRadicado": "2000466703307",
+      "estadoAnterior": 0,
+      "estadoActual": 1,
+      "destinoPostRegistro": "resumen",
+      "rawPayload": "{\"success\":true,\"message\":\"OK\",\"data\":{\"IdEstadoRadicado\":1,\"ConsecutivoRadicado\":\"2000466703307\",\"EstadoAnterior\":0,\"EstadoActual\":1,\"TieneTramiteDocumentalActivoEstado0\":false,\"DestinoPostRegistro\":\"resumen\",\"Mensaje\":\"Radicado enviado a pendiente correctamente.\"},\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"ok\",\"RequestId\":\"0HNMS48U0M15O:00000003\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[]}"
+    },
+    {
+      "name": "GET-estado-activo-preparacion-2",
+      "httpStatus": 200,
+      "success": true,
+      "message": "OK",
+      "requestId": "0HNMS48U0M15O:00000004",
+      "metaStatus": "ok",
+      "tieneActivoEstado0": false,
+      "idEstadoRadicado": null,
+      "idRadicado": null,
+      "idTareaWorkflow": null,
+      "estadoActual": null,
+      "consecutivoRadicado": null,
+      "rawPayload": "{\"success\":true,\"message\":\"OK\",\"data\":{\"TieneActivoEstado0\":false,\"IdEstadoRadicado\":null,\"IdRadicado\":null,\"ConsecutivoRadicado\":null,\"IdTareaWorkflow\":null,\"EstadoActual\":null,\"Tramite\":null,\"Remitente\":null,\"PlantillaId\":null,\"TipoPlantillaId\":null,\"RequiereGestionDocumental\":false,\"TieneTramiteDocumentalActivoEstado0\":false,\"DestinoPostRegistro\":\"resumen\",\"ContextoDocumental\":null},\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"ok\",\"RequestId\":\"0HNMS48U0M15O:00000004\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[]}"
+    },
+    {
+      "name": "POST-tomar-pendiente-success",
+      "status": "passed",
+      "httpStatus": 200,
+      "success": true,
+      "message": "OK",
+      "requestId": "0HNMS48U0M15O:00000005",
+      "metaStatus": "ok",
+      "idEstadoRadicado": 1,
+      "idRadicado": 551,
+      "idTareaWorkflow": 670,
+      "consecutivoRadicado": "2000466703307",
+      "estadoAnterior": 1,
+      "estadoActual": 0,
+      "tieneTramiteDocumentalActivoEstado0": true,
+      "destinoPostRegistro": "documentos",
+      "workflowFueCreado": false,
+      "errorCode": null,
+      "errorMessage": null,
+      "rawPayload": "{\"success\":true,\"message\":\"OK\",\"data\":{\"IdEstadoRadicado\":1,\"IdRadicado\":551,\"ConsecutivoRadicado\":\"2000466703307\",\"IdTareaWorkflow\":670,\"EstadoAnterior\":1,\"EstadoActual\":0,\"RequiereGestionDocumental\":true,\"TieneTramiteDocumentalActivoEstado0\":true,\"DestinoPostRegistro\":\"documentos\",\"ContextoDocumental\":{\"IdGabinete\":0,\"NombreGabinete\":\"\",\"IdTipoTramite\":1,\"NombreTramite\":\"TUTELAS\",\"UtilEstadoPendienteRad\":true},\"MetadataOperativa\":{\"WorkflowFueCreado\":false,\"MetaStatus\":\"ok\",\"DurationMs\":12,\"RequestId\":\"0HNMS48U0M15O:00000005\"}},\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"ok\",\"RequestId\":\"0HNMS48U0M15O:00000005\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[]}"
+    },
+    {
+      "name": "POST-tomar-pendiente-rechazo-estado-activo",
+      "status": "passed",
+      "httpStatus": 400,
+      "success": false,
+      "message": "El radicado ya se encuentra activo.. Code=RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE; requestId=0HNMS48U0M15O:00000006",
+      "requestId": "0HNMS48U0M15O:00000006",
+      "metaStatus": "ERROR",
+      "errorCode": "RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE",
+      "errorMessage": "El radicado ya se encuentra activo.",
+      "rawPayload": "{\"success\":false,\"message\":\"El radicado ya se encuentra activo.. Code=RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE; requestId=0HNMS48U0M15O:00000006\",\"data\":null,\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"ERROR\",\"RequestId\":\"0HNMS48U0M15O:00000006\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[{\"Type\":\"Error\",\"Code\":\"RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE\",\"Message\":\"El radicado ya se encuentra activo.\",\"UserMessage\":\"El radicado ya esta activo para gestion documental.\",\"Field\":\"estado\"}]}"
+    },
+    {
+      "name": "GET-estado-activo-final",
+      "httpStatus": 200,
+      "success": true,
+      "message": "OK",
+      "requestId": "0HNMS48U0M15O:00000007",
+      "metaStatus": "ok",
+      "tieneActivoEstado0": true,
+      "idEstadoRadicado": 1,
+      "idRadicado": 551,
+      "idTareaWorkflow": 670,
+      "estadoActual": 0,
+      "consecutivoRadicado": "2000466703307",
+      "rawPayload": "{\"success\":true,\"message\":\"OK\",\"data\":{\"TieneActivoEstado0\":true,\"IdEstadoRadicado\":1,\"IdRadicado\":551,\"ConsecutivoRadicado\":\"2000466703307\",\"IdTareaWorkflow\":670,\"EstadoActual\":0,\"Tramite\":\"TUTELAS\",\"Remitente\":\"ANA ROCIO CELIS REY\",\"PlantillaId\":67,\"TipoPlantillaId\":1,\"RequiereGestionDocumental\":true,\"TieneTramiteDocumentalActivoEstado0\":true,\"DestinoPostRegistro\":\"documentos\",\"ContextoDocumental\":{\"IdGabinete\":0,\"NombreGabinete\":null,\"IdTipoTramite\":1,\"NombreTramite\":\"TUTELAS\",\"UtilEstadoPendienteRad\":true}},\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"ok\",\"RequestId\":\"0HNMS48U0M15O:00000007\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[]}"
+    }
+  ]
+}

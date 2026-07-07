@@ -35,7 +35,8 @@ public sealed class RadicacionPendientesControllerTests
             claimService.Object,
             estadoService.Object,
             Mock.Of<IRadicacionPendientesContadorService>(),
-            Mock.Of<IEnviarRadicadoPendienteService>());
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            Mock.Of<ITomarRadicadoPendienteService>());
 
         var result = await controller.EstadoActivo();
 
@@ -63,7 +64,8 @@ public sealed class RadicacionPendientesControllerTests
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
             Mock.Of<IRadicacionPendientesContadorService>(),
-            Mock.Of<IEnviarRadicadoPendienteService>());
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            Mock.Of<ITomarRadicadoPendienteService>());
 
         var result = await controller.EstadoActivo();
 
@@ -78,7 +80,8 @@ public sealed class RadicacionPendientesControllerTests
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
             Mock.Of<IRadicacionPendientesContadorService>(),
-            Mock.Of<IEnviarRadicadoPendienteService>());
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            Mock.Of<ITomarRadicadoPendienteService>());
 
         var result = await controller.EstadoActivo();
 
@@ -108,7 +111,8 @@ public sealed class RadicacionPendientesControllerTests
             claimService.Object,
             estadoService.Object,
             Mock.Of<IRadicacionPendientesContadorService>(),
-            Mock.Of<IEnviarRadicadoPendienteService>());
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            Mock.Of<ITomarRadicadoPendienteService>());
 
         var result = await controller.EstadoActivo();
 
@@ -137,7 +141,8 @@ public sealed class RadicacionPendientesControllerTests
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
             contadorService.Object,
-            Mock.Of<IEnviarRadicadoPendienteService>());
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            Mock.Of<ITomarRadicadoPendienteService>());
 
         var result = await controller.Contador();
 
@@ -155,7 +160,8 @@ public sealed class RadicacionPendientesControllerTests
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
             Mock.Of<IRadicacionPendientesContadorService>(),
-            Mock.Of<IEnviarRadicadoPendienteService>());
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            Mock.Of<ITomarRadicadoPendienteService>());
 
         var result = await controller.Contador();
 
@@ -185,7 +191,8 @@ public sealed class RadicacionPendientesControllerTests
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
             contadorService.Object,
-            Mock.Of<IEnviarRadicadoPendienteService>());
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            Mock.Of<ITomarRadicadoPendienteService>());
 
         var result = await controller.Contador();
 
@@ -219,7 +226,8 @@ public sealed class RadicacionPendientesControllerTests
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
             Mock.Of<IRadicacionPendientesContadorService>(),
-            enviarService.Object);
+            enviarService.Object,
+            Mock.Of<ITomarRadicadoPendienteService>());
 
         var result = await controller.EnviarPendiente(99, new EnviarRadicadoPendienteRequestDto { Motivo = "ok" });
 
@@ -238,7 +246,8 @@ public sealed class RadicacionPendientesControllerTests
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
             Mock.Of<IRadicacionPendientesContadorService>(),
-            Mock.Of<IEnviarRadicadoPendienteService>());
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            Mock.Of<ITomarRadicadoPendienteService>());
 
         var result = await controller.EnviarPendiente(99, null);
 
@@ -268,14 +277,102 @@ public sealed class RadicacionPendientesControllerTests
             claimService.Object,
             Mock.Of<IRadicacionPendienteEstadoActivoService>(),
             Mock.Of<IRadicacionPendientesContadorService>(),
-            enviarService.Object);
+            enviarService.Object,
+            Mock.Of<ITomarRadicadoPendienteService>());
 
         var result = await controller.EnviarPendiente(99, null);
 
         Assert.IsType<BadRequestObjectResult>(result.Result);
     }
 
-    private static Mock<IClaimValidationService> BuildClaimService(string alias, string usuarioId)
+    [Fact]
+    public async Task TomarPendiente_CuandoClaimsValidos_RetornaOk()
+    {
+        var claimService = BuildClaimService("DA", "10", "WF");
+        var tomarService = new Mock<ITomarRadicadoPendienteService>();
+        tomarService
+            .Setup(s => s.TomaPendiente(99, 10, "DA", "WF", It.IsAny<TomarRadicadoPendienteRequestDto?>(), It.IsAny<string>()))
+            .ReturnsAsync(new AppResponses<TomarRadicadoPendienteResponseDto>
+            {
+                success = true,
+                message = "OK",
+                data = new TomarRadicadoPendienteResponseDto
+                {
+                    IdEstadoRadicado = 99,
+                    ConsecutivoRadicado = "RAD-99",
+                    IdTareaWorkflow = 123,
+                    EstadoAnterior = 1,
+                    EstadoActual = 0,
+                    DestinoPostRegistro = "documentos",
+                    TieneTramiteDocumentalActivoEstado0 = true
+                },
+                errors = []
+            });
+
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            tomarService.Object);
+
+        var result = await controller.TomarPendiente(99, new TomarRadicadoPendienteRequestDto { IdTareaWorkflow = 123 });
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<TomarRadicadoPendienteResponseDto>>(ok.Value);
+        Assert.True(payload.success);
+        Assert.Equal(0, payload.data.EstadoActual);
+        Assert.Equal("documentos", payload.data.DestinoPostRegistro);
+    }
+
+    [Fact]
+    public async Task TomarPendiente_CuandoUsuarioIdNoNumerico_RetornaErrorControlado()
+    {
+        var claimService = BuildClaimService("DA", "abc", "WF");
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            Mock.Of<ITomarRadicadoPendienteService>());
+
+        var result = await controller.TomarPendiente(99, null);
+
+        var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<TomarRadicadoPendienteResponseDto>>(badRequest.Value);
+        Assert.False(payload.success);
+        Assert.Contains("RADICACION_TOMAR_PENDIENTE_CLAIM_INVALID", payload.message);
+        Assert.NotNull(payload.meta?.RequestId);
+    }
+
+    [Fact]
+    public async Task TomarPendiente_CuandoServiceRetornaError_RetornaBadRequest()
+    {
+        var claimService = BuildClaimService("DA", "10", "WF");
+        var tomarService = new Mock<ITomarRadicadoPendienteService>();
+        tomarService
+            .Setup(s => s.TomaPendiente(99, 10, "DA", "WF", It.IsAny<TomarRadicadoPendienteRequestDto?>(), It.IsAny<string>()))
+            .ReturnsAsync(new AppResponses<TomarRadicadoPendienteResponseDto>
+            {
+                success = false,
+                message = "validacion",
+                data = null!,
+                errors = []
+            });
+
+        var controller = new RadicacionPendientesController(
+            claimService.Object,
+            Mock.Of<IRadicacionPendienteEstadoActivoService>(),
+            Mock.Of<IRadicacionPendientesContadorService>(),
+            Mock.Of<IEnviarRadicadoPendienteService>(),
+            tomarService.Object);
+
+        var result = await controller.TomarPendiente(99, null);
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+    }
+
+    private static Mock<IClaimValidationService> BuildClaimService(string alias, string usuarioId, string? aliasWorkflow = null)
     {
         var claimService = new Mock<IClaimValidationService>();
         claimService
@@ -284,6 +381,9 @@ public sealed class RadicacionPendientesControllerTests
         claimService
             .Setup(c => c.ValidateClaim<string>("usuarioid"))
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = usuarioId });
+        claimService
+            .Setup(c => c.ValidateClaim<string>("defaulaliaswf"))
+            .Returns(new ClaimValidationResult<string> { Success = !string.IsNullOrWhiteSpace(aliasWorkflow), ClaimValue = aliasWorkflow });
         return claimService;
     }
 }
