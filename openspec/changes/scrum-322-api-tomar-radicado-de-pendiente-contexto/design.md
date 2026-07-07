@@ -91,7 +91,7 @@ POST /api/radicacion/pendientes/{idEstadoRadicado}/enviar-pendiente ━━━━
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -100,12 +100,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/420
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | satellite | repo_build | none | contracts compile |
+| 2 | MiApp.Repository | satellite | repo_build | MiApp.DTOs | repository tests/build |
+| 3 | MiApp.Services | satellite | repo_build | MiApp.DTOs, MiApp.Repository | service tests/build |
+| 4 | DocuArchi.Api | satellite | repo_build | MiApp.DTOs, MiApp.Repository, MiApp.Services | API/controller tests/build |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | all satellites | OpenSpec, docs, E2E evidence |
