@@ -108,8 +108,8 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | satellite | repo_build | none | contracts compile |
-| 2 | MiApp.Repository | satellite | repo_build | MiApp.DTOs | repository tests/build |
-| 3 | MiApp.Services | satellite | repo_build | MiApp.DTOs, MiApp.Repository | service tests/build |
-| 4 | DocuArchi.Api | satellite | repo_build | MiApp.DTOs, MiApp.Repository, MiApp.Services | API/controller tests/build |
+| 1 | MiApp.DTOs | implementation | repo_build | none | contracts compile |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | repository tests/build |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | service tests/build |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Repository, MiApp.Services | API/controller tests/build |
 | 5 | DocuArchiCore | final_integration | full_reconstruct | all satellites | OpenSpec, docs, E2E evidence |
