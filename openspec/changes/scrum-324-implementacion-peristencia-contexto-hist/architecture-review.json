@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-324",
+  "changeName": "scrum-324-implementacion-peristencia-contexto-hist",
+  "reviewedBy": "Codex",
+  "reviewedAt": "2026-07-08T19:00:00-05:00",
+  "headCommit": "0ac68370bd3fbfcfbd10c54fa283a3302824116d",
+  "verdict": "approved_with_observations",
+  "blockers": [],
+  "checks": [
+    {
+      "name": "openspec strict",
+      "command": "openspec.cmd validate scrum-324-implementacion-peristencia-contexto-hist --strict",
+      "result": "pass"
+    },
+    {
+      "name": "services no sql",
+      "command": "rg -n \"SELECT|INSERT|UPDATE|DELETE|FromSql|SqlConnection|MySqlConnection\" ../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/DocumentProcessing/Persistence -S",
+      "result": "pass",
+      "notes": "Only error code identifiers containing UPDATE were found; no SQL execution or connection code in service layer."
+    },
+    {
+      "name": "repository access pattern",
+      "command": "rg -n \"ExistsFragmentHashAsync|QueryOptions|DapperCrudEngine|fragment_hash\" ../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextPersistenceRepository.cs -S",
+      "result": "pass",
+      "notes": "Repository remains on existing DapperCrudEngine/QueryOptions helpers."
+    },
+    {
+      "name": "di modular",
+      "command": "rg -n \"RespuestaHistoricalDocumentProcessingPersistenceService|RespuestaHistoricalDocumentFragmentQualityGuard\" ../DocuArchi.Api/Program.cs ../DocuArchi.Api/Infrastructure/DependencyInjection/RespuestaHistoricalContextServiceCollectionExtensions.cs -S",
+      "result": "pass",
+      "notes": "Registrations are in RespuestaHistoricalContextServiceCollectionExtensions, not direct Program.cs registrations."
+    },
+    {
+      "name": "build",
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug --no-restore",
+      "result": "pass",
+      "notes": "0 errors; existing warnings remain."
+    },
+    {
+      "name": "focused tests",
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~RespuestaHistoricalDocumentProcessingAdapterTests|FullyQualifiedName~RespuestaHistoricalDocumentFragmentQualityGuardTests|FullyQualifiedName~RespuestaHistoricalDocumentProcessingPersistenceServiceTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests\"",
+      "result": "pass",
+      "notes": "19 passed, 0 failed."
+    },
+    {
+      "name": "live e2e",
+      "command": "$env:RUN_SCRUM324_LIVE_E2E='1'; npm.cmd --prefix Tools/e2e-agent test -- --test-name-pattern \"SCRUM-324\"",
+      "result": "pass",
+      "notes": "SCRUM-324 live 2/2 passed inside full node test run; fixture id_respuesta_radicado=615."
+    }
+  ],
+  "observations": [
+    "No public API was created; frontend contract is explicitly no aplica.",
+    "Context summary aggregation remains conservative and returns ContextSummaryUpdated=false until batch policy is connected.",
+    "No DDL was introduced."
+  ]
+}

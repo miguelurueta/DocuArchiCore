@@ -39,7 +39,7 @@ WHERE operation_id = @operationId; REPOSITORIOS Repos afectados esperados: D:\\i
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -48,12 +48,17 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/422
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | contratos internos de request/response compilan y no rompen consumidores |
+| 2 | MiApp.Models | implementation | repo_build | none | modelos de persistencia/eventos compilan contra estructura existente |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | repositories usan DapperCrudEngine + QueryOptions y pruebas focales pasan |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | mapper de estados, quality guard, idempotencia y eventos tienen pruebas unitarias/focales |
+| 5 | DocuArchi.Api | implementation | architecture_guard | MiApp.DTOs, MiApp.Services, MiApp.Repository | DI modular resuelve servicios sin SQL ni repositories desde controllers; no aplica API publica nueva salvo evidencia posterior |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | all satellite PRs merged | OpenSpec, documentacion tecnica, build, pruebas, E2E real y revision arquitectonica vigentes |
