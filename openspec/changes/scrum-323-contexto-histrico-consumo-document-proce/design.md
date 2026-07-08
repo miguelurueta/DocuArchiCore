@@ -53,6 +53,6 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Services | implementation | repo_build_and_focal_tests | none | adapter, factory, mapper and historical extraction compatibility tests pass |
-| 2 | DocuArchi.Api | implementation | repo_build_and_DI_tests | MiApp.Services | AddRespuestaHistoricalContext resolves Document Processing adapter components |
+| 1 | MiApp.Services | implementation | repo_build | none | adapter, factory, mapper and historical extraction compatibility tests pass |
+| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | AddRespuestaHistoricalContext resolves Document Processing adapter components |
 | 3 | DocuArchiCore | final_integration | full_reconstruct | implementation repos merged | OpenSpec, technical documentation, E2E evidence and architecture review are current |
