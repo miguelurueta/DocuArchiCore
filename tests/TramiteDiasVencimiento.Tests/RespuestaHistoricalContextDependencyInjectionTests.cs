@@ -5,6 +5,7 @@ using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContex
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.DocumentProcessing.Adapters;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.DocumentProcessing.Mappers;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.DocumentProcessing.Persistence;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.DocumentProcessing.Requests;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Office;
@@ -69,6 +70,16 @@ public sealed class RespuestaHistoricalContextDependencyInjectionTests
         Assert.Contains(services, x =>
             x.ServiceType == typeof(RespuestaHistoricalDocumentProcessingResultMapper)
             && x.ImplementationType == typeof(RespuestaHistoricalDocumentProcessingResultMapper)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(RespuestaHistoricalDocumentFragmentQualityGuard)
+            && x.ImplementationType == typeof(RespuestaHistoricalDocumentFragmentQualityGuard)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalDocumentProcessingPersistenceService)
+            && x.ImplementationType == typeof(RespuestaHistoricalDocumentProcessingPersistenceService)
             && x.Lifetime == ServiceLifetime.Scoped);
 
         Assert.Contains(services, x =>
