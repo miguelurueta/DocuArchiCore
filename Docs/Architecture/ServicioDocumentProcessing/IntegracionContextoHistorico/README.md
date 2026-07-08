@@ -53,3 +53,17 @@ Los servicios existentes bajo:
 `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/`
 
 no deben duplicarse. Deben quedar como fachadas de compatibilidad o consumidores de `IDocumentProcessingService`, mientras OCR y Office se encapsulan como procesadores internos reutilizables.
+
+## Estado SCRUM-323
+
+Implementado el primer adaptador incremental:
+
+- `DocumentExtraction/DocumentProcessing/Requests/RespuestaHistoricalDocumentProcessingModels.cs`
+- `DocumentExtraction/DocumentProcessing/Requests/RespuestaHistoricalDocumentProcessingRequestFactory.cs`
+- `DocumentExtraction/DocumentProcessing/Mappers/RespuestaHistoricalDocumentProcessingResultMapper.cs`
+- `DocumentExtraction/DocumentProcessing/Adapters/IRespuestaHistoricalDocumentProcessingAdapter.cs`
+- `DocumentExtraction/DocumentProcessing/Adapters/RespuestaHistoricalDocumentProcessingAdapter.cs`
+
+Decision de compatibilidad: el modelo historico actual no tiene estado `low_quality`; por eso `low_quality`, `warning` y estados pendientes de Document Processing se mapean a `pending_ocr` y se conserva el estado original en `metadata_json.document_processing.original_status`.
+
+Documentacion tecnica del cambio: `Docs/DocumentProcessing/ContextoHistorico/Core/SCRUM-323-contexto-historico-consumo-document-processing/01-integracion-contexto-historico-docproc/`.

@@ -75,6 +75,21 @@ SCRUM-314 cierra la integracion Office como procesador interno de Document Proce
 
 Documentacion tecnica: `Docs/Architecture/ServicioOfficeExtraction/SCRUM-314-integracion-document-processing-e2e-documentacion/`.
 
+## Implementacion SCRUM-323
+
+SCRUM-323 agrega el primer consumidor interno de Contexto Historico sobre `IDocumentProcessingService`:
+
+- Adaptador: `IRespuestaHistoricalDocumentProcessingAdapter`.
+- Factory: `RespuestaHistoricalDocumentProcessingRequestFactory`.
+- Mapper: `RespuestaHistoricalDocumentProcessingResultMapper`.
+- Consumidor: `RespuestaHistoricalDocumentExtractionService`.
+- DI: `AddRespuestaHistoricalContext`.
+- Trazabilidad: `ra_context_history_document_index.metadata_json.document_processing`.
+
+Contexto Historico conserva sus contratos existentes y no expone API publica nueva. Los servicios OCR/Office historicos no se eliminan; el nuevo flujo entra por Document Processing y deja OCR/Office como procesadores internos o compatibilidad operativa.
+
+Documentacion tecnica: `Docs/DocumentProcessing/ContextoHistorico/Core/SCRUM-323-contexto-historico-consumo-document-processing/01-integracion-contexto-historico-docproc/`.
+
 ## Relacion con documentos de arquitectura existentes
 
 Este documento queda como capa superior sobre:
