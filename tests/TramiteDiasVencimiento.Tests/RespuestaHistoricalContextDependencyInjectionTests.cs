@@ -3,6 +3,9 @@ using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Agent
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Backfill;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Consulta;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.DocumentProcessing.Adapters;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.DocumentProcessing.Mappers;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.DocumentProcessing.Requests;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Ocr;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.DocumentExtraction.Office;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.AgentContext.ContextoHistorico.Incremental;
@@ -56,6 +59,21 @@ public sealed class RespuestaHistoricalContextDependencyInjectionTests
         Assert.Contains(services, x =>
             x.ServiceType == typeof(IRespuestaHistoricalOcrEngine)
             && x.ImplementationType == typeof(TesseractRespuestaHistoricalOcrEngine)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(RespuestaHistoricalDocumentProcessingRequestFactory)
+            && x.ImplementationType == typeof(RespuestaHistoricalDocumentProcessingRequestFactory)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(RespuestaHistoricalDocumentProcessingResultMapper)
+            && x.ImplementationType == typeof(RespuestaHistoricalDocumentProcessingResultMapper)
+            && x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IRespuestaHistoricalDocumentProcessingAdapter)
+            && x.ImplementationType == typeof(RespuestaHistoricalDocumentProcessingAdapter)
             && x.Lifetime == ServiceLifetime.Scoped);
 
         Assert.Contains(services, x =>
