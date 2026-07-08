@@ -1,57 +1,82 @@
 {
-  "issueKey": "SCRUM-324",
+  "schemaVersion": "1.0.0",
   "changeName": "scrum-324-implementacion-peristencia-contexto-hist",
+  "issueKey": "SCRUM-324",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-08T20:25:09.2046632Z",
   "reviewedBy": "Codex",
-  "reviewedAt": "2026-07-08T15:22:24-05:00",
-  "headCommit": "3054d0589b350acbb8dac9a6b22c60861227cb9d",
-  "verdict": "approved_with_observations",
-  "blockers": [],
+  "commitSha": "fb8b8800acdf426c5da197471f6cecaf695cfcfe",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "status": "passed",
+    "command": "$env:RUN_SCRUM324_LIVE_E2E='1'; npm.cmd --prefix Tools/e2e-agent test -- --test-name-pattern \"SCRUM-324\"",
+    "agentPath": "Tools/e2e-agent/test/scrum324ContextHistoryDocumentProcessingPersistence.live.e2e.test.js",
+    "baseUrl": "http://localhost:5000",
+    "fixture": {
+      "idRespuestaRadicado": 615,
+      "defaultAlias": "DA"
+    },
+    "result": "PASS SCRUM-324 live 2/2 dentro de corrida node:test completa; login JWT real, API real y base de datos real",
+    "dataEvidence": {
+      "contextHistoryIndexFixture": "ra_context_history_document_index existe para id_respuesta_radicado=615",
+      "docprocJob": "ra_docproc_job existe por operation_id",
+      "metadataJson": "metadata_json contiene docproc_job_id",
+      "falseFragmentsForNonReadyDocuments": 0,
+      "fragmentHashes": "fragmentos listados tienen stable_source_hash y fragment_hash sin duplicados"
+    }
+  },
   "checks": [
     {
-      "name": "openspec strict",
+      "type": "openspec",
       "command": "openspec.cmd validate scrum-324-implementacion-peristencia-contexto-hist --strict",
-      "result": "pass"
+      "result": "PASS; PostHog telemetry flush failed after validation because network is restricted"
     },
     {
-      "name": "services no sql",
-      "command": "rg -n \"SELECT|INSERT|UPDATE|DELETE|FromSql|SqlConnection|MySqlConnection\" ../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/DocumentProcessing/Persistence -S",
-      "result": "pass",
-      "notes": "Only error code identifiers containing UPDATE were found; no SQL execution or connection code in service layer."
-    },
-    {
-      "name": "repository access pattern",
-      "command": "rg -n \"ExistsFragmentHashAsync|QueryOptions|DapperCrudEngine|fragment_hash\" ../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextPersistenceRepository.cs -S",
-      "result": "pass",
-      "notes": "Repository remains on existing DapperCrudEngine/QueryOptions helpers."
-    },
-    {
-      "name": "di modular",
-      "command": "rg -n \"RespuestaHistoricalDocumentProcessingPersistenceService|RespuestaHistoricalDocumentFragmentQualityGuard\" ../DocuArchi.Api/Program.cs ../DocuArchi.Api/Infrastructure/DependencyInjection/RespuestaHistoricalContextServiceCollectionExtensions.cs -S",
-      "result": "pass",
-      "notes": "Registrations are in RespuestaHistoricalContextServiceCollectionExtensions, not direct Program.cs registrations."
-    },
-    {
-      "name": "build",
+      "type": "build",
       "command": "dotnet build DocuArchiCore.sln --configuration Debug --no-restore",
-      "result": "pass",
-      "notes": "0 errors; existing warnings remain."
+      "result": "PASS 0 errors; existing warnings remain"
     },
     {
-      "name": "focused tests",
+      "type": "focal-tests",
       "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~RespuestaHistoricalDocumentProcessingAdapterTests|FullyQualifiedName~RespuestaHistoricalDocumentFragmentQualityGuardTests|FullyQualifiedName~RespuestaHistoricalDocumentProcessingPersistenceServiceTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests\"",
-      "result": "pass",
-      "notes": "19 passed, 0 failed."
+      "result": "PASS 19/19"
     },
     {
-      "name": "live e2e",
+      "type": "e2e-live",
       "command": "$env:RUN_SCRUM324_LIVE_E2E='1'; npm.cmd --prefix Tools/e2e-agent test -- --test-name-pattern \"SCRUM-324\"",
-      "result": "pass",
-      "notes": "SCRUM-324 live 2/2 passed inside full node test run; fixture id_respuesta_radicado=615."
+      "result": "PASS SCRUM-324 live 2/2"
+    },
+    {
+      "type": "service-layer-sql-guard",
+      "command": "rg -n \"SELECT|INSERT|UPDATE|DELETE|FromSql|SqlConnection|MySqlConnection\" ../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/DocumentProcessing/Persistence -S",
+      "result": "PASS; only error-code identifiers containing UPDATE were found, no SQL execution or connection code in service layer"
+    },
+    {
+      "type": "di-guard",
+      "command": "rg -n \"RespuestaHistoricalDocumentProcessingPersistenceService|RespuestaHistoricalDocumentFragmentQualityGuard\" ../DocuArchi.Api/Program.cs ../DocuArchi.Api/Infrastructure/DependencyInjection/RespuestaHistoricalContextServiceCollectionExtensions.cs -S",
+      "result": "PASS; registrations are in module extension, not direct Program.cs registrations"
     }
   ],
-  "observations": [
-    "No public API was created; frontend contract is explicitly no aplica.",
-    "Context summary aggregation remains conservative and returns ContextSummaryUpdated=false until batch policy is connected.",
-    "No DDL was introduced."
-  ]
+  "layerReview": {
+    "api": "No crea API publica nueva; registra servicios internos en DocuArchi.Api mediante extension DI existente.",
+    "dtos": "No agrega DTOs publicos. El contrato de persistencia es interno de MiApp.Services.",
+    "models": "MiApp.Models agrega estado controlado low_quality para historico documental.",
+    "services": "MiApp.Services agrega servicio interno de persistencia de resultados Document Processing con guard de calidad, mapeo de estados, eventos e idempotencia por hashes.",
+    "repository": "MiApp.Repository agrega lookup ExistsFragmentHashAsync con DapperCrudEngine/QueryOptions y permite low_quality en filtros de estado.",
+    "dependencyInjection": "Registros scoped agregados en RespuestaHistoricalContextServiceCollectionExtensions; Program.cs no recibe registros uno a uno.",
+    "documentation": "Documentacion tecnica completa en Docs/DocumentProcessing/ContextoHistorico/Core/SCRUM-324-implementacion-persistencia-contexto-historico/02-persistencia-estados-fragmentos-docproc/ con archivos 01-09 y diagramas Mermaid.",
+    "observability": "Eventos internos documentan recepcion, rechazo por calidad, fragmento persistido, fragmento omitido y actualizacion de estado sin exponer contenido documental.",
+    "tests": "Pruebas focales, DI, OpenSpec, build y E2E live real documentadas; el E2E usa DB/API/JWT reales y fixture id_respuesta_radicado=615."
+  },
+  "multiRepoCommits": {
+    "DocuArchiCore": "fb8b8800acdf426c5da197471f6cecaf695cfcfe",
+    "MiApp.Services": "f2b09ea63dada8695a22cff956e9ca4ea29b18a2",
+    "MiApp.Models": "92c8b0968189c781285b79ae5cd2f7ab0471bf3a",
+    "MiApp.Repository": "239554ea40f3ba9d33eddb567509f659e59e323b",
+    "DocuArchi.Api": "f2049b95f6dc5bf65d708a78a4d9e6faffde0569"
+  },
+  "verdict": "approved"
 }
