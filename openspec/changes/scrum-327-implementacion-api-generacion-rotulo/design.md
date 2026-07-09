@@ -110,18 +110,17 @@ tabla dinamica indicada por Nombre_Plantilla_Radicado Flujo recomendado: idEstad
 500: error tecnico controlado con log interno. Mensajes funcionales sugeridos: No fue posible generar el rotulo porque el radicado no existe.
 No existe plantilla de impresion configurada para este tipo de radicado.
 No fue posible resolver los datos del rotulo para el radicado seleccionado.
-No tiene permisos para generar el rotulo del radicado seleccionado. PRUEBAS OBLIGATORIAS Cubrir como minimo: idEstadoRadicado <= 0 ; claims faltantes; radicado inexistente; usuario sin permiso; plantilla de impresion inexistente; tabla dinamica no resoluble; tabla dinamica rechazada por validador; generacion exitosa retorna application/pdf ; bytes del PDF empiezan con %PDF ; nombre de archivo contiene consecutivo; respuesta exitosa no usa AppResponses<T> ; servicio no usa Session; repositorio parametriza valores; repositorio no acepta tabla dinamica desde cliente; generator no accede a base de datos. E2E real: crear o actualizar prueba E2E en Tools/e2e-agent ; usar un idEstadoRadicado existente en la base de pruebas o crear semilla real documentada; generar PDF real contra datos reales; validar HTTP 200; validar Content-Type = application/pdf ; validar que el blob inicia con %PDF ; validar nombre de archivo; no requiere cleanup porque es lectura, salvo que el caso E2E cree radicado semilla; si no se puede ejecutar E2E real, dejar justificacion formal en 07-Pruebas.md y bloquear cierre hasta contar con datos/conexion. Validaciones de build y pruebas: ejecutar dotnet build DocuArchiCore.sln ; ejecutar pruebas focales de controller/service/repository/generator impactados; ejecutar pruebas E2E reales desde Tools/e2e-agent o documentar bloqueo formal; registrar comandos, resultado, fecha, ambiente y evidencia en 07-Pruebas.md ; no marcar implementacion como completa sin build y pruebas focales exitosas. DOCUMENTACION TECNICA OBLIGATORIA Crear documentacion tecnica de implementacion en carpeta propia: Docs/<Dominio>/<Componente>/Core/SCRUM-000-generacion-rotulo-radicacion-pdf/
+No tiene permisos para generar el rotulo del radicado seleccionado. PRUEBAS OBLIGATORIAS Cubrir como minimo: idEstadoRadicado <= 0 ; claims faltantes; radicado inexistente; usuario sin permiso; plantilla de impresion inexistente; tabla dinamica no resoluble; tabla dinamica rechazada por validador; generacion exitosa retorna application/pdf ; bytes del PDF empiezan con %PDF ; nombre de archivo contiene consecutivo; respuesta exitosa no usa AppResponses<T> ; servicio no usa Session; repositorio parametriza valores; repositorio no acepta tabla dinamica desde cliente; generator no accede a base de datos. E2E real: crear o actualizar prueba E2E en Tools/e2e-agent ; usar un idEstadoRadicado existente en la base de pruebas o crear semilla real documentada; generar PDF real contra datos reales; validar HTTP 200; validar Content-Type = application/pdf ; validar que el blob inicia con %PDF ; validar nombre de archivo; no requiere cleanup porque es lectura, salvo que el caso E2E cree radicado semilla; si no se puede ejecutar E2E real, dejar justificacion formal en 05-Pruebas.md y bloquear cierre hasta contar con datos/conexion. Validaciones de build y pruebas: ejecutar dotnet build DocuArchiCore.sln ; ejecutar pruebas focales de controller/service/repository/generator impactados; ejecutar pruebas E2E reales desde Tools/e2e-agent o documentar bloqueo formal; registrar comandos, resultado, fecha, ambiente y evidencia en 05-Pruebas.md ; no marcar implementacion como completa sin build y pruebas focales exitosas. DOCUMENTACION TECNICA OBLIGATORIA Crear documentacion tecnica de implementacion en carpeta propia: Docs/<Dominio>/<Componente>/Core/SCRUM-000-generacion-rotulo-radicacion-pdf/
 Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
 Docs/Radicacion/Tramite/Core/SCRUM-000-generacion-rotulo-radicacion-pdf/ Archivos obligatorios: 01-Resumen.md
 02-Cambios-Tecnicos.md
 03-Funciones.md
-04-Modelo-De-Requerimientos.md
-05-Contratos-Api.md
+04-Contratos.md
 05-Pruebas.md
-06-Documento-Tecnico-Frontend.md
-07-Pruebas.md
-08-Observabilidad.md
-09-Riesgos-Y-Compatibilidad.md
+06-Observabilidad.md
+07-Documento-Tecnico-Frontend.md
+08-Riesgos-Y-Compatibilidad.md
+09-Modelo-De-Requerimientos.md
 Diagramas/01-Casos-De-Uso.md
 Diagramas/02-Secuencia.md
 Diagramas/03-Estados.md
@@ -137,7 +136,7 @@ Diagramas/04-Clases.md La documentacion debe: ubicar y actualizar documentacion 
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -146,12 +145,18 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | models compile and expose rotulo read models |
+| 2 | MiApp.DTOs | implementation | repo_build | none | DTO contract compiles |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | repository uses DapperCrudEngine/QueryOptions and tests pass |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | service/generator tests pass |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services, MiApp.Repository | controller/DI tests pass |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | all implementation repos | OpenSpec, docs, E2E evidence and solution build pass |
+
