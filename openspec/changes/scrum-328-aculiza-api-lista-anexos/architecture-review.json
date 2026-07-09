@@ -1,44 +1,53 @@
 {
-  "change": "scrum-328-aculiza-api-lista-anexos",
-  "jira": "SCRUM-328",
+  "schemaVersion": 1,
+  "changeName": "scrum-328-aculiza-api-lista-anexos",
+  "issueKey": "SCRUM-328",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-09T22:48:00.0000000Z",
   "reviewedBy": "Codex",
-  "reviewedAt": "2026-07-09T00:00:00-05:00",
-  "headCommitReviewed": "9a269abc",
-  "verdict": "PASS",
-  "scope": "Fix de contrato y documentacion para nombre de archivo en anexos de respuesta radicado.",
+  "commitSha": "182f1722d05e6f6c46067cd2e277fade7d541779",
+  "status": "passed",
+  "summary": "Fix de contrato y documentacion para que los anexos de respuesta radicada expongan NombreArchivo desde ra_anexos_respuesta.nombre_archivo.",
+  "findings": [],
   "checks": [
     {
       "area": "Contrato API",
-      "status": "PASS",
+      "status": "passed",
       "evidence": "El spec SCRUM-328 exige NombreArchivo en data[] y las pruebas de controller validan payload y serializacion PascalCase."
     },
     {
       "area": "Fuente de datos",
-      "status": "PASS",
+      "status": "passed",
       "evidence": "La prueba de repository valida RawSelect con nombre_archivo y AS NombreArchivo."
     },
     {
       "area": "Capas",
-      "status": "PASS",
+      "status": "passed",
       "evidence": "No se agrego SQL en controller ni acceso directo a repository desde controller; el cambio funcional queda cubierto por pruebas sobre capas existentes."
     },
     {
       "area": "Base de datos",
-      "status": "PASS",
+      "status": "passed",
       "evidence": "No hay migraciones ni columnas nuevas; se reutiliza ra_anexos_respuesta.nombre_archivo."
     },
     {
       "area": "Documentacion",
-      "status": "PASS",
+      "status": "passed",
       "evidence": "Se actualizo SCRUM-162 y se creo documentacion SCRUM-328 con contrato, frontend, pruebas, observabilidad, riesgos y diagramas."
     },
     {
       "area": "Pruebas",
-      "status": "PASS",
+      "status": "passed",
       "evidence": "dotnet test focal: 13/13; dotnet build: 0 errores."
     }
   ],
+  "requiredE2E": false,
+  "e2eEvidence": {
+    "status": "not_applicable",
+    "reason": "El cambio no modifica persistencia ni ejecucion HTTP productiva; fija contrato con pruebas focales. No se recibieron credenciales/ambiente activo para E2E real en esta tarea."
+  },
   "residualRisks": [
-    "No se ejecuto E2E real contra base de datos porque este fix no modifica persistencia y no se recibieron credenciales/ambiente activo en esta tarea; queda documentado en 07-Pruebas.md."
+    "Validacion E2E real pendiente si se entrega ambiente con token y un idRespuestaRadicado con filas en ra_anexos_respuesta."
   ]
 }
