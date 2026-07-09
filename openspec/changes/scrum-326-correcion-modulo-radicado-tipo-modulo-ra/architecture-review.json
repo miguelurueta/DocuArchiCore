@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-326-correcion-modulo-radicado-tipo-modulo-ra",
+  "issueKey": "SCRUM-326",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-09T13:55:00.000Z",
+  "reviewedBy": "Codex",
+  "commitSha": "aad80970132dcc955a8c118a327e6a0d3a815a11",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "path": "Tools/e2e-agent/reports/scrum-326-modulo-registro-radicacion-live/summary.json",
+    "result": "PASS 3/3",
+    "scenario": "20 concurrent real registrar-entrante requests with table inserts and cleanup",
+    "created": {
+      "idRespuestaRadicado": "675-694",
+      "idRadicado": "915-934"
+    },
+    "cleanup": {
+      "ra_log_respuesta_radicado": 20,
+      "ra_respuesta_radicado": 20,
+      "ra_registro_general_radicacion": 20,
+      "RAD_GESTION": 20
+    }
+  },
+  "checks": [
+    {
+      "name": "dotnet build DocuArchiCore.sln",
+      "status": "passed",
+      "summary": "Compilacion correcta; 9 advertencias existentes; 0 errores."
+    },
+    {
+      "name": "dotnet test focal SCRUM-326",
+      "status": "passed",
+      "summary": "PASS 79/79."
+    },
+    {
+      "name": "SCRUM-326 live E2E concurrency",
+      "status": "passed",
+      "summary": "PASS 3/3; 20 HTTP 200; registros reales creados y eliminados."
+    },
+    {
+      "name": "openspec validate --strict",
+      "status": "passed",
+      "summary": "Change is valid."
+    }
+  ],
+  "layerReview": {
+    "controller": "Sin cambios. El contrato publico POST /api/radicacion/registrar-entrante se conserva.",
+    "dtos": "Sin cambios. Frontend no envia ModuloRegistro.",
+    "models": "AuditModuleCatalog normaliza aliases de modalidades a RADICACION.",
+    "services": "RegistrarRadicacionEntranteService valida la descripcion funcional y pasa RADICACION canonico al repository.",
+    "repositories": "Sin cambio de codigo; builder Q07 mantiene validacion estricta y fue cubierto por pruebas.",
+    "di": "Sin cambios."
+  },
+  "multiRepoCommits": {
+    "DocuArchiCore": "pending",
+    "MiApp.Models": "pending",
+    "MiApp.Services": "pending",
+    "MiApp.Repository": "no_code_change",
+    "DocuArchi.Api": "no_code_change",
+    "MiApp.DTOs": "no_code_change"
+  },
+  "verdict": "approved"
+}

@@ -24,21 +24,16 @@ PROMPT ARQUITECTONICO - Correccion ModuloRegistro en flujo de radicacion entrant
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/423
 
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | aliases catalog compile and tests pass |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Models | service compiles against catalog |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Services | focal tests, E2E live evidence, docs and OpenSpec strict |

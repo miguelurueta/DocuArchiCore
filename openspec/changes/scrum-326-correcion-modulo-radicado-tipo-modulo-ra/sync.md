@@ -12,20 +12,19 @@ Use this template at the start of each Jira ticket (`SCRUM-326`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/423 | pending | in_review |
+| DocuArchi.Api | no | no_code_change | controller/contrato sin cambio funcional | n/a | n/a | n/a | n_a |
+| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas E2E/focales y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/423 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | no | no_code_change | contrato publico sin cambio | n/a | n/a | n/a | n_a |
+| MiApp.Services | yes | implementation_required | RegistrarRadicacionEntranteService separa modalidad funcional de modulo tecnico Q07 | pending | n/a | pending | tracked |
+| MiApp.Repository | no | no_code_change | builder Q07 sin diff funcional; cubierto por pruebas | n/a | n/a | n/a | n_a |
+| MiApp.Models | yes | implementation_required | AuditModuleCatalog agrega aliases defensivos de radicacion | pending | n/a | pending | tracked |
 
 ## Operating Rule
 
 Run `opsxj:new SCRUM-326` only in rows with `Impacta? = yes`.
 Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
 Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 
 ## Typical API Change Pattern
