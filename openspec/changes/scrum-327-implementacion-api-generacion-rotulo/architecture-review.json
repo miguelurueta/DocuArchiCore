@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-327-implementacion-api-generacion-rotulo",
+  "issueKey": "SCRUM-327",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-09T18:09:08Z",
+  "reviewedBy": "Codex",
+  "commitSha": "bfb5a7074cc32bbd9513bca2fc8f5ab644d76042",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-327-rotulo-radicacion-pdf-live/concurrency-summary.json",
+  "summary": {
+    "verdict": "approved",
+    "layers": "Controller delgado, servicio de aplicacion, repositorio Dapper/QueryOptions, modelos internos y DTO separados por repo.",
+    "contracts": "Exito PDF sin AppResponses; errores funcionales JSON; endpoints por idEstadoRadicado y por consecutivoRadicado.",
+    "security": "Claims defaulalias y usuarioid requeridos; nombres dinamicos resueltos en backend y validados.",
+    "tests": "Build, pruebas focales, E2E real secuencial y E2E real de concurrencia documentados."
+  }
+}
