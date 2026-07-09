@@ -17,6 +17,12 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
     [InlineData("RADICACION")]
     [InlineData("Radicacion")]
     [InlineData("RADICACIÓN")]
+    [InlineData("RADICACION SIMPLIFICADA")]
+    [InlineData("RADICACION INTERNA")]
+    [InlineData("RADICACION PUBLICA")]
+    [InlineData("RADICACIÓN SIMPLIFICADA")]
+    [InlineData("RADICACIÓN INTERNA")]
+    [InlineData("RADICACIÓN PUBLICA")]
     public void RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(string moduloRegistro)
     {
         var builder = new RegistroLogRespuestalBuilder();
@@ -33,8 +39,11 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         Assert.Equal("RADICACION", modulo.Valor);
     }
 
-    [Fact]
-    public void RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo()
+    [Theory]
+    [InlineData("WORKFLOW")]
+    [InlineData("DOCUARCHI")]
+    [InlineData("PRODUCCION")]
+    public void RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(string moduloRegistro)
     {
         var builder = new RegistroLogRespuestalBuilder();
 
@@ -43,7 +52,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
             idUsuarioRadicador: 2,
             idUsuarioGestion: 3,
             ipUsuario: "127.0.0.1",
-            moduloRegistro: "WORKFLOW",
+            moduloRegistro: moduloRegistro,
             userOper: "LUZ.AGUILERA"));
     }
 

@@ -63,6 +63,29 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             It.IsAny<ParametrosRadicadosDto>(), It.IsAny<TipoDocEntrante>()), Times.Once);
     }
 
+    [Theory]
+    [InlineData("RADICACION SIMPLIFICADA")]
+    [InlineData("RADICACION INTERNA")]
+    [InlineData("RADICACION PUBLICA")]
+    public async Task RegistrarRadicacionEntranteAsync_CuandoConfiguracionTieneModalidadFuncional_EnviaModuloAuditoriaRadicacion(string descripcionTipoRadicacion)
+    {
+        var fx = BuildFixture(moduloRegistro: descripcionTipoRadicacion);
+
+        var result = await fx.Service.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
+
+        Assert.True(result.success);
+        fx.ConfiguracionPlantillaService.Verify(s => s.SolicitaConfiguracionPlantillaAsync(100, 1, "DA"), Times.Once);
+        fx.RegistrarRepo.Verify(r => r.RegistrarRadicacionEntranteAsync(
+            It.IsAny<RegistrarRadicacionEntranteRequestDto>(), 55, 10, "DA", It.IsAny<string>(), 1, "RADICACION",
+            It.IsAny<SystemPlantillaRadicado>(), It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>(),
+            It.IsAny<ParametrosRadicadosDto>(), It.IsAny<TipoDocEntrante>()), Times.Once);
+        fx.RegistrarRepo.Verify(r => r.RegistrarRadicacionEntranteAsync(
+            It.IsAny<RegistrarRadicacionEntranteRequestDto>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(),
+            It.IsAny<string>(), It.IsAny<int>(), descripcionTipoRadicacion,
+            It.IsAny<SystemPlantillaRadicado>(), It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>(),
+            It.IsAny<ParametrosRadicadosDto>(), It.IsAny<TipoDocEntrante>()), Times.Never);
+    }
+
     [Fact]
     public async Task RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioRequiereActividadRelacionada_ConsultaGrupoWorkflowAntesDeRegistrar()
     {
@@ -843,7 +866,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(It.IsAny<int>(), "WF"))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(11) });
         fx.RegistrarRepo.Setup(r => r.RegistrarRadicacionEntranteAsync(
-                It.IsAny<RegistrarRadicacionEntranteRequestDto>(), 55, 10, "DA", It.IsAny<string>(), It.IsAny<int>(), moduloRegistro,
+                It.IsAny<RegistrarRadicacionEntranteRequestDto>(), 55, 10, "DA", It.IsAny<string>(), It.IsAny<int>(), "RADICACION",
                 It.IsAny<SystemPlantillaRadicado>(), It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>(),
                 It.IsAny<ParametrosRadicadosDto>(), It.IsAny<TipoDocEntrante>()))
             .ReturnsAsync(new AppResponses<RegistrarRadicacionEntranteResponseDto>
