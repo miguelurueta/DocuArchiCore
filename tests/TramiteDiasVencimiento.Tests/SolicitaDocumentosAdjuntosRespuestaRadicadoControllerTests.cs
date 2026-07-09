@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
+using System.Text.Json;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
@@ -77,6 +78,7 @@ public sealed class SolicitaDocumentosAdjuntosRespuestaRadicadoControllerTests
                     {
                         IdRespuestaRadicado = 1,
                         IdImagen = 200,
+                        NombreArchivo = "respuesta-firmada.pdf",
                         TipoAdjunto = "DocumentoPrincipal"
                     }
                 ],
@@ -92,7 +94,13 @@ public sealed class SolicitaDocumentosAdjuntosRespuestaRadicadoControllerTests
 
         var result = await controller.Get(10);
 
-        Assert.IsType<OkObjectResult>(result.Result);
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<List<DocumentoAdjuntoRespuestaRadicadoDto>>>(ok.Value);
+        var item = Assert.Single(payload.data);
+        Assert.Equal("respuesta-firmada.pdf", item.NombreArchivo);
+
+        var json = JsonSerializer.Serialize(payload, new JsonSerializerOptions { PropertyNamingPolicy = null });
+        Assert.Contains("\"NombreArchivo\":\"respuesta-firmada.pdf\"", json);
     }
 
     [Fact]

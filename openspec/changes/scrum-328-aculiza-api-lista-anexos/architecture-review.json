@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "changeName": "scrum-328-aculiza-api-lista-anexos",
+  "issueKey": "SCRUM-328",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-09T22:48:00.0000000Z",
+  "reviewedBy": "Codex",
+  "commitSha": "2fa98bbf4485dba0abcf77152e2a60822075d005",
+  "status": "passed",
+  "summary": "Fix de contrato y documentacion para que los anexos de respuesta radicada expongan NombreArchivo desde ra_anexos_respuesta.nombre_archivo.",
+  "findings": [],
+  "checks": [
+    {
+      "area": "Contrato API",
+      "status": "passed",
+      "evidence": "El spec SCRUM-328 exige NombreArchivo en data[] y las pruebas de controller validan payload y serializacion PascalCase."
+    },
+    {
+      "area": "Fuente de datos",
+      "status": "passed",
+      "evidence": "La prueba de repository valida RawSelect con nombre_archivo y AS NombreArchivo."
+    },
+    {
+      "area": "Capas",
+      "status": "passed",
+      "evidence": "No se agrego SQL en controller ni acceso directo a repository desde controller; el cambio funcional queda cubierto por pruebas sobre capas existentes."
+    },
+    {
+      "area": "Base de datos",
+      "status": "passed",
+      "evidence": "No hay migraciones ni columnas nuevas; se reutiliza ra_anexos_respuesta.nombre_archivo."
+    },
+    {
+      "area": "Documentacion",
+      "status": "passed",
+      "evidence": "Se actualizo SCRUM-162 y se creo documentacion SCRUM-328 con contrato, frontend, pruebas, observabilidad, riesgos y diagramas."
+    },
+    {
+      "area": "Pruebas",
+      "status": "passed",
+      "evidence": "dotnet test focal: 13/13; dotnet build: 0 errores."
+    }
+  ],
+  "requiredE2E": false,
+  "e2eEvidence": {
+    "status": "not_applicable",
+    "reason": "El cambio no modifica persistencia ni ejecucion HTTP productiva; fija contrato con pruebas focales. No se recibieron credenciales/ambiente activo para E2E real en esta tarea."
+  },
+  "residualRisks": [
+    "Validacion E2E real pendiente si se entrega ambiente con token y un idRespuestaRadicado con filas en ra_anexos_respuesta."
+  ]
+}

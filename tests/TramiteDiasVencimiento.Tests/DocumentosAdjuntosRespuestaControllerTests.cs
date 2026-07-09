@@ -65,7 +65,8 @@ public sealed class DocumentosAdjuntosRespuestaControllerTests
         var ok = Assert.IsType<OkObjectResult>(result.Result);
         var payload = Assert.IsType<AppResponses<DocumentoAdjuntoRespuestaRadicadoListDto>>(ok.Value);
         Assert.Equal(1, payload.data.TotalRecords);
-        Assert.Single(payload.data.Items);
+        var item = Assert.Single(payload.data.Items);
+        Assert.Equal("a.pdf", item.NombreArchivo);
     }
 
     [Fact]

@@ -62,5 +62,8 @@ public sealed class SolicitaDocumentosAdjuntosRespuestaRadicadoRepositoryTests
         Assert.Equal("nombre_archivo", captured.OrderByFields.Single().Column);
         Assert.Equal("ASC", captured.OrderByFields.Single().Direction);
         Assert.Contains("ra_respuesta_radicado_ID_RESPUESTA_RADICADO AS IdRespuestaRadicado", captured.RawSelect);
+        Assert.Contains("nombre_archivo", captured.RawSelect);
+        Assert.Contains("AS NombreArchivo", captured.RawSelect);
+        Assert.Equal("a.pdf", result.data.Items.Single().NombreArchivo);
     }
 }

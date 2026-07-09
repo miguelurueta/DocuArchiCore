@@ -22,6 +22,7 @@ Mensajes estructurados con placeholders (`{idRespuestaRadicado}`, `{Alias}`, `{R
 - idSolicitudAprobacion equivalente (`idRespuestaRadicado`): sí
 - cantidad de registros: sí
 - indicador de truncamiento: implícito por regla `Take(100)` (recomendado explicitar en mejora futura)
+- nombre de archivo: no se registra en logs para evitar ruido y exposición innecesaria de metadatos de documentos; se valida en contrato y pruebas.
 
 ## puntos de trazabilidad
 - controller: validación claim y parámetros
@@ -30,6 +31,7 @@ Mensajes estructurados con placeholders (`{idRespuestaRadicado}`, `{Alias}`, `{R
 
 ## troubleshooting
 - sin resultados: revisar existencia de `idRespuestaRadicado` y datos en `id_imagen_gabinete`
+- nombre visible vacío: revisar `ra_anexos_respuesta.nombre_archivo` para el `idRespuestaRadicado` consultado
 - usuario no autorizado: validar token y claim `defaulalias`
 - duplicados detectados: esperado; se deduplica en service
 - error del engine: revisar conexión alias/db y excepción repository
