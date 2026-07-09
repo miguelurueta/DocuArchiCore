@@ -13,13 +13,13 @@ Use this template at the start of each Jira ticket (`SCRUM-326`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | no | no_code_change | controller/contrato sin cambio funcional | n/a | n/a | n/a | n_a |
-| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas E2E/focales y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/423 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas E2E/focales y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/423 | pending | merged |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | contrato publico sin cambio | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/225 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/225 | pending | merged |
 | MiApp.Repository | no | no_code_change | builder Q07 sin diff funcional; cubierto por pruebas | n/a | n/a | n/a | n_a |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/101 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/101 | pending | merged |
 
 ## Operating Rule
 
