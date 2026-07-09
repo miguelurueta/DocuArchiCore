@@ -17,9 +17,9 @@ Use this template at the start of each Jira ticket (`SCRUM-326`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | contrato publico sin cambio | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | RegistrarRadicacionEntranteService separa modalidad funcional de modulo tecnico Q07 | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/225 | pending | in_review |
 | MiApp.Repository | no | no_code_change | builder Q07 sin diff funcional; cubierto por pruebas | n/a | n/a | n/a | n_a |
-| MiApp.Models | yes | implementation_required | AuditModuleCatalog agrega aliases defensivos de radicacion | pending | n/a | pending | tracked |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/101 | pending | in_review |
 
 ## Operating Rule
 
