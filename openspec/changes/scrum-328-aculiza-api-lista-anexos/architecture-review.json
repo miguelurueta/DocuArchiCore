@@ -1,0 +1,44 @@
+{
+  "change": "scrum-328-aculiza-api-lista-anexos",
+  "jira": "SCRUM-328",
+  "reviewedBy": "Codex",
+  "reviewedAt": "2026-07-09T00:00:00-05:00",
+  "headCommitReviewed": "aa9710f1",
+  "verdict": "PASS",
+  "scope": "Fix de contrato y documentacion para nombre de archivo en anexos de respuesta radicado.",
+  "checks": [
+    {
+      "area": "Contrato API",
+      "status": "PASS",
+      "evidence": "El spec SCRUM-328 exige NombreArchivo en data[] y las pruebas de controller validan payload y serializacion PascalCase."
+    },
+    {
+      "area": "Fuente de datos",
+      "status": "PASS",
+      "evidence": "La prueba de repository valida RawSelect con nombre_archivo y AS NombreArchivo."
+    },
+    {
+      "area": "Capas",
+      "status": "PASS",
+      "evidence": "No se agrego SQL en controller ni acceso directo a repository desde controller; el cambio funcional queda cubierto por pruebas sobre capas existentes."
+    },
+    {
+      "area": "Base de datos",
+      "status": "PASS",
+      "evidence": "No hay migraciones ni columnas nuevas; se reutiliza ra_anexos_respuesta.nombre_archivo."
+    },
+    {
+      "area": "Documentacion",
+      "status": "PASS",
+      "evidence": "Se actualizo SCRUM-162 y se creo documentacion SCRUM-328 con contrato, frontend, pruebas, observabilidad, riesgos y diagramas."
+    },
+    {
+      "area": "Pruebas",
+      "status": "PASS",
+      "evidence": "dotnet test focal: 13/13; dotnet build: 0 errores."
+    }
+  ],
+  "residualRisks": [
+    "No se ejecuto E2E real contra base de datos porque este fix no modifica persistencia y no se recibieron credenciales/ambiente activo en esta tarea; queda documentado en 07-Pruebas.md."
+  ]
+}

@@ -57,7 +57,8 @@ public sealed class ServiceSolicitaDocumentosAdjuntosRespuestaRadicadoTests
                 IdRespuestaRadicado = i,
                 TipoAdjunto = "DocumentoPrincipal",
                 IdImagen = i,
-                Gabinete = "G"
+                Gabinete = "G",
+                NombreArchivo = $"anexo-{i}.pdf"
             });
 
             source.Add(new DocumentoAdjuntoRespuestaRadicadoDto
@@ -66,7 +67,8 @@ public sealed class ServiceSolicitaDocumentosAdjuntosRespuestaRadicadoTests
                 IdRespuestaRadicado = i,
                 TipoAdjunto = "DocumentoPrincipal",
                 IdImagen = i,
-                Gabinete = "G"
+                Gabinete = "G",
+                NombreArchivo = $"anexo-{i}.pdf"
             });
         }
 
@@ -86,6 +88,7 @@ public sealed class ServiceSolicitaDocumentosAdjuntosRespuestaRadicadoTests
 
         Assert.True(result.success);
         Assert.Equal(110, result.data.Count);
+        Assert.Equal("anexo-1.pdf", result.data.First().NombreArchivo);
         Assert.Equal("success", result.meta?.Status);
     }
 

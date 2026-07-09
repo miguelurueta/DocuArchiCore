@@ -4,9 +4,10 @@ Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reduci
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-328.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Blindar el contrato del endpoint legacy de anexos de respuesta radicada para que `data[]` incluya `NombreArchivo`.
+- Confirmar que `NombreArchivo` proviene de `ra_anexos_respuesta.nombre_archivo`.
+- Actualizar documentacion existente de SCRUM-162 y crear documentacion tecnica SCRUM-328.
+- Agregar pruebas focales de repository, service y controllers para evitar regresion del contrato.
 
 ## Capabilities
 
@@ -14,7 +15,7 @@ Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reduci
 - jira-scrum-328: Inicio de cambio OpenSpec originado en Jira issue SCRUM-328.
 
 ### Modified Capabilities
-- None.
+- GestionCorrespondencia/GestionRespuesta: contrato de anexos de respuesta radicada.
 
 ## Impact
 

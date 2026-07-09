@@ -38,12 +38,14 @@ Para este endpoint el contrato real es `AppResponses<List<DocumentoAdjuntoRespue
   "message": "YES",
   "data": [
     {
+      "IdAnexoRespuesta": 91,
       "IdRespuestaRadicado": 33,
       "Radicado": "2026-001",
       "Asunto": "Respuesta",
       "TipoAdjunto": "DocumentoPrincipal",
       "IdImagen": 9981,
-      "Gabinete": "ARCHIVO"
+      "Gabinete": "ARCHIVO",
+      "NombreArchivo": "respuesta-firmada.pdf"
     }
   ],
   "meta": { "Status": "success" },
@@ -78,6 +80,9 @@ Para este endpoint el contrato real es `AppResponses<List<DocumentoAdjuntoRespue
 - manejar `success=false` como error funcional.
 - no asumir orden fijo fuera de `IdRespuestaRadicado DESC`.
 - respetar que la lista puede estar truncada a 100.
+- renderizar el nombre visible del adjunto desde `NombreArchivo`.
+- no reconstruir el nombre desde `IdImagen`, `Gabinete` o rutas de almacenamiento.
+- si `NombreArchivo` llega vacío, mostrar un fallback visual no persistido como `Documento sin nombre`.
 
 ## cómo poblar dropdown/listado de firmas
 No aplica firmas; poblar listado de adjuntos con `TipoAdjunto`, `Radicado`, `Asunto`.

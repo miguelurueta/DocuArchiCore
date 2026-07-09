@@ -41,6 +41,14 @@ No aplica; consulta directa sobre `ra_anexos_respuesta`.
 ## columnas seleccionadas
 `id_anexo_respuesta`, `ra_respuesta_radicado_ID_RESPUESTA_RADICADO`, `id_imagen_gabinete`, `nombre_gabinete`, `nombre_archivo`.
 
+Mapeo obligatorio del contrato:
+
+| Tabla | Columna | DTO | Regla |
+|---|---|---|---|
+| `ra_anexos_respuesta` | `nombre_archivo` | `NombreArchivo` | Debe proyectarse como `COALESCE(nombre_archivo, '') AS NombreArchivo`. |
+
+El contrato JSON conserva PascalCase porque la configuración global de API mantiene `PropertyNamingPolicy = null`. Por tanto el frontend debe leer `NombreArchivo`.
+
 ## deduplicación aplicada
 Sí, en service por `(IdAnexoRespuesta, IdRespuestaRadicado, TipoAdjunto, IdImagen)`.
 

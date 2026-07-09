@@ -17,6 +17,8 @@ Pendiente en entorno con DB real (consulta SQL + datos productivos enmascarados)
 ## matriz QT
 - contrato de respuesta `AppResponses`
 - consistencia de `meta.status`
+- presencia de `NombreArchivo` en `data[]`
+- proyección repository `ra_anexos_respuesta.nombre_archivo AS NombreArchivo`
 
 ## matriz regresión
 Verificar que no afecta endpoints previos de `GestionRespuesta` y `Firmas`.
@@ -29,6 +31,12 @@ Cubierto en service con dataset duplicado.
 
 ## pruebas de nulls
 Cubierto indirectamente por tratamiento `COALESCE` y rutas empty/validación.
+
+## pruebas de contrato nombre de archivo
+- repository: valida que `RawSelect` incluya `nombre_archivo` y alias `NombreArchivo`.
+- service: valida que deduplicación no pierda `NombreArchivo`.
+- controller legacy: valida que `OkObjectResult` conserve `NombreArchivo` y serialice PascalCase.
+- controller canónico: valida que `Items[]` conserva `NombreArchivo`.
 
 ## pruebas de límite 100
 Cubierto en service con 110 únicos + duplicados.
