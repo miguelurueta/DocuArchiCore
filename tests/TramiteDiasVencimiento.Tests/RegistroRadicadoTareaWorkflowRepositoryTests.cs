@@ -74,6 +74,35 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
     }
 
     [Fact]
+    public async Task RegistrarTareaWorkflowAsync_CuandoFlujoEsCero_RegistraRutaLegacy()
+    {
+        var factory = new FakeDbConnectionFactory();
+        var repository = new RegistroRadicadoTareaWorkflowRepository(factory);
+
+        var result = await repository.RegistrarTareaWorkflowAsync(
+            9,
+            "RUTA_TEST",
+            101,
+            null,
+            15,
+            20,
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            BuildRelaciones(),
+            DateTime.UtcNow,
+            "DA");
+
+        Assert.True(result.success);
+        Assert.NotNull(result.data);
+        Assert.Equal(77, result.data!.idTareaWorkflow);
+        Assert.True(factory.LastConnection!.LastTransaction!.Committed);
+    }
+
+    [Fact]
     public async Task RegistrarTareaWorkflowAsync_CuandoRutaNoExiste_RetornaErrorControlado()
     {
         var factory = new FakeDbConnectionFactory { RouteExists = false };
@@ -283,7 +312,7 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
             table.Columns.Add("COLUMN_NAME", typeof(string));
             foreach (var column in new[]
             {
-                "INICIO_TAREAS_WORKFLOW_ID_TARE",
+                "INICIO_TAREAS_WORKFLOW_ID_TAREA",
                 "ID_GABINETE",
                 "ID_IMAGEN",
                 "FLUJO_TRABAJO_WF",

@@ -79,6 +79,40 @@ tipoModuloEnvioBackend No exponer datos sensibles. ━━━━━━━━━�
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-329-actualizacion-radicacion-entrante-tipo-e.
 
+## Ampliacion de alcance: paridad legacy de workflow
+
+La exploracion del modulo legacy confirmo que la decision Q08 y la tarea workflow son responsabilidades
+relacionadas pero no identicas:
+
+- `util_tipo_modulo_envio = 2`: registra estado de modulo y crea tarea workflow real.
+- `util_tipo_modulo_envio = 3`: registra estado de modulo, pero no exige crear tarea workflow en este cambio.
+- `ra_rad_estados_modulo_radicacion.estado = 0`: radicado activo/asignado.
+- `ra_rad_estados_modulo_radicacion.estado = 1`: radicado pendiente/lista de pendientes.
+
+La API moderna debe conservar la fuente canonica `tipo_doc_entrante.util_tipo_modulo_envio` para Q08, y
+ademas debe resolver el flujo workflow desde backend cuando el frontend envia
+`RE_flujo_trabajo.id_tipo_flujo_workflow = 0`. La fuente backend para este caso es
+`tipo_doc_entrante.ID_WF_FLUJOS_TRABAJO`, siempre que exista y sea mayor que cero.
+
+Correcciones tecnicas requeridas:
+
+- `RegistroEstadoIniciallBuilder`: insertar `estado = 0` para la fila Q08, porque Q08 solo se ejecuta
+  para tipos de envio 2 o 3 y el legacy lo deja activo/asignado en el flujo de registro.
+- `RegistrarRadicacionEntranteService`: normalizar el id de flujo en el request canonico desde
+  `TipoDocEntrante.ID_WF_FLUJOS_TRABAJO` antes de validar actividad inicial, cuando el frontend envia cero.
+- `RegistrarRadicacionEntranteService`: crear tarea workflow solo para `util_tipo_modulo_envio = 2`.
+- `ActualizaEstadoModuloRadicacionAsync`: actualizar `ra_rad_estados_modulo_radicacion.estado = 0` junto con
+  `id_tarea_workflow` despues de crear la tarea.
+- `RegistroRadicadoTareaWorkflowRepository`: usar la columna canonica
+  `INICIO_TAREAS_WORKFLOW_ID_TAREA` en `DAT_ADIC_TAR{NombreRuta}`.
+
+Riesgo controlado:
+
+- Si `util_tipo_modulo_envio = 2` pero no existe `ID_WF_FLUJOS_TRABAJO` ni flujo valido en el request,
+  el servicio debe conservar paridad legacy: registrar tarea workflow por ruta activa usando `id_flujo_trabajo = 0`,
+  `id_actividad_flujo_trabajo = 0` e `id_usuario_workflow_flujo_trabajo = 0`, siempre que existan ruta,
+  grupo workflow y usuario workflow backend.
+
 ## PR Composition Strategy
 
 Strategy: multi_repo_compatible_sequence
@@ -92,11 +126,11 @@ Allowed values:
 
 Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/428
 
-Full reconstruct policy: required before merge because the parent repo integrates submodule pointers for DocuArchiCore and MiApp.Repository.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Repository | implementation | focal_tests | none | Policy commit `2995029` must be present. |
-| 2 | DocuArchiCore | tests_docs_e2e_openspec | full_reconstruct | MiApp.Repository | Tests, OpenSpec, architecture review and PR #428 must pass. |
+| 1 | MiApp.Repository | implementation | repo_build | none | Repository tests and radicacion workflow fixes must pass. |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository | OpenSpec strict validation, architecture review, focal tests and live E2E evidence must pass. |

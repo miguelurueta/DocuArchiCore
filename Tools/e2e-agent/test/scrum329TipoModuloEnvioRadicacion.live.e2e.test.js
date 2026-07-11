@@ -10,9 +10,15 @@ const { joinUrl } = require('../src/utils');
 
 const repoRoot = path.resolve(__dirname, '..', '..', '..');
 const RUN_LIVE = process.env.RUN_SCRUM329_LIVE_E2E === '1';
+const SKIP_CLEANUP = process.env.SCRUM329_SKIP_CLEANUP === '1';
 const DEFAULT_ALIAS = process.env.E2E_DEFAULT_ALIAS || 'DA';
+const WORKFLOW_ALIAS = process.env.E2E_WORKFLOW_ALIAS || 'WF';
+const DEFAULT_DUMP_PATH = path.resolve(repoRoot, '..', 'e2e-dumps', 'radicacion-entrante-e2e-20260711-070737-908.json');
+const DUMP_PATH = process.env.SCRUM329_E2E_DUMP_PATH || DEFAULT_DUMP_PATH;
 const APPSETTINGS_CONNECTION_STRING = loadAppSettingsConnectionString(DEFAULT_ALIAS);
+const APPSETTINGS_WORKFLOW_CONNECTION_STRING = loadAppSettingsConnectionString(WORKFLOW_ALIAS);
 const HAS_DB_ENV = Boolean(process.env.SCRUM329_MYSQL_CONNECTION_STRING || APPSETTINGS_CONNECTION_STRING);
+const HAS_WORKFLOW_DB_ENV = Boolean(process.env.SCRUM329_MYSQL_WORKFLOW_CONNECTION_STRING || APPSETTINGS_WORKFLOW_CONNECTION_STRING);
 
 function stripJsonComments(text) {
   return text
@@ -44,7 +50,7 @@ function isE2EDumpEnabled() {
   return false;
 }
 
-function query(sql) {
+function query(sql, connectionString = process.env.SCRUM329_MYSQL_CONNECTION_STRING || APPSETTINGS_CONNECTION_STRING) {
   return execFileSync(
     'powershell.exe',
     [
@@ -59,7 +65,7 @@ function query(sql) {
       encoding: 'utf8',
       env: {
         ...process.env,
-        SCRUM307_MYSQL_CONNECTION_STRING: process.env.SCRUM329_MYSQL_CONNECTION_STRING || APPSETTINGS_CONNECTION_STRING,
+        SCRUM307_MYSQL_CONNECTION_STRING: connectionString,
         SCRUM307_MYSQL_COMMAND_TIMEOUT_SECONDS: process.env.SCRUM329_MYSQL_COMMAND_TIMEOUT_SECONDS || '60'
       },
       stdio: ['pipe', 'pipe', 'pipe']
@@ -67,9 +73,17 @@ function query(sql) {
   ).trim();
 }
 
-function scalar(sql) {
-  const output = query(sql);
+function scalar(sql, connectionString) {
+  const output = query(sql, connectionString);
   return output.split(/\r?\n/)[0]?.split('\t')[0] || '';
+}
+
+function workflowConnectionString() {
+  return process.env.SCRUM329_MYSQL_WORKFLOW_CONNECTION_STRING || APPSETTINGS_WORKFLOW_CONNECTION_STRING;
+}
+
+function scalarWorkflow(sql) {
+  return scalar(sql, workflowConnectionString());
 }
 
 function sqlString(value) {
@@ -131,7 +145,29 @@ function deleteByIds(tableName, columnName, ids, cleanup) {
   cleanup.push({ tableName, columnName, attemptedIds: ids.length, deletedRows: count });
 }
 
-function cleanupCreatedRecords(payload, idRadicadoPlantilla) {
+function deleteWorkflowTask(idTareaWorkflow, cleanup) {
+  const id = Number(idTareaWorkflow || 0);
+  if (!id || !HAS_WORKFLOW_DB_ENV) return;
+
+  const conn = workflowConnectionString();
+  const nombreRuta = scalar(`
+    SELECT rw.Nombre_Ruta
+    FROM INICIO_TAREAS_WORKFLOW itw
+    INNER JOIN rutas_workflow rw ON rw.id_Ruta = itw.Rutas_Workflow_id_Ruta
+    WHERE itw.ID_TAREA = ${id}
+    LIMIT 1
+  `, conn);
+  const tablaRuta = /^[A-Za-z0-9_]+$/.test(nombreRuta) ? `DAT_ADIC_TAR${nombreRuta}` : '';
+
+  if (tablaRuta) {
+    query(`DELETE FROM ${tablaRuta} WHERE INICIO_TAREAS_WORKFLOW_ID_TAREA = ${id}`, conn);
+  }
+  query(`DELETE FROM ESTADOS_TAREA_WORKFLOW WHERE Inicio_Tareas_Workflow_id_Tarea = ${id}`, conn);
+  query(`DELETE FROM INICIO_TAREAS_WORKFLOW WHERE ID_TAREA = ${id}`, conn);
+  cleanup.push({ workflowCleanup: true, idTareaWorkflow: id, tablaRuta: tablaRuta || null });
+}
+
+function cleanupCreatedRecords(payload, idRadicadoPlantilla, idPlantilla) {
   const cleanup = [];
   const radicadoIds = [Number(idRadicadoPlantilla || 0)];
 
@@ -140,11 +176,56 @@ function cleanupCreatedRecords(payload, idRadicadoPlantilla) {
   deleteByIds('ra_entr_relacion_radicados', resolveExistingColumn('ra_entr_relacion_radicados', ['id_radicado_plantilla', 'ID_RADICADO_PLANTILLA_PADRE']), radicadoIds, cleanup);
   deleteByIds('ra_registro_general_radicacion', resolveExistingColumn('ra_registro_general_radicacion', ['id_radicado_plantilla', 'id_radicado']), radicadoIds, cleanup);
 
-  const plantillaTable = resolvePlantillaTableName(payload.IdPlantilla);
+  const plantillaTable = resolvePlantillaTableName(idPlantilla || getCaseInsensitive(payload, 'IdPlantilla'));
   const plantillaPk = resolvePrimaryKeyColumn(plantillaTable);
   deleteByIds(plantillaTable, plantillaPk, radicadoIds, cleanup);
 
   return cleanup;
+}
+
+function readEstadoModulo(idRadicado, estadoColumn) {
+  const output = query(`
+    SELECT id_estado_radicado, estado, COALESCE(id_tarea_workflow, 0), consecutivo_radicado, COALESCE(tipo_plantilla_radicado, 0)
+    FROM ra_rad_estados_modulo_radicacion
+    WHERE ${estadoColumn} = ${Number(idRadicado || 0)}
+    ORDER BY id_estado_radicado DESC
+    LIMIT 1
+  `);
+  const [idEstadoRadicado, estado, idTareaWorkflow, consecutivoRadicado, tipoPlantillaRadicado] = output.split(/\r?\n/)[0]?.split('\t') || [];
+  return {
+    idEstadoRadicado: Number(idEstadoRadicado || 0),
+    estado: Number(estado || 0),
+    idTareaWorkflow: Number(idTareaWorkflow || 0),
+    consecutivoRadicado: consecutivoRadicado || '',
+    tipoPlantillaRadicado: Number(tipoPlantillaRadicado || 0)
+  };
+}
+
+function readWorkflowAssertions(idTareaWorkflow) {
+  const id = Number(idTareaWorkflow || 0);
+  assert.ok(HAS_WORKFLOW_DB_ENV, 'SCRUM329_MYSQL_WORKFLOW_CONNECTION_STRING or appsettings MySqlConnection_WF requerido para validar workflow real');
+  const conn = workflowConnectionString();
+  const inicioCount = Number(scalar(`SELECT COUNT(*) FROM INICIO_TAREAS_WORKFLOW WHERE ID_TAREA = ${id}`, conn));
+  const estadoWorkflowCount = Number(scalar(`SELECT COUNT(*) FROM ESTADOS_TAREA_WORKFLOW WHERE Inicio_Tareas_Workflow_id_Tarea = ${id}`, conn));
+  const nombreRuta = scalar(`
+    SELECT rw.Nombre_Ruta
+    FROM INICIO_TAREAS_WORKFLOW itw
+    INNER JOIN rutas_workflow rw ON rw.id_Ruta = itw.Rutas_Workflow_id_Ruta
+    WHERE itw.ID_TAREA = ${id}
+    LIMIT 1
+  `, conn);
+  const tablaRuta = /^[A-Za-z0-9_]+$/.test(nombreRuta) ? `DAT_ADIC_TAR${nombreRuta}` : '';
+  const datAdicCount = tablaRuta
+    ? Number(scalar(`SELECT COUNT(*) FROM ${tablaRuta} WHERE INICIO_TAREAS_WORKFLOW_ID_TAREA = ${id}`, conn))
+    : 0;
+
+  return {
+    inicioCount,
+    estadoWorkflowCount,
+    nombreRuta,
+    tablaRuta,
+    datAdicCount
+  };
 }
 
 function loadLiveConfig() {
@@ -158,7 +239,54 @@ function loadLiveConfig() {
   return config;
 }
 
+function getCaseInsensitive(object, propertyName) {
+  if (!object || typeof object !== 'object') return undefined;
+  const key = Object.keys(object).find((candidate) => candidate.toLowerCase() === propertyName.toLowerCase());
+  return key ? object[key] : undefined;
+}
+
+function setCaseInsensitive(object, propertyName, value) {
+  const key = Object.keys(object).find((candidate) => candidate.toLowerCase() === propertyName.toLowerCase()) || propertyName;
+  object[key] = value;
+}
+
+function loadDumpFixture() {
+  assert.ok(fs.existsSync(DUMP_PATH), `No existe dump base SCRUM-329: ${DUMP_PATH}`);
+  return JSON.parse(fs.readFileSync(DUMP_PATH, 'utf8'));
+}
+
+function readTipoDocEntrante(payload) {
+  return Number(getCaseInsensitive(getCaseInsensitive(payload, 'Tipo_tramite'), 'tipo_doc_entrante') || 0);
+}
+
+function readIdPlantilla(payload, dump) {
+  return Number(
+    getCaseInsensitive(payload, 'IdPlantilla') ||
+    dump?.repositoryCall?.parameters?.estructuraPlantilla?.id_Plantilla ||
+    0
+  );
+}
+
 function buildPayload() {
+  if (process.env.SCRUM329_USE_SYNTHETIC_PAYLOAD !== '1') {
+    const dump = loadDumpFixture();
+    const payload = structuredClone(dump.request);
+    const marker = `SCRUM-329-${Date.now()}`;
+    setCaseInsensitive(payload, 'tipoModuloRadicacion', Number(dump.call?.tipoModuloRadicacion || 1));
+    setCaseInsensitive(payload, 'asunto', `E2E real desde dump ${marker}`);
+    setCaseInsensitive(payload, 'anexoS_COR', `E2E real desde dump ${marker}`);
+
+    const campos = getCaseInsensitive(payload, 'campos');
+    const codigoCliente = Array.isArray(campos)
+      ? campos.find((campo) => String(getCaseInsensitive(campo, 'nombreCampo')).toUpperCase() === 'CODIGOCLIENTE')
+      : null;
+    if (codigoCliente) {
+      setCaseInsensitive(codigoCliente, 'valor', marker);
+    }
+
+    return payload;
+  }
+
   const tipoPlantilla = Number(process.env.SCRUM329_ID_TIPO_PLANTILLA_RADICADO || 1);
   const marker = `SCRUM-329-${Date.now()}`;
 
@@ -236,7 +364,9 @@ function writeEvidence(evidence) {
 test('SCRUM-329 E2E live exige API, DB, JWT, dump inactivo y payload real', { skip: RUN_LIVE ? false : 'set RUN_SCRUM329_LIVE_E2E=1 para ejecutar contra API/DB reales' }, () => {
   const missing = ['E2E_USER', 'E2E_PASSWORD'].filter((name) => !process.env[name]);
   if (!HAS_DB_ENV) missing.push('SCRUM329_MYSQL_CONNECTION_STRING or appsettings MySqlConnection_DA');
+  if (!HAS_WORKFLOW_DB_ENV) missing.push('SCRUM329_MYSQL_WORKFLOW_CONNECTION_STRING or appsettings MySqlConnection_WF');
   assert.deepEqual(missing, [], `missing live E2E env vars: ${missing.join(', ')}`);
+  assert.ok(fs.existsSync(DUMP_PATH), `dump base requerido no existe: ${DUMP_PATH}`);
   assert.equal(isE2EDumpEnabled(), false, 'Radicacion:E2ERequestDump:Enabled debe estar false para ejecutar radicacion real');
 });
 
@@ -244,15 +374,17 @@ test('SCRUM-329 E2E live registra estado por util_tipo_modulo_envio aunque front
   assert.equal(isE2EDumpEnabled(), false, 'Radicacion:E2ERequestDump:Enabled=true bloquea la radicacion real');
 
   const payload = buildPayload();
+  const tipoDocEntrante = readTipoDocEntrante(payload);
+  const idPlantilla = readIdPlantilla(payload, loadDumpFixture());
   const utilTipoModuloEnvio = Number(scalar(`
     SELECT COALESCE(util_tipo_modulo_envio, 0)
     FROM tipo_doc_entrante
-    WHERE id_Tipo_Doc_Entrante = ${Number(payload.Tipo_tramite.tipo_doc_entrante)}
+    WHERE id_Tipo_Doc_Entrante = ${tipoDocEntrante}
     LIMIT 1
   `));
   assert.ok(
     utilTipoModuloEnvio === 2 || utilTipoModuloEnvio === 3,
-    `El tipo documental ${payload.Tipo_tramite.tipo_doc_entrante} debe tener util_tipo_modulo_envio 2 o 3; valor actual ${utilTipoModuloEnvio}`
+    `El tipo documental ${tipoDocEntrante} debe tener util_tipo_modulo_envio 2 o 3; valor actual ${utilTipoModuloEnvio}`
   );
 
   const config = loadLiveConfig();
@@ -287,6 +419,18 @@ test('SCRUM-329 E2E live registra estado por util_tipo_modulo_envio aunque front
     WHERE ${estadoColumn} = ${idRadicado}
   `));
   assert.ok(estadoCount > 0, 'debe registrar ra_rad_estados_modulo_radicacion por util_tipo_modulo_envio backend');
+  const estadoModulo = readEstadoModulo(idRadicado, estadoColumn);
+  assert.equal(estadoModulo.estado, 0, 'ra_rad_estados_modulo_radicacion.estado debe quedar 0 activo/asignado');
+  assert.equal(estadoModulo.tipoPlantillaRadicado, 1, 'ra_rad_estados_modulo_radicacion.tipo_plantilla_radicado debe venir de TipoPlantillaRadicado, no del id de plantilla');
+
+  let workflowAssertions = null;
+  if (utilTipoModuloEnvio === 2) {
+    assert.ok(estadoModulo.idTareaWorkflow > 0, 'tipo envio 2 debe relacionar id_tarea_workflow real');
+    workflowAssertions = readWorkflowAssertions(estadoModulo.idTareaWorkflow);
+    assert.ok(workflowAssertions.inicioCount > 0, 'debe existir INICIO_TAREAS_WORKFLOW');
+    assert.ok(workflowAssertions.datAdicCount > 0, 'debe existir DAT_ADIC_TAR{ruta}');
+    assert.ok(workflowAssertions.estadoWorkflowCount > 0, 'debe existir ESTADOS_TAREA_WORKFLOW');
+  }
 
   const registroGeneralColumn = resolveExistingColumn('ra_registro_general_radicacion', ['id_radicado_plantilla', 'id_radicado']);
   const registroGeneralCount = Number(scalar(`
@@ -296,7 +440,12 @@ test('SCRUM-329 E2E live registra estado por util_tipo_modulo_envio aunque front
   `));
   assert.ok(registroGeneralCount > 0, 'debe registrar ra_registro_general_radicacion');
 
-  const cleanup = cleanupCreatedRecords(payload, idRadicado);
+  const cleanup = SKIP_CLEANUP
+    ? [{ skipped: true, reason: 'SCRUM329_SKIP_CLEANUP=1' }]
+    : cleanupCreatedRecords(payload, idRadicado, idPlantilla);
+  if (!SKIP_CLEANUP && estadoModulo.idTareaWorkflow > 0) {
+    deleteWorkflowTask(estadoModulo.idTareaWorkflow, cleanup);
+  }
   const evidencePath = writeEvidence({
     issueKey: 'SCRUM-329',
     baseUrl: config.baseUrl,
@@ -307,8 +456,9 @@ test('SCRUM-329 E2E live registra estado por util_tipo_modulo_envio aunque front
     },
     request: {
       tipoModuloRadicacionQuery: 1,
-      idPlantilla: payload.IdPlantilla,
-      tipoDocEntrante: payload.Tipo_tramite.tipo_doc_entrante,
+      dumpPath: DUMP_PATH,
+      idPlantilla,
+      tipoDocEntrante,
       utilTipoModuloEnvioBackend: utilTipoModuloEnvio
     },
     response: {
@@ -319,7 +469,9 @@ test('SCRUM-329 E2E live registra estado por util_tipo_modulo_envio aunque front
     },
     assertions: {
       estadoCount,
-      registroGeneralCount
+      estadoModulo,
+      registroGeneralCount,
+      workflow: workflowAssertions
     },
     cleanup
   });

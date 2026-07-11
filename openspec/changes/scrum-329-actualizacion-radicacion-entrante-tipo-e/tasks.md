@@ -41,12 +41,16 @@
 - [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
 - [x] 6.4 Ejecutar DI tests si toca composicion.
 - [x] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end.
+- [x] 6.6 Ampliar E2E live para validar workflow real: `estado=0`, `id_tarea_workflow>0`,
+  `INICIO_TAREAS_WORKFLOW`, `DAT_ADIC_TAR{ruta}` y `ESTADOS_TAREA_WORKFLOW`.
+- [x] 6.7 Ejecutar pruebas focales de repository/service para paridad legacy workflow.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
 - [x] 7.1 Ejecutar revision contra backend-architecture-review.
 - [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
 - [x] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.4 Actualizar revision arquitectonica por ampliacion de alcance workflow.
 
 ## 8. Publicacion
 

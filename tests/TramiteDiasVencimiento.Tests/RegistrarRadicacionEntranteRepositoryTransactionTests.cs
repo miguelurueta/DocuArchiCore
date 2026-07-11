@@ -268,6 +268,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         Assert.Contains("Q08", factory.LastConnection!.ExecutedSteps);
         Assert.Equal(1, result.data!.ReturnRegistraRadicacion.IdEstadoRadicado);
         Assert.Equal(1, Assert.IsType<int>(result.data.MetadataOperativa["idEstadoRadicado"]!));
+        Assert.Equal(1, factory.LastConnection.LastCommandParameters["tipo_plantilla_radicado"]);
     }
 
     [Fact]
@@ -332,6 +333,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
                 TipoRadicacion = tipoRadicacion,
                 IdTipoRadicado = 1
             },
+            TipoPlantillaRadicado = new TipoPlantillaRadicadoDto { IdTipoPlantillaRdicado = 2, TipoPlantillaRadicado = "INTERNA" },
             ASUNTO = "Asunto",
             Remitente = new RemitenteRadicacionDto { Nombre = "Remitente", id_Dest_Ext = 123 },
             radicadoRelacionados = esRelacionado
@@ -346,7 +348,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         {
             id_Plantilla = idPlantilla,
             Nombre_Plantilla_Radicado = "ra_plantilla_100",
-            Tipo_Plantilla = "RAD",
+            Tipo_Plantilla = "RADICACION ENTRANTE",
             Fecha_Creacion = DateTime.UtcNow,
             Estado_Plantilla = 1,
             Consecutivo_Rad = 10,
@@ -492,6 +494,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         }
 
         public List<string> ExecutedSteps { get; } = [];
+        public Dictionary<string, object?> LastCommandParameters { get; } = new(StringComparer.OrdinalIgnoreCase);
         public FakeDbTransaction? LastTransaction { get; private set; }
 
         public override string ConnectionString { get; set; } = "fake";
@@ -587,6 +590,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
             if (!string.IsNullOrWhiteSpace(stepName))
             {
                 _connection.ExecutedSteps.Add(stepName);
+                CaptureParameters(stepName);
             }
 
             return stepName == "Q01" ? 10 : 1;
@@ -603,6 +607,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
             if (!string.IsNullOrWhiteSpace(stepName))
             {
                 _connection.ExecutedSteps.Add(stepName);
+                CaptureParameters(stepName);
             }
 
             return 1;
@@ -620,6 +625,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
             if (!string.IsNullOrWhiteSpace(stepName))
             {
                 _connection.ExecutedSteps.Add(stepName);
+                CaptureParameters(stepName);
             }
 
             if (CommandText.Contains("information_schema.columns", StringComparison.OrdinalIgnoreCase))
@@ -687,6 +693,21 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
             }
 
             return string.Empty;
+        }
+
+        private void CaptureParameters(string stepName)
+        {
+            if (!string.Equals(stepName, "Q08", StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            _connection.LastCommandParameters.Clear();
+            foreach (DbParameter parameter in _parameters)
+            {
+                var name = parameter.ParameterName.TrimStart('@');
+                _connection.LastCommandParameters[name] = parameter.Value;
+            }
         }
     }
 

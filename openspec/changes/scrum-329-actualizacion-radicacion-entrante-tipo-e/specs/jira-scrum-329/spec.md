@@ -70,3 +70,44 @@ The change MUST include a live E2E regression prepared for authorized environmen
 - **AND** `Radicacion:E2ERequestDump:Enabled = true`
 - **WHEN** the E2E test starts
 - **THEN** it fails before real radicacion with a clear configuration message
+
+### Requirement: Legacy workflow state parity for tipo envio 2
+When backend resolves `tipo_doc_entrante.util_tipo_modulo_envio = 2`, the modern API MUST create the workflow task from backend configuration and MUST leave the radicacion module row active as legacy does.
+
+#### Scenario: Backend flow id creates workflow when frontend sends zero
+- **GIVEN** `tipo_doc_entrante.util_tipo_modulo_envio` resolves to `2`
+- **AND** `tipo_doc_entrante.ID_WF_FLUJOS_TRABAJO` resolves to a positive workflow flow id
+- **AND** the frontend request sends `RE_flujo_trabajo.id_tipo_flujo_workflow = 0`
+- **WHEN** radicacion entrante is registered successfully
+- **THEN** the backend uses `tipo_doc_entrante.ID_WF_FLUJOS_TRABAJO` for the workflow flow
+- **AND** a task is inserted in `INICIO_TAREAS_WORKFLOW`
+- **AND** a row is inserted in `DAT_ADIC_TAR{NombreRuta}` using `INICIO_TAREAS_WORKFLOW_ID_TAREA`
+- **AND** a row is inserted in `ESTADOS_TAREA_WORKFLOW`
+- **AND** `ra_rad_estados_modulo_radicacion.id_tarea_workflow` is updated with the created task id
+- **AND** `ra_rad_estados_modulo_radicacion.estado` is `0`
+
+#### Scenario: Missing backend flow id creates route-only legacy workflow
+- **GIVEN** `tipo_doc_entrante.util_tipo_modulo_envio` resolves to `2`
+- **AND** `tipo_doc_entrante.ID_WF_FLUJOS_TRABAJO` is `0` or null
+- **AND** the frontend request sends `RE_flujo_trabajo.id_tipo_flujo_workflow = 0`
+- **AND** backend resolves route, group workflow and workflow user
+- **WHEN** radicacion entrante is registered successfully
+- **THEN** a task is inserted in `INICIO_TAREAS_WORKFLOW`
+- **AND** a row is inserted in `DAT_ADIC_TAR{NombreRuta}` with `FLUJO_TRABAJO_WF = 0`
+- **AND** a row is inserted in `ESTADOS_TAREA_WORKFLOW` with flow-related ids in `0`
+- **AND** `ra_rad_estados_modulo_radicacion.id_tarea_workflow` is updated with the created task id
+- **AND** `ra_rad_estados_modulo_radicacion.estado` is `0`
+
+#### Scenario: Tipo envio 3 registers module state without workflow task
+- **GIVEN** `tipo_doc_entrante.util_tipo_modulo_envio` resolves to `3`
+- **WHEN** radicacion entrante is registered successfully
+- **THEN** Q08 inserts `ra_rad_estados_modulo_radicacion`
+- **AND** no workflow task is required by this change
+
+### Requirement: Workflow dynamic table relation column is canonical
+Workflow task registration MUST use the canonical dynamic table column `INICIO_TAREAS_WORKFLOW_ID_TAREA`.
+
+#### Scenario: Dynamic workflow insert uses canonical task relation column
+- **WHEN** `RegistroRadicadoTareaWorkflowRepository` inserts into `DAT_ADIC_TAR{NombreRuta}`
+- **THEN** the inserted task id column is `INICIO_TAREAS_WORKFLOW_ID_TAREA`
+- **AND** the implementation does not use the truncated name `INICIO_TAREAS_WORKFLOW_ID_TARE`
