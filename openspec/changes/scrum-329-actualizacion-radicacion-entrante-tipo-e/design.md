@@ -81,7 +81,7 @@ tipoModuloEnvioBackend No exponer datos sensibles. ━━━━━━━━━�
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -90,12 +90,13 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/428
 
-Full reconstruct policy: pending
+Full reconstruct policy: required before merge because the parent repo integrates submodule pointers for DocuArchiCore and MiApp.Repository.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Repository | implementation | focal_tests | none | Policy commit `2995029` must be present. |
+| 2 | DocuArchiCore | tests_docs_e2e_openspec | full_reconstruct | MiApp.Repository | Tests, OpenSpec, architecture review and PR #428 must pass. |
