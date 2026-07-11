@@ -17,8 +17,8 @@ Use this template at the start of each Jira ticket (`SCRUM-329`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | sin cambios de contrato DTO | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | normalizacion backend de flujo workflow y actualizacion de estado modulo | done | pending | pending | tracked |
-| MiApp.Repository | yes | implementation_required | Q08 tipo_plantilla_radicado, estado inicial, workflow por ruta y fechas dinamicas | done | pending | pending | tracked |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/227 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/136 | pending | in_review |
 | MiApp.Models | no | no_code_change | sin cambios de modelo | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
