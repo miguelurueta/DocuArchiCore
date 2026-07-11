@@ -133,4 +133,5 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.Repository | implementation | repo_build | none | Repository tests and radicacion workflow fixes must pass. |
-| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository | OpenSpec strict validation, architecture review, focal tests and live E2E evidence must pass. |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | Service workflow normalization tests must pass. |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository, MiApp.Services | OpenSpec strict validation, architecture review, focal tests and live E2E evidence must pass. |
