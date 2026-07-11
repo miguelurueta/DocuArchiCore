@@ -21,6 +21,7 @@ No mezclar consultas con mutaciones en el mismo PR, salvo que el Scrum lo exija 
 | 3 | `PROMPT-03-BE-CONTADOR-PENDIENTES.md` | Ejecutable | Entregar contador liviano para badge sin cargar la tabla completa. | `GET /api/radicacion/pendientes/contador` | Misma resolucion funcional del listado | `FE-05` y `FE-07` refresco de contador |
 | 4 | `PROMPT-04-BE-ENVIAR-ACTIVO-A-PENDIENTE.md` | Ejecutable | Enviar un radicado activo a pendiente. Transicion estricta `estado 0 -> 1`. | `POST /api/radicacion/pendientes/{idEstadoRadicado}/enviar-pendiente` | `BE-02` para contexto activo y `BE-03` para refresco de contador | `FE-07` enviar tramite activo a pendiente |
 | 5 | `PROMPT-05-BE-TOMAR-PENDIENTE-CONTEXTO-WORKFLOW.md` | Ejecutable | Tomar un radicado pendiente y dejarlo activo. Transicion estricta `estado 1 -> 0`, con workflow si falta `id_tarea_workflow`. | `POST /api/radicacion/pendientes/{idEstadoRadicado}/tomar` | `BE-01` para payload de fila, `BE-02` para regla de activo, `BE-03` para contador | `FE-05` asignacion desde modal y activacion de `Documentos` |
+| 6 | `PROMPT-06-BE-FUENTE-TIPO-MODULO-ENVIO-RADICACION.md` | Ejecutable | Corregir la fuente de decision para registrar `ra_rad_estados_modulo_radicacion`: `util_tipo_modulo_envio` de backend manda sobre `tipoModuloRadicacion` del front. | Sin endpoint nuevo | Registro de radicacion entrante y paridad legacy | Pruebas E2E de radicacion con regla canonica |
 
 ## Detalle por prompt
 
