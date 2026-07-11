@@ -1,0 +1,38 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-07-11T14:03:35.4374435Z",
+  "reviewedBy": "Codex",
+  "commitSha": "5e0133c89cfe245de2bb075dc48cc8211d6ad56d",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/test/scrum329TipoModuloEnvioRadicacion.live.e2e.test.js queda creada y guardada por RUN_SCRUM329_LIVE_E2E=1; validacion no-live ejecutada con pruebas live omitidas.",
+  "summary": "SCRUM-329 corrige la fuente canonica de Q08 para radicacion entrante. La policy usa tipo_doc_entrante.util_tipo_modulo_envio como autoridad y conserva tipoModuloRadicacion solo como fallback compatible.",
+  "checks": [
+    {
+      "id": "source-of-truth",
+      "status": "passed",
+      "detail": "RegistroRadicacionPolicyService prioriza util_tipo_modulo_envio > 0 sobre request.tipoModuloRadicacion."
+    },
+    {
+      "id": "contract-compatibility",
+      "status": "passed",
+      "detail": "No se crean endpoints, DTOs, modelos, migraciones ni cambios frontend requeridos."
+    },
+    {
+      "id": "transaction-boundary",
+      "status": "passed",
+      "detail": "La insercion Q08 sigue dentro del repository/transaccion existente y la decision queda centralizada en la policy."
+    },
+    {
+      "id": "tests",
+      "status": "passed",
+      "detail": "dotnet test focal paso 29/29; E2E no-live paso con SCRUM-329 live omitido por bandera."
+    },
+    {
+      "id": "documentation",
+      "status": "passed",
+      "detail": "Se documento paridad legacy, contratos, pruebas, frontend y diagramas en Docs/Architecture/Radicacion/Core/BE-06-fuente-tipo-modulo-envio-radicacion."
+    }
+  ],
+  "findings": []
+}

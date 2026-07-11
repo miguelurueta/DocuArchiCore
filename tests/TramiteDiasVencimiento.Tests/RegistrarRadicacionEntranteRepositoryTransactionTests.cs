@@ -244,7 +244,34 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
     }
 
     [Fact]
-    public async Task RegistrarRadicacionEntranteAsync_CuandoTipoModuloRadicacionEsWorkflow_EjecutaQ08()
+    public async Task RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08()
+    {
+        var factory = new FakeDbConnectionFactory();
+        var repository = new RegistrarRadicacionEntranteRepository(factory);
+        var tipoDoc = BuildTipoDocEntrante(302, 100);
+        tipoDoc.util_tipo_modulo_envio = 2;
+
+        var result = await repository.RegistrarRadicacionEntranteAsync(
+            BuildRequest("ENTRANTE"),
+            55,
+            10,
+            "DA",
+            "127.0.0.1",
+            1,
+            "RADICACION",
+            BuildPlantilla(100),
+            [],
+            BuildBackendParams(),
+            tipoDoc);
+
+        Assert.True(result.success);
+        Assert.Contains("Q08", factory.LastConnection!.ExecutedSteps);
+        Assert.Equal(1, result.data!.ReturnRegistraRadicacion.IdEstadoRadicado);
+        Assert.Equal(1, Assert.IsType<int>(result.data.MetadataOperativa["idEstadoRadicado"]!));
+    }
+
+    [Fact]
+    public async Task RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoRequiereEstado_IgnoraTipoModuloRadicacionRequest()
     {
         var factory = new FakeDbConnectionFactory();
         var repository = new RegistrarRadicacionEntranteRepository(factory);
@@ -265,9 +292,34 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
             tipoDoc);
 
         Assert.True(result.success);
+        Assert.DoesNotContain("Q08", factory.LastConnection!.ExecutedSteps);
+        Assert.Equal(0, result.data!.ReturnRegistraRadicacion.IdEstadoRadicado);
+    }
+
+    [Fact]
+    public async Task RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoExiste_UsaTipoModuloRadicacionComoFallback()
+    {
+        var factory = new FakeDbConnectionFactory();
+        var repository = new RegistrarRadicacionEntranteRepository(factory);
+        var tipoDoc = BuildTipoDocEntrante(302, 100);
+        tipoDoc.util_tipo_modulo_envio = 0;
+
+        var result = await repository.RegistrarRadicacionEntranteAsync(
+            BuildRequest("ENTRANTE"),
+            55,
+            10,
+            "DA",
+            "127.0.0.1",
+            2,
+            "RADICACION",
+            BuildPlantilla(100),
+            [],
+            BuildBackendParams(),
+            tipoDoc);
+
+        Assert.True(result.success);
         Assert.Contains("Q08", factory.LastConnection!.ExecutedSteps);
         Assert.Equal(1, result.data!.ReturnRegistraRadicacion.IdEstadoRadicado);
-        Assert.Equal(1, Assert.IsType<int>(result.data.MetadataOperativa["idEstadoRadicado"]!));
     }
 
     private static RegistrarRadicacionEntranteRequestDto BuildRequest(string tipoRadicacion, bool esRelacionado = false)
