@@ -11,13 +11,14 @@
 
 ### TransactionCoordinator
 
-- update de `NUMPAG_CARP` dentro de la transacción DB
-- validación de no-negatividad de `NUMPAG_CARP`
+- no invocacion de `UpdateDiskFolderPagesAsync` dentro de delete
+- warning no bloqueante cuando `NUMPAG_CARP` no alcanza las paginas liberadas
+- regla legacy de `NUMERO_IMAGENES`: solo restar si el contador actual es mayor a las paginas liberadas
 - continuidad de rollback total ante conflicto/inconsistencia
 
 ### WriteRepository
 
-- update de `disco_detalle.NUMPAG_CARP`
+- `UpdateDiskFolderPagesAsync` se conserva como metodo aislado para otros flujos; delete ya no lo llama desde SCRUM-330
 - eliminacion fisica del registro en `registro_producion_documental`
 - continuidad de contratos previos (lock/delete/update/log)
 
@@ -27,7 +28,11 @@ Nota SCRUM-243: la expectativa vigente es `DELETE registro_producion_documental`
 
 - concurrencia con commit por request
 - rollback selectivo por transacción fallida
-- compatibilidad con nuevos pasos de update carpeta
+- compatibilidad con delete sin update de `NUMPAG_CARP`
+
+## Actualizacion SCRUM-330
+
+Las pruebas focales agregan los casos `NUMPAG_CARP = 0` con `Paginas = 861` y `NUMERO_IMAGENES <= paginasLiberadas`. En ambos, delete debe terminar con `DELETE_DB_OK` y verificar que `UpdateDiskFolderPagesAsync` no fue invocado.
 
 ## Ejecución focal
 

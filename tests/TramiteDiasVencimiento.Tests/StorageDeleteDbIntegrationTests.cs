@@ -151,14 +151,6 @@ public sealed class StorageDeleteDbIntegrationTests
                 It.IsAny<IDbTransaction>()))
             .ReturnsAsync(1);
 
-        writeRepo.Setup(x => x.UpdateDiskFolderPagesAsync(
-                "GAB1",
-                2,
-                It.IsAny<int>(),
-                It.IsAny<IDbConnection>(),
-                It.IsAny<IDbTransaction>()))
-            .ReturnsAsync(1);
-
         writeRepo.Setup(x => x.InsertDeleteLogAsync(
                 It.IsAny<StorageDeleteSnapshot>(),
                 It.IsAny<StorageDeleteRestrictionContext>(),
