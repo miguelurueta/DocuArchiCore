@@ -95,3 +95,25 @@ CONSULTARADICADO Legacy recalcula filas posteriores de ra_cert_indice_expediente
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-330-actualizacion-eliminar-numpag-carp.
+
+## PR Composition Strategy
+
+Strategy: multi_repo_compatible_sequence
+
+Allowed values:
+- docs_only
+- single_repo
+- multi_repo_independent
+- multi_repo_compatible_sequence
+- multi_repo_breaking_sequence
+
+Final integration PR: DocuArchiCore
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | MiApp.Services | implementation | repo_build | none | build and focused delete/anexo validation pass |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services merged | OpenSpec validation, focused tests and GitHub checks pass |
