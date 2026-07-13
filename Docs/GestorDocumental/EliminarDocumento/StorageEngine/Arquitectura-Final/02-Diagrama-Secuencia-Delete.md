@@ -99,7 +99,8 @@ sequenceDiagram
     TX->>REPO: ResolveAnexosRespuestaByDocumentoAsync
     REPO-->>TX: rows found
     TX->>REPO: DeleteDocumentAsync
-    TX->>REPO: UpdateDiskUsageAsync / UpdateDiskFolderPagesAsync
+    TX->>REPO: UpdateDiskUsageAsync
+    Note over TX,REPO: SCRUM-330: NUMPAG_CARP no se decrementa en delete
     TX->>REPO: DeleteAnexosRespuestaByDocumentoAsync
     TX->>REPO: Inventario / Expediente / Workflow / LogDocuarchi
     TX->>DB: Commit

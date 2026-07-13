@@ -156,6 +156,9 @@ namespace TramiteDiasVencimiento.Tests
                 fixture.Coordinator.ExecuteAsync(BuildContext(ValidAnexo()), BuildReservation()));
 
             Assert.Equal(StorageAnexoRespuestaErrorCatalog.Inactive, exception.Data["StorageAnexoRespuestaErrorCode"]);
+            Assert.Equal(
+                "No se puede subir el anexo porque la respuesta asociada no permite anexos: La respuesta asociada esta inactiva o anulada. Verifica que la respuesta este activa antes de adjuntar documentos.",
+                exception.Message);
             fixture.Transaction.Verify(x => x.Rollback(), Times.Once);
             fixture.Transaction.Verify(x => x.Commit(), Times.Never);
         }

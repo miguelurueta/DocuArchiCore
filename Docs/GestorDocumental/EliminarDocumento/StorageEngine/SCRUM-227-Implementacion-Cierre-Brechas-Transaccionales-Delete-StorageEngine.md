@@ -16,7 +16,7 @@ Cerrar brechas de paridad DB entre alta y eliminación en la fase transaccional 
 
 ## Brechas cerradas
 
-1. Ajuste de `disco_detalle.NUMPAG_CARP` en la misma transacción del delete.
+1. Ajuste de `disco_detalle.NUMERO_IMAGENES` en la misma transacción del delete.
 2. Política vigente de inventario productivo: eliminación física del registro en `registro_producion_documental`.
 3. Limpieza de índice electrónico en `ra_cert_indice_expediente` por `ID_REGISTRO_PRODUCION_DOCUMENTAL`.
 4. Reversión de índice y folios en `expediente_archivo` cuando aplica.
@@ -29,19 +29,19 @@ Cerrar brechas de paridad DB entre alta y eliminación en la fase transaccional 
 2. Lock `disco_detalle`.
 3. Delete documento en gabinete.
 4. Update `NUMERO_IMAGENES`.
-5. Update `NUMPAG_CARP`.
-6. Resolver vínculo de inventario (si existe).
-7. Eliminar registro de producción documental.
-8. Eliminar índice electrónico.
-9. Ajustar expediente o unidad (según relación).
-10. Insert log de eliminación.
-11. Commit / rollback total ante fallo.
+5. Resolver vínculo de inventario (si existe).
+6. Eliminar registro de producción documental.
+7. Eliminar índice electrónico.
+8. Ajustar expediente o unidad (según relación).
+9. Insert log de eliminación.
+10. Commit / rollback total ante fallo.
 
 ## Reglas de consistencia aplicadas
 
-- No-negatividad:
-  - `NUMERO_IMAGENES >= 0`
-  - `NUMPAG_CARP >= 0`
+- Paridad legacy SCRUM-330:
+  - `NUMERO_IMAGENES` solo se decrementa si el valor actual es mayor a las páginas liberadas.
+  - `NUMPAG_CARP` no se decrementa ni bloquea la eliminación; si no alcanza, se registra warning operativo.
+- No-negatividad vigente:
   - folios de unidad >= 0
   - folios de expediente se normalizan a `0` si el calculo queda negativo por datos historicos
 - Concurrencia:
@@ -61,3 +61,9 @@ Cerrar brechas de paridad DB entre alta y eliminación en la fase transaccional 
 La mesa tecnica definio que la API de eliminacion debe borrar la fila de `registro_producion_documental`; no debe marcarla como eliminada con `ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1`.
 
 Tambien queda vigente que, cuando el ajuste de folios de expediente produciria un valor negativo, el contador final se persiste como `0` y se deja warning tecnico para trazabilidad. Esta excepcion aplica a `expediente_archivo.NUMERO_FOLIOS_CONTENIDOS` y `expediente_archivo.NUMERO_ELECTRONICO_CONTENIDO`; no relaja los controles de disco.
+
+## Actualizacion SCRUM-330
+
+La paridad legacy elimina el falso bloqueo por `disco_detalle.NUMPAG_CARP` en delete. Desde SCRUM-330, `StorageDeleteTransactionCoordinator` no invoca `UpdateDiskFolderPagesAsync` durante eliminacion documental y `RowsAffected["update_disk_folder_pages"]` se reporta en `0`.
+
+Documentacion del cambio: `Docs/GestorDocumental/EliminarDocumento/Core/SCRUM-000-paridad-legacy-numpag-carp-delete/`.

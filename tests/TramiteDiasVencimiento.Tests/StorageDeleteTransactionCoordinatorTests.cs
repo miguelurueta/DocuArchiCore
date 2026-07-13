@@ -41,10 +41,9 @@ namespace TramiteDiasVencimiento.Tests
                     NombreGabinete = "GAB1",
                     NumeroImagenes = 20,
                     NumPagCarp = 20
-                });
+            });
             writeRepo.Setup(x => x.DeleteDocumentAsync("GAB1", 99, conn.Object, tx.Object)).ReturnsAsync(1);
             writeRepo.Setup(x => x.UpdateDiskUsageAsync("GAB1", 2, 17, conn.Object, tx.Object)).ReturnsAsync(1);
-            writeRepo.Setup(x => x.UpdateDiskFolderPagesAsync("GAB1", 2, 17, conn.Object, tx.Object)).ReturnsAsync(1);
             writeRepo.Setup(x => x.InsertDeleteLogAsync(
                     It.IsAny<StorageDeleteSnapshot>(),
                     It.IsAny<StorageDeleteRestrictionContext>(),
@@ -71,7 +70,84 @@ namespace TramiteDiasVencimiento.Tests
             Assert.Equal(0, result.MutationReport.ResponseAttachmentRowsDeleted);
             Assert.True(result.MutationReport.ResponseAttachmentCleanupExecuted);
             Assert.False(result.MutationReport.ResponseAttachmentCleanupFailed);
+            Assert.Equal(0, result.MutationReport.RowsAffected["update_disk_folder_pages"]);
             Assert.Equal(0, result.MutationReport.RowsAffected["delete_response_attachments"]);
+            writeRepo.Verify(x => x.UpdateDiskFolderPagesAsync(
+                It.IsAny<string>(),
+                It.IsAny<int>(),
+                It.IsAny<int>(),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>()), Times.Never);
+            tx.Verify(x => x.Commit(), Times.Once);
+            tx.Verify(x => x.Rollback(), Times.Never);
+        }
+
+        [Fact]
+        public async Task ExecuteAsync_ShouldNotBlockDelete_WhenNumPagCarpIsZero()
+        {
+            var tx = new Mock<IDbTransaction>();
+            var conn = new Mock<IDbConnection>();
+            conn.SetupGet(x => x.State).Returns(ConnectionState.Open);
+            conn.Setup(x => x.BeginTransaction(IsolationLevel.Serializable)).Returns(tx.Object);
+
+            var dbFactory = new Mock<IDbConnectionFactory>();
+            dbFactory.Setup(x => x.GetOpenConnectionAsync("DA")).ReturnsAsync(conn.Object);
+
+            var writeRepo = new Mock<IStorageDeleteWriteRepository>();
+            writeRepo.Setup(x => x.LockDocumentAsync(It.IsAny<StorageDeleteSnapshot>(), conn.Object, tx.Object))
+                .ReturnsAsync(new StorageDeleteLockedDocumentRow
+                {
+                    IdAlmacen = 99,
+                    Disco = 2,
+                    Carpeta = 10,
+                    Paginas = 861,
+                    UsuarioPropietarioGabinete = "USR1"
+                });
+            writeRepo.Setup(x => x.LockDiskAsync("GAB1", 2, conn.Object, tx.Object))
+                .ReturnsAsync(new StorageDeleteLockedDiskRow
+                {
+                    Disco = 2,
+                    NombreGabinete = "GAB1",
+                    NumeroImagenes = 32361,
+                    NumPagCarp = 0
+                });
+            writeRepo.Setup(x => x.DeleteDocumentAsync("GAB1", 99, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.UpdateDiskUsageAsync("GAB1", 2, 31500, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.InsertDeleteLogAsync(
+                    It.IsAny<StorageDeleteSnapshot>(),
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    It.IsAny<StorageDeleteLockedDocumentRow>(),
+                    conn.Object,
+                    tx.Object))
+                .ReturnsAsync(1);
+            var logger = new Mock<ILogger<StorageDeleteTransactionCoordinator>>();
+
+            var sut = new StorageDeleteTransactionCoordinator(
+                dbFactory.Object,
+                writeRepo.Object,
+                Mock.Of<IWorkflowDeleteRelationRepository>(),
+                Mock.Of<IStorageRouteRepository>(),
+                Mock.Of<IStorageFolderLegacyPolicy>(),
+                logger.Object);
+
+            var result = await sut.ExecuteAsync(BuildContext());
+
+            Assert.True(result.Success);
+            Assert.Equal("DELETE_DB_OK", result.Code);
+            Assert.Equal(0, result.MutationReport!.RowsAffected["update_disk_folder_pages"]);
+            writeRepo.Verify(x => x.UpdateDiskUsageAsync(
+                "GAB1",
+                2,
+                31500,
+                conn.Object,
+                tx.Object), Times.Once);
+            writeRepo.Verify(x => x.UpdateDiskFolderPagesAsync(
+                It.IsAny<string>(),
+                It.IsAny<int>(),
+                It.IsAny<int>(),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>()), Times.Never);
+            logger.VerifyLog(LogLevel.Warning, Times.AtLeastOnce());
             tx.Verify(x => x.Commit(), Times.Once);
             tx.Verify(x => x.Rollback(), Times.Never);
         }
@@ -425,7 +501,7 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task ExecuteAsync_ShouldReturnInconsistentState_WhenDiskWouldGoNegative()
+        public async Task ExecuteAsync_ShouldPreserveNumeroImagenes_WhenLegacyDeleteWouldMakeItNegative()
         {
             var tx = new Mock<IDbTransaction>();
             var conn = new Mock<IDbConnection>();
@@ -452,6 +528,16 @@ namespace TramiteDiasVencimiento.Tests
                     NumeroImagenes = 3,
                     NumPagCarp = 3
                 });
+            writeRepo.Setup(x => x.DeleteDocumentAsync("GAB1", 99, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.UpdateDiskUsageAsync("GAB1", 2, 3, conn.Object, tx.Object)).ReturnsAsync(1);
+            writeRepo.Setup(x => x.InsertDeleteLogAsync(
+                    It.IsAny<StorageDeleteSnapshot>(),
+                    It.IsAny<StorageDeleteRestrictionContext>(),
+                    It.IsAny<StorageDeleteLockedDocumentRow>(),
+                    conn.Object,
+                    tx.Object))
+                .ReturnsAsync(1);
+            var logger = new Mock<ILogger<StorageDeleteTransactionCoordinator>>();
 
             var sut = new StorageDeleteTransactionCoordinator(
                 dbFactory.Object,
@@ -459,14 +545,22 @@ namespace TramiteDiasVencimiento.Tests
                 Mock.Of<IWorkflowDeleteRelationRepository>(),
                 Mock.Of<IStorageRouteRepository>(),
                 Mock.Of<IStorageFolderLegacyPolicy>(),
-                Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>());
+                logger.Object);
 
             var result = await sut.ExecuteAsync(BuildContext());
 
-            Assert.False(result.Success);
-            Assert.Equal("DELETE_DB_INCONSISTENT_STATE", result.Code);
-            tx.Verify(x => x.Rollback(), Times.Once);
-            tx.Verify(x => x.Commit(), Times.Never);
+            Assert.True(result.Success);
+            Assert.Equal("DELETE_DB_OK", result.Code);
+            writeRepo.Verify(x => x.UpdateDiskUsageAsync("GAB1", 2, 3, conn.Object, tx.Object), Times.Once);
+            writeRepo.Verify(x => x.UpdateDiskFolderPagesAsync(
+                It.IsAny<string>(),
+                It.IsAny<int>(),
+                It.IsAny<int>(),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>()), Times.Never);
+            logger.VerifyLog(LogLevel.Warning, Times.AtLeastOnce());
+            tx.Verify(x => x.Commit(), Times.Once);
+            tx.Verify(x => x.Rollback(), Times.Never);
         }
 
         [Fact]
@@ -497,10 +591,9 @@ namespace TramiteDiasVencimiento.Tests
                     NombreGabinete = "GAB1",
                     NumeroImagenes = 20,
                     NumPagCarp = 20
-                });
+            });
             writeRepo.Setup(x => x.DeleteDocumentAsync("GAB1", 99, conn.Object, tx.Object)).ReturnsAsync(1);
             writeRepo.Setup(x => x.UpdateDiskUsageAsync("GAB1", 2, 15, conn.Object, tx.Object)).ReturnsAsync(1);
-            writeRepo.Setup(x => x.UpdateDiskFolderPagesAsync("GAB1", 2, 15, conn.Object, tx.Object)).ReturnsAsync(1);
             writeRepo.Setup(x => x.ResolveInventarioLinkAsync(501, conn.Object, tx.Object))
                 .ReturnsAsync(new StorageDeleteInventarioLinkRow
                 {
@@ -754,7 +847,6 @@ namespace TramiteDiasVencimiento.Tests
                 });
             writeRepo.Setup(x => x.DeleteDocumentAsync("GAB1", 99, conn, tx)).ReturnsAsync(1);
             writeRepo.Setup(x => x.UpdateDiskUsageAsync("GAB1", 2, 17, conn, tx)).ReturnsAsync(1);
-            writeRepo.Setup(x => x.UpdateDiskFolderPagesAsync("GAB1", 2, 17, conn, tx)).ReturnsAsync(1);
             writeRepo.Setup(x => x.ResolveAnexosRespuestaByDocumentoAsync("GAB1", 99, conn, tx))
                 .ReturnsAsync(Array.Empty<StorageDeleteAnexoRespuestaRow>());
             writeRepo.Setup(x => x.InsertDeleteLogAsync(
