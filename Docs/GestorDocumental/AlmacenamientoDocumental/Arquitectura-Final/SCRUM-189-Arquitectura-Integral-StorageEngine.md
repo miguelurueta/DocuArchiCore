@@ -17,7 +17,7 @@
 2. Resolver metadata física (`tamaño`, `formato`, `páginas`) antes de persistencia.
 3. Leer e integrar preindex (`.txt` / `.xmls`) para flujos batch.
 4. Reservar identidad documental (`PROXID`) con bloqueo transaccional.
-5. Actualizar cuota de disco/carpeta (`disco_detalle`, `NUMPAG_CARP`).
+5. Actualizar cuota de disco/carpeta (`disco_detalle`, `NUMPAG_CARP`) preservando semantica legacy por paginas acumuladas.
 6. Insertar inventario documental cuando `system1.INVENTARIO_DOCUMENTAL = 1`.
 7. Ejecutar reglas expediente/unidad y actualizar folios.
 8. Insertar índice electrónico (`ra_cert_indice_expediente`) y actualizar XML índice cuando aplique.
@@ -40,6 +40,8 @@
 - No usar datos productivos en pruebas.
 - Tablas dinámicas de gabinete deben respetar metadata real.
 - Las opciones de `system1` gobiernan reglas (sin defaults falsos en diseño final).
+- Desde SCRUM-331, la rotación de carpeta fisica no usa una constante unica hardcodeada: `StorageEngine:FolderPolicy` define `MaxPaginasPorCarpeta`, `MaxNumeroCarpeta` y `WarnNumeroCarpetaDesde`.
+- La semantica legacy se conserva: `NUMPAG_CARP` representa paginas acumuladas en la carpeta activa y la rotacion usa operador `>`; una suma exactamente igual al maximo no rota.
 
 ## 5. Arquitectura Lógica
 ## Capa API
@@ -99,6 +101,22 @@
   - valida e inserta `ra_anexos_respuesta` antes del commit cuando `AnexoRespuesta` existe
   - hace rollback completo ante payload invalido, schema mismatch, padre no encontrado/inactivo, duplicado, FK invalida o fallo de insert
 
+## Capa Politica de Identidad y Carpetas
+- `StorageIdentityPolicy`
+  - calcula `PROXID`, `NUMCARP` y `NUMPAG_CARP` a partir del estado bloqueado de `system1`
+  - usa `StorageFolderPolicyOptions` para resolver el maximo de paginas por carpeta
+  - conserva default tecnico legacy `230` cuando no existe configuracion
+  - permite valor operativo recomendado `700` por `StorageEngine:FolderPolicy:MaxPaginasPorCarpeta`
+  - bloquea la generacion de carpeta mayor que `MaxNumeroCarpeta` (`99999` por default)
+- `StorageIdentityAllocator`
+  - mantiene la policy pura sin efectos secundarios de logging
+  - emite warning estructurado cuando `NewFolder >= WarnNumeroCarpetaDesde`
+  - registra solo campos operacionales: `requestId`, `usuarioId`, `nombreGabinete`, `disco`, carpeta anterior/nueva, paginas del documento y umbrales configurados
+- `StorageFolderPolicyOptions`
+  - vive en `MiApp.Models`
+  - valida que `MaxPaginasPorCarpeta >= 230`, `MaxNumeroCarpeta > 0`, `WarnNumeroCarpetaDesde > 0` y `WarnNumeroCarpetaDesde < MaxNumeroCarpeta`
+  - se registra desde `AddStorageEngine` en `StorageServiceCollectionExtensions`, no directamente en `Program.cs`
+
 ## Capa Física/XML
 - `StoragePhysicalPhaseExecutor`
 - `StoragePhysicalPathService`
@@ -149,6 +167,7 @@
 - Para anexos de respuesta se agregan: `idRespuestaRadicado`, `nombreArchivo`, `rowsAffected`, `mutationStep`, `rollbackExecuted`, `anexoRelationCreated`, `anexoRelationDuplicated`.
 - `StorageAnexoRespuestaMutationReport` queda como evidencia operacional para logs y pruebas.
 - Para Cabinet Index Providers se agregan: `sourceModule`, `providerKey`, `payloadVersion`, `providerName`, `providerVersion`, `fieldsInputCount`, `providerFieldsCount`, `effectiveFieldsCount`, `ownershipConflicts`, `warningsCount`, `durationMs`.
+- Para politica de carpeta SCRUM-331 se agrega warning operacional cuando la carpeta calculada alcanza el umbral configurado: `Storage folder rotation warning: folder number near limit`.
 
 ## 9. Estado de Implementación vs Prompt 2-21
 - Base funcional implementada y documentada en tickets SCRUM-163..188.
@@ -268,3 +287,37 @@ Errores controlados:
 | `STORAGE_ANEXO_RESPUESTA_INSERT_FAILED` | 500 | `error` |
 | `STORAGE_ANEXO_RESPUESTA_TRANSACTION_FAILED` | 500 | `error` |
 | `STORAGE_ANEXO_RESPUESTA_UNEXPECTED` | 500 | `error` |
+
+## 16. Evolución SCRUM-331 (Politica configurable de paginas por carpeta)
+
+SCRUM-331 actualiza la arquitectura de reserva de identidad sin cambiar contrato API ni flujo frontend. El cambio se limita a la politica de calculo de carpeta y a su observabilidad.
+
+Configuracion operativa:
+
+```json
+{
+  "StorageEngine": {
+    "FolderPolicy": {
+      "MaxPaginasPorCarpeta": 700,
+      "MaxNumeroCarpeta": 99999,
+      "WarnNumeroCarpetaDesde": 90000
+    }
+  }
+}
+```
+
+Regla final:
+
+```text
+rotar = current.NumPagCarp + numeroPaginasDocumento > MaxPaginasPorCarpeta
+newFolder = rotar ? current.NumCarp + 1 : current.NumCarp
+newFolderPages = rotar ? numeroPaginasDocumento : current.NumPagCarp + numeroPaginasDocumento
+```
+
+Restricciones cerradas:
+
+- No se cambia a conteo de archivos.
+- No se cambia `>` por `>=`.
+- No se genera carpeta `100000`.
+- No se modifica delete ni se recalcula historico de `NUMPAG_CARP`.
+- Sin configuracion, el comportamiento legacy sigue en `230`.

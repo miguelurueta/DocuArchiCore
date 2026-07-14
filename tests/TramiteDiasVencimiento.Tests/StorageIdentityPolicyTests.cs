@@ -17,6 +17,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Workflow;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Xml;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Exceptions;
 using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Identity;
+using Microsoft.Extensions.Options;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests
@@ -54,6 +55,7 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.Equal(3, result.NewFolder);
             Assert.Equal(220, result.NewFolderPages);
+            Assert.Equal(230, result.MaxPaginasPorCarpeta);
         }
 
         [Fact]
@@ -65,6 +67,99 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.Equal(4, result.NewFolder);
             Assert.Equal(20, result.NewFolderPages);
+        }
+
+        [Fact]
+        public void Calculate_ShouldKeepFolder_WhenDefaultLegacyLimitIsExactlyReached()
+        {
+            var row = new SystemStorageRow { Disco = 1, ProxId = 10, TamDisc = 4310948432, NumCarp = 3, NumPagCarp = 229 };
+
+            var result = _policy.Calculate(row, 1);
+
+            Assert.Equal(3, result.NewFolder);
+            Assert.Equal(230, result.NewFolderPages);
+        }
+
+        [Fact]
+        public void Calculate_ShouldRotateFolder_WhenDefaultLegacyLimitIsExceeded()
+        {
+            var row = new SystemStorageRow { Disco = 1, ProxId = 10, TamDisc = 4310948432, NumCarp = 3, NumPagCarp = 230 };
+
+            var result = _policy.Calculate(row, 1);
+
+            Assert.Equal(4, result.NewFolder);
+            Assert.Equal(1, result.NewFolderPages);
+        }
+
+        [Fact]
+        public void Calculate_ShouldKeepFolder_WhenConfiguredLimitIsExactlyReached()
+        {
+            var policy = BuildPolicy(maxPaginasPorCarpeta: 700);
+            var row = new SystemStorageRow { Disco = 1, ProxId = 10, TamDisc = 4310948432, NumCarp = 3, NumPagCarp = 699 };
+
+            var result = policy.Calculate(row, 1);
+
+            Assert.Equal(3, result.NewFolder);
+            Assert.Equal(700, result.NewFolderPages);
+            Assert.Equal(700, result.MaxPaginasPorCarpeta);
+        }
+
+        [Fact]
+        public void Calculate_ShouldRotateFolder_WhenConfiguredLimitIsExceeded()
+        {
+            var policy = BuildPolicy(maxPaginasPorCarpeta: 700);
+            var row = new SystemStorageRow { Disco = 1, ProxId = 10, TamDisc = 4310948432, NumCarp = 3, NumPagCarp = 700 };
+
+            var result = policy.Calculate(row, 1);
+
+            Assert.Equal(4, result.NewFolder);
+            Assert.Equal(1, result.NewFolderPages);
+        }
+
+        [Fact]
+        public void Calculate_ShouldRotateFolderAndKeepDocumentPages_WhenDocumentExceedsRemainingCapacity()
+        {
+            var policy = BuildPolicy(maxPaginasPorCarpeta: 700);
+            var row = new SystemStorageRow { Disco = 1, ProxId = 10, TamDisc = 4310948432, NumCarp = 3, NumPagCarp = 650 };
+
+            var result = policy.Calculate(row, 80);
+
+            Assert.Equal(4, result.NewFolder);
+            Assert.Equal(80, result.NewFolderPages);
+        }
+
+        [Fact]
+        public void Calculate_ShouldThrow_WhenFolderLimitWouldBeExceeded()
+        {
+            var policy = BuildPolicy(maxPaginasPorCarpeta: 700);
+            var row = new SystemStorageRow { Disco = 1, ProxId = 10, TamDisc = 4310948432, NumCarp = 99999, NumPagCarp = 700 };
+
+            var ex = Assert.Throws<StorageTransactionException>(() => policy.Calculate(row, 1));
+
+            Assert.Contains("Limite de carpetas", ex.Message);
+        }
+
+        [Fact]
+        public void Constructor_ShouldRejectInvalidConfiguredLimit()
+        {
+            var options = Options.Create(new StorageFolderPolicyOptions
+            {
+                MaxPaginasPorCarpeta = 100,
+                MaxNumeroCarpeta = 99999,
+                WarnNumeroCarpetaDesde = 90000
+            });
+
+            Assert.Throws<InvalidOperationException>(() => new StorageIdentityPolicy(options));
+        }
+
+        private static StorageIdentityPolicy BuildPolicy(int maxPaginasPorCarpeta)
+        {
+            return new StorageIdentityPolicy(Options.Create(new StorageFolderPolicyOptions
+            {
+                MaxPaginasPorCarpeta = maxPaginasPorCarpeta,
+                MaxNumeroCarpeta = 99999,
+                WarnNumeroCarpetaDesde = 90000
+            }));
         }
     }
 }

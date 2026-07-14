@@ -8,6 +8,7 @@ Documento de diagramas en formato UML compatible con PlantUML para publicacion t
 - Los diagramas reflejan el flujo objetivo implementado en StorageEngineV2 y su separacion DB/FS/XML con compensacion.
 - Riesgo residual fuera de diagrama funcional: cuando `StorageEngineV2=false` no hay fallback legacy operativo activo.
 - SCRUM-267 agrega el diagrama de resolucion `CabinetIndexSeed` antes de validacion, metadata, identidad y transaccion.
+- SCRUM-331 agrega politica configurable de paginas por carpeta: default legacy 230, recomendado operativo 700, guardrail 99999 y warning por cercania al limite.
 
 ## 1) Diagrama de Casos de Uso
 ```plantuml
@@ -404,6 +405,16 @@ class StorageIdentityReservationResult {
   +PreviousFolderPages : int
   +NewFolderPages : int
   +TamDisc : long
+  +MaxPaginasPorCarpeta : int
+  +MaxNumeroCarpeta : int
+  +WarnNumeroCarpetaDesde : int
+}
+
+class StorageFolderPolicyOptions {
+  +MaxPaginasPorCarpeta : int
+  +MaxNumeroCarpeta : int
+  +WarnNumeroCarpetaDesde : int
+  +Validate() : void
 }
 
 class StoragePlanModel {
@@ -556,6 +567,7 @@ StorageContext "1" o-- "0..1" StorageDocumentPhysicalMetadata
 StorageContext "1" o-- "0..1" ExpedienteUnidadLegacyResult
 
 StorageIdentityReservationResult "1" *-- "1" StorageIdentityModel
+StorageIdentityReservationResult ..> StorageFolderPolicyOptions : valores efectivos
 StoragePlanModel "1" *-- "1" StorageIdentityModel
 StoragePlanModel "1" *-- "1" StorageMetadataModel
 StorageTransactionResult "1" *-- "1" StorageIdentityReservationResult
@@ -628,6 +640,8 @@ package "Identidad y Cuota" {
   interface IStorageIdentityAllocator
   class StorageIdentityAllocator
   interface IStorageIdentityPolicy
+  class StorageIdentityPolicy
+  class StorageFolderPolicyOptions
 
   interface IStorageDiskQuotaRepository
   class StorageDiskQuotaRepository
@@ -702,6 +716,7 @@ IStoragePreindexIntegrator <|.. StoragePreindexIntegrator
 IStorageDocumentMetadataAnalyzer <|.. StorageDocumentMetadataAnalyzer
 IStorageOptionsResolver <|.. StorageOptionsResolver
 IStorageIdentityAllocator <|.. StorageIdentityAllocator
+IStorageIdentityPolicy <|.. StorageIdentityPolicy
 IStorageDiskQuotaRepository <|.. StorageDiskQuotaRepository
 IInventarioDocumentalRepository <|.. InventarioDocumentalRepository
 IExpedienteUnidadLegacyService <|.. ExpedienteUnidadLegacyService
@@ -740,6 +755,8 @@ StorageOptionsResolver --> IStorageSystemOptionsRepository
 
 StorageTransactionCoordinator --> IDbConnectionFactory
 StorageTransactionCoordinator --> IStorageIdentityAllocator
+StorageIdentityAllocator --> IStorageIdentityPolicy
+StorageIdentityPolicy --> StorageFolderPolicyOptions
 StorageTransactionCoordinator --> IStorageDiskQuotaRepository
 StorageTransactionCoordinator --> IStorageDiskQuotaPolicy
 StorageTransactionCoordinator --> IStorageNamingService
@@ -769,6 +786,7 @@ IndiceElectronicoBuilder --> IndiceElectronicoRepository
 
 ### Cobertura del diagrama 2.2
 - Este diagrama amplía la vista y cubre clases/interfaces realmente involucradas en el StorageEngine (orquestación, validación, metadata/preindex, opciones `system1`, transacción, fase física, expediente XML y workflow log).
+- Desde SCRUM-331, identidad y cuota incluye `StorageFolderPolicyOptions`; `system1` sigue siendo fuente de estado operacional, mientras `StorageEngine:FolderPolicy` gobierna umbrales de rotación.
 - La selección se consolidó contra contratos y pruebas del repositorio (`StorageEngineContractsTests`, `StorageValidationPipelineTests`, `StorageTransactionCoordinatorTests`, `ExpedienteIndiceXml*Tests`, `WorkflowStorageLog*Tests`, `AlmacenarDocumentoUseCaseTests`).
 
 ## 3) Diagrama de Secuencia Integral (Unico)
@@ -791,6 +809,7 @@ participant "StorageDocumentMetadataAnalyzer" as MA
 participant "StoragePathResolver" as PR
 participant "StorageTransactionCoordinator" as T
 participant "StorageIdentityAllocator" as IA
+participant "StorageIdentityPolicy" as IP
 participant "StorageDiskQuotaRepository" as DQ
 participant "StorageNamingService" as NS
 participant "InventarioDocumentalRepository" as IR
@@ -861,6 +880,13 @@ else alias valido
           O -> T : ExecuteAsync(context)
           T -> DB : BeginTransaction(IsolationLevel.Serializable)
           T -> IA : ReserveAsync(context, connection, tx)
+          IA -> DB : SELECT system1 FOR UPDATE
+          DB --> IA : SystemStorageRow{PROXID, NUMCARP, NUMPAG_CARP, TAMDISC}
+          IA -> IP : Calculate(current, paginasDocumento)
+          IP --> IA : reservation + FolderPolicy efectiva
+          opt NewFolder >= WarnNumeroCarpetaDesde
+            IA -> IA : LogWarning(folder number near limit)
+          end
           IA --> T : StorageIdentityReservationResult
           T -> DQ : LockDiskStatusAsync(nombreGabinete, disco, connection, tx)
           DQ --> T : DiskQuotaStatusModel
@@ -939,6 +965,8 @@ end
 | `DocumentStorageOrchestrator` | Orquestación | Ejecuta pipeline completo validación -> metadata -> transacción -> fase física |
 | `StorageValidationPipeline` + validadores | Validación | Ejecuta reglas de preindex, metadata obligatoria, opciones, TRD y expediente/unidad |
 | `StorageTransactionCoordinator` | Núcleo transaccional | Reserva identidad, actualiza cuota, inserta inventario/log, procesa expediente/unidad |
+| `StorageIdentityAllocator` | Reserva identidad | Bloquea `system1`, invoca policy configurable y registra warning de carpeta cercana al limite |
+| `StorageIdentityPolicy` | Politica de identidad | Aplica `NUMPAG_CARP + paginas > MaxPaginasPorCarpeta`, default 230, guardrail 99999 |
 | `StoragePhysicalPhaseExecutor` | Fase post-DB | Copia archivos, genera XML, actualiza índice expediente, gestiona compensación |
 | `MySQL` | Persistencia | `BEGIN/COMMIT/ROLLBACK`, `INSERT/UPDATE/LOCK` |
 | `FileSystem/XML` | Persistencia física | Crea/copias DIG/FXL y XML índice de expediente |
@@ -955,6 +983,9 @@ end
 | `tipoAlmacenamiento` | `enum` | Dispara rama preindex (`BatchPreindex`) |
 | `resolvedOptions` | `StorageResolvedOptionsModel` | Activa/desactiva inventario/TRD/unidad |
 | `idAlmacen` | `long` | Identidad documental reservada (legacy parity) |
+| `MaxPaginasPorCarpeta` | `int` | Umbral configurable para rotar carpeta fisica; default legacy 230, recomendado 700 |
+| `MaxNumeroCarpeta` | `int` | Guardrail para no producir carpeta superior a 99999 |
+| `WarnNumeroCarpetaDesde` | `int` | Umbral para warning operacional de carpeta cercana al limite |
 | `idRegistroProduccionDocumental` | `long?` | Relación con inventario documental |
 | `statusCode/meta.status` | `int/string` | Resultado API (`validation`, `feature_disabled`, `error`, `ok`) |
 
@@ -971,6 +1002,8 @@ end
 | `opt unidad/expediente` | `ResolvedOptions.AplicaUnidadConservacion == true` | servicio legacy expediente |
 | `opt workflow` | `Workflow.IdTareaWorkflow > 0` | insert logdocuarchi |
 | `opt índice expediente` | `TieneExpediente && EstadoExpedienteElectronico==2` | update xml índice |
+| `opt warning carpeta` | `StorageIdentityReservationResult.NewFolder >= WarnNumeroCarpetaDesde` | warning estructurado; la reserva continua |
+| `alt limite carpeta` | `NewFolder > MaxNumeroCarpeta` | `StorageTransactionException`; no retorna carpeta 100000 |
 | `alt error transaccional` | `StorageTransactionException` | rollback y error API |
 | `alt error físico` | `StoragePhysicalException` | compensación FS/XML y error API |
 
@@ -991,18 +1024,21 @@ end
 14. Orchestrator calcula metadata física (formato/tamaño/páginas).
 15. Orchestrator invoca `StorageTransactionCoordinator.ExecuteAsync(context)`.
 16. Coordinator abre transacción serializable y reserva identidad.
-17. Coordinator bloquea/actualiza cuota de disco.
-18. Coordinator genera naming DIG/FXL.
-19. Coordinator inserta inventario (si aplica).
-20. Coordinator ejecuta expediente/unidad (si aplica).
-21. Coordinator registra workflow log (si aplica).
-22. Coordinator hace `COMMIT` y retorna `StorageTransactionResult`.
-23. Orchestrator invoca `StoragePhysicalPhaseExecutor.ExecuteAsync(...)`.
-24. Physical ejecuta plan, copia archivos y escribe XML FXL.
-25. Physical actualiza XML índice expediente (si aplica).
-26. Physical retorna `Completed`; Orchestrator retorna resultado final.
-27. UseCase mapea respuesta de éxito; Controller responde `200 OK`.
-28. Si falla fase física, se ejecuta compensación y se responde error controlado.
+17. IdentityAllocator bloquea `system1`, calcula paginas del documento y delega en `StorageIdentityPolicy`.
+18. StorageIdentityPolicy aplica `MaxPaginasPorCarpeta`, conserva operador `>` y valida `MaxNumeroCarpeta`.
+19. IdentityAllocator registra warning si la carpeta calculada llega al umbral.
+20. Coordinator bloquea/actualiza cuota de disco.
+21. Coordinator genera naming DIG/FXL.
+22. Coordinator inserta inventario (si aplica).
+23. Coordinator ejecuta expediente/unidad (si aplica).
+24. Coordinator registra workflow log (si aplica).
+25. Coordinator hace `COMMIT` y retorna `StorageTransactionResult`.
+26. Orchestrator invoca `StoragePhysicalPhaseExecutor.ExecuteAsync(...)`.
+27. Physical ejecuta plan, copia archivos y escribe XML FXL.
+28. Physical actualiza XML índice expediente (si aplica).
+29. Physical retorna `Completed`; Orchestrator retorna resultado final.
+30. UseCase mapea respuesta de éxito; Controller responde `200 OK`.
+31. Si falla fase física, se ejecuta compensación y se responde error controlado.
 
 ### 3.5 Tabla complementaria de interacciones
 | Paso | Actor origen | Actor destino | Función/Evento | Parámetros | Retorno |
@@ -1023,6 +1059,8 @@ end
 | 14 | Orchestrator | MetadataAnalyzer | `AnalyzeAsync` | `context, archivos` | `StorageDocumentPhysicalMetadata` |
 | 15 | Orchestrator | TransactionCoordinator | `ExecuteAsync` | `context` | `StorageTransactionResult` |
 | 16 | TxCoordinator | IdentityAllocator | `ReserveAsync` | `context, connection, tx` | `StorageIdentityReservationResult` |
+| 16.1 | IdentityAllocator | MySQL | `LockByGabineteAsync` | `nombreGabinete, connection, tx` | `SystemStorageRow` |
+| 16.2 | IdentityAllocator | StorageIdentityPolicy | `Calculate` | `SystemStorageRow, paginasDocumento` | `StorageIdentityReservationResult` |
 | 17 | TxCoordinator | DiskRepo | `LockDiskStatusAsync` | `gabinete, disco, connection, tx` | `DiskQuotaStatusModel` |
 | 18 | TxCoordinator | DiskRepo | `UpdateDiskUsageAsync` | `DiskQuotaUpdateModel, connection, tx` | `int` |
 | 19 | TxCoordinator | NamingService | `Generate` | `idAlmacen, extension, segundoNombre` | `StorageNamingResult` |
@@ -1050,7 +1088,8 @@ end
 | `TrdRulesValidator.ValidateAsync` | `context, errors` | `Task` | `ResolveAsync` | Pipeline | Reglas de IDs > 0 |
 | `ExpedienteUnidadRulesValidator.ValidateAsync` | `context, errors` | `Task` | `ResolveAsync` | Pipeline | Ambigüedad expediente/unidad debe evitarse |
 | `IStorageTransactionCoordinator.ExecuteAsync` | `StorageContext` | `Task<StorageTransactionResult>` | allocator/quota/inventario/expediente/workflow | Orchestrator | Núcleo ACID; rollback obligatorio |
-| `IStorageIdentityAllocator.ReserveAsync` | `context, connection, tx` | `Task<StorageIdentityReservationResult>` | DB (`FOR UPDATE`) | TxCoordinator | Concurrencia crítica |
+| `IStorageIdentityAllocator.ReserveAsync` | `context, connection, tx` | `Task<StorageIdentityReservationResult>` | DB (`FOR UPDATE`), `StorageIdentityPolicy` | TxCoordinator | Concurrencia crítica; warning si carpeta cercana al límite |
+| `IStorageIdentityPolicy.Calculate` | `SystemStorageRow current, int numeroPaginasDocumento` | `StorageIdentityReservationResult` | `StorageFolderPolicyOptions` | IdentityAllocator | Conserva `NUMPAG_CARP` por páginas, default 230, recomendado 700, guardrail 99999 |
 | `IStorageDiskQuotaRepository.LockDiskStatusAsync` | `gabinete, disco, connection, tx` | `Task<DiskQuotaStatusModel>` | DB | TxCoordinator | Debe bloquear fila |
 | `IStorageDiskQuotaRepository.UpdateDiskUsageAsync` | `updateModel, connection, tx` | `Task<int>` | DB | TxCoordinator | Falla debe disparar rollback |
 | `IInventarioDocumentalRepository.InsertAsync` | `model, connection, tx` | `Task<long>` | DB | TxCoordinator | Sólo si opción activa |

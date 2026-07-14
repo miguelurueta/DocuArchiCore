@@ -11,6 +11,7 @@ Emitir el cierre técnico integral del Storage Engine con enfoque de auditoría 
 - Runtime: `AlmacenarDocumentoUseCase` y `DocumentStorageOrchestrator`.
 - Validación: pipeline + validadores de metadata/preindex/opciones/TRD/expediente.
 - Identidad/transacción: `StorageIdentityAllocator` + `StorageTransactionCoordinator`.
+- Politica de carpeta: `StorageIdentityPolicy` + `StorageFolderPolicyOptions` para conservar paridad `NUMPAG_CARP` por paginas y permitir umbral configurable.
 - Persistencia: system1/disco_detalle/gabinete/inventario/expediente/indice/log.
 - Fase física: ruta legacy, naming, copia de archivos, XML FXL, XML índice expediente.
 - Resiliencia: `StorageCompensationManager`.
@@ -44,3 +45,12 @@ Emitir el cierre técnico integral del Storage Engine con enfoque de auditoría 
 - Se actualizó el diagrama integral con la secuencia específica de compensación en:
   - `SCRUM-189-Diagramas-StorageEngine.md`
   - `PlantUML/SCRUM-189/Sequence-SCRUM-193-DbCompensation-PostPhysicalFailure.puml`
+
+## Evolución SCRUM-331 (política configurable de páginas por carpeta)
+- Se reemplazó la dependencia arquitectónica de una constante fija de 230 páginas por `StorageEngine:FolderPolicy`.
+- Se conserva el default técnico legacy `230` si no existe configuración.
+- Se documenta el valor operativo recomendado `700` para extender la vida útil del contador `NUMCARP`.
+- Se mantiene la semántica legacy: `NUMPAG_CARP` cuenta páginas acumuladas de la carpeta activa y la rotación usa operador `>`.
+- Se agrega guardrail para no superar carpeta `99999`.
+- Se agrega warning operacional cuando la carpeta calculada alcanza `WarnNumeroCarpetaDesde`.
+- No cambia contrato API, DTO, frontend, delete ni estructura física `00001..99999`.

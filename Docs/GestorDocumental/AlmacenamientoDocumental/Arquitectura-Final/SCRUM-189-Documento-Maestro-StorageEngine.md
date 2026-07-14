@@ -19,6 +19,8 @@ Este índice consolida la documentación integral solicitada para auditoría y a
 - `SCRUM-250-Documento-Tecnico-Publicable-AnexosRespuesta.md`
 - `SCRUM-250-Integracion-Frontend-AnexosRespuesta.md`
 - `SCRUM-267-Documento-Tecnico-Publicable-CabinetIndexSeed.md`
+- `../Core/SCRUM-331-politica-configurable-paginas-carpeta/01-Resumen.md`
+- `../Core/SCRUM-331-politica-configurable-paginas-carpeta/02-Cambios-Tecnicos.md`
 
 ## Estado
 - Ticket: `SCRUM-189`
@@ -53,3 +55,19 @@ Puntos integrados al cierre arquitectónico:
 - `CabinetIndexResolutionPoint` se ejecuta antes de `StorageValidationPipeline`, metadata, identidad y transaccion.
 - `StorageContext.EffectiveCamposIndexacion` es la fuente interna final para validacion y persistencia.
 - `StorageTransactionCoordinator` no resuelve providers ni recalcula indices.
+
+## Evolución SCRUM-331
+
+SCRUM-331 actualiza la arquitectura de identidad/carpeta para que el umbral de paginas acumuladas por carpeta sea configurable.
+
+Puntos integrados al cierre arquitectónico:
+
+- `StorageIdentityPolicy` deja de depender de un unico hardcode de 230 como regla de negocio.
+- `StorageFolderPolicyOptions` define `MaxPaginasPorCarpeta`, `MaxNumeroCarpeta` y `WarnNumeroCarpetaDesde`.
+- Sin configuracion, el default tecnico conserva paridad legacy: 230 paginas.
+- En configuracion operativa se recomienda 700 paginas para extender la vida util del contador de carpetas.
+- `NUMPAG_CARP` sigue representando paginas acumuladas de la carpeta activa, no cantidad de archivos.
+- La condicion de rotacion conserva operador legacy `>`.
+- El guardrail impide devolver carpeta superior a 99999.
+- `StorageIdentityAllocator` emite warning estructurado cuando la carpeta calculada alcanza el umbral configurado.
+- No se modifica API, frontend, DTO publico, delete ni estructura fisica de carpetas.
