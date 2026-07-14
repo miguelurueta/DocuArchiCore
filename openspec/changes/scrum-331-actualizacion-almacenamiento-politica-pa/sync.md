@@ -16,9 +16,9 @@ Use this template at the start of each Jira ticket (`SCRUM-331`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/432 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | no | no_code_change | no hay DTO publico ni contrato JSON nuevo | n/a | n/a | n/a | n_a |
 | MiApp.Services | yes | implementation_required | aplica la politica configurable, guardrail de carpetas y warning operativo en reserva de identidad | pending | pending | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Repository | no | no_code_change | no hay repository, SQL ni persistencia nueva | n/a | n/a | n/a | n_a |
 | MiApp.Models | yes | implementation_required | agrega opciones tipadas de politica y expone valores efectivos en el resultado de reserva | pending | pending | pending | tracked |
 
 ## Operating Rule
