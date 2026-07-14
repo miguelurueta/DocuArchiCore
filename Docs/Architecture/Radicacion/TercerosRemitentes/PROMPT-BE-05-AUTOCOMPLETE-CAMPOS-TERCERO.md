@@ -11,6 +11,20 @@ La exploracion determino que el formulario dinamico de tercero debe soportar aut
 
 Esta API no fue confirmada como existente en el backend moderno. Debe tratarse como API candidata nueva, pendiente de confirmar contra legacy/backend antes de implementar.
 
+Ruta legacy base validada:
+
+```text
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx.vb
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\js\RadicadorSimplificado\Web_form_radicacion_simpilificada.js
+```
+
+Evidencia legacy relacionada:
+
+- El formulario y CRUD simplificado de terceros usan `WebService_plantilla_validacion.asmx`.
+- La construccion de opciones visibles se apoya en `row_tom`/TomSelect en el JS legacy.
+- Este prompt sigue siendo candidato: antes de implementar, validar si el autocomplete por campo existe como funcion legacy independiente o si debe derivarse de metadata de `Service_solicita_estructura_formulario_registro_validacion_externo_id`.
+
 ## OBJETIVO
 
 Explorar y, si no existe equivalente moderno, crear API REST:

@@ -15,6 +15,20 @@ Servicio legacy origen:
 WebService_plantilla_validacion.asmx/Service_update_tercero_plantilla_validacion_simplificada
 ```
 
+Ruta legacy validada:
+
+```text
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx.vb
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\js\RadicadorSimplificado\Web_form_radicacion_simpilificada.js
+```
+
+Evidencia legacy:
+
+- `WebService_plantilla_validacion.asmx.vb`: metodo `Service_update_tercero_plantilla_validacion_simplificada`.
+- `Web_form_radicacion_simpilificada.js`: llamada Ajax a `../webservice/WebService_plantilla_validacion.asmx/Service_update_tercero_plantilla_validacion_simplificada`.
+- Permiso legacy asociado: `RA_VALIDACION_EDITAR`.
+
 El legacy identificaba el registro por `idd/id_registro` y actualizaba TomSelect por `row_tom[0].id_value`. La migracion debe conservar identificacion por id, no por texto visible.
 
 ## OBJETIVO

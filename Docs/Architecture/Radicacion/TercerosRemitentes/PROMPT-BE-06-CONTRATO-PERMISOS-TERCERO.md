@@ -25,6 +25,20 @@ DocuArchiRAClaims.TerceroEditar
 DocuArchiRAClaims.TerceroEliminar
 ```
 
+Ruta legacy validada:
+
+```text
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx.vb
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\radicador\ClassRadicador.vb
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\Global.asax.vb
+```
+
+Equivalencia legacy/moderno:
+
+- `RA_VALIDACION_AGREGAR` -> `DocuArchiRAClaims.TerceroAdicionar` / `ra.interna.tercero.adicionar`.
+- `RA_VALIDACION_EDITAR` -> `DocuArchiRAClaims.TerceroEditar` / `ra.interna.tercero.editar`.
+- `RA_VALIDACION_ELIMINAR` -> `DocuArchiRAClaims.TerceroEliminar` / `ra.interna.tercero.eliminar`.
+
 Este contrato aplica a:
 
 - formulario tercero;
