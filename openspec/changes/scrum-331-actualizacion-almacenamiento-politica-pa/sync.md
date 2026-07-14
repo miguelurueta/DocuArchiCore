@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-331`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | registra `StorageEngine:FolderPolicy` en DI/configuracion para activar umbral configurable | pending | pending | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/181 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/432 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | no hay DTO publico ni contrato JSON nuevo | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | aplica la politica configurable, guardrail de carpetas y warning operativo en reserva de identidad | pending | pending | pending | tracked |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/229 | pending | in_review |
 | MiApp.Repository | no | no_code_change | no hay repository, SQL ni persistencia nueva | n/a | n/a | n/a | n_a |
-| MiApp.Models | yes | implementation_required | agrega opciones tipadas de politica y expone valores efectivos en el resultado de reserva | pending | pending | pending | tracked |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/103 | pending | in_review |
 
 ## Operating Rule
 
