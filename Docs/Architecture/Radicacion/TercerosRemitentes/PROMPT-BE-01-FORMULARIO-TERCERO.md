@@ -22,6 +22,19 @@ Servicio legacy origen:
 WebService_plantilla_validacion.asmx/Service_solicita_estructura_formulario_registro_validacion_externo_id
 ```
 
+Ruta legacy validada:
+
+```text
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx.vb
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\js\RadicadorSimplificado\Web_form_radicacion_simpilificada.js
+```
+
+Evidencia legacy:
+
+- `WebService_plantilla_validacion.asmx.vb`: metodo `Service_solicita_estructura_formulario_registro_validacion_externo_id`.
+- `Web_form_radicacion_simpilificada.js`: llamada Ajax a `../webservice/WebService_plantilla_validacion.asmx/Service_solicita_estructura_formulario_registro_validacion_externo_id`.
+
 No migrar jQuery, TomSelect, `data.d`, modales, ids HTML ni estados globales.
 
 ## OBJETIVO

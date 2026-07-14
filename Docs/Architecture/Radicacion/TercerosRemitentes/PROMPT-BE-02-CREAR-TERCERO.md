@@ -15,6 +15,20 @@ Servicio legacy origen:
 WebService_plantilla_validacion.asmx/Service_registra_tercero_plantilla_validacion_simplificada
 ```
 
+Ruta legacy validada:
+
+```text
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx.vb
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\js\RadicadorSimplificado\Web_form_radicacion_simpilificada.js
+```
+
+Evidencia legacy:
+
+- `WebService_plantilla_validacion.asmx.vb`: metodo `Service_registra_tercero_plantilla_validacion_simplificada`.
+- `Web_form_radicacion_simpilificada.js`: llamada Ajax a `../webservice/WebService_plantilla_validacion.asmx/Service_registra_tercero_plantilla_validacion_simplificada`.
+- Permiso legacy asociado: `RA_VALIDACION_AGREGAR`.
+
 El legacy agregaba el resultado al TomSelect con `row_tom`. El backend moderno no debe manipular UI; solo debe persistir y retornar contrato.
 
 ## OBJETIVO

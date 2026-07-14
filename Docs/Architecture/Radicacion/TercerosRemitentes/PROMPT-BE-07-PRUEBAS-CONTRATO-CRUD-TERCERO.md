@@ -17,6 +17,22 @@ La migracion backend de terceros/remitentes incluye endpoints para:
 - `rowTom`;
 - autocomplete de campos si se implementa.
 
+Ruta legacy validada para los casos de contrato:
+
+```text
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\webservice\WebService_plantilla_validacion.asmx.vb
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\js\RadicadorSimplificado\Web_form_radicacion_simpilificada.js
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\radicador\ClassRadicador.vb
+```
+
+Metodos legacy cubiertos por la suite:
+
+- `Service_solicita_estructura_formulario_registro_validacion_externo_id`.
+- `Service_registra_tercero_plantilla_validacion_simplificada`.
+- `Service_update_tercero_plantilla_validacion_simplificada`.
+- `Service_delete_tercero_plantilla_validacion_simplificada`.
+
 Las pruebas deben documentar el contrato consumible por frontend y blindar regresiones de permisos, metadata dinamica y errores controlados.
 
 ## OBJETIVO
