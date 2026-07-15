@@ -12,19 +12,19 @@ Use this template at the start of each Jira ticket (`SCRUM-338`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/434 | pending | in_review |
+| DocuArchi.Api | no | no_code_change | no se modificaron controllers, DI ni contratos HTTP | n/a | n/a | n/a | n_a |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central, documentacion y pruebas | done | https://github.com/miguelurueta/DocuArchiCore/pull/434 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | soporte DTO interno para nombre de destinatario resuelto por backend | pending | required | pending | pending_pr |
+| MiApp.Services | yes | implementation_required | validacion de dimensiones y normalizacion defensiva de Remitente_Cor | pending | required | pending | pending_pr |
+| MiApp.Repository | yes | implementation_required | fix RawSelect y builders de radicacion con datos resueltos por backend | pending | required | pending | pending_pr |
+| MiApp.Models | no | no_code_change | no se modificaron modelos | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
 Run `opsxj:new SCRUM-338` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
+Repos marked `implementation_required` require commit/PR before final integration.
 Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
 Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 

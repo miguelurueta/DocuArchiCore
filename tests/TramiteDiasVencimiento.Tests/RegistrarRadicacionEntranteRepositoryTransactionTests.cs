@@ -85,6 +85,29 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         Assert.DoesNotContain("CampoNoPermitido", result.Columns);
         Assert.Equal("RAD-55", result.Parameters.Get<string>("Consecutivo_Rad"));
         Assert.Equal("VALOR OK", result.Parameters.Get<string>("CampoPersonalizado"));
+        Assert.Equal("DESTINATARIO BACKEND", result.Parameters.Get<string>("Destinatario_Cor"));
+    }
+
+    [Fact]
+    public void RegistroPlantillaBuilder_CuandoRemitenteIncluyeIdentificacion_PersisteSoloNombreEnRemitenteCor()
+    {
+        var builder = new RegistroPlantillaBuilder();
+        var request = BuildRequest("ENTRANTE");
+        request.Remitente = new RemitenteRadicacionDto
+        {
+            Nombre = "Miguel Angel Urueta Miranda|9097497",
+            id_Dest_Ext = 9097497
+        };
+
+        var result = builder.Build(
+            request,
+            [],
+            BuildBackendParams(),
+            idUsuarioRadicador: 55,
+            consecutivoRadTexto: "RAD-55",
+            consecutivoCodBarraTexto: "COD-55");
+
+        Assert.Equal("Miguel Angel Urueta Miranda", result.Parameters.Get<string>("Remitente_Cor"));
     }
 
     [Fact]
@@ -127,7 +150,8 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
             radicadoTexto: "RAD-501");
 
         Assert.Equal("RAD-501", GetSolicitudRespuestaValue(result, "RADICADO"));
-        Assert.Equal("DESTINATARIO TEST", GetSolicitudRespuestaValue(result, "DESTINATARIO"));
+        Assert.Equal("DESTINATARIO BACKEND", GetSolicitudRespuestaValue(result, "DESTINATARIO"));
+        Assert.Equal("DESTINATARIO BACKEND", GetSolicitudRespuestaValue(result, "USUARIO_RESPONSABLE"));
         Assert.Equal("TRAMITE DIRECTO", GetSolicitudRespuestaValue(result, "TRAMITE_DOCUMENTO"));
         Assert.Equal(77, GetSolicitudRespuestaValue(result, "ID_USER"));
         Assert.Equal(55, GetSolicitudRespuestaValue(result, "id_usuario_radicador"));
@@ -376,7 +400,8 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
             NombreAreaRemitdest = new NombreAreaRemitdestDto
             {
                 IdArea = 7,
-                NombreArea = "AREA TEST"
+                NombreArea = "AREA TEST",
+                NombreRemitente = "DESTINATARIO BACKEND"
             },
             TipoDocEntrante = new TipoDocEntranteParametroDto
             {

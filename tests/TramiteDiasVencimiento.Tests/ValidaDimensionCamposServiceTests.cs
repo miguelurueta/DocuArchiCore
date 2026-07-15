@@ -131,6 +131,93 @@ public sealed class ValidaDimensionCamposServiceTests
             && e.Message == "Campo Fecha Límite Respuesta: supera la longitud máxima permitida.");
     }
 
+    [Fact]
+    public async Task ValidaDimensionCamposAsync_CuandoAsuntoSuperaSesenta_RetornaMaxLength()
+    {
+        var repo = new Mock<IValidaDimensionCamposRepository>();
+        repo.Setup(r => r.SolicitaLongitudesCamposAsync(100, "DA", It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>()))
+            .ReturnsAsync(new AppResponses<Dictionary<string, int>?>
+            {
+                success = true,
+                message = "OK",
+                data = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+                {
+                    ["Asunto"] = 240
+                }
+            });
+
+        var service = new ValidaDimensionCamposService(repo.Object);
+        var request = BuildRequest();
+        request.ASUNTO = new string('A', 61);
+
+        var result = await service.ValidaDimensionCamposAsync(request, "DA", []);
+
+        Assert.False(result.success);
+        Assert.NotNull(result.data);
+        Assert.Contains(result.data!, e =>
+            e.Field == "Asunto"
+            && e.Message == "Campo Asunto: supera la longitud máxima permitida.");
+    }
+
+    [Fact]
+    public async Task ValidaDimensionCamposAsync_CuandoDestinatarioCorSuperaLongitud_NoValidaDimensionDelRequest()
+    {
+        var repo = new Mock<IValidaDimensionCamposRepository>();
+        repo.Setup(r => r.SolicitaLongitudesCamposAsync(100, "DA", It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>()))
+            .ReturnsAsync(new AppResponses<Dictionary<string, int>?>
+            {
+                success = true,
+                message = "OK",
+                data = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+                {
+                    ["Asunto"] = 240,
+                    ["Destinatario_Cor"] = 5
+                }
+            });
+
+        var service = new ValidaDimensionCamposService(repo.Object);
+        var request = BuildRequest();
+        request.Destinatario = new DestinatarioRadicacionDto
+        {
+            Destinatario = "DESTINATARIO ENVIADO POR FRONT CON LONGITUD MAYOR A CINCO",
+            id_Remit_Dest_Int = 2
+        };
+
+        var result = await service.ValidaDimensionCamposAsync(request, "DA", []);
+
+        Assert.True(result.success);
+        Assert.Equal("OK", result.message);
+    }
+
+    [Fact]
+    public async Task ValidaDimensionCamposAsync_CuandoRemitenteIncluyeIdentificacion_ValidaSoloNombre()
+    {
+        var repo = new Mock<IValidaDimensionCamposRepository>();
+        repo.Setup(r => r.SolicitaLongitudesCamposAsync(100, "DA", It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>()))
+            .ReturnsAsync(new AppResponses<Dictionary<string, int>?>
+            {
+                success = true,
+                message = "OK",
+                data = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+                {
+                    ["Remitente_Cor"] = 27
+                }
+            });
+
+        var service = new ValidaDimensionCamposService(repo.Object);
+        var request = BuildRequest();
+        request.Remitente = new RemitenteRadicacionDto
+        {
+            Nombre = "Miguel Angel Urueta Miranda|9097497",
+            id_Dest_Ext = 9097497
+        };
+
+        var result = await service.ValidaDimensionCamposAsync(request, "DA", []);
+
+        Assert.True(result.success);
+        Assert.Equal("OK", result.message);
+    }
+
     private static RegistrarRadicacionEntranteRequestDto BuildRequest()
     {
         return new RegistrarRadicacionEntranteRequestDto

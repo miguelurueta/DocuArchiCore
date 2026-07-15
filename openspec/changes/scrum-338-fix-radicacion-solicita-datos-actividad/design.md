@@ -43,7 +43,7 @@ Diagramas/04-Clases.md Ese impacto no hace parte del alcance esperado y debe que
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -52,12 +52,40 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
+
+Validation Mode: full_reconstruct
+
+Rationale:
+
+- El fix original de SCRUM-338 modifica `MiApp.Repository` para cambiar la consulta de `SolicitaDatosActividadInicioFlujoRepository` de `Columns` a `RawSelect`.
+- La validacion y trazabilidad central se concentran en `DocuArchiCore` mediante OpenSpec, documentacion y pruebas.
+- Durante las pruebas E2E reales de radicacion se detectaron ajustes compatibles adicionales en radicacion para datos resueltos por backend: `Destinatario_Cor`, `USUARIO_RESPONSABLE`, `Asunto` y normalizacion defensiva de `Remitente_Cor` cuando el front envia `Nombre|Identificacion`.
+- Los cambios son compatibles hacia adelante: no crean endpoint, no cambian contratos HTTP publicos, no modifican `Program.cs`, no introducen DI nuevo y no cambian `DapperCrudEngine` globalmente.
+- La integracion final debe reconstruir desde el estado completo de repos involucrados para evitar validar un PR parcial que omita cambios satelite requeridos por el flujo E2E.
+
+## E2E Validation Requirement
+
+- Este cambio requiere E2E real en `Tools/e2e-agent` para el flujo de radicacion afectado.
+- Flujo minimo requerido: `POST /api/radicacion/registrar-entrante`.
+- Comando ejecutado:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:auto -- --target registrar-entrante --input-file "D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\reports\api-e2e-auto-20260715T220953Z-registrar-entrante\api-e2e-auto-20260715T220953Z.inputs.json" --allow-mutations
+```
+
+- Evidencia generada:
+  - JSON: `Tools/e2e-agent/reports/api-e2e-auto-20260715T221741Z-registrar-entrante/api-e2e-auto-20260715T221741Z.summary.json`
+  - HTML: `Tools/e2e-agent/reports/api-e2e-auto-20260715T221741Z-registrar-entrante/api-e2e-auto-20260715T221741Z.report.html`
+- Resultado: `passed`, HTTP `200`, contrato valido, `1/1` pasos ejecutados, `0` fallos, `0` warnings.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | full_reconstruct | none | build/test consumers |
+| 2 | MiApp.Repository | implementation | full_reconstruct | MiApp.DTOs | focal repository tests pass |
+| 3 | MiApp.Services | implementation | full_reconstruct | MiApp.DTOs, MiApp.Repository | focal service tests pass |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services | OpenSpec review, focal tests and E2E evidence pass |
