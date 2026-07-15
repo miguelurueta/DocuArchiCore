@@ -16,9 +16,9 @@ Use this template at the start of each Jira ticket (`SCRUM-338`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central, documentacion y pruebas | done | https://github.com/miguelurueta/DocuArchiCore/pull/434 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | soporte DTO interno para nombre de destinatario resuelto por backend | pending | required | pending | pending_pr |
-| MiApp.Services | yes | implementation_required | validacion de dimensiones y normalizacion defensiva de Remitente_Cor | pending | required | pending | pending_pr |
-| MiApp.Repository | yes | implementation_required | fix RawSelect y builders de radicacion con datos resueltos por backend | pending | required | pending | pending_pr |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/122 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/230 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/137 | pending | in_review |
 | MiApp.Models | no | no_code_change | no se modificaron modelos | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
