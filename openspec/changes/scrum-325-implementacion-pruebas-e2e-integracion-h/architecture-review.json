@@ -1,0 +1,51 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-07-15T14:24:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "14e45cbba14de2619ea5092ceb577c7690ef11f8",
+  "issueKey": "SCRUM-325",
+  "changeName": "scrum-325-implementacion-pruebas-e2e-integracion-h",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Live E2E ejecutado contra http://localhost:5000 con credenciales de Tools/e2e-agent/.env y conexion MySqlConnection_DA local. Cierre terminal PASS: operationId ctx-hist-index-doc-extract-20260715135515-635fe11a6e84464895, processed=5, ready=5, pendingOcr=0, docprocJobs=5, docprocArtifacts=9, docprocEvents=15, contextEvents=15, readyDocuments=5, readyFragments=5, statusSummary OCR:ready=4/OFFICE:ready=1. Concurrencia PASS: operationIds ctx-hist-index-doc-extract-20260715141442-4fac061a177b41beb6 y ctx-hist-index-doc-extract-20260715141442-4c514e731da542319a, concurrency=2, ambos OFFICE:ready=1, sin jobs colgados ni fragment_id duplicado. APIs administrativas PASS: estado documentos=6/fragmentos=5, backfill dryRun ctx-hist-index-backfill-20260715151442-793199a3df064c11a1cbf, reconciliar dryRun ctx-hist-index-reconciliation-20260715151442-831ee6e81abd4ab, reindexar ctx-hist-index-reindex-20260715151442-4276328848ed45d49fa0d7 processed=1 failed=0, reintentar-fallidos no-match ctx-hist-index-retry-20260715151505-6f6673a2b3b646d48d029e59 processed=0 failed=0.",
+  "summary": "SCRUM-325 agrega una prueba E2E live para Contexto Historico -> Document Processing, documentacion tecnica del cierre, requisitos OpenSpec ampliados y pruebas focales para propagacion de RequestedOutput en Office/DocumentProcessing. No crea API publica, DTOs, modelos, repositorios ni registros DI nuevos.",
+  "checks": [
+    {
+      "id": "routes-and-layering",
+      "status": "passed",
+      "detail": "El cambio no agrega controllers, DTOs, models, repositories ni DI productiva. La prueba viva queda en Tools/e2e-agent/test, que es la ruta esperada para E2E."
+    },
+    {
+      "id": "public-contracts",
+      "status": "passed",
+      "detail": "No se cambia contrato HTTP/JSON publico; el E2E consume el endpoint administrativo existente POST /api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/extraer-documentos."
+    },
+    {
+      "id": "document-processing-integration",
+      "status": "passed",
+      "detail": "La suite valida operationId, ra_docproc_job, ra_docproc_event, ra_docproc_artifact, ra_context_history_document_index, ra_context_history_document_fragment y referencias OCR/Office cuando existen."
+    },
+    {
+      "id": "specialized-processors",
+      "status": "passed_with_observations",
+      "detail": "La busqueda encuentra dependencias OCR/Office legacy existentes en Contexto Historico y el adapter DocumentProcessing/Adapters/RespuestaHistoricalDocumentProcessingAdapter.cs depende de IDocumentProcessingService. No se observa nueva API publica ni nueva orquestacion desde controller."
+    },
+    {
+      "id": "documentation",
+      "status": "passed_with_observations",
+      "detail": "Existe carpeta tecnica SCRUM-325 con resumen, requerimientos, cambios tecnicos, funciones, contratos, frontend, pruebas, observabilidad, riesgos y diagramas. La ruta sigue la ruta especifica del prompt/Jira, no la variante Core generica del estandar."
+    },
+    {
+      "id": "openspec",
+      "status": "passed",
+      "detail": "openspec.cmd validate scrum-325-implementacion-pruebas-e2e-integracion-h --strict devuelve valido."
+    },
+    {
+      "id": "e2e-complete-closure",
+      "status": "passed",
+      "detail": "La corrida live completa valida que los jobs salen de queued/running/retry_pending, que existen documentos ready con fragmentos/hashes y que la concurrencia genera operationId unicos sin duplicar fragment_id."
+    }
+  ],
+  "findings": [],
+  "publishAllowed": true
+}

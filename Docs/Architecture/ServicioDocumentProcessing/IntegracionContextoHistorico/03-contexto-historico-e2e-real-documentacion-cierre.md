@@ -1,5 +1,21 @@
 ﻿# Prompt 03 - Contexto Historico E2E real, permisos y cierre documental
 
+## Implementacion SCRUM-325
+
+El cierre tecnico de este prompt quedo documentado en:
+
+```text
+Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-325-implementacion-pruebas-e2e-integracion-historico/03-e2e-real-cierre-contexto-historico-docproc/
+```
+
+La prueba E2E viva asociada es:
+
+```text
+Tools/e2e-agent/test/scrum325ContextHistoryDocumentProcessingCloseout.live.e2e.test.js
+```
+
+Nota de compatibilidad: el esquema real usa `ra_context_history_context_events` en plural para eventos de Contexto Historico.
+
 ## ESTANDAR ENTERPRISE OPSXJ OBLIGATORIO COMPLETO
 
 Este prompt debe cumplir `opsxj prompt-review` sin blockers antes de montarse en Jira.
