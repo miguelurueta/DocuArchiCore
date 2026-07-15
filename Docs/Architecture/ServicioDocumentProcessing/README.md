@@ -90,6 +90,19 @@ Contexto Historico conserva sus contratos existentes y no expone API publica nue
 
 Documentacion tecnica: `Docs/DocumentProcessing/ContextoHistorico/Core/SCRUM-323-contexto-historico-consumo-document-processing/01-integracion-contexto-historico-docproc/`.
 
+## Implementacion SCRUM-325
+
+SCRUM-325 cierra la integracion Contexto Historico -> Document Processing con una prueba E2E real y evidencia SQL:
+
+- E2E live: `Tools/e2e-agent/test/scrum325ContextHistoryDocumentProcessingCloseout.live.e2e.test.js`.
+- Validacion de JWT real y permiso `gcor.ctxhist.index.operar`.
+- Correlacion por `operationId` contra `ra_docproc_job`, `ra_docproc_artifact`, `ra_docproc_event`, `ra_context_history_context_events` y `ra_context_history_index_operation` cuando aplique.
+- Matriz documental por `id_respuesta_radicado`, `stable_source_id`, estado y fragmentos.
+- Integridad de fragmentos: sin fragmentos en documentos no `ready`, sin hashes vacios y sin duplicados.
+- Validacion de referencias a `ra_ocr_job` y `ra_office_job` cuando Document Processing enruta a esos procesadores.
+
+Documentacion tecnica: `Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-325-implementacion-pruebas-e2e-integracion-historico/03-e2e-real-cierre-contexto-historico-docproc/`.
+
 ## Relacion con documentos de arquitectura existentes
 
 Este documento queda como capa superior sobre:

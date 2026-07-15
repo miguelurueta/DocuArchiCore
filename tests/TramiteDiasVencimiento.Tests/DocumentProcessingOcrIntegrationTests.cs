@@ -162,7 +162,33 @@ public sealed class DocumentProcessingOcrIntegrationTests
         Assert.Equal(DocumentProcessingStatuses.Queued, result.Status);
         Assert.Null(adapter.LastRequest);
         Assert.NotNull(officeAdapter.LastRequest);
+        Assert.Empty(officeAdapter.LastRequest!.RequestedOutput);
         Assert.Equal(9901, repository.Jobs[0].ProcessorJobId);
+    }
+
+    [Fact]
+    public async Task CreateJob_Office_PropagaRequestedOutput()
+    {
+        var file = Path.Combine(Path.GetTempPath(), $"docproc-{Guid.NewGuid():N}.docx");
+        await File.WriteAllTextAsync(file, "office text");
+        var repository = new InMemoryDocumentProcessingRepository();
+        var ocrAdapter = new FakeOcrAdapter(9003, DocumentProcessingStatuses.Queued);
+        var officeAdapter = new FakeOfficeAdapter(9901, DocumentProcessingStatuses.Queued);
+        var service = BuildService(repository, ocrAdapter, officeAdapter: officeAdapter);
+
+        var result = await service.CreateJobAsync(new DocumentProcessingCreateRequest
+        {
+            Source = DocumentProcessingSources.PhysicalPath,
+            FilePath = file,
+            StableSourceId = "physical:test.docx",
+            DefaultDbAlias = "DA",
+            Usuario = "tester",
+            RequestedOutput = new[] { "text", "manifest" }
+        });
+
+        Assert.True(result.Accepted);
+        Assert.NotNull(officeAdapter.LastRequest);
+        Assert.Equal(new[] { "text", "manifest" }, officeAdapter.LastRequest!.RequestedOutput);
     }
 
     [Theory]

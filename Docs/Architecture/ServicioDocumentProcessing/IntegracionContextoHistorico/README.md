@@ -67,3 +67,17 @@ Implementado el primer adaptador incremental:
 Decision de compatibilidad: el modelo historico actual no tiene estado `low_quality`; por eso `low_quality`, `warning` y estados pendientes de Document Processing se mapean a `pending_ocr` y se conserva el estado original en `metadata_json.document_processing.original_status`.
 
 Documentacion tecnica del cambio: `Docs/DocumentProcessing/ContextoHistorico/Core/SCRUM-323-contexto-historico-consumo-document-processing/01-integracion-contexto-historico-docproc/`.
+
+## Estado SCRUM-325
+
+Implementado el cierre E2E real y documental:
+
+- Prueba viva: `Tools/e2e-agent/test/scrum325ContextHistoryDocumentProcessingCloseout.live.e2e.test.js`.
+- Habilitacion explicita: `RUN_SCRUM325_LIVE_E2E=1`.
+- Fixture por defecto: `SCRUM325_ID_RESPUESTA_RADICADO=615`.
+- Permiso validado en JWT: `gcor.ctxhist.index.operar`.
+- Evidencia SQL sobre `ra_docproc_*`, `ra_context_history_*` y referencias condicionales a `ra_ocr_job` / `ra_office_job`.
+
+La tabla real de eventos de Contexto Historico es `ra_context_history_context_events` en plural. Cualquier validacion manual debe usar ese nombre.
+
+Documentacion tecnica del cierre: `Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-325-implementacion-pruebas-e2e-integracion-historico/03-e2e-real-cierre-contexto-historico-docproc/`.

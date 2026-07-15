@@ -1,5 +1,7 @@
+using MiApp.DTOs.DTOs.DocumentProcessing.Office;
 using MiApp.Models.Models.DocumentProcessing.Office;
 using MiApp.Repository.Repositorio.DocumentProcessing.Office.Configuration;
+using MiApp.Services.Service.DocumentProcessing.Office.Configuration;
 using MiApp.Services.Service.DocumentProcessing.Office.Extraction;
 using MiApp.Services.Service.DocumentProcessing.Office.Workers;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -70,6 +72,56 @@ public sealed class OfficeWorkerServicesTests
         Assert.Equal(OfficeJobStatuses.RetryPending, repository.Jobs[0].Status);
         Assert.True(cancel.Success);
         Assert.Equal(OfficeJobStatuses.Cancelled, repository.Jobs[1].Status);
+    }
+
+    [Fact]
+    public async Task QueueAsync_CuandoSoloPideTexto_DesactivaConversionDelSnapshot()
+    {
+        var repository = new InMemoryOfficeJobRepository();
+        var service = new OfficeJobQueueService(
+            new StaticOfficeConfigurationResolver("pdfa"),
+            repository,
+            NullLogger<OfficeJobQueueService>.Instance);
+
+        var result = await service.QueueAsync(new OfficeQueueJobRequest
+        {
+            OperationId = "op-text-only",
+            StableSourceId = "src-docx",
+            InputFilePath = @"C:\temp\demo.docx",
+            FileExtension = "docx",
+            RequestedOutput = new[] { "text", "manifest" },
+            DefaultDbAlias = "DA",
+            Usuario = "tester"
+        });
+
+        Assert.True(result.Success);
+        Assert.Single(repository.Jobs);
+        Assert.Contains("\"outputDocumentMode\":\"none\"", repository.Jobs[0].SelectedConfigJson);
+    }
+
+    [Fact]
+    public async Task QueueAsync_CuandoPidePdfa_ConservaConversionDelPerfil()
+    {
+        var repository = new InMemoryOfficeJobRepository();
+        var service = new OfficeJobQueueService(
+            new StaticOfficeConfigurationResolver("pdfa"),
+            repository,
+            NullLogger<OfficeJobQueueService>.Instance);
+
+        var result = await service.QueueAsync(new OfficeQueueJobRequest
+        {
+            OperationId = "op-pdfa",
+            StableSourceId = "src-docx",
+            InputFilePath = @"C:\temp\demo.docx",
+            FileExtension = "docx",
+            RequestedOutput = new[] { "text", "pdfa" },
+            DefaultDbAlias = "DA",
+            Usuario = "tester"
+        });
+
+        Assert.True(result.Success);
+        Assert.Single(repository.Jobs);
+        Assert.Contains("\"outputDocumentMode\":\"pdfa\"", repository.Jobs[0].SelectedConfigJson);
     }
 
     [Fact]
@@ -165,6 +217,45 @@ public sealed class OfficeWorkerServicesTests
             CancellationToken cancellationToken = default)
         {
             return Task.FromResult(new MiApp.DTOs.DTOs.DocumentProcessing.Office.CreateOfficeJobResponseDto());
+        }
+    }
+
+    private sealed class StaticOfficeConfigurationResolver : IOfficeConfigurationResolver
+    {
+        private readonly string _outputDocumentMode;
+
+        public StaticOfficeConfigurationResolver(string outputDocumentMode)
+        {
+            _outputDocumentMode = outputDocumentMode;
+        }
+
+        public Task<ResolveOfficeConfigurationResponseDto> ResolveAsync(
+            ResolveOfficeConfigurationRequestDto request,
+            CancellationToken cancellationToken = default)
+        {
+            return Task.FromResult(new ResolveOfficeConfigurationResponseDto
+            {
+                Success = true,
+                Provider = "OpenXmlDirect",
+                ProfileKey = "test-profile",
+                Snapshot = new OfficeConfigurationSnapshotDto
+                {
+                    Provider = "OpenXmlDirect",
+                    ProfileKey = "test-profile",
+                    FileExtensions = ".docx",
+                    EnableTextExtraction = true,
+                    OutputDocumentMode = _outputDocumentMode,
+                    ArtifactPolicy = "default"
+                }
+            });
+        }
+
+        public Task<CreateOfficeJobResponseDto> CreatePreparedJobAsync(
+            CreateOfficeJobRequestDto request,
+            string usuario,
+            CancellationToken cancellationToken = default)
+        {
+            return Task.FromResult(new CreateOfficeJobResponseDto());
         }
     }
 
