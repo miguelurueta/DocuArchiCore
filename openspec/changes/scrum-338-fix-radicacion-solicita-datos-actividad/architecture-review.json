@@ -1,0 +1,51 @@
+{
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-15T23:25:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "0c63d41eff704410d78fd8662082d21e642a184e",
+  "issueKey": "SCRUM-338",
+  "changeName": "scrum-338-fix-radicacion-solicita-datos-actividad",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/api-e2e-auto-20260715T221741Z-registrar-entrante/api-e2e-auto-20260715T221741Z.summary.json. Resultado: Flow status passed, POST /api/radicacion/registrar-entrante HTTP 200, contrato valido, 1/1 pasos ejecutados, 0 fallos, 0 warnings.",
+  "summary": "SCRUM-338 corrige la consulta migrada Solicita_datos_actividad_inicio_flujo usando RawSelect para preservar COALESCE(ID_USUARIO_WORKFLOW, 0), y consolida ajustes compatibles detectados por E2E en radicacion: destinatario resuelto por backend, USUARIO_RESPONSABLE con nombre backend, Asunto limitado a 60 y normalizacion defensiva de Remitente_Cor cuando llega Nombre|Identificacion.",
+  "checks": [
+    {
+      "id": "query-options-rawselect",
+      "status": "passed",
+      "detail": "SolicitaDatosActividadInicioFlujoRepository usa RawSelect para COALESCE y no modifica DapperCrudEngine globalmente."
+    },
+    {
+      "id": "contract-compatibility",
+      "status": "passed",
+      "detail": "No se agregan endpoints, controllers, DI ni cambios de contrato HTTP publico."
+    },
+    {
+      "id": "repository-boundaries",
+      "status": "passed",
+      "detail": "Los cambios de persistencia permanecen en MiApp.Repository y los validadores de aplicacion permanecen en MiApp.Services."
+    },
+    {
+      "id": "backend-resolved-fields",
+      "status": "passed",
+      "detail": "Destinatario_Cor, DESTINATARIO y USUARIO_RESPONSABLE usan nombre resuelto por backend cuando esta disponible."
+    },
+    {
+      "id": "dimension-validation",
+      "status": "passed",
+      "detail": "Asunto se valida con maximo 60 y Remitente_Cor valida solo el nombre antes de '|'."
+    },
+    {
+      "id": "tests",
+      "status": "passed",
+      "detail": "Pruebas focales ejecutadas: SolicitaDatosActividadInicioFlujoRepositoryTests 5/5; ValidaDimensionCamposServiceTests y RegistrarRadicacionEntranteRepositoryTransactionTests dentro de filtro focal 31/31; flujo E2E registrar-entrante passed."
+    },
+    {
+      "id": "documentation",
+      "status": "passed",
+      "detail": "OpenSpec, PR Composition Strategy, sync.md, docs de workflow y carpeta Docs/Workflow/Flujo/Core/SCRUM-338 actualizados."
+    }
+  ],
+  "findings": []
+}

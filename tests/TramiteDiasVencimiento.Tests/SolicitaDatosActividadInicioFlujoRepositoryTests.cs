@@ -58,6 +58,39 @@ public sealed class SolicitaDatosActividadInicioFlujoRepositoryTests
     }
 
     [Fact]
+    public async Task SolicitaDatosActividadInicioFlujoAsync_DebeUsarRawSelectParaCoalesceUsuarioWorkflow()
+    {
+        QueryOptions? capturedOptions = null;
+        var dapper = new Mock<IDapperCrudEngine>();
+        dapper.Setup(d => d.GetAllAsync<SolicitaDatosActividadInicioFlujo>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => capturedOptions = options)
+            .ReturnsAsync(new QueryResult<SolicitaDatosActividadInicioFlujo>
+            {
+                Success = true,
+                Message = "YES",
+                Data = []
+            });
+
+        var repository = new SolicitaDatosActividadInicioFlujoRepository(dapper.Object);
+
+        await repository.SolicitaDatosActividadInicioFlujoAsync(7, " WF ");
+
+        Assert.NotNull(capturedOptions);
+        Assert.Equal("wf_registro_actividaes_flujos_trabajo", capturedOptions!.TableName);
+        Assert.Equal(1, capturedOptions.Limit);
+        Assert.Equal("WF", capturedOptions.DefaultAlias);
+        Assert.Contains("ID_REGISTRO_ACTIVIDAD_FLUJO_TRABAJO AS IdRegistroActividadFlujoTrabajo", capturedOptions.RawSelect);
+        Assert.Contains("listado_actividades_workflow_Id_Actividad AS IdActividadFlujoTrabajo", capturedOptions.RawSelect);
+        Assert.Contains("COALESCE(ID_USUARIO_WORKFLOW, 0) AS IdUsuarioWorkflowFlujoTrabajo", capturedOptions.RawSelect);
+        Assert.DoesNotContain(capturedOptions.Columns, column => column.Contains("COALESCE", StringComparison.OrdinalIgnoreCase));
+        Assert.True(capturedOptions.Filters.ContainsKey("wf_flujos_trabajo_ID_WF_FLUJOS_TRABAJO"));
+        Assert.True(capturedOptions.Filters.ContainsKey("ACTIVIDAD_INICIO"));
+        Assert.Equal(7, capturedOptions.Filters["wf_flujos_trabajo_ID_WF_FLUJOS_TRABAJO"]);
+        Assert.Equal(1, capturedOptions.Filters["ACTIVIDAD_INICIO"]);
+        dapper.Verify(d => d.GetAllAsync<SolicitaDatosActividadInicioFlujo>(It.IsAny<QueryOptions>()), Times.Once);
+    }
+
+    [Fact]
     public async Task SolicitaDatosActividadInicioFlujoAsync_CuandoHayDatos_RetornaRegistro()
     {
         var dapper = new Mock<IDapperCrudEngine>();

@@ -27,7 +27,8 @@ public class RemitDestInternoRepositoryTests
                     {
                         IdArea = 7,
                         NombreArea = "AREA PRUEBA",
-                        CargoRemite = "PROFESIONAL"
+                        CargoRemite = "PROFESIONAL",
+                        NombreRemitente = "DESTINATARIO BACKEND"
                     }
                 ]
             });
@@ -42,6 +43,7 @@ public class RemitDestInternoRepositoryTests
         Assert.Equal(7, result.data!.IdArea);
         Assert.Equal("AREA PRUEBA", result.data.NombreArea);
         Assert.Equal("PROFESIONAL", result.data.CargoRemite);
+        Assert.Equal("DESTINATARIO BACKEND", result.data.NombreRemitente);
     }
 
     [Fact]
@@ -92,6 +94,8 @@ public class RemitDestInternoRepositoryTests
         Assert.NotNull(captured);
         Assert.Equal("remit_dest_interno AS rdi", captured!.TableName);
         Assert.Equal("DA", captured.DefaultAlias);
+        Assert.NotNull(captured.Columns);
+        Assert.Contains("rdi.Nombre_Remitente AS NombreRemitente", captured.Columns!);
         Assert.NotNull(captured.Joins);
         Assert.Contains("areas_depart_radicacion", string.Join(" ", captured.Joins!));
         Assert.NotNull(captured.Filters);
