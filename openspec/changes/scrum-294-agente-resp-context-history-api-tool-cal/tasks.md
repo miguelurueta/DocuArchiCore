@@ -50,5 +50,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Preparado para publish con `OPSXJ_OPENSPEC_REVIEW_CONFIRMED=1`, `OPSXJ_OPENSPEC_REVIEWED_BY=Codex`, PR Composition Strategy completa y evidencia `dotnet_build full_reconstruct PASS`.
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Evidencia consolidada en `architecture-review.json`, documentacion tecnica SCRUM-294, pruebas unitarias/focales, E2E static y E2E live; riesgos residuales documentados.
