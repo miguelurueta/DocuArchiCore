@@ -7,7 +7,7 @@
 | `MiApp.Models` | `Models/GestionCorrespondencia/AgentContext/ContextoHistorico/RespuestaHistoricalPersistenceModels.cs` | Modelos | POCOs internos alineados a columnas de tablas `ra_context_history_*`. |
 | `MiApp.Repository` | `Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextPersistenceRepository.cs` | Repositorios | Repositorios de insercion y consulta focal usando `IDapperCrudEngine` y `QueryOptions`. |
 | `DocuArchi.Api` | `Infrastructure/DependencyInjection/RespuestaHistoricalContextServiceCollectionExtensions.cs` | DI | Registro de repositorios nuevos en extension modular. |
-| `DocuArchiCore` | `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/estructura-tablas-contexto-historico-respuestas.sql` | SQL | `operation_id` obligatorio en eventos y eliminacion de `extracted_text` del indice documental. |
+| `DocuArchiCore` | `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Sql/estructura-tablas-contexto-historico-respuestas.sql` | SQL | `operation_id` obligatorio en eventos y eliminacion de `extracted_text` del indice documental. |
 
 ## Funciones y Parametros
 

@@ -30,7 +30,7 @@ Implementar una superficie HTTP administrativa interna para operar la construcci
 
 Documento canonico:
 
-`Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/API-Operativa-Indexacion-Contexto-Historico.md`
+`Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/API-Operativa-Indexacion-Contexto-Historico.md`
 
 ## Riesgos residuales
 

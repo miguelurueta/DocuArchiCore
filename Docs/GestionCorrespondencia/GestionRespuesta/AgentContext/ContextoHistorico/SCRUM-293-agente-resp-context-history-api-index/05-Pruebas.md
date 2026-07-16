@@ -113,8 +113,8 @@ Actualizacion SCRUM-296:
 
 - El prompt de permisos operativos queda implementado por SCRUM-296.
 - La E2E final debe ejecutarse sin `SCRUM293_EMULATE_PERMISSION`.
-- SQL de permisos: `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql`.
-- Documento de permisos: `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Permisos-Indexacion-Contexto-Historico.md`.
+- SQL de permisos: `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql`.
+- Documento de permisos: `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Permisos-Indexacion-Contexto-Historico.md`.
 
 ## Pruebas no ejecutadas
 

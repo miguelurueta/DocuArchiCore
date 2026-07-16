@@ -228,7 +228,7 @@ Crear:
 - `Docs/<Dominio>/<Componente>/ContextoHistorico/SCRUM-000-resumen-del-asunto/Diagramas/02-Secuencia.md`
 - `Docs/<Dominio>/<Componente>/ContextoHistorico/SCRUM-000-resumen-del-asunto/Diagramas/03-Estados.md`
 - `Docs/<Dominio>/<Componente>/ContextoHistorico/SCRUM-000-resumen-del-asunto/Diagramas/04-Clases.md`
-- `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Backfill-Historico-Contexto-Respuestas.md`
+- `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Backfill-Historico-Contexto-Respuestas.md`
 
 Debe incluir:
 

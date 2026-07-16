@@ -111,5 +111,5 @@ Technical documentation for this change MUST use the AgentContext documentation 
 #### Scenario: Documentation is created or updated
 - **WHEN** technical documentation is produced for SCRUM-292
 - **THEN** the documentation is placed under `Docs/<Dominio>/<Componente>/AgentContext/SCRUM-000-resumen-del-asunto/`
-- **AND** the context-history governance document is placed under `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Gobierno-Calidad-Operacion-Contexto-Historico.md`
+- **AND** the context-history governance document is placed under `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Gobierno-Calidad-Operacion-Contexto-Historico.md`
 

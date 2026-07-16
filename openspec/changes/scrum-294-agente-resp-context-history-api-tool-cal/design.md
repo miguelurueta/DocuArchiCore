@@ -24,7 +24,7 @@ Solo entrega contexto histórico preparado, evidencia estructurada, trazabilidad
 
 Las operaciones de construcción pertenecen exclusivamente a las APIs administrativas internas definidas en:
 
-Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Prompts/09-api-operativa-indexacion-contexto-historico.md
+Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Prompts/09-api-operativa-indexacion-contexto-historico.md
 
 ## PRINCIPIO DE COMPATIBILIDAD
 
@@ -105,7 +105,7 @@ Tools/e2e-agent/
 
 Documentación canónica existente:
 
-Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/
+Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/
 Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/
 
 ## CONTROLLER
@@ -588,7 +588,7 @@ Primero ubicar documentación existente.
 
 Actualizar preferentemente:
 
-Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/API-Contexto-Historico-ToolCalling.md
+Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/API-Contexto-Historico-ToolCalling.md
 
 Si no existe, crearla.
 
@@ -724,7 +724,7 @@ Entregar:
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -733,12 +733,32 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore PR https://github.com/miguelurueta/DocuArchiCore/pull/435
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | full_reconstruct | none | DTO contract remains additive and build/tests pass in final reconstruct. |
+| 2 | MiApp.Repository | implementation | full_reconstruct | none | Repository filtering remains parametrized and focal tests pass in final reconstruct. |
+| 3 | MiApp.Services | implementation | full_reconstruct | MiApp.DTOs, MiApp.Repository | Service contract/limits/source coverage pass focal tests in final reconstruct. |
+| 4 | DocuArchi.Api | implementation | full_reconstruct | MiApp.DTOs, MiApp.Services | Controller/API contract passes build, OpenSpec and E2E evidence in final reconstruct. |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | Required PR. Must include OpenSpec artifacts, docs, E2E evidence, and validation summary. |
+
+Rationale:
+
+- The change updates an existing API contract and its supporting DTO/service/repository behavior without introducing a breaking API route.
+- Cross-repo code changes are compatible and validated together through the final integration PR because the local workspace builds the referenced projects as one solution.
+- Traceability-only rows remain in `sync.md` to make impacted repos explicit without opening empty PRs.
+- The final integration PR must declare `Validation Mode = full_reconstruct` and include build, focal unit tests, static E2E, and live E2E results.
+
+Validation evidence for the final integration PR:
+
+- `openspec.cmd validate scrum-294-agente-resp-context-history-api-tool-cal`: passed.
+- `dotnet build DocuArchiCore.sln`: passed with pre-existing warnings.
+- `dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --filter "RespuestaHistoricalContext"`: passed, 12/12.
+- `npm.cmd --prefix Tools/e2e-agent test -- test/scrum294ContextHistoryToolCalling.e2e.test.js`: passed, 2/2.
+- `RUN_SCRUM294_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum294ContextHistoryToolCalling.live.e2e.test.js`: passed, 1/1 against `http://localhost:5000`.
+- Live evidence file: `Tools/e2e-agent/reports/scrum-294-context-history-tool-calling-live/evidence-2026-07-16T20-01-57-646Z.json`.
