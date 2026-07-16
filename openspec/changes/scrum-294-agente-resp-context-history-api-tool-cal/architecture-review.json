@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-294-agente-resp-context-history-api-tool-cal",
+  "issueKey": "SCRUM-294",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-16T20:42:23.1914285Z",
+  "reviewedBy": "Codex",
+  "commitSha": "fcd14c00856a98d8a3a4503a230780ec0ae8f020",
+  "status": "passed",
+  "verdict": "approved_with_non_blocking_observations",
+  "scope": {
+    "type": "existing_api_update",
+    "repos": [
+      "DocuArchiCore",
+      "MiApp.DTOs",
+      "MiApp.Services",
+      "MiApp.Repository"
+    ]
+  },
+  "checks": [
+    {
+      "name": "openspec validate",
+      "command": "openspec.cmd validate scrum-294-agente-resp-context-history-api-tool-cal",
+      "result": "passed",
+      "notes": "PostHog telemetry failed due restricted network; OpenSpec validation passed."
+    },
+    {
+      "name": "build",
+      "command": "dotnet build DocuArchiCore.sln",
+      "result": "passed",
+      "notes": "0 errors. Existing warnings include NU1903 Microsoft.OpenApi and nullable warnings outside SCRUM-294 scope."
+    },
+    {
+      "name": "unit and focal tests",
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"RespuestaHistoricalContext\"",
+      "result": "passed",
+      "notes": "12 tests passed."
+    },
+    {
+      "name": "e2e-agent contract/static",
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum294ContextHistoryToolCalling.e2e.test.js",
+      "result": "passed",
+      "notes": "2 tests passed."
+    },
+    {
+      "name": "e2e-agent live",
+      "command": "RUN_SCRUM294_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum294ContextHistoryToolCalling.live.e2e.test.js",
+      "result": "passed",
+      "notes": "1 test passed against http://localhost:5000. Evidence: Tools/e2e-agent/reports/scrum-294-context-history-tool-calling-live/evidence-2026-07-16T20-01-57-646Z.json"
+    }
+  ],
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "status": "passed",
+    "command": "RUN_SCRUM294_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum294ContextHistoryToolCalling.live.e2e.test.js",
+    "agentPath": "Tools/e2e-agent/test/scrum294ContextHistoryToolCalling.live.e2e.test.js",
+    "dataset": "idRespuestaRadicado=615",
+    "result": "PASS 1/1, API real local, contextStatus=partial, 1 respuesta, 6 documentos, 7 fuentes.",
+    "evidencePath": "Tools/e2e-agent/reports/scrum-294-context-history-tool-calling-live/evidence-2026-07-16T20-01-57-646Z.json"
+  },
+  "observations": [
+    "Controller was reused as required; no parallel controller was created.",
+    "DTO response was extended additively with Fuentes and sourceCoverage fields.",
+    "Repository now uses QueryOptions.MultiValueFilters for id_respuesta_radicado list filtering.",
+    "Service maps internal failed context to public partial for successful context responses.",
+    "Live E2E with real prepared read-model data was executed for idRespuestaRadicado=615; response returned contextStatus=partial, 1 respuesta, 6 documentos and 7 fuentes."
+  ],
+  "residualRisks": [
+    "Fragments remain List<string> for backward compatibility. Current implementation exposes document-level FragmentId when fragments exist; per-fragment structured IDs should be considered in a future compatible contract revision.",
+    "Microsoft.OpenApi NU1903 warning is pre-existing and outside this change."
+  ]
+}

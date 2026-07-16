@@ -35,5 +35,5 @@ Documentacion tecnica principal:
 
 Documento canonico de gobierno:
 
-`Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Gobierno-Calidad-Operacion-Contexto-Historico.md`
+`Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Gobierno-Calidad-Operacion-Contexto-Historico.md`
 

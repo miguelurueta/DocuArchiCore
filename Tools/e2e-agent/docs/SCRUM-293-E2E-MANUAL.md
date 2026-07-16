@@ -136,8 +136,8 @@ CTX_HIST_INDEX_FORBIDDEN
 El SQL y la documentacion final de permisos estan en:
 
 ```text
-Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql
-Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Permisos-Indexacion-Contexto-Historico.md
+Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql
+Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Permisos-Indexacion-Contexto-Historico.md
 ```
 
 ## Referencia SCRUM-297

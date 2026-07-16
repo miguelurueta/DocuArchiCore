@@ -56,7 +56,7 @@ Actualizar tambien:
 ```text
 Docs/Architecture/ServicioDocumentProcessing/IntegracionContextoHistorico/README.md
 Docs/Architecture/ServicioDocumentProcessing/README.md
-Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Prompts/09-api-operativa-indexacion-contexto-historico.md
+Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Prompts/09-api-operativa-indexacion-contexto-historico.md
 ```
 
 La actualizacion debe explicar que existen dos superficies:

@@ -27,7 +27,7 @@ Usuarios que antes dependian de claims legacy o roles genericos ya no quedan aut
 Rollback manual documentado en:
 
 ```text
-Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql
+Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql
 ```
 
 Solo debe ejecutarse si se confirma que ningun login ni perfil depende de las columnas nuevas.

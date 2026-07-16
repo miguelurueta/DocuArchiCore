@@ -39,6 +39,6 @@ Implementar permisos operativos reales para la API administrativa de indexacion 
 
 ## Documentos Relacionados
 
-- `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/API-Operativa-Indexacion-Contexto-Historico.md`
-- `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Permisos-Indexacion-Contexto-Historico.md`
-- `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql`
+- `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/API-Operativa-Indexacion-Contexto-Historico.md`
+- `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Permisos-Indexacion-Contexto-Historico.md`
+- `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Sql/permisos-indexacion-contexto-historico.sql`

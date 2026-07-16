@@ -91,5 +91,5 @@ Technical documentation for this change MUST use the ContextoHistorico documenta
 #### Scenario: Documentation is created or updated
 - **WHEN** technical documentation is produced for SCRUM-293
 - **THEN** the documentation is placed under `Docs/<Dominio>/<Componente>/AgentContext/ContextoHistorico/SCRUM-000-resumen-del-asunto/`
-- **AND** the canonical API operation document is placed under `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/API-Operativa-Indexacion-Contexto-Historico.md`
+- **AND** the canonical API operation document is placed under `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/API-Operativa-Indexacion-Contexto-Historico.md`
 

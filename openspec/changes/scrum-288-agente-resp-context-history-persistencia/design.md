@@ -76,7 +76,7 @@ Models:
 
 Docs/SQL:
 
-- `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/`
+- `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Sql/`
 
 Tests:
 
@@ -127,7 +127,7 @@ API Contexto
 
 Usar el archivo SQL:
 
-- `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Sql/estructura-tablas-contexto-historico-respuestas.sql`
+- `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Sql/estructura-tablas-contexto-historico-respuestas.sql`
 
 Validar que tenga indices para:
 
@@ -232,7 +232,7 @@ Ubicar documentacion existente, actualizar documentacion existente y solicitar r
 
 Actualizar:
 
-- `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Diseno-Componente-Contexto-Historico-Respuestas-IA.md`
+- `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Diseno-Componente-Contexto-Historico-Respuestas-IA.md`
 
 Crear:
 
@@ -245,7 +245,7 @@ Crear:
 - `Docs/<Dominio>/<Componente>/ContextoHistorico/SCRUM-000-resumen-del-asunto/Diagramas/02-Secuencia.md`
 - `Docs/<Dominio>/<Componente>/ContextoHistorico/SCRUM-000-resumen-del-asunto/Diagramas/03-Estados.md`
 - `Docs/<Dominio>/<Componente>/ContextoHistorico/SCRUM-000-resumen-del-asunto/Diagramas/04-Clases.md`
-- `Docs/GestionCorrespondencia/Respuestas/AgentContext/ContextoHistorico/Persistencia-ReadModel-Contexto-Historico.md`
+- `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Persistencia-ReadModel-Contexto-Historico.md`
 
 Debe explicar:
 
