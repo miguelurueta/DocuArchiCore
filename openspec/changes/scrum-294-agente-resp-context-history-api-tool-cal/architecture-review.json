@@ -1,9 +1,14 @@
 {
-  "change": "scrum-294-agente-resp-context-history-api-tool-cal",
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-294-agente-resp-context-history-api-tool-cal",
+  "issueKey": "SCRUM-294",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-16T20:42:23.1914285Z",
   "reviewedBy": "Codex",
-  "head": "45355cc666d3133577e27e48ab3af9623e74931e",
-  "verdict": "approved_with_observations",
-  "reviewStandard": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "commitSha": "fcd14c00856a98d8a3a4503a230780ec0ae8f020",
+  "status": "passed",
+  "verdict": "approved_with_non_blocking_observations",
   "scope": {
     "type": "existing_api_update",
     "repos": [
@@ -46,6 +51,15 @@
     }
   ],
   "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "status": "passed",
+    "command": "RUN_SCRUM294_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum294ContextHistoryToolCalling.live.e2e.test.js",
+    "agentPath": "Tools/e2e-agent/test/scrum294ContextHistoryToolCalling.live.e2e.test.js",
+    "dataset": "idRespuestaRadicado=615",
+    "result": "PASS 1/1, API real local, contextStatus=partial, 1 respuesta, 6 documentos, 7 fuentes.",
+    "evidencePath": "Tools/e2e-agent/reports/scrum-294-context-history-tool-calling-live/evidence-2026-07-16T20-01-57-646Z.json"
+  },
   "observations": [
     "Controller was reused as required; no parallel controller was created.",
     "DTO response was extended additively with Fuentes and sourceCoverage fields.",
