@@ -3,6 +3,7 @@ using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.Radicacion.PlantillaRadicado;
 using MiApp.Repository.Repositorio.Radicador.Tramite;
 using MiApp.Services.Service.Radicacion.Tramite;
+using MiApp.Services.Service.Radicacion.Tramite.Configuracion;
 using Moq;
 using Xunit;
 
@@ -188,6 +189,46 @@ public sealed class ValidaDimensionCamposServiceTests
     }
 
     [Fact]
+    public async Task ValidaDimensionCamposAsync_CuandoAsuntoTieneConfiguracion_UsaLongitudFuncionalConfigurada()
+    {
+        var repo = new Mock<IValidaDimensionCamposRepository>();
+        repo.Setup(r => r.SolicitaLongitudesCamposAsync(100, "DA", It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>()))
+            .ReturnsAsync(new AppResponses<Dictionary<string, int>?>
+            {
+                success = true,
+                message = "OK",
+                data = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+                {
+                    ["Asunto"] = 240
+                }
+            });
+
+        var policy = new RadicacionCampoFijoPolicyService(
+            new StaticOptionsMonitor<RadicacionCamposFijosOptions>(
+                new RadicacionCamposFijosOptions
+                {
+                    ["Asunto"] = new()
+                    {
+                        Alias = "Asunto",
+                        MaxLength = 80,
+                        Equivalentes = ["ASUNTO"]
+                    }
+                }));
+
+        var service = new ValidaDimensionCamposService(repo.Object, policy);
+        var request = BuildRequest();
+        request.ASUNTO = new string('A', 81);
+
+        var result = await service.ValidaDimensionCamposAsync(request, "DA", []);
+
+        Assert.False(result.success);
+        Assert.NotNull(result.data);
+        Assert.Contains(result.data!, e =>
+            e.Field == "Asunto"
+            && e.Message == "Campo Asunto: supera la longitud máxima permitida.");
+    }
+
+    [Fact]
     public async Task ValidaDimensionCamposAsync_CuandoDestinatarioCorSuperaLongitud_NoValidaDimensionDelRequest()
     {
         var repo = new Mock<IValidaDimensionCamposRepository>();
@@ -264,5 +305,20 @@ public sealed class ValidaDimensionCamposServiceTests
                 new CampoRadicacionDto { NombreCampo = "Descripcion_Documento", Valor = "Desc" }
             ]
         };
+    }
+
+    private sealed class StaticOptionsMonitor<T>(T value) : Microsoft.Extensions.Options.IOptionsMonitor<T>
+    {
+        public T CurrentValue { get; } = value;
+
+        public T Get(string? name)
+        {
+            return CurrentValue;
+        }
+
+        public IDisposable? OnChange(Action<T, string?> listener)
+        {
+            return null;
+        }
     }
 }

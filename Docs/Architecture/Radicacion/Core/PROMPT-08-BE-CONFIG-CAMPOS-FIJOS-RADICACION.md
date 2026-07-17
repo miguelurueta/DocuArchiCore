@@ -96,17 +96,17 @@ tests/TramiteDiasVencimiento.Tests/RadicacionCampoFijoPolicyServiceTests.cs
 Documentacion tecnica obligatoria:
 
 ```text
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/01-Resumen.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/02-Cambios-Tecnicos.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/03-Reglas-De-Configuracion.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/04-Funciones.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/05-Pruebas.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/06-Documento-Tecnico-Frontend.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/Diagramas/01-Casos-De-Uso.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/Diagramas/02-Secuencia.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/Diagramas/03-Estados.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/Diagramas/04-Clases.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/01-Resumen.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/02-Cambios-Tecnicos.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/03-Reglas-De-Configuracion.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/04-Funciones.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/05-Pruebas.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/06-Documento-Tecnico-Frontend.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/Diagramas/01-Casos-De-Uso.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/Diagramas/02-Secuencia.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/Diagramas/03-Estados.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/Diagramas/04-Clases.md
 ```
 
 No se debe crear `05-Contratos-Api.md` salvo que se autorice un endpoint nuevo. Si se crea API nueva excepcionalmente, ese documento pasa a ser obligatorio.
@@ -392,7 +392,7 @@ dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.cspr
 Crear documentacion tecnica en:
 
 ```text
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/
 ```
 
 Debe explicar:
