@@ -14,8 +14,6 @@ Backend update requests MUST follow repository, architecture and testing constra
 - **WHEN** proposal/design/tasks are reviewed
 - **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch and test requirements
 
-## MODIFIED Requirements
-
 ### Requirement: Fecha limite de respuesta supports optional base date
 The existing endpoint `GET /api/tramite/tramites/solicitaFechaLimiteRespuesta` MUST accept an optional query parameter `fechaBase` in `yyyy-MM-dd` format and preserve the current behavior when it is omitted.
 
