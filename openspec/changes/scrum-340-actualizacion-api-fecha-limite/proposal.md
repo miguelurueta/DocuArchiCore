@@ -1,20 +1,24 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+El frontend necesita recalcular la fecha limite de respuesta cuando se cambia el tipo de tramite sobre un radicado existente. El endpoint actual calcula siempre desde la fecha actual, lo cual conserva el caso de radicacion nueva pero no cubre el caso legacy donde la fecha base debe ser la fecha original del radicado.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-340.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Extender `GET /api/tramite/tramites/solicitaFechaLimiteRespuesta` con query opcional `fechaBase`.
+- Mantener compatibilidad total cuando `fechaBase` no se envia.
+- Calcular dias habiles desde `(fechaBase ?? _todayProvider()).Date`, contando desde el dia siguiente.
+- Preservar la resolucion de plantilla default, `numero_dias_vence` y feriados activos existentes.
+- Sanitizar errores para no exponer `Exception.Message` al frontend.
+- Agregar pruebas focales y de contrato para el endpoint.
+- Crear documentacion tecnica formal del SCRUM.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-340: Inicio de cambio OpenSpec originado en Jira issue SCRUM-340.
+- jira-scrum-340: Fecha limite de respuesta soporta `fechaBase` opcional para cambio de tipo de tramite.
 
 ### Modified Capabilities
-- None.
+- Radicacion tramite: endpoint existente de fecha limite mantiene contrato y agrega parametro opcional compatible.
 
 ## Impact
 
