@@ -160,6 +160,34 @@ public sealed class ValidaDimensionCamposServiceTests
     }
 
     [Fact]
+    public async Task ValidaDimensionCamposAsync_CuandoAnexosSuperaSesenta_RetornaMaxLength()
+    {
+        var repo = new Mock<IValidaDimensionCamposRepository>();
+        repo.Setup(r => r.SolicitaLongitudesCamposAsync(100, "DA", It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>()))
+            .ReturnsAsync(new AppResponses<Dictionary<string, int>?>
+            {
+                success = true,
+                message = "OK",
+                data = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+                {
+                    ["Anexos_Cor"] = 100
+                }
+            });
+
+        var service = new ValidaDimensionCamposService(repo.Object);
+        var request = BuildRequest();
+        request.ANEXOS_COR = new string('A', 61);
+
+        var result = await service.ValidaDimensionCamposAsync(request, "DA", []);
+
+        Assert.False(result.success);
+        Assert.NotNull(result.data);
+        Assert.Contains(result.data!, e =>
+            e.Field == "Anexos_Cor"
+            && e.Message == "Campo Anexos del Radicado: supera la longitud máxima permitida.");
+    }
+
+    [Fact]
     public async Task ValidaDimensionCamposAsync_CuandoDestinatarioCorSuperaLongitud_NoValidaDimensionDelRequest()
     {
         var repo = new Mock<IValidaDimensionCamposRepository>();
