@@ -122,6 +122,85 @@ public class FechaLimiteRespuestaServiceTests
     }
 
     [Fact]
+    public async Task SolicitaFechaLimiteRespuesta_CuandoFechaBaseViene_CalculaDesdeFechaBase()
+    {
+        var plantillaRepo = new Mock<ISystemPlantillaRadicadoR>();
+        var diasRepo = new Mock<ITotalDiasVencimientoTramiteRepository>();
+        var feriadosRepo = new Mock<IListaDiasFeriadosTramiteRepository>();
+        var fechaBase = new DateTime(2026, 7, 16);
+
+        plantillaRepo
+            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
+            {
+                success = true,
+                message = "YES",
+                data = new SystemPlantillaRadicado
+                {
+                    id_Plantilla = 100,
+                    Nombre_Plantilla_Radicado = "Default",
+                    Tipo_Plantilla = "GEN"
+                },
+                errors = []
+            });
+
+        diasRepo
+            .Setup(r => r.SolicitaTotalDiasVencimientoTramite(100, 200, "DA"))
+            .ReturnsAsync(new AppResponses<int>
+            {
+                success = true,
+                message = "OK",
+                data = 1,
+                errors = []
+            });
+
+        feriadosRepo
+            .Setup(r => r.SolicitaListaDiasFeriados("DA"))
+            .ReturnsAsync(new AppResponses<List<string>>
+            {
+                success = true,
+                message = "OK",
+                data = [],
+                errors = []
+            });
+
+        var mapper = BuildMapper();
+        var service = new FechaLimiteRespuestaService(
+            plantillaRepo.Object,
+            diasRepo.Object,
+            feriadosRepo.Object,
+            mapper.Object);
+
+        var result = await service.SolicitaFechaLimiteRespuesta(200, "DA", fechaBase);
+
+        Assert.True(result.success);
+        Assert.NotNull(result.data);
+        Assert.Equal("2026-07-17", result.data.FechaLimiteRespuesta);
+    }
+
+    [Fact]
+    public async Task SolicitaFechaLimiteRespuesta_CuandoIdTipoTramiteInvalido_RetornaValidacionSinConsultarRepos()
+    {
+        var plantillaRepo = new Mock<ISystemPlantillaRadicadoR>();
+        var diasRepo = new Mock<ITotalDiasVencimientoTramiteRepository>();
+        var feriadosRepo = new Mock<IListaDiasFeriadosTramiteRepository>();
+
+        var service = new FechaLimiteRespuestaService(
+            plantillaRepo.Object,
+            diasRepo.Object,
+            feriadosRepo.Object,
+            BuildMapper().Object);
+
+        var result = await service.SolicitaFechaLimiteRespuesta(0, "DA");
+
+        Assert.False(result.success);
+        Assert.Contains(result.errors!.Cast<AppError>(), e => e.Field == "idTipoTramite" && e.Type == "Validation");
+        plantillaRepo.Verify(r => r.SolicitaEstructuraPlantillaRadicacionDefault(It.IsAny<string>()), Times.Never);
+        diasRepo.Verify(r => r.SolicitaTotalDiasVencimientoTramite(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>()), Times.Never);
+        feriadosRepo.Verify(r => r.SolicitaListaDiasFeriados(It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
     public async Task SolicitaFechaLimiteRespuesta_CuandoHayExcepcion_RetornaErrorControlado()
     {
         var plantillaRepo = new Mock<ISystemPlantillaRadicadoR>();
@@ -160,7 +239,10 @@ public class FechaLimiteRespuestaServiceTests
         Assert.NotNull(result.errors);
         Assert.Contains(
             result.errors!.Cast<AppError>(),
-            e => e.Field == "IdTipoTramite" && e.Message.Contains("fallo simulado"));
+            e => e.Field == "IdTipoTramite" && e.Message == "Error calculando fecha limite de respuesta");
+        Assert.DoesNotContain(
+            result.errors!.Cast<AppError>(),
+            e => e.Message.Contains("fallo simulado", StringComparison.OrdinalIgnoreCase));
     }
 
     private static Mock<AutoMapper.IMapper> BuildMapper()

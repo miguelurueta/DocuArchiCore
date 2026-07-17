@@ -1,0 +1,61 @@
+{
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-17T15:55:00Z",
+  "commitSha": "b267716f86b88a42ced637e3720d2d6b0e72dfd4",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-340-fecha-limite-fecha-base-live/summary.json. Resultado live: 1/1 PASS contra http://localhost:5000, idTipoTramite=1, fechaBase=2026-07-16, expectedFechaLimite=2026-07-30, actualFechaLimite=2026-07-30.",
+  "reviewedRepos": [
+    {
+      "repo": "MiApp.Services",
+      "commitSha": "3455b1736c41e354cc4c33893434f3b5b1b18c44",
+      "files": [
+        "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commitSha": "988dd89c732e49d89c542a379918043a46903124",
+      "files": [
+        "Controllers/Radicacion/Tramite/TramiteController.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchiCore",
+      "commitSha": "b267716f86b88a42ced637e3720d2d6b0e72dfd4",
+      "files": [
+        "tests/TramiteDiasVencimiento.Tests/FechaLimiteRespuestaServiceTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/TramiteControllerContractTests.cs",
+        "Docs/Radicacion/Tramite/Core/SCRUM-340-actualizacion-api-fecha-limite/",
+        "openspec/changes/scrum-340-actualizacion-api-fecha-limite/"
+      ]
+    }
+  ],
+  "findings": [],
+  "checks": [
+    {
+      "name": "Layer boundaries",
+      "status": "passed",
+      "evidence": "Controller mantiene validacion/delegacion; service concentra calculo; repositories existentes no se modifican."
+    },
+    {
+      "name": "Contract compatibility",
+      "status": "passed",
+      "evidence": "fechaBase es query param opcional; FechaLimiteRespuestaDto no cambia."
+    },
+    {
+      "name": "Error sanitization",
+      "status": "passed",
+      "evidence": "Exception.Message ya no se expone en AppError.Message."
+    },
+    {
+      "name": "Validation",
+      "status": "passed",
+      "evidence": "dotnet build API PASS; dotnet test focal PASS 11/11; openspec validate PASS; E2E live SCRUM-340 PASS 1/1; Swagger HTTP 200."
+    }
+  ],
+  "residualRisks": [
+    "Microsoft.OpenApi 2.3.0 reporta vulnerabilidad NU1903 preexistente."
+  ]
+}
