@@ -2,10 +2,10 @@
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
   "reviewedAtUtc": "2026-07-17T15:55:00Z",
-  "commitSha": "bb6def3793a801d61517a80c76760c67c2e34ffb",
+  "commitSha": "b267716f86b88a42ced637e3720d2d6b0e72dfd4",
   "status": "passed",
-  "requiredE2E": false,
-  "e2eEvidence": "No ejecutado: no existe escenario especifico para solicitaFechaLimiteRespuesta en Tools/e2e-agent y el cambio queda cubierto por build, pruebas unitarias del service y contract tests del controller.",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-340-fecha-limite-fecha-base-live/summary.json. Resultado live: 1/1 PASS contra http://localhost:5000, idTipoTramite=1, fechaBase=2026-07-16, expectedFechaLimite=2026-07-30, actualFechaLimite=2026-07-30.",
   "reviewedRepos": [
     {
       "repo": "MiApp.Services",
@@ -23,7 +23,7 @@
     },
     {
       "repo": "DocuArchiCore",
-      "commitSha": "bb6def3793a801d61517a80c76760c67c2e34ffb",
+      "commitSha": "b267716f86b88a42ced637e3720d2d6b0e72dfd4",
       "files": [
         "tests/TramiteDiasVencimiento.Tests/FechaLimiteRespuestaServiceTests.cs",
         "tests/TramiteDiasVencimiento.Tests/TramiteControllerContractTests.cs",
@@ -52,11 +52,10 @@
     {
       "name": "Validation",
       "status": "passed",
-      "evidence": "dotnet build API PASS; dotnet test focal PASS 11/11; openspec validate PASS."
+      "evidence": "dotnet build API PASS; dotnet test focal PASS 11/11; openspec validate PASS; E2E live SCRUM-340 PASS 1/1; Swagger HTTP 200."
     }
   ],
   "residualRisks": [
-    "Microsoft.OpenApi 2.3.0 reporta vulnerabilidad NU1903 preexistente.",
-    "La prueba E2E live no se ejecuto porque no hay escenario especifico del endpoint en Tools/e2e-agent."
+    "Microsoft.OpenApi 2.3.0 reporta vulnerabilidad NU1903 preexistente."
   ]
 }
