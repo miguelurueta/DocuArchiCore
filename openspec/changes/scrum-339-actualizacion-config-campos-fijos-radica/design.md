@@ -28,17 +28,17 @@ MiApp.Services/Service/<Dominio>/<Componente>/
 MiApp.Repository/Repositorio/<Dominio>/<Componente>/
 DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs
 Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/ Pruebas: tests/TramiteDiasVencimiento.Tests/ValidaDimensionCamposServiceTests.cs
-tests/TramiteDiasVencimiento.Tests/RadicacionCampoFijoPolicyServiceTests.cs Documentacion tecnica obligatoria: Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/01-Resumen.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/02-Cambios-Tecnicos.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/03-Reglas-De-Configuracion.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/04-Funciones.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/05-Pruebas.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/06-Documento-Tecnico-Frontend.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/Diagramas/01-Casos-De-Uso.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/Diagramas/02-Secuencia.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/Diagramas/03-Estados.md
-Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/Diagramas/04-Clases.md No se debe crear 05-Contratos-Api.md salvo que se autorice un endpoint nuevo. Si se crea API nueva excepcionalmente, ese documento pasa a ser obligatorio. Configuracion Esperada Agregar seccion en appsettings.json o archivo equivalente: {
+tests/TramiteDiasVencimiento.Tests/RadicacionCampoFijoPolicyServiceTests.cs Documentacion tecnica obligatoria: Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/01-Resumen.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/02-Cambios-Tecnicos.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/03-Reglas-De-Configuracion.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/04-Funciones.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/05-Pruebas.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/06-Documento-Tecnico-Frontend.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/Diagramas/01-Casos-De-Uso.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/Diagramas/02-Secuencia.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/Diagramas/03-Estados.md
+Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/Diagramas/04-Clases.md No se debe crear 05-Contratos-Api.md salvo que se autorice un endpoint nuevo. Si se crea API nueva excepcionalmente, ese documento pasa a ser obligatorio. Configuracion Esperada Agregar seccion en appsettings.json o archivo equivalente: {
   "Radicacion": {
     "CamposFijos": {
       "Asunto": {
@@ -78,7 +78,7 @@ if (maxLengthFuncional.HasValue)
 } Mantener el comportamiento actual para campos no configurados. 4. AliasCamposRadicacionEntrante No duplicar logica si la politica ya resuelve alias. Si se toca este componente, hacerlo de forma incremental y con fallback al diccionario actual. Restricciones No crear tablas nuevas. No depender de BD para esta configuracion. No cambiar contratos publicos HTTP. No crear API nueva, controller nuevo ni endpoint nuevo. Si se crea controller por excepcion, debe ubicarse en DocuArchi.Api/Controllers/<Dominio>/<Componente>/ . Todo controller debe cumplir: No SQL, no repository directo, delegar a service/use case. No cambiar DTOs del request de radicacion. No cambiar nombres enviados por frontend: ASUNTO y ANEXOS_COR deben seguir siendo validos. No cambiar nombres fisicos usados por insert: Asunto y Anexos_Cor . No reemplazar la validacion fisica existente de information_schema . No permitir que configuracion funcional exceda silenciosamente la columna fisica. No modificar reglas de Remitente_Cor , Destinatario_Cor ni fecha limite en este prompt, salvo que sea estrictamente necesario para abstraer sin cambiar comportamiento. No introducir cache distribuido ni infraestructura adicional. No usar repositorios, DapperCrudEngine ni QueryOptions para leer esta configuracion porque la fuente definida es appsettings . RESTRICCIONES CRITICAS Este prompt no debe crear API nueva, controller nuevo, endpoint nuevo ni contrato HTTP nuevo. Este prompt no debe crear una UI administrativa. Este prompt no debe modificar persistencia ni migraciones SQL. Este prompt no debe crear repository nuevo. Este prompt no debe usar SQL, DapperCrudEngine ni QueryOptions . Este prompt debe registrar DI mediante extension method modular en DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs . Program.cs debe quedar limitado a una llamada de alto nivel con el patron builder.Services.Add<Modulo>(builder.Configuration) . Si se decide mover mas campos fijos a configuracion, debe hacerse con defaults que preserven exactamente los valores actuales. Si se detecta incompatibilidad entre longitud funcional y longitud fisica, no truncar datos. La validacion debe fallar de forma controlada o usar Math.Min . No registrar en logs valores capturados del usuario en campos de radicacion si pueden contener datos personales. No registrar tokens, passwords, connection strings, contenido documental, SQL sensible, rutas fisicas ni stack traces completos. No exponer datos sensibles adicionales en errores. Mantener observabilidad existente si el flujo ya la maneja: requestId , usuarioId , durationMs , errorCode y metaStatus . No introducir observabilidad nueva fuera del alcance de este prompt. Restricciones Para API Excepcional Este prompt no requiere API nueva. Si durante la implementacion se descubre que es imprescindible crear o modificar controller, detener el cambio y solicitar decision arquitectonica. Si excepcionalmente se autoriza API/controller, debe cumplir: ruta fisica canonica: DocuArchi.Api/Controllers/Radicacion/<Componente>/<Nombre>Controller.cs ; [ApiController] ; [Authorize] ; respuesta AppResponses<T> ; Swagger/OpenAPI completo; controller sin SQL y sin acceso directo a repositories; delegacion obligatoria a service/use case; errores con ErrorCatalog , ErrorDescriptor , ErrorResponseFactory , sanitizacion, requestId , UserMessage , errorCode y metadata segura; documentacion obligatoria adicional: 05-Contratos-Api.md ; diagramas actualizados en la carpeta Diagramas/ . Pruebas Obligatorias Agregar o ajustar pruebas unitarias en: tests/TramiteDiasVencimiento.Tests/ValidaDimensionCamposServiceTests.cs Casos minimos: Asunto usa maxLength configurado desde opciones. ANEXOS_COR se canoniza a Anexos_Cor . Anexos_Cor usa Math.Min(longitudFisica, longitudConfigurada) . Si configuracion no existe, se conserva default 60 . Campo no configurado mantiene longitud retornada por repositorio. Agregar prueba para el servicio de politica: RadicacionCampoFijoPolicyServiceTests.cs Validar: equivalentes case-insensitive; fallback de Asunto ; fallback de Anexos_Cor ; alias configurado; longitud invalida no rompe el flujo. Si existe prueba de PlantillaRadicacionL , agregar cobertura para que ASUNTO y ANEXOS_COR salgan con max_leng_campo desde configuracion. Documentacion De Funciones Documentar funciones, parametros, retorno y errores en XML comments para: IRadicacionCampoFijoPolicyService
 RadicacionCampoFijoPolicyService
 RadicacionCamposFijosOptions No agregar comentarios narrativos innecesarios en codigo trivial. Comando De Prueba Ejecutar pruebas focales: dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "ValidaDimensionCamposServiceTests|RadicacionCampoFijoPolicyServiceTests" Si el filtro por OR no funciona en el runner local, ejecutar por separado: dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~ValidaDimensionCamposServiceTests
-dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~RadicacionCampoFijoPolicyServiceTests Documentacion Tecnica Crear documentacion tecnica en: Docs/Architecture/Radicacion/Core/Configuracion-Campos-Fijos/ Debe explicar: fuente de configuracion; precedencia de longitud; campos iniciales soportados; como cambiar longitud sin recompilar; validaciones esperadas; limites fisicos vs limites funcionales. Documentos minimos: 01-Resumen.md
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~RadicacionCampoFijoPolicyServiceTests Documentacion Tecnica Crear documentacion tecnica en: Docs/Radicacion/Tramite/Core/Configuracion-Campos-Fijos/ Debe explicar: fuente de configuracion; precedencia de longitud; campos iniciales soportados; como cambiar longitud sin recompilar; validaciones esperadas; limites fisicos vs limites funcionales. Documentos minimos: 01-Resumen.md
 02-Cambios-Tecnicos.md
 03-Reglas-De-Configuracion.md
 04-Funciones.md
@@ -99,7 +99,7 @@ Diagramas/04-Clases.md 06-Documento-Tecnico-Frontend.md debe explicar que el fro
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -108,12 +108,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Services | implementation | repo_build | none | dotnet test focal 20/20 |
+| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | dotnet build API 0 errors |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api | openspec validate strict + architecture-review passed |
