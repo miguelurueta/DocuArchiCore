@@ -42,14 +42,39 @@ Advertencia conocida no introducida por SCRUM-340:
 NU1903: Microsoft.OpenApi 2.3.0 tiene una vulnerabilidad alta conocida.
 ```
 
-## E2E
+## E2E Real
 
-No ejecutado.
+Ejecutado contra API local real y BD real el 2026-07-17.
 
-Motivo: no existe escenario E2E especifico en `Tools/e2e-agent` para `GET /api/tramite/tramites/solicitaFechaLimiteRespuesta` y el cambio no agrega flujo UI multi-paso. La cobertura aplicada fue:
+```powershell
+$env:RUN_SCRUM340_FECHA_LIMITE_LIVE_E2E='1'
+$env:E2E_BASE_URL='http://localhost:5000'
+node --test test\scrum340FechaLimiteFechaBase.live.e2e.test.js
+```
 
-- prueba unitaria de calculo con `fechaBase`;
-- prueba unitaria de validacion de `idTipoTramite`;
-- prueba unitaria de sanitizacion de error;
-- contract tests de controller con y sin `fechaBase`;
-- build del API.
+Resultado:
+
+```text
+pass 1
+fail 0
+duration_ms 2989.5633
+```
+
+Evidencia:
+
+```text
+Tools/e2e-agent/reports/scrum-340-fecha-limite-fecha-base-live/summary.json
+```
+
+Datos reales validados:
+
+| Campo | Valor |
+|---|---|
+| `idTipoTramite` | `1` |
+| `IdPlantilla` | `67` |
+| `DiasVencimiento` | `10` |
+| `fechaBase` | `2026-07-16` |
+| feriados cargados por API | `148` |
+| sin `fechaBase` | `2026-07-31` |
+| con `fechaBase` | `2026-07-30` |
+| esperado calculado por E2E | `2026-07-30` |
