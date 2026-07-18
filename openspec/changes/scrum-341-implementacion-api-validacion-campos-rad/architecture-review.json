@@ -1,0 +1,42 @@
+{
+  "skill": "backend-architecture-review",
+  "change": "scrum-341-implementacion-api-validacion-campos-rad",
+  "issueKey": "SCRUM-341",
+  "reviewedAtUtc": "2026-07-18T19:30:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "0e830572ad61418b10d25b1454c787fdf7268327",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "RUN_SCRUM341_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum341ValidacionDinamicaRadicacion.live.e2e.test.js: PASS 2/2 against real API, JWT and MySQL data.",
+  "findings": [],
+  "checks": [
+    {
+      "name": "controller_route_authorize_appresponses",
+      "status": "passed",
+      "evidence": "PlantillaRadicacionController keeps ApiController/Authorize and exposes POST api/PlantillaRadicado/validacion-dinamica/asignar-campos returning AppResponses<T>."
+    },
+    {
+      "name": "layering",
+      "status": "passed",
+      "evidence": "The endpoint delegates to IAsignacionCamposValidacionDinamicaService; no SQL or repository calls were added to the action."
+    },
+    {
+      "name": "repository_queryoptions",
+      "status": "passed",
+      "evidence": "Repository reads use QueryOptions for rel_campos_val_radic and detalle_plantilla_radicado."
+    },
+    {
+      "name": "metadata_compatibility",
+      "status": "passed",
+      "evidence": "listaPlantilla metadata additions are additive: validacionDinamicaDestino, validacionDinamicaOrigen, idScriptOrigen."
+    },
+    {
+      "name": "docs_review",
+      "status": "passed",
+      "evidence": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- SCRUM-341: PASS with findings []."
+    }
+  ],
+  "residualRisks": [
+    "Legacy visual exception DESTINATARIO_COR -> REMITENTE_COR was documented but not hardcoded; metadata remains source of truth."
+  ]
+}
