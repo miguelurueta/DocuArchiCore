@@ -5462,6 +5462,22 @@ function Invoke-OrchestratePublish {
                 continue
             }
 
+            $impactType = ([string]$entry.impactType).ToLowerInvariant()
+            if ($impactType -in @("traceability_only", "no_code_change")) {
+                $trackedResults += $repoName
+                $repoUpdates[$repoName] = @{
+                    impact = [string]$entry.impact
+                    impactType = [string]$entry.impactType
+                    reason = [string]$entry.reason
+                    opsNew = "n/a"
+                    pr = "n/a"
+                    opsArchive = [string]$entry.opsArchive
+                    status = "tracked"
+                }
+                Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_skip" -Status "ok" -Message "Satellite repo skipped by declared impact type." -Data @{ repo = $repoName; impactType = $impactType } -Mode $Mode
+                continue
+            }
+
             $result = Invoke-OrchestratedRepoPublish -WorkspaceRoot $workspaceRoot -RepoName $repoName -ChangeName $changeName -Issue $issue -CoordinatorRepoRoot $RepoRoot -Mode $Mode
             if ($result.published) {
                 $publishedResults += $result
