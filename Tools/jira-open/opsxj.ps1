@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "validation:evidence", "archive", "orchestrate:archive", "jira-done", "doctor", "jira-pending", "prompt-review")]
+    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "validation:evidence", "archive", "orchestrate:archive", "jira-done", "doctor", "jira-pending", "prompt-review", "docs-review")]
     [string]$Command,
 
     [Parameter(Position = 1)]
@@ -226,6 +226,10 @@ function Write-CodexAgentHint {
         "prompt-review" {
             Write-Output "  - Recomendado: principal. Este comando valida texto local del prompt antes de llevarlo a Jira."
             Write-Output "  - No consulta Jira, no consulta GitHub y no modifica el prompt evaluado."
+        }
+        "docs-review" {
+            Write-Output "  - Recomendado: mini para revisar estructura y contenido de documentacion tecnica enterprise."
+            Write-Output "  - No consulta Jira, no consulta GitHub y no modifica la documentacion evaluada."
         }
         "doctor" {
             Write-Output "  - Recomendado: mini para revisar reportes, logs y contexto operativo."
@@ -2212,6 +2216,13 @@ function Invoke-Preflight {
     if ($CommandName -eq "prompt-review") {
         if ([string]::IsNullOrWhiteSpace($IssueOrChange)) {
             throw "Prompt path or SCRUM key is required for prompt-review."
+        }
+        return
+    }
+
+    if ($CommandName -eq "docs-review") {
+        if ([string]::IsNullOrWhiteSpace($IssueOrChange)) {
+            throw "Documentation folder path or SCRUM key is required for docs-review."
         }
         return
     }
@@ -5383,6 +5394,8 @@ function Invoke-OrchestrateNew {
         }
     }
 
+    Invoke-DocsReviewAdvisory -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:new" -Mode $Mode
+
     Write-Output "Orchestrated repos: $($selectedRepos -join ', ')"
     foreach ($repoName in ($selectedRepos | Where-Object { $_ -ne "DocuArchiCore" })) {
         $impactEntry = $impactPlan[$repoName]
@@ -5446,6 +5459,22 @@ function Invoke-OrchestratePublish {
 
             $repoName = [string]$entry.repo
             if ($repoName -eq "DocuArchiCore") {
+                continue
+            }
+
+            $impactType = ([string]$entry.impactType).ToLowerInvariant()
+            if ($impactType -in @("traceability_only", "no_code_change")) {
+                $trackedResults += $repoName
+                $repoUpdates[$repoName] = @{
+                    impact = [string]$entry.impact
+                    impactType = [string]$entry.impactType
+                    reason = [string]$entry.reason
+                    opsNew = "n/a"
+                    pr = "n/a"
+                    opsArchive = [string]$entry.opsArchive
+                    status = "tracked"
+                }
+                Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_skip" -Status "ok" -Message "Satellite repo skipped by declared impact type." -Data @{ repo = $repoName; impactType = $impactType } -Mode $Mode
                 continue
             }
 
@@ -6556,6 +6585,300 @@ function Invoke-PromptReview {
     }
 }
 
+function Resolve-DocsReviewInput {
+    param(
+        [string]$RepoRoot,
+        [string]$DocsInput
+    )
+
+    if ([string]::IsNullOrWhiteSpace($DocsInput)) {
+        throw "Documentation folder path or SCRUM key is required."
+    }
+
+    $trimmed = $DocsInput.Trim()
+    if ($trimmed -match "^[A-Za-z]+-\d+$") {
+        $docsRoot = Join-Path $RepoRoot "Docs"
+        if (-not (Test-Path -LiteralPath $docsRoot)) {
+            throw "Docs directory not found."
+        }
+
+        $candidates = @(Get-ChildItem -Path $docsRoot -Directory -Recurse | Where-Object {
+                $_.Name -match [regex]::Escape($trimmed)
+            })
+
+        if ($candidates.Count -eq 0) {
+            throw "No documentation folder found for '$trimmed'. Provide a documentation folder path."
+        }
+        if ($candidates.Count -gt 1) {
+            $paths = ($candidates | ForEach-Object { $_.FullName }) -join "; "
+            throw "Multiple documentation folders found for '$trimmed'. Provide an explicit path. Candidates: $paths"
+        }
+
+        return $candidates[0].FullName
+    }
+
+    $candidate = if ([System.IO.Path]::IsPathRooted($trimmed)) { $trimmed } else { Join-Path $RepoRoot $trimmed }
+    if (-not (Test-Path -LiteralPath $candidate)) {
+        throw "Documentation folder not found: $trimmed"
+    }
+    if (-not (Get-Item -LiteralPath $candidate).PSIsContainer) {
+        throw "Documentation path must be a directory: $trimmed"
+    }
+
+    return (Resolve-Path -LiteralPath $candidate).Path
+}
+
+function Write-DocsReviewReport {
+    param(
+        [string]$RepoRoot,
+        [string]$DocsPath,
+        [string]$StandardSource,
+        [object[]]$Findings
+    )
+
+    $reportDir = Join-Path $RepoRoot "Tools\jira-open\.opsxj\reports"
+    New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+    $reportPath = Join-Path $reportDir "docs-review-report.json"
+    $status = "passed"
+    if (@($Findings | Where-Object { $_.severity -eq "BLOCKER" }).Count -gt 0) {
+        $status = "failed"
+    }
+
+    $payload = [pscustomobject]@{
+        reviewedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+        docsPath = $DocsPath
+        standardSource = $StandardSource
+        reference = "Docs/GestorDocumental/AlmacenamientoDocumental/Core and Arquitectura-Final/SCRUM-250-Integracion-Frontend-AnexosRespuesta.md"
+        status = $status
+        findings = @($Findings)
+    }
+
+    $payload | ConvertTo-Json -Depth 8 | Set-Content -Path $reportPath -NoNewline
+    return $reportPath
+}
+
+function Get-DocsReviewText {
+    param(
+        [string]$DocsPath,
+        [string]$RelativePath
+    )
+
+    $path = Join-Path $DocsPath $RelativePath
+    if (-not (Test-Path -LiteralPath $path)) {
+        return ""
+    }
+
+    return Get-Content -Path $path -Raw
+}
+
+function Test-DocsReview {
+    param(
+        [string]$DocsPath
+    )
+
+    $findings = New-Object System.Collections.Generic.List[object]
+    $normalizedPath = $DocsPath.Replace("\", "/")
+
+    if ($normalizedPath -notmatch "/Docs/[^/]+/[^/]+/Core/SCRUM-[0-9]+-[^/]+$") {
+        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "DOCS_PATH_CANONICAL_REQUIRED" -Message "La carpeta tecnica no sigue la ruta enterprise Core/SCRUM." -Expected "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/" -Evidence $normalizedPath
+    }
+
+    $requiredFiles = @(
+        "01-Resumen.md",
+        "02-Modelo-De-Requerimientos.md",
+        "03-Cambios-Tecnicos.md",
+        "04-Funciones.md",
+        "05-Contratos-Api.md",
+        "06-Documento-Tecnico-Frontend.md",
+        "07-Pruebas.md",
+        "08-Observabilidad.md",
+        "09-Riesgos-Y-Compatibilidad.md",
+        "Diagramas/01-Casos-De-Uso.md",
+        "Diagramas/02-Secuencia.md",
+        "Diagramas/03-Estados.md",
+        "Diagramas/04-Clases.md"
+    )
+
+    foreach ($relative in $requiredFiles) {
+        $path = Join-Path $DocsPath $relative
+        if (-not (Test-Path -LiteralPath $path)) {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "DOCS_FILE_REQUIRED" -Message "Falta documento tecnico enterprise requerido: $relative." -Expected $relative -Evidence $null
+        }
+    }
+
+    $summary = Get-DocsReviewText -DocsPath $DocsPath -RelativePath "01-Resumen.md"
+    foreach ($required in @("SCRUM", "Objetivo", "Repos", "Endpoint")) {
+        if ($summary -notmatch "(?i)$required") {
+            Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "SUMMARY_SECTION_REQUIRED" -Message "01-Resumen.md no documenta '$required'." -Expected $required -Evidence "01-Resumen.md"
+        }
+    }
+
+    $requirements = Get-DocsReviewText -DocsPath $DocsPath -RelativePath "02-Modelo-De-Requerimientos.md"
+    foreach ($required in @("Objetivo", "Actores", "Precondiciones", "Postcondiciones", "Reglas", "Flujo", "Criterios", "Fuera De Alcance")) {
+        if ($requirements -notmatch "(?i)$required") {
+            Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "REQUIREMENTS_SECTION_REQUIRED" -Message "02-Modelo-De-Requerimientos.md no documenta '$required'." -Expected $required -Evidence "02-Modelo-De-Requerimientos.md"
+        }
+    }
+
+    $technical = Get-DocsReviewText -DocsPath $DocsPath -RelativePath "03-Cambios-Tecnicos.md"
+    if ($technical -notmatch "\|\s*Repo\s*\|\s*Ubicacion\s*\|\s*Pieza\s*\|") {
+        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "TECHNICAL_CHANGE_TABLE_REQUIRED" -Message "03-Cambios-Tecnicos.md debe iniciar con tabla enterprise de cambios por repo." -Expected "| Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |" -Evidence "03-Cambios-Tecnicos.md"
+    }
+    foreach ($required in @("Controller", "Service", "Repository", "DTO", "DI")) {
+        if ($technical -notmatch "(?i)$required") {
+            Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "TECHNICAL_LAYER_REQUIRED" -Message "03-Cambios-Tecnicos.md no documenta capa/pieza '$required'." -Expected $required -Evidence "03-Cambios-Tecnicos.md"
+        }
+    }
+
+    $functions = Get-DocsReviewText -DocsPath $DocsPath -RelativePath "04-Funciones.md"
+    foreach ($required in @("Ruta", "Firma", "Responsabilidad", "Parametros", "Retorno", "Errores", "Dependencias", "Observabilidad", "Pruebas")) {
+        if ($functions -notmatch "(?i)$required") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "FUNCTION_DETAIL_REQUIRED" -Message "04-Funciones.md debe documentar '$required' por funcion relevante." -Expected $required -Evidence "04-Funciones.md"
+        }
+    }
+
+    $contracts = Get-DocsReviewText -DocsPath $DocsPath -RelativePath "05-Contratos-Api.md"
+    foreach ($required in @("Autentic", "Claim", "Request", "Response", "Codigos HTTP", "Codigos Funcionales", "Compatibilidad", "Sanitizacion")) {
+        if ($contracts -notmatch "(?i)$required") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_CONTRACT_DETAIL_REQUIRED" -Message "05-Contratos-Api.md no documenta '$required'." -Expected $required -Evidence "05-Contratos-Api.md"
+        }
+    }
+
+    $frontend = Get-DocsReviewText -DocsPath $DocsPath -RelativePath "06-Documento-Tecnico-Frontend.md"
+    foreach ($required in @("Objetivo", "Seguridad", "Tabla De Flujo", "Request", "Response", "Estados UI", "Manejo De Errores", "Valores Que Frontend Debe Conservar", "Checklist")) {
+        if ($frontend -notmatch "(?i)$required") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "FRONTEND_ENTERPRISE_DETAIL_REQUIRED" -Message "06-Documento-Tecnico-Frontend.md no cumple el nivel enterprise tipo SCRUM-250: falta '$required'." -Expected $required -Evidence "06-Documento-Tecnico-Frontend.md"
+        }
+    }
+
+    $tests = Get-DocsReviewText -DocsPath $DocsPath -RelativePath "07-Pruebas.md"
+    foreach ($required in @("dotnet build", "dotnet test", "E2E", "Resultado", "Evidencia")) {
+        if ($tests -notmatch "(?i)$required") {
+            Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "TEST_EVIDENCE_REQUIRED" -Message "07-Pruebas.md debe incluir comando/evidencia de '$required'." -Expected $required -Evidence "07-Pruebas.md"
+        }
+    }
+
+    $observability = Get-DocsReviewText -DocsPath $DocsPath -RelativePath "08-Observabilidad.md"
+    foreach ($required in @("requestId", "fase", "error", "log")) {
+        if ($observability -notmatch "(?i)$required") {
+            Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "OBSERVABILITY_DETAIL_REQUIRED" -Message "08-Observabilidad.md no documenta '$required'." -Expected $required -Evidence "08-Observabilidad.md"
+        }
+    }
+
+    $risks = Get-DocsReviewText -DocsPath $DocsPath -RelativePath "09-Riesgos-Y-Compatibilidad.md"
+    foreach ($required in @("Compatibilidad", "Riesgos", "Rollback")) {
+        if ($risks -notmatch "(?i)$required") {
+            Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "RISKS_DETAIL_REQUIRED" -Message "09-Riesgos-Y-Compatibilidad.md no documenta '$required'." -Expected $required -Evidence "09-Riesgos-Y-Compatibilidad.md"
+        }
+    }
+
+    foreach ($diagram in @("Diagramas/01-Casos-De-Uso.md", "Diagramas/02-Secuencia.md", "Diagramas/03-Estados.md", "Diagramas/04-Clases.md")) {
+        $diagramText = Get-DocsReviewText -DocsPath $DocsPath -RelativePath $diagram
+        if ($diagramText -and $diagramText -notmatch "```mermaid|@startuml") {
+            Add-PromptReviewFinding -Findings $findings -Severity "MAJOR" -Code "DIAGRAM_RENDERABLE_REQUIRED" -Message "$diagram debe contener Mermaid o PlantUML renderizable." -Expected "```mermaid o @startuml" -Evidence $diagram
+        }
+    }
+
+    return $findings.ToArray()
+}
+
+function Invoke-DocsReview {
+    param(
+        [string]$RepoRoot,
+        [string]$DocsInput
+    )
+
+    $standardSource = "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md"
+    $standardPath = Join-Path $RepoRoot $standardSource
+
+    try {
+        if (-not (Test-Path -LiteralPath $standardPath)) {
+            $findings = @((New-PromptReviewFinding -Severity "BLOCKER" -Code "STANDARD_NOT_FOUND" -Message "Backend architecture review standard not found." -Expected $standardSource -Evidence $null))
+            $reportPath = Write-DocsReviewReport -RepoRoot $RepoRoot -DocsPath "" -StandardSource $standardSource -Findings $findings
+            Write-Output "FAIL docs-review"
+            Write-Output "Report: $reportPath"
+            exit 1
+        }
+
+        $docsPath = Resolve-DocsReviewInput -RepoRoot $RepoRoot -DocsInput $DocsInput
+        $findings = @(Test-DocsReview -DocsPath $docsPath)
+        $reportPath = Write-DocsReviewReport -RepoRoot $RepoRoot -DocsPath $docsPath -StandardSource $standardSource -Findings $findings
+        $blockers = @($findings | Where-Object { $_.severity -eq "BLOCKER" }).Count
+        $majors = @($findings | Where-Object { $_.severity -eq "MAJOR" }).Count
+
+        if ($blockers -eq 0) {
+            Write-Output "PASS docs-review"
+            Write-Output "Docs: $docsPath"
+            Write-Output "Report: $reportPath"
+            if ($majors -gt 0) {
+                Write-Output "Major findings: $majors"
+            }
+            exit 0
+        }
+
+        Write-Output "FAIL docs-review"
+        Write-Output "Docs: $docsPath"
+        Write-Output "Report: $reportPath"
+        foreach ($finding in $findings) {
+            Write-Output ("[{0}] {1}: {2}" -f $finding.severity, $finding.code, $finding.message)
+        }
+        exit 1
+    }
+    catch {
+        $reportDir = Join-Path $RepoRoot "Tools\jira-open\.opsxj\reports"
+        New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+        $reportPath = Join-Path $reportDir "docs-review-report.json"
+        [pscustomobject]@{
+            reviewedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+            docsInput = $DocsInput
+            standardSource = $standardSource
+            status = "error"
+            error = $_.Exception.Message
+        } | ConvertTo-Json -Depth 6 | Set-Content -Path $reportPath -NoNewline
+
+        Write-Output "ERROR docs-review"
+        Write-Output "Docs: $DocsInput"
+        Write-Output "Report: $reportPath"
+        Write-Output $_.Exception.Message
+        exit 2
+    }
+}
+
+function Invoke-DocsReviewAdvisory {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$FlowName,
+        [string]$Mode = "legacy"
+    )
+
+    $standardSource = "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md"
+    $standardPath = Join-Path $RepoRoot $standardSource
+
+    try {
+        if (-not (Test-Path -LiteralPath $standardPath)) {
+            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "docs_review" -Status "warning" -Message "Documentation review skipped because the enterprise standard was not found." -Data @{ standardSource = $standardSource } -Mode $Mode
+            Write-Output "Docs review skipped: standard not found."
+            return
+        }
+
+        $docsPath = Resolve-DocsReviewInput -RepoRoot $RepoRoot -DocsInput $IssueKey
+        $findings = @(Test-DocsReview -DocsPath $docsPath)
+        $reportPath = Write-DocsReviewReport -RepoRoot $RepoRoot -DocsPath $docsPath -StandardSource $standardSource -Findings $findings
+        $blockers = @($findings | Where-Object { $_.severity -eq "BLOCKER" }).Count
+        $majors = @($findings | Where-Object { $_.severity -eq "MAJOR" }).Count
+        $status = if ($blockers -gt 0) { "warning" } else { "ok" }
+        $message = if ($blockers -gt 0) { "Technical documentation review found blockers." } else { "Technical documentation review passed." }
+
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "docs_review" -Status $status -Message $message -Data @{ flow = $FlowName; docsPath = $docsPath; report = $reportPath; blockers = $blockers; majors = $majors } -Mode $Mode
+        Write-Output ("Docs review advisory: blockers={0}, majors={1}, report={2}" -f $blockers, $majors, $reportPath)
+    }
+    catch {
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "docs_review" -Status "warning" -Message "Documentation review skipped or incomplete." -Data @{ flow = $FlowName; error = $_.Exception.Message } -Mode $Mode
+        Write-Output ("Docs review advisory skipped: {0}" -f $_.Exception.Message)
+    }
+}
+
 function Get-JiraPendingJql {
     param(
         [string]$Scope
@@ -6716,6 +7039,9 @@ try {
     }
     elseif ($Command -eq "prompt-review") {
         Invoke-PromptReview -RepoRoot $repoRoot -PromptInput $IssueOrChange
+    }
+    elseif ($Command -eq "docs-review") {
+        Invoke-DocsReview -RepoRoot $repoRoot -DocsInput $IssueOrChange
     }
     elseif ($Command -eq "doctor") {
         Invoke-Doctor -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Mode $executionMode
