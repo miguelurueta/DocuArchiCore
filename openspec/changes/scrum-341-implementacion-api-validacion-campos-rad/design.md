@@ -180,6 +180,7 @@ VALIDACION_DINAMICA_UNEXPECTED No exponer: ex.Message tecnico al usuario final; 
 - `Tools/jira-open/README.md` documenta uso manual y ejecucion advisory desde `opsxj:orchestrate:new`.
 - El reporte canonico queda en `Tools/jira-open/.opsxj/reports/docs-review-report.json`.
 - La revision manual falla con exit code cuando existen blockers; la integracion en `orchestrate:new` registra warning y continua.
+- `.github/workflows/reusable-multirepo-backend-build.yml` habilita `git config --global core.longpaths true` antes del checkout en Windows para evitar fallos por rutas historicas largas de documentacion.
 
 ## PR Composition Strategy
 
