@@ -149,6 +149,14 @@ Orchestrated multi-repo archive from `DocuArchiCore`:
 npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:archive -- <ISSUE-KEY|CHANGE-NAME> -NonInteractive
 ```
 
+Review enterprise technical documentation structure against the architecture skill and Almacenamiento reference:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- <DOCS-FOLDER|ISSUE-KEY>
+```
+
+`opsxj:docs-review` is local and read-only. It validates the Core/SCRUM technical documentation shape, required files, API/frontend/test/observability sections, and renderable diagrams using `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md` plus the Almacenamiento enterprise documentation baseline. The JSON report is written to `Tools/jira-open/.opsxj/reports/docs-review-report.json`. `opsxj:orchestrate:new` runs the same review as a non-blocking advisory when it can resolve a documentation folder for the issue.
+
 Run environment diagnostics before `new/archive`:
 
 ```powershell

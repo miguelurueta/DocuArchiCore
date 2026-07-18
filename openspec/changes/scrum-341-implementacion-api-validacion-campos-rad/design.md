@@ -9,6 +9,8 @@
 - openspec/context/multi-repo-context.md
 - openspec/context/OPSXJ_BACKEND_RULES.md
 - Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Docs/GestorDocumental/AlmacenamientoDocumental/Core/
+- Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/SCRUM-250-Integracion-Frontend-AnexosRespuesta.md
 
 ## Problem Statement
 
@@ -166,12 +168,22 @@ VALIDACION_DINAMICA_UNEXPECTED No exponer: ex.Message tecnico al usuario final; 
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
+- Agregar `opsxj:docs-review` como validador local de documentacion tecnica enterprise con base en el skill arquitectonico y la documentacion de Almacenamiento.
+- Ejecutar la revision de documentacion desde `opsxj:orchestrate:new` como advisory no bloqueante para no impedir la creacion inicial cuando la carpeta tecnica aun no exista.
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-341-implementacion-api-validacion-campos-rad.
 
+## Tooling Governance Update
+
+- `Tools/jira-open/opsxj.ps1` expone el comando `docs-review`.
+- `Tools/jira-open/package.json` expone el script `opsxj:docs-review`.
+- `Tools/jira-open/README.md` documenta uso manual y ejecucion advisory desde `opsxj:orchestrate:new`.
+- El reporte canonico queda en `Tools/jira-open/.opsxj/reports/docs-review-report.json`.
+- La revision manual falla con exit code cuando existen blockers; la integracion en `orchestrate:new` registra warning y continua.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -180,12 +192,12 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: required
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | n/a | PR #440 con OpenSpec strict, docs-review PASS, build/tests/E2E reales documentados |
