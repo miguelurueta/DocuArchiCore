@@ -192,6 +192,18 @@ try {
     Assert-Equals -Actual $json.issueKey -Expected "SCRUM-9000" -Message "JSON issueKey mismatch."
     Assert-Equals -Actual $json.changeName -Expected "scrum-9000-status-command" -Message "JSON changeName mismatch."
 
+    $activeChangeRoot = Join-Path $orchestratorRoot "openspec/changes/scrum-9000-status-command"
+    $archiveChangeRoot = Join-Path $orchestratorRoot "openspec/changes/archive/2026-07-19-scrum-9000-status-command"
+    New-Item -ItemType Directory -Path (Split-Path -Parent $archiveChangeRoot) -Force | Out-Null
+    Move-Item -Path $activeChangeRoot -Destination $archiveChangeRoot
+    $archivedOutput = (& $scriptPath "orchestrate:status" "SCRUM-9000" 2>&1 | Out-String)
+    Assert-Contains -Value $archivedOutput -Expected "Lifecycle: archived"
+    Assert-Contains -Value $archivedOutput -Expected "Archive path:"
+    $archivedJsonText = (& $scriptPath "orchestrate:status" "SCRUM-9000" -Output json 2>&1 | Out-String)
+    $archivedJson = $archivedJsonText | ConvertFrom-Json
+    Assert-Equals -Actual $archivedJson.lifecycle -Expected "archived" -Message "JSON lifecycle mismatch."
+    Move-Item -Path $archiveChangeRoot -Destination $activeChangeRoot
+
     Write-ChangeArtifacts -RepoRoot $orchestratorRoot -ChangeName "scrum-9000-status-command" -IssueKey "SCRUM-9000" -CompleteStrategy -CompleteTasks -RequiredPr
     Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", ".") | Out-Null
     Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "status fixture") | Out-Null

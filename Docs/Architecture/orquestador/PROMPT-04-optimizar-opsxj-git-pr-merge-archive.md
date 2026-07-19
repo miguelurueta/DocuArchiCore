@@ -16,11 +16,33 @@
 ## Prompt
 
 ````text
+## ROL ESPERADO
+
 Actua como arquitecto senior de plataforma interna para DocuArchiCore, experto en PowerShell, Git CLI, GitHub CLI, OpenSpec, Jira, CI/CD y gobernanza multi-repo enterprise.
 
 Necesito implementar una mejora quirurgica del orquestador `opsxj` para reducir los tiempos de ejecucion observados en SCRUM-343, donde la fase Git/GitHub/PR/Merge/Archive tomo mas tiempo que el cambio de codigo y la prueba E2E real.
 
 El objetivo NO es quitar controles. El objetivo es ordenar, compactar y hacer transaccional el flujo para que los controles ocurran una sola vez, en el momento correcto y solo sobre repositorios realmente impactados.
+
+---
+
+# Restricciones criticas
+
+No crear endpoints HTTP, controllers, DTOs, models, repositories ni services de negocio para este cambio.
+
+Si durante la implementacion aparece una necesidad real de API/controller, detenerse y exigir ruta fisica canonica:
+
+```text
+DocuArchi.Api/Controllers/<Dominio>/<Componente>/
+```
+
+Todo controller futuro deberia cumplir `[ApiController]`, `[Authorize]`, `AppResponses<T>`, sin SQL directo y sin acceso directo a repositorios; debe delegar a service/use case. Si se crea API nueva, exigir Swagger/OpenAPI, `05-Contratos-Api.md`, `06-Documento-Tecnico-Frontend.md`, ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Sanitizacion, requestId, Code y UserMessage.
+
+Si durante la implementacion aparece una necesidad real de repository, detenerse y exigir DapperCrudEngine y QueryOptions.
+
+Este prompt no autoriza crear SQL, modelos de tabla ni componentes fuera de `Tools/jira-open/`.
+
+Prohibido loguear tokens, passwords, connection strings, contenido documental o SQL sensible.
 
 ---
 
@@ -456,15 +478,21 @@ listar comandos exactos para validacion real
 
 # Documentacion tecnica obligatoria
 
+Antes de crear documentacion nueva, ubicar y actualizar documentacion existente del orquestador. Si la ruta existente no es suficiente, solicitar ruta o crear carpeta SCRUM bajo la ruta enterprise indicada.
+
 Crear documentacion en:
 
 ```text
 Docs/Architecture/orquestador/
+Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
 ```
 
 Debe incluir:
 
 ```text
+01-Resumen.md
+02-Cambios-Tecnicos.md
+05-Pruebas.md
 diagnostico SCRUM-343
 flujo actual vs flujo optimizado
 diagrama de estados
@@ -474,6 +502,16 @@ reglas de public/private transaccional
 reglas de Focused Fix
 riesgos y rollback
 pruebas ejecutadas
+funciones, parametros, retorno y errores
+requestId
+usuarioId
+durationMs
+errorCode
+metaStatus
+Diagramas/01-Casos-De-Uso.md
+Diagramas/02-Secuencia.md
+Diagramas/03-Estados.md
+Diagramas/04-Clases.md
 ```
 
 ---
@@ -510,6 +548,10 @@ riesgos residuales
 estado de repos privados
 estado de Jira/OpenSpec
 ```
+
+# Entregable final
+
+El entregable final debe incluir codigo, tests, OpenSpec, documentacion enterprise, resultado de `docs-review`, resultado de pruebas focales, diagnostico de suite completa si falla, y evidencia de que no se redujo gobernanza.
 
 No cerrar el flujo si:
 

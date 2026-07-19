@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-344-actualizacion-orchestador-fjujo",
+  "issueKey": "SCRUM-344",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-19T16:40:00.0000000Z",
+  "reviewedBy": "Codex",
+  "commitSha": "9b2acc12",
+  "status": "passed",
+  "findings": [],
+  "checks": [
+    {
+      "name": "openspec_strict",
+      "command": "openspec.cmd validate scrum-344-actualizacion-orchestador-fjujo --strict",
+      "result": "passed",
+      "summary": "Change is valid."
+    },
+    {
+      "name": "docs_review",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\Tools\\jira-open\\opsxj.ps1 docs-review Docs\\Architecture\\orquestador\\Core\\SCRUM-344-optimizacion-flujo-git-pr-merge-archive",
+      "result": "passed",
+      "summary": "PASS docs-review."
+    },
+    {
+      "name": "prompt_review",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\Tools\\jira-open\\opsxj.ps1 prompt-review Docs\\Architecture\\orquestador\\PROMPT-04-optimizar-opsxj-git-pr-merge-archive.md",
+      "result": "passed",
+      "summary": "0 blockers, 0 major, 0 minor, 1 info."
+    },
+    {
+      "name": "orchestrate_status_test",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\Tools\\jira-open\\test-opsxj-orchestrate-status.ps1",
+      "result": "passed",
+      "summary": "Archived status regression passed."
+    },
+    {
+      "name": "orchestrate_archive_test",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\Tools\\jira-open\\test-opsxj-orchestrate-archive-flow.ps1",
+      "result": "passed",
+      "summary": "Archive cleanup regression passed."
+    },
+    {
+      "name": "orchestrate_publish_test",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\Tools\\jira-open\\test-opsxj-orchestrate-publish-flow.ps1",
+      "result": "passed",
+      "summary": "Publish creates satellite PR after real diff and restores temporary public repositories."
+    },
+    {
+      "name": "orchestrate_worktree_test",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\Tools\\jira-open\\test-opsxj-orchestrate-worktree-flow.ps1",
+      "result": "passed",
+      "summary": "Publish isolates busy repos, reuses managed worktrees and opens PRs only after real diffs."
+    },
+    {
+      "name": "opsxj_orchestrated_suite",
+      "command": "npm.cmd --prefix Tools/jira-open test",
+      "result": "passed",
+      "summary": "PASS: opsxj orchestrated suite completed."
+    }
+  ],
+  "residualRisks": []
+}

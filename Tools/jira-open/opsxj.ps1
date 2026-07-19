@@ -3591,16 +3591,30 @@ function Invoke-OrchestratedRepoNew {
 }
 
 function Get-OrchestratedRepoBaseRef {
-    param([string]$BaseBranch)
+    param(
+        [string]$BaseBranch,
+        [string]$ExcludeBranch
+    )
 
-    Invoke-Git -CliArgs @("show-ref", "--verify", "--quiet", "refs/remotes/origin/$BaseBranch") -IgnoreExitCode | Out-Null
-    if ($LASTEXITCODE -eq 0) {
-        return "refs/remotes/origin/$BaseBranch"
+    $candidates = New-Object System.Collections.Generic.List[string]
+    if (-not [string]::IsNullOrWhiteSpace($BaseBranch)) {
+        [void]$candidates.Add("refs/remotes/origin/$BaseBranch")
+        [void]$candidates.Add("refs/heads/$BaseBranch")
+    }
+    foreach ($fallback in @("main", "master")) {
+        [void]$candidates.Add("refs/remotes/origin/$fallback")
+        [void]$candidates.Add("refs/heads/$fallback")
     }
 
-    Invoke-Git -CliArgs @("show-ref", "--verify", "--quiet", "refs/heads/$BaseBranch") -IgnoreExitCode | Out-Null
-    if ($LASTEXITCODE -eq 0) {
-        return "refs/heads/$BaseBranch"
+    foreach ($candidate in @($candidates.ToArray() | Select-Object -Unique)) {
+        if (-not [string]::IsNullOrWhiteSpace($ExcludeBranch) -and
+            $candidate -in @("refs/heads/$ExcludeBranch", "refs/remotes/origin/$ExcludeBranch")) {
+            continue
+        }
+        Invoke-Git -CliArgs @("show-ref", "--verify", "--quiet", $candidate) -IgnoreExitCode | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+            return $candidate
+        }
     }
 
     return $BaseBranch
@@ -3627,7 +3641,7 @@ function Get-OrchestratedRepoPublishState {
         $effectiveDirty = @(Get-EffectiveDirtyLines -DirtyLines $dirtyLines)
         $hasWorkingChanges = ($effectiveDirty.Count -gt 0)
 
-        $baseRef = Get-OrchestratedRepoBaseRef -BaseBranch ([string]$repoContext.baseBranch)
+        $baseRef = Get-OrchestratedRepoBaseRef -BaseBranch ([string]$repoContext.baseBranch) -ExcludeBranch $branchName
         $committedDiff = Invoke-Git -CliArgs @("diff", "--name-only", "$baseRef...HEAD") -IgnoreExitCode
         $hasCommittedDiff = -not [string]::IsNullOrWhiteSpace($committedDiff)
 
@@ -3778,9 +3792,13 @@ function Invoke-OrchestratedRepoPublish {
             published = $true
             executionRoot = $executionRoot
             executionMode = [string]$repoExecution.mode
-            metadataPath = [string]$repoExecution.metadataPath
+                metadataPath = [string]$repoExecution.metadataPath
+                baseBranch = [string]$publishState.baseBranch
+                effectiveDirty = @($publishState.effectiveDirty)
+                hasWorkingChanges = [bool]$publishState.hasWorkingChanges
+                hasCommittedDiff = [bool]$publishState.hasCommittedDiff
+            }
         }
-    }
 
     if (-not $publishState.hasChanges) {
         return @{
@@ -4970,13 +4988,59 @@ function Get-ChangeTasksPath {
     return (Join-Path $RepoRoot ("openspec\changes\{0}\tasks.md" -f $ChangeName))
 }
 
+function Resolve-OpenSpecChangeLocation {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $activeRoot = Join-Path $RepoRoot ("openspec\changes\{0}" -f $ChangeName)
+    if (Test-Path -LiteralPath $activeRoot) {
+        return [pscustomobject]@{
+            changeRoot = $activeRoot
+            lifecycle = "active"
+            archivePath = ""
+        }
+    }
+
+    $archiveRoot = Join-Path $RepoRoot "openspec\changes\archive"
+    if (Test-Path -LiteralPath $archiveRoot) {
+        $matches = @(Get-ChildItem -LiteralPath $archiveRoot -Directory -ErrorAction SilentlyContinue | Where-Object {
+                $_.Name -like "*-$ChangeName"
+            } | Sort-Object Name -Descending)
+        if ($matches.Count -gt 0) {
+            return [pscustomobject]@{
+                changeRoot = $matches[0].FullName
+                lifecycle = "archived"
+                archivePath = $matches[0].FullName
+            }
+        }
+    }
+
+    return [pscustomobject]@{
+        changeRoot = $activeRoot
+        lifecycle = "missing"
+        archivePath = ""
+    }
+}
+
+function Get-ChangeTasksPathForRead {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $location = Resolve-OpenSpecChangeLocation -RepoRoot $RepoRoot -ChangeName $ChangeName
+    return (Join-Path $location.changeRoot "tasks.md")
+}
+
 function Get-OpenSpecPendingTasks {
     param(
         [string]$RepoRoot,
         [string]$ChangeName
     )
 
-    $tasksPath = Get-ChangeTasksPath -RepoRoot $RepoRoot -ChangeName $ChangeName
+    $tasksPath = Get-ChangeTasksPathForRead -RepoRoot $RepoRoot -ChangeName $ChangeName
     if (-not (Test-Path -LiteralPath $tasksPath)) {
         throw "tasks.md not found for change '$ChangeName' at '$tasksPath'."
     }
@@ -5004,6 +5068,46 @@ function Test-BoolText {
         "on" { return $true }
         default { return $false }
     }
+}
+
+function New-OpsxjTimingContext {
+    return [pscustomobject]@{
+        startedUtc = (Get-Date).ToUniversalTime()
+        phases = [ordered]@{}
+    }
+}
+
+function Add-OpsxjTimingPhase {
+    param(
+        [object]$Timing,
+        [string]$Name,
+        [datetime]$StartedUtc
+    )
+
+    if ($null -eq $Timing -or [string]::IsNullOrWhiteSpace($Name)) { return }
+    $elapsed = [int64]([datetime]::UtcNow - $StartedUtc).TotalMilliseconds
+    $Timing.phases[$Name] = $elapsed
+}
+
+function Complete-OpsxjTiming {
+    param(
+        [object]$Timing,
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$FlowName,
+        [string]$Mode = "legacy"
+    )
+
+    if ($null -eq $Timing) { return }
+    $Timing.phases["totalMs"] = [int64]([datetime]::UtcNow - [datetime]$Timing.startedUtc).TotalMilliseconds
+
+    Write-Output "Timing summary"
+    foreach ($key in @($Timing.phases.Keys)) {
+        $ms = [int64]$Timing.phases[$key]
+        Write-Output ("- {0}: {1:n1}s" -f $key, ($ms / 1000.0))
+    }
+
+    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "timing_summary" -Status "ok" -Message ("Timing summary for {0}." -f $FlowName) -Data @{ flow = $FlowName; phases = $Timing.phases } -Mode $Mode
 }
 
 function Assert-TasksCompletedForFlow {
@@ -5419,6 +5523,8 @@ function Invoke-OrchestratePublish {
         throw "opsxj:orchestrate:publish must run from the DocuArchiCore orchestrator repository."
     }
 
+    $timing = New-OpsxjTimingContext
+    $phaseStarted = [datetime]::UtcNow
     $workspaceRoot = Get-OrchestratorWorkspaceRoot -RepoRoot $RepoRoot
     $issue = Get-JiraIssueData -IssueKey $IssueKey.ToUpperInvariant()
     $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $issue.key
@@ -5433,11 +5539,14 @@ function Invoke-OrchestratePublish {
     if ($RequireValidationEvidence) {
         Assert-ValidationEvidenceGate -RepoRoot $RepoRoot -IssueKey $issue.key -ChangeName $changeName -Composition $composition -Mode $Mode
     }
+    Add-OpsxjTimingPhase -Timing $timing -Name "preflightMs" -StartedUtc $phaseStarted
 
+    $phaseStarted = [datetime]::UtcNow
     $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
     if ($entries.Count -eq 0) {
         throw "sync.md does not contain impacted repos for '$changeName'."
     }
+    Add-OpsxjTimingPhase -Timing $timing -Name "impactDetectionMs" -StartedUtc $phaseStarted
 
     $visibilityRepos = @()
     $visibilityOpened = $false
@@ -5448,9 +5557,12 @@ function Invoke-OrchestratePublish {
 
     try {
         if ($TemporaryPublicRepos) {
+            $phaseStarted = [datetime]::UtcNow
             Invoke-TemporaryRepositoryVisibility -RepoRoot $RepoRoot -Visibility "public" -Repos $visibilityRepos -IssueKey $issue.key -Mode $Mode
+            Add-OpsxjTimingPhase -Timing $timing -Name "publicPrivateOpenMs" -StartedUtc $phaseStarted
         }
 
+        $phaseStarted = [datetime]::UtcNow
         $repoUpdates = @{}
         $publishedResults = @()
         $trackedResults = @()
@@ -5463,7 +5575,7 @@ function Invoke-OrchestratePublish {
             }
 
             $impactType = ([string]$entry.impactType).ToLowerInvariant()
-            if ($impactType -in @("traceability_only", "no_code_change")) {
+            if ($impactType -eq "no_code_change") {
                 $trackedResults += $repoName
                 $repoUpdates[$repoName] = @{
                     impact = [string]$entry.impact
@@ -5504,6 +5616,7 @@ function Invoke-OrchestratePublish {
                     status = "tracked"
                 }
                 Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_skip" -Status "ok" -Message "Satellite repo kept as traceability only because no diff was detected." -Data @{ repo = $repoName; executionMode = [string]$result.executionMode; executionRoot = [string]$result.executionRoot } -Mode $Mode
+                Write-Output ("Satellite repo no diff diagnostic [{0}]: mode={1}; root={2}; base={3}; working={4}; committed={5}" -f $repoName, [string]$result.executionMode, [string]$result.executionRoot, [string]$result.baseBranch, [bool]$result.hasWorkingChanges, [bool]$result.hasCommittedDiff)
             }
         }
 
@@ -5539,11 +5652,15 @@ function Invoke-OrchestratePublish {
         foreach ($repoName in $trackedResults) {
             Write-Output ("Satellite repo tracked without PR [{0}]: no diff detected" -f $repoName)
         }
+        Add-OpsxjTimingPhase -Timing $timing -Name "publishMs" -StartedUtc $phaseStarted
     }
     finally {
         if ($visibilityOpened) {
+            $phaseStarted = [datetime]::UtcNow
             Invoke-TemporaryRepositoryVisibility -RepoRoot $RepoRoot -Visibility "private" -Repos $visibilityRepos -IssueKey $issue.key -Mode $Mode
+            Add-OpsxjTimingPhase -Timing $timing -Name "publicPrivateCloseMs" -StartedUtc $phaseStarted
         }
+        Complete-OpsxjTiming -Timing $timing -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:publish" -Mode $Mode
     }
 }
 
@@ -5623,6 +5740,18 @@ function Invoke-OrchestrateStatus {
         catch {
             $changeName = ""
         }
+        if ([string]::IsNullOrWhiteSpace($changeName)) {
+            $archiveRoot = Join-Path $RepoRoot "openspec\changes\archive"
+            $issueSlug = To-KebabCase $issueKey
+            if (Test-Path -LiteralPath $archiveRoot) {
+                $archivedMatches = @(Get-ChildItem -LiteralPath $archiveRoot -Directory -ErrorAction SilentlyContinue | Where-Object {
+                        $_.Name -like "*-$issueSlug-*"
+                    } | Sort-Object Name -Descending)
+                if ($archivedMatches.Count -gt 0 -and $archivedMatches[0].Name -match "^\d{4}-\d{2}-\d{2}-(?<change>.+)$") {
+                    $changeName = $Matches["change"]
+                }
+            }
+        }
     }
 
     $checks = New-Object System.Collections.Generic.List[object]
@@ -5658,7 +5787,9 @@ function Invoke-OrchestrateStatus {
         $issueKey = Get-IssueKeyFromChangeName -ChangeName $changeName
     }
 
-    $changeRoot = Join-Path $RepoRoot ("openspec\changes\{0}" -f $changeName)
+    $changeLocation = Resolve-OpenSpecChangeLocation -RepoRoot $RepoRoot -ChangeName $changeName
+    $changeRoot = [string]$changeLocation.changeRoot
+    $changeLifecycle = [string]$changeLocation.lifecycle
     $requiredArtifacts = @(
         @{ id = "proposal"; path = Join-Path $changeRoot "proposal.md" },
         @{ id = "design"; path = Join-Path $changeRoot "design.md" },
@@ -5828,6 +5959,8 @@ function Invoke-OrchestrateStatus {
     $result = [pscustomobject]@{
         issueKey = $issueKey
         changeName = $changeName
+        lifecycle = $changeLifecycle
+        archivePath = [string]$changeLocation.archivePath
         status = $globalStatus
         nextAction = $nextAction
         checks = @($checks.ToArray())
@@ -5842,6 +5975,10 @@ function Invoke-OrchestrateStatus {
 
     Write-Output ("OPSXJ Orchestrated Status: {0}" -f $issueKey)
     Write-Output ("Change: {0}" -f $changeName)
+    Write-Output ("Lifecycle: {0}" -f $changeLifecycle)
+    if ($changeLifecycle -eq "archived") {
+        Write-Output ("Archive path: {0}" -f [string]$changeLocation.archivePath)
+    }
     Write-Output ("Status: {0}" -f $globalStatus)
     Write-Output ("Next action: {0}" -f $nextAction)
     Write-Output ""
@@ -6070,6 +6207,11 @@ function Invoke-Archive {
     try {
         Invoke-OpenSpec -RepoRoot $RepoRoot -CliArgs $args
         Write-Output "Archived change: $changeName"
+        $changePath = Join-Path $RepoRoot "openspec\\changes\\$changeName"
+        if (Test-Path -LiteralPath $changePath) {
+            Remove-Item -LiteralPath $changePath -Recurse -Force
+            Write-Output "Active change directory removed after archive: openspec/changes/$changeName"
+        }
         Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "archive_local" -Status "ok" -Message "OpenSpec archive completed." -Data @{ change = $changeName } -Mode $Mode
     }
     catch {
@@ -6123,6 +6265,8 @@ function Invoke-OrchestrateArchive {
         throw "Policy enforced: -SkipJira is not allowed in opsxj:orchestrate:archive."
     }
 
+    $timing = New-OpsxjTimingContext
+    $phaseStarted = [datetime]::UtcNow
     $issueKey = if ($IssueOrChange -match "^[A-Za-z]+-\d+$") { $IssueOrChange.ToUpperInvariant() } else { $null }
     $changeName = $IssueOrChange
     if ($IssueOrChange -match "^[A-Za-z]+-\d+$") {
@@ -6137,19 +6281,24 @@ function Invoke-OrchestrateArchive {
     Assert-PrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -Stage "archive" | Out-Null
     Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issueKey -FlowName "opsxj:orchestrate:archive" -GuardMode "strict" -Required -Mode $Mode | Out-Null
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_archive_start" -Status "ok" -Message "Orchestrated archive flow started." -Data @{ change = $changeName } -Mode $Mode
+    Add-OpsxjTimingPhase -Timing $timing -Name "preflightMs" -StartedUtc $phaseStarted
 
     try {
         try {
+            $phaseStarted = [datetime]::UtcNow
             $readyRepos = @(Assert-OrchestratedReposReadyForArchive -RepoRoot $RepoRoot -ChangeName $changeName)
             Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_merge_validation" -Status "ok" -Message "All orchestrated repos validated as merged." -Data @{ change = $changeName; repos = @($readyRepos) } -Mode $Mode
+            Add-OpsxjTimingPhase -Timing $timing -Name "mergeMs" -StartedUtc $phaseStarted
         }
         catch {
             Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_merge_validation" -Status "error" -Message "Orchestrated merge validation failed." -Data @{ change = $changeName; error = $_.Exception.Message } -Mode $Mode
             throw
         }
 
+        $phaseStarted = [datetime]::UtcNow
         $preCleanup = Remove-OrchestratedIssueArtifacts -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeName $changeName
         Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_cleanup_pre" -Status "ok" -Message "Pre-archive orchestrated artifacts cleanup executed after preflight validation." -Data $preCleanup -Mode $Mode
+        Add-OpsxjTimingPhase -Timing $timing -Name "cleanupPreMs" -StartedUtc $phaseStarted
 
         $repoUpdates = @{}
         foreach ($repo in $readyRepos) {
@@ -6171,21 +6320,28 @@ function Invoke-OrchestrateArchive {
             Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_sync_update" -Status "ok" -Message "sync.md updated before archive." -Data @{ change = $changeName } -Mode $Mode
         }
 
+        $phaseStarted = [datetime]::UtcNow
         Invoke-Archive -RepoRoot $RepoRoot -IssueOrChange $changeName -Yes:$Yes -SkipSpecs:$SkipSpecs -NoValidate:$NoValidate -SkipJira:$SkipJira -ForceIncompleteTasks:$ForceIncompleteTasks -Mode $Mode
+        Add-OpsxjTimingPhase -Timing $timing -Name "archiveMs" -StartedUtc $phaseStarted
 
         if (Test-IsArchiveCloseoutPrEnabled) {
+            $phaseStarted = [datetime]::UtcNow
             $finalizeResult = Finalize-OrchestratorArchiveToMain -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode
             Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_archive_finalize_main" -Status "ok" -Message "Archive closeout to main evaluated." -Data $finalizeResult -Mode $Mode
             if ([bool]$finalizeResult.finalized) {
                 Write-Output ("Archive closeout merged into main: {0}" -f [string]$finalizeResult.url)
             }
+            Add-OpsxjTimingPhase -Timing $timing -Name "finalizeMs" -StartedUtc $phaseStarted
         }
         else {
             Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_archive_finalize_main" -Status "skipped" -Message "Archive closeout PR disabled by default to avoid reopening already archived changes." -Data @{ enabled = $false } -Mode $Mode
         }
     }
     finally {
+        Complete-OpsxjTiming -Timing $timing -RepoRoot $RepoRoot -IssueKey $issueKey -FlowName "opsxj:orchestrate:archive" -Mode $Mode
+        $phaseStarted = [datetime]::UtcNow
         $postCleanup = Remove-OrchestratedIssueArtifacts -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeName $changeName
+        Add-OpsxjTimingPhase -Timing $timing -Name "cleanupMs" -StartedUtc $phaseStarted
         Write-Output ("Orchestrated cleanup completed: worktrees={0}, metadata={1}, logs={2}, locks={3}" -f $postCleanup.worktreesRemoved, $postCleanup.metadataRemoved, $postCleanup.logsRemoved, $postCleanup.locksRemoved)
     }
 }
