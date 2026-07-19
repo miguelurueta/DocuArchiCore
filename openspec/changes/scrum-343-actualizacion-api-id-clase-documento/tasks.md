@@ -50,5 +50,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Pendiente.
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Pendiente.
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Ejecutado con `-TemporaryPublicRepos -ForceIncompleteTasks`; OpenSpec valido, PR backend detectado `https://github.com/miguelurueta/MiApp.Services/pull/236`, repos trazabilidad sin diff no generaron PR vacio y la visibilidad fue restaurada a `PRIVATE`.
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Entrega preparada con PR coordinador `https://github.com/miguelurueta/DocuArchiCore/pull/441`, PR backend `https://github.com/miguelurueta/MiApp.Services/pull/236`, E2E real PASS y documentacion tecnica en `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-343-resolved-expediente-id-clase-documento/`.
