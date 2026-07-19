@@ -327,7 +327,7 @@ Restricciones de documentacion:
 - Actualizar la documentacion tecnica en:
 
 ```text
-Docs/Architecture/Almacenamiento/CabinetIndexProviders/Tickets/SCRUMCORE-[ID]-resolved-expediente-id-clase-documento/
+Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-343-resolved-expediente-id-clase-documento/
 ```
 
 - La carpeta tecnica debe incluir como minimo:

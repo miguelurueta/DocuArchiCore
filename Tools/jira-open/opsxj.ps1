@@ -6350,11 +6350,11 @@ function Test-PromptReview {
     }
 
     if ($text -match "(?i)((?<!blocker si )permite|permitir|sugiere)\s+(documentos?|archivos?)\s+en\s+ra[ií]z|Docs[\\/]+[^\\/]+\.(md|txt)") {
-        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "ROOT_DOCS_FORBIDDEN" -Message "El prompt permite o sugiere documentos en raiz." -Expected "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/ o Docs/Architecture/Core/<Tema>/." -Evidence $Matches[0]
+        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "ROOT_DOCS_FORBIDDEN" -Message "El prompt permite o sugiere documentos en raiz." -Expected "Docs/<Dominio>/<Componente>[/<Subcomponente>]/Core/SCRUM-000-resumen-del-asunto/ o Docs/Architecture/Core/<Tema>/." -Evidence $Matches[0]
     }
 
-    if ($text -notmatch "(?i)Docs[\\/]+<Dominio>[\\/]+<Componente>[\\/]+Core[\\/]+SCRUM-000-resumen-del-asunto|Docs[\\/]+Architecture[\\/]+Core[\\/]+Opsxj[\\/]+SCRUM-\[ID\]-prompt-review-before-jira") {
-        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "DOCS_REQUIRED" -Message "Falta ruta obligatoria de documentacion tecnica." -Expected "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/" -Evidence $null
+    if ($text -notmatch "(?i)Docs[\\/]+<Dominio>[\\/]+<Componente>([\\/]+<Subcomponente>)?[\\/]+Core[\\/]+SCRUM-000-resumen-del-asunto|Docs[\\/]+Architecture[\\/]+Core[\\/]+Opsxj[\\/]+SCRUM-\[ID\]-prompt-review-before-jira") {
+        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "DOCS_REQUIRED" -Message "Falta ruta obligatoria de documentacion tecnica." -Expected "Docs/<Dominio>/<Componente>[/<Subcomponente>]/Core/SCRUM-000-resumen-del-asunto/" -Evidence $null
     }
 
     foreach ($docName in @("01-Resumen.md", "02-Cambios-Tecnicos.md", "05-Pruebas.md")) {
@@ -6679,8 +6679,8 @@ function Test-DocsReview {
     $findings = New-Object System.Collections.Generic.List[object]
     $normalizedPath = $DocsPath.Replace("\", "/")
 
-    if ($normalizedPath -notmatch "/Docs/[^/]+/[^/]+/Core/SCRUM-[0-9]+-[^/]+$") {
-        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "DOCS_PATH_CANONICAL_REQUIRED" -Message "La carpeta tecnica no sigue la ruta enterprise Core/SCRUM." -Expected "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/" -Evidence $normalizedPath
+    if ($normalizedPath -notmatch "/Docs/[^/]+/[^/]+(/[^/]+)?/Core/SCRUM-[0-9]+-[^/]+$") {
+        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "DOCS_PATH_CANONICAL_REQUIRED" -Message "La carpeta tecnica no sigue la ruta enterprise Core/SCRUM." -Expected "Docs/<Dominio>/<Componente>[/<Subcomponente>]/Core/SCRUM-000-resumen-del-asunto/" -Evidence $normalizedPath
     }
 
     $requiredFiles = @(

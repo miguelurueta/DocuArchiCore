@@ -9,6 +9,7 @@
 - openspec/context/multi-repo-context.md
 - openspec/context/OPSXJ_BACKEND_RULES.md
 - Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-343-resolved-expediente-id-clase-documento/
 
 ## Problem Statement
 
@@ -134,7 +135,7 @@ SQL sensible ━━━━━━━━━━━━━━━━━━━━━━�
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_independent
 
 Allowed values:
 - docs_only
@@ -143,12 +144,13 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/441
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Services | implementation | repo_build | none | dotnet build MiApp.Services, focused E2E gate documented |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services | openspec validate, prompt-review PASS, docs-review PASS, focused E2E gate documented |

@@ -1,20 +1,23 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+El flujo real de Gestion Respuesta/Workflow adjuntando anexos en gabinete `CORRESPO` falla en almacenamiento cuando el provider `RADICACION` resuelve `IdExpediente` pero no resuelve `IdClaseDocumento`.
+
+El payload cliente no envia `Expediente`; el backend aplica internamente el expediente resuelto por CabinetIndex y luego `ExpedienteUnidadRulesValidator` rechaza el command con `EXP_CLASE_REQUIRED`.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-343.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Completar `StorageExpediente.IdClaseDocumento` desde `StorageTrd.IdTipoDocumento` como fallback backend cuando un provider resuelve `IdExpediente` sin clase documental.
+- Mantener prioridad: request explicito, provider, TRD frontend como ultimo fallback.
+- Agregar observabilidad del fallback con `requestId`, `usuarioId`, provider, gabinete, expediente, clase y source.
+- Validar con build focal y E2E real usando el fixture `gestion-respuesta-anexo-correspo-2600466700021`.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-343: Inicio de cambio OpenSpec originado en Jira issue SCRUM-343.
+- jira-scrum-343: Completitud de expediente resuelto por provider CabinetIndex para almacenamiento.
 
 ### Modified Capabilities
-- None.
+- almacenamiento-cabinet-index-provider: fallback backend de `IdClaseDocumento` desde TRD cuando provider resuelve expediente incompleto.
 
 ## Impact
 
@@ -22,3 +25,5 @@ Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reduci
 - OpenSpec change path: openspec/changes/scrum-343-actualizacion-api-id-clase-documento/
 - Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
 - Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Backend implementation: `MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs`
+- No controller, DTO, repository, model or frontend contract changes are required.
