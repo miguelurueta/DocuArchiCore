@@ -152,6 +152,16 @@ Archivos, pruebas, reporte y riesgos.
     Assert-ExitCode -Actual $valid.exitCode -Expected 0 -Context "valid enterprise prompt" -Output $valid.output
     Assert-Contains -Value $valid.output -Expected "PASS prompt-review"
 
+    $validSubcomponentPrompt = $validPrompt.Replace(
+        "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/",
+        "Docs/<Dominio>/<Componente>/<Subcomponente>/Core/SCRUM-000-resumen-del-asunto/"
+    )
+    $validSubcomponentPath = Join-Path $promptDir "PROMPT-valid-subcomponent-docs.md"
+    Write-Prompt -Path $validSubcomponentPath -Content $validSubcomponentPrompt
+    $validSubcomponent = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-valid-subcomponent-docs.md"
+    Assert-ExitCode -Actual $validSubcomponent.exitCode -Expected 0 -Context "valid enterprise prompt with subcomponent documentation path" -Output $validSubcomponent.output
+    Assert-Contains -Value $validSubcomponent.output -Expected "PASS prompt-review"
+
     $missingRolePath = Join-Path $promptDir "PROMPT-missing-role.md"
     Write-Prompt -Path $missingRolePath -Content "## CONTEXTO`nPrompt incompleto."
     $missingRole = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-missing-role.md"

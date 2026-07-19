@@ -1,0 +1,64 @@
+{
+  "runId": "gestion-respuesta-anexo-correspo-2600466700021",
+  "flow": "auto",
+  "mode": "manual-business-input",
+  "target": "almacenamiento",
+  "notes": [
+    "E2E real de regresion para anexo de Gestion Respuesta en CORRESPO.",
+    "Usa los datos reportados por front: radicado 2600466700021, IdRespuestaRadicado 672, IdTareaWorkflow 951, IdRutaWorkflow 9, IdTipoDocumento 70.",
+    "No envia bloque Expediente desde el request; valida que el backend/provider resuelva la clase documental sin requerir dato adicional del front.",
+    "RutaTemporalId y ArchivoTemporalId se reemplazan por los valores reales creados por el flujo de upload temporal."
+  ],
+  "requestDefaults": {
+    "NombreOriginal": "adenda-no-3-inv-pub-063-2026-gestion-documental-cronograma (1).pdf",
+    "TamanoBytes": 231,
+    "Extension": ".pdf",
+    "HashSha256Esperado": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+    "NumeroChunks": 1,
+    "NombreGabinete": "CORRESPO",
+    "RutaTemporalId": "{{rutaTemporalId}}",
+    "NombreDocumento": "Anexo workflow respuesta 2600466700021",
+    "RequestId": "documental-93a96ef2-28b0-426e-a977-8b0f449d8e38-{{rutaTemporalId}}",
+    "Documentos": [
+      {
+        "IdDocumento": "wf-anexo-documental-93a96ef2-28b0-426e-a977-8b0f449d8e38",
+        "ArchivoTemporalId": "{{archivoTemporalId}}",
+        "NombreOriginal": "adenda-no-3-inv-pub-063-2026-gestion-documental-cronograma (1).pdf",
+        "Extension": ".pdf",
+        "NumeroPaginas": 1
+      }
+    ],
+    "Inventario": {
+      "IdUsuarioGestion": 136,
+      "IdEmpresa": 2,
+      "Radicado": "2600466700021",
+      "FechaElaboracion": "2026-07-18"
+    },
+    "Trd": {
+      "IdTipoDocumento": 70,
+      "NombreTipoDocumento": "Anexos Tutela"
+    },
+    "Workflow": {
+      "IdTareaWorkflow": 951,
+      "IdRutaWorkflow": 9
+    },
+    "CabinetIndexSeed": {
+      "SourceModule": "RADICACION",
+      "ProviderKey": "RADICACION",
+      "Version": "1.0.0",
+      "Payload": {
+        "ModoResolucion": "RespuestaRadicado",
+        "ProveedorExterno": null,
+        "RadicadoExterno": null,
+        "MatriculaSII": null
+      }
+    },
+    "AnexoRespuesta": {
+      "IdRespuestaRadicado": 672,
+      "NombreArchivo": "adenda-no-3-inv-pub-063-2026-gestion-documental-cronograma (1).pdf",
+      "TipoAdjunto": "respuesta",
+      "Observacion": "Anexo cargado desde workflow"
+    }
+  },
+  "payloadOverrides": {}
+}
