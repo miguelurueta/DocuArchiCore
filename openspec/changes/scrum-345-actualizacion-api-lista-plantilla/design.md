@@ -68,7 +68,7 @@ Docs/Radicacion/Validacion/Core/SCRUM-000-plantilla-default-radicacion/ La ruta 
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -77,12 +77,15 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: yes
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO publico compila y queda disponible para API/Services |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.DTOs | Service compila y mantiene dependencia hacia repository existente |
+| 3 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | Endpoint y DI compilan sin tocar Program.cs |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Services, DocuArchi.Api | OpenSpec, docs, tests focales, Swagger y E2E live pasan |
