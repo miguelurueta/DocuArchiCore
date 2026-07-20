@@ -75,7 +75,7 @@ pl-radicacion-spe-REMITENTE_COR Para campos destino dinamicos, preferir convenci
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -84,12 +84,12 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | E2E live + OpenSpec + docs-review | SCRUM-341 implementation available in backend satellite repos | openspec validate + build/tests/E2E evidence |
