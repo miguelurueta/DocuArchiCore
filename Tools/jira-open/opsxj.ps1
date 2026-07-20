@@ -5828,6 +5828,9 @@ function Invoke-OrchestrateStatus {
     if ($reviewConfirmed) {
         [void]$checks.Add((New-OrchestrateStatusCheck -Id "openspec_review" -Status "PASS" -Message ("OpenSpec review confirmed by {0}." -f $reviewedBy) -Blocking $false))
     }
+    elseif ($changeLifecycle -eq "archived") {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "openspec_review" -Status "PASS" -Message "OpenSpec review confirmation is not required for archived status." -Blocking $false))
+    }
     else {
         [void]$checks.Add((New-OrchestrateStatusCheck -Id "openspec_review" -Status "FAIL" -Message "OpenSpec review confirmation is missing." -Blocking $true))
         [void]$blockers.Add("OpenSpec review confirmation is missing.")
@@ -5836,6 +5839,10 @@ function Invoke-OrchestrateStatus {
     $compositionStatus = Get-PrCompositionStrategyStatus -RepoRoot $RepoRoot -ChangeName $changeName
     if ($compositionStatus.valid) {
         [void]$checks.Add((New-OrchestrateStatusCheck -Id "pr_composition_strategy" -Status "PASS" -Message ("Strategy: {0}" -f [string]$compositionStatus.strategy.strategy) -Blocking $false))
+    }
+    elseif ($changeLifecycle -eq "archived") {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "pr_composition_strategy" -Status "WARN" -Message ("Archived change does not require active PR Composition Strategy gate. {0}" -f ($compositionStatus.errors -join " ")) -Blocking $false))
+        [void]$warnings.Add("Archived change has no active PR Composition Strategy gate.")
     }
     else {
         [void]$checks.Add((New-OrchestrateStatusCheck -Id "pr_composition_strategy" -Status "FAIL" -Message ($compositionStatus.errors -join " ") -Blocking $true))
@@ -5908,7 +5915,10 @@ function Invoke-OrchestrateStatus {
     }
 
     $unmergedRequired = @($requiredPrs | Where-Object { -not [bool]$_.merged })
-    if ($requiredPrs.Count -gt 0 -and $unmergedRequired.Count -eq 0) {
+    if ($changeLifecycle -eq "archived") {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "required_prs" -Status "PASS" -Message "Archived change already passed PR/archive merge gates." -Blocking $false))
+    }
+    elseif ($requiredPrs.Count -gt 0 -and $unmergedRequired.Count -eq 0) {
         [void]$checks.Add((New-OrchestrateStatusCheck -Id "required_prs" -Status "PASS" -Message "Required implementation PRs are merged." -Blocking $false))
     }
     elseif ($requiredPrs.Count -gt 0) {
@@ -5919,7 +5929,10 @@ function Invoke-OrchestrateStatus {
     }
 
     $nextAction = ""
-    if ($missingArtifacts.Count -gt 0) {
+    if ($changeLifecycle -eq "archived") {
+        $nextAction = "Cambio archivado; no hay accion pendiente."
+    }
+    elseif ($missingArtifacts.Count -gt 0) {
         $nextAction = "Completar artefactos OpenSpec faltantes."
     }
     elseif (-not $compositionStatus.valid) {
