@@ -299,6 +299,8 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             Assert-Contains -Value $publishRun -Expected "Satellite PR created [MiApp.Services]"
             Assert-Contains -Value $publishRun -Expected "Temporary repository visibility [public]"
             Assert-Contains -Value $publishRun -Expected "Temporary repository visibility [private]"
+            Assert-Contains -Value $publishRun -Expected "Timing summary"
+            Assert-Contains -Value $publishRun -Expected "publishMs"
 
             $syncPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/sync.md"
             $syncText = Get-Content -Path $syncPath -Raw

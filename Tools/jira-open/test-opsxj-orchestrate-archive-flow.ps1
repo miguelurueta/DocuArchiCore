@@ -70,7 +70,14 @@ try {
     New-Item -ItemType Directory -Path $fakeBin -Force | Out-Null
 
     Copy-Item -Path (Join-Path $PSScriptRoot "opsxj.ps1") -Destination (Join-Path $toolDir "opsxj.ps1") -Force
-    Set-Content -Path (Join-Path $fakeBin "openspec.cmd") -Value "@echo off`r`nexit /b 0" -NoNewline
+    Set-Content -Path (Join-Path $fakeBin "openspec.cmd") -Value @'
+@echo off
+if /I "%1"=="archive" (
+  if not exist "openspec\changes\archive" mkdir "openspec\changes\archive"
+  xcopy "openspec\changes\%2" "openspec\changes\archive\2026-03-24-%2" /E /I /Q /Y >nul
+)
+exit /b 0
+'@ -NoNewline
 
     Set-Content -Path (Join-Path $orchestratorRoot "README.md") -Value "orchestrator repo" -NoNewline
     Set-Content -Path (Join-Path $orchestratorRoot "openspec/changes/$changeName/.openspec.yaml") -Value "schema: spec-driven`ncreated: 2026-03-24" -NoNewline
@@ -261,6 +268,15 @@ PR Plan:
         $output = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive 2>&1 | Out-String)
         Assert-Contains -Value $output -Expected "Archived change: $changeName"
         Assert-Contains -Value $output -Expected "Jira issue transitioned: $issueKey -> Done"
+        Assert-Contains -Value $output -Expected "Timing summary"
+
+        if (Test-Path (Join-Path $orchestratorRoot "openspec/changes/$changeName")) {
+            throw "Active change directory should not remain after archive."
+        }
+        $archiveMatches = @(Get-ChildItem -Path (Join-Path $orchestratorRoot "openspec/changes/archive") -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "*-$changeName" })
+        if ($archiveMatches.Count -ne 1) {
+            throw "Expected exactly one archived change directory for $changeName. Actual: $($archiveMatches.Count)."
+        }
 
         if (Test-Path $worktreePath) {
             throw "Managed worktree should have been cleaned: $worktreePath"
