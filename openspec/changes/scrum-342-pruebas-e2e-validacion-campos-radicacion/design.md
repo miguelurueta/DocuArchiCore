@@ -92,4 +92,4 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | final_integration | E2E live + OpenSpec + docs-review | SCRUM-341 implementation available in backend satellite repos | openspec validate + build/tests/E2E evidence |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | SCRUM-341 implementation available in backend satellite repos | openspec validate + build/tests/E2E evidence |
