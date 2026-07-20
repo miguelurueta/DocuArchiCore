@@ -1,0 +1,89 @@
+{
+  "issueKey": "SCRUM-345",
+  "change": "scrum-345-actualizacion-api-lista-plantilla",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "commitSha": "ca45a5d088e197da9fd79a8f673951d42c07a2d7",
+  "status": "passed",
+  "headCommitAtReview": "ca45a5d088e197da9fd79a8f673951d42c07a2d7",
+  "reviewedAtUtc": "2026-07-20T23:10:00Z",
+  "standard": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "verdict": "approved_with_observations",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-345-plantilla-default-radicacion-live/summary.json",
+  "scope": {
+    "type": "backend_api_additive_endpoint",
+    "productiveBackendChanges": true,
+    "productiveFrontendChanges": false,
+    "repositoriesChanged": [
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Services",
+      "DocuArchiCore"
+    ],
+    "systemsUnderTest": [
+      "DocuArchi.Api",
+      "MiApp.Services",
+      "MiApp.DTOs",
+      "MiApp.Repository",
+      "Tools/e2e-agent"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "observation",
+      "area": "legacy-controller-dependencies",
+      "description": "PlantillaRadicacionController still has legacy constructor dependencies to repository abstractions. SCRUM-345 does not add a new repository dependency to the controller; the new endpoint delegates through IPlantillaRadicacionDefaultService.",
+      "action": "Keep future controller hardening as separate refactor; do not expand legacy dependency pattern."
+    },
+    {
+      "severity": "observation",
+      "area": "error-catalog",
+      "description": "The new endpoint centralizes functional codes in PlantillaRadicacionDefaultService constants instead of introducing a full catalog/factory. The scope is a small additive read endpoint and still sanitizes unexpected errors.",
+      "action": "If the plantilla API grows with more critical operations, promote the constants to a dedicated catalog/factory."
+    }
+  ],
+  "evidence": {
+    "openspecValidate": {
+      "command": "openspec.cmd validate scrum-345-actualizacion-api-lista-plantilla --strict",
+      "result": "passed",
+      "notes": "PostHog telemetry flush failed due restricted network after validation passed."
+    },
+    "build": {
+      "command": "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore",
+      "result": "passed",
+      "warnings": [
+        "NU1903 existing Microsoft.OpenApi 2.3.0 vulnerability warning"
+      ],
+      "errors": 0
+    },
+    "unitTests": {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~PlantillaRadicacionDefault|FullyQualifiedName~PlantillaRadicacionController|FullyQualifiedName~RadicacionServiceCollectionExtensions\"",
+      "result": "passed",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e": {
+      "command": "$env:RUN_SCRUM345_LIVE_E2E='1'; $env:E2E_BASE_URL='http://localhost:5022'; npm.cmd --prefix Tools/e2e-agent test -- test/scrum345PlantillaDefaultRadicacion.live.e2e.test.js",
+      "result": "passed",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "baseUrl": "http://localhost:5022",
+      "evidencePath": "Tools/e2e-agent/reports/scrum-345-plantilla-default-radicacion-live/summary.json",
+      "plantillaDefaultRequestId": "0HNN6LVIT3VF4:00000002",
+      "asignacionRequestId": "0HNN6LVIT3VF4:00000003",
+      "idPlantillaRadicacion": 67,
+      "idScript": 794,
+      "campoDestino": "IDENTIFICACION_REMITENTE"
+    },
+    "docsReview": {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- Docs/Radicacion/Validacion/Core/SCRUM-345-plantilla-default-radicacion",
+      "result": "passed",
+      "report": "Tools/jira-open/.opsxj/reports/docs-review-report.json"
+    }
+  }
+}
