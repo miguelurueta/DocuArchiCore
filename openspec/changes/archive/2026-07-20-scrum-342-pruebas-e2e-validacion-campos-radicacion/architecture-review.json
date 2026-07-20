@@ -1,0 +1,69 @@
+{
+  "issueKey": "SCRUM-342",
+  "change": "scrum-342-pruebas-e2e-validacion-campos-radicacion",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "commitSha": "c85982f0586dd8a1491aab7eb048fb9a0750de52",
+  "status": "passed",
+  "headCommitAtReview": "c85982f0586dd8a1491aab7eb048fb9a0750de52",
+  "reviewedAtUtc": "2026-07-20T20:35:29Z",
+  "standard": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "verdict": "approved_with_observations",
+  "scope": {
+    "type": "e2e_validation_and_documentation",
+    "productiveBackendChanges": false,
+    "productiveFrontendChanges": false,
+    "repositoriesChanged": [
+      "DocuArchiCore"
+    ],
+    "systemsUnderTest": [
+      "DocuArchi.Api",
+      "MiApp.Services",
+      "MiApp.DTOs",
+      "MiApp.Repository"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "observation",
+      "area": "legacy-controller-dependencies",
+      "description": "PlantillaRadicacionController still contains constructor dependencies to repository abstractions from existing legacy code. SCRUM-342 does not modify productive code; the endpoint under E2E delegates assignment to IAsignacionCamposValidacionDinamicaService.",
+      "action": "Track as separate refactor if the controller boundary is hardened later."
+    }
+  ],
+  "evidence": {
+    "openspecValidate": {
+      "command": "openspec.cmd validate scrum-342-pruebas-e2e-validacion-campos-radicacion --strict",
+      "result": "passed"
+    },
+    "build": {
+      "command": "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore",
+      "result": "passed",
+      "warnings": [
+        "NU1903 existing Microsoft.OpenApi 2.3.0 vulnerability warning"
+      ]
+    },
+    "unitTests": {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~AsignacionCamposValidacionDinamicaServiceTests|FullyQualifiedName~RadicacionServiceCollectionExtensionsTests|FullyQualifiedName~PlantillaRadicacionControllerToken\"",
+      "result": "passed",
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "e2e": {
+      "command": "$env:RUN_SCRUM342_LIVE_E2E='1'; npm.cmd --prefix Tools/e2e-agent test -- test/scrum342ValidacionDinamicaRadicacionContract.live.e2e.test.js",
+      "result": "passed",
+      "total": 2,
+      "passed": 2,
+      "evidencePath": "Tools/e2e-agent/reports/scrum-342-validacion-dinamica-contract-live/summary.json",
+      "additionalEvidencePath": "Tools/e2e-agent/reports/scrum-342-remitente-identificacion-remitente-live/summary.json",
+      "requestId": "0HNN6JPDP427K:00000003",
+      "remitenteRequestId": "0HNN6JPDP427K:00000007"
+    },
+    "docsReview": {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- Docs\\Radicacion\\Validacion\\Core\\SCRUM-342-pruebas-e2e-validacion-campos-radicacion -NonInteractive",
+      "result": "passed",
+      "report": "Tools/jira-open/.opsxj/reports/docs-review-report.json"
+    }
+  }
+}
