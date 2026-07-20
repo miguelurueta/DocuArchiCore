@@ -5615,8 +5615,7 @@ function Invoke-OrchestratePublish {
                     opsArchive = "pending"
                     status = "tracked"
                 }
-                Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_skip" -Status "ok" -Message "Satellite repo kept as traceability only because no diff was detected." -Data @{ repo = $repoName; executionMode = [string]$result.executionMode; executionRoot = [string]$result.executionRoot } -Mode $Mode
-                Write-Output ("Satellite repo no diff diagnostic [{0}]: mode={1}; root={2}; base={3}; working={4}; committed={5}" -f $repoName, [string]$result.executionMode, [string]$result.executionRoot, [string]$result.baseBranch, [bool]$result.hasWorkingChanges, [bool]$result.hasCommittedDiff)
+                Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_skip" -Status "ok" -Message "Satellite repo kept as traceability only because no diff was detected." -Data @{ repo = $repoName; executionMode = [string]$result.executionMode; executionRoot = [string]$result.executionRoot; baseBranch = [string]$result.baseBranch; hasWorkingChanges = [bool]$result.hasWorkingChanges; hasCommittedDiff = [bool]$result.hasCommittedDiff } -Mode $Mode
             }
         }
 
