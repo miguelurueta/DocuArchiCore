@@ -2,6 +2,7 @@ using DocuArchi.Api.Controllers.Radicacion.PlantillaRadicado;
 using MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Services.Service.Radicacion.PlantillaValidacion;
+using MiApp.Services.Service.Seguridad.Autorizacion.Claims;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -44,7 +45,7 @@ public sealed class TercerosPlantillaValidacionControllerTests
                 It.IsAny<TerceroFormularioRequestDto>(),
                 "DA",
                 It.IsAny<string>(),
-                null))
+                It.IsAny<int?>()))
             .ReturnsAsync(new AppResponses<TerceroFormularioResponseDto>
             {
                 success = true,
@@ -68,13 +69,80 @@ public sealed class TercerosPlantillaValidacionControllerTests
         Assert.Equal(794, payload.data.IdScript);
     }
 
+    [Fact]
+    public async Task Crear_CuandoPermisoFalta_RetornaBadRequest()
+    {
+        var claim = new Mock<IClaimValidationService>();
+        claim.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
+
+        var currentUser = new Mock<ICurrentUserService>();
+        currentUser.Setup(x => x.HasPermission(DocuArchiRAClaims.TerceroAdicionar)).Returns(false);
+
+        var controller = CrearController(claim, new Mock<ITercerosPlantillaValidacionService>(), currentUser);
+
+        var result = await controller.Crear(new TerceroGuardarRequestDto
+        {
+            IdScript = 794,
+            Campos = new Dictionary<string, object?> { ["IDENTIFICACION"] = "123" }
+        });
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task Crear_CuandoServiceOk_RetornaOk()
+    {
+        var claim = new Mock<IClaimValidationService>();
+        claim.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
+
+        var currentUser = new Mock<ICurrentUserService>();
+        currentUser.Setup(x => x.HasPermission(DocuArchiRAClaims.TerceroAdicionar)).Returns(true);
+        currentUser.SetupGet(x => x.UsuarioIdInt).Returns(7);
+
+        var service = new Mock<ITercerosPlantillaValidacionService>();
+        service.Setup(x => x.CrearAsync(
+                It.IsAny<TerceroGuardarRequestDto>(),
+                "DA",
+                It.IsAny<string>(),
+                7))
+            .ReturnsAsync(new AppResponses<TerceroOperacionResponseDto>
+            {
+                success = true,
+                message = "OK",
+                data = new TerceroOperacionResponseDto
+                {
+                    IdScript = 794,
+                    IdRegistro = 10,
+                    RowTom = new TerceroRowTomDto { IdValue = 10, TexValue = "123 | ACME" }
+                },
+                errors = Array.Empty<object>()
+            });
+
+        var controller = CrearController(claim, service, currentUser);
+
+        var result = await controller.Crear(new TerceroGuardarRequestDto
+        {
+            IdScript = 794,
+            Campos = new Dictionary<string, object?> { ["IDENTIFICACION"] = "123", ["NOMBRE"] = "ACME" }
+        });
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<TerceroOperacionResponseDto>>(ok.Value);
+        Assert.True(payload.success);
+        Assert.Equal(10, payload.data.IdRegistro);
+    }
+
     private static TercerosPlantillaValidacionController CrearController(
         Mock<IClaimValidationService> claim,
-        Mock<ITercerosPlantillaValidacionService> service)
+        Mock<ITercerosPlantillaValidacionService> service,
+        Mock<ICurrentUserService>? currentUser = null)
     {
         var controller = new TercerosPlantillaValidacionController(
             claim.Object,
             service.Object,
+            (currentUser ?? new Mock<ICurrentUserService>()).Object,
             NullLogger<TercerosPlantillaValidacionController>.Instance);
 
         controller.ControllerContext = new ControllerContext

@@ -84,8 +84,6 @@ public sealed class PlantillaRadicacionControllerTokenExpedienteRadicadoContract
             Mock.Of<IAutoCompleteDestinatarioRestriccionService>(),
             Mock.Of<ICamposDinamicosPlantillaService>(),
             Mock.Of<ISolicitaAutoCompleteTokenRadicadoService>(),
-            expedienteService,
-            Mock.Of<IAsignacionCamposValidacionDinamicaService>(),
-            Mock.Of<IPlantillaRadicacionDefaultService>());
+            expedienteService);
     }
 }
