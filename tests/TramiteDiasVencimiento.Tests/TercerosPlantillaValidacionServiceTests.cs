@@ -248,6 +248,110 @@ public sealed class TercerosPlantillaValidacionServiceTests
     }
 
     [Fact]
+    public async Task CrearAsync_CuandoVarcharSuperaLongitud_RetornaFieldTypeInvalid()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "123",
+                    ["NOMBRE"] = new string('A', 101)
+                }
+            },
+            "DA",
+            "req-333-varchar");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.CrearFieldTypeInvalid, result.meta?.Status);
+        Assert.Contains("NOMBRE", result.message);
+        repository.Verify(x => x.CrearRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoIntNoEsNumerico_RetornaFieldTypeInvalid()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "abc",
+                    ["NOMBRE"] = "ACME",
+                    ["EDAD"] = "veinte"
+                }
+            },
+            "DA",
+            "req-333-int");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.CrearFieldTypeInvalid, result.meta?.Status);
+        Assert.Contains("EDAD", result.message);
+        repository.Verify(x => x.CrearRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoCampoCorreoMarcadoNoTieneFormatoCorreo_RetornaFieldTypeInvalid()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "123",
+                    ["NOMBRE"] = "ACME",
+                    ["CORREO"] = "correo-invalido"
+                }
+            },
+            "DA",
+            "req-333-email");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.CrearFieldTypeInvalid, result.meta?.Status);
+        Assert.Contains("CORREO", result.message);
+        repository.Verify(x => x.CrearRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
     public async Task CrearAsync_CuandoRepositoryOk_RetornaRowTom()
     {
         var repository = new Mock<ITercerosPlantillaValidacionRepository>();
@@ -328,6 +432,29 @@ public sealed class TercerosPlantillaValidacionServiceTests
             NullLogger<TercerosPlantillaValidacionService>.Instance);
     }
 
+    private static void SetupCrearMetadata(
+        Mock<ITercerosPlantillaValidacionRepository> repository,
+        Mock<ICamposPlantillaValidacionR> camposR)
+    {
+        repository.Setup(x => x.SolicitaScriptFormularioAsync(794, "DA"))
+            .ReturnsAsync(new AppResponse<TerceroScriptFormularioDataDto>
+            {
+                Success = true,
+                Data = new TerceroScriptFormularioDataDto
+                {
+                    IdScript = 794,
+                    NombrePlantillaValidacion = "destinatario_externo"
+                }
+            });
+
+        camposR.Setup(x => x.SolicitaCamposPlantillaValidacionPqr(794, "DA"))
+            .ReturnsAsync(new AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>
+            {
+                Success = true,
+                Data = CamposBase()
+            });
+    }
+
     private static List<CAMPOS_PLANTILLA_VALIDACION_PQR> CamposBase()
     {
         return new List<CAMPOS_PLANTILLA_VALIDACION_PQR>
@@ -345,7 +472,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
             {
                 Nombre_Campo = "IDENTIFICACION",
                 Aleas_Campo_pqr = "Identificacion",
-                Tipo_Campo = "varchar",
+                Tipo_Campo = "VARCHAR(100)",
                 Orden_Campos = 2,
                 Visible_Campo = 1,
                 Obligatorio_Campo = 1,
@@ -355,10 +482,27 @@ public sealed class TercerosPlantillaValidacionServiceTests
             {
                 Nombre_Campo = "NOMBRE",
                 Aleas_Campo_pqr = "Nombre",
-                Tipo_Campo = "varchar",
+                Tipo_Campo = "VARCHAR(100)",
                 Orden_Campos = 3,
                 Visible_Campo = 1,
                 Campo_nombre_pqr = 1
+            },
+            new()
+            {
+                Nombre_Campo = "EDAD",
+                Aleas_Campo_pqr = "Edad",
+                Tipo_Campo = "INT",
+                Orden_Campos = 4,
+                Visible_Campo = 1
+            },
+            new()
+            {
+                Nombre_Campo = "CORREO",
+                Aleas_Campo_pqr = "Correo",
+                Tipo_Campo = "VARCHAR(250)",
+                Orden_Campos = 5,
+                Visible_Campo = 1,
+                Campo_correo_electrnico_pqr = 1
             }
         };
     }

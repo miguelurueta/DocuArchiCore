@@ -15,8 +15,8 @@ dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.cspr
 Resultado: correcto.
 
 Resumen:
-- 14 tests ejecutados.
-- 14 superados.
+- 19 tests ejecutados.
+- 19 superados.
 - 0 fallidos.
 - 0 omitidos.
 
@@ -32,6 +32,11 @@ Cobertura agregada:
 - Controller: `Crear_CuandoPermisoFalta_RetornaBadRequest`
 - Controller: `Crear_CuandoServiceOk_RetornaOk`
 - Repository: `SolicitaCamposPlantillaValidacionPqr_UsaObligatorioCampoDeLaPlantilla`
+- Service: `CrearAsync_CuandoVarcharSuperaLongitud_RetornaFieldTypeInvalid`
+- Service: `CrearAsync_CuandoIntNoEsNumerico_RetornaFieldTypeInvalid`
+- Service: `CrearAsync_CuandoCampoCorreoMarcadoNoTieneFormatoCorreo_RetornaFieldTypeInvalid`
+- Repository: `CrearRegistroAsync_MarcaIdentificacionComoUnicaAunqueMetadataUnicoNoEsteActiva`
+- Repository: `CrearRegistroAsync_CuandoNoVieneIdentificacion_MarcaNombreComoUnicoExacto`
 - DI: registro de service y repository.
 
 Pruebas no ejecutadas y motivo:
