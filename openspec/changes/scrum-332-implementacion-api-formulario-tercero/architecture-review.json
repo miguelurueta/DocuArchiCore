@@ -1,0 +1,88 @@
+{
+  "issueKey": "SCRUM-332",
+  "change": "scrum-332-implementacion-api-formulario-tercero",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "commitSha": "353e04193cfe92ecd3a063522c273951230dde89",
+  "status": "passed",
+  "headCommitAtReview": "353e04193cfe92ecd3a063522c273951230dde89",
+  "reviewedAtUtc": "2026-07-21T02:45:00Z",
+  "standard": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "verdict": "approved_with_observations",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-332-terceros-formulario-live/summary.json",
+  "scope": {
+    "type": "backend_api_additive_endpoint",
+    "productiveBackendChanges": true,
+    "productiveFrontendChanges": false,
+    "repositoriesChanged": [
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Services",
+      "MiApp.Repository",
+      "DocuArchiCore"
+    ],
+    "systemsUnderTest": [
+      "DocuArchi.Api",
+      "MiApp.Services",
+      "MiApp.Repository",
+      "MiApp.DTOs",
+      "Tools/e2e-agent"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "observation",
+      "area": "permisos-tercero",
+      "description": "No se encontro un servicio persistido especifico de permisos CRUD para tercero/remitente dentro del alcance actual. La API conserva seguridad real por Authorize y defaulalias, y expone permisos UI derivados del modo.",
+      "action": "Si se requiere autorizacion granular por tercero, crear SCRUM dedicado con tabla/fuente de permisos y pruebas de denegacion."
+    },
+    {
+      "severity": "observation",
+      "area": "metadata-control",
+      "description": "El control frontend se deriva de Tipo_Campo, tipo_iteractua_campo y tipo_agrupacion_campo existentes. No se altero la estructura fisica de metadata.",
+      "action": "Formalizar una matriz de equivalencia UI si frontend requiere controles mas especificos por campo."
+    }
+  ],
+  "evidence": {
+    "openspecValidate": {
+      "command": "openspec validate scrum-332-implementacion-api-formulario-tercero --strict",
+      "result": "passed",
+      "notes": "PostHog telemetry flush failed due restricted network after validation passed."
+    },
+    "build": {
+      "command": "dotnet build .\\DocuArchiCore.sln --no-restore",
+      "result": "passed",
+      "errors": 0
+    },
+    "unitControllerDiTests": {
+      "command": "dotnet test .\\tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~TercerosPlantillaValidacion\"",
+      "result": "passed",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "e2e": {
+      "command": "$env:RUN_SCRUM332_LIVE_E2E='1'; $env:E2E_BASE_URL='http://localhost:5022'; npm.cmd --prefix Tools/e2e-agent test -- test/scrum332TercerosFormulario.live.e2e.test.js",
+      "result": "passed",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "baseUrl": "http://localhost:5022",
+      "evidencePath": "Tools/e2e-agent/reports/scrum-332-terceros-formulario-live/summary.json",
+      "idScript": 794,
+      "campoScript": "REMITENTE_COR",
+      "nombrePlantillaValidacion": "destinatario_externo",
+      "primaryKey": "id_dest_ext",
+      "idRegistro": 2,
+      "fieldsCount": 16
+    },
+    "docsReview": {
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\Tools\\jira-open\\opsxj.ps1 docs-review Docs\\Radicacion\\TercerosRemitentes\\Core\\SCRUM-332-formulario-dinamico-tercero -NonInteractive",
+      "result": "passed",
+      "report": "Tools/jira-open/.opsxj/reports/docs-review-report.json"
+    }
+  }
+}

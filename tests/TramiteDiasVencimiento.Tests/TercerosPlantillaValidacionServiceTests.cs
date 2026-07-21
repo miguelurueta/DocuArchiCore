@@ -1,0 +1,241 @@
+using MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion;
+using MiApp.Repository.ErrorController;
+using MiApp.Repository.Repositorio.Radicador.PlantillaValidacion;
+using MiApp.Services.Service.Radicacion.PlantillaValidacion;
+using MiApp.Services.Service.Radicacion.PlantillaValidacion.Errors;
+using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests;
+
+public sealed class TercerosPlantillaValidacionServiceTests
+{
+    [Fact]
+    public async Task ObtenerFormularioAsync_IdScriptInvalido_RetornaErrorValidacion()
+    {
+        var service = CrearService();
+
+        var result = await service.ObtenerFormularioAsync(
+            new TerceroFormularioRequestDto { IdScript = 0, Modo = "crear" },
+            "DA",
+            "req-332-1");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.Validation, result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task ObtenerFormularioAsync_CrearConMetadata_RetornaCamposYPermisos()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        repository.Setup(x => x.SolicitaScriptFormularioAsync(794, "DA"))
+            .ReturnsAsync(new AppResponse<TerceroScriptFormularioDataDto>
+            {
+                Success = true,
+                Message = "YES",
+                Data = new TerceroScriptFormularioDataDto
+                {
+                    IdScript = 794,
+                    NombreCampo = "REMITENTE_COR",
+                    IdPlantillaValidacion = 2,
+                    NombrePlantillaValidacion = "destinatario_externo",
+                    EstadoScript = 1,
+                    EstadoPlantilla = 1
+                }
+            });
+
+        camposR.Setup(x => x.SolicitaCamposPlantillaValidacionPqr(794, "DA"))
+            .ReturnsAsync(new AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>
+            {
+                Success = true,
+                Message = "YES",
+                Data = CamposBase()
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ObtenerFormularioAsync(
+            new TerceroFormularioRequestDto { IdScript = 794, Modo = "crear" },
+            "DA",
+            "req-332-2");
+
+        Assert.True(result.success);
+        Assert.Equal("destinatario_externo", result.data.NombrePlantillaValidacion);
+        Assert.Equal("id_Dest_Ext", result.data.CampoPrimaryKey);
+        Assert.True(result.data.Permisos.PuedeAdicionar);
+        Assert.False(result.data.Permisos.PuedeEditar);
+        Assert.Contains(result.data.Campos, x => x.NombreCampo == "IDENTIFICACION" && x.EsCampoIdentificacion);
+    }
+
+    [Fact]
+    public async Task ObtenerFormularioAsync_EditarConRegistro_RetornaValores()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        repository.Setup(x => x.SolicitaScriptFormularioAsync(794, "DA"))
+            .ReturnsAsync(new AppResponse<TerceroScriptFormularioDataDto>
+            {
+                Success = true,
+                Message = "YES",
+                Data = new TerceroScriptFormularioDataDto
+                {
+                    IdScript = 794,
+                    NombreCampo = "REMITENTE_COR",
+                    IdPlantillaValidacion = 2,
+                    NombrePlantillaValidacion = "destinatario_externo",
+                    EstadoScript = 1,
+                    EstadoPlantilla = 1
+                }
+            });
+
+        camposR.Setup(x => x.SolicitaCamposPlantillaValidacionPqr(794, "DA"))
+            .ReturnsAsync(new AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>
+            {
+                Success = true,
+                Message = "YES",
+                Data = CamposBase()
+            });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                2,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Message = "YES",
+                Data = new List<object>
+                {
+                    new Dictionary<string, object>
+                    {
+                        { "id_Dest_Ext", 2 },
+                        { "IDENTIFICACION", "123" },
+                        { "NOMBRE", "ACME" }
+                    }
+                }
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ObtenerFormularioAsync(
+            new TerceroFormularioRequestDto { IdScript = 794, Modo = "editar", IdRegistro = 2 },
+            "DA",
+            "req-332-3");
+
+        Assert.True(result.success);
+        Assert.True(result.data.Permisos.PuedeEditar);
+        Assert.Equal("123", result.data.Campos.Single(x => x.NombreCampo == "IDENTIFICACION").Valor);
+    }
+
+    [Fact]
+    public async Task ObtenerFormularioAsync_EditarRegistroDuplicado_RetornaDuplicatedPk()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        repository.Setup(x => x.SolicitaScriptFormularioAsync(794, "DA"))
+            .ReturnsAsync(new AppResponse<TerceroScriptFormularioDataDto>
+            {
+                Success = true,
+                Data = new TerceroScriptFormularioDataDto
+                {
+                    IdScript = 794,
+                    IdPlantillaValidacion = 2,
+                    NombrePlantillaValidacion = "destinatario_externo"
+                }
+            });
+
+        camposR.Setup(x => x.SolicitaCamposPlantillaValidacionPqr(794, "DA"))
+            .ReturnsAsync(new AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>
+            {
+                Success = true,
+                Data = CamposBase()
+            });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<int>(),
+                It.IsAny<IReadOnlyCollection<string>>(),
+                It.IsAny<string>()))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data = new List<object> { new Dictionary<string, object>(), new Dictionary<string, object>() }
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ObtenerFormularioAsync(
+            new TerceroFormularioRequestDto { IdScript = 794, Modo = "editar", IdRegistro = 2 },
+            "DA",
+            "req-332-4");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.DuplicatedPk, result.meta?.Status);
+    }
+
+    [Fact]
+    public void ErrorFactory_SanitizaSqlYRutas()
+    {
+        var result = TercerosPlantillaValidacionErrorResponseFactory.Build<TerceroFormularioResponseDto>(
+            TercerosPlantillaValidacionErrorCatalog.RepositoryError,
+            "req-332-5",
+            "repo",
+            "SELECT * FROM tabla WHERE pwd=123 at C:\\temp\\file.cs");
+
+        Assert.Contains("[sql]", result.message);
+        Assert.DoesNotContain("C:\\temp", result.message);
+    }
+
+    private static TercerosPlantillaValidacionService CrearService(
+        Mock<ITercerosPlantillaValidacionRepository>? repository = null,
+        Mock<ICamposPlantillaValidacionR>? camposR = null)
+    {
+        return new TercerosPlantillaValidacionService(
+            (repository ?? new Mock<ITercerosPlantillaValidacionRepository>()).Object,
+            (camposR ?? new Mock<ICamposPlantillaValidacionR>()).Object,
+            NullLogger<TercerosPlantillaValidacionService>.Instance);
+    }
+
+    private static List<CAMPOS_PLANTILLA_VALIDACION_PQR> CamposBase()
+    {
+        return new List<CAMPOS_PLANTILLA_VALIDACION_PQR>
+        {
+            new()
+            {
+                Nombre_Campo = "id_Dest_Ext",
+                Aleas_Campo_pqr = "Id",
+                Tipo_Campo = "int",
+                Orden_Campos = 1,
+                Visible_Campo = 0,
+                IDENTI_CAMPO = 1
+            },
+            new()
+            {
+                Nombre_Campo = "IDENTIFICACION",
+                Aleas_Campo_pqr = "Identificacion",
+                Tipo_Campo = "varchar",
+                Orden_Campos = 2,
+                Visible_Campo = 1,
+                Obligatorio_Campo = 1,
+                Campo_Iidenti_pqr = 1
+            },
+            new()
+            {
+                Nombre_Campo = "NOMBRE",
+                Aleas_Campo_pqr = "Nombre",
+                Tipo_Campo = "varchar",
+                Orden_Campos = 3,
+                Visible_Campo = 1,
+                Campo_nombre_pqr = 1
+            }
+        };
+    }
+}

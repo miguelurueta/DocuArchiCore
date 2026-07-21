@@ -1,0 +1,99 @@
+# Documento Tecnico Frontend
+
+## Objetivo Frontend
+
+Renderizar formulario dinamico de tercero/remitente a partir de metadata backend, sin depender de ASMX legacy ni HTML generado.
+
+## Tabla De Flujo Frontend
+
+| Paso | Accion UI | API | Datos que conserva |
+|---|---|---|---|
+| 1 | Usuario abre crear tercero | `POST /api/PlantillaRadicado/terceros/formulario` | `IdScript`, `CampoPrimaryKey`, `Campos` |
+| 2 | Usuario abre editar tercero | `POST /api/PlantillaRadicado/terceros/formulario` | `IdRegistro`, valores por campo |
+| 3 | UI pinta controles | respuesta `Campos[]` | `NombreCampo`, `Control`, `Visible`, `Obligatorio`, `Valor` |
+| 4 | UI decide botones | respuesta `Permisos` | `PuedeAdicionar`, `PuedeEditar`, `PuedeEliminar` |
+
+## Request
+
+Crear:
+
+```json
+{
+  "IdScript": 794,
+  "Modo": "crear"
+}
+```
+
+Editar:
+
+```json
+{
+  "IdScript": 794,
+  "Modo": "editar",
+  "IdRegistro": 2
+}
+```
+
+## Tabla General De Campos
+
+| Campo response | Uso UI |
+|---|---|
+| `NombreCampo` | nombre estable para binding |
+| `AliasCampo` | label visible |
+| `TipoCampo` | formato de valor |
+| `Orden` | orden de render |
+| `Visible` | mostrar/ocultar |
+| `Obligatorio` | validacion de requerido |
+| `EsPrimaryKey` | no editable por usuario |
+| `EsCampoNombre` | campo representativo del tercero |
+| `EsCampoIdentificacion` | campo de identificacion |
+| `Control` | `input`, `select`, `autocomplete`, `date`, `number` |
+| `Autocomplete` | indica integracion con busqueda |
+| `Valor` | valor actual en modo editar |
+
+## Estados UI Recomendados
+
+- Loading: mientras carga el formulario.
+- Success crear: campos sin valores actuales.
+- Success editar: campos con valores del registro.
+- Validation: mostrar mensajes de `errors[].UserMessage`.
+- Empty/error: usar `Code` para soporte tecnico.
+- Forbidden: ocultar acciones si permisos son falsos.
+
+## Valores Que Frontend Debe Conservar
+
+- `IdScript`: identifica el script de plantilla.
+- `Modo`: `crear` o `editar`.
+- `IdRegistro`: solo cuando se edita.
+- `CampoPrimaryKey`: usar como metadata, no como valor editable.
+- `Campos[].NombreCampo`: key estable para binding.
+- `Campos[].Valor`: valor inicial en modo editar.
+- `Permisos`: control de botones, no autorizacion final.
+
+## Manejo De Errores
+
+| Codigo | Accion UI |
+|---|---|
+| `TERCEROS_FORMULARIO_VALIDATION` | Mostrar validacion de formulario |
+| `TERCEROS_FORMULARIO_CLAIM_REQUIRED` | Forzar reautenticacion o recargar sesion |
+| `TERCEROS_FORMULARIO_NOT_FOUND` | Mostrar estado vacio/no disponible |
+| `TERCEROS_FORMULARIO_DUPLICATED_PK` | Bloquear edicion y reportar soporte |
+| `TERCEROS_FORMULARIO_REPOSITORY_ERROR` | Mostrar error tecnico controlado |
+| `TERCEROS_FORMULARIO_UNEXPECTED` | Mostrar error generico y requestId |
+ 
+## Checklist De Integracion Y Debug
+
+- Enviar Bearer token.
+- Confirmar que token tenga `defaulalias`.
+- Usar `Content-Type: application/json`.
+- No enviar nombres de tabla ni columnas.
+- Renderizar por `Campos[].Orden`.
+- Ocultar campos con `Visible=false`.
+- Usar `errors[].UserMessage` para usuario.
+- Registrar `meta.RequestId` para soporte.
+
+## Restricciones
+
+- Frontend no debe enviar nombres de tabla.
+- Frontend no debe confiar en permisos UI como seguridad final.
+- Frontend no debe guardar tokens ni payload completo con datos sensibles en storage local.
