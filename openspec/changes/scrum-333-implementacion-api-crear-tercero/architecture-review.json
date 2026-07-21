@@ -2,8 +2,8 @@
   "skill": "backend-architecture-review",
   "change": "scrum-333-implementacion-api-crear-tercero",
   "jira": "SCRUM-333",
-  "reviewedAtUtc": "2026-07-21T12:53:15Z",
-  "commitSha": "c89d7f671a66568e066f3cbe3517f357d655f389",
+  "reviewedAtUtc": "2026-07-21T14:12:00Z",
+  "commitSha": "8c408d4fef37cea4ab7b7e6832a2ccea321b6854",
   "status": "passed",
   "standard": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
   "requiredE2E": false,
@@ -24,7 +24,7 @@
   ],
   "tests": {
     "build": "passed: dotnet build ../DocuArchi.Api/DocuArchi.Api.csproj --no-restore",
-    "unit": "passed: dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter TercerosPlantillaValidacion",
+    "unit": "passed: dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter TercerosPlantillaValidacion|CamposPlantillaValidacionR; 19 passed, 0 failed, 0 skipped",
     "contract": "passed in focal controller tests for crear tercero response/status behavior",
     "di": "passed in focal service collection registration coverage",
     "e2e": "not executed; requires real environment, credentials, and idScript data"
