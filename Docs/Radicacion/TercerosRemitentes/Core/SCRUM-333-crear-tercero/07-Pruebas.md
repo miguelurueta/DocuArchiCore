@@ -9,14 +9,14 @@ dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore
 Resultado: correcto con warnings existentes, incluyendo NU1903 de `Microsoft.OpenApi`.
 
 ```powershell
-dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "TercerosPlantillaValidacion"
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "TercerosPlantillaValidacion|CamposPlantillaValidacionR"
 ```
 
 Resultado: correcto.
 
 Resumen:
-- 13 tests ejecutados.
-- 13 superados.
+- 14 tests ejecutados.
+- 14 superados.
 - 0 fallidos.
 - 0 omitidos.
 
@@ -31,6 +31,7 @@ Cobertura agregada:
 - Service: `CrearAsync_CuandoRepositoryOk_RetornaRowTom`
 - Controller: `Crear_CuandoPermisoFalta_RetornaBadRequest`
 - Controller: `Crear_CuandoServiceOk_RetornaOk`
+- Repository: `SolicitaCamposPlantillaValidacionPqr_UsaObligatorioCampoDeLaPlantilla`
 - DI: registro de service y repository.
 
 Pruebas no ejecutadas y motivo:
