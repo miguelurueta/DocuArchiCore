@@ -71,6 +71,39 @@ public sealed class TercerosPlantillaValidacionRepositoryTests
             x.CampoTipo.EsUnico);
     }
 
+    [Fact]
+    public async Task ActualizarRegistroAsync_UsaFiltroPrimaryKeyYReglasUnicasExcluyendoRegistroActual()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+        dapper.Setup(x => x.UpdateDynamicWithValidationAsync(
+                It.IsAny<QueryOptions>(),
+                "7"))
+            .Callback<QueryOptions, string>((options, _) => captured = options)
+            .ReturnsAsync(new QueryResult<bool> { Success = true, Message = "YES", Data = [true], TotalRecords = 1 });
+
+        var repository = new TercerosPlantillaValidacionRepository(dapper.Object);
+
+        var result = await repository.ActualizarRegistroAsync(
+            "destinatario_externo",
+            "id_Dest_Ext",
+            10,
+            new Dictionary<string, object?> { ["IDENTIFICACION"] = "900123456", ["NOMBRE"] = "ACME EDITADO" },
+            CamposBase(),
+            "DA",
+            "7");
+
+        Assert.True(result.Success);
+        Assert.True(result.Data);
+        Assert.NotNull(captured);
+        Assert.Equal("destinatario_externo", captured!.TableName);
+        Assert.Equal(10, captured.Filters["id_Dest_Ext"]);
+        Assert.Equal("900123456", captured.ReglasValidacionCampo["IDENTIFICACION"]);
+        Assert.Contains(captured.CampoParameterRegla, x =>
+            x.Nombre == "IDENTIFICACION" &&
+            x.CampoTipo.EsUnico);
+    }
+
     private static List<CAMPOS_PLANTILLA_VALIDACION_PQR> CamposBase(bool identificacionObligatoria = true)
     {
         return

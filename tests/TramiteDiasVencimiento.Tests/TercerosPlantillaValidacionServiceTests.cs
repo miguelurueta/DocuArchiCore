@@ -483,6 +483,276 @@ public sealed class TercerosPlantillaValidacionServiceTests
         Assert.IsType<string>(camposRecibidos["NOMBRE"]);
     }
 
+    [Fact]
+    public async Task ActualizarAsync_IdRegistroInvalido_RetornaErrorValidacion()
+    {
+        var service = CrearService();
+
+        var result = await service.ActualizarAsync(
+            0,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["IDENTIFICACION"] = "123" }
+            },
+            "DA",
+            "req-334-id");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EditarValidation, result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task ActualizarAsync_CuandoRequestIncluyePrimaryKey_RetornaPrimaryKeyChangeForbidden()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ActualizarAsync(
+            10,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["id_Dest_Ext"] = 11, ["IDENTIFICACION"] = "123", ["NOMBRE"] = "ACME" }
+            },
+            "DA",
+            "req-334-pk");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EditarPrimaryKeyChangeForbidden, result.meta?.Status);
+        repository.Verify(x => x.ActualizarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ActualizarAsync_CuandoEmailInvalido_UsaValidacionCompartidaYRetornaFieldTypeInvalid()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ActualizarAsync(
+            10,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "123",
+                    ["NOMBRE"] = "ACME",
+                    ["CORREO"] = "correo-invalido"
+                }
+            },
+            "DA",
+            "req-334-email");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EditarFieldTypeInvalid, result.meta?.Status);
+        Assert.Contains("CORREO", result.message);
+        repository.Verify(x => x.ActualizarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ActualizarAsync_CuandoRegistroNoExiste_RetornaNotFound()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>> { Success = true, Data = new List<object>() });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ActualizarAsync(
+            10,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["IDENTIFICACION"] = "123", ["NOMBRE"] = "ACME" }
+            },
+            "DA",
+            "req-334-not-found");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EditarNotFound, result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task ActualizarAsync_CuandoPrimaryKeyDuplicada_RetornaDuplicatedPk()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data = new List<object> { new Dictionary<string, object>(), new Dictionary<string, object>() }
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ActualizarAsync(
+            10,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["IDENTIFICACION"] = "123", ["NOMBRE"] = "ACME" }
+            },
+            "DA",
+            "req-334-duplicated-pk");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EditarDuplicatedPk, result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task ActualizarAsync_CuandoCamposVienenComoJsonElement_NormalizaAntesDeRepositorio()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+
+        IReadOnlyDictionary<string, object?>? camposRecibidos = null;
+        repository.Setup(x => x.ActualizarRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyDictionary<string, object?>>(),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                "7"))
+            .Callback<string, string, int, IReadOnlyDictionary<string, object?>, IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>, string, string>(
+                (_, _, _, campos, _, _, _) => camposRecibidos = campos)
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Message = "YES", Data = true });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data = new List<object>
+                {
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 10,
+                        ["IDENTIFICACION"] = "123",
+                        ["NOMBRE"] = "ACME EDITADO"
+                    }
+                }
+            });
+
+        using var json = JsonDocument.Parse("""{"IDENTIFICACION":"123","NOMBRE":"ACME EDITADO"}""");
+        var request = new TerceroActualizarRequestDto
+        {
+            IdScript = 794,
+            Campos = json.RootElement.EnumerateObject()
+                .ToDictionary(x => x.Name, x => (object?)x.Value.Clone(), StringComparer.OrdinalIgnoreCase)
+        };
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ActualizarAsync(10, request, "DA", "req-334-json", 7);
+
+        Assert.True(result.success);
+        Assert.NotNull(camposRecibidos);
+        Assert.Equal("123", camposRecibidos!["IDENTIFICACION"]);
+        Assert.Equal("ACME EDITADO", camposRecibidos["NOMBRE"]);
+        Assert.IsType<string>(camposRecibidos["IDENTIFICACION"]);
+        Assert.IsType<string>(camposRecibidos["NOMBRE"]);
+    }
+
+    [Fact]
+    public async Task ActualizarAsync_CuandoRepositoryOk_RetornaRowTomActualizado()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        repository.Setup(x => x.ActualizarRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyDictionary<string, object?>>(),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                "7"))
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Message = "YES", Data = true });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data = new List<object>
+                {
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 10,
+                        ["IDENTIFICACION"] = "123",
+                        ["NOMBRE"] = "ACME EDITADO"
+                    }
+                }
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ActualizarAsync(
+            10,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["IDENTIFICACION"] = "123", ["NOMBRE"] = "ACME EDITADO" }
+            },
+            "DA",
+            "req-334-ok",
+            7);
+
+        Assert.True(result.success);
+        Assert.Equal(10, result.data.IdRegistro);
+        Assert.Equal(10, result.data.RowTom.IdValue);
+        Assert.Equal("123 | ACME EDITADO", result.data.RowTom.TexValue);
+    }
+
     private static TercerosPlantillaValidacionService CrearService(
         Mock<ITercerosPlantillaValidacionRepository>? repository = null,
         Mock<ICamposPlantillaValidacionR>? camposR = null)
@@ -513,6 +783,33 @@ public sealed class TercerosPlantillaValidacionServiceTests
             {
                 Success = true,
                 Data = CamposBase()
+            });
+    }
+
+    private static void SetupEditarMetadataConRegistro(
+        Mock<ITercerosPlantillaValidacionRepository> repository,
+        Mock<ICamposPlantillaValidacionR> camposR)
+    {
+        SetupCrearMetadata(repository, camposR);
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data = new List<object>
+                {
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 10,
+                        ["IDENTIFICACION"] = "123",
+                        ["NOMBRE"] = "ACME"
+                    }
+                }
             });
     }
 
