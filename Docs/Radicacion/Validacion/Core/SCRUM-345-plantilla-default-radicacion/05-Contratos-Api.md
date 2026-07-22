@@ -84,4 +84,13 @@ No se expone `ex.Message` crudo, SQL, connection strings, password, token, stack
 | Endpoint | Estado |
 |---|---|
 | `GET /api/PlantillaRadicado/listaPlantilla` | Sin cambios de contrato. |
-| `POST /api/PlantillaRadicado/validacion-dinamica/asignar-campos` | Se consume con el id devuelto por `plantilla-default`. |
+
+## Confirmacion SCRUM-346
+
+El endpoint final confirmado para consumo frontend es:
+
+```http
+GET /api/PlantillaRadicado/plantilla-default
+```
+
+No recibe body. La base de datos se resuelve exclusivamente desde el claim `defaulalias`. La respuesta publica no expone `SystemPlantillaRadicado`; solo retorna `PlantillaRadicacionDefaultDto`.

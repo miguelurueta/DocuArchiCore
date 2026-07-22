@@ -64,7 +64,7 @@ npm.cmd --prefix Tools/e2e-agent test -- test/scrum345PlantillaDefaultRadicacion
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -73,12 +73,19 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: local build and focal tests are required before publish; full reconstruct is not required because no satellite repo diff is introduced by SCRUM-346.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | implementation | repo_build | none | OpenSpec strict validation, focal tests and API build evidence pass. |
+
+## Implementation Notes SCRUM-346
+
+- `DocuArchi.Api` already exposes `GET /api/PlantillaRadicado/plantilla-default` in `PlantillaRadicacionController`.
+- `MiApp.DTOs`, `MiApp.Services` and `MiApp.Repository` already contain the DTO, service and repository function referenced by this endpoint.
+- SCRUM-346 completes the remaining Core-side work: active controller tests, contract helper alignment, OpenSpec requirements and documentation evidence.
+- No new SQL, DTO, service, repository, model or direct `Program.cs` DI registration is introduced by this change.
