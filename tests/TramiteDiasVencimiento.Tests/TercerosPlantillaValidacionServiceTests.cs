@@ -5,6 +5,7 @@ using MiApp.Services.Service.Radicacion.PlantillaValidacion;
 using MiApp.Services.Service.Radicacion.PlantillaValidacion.Errors;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
+using System.Text.Json;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
@@ -194,6 +195,294 @@ public sealed class TercerosPlantillaValidacionServiceTests
         Assert.DoesNotContain("C:\\temp", result.message);
     }
 
+    [Fact]
+    public async Task CrearAsync_IdScriptInvalido_RetornaErrorValidacion()
+    {
+        var service = CrearService();
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto { IdScript = 0 },
+            "DA",
+            "req-333-1");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.CrearValidation, result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CampoNoPermitido_RetornaFieldNotAllowed()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        repository.Setup(x => x.SolicitaScriptFormularioAsync(794, "DA"))
+            .ReturnsAsync(new AppResponse<TerceroScriptFormularioDataDto>
+            {
+                Success = true,
+                Data = new TerceroScriptFormularioDataDto
+                {
+                    IdScript = 794,
+                    NombrePlantillaValidacion = "destinatario_externo"
+                }
+            });
+
+        camposR.Setup(x => x.SolicitaCamposPlantillaValidacionPqr(794, "DA"))
+            .ReturnsAsync(new AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>
+            {
+                Success = true,
+                Data = CamposBase()
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["NO_EXISTE"] = "x" }
+            },
+            "DA",
+            "req-333-2");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.CrearFieldNotAllowed, result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoVarcharSuperaLongitud_RetornaFieldTypeInvalid()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "123",
+                    ["NOMBRE"] = new string('A', 101)
+                }
+            },
+            "DA",
+            "req-333-varchar");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.CrearFieldTypeInvalid, result.meta?.Status);
+        Assert.Contains("NOMBRE", result.message);
+        repository.Verify(x => x.CrearRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoIntNoEsNumerico_RetornaFieldTypeInvalid()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "abc",
+                    ["NOMBRE"] = "ACME",
+                    ["EDAD"] = "veinte"
+                }
+            },
+            "DA",
+            "req-333-int");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.CrearFieldTypeInvalid, result.meta?.Status);
+        Assert.Contains("EDAD", result.message);
+        repository.Verify(x => x.CrearRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoCampoCorreoMarcadoNoTieneFormatoCorreo_RetornaFieldTypeInvalid()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "123",
+                    ["NOMBRE"] = "ACME",
+                    ["CORREO"] = "correo-invalido"
+                }
+            },
+            "DA",
+            "req-333-email");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.CrearFieldTypeInvalid, result.meta?.Status);
+        Assert.Contains("CORREO", result.message);
+        repository.Verify(x => x.CrearRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoRepositoryOk_RetornaRowTom()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        repository.Setup(x => x.SolicitaScriptFormularioAsync(794, "DA"))
+            .ReturnsAsync(new AppResponse<TerceroScriptFormularioDataDto>
+            {
+                Success = true,
+                Data = new TerceroScriptFormularioDataDto
+                {
+                    IdScript = 794,
+                    NombrePlantillaValidacion = "destinatario_externo"
+                }
+            });
+
+        camposR.Setup(x => x.SolicitaCamposPlantillaValidacionPqr(794, "DA"))
+            .ReturnsAsync(new AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>
+            {
+                Success = true,
+                Data = CamposBase()
+            });
+
+        repository.Setup(x => x.CrearRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                It.IsAny<IReadOnlyDictionary<string, object?>>(),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                "7"))
+            .ReturnsAsync(new AppResponse<int> { Success = true, Message = "YES", Data = 10 });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data = new List<object>
+                {
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 10,
+                        ["IDENTIFICACION"] = "123",
+                        ["NOMBRE"] = "ACME"
+                    }
+                }
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["IDENTIFICACION"] = "123", ["NOMBRE"] = "ACME" }
+            },
+            "DA",
+            "req-333-3",
+            7);
+
+        Assert.True(result.success);
+        Assert.Equal(10, result.data.IdRegistro);
+        Assert.Equal(10, result.data.RowTom.IdValue);
+        Assert.Equal("123 | ACME", result.data.RowTom.TexValue);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoCamposVienenComoJsonElement_NormalizaAntesDeRepositorio()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+
+        IReadOnlyDictionary<string, object?>? camposRecibidos = null;
+        repository.Setup(x => x.CrearRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                It.IsAny<IReadOnlyDictionary<string, object?>>(),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                "7"))
+            .Callback<string, string, IReadOnlyDictionary<string, object?>, IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>, string, string>(
+                (_, _, campos, _, _, _) => camposRecibidos = campos)
+            .ReturnsAsync(new AppResponse<int> { Success = true, Message = "YES", Data = 10 });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data = new List<object>
+                {
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 10,
+                        ["IDENTIFICACION"] = "123",
+                        ["NOMBRE"] = "ACME"
+                    }
+                }
+            });
+
+        using var json = JsonDocument.Parse("""{"IDENTIFICACION":"123","NOMBRE":"ACME"}""");
+        var request = new TerceroGuardarRequestDto
+        {
+            IdScript = 794,
+            Campos = json.RootElement.EnumerateObject()
+                .ToDictionary(x => x.Name, x => (object?)x.Value.Clone(), StringComparer.OrdinalIgnoreCase)
+        };
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(request, "DA", "req-333-json", 7);
+
+        Assert.True(result.success);
+        Assert.NotNull(camposRecibidos);
+        Assert.Equal("123", camposRecibidos!["IDENTIFICACION"]);
+        Assert.Equal("ACME", camposRecibidos["NOMBRE"]);
+        Assert.IsType<string>(camposRecibidos["IDENTIFICACION"]);
+        Assert.IsType<string>(camposRecibidos["NOMBRE"]);
+    }
+
     private static TercerosPlantillaValidacionService CrearService(
         Mock<ITercerosPlantillaValidacionRepository>? repository = null,
         Mock<ICamposPlantillaValidacionR>? camposR = null)
@@ -202,6 +491,29 @@ public sealed class TercerosPlantillaValidacionServiceTests
             (repository ?? new Mock<ITercerosPlantillaValidacionRepository>()).Object,
             (camposR ?? new Mock<ICamposPlantillaValidacionR>()).Object,
             NullLogger<TercerosPlantillaValidacionService>.Instance);
+    }
+
+    private static void SetupCrearMetadata(
+        Mock<ITercerosPlantillaValidacionRepository> repository,
+        Mock<ICamposPlantillaValidacionR> camposR)
+    {
+        repository.Setup(x => x.SolicitaScriptFormularioAsync(794, "DA"))
+            .ReturnsAsync(new AppResponse<TerceroScriptFormularioDataDto>
+            {
+                Success = true,
+                Data = new TerceroScriptFormularioDataDto
+                {
+                    IdScript = 794,
+                    NombrePlantillaValidacion = "destinatario_externo"
+                }
+            });
+
+        camposR.Setup(x => x.SolicitaCamposPlantillaValidacionPqr(794, "DA"))
+            .ReturnsAsync(new AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>
+            {
+                Success = true,
+                Data = CamposBase()
+            });
     }
 
     private static List<CAMPOS_PLANTILLA_VALIDACION_PQR> CamposBase()
@@ -221,7 +533,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
             {
                 Nombre_Campo = "IDENTIFICACION",
                 Aleas_Campo_pqr = "Identificacion",
-                Tipo_Campo = "varchar",
+                Tipo_Campo = "VARCHAR(100)",
                 Orden_Campos = 2,
                 Visible_Campo = 1,
                 Obligatorio_Campo = 1,
@@ -231,10 +543,27 @@ public sealed class TercerosPlantillaValidacionServiceTests
             {
                 Nombre_Campo = "NOMBRE",
                 Aleas_Campo_pqr = "Nombre",
-                Tipo_Campo = "varchar",
+                Tipo_Campo = "VARCHAR(100)",
                 Orden_Campos = 3,
                 Visible_Campo = 1,
                 Campo_nombre_pqr = 1
+            },
+            new()
+            {
+                Nombre_Campo = "EDAD",
+                Aleas_Campo_pqr = "Edad",
+                Tipo_Campo = "INT",
+                Orden_Campos = 4,
+                Visible_Campo = 1
+            },
+            new()
+            {
+                Nombre_Campo = "CORREO",
+                Aleas_Campo_pqr = "Correo",
+                Tipo_Campo = "VARCHAR(250)",
+                Orden_Campos = 5,
+                Visible_Campo = 1,
+                Campo_correo_electrnico_pqr = 1
             }
         };
     }
