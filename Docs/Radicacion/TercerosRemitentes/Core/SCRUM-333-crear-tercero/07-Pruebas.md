@@ -15,8 +15,8 @@ dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.cspr
 Resultado: correcto.
 
 Resumen:
-- 19 tests ejecutados.
-- 19 superados.
+- 20 tests ejecutados.
+- 20 superados.
 - 0 fallidos.
 - 0 omitidos.
 
@@ -35,10 +35,32 @@ Cobertura agregada:
 - Service: `CrearAsync_CuandoVarcharSuperaLongitud_RetornaFieldTypeInvalid`
 - Service: `CrearAsync_CuandoIntNoEsNumerico_RetornaFieldTypeInvalid`
 - Service: `CrearAsync_CuandoCampoCorreoMarcadoNoTieneFormatoCorreo_RetornaFieldTypeInvalid`
+- Service: `CrearAsync_CuandoCamposVienenComoJsonElement_NormalizaAntesDeRepositorio`
 - Repository: `CrearRegistroAsync_MarcaIdentificacionComoUnicaAunqueMetadataUnicoNoEsteActiva`
 - Repository: `CrearRegistroAsync_CuandoNoVieneIdentificacion_MarcaNombreComoUnicoExacto`
 - DI: registro de service y repository.
 
+E2E real ejecutado:
+
+```powershell
+$env:RUN_SCRUM333_LIVE_E2E='1'
+$env:E2E_BASE_URL='http://localhost:5022'
+npm.cmd --prefix Tools/e2e-agent test -- test/scrum333CrearTercero.live.e2e.test.js
+```
+
+Resultado: correcto.
+
+Resumen E2E:
+- 1 test ejecutado.
+- 1 superado.
+- 0 fallidos.
+- 0 omitidos.
+- Escenario real descubierto: `idScript=794`, tabla dinamica `destinatario_externo`, primary key `id_dest_ext`.
+- La prueba hace login real, crea tercero por `POST /api/PlantillaRadicado/terceros`, verifica persistencia en tabla dinamica, valida rechazo de duplicado y limpia el registro creado.
+- Evidencia local generada en `Tools/e2e-agent/reports/scrum-333-crear-tercero-live/summary.json` (ruta ignorada por git).
+
+Hallazgo corregido por E2E:
+- El request HTTP llega como `Dictionary<string, object?>` con valores `JsonElement`; se normalizan los valores antes de invocar el repositorio para que Dapper no reciba `JsonElement`.
+
 Pruebas no ejecutadas y motivo:
-- E2E real en `Tools/e2e-agent`: no ejecutado por falta de ambiente/credenciales/datos reales de `idScript`.
 - Integration repository con MySQL/Testcontainers: no ejecutado; requiere Docker y schema dinamico real.

@@ -5,6 +5,7 @@ using MiApp.Services.Service.Radicacion.PlantillaValidacion;
 using MiApp.Services.Service.Radicacion.PlantillaValidacion.Errors;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
+using System.Text.Json;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
@@ -420,6 +421,66 @@ public sealed class TercerosPlantillaValidacionServiceTests
         Assert.Equal(10, result.data.IdRegistro);
         Assert.Equal(10, result.data.RowTom.IdValue);
         Assert.Equal("123 | ACME", result.data.RowTom.TexValue);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoCamposVienenComoJsonElement_NormalizaAntesDeRepositorio()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+
+        IReadOnlyDictionary<string, object?>? camposRecibidos = null;
+        repository.Setup(x => x.CrearRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                It.IsAny<IReadOnlyDictionary<string, object?>>(),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                "7"))
+            .Callback<string, string, IReadOnlyDictionary<string, object?>, IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>, string, string>(
+                (_, _, campos, _, _, _) => camposRecibidos = campos)
+            .ReturnsAsync(new AppResponse<int> { Success = true, Message = "YES", Data = 10 });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data = new List<object>
+                {
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 10,
+                        ["IDENTIFICACION"] = "123",
+                        ["NOMBRE"] = "ACME"
+                    }
+                }
+            });
+
+        using var json = JsonDocument.Parse("""{"IDENTIFICACION":"123","NOMBRE":"ACME"}""");
+        var request = new TerceroGuardarRequestDto
+        {
+            IdScript = 794,
+            Campos = json.RootElement.EnumerateObject()
+                .ToDictionary(x => x.Name, x => (object?)x.Value.Clone(), StringComparer.OrdinalIgnoreCase)
+        };
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(request, "DA", "req-333-json", 7);
+
+        Assert.True(result.success);
+        Assert.NotNull(camposRecibidos);
+        Assert.Equal("123", camposRecibidos!["IDENTIFICACION"]);
+        Assert.Equal("ACME", camposRecibidos["NOMBRE"]);
+        Assert.IsType<string>(camposRecibidos["IDENTIFICACION"]);
+        Assert.IsType<string>(camposRecibidos["NOMBRE"]);
     }
 
     private static TercerosPlantillaValidacionService CrearService(

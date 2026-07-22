@@ -2,20 +2,14 @@
   "skill": "backend-architecture-review",
   "change": "scrum-333-implementacion-api-crear-tercero",
   "jira": "SCRUM-333",
-  "reviewedAtUtc": "2026-07-21T14:12:00Z",
-  "commitSha": "8c408d4fef37cea4ab7b7e6832a2ccea321b6854",
+  "reviewedAtUtc": "2026-07-21T20:15:00Z",
+  "commitSha": "900465197e817274af3912e5452e653418353739",
   "status": "passed",
   "standard": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
   "requiredE2E": false,
-  "e2eEvidence": "Evaluated Tools/e2e-agent; real execution requires config.local.json, credentials, reachable API/database, and real idScript data not available in the local workspace.",
+  "e2eEvidence": "Executed Tools/e2e-agent/test/scrum333CrearTercero.live.e2e.test.js against local DocuArchi.Api http://localhost:5022 and real database metadata. Result: 1 passed, 0 failed. Evidence generated at Tools/e2e-agent/reports/scrum-333-crear-tercero-live/summary.json.",
   "findings": [],
-  "contractRisks": [
-    {
-      "severity": "medium",
-      "description": "No se ejecuto E2E real del endpoint porque Tools/e2e-agent requiere ambiente, credenciales y datos reales de idScript no disponibles en el workspace.",
-      "evidence": "Tools/e2e-agent/package.json define flow:auto sobre config.local.json; no existe fixture especifico para POST /api/PlantillaRadicado/terceros en el contexto local."
-    }
-  ],
+  "contractRisks": [],
   "multiRepoRisks": [
     {
       "severity": "low",
@@ -24,10 +18,10 @@
   ],
   "tests": {
     "build": "passed: dotnet build ../DocuArchi.Api/DocuArchi.Api.csproj --no-restore",
-    "unit": "passed: dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter TercerosPlantillaValidacion|CamposPlantillaValidacionR; 19 passed, 0 failed, 0 skipped",
+    "unit": "passed: dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter TercerosPlantillaValidacion|CamposPlantillaValidacionR; 20 passed, 0 failed, 0 skipped",
     "contract": "passed in focal controller tests for crear tercero response/status behavior",
     "di": "passed in focal service collection registration coverage",
-    "e2e": "not executed; requires real environment, credentials, and idScript data"
+    "e2e": "passed: RUN_SCRUM333_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum333CrearTercero.live.e2e.test.js; creates tercero, verifies dynamic-table persistence, validates duplicate rejection, and cleans up created record"
   },
   "documentation": "completed under Docs/Radicacion/TercerosRemitentes/Core/SCRUM-333-crear-tercero",
   "blockingFindings": []
