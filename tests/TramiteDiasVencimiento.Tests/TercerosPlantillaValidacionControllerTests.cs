@@ -134,6 +134,72 @@ public sealed class TercerosPlantillaValidacionControllerTests
         Assert.Equal(10, payload.data.IdRegistro);
     }
 
+    [Fact]
+    public async Task Actualizar_CuandoPermisoFalta_RetornaBadRequest()
+    {
+        var claim = new Mock<IClaimValidationService>();
+        claim.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
+
+        var currentUser = new Mock<ICurrentUserService>();
+        currentUser.Setup(x => x.HasPermission(DocuArchiRAClaims.TerceroEditar)).Returns(false);
+
+        var controller = CrearController(claim, new Mock<ITercerosPlantillaValidacionService>(), currentUser);
+
+        var result = await controller.Actualizar(10, new TerceroActualizarRequestDto
+        {
+            IdScript = 794,
+            Campos = new Dictionary<string, object?> { ["IDENTIFICACION"] = "123" }
+        });
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task Actualizar_CuandoServiceOk_RetornaOk()
+    {
+        var claim = new Mock<IClaimValidationService>();
+        claim.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
+
+        var currentUser = new Mock<ICurrentUserService>();
+        currentUser.Setup(x => x.HasPermission(DocuArchiRAClaims.TerceroEditar)).Returns(true);
+        currentUser.SetupGet(x => x.UsuarioIdInt).Returns(7);
+
+        var service = new Mock<ITercerosPlantillaValidacionService>();
+        service.Setup(x => x.ActualizarAsync(
+                10,
+                It.IsAny<TerceroActualizarRequestDto>(),
+                "DA",
+                It.IsAny<string>(),
+                7))
+            .ReturnsAsync(new AppResponses<TerceroOperacionResponseDto>
+            {
+                success = true,
+                message = "OK",
+                data = new TerceroOperacionResponseDto
+                {
+                    IdScript = 794,
+                    IdRegistro = 10,
+                    RowTom = new TerceroRowTomDto { IdValue = 10, TexValue = "123 | ACME EDITADO" }
+                },
+                errors = Array.Empty<object>()
+            });
+
+        var controller = CrearController(claim, service, currentUser);
+
+        var result = await controller.Actualizar(10, new TerceroActualizarRequestDto
+        {
+            IdScript = 794,
+            Campos = new Dictionary<string, object?> { ["IDENTIFICACION"] = "123", ["NOMBRE"] = "ACME EDITADO" }
+        });
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<TerceroOperacionResponseDto>>(ok.Value);
+        Assert.True(payload.success);
+        Assert.Equal(10, payload.data.IdRegistro);
+    }
+
     private static TercerosPlantillaValidacionController CrearController(
         Mock<IClaimValidationService> claim,
         Mock<ITercerosPlantillaValidacionService> service,

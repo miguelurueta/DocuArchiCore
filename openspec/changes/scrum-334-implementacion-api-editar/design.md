@@ -64,9 +64,50 @@ Diagramas/04-Clases.md Los diagramas deben ser Mermaid o representacion renderiz
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-334-implementacion-api-editar.
 
+## Architecture Alignment With Create Tercero
+
+SCRUM-334 MUST align edit validation with the existing create tercero implementation from `POST /api/PlantillaRadicado/terceros`.
+
+Current baseline to reuse or centralize:
+
+| Concern | Existing create source | Edit requirement |
+|---|---|---|
+| Claim | `defaulalias` validation in controller/service | Same claim required. |
+| Permission | `DocuArchiRAClaims.TerceroAdicionar` | Use `DocuArchiRAClaims.TerceroEditar`. |
+| Request validation | Create already validates `campos` before insert | Extract or reuse a shared field-validation pipeline, then add edit-only `idRegistro > 0`. |
+| Metadata | `ICamposPlantillaValidacionR.SolicitaCamposPlantillaValidacionPqr` | Same metadata source. |
+| Required fields | `Obligatorio_Campo == 1` | Same source of truth. |
+| Type/length | `Tipo_Campo` validation for varchar/int/numeric/date | Same rules for edited fields. |
+| Email | `Campo_correo_electrnico_pqr == 1` | Same email rule. |
+| Field whitelist | Metadata field names and primary key blocked | Same whitelist; primary key change returns edit-specific code. |
+| Duplicates | Repository uses `Unico_campo`, `Campo_Iidenti_pqr`, `Campo_nombre_pqr` | Same business identity, excluding current `idRegistro`. |
+| RowTom | `BuildRowTomText` prefers identification/name | Same display construction after reload. |
+
+Architectural decision: edit MUST NOT duplicate the metadata-driven validation logic from create. The implementation should extract or reuse a shared validator/helper/service for:
+
+- normalizing `campos` values, including `JsonElement`;
+- validating metadata whitelist;
+- validating `Obligatorio_Campo`;
+- validating `Tipo_Campo` type and length;
+- validating `Campo_correo_electrnico_pqr`;
+- producing a reusable validation result that create and edit can map to operation-specific error catalogs.
+
+Create and edit remain different use cases around that shared pipeline:
+
+| Boundary | Create | Edit |
+|---|---|---|
+| Permission | `DocuArchiRAClaims.TerceroAdicionar` | `DocuArchiRAClaims.TerceroEditar` |
+| Route/input identity | New record from `idScript` | Existing record from `idRegistro` and `idScript` |
+| Persistence | Insert dynamic record | Update dynamic record |
+| Existing record check | Not applicable before insert | Required before update |
+| Duplicate handling | Reject any existing business duplicate | Reject duplicates excluding current `idRegistro` |
+| Primary key | Never accepted from request as identity | Cannot be modified by request |
+
+This keeps validations consistent without hiding edit-specific security and data-integrity rules.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -75,12 +116,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore https://github.com/miguelurueta/DocuArchiCore/pull/449
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
+
+Full reconstruct rationale: SCRUM-334 changes the endpoint contract and shared validation behavior for the tercero/remitente API. The final PR must validate OpenSpec, build, focal tests, contract tests, DI tests, Swagger/OpenAPI coverage, and the applicable E2E evidence or a formal non-applicability justification.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OpenSpec valid, shared create/edit validation tests, API contract tests, DI tests, Swagger/OpenAPI evidence, E2E evidence or formal justification |
