@@ -10,6 +10,7 @@ using MiApp.Services.Service.Radicacion.PlantillaRadicado;
 using MiApp.Services.Service.Radicacion.PlantillaValidacion;
 using MiApp.Services.Service.Radicacion.Tramite;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -100,7 +101,7 @@ public sealed class PlantillaRadicacionDefaultServiceTests
         Assert.DoesNotContain("password=123", result.message, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact(Skip = "PlantillaRadicacionController no expone SolicitaPlantillaDefaultRadicacion en la firma actual.")]
+    [Fact]
     public async Task Controller_CuandoClaimOk_DelegaAlService()
     {
         var claimService = BuildClaimService("DA");
@@ -120,11 +121,18 @@ public sealed class PlantillaRadicacionDefaultServiceTests
                 errors = []
             });
 
-        await Task.CompletedTask;
+        var controller = BuildController(claimService.Object, defaultService.Object);
+
+        var actionResult = await controller.SolicitaPlantillaDefaultRadicacion();
+
+        var ok = Assert.IsType<OkObjectResult>(actionResult.Result);
+        var response = Assert.IsType<AppResponses<PlantillaRadicacionDefaultDto>>(ok.Value);
+        Assert.True(response.success);
+        Assert.Equal(67, response.data?.IdPlantillaRadicado);
         defaultService.Verify(s => s.SolicitarPlantillaDefaultAsync("DA", It.IsAny<string>()), Times.Once);
     }
 
-    [Fact(Skip = "PlantillaRadicacionController no expone SolicitaPlantillaDefaultRadicacion en la firma actual.")]
+    [Fact]
     public async Task Controller_CuandoFaltaClaim_RetornaBadRequest()
     {
         var claimService = new Mock<IClaimValidationService>();
@@ -137,8 +145,41 @@ public sealed class PlantillaRadicacionDefaultServiceTests
                 Response = new AppResponses<string> { success = false, message = "sin alias", data = string.Empty }
             });
 
-        await Task.CompletedTask;
-        Assert.NotNull(claimService);
+        var defaultService = new Mock<IPlantillaRadicacionDefaultService>();
+        var controller = BuildController(claimService.Object, defaultService.Object);
+
+        var actionResult = await controller.SolicitaPlantillaDefaultRadicacion();
+
+        var badRequest = Assert.IsType<BadRequestObjectResult>(actionResult.Result);
+        var response = Assert.IsType<AppResponses<string>>(badRequest.Value);
+        Assert.False(response.success);
+        defaultService.Verify(s => s.SolicitarPlantillaDefaultAsync(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Controller_CuandoServiceRetornaErrorFuncional_RetornaBadRequest()
+    {
+        var claimService = BuildClaimService("DA");
+        var defaultService = new Mock<IPlantillaRadicacionDefaultService>();
+        defaultService
+            .Setup(s => s.SolicitarPlantillaDefaultAsync("DA", It.IsAny<string>()))
+            .ReturnsAsync(new AppResponses<PlantillaRadicacionDefaultDto>
+            {
+                success = false,
+                message = "Plantilla default no encontrada.",
+                data = null,
+                meta = new AppMeta { Status = PlantillaRadicacionDefaultService.NotFoundCode, RequestId = "req-5" },
+                errors = []
+            });
+
+        var controller = BuildController(claimService.Object, defaultService.Object);
+
+        var actionResult = await controller.SolicitaPlantillaDefaultRadicacion();
+
+        var badRequest = Assert.IsType<BadRequestObjectResult>(actionResult.Result);
+        var response = Assert.IsType<AppResponses<PlantillaRadicacionDefaultDto>>(badRequest.Value);
+        Assert.False(response.success);
+        Assert.Equal(PlantillaRadicacionDefaultService.NotFoundCode, response.meta?.Status);
     }
 
     [Fact]
@@ -167,7 +208,7 @@ public sealed class PlantillaRadicacionDefaultServiceTests
         IClaimValidationService claimValidationService,
         IPlantillaRadicacionDefaultService defaultService)
     {
-        return new PlantillaRadicacionController(
+        var controller = new PlantillaRadicacionController(
             Mock.Of<ICurrentUserService>(),
             Mock.Of<IPlantillaRadicacionL>(),
             claimValidationService,
@@ -177,7 +218,19 @@ public sealed class PlantillaRadicacionDefaultServiceTests
             Mock.Of<IAutoCompleteDestinatarioRestriccionService>(),
             Mock.Of<ICamposDinamicosPlantillaService>(),
             Mock.Of<ISolicitaAutoCompleteTokenRadicadoService>(),
-            Mock.Of<ISolicitaAutoCompleteTokenExpedienteRadicadoService>());
+            Mock.Of<ISolicitaAutoCompleteTokenExpedienteRadicadoService>(),
+            Mock.Of<IAsignacionCamposValidacionDinamicaService>(),
+            defaultService);
+
+        controller.ControllerContext = new ControllerContext
+        {
+            HttpContext = new DefaultHttpContext
+            {
+                TraceIdentifier = "req-controller"
+            }
+        };
+
+        return controller;
     }
 
     private static SystemPlantillaRadicado BuildPlantilla()

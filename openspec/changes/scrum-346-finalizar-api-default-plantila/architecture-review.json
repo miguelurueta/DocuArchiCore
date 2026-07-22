@@ -1,0 +1,29 @@
+{
+  "skill": "backend-architecture-review",
+  "change": "scrum-346-finalizar-api-default-plantila",
+  "jira": "SCRUM-346",
+  "reviewedAtUtc": "2026-07-22T13:55:00Z",
+  "commitSha": "9fedb22caa7652382c511481467ad6d4a2b59bf8",
+  "status": "passed",
+  "standard": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "requiredE2E": true,
+  "e2eEvidence": "Executed RUN_SCRUM345_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum345PlantillaDefaultRadicacion.live.e2e.test.js against local DocuArchi.Api http://localhost:5022. Result: 1 passed, 0 failed, 0 skipped. Evidence generated at Tools/e2e-agent/reports/scrum-345-plantilla-default-radicacion-live/summary.json.",
+  "findings": [],
+  "contractRisks": [],
+  "multiRepoRisks": [
+    {
+      "severity": "low",
+      "description": "SCRUM-346 finaliza evidencia y pruebas en DocuArchiCore; el endpoint, DTO, service y repository ya existen en repos satelite por cambios previos mergeados."
+    }
+  ],
+  "tests": {
+    "build": "passed: dotnet build ../DocuArchi.Api/DocuArchi.Api.csproj --no-restore -v:q; 0 errors",
+    "unit": "passed: dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter PlantillaRadicacionDefault; 8 passed, 0 failed, 0 skipped",
+    "contract": "passed: controller tests cover valid claim -> Ok, missing claim -> BadRequest, service success=false -> BadRequest",
+    "di": "passed: AddRadicacionCore resolves IPlantillaRadicacionDefaultService",
+    "swagger": "passed: opsxj:api:run -ValidateOnly returned Swagger OK at http://localhost:5022/swagger/v1/swagger.json",
+    "e2e": "passed: live E2E validates login, GET /api/PlantillaRadicado/plantilla-default and real payload"
+  },
+  "documentation": "updated existing Docs/Radicacion/Validacion/Core/SCRUM-345-plantilla-default-radicacion for SCRUM-346 finalization evidence",
+  "blockingFindings": []
+}
