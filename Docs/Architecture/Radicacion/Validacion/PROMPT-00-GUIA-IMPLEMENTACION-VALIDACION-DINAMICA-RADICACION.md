@@ -96,6 +96,21 @@ D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\Architecture\Rad
 | 1 | `PROMPT-01-BE-ASIGNACION-CAMPOS-VALIDACION-DINAMICA.md` | Backend | Crear servicio/API que recibe registro seleccionado y retorna campos destino con valores. | Repositorios modernos de PlantillaValidacion | Frontend puede aplicar asignacion |
 | 2 | `PROMPT-02-FE-APLICAR-VALIDACION-DINAMICA-CAMPOS-DESTINO.md` | Frontend | Detectar campo con `idScript`, llamar API, aplicar valores y deshabilitar campos destino. | BE-01 | Flujo UI con paridad legacy |
 | 3 | `PROMPT-03-E2E-VALIDACION-DINAMICA-RADICACION.md` | E2E | Probar flujo real de seleccion y asignacion contra backend y frontend ejecutables. | BE-01 implementado y frontend React disponible en su repo | Evidencia funcional completa |
+| 4 | `PROMPT-04-BE-FINALIZAR-PLANTILLA-DEFAULT-PARA-VALIDACION-DINAMICA.md` | Backend | Exponer `GET /api/PlantillaRadicado/plantilla-default` para entregar al frontend la plantilla default activa. | Service/DTO/repository de SCRUM-345 ya creados | Frontend puede resolver plantilla default sin depender del menu |
+
+## Bloqueo conocido para frontend
+
+El frontend espera consumir:
+
+```http
+GET /api/PlantillaRadicado/plantilla-default
+```
+
+Si el endpoint `plantilla-default` no esta expuesto en `PlantillaRadicacionController`, ejecutar primero:
+
+```text
+PROMPT-04-BE-FINALIZAR-PLANTILLA-DEFAULT-PARA-VALIDACION-DINAMICA.md
+```
 
 ## Regla principal
 
