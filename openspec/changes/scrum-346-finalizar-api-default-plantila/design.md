@@ -75,13 +75,13 @@ Allowed values:
 
 Final integration PR: DocuArchiCore
 
-Full reconstruct policy: local build and focal tests are required before publish; full reconstruct is not required because no satellite repo diff is introduced by SCRUM-346.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | implementation | repo_build | none | OpenSpec strict validation, focal tests and API build evidence pass. |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | OpenSpec strict validation, focal tests, API build, Swagger validation and E2E evidence pass. |
 
 ## Implementation Notes SCRUM-346
 
