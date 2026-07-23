@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-337`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | controller y DI de permisos terceros | done | pending | pending | implemented |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/190 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | tests, docs y OpenSpec | done | pending | pending | implemented |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato `TerceroPermisosDto` | done | pending | pending | implemented |
-| MiApp.Services | yes | implementation_required | servicio de permisos, catalogo y claim helper | done | pending | pending | implemented |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/130 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/243 | pending | in_review |
 | MiApp.Repository | no | no_code_change | permisos reutilizan fuente existente sin repository nuevo | n/a | n/a | n/a | n_a |
 | MiApp.Models | no | no_code_change | no hay modelo nuevo; se reutiliza perfil RA existente | n/a | n/a | n/a | n_a |
 
