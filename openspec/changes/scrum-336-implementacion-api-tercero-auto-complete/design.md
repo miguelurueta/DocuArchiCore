@@ -87,8 +87,8 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | implementation_required | repo_build | none | DTO contract compiles and exposes `TerceroCampoAutocompleteOptionDto` without legacy DTO reuse |
-| 2 | MiApp.Repository | implementation_required | repo_build | MiApp.DTOs | QueryOptions autocomplete repository compiles and focal repository tests pass |
-| 3 | MiApp.Services | implementation_required | repo_build | MiApp.DTOs, MiApp.Repository | Service validation and metadata tests pass |
-| 4 | DocuArchi.Api | implementation_required | repo_build | MiApp.DTOs, MiApp.Services | Controller contract tests pass and endpoint is additive |
-| 5 | DocuArchiCore | coordinator_final | full_reconstruct | all implementation PRs | Build, focal tests, OpenSpec validate, docs-review and architecture-review evidence present |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO contract compiles and exposes `TerceroCampoAutocompleteOptionDto` without legacy DTO reuse |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | QueryOptions autocomplete repository compiles and focal repository tests pass |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | Service validation and metadata tests pass |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | Controller contract tests pass and endpoint is additive |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | all implementation PRs | Build, focal tests, OpenSpec validate, docs-review and architecture-review evidence present |
