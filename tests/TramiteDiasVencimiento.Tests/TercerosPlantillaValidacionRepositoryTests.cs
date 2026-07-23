@@ -190,6 +190,44 @@ public sealed class TercerosPlantillaValidacionRepositoryTests
     }
 
     [Fact]
+    public async Task SolicitaOpcionesAutocompleteCampoAsync_UsaQueryOptionsConCampoPermitidoYPrefijo()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+        dapper.Setup(x => x.GetAllAsync<TerceroCampoAutocompleteOptionDto>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured = options)
+            .ReturnsAsync(new QueryResult<TerceroCampoAutocompleteOptionDto>
+            {
+                Success = true,
+                Message = "YES",
+                Data =
+                [
+                    new TerceroCampoAutocompleteOptionDto { IdValue = "ACME", TexValue = "ACME" }
+                ],
+                TotalRecords = 1
+            });
+
+        var repository = new TercerosPlantillaValidacionRepository(dapper.Object);
+
+        var result = await repository.SolicitaOpcionesAutocompleteCampoAsync(
+            "destinatario_externo",
+            "NOMBRE",
+            "AC",
+            10,
+            "DA");
+
+        Assert.True(result.Success);
+        Assert.Single(result.Data);
+        Assert.NotNull(captured);
+        Assert.Equal("destinatario_externo", captured!.TableName);
+        Assert.Equal("DISTINCT NOMBRE AS IdValue, NOMBRE AS TexValue", captured.RawSelect);
+        Assert.Contains(captured.RawConditions, x => x.Contains("NOMBRE LIKE @textoBuscado", StringComparison.Ordinal));
+        Assert.Equal("AC%", captured.RawParameters["textoBuscado"]);
+        Assert.Equal(10, captured.Limit);
+        Assert.Equal("DA", captured.DefaultAlias);
+    }
+
+    [Fact]
     public async Task ExisteRelacionValidacionRadicacionAsync_ConsultaRelacionPorPlantillaYRegistro()
     {
         var dapper = new Mock<IDapperCrudEngine>();

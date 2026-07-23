@@ -60,9 +60,17 @@ Diagramas/04-Clases.md Los diagramas deben ser Mermaid o representacion renderiz
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-336-implementacion-api-tercero-auto-complete.
 
+## DTO Decision
+
+- No reutilizar `MiApp.DTOs.DTOs.General.rowTomSelect` para el nuevo endpoint. Es un contrato legacy, de nombre no estandar, con `idValue` entero y campo adicional `textValueDescritipo` que no pertenece al contrato de SCRUM-336.
+- No reutilizar `ReturnAutoComplete` ni `ParameterAutoComplete` para este flujo. Esos DTOs permiten una semantica basada en tabla/campo enviados por cliente, contraria a la regla de resolver y validar el campo contra metadata backend.
+- Usar un DTO especifico de dominio en `MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion`, por ejemplo `TerceroCampoAutocompleteOptionDto`, con `object? IdValue` y `string TexValue`.
+- `TerceroRowTomDto` puede servir como referencia estructural, pero no debe convertirse en contrato compartido si queda semanticamente ligado a operaciones CRUD (`TerceroOperacionResponseDto.RowTom`).
+- El contrato publico debe serializarse como `idValue` y `texValue` bajo `AppResponses<List<TerceroCampoAutocompleteOptionDto>>`, sin campos extra.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -71,12 +79,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR #452
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation_required | repo_build | none | DTO contract compiles and exposes `TerceroCampoAutocompleteOptionDto` without legacy DTO reuse |
+| 2 | MiApp.Repository | implementation_required | repo_build | MiApp.DTOs | QueryOptions autocomplete repository compiles and focal repository tests pass |
+| 3 | MiApp.Services | implementation_required | repo_build | MiApp.DTOs, MiApp.Repository | Service validation and metadata tests pass |
+| 4 | DocuArchi.Api | implementation_required | repo_build | MiApp.DTOs, MiApp.Services | Controller contract tests pass and endpoint is additive |
+| 5 | DocuArchiCore | coordinator_final | full_reconstruct | all implementation PRs | Build, focal tests, OpenSpec validate, docs-review and architecture-review evidence present |
