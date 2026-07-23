@@ -104,6 +104,113 @@ public sealed class TercerosPlantillaValidacionRepositoryTests
             x.CampoTipo.EsUnico);
     }
 
+    [Fact]
+    public async Task EliminarRegistroAsync_UsaFiltroPrimaryKeyConQueryOptions()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+        dapper.Setup(x => x.DeleteAsync<object>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured = options)
+            .ReturnsAsync(new QueryResult<bool> { Success = true, Message = "YES", Data = [true], TotalRecords = 1 });
+
+        var repository = new TercerosPlantillaValidacionRepository(dapper.Object);
+
+        var result = await repository.EliminarRegistroAsync(
+            "destinatario_externo",
+            "id_Dest_Ext",
+            10,
+            "DA");
+
+        Assert.True(result.Success);
+        Assert.True(result.Data);
+        Assert.NotNull(captured);
+        Assert.Equal("destinatario_externo", captured!.TableName);
+        Assert.Equal("DA", captured.DefaultAlias);
+        Assert.Equal(10, captured.Filters["id_Dest_Ext"]);
+    }
+
+    [Fact]
+    public async Task TieneGuiasEnvioAsync_ConsultaRaGuiaInternaPorDestinatarioExt()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+        dapper.Setup(x => x.GetAllAsync<object>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured = options)
+            .ReturnsAsync(new QueryResult<object> { Success = true, Message = "YES", Data = [new object()], TotalRecords = 1 });
+
+        var repository = new TercerosPlantillaValidacionRepository(dapper.Object);
+
+        var result = await repository.TieneGuiasEnvioAsync(10, "DA");
+
+        Assert.True(result.Success);
+        Assert.True(result.Data);
+        Assert.NotNull(captured);
+        Assert.Equal("ra_guia_interna", captured!.TableName);
+        Assert.Equal("DA", captured.DefaultAlias);
+        Assert.Equal(10, captured.Filters["Destinatario_Ext"]);
+        Assert.Equal(1, captured.Limit);
+    }
+
+    [Fact]
+    public async Task SolicitaPlantillasRadicacionConReferenciaAsync_RetornaPlantillasConRelacion()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        var captured = new List<QueryOptions>();
+        var responses = new Queue<QueryResult<object>>();
+        responses.Enqueue(new QueryResult<object>
+        {
+            Success = true,
+            Message = "YES",
+            Data = [new Dictionary<string, object> { ["NombrePlantilla"] = "ra_plantilla_radicacion" }]
+        });
+        responses.Enqueue(new QueryResult<object>
+        {
+            Success = true,
+            Message = "YES",
+            Data = [new object()],
+            TotalRecords = 1
+        });
+
+        dapper.Setup(x => x.GetAllAsync<object>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured.Add(options))
+            .ReturnsAsync(() => responses.Dequeue());
+
+        var repository = new TercerosPlantillaValidacionRepository(dapper.Object);
+
+        var result = await repository.SolicitaPlantillasRadicacionConReferenciaAsync(794, 10, "DA");
+
+        Assert.True(result.Success);
+        Assert.Equal(["ra_plantilla_radicacion"], result.Data);
+        Assert.Equal(2, captured.Count);
+        Assert.Equal("ra_script_actividades", captured[0].TableName);
+        Assert.Equal("DISTINCT NOMBRE_PLANTILLA AS NombrePlantilla", captured[0].RawSelect);
+        Assert.Equal(794, captured[0].Filters["Id_Script"]);
+        Assert.Equal("ra_plantilla_radicacion", captured[1].TableName);
+        Assert.Equal(10, captured[1].Filters["remit_dest_interno_id_remit_dest_int"]);
+    }
+
+    [Fact]
+    public async Task ExisteRelacionValidacionRadicacionAsync_ConsultaRelacionPorPlantillaYRegistro()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+        dapper.Setup(x => x.GetAllAsync<object>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured = options)
+            .ReturnsAsync(new QueryResult<object> { Success = true, Message = "YES", Data = [new object()], TotalRecords = 1 });
+
+        var repository = new TercerosPlantillaValidacionRepository(dapper.Object);
+
+        var result = await repository.ExisteRelacionValidacionRadicacionAsync(1, 10, "DA");
+
+        Assert.True(result.Success);
+        Assert.True(result.Data);
+        Assert.NotNull(captured);
+        Assert.Equal("ra_relacion_pla_validacion_pla_radicacion", captured!.TableName);
+        Assert.Equal(1, captured.Filters["id_plantilla_validacion"]);
+        Assert.Equal(10, captured.Filters["id_registro_plantilla_validacion"]);
+        Assert.Equal(1, captured.Limit);
+    }
+
     private static List<CAMPOS_PLANTILLA_VALIDACION_PQR> CamposBase(bool identificacionObligatoria = true)
     {
         return

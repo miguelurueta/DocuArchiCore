@@ -60,6 +60,18 @@ Diagramas/04-Clases.md Los diagramas deben ser Mermaid o representacion renderiz
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-335-implementacion-api-eliminar-tercero.
 
+## Legacy Delete Integrity Restrictions
+
+La revision focal del sistema legacy confirma que `Service_delete_tercero_plantilla_validacion_simplificada` no solo valida permiso `RA_VALIDACION_ELIMINAR`; delega en `Class_plantilla_validacion.Delete_tercero_pantilla_validacion`, que bloquea la eliminacion antes del `delete` cuando existen dependencias funcionales.
+
+Restricciones que deben portarse en este SCRUM antes de ejecutar el delete fisico:
+
+- Guias de envio: consultar `ra_guia_interna` por `Destinatario_Ext = idRegistro`. Si existe al menos una fila, retornar error funcional `TERCEROS_ELIMINAR_HAS_GUIAS_ENVIO`.
+- Plantillas de radicacion relacionadas al script: resolver nombres desde `ra_script_actividades` por `Id_Script = idScript`; para cada plantilla, verificar `remit_dest_interno_id_remit_dest_int = idRegistro`. Si existe al menos una referencia, retornar `TERCEROS_ELIMINAR_HAS_PLANTILLA_REFERENCES` e incluir nombres de plantillas en metadata cuando esten disponibles.
+- Relacion validacion-radicacion: consultar `ra_relacion_pla_validacion_pla_radicacion` por `id_plantilla_validacion` e `id_registro_plantilla_validacion = idRegistro`. Si existe al menos una fila, retornar `TERCEROS_ELIMINAR_HAS_RADICACION_RELATION`.
+
+Estas validaciones deben vivir en Service/Repository, con consultas parametrizadas, sin SQL en Controller, sin consumir ASMX y sin exponer SQL sensible en errores o logs.
+
 ## PR Composition Strategy
 
 Strategy: pending

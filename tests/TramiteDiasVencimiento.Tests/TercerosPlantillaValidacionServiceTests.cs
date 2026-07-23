@@ -753,6 +753,213 @@ public sealed class TercerosPlantillaValidacionServiceTests
         Assert.Equal("123 | ACME EDITADO", result.data.RowTom.TexValue);
     }
 
+    [Fact]
+    public async Task EliminarAsync_IdScriptInvalido_RetornaErrorValidacion()
+    {
+        var service = CrearService();
+
+        var result = await service.EliminarAsync(
+            10,
+            new TerceroEliminarRequestDto { IdScript = 0 },
+            "DA",
+            "req-335-invalid");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EliminarValidation, result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task EliminarAsync_CuandoRegistroNoExiste_RetornaNotFound()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>> { Success = true, Data = new List<object>() });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.EliminarAsync(
+            10,
+            new TerceroEliminarRequestDto { IdScript = 794 },
+            "DA",
+            "req-335-not-found");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EliminarNotFound, result.meta?.Status);
+        repository.Verify(x => x.EliminarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task EliminarAsync_CuandoRegistroDuplicado_RetornaDuplicatedPk()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data = new List<object> { new Dictionary<string, object>(), new Dictionary<string, object>() }
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.EliminarAsync(
+            10,
+            new TerceroEliminarRequestDto { IdScript = 794 },
+            "DA",
+            "req-335-duplicated");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EliminarDuplicatedPk, result.meta?.Status);
+        repository.Verify(x => x.EliminarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task EliminarAsync_CuandoRepositoryOk_RetornaRowTomPrevioAlDelete()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        SetupSinRestriccionesLegacy(repository);
+        repository.Setup(x => x.EliminarRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                "DA"))
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Message = "YES", Data = true });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.EliminarAsync(
+            10,
+            new TerceroEliminarRequestDto { IdScript = 794 },
+            "DA",
+            "req-335-ok",
+            7);
+
+        Assert.True(result.success);
+        Assert.Equal(10, result.data.IdRegistro);
+        Assert.Equal(10, result.data.RowTom.IdValue);
+        Assert.Equal("123 | ACME", result.data.RowTom.TexValue);
+        repository.Verify(x => x.EliminarRegistroAsync(
+            "destinatario_externo",
+            "id_Dest_Ext",
+            10,
+            "DA"), Times.Once);
+    }
+
+    [Fact]
+    public async Task EliminarAsync_CuandoTieneGuiasEnvio_BloqueaDelete()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        repository.Setup(x => x.TieneGuiasEnvioAsync(10, "DA"))
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Data = true });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.EliminarAsync(
+            10,
+            new TerceroEliminarRequestDto { IdScript = 794 },
+            "DA",
+            "req-335-guias");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EliminarHasGuiasEnvio, result.meta?.Status);
+        repository.Verify(x => x.EliminarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task EliminarAsync_CuandoPlantillaRadicacionReferenciaTercero_BloqueaDelete()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        repository.Setup(x => x.TieneGuiasEnvioAsync(10, "DA"))
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Data = false });
+        repository.Setup(x => x.SolicitaPlantillasRadicacionConReferenciaAsync(794, 10, "DA"))
+            .ReturnsAsync(new AppResponse<List<string>> { Success = true, Data = new List<string> { "ra_plantilla_radicacion" } });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.EliminarAsync(
+            10,
+            new TerceroEliminarRequestDto { IdScript = 794 },
+            "DA",
+            "req-335-plantilla-ref");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EliminarHasPlantillaReferences, result.meta?.Status);
+        Assert.NotNull(result.meta?.Metadata);
+        Assert.True(result.meta!.Metadata!.ContainsKey("plantillasRelacionadas"));
+        repository.Verify(x => x.EliminarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task EliminarAsync_CuandoExisteRelacionValidacionRadicacion_BloqueaDelete()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        repository.Setup(x => x.TieneGuiasEnvioAsync(10, "DA"))
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Data = false });
+        repository.Setup(x => x.SolicitaPlantillasRadicacionConReferenciaAsync(794, 10, "DA"))
+            .ReturnsAsync(new AppResponse<List<string>> { Success = true, Data = new List<string>() });
+        repository.Setup(x => x.ExisteRelacionValidacionRadicacionAsync(1, 10, "DA"))
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Data = true });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.EliminarAsync(
+            10,
+            new TerceroEliminarRequestDto { IdScript = 794 },
+            "DA",
+            "req-335-radicacion-ref");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EliminarHasRadicacionRelation, result.meta?.Status);
+        repository.Verify(x => x.EliminarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
     private static TercerosPlantillaValidacionService CrearService(
         Mock<ITercerosPlantillaValidacionRepository>? repository = null,
         Mock<ICamposPlantillaValidacionR>? camposR = null)
@@ -774,6 +981,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 Data = new TerceroScriptFormularioDataDto
                 {
                     IdScript = 794,
+                    IdPlantillaValidacion = 1,
                     NombrePlantillaValidacion = "destinatario_externo"
                 }
             });
@@ -811,6 +1019,16 @@ public sealed class TercerosPlantillaValidacionServiceTests
                     }
                 }
             });
+    }
+
+    private static void SetupSinRestriccionesLegacy(Mock<ITercerosPlantillaValidacionRepository> repository)
+    {
+        repository.Setup(x => x.TieneGuiasEnvioAsync(10, "DA"))
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Data = false });
+        repository.Setup(x => x.SolicitaPlantillasRadicacionConReferenciaAsync(794, 10, "DA"))
+            .ReturnsAsync(new AppResponse<List<string>> { Success = true, Data = new List<string>() });
+        repository.Setup(x => x.ExisteRelacionValidacionRadicacionAsync(1, 10, "DA"))
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Data = false });
     }
 
     private static List<CAMPOS_PLANTILLA_VALIDACION_PQR> CamposBase()
