@@ -97,3 +97,13 @@ Editar:
 - Frontend no debe enviar nombres de tabla.
 - Frontend no debe confiar en permisos UI como seguridad final.
 - Frontend no debe guardar tokens ni payload completo con datos sensibles en storage local.
+
+## Actualizacion SCRUM-337
+
+`Permisos` ya no debe interpretarse como derivado del modo del formulario. Backend lo calcula desde el JWT:
+
+- `PuedeAdicionar`: claim `ra.interna.tercero.adicionar`.
+- `PuedeEditar`: claim `ra.interna.tercero.editar`.
+- `PuedeEliminar`: claim `ra.interna.tercero.eliminar`.
+
+Frontend debe ocultar/deshabilitar acciones segun estos flags, pero las mutaciones siguen siendo autorizadas por backend. Si una operacion retorna `TERCEROS_PERMISOS_FORBIDDEN`, la UI debe mostrar permiso insuficiente y registrar `meta.RequestId`.

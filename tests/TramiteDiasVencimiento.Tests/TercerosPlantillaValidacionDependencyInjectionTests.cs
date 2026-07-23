@@ -23,6 +23,11 @@ public sealed class TercerosPlantillaValidacionDependencyInjectionTests
             x.Lifetime == ServiceLifetime.Scoped);
 
         Assert.Contains(services, x =>
+            x.ServiceType == typeof(ITercerosPlantillaValidacionPermissionService) &&
+            x.ImplementationType == typeof(TercerosPlantillaValidacionPermissionService) &&
+            x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
             x.ServiceType == typeof(ITercerosPlantillaValidacionRepository) &&
             x.ImplementationType == typeof(TercerosPlantillaValidacionRepository) &&
             x.Lifetime == ServiceLifetime.Scoped);

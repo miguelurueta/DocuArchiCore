@@ -57,7 +57,7 @@ Diagramas/04-Clases.md Los diagramas deben ser Mermaid o representacion renderiz
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -66,12 +66,15 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: required
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | focal_build | none | DTO contract compiles |
+| 2 | MiApp.Services | implementation | focal_build | MiApp.DTOs | permission service, catalog and claim helper compile |
+| 3 | DocuArchi.Api | implementation | api_build | MiApp.DTOs, MiApp.Services | controller and DI compile |
+| 4 | DocuArchiCore | integration | full_reconstruct | MiApp.DTOs, MiApp.Services, DocuArchi.Api | build, focal tests, OpenSpec strict, docs, architecture review |

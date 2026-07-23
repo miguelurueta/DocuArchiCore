@@ -93,6 +93,18 @@ Content-Type: `application/json`
 
 No modifica rutas existentes de `PlantillaRadicado`. Es un endpoint aditivo.
 
+## Actualizacion SCRUM-337
+
+Desde SCRUM-337, el nodo `Permisos` del response se calcula desde claims JWT reales y usa el contrato `TerceroPermisosDto`.
+
+| Flag | Claim backend |
+|---|---|
+| `PuedeAdicionar` | `ra.interna.tercero.adicionar` |
+| `PuedeEditar` | `ra.interna.tercero.editar` |
+| `PuedeEliminar` | `ra.interna.tercero.eliminar` |
+
+El endpoint de formulario bloquea `modo=crear` sin permiso de adicionar y `modo=editar` sin permiso de editar. Ver detalle en `Docs/Radicacion/TercerosRemitentes/Core/SCRUM-337-contrato-permisos-tercero/`.
+
 ## Sanitizacion
 
 Los errores publicos eliminan SQL, rutas fisicas, stack traces y secretos antes de retornar `message`.

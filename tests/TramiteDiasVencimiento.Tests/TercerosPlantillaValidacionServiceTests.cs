@@ -61,7 +61,14 @@ public sealed class TercerosPlantillaValidacionServiceTests
         var result = await service.ObtenerFormularioAsync(
             new TerceroFormularioRequestDto { IdScript = 794, Modo = "crear" },
             "DA",
-            "req-332-2");
+            "req-332-2",
+            null,
+            new TerceroPermisosDto
+            {
+                PuedeAdicionar = true,
+                PuedeEditar = false,
+                PuedeEliminar = false
+            });
 
         Assert.True(result.success);
         Assert.Equal("destinatario_externo", result.data.NombrePlantillaValidacion);
@@ -127,7 +134,14 @@ public sealed class TercerosPlantillaValidacionServiceTests
         var result = await service.ObtenerFormularioAsync(
             new TerceroFormularioRequestDto { IdScript = 794, Modo = "editar", IdRegistro = 2 },
             "DA",
-            "req-332-3");
+            "req-332-3",
+            null,
+            new TerceroPermisosDto
+            {
+                PuedeAdicionar = false,
+                PuedeEditar = true,
+                PuedeEliminar = false
+            });
 
         Assert.True(result.success);
         Assert.True(result.data.Permisos.PuedeEditar);

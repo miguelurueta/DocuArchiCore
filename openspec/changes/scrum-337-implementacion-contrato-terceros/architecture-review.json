@@ -1,0 +1,54 @@
+{
+  "scrum": "SCRUM-337",
+  "change": "scrum-337-implementacion-contrato-terceros",
+  "skill": "backend-architecture-review",
+  "status": "passed",
+  "reviewedAt": "2026-07-23T00:00:00-05:00",
+  "reviewedAtUtc": "2026-07-23T23:12:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "8a65ab9b",
+  "headAtReview": "013bdfacc7791ff72e99cae6cd74a5b39fe4f79b",
+  "verdict": "approved_with_observations",
+  "blockingFindings": [],
+  "observations": [
+    {
+      "severity": "low",
+      "area": "e2e",
+      "detail": "No existe escenario live especifico SCRUM-337. Se ejecutaron E2E live relacionados de formulario y autocomplete; quedaron skipped por falta de variables live y DB real."
+    },
+    {
+      "severity": "low",
+      "area": "warnings",
+      "detail": "Build y tests reportan warnings preexistentes NU1903/NU1510/nullability fuera del alcance de SCRUM-337."
+    }
+  ],
+  "layerReview": {
+    "DocuArchi.Api": "Controller mantiene frontera HTTP, valida claims/permisos y delega a service. DI agregado en extension modular.",
+    "MiApp.DTOs": "Contrato de permisos formalizado como TerceroPermisosDto con alias obsoleto compatible.",
+    "MiApp.Services": "Servicio de permisos centraliza lectura de ICurrentUserService y catalogo TERCEROS_PERMISOS_*.",
+    "MiApp.Repository": "Sin cambios; fuente de permisos existente permanece en perfil RA.",
+    "MiApp.Models": "Sin cambios; no hay tabla/modelo nuevo."
+  },
+  "commands": [
+    {
+      "command": "dotnet test tests\\\\TramiteDiasVencimiento.Tests\\\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~TercerosPlantillaValidacion\"",
+      "result": "passed",
+      "summary": "49 passed, 0 failed"
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln",
+      "result": "passed",
+      "summary": "0 errors, 11 warnings"
+    },
+    {
+      "command": "openspec.cmd validate scrum-337-implementacion-contrato-terceros --strict",
+      "result": "passed",
+      "summary": "Change valid; PostHog telemetry failed due blocked network after validation."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum332TercerosFormulario.live.e2e.test.js test/scrum336TercerosAutocomplete.live.e2e.test.js",
+      "result": "skipped",
+      "summary": "2 live E2E skipped by missing RUN flags/real DB."
+    }
+  ]
+}

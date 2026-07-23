@@ -45,7 +45,8 @@ public sealed class TercerosPlantillaValidacionControllerTests
                 It.IsAny<TerceroFormularioRequestDto>(),
                 "DA",
                 It.IsAny<string>(),
-                It.IsAny<int?>()))
+                It.IsAny<int?>(),
+                It.Is<TerceroPermisosDto>(p => p.PuedeAdicionar && !p.PuedeEditar && !p.PuedeEliminar)))
             .ReturnsAsync(new AppResponses<TerceroFormularioResponseDto>
             {
                 success = true,
@@ -59,7 +60,10 @@ public sealed class TercerosPlantillaValidacionControllerTests
                 errors = Array.Empty<object>()
             });
 
-        var controller = CrearController(claim, service);
+        var currentUser = new Mock<ICurrentUserService>();
+        currentUser.Setup(x => x.HasPermission(DocuArchiRAClaims.TerceroAdicionar)).Returns(true);
+
+        var controller = CrearController(claim, service, currentUser);
 
         var result = await controller.ObtenerFormulario(new TerceroFormularioRequestDto { IdScript = 794, Modo = "crear" });
 
@@ -101,6 +105,7 @@ public sealed class TercerosPlantillaValidacionControllerTests
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
 
         var currentUser = new Mock<ICurrentUserService>();
+        currentUser.Setup(x => x.HasPermission(DocuArchiRAClaims.TerceroAdicionar)).Returns(true);
         currentUser.SetupGet(x => x.UsuarioIdInt).Returns(7);
 
         var service = new Mock<ITercerosPlantillaValidacionService>();
@@ -134,6 +139,33 @@ public sealed class TercerosPlantillaValidacionControllerTests
         Assert.True(payload.success);
         Assert.Single(payload.data);
         Assert.Equal("ACME", payload.data[0].TexValue);
+    }
+
+    [Fact]
+    public async Task AutocompleteCampo_CuandoNoTienePermisosTercero_RetornaBadRequest()
+    {
+        var claim = new Mock<IClaimValidationService>();
+        claim.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
+
+        var service = new Mock<ITercerosPlantillaValidacionService>();
+        var currentUser = new Mock<ICurrentUserService>();
+
+        var controller = CrearController(claim, service, currentUser);
+
+        var result = await controller.AutocompleteCampo(new TerceroCampoAutocompleteRequestDto
+        {
+            IdScript = 794,
+            NombreCampo = "NOMBRE",
+            TextoBuscado = "AC"
+        });
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+        service.Verify(x => x.AutocompleteCampoAsync(
+            It.IsAny<TerceroCampoAutocompleteRequestDto>(),
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int?>()), Times.Never);
     }
 
     [Fact]
@@ -331,10 +363,14 @@ public sealed class TercerosPlantillaValidacionControllerTests
         Mock<ITercerosPlantillaValidacionService> service,
         Mock<ICurrentUserService>? currentUser = null)
     {
+        var currentUserMock = currentUser ?? new Mock<ICurrentUserService>();
+        var permissionService = new TercerosPlantillaValidacionPermissionService(currentUserMock.Object);
+
         var controller = new TercerosPlantillaValidacionController(
             claim.Object,
             service.Object,
-            (currentUser ?? new Mock<ICurrentUserService>()).Object,
+            permissionService,
+            currentUserMock.Object,
             NullLogger<TercerosPlantillaValidacionController>.Instance);
 
         controller.ControllerContext = new ControllerContext
