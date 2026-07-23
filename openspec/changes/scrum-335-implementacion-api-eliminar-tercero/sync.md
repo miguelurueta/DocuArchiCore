@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-335`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | controller DELETE de terceros/remitentes | pending | pending | pending | ready |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/188 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador OpenSpec, documentacion, pruebas focales y E2E | done | https://github.com/miguelurueta/DocuArchiCore/pull/451 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | DTO request delete y metadata opcional en AppResponses | pending | pending | pending | ready |
-| MiApp.Services | yes | implementation_required | servicio, catalogo de errores y restricciones legacy antes del delete | pending | pending | pending | ready |
-| MiApp.Repository | yes | implementation_required | DeleteAsync con QueryOptions y consultas de integridad legacy | pending | pending | pending | ready |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/128 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/241 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/142 | pending | in_review |
 | MiApp.Models | no | no_code_change | sin modelo nuevo; se reutilizan plantillas dinamicas existentes | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
