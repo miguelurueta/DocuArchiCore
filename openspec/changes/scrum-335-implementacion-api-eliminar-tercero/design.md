@@ -85,7 +85,7 @@ Allowed values:
 
 Final integration PR: DocuArchiCore coordinator PR with backend satellites reconstructed and validated.
 
-Full reconstruct policy: required
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
