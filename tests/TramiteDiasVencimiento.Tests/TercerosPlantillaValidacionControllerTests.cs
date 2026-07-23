@@ -200,6 +200,65 @@ public sealed class TercerosPlantillaValidacionControllerTests
         Assert.Equal(10, payload.data.IdRegistro);
     }
 
+    [Fact]
+    public async Task Eliminar_CuandoPermisoFalta_RetornaBadRequest()
+    {
+        var claim = new Mock<IClaimValidationService>();
+        claim.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
+
+        var currentUser = new Mock<ICurrentUserService>();
+        currentUser.Setup(x => x.HasPermission(DocuArchiRAClaims.TerceroEliminar)).Returns(false);
+
+        var controller = CrearController(claim, new Mock<ITercerosPlantillaValidacionService>(), currentUser);
+
+        var result = await controller.Eliminar(10, new TerceroEliminarRequestDto { IdScript = 794 });
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task Eliminar_CuandoServiceOk_RetornaOk()
+    {
+        var claim = new Mock<IClaimValidationService>();
+        claim.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
+
+        var currentUser = new Mock<ICurrentUserService>();
+        currentUser.Setup(x => x.HasPermission(DocuArchiRAClaims.TerceroEliminar)).Returns(true);
+        currentUser.SetupGet(x => x.UsuarioIdInt).Returns(7);
+
+        var service = new Mock<ITercerosPlantillaValidacionService>();
+        service.Setup(x => x.EliminarAsync(
+                10,
+                It.IsAny<TerceroEliminarRequestDto>(),
+                "DA",
+                It.IsAny<string>(),
+                7))
+            .ReturnsAsync(new AppResponses<TerceroOperacionResponseDto>
+            {
+                success = true,
+                message = "OK",
+                data = new TerceroOperacionResponseDto
+                {
+                    IdScript = 794,
+                    IdRegistro = 10,
+                    RowTom = new TerceroRowTomDto { IdValue = 10, TexValue = "123 | ACME" }
+                },
+                errors = Array.Empty<object>()
+            });
+
+        var controller = CrearController(claim, service, currentUser);
+
+        var result = await controller.Eliminar(10, new TerceroEliminarRequestDto { IdScript = 794 });
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<TerceroOperacionResponseDto>>(ok.Value);
+        Assert.True(payload.success);
+        Assert.Equal(10, payload.data.IdRegistro);
+        Assert.Equal("123 | ACME", payload.data.RowTom.TexValue);
+    }
+
     private static TercerosPlantillaValidacionController CrearController(
         Mock<IClaimValidationService> claim,
         Mock<ITercerosPlantillaValidacionService> service,
