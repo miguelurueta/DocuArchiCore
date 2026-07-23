@@ -196,6 +196,117 @@ public sealed class TercerosPlantillaValidacionServiceTests
     }
 
     [Fact]
+    public async Task AutocompleteCampoAsync_CampoNoPertenecePlantilla_RetornaFieldNotAllowed()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.AutocompleteCampoAsync(
+            new TerceroCampoAutocompleteRequestDto
+            {
+                IdScript = 794,
+                NombreCampo = "NO_EXISTE",
+                TextoBuscado = "AC"
+            },
+            "DA",
+            "req-336-field");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.AutocompleteFieldNotAllowed, result.meta?.Status);
+        repository.Verify(x => x.SolicitaOpcionesAutocompleteCampoAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task AutocompleteCampoAsync_CampoSinFuente_RetornaNotApplicable()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.AutocompleteCampoAsync(
+            new TerceroCampoAutocompleteRequestDto
+            {
+                IdScript = 794,
+                NombreCampo = "NOMBRE",
+                TextoBuscado = "AC"
+            },
+            "DA",
+            "req-336-not-applicable");
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.AutocompleteNotApplicable, result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task AutocompleteCampoAsync_CampoAutocomplete_RetornaOpciones()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+        var metadata = CamposBase();
+        metadata.Single(x => x.Nombre_Campo == "NOMBRE").tipo_iteractua_campo = 1;
+
+        repository.Setup(x => x.SolicitaScriptFormularioAsync(794, "DA"))
+            .ReturnsAsync(new AppResponse<TerceroScriptFormularioDataDto>
+            {
+                Success = true,
+                Data = new TerceroScriptFormularioDataDto
+                {
+                    IdScript = 794,
+                    NombrePlantillaValidacion = "destinatario_externo"
+                }
+            });
+
+        camposR.Setup(x => x.SolicitaCamposPlantillaValidacionPqr(794, "DA"))
+            .ReturnsAsync(new AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>
+            {
+                Success = true,
+                Data = metadata
+            });
+
+        repository.Setup(x => x.SolicitaOpcionesAutocompleteCampoAsync(
+                "destinatario_externo",
+                "NOMBRE",
+                "AC",
+                10,
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<TerceroCampoAutocompleteOptionDto>>
+            {
+                Success = true,
+                Data =
+                [
+                    new TerceroCampoAutocompleteOptionDto { IdValue = "ACME", TexValue = "ACME" }
+                ]
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.AutocompleteCampoAsync(
+            new TerceroCampoAutocompleteRequestDto
+            {
+                IdScript = 794,
+                NombreCampo = "NOMBRE",
+                TextoBuscado = "AC"
+            },
+            "DA",
+            "req-336-ok",
+            7);
+
+        Assert.True(result.success);
+        Assert.Single(result.data);
+        Assert.Equal("ACME", result.data[0].TexValue);
+    }
+
+    [Fact]
     public async Task CrearAsync_IdScriptInvalido_RetornaErrorValidacion()
     {
         var service = CrearService();

@@ -70,6 +70,73 @@ public sealed class TercerosPlantillaValidacionControllerTests
     }
 
     [Fact]
+    public async Task AutocompleteCampo_CuandoClaimFalta_RetornaBadRequest()
+    {
+        var claim = new Mock<IClaimValidationService>();
+        claim.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string>
+            {
+                Success = false,
+                ClaimValue = null,
+                Response = new AppResponses<string> { success = false, message = "sin alias", data = string.Empty }
+            });
+
+        var controller = CrearController(claim, new Mock<ITercerosPlantillaValidacionService>());
+
+        var result = await controller.AutocompleteCampo(new TerceroCampoAutocompleteRequestDto
+        {
+            IdScript = 794,
+            NombreCampo = "NOMBRE",
+            TextoBuscado = "AC"
+        });
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task AutocompleteCampo_CuandoServiceOk_RetornaContratoDominio()
+    {
+        var claim = new Mock<IClaimValidationService>();
+        claim.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
+
+        var currentUser = new Mock<ICurrentUserService>();
+        currentUser.SetupGet(x => x.UsuarioIdInt).Returns(7);
+
+        var service = new Mock<ITercerosPlantillaValidacionService>();
+        service.Setup(x => x.AutocompleteCampoAsync(
+                It.IsAny<TerceroCampoAutocompleteRequestDto>(),
+                "DA",
+                It.IsAny<string>(),
+                7))
+            .ReturnsAsync(new AppResponses<List<TerceroCampoAutocompleteOptionDto>>
+            {
+                success = true,
+                message = "OK",
+                data =
+                [
+                    new TerceroCampoAutocompleteOptionDto { IdValue = "ACME", TexValue = "ACME" }
+                ],
+                errors = Array.Empty<object>()
+            });
+
+        var controller = CrearController(claim, service, currentUser);
+
+        var result = await controller.AutocompleteCampo(new TerceroCampoAutocompleteRequestDto
+        {
+            IdScript = 794,
+            NombreCampo = "NOMBRE",
+            TextoBuscado = "AC"
+        });
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<List<TerceroCampoAutocompleteOptionDto>>>(ok.Value);
+        Assert.True(payload.success);
+        Assert.Single(payload.data);
+        Assert.Equal("ACME", payload.data[0].TexValue);
+    }
+
+    [Fact]
     public async Task Crear_CuandoPermisoFalta_RetornaBadRequest()
     {
         var claim = new Mock<IClaimValidationService>();
