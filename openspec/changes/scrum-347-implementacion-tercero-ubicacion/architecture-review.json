@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-347-implementacion-tercero-ubicacion",
+  "issueKey": "SCRUM-347",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-24T19:57:39.3867395Z",
+  "reviewedBy": "Codex",
+  "commitSha": "cfec7abe80db0ed8c095f7a9f0b3755784cac8a2",
+  "status": "passed",
+  "summary": "Revision arquitectonica aprobada para la migracion de ubicacion condicional de terceros/remitentes. La implementacion mantiene separacion Controller-Service-Repository-DTO, usa DTOs modernos en lugar de controles legacy, consulta catalogos mediante DapperCrudEngine y QueryOptions, registra DI modular y deja pruebas focales de service, repository, controller, contrato y composicion.",
+  "requiredE2E": true,
+  "e2eEvidence": "No ejecutado en esta sesion: requiere API levantada, JWT valido, catalogos reales y base de datos con Habilita_Ubicacion configurado. Cobertura alternativa ejecutada: dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"TercerosPlantillaValidacion|TercerosPlantillaUbicacion\" con resultado 56/56; openspec validate --strict PASS; docs-review PASS; busqueda rg de deuda legacy sin coincidencias en codigo productivo tocado.",
+  "findings": []
+}
