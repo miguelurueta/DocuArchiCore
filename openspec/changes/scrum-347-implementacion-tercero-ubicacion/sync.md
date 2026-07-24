@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-347`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoints GET de ubicacion y DI del modulo | pending | branch `scrum-347-implementacion-tercero-ubicacion` pushed; PR creation blocked by GitHub HTTP 500 on 2026-07-24 | pending | branch_pushed |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/191 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/455 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato `TerceroUbicacionMetadataDto` y opciones de seleccion | pending | branch `scrum-347-implementacion-tercero-ubicacion` pushed; PR creation blocked by GitHub HTTP 500 on 2026-07-24 | pending | branch_pushed |
-| MiApp.Services | yes | implementation_required | servicio de ubicacion y enriquecimiento del formulario | pending | branch `scrum-347-implementacion-tercero-ubicacion` pushed; PR creation blocked by GitHub HTTP 500 on 2026-07-24 | pending | branch_pushed |
-| MiApp.Repository | yes | implementation_required | repositorio QueryOptions para Habilita_Ubicacion y catalogos | pending | branch `scrum-347-implementacion-tercero-ubicacion` pushed; PR creation blocked by GitHub HTTP 500 on 2026-07-24 | pending | branch_pushed |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/131 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/244 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/144 | pending | in_review |
 | MiApp.Models | no | no_code_change | no se requiere modelo nuevo; se usan DTOs/proyecciones de catalogo | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
