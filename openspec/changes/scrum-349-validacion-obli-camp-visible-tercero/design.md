@@ -6,97 +6,99 @@
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
-- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
+- `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md`
+- Backend prompt: `Docs/Architecture/Radicacion/TercerosRemitentes/PROMPT-BE-10-VALIDACION-OBLIGATORIOS-VISIBLES-TERCERO.md`
 
 ## Problem Statement
 
-PROMPT ARQUITECTONICO - Backend Terceros/Remitentes BE-10 - Validacion de obligatorios solo para campos visibles ROL ESPERADO Actua como arquitecto senior .NET y desarrollador backend de DocuArchiCore. Corrige quirurgicamente la validacion de campos obligatorios en operaciones de registro y actualizacion de terceros/remitentes, respetando Controller -> Service -> Repository, AppResponses<T> , seguridad por claims/permisos, DapperCrudEngine , QueryOptions , ErrorCatalog, Swagger/OpenAPI, extension method modular de DI y documentacion enterprise. CONTEXTO ARQUITECTONICO En el flujo moderno de terceros/remitentes ya existen operaciones CRUD y validaciones de metadata para crear y actualizar terceros. La exploracion detecto una brecha funcional: los campos marcados como obligatorios se validan aunque no sean visibles para la plantilla/formulario. Regla correcta: Un campo dinamico solo es obligatorio efectivo si:
-Visible_Campo == 1
-Obligatorio_Campo == 1
-no es primary key Rutas productivas actuales a revisar: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\Service\Radicacion\PlantillaValidacion\TercerosPlantillaValidacionService.cs
-D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\Radicador\PlantillaValidacion\CamposPlantillaValidacionR.cs
-D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs\DTOs\Radicacion\PlantillaValidacion\PlantillaValidacionDtos.cs
-D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\Controllers\Radicacion\PlantillaRadicado\TercerosPlantillaValidacionController.cs
-D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TercerosPlantillaValidacionServiceTests.cs Evidencia actual: TercerosPlantillaValidacionService.cs : CrearAsync invoca ValidateCamposGuardar . TercerosPlantillaValidacionService.cs : ActualizarAsync invoca ValidateCamposGuardar . TercerosPlantillaValidacionService.cs : el DTO de formulario expone Visible = campo.Visible_Campo == 1 y Obligatorio = campo.Obligatorio_Campo == 1 . TercerosPlantillaValidacionService.cs : ValidateCamposGuardar calcula obligatorios faltantes con Obligatorio_Campo == 1 , pero no filtra Visible_Campo == 1 . CamposPlantillaValidacionR.cs : la metadata usa cpv.Visible_Campo_pqr AS Visible_Campo y cpv.Obligatorio_Campo AS Obligatorio_Campo . Rutas legacy que sustentan la regla: D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\radicador\Class_plantilla_validacion.vb
-D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\radicador\ClassRadicador.vb
-D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\Publico\ClassPqrs.vb En legacy aparecen validaciones con la forma: Visible_Campo = 1
-IDENTI_CAMPO <> 1
-Obligatorio_Campo = 1 No migrar deuda tecnica legacy; solo conservar la regla funcional. OBJETIVO Corregir la validacion backend compartida de crear y actualizar terceros para que los campos no visibles no bloqueen registro ni actualizacion aunque esten marcados como obligatorios en metadata. Endpoints impactados: POST /api/PlantillaRadicado/terceros
-PUT /api/PlantillaRadicado/terceros/{idRegistro} UBICACION ESPERADA Rutas canonicas por repo: DocuArchi.Api/Controllers/<Dominio>/<Componente>/
-MiApp.DTOs/DTOs/<Dominio>/<Componente>/
-MiApp.Models/Models/<Dominio>/<Componente>/
-MiApp.Services/Service/<Dominio>/<Componente>/
-MiApp.Repository/Repositorio/<Dominio>/<Componente>/ Archivos esperados: MiApp.Services/Service/Radicacion/PlantillaValidacion/TercerosPlantillaValidacionService.cs
-DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TercerosPlantillaValidacionServiceTests.cs
-Docs/Radicacion/TercerosRemitentes/Core/SCRUM-000-validacion-obligatorios-visibles-tercero/ No crear un nuevo service si el cambio se resuelve correctamente en el pipeline compartido ValidateCamposGuardar . CONTRATO DEL CONTROLLER El controller debe mantenerse sin cambios de contrato publico salvo que una prueba detecte una inconsistencia real. Debe conservar: [ApiController] ; [Authorize] ; ActionResult<AppResponses<TerceroOperacionResponseDto>> ; claim defaulalias ; permisos DocuArchiRAClaims.TerceroAdicionar y DocuArchiRAClaims.TerceroEditar ; requestId desde HttpContext.TraceIdentifier ; No SQL, no acceso directo a repositories, delegar a service/use case; Swagger/OpenAPI con request, response, codigos HTTP y AppResponses<T> . Codigos HTTP esperados: 200 OK cuando el tercero se crea o actualiza correctamente. 400 BadRequest para validaciones funcionales reales. 500 InternalServerError solo para errores inesperados controlados y sanitizados. CONTRATO No cambiar DTOs publicos: type TerceroGuardarRequestDto = {
-  idScript: number;
-  campos: Record<string, unknown>;
-};
+El flujo moderno de terceros/remitentes valida los campos dinamicos obligatorios en `CrearAsync` y `ActualizarAsync` mediante `ValidateCamposGuardar`.
 
-type TerceroActualizarRequestDto = {
-  idScript: number;
-  campos: Record<string, unknown>;
-};
+La exploracion detecto que la regla actual tomaba `Obligatorio_Campo == 1`, pero no aplicaba `Visible_Campo == 1`. Esto hace que un campo configurado como obligatorio pero no visible bloquee registro o actualizacion aunque el usuario no tenga forma de diligenciarlo.
 
-type TerceroOperacionResponseDto = {
-  idScript: number;
-  idRegistro: number;
-  rowTom: {
-    idValue: number | string;
-    texValue: string;
-  };
-}; La respuesta debe seguir envuelta en: AppResponses<TerceroOperacionResponseDto> Los errores deben incluir requestId , Code , UserMessage y metadata con metaStatus . REGLAS FUNCIONALES Crear y actualizar deben reutilizar la misma regla de obligatorios efectivos. Un campo no visible ( Visible_Campo != 1 ) no debe ser exigido aunque Obligatorio_Campo == 1 . Un campo visible ( Visible_Campo == 1 ) y obligatorio ( Obligatorio_Campo == 1 ) debe seguir siendo exigido. La primary key no debe exigirse ni aceptarse como campo modificable. Campos no enviados y no visibles no deben agregarse artificialmente al payload persistido. Campos no visibles enviados por el frontend deben seguir pasando por whitelist de metadata y validacion de tipo si se aceptan por compatibilidad; no relajar la whitelist. No cambiar la semantica de Visible y Obligatorio que se expone al formulario. No cambiar CamposPlantillaValidacionR salvo que se demuestre que esta trayendo una columna incorrecta. Pseudoregla esperada: var obligatorioFaltante = metadata
-    .Where(x => x.Visible_Campo == 1 &&
-        x.Obligatorio_Campo == 1 &&
-        !string.Equals(x.Nombre_Campo, campoPrimaryKey, StringComparison.OrdinalIgnoreCase))
-    ... REPOSITORY Y DATOS No se espera cambio de repository para esta correccion. Verificar que se mantenga: cpv.Visible_Campo_pqr AS Visible_Campo ; cpv.Obligatorio_Campo AS Obligatorio_Campo ; DapperCrudEngine ; QueryOptions ; consultas parametrizadas; sin SQL en service ni controller. Si se decide cambiar el origen de visibilidad, documentar evidencia funcional y query legacy exacta. No inventar columnas. INYECCION DE DEPENDENCIAS La DI debe implementarse con extension method modular: DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs Program.cs debe limitarse a una llamada de alto nivel: builder.Services.Add<Modulo>(builder.Configuration) Para este modulo, usar una llamada equivalente a: builder.Services.AddTercerosPlantillaValidacion(builder.Configuration) No se espera modificar DI. Si se toca, justificarlo y cubrirlo con prueba focal. PATRON DE ERRORES La API critica debe conservar y probar: ErrorCatalog ; ErrorDescriptor ; ErrorResponseFactory ; Sanitizacion de errores tecnicos; requestId en errores y meta ; Code funcional en errores y metadata; UserMessage apto para frontend; meta.Status o metaStatus ; respuesta sin trazas, SQL sensible, tokens ni connection strings. Codigos funcionales existentes a preservar: TERCEROS_CREAR_REQUIRED_FIELD
-TERCEROS_EDITAR_REQUIRED_FIELD
-TERCEROS_CREAR_FIELD_NOT_ALLOWED
-TERCEROS_EDITAR_FIELD_NOT_ALLOWED
-TERCEROS_CREAR_FIELD_TYPE_INVALID
-TERCEROS_EDITAR_FIELD_TYPE_INVALID No agregar codigos nuevos si los existentes cubren el caso. OBSERVABILIDAD Mantener logs y metadata controlada con: requestId ; usuarioId si esta disponible; fase o stage ; durationMs ; errorCode ; metaStatus . Prohibido registrar: tokens; passwords; connection strings; contenido documental sensible; SQL sensible con parametros de usuario. DOCUMENTACION TECNICA Crear documentacion tecnica obligatoria en: Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
-Docs/Radicacion/TercerosRemitentes/Core/SCRUM-000-validacion-obligatorios-visibles-tercero/ Si es una actualizacion o FIX, ubicar documentacion existente, actualizarla y solicitar ruta si no se encuentra. Archivos obligatorios: 01-Resumen.md
-02-Cambios-Tecnicos.md
-05-Contratos-Api.md
-05-Pruebas.md
-06-Documento-Tecnico-Frontend.md
-Diagramas/01-Casos-De-Uso.md
-Diagramas/02-Secuencia.md
-Diagramas/03-Estados.md
-Diagramas/04-Clases.md Los diagramas deben ser Mermaid o representacion renderizable. Documentar funciones impactadas con: Funciones, parametros, retorno y errores. ValidateCamposGuardar ; CrearAsync ; ActualizarAsync ; pruebas agregadas; evidencia legacy; decision sobre visibilidad efectiva. PRUEBAS OBLIGATORIAS Cubrir: build segun impacto; pruebas unitarias del service; pruebas focales de crear; pruebas focales de actualizar; pruebas de contrato AppResponses<TerceroOperacionResponseDto> ; Swagger/OpenAPI no cambia contrato publico; sanitizacion de errores; requestId , Code , UserMessage y metaStatus presentes en errores. Casos minimos nuevos: CrearAsync_CuandoCampoNoVisibleEsObligatorioYNoViene_NoRetornaRequiredField
-ActualizarAsync_CuandoCampoNoVisibleEsObligatorioYNoViene_NoRetornaRequiredField
-CrearAsync_CuandoCampoVisibleEsObligatorioYNoViene_RetornaRequiredField
-ActualizarAsync_CuandoCampoVisibleEsObligatorioYNoViene_RetornaRequiredField Los tests deben construir metadata con: Visible_Campo = 0
-Obligatorio_Campo = 1
-IDENTI_CAMPO != 1 y demostrar que ese campo no bloquea. CRITERIOS DE ACEPTACION Crear tercero no falla cuando falta un campo con Visible_Campo = 0 y Obligatorio_Campo = 1 . Actualizar tercero no falla cuando falta un campo con Visible_Campo = 0 y Obligatorio_Campo = 1 . Crear tercero sigue fallando cuando falta un campo con Visible_Campo = 1 y Obligatorio_Campo = 1 . Actualizar tercero sigue fallando cuando falta un campo con Visible_Campo = 1 y Obligatorio_Campo = 1 . No se modifica el contrato publico de crear/actualizar. No se relaja whitelist de campos permitidos. No se permite modificar primary key. Controller ubicado en ruta fisica canonica. Controller usa [ApiController] , [Authorize] y AppResponses<T> . Controller no contiene SQL ni repositories directos. Swagger/OpenAPI documenta request, response y codigos HTTP. Repository mantiene DapperCrudEngine y QueryOptions . Errores usan ErrorCatalog , ErrorDescriptor , ErrorResponseFactory y Sanitizacion. Documentacion tecnica y diagramas quedan completos. Pruebas obligatorias pasan o quedan justificadas si alguna no aplica. RESTRICCIONES CRITICAS No migrar jQuery, TomSelect, data.d , WebForms, ASMX, ids HTML ni estados globales. No construir HTML en backend. No consumir ASMX. No exponer SQL, stack traces, tokens, passwords, connection strings ni contenido documental sensible. No armar consultas por interpolacion con datos de usuario. No acceder a repositories desde controller. No romper contratos existentes fuera del alcance. No cambiar nombres de tablas ni estructura fisica de base de datos. No relajar autorizacion: la seguridad real debe estar en backend. No aceptar texValue como identificador. No omitir AppResponses<T> . No omitir requestId , Code , UserMessage ni metadata de error. No exigir campos no visibles como obligatorios efectivos. ENTREGABLE FINAL Entregar: cambio quirurgico en ValidateCamposGuardar o helper equivalente; pruebas unitarias/focales nuevas para crear y actualizar; evidencia de build/test ejecutado; documentacion tecnica en la ruta obligatoria; diagramas renderizables; resumen de compatibilidad con legacy; confirmacion de que no cambio el contrato publico ni la DI salvo justificacion formal.
+La regla correcta, sustentada por legacy, es:
 
-## Approach
+```csharp
+Visible_Campo == 1 &&
+Obligatorio_Campo == 1 &&
+!primaryKey
+```
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-349-validacion-obli-camp-visible-tercero.
+## Legacy Evidence
+
+Rutas revisadas:
+
+- `D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\radicador\Class_plantilla_validacion.vb`
+- `D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\radicador\ClassRadicador.vb`
+- `D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\Publico\ClassPqrs.vb`
+
+La regla funcional aparece como combinacion de `Visible_Campo = 1`, `IDENTI_CAMPO <> 1` y `Obligatorio_Campo = 1`. No se migra deuda tecnica legacy como WebForms, `FindControl`, `UpdatePanel`, `Hidden`, `DropDownList`, `drowlist`, construccion de HTML ni acceso acoplado a controles.
+
+## Current Architecture Evidence
+
+- `MiApp.Services/Service/Radicacion/PlantillaValidacion/TercerosPlantillaValidacionService.cs`
+  - `CrearAsync` y `ActualizarAsync` reutilizan `ValidateCamposGuardar`.
+  - El formulario ya expone `Visible = campo.Visible_Campo == 1` y `Obligatorio = campo.Obligatorio_Campo == 1`.
+- `MiApp.Repository/Repositorio/Radicador/PlantillaValidacion/CamposPlantillaValidacionR.cs`
+  - Proyecta `cpv.Visible_Campo_pqr AS Visible_Campo`.
+  - Proyecta `cpv.Obligatorio_Campo AS Obligatorio_Campo`.
+  - Usa `DapperCrudEngine` y `QueryOptions`.
+- `DocuArchi.Api/Controllers/Radicacion/PlantillaRadicado/TercerosPlantillaValidacionController.cs`
+  - Mantiene `[ApiController]`, `[Authorize]`, claims existentes y `AppResponses<T>`.
+
+## Decision
+
+Aplicar un cambio quirurgico solo en la seleccion de obligatorios efectivos dentro de `ValidateCamposGuardar`.
+
+No se cambian:
+
+- DTOs publicos.
+- Controller o rutas HTTP.
+- Claims/permisos.
+- Repository/query de metadata.
+- DI.
+- ErrorCatalog.
+- Swagger/OpenAPI.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/457
 
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Services | implementation | full_reconstruct | none | pruebas focales de terceros pasan; sin contrato/DI/repository |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services merged | OpenSpec strict, docs-review PASS, build/tests focales, architecture review vigente |
+
+## Test Strategy
+
+- Pruebas focales en `tests/TramiteDiasVencimiento.Tests/TercerosPlantillaValidacionServiceTests.cs`.
+- Casos positivos: campo obligatorio no visible ausente no bloquea create/update y no se agrega al payload persistido.
+- Casos negativos: campo visible obligatorio ausente sigue bloqueando create/update con codigos funcionales existentes.
+- E2E real en `Tools/e2e-agent/test/scrum349TercerosObligatorioOculto.live.e2e.test.js`.
+- La E2E usa login real, API real y DB real; cambia temporalmente `Visible_Campo_pqr` y `Obligatorio_Campo` de un campo candidato, valida la respuesta y restaura la metadata en `finally`.
+- Reutilizar filtro focal:
+
+```powershell
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "TercerosPlantillaValidacion|TercerosPlantillaUbicacion" --verbosity minimal
+```
+
+Comando E2E real:
+
+```powershell
+$env:RUN_SCRUM349_LIVE_E2E='1'; npm.cmd --prefix Tools\e2e-agent test -- test/scrum349TercerosObligatorioOculto.live.e2e.test.js
+```
+
+## Documentation
+
+Ruta obligatoria:
+
+`Docs/Radicacion/TercerosRemitentes/Core/SCRUM-349-validacion-obligatorios-visibles-tercero/`
+
+La documentacion debe aclarar que frontend no cambia contrato, pero puede depender de que backend ya no exija campos invisibles configurados como obligatorios.
