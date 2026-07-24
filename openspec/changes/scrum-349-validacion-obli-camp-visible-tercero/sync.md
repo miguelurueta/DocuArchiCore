@@ -10,13 +10,13 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | controller y contrato se verifican, sin diff funcional esperado | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
 | DocuArchiCore | yes | implementation_required | orquestador OpenSpec, pruebas focales y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/457 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | no requiere contrato transversal nuevo | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | no hay UI en este repo | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | DTOs existentes se preservan sin cambios | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | cambio quirurgico en `ValidateCamposGuardar` | pending | pending | pending | in_progress |
-| MiApp.Repository | yes | traceability_only | se verifica query de metadata, sin cambio de DapperCrudEngine/QueryOptions | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/245 | pending | in_review |
+| MiApp.Repository | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
 | MiApp.Models | no | no_code_change | no hay modelo nuevo ni cambio de estructura fisica | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
