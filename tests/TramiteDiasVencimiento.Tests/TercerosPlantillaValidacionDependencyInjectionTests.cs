@@ -31,5 +31,15 @@ public sealed class TercerosPlantillaValidacionDependencyInjectionTests
             x.ServiceType == typeof(ITercerosPlantillaValidacionRepository) &&
             x.ImplementationType == typeof(TercerosPlantillaValidacionRepository) &&
             x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(ITercerosPlantillaUbicacionRepository) &&
+            x.ImplementationType == typeof(TercerosPlantillaUbicacionRepository) &&
+            x.Lifetime == ServiceLifetime.Scoped);
+
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(ITercerosPlantillaUbicacionService) &&
+            x.ImplementationType == typeof(TercerosPlantillaUbicacionService) &&
+            x.Lifetime == ServiceLifetime.Scoped);
     }
 }

@@ -146,14 +146,13 @@ Departamentos:
   depart_radicacion
   select Id_Depart_Radicacion, Nombre_Departamento
   where Pais_Radicacion_Id_Pais_Radicacion = @idPais
-    and Estado_Departamento = 1
   order by Nombre_Departamento asc
 
 Municipios:
   municipio_radicacion
   select id_Municipio_Radicacion, Nombre_Municipio
   where Depart_Radicacion_Id_Depart_Radicacion = @idDepartamento
-  order by Nombre_Municipio asc Si una columna de estado no existe en el entorno real, documentar la decision y ajustar el modelo con evidencia. No inventar columnas. VALIDACIONES El service debe validar: idScript > 0 ; idPais > 0 para departamentos; idDepartamento > 0 para municipios; ubicacion habilitada antes de devolver cascadas; existencia del campo legacy en la metadata de plantilla cuando se vayan a enriquecer opciones; sin resultados: retornar success=true con lista vacia y mensaje funcional, no excepcion. Errores sugeridos: TERCEROS_UBICACION_ID_SCRIPT_INVALIDO
+  order by Nombre_Municipio asc Decision de implementacion: no se filtro `Estado_Departamento` porque no fue columna legacy confirmada en el analisis; no se inventan columnas de estado fuera de `pais_radicacion.Estado_Pais`. Si una columna de estado existe en un entorno especifico, debe agregarse con evidencia de schema. VALIDACIONES El service debe validar: idScript > 0 ; idPais > 0 para departamentos; idDepartamento > 0 para municipios; ubicacion habilitada antes de devolver cascadas; existencia del campo legacy en la metadata de plantilla cuando se vayan a enriquecer opciones; sin resultados: retornar success=true con lista vacia y mensaje funcional, no excepcion. Errores sugeridos: TERCEROS_UBICACION_ID_SCRIPT_INVALIDO
 TERCEROS_UBICACION_NO_HABILITADA
 TERCEROS_UBICACION_CAMPO_NO_CONFIGURADO
 TERCEROS_UBICACION_PAIS_INVALIDO
@@ -179,21 +178,18 @@ Diagramas/04-Clases.md Debe incluir: arquitectura; implementacion detallada; int
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
+Final integration PR: DocuArchiCore #455
 
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: required before publish/archive
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation_required | repo_build | none | DTO contract compiles |
+| 2 | MiApp.Repository | implementation_required | repo_build + repository tests | MiApp.DTOs | QueryOptions tests pass |
+| 3 | MiApp.Services | implementation_required | repo_build + service tests | MiApp.DTOs, MiApp.Repository | service tests pass |
+| 4 | DocuArchi.Api | implementation_required | repo_build + controller/DI tests | MiApp.DTOs, MiApp.Services, MiApp.Repository | controller/DI tests pass |
+| 5 | DocuArchiCore | final_integration | full_reconstruct + openspec validate | all above | orchestrate publish/archive |

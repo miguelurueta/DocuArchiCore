@@ -228,6 +228,94 @@ public sealed class TercerosPlantillaValidacionRepositoryTests
     }
 
     [Fact]
+    public async Task ObtenerPaisesAsync_ConsultaPaisRadicacionActivosOrdenados()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+        dapper.Setup(x => x.GetAllAsync<TerceroCampoOpcionDto>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured = options)
+            .ReturnsAsync(new QueryResult<TerceroCampoOpcionDto>
+            {
+                Success = true,
+                Message = "YES",
+                Data = [new TerceroCampoOpcionDto { Id = 1, Valor = "Colombia" }],
+                TotalRecords = 1
+            });
+
+        var repository = new TercerosPlantillaUbicacionRepository(dapper.Object);
+
+        var result = await repository.ObtenerPaisesAsync("DA");
+
+        Assert.True(result.Success);
+        Assert.Single(result.Data);
+        Assert.NotNull(captured);
+        Assert.Equal("pais_radicacion", captured!.TableName);
+        Assert.Contains("Id_Pais_Radicacion AS Id", captured.Columns);
+        Assert.Contains("Nombre_Pais AS Valor", captured.Columns);
+        Assert.Equal(1, captured.Filters["Estado_Pais"]);
+        Assert.Equal("Nombre_Pais", captured.OrderByFields.Single().Column);
+        Assert.Equal("DA", captured.DefaultAlias);
+    }
+
+    [Fact]
+    public async Task ObtenerDepartamentosPorPaisAsync_ConsultaDepartRadicacionPorPais()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+        dapper.Setup(x => x.GetAllAsync<TerceroCampoOpcionDto>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured = options)
+            .ReturnsAsync(new QueryResult<TerceroCampoOpcionDto>
+            {
+                Success = true,
+                Message = "YES",
+                Data = [new TerceroCampoOpcionDto { Id = 5, Valor = "Antioquia" }],
+                TotalRecords = 1
+            });
+
+        var repository = new TercerosPlantillaUbicacionRepository(dapper.Object);
+
+        var result = await repository.ObtenerDepartamentosPorPaisAsync(1, "DA");
+
+        Assert.True(result.Success);
+        Assert.Single(result.Data);
+        Assert.NotNull(captured);
+        Assert.Equal("depart_radicacion", captured!.TableName);
+        Assert.Contains("Id_Depart_Radicacion AS Id", captured.Columns);
+        Assert.Contains("Nombre_Departamento AS Valor", captured.Columns);
+        Assert.Equal(1, captured.Filters["Pais_Radicacion_Id_Pais_Radicacion"]);
+        Assert.Equal("Nombre_Departamento", captured.OrderByFields.Single().Column);
+    }
+
+    [Fact]
+    public async Task ObtenerMunicipiosPorDepartamentoAsync_ConsultaMunicipioRadicacionPorDepartamento()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+        dapper.Setup(x => x.GetAllAsync<TerceroCampoOpcionDto>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured = options)
+            .ReturnsAsync(new QueryResult<TerceroCampoOpcionDto>
+            {
+                Success = true,
+                Message = "YES",
+                Data = [new TerceroCampoOpcionDto { Id = 9, Valor = "Medellin" }],
+                TotalRecords = 1
+            });
+
+        var repository = new TercerosPlantillaUbicacionRepository(dapper.Object);
+
+        var result = await repository.ObtenerMunicipiosPorDepartamentoAsync(5, "DA");
+
+        Assert.True(result.Success);
+        Assert.Single(result.Data);
+        Assert.NotNull(captured);
+        Assert.Equal("municipio_radicacion", captured!.TableName);
+        Assert.Contains("id_Municipio_Radicacion AS Id", captured.Columns);
+        Assert.Contains("Nombre_Municipio AS Valor", captured.Columns);
+        Assert.Equal(5, captured.Filters["Depart_Radicacion_Id_Depart_Radicacion"]);
+        Assert.Equal("Nombre_Municipio", captured.OrderByFields.Single().Column);
+    }
+
+    [Fact]
     public async Task ExisteRelacionValidacionRadicacionAsync_ConsultaRelacionPorPlantillaYRegistro()
     {
         var dapper = new Mock<IDapperCrudEngine>();

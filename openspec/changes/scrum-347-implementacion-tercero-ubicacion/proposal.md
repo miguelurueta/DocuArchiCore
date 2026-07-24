@@ -1,20 +1,22 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+El formulario moderno de terceros/remitentes debe soportar los campos legacy de ubicacion solo cuando la plantilla tenga `Habilita_Ubicacion = 1`. La migracion debe exponer pais, departamento y municipio/ciudad sin traer deuda WebForms ni contratos `drowlist`.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-347.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Agregar metadata opcional `ubicacion` al retorno de `POST /api/PlantillaRadicado/terceros/formulario`.
+- Agregar endpoints GET de catalogos en cascada para paises, departamentos y municipios.
+- Agregar DTOs modernos para metadata y opciones de seleccion.
+- Agregar servicio/repositorio de ubicacion con `DapperCrudEngine` + `QueryOptions`.
+- Actualizar DI, errores controlados y pruebas focalizadas.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-347: Inicio de cambio OpenSpec originado en Jira issue SCRUM-347.
+- jira-scrum-347: Ubicacion condicional para terceros/remitentes segun configuracion de plantilla.
 
 ### Modified Capabilities
-- None.
+- Terceros/remitentes: formulario dinamico, catálogos de ubicacion, DI, errores y pruebas.
 
 ## Impact
 
