@@ -50,5 +50,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar `opsxj:orchestrate:publish` solo con revision arquitectonica aprobada y vigente.
-- [ ] 8.2 Mergear PRs en secuencia y archivar SCRUM-349.
+- [x] 8.1 Ejecutar `opsxj:orchestrate:publish` solo con revision arquitectonica aprobada y vigente.
+- [x] 8.2 Mergear PRs en secuencia y archivar SCRUM-349.
