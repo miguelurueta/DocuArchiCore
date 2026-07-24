@@ -1,0 +1,57 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-07-24T22:04:00Z",
+  "reviewedBy": "Codex",
+  "issueKey": "SCRUM-349",
+  "changeName": "scrum-349-validacion-obli-camp-visible-tercero",
+  "commitSha": "e30144917ccf3bda056e1fc3742ac8fa0fe36929",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-349-terceros-obligatorio-oculto-live/summary.json",
+  "summary": "Cambio quirurgico en MiApp.Services para validar obligatorios efectivos solo cuando Visible_Campo == 1 y Obligatorio_Campo == 1, excluyendo primary key. Se preservan controller, DTOs, repository, DI, Swagger/OpenAPI y AppResponses<T>. La cobertura incluye pruebas focales de create/update y E2E real con API, JWT y DB reales, alternando metadata visible/oculta y restaurandola al final.",
+  "checks": [
+    {
+      "type": "layering",
+      "status": "PASS",
+      "scope": "multi_repo",
+      "commitSha": "e30144917ccf3bda056e1fc3742ac8fa0fe36929",
+      "notes": "Controller sigue delegando al service; no se agrega SQL fuera de repository."
+    },
+    {
+      "type": "contract",
+      "status": "PASS",
+      "scope": "api",
+      "commitSha": "e30144917ccf3bda056e1fc3742ac8fa0fe36929",
+      "notes": "Sin cambio de rutas, DTOs, claims ni AppResponses<TerceroOperacionResponseDto>."
+    },
+    {
+      "type": "repository",
+      "status": "PASS",
+      "scope": "repository",
+      "commitSha": "e30144917ccf3bda056e1fc3742ac8fa0fe36929",
+      "notes": "CamposPlantillaValidacionR ya proyecta Visible_Campo_pqr AS Visible_Campo y Obligatorio_Campo AS Obligatorio_Campo; no se modifica query."
+    },
+    {
+      "type": "tests",
+      "status": "PASS",
+      "scope": "service",
+      "commitSha": "e30144917ccf3bda056e1fc3742ac8fa0fe36929",
+      "notes": "dotnet test focal: 72 passed, 0 failed."
+    },
+    {
+      "type": "e2e",
+      "status": "PASS",
+      "scope": "live",
+      "commitSha": "e30144917ccf3bda056e1fc3742ac8fa0fe36929",
+      "notes": "RUN_SCRUM349_LIVE_E2E=1 passed; visible required omitted returns 400 and hidden required omitted returns 200 for create/update."
+    },
+    {
+      "type": "docs",
+      "status": "PASS",
+      "scope": "enterprise",
+      "commitSha": "e30144917ccf3bda056e1fc3742ac8fa0fe36929",
+      "notes": "docs-review PASS for SCRUM-349 documentation folder."
+    }
+  ],
+  "findings": []
+}
