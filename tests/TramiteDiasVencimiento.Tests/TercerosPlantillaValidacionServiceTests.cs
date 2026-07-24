@@ -549,6 +549,100 @@ public sealed class TercerosPlantillaValidacionServiceTests
     }
 
     [Fact]
+    public async Task CrearAsync_CuandoCampoNoVisibleEsObligatorioYNoViene_NoRetornaRequiredField()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR, CamposBaseConObligatorioInvisible());
+        repository.Setup(x => x.CrearRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                It.Is<IReadOnlyDictionary<string, object?>>(campos => !campos.ContainsKey("CODIGO_INTERNO")),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                "7"))
+            .ReturnsAsync(new AppResponse<int> { Success = true, Message = "YES", Data = 10 });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data =
+                [
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 10,
+                        ["IDENTIFICACION"] = "123",
+                        ["NOMBRE"] = "ACME"
+                    }
+                ]
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "123",
+                    ["NOMBRE"] = "ACME"
+                }
+            },
+            "DA",
+            "req-349-crear-invisible",
+            7);
+
+        Assert.True(result.success);
+        Assert.NotEqual(TercerosPlantillaValidacionErrorCatalog.CrearRequiredField, result.meta?.Status);
+        repository.Verify(x => x.CrearRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoCampoVisibleEsObligatorioYNoViene_RetornaRequiredField()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupCrearMetadata(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["NOMBRE"] = "ACME" }
+            },
+            "DA",
+            "req-349-crear-visible",
+            7);
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.CrearRequiredField, result.meta?.Status);
+        Assert.Equal("req-349-crear-visible", result.meta?.RequestId);
+        repository.Verify(x => x.CrearRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
     public async Task CrearAsync_CuandoCamposVienenComoJsonElement_NormalizaAntesDeRepositorio()
     {
         var repository = new Mock<ITercerosPlantillaValidacionRepository>();
@@ -879,6 +973,105 @@ public sealed class TercerosPlantillaValidacionServiceTests
     }
 
     [Fact]
+    public async Task ActualizarAsync_CuandoCampoNoVisibleEsObligatorioYNoViene_NoRetornaRequiredField()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR, CamposBaseConObligatorioInvisible());
+        repository.Setup(x => x.ActualizarRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.Is<IReadOnlyDictionary<string, object?>>(campos => !campos.ContainsKey("CODIGO_INTERNO")),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                "7"))
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Message = "YES", Data = true });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data =
+                [
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 10,
+                        ["IDENTIFICACION"] = "123",
+                        ["NOMBRE"] = "ACME EDITADO"
+                    }
+                ]
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ActualizarAsync(
+            10,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "123",
+                    ["NOMBRE"] = "ACME EDITADO"
+                }
+            },
+            "DA",
+            "req-349-editar-invisible",
+            7);
+
+        Assert.True(result.success);
+        Assert.NotEqual(TercerosPlantillaValidacionErrorCatalog.EditarRequiredField, result.meta?.Status);
+        repository.Verify(x => x.ActualizarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ActualizarAsync_CuandoCampoVisibleEsObligatorioYNoViene_RetornaRequiredField()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ActualizarAsync(
+            10,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["NOMBRE"] = "ACME EDITADO" }
+            },
+            "DA",
+            "req-349-editar-visible",
+            7);
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EditarRequiredField, result.meta?.Status);
+        Assert.Equal("req-349-editar-visible", result.meta?.RequestId);
+        repository.Verify(x => x.ActualizarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
     public async Task EliminarAsync_IdScriptInvalido_RetornaErrorValidacion()
     {
         var service = CrearService();
@@ -1097,7 +1290,8 @@ public sealed class TercerosPlantillaValidacionServiceTests
 
     private static void SetupCrearMetadata(
         Mock<ITercerosPlantillaValidacionRepository> repository,
-        Mock<ICamposPlantillaValidacionR> camposR)
+        Mock<ICamposPlantillaValidacionR> camposR,
+        List<CAMPOS_PLANTILLA_VALIDACION_PQR>? campos = null)
     {
         repository.Setup(x => x.SolicitaScriptFormularioAsync(794, "DA"))
             .ReturnsAsync(new AppResponse<TerceroScriptFormularioDataDto>
@@ -1115,15 +1309,16 @@ public sealed class TercerosPlantillaValidacionServiceTests
             .ReturnsAsync(new AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>
             {
                 Success = true,
-                Data = CamposBase()
+                Data = campos ?? CamposBase()
             });
     }
 
     private static void SetupEditarMetadataConRegistro(
         Mock<ITercerosPlantillaValidacionRepository> repository,
-        Mock<ICamposPlantillaValidacionR> camposR)
+        Mock<ICamposPlantillaValidacionR> camposR,
+        List<CAMPOS_PLANTILLA_VALIDACION_PQR>? campos = null)
     {
-        SetupCrearMetadata(repository, camposR);
+        SetupCrearMetadata(repository, camposR, campos);
 
         repository.Setup(x => x.SolicitaValoresRegistroAsync(
                 "destinatario_externo",
@@ -1206,5 +1401,22 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 Campo_correo_electrnico_pqr = 1
             }
         };
+    }
+
+    private static List<CAMPOS_PLANTILLA_VALIDACION_PQR> CamposBaseConObligatorioInvisible()
+    {
+        var campos = CamposBase();
+        campos.Add(new CAMPOS_PLANTILLA_VALIDACION_PQR
+        {
+            Nombre_Campo = "CODIGO_INTERNO",
+            Aleas_Campo_pqr = "Codigo interno",
+            Tipo_Campo = "VARCHAR(50)",
+            Orden_Campos = 6,
+            Visible_Campo = 0,
+            Obligatorio_Campo = 1,
+            IDENTI_CAMPO = 0
+        });
+
+        return campos;
     }
 }
