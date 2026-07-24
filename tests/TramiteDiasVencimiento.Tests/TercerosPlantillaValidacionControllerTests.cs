@@ -169,6 +169,42 @@ public sealed class TercerosPlantillaValidacionControllerTests
     }
 
     [Fact]
+    public async Task ObtenerPaisesUbicacion_CuandoServiceOk_RetornaOpciones()
+    {
+        var claim = new Mock<IClaimValidationService>();
+        claim.Setup(x => x.ValidateClaim<string>("defaulalias"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
+
+        var currentUser = new Mock<ICurrentUserService>();
+        currentUser.Setup(x => x.HasPermission(DocuArchiRAClaims.TerceroAdicionar)).Returns(true);
+        currentUser.SetupGet(x => x.UsuarioIdInt).Returns(7);
+
+        var ubicacionService = new Mock<ITercerosPlantillaUbicacionService>();
+        ubicacionService.Setup(x => x.ObtenerPaisesAsync(794, "DA", It.IsAny<string>(), 7))
+            .ReturnsAsync(new AppResponses<List<TerceroCampoOpcionDto>>
+            {
+                success = true,
+                message = "OK",
+                data = [new TerceroCampoOpcionDto { Id = 1, Valor = "Colombia" }],
+                errors = Array.Empty<object>()
+            });
+
+        var controller = CrearController(
+            claim,
+            new Mock<ITercerosPlantillaValidacionService>(),
+            currentUser,
+            ubicacionService);
+
+        var result = await controller.ObtenerPaisesUbicacion(794);
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<List<TerceroCampoOpcionDto>>>(ok.Value);
+        Assert.True(payload.success);
+        Assert.Single(payload.data);
+        Assert.Equal("Colombia", payload.data[0].Valor);
+    }
+
+    [Fact]
     public async Task Crear_CuandoPermisoFalta_RetornaBadRequest()
     {
         var claim = new Mock<IClaimValidationService>();
@@ -361,7 +397,8 @@ public sealed class TercerosPlantillaValidacionControllerTests
     private static TercerosPlantillaValidacionController CrearController(
         Mock<IClaimValidationService> claim,
         Mock<ITercerosPlantillaValidacionService> service,
-        Mock<ICurrentUserService>? currentUser = null)
+        Mock<ICurrentUserService>? currentUser = null,
+        Mock<ITercerosPlantillaUbicacionService>? ubicacionService = null)
     {
         var currentUserMock = currentUser ?? new Mock<ICurrentUserService>();
         var permissionService = new TercerosPlantillaValidacionPermissionService(currentUserMock.Object);
@@ -371,7 +408,8 @@ public sealed class TercerosPlantillaValidacionControllerTests
             service.Object,
             permissionService,
             currentUserMock.Object,
-            NullLogger<TercerosPlantillaValidacionController>.Instance);
+            NullLogger<TercerosPlantillaValidacionController>.Instance,
+            ubicacionService?.Object);
 
         controller.ControllerContext = new ControllerContext
         {
