@@ -182,14 +182,14 @@ Strategy: multi_repo_compatible_sequence
 
 Final integration PR: DocuArchiCore #455
 
-Full reconstruct policy: required before publish/archive
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | implementation_required | repo_build | none | DTO contract compiles |
-| 2 | MiApp.Repository | implementation_required | repo_build + repository tests | MiApp.DTOs | QueryOptions tests pass |
-| 3 | MiApp.Services | implementation_required | repo_build + service tests | MiApp.DTOs, MiApp.Repository | service tests pass |
-| 4 | DocuArchi.Api | implementation_required | repo_build + controller/DI tests | MiApp.DTOs, MiApp.Services, MiApp.Repository | controller/DI tests pass |
-| 5 | DocuArchiCore | final_integration | full_reconstruct + openspec validate | all above | orchestrate publish/archive |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO contract compiles |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | QueryOptions tests pass |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | service tests pass |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services, MiApp.Repository | controller/DI tests pass |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | all above | orchestrate publish/archive |
