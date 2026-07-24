@@ -40,7 +40,7 @@
 - [x] 6.2 Ejecutar tests unitarios/focales.
 - [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
 - [x] 6.4 Ejecutar DI tests si toca composicion.
-- [x] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end. Justificado como no ejecutable en esta sesion por falta de API/JWT/DB real; evidencia en `Docs/Radicacion/TercerosRemitentes/Core/SCRUM-347-ubicacion-condicional-tercero/07-Pruebas.md`.
+- [x] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end. Ejecutado real contra API/JWT/DB en `http://localhost:5022`; evidencia en `Tools/e2e-agent/reports/scrum-347-terceros-ubicacion-live/summary.json`.
 
 ## 7. Revision Arquitectonica Antes De Publish
 

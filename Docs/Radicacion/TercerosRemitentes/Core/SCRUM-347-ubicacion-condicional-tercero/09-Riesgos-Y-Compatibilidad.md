@@ -11,7 +11,7 @@
 
 - Algunas plantillas pueden tener `Habilita_Ubicacion = 1` sin campos visibles de ubicacion; se retorna error funcional.
 - El entorno real podria tener columnas de estado adicionales no confirmadas. No se agregaron filtros inventados.
-- E2E queda pendiente por dependencia de JWT y DB real.
+- E2E real ejecutada contra API/JWT/DB reales en `http://localhost:5022`. No queda pendiente E2E para este cierre.
 
 ## Rollback
 

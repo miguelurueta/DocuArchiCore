@@ -258,6 +258,32 @@ public sealed class TercerosPlantillaValidacionRepositoryTests
     }
 
     [Fact]
+    public async Task ObtenerEstadoUbicacionAsync_UsaRawSelectParaCoalesce()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+        dapper.Setup(x => x.GetAllAsync<It.IsAnyType>(It.IsAny<QueryOptions>()))
+            .Callback((QueryOptions options) => captured = options)
+            .ReturnsAsync((QueryResult<It.IsAnyType>)Activator.CreateInstance(typeof(QueryResult<>).MakeGenericType(typeof(It.IsAnyType)))!);
+
+        dapper.Setup(x => x.GetAllAsync<object>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured = options)
+            .ReturnsAsync(new QueryResult<object> { Success = true, Message = "YES", Data = [new object()], TotalRecords = 1 });
+
+        var repository = new TercerosPlantillaUbicacionRepository(dapper.Object);
+
+        await repository.ObtenerEstadoUbicacionAsync(794, "DA");
+
+        Assert.NotNull(captured);
+        Assert.Equal("relacion_script_plantilla rsp", captured!.TableName);
+        Assert.Equal("COALESCE(pv.Habilita_Ubicacion, 0) AS Habilitada", captured.RawSelect);
+        Assert.DoesNotContain(captured.Columns, column => column.Contains("COALESCE", StringComparison.OrdinalIgnoreCase));
+        Assert.Equal(794, captured.Filters["rsp.script_actividades_id_script"]);
+        Assert.Equal(1, captured.Limit);
+        Assert.Equal("DA", captured.DefaultAlias);
+    }
+
+    [Fact]
     public async Task ObtenerDepartamentosPorPaisAsync_ConsultaDepartRadicacionPorPais()
     {
         var dapper = new Mock<IDapperCrudEngine>();

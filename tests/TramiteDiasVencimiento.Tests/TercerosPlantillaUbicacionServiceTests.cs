@@ -61,7 +61,7 @@ public sealed class TercerosPlantillaUbicacionServiceTests
         var valores = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase)
         {
             ["Pais"] = "Colombia",
-            ["Departamento"] = "Antioquia",
+            ["Departemento"] = "Antioquia",
             ["Ciudad"] = "Medellin"
         };
 
@@ -76,10 +76,12 @@ public sealed class TercerosPlantillaUbicacionServiceTests
 
         Assert.True(result.success);
         Assert.True(result.data.Habilitada);
-        Assert.Equal(["Pais", "Departamento", "Ciudad"], result.data.CamposRequeridos);
+        Assert.Equal(["Pais", "Departemento", "Ciudad"], result.data.CamposRequeridos);
         Assert.Equal(3, result.data.Campos.Count);
         Assert.Equal(1, result.data.Campos.Single(x => x.NombreCanonico == "pais").IdValorActual);
         Assert.Equal(5, result.data.Campos.Single(x => x.NombreCanonico == "departamento").IdValorActual);
+        Assert.Equal("Departemento", result.data.Campos.Single(x => x.NombreCanonico == "departamento").NombreCampoLegacy);
+        Assert.Equal("Departamento", result.data.Campos.Single(x => x.NombreCanonico == "departamento").Etiqueta);
         Assert.Equal(9, result.data.Campos.Single(x => x.NombreCanonico == "municipio").IdValorActual);
         Assert.Equal("idPais", result.data.Campos.Single(x => x.NombreCanonico == "departamento").Dependencia?.ParametroPadre);
         Assert.Equal("idDepartamento", result.data.Campos.Single(x => x.NombreCanonico == "municipio").Dependencia?.ParametroPadre);
@@ -113,7 +115,7 @@ public sealed class TercerosPlantillaUbicacionServiceTests
         return
         [
             new() { Nombre_Campo = "Pais", Visible_Campo = 1, Obligatorio_Campo = 1, Orden_Campos = 1 },
-            new() { Nombre_Campo = "Departamento", Visible_Campo = 1, Obligatorio_Campo = 1, Orden_Campos = 2 },
+            new() { Nombre_Campo = "Departemento", Aleas_Campo_pqr = "Departamento", Visible_Campo = 1, Obligatorio_Campo = 1, Orden_Campos = 2 },
             new() { Nombre_Campo = "Ciudad", Visible_Campo = 1, Obligatorio_Campo = 1, Orden_Campos = 3 }
         ];
     }
