@@ -6517,6 +6517,20 @@ function Test-PromptReview {
         }
     }
 
+    $consultaPreviaRootServiceFiles = [regex]::Matches(
+        $text,
+        "MiApp\.Services[\\/]+Service[\\/]+Radicacion[\\/]+ConsultaPrevia[\\/]+(?!Core[\\/]|Estructura[\\/]|Query[\\/]|Detalle[\\/]|Documentos[\\/]|Acciones[\\/]|Errors[\\/]|Mapping[\\/]|Validation[\\/]|Options[\\/])[^\\/\s`]+\.cs"
+    )
+    if ($consultaPreviaRootServiceFiles.Count -gt 0) {
+        Add-PromptReviewFinding `
+            -Findings $findings `
+            -Severity "BLOCKER" `
+            -Code "SERVICE_ROOT_CS_FORBIDDEN" `
+            -Message "ConsultaPrevia no debe crear archivos .cs directamente en la raiz de services." `
+            -Expected "Usar MiApp.Services/Service/Radicacion/ConsultaPrevia/Core/ para la fachada o subcarpetas Estructura/Query/Detalle/Documentos/Acciones/Errors/Mapping/Validation/Options/." `
+            -Evidence $consultaPreviaRootServiceFiles[0].Value
+    }
+
     if ($text -match "(?i)((?<!blocker si )permite|permitir|sugiere)\s+(documentos?|archivos?)\s+en\s+ra[ií]z|Docs[\\/]+[^\\/]+\.(md|txt)") {
         Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "ROOT_DOCS_FORBIDDEN" -Message "El prompt permite o sugiere documentos en raiz." -Expected "Docs/<Dominio>/<Componente>[/<Subcomponente>]/Core/SCRUM-000-resumen-del-asunto/ o Docs/Architecture/Core/<Tema>/." -Evidence $Matches[0]
     }
