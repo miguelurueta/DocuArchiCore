@@ -1,3 +1,6 @@
+## Purpose
+Expose and document the Consulta Previa Radicado searchable field structure API for SCRUM-350, including fixed fields, dynamic plantilla metadata, layered backend boundaries, validation, observability and live E2E evidence.
+
 ## Requirements
 
 ### Requirement: Traceability to Jira issue
