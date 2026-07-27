@@ -1,3 +1,4 @@
+using MiApp.DTOs.DTOs.General;
 using MiApp.DTOs.DTOs.Radicacion.PlantillaValidacion;
 using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.Radicador.PlantillaValidacion;
@@ -8,6 +9,38 @@ namespace TramiteDiasVencimiento.Tests;
 
 public sealed class TercerosPlantillaValidacionRepositoryTests
 {
+    [Fact]
+    public async Task SolicitaDatosAutoCompleteTerceroPlantilla_PrimaryKeyVacia_NoConstruyeSelectInvalido()
+    {
+        var dapper = new Mock<IDapperCrudEngine>();
+        var repository = new PlantillaValidacionR(dapper.Object);
+
+        var result = await repository.SolicitaDatosAutoCompleteTerceroPlantilla(
+            new Class_config_general_service
+            {
+                TomPParameterTomSelelect = new ParameterTomSelelect
+                {
+                    NombrePlantillaValidacion = "destinatario_externo",
+                    NameCampoPrimary = "",
+                    CamposTomList =
+                    [
+                        new CamposTomList { NombreCampoTomList = "NOMBRE_REMITENTE" },
+                        new CamposTomList { NombreCampoTomList = "IDENTIFICACION" }
+                    ],
+                    CamposTomSelect =
+                    [
+                        new CamposTomSelect { NombreCampoTomSlect = "NOMBRE_REMITENTE" }
+                    ]
+                }
+            },
+            "ACME",
+            "DA");
+
+        Assert.False(result.Success);
+        Assert.Equal("ERROR_CONFIG", result.Message);
+        dapper.Verify(x => x.GetAllAsync<object>(It.IsAny<QueryOptions>()), Times.Never);
+    }
+
     [Fact]
     public async Task CrearRegistroAsync_MarcaIdentificacionComoUnicaAunqueMetadataUnicoNoEsteActiva()
     {

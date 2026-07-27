@@ -116,6 +116,17 @@ function discoverScenario() {
   assert.ok(pkRows.length > 0, 'debe existir campo primary key configurado');
   const primaryKey = pkRows[0][0];
 
+  const fieldCountRows = rows(`
+    SELECT
+      COUNT(*) AS totalCampos,
+      SUM(CASE WHEN Visible_Campo = 1 THEN 1 ELSE 0 END) AS totalCamposVisibles,
+      SUM(CASE WHEN Visible_Campo <> 1 OR Visible_Campo IS NULL THEN 1 ELSE 0 END) AS totalCamposNoVisibles
+    FROM campos_plantilla_validacion
+    WHERE Plantilla_Validacion_Id_Plantilla_Validacion = ${Number(idPlantillaValidacion)}
+  `);
+  assert.ok(fieldCountRows.length > 0, 'debe existir conteo de campos configurados');
+  const [totalCampos, totalCamposVisibles, totalCamposNoVisibles] = fieldCountRows[0].map((value) => Number(value || 0));
+
   const identificationRows = rows(`
     SELECT Nombre_Campo
     FROM campos_plantilla_validacion
@@ -141,6 +152,9 @@ function discoverScenario() {
     idPlantillaValidacion: Number(idPlantillaValidacion),
     nombrePlantillaValidacion,
     primaryKey,
+    totalCampos,
+    totalCamposVisibles,
+    totalCamposNoVisibles,
     idRegistro: Number(recordRows[0][0]),
     campoIdentificacion,
     valorIdentificacion: recordRows[0][1]
@@ -216,6 +230,8 @@ test('SCRUM-332 E2E live obtiene formulario dinamico de tercero en modo crear y 
   assert.equal(firstValue(crearData, ['campoPrimaryKey', 'CampoPrimaryKey']), scenario.primaryKey);
   const crearCampos = firstValue(crearData, ['campos', 'Campos']);
   assert.ok(Array.isArray(crearCampos) && crearCampos.length > 0, 'modo crear debe retornar campos');
+  assert.equal(crearCampos.length, scenario.totalCamposVisibles, 'modo crear debe retornar solo campos visibles');
+  assert.ok(crearCampos.every((campo) => firstValue(campo, ['visible', 'Visible']) === true), 'modo crear no debe retornar campos con visible=false');
   assert.ok(crearCampos.some((campo) => firstValue(campo, ['nombreCampo', 'NombreCampo']) === scenario.campoIdentificacion), 'modo crear debe incluir campo identificacion');
 
   const editarRequest = {
@@ -235,6 +251,8 @@ test('SCRUM-332 E2E live obtiene formulario dinamico de tercero en modo crear y 
   assert.equal(firstValue(editarResponse.data, ['success', 'Success']), true, JSON.stringify(editarResponse.data));
   const editarData = getData(editarResponse.data);
   const editarCampos = firstValue(editarData, ['campos', 'Campos']);
+  assert.equal(editarCampos.length, scenario.totalCamposVisibles, 'modo editar debe retornar solo campos visibles');
+  assert.ok(editarCampos.every((campo) => firstValue(campo, ['visible', 'Visible']) === true), 'modo editar no debe retornar campos con visible=false');
   const campoIdentificacion = editarCampos.find((campo) => firstValue(campo, ['nombreCampo', 'NombreCampo']) === scenario.campoIdentificacion);
   assert.ok(campoIdentificacion, 'modo editar debe incluir campo identificacion');
   assert.equal(String(firstValue(campoIdentificacion, ['valor', 'Valor'])), String(scenario.valorIdentificacion));
@@ -249,6 +267,8 @@ test('SCRUM-332 E2E live obtiene formulario dinamico de tercero en modo crear y 
       statusCode: crearResponse.statusCode,
       requestId: firstValue(firstValue(crearResponse.data, ['meta', 'Meta']), ['requestId', 'RequestId']),
       fieldsCount: crearCampos.length,
+      expectedVisibleFieldsCount: scenario.totalCamposVisibles,
+      hiddenFieldsFilteredOut: scenario.totalCamposNoVisibles,
       payload: sanitizePayload(crearResponse.data)
     },
     editar: {
@@ -256,6 +276,8 @@ test('SCRUM-332 E2E live obtiene formulario dinamico de tercero en modo crear y 
       statusCode: editarResponse.statusCode,
       requestId: firstValue(firstValue(editarResponse.data, ['meta', 'Meta']), ['requestId', 'RequestId']),
       fieldsCount: editarCampos.length,
+      expectedVisibleFieldsCount: scenario.totalCamposVisibles,
+      hiddenFieldsFilteredOut: scenario.totalCamposNoVisibles,
       validatedField: scenario.campoIdentificacion,
       payload: sanitizePayload(editarResponse.data)
     }

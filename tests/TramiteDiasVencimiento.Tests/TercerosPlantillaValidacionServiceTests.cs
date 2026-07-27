@@ -75,7 +75,64 @@ public sealed class TercerosPlantillaValidacionServiceTests
         Assert.Equal("id_Dest_Ext", result.data.CampoPrimaryKey);
         Assert.True(result.data.Permisos.PuedeAdicionar);
         Assert.False(result.data.Permisos.PuedeEditar);
+        Assert.DoesNotContain(result.data.Campos, x => x.NombreCampo == "id_Dest_Ext");
+        Assert.All(result.data.Campos, x => Assert.True(x.Visible));
         Assert.Contains(result.data.Campos, x => x.NombreCampo == "IDENTIFICACION" && x.EsCampoIdentificacion);
+    }
+
+    [Fact]
+    public async Task ObtenerFormularioAsync_CamposVisiblesSinPrimaryKey_ResuelvePrimaryKeyPorPlantilla()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+        var camposVisibles = CamposBase()
+            .Where(x => x.Visible_Campo == 1)
+            .ToList();
+
+        repository.Setup(x => x.SolicitaScriptFormularioAsync(794, "DA"))
+            .ReturnsAsync(new AppResponse<TerceroScriptFormularioDataDto>
+            {
+                Success = true,
+                Message = "YES",
+                Data = new TerceroScriptFormularioDataDto
+                {
+                    IdScript = 794,
+                    NombreCampo = "REMITENTE_COR",
+                    IdPlantillaValidacion = 2,
+                    NombrePlantillaValidacion = "destinatario_externo",
+                    EstadoScript = 1,
+                    EstadoPlantilla = 1
+                }
+            });
+
+        camposR.Setup(x => x.SolicitaCamposPlantillaValidacionPqr(794, "DA"))
+            .ReturnsAsync(new AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>
+            {
+                Success = true,
+                Message = "YES",
+                Data = camposVisibles
+            });
+
+        camposR.Setup(x => x.RetornaCampoPrimarykeyPlantillaValidacion(2, "DA"))
+            .ReturnsAsync(new AppResponse<string>
+            {
+                Success = true,
+                Message = "YES",
+                Data = "id_Dest_Ext"
+            });
+
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ObtenerFormularioAsync(
+            new TerceroFormularioRequestDto { IdScript = 794, Modo = "crear" },
+            "DA",
+            "req-332-visible-pk");
+
+        Assert.True(result.success);
+        Assert.Equal("id_Dest_Ext", result.data.CampoPrimaryKey);
+        Assert.DoesNotContain(result.data.Campos, x => x.NombreCampo == "id_Dest_Ext");
+        Assert.All(result.data.Campos, x => Assert.True(x.Visible));
+        camposR.Verify(x => x.RetornaCampoPrimarykeyPlantillaValidacion(2, "DA"), Times.Once);
     }
 
     [Fact]
