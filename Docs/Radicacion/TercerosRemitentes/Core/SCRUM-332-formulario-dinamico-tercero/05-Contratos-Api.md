@@ -67,6 +67,23 @@ Content-Type: `application/json`
 }
 ```
 
+### Reglas Del Response
+
+- `NombrePlantillaValidacion` y `CampoPrimaryKey` se resuelven desde la plantilla asociada al `IdScript`.
+- `Campos[]` contiene unicamente campos con `campos_plantilla_validacion.Visible_Campo = 1`.
+- `Campos[]` no debe incluir campos ocultos solo para transportar metadata tecnica.
+- `CampoPrimaryKey` puede referenciar una columna que no aparece en `Campos[]`; el frontend debe conservarla como metadata y no renderizarla como campo editable.
+- `Visible_Campo_pqr` no es el criterio de visibilidad de este endpoint.
+
+Consulta funcional equivalente para validar conteo, usando la plantilla resuelta por `IdScript`:
+
+```sql
+SELECT COUNT(*) AS totalCamposVisibles
+FROM campos_plantilla_validacion
+WHERE Plantilla_Validacion_Id_Plantilla_Validacion = :idPlantillaValidacion
+  AND Visible_Campo = 1;
+```
+
 ### Errores Funcionales
 
 ## Codigos HTTP

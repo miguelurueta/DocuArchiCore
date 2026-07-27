@@ -34,7 +34,7 @@ Evidencia actual:
 - `TercerosPlantillaValidacionService.cs`: `ActualizarAsync` invoca `ValidateCamposGuardar`.
 - `TercerosPlantillaValidacionService.cs`: el DTO de formulario expone `Visible = campo.Visible_Campo == 1` y `Obligatorio = campo.Obligatorio_Campo == 1`.
 - `TercerosPlantillaValidacionService.cs`: `ValidateCamposGuardar` calcula obligatorios faltantes con `Obligatorio_Campo == 1`, pero no filtra `Visible_Campo == 1`.
-- `CamposPlantillaValidacionR.cs`: la metadata usa `cpv.Visible_Campo_pqr AS Visible_Campo` y `cpv.Obligatorio_Campo AS Obligatorio_Campo`.
+- `CamposPlantillaValidacionR.cs`: la metadata usa `cpv.Visible_Campo AS Visible_Campo` y mantiene `cpv.Obligatorio_Campo AS Obligatorio_Campo`; no debe filtrar visibilidad porque tambien alimenta autocomplete de plantilla de radicacion.
 
 Rutas legacy que sustentan la regla:
 
@@ -150,7 +150,7 @@ Los errores deben incluir `requestId`, `Code`, `UserMessage` y metadata con `met
 - Campos no enviados y no visibles no deben agregarse artificialmente al payload persistido.
 - Campos no visibles enviados por el frontend deben seguir pasando por whitelist de metadata y validacion de tipo si se aceptan por compatibilidad; no relajar la whitelist.
 - No cambiar la semantica de `Visible` y `Obligatorio` que se expone al formulario.
-- No cambiar `CamposPlantillaValidacionR` salvo que se demuestre que esta trayendo una columna incorrecta.
+- No cambiar `CamposPlantillaValidacionR` salvo que se demuestre que esta trayendo una columna incorrecta. Para el formulario de tercero ya se demostro con E2E real que la columna correcta de visibilidad es `Visible_Campo`, no `Visible_Campo_pqr`; el filtrado de visibles debe quedarse en el service del endpoint, no en el repository compartido.
 
 Pseudoregla esperada:
 
@@ -164,11 +164,13 @@ var obligatorioFaltante = metadata
 
 ## REPOSITORY Y DATOS
 
-No se espera cambio de repository para esta correccion.
+Para el formulario de tercero, la plantilla se resuelve por `IdScript`; no se debe hardcodear `plantilla_validacion_id_plantilla_validacion`.
 
 Verificar que se mantenga:
 
-- `cpv.Visible_Campo_pqr AS Visible_Campo`;
+- `cpv.Visible_Campo AS Visible_Campo`;
+- sin filtro `cpv.Visible_Campo = 1` en `CamposPlantillaValidacionR`;
+- filtro `Visible_Campo = 1` solo al construir `TerceroFormularioResponseDto.Campos`;
 - `cpv.Obligatorio_Campo AS Obligatorio_Campo`;
 - `DapperCrudEngine`;
 - `QueryOptions`;

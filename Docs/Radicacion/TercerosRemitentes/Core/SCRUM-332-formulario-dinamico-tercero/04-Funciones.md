@@ -21,8 +21,34 @@ Parametros: `request`, `defaultDbAlias`, `requestId`, `usuarioId` opcional.
 Retorno: `AppResponses<TerceroFormularioResponseDto>`.
 Errores: validation, claim required, not found, duplicated pk, repository error, unexpected.
 Dependencias: `ITercerosPlantillaValidacionRepository`, `ICamposPlantillaValidacionR`, `ILogger`.
+Reglas de campos: `Campos[]` contiene solo campos visibles (`Visible_Campo = 1`) de la plantilla resuelta por `IdScript`.
+Regla de primary key: `CampoPrimaryKey` se resuelve como metadata tecnica; si no viene en la metadata visible, se obtiene con `RetornaCampoPrimarykeyPlantillaValidacion(idPlantillaValidacion, defaultDbAlias)`.
 Observabilidad: logs `terceros_formulario_success` y `terceros_formulario_unexpected` con `durationMs`.
 Pruebas: `TercerosPlantillaValidacionServiceTests`.
+
+## CamposPlantillaValidacionR.SolicitaCamposPlantillaValidacionPqr
+
+Ruta: `MiApp.Repository/Repositorio/Radicador/PlantillaValidacion/CamposPlantillaValidacionR.cs`
+Firma: `Task<AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>> SolicitaCamposPlantillaValidacionPqr(int idScript, string defaultDbAlias)`
+Responsabilidad: obtener metadata completa de campos desde la plantilla asociada al `IdScript`.
+Parametros: `idScript`, `defaultDbAlias`.
+Retorno: `AppResponse<List<CAMPOS_PLANTILLA_VALIDACION_PQR>>`.
+Tablas: `relacion_script_plantilla`, `campos_plantilla_validacion`.
+Filtro funcional: `rsp.script_actividades_id_script = idScript`.
+Proyeccion de visibilidad: `cpv.Visible_Campo AS Visible_Campo`.
+No aplica: no filtrar `cpv.Visible_Campo = 1` en este repository compartido; el filtro pertenece al service del endpoint de formulario.
+Razon: la plantilla de radicacion y TomSelect necesitan recibir la primary key aunque sea un campo oculto.
+Dependencias: `IDapperCrudEngine`.
+Pruebas: `CamposPlantillaValidacionRTests`.
+
+## CamposPlantillaValidacionR.RetornaCampoPrimarykeyPlantillaValidacion
+
+Ruta: `MiApp.Repository/Repositorio/Radicador/PlantillaValidacion/CamposPlantillaValidacionR.cs`
+Firma: `Task<AppResponse<string>> RetornaCampoPrimarykeyPlantillaValidacion(int idPlantillaValidacion, string defaultDbAlias)`
+Responsabilidad: obtener el `Nombre_Campo` marcado con `Campo_Primari_key = 1` para la plantilla resuelta.
+Parametros: `idPlantillaValidacion`, `defaultDbAlias`.
+Retorno: nombre de la primary key o respuesta sin dato cuando no existe configuracion.
+Uso en formulario: permite retornar `CampoPrimaryKey` aunque la PK no este visible ni incluida en `Campos[]`.
 
 ## TercerosPlantillaValidacionRepository.SolicitaScriptFormularioAsync
 

@@ -51,6 +51,14 @@ Editar:
 | `Autocomplete` | indica integracion con busqueda |
 | `Valor` | valor actual en modo editar |
 
+## Visibilidad Y Primary Key
+
+- Backend ya filtra `Campos[]` por `Visible_Campo = 1`; normalmente todos los elementos recibidos deben tener `Visible = true`.
+- `Visible = false` queda como compatibilidad defensiva del contrato, no como expectativa normal para este endpoint.
+- `CampoPrimaryKey` es metadata tecnica para operaciones posteriores; no debe renderizarse como input editable.
+- La primary key puede no existir dentro de `Campos[]` porque puede estar configurada como campo oculto.
+- El frontend no debe intentar inferir la plantilla ni enviar `plantilla_validacion_id_plantilla_validacion`.
+
 ## Estados UI Recomendados
 
 - Loading: mientras carga el formulario.
@@ -88,7 +96,7 @@ Editar:
 - Usar `Content-Type: application/json`.
 - No enviar nombres de tabla ni columnas.
 - Renderizar por `Campos[].Orden`.
-- Ocultar campos con `Visible=false`.
+- Renderizar solo `Campos[]`; si por compatibilidad llega algun campo con `Visible=false`, ocultarlo.
 - Usar `errors[].UserMessage` para usuario.
 - Registrar `meta.RequestId` para soporte.
 

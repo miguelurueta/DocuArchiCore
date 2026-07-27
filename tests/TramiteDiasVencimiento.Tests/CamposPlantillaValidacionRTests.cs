@@ -42,7 +42,12 @@ public sealed class CamposPlantillaValidacionRTests
         Assert.Contains(
             "INNER JOIN campos_plantilla_validacion cpv",
             captured.Joins.Single());
+        Assert.Contains(
+            "cpv.Plantilla_Validacion_Id_Plantilla_Validacion",
+            captured.Joins.Single());
         Assert.Equal(794, captured.Filters["rsp.script_actividades_id_script"]);
+        Assert.False(captured.Filters.ContainsKey("cpv.Visible_Campo"));
+        Assert.Contains("cpv.Visible_Campo AS Visible_Campo", captured.Columns);
         Assert.Contains("cpv.Obligatorio_Campo AS Obligatorio_Campo", captured.Columns);
         Assert.DoesNotContain("cpv.Obligatorio_Campo_pqr AS Obligatorio_Campo", captured.Columns);
     }

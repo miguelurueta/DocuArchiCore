@@ -29,6 +29,10 @@ Permitir que frontend obtenga la estructura de formulario de tercero/remitente d
 - `IdScript` debe ser mayor que cero.
 - `Modo` debe ser `crear` o `editar`.
 - En modo `editar`, `IdRegistro` es obligatorio y mayor que cero.
+- La plantilla de validacion se resuelve por `IdScript` mediante `relacion_script_plantilla`; no se debe fijar `plantilla_validacion_id_plantilla_validacion` en codigo ni en pruebas.
+- `Campos[]` debe incluir solo metadata de campos con `campos_plantilla_validacion.Visible_Campo = 1` para la plantilla resuelta.
+- `Visible_Campo_pqr` no gobierna la lista de campos retornada por este endpoint.
+- `CampoPrimaryKey` se retorna como metadata tecnica del formulario, aunque el campo fisico de primary key no sea visible y no este incluido en `Campos[]`.
 - La busqueda por primary key debe retornar exactamente una fila.
 - Si no hay script, plantilla, campos o registro, se retorna error funcional controlado.
 
@@ -54,6 +58,8 @@ Permitir que frontend obtenga la estructura de formulario de tercero/remitente d
 - La respuesta exitosa usa `AppResponses<TerceroFormularioResponseDto>`.
 - Modo `crear` retorna metadata de campos.
 - Modo `editar` retorna metadata y valores del registro.
+- `Campos[]` retorna exactamente la cantidad de campos visibles configurados en `campos_plantilla_validacion.Visible_Campo = 1` para la plantilla resuelta por `IdScript`.
+- La primary key se informa en `CampoPrimaryKey` y no debe forzar que el campo oculto aparezca dentro de `Campos[]`.
 - `IdScript <= 0` retorna `TERCEROS_FORMULARIO_VALIDATION`.
 - Falta de `defaulalias` retorna `TERCEROS_FORMULARIO_CLAIM_REQUIRED`.
 - Registro inexistente retorna `TERCEROS_FORMULARIO_NOT_FOUND`.
