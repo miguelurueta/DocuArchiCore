@@ -44,10 +44,10 @@ MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/IConsultaPreviaRadic
 MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs
 MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorCatalog.cs
 MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorDescriptor.cs
-MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs Repositories: MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/IConsultaPreviaRadicadoRepository.cs
-MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/ConsultaPreviaRadicadoRepository.cs Models: MiApp.Models/Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs DI: DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs Tests backend: tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoControllerTests.cs
+MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs Repositories: MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Estructura/IConsultaPreviaRadicadoEstructuraRepository.cs
+MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraRepository.cs Models: MiApp.Models/Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs DI: DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs Tests backend: tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoControllerTests.cs
 tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs
-tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoRepositoryTests.cs
+tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoEstructuraRepositoryTests.cs
 tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoErrorCatalogTests.cs
 tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoDependencyInjectionTests.cs E2E real: Tools/e2e-agent/test/consultaPreviaRadicadoEstructura.live.e2e.test.js
 Tools/e2e-agent/reports/consulta-previa-radicado-estructura/ INVENTARIO EXPLICITO DE CLASES Y FUNCIONES El agente implementador debe crear o actualizar estas piezas concretas. No basta crear archivos vacios ni clases sin cobertura. Organizacion anti-deuda de services La raiz de: MiApp.Services/Service/Radicacion/ConsultaPrevia/ no puede contener archivos .cs directos. Solo puede contener subcarpetas. La fachada/orquestador del componente debe quedar en: MiApp.Services/Service/Radicacion/ConsultaPrevia/Core/IConsultaPreviaRadicadoService.cs
@@ -93,8 +93,8 @@ MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadica
 ValidateEstructuraRequest
 NormalizeCampoLegacy
 MapToDto
-BuildEmptyOrNotConfiguredResponse Responsabilidad: aplicar validaciones funcionales; normalizar tipo ; normalizar nombres legacy a nombreCanonico ; decidir tipoDato , operador , visible , requerido , permiteRango ; llamar repository; construir AppResponses<ConsultaPreviaRadicadoEstructuraDto> ; usar ConsultaPreviaRadicadoErrorResponseFactory para errores. Repository Rutas: MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/IConsultaPreviaRadicadoRepository.cs
-MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/ConsultaPreviaRadicadoRepository.cs Firma publica esperada: Task<IReadOnlyList<ConsultaPreviaRadicadoCampoMetadata>> GetCamposEstructuraAsync(
+BuildEmptyOrNotConfiguredResponse Responsabilidad: aplicar validaciones funcionales; normalizar tipo ; normalizar nombres legacy a nombreCanonico ; decidir tipoDato , operador , visible , requerido , permiteRango ; llamar repository; construir AppResponses<ConsultaPreviaRadicadoEstructuraDto> ; usar ConsultaPreviaRadicadoErrorResponseFactory para errores. Repository Rutas: MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Estructura/IConsultaPreviaRadicadoEstructuraRepository.cs
+MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraRepository.cs Firma publica esperada: Task<IReadOnlyList<ConsultaPreviaRadicadoCampoMetadata>> GetCamposEstructuraAsync(
     ConsultaPreviaRadicadoEstructuraQuery query,
     string defaultDbAlias,
     string requestId,
@@ -109,7 +109,7 @@ ConsultaPreviaRadicadoErrorResponseFactory.FromDescriptor DI Ruta: DocuArchi.Api
     this IServiceCollection services,
     IConfiguration configuration) Registros minimos: IConsultaPreviaRadicadoService -> ConsultaPreviaRadicadoService
 IConsultaPreviaRadicadoEstructuraService -> ConsultaPreviaRadicadoEstructuraService
-IConsultaPreviaRadicadoRepository -> ConsultaPreviaRadicadoRepository
+IConsultaPreviaRadicadoEstructuraRepository -> ConsultaPreviaRadicadoEstructuraRepository
 ConsultaPreviaRadicadoErrorResponseFactory si aplica segun patron local RUTA OBLIGATORIA DE DOCUMENTACION TECNICA Crear o actualizar la documentacion tecnica del ticket en: Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
 Docs/Radicacion/ConsultaPrevia/Core/<SCRUM>-estructura-campos-consulta-previa/ Antes de crear o modificar documentacion, el agente debe ubicar documentacion existente, actualizar documentacion existente cuando aplique y solicitar ruta al usuario si no encuentra una fuente tecnica vigente del modulo. Archivos minimos obligatorios: 00-Contexto-Del-Ticket/01-Jira.md
 00-Contexto-Del-Ticket/02-Alcance.md
@@ -145,6 +145,8 @@ type ConsultaPreviaRadicadoCampoDto = {
   visible: boolean;
   requerido: boolean;
   permiteRango: boolean;
+  esFijo: boolean;
+  origen: 'constante' | 'plantilla';
   longitudMaxima?: number | null;
   opciones: ConsultaPreviaRadicadoSelectOptionDto[];
 };
@@ -173,7 +175,7 @@ FECHALIMITERESPUESTA -> fechaLimiteRespuesta
 Tipo_de_Poblacion -> tipoPoblacion
 Tipo_de_Recepcion -> tipoRecepcion
 CODIGOCLIENTE -> codigoCliente
-CAMPO_PLACA -> placa Preservar nombreCampo legacy cuando sea necesario para consultar datos, pero el contrato publico debe usar nombreCanonico para frontend. REPOSITORY Y DATOS El repository debe: usar DapperCrudEngine y QueryOptions ; consultar metadata de plantilla desde fuentes modernas existentes si ya estan disponibles; no aceptar tabla, columna ni SQL desde frontend; parametrizar idPlantilla y tipo ; proyectar columnas explicitas; ordenar por configuracion de plantilla; devolver lista vacia controlada si no hay campos configurados. INYECCION DE DEPENDENCIAS La DI debe implementarse mediante extension method modular: DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs
+CAMPO_PLACA -> placa Preservar nombreCampo legacy cuando sea necesario para consultar datos, pero el contrato publico debe usar nombreCanonico para frontend. La respuesta debe componer campos fijos de consulta (`radicado`, `codigoBarras`, `fechaRadicacion`, `remitente`, `destinatario`, `cargoDestinatario`, `areaDestinatario`, `asunto`, `expedienteRelacionado`, `descripcionTramite`) con campos de plantilla. Los fijos se marcan con `esFijo=true` y `origen=constante`; los de metadata se marcan con `esFijo=false` y `origen=plantilla`. REPOSITORY Y DATOS El repository debe: usar DapperCrudEngine y QueryOptions ; consultar metadata de plantilla desde fuentes modernas existentes si ya estan disponibles; no aceptar tabla, columna ni SQL desde frontend; parametrizar idPlantilla y tipo ; proyectar columnas explicitas; ordenar por configuracion de plantilla; devolver lista vacia controlada si no hay campos configurados. INYECCION DE DEPENDENCIAS La DI debe implementarse mediante extension method modular: DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs
 DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs Nombre esperado: builder.Services.Add<Modulo>(builder.Configuration)
 builder.Services.AddConsultaPreviaRadicado(builder.Configuration); Program.cs solo puede contener la llamada de alto nivel al extension method. No registrar repositories, services, factories ni options sueltos directamente en Program.cs . PATRON DE ERRORES Implementar y usar el patron enterprise completo: ConsultaPreviaRadicadoErrorCatalog
 ConsultaPreviaRadicadoErrorDescriptor
@@ -199,7 +201,7 @@ connection strings
 contenido documental
 SQL sensible
 rutas fisicas
-valores completos de identificacion personal Los logs deben servir para diagnosticar validacion, consulta de metadata, mapeo y errores sin filtrar datos sensibles. PRUEBAS OBLIGATORIAS Cubrir: idPlantilla <= 0 ; tipo invalido; estructura entrante exitosa; estructura sin campos retorna error funcional o lista vacia documentada; normalizacion de nombres legacy a canonicos; controller sin repository directo; repository con QueryOptions ; contrato AppResponses<ConsultaPreviaRadicadoEstructuraDto> ; DI modular; Swagger/OpenAPI. ConsultaPreviaRadicadoErrorCatalog tiene codigos unicos y descriptores completos; ConsultaPreviaRadicadoErrorResponseFactory sanitiza SQL, paths, tokens, passwords y stack traces; ConsultaPreviaRadicadoService retorna arrays vacios y no null ; ConsultaPreviaRadicadoService no devuelve campos invisibles como requeridos para frontend si la metadata los marca no visibles; ConsultaPreviaRadicadoRepository no acepta tabla, columna, alias, SQL ni order by desde request; ConsultaPreviaRadicadoController devuelve 400 para tipo invalido con codigo funcional; ConsultaPreviaRadicadoController devuelve error catalogado cuando falta defaulalias ; ConsultaPreviaRadicadoDependencyInjectionTests valida que el extension method registre service, repository y factory. Comandos minimos a ejecutar y reportar en 05-Pruebas.md : dotnet build DocuArchiCore.sln
+valores completos de identificacion personal Los logs deben servir para diagnosticar validacion, consulta de metadata, mapeo y errores sin filtrar datos sensibles. PRUEBAS OBLIGATORIAS Cubrir: idPlantilla <= 0 ; tipo invalido; estructura entrante exitosa; estructura sin campos retorna error funcional o lista vacia documentada; normalizacion de nombres legacy a canonicos; controller sin repository directo; repository con QueryOptions ; contrato AppResponses<ConsultaPreviaRadicadoEstructuraDto> ; DI modular; Swagger/OpenAPI. ConsultaPreviaRadicadoErrorCatalog tiene codigos unicos y descriptores completos; ConsultaPreviaRadicadoErrorResponseFactory sanitiza SQL, paths, tokens, passwords y stack traces; ConsultaPreviaRadicadoService retorna arrays vacios y no null ; ConsultaPreviaRadicadoService no devuelve campos invisibles como requeridos para frontend si la metadata los marca no visibles; ConsultaPreviaRadicadoEstructuraRepository no acepta tabla, columna, alias, SQL ni order by desde request; ConsultaPreviaRadicadoController devuelve 400 para tipo invalido con codigo funcional; ConsultaPreviaRadicadoController devuelve error catalogado cuando falta defaulalias ; ConsultaPreviaRadicadoDependencyInjectionTests valida que el extension method registre service, repository y factory. Comandos minimos a ejecutar y reportar en 05-Pruebas.md : dotnet build DocuArchiCore.sln
 dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "ConsultaPreviaRadicado" # unit/focal
 dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "ConsultaPreviaRadicado" PRUEBA E2E REAL OBLIGATORIA Por ser API nueva consumida por frontend de radicacion, debe quedar prueba E2E real en: Tools/e2e-agent/test/consultaPreviaRadicadoEstructura.live.e2e.test.js La prueba debe ejecutarse contra API real con JWT real o fixture de autenticacion real del agente E2E. No basta mockear controller/service. Variables sugeridas: RUN_CONSULTA_PREVIA_ESTRUCTURA_LIVE_E2E=1
 CONSULTA_PREVIA_BASE_URL=http://localhost:5000
@@ -223,9 +225,26 @@ resultadoValidacionesNegativas Si no existe ambiente para E2E real, no marcar el
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-350-api-campos-radicacion-consulta-previa.
 
+## Implementation Decisions
+
+- Tipo de cambio: API nueva con consumo frontend y flujo end-to-end de Radicacion.
+- Ruta documental confirmada: `Docs/Radicacion/ConsultaPrevia/Core/SCRUM-350-estructura-campos-consulta-previa/`.
+- Rutas canonicas confirmadas:
+  - `DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs`
+  - `MiApp.DTOs/DTOs/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoDtos.cs`
+  - `MiApp.Models/Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs`
+  - `MiApp.Services/Service/Radicacion/ConsultaPrevia/Core/`
+  - `MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/`
+  - `MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/`
+  - `MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Estructura/`
+  - `DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs`
+- Se confirma que no se requiere crear tabla nueva. La implementacion debe consultar metadata existente de plantilla/campos y proyectarla a modelos internos nuevos; cualquier diferencia de tabla real debe documentarse en `00-Contexto-Del-Ticket/06-Decision-De-Implementacion.md` antes de codificar.
+- `DocuArchiCore` mantiene OpenSpec, documentacion tecnica, pruebas focales/E2E y evidencia de revision arquitectonica. La implementacion funcional vive en los repos satelite indicados en el PR plan.
+- No se migran `GridView`, `UpdatePanel`, `Hidden`, `Button_*`, `REE_*`, `FindControl`, `__doPostBack`, validaciones JavaScript legacy ni HTML WebForms.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -234,12 +253,26 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO publico compila y no expone ids WebForms ni controles legacy |
+| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs | Modelos internos compilan y no dependen del contrato HTTP |
+| 3 | MiApp.Repository | implementation | architecture_guard | MiApp.Models | Repository usa DapperCrudEngine + QueryOptions, consulta parametrizada y no retorna DTOs HTTP |
+| 4 | MiApp.Services | implementation | architecture_guard | MiApp.DTOs, MiApp.Models, MiApp.Repository | Services/fachada compilan, normalizan campos, usan catalogo/factory y retornan AppResponses |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services, MiApp.Repository | Endpoint, Swagger y DI modular compilan; Program.cs solo invoca extension de alto nivel |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | all previous repos | OpenSpec strict, documentacion, build, pruebas focales, DI/contract tests, E2E live y architecture review vigentes |
+
+## Test Strategy
+
+- Build minimo: `dotnet build DocuArchiCore.sln`.
+- Unit/focal: `dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "ConsultaPreviaRadicado"`.
+- Contract/DI: mismo filtro focal debe cubrir controller, contrato `AppResponses<ConsultaPreviaRadicadoEstructuraDto>`, catalogo/factory y extension method DI.
+- E2E live obligatorio: `npm.cmd --prefix Tools/e2e-agent test -- test/consultaPreviaRadicadoEstructura.live.e2e.test.js`.
+- Evidencia E2E: `Tools/e2e-agent/reports/consulta-previa-radicado-estructura/evidence-<timestamp>.json`.
+- Si el ambiente live no esta disponible, `07-Pruebas.md` debe registrar comando intentado, causa tecnica, evidencia del fallo, riesgo residual y plan de reejecucion; el ticket no queda cerrado.
