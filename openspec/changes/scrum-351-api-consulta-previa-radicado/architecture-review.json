@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-351-api-consulta-previa-radicado",
+  "issueKey": "SCRUM-351",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-28T15:58:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "c0edc8decbff40cb3733ff0fbf9e3981dcf9b603",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/consulta-previa-radicado-query/evidence-2026-07-28T15-58-03-764Z.json",
+  "summary": "SCRUM-351 implementa la consulta paginada de radicados previos como API AppTable, con controller HTTP, DTOs publicos, modelos internos, service facade/query service, repository con DapperCrudEngine + QueryOptions, error catalog/factory, DI modular, documentacion tecnica enterprise, pruebas focales y E2E real con API/JWT/DB reales. La busqueda general `search` queda soportada sobre campos fijos y dinamicos visibles/consultables sin requerir `nombreCanonico`.",
+  "scopeValidation": {
+    "controllersChanged": true,
+    "swaggerChanged": true,
+    "publicJsonContractChanged": true,
+    "dtoChanged": true,
+    "repositoryChanged": true,
+    "sqlOrPersistenceChanged": true,
+    "programCsDiChanged": true,
+    "serviceLayerChanged": true,
+    "configurationChanged": false,
+    "testsChanged": true,
+    "documentationChanged": true,
+    "notes": [
+      "El controller esta en DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia y delega en IConsultaPreviaRadicadoService.",
+      "Program.cs queda limitado al registro modular AddConsultaPreviaRadicado; la composicion concreta vive en Infrastructure/DependencyInjection.",
+      "El repository vive bajo MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query y usa DapperCrudEngine + QueryOptions.",
+      "La consulta a radicados usa rad_gestion como fuente real y whitelists de columnas derivadas de estructura BE-01/SCRUM-350.",
+      "No se acepta tabla, columna, alias, SQL ni order by desde frontend; search y filtros viajan como parametros.",
+      "La respuesta publica es AppResponses<DynamicUiTableDto>, compatible con AppTable/useDynamicUiTableQuery.",
+      "El negativo E2E de JWT valido sin defaulalias quedo cubierto con token local firmado sin ese claim."
+    ]
+  },
+  "checks": [
+    {
+      "type": "layering",
+      "status": "PASS",
+      "scope": "api/service/repository",
+      "commitSha": "c0edc8decbff40cb3733ff0fbf9e3981dcf9b603",
+      "notes": "Controller no accede a repositories ni contiene SQL. Service normaliza/valida request. Repository recibe modelo normalizado."
+    },
+    {
+      "type": "contract",
+      "status": "PASS",
+      "scope": "http/json",
+      "commitSha": "c0edc8decbff40cb3733ff0fbf9e3981dcf9b603",
+      "notes": "POST /api/radicacion/consulta-previa/query retorna AppResponses<DynamicUiTableDto> con columns, rows, pagination, sorting, cellActions y menuActions."
+    },
+    {
+      "type": "repository",
+      "status": "PASS",
+      "scope": "persistence",
+      "commitSha": "c0edc8decbff40cb3733ff0fbf9e3981dcf9b603",
+      "notes": "QueryOptions usa TableName controlado, RawSelect controlado, SubQuery parametrizado, RawParameters, Limit, Offset y OrderByFields desde whitelist."
+    },
+    {
+      "type": "security",
+      "status": "PASS",
+      "scope": "claims/errors/sql",
+      "commitSha": "c0edc8decbff40cb3733ff0fbf9e3981dcf9b603",
+      "notes": "Claims defaulalias/usuarioid son requeridos; errores publicos pasan por catalogo/factory con sanitizacion de SQL, rutas y secretos."
+    },
+    {
+      "type": "tests",
+      "status": "PASS",
+      "scope": "focused",
+      "commitSha": "c0edc8decbff40cb3733ff0fbf9e3981dcf9b603",
+      "notes": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"ConsultaPreviaRadicado\" --no-restore: 21/21 passed."
+    },
+    {
+      "type": "e2e",
+      "status": "PASS",
+      "scope": "live",
+      "commitSha": "c0edc8decbff40cb3733ff0fbf9e3981dcf9b603",
+      "notes": "E2E real con API/JWT/DB paso para contrato exitoso, filtros texto/fecha/combinados, sort, pagination, search general texto/NIT, dinamicos y negativos: campo no permitido, operador invalido, fecha invalida, pageSize invalido, sort invalido, sin token y JWT valido sin defaulalias."
+    },
+    {
+      "type": "documentation",
+      "status": "PASS",
+      "scope": "enterprise",
+      "commitSha": "c0edc8decbff40cb3733ff0fbf9e3981dcf9b603",
+      "notes": "Documentacion ubicada en Docs/Radicacion/ConsultaPrevia/Core/SCRUM-351-query-radicados-consulta-previa-apptable con resumen, requisitos, cambios, funciones, contratos, frontend, pruebas, observabilidad, riesgos y diagramas."
+    }
+  ],
+  "validations": [
+    {
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"ConsultaPreviaRadicado\" --no-restore",
+      "status": "passed",
+      "notes": "21 passed, 0 failed. Ejecutado fuera del sandbox porque DocuArchi.Api esta fuera del root escribible."
+    },
+    {
+      "command": "RUN_CONSULTA_PREVIA_QUERY_LIVE_E2E=1 node --test Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "status": "passed",
+      "notes": "Evidencia real registrada en Tools/e2e-agent/reports/consulta-previa-radicado-query/evidence-2026-07-28T15-58-03-764Z.json."
+    },
+    {
+      "command": "POST /api/radicacion/consulta-previa/query search=2796",
+      "status": "passed",
+      "notes": "Prueba manual autenticada real retorno total=1; match en rad_gestion.Consecutivo_Rad y Consecutivo_CodBarra con valor 150045067002796."
+    }
+  ],
+  "findings": []
+}
