@@ -136,6 +136,98 @@ public sealed class TercerosPlantillaValidacionServiceTests
     }
 
     [Fact]
+    public async Task ObtenerFormularioAsync_MetadataReglas_RetornaMaxLengthYValidaCapitalText()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+        var metadata = CamposBase();
+        metadata.Single(x => x.Nombre_Campo == "IDENTIFICACION").Tipo_Campo = "VARCHAR(40)";
+        metadata.Single(x => x.Nombre_Campo == "NOMBRE").valida_capital_text = 1;
+        metadata.Single(x => x.Nombre_Campo == "CORREO").Tipo_Campo = "varchar(135)";
+        metadata.Add(new CAMPOS_PLANTILLA_VALIDACION_PQR
+        {
+            Nombre_Campo = "CODIGO",
+            Aleas_Campo_pqr = "Codigo",
+            Tipo_Campo = "CHAR(40)",
+            Orden_Campos = 6,
+            Visible_Campo = 1
+        });
+        metadata.Add(new CAMPOS_PLANTILLA_VALIDACION_PQR
+        {
+            Nombre_Campo = "ALIAS",
+            Aleas_Campo_pqr = "Alias",
+            Tipo_Campo = "NVARCHAR(80)",
+            Orden_Campos = 7,
+            Visible_Campo = 1
+        });
+        metadata.Add(new CAMPOS_PLANTILLA_VALIDACION_PQR
+        {
+            Nombre_Campo = "OBSERVACION",
+            Aleas_Campo_pqr = "Observacion",
+            Tipo_Campo = "TEXT",
+            Orden_Campos = 8,
+            Visible_Campo = 1
+        });
+        metadata.Add(new CAMPOS_PLANTILLA_VALIDACION_PQR
+        {
+            Nombre_Campo = "FECHA",
+            Aleas_Campo_pqr = "Fecha",
+            Tipo_Campo = "DATE",
+            Orden_Campos = 9,
+            Visible_Campo = 1
+        });
+        metadata.Add(new CAMPOS_PLANTILLA_VALIDACION_PQR
+        {
+            Nombre_Campo = "VALOR",
+            Aleas_Campo_pqr = "Valor",
+            Tipo_Campo = "DECIMAL(10,2)",
+            Orden_Campos = 10,
+            Visible_Campo = 1
+        });
+
+        SetupCrearMetadata(repository, camposR, metadata);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ObtenerFormularioAsync(
+            new TerceroFormularioRequestDto { IdScript = 794, Modo = "crear" },
+            "DA",
+            "req-356-metadata");
+
+        Assert.True(result.success);
+        Assert.Equal(40, result.data.Campos.Single(x => x.NombreCampo == "IDENTIFICACION").MaxLength);
+        Assert.Equal(100, result.data.Campos.Single(x => x.NombreCampo == "NOMBRE").MaxLength);
+        Assert.True(result.data.Campos.Single(x => x.NombreCampo == "NOMBRE").ValidaCapitalText);
+        Assert.Equal(135, result.data.Campos.Single(x => x.NombreCampo == "CORREO").MaxLength);
+        Assert.Equal(40, result.data.Campos.Single(x => x.NombreCampo == "CODIGO").MaxLength);
+        Assert.Equal(80, result.data.Campos.Single(x => x.NombreCampo == "ALIAS").MaxLength);
+        Assert.Null(result.data.Campos.Single(x => x.NombreCampo == "OBSERVACION").MaxLength);
+        Assert.Null(result.data.Campos.Single(x => x.NombreCampo == "EDAD").MaxLength);
+        Assert.Null(result.data.Campos.Single(x => x.NombreCampo == "FECHA").MaxLength);
+        Assert.Null(result.data.Campos.Single(x => x.NombreCampo == "VALOR").MaxLength);
+        Assert.All(result.data.Campos.Where(x => x.NombreCampo != "NOMBRE"), x => Assert.False(x.ValidaCapitalText));
+    }
+
+    [Fact]
+    public async Task ObtenerFormularioAsync_MetadataReglas_NoRetornaCamposInvisiblesAunqueTenganMaxLength()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+        var metadata = CamposBaseConObligatorioInvisible();
+        metadata.Single(x => x.Nombre_Campo == "CODIGO_INTERNO").valida_capital_text = 1;
+
+        SetupCrearMetadata(repository, camposR, metadata);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ObtenerFormularioAsync(
+            new TerceroFormularioRequestDto { IdScript = 794, Modo = "crear" },
+            "DA",
+            "req-356-invisible");
+
+        Assert.True(result.success);
+        Assert.DoesNotContain(result.data.Campos, x => x.NombreCampo == "CODIGO_INTERNO");
+    }
+
+    [Fact]
     public async Task ObtenerFormularioAsync_EditarConRegistro_RetornaValores()
     {
         var repository = new Mock<ITercerosPlantillaValidacionRepository>();

@@ -40,10 +40,12 @@ Editar:
 |---|---|
 | `NombreCampo` | nombre estable para binding |
 | `AliasCampo` | label visible |
-| `TipoCampo` | formato de valor |
+| `TipoCampo` | formato tecnico informativo |
+| `MaxLength` | longitud maxima normalizada para inputs textuales; usar para `maxlength` |
 | `Orden` | orden de render |
 | `Visible` | mostrar/ocultar |
 | `Obligatorio` | validacion de requerido |
+| `ValidaCapitalText` | indica si la UI debe aplicar o sugerir capitalizacion de texto |
 | `EsPrimaryKey` | no editable por usuario |
 | `EsCampoNombre` | campo representativo del tercero |
 | `EsCampoIdentificacion` | campo de identificacion |
@@ -58,6 +60,24 @@ Editar:
 - `CampoPrimaryKey` es metadata tecnica para operaciones posteriores; no debe renderizarse como input editable.
 - La primary key puede no existir dentro de `Campos[]` porque puede estar configurada como campo oculto.
 - El frontend no debe intentar inferir la plantilla ni enviar `plantilla_validacion_id_plantilla_validacion`.
+
+## Actualizacion SCRUM-356 - Reglas De UI
+
+- El frontend no debe parsear `TipoCampo` para calcular longitud maxima.
+- La fuente oficial para longitud de texto es `Campos[].MaxLength`.
+- Si `MaxLength` es `null`, la UI no debe inventar un limite.
+- `ValidaCapitalText = true` indica que el campo tiene regla backend `valida_capital_text = 1`.
+- `ValidaCapitalText` no reemplaza `Obligatorio`; son reglas independientes.
+
+Ejemplo de binding:
+
+```text
+input.name = campo.NombreCampo
+input.label = campo.AliasCampo
+input.maxLength = campo.MaxLength cuando no sea null
+input.required = campo.Obligatorio
+input.value = campo.Valor en modo editar
+```
 
 ## Estados UI Recomendados
 

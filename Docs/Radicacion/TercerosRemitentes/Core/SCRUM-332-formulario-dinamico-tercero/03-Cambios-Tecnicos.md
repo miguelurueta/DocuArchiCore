@@ -12,6 +12,16 @@
 | DocuArchiCore | tests | Tests | Unit/controller tests | mocks | 7 pruebas | Validacion focal |
 | DocuArchiCore | Tools/e2e-agent | E2E | Prueba real crear/editar | API + MySQL | evidencia JSON | Validacion end to end |
 
+## Actualizacion SCRUM-356
+
+| Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
+|---|---|---|---|---|---|---|
+| MiApp.DTOs | DTOs/Radicacion/PlantillaValidacion | DTO | `TerceroCampoFormularioDto` agrega `MaxLength` y `ValidaCapitalText` | metadata mapeada | contrato enriquecido | Contrato publico |
+| MiApp.Services | Service/Radicacion/PlantillaValidacion | Service | `MapCampo` y `ResolveMaxLength` | `Tipo_Campo`, `valida_capital_text` | reglas normalizadas | Mapeo |
+| DocuArchiCore | tests | Tests | cobertura SCRUM-356 | metadata simulada | 62 tests focales PASS | Validacion focal |
+
+No se modifica repository porque `CamposPlantillaValidacionR.SolicitaCamposPlantillaValidacionPqr` ya retorna la metadata necesaria.
+
 ## Persistencia
 
 Tablas usadas:

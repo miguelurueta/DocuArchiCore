@@ -19,6 +19,10 @@ Controller:
 
 - `terceros_formulario_controller_unexpected`
 
+## Actualizacion SCRUM-356
+
+No requiere logs nuevos. El flujo existente conserva `requestId`, `usuarioId`, `idScript`, `modo` y `durationMs`. Los errores se mantienen sanitizados por el factory existente.
+
 Campos registrados:
 
 - `requestId`

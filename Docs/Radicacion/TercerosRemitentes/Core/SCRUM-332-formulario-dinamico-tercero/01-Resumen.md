@@ -6,6 +6,10 @@ SCRUM: SCRUM-332
 Modulo: Radicacion / TercerosRemitentes
 Objetivo: exponer una API REST para obtener la estructura dinamica del formulario de tercero/remitente asociado a un `idScript`.
 
+## Actualizacion SCRUM-356
+
+El formulario dinamico de terceros ahora expone metadata normalizada por campo: `MaxLength` y `ValidaCapitalText`. El cambio es aditivo y conserva el contrato existente de `Campos[]`, `Valor`, `Obligatorio`, `Permisos` y `Ubicacion`.
+
 ## Alcance
 
 - API nueva: `POST /api/PlantillaRadicado/terceros/formulario`.

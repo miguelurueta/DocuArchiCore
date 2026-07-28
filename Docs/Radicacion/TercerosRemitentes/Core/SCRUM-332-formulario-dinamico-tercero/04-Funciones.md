@@ -22,9 +22,21 @@ Retorno: `AppResponses<TerceroFormularioResponseDto>`.
 Errores: validation, claim required, not found, duplicated pk, repository error, unexpected.
 Dependencias: `ITercerosPlantillaValidacionRepository`, `ICamposPlantillaValidacionR`, `ILogger`.
 Reglas de campos: `Campos[]` contiene solo campos visibles (`Visible_Campo = 1`) de la plantilla resuelta por `IdScript`.
+Reglas SCRUM-356: `MapCampo` retorna `MaxLength` desde `Tipo_Campo` para `VARCHAR(n)`, `CHAR(n)` y `NVARCHAR(n)`, y retorna `ValidaCapitalText` desde `valida_capital_text == 1`.
 Regla de primary key: `CampoPrimaryKey` se resuelve como metadata tecnica; si no viene en la metadata visible, se obtiene con `RetornaCampoPrimarykeyPlantillaValidacion(idPlantillaValidacion, defaultDbAlias)`.
 Observabilidad: logs `terceros_formulario_success` y `terceros_formulario_unexpected` con `durationMs`.
 Pruebas: `TercerosPlantillaValidacionServiceTests`.
+
+## TercerosPlantillaValidacionService.ResolveMaxLength
+
+Ruta: `MiApp.Services/Service/Radicacion/PlantillaValidacion/TercerosPlantillaValidacionService.cs`
+Firma: `int? ResolveMaxLength(string? tipoCampo)`
+Responsabilidad: calcular longitud maxima declarada para campos textuales de formulario.
+Parametros: `tipoCampo`, valor de `campos_plantilla_validacion.Tipo_Campo`.
+Retorno: longitud configurada cuando el tipo es `VARCHAR(n)`, `CHAR(n)` o `NVARCHAR(n)`; `null` si el tipo es vacio, no textual o no declara longitud confiable.
+Errores: no lanza errores funcionales; retorna `null` para tipos no soportados.
+Dependencias: `System.Text.RegularExpressions`.
+Pruebas: `ObtenerFormularioAsync_MetadataReglas_RetornaMaxLengthYValidaCapitalText`.
 
 ## CamposPlantillaValidacionR.SolicitaCamposPlantillaValidacionPqr
 
