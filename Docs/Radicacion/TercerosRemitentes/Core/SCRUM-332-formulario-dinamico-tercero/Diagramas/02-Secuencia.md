@@ -21,3 +21,7 @@ sequenceDiagram
   S-->>C: AppResponses<TerceroFormularioResponseDto>
   C-->>UI: 200/400/500 segun catalogo
 ```
+
+## Actualizacion SCRUM-356
+
+Antes de retornar `AppResponses<TerceroFormularioResponseDto>`, el service ejecuta `MapCampo` y resuelve `MaxLength`/`ValidaCapitalText` desde metadata de `campos_plantilla_validacion`.

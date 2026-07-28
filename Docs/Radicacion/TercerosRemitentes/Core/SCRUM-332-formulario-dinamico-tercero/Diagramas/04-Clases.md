@@ -43,3 +43,7 @@ classDiagram
   TercerosPlantillaValidacionService --> TerceroFormularioResponseDto
   TercerosPlantillaValidacionController --> TerceroFormularioRequestDto
 ```
+
+## Actualizacion SCRUM-356
+
+`TerceroCampoFormularioDto` incluye `MaxLength:int?` y `ValidaCapitalText:bool`. `TercerosPlantillaValidacionService` agrega helper interno `ResolveMaxLength`.
