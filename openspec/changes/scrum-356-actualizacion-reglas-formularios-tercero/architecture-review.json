@@ -1,0 +1,102 @@
+{
+  "change": "scrum-356-actualizacion-reglas-formularios-tercero",
+  "issueKey": "SCRUM-356",
+  "status": "passed",
+  "commitSha": "13c8860a8a9c8703463cd75af00e2e9452082fc0",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-07-28T00:00:00Z",
+  "reviewedAt": "2026-07-27T19:00:00-05:00",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "verdict": "approved",
+  "blockingFindings": [],
+  "observations": [
+    {
+      "severity": "info",
+      "area": "api-contract",
+      "message": "El contrato del formulario de terceros se extiende de forma aditiva con MaxLength y ValidaCapitalText; no se remueven ni renombran campos existentes."
+    },
+    {
+      "severity": "info",
+      "area": "service",
+      "message": "La normalizacion de MaxLength queda encapsulada en el service mapping y no requiere cambios de repository ni SQL nuevo."
+    },
+    {
+      "severity": "info",
+      "area": "repository",
+      "message": "No se modifica MiApp.Repository; por tanto no aplica DapperCrudEngine ni QueryOptions en este ticket."
+    },
+    {
+      "severity": "info",
+      "area": "documentation",
+      "message": "Se actualiza la documentacion tecnica existente de SCRUM-332 y se crea delta SCRUM-356 bajo Docs/Radicacion/TercerosRemitentes/Core con contratos, frontend, pruebas, riesgos y diagramas."
+    }
+  ],
+  "repos": [
+    "MiApp.DTOs",
+    "MiApp.Services",
+    "DocuArchiCore"
+  ],
+  "contracts": {
+    "endpoint": "POST /api/PlantillaRadicado/terceros/formulario",
+    "controller": "DocuArchi.Api/Controllers/Radicacion/PlantillaRadicado/TercerosPlantillaValidacionController.cs",
+    "responseDto": "TerceroFormularioResponseDto",
+    "fieldDto": "TerceroCampoFormularioDto",
+    "addedFields": [
+      "MaxLength",
+      "ValidaCapitalText"
+    ],
+    "compatibility": "additive"
+  },
+  "e2e": {
+    "required": true,
+    "passed": true,
+    "evidencePath": "Tools/e2e-agent/reports/scrum-356-terceros-formulario-metadata-live/summary.json",
+    "liveApiBaseUrl": "http://localhost:5000",
+    "realData": {
+      "idScript": 794,
+      "idPlantillaValidacion": 1,
+      "nombrePlantillaValidacion": "destinatario_externo",
+      "visibleFieldsCount": 8,
+      "statusCode": 200,
+      "requestId": "0HNNCVGN6A63O:00000002",
+      "validatedFields": [
+        "Nombre_Remitente",
+        "IDENTIFICACION",
+        "Direccion_Dest",
+        "Pais",
+        "Departemento",
+        "Municipio",
+        "CORREO_ELECTRONICO",
+        "Telefono"
+      ]
+    }
+  },
+  "validations": [
+    {
+      "command": "dotnet build DocuArchiCore.sln --no-restore",
+      "status": "passed",
+      "result": "0 errors, 9 warnings"
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"TercerosPlantillaValidacion\"",
+      "status": "passed",
+      "result": "62 passed, 0 failed, 0 skipped"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum356TercerosFormularioMetadata.live.e2e.test.js",
+      "status": "passed",
+      "result": "1 passed, 0 failed, 0 skipped"
+    },
+    {
+      "command": "openspec validate scrum-356-actualizacion-reglas-formularios-tercero --strict",
+      "status": "passed",
+      "result": "Change is valid"
+    }
+  ],
+  "residualRisks": [
+    "Los warnings de build son preexistentes o de dependencias y no bloquean este alcance.",
+    "El calculo de MaxLength depende del formato declarativo de Tipo_Campo; formatos no textuales retornan null por contrato.",
+    "La disponibilidad de E2E real depende de API local, JWT valido y base MySQL con relacion para IdScript 794."
+  ]
+}
