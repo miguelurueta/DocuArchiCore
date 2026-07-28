@@ -13,11 +13,11 @@ Use this template at the start of each Jira ticket (`SCRUM-356`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | no | no_code_change | controller revisado sin diff funcional | n/a | n/a | n/a | n_a |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central, pruebas E2E y documentacion | done | https://github.com/miguelurueta/DocuArchiCore/pull/462 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central, pruebas E2E y documentacion | done | https://github.com/miguelurueta/DocuArchiCore/pull/462 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/134 | pending | in_review |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/248 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/134 | done | archived |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/248 | done | archived |
 | MiApp.Repository | no | no_code_change | repository revisado; metadata necesaria ya existe | n/a | n/a | n/a | n_a |
 | MiApp.Models | no | no_code_change | no se requiere modelo nuevo | n/a | n/a | n/a | n_a |
 
