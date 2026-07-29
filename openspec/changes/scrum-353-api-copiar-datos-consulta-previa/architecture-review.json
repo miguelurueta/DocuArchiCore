@@ -1,0 +1,40 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-07-29T16:58:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "9a3b87334129598bf44340546576f57036cb3167",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/consulta-previa-radicado-copiar-datos/evidence-2026-07-29T16-54-58-366Z.json",
+  "satelliteCommits": {
+    "DocuArchi.Api": "5e7906845192e24b7031320aea81c8172e215e8d",
+    "MiApp.DTOs": "a9bdf03f3bf605836238a6cf242fa277221b433c",
+    "MiApp.Models": "ddcefed0b036d437c90d78e93bba42eb70c3fca1",
+    "MiApp.Repository": "fbd994dfa3440168e8e894a884041dee3238aa14",
+    "MiApp.Services": "d4226b2b89dab49d4a8efb8cacaabace545ae990"
+  },
+  "summary": {
+    "architecture": "Controller remains HTTP orchestration only. Public contracts live in MiApp.DTOs, internal command/result models in MiApp.Models, use case logic in MiApp.Services/Acciones, and DI in the module extension method.",
+    "repositoryDecision": "No new repository method was added. SCRUM-353 reuses BE-03 detail and BE-01 structure services, which keep database access in MiApp.Repository through the existing DapperCrudEngine + QueryOptions implementation.",
+    "mutationSafety": "The endpoint only prepares a payload. It excludes operational canonicals and the live E2E validated that the origin detail did not change after calling copiar-datos.",
+    "legacySafety": "New payloads and errors were scanned and E2E-validated for absence of Button_, Hidden_, FindControl, UpdatePanel, __doPostBack, HTML, SQL, physical paths, tokens and connection strings.",
+    "validation": "DocuArchi.Api build passed, 28 focal ConsultaPrevia .NET tests passed, OpenSpec strict validation passed, and live E2E passed with radicado 2600466700062, plantilla 67, 14 mapped fields and 3 unmapped fields."
+  },
+  "findings": [
+    {
+      "severity": "non_blocking",
+      "status": "documented",
+      "message": "Existing solution still reports pre-existing compiler warnings and NU1903 for Microsoft.OpenApi 2.3.0; SCRUM-353 build has 0 errors."
+    },
+    {
+      "severity": "non_blocking",
+      "status": "documented",
+      "message": "Live E2E for missing defaulalias remains blocked because no JWT fixture without that claim is available. Body/claim branches are covered by focal tests."
+    },
+    {
+      "severity": "non_blocking",
+      "status": "documented",
+      "message": "The request contract has tipoDestino but no tipoOrigen; implementation uses tipoDestino for origin loading. This is documented as a future extension if cross-type copy is required."
+    }
+  ]
+}

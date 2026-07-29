@@ -202,23 +202,34 @@ resultadoValidacionesNegativas Si no existe ambiente para E2E real, no marcar el
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-353-api-copiar-datos-consulta-previa.
 
+## Implementation Decision
+
+La implementacion se realiza como API nueva no mutante sobre el modulo existente de Consulta Previa. No se crea SQL nuevo ni metodo nuevo en `MiApp.Repository`; el caso de uso reutiliza los servicios ya implementados para BE-03 detalle y BE-01 estructura, que a su vez usan el repository con `DapperCrudEngine + QueryOptions`.
+
+El nuevo servicio queda en `MiApp.Services/Service/Radicacion/ConsultaPrevia/Acciones/` para evitar archivos planos en la raiz de `ConsultaPrevia` y separar acciones posteriores de consultas base.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
+Final integration PR: DocuArchiCore
 
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: required before coordinator publish.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation_required | build + contract tests | none | DTOs compilan y contrato documentado |
+| 2 | MiApp.Models | implementation_required | build | none | modelos internos compilan |
+| 3 | MiApp.Services | implementation_required | build + focal tests | MiApp.DTOs, MiApp.Models | servicio de acciones pasa pruebas |
+| 4 | DocuArchi.Api | implementation_required | build + controller/DI tests | MiApp.Services | endpoint y DI compilan |
+| 5 | MiApp.Repository | traceability_only | no code change | none | se confirma reutilizacion BE-01/BE-03 |
+| 6 | DocuArchiCore | final_reconstruct | build + tests + E2E + docs | todos | evidencia E2E y documentacion completa |
+
+## Validation Evidence
+
+- Build: `dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore` exitoso.
+- Focal tests: `dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-build --filter ConsultaPreviaRadicado` exitoso, 28/28.
+- E2E real: `RUN_CONSULTA_PREVIA_COPIAR_DATOS_LIVE_E2E=1` contra `http://localhost:5000`, exitoso.
+- Evidencia: `Tools/e2e-agent/reports/consulta-previa-radicado-copiar-datos/evidence-2026-07-29T16-54-58-366Z.json`.
