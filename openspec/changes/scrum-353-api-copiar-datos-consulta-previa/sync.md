@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-353`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint `POST /api/radicacion/consulta-previa/copiar-datos` y DI modular | pending | pending | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/196 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador OpenSpec, pruebas E2E y documentacion tecnica | done | https://github.com/miguelurueta/DocuArchiCore/pull/465 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contratos request/response de copiar datos | pending | pending | pending | tracked |
-| MiApp.Services | yes | implementation_required | servicio de accion, fachada y errores funcionales | pending | pending | pending | tracked |
-| MiApp.Repository | yes | traceability_only | reutiliza BE-01/BE-03 con DapperCrudEngine + QueryOptions; sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | implementation_required | modelos internos de comando/resultado | pending | pending | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/137 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/251 | pending | in_review |
+| MiApp.Repository | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/108 | pending | in_review |
 
 ## Operating Rule
 
