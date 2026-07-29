@@ -56,7 +56,9 @@ The change MUST include a real E2E test against localhost API and MySQL.
 
 #### Scenario: SCRUM-357 live test
 - **WHEN** `RUN_SCRUM357_LIVE_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum357TercerosDuplicidadReglas.live.e2e.test.js` runs
-- **THEN** it creates a real tercero
-- **AND** attempts a duplicate equivalent value
-- **AND** verifies `409` with `TERCEROS_DUPLICIDAD_DETECTADA`
+- **THEN** it creates real terceros for every configured validation rule case
+- **AND** validates `TEXTO_BASICO`, `DOCUMENTO_COLOMBIA`, `NIT_BASE_DV`, `NOMBRE_TERCERO`, `NOMBRE_SIN_SUFIJO_JURIDICO`, `EMAIL`, and `TOKENS`
+- **AND** validates that a rule requiring uniqueness does not block a field with `Unico_campo=0`
+- **AND** validates edit flow excluding the current record and blocking another duplicate record
+- **AND** verifies duplicate cases return `409` with `TERCEROS_DUPLICIDAD_DETECTADA`
 - **AND** writes evidence under `Tools/e2e-agent/reports/scrum-357-terceros-duplicidad-reglas-live/summary.json`

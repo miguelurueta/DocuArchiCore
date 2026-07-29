@@ -88,19 +88,29 @@ Resultado:
 | Campo | Valor |
 |---|---|
 | Estado | Passed |
-| Duracion | 77.6s |
+| Duracion | 522.7s |
 | IdScript | 794 |
 | IdPlantillaValidacion | 1 |
 | Tabla dinamica | `destinatario_externo` |
-| Campo unico real | `IDENTIFICACION` |
-| Normalizador | `NIT_BASE_DV` |
-| Comparador | `BASE_IGUAL` |
-| Registro creado | `275` |
-| Primer valor | `900128116-8` |
-| Valor duplicado probado | `900128116` |
-| Respuesta duplicado | `409` |
-| Meta status | `TERCEROS_DUPLICIDAD_DETECTADA` |
+| Campo identificacion unico | `IDENTIFICACION` |
+| Campo nombre unico | `Nombre_Remitente` |
+| Campo no unico validado | `Direccion_Dest` |
+| Casos reales | 9 |
 | Evidencia | `Tools/e2e-agent/reports/scrum-357-terceros-duplicidad-reglas-live/summary.json` |
+
+Casos E2E reales ejecutados:
+
+| Caso | Campo real | Normalizador | Comparador | Resultado |
+|---|---|---|---|---|
+| `TEXTO_BASICO_EXACTO_NORMALIZADO` | `Nombre_Remitente` | `TEXTO_BASICO` | `EXACTO_NORMALIZADO` | `409 TERCEROS_DUPLICIDAD_DETECTADA` |
+| `DOCUMENTO_COLOMBIA_EXACTO_NORMALIZADO` | `IDENTIFICACION` | `DOCUMENTO_COLOMBIA` | `EXACTO_NORMALIZADO` | `409 TERCEROS_DUPLICIDAD_DETECTADA` |
+| `NIT_BASE_DV_BASE_IGUAL` | `IDENTIFICACION` | `NIT_BASE_DV` | `BASE_IGUAL` | `409 TERCEROS_DUPLICIDAD_DETECTADA` |
+| `NOMBRE_TERCERO_EXACTO_NORMALIZADO` | `Nombre_Remitente` | `NOMBRE_TERCERO` | `EXACTO_NORMALIZADO` | `409 TERCEROS_DUPLICIDAD_DETECTADA` |
+| `NOMBRE_SIN_SUFIJO_JURIDICO_EXACTO_NORMALIZADO` | `Nombre_Remitente` | `NOMBRE_SIN_SUFIJO_JURIDICO` | `EXACTO_NORMALIZADO` | `409 TERCEROS_DUPLICIDAD_DETECTADA` |
+| `EMAIL_EXACTO_NORMALIZADO` | `Nombre_Remitente` | `EMAIL` | `EXACTO_NORMALIZADO` | `409 TERCEROS_DUPLICIDAD_DETECTADA` |
+| `TOKENS_COMPARADOR` | `Nombre_Remitente` | `TEXTO_BASICO` | `TOKENS` | `409 TERCEROS_DUPLICIDAD_DETECTADA` |
+| `REQUIERE_UNICO_CAMPO_IGNORA_CAMPO_NO_UNICO` | `Direccion_Dest` | `TEXTO_BASICO` | `EXACTO_NORMALIZADO` | `200 OK`, no bloquea por `Unico_campo=0` |
+| `EDITAR_EXCLUYE_MISMO_REGISTRO_Y_BLOQUEA_OTRO` | `IDENTIFICACION` | `NIT_BASE_DV` | `BASE_IGUAL` | `200 OK` mismo registro, `409` al duplicar otro |
 
 ## Validaciones de Compilacion
 

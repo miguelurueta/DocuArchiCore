@@ -134,12 +134,16 @@ function discoverScenario() {
   }));
 
   const primaryKey = metadata.find((campo) => campo.primaryKey)?.nombre;
-  const campoUnico = metadata.find((campo) => campo.unico && campo.identificacion && campo.visible) ||
+  const campoIdentificacion = metadata.find((campo) => campo.unico && campo.identificacion && campo.visible);
+  const campoNombreUnico = metadata.find((campo) => campo.unico && campo.nombreTercero && campo.visible);
+  const campoNoUnico = metadata.find((campo) => !campo.unico && campo.visible && !campo.primaryKey);
+  const campoUnico = campoIdentificacion ||
     metadata.find((campo) => campo.unico && campo.visible && !campo.primaryKey);
-  const campoNombre = metadata.find((campo) => campo.nombreTercero && campo.visible)?.nombre;
   assert.ok(primaryKey, 'debe existir campo primary key');
   assert.ok(campoUnico, 'debe existir al menos un campo visible con Unico_campo=1');
-  assert.ok(campoNombre, 'debe existir campo nombre para construir RowTom real');
+  assert.ok(campoIdentificacion, 'debe existir campo identificacion unico para validar documento/NIT');
+  assert.ok(campoNombreUnico, 'debe existir campo nombre unico para validar reglas de texto/nombre/tokens');
+  assert.ok(campoNoUnico, 'debe existir campo visible no unico para validar que no bloquee');
 
   return {
     idScript: Number(resolvedIdScript),
@@ -147,7 +151,9 @@ function discoverScenario() {
     nombrePlantillaValidacion,
     primaryKey,
     campoUnico,
-    campoNombre,
+    campoIdentificacion,
+    campoNombreUnico,
+    campoNoUnico,
     metadata
   };
 }
@@ -162,13 +168,20 @@ function fit(value, tipo) {
   return length ? String(value).slice(0, length) : value;
 }
 
-function buildCampos(scenario, marker, uniqueValue) {
+function digitsFromMarker(marker, length = 6) {
+  const digits = String(marker).replace(/\D/g, '');
+  return digits.slice(-length).padStart(length, '0');
+}
+
+function buildCampos(scenario, marker, overrides = {}) {
   const campos = {};
   for (const campo of scenario.metadata) {
     if (campo.primaryKey) continue;
     if (!campo.obligatorio && !campo.identificacion && !campo.nombreTercero && !campo.correo) continue;
-    if (campo.nombre === scenario.campoUnico.nombre) {
-      campos[campo.nombre] = fit(uniqueValue, campo.tipo);
+    if (Object.prototype.hasOwnProperty.call(overrides, campo.nombre)) {
+      campos[campo.nombre] = fit(overrides[campo.nombre], campo.tipo);
+    } else if (campo.identificacion) {
+      campos[campo.nombre] = fit(`357${marker.slice(-8)}`, campo.tipo);
     } else if (campo.nombreTercero) {
       campos[campo.nombre] = fit(`SCRUM357 EMSA ${marker}`, campo.tipo);
     } else if (campo.correo) {
@@ -179,13 +192,17 @@ function buildCampos(scenario, marker, uniqueValue) {
       campos[campo.nombre] = fit(`E2E ${marker}`, campo.tipo);
     }
   }
+  for (const [field, value] of Object.entries(overrides)) {
+    if (!Object.prototype.hasOwnProperty.call(campos, field)) {
+      const meta = scenario.metadata.find((campo) => campo.nombre === field);
+      campos[field] = fit(value, meta?.tipo);
+    }
+  }
   return campos;
 }
 
-function ensureRule(scenario, marker) {
-  const normalizador = scenario.campoUnico.identificacion ? 'NIT_BASE_DV' : 'TEXTO_BASICO';
-  const comparador = scenario.campoUnico.identificacion ? 'BASE_IGUAL' : 'EXACTO_NORMALIZADO';
-  const codigoRegla = `SCRUM357_E2E_${marker}`;
+function ensureRule(scenario, marker, campo, normalizador, comparador, requiereUnicoCampo = 1) {
+  const codigoRegla = `SCRUM357_E2E_${marker}_${normalizador}_${comparador}`.replace(/[^A-Za-z0-9_]/g, '_').slice(0, 110);
 
   query(`
     INSERT INTO ra_tercero_regla_duplicidad (
@@ -204,7 +221,7 @@ function ensureRule(scenario, marker) {
     VALUES (
       ${scenario.idPlantillaValidacion},
       '${sqlString(codigoRegla)}',
-      'SCRUM357 E2E regla temporal',
+      'SCRUM357 E2E ${sqlString(normalizador)} ${sqlString(comparador)}',
       'SIMPLE',
       'BLOQUEAR',
       1,
@@ -240,20 +257,20 @@ function ensureRule(scenario, marker) {
     )
     VALUES (
       ${idRegla},
-      ${scenario.campoUnico.idCampo},
+      ${campo.idCampo},
       'UNICO',
       '${normalizador}',
       '${comparador}',
       100,
       1,
       1,
-      1,
+      ${Number(requiereUnicoCampo)},
       1,
       NOW()
     )
   `);
 
-  return { idRegla, codigoRegla, normalizador, comparador };
+  return { idRegla, codigoRegla, normalizador, comparador, campo: campo.nombre, requiereUnicoCampo: Number(requiereUnicoCampo) };
 }
 
 function cleanup(scenario, rule, idRegistro) {
@@ -273,18 +290,217 @@ function writeEvidence(evidence) {
   return outFile;
 }
 
-test('SCRUM-357 E2E live bloquea duplicidad configurable en campo unico real', { skip: RUN_LIVE && HAS_DB ? false : 'set RUN_SCRUM357_LIVE_E2E=1 y DB real para ejecutar' }, async () => {
+async function createTercero(httpClient, config, headers, scenario, campos) {
+  const response = await httpClient.request({
+    method: 'POST',
+    url: joinUrl(config.baseUrl, '/api/PlantillaRadicado/terceros'),
+    headers,
+    data: {
+      IdScript: scenario.idScript,
+      Campos: campos
+    },
+    validateStatus: () => true
+  });
+
+  return response;
+}
+
+async function updateTercero(httpClient, config, headers, scenario, idRegistro, campos) {
+  return httpClient.request({
+    method: 'PUT',
+    url: joinUrl(config.baseUrl, `/api/PlantillaRadicado/terceros/${idRegistro}`),
+    headers,
+    data: {
+      IdScript: scenario.idScript,
+      Campos: campos
+    },
+    validateStatus: () => true
+  });
+}
+
+function assertDuplicidad(response, rule) {
+  assert.equal(response.statusCode, 409, JSON.stringify(response.data));
+  assert.equal(firstValue(response.data, ['success', 'Success']), false);
+  const meta = firstValue(response.data, ['meta', 'Meta']);
+  assert.equal(firstValue(meta, ['status', 'Status']), 'TERCEROS_DUPLICIDAD_DETECTADA');
+  const duplicidad = firstValue(getData(response.data), ['duplicidad', 'Duplicidad']);
+  assert.ok(duplicidad, 'response debe traer detalle Duplicidad');
+  assert.equal(firstValue(duplicidad, ['codigoRegla', 'CodigoRegla']), rule.codigoRegla);
+  return {
+    statusCode: response.statusCode,
+    metaStatus: firstValue(meta, ['status', 'Status']),
+    codigoRegla: firstValue(duplicidad, ['codigoRegla', 'CodigoRegla'])
+  };
+}
+
+async function runCreateDuplicateCase(httpClient, config, headers, scenario, testCase, evidence) {
+  const marker = `${Date.now()}_${testCase.name}`;
+  const rule = ensureRule(scenario, marker, testCase.campo, testCase.normalizador, testCase.comparador);
+  let idRegistro = 0;
+  let idRegistroDuplicado = 0;
+
+  try {
+    const createOverrides = { [testCase.campo.nombre]: testCase.firstValue(marker) };
+    const duplicateOverrides = { [testCase.campo.nombre]: testCase.duplicateValue(marker) };
+    if (testCase.campo.nombre !== scenario.campoIdentificacion.nombre) {
+      createOverrides[scenario.campoIdentificacion.nombre] = `357${String(Date.now()).slice(-9)}`;
+      duplicateOverrides[scenario.campoIdentificacion.nombre] = `358${String(Date.now()).slice(-9)}`;
+    }
+
+    const crearResponse = await createTercero(
+      httpClient,
+      config,
+      headers,
+      scenario,
+      buildCampos(scenario, marker, createOverrides));
+
+    assert.equal(crearResponse.statusCode, 200, JSON.stringify(crearResponse.data));
+    idRegistro = Number(firstValue(getData(crearResponse.data), ['idRegistro', 'IdRegistro']));
+    assert.ok(idRegistro > 0, `${testCase.name}: debe crear tercero base real`);
+
+    const duplicadoResponse = await createTercero(
+      httpClient,
+      config,
+      headers,
+      scenario,
+      buildCampos(scenario, `${marker}_DUP`, duplicateOverrides));
+    if (duplicadoResponse.statusCode === 200) {
+      idRegistroDuplicado = Number(firstValue(getData(duplicadoResponse.data), ['idRegistro', 'IdRegistro']));
+    }
+
+    evidence.cases.push({
+      name: testCase.name,
+      field: testCase.campo.nombre,
+      normalizador: testCase.normalizador,
+      comparador: testCase.comparador,
+      createdId: idRegistro,
+      firstValue: testCase.firstValue(marker),
+      duplicateValue: testCase.duplicateValue(marker),
+      duplicate: assertDuplicidad(duplicadoResponse, rule)
+    });
+  } finally {
+    cleanup(scenario, null, idRegistroDuplicado);
+    cleanup(scenario, rule, idRegistro);
+  }
+}
+
+async function runNonUniqueIgnoredCase(httpClient, config, headers, scenario, evidence) {
+  const marker = `${Date.now()}_NON_UNIQUE`;
+  const rule = ensureRule(scenario, marker, scenario.campoNoUnico, 'TEXTO_BASICO', 'EXACTO_NORMALIZADO', 1);
+  const createdIds = [];
+
+  try {
+    const sharedNonUniqueValue = `NO_UNICO_${marker}`;
+    const firstResponse = await createTercero(
+      httpClient,
+      config,
+      headers,
+      scenario,
+      buildCampos(scenario, marker, {
+        [scenario.campoNoUnico.nombre]: sharedNonUniqueValue,
+        [scenario.campoIdentificacion.nombre]: `359${String(Date.now()).slice(-9)}`
+      }));
+
+    assert.equal(firstResponse.statusCode, 200, JSON.stringify(firstResponse.data));
+    createdIds.push(Number(firstValue(getData(firstResponse.data), ['idRegistro', 'IdRegistro'])));
+
+    const secondResponse = await createTercero(
+      httpClient,
+      config,
+      headers,
+      scenario,
+      buildCampos(scenario, `${marker}_DUP`, {
+        [scenario.campoNoUnico.nombre]: sharedNonUniqueValue,
+        [scenario.campoIdentificacion.nombre]: `360${String(Date.now()).slice(-9)}`
+      }));
+
+    assert.equal(secondResponse.statusCode, 200, JSON.stringify(secondResponse.data));
+    createdIds.push(Number(firstValue(getData(secondResponse.data), ['idRegistro', 'IdRegistro'])));
+
+    evidence.cases.push({
+      name: 'REQUIERE_UNICO_CAMPO_IGNORA_CAMPO_NO_UNICO',
+      field: scenario.campoNoUnico.nombre,
+      normalizador: rule.normalizador,
+      comparador: rule.comparador,
+      expected: 'No bloquea porque Unico_campo=0 y requiere_unico_campo=1',
+      statusCode: secondResponse.statusCode
+    });
+  } finally {
+    for (const id of createdIds) {
+      cleanup(scenario, null, id);
+    }
+    cleanup(scenario, rule, 0);
+  }
+}
+
+async function runEditDuplicateCase(httpClient, config, headers, scenario, evidence) {
+  const marker = `${Date.now()}_EDIT`;
+  const rule = ensureRule(scenario, marker, scenario.campoIdentificacion, 'NIT_BASE_DV', 'BASE_IGUAL');
+  const createdIds = [];
+
+  try {
+    const base = `901${marker.slice(0, 6)}`;
+    const firstResponse = await createTercero(
+      httpClient,
+      config,
+      headers,
+      scenario,
+      buildCampos(scenario, marker, { [scenario.campoIdentificacion.nombre]: `${base}-8` }));
+    assert.equal(firstResponse.statusCode, 200, JSON.stringify(firstResponse.data));
+    const firstId = Number(firstValue(getData(firstResponse.data), ['idRegistro', 'IdRegistro']));
+    createdIds.push(firstId);
+
+    const secondResponse = await createTercero(
+      httpClient,
+      config,
+      headers,
+      scenario,
+      buildCampos(scenario, `${marker}_B`, { [scenario.campoIdentificacion.nombre]: `902${marker.slice(0, 6)}-9` }));
+    assert.equal(secondResponse.statusCode, 200, JSON.stringify(secondResponse.data));
+    const secondId = Number(firstValue(getData(secondResponse.data), ['idRegistro', 'IdRegistro']));
+    createdIds.push(secondId);
+
+    const sameRecordResponse = await updateTercero(
+      httpClient,
+      config,
+      headers,
+      scenario,
+      firstId,
+      buildCampos(scenario, `${marker}_SELF`, { [scenario.campoIdentificacion.nombre]: `${base}-8` }));
+    assert.equal(sameRecordResponse.statusCode, 200, JSON.stringify(sameRecordResponse.data));
+
+    const duplicateUpdateResponse = await updateTercero(
+      httpClient,
+      config,
+      headers,
+      scenario,
+      secondId,
+      buildCampos(scenario, `${marker}_DUP_UPDATE`, { [scenario.campoIdentificacion.nombre]: base }));
+
+    evidence.cases.push({
+      name: 'EDITAR_EXCLUYE_MISMO_REGISTRO_Y_BLOQUEA_OTRO',
+      field: scenario.campoIdentificacion.nombre,
+      normalizador: rule.normalizador,
+      comparador: rule.comparador,
+      firstId,
+      secondId,
+      sameRecordStatusCode: sameRecordResponse.statusCode,
+      duplicateUpdate: assertDuplicidad(duplicateUpdateResponse, rule)
+    });
+  } finally {
+    for (const id of createdIds) {
+      cleanup(scenario, null, id);
+    }
+    cleanup(scenario, rule, 0);
+  }
+}
+
+test('SCRUM-357 E2E live valida cada regla configurable de duplicidad de tercero', { skip: RUN_LIVE && HAS_DB ? false : 'set RUN_SCRUM357_LIVE_E2E=1 y DB real para ejecutar' }, async () => {
   const missing = ['E2E_USER', 'E2E_PASSWORD'].filter((name) => !process.env[name]);
   if (!HAS_DB) missing.push('SCRUM357_MYSQL_CONNECTION_STRING or appsettings MySqlConnection_DA');
   assert.deepEqual(missing, [], `missing live E2E env vars: ${missing.join(', ')}`);
 
   const scenario = discoverScenario();
-  const marker = String(Date.now());
-  const rule = ensureRule(scenario, marker);
-  const uniqueBase = scenario.campoUnico.identificacion ? `900${marker.slice(-6)}` : `SCRUM357-${marker}`;
-  const firstUnique = scenario.campoUnico.identificacion ? `${uniqueBase}-8` : uniqueBase;
-  const duplicateUnique = scenario.campoUnico.identificacion ? uniqueBase : uniqueBase.toLowerCase();
-
   const config = loadLiveConfig();
   const httpClient = createHttpClient(config);
   const loginResult = await login(config, httpClient);
@@ -296,61 +512,85 @@ test('SCRUM-357 E2E live bloquea duplicidad configurable en campo unico real', {
     'Content-Type': 'application/json'
   };
 
-  let idRegistro = 0;
-  try {
-    const crearResponse = await httpClient.request({
-      method: 'POST',
-      url: joinUrl(config.baseUrl, '/api/PlantillaRadicado/terceros'),
-      headers,
-      data: {
-        IdScript: scenario.idScript,
-        Campos: buildCampos(scenario, marker, firstUnique)
-      }
-    });
+  const evidence = {
+    scenario: {
+      idScript: scenario.idScript,
+      idPlantillaValidacion: scenario.idPlantillaValidacion,
+      nombrePlantillaValidacion: scenario.nombrePlantillaValidacion,
+      campoIdentificacion: scenario.campoIdentificacion.nombre,
+      campoNombreUnico: scenario.campoNombreUnico.nombre,
+      campoNoUnico: scenario.campoNoUnico.nombre
+    },
+    cases: []
+  };
 
-    assert.equal(crearResponse.statusCode, 200, JSON.stringify(crearResponse.data));
-    idRegistro = Number(firstValue(getData(crearResponse.data), ['idRegistro', 'IdRegistro']));
-    assert.ok(idRegistro > 0, 'debe crear un tercero real');
+  const cases = [
+    {
+      name: 'TEXTO_BASICO_EXACTO_NORMALIZADO',
+      campo: scenario.campoNombreUnico,
+      normalizador: 'TEXTO_BASICO',
+      comparador: 'EXACTO_NORMALIZADO',
+      firstValue: (marker) => ` EMSA   SERVICIOS ${marker} `,
+      duplicateValue: (marker) => `emsa servicios ${marker}`
+    },
+    {
+      name: 'DOCUMENTO_COLOMBIA_EXACTO_NORMALIZADO',
+      campo: scenario.campoIdentificacion,
+      normalizador: 'DOCUMENTO_COLOMBIA',
+      comparador: 'EXACTO_NORMALIZADO',
+      firstValue: (marker) => `NIT 900.${digitsFromMarker(marker).slice(0, 3)}.${digitsFromMarker(marker).slice(3)}-8`,
+      duplicateValue: (marker) => `900${digitsFromMarker(marker)}8`
+    },
+    {
+      name: 'NIT_BASE_DV_BASE_IGUAL',
+      campo: scenario.campoIdentificacion,
+      normalizador: 'NIT_BASE_DV',
+      comparador: 'BASE_IGUAL',
+      firstValue: (marker) => `901${digitsFromMarker(marker)}-8`,
+      duplicateValue: (marker) => `901${digitsFromMarker(marker)}`
+    },
+    {
+      name: 'NOMBRE_TERCERO_EXACTO_NORMALIZADO',
+      campo: scenario.campoNombreUnico,
+      normalizador: 'NOMBRE_TERCERO',
+      comparador: 'EXACTO_NORMALIZADO',
+      firstValue: (marker) => `José   Pérez ${marker}`,
+      duplicateValue: (marker) => `JOSE PEREZ ${marker}`
+    },
+    {
+      name: 'NOMBRE_SIN_SUFIJO_JURIDICO_EXACTO_NORMALIZADO',
+      campo: scenario.campoNombreUnico,
+      normalizador: 'NOMBRE_SIN_SUFIJO_JURIDICO',
+      comparador: 'EXACTO_NORMALIZADO',
+      firstValue: (marker) => `EMSA ${marker} SAS`,
+      duplicateValue: (marker) => `EMSA ${marker}`
+    },
+    {
+      name: 'EMAIL_EXACTO_NORMALIZADO',
+      campo: scenario.campoNombreUnico,
+      normalizador: 'EMAIL',
+      comparador: 'EXACTO_NORMALIZADO',
+      firstValue: (marker) => `CONTACTO.${marker}@EXAMPLE.COM`,
+      duplicateValue: (marker) => `contacto.${marker}@example.com`
+    },
+    {
+      name: 'TOKENS_COMPARADOR',
+      campo: scenario.campoNombreUnico,
+      normalizador: 'TEXTO_BASICO',
+      comparador: 'TOKENS',
+      firstValue: (marker) => `ALFA BETA ${marker}`,
+      duplicateValue: (marker) => `${marker} BETA ALFA`
+    }
+  ];
 
-    const duplicadoResponse = await httpClient.request({
-      method: 'POST',
-      url: joinUrl(config.baseUrl, '/api/PlantillaRadicado/terceros'),
-      headers,
-      data: {
-        IdScript: scenario.idScript,
-        Campos: buildCampos(scenario, `${marker}_DUP`, duplicateUnique)
-      },
-      validateStatus: () => true
-    });
-
-    assert.equal(duplicadoResponse.statusCode, 409, JSON.stringify(duplicadoResponse.data));
-    assert.equal(firstValue(duplicadoResponse.data, ['success', 'Success']), false);
-    const meta = firstValue(duplicadoResponse.data, ['meta', 'Meta']);
-    assert.equal(firstValue(meta, ['status', 'Status']), 'TERCEROS_DUPLICIDAD_DETECTADA');
-    const duplicidad = firstValue(getData(duplicadoResponse.data), ['duplicidad', 'Duplicidad']);
-    assert.ok(duplicidad, 'response debe traer detalle Duplicidad');
-    assert.equal(firstValue(duplicidad, ['codigoRegla', 'CodigoRegla']), rule.codigoRegla);
-
-    const evidencePath = writeEvidence({
-      scenario: {
-        idScript: scenario.idScript,
-        idPlantillaValidacion: scenario.idPlantillaValidacion,
-        nombrePlantillaValidacion: scenario.nombrePlantillaValidacion,
-        campoUnico: scenario.campoUnico.nombre,
-        normalizador: rule.normalizador,
-        comparador: rule.comparador
-      },
-      created: { idRegistro, firstUnique },
-      duplicate: {
-        duplicateUnique,
-        statusCode: duplicadoResponse.statusCode,
-        metaStatus: firstValue(meta, ['status', 'Status']),
-        codigoRegla: firstValue(duplicidad, ['codigoRegla', 'CodigoRegla'])
-      }
-    });
-
-    assert.ok(fs.existsSync(evidencePath), `evidencia E2E debe quedar escrita en ${evidencePath}`);
-  } finally {
-    cleanup(scenario, rule, idRegistro);
+  for (const testCase of cases) {
+    await runCreateDuplicateCase(httpClient, config, headers, scenario, testCase, evidence);
   }
+
+  await runNonUniqueIgnoredCase(httpClient, config, headers, scenario, evidence);
+  await runEditDuplicateCase(httpClient, config, headers, scenario, evidence);
+
+  const evidencePath = writeEvidence(evidence);
+  assert.ok(fs.existsSync(evidencePath), `evidencia E2E debe quedar escrita en ${evidencePath}`);
+  assert.equal(evidence.cases.length, 9, 'debe validar 7 reglas de normalizacion/comparacion, campo no unico y edicion');
 });
