@@ -1,0 +1,35 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-07-29T14:58:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "16afbd4a2f621c1f9d391aeee8ace135bf6d8f05",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/consulta-previa-radicado-detalle/evidence-2026-07-29T14-55-36-624Z.json",
+  "satelliteCommits": {
+    "DocuArchi.Api": "5be90d3b423d21f8d9196ed96314b8f6e1f19ccd",
+    "MiApp.DTOs": "06d73ceaa5bf0e59633e0991a7b915f31471e086",
+    "MiApp.Models": "eb5bee7240c48c58e3d2759f199e5e2c5b628319",
+    "MiApp.Repository": "fbd994dfa3440168e8e894a884041dee3238aa14",
+    "MiApp.Services": "3e06623b8dacd5e6dbcda2d66fa354990b312bad"
+  },
+  "summary": {
+    "architecture": "Controller remains orchestration-only. Validation and response mapping live in MiApp.Services, DTOs in MiApp.DTOs, internal query models in MiApp.Models, and database access in MiApp.Repository.",
+    "querySafety": "Repository uses DapperCrudEngine with QueryOptions, parameterized filters, and a whitelist built from the structure service. Raw user SQL, column names, and aliases are not accepted.",
+    "dynamicMetadata": "Visible dynamic fields are resolved through SCRUM-351 structure metadata. Fixed fields are mapped by stable canonical names and dynamic fields must pass a safe column regex before projection.",
+    "observability": "Service logs structured start, validation, not-found, success, repository error, and unexpected error events with requestId, idPlantilla, tipo, duration, counts, and a hash of radicado.",
+    "validation": "DocuArchi.Api build passed, 28 focal .NET tests passed, docs-review passed, OpenSpec strict validation passed, and live E2E passed against localhost API plus MySQL-discovered data."
+  },
+  "findings": [
+    {
+      "severity": "non_blocking",
+      "status": "documented",
+      "message": "Existing solution still reports pre-existing compiler warnings and NU1903 for Microsoft.OpenApi 2.3.0; SCRUM-352 build has 0 errors."
+    },
+    {
+      "severity": "non_blocking",
+      "status": "documented",
+      "message": "Negative validation for missing defaulalias remains blocked in live E2E because no JWT fixture without that claim is available; the service and controller branches are covered by focal tests."
+    }
+  ]
+}
