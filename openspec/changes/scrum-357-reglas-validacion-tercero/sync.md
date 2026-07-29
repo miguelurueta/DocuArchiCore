@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-357`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/463 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | DI de reglas de duplicidad y build API validado | pending | n/a | pending | implemented_local |
+| DocuArchiCore | yes | implementation_required | OpenSpec, documentacion tecnica y E2E real | done | https://github.com/miguelurueta/DocuArchiCore/pull/463 | pending | implemented_local |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contrato `TerceroOperacionResponseDto.Duplicidad` | pending | n/a | pending | implemented_local |
+| MiApp.Services | yes | implementation_required | evaluador de reglas, normalizadores, comparadores e integracion crear/editar | pending | n/a | pending | implemented_local |
+| MiApp.Repository | yes | implementation_required | repositorio de reglas configurables y candidatos dinamicos via DapperCrudEngine | pending | n/a | pending | implemented_local |
+| MiApp.Models | yes | implementation_required | modelos internos de regla, detalle y candidatos | pending | n/a | pending | implemented_local |
 
 ## Operating Rule
 
