@@ -8,6 +8,7 @@ using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Estructura;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Core;
+using MiApp.Services.Service.Radicacion.ConsultaPrevia.Detalle;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Estructura;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Query;
@@ -149,6 +150,10 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.Contains(services, x =>
             x.ServiceType == typeof(IConsultaPreviaRadicadoQueryService) &&
             x.ImplementationType == typeof(ConsultaPreviaRadicadoQueryService) &&
+            x.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IConsultaPreviaRadicadoDetalleService) &&
+            x.ImplementationType == typeof(ConsultaPreviaRadicadoDetalleService) &&
             x.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, x =>
             x.ServiceType == typeof(IConsultaPreviaRadicadoService) &&
@@ -741,6 +746,199 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.Equal("COUNT(1) AS Total", countQuery.RawSelect);
         Assert.Equal(dataQuery.SubQuery, countQuery.SubQuery);
         Assert.Equal(dataQuery.RawParameters["search"], countQuery.RawParameters["search"]);
+    }
+
+    [Fact]
+    public async Task GetDetalleAsync_CuandoExiste_RetornaCamposVerticalesYDestacados()
+    {
+        var estructura = BuildEstructuraService([
+            Campo("CONSECUTIVO_RADICADO", "radicado", "Radicado", "text", 1, visible: true, fijo: true),
+            Campo("FECHA_RADICACION", "fechaRadicacion", "Fecha", "date", 2, visible: true, fijo: true),
+            Campo("CAMPO_OCULTO", "campoOculto", "Oculto", "text", 3, visible: false),
+            Campo("PLACA", "placa", "Placa", "text", 4, visible: true)
+        ]);
+        var repository = new Mock<IConsultaPreviaRadicadoRepository>();
+        repository
+            .Setup(r => r.GetDetalleRadicadoAsync(
+                It.Is<ConsultaPreviaRadicadoDetalleQuery>(q =>
+                    q.Radicado == "2796" &&
+                    q.IdPlantilla == 10 &&
+                    q.Tipo == "entrante" &&
+                    q.CamposPermitidos.Any(c => c.NombreCanonico == "radicado") &&
+                    q.CamposPermitidos.Any(c => c.NombreCanonico == "placa") &&
+                    !q.CamposPermitidos.Any(c => c.NombreCanonico == "campoOculto" && c.Visible)),
+                "DA",
+                "req-351",
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoDetalleResult
+            {
+                Found = true,
+                Radicado = "2796",
+                IdRadicado = 88,
+                IdPlantilla = 10,
+                Tipo = "entrante",
+                NombrePlantilla = "Plantilla 10",
+                Campos =
+                [
+                    new ConsultaPreviaRadicadoDetalleCampoModel
+                    {
+                        NombreCampo = "CONSECUTIVO_RADICADO",
+                        NombreCanonico = "radicado",
+                        Etiqueta = "Radicado",
+                        Valor = "2796",
+                        TipoDato = "text",
+                        Orden = 1,
+                        Visible = true
+                    },
+                    new ConsultaPreviaRadicadoDetalleCampoModel
+                    {
+                        NombreCampo = "PLACA",
+                        NombreCanonico = "placa",
+                        Etiqueta = "Placa",
+                        Valor = "ABC123",
+                        TipoDato = "text",
+                        Orden = 4,
+                        Visible = true
+                    }
+                ]
+            });
+
+        var service = new ConsultaPreviaRadicadoDetalleService(
+            estructura,
+            repository.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory());
+
+        var result = await service.GetDetalleAsync(" 2796 ", 10, "Entrante", "DA", 5, "req-351", CancellationToken.None);
+
+        Assert.True(result.success);
+        Assert.Equal("2796", result.data.Radicado);
+        Assert.Equal(88, result.data.IdRadicado);
+        Assert.Equal("entrante", result.data.Tipo);
+        Assert.Equal("req-351", result.data.RequestId);
+        Assert.Equal(2, result.data.Campos.Count);
+        Assert.Contains(result.data.Campos, c => c.NombreCanonico == "radicado" && c.Destacado);
+        Assert.Contains(result.data.Campos, c => c.NombreCanonico == "placa" && !c.Destacado);
+        Assert.DoesNotContain(result.data.Campos, c => c.NombreCanonico == "campoOculto");
+        Assert.True(result.data.AccionesDisponibles.PuedeVerDocumentos);
+        Assert.True(result.data.AccionesDisponibles.PuedeCopiarDatos);
+        repository.VerifyAll();
+    }
+
+    [Theory]
+    [InlineData("", 10, "entrante", ConsultaPreviaRadicadoErrorCatalog.DetalleRadicadoInvalido)]
+    [InlineData("2796", 0, "entrante", ConsultaPreviaRadicadoErrorCatalog.DetalleIdPlantillaInvalido)]
+    [InlineData("2796", 10, "interno", ConsultaPreviaRadicadoErrorCatalog.DetalleTipoInvalido)]
+    public async Task GetDetalleAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(
+        string radicado,
+        long idPlantilla,
+        string tipo,
+        string expectedCode)
+    {
+        var service = new ConsultaPreviaRadicadoDetalleService(
+            BuildDefaultEstructuraService(),
+            Mock.Of<IConsultaPreviaRadicadoRepository>(),
+            new ConsultaPreviaRadicadoErrorResponseFactory());
+
+        var result = await service.GetDetalleAsync(radicado, idPlantilla, tipo, "DA", 5, "req-352", CancellationToken.None);
+
+        Assert.False(result.success);
+        Assert.Equal(expectedCode, result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task GetDetalleAsync_CuandoNoExiste_RetornaNotFoundCatalogado()
+    {
+        var repository = new Mock<IConsultaPreviaRadicadoRepository>();
+        repository
+            .Setup(r => r.GetDetalleRadicadoAsync(It.IsAny<ConsultaPreviaRadicadoDetalleQuery>(), "DA", "req-351", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoDetalleResult
+            {
+                Found = false,
+                Radicado = "2796",
+                IdPlantilla = 10,
+                Tipo = "entrante",
+                Campos = []
+            });
+
+        var service = new ConsultaPreviaRadicadoDetalleService(
+            BuildDefaultEstructuraService(),
+            repository.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory());
+
+        var result = await service.GetDetalleAsync("2796", 10, "entrante", "DA", 5, "req-351", CancellationToken.None);
+
+        Assert.False(result.success);
+        Assert.Equal(ConsultaPreviaRadicadoErrorCatalog.DetalleNotFound, result.meta?.Status);
+        Assert.Equal(404, ConsultaPreviaRadicadoErrorResponseFactory.ResolveHttpStatus(result.meta?.Status));
+    }
+
+    [Fact]
+    public async Task Controller_GetDetalleAsync_DelegaYMapeaStatus()
+    {
+        var service = new Mock<IConsultaPreviaRadicadoService>();
+        service
+            .Setup(s => s.GetDetalleAsync(
+                "2796",
+                10,
+                "entrante",
+                "DA",
+                5,
+                It.IsAny<string>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<ConsultaPreviaRadicadoDetalleDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ConsultaPreviaRadicadoDetalleDto { Radicado = "2796", IdPlantilla = 10, Tipo = "entrante" },
+                errors = []
+            });
+
+        var controller = new ConsultaPreviaRadicadoController(
+            BuildClaimService("DA", "5").Object,
+            service.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory());
+
+        var result = await controller.GetDetalleAsync("2796", 10, "entrante", CancellationToken.None);
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<ConsultaPreviaRadicadoDetalleDto>>(ok.Value);
+        Assert.True(payload.success);
+    }
+
+    [Fact]
+    public async Task Repository_GetDetalleRadicadoAsync_UsaQueryOptionsParametrosYWhitelist()
+    {
+        var dapper = new CapturingDapperCrudEngine();
+        var repository = new ConsultaPreviaRadicadoRepository(dapper);
+        var query = new ConsultaPreviaRadicadoDetalleQuery
+        {
+            Radicado = "2796",
+            IdPlantilla = 10,
+            Tipo = "entrante",
+            CamposPermitidos =
+            [
+                CampoPermitido("radicado", "r.Consecutivo_Rad"),
+                CampoPermitido("remitente", "r.Remitente_Cor"),
+                CampoPermitido("campoOculto", "r.CAMPO_OCULTO", visible: false)
+            ]
+        };
+
+        var result = await repository.GetDetalleRadicadoAsync(query, "DA", "req-352", CancellationToken.None);
+
+        Assert.True(result.Found);
+        var dataQuery = dapper.Captured.Last();
+        Assert.Equal("rad_gestion AS r", dataQuery.TableName);
+        Assert.Equal("DA", dataQuery.DefaultAlias);
+        Assert.Equal(1, dataQuery.Limit);
+        Assert.Contains("r.Consecutivo_Rad AS radicado", dataQuery.RawSelect);
+        Assert.Contains("r.Remitente_Cor AS remitente", dataQuery.RawSelect);
+        Assert.DoesNotContain("CAMPO_OCULTO", dataQuery.RawSelect);
+        Assert.Contains("r.System_Plantilla_Radicado_id_Plantilla = @idPlantilla", dataQuery.SubQuery);
+        Assert.Contains("r.Tipo_radicado_plantilla = @tipoCodigo", dataQuery.SubQuery);
+        Assert.Contains("r.Consecutivo_Rad = @radicado", dataQuery.SubQuery);
+        Assert.Equal(10L, dataQuery.RawParameters["idPlantilla"]);
+        Assert.Equal(1, dataQuery.RawParameters["tipoCodigo"]);
+        Assert.Equal("2796", dataQuery.RawParameters["radicado"]);
     }
 
     private static Mock<IClaimValidationService> BuildClaimService(string alias, string usuarioId)
