@@ -7,6 +7,7 @@ using MiApp.Models.Models.Radicacion.ConsultaPrevia;
 using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Estructura;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query;
+using MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Core;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Detalle;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors;
@@ -156,12 +157,306 @@ public sealed class ConsultaPreviaRadicadoServiceTests
             x.ImplementationType == typeof(ConsultaPreviaRadicadoDetalleService) &&
             x.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, x =>
+            x.ServiceType == typeof(IConsultaPreviaRadicadoActionService) &&
+            x.ImplementationType == typeof(ConsultaPreviaRadicadoActionService) &&
+            x.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, x =>
             x.ServiceType == typeof(IConsultaPreviaRadicadoService) &&
             x.ImplementationType == typeof(ConsultaPreviaRadicadoService) &&
             x.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, x =>
             x.ServiceType == typeof(ConsultaPreviaRadicadoErrorResponseFactory) &&
             x.Lifetime == ServiceLifetime.Scoped);
+    }
+
+    [Fact]
+    public async Task CopiarDatosAsync_CuandoCompatible_RetornaCamposYDetectaSobrescritura()
+    {
+        var detalle = new Mock<IConsultaPreviaRadicadoDetalleService>();
+        detalle
+            .Setup(s => s.GetDetalleAsync("2796", 10, "entrante", "DA", 5, "req-353", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<ConsultaPreviaRadicadoDetalleDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ConsultaPreviaRadicadoDetalleDto
+                {
+                    Radicado = "2796",
+                    IdPlantilla = 10,
+                    Tipo = "entrante",
+                    Campos =
+                    [
+                        new ConsultaPreviaRadicadoDetalleCampoDto
+                        {
+                            NombreCampo = "CONSECUTIVO_RADICADO",
+                            NombreCanonico = "radicado",
+                            Etiqueta = "Radicado",
+                            Valor = "2796",
+                            Visible = true,
+                            Orden = 1
+                        },
+                        new ConsultaPreviaRadicadoDetalleCampoDto
+                        {
+                            NombreCampo = "PLACA",
+                            NombreCanonico = "placa",
+                            Etiqueta = "Placa",
+                            Valor = "ABC123",
+                            Visible = true,
+                            Orden = 2
+                        },
+                        new ConsultaPreviaRadicadoDetalleCampoDto
+                        {
+                            NombreCampo = "CAMPO_SIN_DESTINO",
+                            NombreCanonico = "campoSinDestino",
+                            Etiqueta = "Sin destino",
+                            Valor = "X",
+                            Visible = true,
+                            Orden = 3
+                        }
+                    ]
+                },
+                errors = []
+            });
+
+        var estructura = new Mock<IConsultaPreviaRadicadoEstructuraService>();
+        estructura
+            .Setup(s => s.GetEstructuraAsync(20, "entrante", "DA", 5, "req-353", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<ConsultaPreviaRadicadoEstructuraDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ConsultaPreviaRadicadoEstructuraDto
+                {
+                    IdPlantilla = 20,
+                    Tipo = "entrante",
+                    Campos =
+                    [
+                        Campo("PLACA_DESTINO", "placa", "Placa destino", "text", 1, visible: true),
+                        Campo("CAMPO_OCULTO", "campoSinDestino", "Oculto", "text", 2, visible: false)
+                    ]
+                },
+                errors = []
+            });
+
+        var service = new ConsultaPreviaRadicadoActionService(
+            detalle.Object,
+            estructura.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory());
+
+        var result = await service.CopiarDatosAsync(
+            new ConsultaPreviaRadicadoCopiarDatosRequestDto
+            {
+                RadicadoOrigen = " 2796 ",
+                IdPlantillaOrigen = 10,
+                IdPlantillaDestino = 20,
+                TipoDestino = "Entrante",
+                Modo = "remplaza",
+                CamposDestinoActuales = new Dictionary<string, object?>
+                {
+                    ["placa"] = "ZZZ999"
+                }
+            },
+            "DA",
+            5,
+            "req-353",
+            CancellationToken.None);
+
+        Assert.True(result.success);
+        Assert.Equal("2796", result.data.RadicadoOrigen);
+        Assert.Equal(20, result.data.IdPlantillaDestino);
+        Assert.Equal("entrante", result.data.TipoDestino);
+        Assert.Equal("remplaza", result.data.Modo);
+        var campo = Assert.Single(result.data.Campos);
+        Assert.Equal("PLACA", campo.NombreCampoOrigen);
+        Assert.Equal("PLACA_DESTINO", campo.NombreCampoDestino);
+        Assert.Equal("placa", campo.NombreCanonico);
+        Assert.Equal("ABC123", campo.Valor);
+        Assert.True(campo.SobrescribeValorExistente);
+        Assert.True(result.data.RequiereConfirmacionSobrescritura);
+        Assert.Contains(result.data.CamposNoMapeados, c => c.NombreCanonico == "radicado" && c.Motivo == "campo_operativo_no_copiable");
+        Assert.Contains(result.data.CamposNoMapeados, c => c.NombreCanonico == "campoSinDestino" && c.Motivo == "sin_campo_destino_compatible");
+    }
+
+    [Theory]
+    [InlineData("", 10, 20, "entrante", "remplaza", ConsultaPreviaRadicadoErrorCatalog.CopiarRadicadoOrigenInvalido)]
+    [InlineData("2796", 0, 20, "entrante", "remplaza", ConsultaPreviaRadicadoErrorCatalog.CopiarPlantillaOrigenInvalida)]
+    [InlineData("2796", 10, 0, "entrante", "remplaza", ConsultaPreviaRadicadoErrorCatalog.CopiarPlantillaDestinoInvalida)]
+    [InlineData("2796", 10, 20, "interno", "remplaza", ConsultaPreviaRadicadoErrorCatalog.CopiarTipoDestinoInvalido)]
+    [InlineData("2796", 10, 20, "entrante", "merge", ConsultaPreviaRadicadoErrorCatalog.CopiarModoInvalido)]
+    public async Task CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(
+        string radicado,
+        long idPlantillaOrigen,
+        long idPlantillaDestino,
+        string tipoDestino,
+        string modo,
+        string expectedCode)
+    {
+        var service = new ConsultaPreviaRadicadoActionService(
+            Mock.Of<IConsultaPreviaRadicadoDetalleService>(),
+            Mock.Of<IConsultaPreviaRadicadoEstructuraService>(),
+            new ConsultaPreviaRadicadoErrorResponseFactory());
+
+        var result = await service.CopiarDatosAsync(
+            new ConsultaPreviaRadicadoCopiarDatosRequestDto
+            {
+                RadicadoOrigen = radicado,
+                IdPlantillaOrigen = idPlantillaOrigen,
+                IdPlantillaDestino = idPlantillaDestino,
+                TipoDestino = tipoDestino,
+                Modo = modo
+            },
+            "DA",
+            5,
+            "req-353",
+            CancellationToken.None);
+
+        Assert.False(result.success);
+        Assert.Equal(expectedCode, result.meta?.Status);
+    }
+
+    [Fact]
+    public async Task CopiarDatosAsync_CuandoOrigenNoExiste_RetornaNotFoundCatalogado()
+    {
+        var detalle = new Mock<IConsultaPreviaRadicadoDetalleService>();
+        detalle
+            .Setup(s => s.GetDetalleAsync("2796", 10, "entrante", "DA", 5, "req-353", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoErrorResponseFactory().FromDescriptor<ConsultaPreviaRadicadoDetalleDto>(
+                ConsultaPreviaRadicadoErrorCatalog.Get(ConsultaPreviaRadicadoErrorCatalog.DetalleNotFound),
+                "radicado",
+                "req-353"));
+
+        var service = new ConsultaPreviaRadicadoActionService(
+            detalle.Object,
+            Mock.Of<IConsultaPreviaRadicadoEstructuraService>(),
+            new ConsultaPreviaRadicadoErrorResponseFactory());
+
+        var result = await service.CopiarDatosAsync(
+            new ConsultaPreviaRadicadoCopiarDatosRequestDto
+            {
+                RadicadoOrigen = "2796",
+                IdPlantillaOrigen = 10,
+                IdPlantillaDestino = 20,
+                TipoDestino = "entrante",
+                Modo = "agrega"
+            },
+            "DA",
+            5,
+            "req-353",
+            CancellationToken.None);
+
+        Assert.False(result.success);
+        Assert.Equal(ConsultaPreviaRadicadoErrorCatalog.CopiarRadicadoOrigenNotFound, result.meta?.Status);
+        Assert.Equal(404, ConsultaPreviaRadicadoErrorResponseFactory.ResolveHttpStatus(result.meta?.Status));
+    }
+
+    [Fact]
+    public async Task CopiarDatosAsync_CuandoNoHayCompatibles_RetornaConflict()
+    {
+        var detalle = new Mock<IConsultaPreviaRadicadoDetalleService>();
+        detalle
+            .Setup(s => s.GetDetalleAsync(It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<ConsultaPreviaRadicadoDetalleDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ConsultaPreviaRadicadoDetalleDto
+                {
+                    Campos =
+                    [
+                        new ConsultaPreviaRadicadoDetalleCampoDto
+                        {
+                            NombreCampo = "CONSECUTIVO_RADICADO",
+                            NombreCanonico = "radicado",
+                            Etiqueta = "Radicado",
+                            Valor = "2796",
+                            Visible = true
+                        }
+                    ]
+                },
+                errors = []
+            });
+
+        var estructura = new Mock<IConsultaPreviaRadicadoEstructuraService>();
+        estructura
+            .Setup(s => s.GetEstructuraAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<long>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<ConsultaPreviaRadicadoEstructuraDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ConsultaPreviaRadicadoEstructuraDto { Campos = [] },
+                errors = []
+            });
+
+        var service = new ConsultaPreviaRadicadoActionService(
+            detalle.Object,
+            estructura.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory());
+
+        var result = await service.CopiarDatosAsync(
+            new ConsultaPreviaRadicadoCopiarDatosRequestDto
+            {
+                RadicadoOrigen = "2796",
+                IdPlantillaOrigen = 10,
+                IdPlantillaDestino = 20,
+                TipoDestino = "entrante",
+                Modo = "agrega"
+            },
+            "DA",
+            5,
+            "req-353",
+            CancellationToken.None);
+
+        Assert.False(result.success);
+        Assert.Equal(ConsultaPreviaRadicadoErrorCatalog.CopiarSinCamposCompatibles, result.meta?.Status);
+        Assert.Equal(409, ConsultaPreviaRadicadoErrorResponseFactory.ResolveHttpStatus(result.meta?.Status));
+    }
+
+    [Fact]
+    public async Task Controller_CopiarDatosAsync_DelegaYMapeaStatus()
+    {
+        var service = new Mock<IConsultaPreviaRadicadoService>();
+        service
+            .Setup(s => s.CopiarDatosAsync(
+                It.Is<ConsultaPreviaRadicadoCopiarDatosRequestDto>(r => r.RadicadoOrigen == "2796"),
+                "DA",
+                5,
+                It.IsAny<string>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<ConsultaPreviaRadicadoCopiarDatosResponseDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ConsultaPreviaRadicadoCopiarDatosResponseDto
+                {
+                    RadicadoOrigen = "2796",
+                    IdPlantillaOrigen = 10,
+                    IdPlantillaDestino = 20,
+                    TipoDestino = "entrante",
+                    Modo = "agrega",
+                    Campos = []
+                },
+                errors = []
+            });
+
+        var controller = new ConsultaPreviaRadicadoController(
+            BuildClaimService("DA", "5").Object,
+            service.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory());
+
+        var result = await controller.CopiarDatosAsync(
+            new ConsultaPreviaRadicadoCopiarDatosRequestDto
+            {
+                RadicadoOrigen = "2796",
+                IdPlantillaOrigen = 10,
+                IdPlantillaDestino = 20,
+                TipoDestino = "entrante",
+                Modo = "agrega"
+            },
+            CancellationToken.None);
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<ConsultaPreviaRadicadoCopiarDatosResponseDto>>(ok.Value);
+        Assert.True(payload.success);
     }
 
     [Fact]
