@@ -1,0 +1,27 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-07-29T01:48:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "cf07b6853d2dffcced0bbe926d15cdf0712f9603",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-357-terceros-duplicidad-reglas-live/summary.json",
+  "summary": {
+    "architecture": "Controller remains orchestration-only; business validation lives in service; persistence lives in repository; DapperCrudEngine remains generic.",
+    "dynamicMetadata": "Table and field names are resolved from plantilla_validacion and campos_plantilla_validacion. Productive IDs and field names are not hardcoded in business logic.",
+    "duplicateScope": "Blocking validation applies to configured rule fields that require Unico_campo=1. Legacy or invalid non-unique rule rows are skipped rather than blocking all tercero creation.",
+    "validation": "DocuArchi.Api build passed and SCRUM-357 live E2E passed against MySQL and localhost API."
+  },
+  "findings": [
+    {
+      "severity": "non_blocking",
+      "status": "documented",
+      "message": "No dedicated .NET unit test project exists for this service layer; coverage for this ticket is build plus real E2E with MySQL."
+    },
+    {
+      "severity": "non_blocking",
+      "status": "resolved",
+      "message": "Existing configuration contained duplicate rules over non-unique fields; evaluator now skips those rules when requiere_unico_campo=1."
+    }
+  ]
+}
