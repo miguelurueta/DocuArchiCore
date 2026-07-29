@@ -212,20 +212,19 @@ El nuevo servicio queda en `MiApp.Services/Service/Radicacion/ConsultaPrevia/Acc
 
 Strategy: multi_repo_compatible_sequence
 
-Final integration PR: DocuArchiCore
+Final integration PR: DocuArchiCore coordinator PR
 
-Full reconstruct policy: required before coordinator publish.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | implementation_required | build + contract tests | none | DTOs compilan y contrato documentado |
-| 2 | MiApp.Models | implementation_required | build | none | modelos internos compilan |
-| 3 | MiApp.Services | implementation_required | build + focal tests | MiApp.DTOs, MiApp.Models | servicio de acciones pasa pruebas |
-| 4 | DocuArchi.Api | implementation_required | build + controller/DI tests | MiApp.Services | endpoint y DI compilan |
-| 5 | MiApp.Repository | traceability_only | no code change | none | se confirma reutilizacion BE-01/BE-03 |
-| 6 | DocuArchiCore | final_reconstruct | build + tests + E2E + docs | todos | evidencia E2E y documentacion completa |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTOs compilan y contrato documentado |
+| 2 | MiApp.Models | implementation | repo_build | none | modelos internos compilan |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models | servicio de acciones pasa pruebas |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.Services | endpoint y DI compilan |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Services, DocuArchi.Api | evidencia E2E y documentacion completa |
 
 ## Validation Evidence
 
