@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-352`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint GET detalle y DI modular | done | pending | pending | implemented_local |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/195 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/464 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contratos publicos detalle vertical y acciones | done | pending | pending | implemented_local |
-| MiApp.Services | yes | implementation_required | servicio Detalle, fachada y catalogo de errores | done | pending | pending | implemented_local |
-| MiApp.Repository | yes | implementation_required | query parametrizada de detalle con DapperCrudEngine + QueryOptions | done | pending | pending | implemented_local |
-| MiApp.Models | yes | implementation_required | modelos internos de detalle query/result/campos | done | pending | pending | implemented_local |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/136 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/250 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/148 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/107 | pending | in_review |
 
 ## Operating Rule
 
