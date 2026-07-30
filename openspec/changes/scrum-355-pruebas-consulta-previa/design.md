@@ -266,7 +266,7 @@ Entregar:
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -275,12 +275,25 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | traceability-only satellite repos tracked in sync.md | OpenSpec strict, build, focal tests, E2E evidence review, documentation and architecture review pass |
+
+## Implementation Decision
+
+SCRUM-355 is a quality hardening ticket for Consulta Previa Radicado. It does not add new
+runtime API behavior. The implementation scope is limited to the coordinator repository:
+
+- focal architecture/contract tests in `tests/TramiteDiasVencimiento.Tests/`;
+- technical closeout documentation in `Docs/Radicacion/ConsultaPrevia/Core/SCRUM-355-pruebas-consulta-previa/`;
+- OpenSpec requirements and review evidence.
+
+Satellite repositories remain `traceability_only` because SCRUM-350 through SCRUM-354 already
+merged the production API/DTO/model/service/repository code. If a focal test exposes a runtime
+defect, the impacted satellite repo must be promoted to `implementation_required` before publish.
