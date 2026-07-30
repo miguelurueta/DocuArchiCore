@@ -1,0 +1,60 @@
+{
+  "skill": "backend-architecture-review",
+  "issueKey": "SCRUM-354",
+  "changeName": "scrum-354-api-relacionar-radicado-consulta-previa",
+  "reviewedAtUtc": "2026-07-30T01:00:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "f18ac6957ec96884f281091bb7fd612a5eb9ce9e",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/consulta-previa-radicado-acciones/evidence-2026-07-30T00-58-49-931Z.json",
+  "findings": [],
+  "observations": [
+    {
+      "severity": "medium",
+      "area": "radicacion_temporal",
+      "detail": "El flujo de idRadicacionTemporal sin radicadoDestino queda rechazado como destino invalido hasta que exista persistencia moderna soportada."
+    },
+    {
+      "severity": "low",
+      "area": "e2e",
+      "detail": "La validacion sin defaulalias queda documentada como bloqueada por falta de fixture JWT especifico; se valido sin token con 401."
+    }
+  ],
+  "checks": [
+    {
+      "name": "openspec validate",
+      "command": "openspec.cmd validate scrum-354-api-relacionar-radicado-consulta-previa --strict",
+      "result": "passed"
+    },
+    {
+      "name": "build",
+      "command": "dotnet build DocuArchiCore.sln",
+      "result": "passed"
+    },
+    {
+      "name": "focal tests",
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"ConsultaPreviaRadicado\"",
+      "result": "passed",
+      "summary": "42 passed, 0 failed"
+    },
+    {
+      "name": "live e2e",
+      "command": "RUN_CONSULTA_PREVIA_ACCIONES_LIVE_E2E=1 E2E_BASE_URL=http://localhost:5288 npm.cmd --prefix Tools/e2e-agent test -- test/consultaPreviaRadicadoAcciones.live.e2e.test.js",
+      "result": "passed",
+      "evidence": "Tools/e2e-agent/reports/consulta-previa-radicado-acciones/evidence-2026-07-30T00-58-49-931Z.json"
+    },
+    {
+      "name": "legacy artifact scan",
+      "command": "rg CheckBox_|Button_|Hidden_|FindControl|UpdatePanel|__doPostBack|GridView over ConsultaPrevia product code",
+      "result": "passed",
+      "summary": "no matches"
+    },
+    {
+      "name": "service SQL scan",
+      "command": "rg SELECT|INSERT|UPDATE|DELETE MiApp.Services/Service/Radicacion/ConsultaPrevia",
+      "result": "passed",
+      "summary": "only sanitizer regex contains SQL tokens"
+    }
+  ]
+}
