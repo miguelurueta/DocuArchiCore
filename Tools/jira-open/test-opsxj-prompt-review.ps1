@@ -114,6 +114,7 @@ Controller con [ApiController], [Authorize], ruta HTTP coherente y AppResponses<
 Swagger/OpenAPI debe documentar request, response success/error, codigos HTTP y OperationFilter si hay archivos.
 API critica debe usar ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests de catalogo, Tests de controller y Sanitizacion.
 Debe incluir requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus, Code y UserMessage.
+No ex.Message crudo hacia frontend; usar mensaje tecnico sanitizado y UserMessage.
 No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible.
 Repository debe usar DapperCrudEngine + QueryOptions.
 
@@ -191,6 +192,44 @@ Reporte.
     $apiWithoutSwagger = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-api-no-swagger.md"
     Assert-ExitCode -Actual $apiWithoutSwagger.exitCode -Expected 1 -Context "API prompt without Swagger" -Output $apiWithoutSwagger.output
     Assert-Contains -Value $apiWithoutSwagger.output -Expected "SWAGGER_REQUIRED"
+
+    $apiWithoutBaseErrorContractPath = Join-Path $promptDir "PROMPT-api-no-base-error-contract.md"
+    Write-Prompt -Path $apiWithoutBaseErrorContractPath -Content @'
+## ROL ESPERADO
+Arquitecto.
+## CONTEXTO
+API nueva.
+## OBJETIVO
+Crear API nueva con controller nuevo.
+## RESTRICCIONES CRITICAS
+No SQL.
+No acceso directo a repositories desde controller.
+Delegar a service/use case.
+## ESTRUCTURA AFECTADA
+- DocuArchi.Api/Controllers/<Dominio>/<Componente>/
+## FLUJO OFICIAL
+Controller con [ApiController], [Authorize], ruta HTTP coherente y AppResponses<T>.
+Swagger/OpenAPI debe documentar request y response.
+## DOCUMENTACION TECNICA
+Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
+01-Resumen.md
+02-Cambios-Tecnicos.md
+05-Pruebas.md
+05-Contratos-Api.md
+06-Documento-Tecnico-Frontend.md
+Diagramas/01-Casos-De-Uso.md
+Diagramas/02-Secuencia.md
+Diagramas/03-Estados.md
+Diagramas/04-Clases.md
+Documentar funciones, parametros, retorno y errores.
+## CRITERIOS DE ACEPTACION
+Validado.
+## ENTREGABLE FINAL
+Reporte.
+'@
+    $apiWithoutBaseErrorContract = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-api-no-base-error-contract.md"
+    Assert-ExitCode -Actual $apiWithoutBaseErrorContract.exitCode -Expected 1 -Context "API prompt without base error contract" -Output $apiWithoutBaseErrorContract.output
+    Assert-Contains -Value $apiWithoutBaseErrorContract.output -Expected "API_BASE_ERROR_CONTRACT_REQUIRED"
 
     $repositoryPath = Join-Path $promptDir "PROMPT-repository-no-dapper.md"
     Write-Prompt -Path $repositoryPath -Content @'

@@ -157,6 +157,8 @@ npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- <DOCS-FOLDER|ISSUE-KEY
 
 `opsxj:docs-review` is local and read-only. It validates the Core/SCRUM technical documentation shape, required files, API/frontend/test/observability sections, and renderable diagrams using `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md` plus the Almacenamiento enterprise documentation baseline. The JSON report is written to `Tools/jira-open/.opsxj/reports/docs-review-report.json`. `opsxj:orchestrate:new` runs the same review as a non-blocking advisory when it can resolve a documentation folder for the issue.
 
+`opsxj:prompt-review` enforces the base API error contract for any prompt that creates or updates an API/controller. API prompts must require `AppResponses<T>`, `Code`, `UserMessage`, `requestId`, sanitization, and an explicit prohibition on raw `ex.Message` being exposed to frontend. Critical APIs keep the stronger catalog/factory requirement: `ErrorCatalog`, `ErrorDescriptor`, `ErrorResponseFactory`, tests, and sanitization.
+
 Run environment diagnostics before `new/archive`:
 
 ```powershell

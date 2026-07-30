@@ -29,6 +29,10 @@ Use these rules for OpenSpec update requests created with `opsxj:new`.
 - Register mappings in `AutoMapperProfile` following current mapping style.
 - APIs must return `AppResponses`.
 - Wrap all functions in `try/catch`.
+- New or updated APIs must separate technical errors from user-visible errors.
+- API error responses must include a functional `Code`, a user-safe `UserMessage`, and a traceable `requestId`.
+- API implementations must not expose raw `ex.Message`, SQL, stack traces, physical paths, tokens, secrets, or connection strings to frontend-facing messages.
+- Critical APIs must use or extend a catalog/factory error pattern such as `ErrorCatalog`, `ErrorDescriptor`, and `ErrorResponseFactory` with sanitization tests.
 - Apply architecture principles: SoC, low coupling, high cohesion, SOLID.
 
 ## Testing Requirements
@@ -39,7 +43,8 @@ Use these rules for OpenSpec update requests created with `opsxj:new`.
   - Unit Tests (mock interfaces, do not mock Dapper)
   - Integration Tests (real MySQL with Testcontainers/Docker, include minimal `schema.sql` and `seed.sql`)
   - Contract Tests (OpenSpec)
-- Validate response contract shape: `Success/message/errorMessage/data`.
+- Validate response contract shape: `Success/message/data/meta/errors`.
+- Validate error contract shape: `errors[].Code`, `errors[].UserMessage`, and `meta.RequestId` or equivalent `requestId`.
 - If Docker is unavailable, mark integration tests as skipped with explicit message.
 - Keep interfaces in the same file as class.
 
@@ -48,7 +53,7 @@ Use these rules for OpenSpec update requests created with `opsxj:new`.
 - Service Unit:
   - `Repo Success=false` or `Data=null` -> Service `Success=false` + empty data
   - `Repo Success=true` -> Service `Success=true` + `Message="OK"` + mapped data
-  - `Repo throw` -> Service `Success=false` + `ErrorMessage=ex.Message` + empty data
+  - `Repo throw` -> Service `Success=false` + sanitized technical message + `Code` + `UserMessage` + `requestId` + empty data
 - Repo Integration:
   - No restriction and `ValueAuto` matches -> list <=10 and concatenated `texValue`
   - `fecha_limite_acceso` past -> user omitted

@@ -791,6 +791,44 @@ El skill debe bloquear implementaciones de API o cierre end to end cuando:
 - No se declaran restricciones de datos sensibles, logging, persistencia local y compatibilidad/no breaking change.
 - No se documentan rutas de funciones, services, repositories y DTOs/modelos afectados.
 
+### Patron Base De Manejo De Errores Para APIs
+
+Toda API nueva o actualizada que exponga contrato HTTP debe separar el error tecnico del mensaje visible para UI.
+
+El minimo obligatorio para cualquier API es:
+
+```text
+AppResponses<T>
+try/catch controlado
+Code funcional
+UserMessage seguro para UI
+requestId en meta o errors[]
+Sanitizacion de mensaje tecnico
+No exponer ex.Message crudo al frontend
+No exponer SQL, rutas, stack traces, tokens, secretos ni connection strings
+```
+
+La respuesta publica de error debe mantener:
+
+```text
+success = false
+message = mensaje tecnico sanitizado o resumen tecnico no sensible
+data = null o valor compatible
+meta.RequestId o requestId equivalente
+errors[] con Code y UserMessage
+```
+
+El skill debe bloquear cualquier API nueva o actualizada cuando:
+
+- No devuelve `AppResponses<T>`.
+- No incluye `Code` funcional.
+- No incluye `UserMessage`.
+- No incluye `requestId` o equivalente de trazabilidad.
+- Expone `ex.Message` crudo al frontend.
+- No exige sanitizacion de SQL, rutas, secretos o stack trace.
+- No documenta response success y response error.
+- No tiene pruebas de contrato de error.
+
 ### Patron Recomendado De Manejo De Errores Para APIs Criticas
 
 Referencia analizada:
@@ -802,7 +840,7 @@ MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageE
 MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Observability/StorageStageTimer.cs
 ```
 
-El patron de `AlmacenamientoDocumental` debe tomarse como referencia para APIs criticas porque separa:
+El patron de `AlmacenamientoDocumental` debe tomarse como referencia adicional para APIs criticas porque separa:
 
 - Validacion de claims.
 - Validacion de feature flag.

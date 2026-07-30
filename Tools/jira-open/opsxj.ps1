@@ -4877,6 +4877,7 @@ function Write-ChangeArtifacts {
         "- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.",
         "- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.",
         "- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.",
+        "- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.",
         "",
         "## 5. Documentacion Tecnica",
         "",
@@ -4920,7 +4921,7 @@ function Write-ChangeArtifacts {
         "",
         "#### Scenario: Missing implementation constraints",
         "- **WHEN** proposal/design/tasks are reviewed",
-        "- **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch and test requirements"
+        "- **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch, Code/UserMessage/requestId error contract, sanitization and test requirements"
     ) -join "`n"
 
     $templatePath = Join-Path $RepoRoot "openspec\\context\\REPO_IMPACT_TEMPLATE.md"
@@ -6562,6 +6563,17 @@ function Test-PromptReview {
             if ($text -notmatch [regex]::Escape($required)) {
                 Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "CONTROLLER_CONTRACT_REQUIRED" -Message "Controller debe exigir $required." -Expected $required -Evidence $null
             }
+        }
+        foreach ($required in @("requestId", "Code", "UserMessage")) {
+            if ($text -notmatch $required) {
+                Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_BASE_ERROR_CONTRACT_REQUIRED" -Message "API debe exigir $required en errores/metadata." -Expected "AppResponses<T> con Code funcional, UserMessage y requestId." -Evidence $null
+            }
+        }
+        if ($text -notmatch "Sanitizacion") {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_BASE_ERROR_SANITIZATION_REQUIRED" -Message "API debe exigir sanitizacion de errores tecnicos." -Expected "Sanitizacion de SQL, rutas, secretos, stack trace y ex.Message crudo." -Evidence $null
+        }
+        if (-not (Test-PromptContainsAny -Text $lower -Patterns @("no\s+ex\.message\s+crudo", "no\s+exponer\s+ex\.message", "ex\.message\s+crudo\s+al\s+frontend", "no\s+mostrar\s+ex\.message"))) {
+            Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_RAW_EXCEPTION_FORBIDDEN_REQUIRED" -Message "API debe prohibir ex.Message crudo hacia frontend." -Expected "No ex.Message crudo hacia frontend; usar mensaje sanitizado y UserMessage." -Evidence $null
         }
         if (-not (Test-PromptContainsAny -Text $lower -Patterns @("no\s+sql", "no\s+acceso\s+directo\s+a\s+repositories|no\s+acceso\s+directo\s+a\s+repositorios", "delegar\s+a\s+service|delegar\s+a\s+use\s+case"))) {
             Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "CONTROLLER_BOUNDARY_REQUIRED" -Message "Controller debe prohibir SQL/acceso directo a repositorios y delegar a service/use case." -Expected "No SQL, no repository directo, delegar a service/use case." -Evidence $null
