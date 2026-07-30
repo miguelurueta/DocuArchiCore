@@ -219,7 +219,9 @@ public sealed class TercerosPlantillaValidacionRepositoryTests
         Assert.Equal("DISTINCT NOMBRE_PLANTILLA AS NombrePlantilla", captured[0].RawSelect);
         Assert.Equal(794, captured[0].Filters["Id_Script"]);
         Assert.Equal("ra_plantilla_radicacion", captured[1].TableName);
-        Assert.Equal(10, captured[1].Filters["remit_dest_interno_id_remit_dest_int"]);
+        Assert.Equal(["Destinatario_Externo_id_Dest_Ext"], captured[1].Columns);
+        Assert.Equal(10, captured[1].Filters["Destinatario_Externo_id_Dest_Ext"]);
+        Assert.False(captured[1].Filters.ContainsKey("remit_dest_interno_id_remit_dest_int"));
     }
 
     [Fact]

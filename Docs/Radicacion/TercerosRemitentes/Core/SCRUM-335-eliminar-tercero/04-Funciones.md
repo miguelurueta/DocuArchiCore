@@ -31,9 +31,11 @@ Pruebas: `TercerosPlantillaValidacionRepositoryTests.TieneGuiasEnvioAsync_Consul
 
 Ruta: `MiApp.Repository/Repositorio/Radicador/PlantillaValidacion/TercerosPlantillaValidacionRepository.cs`.
 Firma: `Task<AppResponse<List<string>>> SolicitaPlantillasRadicacionConReferenciaAsync(int idScript, int idRegistro, string defaultDbAlias)`.
-Responsabilidad: resolver plantillas desde `ra_script_actividades` y verificar en cada tabla dinamica si existe `remit_dest_interno_id_remit_dest_int = idRegistro`.
+Responsabilidad: resolver plantillas desde `ra_script_actividades` y verificar en cada tabla dinamica si existe `Destinatario_Externo_id_Dest_Ext = idRegistro`.
 Retorno: nombres de plantillas con referencias, si existen.
 Pruebas: `TercerosPlantillaValidacionRepositoryTests.SolicitaPlantillasRadicacionConReferenciaAsync_RetornaPlantillasConRelacion`.
+
+Nota SCRUM-358: para tercero/remitente externo, `Destinatario_Externo_id_Dest_Ext` es la columna obligatoria y bloqueante. La columna `remit_dest_interno_id_remit_dest_int` pertenece al destinatario interno y no debe usarse como criterio principal para detectar uso del tercero externo en radicacion.
 
 ## TercerosPlantillaValidacionRepository.ExisteRelacionValidacionRadicacionAsync
 
