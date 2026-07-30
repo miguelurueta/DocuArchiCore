@@ -5,6 +5,7 @@ using MiApp.DTOs.DTOs.UI.MuiTable;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.Radicacion.ConsultaPrevia;
 using MiApp.Repository.DataAccess;
+using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Estructura;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones;
@@ -143,6 +144,10 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.Contains(services, x =>
             x.ServiceType == typeof(IConsultaPreviaRadicadoRepository) &&
             x.ImplementationType == typeof(ConsultaPreviaRadicadoRepository) &&
+            x.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, x =>
+            x.ServiceType == typeof(IConsultaPreviaRadicadoActionRepository) &&
+            x.ImplementationType == typeof(ConsultaPreviaRadicadoActionRepository) &&
             x.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, x =>
             x.ServiceType == typeof(IConsultaPreviaRadicadoEstructuraService) &&
@@ -457,6 +462,164 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var ok = Assert.IsType<OkObjectResult>(result.Result);
         var payload = Assert.IsType<AppResponses<ConsultaPreviaRadicadoCopiarDatosResponseDto>>(ok.Value);
         Assert.True(payload.success);
+    }
+
+    [Fact]
+    public async Task AnexarExpedienteAsync_CuandoConfirmarFalse_RetornaRequiereConfirmacionSinPersistir()
+    {
+        var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
+        repository
+            .Setup(r => r.GetRadicadoAsync("2500466700033", "DA", "req-354", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoRelacionRadicadoModel
+            {
+                Found = true,
+                IdRadicado = 852,
+                IdPlantilla = 67,
+                Radicado = "2500466700033",
+                IdExpediente = 526,
+                CodigoExpediente = "Egresos mayo 16-31 2025"
+            });
+        repository
+            .Setup(r => r.RadicadoExistsAsync("2500496700032", "DA", "req-354", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        repository
+            .Setup(r => r.AnexarExpedienteAsync(It.Is<ConsultaPreviaRadicadoAnexarExpedienteCommand>(c => !c.Confirmar), "DA", "req-354", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoRelacionResult
+            {
+                Aplicado = false,
+                RequiereConfirmacion = true,
+                TotalRelaciones = 0,
+                IdExpediente = 526,
+                CodigoExpediente = "Egresos mayo 16-31 2025"
+            });
+
+        var service = new ConsultaPreviaRadicadoActionService(
+            Mock.Of<IConsultaPreviaRadicadoDetalleService>(),
+            Mock.Of<IConsultaPreviaRadicadoEstructuraService>(),
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            repository.Object);
+
+        var result = await service.AnexarExpedienteAsync(
+            new ConsultaPreviaRadicadoAnexarExpedienteRequestDto
+            {
+                RadicadoOrigen = "2500466700033",
+                RadicadoDestino = "2500496700032",
+                Modo = "agrega"
+            },
+            "DA",
+            5,
+            [MiApp.Services.Service.Seguridad.Autorizacion.Claims.DocuArchiRAClaims.ConsultaPreviaAnexarExpediente],
+            "req-354",
+            CancellationToken.None);
+
+        Assert.True(result.success);
+        Assert.False(result.data.Aplicado);
+        Assert.True(result.data.RequiereConfirmacion);
+        Assert.Equal("Egresos mayo 16-31 2025", result.data.ExpedienteRelacionado);
+    }
+
+    [Fact]
+    public async Task RelacionarAsync_CuandoPermisoInsuficiente_RetornaForbidden()
+    {
+        var service = new ConsultaPreviaRadicadoActionService(
+            Mock.Of<IConsultaPreviaRadicadoDetalleService>(),
+            Mock.Of<IConsultaPreviaRadicadoEstructuraService>(),
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            Mock.Of<IConsultaPreviaRadicadoActionRepository>());
+
+        var result = await service.RelacionarAsync(
+            new ConsultaPreviaRadicadoRelacionRequestDto
+            {
+                RadicadoOrigen = "2500466700033",
+                RadicadoDestino = "2500496700032",
+                Modo = "agrega",
+                TipoRelacion = "relacionado"
+            },
+            "DA",
+            5,
+            [],
+            "req-354",
+            CancellationToken.None);
+
+        Assert.False(result.success);
+        Assert.Equal(ConsultaPreviaRadicadoErrorCatalog.RelacionForbidden, result.meta?.Status);
+        Assert.Equal(403, ConsultaPreviaRadicadoErrorResponseFactory.ResolveHttpStatus(result.meta?.Status));
+    }
+
+    [Fact]
+    public async Task RelacionarAsync_CuandoDuplicadoAgrega_RetornaDuplicadoEvitado()
+    {
+        var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
+        repository
+            .Setup(r => r.RadicadoExistsAsync(It.IsAny<string>(), "DA", "req-354", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        repository
+            .Setup(r => r.RelacionarRadicadosAsync(It.Is<ConsultaPreviaRadicadoRelacionCommand>(c => c.Modo == "agrega"), "DA", "req-354", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoRelacionResult
+            {
+                Aplicado = false,
+                RequiereConfirmacion = false,
+                DuplicadoEvitado = true,
+                TotalRelaciones = 1
+            });
+
+        var service = new ConsultaPreviaRadicadoActionService(
+            Mock.Of<IConsultaPreviaRadicadoDetalleService>(),
+            Mock.Of<IConsultaPreviaRadicadoEstructuraService>(),
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            repository.Object);
+
+        var result = await service.RelacionarAsync(
+            new ConsultaPreviaRadicadoRelacionRequestDto
+            {
+                RadicadoOrigen = "2500466700033",
+                RadicadoDestino = "2500496700032",
+                Modo = "agrega",
+                TipoRelacion = "relacionado",
+                Confirmar = true
+            },
+            "DA",
+            5,
+            [MiApp.Services.Service.Seguridad.Autorizacion.Claims.DocuArchiRAClaims.ConsultaPreviaRelacionarRadicado],
+            "req-354",
+            CancellationToken.None);
+
+        Assert.True(result.success);
+        Assert.False(result.data.Aplicado);
+        Assert.True(result.data.DuplicadoEvitado);
+        Assert.Equal(1, result.data.TotalRelaciones);
+    }
+
+    [Theory]
+    [InlineData("merge", "relacionado", ConsultaPreviaRadicadoErrorCatalog.RelacionModoInvalido)]
+    [InlineData("agrega", "legacy", ConsultaPreviaRadicadoErrorCatalog.RelacionTipoInvalido)]
+    public async Task RelacionarAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(
+        string modo,
+        string tipoRelacion,
+        string expectedCode)
+    {
+        var service = new ConsultaPreviaRadicadoActionService(
+            Mock.Of<IConsultaPreviaRadicadoDetalleService>(),
+            Mock.Of<IConsultaPreviaRadicadoEstructuraService>(),
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            Mock.Of<IConsultaPreviaRadicadoActionRepository>());
+
+        var result = await service.RelacionarAsync(
+            new ConsultaPreviaRadicadoRelacionRequestDto
+            {
+                RadicadoOrigen = "2500466700033",
+                RadicadoDestino = "2500496700032",
+                Modo = modo,
+                TipoRelacion = tipoRelacion
+            },
+            "DA",
+            5,
+            [MiApp.Services.Service.Seguridad.Autorizacion.Claims.DocuArchiRAClaims.ConsultaPreviaRelacionarRadicado],
+            "req-354",
+            CancellationToken.None);
+
+        Assert.False(result.success);
+        Assert.Equal(expectedCode, result.meta?.Status);
     }
 
     [Fact]
