@@ -14,8 +14,6 @@ Rutas fisicas canonicas obligatorias:
 DocuArchi.Api/Controllers/<Dominio>/<Componente>/
 DocuArchi.Api/Controllers/Radicacion/PlantillaRadicado/TercerosPlantillaValidacionController.cs
 MiApp.Repository/Repositorio/Radicador/PlantillaValidacion/
-D:/imagenesda/GestorDocumental/DocuArchiCore.react/src/modules/radicacion/
-D:/imagenesda/GestorDocumental/DocuArchiCore.react/docs/Architecture/radicacion/terceros-remitentes/frontend/
 Tools/e2e-agent/
 ```
 
@@ -40,8 +38,6 @@ Tools/e2e-agent/
 
 ## Rutas canonicas esperadas
 
-- Front radicacion: `D:/imagenesda/GestorDocumental/DocuArchiCore.react/src/modules/radicacion/`
-- Docs frontend: `D:/imagenesda/GestorDocumental/DocuArchiCore.react/docs/Architecture/radicacion/terceros-remitentes/frontend/`
 - Docs backend espejo: `Docs/Radicacion/TercerosRemitentes/Core/SCRUM-359-indice-homonimia-tercero/`
 - Controller API si se modifica: `DocuArchi.Api/Controllers/Radicacion/PlantillaValidacion/`
 - Repository backend si se modifica: `MiApp.Repository/Repositorio/Radicador/PlantillaValidacion/`
@@ -66,10 +62,6 @@ Docs/Radicacion/TercerosRemitentes/Core/SCRUM-359-indice-homonimia-tercero/
 - `Diagramas/02-Secuencia.md`
 - `Diagramas/03-Estados.md`
 - `Diagramas/04-Clases.md`
-
-Tambien actualizar documentacion frontend existente en:
-
-`D:/imagenesda/GestorDocumental/DocuArchiCore.react/docs/Architecture/radicacion/terceros-remitentes/frontend/`
 
 Documentar funciones nuevas o modificadas con parametros, retorno, errores y estados UI.
 
