@@ -495,3 +495,98 @@ ORDER BY r.plantilla_validacion_id_plantilla_validacion, r.prioridad, r.codigo_r
 -- DROP TABLE IF EXISTS ra_tercero_regla_duplicidad;
 -- DROP TABLE IF EXISTS ra_tercero_duplicidad_comparador;
 -- DROP TABLE IF EXISTS ra_tercero_duplicidad_normalizador;
+
+-- =====================================================================
+-- APARTADO COMPLEMENTARIO: HOMONIMIA EMPRESARIAL REVISABLE
+-- =====================================================================
+-- Regla generica para detectar nombres empresariales equivalentes
+-- ignorando sufijos juridicos como SA, SAS, LTDA y ESP.
+--
+-- Esta regla NO depende de nombres fisicos como Nombre_Remitente ni de
+-- valores concretos como EMSA. Se aplica a cualquier plantilla que tenga
+-- un campo de nombre marcado como Campo_nombre_pqr = 1 y Unico_campo = 1.
+--
+-- Accion esperada:
+--   PERMITIR_CON_CONFIRMACION
+--
+-- Nota operativa:
+--   Requiere soporte backend para tratar esta accion como revision
+--   confirmable por el usuario. Sin ese soporte, el motor actual la
+--   puede devolver como conflicto de candidato a revision.
+
+INSERT INTO ra_tercero_regla_duplicidad (
+  plantilla_validacion_id_plantilla_validacion,
+  codigo_regla,
+  nombre_regla,
+  tipo_regla,
+  accion,
+  prioridad,
+  umbral_score,
+  evaluar_creacion,
+  evaluar_edicion,
+  activo,
+  mensaje_usuario,
+  usuario_creacion,
+  fecha_creacion
+)
+SELECT
+  cpv.Plantilla_Validacion_Id_Plantilla_Validacion,
+  'HOMONIMIA_NOMBRE_EMPRESARIAL',
+  'Homonimia empresarial por nombre sin sufijo juridico',
+  'HOMONIMIA',
+  'PERMITIR_CON_CONFIRMACION',
+  25,
+  100.00,
+  1,
+  1,
+  1,
+  'Existe un tercero con nombre empresarial equivalente. Revise los candidatos antes de continuar.',
+  'SQL_BASE',
+  NOW()
+FROM campos_plantilla_validacion cpv
+WHERE cpv.Unico_campo = 1
+  AND cpv.Campo_nombre_pqr = 1
+  AND NOT EXISTS (
+    SELECT 1
+    FROM ra_tercero_regla_duplicidad r
+    WHERE r.plantilla_validacion_id_plantilla_validacion = cpv.Plantilla_Validacion_Id_Plantilla_Validacion
+      AND r.codigo_regla = 'HOMONIMIA_NOMBRE_EMPRESARIAL'
+  );
+
+INSERT INTO ra_tercero_regla_duplicidad_campo (
+  id_regla_duplicidad,
+  id_campo_plantilla,
+  rol_campo,
+  codigo_normalizador,
+  codigo_comparador,
+  peso,
+  orden_llave,
+  obligatorio_para_regla,
+  requiere_unico_campo,
+  activo,
+  fecha_creacion
+)
+SELECT
+  r.id_regla_duplicidad,
+  cpv.Id_campo_Plantilla,
+  'NOMBRE',
+  'NOMBRE_SIN_SUFIJO_JURIDICO',
+  'EXACTO_NORMALIZADO',
+  100.00,
+  1,
+  1,
+  1,
+  1,
+  NOW()
+FROM ra_tercero_regla_duplicidad r
+INNER JOIN campos_plantilla_validacion cpv
+  ON cpv.Plantilla_Validacion_Id_Plantilla_Validacion = r.plantilla_validacion_id_plantilla_validacion
+WHERE r.codigo_regla = 'HOMONIMIA_NOMBRE_EMPRESARIAL'
+  AND cpv.Unico_campo = 1
+  AND cpv.Campo_nombre_pqr = 1
+  AND NOT EXISTS (
+    SELECT 1
+    FROM ra_tercero_regla_duplicidad_campo rc
+    WHERE rc.id_regla_duplicidad = r.id_regla_duplicidad
+      AND rc.orden_llave = 1
+  );
