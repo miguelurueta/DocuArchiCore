@@ -31,6 +31,50 @@ La validacion se basa en metadata real de `campos_plantilla_validacion` y reglas
 | Creacion | Evalua duplicidad despues de validar campos y antes de `CrearRegistroAsync`. |
 | Edicion | Mezcla valores actuales + valores enviados para evaluar reglas compuestas aunque el usuario cambie un solo campo. |
 | NIT | `NIT_BASE_DV` compara `900.499.171-8` contra `900.499.171` por base equivalente. |
+| Homonimia empresarial | Desde SCRUM-359, una regla con `tipo_regla=HOMONIMIA` o `accion=PERMITIR_CON_CONFIRMACION` no bloquea definitivamente: retorna revision con candidatos y exige confirmacion explicita. |
+
+## Actualizacion SCRUM-359 - Homonimia Revisable
+
+SCRUM-359 extiende esta capacidad existente de reglas configurables. No reemplaza el motor de duplicidad de SCRUM-357; agrega una semantica adicional para separar duplicidad fuerte de homonimia empresarial revisable.
+
+Documentacion puntual del cambio: `Docs/Radicacion/TercerosRemitentes/Core/SCRUM-359-homonimia-tercero/`.
+
+### Cambios En La Capacidad Base
+
+| Pieza | Antes SCRUM-357 | Despues SCRUM-359 |
+|---|---|---|
+| Regla configurada | La decision principal dependia de `accion`, especialmente `BLOQUEAR`. | Se lee tambien `tipo_regla` para identificar `HOMONIMIA`. |
+| Nombre empresarial equivalente | Podia comportarse como duplicidad bloqueante o pasar si el normalizador no removia sufijos tokenizados. | Puede configurarse como revision obligatoria con `PERMITIR_CON_CONFIRMACION`. |
+| Normalizador `NOMBRE_SIN_SUFIJO_JURIDICO` | Removia sufijos simples como `SA`, `SAS`, `LTDA`. | Remueve tambien secuencias generadas por puntuacion: `S A`, `S A S`, `E S P`. |
+| Respuesta API | `data.Duplicidad` representaba el detalle del conflicto. | Se conserva `data.Duplicidad` y se agrega `data.Homonimia` como alias semantico cuando aplica revision. |
+| Persistencia | Se bloqueaba antes de insertar/actualizar cuando la regla era fuerte. | Se bloquea si falta revision; se permite persistir solo si la confirmacion coincide con la regla detectada. |
+| E2E | Validaba reglas bloqueantes y normalizadores. | Se agrega E2E live con candidatos reales que ya tienen `S.A.`, `SAS`, `S.A.S.`, `LTDA`, `CIA` o equivalentes. |
+
+### Regla Generica De Homonimia
+
+La regla no contiene nombres empresariales concretos. La configuracion esperada es:
+
+| Campo | Valor |
+|---|---|
+| `codigo_regla` | `HOMONIMIA_NOMBRE_EMPRESARIAL` |
+| `tipo_regla` | `HOMONIMIA` |
+| `accion` | `PERMITIR_CON_CONFIRMACION` |
+| `codigo_normalizador` | `NOMBRE_SIN_SUFIJO_JURIDICO` |
+| `codigo_comparador` | `EXACTO_NORMALIZADO` |
+| Campo objetivo | Campo de metadata marcado como nombre de tercero/remitente |
+| Creacion | `evaluar_creacion=1` |
+| Edicion | `evaluar_edicion=1` |
+
+### Politica Actualizada
+
+| Caso | Resultado |
+|---|---|
+| Identificacion/NIT equivalente | Bloquear siempre como duplicidad fuerte. |
+| Nombre empresarial equivalente + identificacion equivalente | Bloquear siempre si coincide una regla fuerte. |
+| Nombre empresarial equivalente + identificacion distinta | Retornar `409 TERCEROS_HOMONIMIA_REQUIERE_REVISION`. |
+| Nombre empresarial equivalente + identificacion ausente | Retornar `409 TERCEROS_HOMONIMIA_REQUIERE_REVISION` si la regla esta activa. |
+| Confirmacion valida de homonimia | Permitir persistencia y retornar `TERCEROS_HOMONIMIA_CONFIRMADA`. |
+| Confirmacion de homonimia contra duplicidad fuerte | No permite persistir; prevalece `TERCEROS_DUPLICIDAD_DETECTADA`. |
 
 ## Contrato de Error 409
 

@@ -698,6 +698,179 @@ public sealed class TercerosPlantillaValidacionServiceTests
     }
 
     [Fact]
+    public async Task CrearAsync_CuandoHomonimiaSinConfirmacion_RetornaRevisionYNoPersiste()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+        var duplicidadService = new Mock<ITercerosDuplicidadValidacionService>();
+
+        SetupCrearMetadata(repository, camposR);
+        duplicidadService.Setup(x => x.EvaluarAsync(
+                1,
+                "destinatario_externo",
+                "id_Dest_Ext",
+                It.IsAny<IReadOnlyDictionary<string, object?>>(),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                null,
+                "req-359-homonimia"))
+            .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
+                TercerosPlantillaValidacionErrorCatalog.HomonimiaRequiereRevision,
+                BuildHomonimiaDuplicidad()));
+
+        var service = CrearService(repository, camposR, duplicidadService);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "999",
+                    ["NOMBRE"] = "EMSA S.A."
+                }
+            },
+            "DA",
+            "req-359-homonimia",
+            7);
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.HomonimiaRequiereRevision, result.meta?.Status);
+        Assert.NotNull(result.data.Homonimia);
+        Assert.Equal("HOMONIMIA_NOMBRE_EMPRESARIAL", result.data.Homonimia?.CodigoRegla);
+        repository.Verify(x => x.CrearRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoHomonimiaConfirmada_PermitePersistir()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+        var duplicidadService = new Mock<ITercerosDuplicidadValidacionService>();
+
+        SetupCrearMetadata(repository, camposR);
+        duplicidadService.Setup(x => x.EvaluarAsync(
+                1,
+                "destinatario_externo",
+                "id_Dest_Ext",
+                It.IsAny<IReadOnlyDictionary<string, object?>>(),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                null,
+                "req-359-confirmada"))
+            .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
+                TercerosPlantillaValidacionErrorCatalog.HomonimiaRequiereRevision,
+                BuildHomonimiaDuplicidad()));
+
+        repository.Setup(x => x.CrearRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                It.IsAny<IReadOnlyDictionary<string, object?>>(),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                "7"))
+            .ReturnsAsync(new AppResponse<int> { Success = true, Message = "YES", Data = 11 });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                11,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data =
+                [
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 11,
+                        ["IDENTIFICACION"] = "999",
+                        ["NOMBRE"] = "EMSA S.A."
+                    }
+                ]
+            });
+
+        var service = CrearService(repository, camposR, duplicidadService);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                ConfirmarHomonimia = true,
+                CodigoConfirmacionHomonimia = "HOMONIMIA_NOMBRE_EMPRESARIAL",
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "999",
+                    ["NOMBRE"] = "EMSA S.A."
+                }
+            },
+            "DA",
+            "req-359-confirmada",
+            7);
+
+        Assert.True(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.HomonimiaConfirmada, result.meta?.Status);
+        Assert.Equal(11, result.data.IdRegistro);
+    }
+
+    [Fact]
+    public async Task CrearAsync_CuandoDuplicidadFuerteConConfirmacionHomonimia_NoPermitePersistir()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+        var duplicidadService = new Mock<ITercerosDuplicidadValidacionService>();
+
+        SetupCrearMetadata(repository, camposR);
+        duplicidadService.Setup(x => x.EvaluarAsync(
+                1,
+                "destinatario_externo",
+                "id_Dest_Ext",
+                It.IsAny<IReadOnlyDictionary<string, object?>>(),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                null,
+                "req-359-fuerte"))
+            .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
+                TercerosPlantillaValidacionErrorCatalog.DuplicidadDetectada,
+                BuildDuplicidadFuerte()));
+
+        var service = CrearService(repository, camposR, duplicidadService);
+
+        var result = await service.CrearAsync(
+            new TerceroGuardarRequestDto
+            {
+                IdScript = 794,
+                ConfirmarHomonimia = true,
+                CodigoConfirmacionHomonimia = "HOMONIMIA_NOMBRE_EMPRESARIAL",
+                Campos = new Dictionary<string, object?>
+                {
+                    ["IDENTIFICACION"] = "123",
+                    ["NOMBRE"] = "EMSA S.A."
+                }
+            },
+            "DA",
+            "req-359-fuerte",
+            7);
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.DuplicidadDetectada, result.meta?.Status);
+        repository.Verify(x => x.CrearRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
     public async Task CrearAsync_CuandoCampoNoVisibleEsObligatorioYNoViene_NoRetornaRequiredField()
     {
         var repository = new Mock<ITercerosPlantillaValidacionRepository>();
@@ -1429,12 +1602,14 @@ public sealed class TercerosPlantillaValidacionServiceTests
 
     private static TercerosPlantillaValidacionService CrearService(
         Mock<ITercerosPlantillaValidacionRepository>? repository = null,
-        Mock<ICamposPlantillaValidacionR>? camposR = null)
+        Mock<ICamposPlantillaValidacionR>? camposR = null,
+        Mock<ITercerosDuplicidadValidacionService>? duplicidadService = null)
     {
         return new TercerosPlantillaValidacionService(
             (repository ?? new Mock<ITercerosPlantillaValidacionRepository>()).Object,
             (camposR ?? new Mock<ICamposPlantillaValidacionR>()).Object,
-            NullLogger<TercerosPlantillaValidacionService>.Instance);
+            NullLogger<TercerosPlantillaValidacionService>.Instance,
+            duplicidadValidacionService: duplicidadService?.Object);
     }
 
     private static void SetupCrearMetadata(
@@ -1498,6 +1673,74 @@ public sealed class TercerosPlantillaValidacionServiceTests
             .ReturnsAsync(new AppResponse<List<string>> { Success = true, Data = new List<string>() });
         repository.Setup(x => x.ExisteRelacionValidacionRadicacionAsync(1, 10, "DA"))
             .ReturnsAsync(new AppResponse<bool> { Success = true, Data = false });
+    }
+
+    private static TerceroDuplicidadResultadoDto BuildHomonimiaDuplicidad()
+    {
+        return new TerceroDuplicidadResultadoDto
+        {
+            CodigoRegla = "HOMONIMIA_NOMBRE_EMPRESARIAL",
+            NombreRegla = "Homonimia empresarial por nombre sin sufijo juridico",
+            Accion = "PERMITIR_CON_CONFIRMACION",
+            Comparador = "EXACTO_NORMALIZADO",
+            Campos =
+            [
+                new TerceroDuplicidadCampoDto
+                {
+                    NombreCampo = "NOMBRE",
+                    Normalizador = "NOMBRE_SIN_SUFIJO_JURIDICO",
+                    ValorNormalizado = "EMSA",
+                    RequiereUnicoCampo = true
+                }
+            ],
+            Candidatos =
+            [
+                new TerceroDuplicidadCandidatoDto
+                {
+                    IdRegistro = 7,
+                    Texto = "EMSA",
+                    Valores = new Dictionary<string, object?>
+                    {
+                        ["NOMBRE"] = "EMSA",
+                        ["IDENTIFICACION"] = "123"
+                    }
+                }
+            ]
+        };
+    }
+
+    private static TerceroDuplicidadResultadoDto BuildDuplicidadFuerte()
+    {
+        return new TerceroDuplicidadResultadoDto
+        {
+            CodigoRegla = "UNQ_DOCUMENTO",
+            NombreRegla = "Documento unico normalizado",
+            Accion = "BLOQUEAR",
+            Comparador = "EXACTO_NORMALIZADO",
+            Campos =
+            [
+                new TerceroDuplicidadCampoDto
+                {
+                    NombreCampo = "IDENTIFICACION",
+                    Normalizador = "DOCUMENTO_COLOMBIA",
+                    ValorNormalizado = "123",
+                    RequiereUnicoCampo = true
+                }
+            ],
+            Candidatos =
+            [
+                new TerceroDuplicidadCandidatoDto
+                {
+                    IdRegistro = 7,
+                    Texto = "EMSA | 123",
+                    Valores = new Dictionary<string, object?>
+                    {
+                        ["NOMBRE"] = "EMSA",
+                        ["IDENTIFICACION"] = "123"
+                    }
+                }
+            ]
+        };
     }
 
     private static List<CAMPOS_PLANTILLA_VALIDACION_PQR> CamposBase()
