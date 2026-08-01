@@ -22,6 +22,11 @@ Resumen funcional:
 - El repository actualiza usando `DapperCrudEngine.UpdateDynamicWithValidationAsync` y `QueryOptions`.
 - La respuesta retorna `rowTom` recargado desde base para actualizar la opcion seleccionada en frontend.
 
+Actualizacion relacionada SCRUM-360:
+- La edicion debe distinguir campos realmente modificados comparando el payload contra el registro actual en base de datos.
+- Las reglas de duplicidad/homonimia no deben evaluarse como si todos los campos hubieran cambiado.
+- Documentacion puntual: `Docs/Radicacion/TercerosRemitentes/Core/SCRUM-360-edicion-parcial-validacion-reglas-tercero/`.
+
 Fuera de alcance:
 - Migrar UI legacy, TomSelect, jQuery, ASMX o estados DOM.
 - Cambiar estructura fisica de tablas.

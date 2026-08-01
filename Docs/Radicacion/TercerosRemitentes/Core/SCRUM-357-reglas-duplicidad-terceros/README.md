@@ -30,6 +30,7 @@ La validacion se basa en metadata real de `campos_plantilla_validacion` y reglas
 | Campo dinamico | Tabla y columnas salen de `plantilla_validacion.Nombre_Plantilla` y `campos_plantilla_validacion.Nombre_Campo`. |
 | Creacion | Evalua duplicidad despues de validar campos y antes de `CrearRegistroAsync`. |
 | Edicion | Mezcla valores actuales + valores enviados para evaluar reglas compuestas aunque el usuario cambie un solo campo. |
+| Edicion parcial | Desde SCRUM-360, una regla solo debe evaluarse si cambio al menos uno de sus campos participantes detectado por backend contra base de datos. |
 | NIT | `NIT_BASE_DV` compara `900.499.171-8` contra `900.499.171` por base equivalente. |
 | Homonimia empresarial | Desde SCRUM-359, una regla con `tipo_regla=HOMONIMIA` o `accion=PERMITIR_CON_CONFIRMACION` no bloquea definitivamente: retorna revision con candidatos y exige confirmacion explicita. |
 
@@ -38,6 +39,12 @@ La validacion se basa en metadata real de `campos_plantilla_validacion` y reglas
 SCRUM-359 extiende esta capacidad existente de reglas configurables. No reemplaza el motor de duplicidad de SCRUM-357; agrega una semantica adicional para separar duplicidad fuerte de homonimia empresarial revisable.
 
 Documentacion puntual del cambio: `Docs/Radicacion/TercerosRemitentes/Core/SCRUM-359-homonimia-tercero/`.
+
+## Actualizacion SCRUM-360 - Edicion Parcial
+
+SCRUM-360 precisa el comportamiento de edicion: mezclar valores actuales con enviados sigue siendo necesario para reglas compuestas, pero no implica evaluar todas las reglas. Primero se calcula `camposModificados` contra base de datos y solo se evalúan reglas con interseccion entre sus campos participantes y los campos modificados.
+
+Documentacion puntual del cambio: `Docs/Radicacion/TercerosRemitentes/Core/SCRUM-360-edicion-parcial-validacion-reglas-tercero/`.
 
 ### Cambios En La Capacidad Base
 

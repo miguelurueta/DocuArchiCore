@@ -98,6 +98,12 @@ No se agregan registros DI nuevos. Se conserva extension method modular existent
 6. Usuario confirma tras revisar.
 7. Backend valida codigo de regla/candidatos y persiste.
 
+## Actualizacion Relacionada SCRUM-360
+
+En edicion, la homonimia empresarial solo debe evaluarse si cambia un campo participante de la regla, por ejemplo el campo nombre empresarial. Editar un campo no participante como correo electronico no debe retornar `TERCEROS_HOMONIMIA_REQUIERE_REVISION`.
+
+Documentacion puntual: `Docs/Radicacion/TercerosRemitentes/Core/SCRUM-360-edicion-parcial-validacion-reglas-tercero/`.
+
 ## Validaciones
 
 - Metadata dinamica activa.
