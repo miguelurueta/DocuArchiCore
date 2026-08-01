@@ -234,15 +234,10 @@ Allowed values:
 
 Final integration PR: DocuArchiCore coordinator PR SCRUM-359 with OpenSpec, tests, E2E and documentation evidence.
 
-Full reconstruct policy: not_required_before_publish; run focused build/tests/E2E evidence for this compatible additive backend change.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Models | compatible_model | build_and_tests | none | no breaking public API |
-| 2 | MiApp.DTOs | compatible_contract | contract_tests | MiApp.Models | backward compatible DTOs |
-| 3 | MiApp.Repository | compatible_persistence | build_and_e2e | MiApp.Models | DapperCrudEngine + QueryOptions |
-| 4 | MiApp.Services | compatible_business_logic | unit_tests | MiApp.Models, MiApp.DTOs, MiApp.Repository | no strong duplicate bypass |
-| 5 | DocuArchi.Api | compatible_api_surface | controller_di_tests | MiApp.DTOs, MiApp.Services | Swagger/AppResponses 409 documented |
-| 6 | DocuArchiCore | final_integration | focused_tests_and_live_e2e | all satellite repos | architecture review + OpenSpec valid |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | traceability-only satellite repos tracked in sync.md | OpenSpec strict valid; architecture review confirmed; focused build/tests/E2E evidence documented |

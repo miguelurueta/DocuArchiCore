@@ -184,7 +184,8 @@ Todas las respuestas usan `AppResponses<TerceroOperacionResponseDto>`.
 - `campos` debe cumplir metadata.
 - Confirmacion solo aplica si el resultado detectado es homonimia confirmable.
 - `codigoConfirmacionHomonimia` debe coincidir con `codigoRegla`.
-- `homonimia.candidatosRevisados` debe corresponder a candidatos detectados.
+- `homonimia.candidatosRevisados` es obligatorio cuando se confirma homonimia.
+- `homonimia.candidatosRevisados` debe corresponder a los candidatos detectados por backend; la implementacion actual exige coincidencia del conjunto revisado contra el conjunto detectado.
 - Confirmacion de homonimia no omite reglas `BLOQUEAR`.
 
 ## Ejemplos Error

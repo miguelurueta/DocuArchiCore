@@ -107,13 +107,13 @@ Retorno: outcome interno con `Response` cuando debe detenerse la operacion o ban
 
 Errores/excepciones: produce respuestas catalogadas; no genera errores publicos con detalle tecnico crudo.
 
-Validaciones: compara `CodigoConfirmacionHomonimia` y `Homonimia.CodigoRegla` contra la regla detectada; valida que los candidatos revisados correspondan al resultado.
+Validaciones: compara `CodigoConfirmacionHomonimia` y `Homonimia.CodigoRegla` contra la regla detectada; exige `Homonimia.CandidatosRevisados` y valida que el conjunto revisado coincida con candidatos detectados.
 
 Dependencias: ErrorCatalog y resultado de `ITercerosDuplicidadValidacionService`.
 
 Observabilidad: centraliza logs de decision funcional.
 
-Pruebas que la cubren: `Crear_ConHomonimiaSinConfirmacion_RetornaRevisionYNoPersiste`, `Crear_ConHomonimiaConfirmada_PermitePersistir`, `Crear_ConDuplicidadFuerteYConfirmacionHomonimia_Bloquea`.
+Pruebas que la cubren: `Crear_ConHomonimiaSinConfirmacion_RetornaRevisionYNoPersiste`, `Crear_ConHomonimiaConfirmada_PermitePersistir`, `Crear_ConHomonimiaConfirmadaSinCandidatos_RetornaConfirmacionInvalidaYNoPersiste`, `Crear_ConHomonimiaConfirmadaConCandidatoNoDetectado_RetornaConfirmacionInvalidaYNoPersiste`, `Crear_ConDuplicidadFuerteYConfirmacionHomonimia_Bloquea`.
 
 Notas de compatibilidad: mantiene `Duplicidad` como propiedad compatible y agrega `Homonimia` como alias semantico.
 

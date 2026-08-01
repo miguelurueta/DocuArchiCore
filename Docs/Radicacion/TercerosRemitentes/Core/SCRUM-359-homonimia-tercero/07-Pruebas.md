@@ -14,6 +14,14 @@ dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.cspr
 
 Resultado: 40 superadas, 0 fallidas.
 
+Reejecucion posterior al endurecimiento de confirmacion de homonimia:
+
+```powershell
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "TercerosPlantillaValidacionServiceTests|TercerosDuplicidadValidacionServiceTests"
+```
+
+Resultado: 43 superadas, 0 fallidas.
+
 ```powershell
 dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore
 ```
@@ -29,8 +37,11 @@ Resultado: 13 superadas, 0 fallidas.
 ## Cobertura Nueva
 
 - Homonimia sin confirmacion retorna revision y no persiste.
-- Homonimia confirmada permite persistir.
+- Homonimia confirmada permite persistir solo si envia `Homonimia.CandidatosRevisados`.
+- Homonimia confirmada sin candidatos revisados retorna `TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA` y no persiste.
+- Homonimia confirmada con candidato no detectado retorna `TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA` y no persiste.
 - Duplicidad fuerte no se puede saltar con confirmacion de homonimia.
+- Ausencia de `ITercerosDuplicidadValidacionService` retorna error controlado y no persiste.
 - Controller/contrato conserva AppResponses y permisos.
 - DI modular existente sigue registrando servicios del modulo.
 
@@ -102,3 +113,24 @@ Detalle real con candidatos que ya tienen sufijo/siglas:
 | TAX META S. A. | TAX META confirmado | 200 | TERCEROS_HOMONIMIA_CONFIRMADA | 0 | Si, limpiado |
 
 Cleanup verificado: el registro creado `338` fue eliminado y no quedo en `destinatario_externo`.
+
+## Reejecucion Con Confirmacion Estricta De Candidatos
+
+Despues de corregir la confirmacion para exigir `Homonimia.CandidatosRevisados`, se reejecuto la E2E real:
+
+```powershell
+$env:RUN_TERCEROS_HOMONIMIA_EMPRESARIAL_E2E='1'; npm.cmd --prefix Tools/e2e-agent test -- test/scrum000TercerosHomonimiaEmpresarial.live.e2e.test.js
+```
+
+Resultado: 1 prueba superada, 0 fallidas.
+
+Detalle real:
+
+| Base real | Variante probada | HTTP | metaStatus | Candidatos | Persistio |
+|---|---|---:|---|---:|---|
+| TAX META S. A. | TAX META | 409 | TERCEROS_HOMONIMIA_REQUIERE_REVISION | 1 | No |
+| Claro Colombia S A | CLARO COLOMBIA | 409 | TERCEROS_HOMONIMIA_REQUIERE_REVISION | 1 | No |
+| PROVENTO S.A.S | PROVENTO S.A. | 409 | TERCEROS_HOMONIMIA_REQUIERE_REVISION | 1 | No |
+| TAX META S. A. | TAX META confirmado con candidato revisado | 200 | TERCEROS_HOMONIMIA_CONFIRMADA | 0 | Si, limpiado |
+
+Cleanup verificado: el registro creado `339` fue eliminado y no quedo en `destinatario_externo`.

@@ -42,6 +42,7 @@ Permitir que terceros/remitentes empresariales con nombres equivalentes por sufi
 | Metadata backend | Tabla, primary key y campo nombre salen de metadata validada. |
 | Normalizacion empresarial | `S.A.`, `S A`, `SAS`, `S.A.S.`, `LTDA`, `CIA`, `ESP` y equivalentes se excluyen para comparar la base empresarial. |
 | Confirmacion explicita | El usuario debe enviar bandera de confirmacion y codigo de regla detectada. |
+| Candidatos obligatorios | La confirmacion requiere `Homonimia.CandidatosRevisados` con candidatos detectados por backend. |
 | Compatibilidad | Payloads existentes sin confirmacion siguen haciendo model binding correctamente. |
 
 ## Casos De Uso
@@ -55,6 +56,7 @@ Permitir que terceros/remitentes empresariales con nombres equivalentes por sufi
 | Editar con homonimia | Nuevo nombre equivalente a otro registro | `409 TERCEROS_HOMONIMIA_REQUIERE_REVISION` |
 | Editar mismo registro | Nombre equivalente al mismo registro editado | No se considera candidato propio |
 | Confirmacion invalida | Codigo o candidatos no corresponden | `400 TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA` |
+| Servicio de duplicidad no disponible | Dependencia no resuelta en crear/editar | Error tecnico controlado; no persiste |
 
 ## Flujo Principal
 
@@ -90,7 +92,8 @@ Permitir que terceros/remitentes empresariales con nombres equivalentes por sufi
 - Campo de nombre resuelto por metadata.
 - Regla activa con campo configurado.
 - Codigo de confirmacion coincide con la regla detectada.
-- Candidatos revisados corresponden al resultado de homonimia.
+- Candidatos revisados existen dentro del resultado de homonimia detectado.
+- En la implementacion actual, el conjunto revisado debe coincidir con el conjunto detectado para evitar confirmaciones parciales silenciosas.
 - No persistir ante revision pendiente.
 
 ## Restricciones
@@ -108,6 +111,8 @@ Permitir que terceros/remitentes empresariales con nombres equivalentes por sufi
 |---|---|
 | Nombre empresarial equivalente retorna revision | E2E con `TAX META S. A.` -> `TAX META`. |
 | Confirmacion valida permite persistir | E2E confirmado retorna `TERCEROS_HOMONIMIA_CONFIRMADA`. |
+| Confirmacion sin candidatos no permite persistir | Test focal retorna `TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA`. |
+| Confirmacion con candidato ajeno no permite persistir | Test focal retorna `TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA`. |
 | Duplicidad fuerte no se salta | Test focal de service. |
 | Regla es generica | SQL y repository usan metadata, no nombres concretos. |
 | Error es seguro | ErrorCatalog y response sanitizada. |
