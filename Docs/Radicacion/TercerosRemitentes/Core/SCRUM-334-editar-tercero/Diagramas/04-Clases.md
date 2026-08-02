@@ -12,6 +12,9 @@ classDiagram
     class ITercerosPlantillaValidacionRepository {
       +ActualizarRegistroAsync(...)
     }
+    class ITercerosDuplicidadValidacionService {
+      +EvaluarAsync(..., camposModificados, requestId)
+    }
     class TercerosPlantillaValidacionRepository
     class TerceroActualizarRequestDto
     class TerceroOperacionResponseDto
@@ -19,6 +22,7 @@ classDiagram
     TercerosPlantillaValidacionController --> ITercerosPlantillaValidacionService
     TercerosPlantillaValidacionService ..|> ITercerosPlantillaValidacionService
     TercerosPlantillaValidacionService --> ITercerosPlantillaValidacionRepository
+    TercerosPlantillaValidacionService --> ITercerosDuplicidadValidacionService
     TercerosPlantillaValidacionRepository ..|> ITercerosPlantillaValidacionRepository
     TerceroOperacionResponseDto --> TerceroActualizarRequestDto
 ```

@@ -12,6 +12,76 @@ namespace TramiteDiasVencimiento.Tests;
 public sealed class TercerosDuplicidadValidacionServiceTests
 {
     [Fact]
+    public async Task EvaluarAsync_CuandoCamposModificadosNoIntersectanRegla_OmiteBusquedaDeCandidatos()
+    {
+        var repository = new Mock<ITercerosDuplicidadReglasRepository>();
+        repository.Setup(x => x.ObtenerReglasActivasAsync(1, "DA", "req-360-skip"))
+            .ReturnsAsync(new AppResponse<IReadOnlyList<TerceroReglaDuplicidad>>
+            {
+                Success = true,
+                Data =
+                [
+                    new TerceroReglaDuplicidad
+                    {
+                        IdReglaDuplicidad = 20,
+                        IdPlantillaValidacion = 1,
+                        CodigoRegla = "UNQ_DOCUMENTO",
+                        NombreRegla = "Documento unico",
+                        TipoRegla = "DUPLICIDAD",
+                        Accion = "BLOQUEAR",
+                        Prioridad = 10,
+                        Estado = 1,
+                        Campos =
+                        [
+                            new TerceroReglaDuplicidadCampo
+                            {
+                                IdReglaDuplicidad = 20,
+                                NombreCampo = "IDENTIFICACION",
+                                CodigoNormalizador = "DOCUMENTO_COLOMBIA",
+                                CodigoComparador = "EXACTO_NORMALIZADO",
+                                RequiereUnicoCampo = 1,
+                                Estado = 1
+                            }
+                        ]
+                    }
+                ]
+            });
+
+        var service = new TercerosDuplicidadValidacionService(repository.Object);
+
+        var result = await service.EvaluarAsync(
+            1,
+            "destinatario_externo",
+            "id_Dest_Ext",
+            new Dictionary<string, object?> { ["IDENTIFICACION"] = "123", ["CORREO"] = "nuevo@example.com" },
+            [
+                new CAMPOS_PLANTILLA_VALIDACION_PQR
+                {
+                    Nombre_Campo = "IDENTIFICACION",
+                    Unico_campo = 1
+                },
+                new CAMPOS_PLANTILLA_VALIDACION_PQR
+                {
+                    Nombre_Campo = "CORREO"
+                }
+            ],
+            "DA",
+            10,
+            ["CORREO"],
+            "req-360-skip");
+
+        Assert.True(result.Success);
+        repository.Verify(x => x.BuscarCandidatosAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<IReadOnlyCollection<TerceroDuplicidadConsultaCampo>>(),
+            It.IsAny<string>(),
+            It.IsAny<int?>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
     public async Task EvaluarAsync_NombreSinSufijoJuridico_RemueveSecuenciaSaConPuntos()
     {
         var repository = new Mock<ITercerosDuplicidadReglasRepository>();
@@ -86,6 +156,7 @@ public sealed class TercerosDuplicidadValidacionServiceTests
                 }
             ],
             "DA",
+            null,
             null,
             "req-359-normalizador");
 
