@@ -53,3 +53,15 @@
 
 - [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Checklist listo para publish con OpenSpec valido, docs-review PASS, prompt-review PASS, build PASS y tests focales PASS.
 - [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+
+## 9. Bug Encontrado Por E2E Real
+
+- [x] 9.1 Reproducir bug con E2E real sobre `PUT /api/PlantillaRadicado/terceros/7`.
+- [x] 9.2 Documentar evidencia: request mantiene `IDENTIFICACION=8920022106` y backend responde `409 TERCEROS_DUPLICIDAD_DETECTADA`.
+- [x] 9.3 Implementar correccion en `TercerosPlantillaValidacionService.ActualizarAsync`: cargar registro actual, construir valores efectivos antes de validar obligatorios y calcular campos realmente modificados.
+- [x] 9.4 Implementar filtrado en `TercerosDuplicidadValidacionService`: en edicion evaluar solo reglas con interseccion entre campos participantes y campos modificados.
+- [x] 9.5 Asegurar que la busqueda de candidatos excluye siempre el registro actual (`idRegistro`) para duplicidad y homonimia.
+- [x] 9.6 Agregar pruebas focales unitarias para municipio-only, correo-only, payload completo con reglas sin cambio, sin cambios reales, identificacion duplicada, nombre homonimo y regla compuesta.
+- [x] 9.7 Agregar E2E real en `Tools/e2e-agent/` que cubra la matriz completa de edicion parcial y deje evidencia JSON sanitizada.
+- [x] 9.8 Ejecutar build, tests focales y E2E real post-fix; E2E real post-fix PASS con 7/7 escenarios reales.
+- [x] 9.9 Actualizar `architecture-review.json` y evidencia OPSXJ con E2E real vigente antes de publish/merge final.

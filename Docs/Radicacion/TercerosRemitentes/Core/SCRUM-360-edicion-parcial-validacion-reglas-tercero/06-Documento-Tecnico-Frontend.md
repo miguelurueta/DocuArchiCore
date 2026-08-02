@@ -29,6 +29,31 @@ El frontend no debe cambiar la forma de indicar que campos se modificaron para q
 
 El frontend puede enviar payload parcial o completo segun patron actual. No debe enviar normalizaciones ni depender de una lista propia de campos modificados.
 
+Contrato backend directo:
+
+```json
+{
+  "IdScript": 794,
+  "Campos": {
+    "Nombre_Remitente": "EMSA",
+    "IDENTIFICACION": "8920022106",
+    "Pais": "COLOMBIA",
+    "Departemento": "META",
+    "Municipio": "VILLAVICENCIO"
+  }
+}
+```
+
+Si la UI maneja un estado local con `modal`, `tercero` y `campos`, ese objeto no debe enviarse crudo al endpoint. Debe mapearse antes de llamar al backend:
+
+- `tercero.ubicacion.pais` -> `Campos.Pais`
+- `tercero.ubicacion.departamento` -> `Campos.Departemento`
+- `tercero.ubicacion.municipio` -> `Campos.Municipio`
+- `idScript` -> `IdScript`
+- datos del tercero -> `Campos`
+
+Evidencia real: enviar la forma cruda `modal/tercero/campos` produjo `400 TERCEROS_CREAR_VALIDATION` porque `IdScript` no fue resuelto por el contrato esperado.
+
 ## Response
 
 El frontend debe seguir leyendo `AppResponses<TerceroOperacionResponseDto>`, `meta.Status`, `data.Homonimia` y/o `data.Duplicidad` segun contrato vigente.
@@ -68,11 +93,13 @@ El frontend debe seguir leyendo `AppResponses<TerceroOperacionResponseDto>`, `me
 ## Checklist
 
 - Enviar edicion de correo sin esperar homonimia.
+- Enviar edicion de municipio sin esperar duplicidad por identificacion sin cambio.
 - Mantener flujo de confirmacion de homonimia.
 - No calcular normalizaciones.
 - No crear reglas en frontend.
 - No asumir persistencia cuando backend responde 409.
 - Probar payload parcial y payload completo.
+- Probar que el mapper frontend no envie `modal/tercero/campos` como request backend crudo.
 
 ## Compatibilidad
 

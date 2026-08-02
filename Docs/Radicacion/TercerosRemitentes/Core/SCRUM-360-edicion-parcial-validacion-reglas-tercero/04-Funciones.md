@@ -12,6 +12,14 @@ Responsabilidad esperada:
 - Enviar contexto de edicion al motor de reglas.
 - Persistir solo si validaciones aplicables pasan.
 
+Bug confirmado por E2E real:
+
+- En `PUT /api/PlantillaRadicado/terceros/7`, el payload mantiene `IDENTIFICACION=8920022106`, pero el backend responde `409 TERCEROS_DUPLICIDAD_DETECTADA`.
+- En ediciones parciales que envian solo `Municipio` o solo `CORREO_ELECTRONICO`, el backend responde `400 TERCEROS_EDITAR_REQUIRED_FIELD` por requeridos ya persistidos.
+- La funcion debe impedir que el motor reciba reglas de identificacion cuando `IDENTIFICACION` no esta en `camposModificados`.
+- Si el payload trae todos los campos pero los valores de una regla no cambian, esa regla debe omitirse en modo edicion.
+- La validacion de requeridos debe usar valores efectivos; un campo requerido omitido solo es invalido si no existe valor persistido ni valor enviado.
+
 Parametros relevantes:
 
 - request de edicion
@@ -50,8 +58,11 @@ Observabilidad:
 
 Pruebas:
 
+- edicion solo municipio
 - edicion solo correo
+- payload completo con ubicacion modificada y campos de regla sin cambio
 - payload completo con campos no modificados
+- payload sin cambios reales
 - edicion de nombre homonimo
 - edicion de identificacion duplicada
 
@@ -94,6 +105,12 @@ Responsabilidad esperada:
 - Evaluar reglas aplicables con valores efectivos completos.
 - Excluir el id del registro actual.
 
+Regla de filtrado obligatoria:
+
+- Si `ModoOperacion=EDICION` y `camposModificados` no intersecta los campos participantes de una regla, la regla se omite.
+- Si la regla es compuesta, basta con que un campo participante este modificado para evaluarla usando los valores efectivos completos.
+- Toda busqueda de candidatos en edicion debe excluir `idRegistro`; el registro actual nunca puede contarse como duplicado ni como candidato de homonimia.
+
 Dependencias:
 
 - reglas activas de duplicidad/homonimia
@@ -112,6 +129,7 @@ Pruebas:
 - regla sin campo modificado se omite
 - regla con campo participante modificado se evalua
 - regla compuesta usa valores efectivos
+- busqueda de candidatos excluye el mismo `idRegistro`
 
 ## Repository De Lectura Actual
 

@@ -713,6 +713,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
                 null,
+                null,
                 "req-359-homonimia"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
                 TercerosPlantillaValidacionErrorCatalog.HomonimiaRequiereRevision,
@@ -762,6 +763,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyDictionary<string, object?>>(),
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
+                null,
                 null,
                 "req-359-confirmada"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
@@ -842,6 +844,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
                 null,
+                null,
                 "req-359-confirmada-sin-candidatos"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
                 TercerosPlantillaValidacionErrorCatalog.HomonimiaRequiereRevision,
@@ -897,6 +900,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyDictionary<string, object?>>(),
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
+                null,
                 null,
                 "req-359-confirmada-candidato-invalido"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
@@ -988,6 +992,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyDictionary<string, object?>>(),
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
+                null,
                 null,
                 "req-359-fuerte"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
@@ -1234,6 +1239,38 @@ public sealed class TercerosPlantillaValidacionServiceTests
     }
 
     [Fact]
+    public async Task ActualizarAsync_CuandoCampoNoPertenecePlantilla_RetornaFieldNotAllowedYNoPersiste()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        var service = CrearService(repository, camposR);
+
+        var result = await service.ActualizarAsync(
+            10,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["CAMPO_NO_EXISTE"] = "x" }
+            },
+            "DA",
+            "req-360-field-not-allowed",
+            7);
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.EditarFieldNotAllowed, result.meta?.Status);
+        repository.Verify(x => x.ActualizarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
     public async Task ActualizarAsync_CuandoEmailInvalido_UsaValidacionCompartidaYRetornaFieldTypeInvalid()
     {
         var repository = new Mock<ITercerosPlantillaValidacionRepository>();
@@ -1377,7 +1414,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 }
             });
 
-        using var json = JsonDocument.Parse("""{"IDENTIFICACION":"123","NOMBRE":"ACME EDITADO"}""");
+        using var json = JsonDocument.Parse("""{"IDENTIFICACION":"123","NOMBRE":"ACME JSON"}""");
         var request = new TerceroActualizarRequestDto
         {
             IdScript = 794,
@@ -1391,9 +1428,8 @@ public sealed class TercerosPlantillaValidacionServiceTests
 
         Assert.True(result.success);
         Assert.NotNull(camposRecibidos);
-        Assert.Equal("123", camposRecibidos!["IDENTIFICACION"]);
-        Assert.Equal("ACME EDITADO", camposRecibidos["NOMBRE"]);
-        Assert.IsType<string>(camposRecibidos["IDENTIFICACION"]);
+        Assert.False(camposRecibidos!.ContainsKey("IDENTIFICACION"));
+        Assert.Equal("ACME JSON", camposRecibidos["NOMBRE"]);
         Assert.IsType<string>(camposRecibidos["NOMBRE"]);
     }
 
@@ -1451,6 +1487,143 @@ public sealed class TercerosPlantillaValidacionServiceTests
         Assert.Equal(10, result.data.IdRegistro);
         Assert.Equal(10, result.data.RowTom.IdValue);
         Assert.Equal("123 | ACME EDITADO", result.data.RowTom.TexValue);
+    }
+
+    [Fact]
+    public async Task ActualizarAsync_CuandoSoloCorreoCambia_UsaValoresEfectivosYNoMarcaIdentificacion()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+        var duplicidadService = new Mock<ITercerosDuplicidadValidacionService>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        repository.Setup(x => x.ActualizarRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.Is<IReadOnlyDictionary<string, object?>>(campos =>
+                    campos.Count == 1 &&
+                    campos.ContainsKey("CORREO") &&
+                    campos["CORREO"] != null &&
+                    string.Equals(campos["CORREO"].ToString(), "nuevo@example.com", StringComparison.OrdinalIgnoreCase)),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                "7"))
+            .ReturnsAsync(new AppResponse<bool> { Success = true, Message = "YES", Data = true });
+
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data =
+                [
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 10,
+                        ["IDENTIFICACION"] = "123",
+                        ["NOMBRE"] = "ACME",
+                        ["CORREO"] = "actual@example.com"
+                    }
+                ]
+            });
+
+        duplicidadService.Setup(x => x.EvaluarAsync(
+                1,
+                "destinatario_externo",
+                "id_Dest_Ext",
+                It.Is<IReadOnlyDictionary<string, object?>>(campos =>
+                    campos.ContainsKey("IDENTIFICACION") &&
+                    campos.ContainsKey("CORREO") &&
+                    campos["IDENTIFICACION"] != null &&
+                    campos["CORREO"] != null &&
+                    string.Equals(campos["IDENTIFICACION"].ToString(), "123", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(campos["CORREO"].ToString(), "nuevo@example.com", StringComparison.OrdinalIgnoreCase)),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                10,
+                It.Is<IReadOnlyCollection<string>>(campos =>
+                    campos.Count == 1 &&
+                    campos.Contains("CORREO", StringComparer.OrdinalIgnoreCase)),
+                "req-360-correo-only"))
+            .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Ok());
+
+        var service = CrearService(repository, camposR, duplicidadService);
+
+        var result = await service.ActualizarAsync(
+            10,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                Campos = new Dictionary<string, object?> { ["CORREO"] = "nuevo@example.com" }
+            },
+            "DA",
+            "req-360-correo-only",
+            7);
+
+        Assert.True(result.success);
+        duplicidadService.VerifyAll();
+    }
+
+    [Fact]
+    public async Task ActualizarAsync_CuandoHomonimiaConfirmadaSinCandidatos_RetornaConfirmacionInvalidaYNoPersiste()
+    {
+        var repository = new Mock<ITercerosPlantillaValidacionRepository>();
+        var camposR = new Mock<ICamposPlantillaValidacionR>();
+        var duplicidadService = new Mock<ITercerosDuplicidadValidacionService>();
+
+        SetupEditarMetadataConRegistro(repository, camposR);
+        duplicidadService.Setup(x => x.EvaluarAsync(
+                1,
+                "destinatario_externo",
+                "id_Dest_Ext",
+                It.IsAny<IReadOnlyDictionary<string, object?>>(),
+                It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+                "DA",
+                10,
+                It.Is<IReadOnlyCollection<string>>(campos =>
+                    campos.Count == 1 &&
+                    campos.Contains("NOMBRE", StringComparer.OrdinalIgnoreCase)),
+                "req-360-editar-homonimia-sin-candidatos"))
+            .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
+                TercerosPlantillaValidacionErrorCatalog.HomonimiaRequiereRevision,
+                BuildHomonimiaDuplicidad()));
+
+        var service = CrearService(repository, camposR, duplicidadService);
+
+        var result = await service.ActualizarAsync(
+            10,
+            new TerceroActualizarRequestDto
+            {
+                IdScript = 794,
+                ConfirmarHomonimia = true,
+                CodigoConfirmacionHomonimia = "HOMONIMIA_NOMBRE_EMPRESARIAL",
+                Homonimia = new TerceroHomonimiaConfirmacionDto
+                {
+                    Confirmada = true,
+                    CodigoRegla = "HOMONIMIA_NOMBRE_EMPRESARIAL",
+                    CandidatosRevisados = []
+                },
+                Campos = new Dictionary<string, object?> { ["NOMBRE"] = "EMSA S.A." }
+            },
+            "DA",
+            "req-360-editar-homonimia-sin-candidatos",
+            7);
+
+        Assert.False(result.success);
+        Assert.Equal(TercerosPlantillaValidacionErrorCatalog.HomonimiaConfirmacionInvalida, result.meta?.Status);
+        repository.Verify(x => x.ActualizarRegistroAsync(
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<int>(),
+            It.IsAny<IReadOnlyDictionary<string, object?>>(),
+            It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
+            It.IsAny<string>(),
+            It.IsAny<string>()), Times.Never);
     }
 
     [Fact]
@@ -1516,7 +1689,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
             It.IsAny<IReadOnlyDictionary<string, object?>>(),
             It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
             It.IsAny<string>(),
-            It.IsAny<string>()), Times.Once);
+            It.IsAny<string>()), Times.Never);
     }
 
     [Fact]
@@ -1526,6 +1699,25 @@ public sealed class TercerosPlantillaValidacionServiceTests
         var camposR = new Mock<ICamposPlantillaValidacionR>();
 
         SetupEditarMetadataConRegistro(repository, camposR);
+        repository.Setup(x => x.SolicitaValoresRegistroAsync(
+                "destinatario_externo",
+                "id_Dest_Ext",
+                10,
+                It.IsAny<IReadOnlyCollection<string>>(),
+                "DA"))
+            .ReturnsAsync(new AppResponse<List<object>>
+            {
+                Success = true,
+                Data =
+                [
+                    new Dictionary<string, object>
+                    {
+                        ["id_Dest_Ext"] = 10,
+                        ["IDENTIFICACION"] = "",
+                        ["NOMBRE"] = "ACME"
+                    }
+                ]
+            });
         var service = CrearService(repository, camposR);
 
         var result = await service.ActualizarAsync(
@@ -1778,6 +1970,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                     It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                     It.IsAny<string>(),
                     It.IsAny<int?>(),
+                    It.IsAny<IReadOnlyCollection<string>?>(),
                     It.IsAny<string>()))
                 .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Ok());
         }
@@ -1989,3 +2182,4 @@ public sealed class TercerosPlantillaValidacionServiceTests
         return campos;
     }
 }
+

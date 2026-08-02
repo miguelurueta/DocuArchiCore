@@ -23,6 +23,45 @@
 8. Las reglas aplicables se evaluan con valores efectivos.
 9. Si no hay bloqueos ni homonimia pendiente, persiste la edicion.
 
+## Bug Confirmado
+
+Evidencia real:
+
+- Endpoint: `PUT /api/PlantillaRadicado/terceros/7`
+- Tabla: `destinatario_externo`
+- PK: `id_dest_ext`
+- Campo nombre: `Nombre_Remitente`
+- Campo identificacion: `IDENTIFICACION`
+- Valor persistido: `IDENTIFICACION=8920022106`
+- Valor enviado: `IDENTIFICACION=8920022106`
+- Resultado real: `409 TERCEROS_DUPLICIDAD_DETECTADA`
+
+El comportamiento esperado es no evaluar la regla de identificacion cuando el valor efectivo es igual al valor persistido del mismo registro.
+
+Fallas adicionales confirmadas por matriz E2E:
+
+- Payload parcial `Municipio` solamente: `400 TERCEROS_EDITAR_REQUIRED_FIELD` por `Nombre_Remitente`.
+- Payload parcial `CORREO_ELECTRONICO` solamente: `400 TERCEROS_EDITAR_REQUIRED_FIELD`.
+- Payload completo sin cambios reales en campos de regla: `409 TERCEROS_DUPLICIDAD_DETECTADA`.
+- Edicion parcial de `IDENTIFICACION` y `Nombre_Remitente` no llega a evaluar su regla esperada porque primero falla por obligatorios omitidos.
+
+## Correccion Tecnica Obligatoria
+
+`TercerosPlantillaValidacionService.ActualizarAsync` debe:
+
+1. Cargar el registro actual antes de llamar al motor de reglas.
+2. Construir `valoresEfectivos` con `actual + payload` antes de validar campos requeridos.
+3. Validar campos requeridos sobre `valoresEfectivos`, no solo sobre campos enviados.
+4. Calcular `camposModificados` con comparacion normalizada.
+5. Pasar al motor `modoOperacion=EDICION`, `idRegistro`, `valoresActuales`, `valoresEfectivos` y `camposModificados`.
+6. Persistir solo los campos realmente modificados; los campos equivalentes enviados en payload completo no deben llegar al repositorio de update.
+
+`TercerosDuplicidadValidacionService` debe:
+
+1. Saltar toda regla de edicion sin interseccion con `camposModificados`.
+2. Evaluar reglas compuestas con `valoresEfectivos`.
+3. Excluir siempre el registro actual de candidatos.
+
 ## Restricciones
 
 - No SQL ni repository directo desde controller.

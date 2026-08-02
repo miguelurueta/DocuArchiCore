@@ -4,18 +4,18 @@
   "issueKey": "SCRUM-360",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-01T20:45:23Z",
+  "reviewedAtUtc": "2026-08-02T15:45:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "85addd2f1bb2fb5a5faa8db223d02c849a01d824",
+  "commitSha": "2f30573451d211377a986a59b7e41596530c0bab",
   "status": "passed",
   "findings": [],
-  "requiredE2E": false,
-  "e2eEvidence": null,
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-360-edicion-parcial-reglas-live/evidence-2026-08-02T15-37-46-963Z.json",
   "summary": {
-    "architecture": "El PR consolida especificacion y documentacion tecnica para que la edicion parcial de terceros evalúe solo reglas cuyos campos participantes cambiaron realmente.",
-    "scope": "No modifica Controllers, DTOs, Models, Services, Repositories ni DI; mantiene las restricciones backend para la implementacion posterior.",
-    "validation": "OpenSpec strict, docs-review, prompt-review, build completo y tests focales de terceros/duplicidad pasan.",
-    "e2e": "La E2E real queda como condicion de cierre para la implementacion funcional que modifique el flujo ejecutable de creacion/edicion."
+    "architecture": "La implementacion corrige ActualizarAsync para construir valores efectivos, validar requeridos contra esos valores, calcular campos modificados y persistir solo cambios reales.",
+    "scope": "Modifica MiApp.Services en el orquestador de terceros y el motor de duplicidad/homonimia; no cambia Controllers, DTOs publicos, Models, Repositories ni DI.",
+    "validation": "OpenSpec strict, docs-review, pruebas focales de terceros/duplicidad con regresion negativa y E2E real post-fix pasan.",
+    "e2e": "La E2E real SCRUM-360 paso 7/7 escenarios sobre destinatario_externo con evidencia JSON sanitizada."
   },
   "checks": [
     {
@@ -41,12 +41,19 @@
     {
       "name": "Backend focal tests",
       "status": "passed",
-      "evidence": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"TercerosPlantillaValidacion|TercerosDuplicidad\" -v:minimal; 69/69 passed"
+      "evidence": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"TercerosPlantillaValidacionServiceTests|TercerosDuplicidadValidacionServiceTests\" -v:minimal; 47/47 passed"
+    },
+    {
+      "name": "SCRUM-360 live E2E",
+      "status": "passed",
+      "evidence": "RUN_SCRUM360_EDICION_PARCIAL_E2E=1 npm.cmd --prefix Tools/e2e-agent test -- test/scrum360EdicionParcialReglas.live.e2e.test.js; 7/7 scenarios passed; evidence-2026-08-02T15-37-46-963Z.json"
     }
   ],
   "notes": [
     "No se introdujo SQL en controller, acceso directo a repository desde controller, exposicion cruda de ex.Message ni dependencia ASMX nueva.",
     "Las reglas de duplicidad/homonimia siguen siendo responsabilidad backend y configurables por metadata.",
-    "El caso correo-only se documenta como edicion que no debe disparar homonimia por nombre ni duplicidad por identificacion si esos campos no cambiaron."
+    "El caso correo-only y municipio-only pasan sin disparar reglas de nombre o identificacion.",
+    "Los payloads completos con campos de regla equivalentes no disparan duplicidad y no envian esos campos al repository de update.",
+    "La bateria focal cubre contrato negativo de edicion: campo no permitido, primary key enviada, requerido efectivo vacio, correo invalido y confirmacion de homonimia sin candidatos."
   ]
 }
