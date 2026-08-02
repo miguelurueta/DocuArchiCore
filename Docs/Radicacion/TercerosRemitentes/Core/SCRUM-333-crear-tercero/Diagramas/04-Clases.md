@@ -16,6 +16,13 @@ classDiagram
       +SolicitaScriptFormularioAsync(idScript, alias)
       +SolicitaValoresRegistroAsync(tabla, pk, idRegistro, columnas, alias)
     }
+    class ITercerosDuplicidadValidacionService {
+      +EvaluarAsync(..., excluirIdRegistro, camposModificados, requestId)
+    }
+    class ITercerosDuplicidadReglasRepository {
+      +ObtenerReglasActivasAsync(idPlantillaValidacion, alias, requestId)
+      +BuscarCandidatosAsync(tabla, pk, metadata, campos, alias, excluirIdRegistro, requestId)
+    }
     class TerceroGuardarRequestDto
     class TerceroOperacionResponseDto
     class TerceroRowTomDto
@@ -23,6 +30,8 @@ classDiagram
     TercerosPlantillaValidacionController --> ITercerosPlantillaValidacionService
     TercerosPlantillaValidacionService ..|> ITercerosPlantillaValidacionService
     TercerosPlantillaValidacionService --> ITercerosPlantillaValidacionRepository
+    TercerosPlantillaValidacionService --> ITercerosDuplicidadValidacionService
+    ITercerosDuplicidadValidacionService --> ITercerosDuplicidadReglasRepository
     TerceroOperacionResponseDto --> TerceroRowTomDto
 ```
 

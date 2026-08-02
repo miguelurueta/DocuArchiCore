@@ -39,6 +39,11 @@ Cobertura agregada:
 - Repository: `CrearRegistroAsync_MarcaIdentificacionComoUnicaAunqueMetadataUnicoNoEsteActiva`
 - Repository: `CrearRegistroAsync_CuandoNoVieneIdentificacion_MarcaNombreComoUnicoExacto`
 - DI: registro de service y repository.
+- Service duplicidad: reglas configurables activas se evaluan antes de persistir.
+- Service homonimia: crear con homonimia sin confirmacion retorna revision requerida.
+- Service homonimia: confirmacion sin candidatos revisados es invalida.
+- Service homonimia: confirmacion con candidatos validos permite persistir.
+- Service duplicidad: si falta el servicio de duplicidad, la operacion debe bloquear con error tecnico controlado.
 
 E2E real ejecutado:
 
@@ -58,6 +63,10 @@ Resumen E2E:
 - Escenario real descubierto: `idScript=794`, tabla dinamica `destinatario_externo`, primary key `id_dest_ext`.
 - La prueba hace login real, crea tercero por `POST /api/PlantillaRadicado/terceros`, verifica persistencia en tabla dinamica, valida rechazo de duplicado y limpia el registro creado.
 - Evidencia local generada en `Tools/e2e-agent/reports/scrum-333-crear-tercero-live/summary.json` (ruta ignorada por git).
+
+Regresion relacionada obligatoria:
+- La matriz SCRUM-360 valida que las reglas de duplicidad/homonimia son obligatorias y que la confirmacion de homonimia exige candidatos.
+- Crear conserva `camposModificados = null`; por tanto las reglas se evaluan todas, a diferencia de editar.
 
 Hallazgo corregido por E2E:
 - El request HTTP llega como `Dictionary<string, object?>` con valores `JsonElement`; se normalizan los valores antes de invocar el repositorio para que Dapper no reciba `JsonElement`.
