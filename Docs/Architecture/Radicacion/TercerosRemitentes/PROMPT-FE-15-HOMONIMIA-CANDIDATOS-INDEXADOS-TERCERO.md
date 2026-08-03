@@ -103,6 +103,10 @@ Cuando el backend retorne homonimia:
 - conservar el identificador tecnico del candidato
 - solicitar confirmacion explicita del usuario
 - reenviar exactamente los candidatos revisados segun el contrato backend
+- conservar y reenviar el token/hash opaco de revision retornado por backend, sin interpretarlo ni calcularlo
+- tratar la lista como conjunto exacto: no omitir, agregar ni duplicar ids
+- si backend retorna una nueva revision porque cambiaron candidatos, reemplazar la lista visible y exigir confirmacion nuevamente
+- si existen mas candidatos que el maximo retornable, completar la paginacion/revision definida por backend y no confirmar un subconjunto
 
 Cuando el backend retorne `TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA`:
 
@@ -124,6 +128,8 @@ Agregar o ajustar pruebas para:
 - reenviar `Homonimia.CandidatosRevisados` con ids reales recibidos
 - manejar `TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA`
 - manejar exito `TERCEROS_HOMONIMIA_CONFIRMADA`
+- manejar candidatos modificados entre revision y confirmacion
+- manejar paginacion o bloqueo controlado cuando el conjunto excede el maximo
 
 ## PRUEBAS OBLIGATORIAS
 

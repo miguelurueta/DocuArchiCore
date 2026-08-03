@@ -1,4 +1,4 @@
--- Administracion - RBAC y menu para Contexto Historico.
+-- Administracion - RBAC y menu base extensible.
 -- Motor objetivo: MySQL/MariaDB compatible con el esquema legacy.
 --
 -- Objetivo:
@@ -195,6 +195,32 @@ SELECT 'ADM_CTX_HIST_OPERAR',
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM adm_permiso WHERE codigo = 'ADM_CTX_HIST_OPERAR');
 
+INSERT INTO adm_permiso (codigo, nombre, descripcion, modulo, activo, creado_en)
+SELECT 'ADM_TERCEROS_HOMONIMIA_CONSULTA',
+       'Consultar indice de homonimia de terceros',
+       'Permite consultar estado, diagnostico y progreso del indice de homonimia',
+       'TERCEROS_HOMONIMIA',
+       1,
+       NOW()
+FROM DUAL
+WHERE NOT EXISTS (
+    SELECT 1 FROM adm_permiso
+    WHERE codigo = 'ADM_TERCEROS_HOMONIMIA_CONSULTA'
+);
+
+INSERT INTO adm_permiso (codigo, nombre, descripcion, modulo, activo, creado_en)
+SELECT 'ADM_TERCEROS_HOMONIMIA_OPERAR',
+       'Operar indice de homonimia de terceros',
+       'Permite iniciar y reanudar procesos administrativos del indice de homonimia',
+       'TERCEROS_HOMONIMIA',
+       1,
+       NOW()
+FROM DUAL
+WHERE NOT EXISTS (
+    SELECT 1 FROM adm_permiso
+    WHERE codigo = 'ADM_TERCEROS_HOMONIMIA_OPERAR'
+);
+
 -- Asignar permisos base al perfil ADMINISTRADOR.
 INSERT INTO adm_perfil_permiso (id_perfil, id_permiso, activo, asignado_en)
 SELECT p.id_perfil, pe.id_permiso, 1, NOW()
@@ -204,7 +230,9 @@ JOIN adm_permiso pe ON pe.codigo IN (
     'ADM_CTX_HIST_CONSULTA',
     'ADM_CTX_HIST_CONFIG',
     'ADM_CTX_HIST_AUDITORIA',
-    'ADM_CTX_HIST_OPERAR'
+    'ADM_CTX_HIST_OPERAR',
+    'ADM_TERCEROS_HOMONIMIA_CONSULTA',
+    'ADM_TERCEROS_HOMONIMIA_OPERAR'
 )
 WHERE p.codigo = 'ADMINISTRADOR'
   AND NOT EXISTS (
@@ -214,12 +242,14 @@ WHERE p.codigo = 'ADMINISTRADOR'
         AND pp.id_permiso = pe.id_permiso
   );
 
--- Menu propuesto.
+-- Menu base y opciones iniciales: Contexto Historico y Homonimia de terceros.
 -- Ajustar IDs si el ambiente reserva otro rango.
 -- El script evita duplicar por ValueNode.
 
 SET @ADM_MENU_ID := 900000;
 SET @ADM_CTX_HIST_MENU_ID := 900001;
+SET @ADM_TERCEROS_MENU_ID := 900002;
+SET @ADM_TERCEROS_HOMONIMIA_MENU_ID := 900003;
 
 INSERT INTO ra_menu_principal (
     IdMenuPrincipal,
@@ -321,6 +351,112 @@ WHERE NOT EXISTS (
     SELECT 1 FROM ra_menu_principal WHERE ValueNode = 'ADM-CTX-HIST-01'
 );
 
+INSERT INTO ra_menu_principal (
+    IdMenuPrincipal,
+    NombreModulo,
+    ValueNode,
+    ToltipNode,
+    UrlNode,
+    PageName,
+    VisibleNode,
+    NodoPlantillaRadicado,
+    TipoPlantilla,
+    IdPlantilla,
+    UrlExterna,
+    UrlContent,
+    ValueContent,
+    ValueCard,
+    ValueCardConten,
+    TIpoModulo,
+    AcesoDirecto,
+    IdPadre,
+    Orden,
+    Icono
+)
+SELECT @ADM_TERCEROS_MENU_ID,
+       'Terceros',
+       'ADM-TER-01',
+       'Administracion de terceros',
+       '',
+       '',
+       1,
+       '',
+       '',
+       0,
+       '',
+       '',
+       '',
+       '',
+       '',
+       'ADM',
+       0,
+       COALESCE(
+           (SELECT parent.IdMenuPrincipal
+            FROM ra_menu_principal parent
+            WHERE parent.ValueNode = 'ADM-PR-00'
+            LIMIT 1),
+           @ADM_MENU_ID
+       ),
+       2,
+       'fa-solid fa-users'
+FROM DUAL
+WHERE NOT EXISTS (
+    SELECT 1 FROM ra_menu_principal WHERE ValueNode = 'ADM-TER-01'
+);
+
+INSERT INTO ra_menu_principal (
+    IdMenuPrincipal,
+    NombreModulo,
+    ValueNode,
+    ToltipNode,
+    UrlNode,
+    PageName,
+    VisibleNode,
+    NodoPlantillaRadicado,
+    TipoPlantilla,
+    IdPlantilla,
+    UrlExterna,
+    UrlContent,
+    ValueContent,
+    ValueCard,
+    ValueCardConten,
+    TIpoModulo,
+    AcesoDirecto,
+    IdPadre,
+    Orden,
+    Icono
+)
+SELECT @ADM_TERCEROS_HOMONIMIA_MENU_ID,
+       'Indice de homonimia',
+       'ADM-TER-HOM-01',
+       'Administracion del indice de homonimia de terceros',
+       '/dashboard/administrador/terceros/homonimia',
+       '',
+       1,
+       '',
+       '',
+       0,
+       '',
+       '',
+       '',
+       'ADM-TER-HOM-01_card_boton',
+       '',
+       'ADM',
+       1,
+       COALESCE(
+           (SELECT parent.IdMenuPrincipal
+            FROM ra_menu_principal parent
+            WHERE parent.ValueNode = 'ADM-TER-01'
+            LIMIT 1),
+           @ADM_TERCEROS_MENU_ID
+       ),
+       1,
+       'fa-solid fa-building-circle-check'
+FROM DUAL
+WHERE NOT EXISTS (
+    SELECT 1 FROM ra_menu_principal WHERE ValueNode = 'ADM-TER-HOM-01'
+);
+
 -- Asociar permisos al menu.
 INSERT INTO adm_menu_permiso (id_menu_principal, id_permiso, activo, creado_en)
 SELECT m.IdMenuPrincipal, p.id_permiso, 1, NOW()
@@ -346,6 +482,18 @@ WHERE m.ValueNode = 'ADM-CTX-HIST-01'
         AND mp.id_permiso = p.id_permiso
   );
 
+INSERT INTO adm_menu_permiso (id_menu_principal, id_permiso, activo, creado_en)
+SELECT m.IdMenuPrincipal, p.id_permiso, 1, NOW()
+FROM ra_menu_principal m
+JOIN adm_permiso p ON p.codigo = 'ADM_TERCEROS_HOMONIMIA_CONSULTA'
+WHERE m.ValueNode IN ('ADM-TER-01', 'ADM-TER-HOM-01')
+  AND NOT EXISTS (
+      SELECT 1
+      FROM adm_menu_permiso mp
+      WHERE mp.id_menu_principal = m.IdMenuPrincipal
+        AND mp.id_permiso = p.id_permiso
+  );
+
 -- Verificacion.
 SELECT codigo, nombre, activo
 FROM adm_perfil
@@ -358,20 +506,22 @@ WHERE codigo IN (
     'ADM_CTX_HIST_CONSULTA',
     'ADM_CTX_HIST_CONFIG',
     'ADM_CTX_HIST_AUDITORIA',
-    'ADM_CTX_HIST_OPERAR'
+    'ADM_CTX_HIST_OPERAR',
+    'ADM_TERCEROS_HOMONIMIA_CONSULTA',
+    'ADM_TERCEROS_HOMONIMIA_OPERAR'
 )
 ORDER BY codigo;
 
 SELECT IdMenuPrincipal, NombreModulo, ValueNode, UrlNode, IdPadre, VisibleNode, AcesoDirecto, TIpoModulo
 FROM ra_menu_principal
-WHERE ValueNode IN ('ADM-PR-00', 'ADM-CTX-HIST-01')
+WHERE ValueNode IN ('ADM-PR-00', 'ADM-CTX-HIST-01', 'ADM-TER-01', 'ADM-TER-HOM-01')
 ORDER BY IdMenuPrincipal;
 
 SELECT m.ValueNode, p.codigo AS permiso
 FROM adm_menu_permiso mp
 JOIN ra_menu_principal m ON m.IdMenuPrincipal = mp.id_menu_principal
 JOIN adm_permiso p ON p.id_permiso = mp.id_permiso
-WHERE m.ValueNode IN ('ADM-PR-00', 'ADM-CTX-HIST-01')
+WHERE m.ValueNode IN ('ADM-PR-00', 'ADM-CTX-HIST-01', 'ADM-TER-01', 'ADM-TER-HOM-01')
 ORDER BY m.ValueNode, p.codigo;
 
 -- Asignacion controlada de usuario administrador.

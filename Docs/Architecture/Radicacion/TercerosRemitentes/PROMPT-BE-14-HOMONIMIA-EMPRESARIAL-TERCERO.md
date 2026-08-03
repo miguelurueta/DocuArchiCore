@@ -426,12 +426,30 @@ WHERE r.codigo_regla = 'HOMONIMIA_NOMBRE_EMPRESARIAL'
   "idScript": 794,
   "confirmarHomonimia": true,
   "codigoConfirmacionHomonimia": "HOMONIMIA_NOMBRE_EMPRESARIAL",
+  "homonimia": {
+    "confirmada": true,
+    "codigoRegla": "HOMONIMIA_NOMBRE_EMPRESARIAL",
+    "candidatosRevisados": [7]
+  },
   "campos": {
     "Nombre_Remitente": "EMSA S.A.",
     "IDENTIFICACION": "999123456"
   }
 }
 ```
+
+La confirmacion es valida unicamente cuando `Homonimia.CandidatosRevisados` contiene
+exactamente el conjunto de ids detectado por backend, sin faltantes, ids adicionales ni
+duplicados. Una lista null o vacia siempre produce
+`400 TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA`. Los flags heredados
+`ConfirmarHomonimia` y `CodigoConfirmacionHomonimia` no bastan por si solos para autorizar
+la persistencia.
+
+El backend debe recalcular los candidatos al recibir la confirmacion. Si el conjunto cambio
+desde la respuesta de revision, debe retornar nuevamente
+`TERCEROS_HOMONIMIA_REQUIERE_REVISION` con el conjunto vigente y no persistir. No se debe
+exponer `ValorNormalizado` en la respuesta publica salvo justificacion funcional y revision
+explicita de sensibilidad.
 
 ## PRUEBAS OBLIGATORIAS
 
