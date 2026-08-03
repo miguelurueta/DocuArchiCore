@@ -35,10 +35,10 @@ Implementar el modulo `Administrador > Contexto Historico` sin romper `/api/Menu
 Las tablas necesarias deben quedar en un archivo aparte:
 
 ```text
-Docs/Architecture/GestionRespuesta/AgenteContext/ContextoHistorico/Sql/01-admin-rbac-menu-contexto-historico.sql
+Docs/Architecture/Administracion/Sql/01-admin-rbac-menu-base.sql
 ```
 
-Ese archivo debe ser la fuente de verdad del DDL y debe contener:
+Ese archivo transversal debe ser la fuente de verdad del DDL base del modulo Administrador y debe contener:
 
 - tablas normalizadas;
 - claves primarias;

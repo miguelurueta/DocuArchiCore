@@ -222,6 +222,10 @@ Mantener validacion estricta:
 - Si `Homonimia.CandidatosRevisados` viene null o vacio, responder `400 TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA`.
 - Si se envia un candidato que no pertenece a los candidatos detectados, responder `400 TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA`.
 - Si los candidatos revisados corresponden a los detectados, permitir persistir y responder `TERCEROS_HOMONIMIA_CONFIRMADA`.
+- "Corresponden" significa igualdad exacta de conjuntos: mismos ids, sin faltantes, extras ni duplicados.
+- Recalcular candidatos al confirmar. Si cambiaron, retornar otra vez `TERCEROS_HOMONIMIA_REQUIERE_REVISION` y no persistir.
+- Asociar la revision a un token/hash opaco calculado por backend sobre regla, contexto e ids ordenados; el frontend solo lo conserva y reenvia.
+- Si los candidatos coincidentes superan el maximo retornable, no aceptar confirmacion parcial: paginar la revision completa o bloquear con error controlado.
 
 ## Mantenimiento del indice
 
@@ -272,6 +276,40 @@ La reconstruccion historica no debe ejecutarse como una sola transaccion gigante
 El backfill debe ser idempotente para poder reintentarse sin duplicar filas ni corromper el indice.
 
 Antes de activar la regla indexada en produccion, debe existir una carga historica inicial exitosa o la regla debe permanecer desactivada. Si la regla esta activa y el indice requerido no esta disponible, crear/editar debe responder error controlado y no persistir.
+
+## Ciclo de vida, configuracion y consistencia
+
+- Reactivar un tercero exige recalcular su llave, validar homonimia y reactivar el indice en la misma transaccion.
+- Si el valor participante queda null, vacio o no normalizable, desactivar la fila vigente del indice.
+- Activar una regla exige backfill completo y verificado antes de habilitar su lectura.
+- Desactivar una regla debe desactivar o excluir inequivocamente todas sus filas indexadas.
+- Cambiar campo, metadata o normalizador exige versionar la llave o reconstruir las filas afectadas antes de leer con la nueva configuracion.
+- Extraer un unico servicio de normalizacion compartido por validacion, mantenimiento online y backfill; se prohibe duplicar algoritmos entre componentes.
+- Incorporar reconciliacion idempotente que detecte y repare terceros activos sin indice, indices huerfanos, filas inactivas incorrectas y valores desactualizados.
+- Publicar metricas sanitizadas de esas inconsistencias y del ultimo backfill/reconcile exitoso.
+
+## Transaccion y concurrencia
+
+El service/use case es propietario de una unidad de trabajo explicita. El repositorio del
+tercero y el repositorio del indice deben recibir y reutilizar la misma conexion y transaccion;
+no se acepta atomicidad simulada mediante dos llamadas que abren conexiones independientes.
+
+Antes del commit se debe revalidar la llave normalizada con el aislamiento o bloqueo soportado
+por la base. Dos solicitudes concurrentes equivalentes no pueden persistir sin que al menos la
+posterior observe el candidato vigente y complete el flujo de revision. Agregar proteccion para
+que solo un backfill o reconciliacion de la misma regla/contexto se ejecute simultaneamente.
+
+## Despliegue y rollback
+
+1. Crear tabla y contratos de indice sin activar su lectura.
+2. Desplegar mantenimiento transaccional en crear, editar, eliminar/desactivar y reactivar.
+3. Ejecutar backfill por lotes con checkpoints, conteos y reintentos.
+4. Reconciliar tabla real contra indice y exigir cero inconsistencias criticas.
+5. Activar lectura indexada por regla mediante configuracion reversible.
+6. En rollback, desactivar la lectura indexada sin detener la escritura/mantenimiento del indice.
+
+Si se expone backfill o reconciliacion por API, exigir permiso administrativo especifico,
+auditoria, idempotencia, exclusion de ejecuciones concurrentes y respuestas sanitizadas.
 
 ## Observabilidad
 

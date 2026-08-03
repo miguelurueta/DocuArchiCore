@@ -118,6 +118,14 @@ Modificar `TercerosPlantillaValidacionService.ActualizarAsync` o el use case equ
 
 ### Motor de duplicidad/homonimia
 
+El resultado de `camposModificados` tambien gobierna el mantenimiento del indice:
+
+- si no cambia ningun campo participante, no consultar ni escribir el indice
+- si cambia un campo participante, evaluar la regla con valores efectivos completos y, si permite persistir, recalcular/upsert dentro de la transaccion
+- si el valor efectivo queda null, vacio o no normalizable, desactivar la fila del indice dentro de la transaccion
+- si se reactiva el registro, tratar sus campos indexados como aplicables, recalcular y validar aunque el payload no cambie el nombre
+- una edicion idempotente no debe crear filas duplicadas ni alterar la version del indice
+
 Modificar `TercerosDuplicidadValidacionService` o componente equivalente para aceptar contexto de edicion:
 
 ```text

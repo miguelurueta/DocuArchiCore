@@ -44,7 +44,7 @@ SCRUM-325 valido estas APIs de operacion con E2E real, JWT real y evidencia SQL.
 
 | Archivo | Objetivo |
 |---|---|
-| `Sql/01-admin-rbac-menu-contexto-historico.sql` | Define tablas RBAC normalizadas, integridad referencial, seeds base y registros de menu para Administrador > Contexto Historico. |
+| `../../../Administracion/Sql/01-admin-rbac-menu-base.sql` | Fuente transversal: define tablas RBAC normalizadas, integridad referencial, seeds base y registros de menu para Administrador > Contexto Historico. |
 
 ## Frontend
 

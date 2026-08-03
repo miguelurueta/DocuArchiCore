@@ -156,6 +156,22 @@ El backfill historico debe probarse por lotes:
 - registros eliminados o sin valor normalizable quedan inactivos
 - la evidencia final reporta filas leidas, filas insertadas, filas actualizadas, filas inactivadas y errores
 
+## Pruebas adicionales de ciclo de vida y concurrencia
+
+- reactivar recalcula, revalida y activa el indice atomicamente
+- cambiar el nombre a null, vacio o no normalizable desactiva la fila previa
+- activar regla sin backfill verificado falla de forma controlada
+- cambiar normalizador o metadata obliga a versionar/reconstruir antes de leer
+- confirmacion con conjunto vacio, parcial, extra o duplicado retorna `TERCEROS_HOMONIMIA_CONFIRMACION_INVALIDA`
+- si los candidatos cambian entre revision y confirmacion, retorna una nueva revision y no persiste
+- dos creaciones/actualizaciones concurrentes con la misma llave no omiten la revision
+- repositorio del tercero e indice comparten conexion y transaccion reales en las pruebas de rollback
+- reconciliacion detecta y repara faltantes, huerfanos, inactivos incorrectos y valores desactualizados
+- backfill/reconcile concurrente de la misma regla queda rechazado o serializado
+- un volumen de coincidencias superior al limite no permite confirmacion parcial
+- endpoint operativo, si existe, exige permiso administrativo y no expone datos sensibles
+- rollback de lectura indexada conserva el mantenimiento del indice
+
 ## E2E real requerido
 
 Crear o actualizar pruebas E2E reales contra API y base de datos de prueba.
