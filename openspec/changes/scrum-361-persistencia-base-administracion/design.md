@@ -10,6 +10,12 @@
 - openspec/context/OPSXJ_BACKEND_RULES.md
 - Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
 
+## Validacion de esquema realizada
+
+El 2026-08-06 se ejecutaron consultas de solo lectura contra el alias de datos de desarrollo. Se confirmo que `adm_perfil`, `adm_permiso`, `adm_usuario_perfil`, `adm_perfil_permiso` y `adm_menu_permiso` ya existen. Las referencias `remit_dest_interno.id_Remit_Dest_Int` y `ra_menu_principal.IdMenuPrincipal` son `INT UNSIGNED`, al igual que las claves que las relacionan; `ValueNode` es unico. Las tablas RBAC cuentan con claves primarias compuestas, indices de estado y codigos unicos.
+
+La aplicacion ya transporta el claim `defaulalias` al repositorio mediante `QueryOptions.DefaultAlias` y el factory de conexiones. Por tanto, este cambio preserva el aislamiento por conexion/alias y no agrega una clave tenant al modelo actual. Esta conclusion debe revalidarse antes de desplegar a otro ambiente, sin ejecutar DDL desde la aplicacion.
+
 ## Problem Statement
 
 # PROMPT BE-01 - Persistencia RBAC base del modulo Administrador
@@ -124,7 +130,7 @@ Program.cs solo contiene `builder.Services.Add<Modulo>(builder.Configuration)`.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -133,12 +139,17 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO build passes |
+| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs merged | Model build passes |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.DTOs, MiApp.Models merged | Repository build and repository tests pass |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Repository merged | Service build and unit tests pass |
+| 5 | DocuArchi.Api | implementation | architecture_guard | MiApp.Services merged | DI validation passes |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | component PRs merged | Full reconstruct and architecture review approved |

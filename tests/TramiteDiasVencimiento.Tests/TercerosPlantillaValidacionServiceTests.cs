@@ -713,7 +713,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
                 null,
-                null,
+
                 "req-359-homonimia"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
                 TercerosPlantillaValidacionErrorCatalog.HomonimiaRequiereRevision,
@@ -764,7 +764,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
                 null,
-                null,
+
                 "req-359-confirmada"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
                 TercerosPlantillaValidacionErrorCatalog.HomonimiaRequiereRevision,
@@ -844,7 +844,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
                 null,
-                null,
+
                 "req-359-confirmada-sin-candidatos"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
                 TercerosPlantillaValidacionErrorCatalog.HomonimiaRequiereRevision,
@@ -901,7 +901,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
                 null,
-                null,
+
                 "req-359-confirmada-candidato-invalido"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
                 TercerosPlantillaValidacionErrorCatalog.HomonimiaRequiereRevision,
@@ -993,7 +993,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
                 null,
-                null,
+
                 "req-359-fuerte"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
                 TercerosPlantillaValidacionErrorCatalog.DuplicidadDetectada,
