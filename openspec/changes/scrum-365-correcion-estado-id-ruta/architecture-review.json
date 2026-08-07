@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-365",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-07T07:05:47.9797288Z",
+  "reviewedAtUtc": "2026-08-07T07:17:56.7119958Z",
   "reviewedBy": "Codex",
-  "commitSha": "73dce622597f1065414c41d96bc9e9b0ba09f785",
+  "commitSha": "5e956b67a79be24b831d3de1750170037d535fca",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -60,6 +60,10 @@
     {
       "check": "api:run Swagger final",
       "result": "passed; Swagger validado temporalmente en http://localhost:5022/swagger/v1/swagger.json y proceso detenido"
+    },
+    {
+      "check": "sincronización de especificación y entrega OpenSpec",
+      "result": "passed; la especificación jira-scrum-365 fue incorporada a openspec/specs y 32/32 tareas quedaron completadas"
     }
   ],
   "findings": [
