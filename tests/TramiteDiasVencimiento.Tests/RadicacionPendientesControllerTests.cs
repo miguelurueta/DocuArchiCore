@@ -14,10 +14,10 @@ public sealed class RadicacionPendientesControllerTests
     [Fact]
     public async Task EstadoActivo_CuandoClaimsValidos_RetornaOk()
     {
-        var claimService = BuildClaimService("DA", "10");
+        var claimService = BuildClaimService("DA", "10", "WF");
         var estadoService = new Mock<IRadicacionPendienteEstadoActivoService>();
         estadoService
-            .Setup(s => s.SolicitaEstadoActivo(10, "DA", It.IsAny<string>()))
+            .Setup(s => s.SolicitaEstadoActivo(10, "DA", It.IsAny<string>(), "WF"))
             .ReturnsAsync(new AppResponses<RadicacionPendienteEstadoActivoDto>
             {
                 success = true,
@@ -45,6 +45,7 @@ public sealed class RadicacionPendientesControllerTests
         Assert.True(payload.success);
         Assert.True(payload.data.TieneActivoEstado0);
         Assert.Equal("documentos", payload.data.DestinoPostRegistro);
+        estadoService.Verify(s => s.SolicitaEstadoActivo(10, "DA", It.IsAny<string>(), "WF"), Times.Once);
     }
 
     [Fact]
@@ -98,7 +99,7 @@ public sealed class RadicacionPendientesControllerTests
         var claimService = BuildClaimService("DA", "10");
         var estadoService = new Mock<IRadicacionPendienteEstadoActivoService>();
         estadoService
-            .Setup(s => s.SolicitaEstadoActivo(10, "DA", It.IsAny<string>()))
+            .Setup(s => s.SolicitaEstadoActivo(10, "DA", It.IsAny<string>(), null))
             .ReturnsAsync(new AppResponses<RadicacionPendienteEstadoActivoDto>
             {
                 success = false,

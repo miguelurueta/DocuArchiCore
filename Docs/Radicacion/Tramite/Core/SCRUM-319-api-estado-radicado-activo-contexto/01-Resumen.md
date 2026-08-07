@@ -29,3 +29,10 @@ Implementar `GET /api/radicacion/pendientes/estado-activo` para que el frontend 
 - Build: `dotnet build DocuArchiCore.sln --configuration Debug --no-restore` PASS.
 - Tests focales: 11 PASS.
 - E2E real: `Tools/e2e-agent/reports/scrum-319-estado-activo-radicacion-live/summary.json`.
+
+## Continuidad
+
+SCRUM-365 corrige el contexto devuelto por este endpoint al diferenciar la ruta efectiva
+de la tarea Workflow de la ruta configurada en el tipo documental. La evidencia, contrato
+y riesgos puntuales se documentan en
+[`SCRUM-365-correccion-estado-activo-ruta-workflow`](../SCRUM-365-correccion-estado-activo-ruta-workflow/01-Resumen.md).

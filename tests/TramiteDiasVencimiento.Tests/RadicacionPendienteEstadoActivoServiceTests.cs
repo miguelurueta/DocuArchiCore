@@ -6,6 +6,7 @@ using MiApp.Models.Models.Radicacion.Tramite;
 using MiApp.Repository.Repositorio.Radicador.PlantillaRadicado;
 using MiApp.Repository.Repositorio.Radicador.Tramite;
 using MiApp.Services.Service.Radicacion.Tramite;
+using MiApp.Services.Service.Workflow.RutaTrabajo;
 using MiApp.Services.Service.Usuario;
 using Moq;
 using Xunit;
@@ -17,7 +18,7 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
     [Fact]
     public async Task SolicitaEstadoActivo_CuandoHayActivo_RetornaContextoDocumental()
     {
-        var service = BuildService(out _, out _, out var estadoRepo);
+        var service = BuildService(out _, out _, out var estadoRepo, out var workflowRouteService);
         estadoRepo
             .Setup(r => r.SolicitaEstadoActivo(100, 55, "DA"))
             .ReturnsAsync(new AppResponses<List<RadicacionPendienteEstadoActivoRow>>
@@ -41,14 +42,18 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
                         nombre_gabinete = "Radicacion",
                         id_tipo_tramite = 77,
                         nombre_tramite = "Licencia",
+                        id_ruta_workflow_configurada = 12,
                         util_estado_pendiente_rad = 1,
                         total_activos = 1
                     }
                 ],
                 errors = []
             });
+        workflowRouteService
+            .Setup(s => s.ResolveByTaskAsync(789, "WF", "req-1"))
+            .ReturnsAsync(34);
 
-        var result = await service.SolicitaEstadoActivo(10, "DA", "req-1");
+        var result = await service.SolicitaEstadoActivo(10, "DA", "req-1", "WF");
 
         Assert.True(result.success);
         Assert.True(result.data.TieneActivoEstado0);
@@ -59,13 +64,121 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         Assert.True(result.data.TieneTramiteDocumentalActivoEstado0);
         Assert.NotNull(result.data.ContextoDocumental);
         Assert.Equal(88, result.data.ContextoDocumental!.IdGabinete);
+        Assert.Equal(34, result.data.ContextoDocumental.IdRutaWorkflow);
+        Assert.Equal(12, result.data.ContextoDocumental.IdRutaWorkflowConfigurada);
         Assert.Equal("ok", result.meta!.Status);
+        workflowRouteService.Verify(s => s.ResolveByTaskAsync(789, "WF", "req-1"), Times.Once);
+    }
+
+    [Fact]
+    public async Task SolicitaEstadoActivo_CuandoRutaWorkflowNoExiste_NoUsaRutaConfiguradaComoFallback()
+    {
+        var service = BuildService(out _, out _, out var estadoRepo, out var workflowRouteService);
+        estadoRepo
+            .Setup(r => r.SolicitaEstadoActivo(100, 55, "DA"))
+            .ReturnsAsync(new AppResponses<List<RadicacionPendienteEstadoActivoRow>>
+            {
+                success = true,
+                message = "OK",
+                data =
+                [
+                    new RadicacionPendienteEstadoActivoRow
+                    {
+                        id_estado_radicado = 123,
+                        id_tarea_workflow = 789,
+                        estado = 0,
+                        system_plantilla_radicado_id_Plantilla = 100,
+                        id_ruta_workflow_configurada = 12
+                    }
+                ],
+                errors = []
+            });
+        workflowRouteService
+            .Setup(s => s.ResolveByTaskAsync(789, "WF", "req-route-null"))
+            .ReturnsAsync((int?)null);
+
+        var result = await service.SolicitaEstadoActivo(10, "DA", "req-route-null", "WF");
+
+        Assert.True(result.success);
+        Assert.Null(result.data.ContextoDocumental!.IdRutaWorkflow);
+        Assert.Equal(12, result.data.ContextoDocumental.IdRutaWorkflowConfigurada);
+        Assert.Equal("workflow-route-unresolved", result.meta!.Status);
+    }
+
+    [Fact]
+    public async Task SolicitaEstadoActivo_CuandoFaltaAliasWorkflow_RetornaRutaEfectivaNulaDeFormaControlada()
+    {
+        var service = BuildService(out _, out _, out var estadoRepo, out var workflowRouteService);
+        estadoRepo
+            .Setup(r => r.SolicitaEstadoActivo(100, 55, "DA"))
+            .ReturnsAsync(new AppResponses<List<RadicacionPendienteEstadoActivoRow>>
+            {
+                success = true,
+                message = "OK",
+                data =
+                [
+                    new RadicacionPendienteEstadoActivoRow
+                    {
+                        id_estado_radicado = 123,
+                        id_tarea_workflow = 789,
+                        estado = 0,
+                        system_plantilla_radicado_id_Plantilla = 100,
+                        id_ruta_workflow_configurada = 12
+                    }
+                ],
+                errors = []
+            });
+
+        var result = await service.SolicitaEstadoActivo(10, "DA", "req-no-wf-alias");
+
+        Assert.True(result.success);
+        Assert.Null(result.data.ContextoDocumental!.IdRutaWorkflow);
+        Assert.Equal(12, result.data.ContextoDocumental.IdRutaWorkflowConfigurada);
+        Assert.Equal("workflow-alias-unavailable", result.meta!.Status);
+        workflowRouteService.Verify(
+            s => s.ResolveByTaskAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task SolicitaEstadoActivo_CuandoNoHayTarea_RetornaSoloRutaConfigurada()
+    {
+        var service = BuildService(out _, out _, out var estadoRepo, out var workflowRouteService);
+        estadoRepo
+            .Setup(r => r.SolicitaEstadoActivo(100, 55, "DA"))
+            .ReturnsAsync(new AppResponses<List<RadicacionPendienteEstadoActivoRow>>
+            {
+                success = true,
+                message = "OK",
+                data =
+                [
+                    new RadicacionPendienteEstadoActivoRow
+                    {
+                        id_estado_radicado = 123,
+                        id_tarea_workflow = 0,
+                        estado = 0,
+                        system_plantilla_radicado_id_Plantilla = 100,
+                        id_ruta_workflow_configurada = 12
+                    }
+                ],
+                errors = []
+            });
+
+        var result = await service.SolicitaEstadoActivo(10, "DA", "req-no-task", "WF");
+
+        Assert.True(result.success);
+        Assert.Null(result.data.ContextoDocumental!.IdRutaWorkflow);
+        Assert.Equal(12, result.data.ContextoDocumental.IdRutaWorkflowConfigurada);
+        Assert.Equal("ok", result.meta!.Status);
+        workflowRouteService.Verify(
+            s => s.ResolveByTaskAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()),
+            Times.Never);
     }
 
     [Fact]
     public async Task SolicitaEstadoActivo_CuandoNoHayActivo_RetornaSuccessFalseContextoLimpio()
     {
-        var service = BuildService(out _, out _, out var estadoRepo);
+        var service = BuildService(out _, out _, out var estadoRepo, out _);
         estadoRepo
             .Setup(r => r.SolicitaEstadoActivo(100, 55, "DA"))
             .ReturnsAsync(new AppResponses<List<RadicacionPendienteEstadoActivoRow>>
@@ -88,7 +201,7 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
     [Fact]
     public async Task SolicitaEstadoActivo_CuandoMultiplesActivos_RetornaWarningFuncional()
     {
-        var service = BuildService(out _, out _, out var estadoRepo);
+        var service = BuildService(out _, out _, out var estadoRepo, out _);
         estadoRepo
             .Setup(r => r.SolicitaEstadoActivo(100, 55, "DA"))
             .ReturnsAsync(new AppResponses<List<RadicacionPendienteEstadoActivoRow>>
@@ -118,7 +231,7 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
     [Fact]
     public async Task SolicitaEstadoActivo_CuandoRepositorioFalla_RetornaErrorSanitizadoConRequestId()
     {
-        var service = BuildService(out _, out _, out var estadoRepo);
+        var service = BuildService(out _, out _, out var estadoRepo, out _);
         estadoRepo
             .Setup(r => r.SolicitaEstadoActivo(100, 55, "DA"))
             .ReturnsAsync(new AppResponses<List<RadicacionPendienteEstadoActivoRow>>
@@ -151,7 +264,7 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
     [Fact]
     public async Task SolicitaEstadoActivo_CuandoUsuarioRadicadorInvalido_RetornaValidacion()
     {
-        var service = BuildService(out var remitRepo, out var plantillaRepo, out var estadoRepo, idUsuarioRadicacion: 0);
+        var service = BuildService(out var remitRepo, out var plantillaRepo, out var estadoRepo, out _, idUsuarioRadicacion: 0);
 
         var result = await service.SolicitaEstadoActivo(10, "DA", "req-5");
 
@@ -168,11 +281,13 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         out Mock<IRemitDestInternoR> remitRepo,
         out Mock<ISystemPlantillaRadicadoR> plantillaRepo,
         out Mock<IRadicacionPendienteEstadoActivoRepository> estadoRepo,
+        out Mock<IWorkflowRouteLookupService> workflowRouteService,
         int idUsuarioRadicacion = 55)
     {
         remitRepo = new Mock<IRemitDestInternoR>();
         plantillaRepo = new Mock<ISystemPlantillaRadicadoR>();
         estadoRepo = new Mock<IRadicacionPendienteEstadoActivoRepository>();
+        workflowRouteService = new Mock<IWorkflowRouteLookupService>();
 
         remitRepo
             .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA"))
@@ -195,7 +310,8 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         return new RadicacionPendienteEstadoActivoService(
             remitRepo.Object,
             plantillaRepo.Object,
-            estadoRepo.Object);
+            estadoRepo.Object,
+            workflowRouteService.Object);
     }
 
     private static AppResponses<RemitDestInterno> BuildUsuarioGestionResponse(int idUsuarioRadicacion) =>
