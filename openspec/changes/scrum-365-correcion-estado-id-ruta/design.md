@@ -224,7 +224,7 @@ Entregar codigo por capa, DI modular, contrato API actualizado, documentacion te
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -233,12 +233,23 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO build passes |
+| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs merged | Model build passes |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models merged | Repository tests pass |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Repository merged | Service tests pass |
+| 5 | DocuArchi.Api | implementation | architecture_guard | MiApp.Services merged | Controller and DI tests pass |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | component PRs merged | Full reconstruction passes |
+
+## Decision: canonical workflow route resolution
+
+`ra_rad_estados_modulo_radicacion.id_tarea_workflow` identifies the executing task. When it is positive, the effective route MUST be obtained from `INICIO_TAREAS_WORKFLOW.Rutas_Workflow_id_Ruta` with the server-resolved `defaulaliaswf` alias. `tipo_doc_entrante.id_ruta` is exposed separately as configured route metadata and MUST NOT replace an unresolved effective route.
+
+The lookup is implemented as a neutral Workflow capability in Repository and Services. Radicacion MUST depend on its service interface, not on a Gestor Documental/Tipologias repository.
