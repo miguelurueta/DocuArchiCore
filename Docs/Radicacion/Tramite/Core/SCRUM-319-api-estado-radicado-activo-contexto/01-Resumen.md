@@ -32,7 +32,15 @@ Implementar `GET /api/radicacion/pendientes/estado-activo` para que el frontend 
 
 ## Continuidad
 
-SCRUM-365 corrige el contexto devuelto por este endpoint al diferenciar la ruta efectiva
-de la tarea Workflow de la ruta configurada en el tipo documental. La evidencia, contrato
-y riesgos puntuales se documentan en
+SCRUM-365 amplía este contrato al separar la ruta efectiva de la tarea Workflow de la
+ruta configurada en el tipo documental. El campo canónico pasa a ser
+`data.IdRutaWorkflow`, junto a `IdTareaWorkflow`; la configuración permanece en
+`data.ContextoDocumental.IdRutaWorkflowConfigurada` y el campo anidado
+`ContextoDocumental.IdRutaWorkflow` queda como alias legado temporal.
+
+La evidencia, contrato, pruebas, riesgos y estado de publicación de esa continuación se
+documentan en
 [`SCRUM-365-correccion-estado-activo-ruta-workflow`](../SCRUM-365-correccion-estado-activo-ruta-workflow/01-Resumen.md).
+
+La evidencia local de SCRUM-365 no acredita por sí sola despliegue. El estado de
+publicación se verifica en los PRs y el historial Git de los tres repositorios afectados.

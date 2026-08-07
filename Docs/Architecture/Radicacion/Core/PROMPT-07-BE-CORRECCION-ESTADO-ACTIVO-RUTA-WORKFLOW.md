@@ -34,16 +34,16 @@ Actualmente consulta `ra_rad_estados_modulo_radicacion`, obtiene `id_tarea_workf
 
 ## Objetivo
 
-Extender el contexto documental de `GET /api/radicacion/pendientes/estado-activo` para exponer, sin ambiguedad:
+Extender el contrato raíz de `GET /api/radicacion/pendientes/estado-activo` para exponer, sin ambiguedad:
 
-- `idRutaWorkflow`: ruta efectiva de la tarea Workflow activa.
-- `idRutaWorkflowConfigurada`: ruta configurada en el tipo documental.
+- `IdRutaWorkflow`: ruta efectiva de la tarea Workflow activa.
+- `IdRutaWorkflowConfigurada`: ruta configurada en el tipo documental.
 
 La implementacion no debe crear acoplamiento entre Radicacion y el repositorio de Tipologias Documentales.
 
 ## Regla de fuente canonica
 
-1. Si `id_tarea_workflow > 0`, resolver `idRutaWorkflow` desde la tarea real:
+1. Si `id_tarea_workflow > 0`, resolver `IdRutaWorkflow` desde la tarea real:
 
    ```txt
    INICIO_TAREAS_WORKFLOW.ID_TAREA
@@ -52,11 +52,11 @@ La implementacion no debe crear acoplamiento entre Radicacion y el repositorio d
 
    Esta es la fuente de verdad de ejecucion.
 
-2. Obtener `idRutaWorkflowConfigurada` desde `tipo_doc_entrante.id_ruta` para el tipo documental del estado de radicacion.
+2. Obtener `IdRutaWorkflowConfigurada` desde `tipo_doc_entrante.id_ruta` para el tipo documental del estado de radicacion.
 
-3. Si existe tarea pero no se puede resolver su ruta, retornar `idRutaWorkflow = null`. No sustituirla silenciosamente con la ruta configurada.
+3. Si existe tarea pero no se puede resolver su ruta, retornar `IdRutaWorkflow = null`. No sustituirla silenciosamente con la ruta configurada.
 
-4. Si no existe tarea (`null` o `0`), `idRutaWorkflow` debe ser `null`; se permite informar solamente `idRutaWorkflowConfigurada`.
+4. Si no existe tarea (`null` o `0`), `IdRutaWorkflow` debe ser `null`; se permite informar solamente `IdRutaWorkflowConfigurada`.
 
 5. Nunca retornar `0` como una ruta valida.
 
@@ -102,54 +102,58 @@ Prohibido registrar tokens, JWT, header `Authorization`, passwords, connection s
 
 ## Cambio de contrato
 
-Extender `RadicacionPendienteContextoDocumentalDto` sin retirar campos existentes:
+Exponer la ruta efectiva en `RadicacionPendienteEstadoActivoDto`, junto a
+`IdTareaWorkflow`. `ContextoDocumental` conserva gabinete, trámite y configuración
+documental. El campo anidado de ruta efectiva ya publicado solo puede conservarse como
+alias legado durante una transición compatible; no es el destino de consumidores nuevos.
 
 ```json
 {
-  "idGabinete": 10,
-  "nombreGabinete": "Gabinete principal",
-  "idTipoTramite": 5,
-  "nombreTramite": "Solicitud general",
-  "utilEstadoPendienteRad": true,
-  "idRutaWorkflow": 34,
-  "idRutaWorkflowConfigurada": 12
+  "IdTareaWorkflow": 789,
+  "IdRutaWorkflow": 34,
+  "ContextoDocumental": {
+    "IdGabinete": 10,
+    "NombreGabinete": "Gabinete principal",
+    "IdTipoTramite": 5,
+    "NombreTramite": "Solicitud general",
+    "UtilEstadoPendienteRad": true,
+    "IdRutaWorkflowConfigurada": 12,
+    "IdRutaWorkflow": 34
+  }
 }
 ```
 
 Semantica:
 
-- `idRutaWorkflow`: nullable; ruta efectiva recuperada desde la tarea Workflow.
-- `idRutaWorkflowConfigurada`: nullable; ruta definida para el tipo documental.
-- Si no existe estado activo, `contextoDocumental` conserva el valor `null` actual.
-- La compatibilidad hacia atras se mantiene al agregar campos opcionales.
+- `data.IdRutaWorkflow`: nullable; ruta efectiva recuperada desde la tarea Workflow y campo canónico.
+- `IdRutaWorkflowConfigurada`: nullable; ruta definida para el tipo documental.
+- `ContextoDocumental.IdRutaWorkflow`: alias legado nullable, temporalmente igual al valor raíz para no romper consumidores publicados; documentarlo como deprecado.
+- Si no existe estado activo, `ContextoDocumental` conserva el valor `null` actual.
+- La compatibilidad hacia atrás se mantiene al agregar el campo raíz sin retirar el alias; retirar el alias exige versión de contrato o aprobación explícita de breaking change.
 
 ## Archivos esperados
 
 Actualizar solo los artefactos necesarios:
 
 ```txt
-DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs
-DocuArchi.Api/Infrastructure/DependencyInjection/RadicacionPendientesServiceCollectionExtensions.cs
 MiApp.DTOs/DTOs/Radicacion/Tramite/RadicacionPendienteEstadoActivoDto.cs
-MiApp.Models/Models/Radicacion/Tramite/RadicacionPendienteEstadoActivoRow.cs
 MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs
-MiApp.Repository/Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs
-MiApp.Repository/Repositorio/Workflow/RutaTrabajo/IWorkflowRouteLookupRepository.cs
-MiApp.Repository/Repositorio/Workflow/RutaTrabajo/WorkflowRouteLookupRepository.cs
-MiApp.Services/Service/Workflow/RutaTrabajo/IWorkflowRouteLookupService.cs
-MiApp.Services/Service/Workflow/RutaTrabajo/WorkflowRouteLookupService.cs
+tests/TramiteDiasVencimiento.Tests/RadicacionPendienteEstadoActivo*.cs
+Tools/e2e-agent/test/scrum365EstadoActivoRutaWorkflow.live.e2e.test.js
+Docs/Radicacion/Tramite/Core/SCRUM-365-correccion-estado-activo-ruta-workflow/
 ```
 
-Actualizar la extension DI modular correspondiente. `Program.cs` debe limitarse a invocar extensiones de alto nivel ya existentes.
+La capacidad neutral de búsqueda Workflow, sus repositorios, la DI y el controller ya
+existen para este caso y no deben duplicarse ni modificarse sin evidencia adicional.
 
 ## Pruebas obligatorias
 
 - Estado activo con `id_tarea_workflow`: retorna la ruta efectiva de `INICIO_TAREAS_WORKFLOW`.
-- Estado activo sin tarea: retorna `idRutaWorkflow = null` y la ruta configurada, si existe.
+- Estado activo sin tarea: retorna `IdRutaWorkflow = null` y la ruta configurada, si existe.
 - Ruta efectiva distinta de la configurada: retorna ambas sin intercambiarlas.
 - Tarea existente sin ruta: retorna ruta efectiva `null`, sin fallback silencioso.
 - Claim `defaulaliaswf` ausente o invalido cuando hay tarea: comportamiento controlado, sanitizado y trazable.
-- Sin estado activo: conserva `contextoDocumental = null`.
+- Sin estado activo: conserva `ContextoDocumental = null`.
 - Repository, service, controller, contrato OpenAPI y DI.
 - Build de los repositorios impactados y de la API.
 - Pruebas unitarias, de contrato y E2E en `Tools/e2e-agent/` cuando exista ambiente viable; si no aplica, documentar justificacion formal verificable.

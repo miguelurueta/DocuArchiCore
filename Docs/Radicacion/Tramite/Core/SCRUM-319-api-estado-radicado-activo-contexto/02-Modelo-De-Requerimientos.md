@@ -24,6 +24,11 @@ Detectar el tramite activo estado 0 del usuario actual y devolver contexto minim
 - Si no hay activo, frontend inicia flujo normal en resumen.
 - Documentos solo se habilita si `TieneTramiteDocumentalActivoEstado0=true`.
 - Si hay multiples activos, se retorna el mas reciente y `meta.Status=multiple-active-warning`.
+- Cuando hay tarea Workflow activa, su ruta efectiva se publica en `data.IdRutaWorkflow`;
+  no se infiere desde la configuración documental.
+- `ContextoDocumental.IdRutaWorkflowConfigurada` es solo configuración del tipo documental.
+  El alias anidado `ContextoDocumental.IdRutaWorkflow` es temporal y no es el destino de
+  nuevas integraciones.
 
 ## Fuera De Alcance
 
@@ -44,3 +49,5 @@ Detectar el tramite activo estado 0 del usuario actual y devolver contexto minim
 - Sin ASMX.
 - Sin Session legacy.
 - Errores sanitizados con `requestId`, `Code` y `UserMessage`.
+- Consumidores nuevos de Workflow leen `data.IdRutaWorkflow` y no usan la ruta configurada
+  como fallback.

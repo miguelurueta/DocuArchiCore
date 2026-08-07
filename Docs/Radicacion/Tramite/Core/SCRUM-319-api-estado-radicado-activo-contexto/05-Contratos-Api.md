@@ -66,6 +66,39 @@ Los ejemplos se expresan en camelCase para consumo frontend. En la ejecucion E2E
 }
 ```
 
+## Extensión vigente de ruta Workflow
+
+SCRUM-365 extiende el contrato sin cambiar URL, método ni parámetros. El runtime conserva
+PascalCase para las propiedades del DTO dentro de `data`; el siguiente fragmento es la
+forma canónica que deben adoptar las integraciones nuevas cuando la corrección sea
+mergeada:
+
+```json
+{
+  "data": {
+    "IdTareaWorkflow": 789,
+    "IdRutaWorkflow": 34,
+    "ContextoDocumental": {
+      "IdRutaWorkflowConfigurada": 12,
+      "IdRutaWorkflow": 34
+    }
+  }
+}
+```
+
+| Campo | Semántica | Regla |
+|---|---|---|
+| `data.IdRutaWorkflow` | Ruta efectiva de `INICIO_TAREAS_WORKFLOW` para la tarea activa. | Nullable; nunca usa la configurada como fallback. |
+| `data.ContextoDocumental.IdRutaWorkflowConfigurada` | Ruta configurada en `tipo_doc_entrante.id_ruta`. | Metadato documental independiente. |
+| `data.ContextoDocumental.IdRutaWorkflow` | Alias legado de la ruta efectiva. | Temporalmente igual a la raíz; deprecado para consumidores nuevos. |
+
+La resolución de la ruta efectiva usa el claim servidor `defaulaliaswf`, sin exponerlo ni
+aceptarlo por request. El detalle de compatibilidad está en
+[el contrato SCRUM-365](../SCRUM-365-correccion-estado-activo-ruta-workflow/05-Contratos-Api.md).
+
+La disponibilidad por ambiente depende del artefacto ya mergeado y desplegado; verificar
+PRs, CI y la versión liberada antes de consumir esta extensión.
+
 ## Errores
 
 | HTTP | Code | Escenario | UserMessage |

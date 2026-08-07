@@ -20,25 +20,28 @@ No cambia la URL ni los parámetros del endpoint existente. El cliente puede lee
 opcional:
 
 ```ts
-const rutaEfectiva = response.data.contextoDocumental?.idRutaWorkflow ?? null;
-const rutaConfigurada = response.data.contextoDocumental?.idRutaWorkflowConfigurada ?? null;
+const rutaEfectiva = response.data.IdRutaWorkflow ?? null;
+const rutaConfigurada = response.data.ContextoDocumental?.IdRutaWorkflowConfigurada ?? null;
 ```
+
+`response.data.ContextoDocumental?.IdRutaWorkflow` permanece solo como alias legado
+durante la transición compatible y no debe usarse en integraciones nuevas.
 
 ## Tabla De Flujo
 
 | Condición de respuesta | Acción UI |
 |---|---|
-| `contextoDocumental = null` | Conservar navegación a resumen. |
+| `ContextoDocumental = null` | Conservar navegación a resumen. |
 | Ruta efectiva positiva | Usar la ruta efectiva para informar el contexto activo. |
 | Ruta efectiva `null`, configurada positiva | Mostrar solo metadato si aplica; no navegar por la configurada. |
 | `meta.status` no es `ok` | Conservar datos seguros y trazar `requestId`. |
 
 ## Regla de UI
 
-- Usar `idRutaWorkflow` para representar la ruta realmente ejecutada.
-- Usar `idRutaWorkflowConfigurada` únicamente como información de configuración.
+- Usar `data.IdRutaWorkflow` para representar la ruta realmente ejecutada.
+- Usar `IdRutaWorkflowConfigurada` únicamente como información de configuración.
 - No inferir ni reemplazar la ruta efectiva con la configurada cuando la primera sea `null`.
-- Si `contextoDocumental` es `null`, conservar el flujo actual hacia resumen.
+- Si `ContextoDocumental` es `null`, conservar el flujo actual hacia resumen.
 
 El frontend no debe enviar ni persistir aliases o identificadores de tarea para esta consulta.
 
@@ -54,8 +57,9 @@ soporte y no mostrar `message` técnico como detalle de infraestructura.
 
 ## Valores Que Frontend Debe Conservar
 
-`contextoDocumental` existente, `idTareaWorkflow`, `destinoPostRegistro`, `meta.requestId`
-y los dos campos de ruta como valores opcionales.
+`ContextoDocumental` existente, `IdTareaWorkflow`, `data.IdRutaWorkflow`,
+`DestinoPostRegistro`, `meta.requestId` e `IdRutaWorkflowConfigurada` como valores
+opcionales. El alias anidado se conserva únicamente para consumidores aún no migrados.
 
 ## Checklist
 

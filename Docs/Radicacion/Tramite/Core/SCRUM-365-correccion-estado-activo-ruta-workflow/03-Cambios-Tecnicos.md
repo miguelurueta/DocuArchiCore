@@ -5,7 +5,7 @@
 | Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
 |---|---|---|---|---|---|---|
 | DocuArchi.Api | `Controllers/Radicacion/Tramite/RadicacionPendientesController.cs` | Controller | Lee `defaulaliaswf` y delega. | Claims, `requestId` | `AppResponses` | API existente. |
-| MiApp.DTOs | `DTOs/Radicacion/Tramite/RadicacionPendienteEstadoActivoDto.cs` | DTO | Agrega rutas anulables. | Datos del servicio | JSON compatible | Contrato. |
+| MiApp.DTOs | `DTOs/Radicacion/Tramite/RadicacionPendienteEstadoActivoDto.cs` | DTO | Expone la ruta efectiva anulable en la raíz y conserva su alias legado anidado. | Datos del servicio | JSON compatible | Contrato. |
 | MiApp.Models | `Models/Radicacion/Tramite/RadicacionPendienteEstadoActivoRow.cs` | Modelo | Proyecta ruta configurada. | Resultado Dapper | Modelo interno | Lectura. |
 | MiApp.Repository | `Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs` | Repository | Proyecta configuración positiva. | Alias GD | Fila de estado | Persistencia. |
 | MiApp.Repository | `Repositorio/Workflow/RutaTrabajo/WorkflowRouteLookupRepository.cs` | Repository | Consulta ruta efectiva. | Tarea, alias WF | `int?` | Persistencia. |
@@ -21,3 +21,7 @@ La consulta de estado usa `defaulalias`. La búsqueda de tarea usa `defaulaliasw
 
 `InicioTareasWorkflow` es el modelo existente usado por la nueva consulta; no se duplicó
 un modelo ni se introdujo una dependencia con Gestor Documental/Tipologías.
+
+La ruta efectiva se asigna a `RadicacionPendienteEstadoActivoDto.IdRutaWorkflow` y el
+campo existente de `ContextoDocumental` conserva el mismo valor solo durante la migración
+compatible. `IdRutaWorkflowConfigurada` sigue siendo independiente y documental.

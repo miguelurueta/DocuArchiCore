@@ -36,3 +36,13 @@ Datos reales observados:
 - `estadoActual=0`
 - `destinoPostRegistro=documentos`
 - `metaStatus=multiple-active-warning`
+
+## Continuidad SCRUM-365
+
+La extensión de ruta Workflow se validó adicionalmente con 27 pruebas focales sin fallos,
+compilación integral sin errores, Swagger de Radicación y E2E real. La E2E confirmó
+`IdRutaWorkflow=9` en la raíz, alias legado `9` y ruta configurada `9`.
+
+La evidencia detallada está en
+[SCRUM-365/07-Pruebas.md](../SCRUM-365-correccion-estado-activo-ruta-workflow/07-Pruebas.md).
+La validación local debe complementarse con CI y repetirse desde el artefacto mergeado.

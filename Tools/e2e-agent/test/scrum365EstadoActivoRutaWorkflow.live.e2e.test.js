@@ -49,6 +49,10 @@ function hasProperty(object, camelCase, pascalCase) {
   );
 }
 
+function hasPascalCaseProperty(object, propertyName) {
+  return Boolean(object && Object.prototype.hasOwnProperty.call(object, propertyName));
+}
+
 function summarizeResponse(response) {
   const payload = response.data;
   const data = getData(payload);
@@ -65,11 +69,15 @@ function summarizeResponse(response) {
     metaStatus: getValue(meta, 'status', 'Status'),
     tieneActivoEstado0: getValue(data, 'tieneActivoEstado0', 'TieneActivoEstado0'),
     idTareaWorkflow: getValue(data, 'idTareaWorkflow', 'IdTareaWorkflow'),
+    idRutaWorkflowPresente: hasProperty(data, 'idRutaWorkflow', 'IdRutaWorkflow'),
+    idRutaWorkflowPascalCasePresente: hasPascalCaseProperty(data, 'IdRutaWorkflow'),
+    idRutaWorkflow: getValue(data, 'idRutaWorkflow', 'IdRutaWorkflow'),
     estadoActual: getValue(data, 'estadoActual', 'EstadoActual'),
     destinoPostRegistro: getValue(data, 'destinoPostRegistro', 'DestinoPostRegistro'),
     contextoDocumentalPresente: contextoDocumental !== null,
-    idRutaWorkflowPresente: hasProperty(contextoDocumental, 'idRutaWorkflow', 'IdRutaWorkflow'),
-    idRutaWorkflow: getValue(contextoDocumental, 'idRutaWorkflow', 'IdRutaWorkflow'),
+    idRutaWorkflowLegadoPresente: hasProperty(contextoDocumental, 'idRutaWorkflow', 'IdRutaWorkflow'),
+    idRutaWorkflowLegadoPascalCasePresente: hasPascalCaseProperty(contextoDocumental, 'IdRutaWorkflow'),
+    idRutaWorkflowLegado: getValue(contextoDocumental, 'idRutaWorkflow', 'IdRutaWorkflow'),
     idRutaWorkflowConfiguradaPresente: hasProperty(
       contextoDocumental,
       'idRutaWorkflowConfigurada',
@@ -107,15 +115,19 @@ function assertEstadoActivoRutaWorkflowContract(check) {
 
   assert.equal(check.estadoActual, 0, 'activo encontrado debe tener estadoActual=0');
   assert.ok(Number.isInteger(check.idTareaWorkflow) && check.idTareaWorkflow > 0, 'activo debe incluir idTareaWorkflow positivo');
+  assert.equal(check.idRutaWorkflowPresente, true, 'data debe incluir idRutaWorkflow junto a idTareaWorkflow');
+  assert.equal(check.idRutaWorkflowPascalCasePresente, true, 'la API debe publicar IdRutaWorkflow con la capitalización del contrato vigente');
   assert.equal(check.destinoPostRegistro, 'documentos', 'activo encontrado debe navegar a documentos');
   assert.equal(check.contextoDocumentalPresente, true, 'activo debe incluir contextoDocumental');
-  assert.equal(check.idRutaWorkflowPresente, true, 'contextoDocumental debe incluir idRutaWorkflow');
+  assert.equal(check.idRutaWorkflowLegadoPresente, true, 'contextoDocumental debe conservar el alias legado idRutaWorkflow');
+  assert.equal(check.idRutaWorkflowLegadoPascalCasePresente, true, 'el alias legado debe conservar la capitalización PascalCase vigente');
   assert.equal(
     check.idRutaWorkflowConfiguradaPresente,
     true,
     'contextoDocumental debe incluir idRutaWorkflowConfigurada'
   );
   assertNullablePositiveInteger(check.idRutaWorkflow, 'idRutaWorkflow');
+  assert.equal(check.idRutaWorkflowLegado, check.idRutaWorkflow, 'el alias legado debe conservar el valor de la ruta efectiva raíz');
   assertNullablePositiveInteger(check.idRutaWorkflowConfigurada, 'idRutaWorkflowConfigurada');
 }
 
@@ -142,7 +154,7 @@ test(
       issueKey: 'SCRUM-365',
       baseUrl: config.baseUrl,
       generatedAtUtc: new Date().toISOString(),
-      scenario: 'tarea-activa-ruta-workflow-efectiva-y-configurada',
+      scenario: 'tarea-activa-ruta-workflow-raiz-efectiva-y-configurada',
       requiresActiveTask: REQUIRE_ACTIVE_TASK,
       login: {
         statusCode: loginResult.statusCode,
