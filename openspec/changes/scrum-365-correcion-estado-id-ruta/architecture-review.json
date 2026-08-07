@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-365",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-06T23:59:00.0000000Z",
+  "reviewedAtUtc": "2026-08-07T04:25:20.7194034Z",
   "reviewedBy": "Codex",
-  "commitSha": "14ce5e6edcbe6a3777b9f3fec595cc9d558e3d42",
+  "commitSha": "32edfd3e666bcdaca8669f6575e203363a35a061",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -36,16 +36,28 @@
     {
       "check": "dotnet test focal aislado",
       "result": "passed; 29/29"
+    },
+    {
+      "check": "opsxj:workspace:guard strict changed-only",
+      "result": "passed; 0 violations"
+    },
+    {
+      "check": "opsxj:api:run validate-only",
+      "result": "passed; Swagger validado en http://localhost:5022/swagger/v1/swagger.json"
+    },
+    {
+      "check": "SCRUM-365 E2E live estado activo ruta workflow",
+      "result": "passed; login 200, endpoint 200, tarea activa y ambas rutas expuestas"
     }
   ],
   "findings": [
     {
       "severity": "info",
       "blocking": false,
-      "code": "E2E_ENVIRONMENT_UNAVAILABLE",
-      "message": "El descubrimiento seguro de Swagger respondió HTTP 0; la justificación y cobertura alternativa están documentadas en 07-Pruebas.md."
+      "code": "E2E_LIVE_PASS",
+      "message": "La E2E autenticada de solo lectura validó una tarea activa y los campos idRutaWorkflow e idRutaWorkflowConfigurada; la evidencia no contiene token ni contenido documental."
     }
   ],
   "requiredE2E": true,
-  "e2eEvidence": "npm.cmd --prefix Tools/e2e-agent run list:apis -- --target radicacion --method GET; resultado: Swagger fetch failed with HTTP 0 dentro y fuera del sandbox; no se ejecutaron mutaciones ni se simularon credenciales."
+  "e2eEvidence": "RUN_SCRUM365_ESTADO_ACTIVO_LIVE_E2E=1 y E2E_BASE_URL=http://localhost:5022: PASS 1/1. Login 200; GET /api/radicacion/pendientes/estado-activo 200 con tarea activa, idRutaWorkflow=9 e idRutaWorkflowConfigurada=9. Evidencia: Tools/e2e-agent/reports/scrum-365-estado-activo-ruta-workflow-live/summary.json."
 }
