@@ -22,12 +22,12 @@ Separar la ruta efectiva de ejecución Workflow de la ruta configurada en el tip
 
 ## Reglas
 
-| Condición | `idRutaWorkflow` | `idRutaWorkflowConfigurada` |
+| Condición | `data.IdRutaWorkflow` | `ContextoDocumental.IdRutaWorkflowConfigurada` |
 |---|---|---|
 | Tarea activa con ruta válida | Ruta de `INICIO_TAREAS_WORKFLOW` | Valor positivo de `tipo_doc_entrante.id_ruta`, si existe. |
 | Tarea activa sin ruta | `null` | Se informa como metadato, si existe. |
 | Sin tarea o tarea `0` | `null` | Se informa como metadato, si existe. |
-| Sin estado activo | `contextoDocumental = null` | `contextoDocumental = null`. |
+| Sin estado activo | `ContextoDocumental = null` | `ContextoDocumental = null`. |
 
 ## Restricciones
 
@@ -47,7 +47,8 @@ Separar la ruta efectiva de ejecución Workflow de la ruta configurada en el tip
 
 ## Criterios de aceptación
 
-- Una ruta efectiva y una configurada distintas se retornan en campos distintos.
+- La ruta efectiva se retorna en la raíz junto a `IdTareaWorkflow`; la configurada permanece como metadato documental.
+- El alias anidado de la ruta efectiva se conserva únicamente por compatibilidad temporal y replica el valor raíz.
 - Sin tarea, la ruta efectiva es `null` y la configurada puede existir.
 - Sin ruta efectiva, no se retorna cero ni se modifica el estado de la tarea.
 

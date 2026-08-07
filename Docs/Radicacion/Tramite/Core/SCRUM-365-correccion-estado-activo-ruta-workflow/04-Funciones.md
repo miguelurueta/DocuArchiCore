@@ -21,7 +21,8 @@ sanitizado.
 **Ruta:** `MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs`
 **Firma:** `Task<AppResponses<RadicacionPendienteEstadoActivoDto>> SolicitaEstadoActivo(int idUsuarioGestion, string defaultDbAlias, string? requestId = null, string? workflowDbAlias = null)`
 **Responsabilidad:** obtiene usuario y plantilla, consulta el estado activo y resuelve la
-ruta efectiva cuando hay tarea.
+ruta efectiva cuando hay tarea; la retorna en la raíz del DTO junto a `IdTareaWorkflow`
+y conserva el alias anidado solo por compatibilidad temporal.
 **Parametros:** usuario autenticado, alias documental, `requestId` y alias Workflow opcional.
 **Retorno:** contrato de éxito, validación o error sanitizado.
 **Errores:** conserva `AppResponses`, `Code`, `UserMessage` y `requestId`; no devuelve

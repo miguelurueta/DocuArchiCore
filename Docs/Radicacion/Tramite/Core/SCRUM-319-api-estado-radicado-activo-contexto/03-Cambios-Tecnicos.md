@@ -27,3 +27,15 @@ Joins:
 - `system_plantilla_radicado` para `util_estado_pendiente_rad`.
 
 La consulta usa `DapperCrudEngine.GetAllAsync<T>` con `QueryOptions.RawParameters`; no concatena valores de usuario.
+
+## Continuidad SCRUM-365
+
+| Repo | Pieza extendida | Cambio de contrato / responsabilidad |
+|---|---|---|
+| MiApp.DTOs | `RadicacionPendienteEstadoActivoDto` | Agrega `IdRutaWorkflow` nullable en la raíz de `data`. Conserva el alias legado anidado y `IdRutaWorkflowConfigurada` con semántica separada. |
+| MiApp.Services | `RadicacionPendienteEstadoActivoService` | Reutiliza la ruta efectiva resuelta desde la tarea activa y la mapea a la raíz, sin modificar la consulta documental ni usar fallback configurado. |
+| DocuArchi.Api | `RadicacionPendientesController` | Reenvía el claim servidor `defaulaliaswf` para la consulta Workflow; no recibe aliases del cliente. |
+| DocuArchiCore | pruebas, E2E y documentación SCRUM-365 | Verifica contrato PascalCase, igualdad del alias legado, ausencia de fallback, Swagger y E2E real. |
+
+El detalle vigente está en
+[`SCRUM-365-correccion-estado-activo-ruta-workflow`](../SCRUM-365-correccion-estado-activo-ruta-workflow/03-Cambios-Tecnicos.md).

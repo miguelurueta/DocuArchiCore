@@ -55,6 +55,23 @@ type RadicacionPendienteEstadoActivoDto = {
 };
 ```
 
+## 5.1 Extensión de ruta Workflow (SCRUM-365)
+
+El contrato crudo de la API conserva PascalCase para los DTOs. El adaptador frontend puede
+normalizar esos campos a camelCase, pero debe leer la ruta efectiva desde el valor raíz y
+no desde el contexto documental:
+
+```ts
+const rutaEfectiva = raw.data.IdRutaWorkflow ?? null;
+const rutaConfigurada = raw.data.ContextoDocumental?.IdRutaWorkflowConfigurada ?? null;
+const aliasLegado = raw.data.ContextoDocumental?.IdRutaWorkflow ?? null;
+```
+
+En el tipo normalizado del frontend se agregan opcionalmente `idRutaWorkflow` y
+`contextoDocumental.idRutaWorkflowConfigurada`. `contextoDocumental.idRutaWorkflow` se
+mantiene solo para compatibilidad y debe coincidir con la ruta raíz. No navegar ni inferir
+ruta efectiva a partir de la configurada cuando `idRutaWorkflow` sea `null`.
+
 ## 6. Tabla General De Campos
 
 | Campo | Tipo | Fuente | Uso UI |
@@ -62,6 +79,8 @@ type RadicacionPendienteEstadoActivoDto = {
 | tieneActivoEstado0 | boolean | estado 0 | Decide reentrada |
 | idEstadoRadicado | number | estado radicado | Ruta Documentos |
 | idTareaWorkflow | number | workflow | Contexto operativo |
+| idRutaWorkflow | number | tarea Workflow activa | Ruta efectiva canónica; puede ser `null`. |
+| contextoDocumental.idRutaWorkflowConfigurada | number | tipo documental | Solo metadato; no es fallback. |
 | destinoPostRegistro | string | backend | Navegacion |
 | tieneTramiteDocumentalActivoEstado0 | boolean | backend | Habilitar Documentos |
 | contextoDocumental | object | joins documental | Gabinete/tramite |
@@ -72,7 +91,8 @@ El response de este endpoint se consume antes del listado de pendientes. Si hay 
 
 ## 8. Valores Que Frontend Debe Conservar
 
-`idEstadoRadicado`, `idRadicado`, `consecutivoRadicado`, `idTareaWorkflow`, `plantillaId`, `tipoPlantillaId`, `contextoDocumental`.
+`idEstadoRadicado`, `idRadicado`, `consecutivoRadicado`, `idTareaWorkflow`, `idRutaWorkflow`,
+`plantillaId`, `tipoPlantillaId`, `contextoDocumental`.
 
 ## 9. Reglas De Validacion Y Negocio
 
@@ -113,4 +133,6 @@ async function getEstadoActivo(http: HttpClient) {
 
 ## 15. Compatibilidad Y Restricciones
 
-No reemplaza listado de pendientes ni toma de pendiente. No cambia estados.
+No reemplaza listado de pendientes ni toma de pendiente. No cambia estados. La extensión
+SCRUM-365 está validada localmente pero pendiente de merge al corte 2026-08-07; mantener
+la tolerancia de versión hasta que el artefacto remoto la publique.

@@ -16,7 +16,7 @@ namespace TramiteDiasVencimiento.Tests;
 public sealed class RadicacionPendienteEstadoActivoServiceTests
 {
     [Fact]
-    public async Task SolicitaEstadoActivo_CuandoHayActivo_RetornaContextoDocumental()
+    public async Task SolicitaEstadoActivo_CuandoHayActivo_RetornaRutaWorkflowRaizYAliasLegado()
     {
         var service = BuildService(out _, out _, out var estadoRepo, out var workflowRouteService);
         estadoRepo
@@ -61,9 +61,11 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         Assert.Equal(123, result.data.IdEstadoRadicado);
         Assert.Equal("RAD-2026-0001", result.data.ConsecutivoRadicado);
         Assert.Equal(789, result.data.IdTareaWorkflow);
+        Assert.Equal(34, result.data.IdRutaWorkflow);
         Assert.True(result.data.TieneTramiteDocumentalActivoEstado0);
         Assert.NotNull(result.data.ContextoDocumental);
         Assert.Equal(88, result.data.ContextoDocumental!.IdGabinete);
+        // Compatibilidad transitoria: los consumidores nuevos usan la raíz.
         Assert.Equal(34, result.data.ContextoDocumental.IdRutaWorkflow);
         Assert.Equal(12, result.data.ContextoDocumental.IdRutaWorkflowConfigurada);
         Assert.Equal("ok", result.meta!.Status);
@@ -100,6 +102,7 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         var result = await service.SolicitaEstadoActivo(10, "DA", "req-route-null", "WF");
 
         Assert.True(result.success);
+        Assert.Null(result.data.IdRutaWorkflow);
         Assert.Null(result.data.ContextoDocumental!.IdRutaWorkflow);
         Assert.Equal(12, result.data.ContextoDocumental.IdRutaWorkflowConfigurada);
         Assert.Equal("workflow-route-unresolved", result.meta!.Status);
@@ -132,6 +135,7 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         var result = await service.SolicitaEstadoActivo(10, "DA", "req-no-wf-alias");
 
         Assert.True(result.success);
+        Assert.Null(result.data.IdRutaWorkflow);
         Assert.Null(result.data.ContextoDocumental!.IdRutaWorkflow);
         Assert.Equal(12, result.data.ContextoDocumental.IdRutaWorkflowConfigurada);
         Assert.Equal("workflow-alias-unavailable", result.meta!.Status);
@@ -167,6 +171,7 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         var result = await service.SolicitaEstadoActivo(10, "DA", "req-no-task", "WF");
 
         Assert.True(result.success);
+        Assert.Null(result.data.IdRutaWorkflow);
         Assert.Null(result.data.ContextoDocumental!.IdRutaWorkflow);
         Assert.Equal(12, result.data.ContextoDocumental.IdRutaWorkflowConfigurada);
         Assert.Equal("ok", result.meta!.Status);
@@ -195,6 +200,7 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         Assert.False(result.data.TieneActivoEstado0);
         Assert.Equal("resumen", result.data.DestinoPostRegistro);
         Assert.False(result.data.TieneTramiteDocumentalActivoEstado0);
+        Assert.Null(result.data.IdRutaWorkflow);
         Assert.Null(result.data.ContextoDocumental);
     }
 

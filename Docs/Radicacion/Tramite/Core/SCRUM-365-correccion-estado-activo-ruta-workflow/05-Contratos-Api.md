@@ -25,11 +25,12 @@ No tiene body, query ni parámetros de ruta. Los aliases nunca se reciben del fr
 {
   "success": true,
   "data": {
-    "idTareaWorkflow": 789,
-    "contextoDocumental": {
-      "idGabinete": 10,
-      "idRutaWorkflow": 34,
-      "idRutaWorkflowConfigurada": 12
+    "IdTareaWorkflow": 789,
+    "IdRutaWorkflow": 34,
+    "ContextoDocumental": {
+      "IdGabinete": 10,
+      "IdRutaWorkflow": 34,
+      "IdRutaWorkflowConfigurada": 12
     }
   },
   "meta": { "status": "ok", "requestId": "..." }
@@ -38,10 +39,12 @@ No tiene body, query ni parámetros de ruta. Los aliases nunca se reciben del fr
 
 | Campo | Tipo | Fuente | Significado |
 |---|---|---|---|
-| `contextoDocumental.idRutaWorkflow` | `int?` | `INICIO_TAREAS_WORKFLOW.Rutas_Workflow_id_Ruta` | Ruta efectiva de la tarea activa. |
-| `contextoDocumental.idRutaWorkflowConfigurada` | `int?` | `tipo_doc_entrante.id_ruta` | Metadato de configuración documental. |
+| `IdRutaWorkflow` | `int?` | `INICIO_TAREAS_WORKFLOW.Rutas_Workflow_id_Ruta` | Ruta efectiva de la tarea activa; campo canónico para consumidores nuevos. |
+| `ContextoDocumental.IdRutaWorkflowConfigurada` | `int?` | `tipo_doc_entrante.id_ruta` | Metadato de configuración documental. |
+| `ContextoDocumental.IdRutaWorkflow` | `int?` | Misma fuente y valor de `data.IdRutaWorkflow` | Alias legado de compatibilidad, deprecado; no usar en integraciones nuevas. |
 
-Cuando la tarea no tiene ruta o falta el alias Workflow, `idRutaWorkflow` es `null`.
+Cuando la tarea no tiene ruta o falta el alias Workflow, `data.IdRutaWorkflow` y su alias
+legado son `null`.
 Los estados de metadatos controlados son `workflow-route-unresolved` y
 `workflow-alias-unavailable`; no sustituyen la ruta configurada.
 
@@ -61,8 +64,10 @@ Los estados de metadatos controlados son `workflow-route-unresolved` y
 
 ## Compatibilidad
 
-Los campos nuevos son anulables, no se retiran campos y los consumidores actuales pueden
-ignorarlos sin modificar sus requests.
+`data.IdRutaWorkflow` es aditivo. La ruta anidada ya publicada se mantiene como alias
+deprecado para preservar consumidores existentes; su eliminación requiere una versión de
+contrato o aprobación explícita de breaking change. La API conserva los nombres de las
+propiedades C# en PascalCase dentro de `data`.
 
 ## Sanitizacion
 
