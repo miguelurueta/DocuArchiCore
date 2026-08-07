@@ -24,4 +24,5 @@
   fallback y el campo anidado permanece como alias temporal con igualdad validada.
 - Retirar el alias exige una versión de contrato o aprobación explícita de breaking change.
 
-La mitigación SCRUM-365 está validada localmente y pendiente de merge al corte 2026-08-07.
+La validación local de SCRUM-365 debe complementarse con CI y evidencia del artefacto
+mergeado antes del despliegue.

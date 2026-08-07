@@ -37,10 +37,10 @@ independencia de la ruta configurada.
 
 ## Estado de la evidencia
 
-**Corte: 2026-08-07.** Esta evidencia fue obtenida contra una instancia local aislada y
-una base de datos configurada para E2E. La corrección no tiene commit, PR, push ni merge;
-por tanto, no acredita despliegue ni validación CI remota. La evidencia debe repetirse en
-el PR y después del despliegue según el orden de [despliegue](10-Despliegue-Y-Rollback.md).
+Esta evidencia fue obtenida contra una instancia local aislada y una base de datos
+configurada para E2E. No acredita por sí sola despliegue; debe complementarse con CI y
+repetirse desde el artefacto mergeado y después del despliegue según el orden de
+[despliegue](10-Despliegue-Y-Rollback.md).
 
 ## E2E
 

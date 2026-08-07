@@ -12,7 +12,7 @@ migraciones, configuración nueva ni modificaciones de tablas.
 
 ## Puerta de publicación
 
-**Corte: 2026-08-07.** El cambio permanece local y no está mergeado. Antes de desplegar:
+Antes de desplegar:
 
 1. Crear y publicar los commits coordinados de `MiApp.DTOs`, `MiApp.Services` y
    `DocuArchiCore`.

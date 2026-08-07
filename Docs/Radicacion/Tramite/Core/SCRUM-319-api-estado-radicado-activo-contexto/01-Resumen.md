@@ -42,6 +42,5 @@ La evidencia, contrato, pruebas, riesgos y estado de publicación de esa continu
 documentan en
 [`SCRUM-365-correccion-estado-activo-ruta-workflow`](../SCRUM-365-correccion-estado-activo-ruta-workflow/01-Resumen.md).
 
-**Estado de continuidad, corte 2026-08-07:** la ampliación SCRUM-365 está validada en
-workspaces locales, pero aún no tiene commit, PR, push ni merge. Esta documentación no
-debe interpretarse como que el contrato extendido ya está desplegado.
+La evidencia local de SCRUM-365 no acredita por sí sola despliegue. El estado de
+publicación se verifica en los PRs y el historial Git de los tres repositorios afectados.

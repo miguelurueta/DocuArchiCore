@@ -93,8 +93,7 @@ compiled and its Swagger endpoint is validated to prove this integration.
 
 ## Publication Gate
 
-As of 2026-08-07, all implementation tasks and local validations are complete, but the
-change remains uncommitted and unmerged in the affected repositories. It MUST NOT be
+All implementation tasks and local validations are complete. The change MUST NOT be
 archived as a delivered remote change or treated as deployed until coordinated commits,
 pull requests, CI validations and merges complete for `MiApp.DTOs`, `MiApp.Services` and
 `DocuArchiCore`. The live E2E evidence is local integration evidence and must be repeated

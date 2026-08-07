@@ -96,8 +96,8 @@ La resolución de la ruta efectiva usa el claim servidor `defaulaliaswf`, sin ex
 aceptarlo por request. El detalle de compatibilidad está en
 [el contrato SCRUM-365](../SCRUM-365-correccion-estado-activo-ruta-workflow/05-Contratos-Api.md).
 
-**Estado de publicación, corte 2026-08-07:** esta extensión está validada localmente y
-pendiente de commit, PR, push y merge; no debe asumirse disponible en un ambiente remoto.
+La disponibilidad por ambiente depende del artefacto ya mergeado y desplegado; verificar
+PRs, CI y la versión liberada antes de consumir esta extensión.
 
 ## Errores
 

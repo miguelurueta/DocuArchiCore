@@ -134,5 +134,5 @@ async function getEstadoActivo(http: HttpClient) {
 ## 15. Compatibilidad Y Restricciones
 
 No reemplaza listado de pendientes ni toma de pendiente. No cambia estados. La extensión
-SCRUM-365 está validada localmente pero pendiente de merge al corte 2026-08-07; mantener
-la tolerancia de versión hasta que el artefacto remoto la publique.
+Mantener la tolerancia de versión hasta que el artefacto remoto mergeado y desplegado la
+publique en el ambiente objetivo.

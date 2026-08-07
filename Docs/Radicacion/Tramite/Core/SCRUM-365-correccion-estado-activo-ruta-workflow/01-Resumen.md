@@ -19,19 +19,12 @@ la ruta efectiva de la tarea Workflow activa y la ruta configurada del tipo docu
 
 ## Estado de entrega
 
-**Corte: 2026-08-07.** La implementación, documentación y validaciones están completas
-en los workspaces locales, pero la entrega **no está publicada**: no se ha creado commit,
-PR, push ni merge para esta corrección.
+La publicación se realiza de forma coordinada en `MiApp.DTOs`, `MiApp.Services` y
+`DocuArchiCore`. El estado vigente de PRs y merges se consulta en GitHub; esta
+documentación no es una fuente de estado transitorio.
 
-| Repositorio | Rama / estado local | Estado remoto |
-|---|---|---|
-| `DocuArchiCore` | `main` con pruebas, OpenSpec y documentación sin commit | Sin publicación de esta corrección. |
-| `MiApp.DTOs` | `correccion-contrato-estado-activo-ruta-raiz` con el DTO modificado | Sin publicación de esta corrección. |
-| `MiApp.Services` | `correccion-contrato-estado-activo-ruta-raiz` con el mapeo modificado | Sin publicación de esta corrección. |
-
-No debe interpretarse la evidencia local como despliegue. La publicación requiere commits
-coordinados, PRs, validaciones CI y merge de los tres repositorios antes del orden de
-despliegue documentado.
+La evidencia local no acredita por sí sola un despliegue. Antes de desplegar se requieren
+commits, PRs, validaciones CI y merge de los tres repositorios, en el orden documentado.
 
 ## Repos impactados
 

@@ -45,4 +45,4 @@ compilación integral sin errores, Swagger de Radicación y E2E real. La E2E con
 
 La evidencia detallada está en
 [SCRUM-365/07-Pruebas.md](../SCRUM-365-correccion-estado-activo-ruta-workflow/07-Pruebas.md).
-**Corte 2026-08-07:** esta validación es local; faltan commit, PR, CI, push y merge.
+La validación local debe complementarse con CI y repetirse desde el artefacto mergeado.
