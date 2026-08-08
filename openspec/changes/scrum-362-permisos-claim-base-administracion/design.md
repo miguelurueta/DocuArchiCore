@@ -110,7 +110,7 @@ Program.cs debe limitarse a `builder.Services.Add<Modulo>(builder.Configuration)
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -119,12 +119,34 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO build passes |
+| 2 | MiApp.Repository | implementation | repository_build | MiApp.DTOs merged | Repository build and fail-closed tests pass |
+| 3 | MiApp.Services | implementation | service_and_di_tests | MiApp.DTOs, MiApp.Repository merged | JWT-claim tests and DI validation pass |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | component PRs merged | E2E real, architecture review and documentation approved |
+
+## Decision log
+
+- BE-01/SCRUM-361 already provides the RBAC data boundary in DTOs, repository,
+  service and modular DI. This change extends it; it does not create a second
+  RBAC repository, controller or claim type.
+- The authenticated `RemitDestInterno.Id_Remit_Dest_Int` and module alias are
+  resolved server-side in the Gestor Documental login path. They are the only
+  inputs used to resolve administrative permissions.
+- The provider runs only in the Gestor Documental login path, which is the
+  canonical path that has the internal-user identity required by
+  `adm_usuario_perfil`. The workflow-only path retains its legacy claims and
+  cannot infer or manufacture an administrative identity.
+- RBAC source unavailability is distinguishable from a successful empty result.
+  The provider emits no `ADM_*` claim and logs sanitized structured metadata;
+  it does not block issuance of valid legacy claims and it never runs DDL.
+- Database schema validation is evidenced for development by SCRUM-361. The
+  target deployment remains gated on the DBA/operator evidence required by the
+  Jira issue; application code will not provision or repair the schema.

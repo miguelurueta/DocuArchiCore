@@ -7,3 +7,10 @@
 - DI: `DocuArchi.Api/Infrastructure/DependencyInjection/AdministracionServiceCollectionExtensions.cs`.
 
 El repositorio usa `DapperCrudEngine` y `QueryOptions`; nunca ejecuta DDL ni crea/repara tablas.
+
+Como soporte de SCRUM-362, `ResolveEffectivePermissionsAsync(userId, defaultAlias)`
+retorna internamente `EffectivePermissionsResolutionDto`. El indicador
+`SourceAvailable` diferencia una consulta valida sin asignaciones de una fuente
+RBAC ausente/incompatible. La lista publica compatible
+`GetEffectivePermissionsAsync` se conserva y devuelve solo los permisos de la
+resolucion.
