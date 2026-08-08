@@ -128,8 +128,8 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.DTOs | implementation | repo_build | none | DTO build passes |
-| 2 | MiApp.Repository | implementation | repository_build | MiApp.DTOs merged | Repository build and fail-closed tests pass |
-| 3 | MiApp.Services | implementation | service_and_di_tests | MiApp.DTOs, MiApp.Repository merged | JWT-claim tests and DI validation pass |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs merged | Repository build and fail-closed tests pass |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository merged | JWT-claim tests and DI validation pass |
 | 4 | DocuArchiCore | final_integration | full_reconstruct | component PRs merged | E2E real, architecture review and documentation approved |
 
 ## Decision log
@@ -150,3 +150,8 @@ PR Plan:
 - Database schema validation is evidenced for development by SCRUM-361. The
   target deployment remains gated on the DBA/operator evidence required by the
   Jira issue; application code will not provision or repair the schema.
+
+- Composition correction: the initial orchestration classified DTOs, Repository
+  and Services as traceability only. The implementation confirms that the
+  three repositories have code changes and must use implementation PRs; Api
+  and Models do not have a SCRUM-362 code diff.
