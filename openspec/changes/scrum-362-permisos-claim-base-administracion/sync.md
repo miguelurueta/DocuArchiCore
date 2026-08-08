@@ -16,9 +16,9 @@ Use this template at the start of each Jira ticket (`SCRUM-362`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/480 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | resultado interno EffectivePermissionsResolutionDto | done | pending | pending | in_progress |
-| MiApp.Services | yes | implementation_required | provider ADM, orquestador, login y DI | done | pending | pending | in_progress |
-| MiApp.Repository | yes | implementation_required | disponibilidad RBAC fail-closed con DapperCrudEngine/QueryOptions | done | pending | pending | in_progress |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/143 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/258 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/154 | pending | in_review |
 | MiApp.Models | no | no_code_change | reutiliza modelos RBAC de SCRUM-361 | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
