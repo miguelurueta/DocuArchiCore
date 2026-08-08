@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-362-permisos-claim-base-administracion",
+  "issueKey": "SCRUM-362",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-08T15:58:43Z",
+  "reviewedBy": "Codex",
+  "commitSha": "7b769d6e2b9a822d20017d1ece20737c1adeaa9a",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/test/scrum362RbacClaims.live.e2e.test.js: login JWT real, usuario sin perfil ADM, 1/1 passed; 18 pruebas focales y build multi-repo sin errores.",
+  "reviewSummary": {
+    "repositoryBoundary": "pass: DapperCrudEngine y QueryOptions permanecen en MiApp.Repository.",
+    "serviceBoundary": "pass: proveedor ADM con interfaz explicita e integracion en el orquestador existente.",
+    "apiBoundary": "pass: no controller, contrato HTTP publico, acceso directo a repository ni registro nuevo en Program.cs.",
+    "security": "pass: usuario y alias son resueltos por backend; no hay permisos de cliente ni segunda claim.",
+    "failurePolicy": "pass: fuente RBAC no disponible emite cero ADM_* y observabilidad sanitizada; legacy permanece.",
+    "compatibility": "pass: claim perm y ruta Build legacy se mantienen."
+  },
+  "satelliteCommits": {
+    "MiApp.DTOs": "8bbafaff03fc15d139a636d3b17cdde672bf43a8",
+    "MiApp.Repository": "7815c8eb5dbfe121bf75c7ffebcd0de8020e9ad9",
+    "MiApp.Services": "789c5dca268a0839c043e305b31a3aab425434f5"
+  },
+  "externalReleaseGates": [
+    "Evidencia del DBA/operador de que el esquema RBAC fue validado manualmente en el ambiente objetivo.",
+    "Cuenta E2E aprobada por seguridad y asignada externamente con ADM_MENU_VER para probar el escenario JWT positivo sin DML de aplicacion."
+  ]
+}
