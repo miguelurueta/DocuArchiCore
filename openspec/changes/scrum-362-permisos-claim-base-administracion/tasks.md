@@ -45,9 +45,9 @@
 
 ## 7. Revision Arquitectonica Antes De Publish
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.1 Ejecutar revision contra backend-architecture-review: aprobada con compuertas externas de despliegue.
+- [x] 7.2 Registrar evidencia en architecture-review.json ligada a e92864e1 y los commits satelite revisados.
+- [x] 7.3 Corregir hallazgos tecnicos bloqueantes: no hubo hallazgos; quedan dos compuertas externas documentadas antes de publish.
 
 ## 8. Publicacion
 

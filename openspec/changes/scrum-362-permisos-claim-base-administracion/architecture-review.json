@@ -1,0 +1,32 @@
+{
+  "change": "scrum-362-permisos-claim-base-administracion",
+  "issueKey": "SCRUM-362",
+  "reviewedAtUtc": "2026-08-08T14:53:21Z",
+  "reviewedCommits": {
+    "DocuArchiCore": "e92864e1",
+    "MiApp.DTOs": "8bbafaf",
+    "MiApp.Repository": "7815c8e",
+    "MiApp.Services": "789c5dc"
+  },
+  "verdict": "approved_with_external_release_gates",
+  "architectureChecks": {
+    "repositoryBoundary": "pass: RBAC persistence remains in MiApp.Repository and uses DapperCrudEngine with QueryOptions.",
+    "serviceBoundary": "pass: administrative claim provider has an explicit interface and is composed by the existing orchestrator.",
+    "apiBoundary": "pass: no controller, public API contract, direct repository access or Program.cs registration was added.",
+    "security": "pass: only server-resolved internal user and alias are used; no client permission source or second claim type exists.",
+    "failurePolicy": "pass: unavailable RBAC source yields zero ADM_* claims and sanitized structured observability while legacy claims remain available.",
+    "compatibility": "pass: legacy Build path and canonical perm claim are preserved; CurrentUserService remains generic.",
+    "documentation": "pass: SCRUM-361 source documentation was updated and SCRUM-362 contains requirements, functions, contract, frontend guidance, observability, risks and Mermaid diagrams.",
+    "validation": "pass: strict OpenSpec validation, multi-repo build, 18 focal tests and a real negative JWT E2E passed."
+  },
+  "technicalBlockingFindings": [],
+  "externalReleaseGates": [
+    "DBA/operator evidence that the RBAC schema was manually validated in the target environment.",
+    "A security-approved E2E user already assigned ADM_MENU_VER (or equivalent expected ADM_* permissions) to execute the positive JWT scenario without application-side DML."
+  ],
+  "nonSensitiveEvidence": {
+    "build": "dotnet build DocuArchiCore.sln --configuration Debug --no-restore => 0 errors",
+    "focalTests": "18 passed, 0 failed",
+    "jwtE2E": "1 passed, 0 failed; user without administrative profile emitted zero ADM_* claims"
+  }
+}
