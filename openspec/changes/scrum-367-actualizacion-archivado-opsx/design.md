@@ -179,7 +179,9 @@ Allowed values:
 
 Final integration PR: DocuArchiCore coordinator PR #482 (`scrum-367-actualizacion-archivado-opsx` -> `main`).
 
-Full reconstruct policy: final_pr_only. The coordinator PR is the only integration surface; no dependent repository PRs are required for this tooling-only change. Archive branches are temporary delivery branches and must be merged through the normal GitHub checks.
+Full reconstruct policy: final_pr_only
+
+The coordinator PR is the only integration surface; no dependent repository PRs are required for this tooling-only change. Archive branches are temporary delivery branches and must be merged through the normal GitHub checks.
 
 PR Plan:
 
