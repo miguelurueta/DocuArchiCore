@@ -1,47 +1,41 @@
 ## 1. Discovery
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-367 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Revisar el issue Jira SCRUM-367 y confirmar alcance.
+- [x] 1.2 Confirmar repos impactados: cambio de tooling en DocuArchiCore; no crea Controllers/DTOs/Models/funciones.
+- [x] 1.3 No aplica: no se requiere modelo ni estructura de tabla.
 
 ## 2. Validacion Arquitectonica Inicial
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Leer la guia de revision arquitectonica aplicable.
+- [x] 2.2 Confirmar responsabilidad exclusiva de `Tools/jira-open/opsxj.ps1` y artefactos OpenSpec.
+- [x] 2.3 Confirmar rutas destino antes de modificar archivos.
+- [x] 2.4 Clasificar como FIX de proceso end to end del archivado OPSXJ.
+- [x] 2.5 Documentacion de arquitectura del orquestador; no aplica una ruta de API.
 
 ## 3. Especificacion
 
-- [ ] 3.1 Completar specs/jira-scrum-367/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Completar specs/jira-scrum-367/spec.md con requisitos finales.
+- [x] 3.2 Mantener referencia a openspec/context/OPSXJ_BACKEND_RULES.md como baseline de gobierno.
+- [x] 3.3 Incluir escenarios de checkout, base remota, PR/Jira y status remoto.
 
 ## 4. Implementacion Por Repo
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.1-4.7 No aplican: no hay cambio de backend/API; se implementa en `Tools/jira-open/opsxj.ps1`.
 
 ## 5. Documentacion Tecnica
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 5.1 Actualizar proposal/design/spec/tasks del cambio y la estrategia de composicion.
+- [x] 5.2 Revisar la documentacion existente del orquestador antes de crear nuevos documentos.
+- [x] 5.3 No aplica documentacion de API/frontend.
+- [x] 5.4 Documentar contrato operativo, estados remotos, gates, rollback y riesgos en design/spec.
 
 ## 6. Pruebas
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end.
+- [x] 6.1 Ejecutar validacion de sintaxis y suite OPSXJ.
+- [x] 6.2 Ejecutar prueba focal de archivado remoto y preservacion del checkout (`opsxj:test-orchestrate-archive`).
+- [x] 6.3 No aplica: no toca API/DTO/JSON.
+- [x] 6.4 No aplica: no toca DI.
+- [x] 6.5 No aplica E2E de producto; el flujo se valida con fixtures Git/PR.
 
 ## 7. Revision Arquitectonica Antes De Publish
 

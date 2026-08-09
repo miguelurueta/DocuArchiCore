@@ -265,28 +265,20 @@ PR Plan:
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", "main")
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("merge", "--squash", $changeName)
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "squash restored final integration evidence")
+        Set-Content -Path (Join-Path $orchestratorRoot "caller-local-untracked.txt") -Value "must survive" -NoNewline
+        $beforeStatus = ((& git -C $orchestratorRoot status --porcelain=v1 2>&1) | Out-String).Trim()
         $output = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive 2>&1 | Out-String)
-        Assert-Contains -Value $output -Expected "Archived change: $changeName"
-        Assert-Contains -Value $output -Expected "Jira issue transitioned: $issueKey -> Done"
-        Assert-Contains -Value $output -Expected "Timing summary"
-
-        if (Test-Path (Join-Path $orchestratorRoot "openspec/changes/$changeName")) {
-            throw "Active change directory should not remain after archive."
+        Assert-Contains -Value $output -Expected "Archive state: archive_pr_pending"
+        Assert-Contains -Value $output -Expected "rerun with -AutoMerge"
+        if (-not (Test-Path (Join-Path $orchestratorRoot "openspec/changes/$changeName"))) {
+            throw "Original checkout must retain the active change until the archive PR is merged."
         }
-        $archiveMatches = @(Get-ChildItem -Path (Join-Path $orchestratorRoot "openspec/changes/archive") -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "*-$changeName" })
-        if ($archiveMatches.Count -ne 1) {
-            throw "Expected exactly one archived change directory for $changeName. Actual: $($archiveMatches.Count)."
-        }
-
-        if (Test-Path $worktreePath) {
-            throw "Managed worktree should have been cleaned: $worktreePath"
-        }
-        if (Test-Path (Join-Path $metadataRoot "miapp-services.json")) {
-            throw "Worktree metadata should have been cleaned."
-        }
-        if (Test-Path (Join-Path $orchestratorRoot "openspec/logs/$issueKey.log.jsonl")) {
-            throw "Issue log should have been cleaned."
-        }
+        $originalBranch = (& git -C $orchestratorRoot rev-parse --abbrev-ref HEAD).Trim()
+        if ($originalBranch -ne "main") { throw "Original checkout branch changed: $originalBranch" }
+        $afterStatus = ((& git -C $orchestratorRoot status --porcelain=v1 2>&1) | Out-String).Trim()
+        if ($beforeStatus -ne $afterStatus) { throw "Original checkout status changed. Before: '$beforeStatus'; after: '$afterStatus'." }
+        $archiveWorktree = Join-Path $repoGroupRoot ".tmp/opsxj-archive/opsxj-4000"
+        if (-not (Test-Path $archiveWorktree)) { throw "Archive worktree should remain available for PR review." }
     }
     finally {
         Pop-Location

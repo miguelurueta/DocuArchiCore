@@ -168,7 +168,7 @@ estado final de Jira, OpenSpec, GitHub y origin/main. No declarar completado si 
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -177,12 +177,12 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR #482 (`scrum-367-actualizacion-archivado-opsx` -> `main`).
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only. The coordinator PR is the only integration surface; no dependent repository PRs are required for this tooling-only change. Archive branches are temporary delivery branches and must be merged through the normal GitHub checks.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | required CI, OpenSpec validation, architecture evidence, remote archive verification |
