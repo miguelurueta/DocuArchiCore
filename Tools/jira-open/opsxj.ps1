@@ -5717,7 +5717,7 @@ function Invoke-OrchestratePublish {
             }
 
             $impactType = ([string]$entry.impactType).ToLowerInvariant()
-            if ($impactType -eq "no_code_change") {
+            if ($impactType -in @("no_code_change", "traceability_only")) {
                 $trackedResults += $repoName
                 $repoUpdates[$repoName] = @{
                     impact = [string]$entry.impact
