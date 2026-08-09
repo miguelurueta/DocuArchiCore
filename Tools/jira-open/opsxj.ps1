@@ -5899,25 +5899,6 @@ function Invoke-OrchestrateStatus {
     $repos = New-Object System.Collections.Generic.List[object]
     $blockers = New-Object System.Collections.Generic.List[string]
     $warnings = New-Object System.Collections.Generic.List[string]
-    $archiveRemoteState = $null
-    if ($changeLifecycle -eq "archived") {
-        try {
-            $repoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
-            $archiveRemoteState = Test-ArchivePresentOnRemoteMain -RepoRoot $RepoRoot -RemoteName ([string]$repoContext.remoteName) -BaseBranch ([string]$repoContext.baseBranch) -ChangeName $changeName
-            if ($archiveRemoteState.archived -and -not $archiveRemoteState.active) {
-                [void]$checks.Add((New-OrchestrateStatusCheck -Id "archive_remote" -Status "PASS" -Message ("Archive verified on origin/{0}." -f [string]$repoContext.baseBranch) -Blocking $false))
-            }
-            else {
-                [void]$checks.Add((New-OrchestrateStatusCheck -Id "archive_remote" -Status "FAIL" -Message "Local OpenSpec archive is not verified on origin/main, or the active change still exists remotely." -Blocking $true))
-                [void]$blockers.Add("Archive is local-only or origin/main is not in a completed archive state.")
-            }
-        }
-        catch {
-            [void]$checks.Add((New-OrchestrateStatusCheck -Id "archive_remote" -Status "UNKNOWN" -Message $_.Exception.Message -Blocking $true))
-            [void]$blockers.Add("Remote archive state could not be verified.")
-        }
-    }
-
     if ([string]::IsNullOrWhiteSpace($changeName)) {
         $next = "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:new -- $issueKey -NonInteractive"
         $result = [pscustomobject]@{
@@ -5949,6 +5930,24 @@ function Invoke-OrchestrateStatus {
     $changeLocation = Resolve-OpenSpecChangeLocation -RepoRoot $RepoRoot -ChangeName $changeName
     $changeRoot = [string]$changeLocation.changeRoot
     $changeLifecycle = [string]$changeLocation.lifecycle
+    $archiveRemoteState = $null
+    if ($changeLifecycle -eq "archived") {
+        try {
+            $repoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
+            $archiveRemoteState = Test-ArchivePresentOnRemoteMain -RepoRoot $RepoRoot -RemoteName ([string]$repoContext.remoteName) -BaseBranch ([string]$repoContext.baseBranch) -ChangeName $changeName
+            if ($archiveRemoteState.archived -and -not $archiveRemoteState.active) {
+                [void]$checks.Add((New-OrchestrateStatusCheck -Id "archive_remote" -Status "PASS" -Message ("Archive verified on origin/{0}." -f [string]$repoContext.baseBranch) -Blocking $false))
+            }
+            else {
+                [void]$checks.Add((New-OrchestrateStatusCheck -Id "archive_remote" -Status "FAIL" -Message "Local OpenSpec archive is not verified on origin/main, or the active change still exists remotely." -Blocking $true))
+                [void]$blockers.Add("Archive is local-only or origin/main is not in a completed archive state.")
+            }
+        }
+        catch {
+            [void]$checks.Add((New-OrchestrateStatusCheck -Id "archive_remote" -Status "UNKNOWN" -Message $_.Exception.Message -Blocking $true))
+            [void]$blockers.Add("Remote archive state could not be verified.")
+        }
+    }
     $requiredArtifacts = @(
         @{ id = "proposal"; path = Join-Path $changeRoot "proposal.md" },
         @{ id = "design"; path = Join-Path $changeRoot "design.md" },
