@@ -160,7 +160,7 @@ Reportar archivos y funciones modificados, grafo de dependencias, PR/CI/SHA por 
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Allowed values:
 - docs_only
@@ -169,12 +169,19 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR #481
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | required checks PASS; coordinator PR is the only implementation PR |
+
+The implementation is contained in `DocuArchiCore/Tools/jira-open`; the satellite rows in
+`sync.md` remain `traceability_only` and must not receive empty PRs. The dependency parser
+also supports future multi-repository rows, where `Depends On` is a comma-separated list of
+repository names and a dependent PR is blocked until every dependency is merged into its
+base branch. Existing PR references are reused and the flow returns a recoverable
+`waiting_dependencies` action instead of creating an unsafe dependent PR.

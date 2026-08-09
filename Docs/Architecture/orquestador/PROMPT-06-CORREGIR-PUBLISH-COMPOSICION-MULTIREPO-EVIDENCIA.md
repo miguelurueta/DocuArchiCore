@@ -135,3 +135,12 @@ npm.cmd --prefix Tools/jira-open test
 ## Entrega esperada
 
 Reportar archivos y funciones modificados, grafo de dependencias, PR/CI/SHA por repositorio, hashes de evidencias, pruebas, bloqueos, siguiente acción y compatibilidad con `orchestrate:new`, `publish`, `status` y `archive`.
+
+## Implementación aplicada en SCRUM-366
+
+- `Tools/jira-open/opsxj.ps1` interpreta `Depends On` del PR Plan y ordena las filas antes de `orchestrate:publish`.
+- Una dependencia con PR `pending`, no fusionada o cuyo estado remoto no pueda confirmarse deja el flujo en `waiting_dependencies`; no se crea un PR dependiente.
+- `orchestrate:status` expone el check `pr_dependency_graph` y una `nextAction` reintentable.
+- Los valores de compuerta descriptivos (por ejemplo, `satellite PRs merged`) no se confunden con nombres de repositorio.
+- Los satélites `traceability_only` siguen sin PR vacío; solo los repositorios con diff real se procesan.
+- La prueba focal es `Tools/jira-open/test-opsxj-multirepo-dependency-flow.ps1` y está incluida en `npm.cmd --prefix Tools/jira-open test`.
