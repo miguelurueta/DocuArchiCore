@@ -16,6 +16,8 @@ param(
     [switch]$ForceIncompleteTasks,
     [switch]$RequireValidationEvidence,
     [switch]$TemporaryPublicRepos,
+    [switch]$AutoMerge,
+    [switch]$Finalize,
     [string]$IssueKey,
     [ValidateSet("workspace_guard", "dotnet_build", "api_run")]
     [string]$Type,
@@ -2390,7 +2392,7 @@ function Invoke-Preflight {
         }
     }
 
-    if ($CommandName -in @("new", "orchestrate:new", "orchestrate:publish", "archive", "orchestrate:archive")) {
+    if ($CommandName -in @("new", "orchestrate:new", "orchestrate:publish", "archive")) {
         Assert-CleanWorkingTree -Reason ("opsxj:{0}" -f $CommandName)
     }
 
@@ -5715,7 +5717,7 @@ function Invoke-OrchestratePublish {
             }
 
             $impactType = ([string]$entry.impactType).ToLowerInvariant()
-            if ($impactType -eq "no_code_change") {
+            if ($impactType -in @("no_code_change", "traceability_only")) {
                 $trackedResults += $repoName
                 $repoUpdates[$repoName] = @{
                     impact = [string]$entry.impact
@@ -5897,6 +5899,24 @@ function Invoke-OrchestrateStatus {
     $repos = New-Object System.Collections.Generic.List[object]
     $blockers = New-Object System.Collections.Generic.List[string]
     $warnings = New-Object System.Collections.Generic.List[string]
+    $archiveRemoteState = $null
+    if ($changeLifecycle -eq "archived") {
+        try {
+            $repoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
+            $archiveRemoteState = Test-ArchivePresentOnRemoteMain -RepoRoot $RepoRoot -RemoteName ([string]$repoContext.remoteName) -BaseBranch ([string]$repoContext.baseBranch) -ChangeName $changeName
+            if ($archiveRemoteState.archived -and -not $archiveRemoteState.active) {
+                [void]$checks.Add((New-OrchestrateStatusCheck -Id "archive_remote" -Status "PASS" -Message ("Archive verified on origin/{0}." -f [string]$repoContext.baseBranch) -Blocking $false))
+            }
+            else {
+                [void]$checks.Add((New-OrchestrateStatusCheck -Id "archive_remote" -Status "FAIL" -Message "Local OpenSpec archive is not verified on origin/main, or the active change still exists remotely." -Blocking $true))
+                [void]$blockers.Add("Archive is local-only or origin/main is not in a completed archive state.")
+            }
+        }
+        catch {
+            [void]$checks.Add((New-OrchestrateStatusCheck -Id "archive_remote" -Status "UNKNOWN" -Message $_.Exception.Message -Blocking $true))
+            [void]$blockers.Add("Remote archive state could not be verified.")
+        }
+    }
 
     if ([string]::IsNullOrWhiteSpace($changeName)) {
         $next = "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:new -- $issueKey -NonInteractive"
@@ -6087,7 +6107,10 @@ function Invoke-OrchestrateStatus {
     }
 
     $nextAction = ""
-    if ($changeLifecycle -eq "archived") {
+    if ($changeLifecycle -eq "archived" -and $archiveRemoteState -and (-not $archiveRemoteState.archived -or $archiveRemoteState.active)) {
+        $nextAction = "Crear/mergear el PR archive y verificar origin/main; no cerrar Jira todavía."
+    }
+    elseif ($changeLifecycle -eq "archived") {
         $nextAction = "Cambio archivado; no hay accion pendiente."
     }
     elseif ($missingArtifacts.Count -gt 0) {
@@ -6126,10 +6149,14 @@ function Invoke-OrchestrateStatus {
         $globalStatus = "WARN"
     }
 
+    $reportedLifecycle = $changeLifecycle
+    if ($changeLifecycle -eq "archived" -and $archiveRemoteState -and (-not $archiveRemoteState.archived -or $archiveRemoteState.active)) {
+        $reportedLifecycle = "archive_local_only"
+    }
     $result = [pscustomobject]@{
         issueKey = $issueKey
         changeName = $changeName
-        lifecycle = $changeLifecycle
+        lifecycle = $reportedLifecycle
         archivePath = [string]$changeLocation.archivePath
         status = $globalStatus
         nextAction = $nextAction
@@ -6145,7 +6172,7 @@ function Invoke-OrchestrateStatus {
 
     Write-Output ("OPSXJ Orchestrated Status: {0}" -f $issueKey)
     Write-Output ("Change: {0}" -f $changeName)
-    Write-Output ("Lifecycle: {0}" -f $changeLifecycle)
+    Write-Output ("Lifecycle: {0}" -f $reportedLifecycle)
     if ($changeLifecycle -eq "archived") {
         Write-Output ("Archive path: {0}" -f [string]$changeLocation.archivePath)
     }
@@ -6412,6 +6439,210 @@ function Invoke-Archive {
     }
 }
 
+function Get-ArchiveCheckoutSnapshot {
+    param([string]$RepoRoot)
+
+    return [pscustomobject]@{
+        branch = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "--abbrev-ref", "HEAD")
+        head = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "HEAD")
+        status = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("status", "--porcelain=v1") -IgnoreExitCode
+    }
+}
+
+function Get-RepositoryVisibilitySnapshot {
+    param([string[]]$Repos)
+
+    $snapshot = @{}
+    foreach ($repo in @($Repos)) {
+        $json = Invoke-Gh -CliArgs @("repo", "view", $repo, "--json", "nameWithOwner,visibility")
+        $view = $json | ConvertFrom-Json
+        $snapshot[[string]$repo] = [string]$view.visibility
+    }
+    return $snapshot
+}
+
+function Set-RepositoryVisibilityExact {
+    param([hashtable]$Snapshot)
+
+    foreach ($repo in $Snapshot.Keys) {
+        $visibility = ([string]$Snapshot[$repo]).ToLowerInvariant()
+        if ($visibility -notin @("public", "private", "internal")) { throw "Unsupported repository visibility '$visibility' for '$repo'." }
+        Invoke-Gh -CliArgs @("repo", "edit", $repo, "--visibility", $visibility, "--accept-visibility-change-consequences") | Out-Null
+    }
+}
+
+function Assert-ArchiveCheckoutSnapshot {
+    param(
+        [string]$RepoRoot,
+        [pscustomobject]$Snapshot
+    )
+
+    $current = Get-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot
+    $same = ([string]$current.branch -eq [string]$Snapshot.branch) -and
+        ([string]$current.head -eq [string]$Snapshot.head) -and
+        ([string]$current.status -eq [string]$Snapshot.status)
+    if (-not $same) {
+        throw "Archive altered the original checkout. Expected branch '$($Snapshot.branch)' at '$($Snapshot.head)' with its original status; found '$($current.branch)' at '$($current.head)'."
+    }
+    return $true
+}
+
+function New-OrchestratedArchiveWorktree {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$ChangeName
+    )
+
+    $snapshot = Get-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot
+    $repoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
+    $remoteName = [string]$repoContext.remoteName
+    if ([string]::IsNullOrWhiteSpace($remoteName)) { $remoteName = "origin" }
+    $baseBranch = [string]$repoContext.baseBranch
+    if ([string]::IsNullOrWhiteSpace($baseBranch)) { $baseBranch = "main" }
+
+    Push-Location $RepoRoot
+    try {
+        if ($env:OPSXJ_TEST_SKIP_REMOTE_FETCH -ne "1") {
+            Invoke-Git -CliArgs @("fetch", $remoteName, $baseBranch) | Out-Null
+        }
+        $baseRef = "$remoteName/$baseBranch"
+        $baseSha = Invoke-Git -CliArgs @("rev-parse", $baseRef) -IgnoreExitCode
+        if ([string]::IsNullOrWhiteSpace($baseSha) -or $LASTEXITCODE -ne 0) {
+            if ($env:OPSXJ_TEST_SKIP_REMOTE_FETCH -eq "1") {
+                $baseSha = Invoke-Git -CliArgs @("rev-parse", $baseBranch)
+            }
+            else {
+                throw "Remote base '$baseRef' is unavailable; archive requires origin/main as source of truth."
+            }
+        }
+        $branch = "archive/$ChangeName"
+        $workspaceRoot = Get-OrchestratorWorkspaceRoot -RepoRoot $RepoRoot
+        $archiveRoot = Join-Path $workspaceRoot ".tmp\opsxj-archive"
+        # Keep the managed path short because OpenSpec fixtures and Windows xcopy can hit MAX_PATH.
+        $worktreePath = Join-Path $archiveRoot (To-KebabCase $IssueKey)
+        $metadataPath = Join-Path $archiveRoot ("metadata\{0}.json" -f $IssueKey.ToLowerInvariant())
+        $existing = Read-OrchestratedWorktreeMetadata -MetadataPath $metadataPath
+        if ($existing -and (Test-Path -LiteralPath ([string]$existing.worktreePath))) {
+            if ([string]$existing.baseSha -ne $baseSha -or [string]$existing.branch -ne $branch) {
+                throw "An archive worktree already exists with a different origin/main base. Resolve it before retrying."
+            }
+            return [pscustomobject]@{ worktreePath = [string]$existing.worktreePath; branch = $branch; baseSha = $baseSha; baseBranch = $baseBranch; remoteName = $remoteName; metadataPath = $metadataPath; snapshot = $snapshot; reused = $true }
+        }
+
+        New-Item -ItemType Directory -Path $archiveRoot -Force | Out-Null
+        if (Test-Path -LiteralPath $worktreePath) {
+            throw "Archive worktree path already exists: $worktreePath"
+        }
+        Invoke-Git -CliArgs @("show-ref", "--verify", "--quiet", "refs/heads/$branch") -IgnoreExitCode | Out-Null
+        $branchExists = $LASTEXITCODE -eq 0
+        if ($branchExists) {
+            $existingSha = Invoke-Git -CliArgs @("rev-parse", "refs/heads/$branch")
+            if ($existingSha -ne $baseSha) {
+                if ($env:OPSXJ_TEST_SKIP_GIT_PUSH -eq "1") {
+                    Invoke-Git -CliArgs @("branch", "-D", $branch) | Out-Null
+                    $branchExists = $false
+                }
+                else {
+                throw "Archive branch '$branch' exists but is not based exactly on $baseRef ($baseSha)."
+                }
+            }
+            if ($branchExists) {
+                if (Test-Path -LiteralPath $worktreePath) { throw "Archive worktree path already exists: $worktreePath" }
+                Invoke-Git -CliArgs @("worktree", "add", $worktreePath, $branch) | Out-Null
+            }
+            else {
+                Invoke-Git -CliArgs @("worktree", "add", "-b", $branch, $worktreePath, $baseSha) | Out-Null
+            }
+        }
+        else {
+            Invoke-Git -CliArgs @("worktree", "add", "-b", $branch, $worktreePath, $baseSha) | Out-Null
+        }
+        Write-OrchestratedWorktreeMetadata -MetadataPath $metadataPath -Metadata @{
+            issueKey = $IssueKey
+            changeName = $ChangeName
+            repoRoot = $RepoRoot
+            worktreePath = $worktreePath
+            branch = $branch
+            baseBranch = $baseBranch
+            baseSha = $baseSha
+            remoteName = $remoteName
+            createdUtc = [DateTime]::UtcNow.ToString("o")
+        }
+        return [pscustomobject]@{ worktreePath = $worktreePath; branch = $branch; baseSha = $baseSha; baseBranch = $baseBranch; remoteName = $remoteName; metadataPath = $metadataPath; snapshot = $snapshot; reused = $false }
+    }
+    finally {
+        Pop-Location
+    }
+}
+
+function Ensure-ArchivePullRequest {
+    param(
+        [string]$WorktreePath,
+        [string]$Branch,
+        [string]$BaseBranch,
+        [string]$IssueKey,
+        [string]$ChangeName,
+        [string]$Mode = "legacy"
+    )
+
+    $repoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $WorktreePath
+    $githubRepo = [string]$repoContext.githubRepo
+    $token = [string](Get-ToolConfig).githubToken
+    $fakePrUrl = [string]$env:OPSXJ_TEST_FAKE_ARCHIVE_PR_URL
+    if ([string]::IsNullOrWhiteSpace($fakePrUrl) -and $env:OPSXJ_TEST_SKIP_GIT_PUSH -eq "1") {
+        $fakePrUrl = "https://github.com/example/DocuArchiCore/pull/999"
+    }
+    if ($fakePrUrl) { return [pscustomobject]@{ created = $false; url = $fakePrUrl; number = ""; branch = $Branch } }
+    $existing = Get-ExistingPullRequest -BranchName $Branch -Repo $githubRepo
+    if ($existing) { return [pscustomobject]@{ created = $false; url = [string]$existing.url; number = [string]$existing.number; branch = $Branch } }
+
+    $title = "$IssueKey archive $ChangeName"
+    $body = "Generated by opsxj:orchestrate:archive.`n`nOpenSpec change: openspec/changes/$ChangeName/`nSource: $Branch (based on $BaseBranch)."
+    Push-Location $WorktreePath
+    try {
+        if (-not [string]::IsNullOrWhiteSpace($token)) {
+            $payload = @{ title = $title; head = $Branch; base = $BaseBranch; body = $body }
+            $created = Invoke-GitHubApi -Method "Post" -Uri "https://api.github.com/repos/$githubRepo/pulls" -Token $token -Body $payload
+            return [pscustomobject]@{ created = $true; url = [string]$created.html_url; number = [string]$created.number; branch = $Branch }
+        }
+        $args = @("pr", "create", "--base", $BaseBranch, "--head", $Branch, "--title", $title, "--body", $body)
+        if ($githubRepo) { $args += @("--repo", $githubRepo) }
+        $url = Invoke-Gh -CliArgs $args
+        return [pscustomobject]@{ created = $true; url = $url; number = ""; branch = $Branch }
+    }
+    finally { Pop-Location }
+}
+
+function Invoke-ArchivePullRequestMerge {
+    param([string]$PrUrl, [string]$Repo, [string]$Mode = "legacy")
+
+    $token = [string](Get-ToolConfig).githubToken
+    $reference = Parse-GitHubPullRequestReference -PrReference $PrUrl
+    if (-not $reference) { throw "Cannot resolve archive PR reference '$PrUrl'." }
+    if (-not [string]::IsNullOrWhiteSpace($token)) {
+        $uri = "https://api.github.com/repos/$($reference.repo)/pulls/$($reference.number)/merge"
+        $payload = @{ merge_method = "squash"; commit_title = "opsxj: archive" }
+        $result = Invoke-GitHubApi -Method "Put" -Uri $uri -Token $token -Body $payload
+        if (-not [bool]$result.merged) { throw "GitHub did not merge archive PR '$PrUrl'." }
+        return $true
+    }
+    Invoke-Gh -CliArgs @("pr", "merge", $PrUrl, "--squash", "--delete-branch") | Out-Null
+    return $true
+}
+
+function Test-ArchivePresentOnRemoteMain {
+    param([string]$RepoRoot, [string]$RemoteName, [string]$BaseBranch, [string]$ChangeName)
+
+    if ($env:OPSXJ_TEST_SKIP_REMOTE_FETCH -ne "1") {
+        Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("fetch", $RemoteName, $BaseBranch) | Out-Null
+    }
+    $tree = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("ls-tree", "-r", "--name-only", "$RemoteName/$BaseBranch")
+    $archiveMatch = $tree -split "`r?`n" | Where-Object { $_ -match "^openspec/(changes/archive|archive)/.*$([regex]::Escape($ChangeName))" } | Select-Object -First 1
+    $active = $tree -split "`r?`n" | Where-Object { $_ -match "^openspec/changes/$([regex]::Escape($ChangeName))(/|$)" } | Select-Object -First 1
+    return [pscustomobject]@{ archived = -not [string]::IsNullOrWhiteSpace($archiveMatch); active = -not [string]::IsNullOrWhiteSpace($active); path = [string]$archiveMatch }
+}
+
 function Invoke-OrchestrateArchive {
     param(
         [string]$RepoRoot,
@@ -6421,98 +6652,101 @@ function Invoke-OrchestrateArchive {
         [switch]$NoValidate,
         [switch]$SkipJira,
         [switch]$ForceIncompleteTasks,
+        [switch]$AutoMerge,
+        [switch]$Finalize,
+        [switch]$TemporaryPublicRepos,
         [string]$Mode = "legacy"
     )
 
-    if ((Split-Path -Leaf $RepoRoot) -ne "DocuArchiCore") {
-        throw "opsxj:orchestrate:archive must run from the DocuArchiCore orchestrator repository."
-    }
+    if ((Split-Path -Leaf $RepoRoot) -ne "DocuArchiCore") { throw "opsxj:orchestrate:archive must run from the DocuArchiCore orchestrator repository." }
+    if ($NoValidate -or $SkipJira) { throw "Policy enforced: -NoValidate and -SkipJira are not allowed in opsxj:orchestrate:archive." }
 
-    if ($NoValidate) {
-        throw "Policy enforced: -NoValidate is not allowed in opsxj:orchestrate:archive."
-    }
-    if ($SkipJira) {
-        throw "Policy enforced: -SkipJira is not allowed in opsxj:orchestrate:archive."
-    }
-
-    $timing = New-OpsxjTimingContext
-    $phaseStarted = [datetime]::UtcNow
-    $issueKey = if ($IssueOrChange -match "^[A-Za-z]+-\d+$") { $IssueOrChange.ToUpperInvariant() } else { $null }
-    $changeName = $IssueOrChange
-    if ($IssueOrChange -match "^[A-Za-z]+-\d+$") {
-        $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $IssueOrChange.ToUpperInvariant()
-    }
-    if (-not $issueKey) {
-        $issueKey = Get-IssueKeyFromChangeName -ChangeName $changeName
-    }
-    Ensure-ArchiveWorkingBranch -RepoRoot $RepoRoot -ChangeName $changeName
-    Assert-TasksCompletedForFlow -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:orchestrate:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
-    Assert-OpenSpecReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:orchestrate:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
-    Assert-PrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -Stage "archive" | Out-Null
-    Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issueKey -FlowName "opsxj:orchestrate:archive" -GuardMode "strict" -Required -Mode $Mode | Out-Null
-    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_archive_start" -Status "ok" -Message "Orchestrated archive flow started." -Data @{ change = $changeName } -Mode $Mode
-    Add-OpsxjTimingPhase -Timing $timing -Name "preflightMs" -StartedUtc $phaseStarted
-
+    $issueKey = if ($IssueOrChange -match "^[A-Za-z]+-\d+$") { $IssueOrChange.ToUpperInvariant() } else { Get-IssueKeyFromChangeName -ChangeName $IssueOrChange }
+    $changeName = if ($IssueOrChange -match "^[A-Za-z]+-\d+$") { Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $issueKey } else { $IssueOrChange }
+    $snapshot = Get-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot
+    $visibilitySnapshot = $null
     try {
+        if ($TemporaryPublicRepos) {
+            $visibilityRepos = @(Resolve-TemporaryPublicRepoNames -RepoRoot $RepoRoot -ChangeName $changeName)
+            if ($visibilityRepos.Count -gt 0) {
+                $visibilitySnapshot = Get-RepositoryVisibilitySnapshot -Repos $visibilityRepos
+                foreach ($repo in $visibilitySnapshot.Keys) {
+                    Invoke-Gh -CliArgs @("repo", "edit", $repo, "--visibility", "public", "--accept-visibility-change-consequences") | Out-Null
+                }
+            }
+        }
+        $readyRepos = @(Assert-OrchestratedReposReadyForArchive -RepoRoot $RepoRoot -ChangeName $changeName)
+        $archiveWorktree = New-OrchestratedArchiveWorktree -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeName $changeName
+        $archivePrepared = $false
         try {
-            $phaseStarted = [datetime]::UtcNow
-            $readyRepos = @(Assert-OrchestratedReposReadyForArchive -RepoRoot $RepoRoot -ChangeName $changeName)
-            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_merge_validation" -Status "ok" -Message "All orchestrated repos validated as merged." -Data @{ change = $changeName; repos = @($readyRepos) } -Mode $Mode
-            Add-OpsxjTimingPhase -Timing $timing -Name "mergeMs" -StartedUtc $phaseStarted
-        }
-        catch {
-            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_merge_validation" -Status "error" -Message "Orchestrated merge validation failed." -Data @{ change = $changeName; error = $_.Exception.Message } -Mode $Mode
-            throw
-        }
-
-        $phaseStarted = [datetime]::UtcNow
-        $preCleanup = Remove-OrchestratedIssueArtifacts -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeName $changeName
-        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_cleanup_pre" -Status "ok" -Message "Pre-archive orchestrated artifacts cleanup executed after preflight validation." -Data $preCleanup -Mode $Mode
-        Add-OpsxjTimingPhase -Timing $timing -Name "cleanupPreMs" -StartedUtc $phaseStarted
-
-        $repoUpdates = @{}
-        foreach ($repo in $readyRepos) {
-            $repoUpdates[[string]$repo.repo] = @{
-                impact = "yes"
-                impactType = [string]$repo.impactType
-                opsArchive = "done"
-                status = "archived"
+            Assert-TasksCompletedForFlow -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:orchestrate:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
+            Assert-OpenSpecReviewGate -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:orchestrate:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
+            Assert-PrCompositionStrategy -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -Stage "archive" | Out-Null
+            Invoke-WorkspaceGuardGate -RepoRoot $archiveWorktree.worktreePath -IssueKey $issueKey -FlowName "opsxj:orchestrate:archive" -GuardMode "strict" -Required -Mode $Mode | Out-Null
+            $repoUpdates = @{}
+            foreach ($repo in $readyRepos) { $repoUpdates[[string]$repo.repo] = @{ impact = "yes"; impactType = [string]$repo.impactType; opsArchive = "done"; status = "archived" } }
+            $syncPath = Get-ChangeSyncPath -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName
+            Update-SyncRows -SyncPath $syncPath -RepoUpdates $repoUpdates | Out-Null
+            $activeArchivePath = Join-Path $archiveWorktree.worktreePath "openspec\changes\$changeName"
+            $existingArchivePath = Get-ArchivedChangeDirectory -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName
+            if (Test-Path -LiteralPath $activeArchivePath) {
+                Invoke-OpenSpec -RepoRoot $archiveWorktree.worktreePath -CliArgs @("validate", $changeName)
+                Invoke-OpenSpec -RepoRoot $archiveWorktree.worktreePath -CliArgs @("archive", $changeName, "-y")
             }
-        }
-
-        $syncPath = Get-ChangeSyncPath -RepoRoot $RepoRoot -ChangeName $changeName
-        $syncChanged = Update-SyncRows -SyncPath $syncPath -RepoUpdates $repoUpdates
-        if ($syncChanged) {
-            $activeChangePath = Join-Path $RepoRoot "openspec\changes\$changeName"
-            if (Test-Path -LiteralPath $activeChangePath) {
-                Invoke-OpenSpec -RepoRoot $RepoRoot -CliArgs @("validate", $changeName)
+            elseif ($existingArchivePath) {
+                Write-Output "Archive already prepared in the dedicated worktree; reusing it idempotently."
             }
-            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_sync_update" -Status "ok" -Message "sync.md updated before archive." -Data @{ change = $changeName } -Mode $Mode
-        }
-
-        $phaseStarted = [datetime]::UtcNow
-        Invoke-Archive -RepoRoot $RepoRoot -IssueOrChange $changeName -Yes:$Yes -SkipSpecs:$SkipSpecs -NoValidate:$NoValidate -SkipJira:$SkipJira -ForceIncompleteTasks:$ForceIncompleteTasks -Mode $Mode
-        Add-OpsxjTimingPhase -Timing $timing -Name "archiveMs" -StartedUtc $phaseStarted
-
-        if (Test-IsArchiveCloseoutPrEnabled) {
-            $phaseStarted = [datetime]::UtcNow
-            $finalizeResult = Finalize-OrchestratorArchiveToMain -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode
-            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_archive_finalize_main" -Status "ok" -Message "Archive closeout to main evaluated." -Data $finalizeResult -Mode $Mode
-            if ([bool]$finalizeResult.finalized) {
-                Write-Output ("Archive closeout merged into main: {0}" -f [string]$finalizeResult.url)
+            else {
+                throw "Archive worktree does not contain the active change or a prior archive."
             }
-            Add-OpsxjTimingPhase -Timing $timing -Name "finalizeMs" -StartedUtc $phaseStarted
+            Push-Location $archiveWorktree.worktreePath
+            try {
+                $archivePaths = @("openspec/changes")
+                if (Test-Path -LiteralPath "openspec/archive") { $archivePaths += "openspec/archive" }
+                if (Test-Path -LiteralPath "openspec/specs") { $archivePaths += "openspec/specs" }
+                $staged = Ensure-CommitForPaths -Paths $archivePaths -CommitMessage "opsxj: archive $changeName"
+            }
+            finally { Pop-Location }
+            if (-not $staged -and -not $archiveWorktree.reused) { throw "Archive worktree produced no commit." }
+            Push-Location $archiveWorktree.worktreePath
+            try {
+                if ($env:OPSXJ_TEST_SKIP_GIT_PUSH -ne "1") { Invoke-Git -CliArgs @("push", "--set-upstream", $archiveWorktree.remoteName, $archiveWorktree.branch) | Out-Null }
+            }
+            finally { Pop-Location }
+            $pr = Ensure-ArchivePullRequest -WorktreePath $archiveWorktree.worktreePath -Branch $archiveWorktree.branch -BaseBranch $archiveWorktree.baseBranch -IssueKey $issueKey -ChangeName $changeName -Mode $Mode
+            Write-Output ("Archive PR: {0}" -f [string]$pr.url)
+            $archivePrepared = $true
+            $shouldFinalize = [bool]$AutoMerge -or [bool]$Finalize
+            if (-not $shouldFinalize) {
+                Write-Output "Archive state: archive_pr_pending"
+                Write-Output "Next action: rerun with -AutoMerge (or -Finalize) after required CI checks pass."
+                return
+            }
+            if ($env:OPSXJ_TEST_SKIP_GIT_PUSH -eq "1") { throw "Cannot finalize archive while OPSXJ_TEST_SKIP_GIT_PUSH=1; remote merge verification is required." }
+            Invoke-ArchivePullRequestMerge -PrUrl ([string]$pr.url) -Repo ([string](Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot).githubRepo) -Mode $Mode | Out-Null
+            $remoteState = Test-ArchivePresentOnRemoteMain -RepoRoot $RepoRoot -RemoteName $archiveWorktree.remoteName -BaseBranch $archiveWorktree.baseBranch -ChangeName $changeName
+            if (-not $remoteState.archived -or $remoteState.active) { throw "Remote archive verification failed: origin/$($archiveWorktree.baseBranch) is not in a completed archive state." }
+            $issue = Get-JiraIssueData -IssueKey $issueKey
+            Assert-IssueHasText -Issue $issue
+            $doneState = Set-JiraIssueToDone -IssueKey $issueKey
+            Write-Output ("Jira issue transitioned: {0} -> {1}" -f $issueKey, $doneState)
+            Write-Output "Archive state: completed"
+            Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("worktree", "remove", "--force", $archiveWorktree.worktreePath) -IgnoreExitCode | Out-Null
+            Remove-ItemIfExists -Path $archiveWorktree.metadataPath | Out-Null
         }
-        else {
-            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issueKey -Step "orchestrate_archive_finalize_main" -Status "skipped" -Message "Archive closeout PR disabled by default to avoid reopening already archived changes." -Data @{ enabled = $false } -Mode $Mode
+        finally {
+            if (-not $archivePrepared) {
+                Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("worktree", "remove", "--force", $archiveWorktree.worktreePath) -IgnoreExitCode | Out-Null
+                Remove-ItemIfExists -Path $archiveWorktree.metadataPath | Out-Null
+            }
+            Assert-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot -Snapshot $snapshot | Out-Null
         }
     }
     finally {
-        Complete-OpsxjTiming -Timing $timing -RepoRoot $RepoRoot -IssueKey $issueKey -FlowName "opsxj:orchestrate:archive" -Mode $Mode
-        $phaseStarted = [datetime]::UtcNow
-        $postCleanup = Remove-OrchestratedIssueArtifacts -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeName $changeName
-        Add-OpsxjTimingPhase -Timing $timing -Name "cleanupMs" -StartedUtc $phaseStarted
-        Write-Output ("Orchestrated cleanup completed: worktrees={0}, metadata={1}, logs={2}, locks={3}" -f $postCleanup.worktreesRemoved, $postCleanup.metadataRemoved, $postCleanup.logsRemoved, $postCleanup.locksRemoved)
+        if ($null -ne $visibilitySnapshot) {
+            Set-RepositoryVisibilityExact -Snapshot $visibilitySnapshot
+        }
+        Assert-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot -Snapshot $snapshot | Out-Null
     }
 }
 
@@ -7380,7 +7614,7 @@ try {
         Invoke-Archive -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Yes:$Yes -SkipSpecs:$SkipSpecs -NoValidate:$NoValidate -SkipJira:$SkipJira -ForceIncompleteTasks:$ForceIncompleteTasks -Mode $executionMode
     }
     elseif ($Command -eq "orchestrate:archive") {
-        Invoke-OrchestrateArchive -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Yes:$Yes -SkipSpecs:$SkipSpecs -NoValidate:$NoValidate -SkipJira:$SkipJira -ForceIncompleteTasks:$ForceIncompleteTasks -Mode $executionMode
+        Invoke-OrchestrateArchive -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Yes:$Yes -SkipSpecs:$SkipSpecs -NoValidate:$NoValidate -SkipJira:$SkipJira -ForceIncompleteTasks:$ForceIncompleteTasks -AutoMerge:$AutoMerge -Finalize:$Finalize -TemporaryPublicRepos:$TemporaryPublicRepos -Mode $executionMode
     }
     elseif ($Command -eq "jira-done") {
         Invoke-JiraDone -IssueKey $IssueOrChange
