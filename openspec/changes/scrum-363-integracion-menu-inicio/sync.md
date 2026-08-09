@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-363`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | integración del endpoint y errores sanitizados | done | https://github.com/miguelurueta/DocuArchi.Api/pull/201 | pending | published |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/486 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contrato interno de resolución de menú | done | https://github.com/miguelurueta/MiApp.DTOs/pull/145 | pending | published |
+| MiApp.Services | yes | implementation_required | resolución declarativa y filtro jerárquico | done | https://github.com/miguelurueta/MiApp.Services/pull/260 | pending | published |
+| MiApp.Repository | yes | implementation_required | consultas batch adm_menu_permiso/adm_permiso | done | https://github.com/miguelurueta/MiApp.Repository/pull/156 | pending | published |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule

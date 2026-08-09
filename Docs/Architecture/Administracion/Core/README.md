@@ -188,3 +188,29 @@ manualmente con evidencia, el codigo lo consume sin modificarlo, los permisos ef
 al JWT, el menu y React aplican visibilidad/navegacion coherentes y cada API mantiene su propia
 autorizacion. La existencia aislada de tablas, codigo o pruebas mockeadas no demuestra seguridad,
 compatibilidad legacy, aislamiento ni extensibilidad real.
+
+## SCRUM-363 — Integración del menú de inicio
+
+La implementación de BE-03 mantiene sin cambios la respuesta de `POST /api/Menu/inicioMenu`
+(`AppResponses<object>` con `data` como `List<RaMenuPrincipalDto>`). Después del filtrado legacy,
+`MenuL` resuelve en lote las asociaciones activas de `adm_menu_permiso` y los códigos activos de
+`adm_permiso`, y cruza esos requisitos con los claims `perm` del JWT.
+
+La semántica es OR por nodo: basta un permiso requerido. Los nodos protegidos se conservan cuando
+ellos o un descendiente autorizado son visibles; los contenedores administrativos vacíos se eliminan.
+Los nodos no asociados conservan el comportamiento legacy. La consulta usa dos lecturas batched y no
+realiza N+1 por nodo. Si las tablas no están disponibles o son incompatibles, el resultado es fail
+closed para `TIpoModulo = 'ADM'`, con log técnico y respuesta sanitizada; no se ejecuta DDL, seed ni
+autorreparación.
+
+Validación ejecutada en SCRUM-363:
+
+| Capa | Comando | Resultado |
+|---|---|---|
+| DTOs | `dotnet build MiApp.DTOs.csproj --no-restore` | PASS, 0 errores |
+| Repository | `dotnet build MiApp.Repository.csproj --no-restore` | PASS, 0 errores |
+| Services | `dotnet build MiApp.Services.csproj --no-restore` | PASS, 0 errores |
+| API | `dotnet build DocuArchi.Api.csproj --no-restore` | PASS, 0 errores |
+
+La prueba E2E con JWT real, conteo de consultas y evidencia DBA queda condicionada al ambiente con
+RBAC provisionado externamente; no se sustituye por mocks ni se altera el esquema desde la aplicación.
