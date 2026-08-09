@@ -6682,7 +6682,10 @@ function Invoke-OrchestrateArchive {
             Assert-TasksCompletedForFlow -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:orchestrate:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
             Assert-OpenSpecReviewGate -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:orchestrate:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
             Assert-PrCompositionStrategy -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -Stage "archive" | Out-Null
-            Invoke-WorkspaceGuardGate -RepoRoot $archiveWorktree.worktreePath -IssueKey $issueKey -FlowName "opsxj:orchestrate:archive" -GuardMode "strict" -Required -Mode $Mode | Out-Null
+            # The guard validates the workspace catalog from the coordinator root; running it
+            # against the isolated worktree would reinterpret the parent workspace and report
+            # every satellite repository as missing.
+            Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issueKey -FlowName "opsxj:orchestrate:archive" -GuardMode "strict" -Required -Mode $Mode | Out-Null
             $repoUpdates = @{}
             foreach ($repo in $readyRepos) { $repoUpdates[[string]$repo.repo] = @{ impact = "yes"; impactType = [string]$repo.impactType; opsArchive = "done"; status = "archived" } }
             $syncPath = Get-ChangeSyncPath -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName
