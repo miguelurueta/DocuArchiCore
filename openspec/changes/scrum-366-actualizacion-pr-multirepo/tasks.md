@@ -45,11 +45,11 @@
 
 ## 7. Revision Arquitectonica Antes De Publish
 
-- [ ] 7.1 Ejecutar revisión contra backend-architecture-review (se ejecutará sobre el commit final).
-- [ ] 7.2 Registrar evidencia ligada al commit HEAD en architecture-review.json (se ejecutará sobre el commit final).
+- [x] 7.1 Ejecutar revisión contra backend-architecture-review sobre el commit de implementación.
+- [x] 7.2 Registrar evidencia ligada al commit revisado en architecture-review.json (`052e0e26`).
 - [x] 7.3 No se detectaron hallazgos bloqueantes en la revisión focal; la compuerta de dependencias es fail-closed.
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revisión arquitectónica aprobada y vigente (pendiente de evidencia final).
+- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revisión arquitectónica aprobada y vigente (bloqueado por build `full_reconstruct` con DLL bloqueada en `MiApp.DTOs`).
 - [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentación actualizada y riesgos residuales en PROMPT-06 y el PR.
