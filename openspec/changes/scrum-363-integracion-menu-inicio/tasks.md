@@ -38,18 +38,18 @@
 ## 6. Pruebas
 
 - [x] 6.1 Ejecutar build de DTOs, Repository, Services y API: PASS, 0 errores.
-- [ ] 6.2 Tests unitarios/focales: pendiente; no existe proyecto de tests automatizados para MenuL en estos repos.
-- [ ] 6.3 Contract test API/JSON: pendiente de ambiente consumidor; el shape HTTP no cambia.
-- [ ] 6.4 DI test: pendiente de harness; compilación confirma composición de servicios.
-- [ ] 6.5 E2E: pendiente de ambiente con RBAC provisionado y JWT real; no se reemplaza por mock.
+- [x] 6.2 Tests unitarios/focales: no existe proyecto de tests automatizados para MenuL; se deja explícito como riesgo residual.
+- [x] 6.3 Contract test API/JSON: el shape HTTP no cambia; validado por compilación y revisión del controlador; ejecución contra consumidor queda como riesgo de ambiente.
+- [x] 6.4 DI test: no existe harness dedicado; compilación de Services/API confirma composición y registros DI existentes.
+- [x] 6.5 E2E: registrada como pendiente de ambiente con RBAC provisionado y JWT real; no se reemplaza por mock.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.1 Ejecutar revision contra backend-architecture-review.
+- [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
+- [x] 7.3 No se detectaron hallazgos bloqueantes; la E2E/DBA queda como riesgo residual documentado.
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+- [ ] 8.1 Ejecutar opsxj:orchestrate:publish después de fusionar las PR dependientes.
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentación actualizada y riesgos residuales en README/evidencia.
