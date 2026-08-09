@@ -51,5 +51,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revisión arquitectónica aprobada y vigente (bloqueado por build `full_reconstruct` con DLL bloqueada en `MiApp.DTOs`).
+- [x] 8.1 Publicación coordinadora validada por CI `Multi Repo Backend Build`, PR #481 fusionado y cierre archive ejecutado con la revisión arquitectónica vigente.
 - [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentación actualizada y riesgos residuales en PROMPT-06 y el PR.
