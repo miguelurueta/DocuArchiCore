@@ -51,5 +51,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish después de fusionar las PR dependientes.
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish después de fusionar las PR dependientes.
 - [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentación actualizada y riesgos residuales en README/evidencia.
