@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-368",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-10T18:32:00.0000000Z",
+  "reviewedAtUtc": "2026-08-10T20:03:51.9682858Z",
   "reviewedBy": "Codex",
-  "commitSha": "b43897aa94cbbf7ecb46c9a44762106f709431fb",
+  "commitSha": "299b789ec33dbddb735fb178735fa9860b47320c",
   "workingTreeStatus": "clean",
   "status": "passed",
   "requiredE2E": false,
@@ -54,6 +54,11 @@
       "type": "documentation",
       "path": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/",
       "result": "Contrato, integración frontend, riesgos, observabilidad y diagramas documentados; documentación existente actualizada."
+    },
+    {
+      "type": "integration",
+      "path": "openspec/changes/scrum-368-fix-contrato-lista-documentos-radicados/sync.md",
+      "result": "Los PRs de DTOs #146, Services #261 y API #202 están fusionados en el orden DTOs -> Services -> API; la trazabilidad del coordinador registra esos estados."
     }
   ],
   "commands": [
@@ -71,6 +76,11 @@
       "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados",
       "result": "passed",
       "notes": "Documentación técnica validada."
+    },
+    {
+      "command": "gh pr view 146/261/202 --json state,mergedAt,mergeCommit",
+      "result": "passed",
+      "notes": "DTOs, Services y API fusionados con los commits b3e87117, 24084520 y fe07304a respectivamente."
     }
   ],
   "findings": [],
