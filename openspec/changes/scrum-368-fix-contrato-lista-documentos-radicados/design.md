@@ -10,6 +10,10 @@
 - openspec/context/OPSXJ_BACKEND_RULES.md
 - Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
 
+## Decision: SourceModule supplied by frontend
+
+El frontend enviará `SourceModule` en el body del `POST query`. El service lo recorta y normaliza con `DeleteSourceModuleCatalog.TryNormalize`; solamente el valor normalizado se propaga a la fila. El valor sigue siendo contexto de UI, no autorización: el DELETE existente vuelve a validar sus tres parámetros, permisos, ownership y reglas de negocio. Si falta o es inválido, la consulta conserva sus resultados con `CanDelete=false` y no entrega una acción de borrado operable.
+
 ## Problem Statement
 
 PROMPT-03 — Corregir contrato de eliminación en ListaDocumentosRadicados ROL ESPERADO Actúa como arquitecto e implementador backend .NET del ecosistema DocuArchi. Debes ejecutar una corrección compatible, mínima y verificable del contrato de ListaDocumentosRadicados , respetando la separación Controller -> Service -> Repository , las convenciones existentes y el contrato de eliminación documental. No avances con supuestos funcionales sobre el origen del documento. Si después del discovery no existe una fuente confiable para resolver SourceModule , conserva la consulta de documentos, pero deja la eliminación no disponible para esas filas y documenta la decisión. CONTEXTO El endpoint existente: POST /api/GestorDocumental/Documentos/ListaDocumentosRadicados/query devuelve para cada documento Meta.DocumentId , pero no entrega el contrato que necesita el frontend para ejecutar la eliminación real. El endpoint existente de eliminación exige: DELETE /api/gestor-documental/eliminar-documento/{idAlmacen}?nombreGabinete={nombreGabinete}&sourceModule={sourceModule} La fila ya contiene un ID proveniente de la tabla de gabinete. En esta consulta, el mismo ID se usa para relacionar ra_anexos_respuesta.id_imagen_gabinete ; por ello se debe exponer explícitamente como IdAlmacen sin retirar DocumentId . El método POST .../ListaDocumentosRadicados/action hoy puede responder Operation=deleted para eliminar_item sin ejecutar el caso de uso de eliminación. Ese resultado es incorrecto y no puede mantenerse. OBJETIVO Actualizar el contrato de respuesta de POST /api/GestorDocumental/Documentos/ListaDocumentosRadicados/query para que cada fila habilitada para eliminación entregue, de forma consistente y segura: {
@@ -77,7 +81,7 @@ Diagramas/04-Clases.md 04-Funciones.md debe describir funciones, parámetros, re
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Allowed values:
 - docs_only
@@ -86,12 +90,15 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/490
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO aditivo compila contra main |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.DTOs | normalización y contrato compilan contra el DTO publicado |
+| 3 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | controller compila contra el contrato y service publicados |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Services, DocuArchi.Api | reconstrucción completa y pruebas focales sin éxito ficticio en eliminar_item |

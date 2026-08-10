@@ -8,6 +8,7 @@ using MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia;
 using MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using MiApp.Services.Service.Workflow.BandejaCorrespondencia;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Xunit;
@@ -53,6 +54,46 @@ public sealed class ListaDocumentosRadicadosContractRegressionTests
         var request = new ListaDocumentosRadicadosTreeQueryRequestDto();
 
         Assert.Equal("documentsOnly", request.DocumentRelationScope);
+    }
+
+    [Fact]
+    public void ListaDocumentosRadicados_Request_AceptaSourceModuleExplicitoDelFrontend()
+    {
+        var request = new ListaDocumentosRadicadosTreeQueryRequestDto
+        {
+            SourceModule = "GD_PRODUCCION"
+        };
+
+        Assert.Equal("GD_PRODUCCION", request.SourceModule);
+    }
+
+    [Fact]
+    public async Task ListaDocumentosRadicados_Query_CuandoServicioLanza_SanitizaElContratoDeError()
+    {
+        var claims = BuildClaimService("DA", "10");
+        var service = new Mock<IListaDocumentosRadicadoService>();
+        service
+            .Setup(s => s.SolicitaListaDocumentosRadicadosTreeAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), 10, "DA"))
+            .ThrowsAsync(new InvalidOperationException("C:\\secretos\\connection-string"));
+
+        var controller = new ListaDocumentosRadicadoController(claims.Object, service.Object)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext { TraceIdentifier = "scrum-368-query-error" }
+            }
+        };
+
+        var result = await controller.Query(new ListaDocumentosRadicadosTreeQueryRequestDto());
+
+        var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<object>>(badRequest.Value);
+        Assert.False(payload.success);
+        Assert.Equal("scrum-368-query-error", payload.meta?.RequestId);
+        var error = Assert.IsType<MiApp.DTOs.DTOs.Errors.AppError>(payload.errors![0]);
+        Assert.Equal("GD_LISTA_DOCUMENTOS_QUERY_UNEXPECTED", error.Code);
+        Assert.Equal("No fue posible consultar la lista de documentos", error.UserMessage);
+        Assert.False(error.Message.Contains("secretos", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]

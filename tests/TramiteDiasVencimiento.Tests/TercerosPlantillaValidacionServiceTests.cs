@@ -713,6 +713,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
                 null,
+                null,
 
                 "req-359-homonimia"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
@@ -763,6 +764,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyDictionary<string, object?>>(),
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
+                null,
                 null,
 
                 "req-359-confirmada"))
@@ -844,6 +846,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
                 null,
+                null,
 
                 "req-359-confirmada-sin-candidatos"))
             .ReturnsAsync(TercerosDuplicidadEvaluacionResult.Duplicated(
@@ -900,6 +903,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyDictionary<string, object?>>(),
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
+                null,
                 null,
 
                 "req-359-confirmada-candidato-invalido"))
@@ -992,6 +996,7 @@ public sealed class TercerosPlantillaValidacionServiceTests
                 It.IsAny<IReadOnlyDictionary<string, object?>>(),
                 It.IsAny<IReadOnlyCollection<CAMPOS_PLANTILLA_VALIDACION_PQR>>(),
                 "DA",
+                null,
                 null,
 
                 "req-359-fuerte"))

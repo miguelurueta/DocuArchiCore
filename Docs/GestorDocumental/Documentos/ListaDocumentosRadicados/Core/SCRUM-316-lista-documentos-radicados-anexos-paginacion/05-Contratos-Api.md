@@ -9,6 +9,8 @@
 - Claims requeridos: `defaulalias`, `usuarioid`
 - Envelope: `AppResponses<object>`
 
+> Actualización SCRUM-368: el request también puede recibir `SourceModule` desde frontend. El contrato de eliminación por fila (`IdAlmacen`, `NombreGabinete`, `SourceModule`, `CanDelete`) está documentado en `../SCRUM-368-contrato-delete-lista-documentos-radicados/05-Contratos-Api.md`.
+
 ## Request JSON
 
 ```json
