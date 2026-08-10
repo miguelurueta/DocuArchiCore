@@ -46,10 +46,10 @@
 ## 7. Revision Arquitectonica Antes De Publish
 
 - [x] 7.1 Ejecutar revision contra backend-architecture-review. Veredicto: aprobado sin hallazgos bloqueantes.
-- [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json. Evidencia: commit exclusivo `7153c9f6` ligado al commit revisado `b43897aa`.
+- [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json. Evidencia final: commit exclusivo `f1d0d590` ligado al commit revisado `299b789e`; el CI de integración final pasó antes del merge de Core.
 - [x] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish. Se alineó el requestId HTTP y no quedaron hallazgos bloqueantes.
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+- [x] 8.1 Publicar la implementación con revisión arquitectónica aprobada y vigente. Se materializó en secuencia compatible mediante PRs #146 (DTOs), #261 (Services), #202 (API) y #490 (Core), todos fusionados tras CI PASS. El comando `orchestrate:publish` no se reejecuta tras esos merges porque reclasificaría repos ya integrados como `traceability_only` al no hallar diff pendiente.
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentación actualizada y riesgos residuales. Entrega: contrato, pruebas focales, Swagger y documentación; riesgo residual: frontend debe enviar `SourceModule` válido y la E2E requiere documento/gabinete efímero autorizado.
