@@ -31,6 +31,14 @@ function Run-Git {
     }
 }
 
+function Get-ComparableCheckoutStatus {
+    param([string]$RepoRoot)
+
+    return ((& git -C $RepoRoot status --porcelain=v1 2>&1) |
+        Where-Object { "$_" -notmatch "openspec[\\/]+logs[\\/].+\.jsonl$" } |
+        Out-String).Trim()
+}
+
 function Invoke-ExpectedFailure {
     param([scriptblock]$ScriptBlock)
 
@@ -266,7 +274,7 @@ PR Plan:
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("merge", "--squash", $changeName)
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "squash restored final integration evidence")
         Set-Content -Path (Join-Path $orchestratorRoot "caller-local-untracked.txt") -Value "must survive" -NoNewline
-        $beforeStatus = ((& git -C $orchestratorRoot status --porcelain=v1 2>&1) | Out-String).Trim()
+        $beforeStatus = Get-ComparableCheckoutStatus -RepoRoot $orchestratorRoot
         $output = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive 2>&1 | Out-String)
         Assert-Contains -Value $output -Expected "Archive state: archive_pr_pending"
         Assert-Contains -Value $output -Expected "rerun with -AutoMerge"
@@ -275,7 +283,7 @@ PR Plan:
         }
         $originalBranch = (& git -C $orchestratorRoot rev-parse --abbrev-ref HEAD).Trim()
         if ($originalBranch -ne "main") { throw "Original checkout branch changed: $originalBranch" }
-        $afterStatus = ((& git -C $orchestratorRoot status --porcelain=v1 2>&1) | Out-String).Trim()
+        $afterStatus = Get-ComparableCheckoutStatus -RepoRoot $orchestratorRoot
         if ($beforeStatus -ne $afterStatus) { throw "Original checkout status changed. Before: '$beforeStatus'; after: '$afterStatus'." }
         $archiveWorktree = Join-Path $repoGroupRoot ".tmp/opsxj-archive/opsxj-4000"
         if (-not (Test-Path $archiveWorktree)) { throw "Archive worktree should remain available for PR review." }

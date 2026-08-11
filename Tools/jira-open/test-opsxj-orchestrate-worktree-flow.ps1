@@ -284,7 +284,7 @@ try {
 
             Add-Content -Path (Join-Path $worktreePath "service.txt") -Value "`npublish-ready"
 
-            $publishWithDiff = (& $scriptPath orchestrate:publish OPSXJ-2000 -NonInteractive 2>&1 | Out-String)
+            $publishWithDiff = (& $scriptPath orchestrate:publish OPSXJ-2000 -NonInteractive -Resume 2>&1 | Out-String)
             Assert-Contains -Value $publishWithDiff -Expected "Satellite PR created [MiApp.Services]"
 
             $updatedMetadata = Get-Content -Path $metadataPath -Raw | ConvertFrom-Json

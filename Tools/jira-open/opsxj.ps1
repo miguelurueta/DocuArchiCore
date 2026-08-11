@@ -16,6 +16,7 @@ param(
     [switch]$ForceIncompleteTasks,
     [switch]$RequireValidationEvidence,
     [switch]$TemporaryPublicRepos,
+    [switch]$Resume,
     [switch]$AutoMerge,
     [switch]$Finalize,
     [string]$IssueKey,
@@ -2305,7 +2306,7 @@ function Get-EffectiveDirtyLines {
             -not ($line -match "openspec[\\/]+logs[\\/].+\.lock$")
         } | Where-Object {
             $line = $_.Trim()
-            -not ($line -match "^\?\?\s+openspec[\\/]+logs[\\/].+\.jsonl$")
+            -not ($line -match "openspec[\\/]+logs[\\/].+\.jsonl$")
         } | Where-Object {
             $line = $_.Trim()
             -not ($line -match "^\?\?\s+openspec[\\/]+logs[\\/]?$")
@@ -2592,7 +2593,9 @@ function Invoke-GitHubApi {
         [string]$Method,
         [string]$Uri,
         [object]$Body,
-        [string]$Token
+        [string]$Token,
+        [int]$TimeoutSec = 30,
+        [int]$MaxAttempts = 3
     )
 
     $headers = Get-GitHubApiHeaders -Token $Token
@@ -2602,26 +2605,36 @@ function Invoke-GitHubApi {
         Headers = $headers
         ErrorAction = "Stop"
     }
+    # The focused OPSXJ tests replace Invoke-RestMethod with a lightweight
+    # function. Do not pass cmdlet-only timeout parameters to that test seam.
+    $restCommand = Get-Command Invoke-RestMethod -ErrorAction Stop
+    if ($restCommand.CommandType -ne "Function") {
+        $request.TimeoutSec = $TimeoutSec
+    }
     if ($null -ne $Body) {
         $json = ($Body | ConvertTo-Json -Depth 10 -Compress)
         $request.Body = [System.Text.Encoding]::UTF8.GetBytes($json)
         $request.ContentType = "application/json; charset=utf-8"
     }
 
-    try {
-        return Invoke-RestMethod @request
-    }
-    catch {
-        $statusCode = ""
+    $attempt = 1
+    while ($attempt -le $MaxAttempts) {
         try {
-            if ($_.Exception.Response -and $_.Exception.Response.StatusCode) {
-                $statusCode = [int]$_.Exception.Response.StatusCode
-            }
+            return Invoke-RestMethod @request
         }
         catch {
-            $statusCode = ""
+            $statusCode = Get-HttpStatusCodeFromException -Exception $_.Exception
+            if ($null -eq $statusCode) { $statusCode = 0 }
+            $transient = Test-IsTransientNetworkFailure -StatusCode $statusCode -Message $_.Exception.Message
+            if ($transient -and $attempt -lt $MaxAttempts) {
+                Start-Sleep -Milliseconds ([int](500 * [math]::Pow(2, $attempt - 1)))
+                $attempt++
+                continue
+            }
+
+            $errorCode = if ($transient) { "OPSXJ_GITHUB_TRANSIENT" } else { "OPSXJ_GITHUB_REMOTE_FAILURE" }
+            throw "${errorCode}: GitHub request could not be completed (status: $statusCode). Next action: retry opsxj:orchestrate:publish -Resume after verifying GitHub availability."
         }
-        throw "GitHub API request failed (status: $statusCode, uri: $Uri). $($_.Exception.Message)"
     }
 }
 
@@ -3768,12 +3781,13 @@ function Write-OrchestrationStateAtomically {
     }
 
     $tempPath = Join-Path $directory (([System.IO.Path]::GetRandomFileName()) + ".tmp")
+    $backupPath = $tempPath + ".bak"
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     try {
         $json = $State | ConvertTo-Json -Depth 12
         [System.IO.File]::WriteAllText($tempPath, $json, $utf8NoBom)
         if (Test-Path -LiteralPath $StatePath) {
-            [System.IO.File]::Replace($tempPath, $StatePath, $null)
+            [System.IO.File]::Replace($tempPath, $StatePath, $backupPath, $true)
         }
         else {
             [System.IO.File]::Move($tempPath, $StatePath)
@@ -3782,6 +3796,9 @@ function Write-OrchestrationStateAtomically {
     finally {
         if (Test-Path -LiteralPath $tempPath) {
             Remove-Item -LiteralPath $tempPath -Force -ErrorAction SilentlyContinue
+        }
+        if (Test-Path -LiteralPath $backupPath) {
+            Remove-Item -LiteralPath $backupPath -Force -ErrorAction SilentlyContinue
         }
     }
 }
@@ -3950,7 +3967,7 @@ function New-OrchestrationStateFromPlan {
                 dependsOn = @($dependencies)
                 branch = $ChangeName
                 pr = [pscustomobject]@{ url = if ($hasPullRequest) { $prUrl } else { "n/a" }; number = Get-PullRequestNumberFromUrl -Url $prUrl; state = $prState }
-                validation = [pscustomobject]@{ mode = $validationMode; runId = ""; conclusion = "pending" }
+                validation = [pscustomobject]@{ mode = $validationMode; runId = ""; conclusion = "pending"; dependencySha = ""; lastCheckedAtUtc = ""; errorCode = ""; nextAction = "" }
                 merge = [pscustomobject]@{ sha = ""; mergedAtUtc = "" }
                 opsNew = $opsNew
                 opsArchive = $opsArchive
@@ -6072,6 +6089,544 @@ function Invoke-OrchestrateNew {
     }
 }
 
+function Ensure-OrchestrationResumeValidationShape {
+    param([object]$Repo)
+
+    if ($null -eq $Repo.validation) {
+        $Repo | Add-Member -MemberType NoteProperty -Name validation -Value ([pscustomobject]@{}) -Force
+    }
+    foreach ($property in @{
+            mode = "not_required"
+            runId = ""
+            conclusion = "pending"
+            dependencySha = ""
+            lastCheckedAtUtc = ""
+            errorCode = ""
+            nextAction = ""
+        }.GetEnumerator()) {
+        if ($null -eq $Repo.validation.PSObject.Properties[$property.Key]) {
+            $Repo.validation | Add-Member -MemberType NoteProperty -Name $property.Key -Value $property.Value
+        }
+    }
+}
+
+function Get-OrchestrationReposInDependencyOrder {
+    param([array]$Repos)
+
+    $byName = @{}
+    foreach ($repo in @($Repos)) {
+        $byName[([string]$repo.name).ToLowerInvariant()] = $repo
+    }
+
+    $remaining = New-Object System.Collections.Generic.List[object]
+    foreach ($repo in @($Repos)) { [void]$remaining.Add($repo) }
+    $ordered = New-Object System.Collections.Generic.List[object]
+    $completed = @{}
+    while ($remaining.Count -gt 0) {
+        $advanced = $false
+        foreach ($repo in @($remaining.ToArray())) {
+            $dependencies = @($repo.dependsOn | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })
+            $ready = $true
+            foreach ($dependency in $dependencies) {
+                $dependencyKey = ([string]$dependency).ToLowerInvariant()
+                if ($byName.ContainsKey($dependencyKey) -and -not $completed.ContainsKey($dependencyKey)) {
+                    $ready = $false
+                    break
+                }
+            }
+            if ($ready) {
+                [void]$ordered.Add($repo)
+                $completed[([string]$repo.name).ToLowerInvariant()] = $true
+                [void]$remaining.Remove($repo)
+                $advanced = $true
+            }
+        }
+        if (-not $advanced) {
+            $cycle = @($remaining | ForEach-Object { [string]$_.name }) -join ", "
+            throw "OPSXJ_DEPENDENCY_CYCLE: orchestration-state.json contains unresolved dependencies ($cycle). Next action: repair the PR Plan and regenerate the state."
+        }
+    }
+
+    return @($ordered.ToArray())
+}
+
+function Get-OrchestrationDependencyFingerprint {
+    param(
+        [object]$Repo,
+        [hashtable]$ReposByName
+    )
+
+    $parts = New-Object System.Collections.Generic.List[string]
+    foreach ($dependency in @($Repo.dependsOn | Sort-Object)) {
+        $key = ([string]$dependency).ToLowerInvariant()
+        if (-not $ReposByName.ContainsKey($key)) { continue }
+        $dependencyRepo = $ReposByName[$key]
+        $sha = [string]$dependencyRepo.merge.sha
+        if (-not [string]::IsNullOrWhiteSpace($sha)) {
+            [void]$parts.Add(("{0}={1}" -f [string]$dependencyRepo.name, $sha))
+        }
+    }
+    return (@($parts.ToArray() | Sort-Object) -join ";")
+}
+
+function Get-OrchestrationDependencyReadiness {
+    param(
+        [object]$Repo,
+        [hashtable]$ReposByName
+    )
+
+    $pending = New-Object System.Collections.Generic.List[string]
+    foreach ($dependency in @($Repo.dependsOn)) {
+        $key = ([string]$dependency).ToLowerInvariant()
+        if (-not $ReposByName.ContainsKey($key)) {
+            [void]$pending.Add(("{0}: missing from state" -f $dependency))
+            continue
+        }
+        $dependencyRepo = $ReposByName[$key]
+        $impactType = ([string]$dependencyRepo.impactType).ToLowerInvariant()
+        if ($impactType -in @("traceability_only", "no_code_change")) { continue }
+        if ([string]$dependencyRepo.pr.state -ne "merged" -or [string]::IsNullOrWhiteSpace([string]$dependencyRepo.merge.sha)) {
+            [void]$pending.Add(("{0}: {1}" -f [string]$dependencyRepo.name, [string]$dependencyRepo.pr.state))
+        }
+    }
+    return [pscustomobject]@{
+        ready = ($pending.Count -eq 0)
+        pending = @($pending.ToArray())
+    }
+}
+
+function Get-OrchestrationCheckRunId {
+    param([array]$Checks)
+
+    foreach ($check in @($Checks)) {
+        $detailsUrl = [string]$check.detailsUrl
+        if ($detailsUrl -match "/runs/(?<runId>\d+)") {
+            return [string]$Matches["runId"]
+        }
+    }
+    return ""
+}
+
+function Get-OrchestrationCheckSummary {
+    param([array]$Checks)
+
+    $items = @($Checks)
+    if ($items.Count -eq 0) {
+        return [pscustomobject]@{ outcome = "missing"; conclusion = "pending"; nextAction = "Wait for required GitHub checks before merging." }
+    }
+
+    $pending = @($items | Where-Object { ([string]$_.status).ToLowerInvariant() -ne "completed" -or [string]::IsNullOrWhiteSpace([string]$_.conclusion) })
+    if ($pending.Count -gt 0) {
+        return [pscustomobject]@{ outcome = "pending"; conclusion = "pending"; nextAction = "Wait for required GitHub checks to complete." }
+    }
+
+    $notSuccessful = @($items | Where-Object { ([string]$_.conclusion).ToLowerInvariant() -ne "success" })
+    if ($notSuccessful.Count -gt 0) {
+        return [pscustomobject]@{ outcome = "failed"; conclusion = "failed"; nextAction = "Repair or explicitly resolve failed/skipped required GitHub checks." }
+    }
+
+    return [pscustomobject]@{ outcome = "passed"; conclusion = "success"; nextAction = "PR is ready to merge." }
+}
+
+function Get-OrchestrationPullRequestRemoteSnapshot {
+    param(
+        [string]$PrReference,
+        [string]$Repo
+    )
+
+    if ([string]::IsNullOrWhiteSpace($PrReference) -or $PrReference.Trim().ToLowerInvariant() -in @("pending", "n/a", "na", "-")) {
+        return [pscustomobject]@{ exists = $false; remoteError = ""; errorCode = ""; state = "missing"; merged = $false; url = ""; number = $null; mergeSha = ""; mergedAtUtc = ""; headSha = ""; checks = @() }
+    }
+
+    try {
+        $reference = Parse-GitHubPullRequestReference -PrReference $PrReference
+        if ($null -eq $reference) {
+            throw "OPSXJ_PR_REFERENCE_INVALID: the persisted PR reference is invalid."
+        }
+        $repoRef = if (-not [string]::IsNullOrWhiteSpace([string]$reference.repo)) { [string]$reference.repo } else { $Repo }
+        if ([string]::IsNullOrWhiteSpace($repoRef)) {
+            throw "OPSXJ_PR_REFERENCE_INVALID: the persisted PR repository is missing."
+        }
+
+        $toolConfig = Get-ToolConfig
+        $githubToken = [string]$toolConfig.githubToken
+        $checks = @()
+        if (-not [string]::IsNullOrWhiteSpace($githubToken)) {
+            $pr = Invoke-GitHubApi -Method "Get" -Uri "https://api.github.com/repos/$repoRef/pulls/$($reference.number)" -Token $githubToken -Body $null
+            $headSha = [string]$pr.head.sha
+            if (-not [string]::IsNullOrWhiteSpace($headSha)) {
+                $checkResponse = Invoke-GitHubApi -Method "Get" -Uri "https://api.github.com/repos/$repoRef/commits/$headSha/check-runs?per_page=100" -Token $githubToken -Body $null
+                $checks = @($checkResponse.check_runs | ForEach-Object {
+                        [pscustomobject]@{
+                            name = [string]$_.name
+                            status = [string]$_.status
+                            conclusion = [string]$_.conclusion
+                            detailsUrl = [string]$_.details_url
+                        }
+                    })
+            }
+            return [pscustomobject]@{
+                exists = $true
+                remoteError = ""
+                errorCode = ""
+                state = [string]$pr.state
+                merged = ([bool]$pr.merged -or -not [string]::IsNullOrWhiteSpace([string]$pr.merged_at))
+                url = [string]$pr.html_url
+                number = [int]$reference.number
+                mergeSha = [string]$pr.merge_commit_sha
+                mergedAtUtc = [string]$pr.merged_at
+                headSha = $headSha
+                checks = @($checks)
+            }
+        }
+
+        $json = Invoke-Gh -CliArgs @("pr", "view", $PrReference, "--repo", $repoRef, "--json", "state,mergedAt,mergeCommit,headRefOid,statusCheckRollup,url")
+        $pr = $json | ConvertFrom-Json
+        $checks = @($pr.statusCheckRollup | ForEach-Object {
+                [pscustomobject]@{
+                    name = [string]$_.name
+                    status = [string]$_.status
+                    conclusion = [string]$_.conclusion
+                    detailsUrl = [string]$_.detailsUrl
+                }
+            })
+        return [pscustomobject]@{
+            exists = $true
+            remoteError = ""
+            errorCode = ""
+            state = [string]$pr.state
+            merged = (([string]$pr.state -eq "MERGED") -or -not [string]::IsNullOrWhiteSpace([string]$pr.mergedAt))
+            url = [string]$pr.url
+            number = [int]$reference.number
+            mergeSha = [string]$pr.mergeCommit.oid
+            mergedAtUtc = [string]$pr.mergedAt
+            headSha = [string]$pr.headRefOid
+            checks = @($checks)
+        }
+    }
+    catch {
+        $message = [string]$_.Exception.Message
+        $errorCode = if ($message -match "OPSXJ_[A-Z_]+") { $Matches[0] } else { "OPSXJ_GITHUB_REMOTE_FAILURE" }
+        return [pscustomobject]@{ exists = $false; remoteError = "GitHub reconciliation could not be completed."; errorCode = $errorCode; state = "unknown"; merged = $false; url = $PrReference; number = $null; mergeSha = ""; mergedAtUtc = ""; headSha = ""; checks = @() }
+    }
+}
+
+function Invoke-OrchestrationValidationRerun {
+    param(
+        [string]$Repo,
+        [string]$RunId
+    )
+
+    if ([string]::IsNullOrWhiteSpace($RunId)) {
+        throw "OPSXJ_VALIDATION_RERUN_UNAVAILABLE: no GitHub Actions run was found for the dependency update. Next action: trigger the required validation manually and re-run opsxj:orchestrate:publish -Resume."
+    }
+
+    $toolConfig = Get-ToolConfig
+    $githubToken = [string]$toolConfig.githubToken
+    if (-not [string]::IsNullOrWhiteSpace($githubToken)) {
+        Invoke-GitHubApi -Method "Post" -Uri "https://api.github.com/repos/$Repo/actions/runs/$RunId/rerun" -Token $githubToken -Body @{} | Out-Null
+        return
+    }
+
+    Invoke-Gh -CliArgs @("run", "rerun", $RunId, "--repo", $Repo) | Out-Null
+}
+
+function Invoke-OrchestrationAutoMerge {
+    param(
+        [string]$Repo,
+        [int]$PullRequestNumber,
+        [string]$PullRequestUrl
+    )
+
+    $toolConfig = Get-ToolConfig
+    $githubToken = [string]$toolConfig.githubToken
+    if (-not [string]::IsNullOrWhiteSpace($githubToken)) {
+        return (Invoke-GitHubApi -Method "Put" -Uri "https://api.github.com/repos/$Repo/pulls/$PullRequestNumber/merge" -Token $githubToken -Body @{ merge_method = "merge"; commit_title = "opsxj: publish resume" })
+    }
+
+    Invoke-Gh -CliArgs @("pr", "merge", $PullRequestUrl, "--repo", $Repo, "--merge", "--delete-branch=false") | Out-Null
+    return [pscustomobject]@{ merged = $true; sha = "" }
+}
+
+function Save-OrchestrationResumeProjection {
+    param(
+        [string]$StatePath,
+        [string]$SyncPath,
+        [object]$State
+    )
+
+    $State.updatedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+    Write-OrchestrationStateAtomically -StatePath $StatePath -State $State
+    return (Update-SyncFromOrchestrationState -SyncPath $SyncPath -State $State)
+}
+
+function Invoke-OrchestratePublishResume {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [switch]$ForceIncompleteTasks,
+        [switch]$RequireValidationEvidence,
+        [switch]$AutoMerge,
+        [string]$Mode = "legacy",
+        [ValidateSet("text", "json")]
+        [string]$Output = "text"
+    )
+
+    $timing = New-OpsxjTimingContext
+    $startedUtc = [datetime]::UtcNow
+    $issue = Get-JiraIssueData -IssueKey $IssueKey.ToUpperInvariant()
+    $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $issue.key
+    if ([string]::IsNullOrWhiteSpace($changeName)) {
+        throw "OPSXJ_STATE_NOT_FOUND: active change could not be resolved for '$IssueKey'. Next action: run opsxj:orchestrate:new first."
+    }
+
+    Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:publish" -GuardMode "strict" -ChangedOnly -Required -Mode $Mode | Out-Null
+    Assert-TasksCompletedForFlow -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish" -ForceIncompleteTasks:$ForceIncompleteTasks
+    Assert-OpenSpecReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish" -ForceIncompleteTasks:$ForceIncompleteTasks
+    Assert-ArchitectureReviewGate -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -FlowName "opsxj:orchestrate:publish"
+    $composition = Assert-PrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -Stage "publish"
+    if ($RequireValidationEvidence) {
+        Assert-ValidationEvidenceGate -RepoRoot $RepoRoot -IssueKey $issue.key -ChangeName $changeName -Composition $composition -Mode $Mode
+    }
+
+    $statePath = Get-OrchestrationStatePath -RepoRoot $RepoRoot -ChangeName $changeName
+    $syncPath = Join-Path $RepoRoot "openspec\changes\$changeName\sync.md"
+    $state = Read-OrchestrationState -StatePath $statePath
+    if ($null -eq $state) {
+        throw "OPSXJ_STATE_NOT_FOUND: '$statePath' is required for -Resume. Next action: run opsxj:orchestrate:new."
+    }
+    if ([string]$state.issueKey -ne [string]$issue.key -or [string]$state.changeName -ne $changeName) {
+        throw "OPSXJ_STATE_IDENTITY_INVALID: persisted state does not match '$($issue.key)/$changeName'. Next action: repair or regenerate orchestration-state.json."
+    }
+
+    $reposByName = @{}
+    foreach ($repo in @($state.repos)) {
+        Ensure-OrchestrationResumeValidationShape -Repo $repo
+        $reposByName[([string]$repo.name).ToLowerInvariant()] = $repo
+    }
+    $results = New-Object System.Collections.Generic.List[object]
+    $changesPersisted = $false
+    $autoMergeRejected = New-Object System.Collections.Generic.List[string]
+    $state.phase = "publishing"
+
+    try {
+        foreach ($repo in @(Get-OrchestrationReposInDependencyOrder -Repos @($state.repos))) {
+            $repoStartedUtc = [datetime]::UtcNow
+            $repoName = [string]$repo.name
+            $repoContext = $null
+            $changed = $false
+            $action = "tracked"
+            $errorCode = ""
+            $nextAction = ""
+            $impactType = ([string]$repo.impactType).ToLowerInvariant()
+            if ($impactType -eq "no_code_change") {
+                $repo.pr.state = "not_required"
+                $repo.status = "n_a"
+                $action = "not_required"
+            }
+            else {
+                try {
+                    $workspaceRoot = Get-OrchestratorWorkspaceRoot -RepoRoot $RepoRoot
+                    $targetRepoRoot = Resolve-RepoRootForCatalogName -WorkspaceRoot $workspaceRoot -RepoName $repoName
+                    $repoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $targetRepoRoot
+                }
+                catch {
+                    $repo.pr.state = "blocked"
+                    $repo.status = "blocked"
+                    $repo.validation.errorCode = "OPSXJ_REPO_CONTEXT_UNAVAILABLE"
+                    $repo.validation.nextAction = "Restore the configured repository checkout and retry -Resume."
+                    $changed = $true
+                    $action = "blocked"
+                    $errorCode = [string]$repo.validation.errorCode
+                    $nextAction = [string]$repo.validation.nextAction
+                }
+
+                if ($null -ne $repoContext) {
+                    $remote = Get-OrchestrationPullRequestRemoteSnapshot -PrReference ([string]$repo.pr.url) -Repo ([string]$repoContext.githubRepo)
+                    if (-not [string]::IsNullOrWhiteSpace([string]$remote.remoteError)) {
+                        $repo.pr.state = "blocked"
+                        $repo.status = "blocked"
+                        $repo.validation.errorCode = [string]$remote.errorCode
+                        $repo.validation.nextAction = "Retry -Resume after GitHub is available; do not recreate the PR."
+                        $changed = $true
+                        $action = "blocked"
+                        $errorCode = [string]$remote.errorCode
+                        $nextAction = [string]$repo.validation.nextAction
+                    }
+                    elseif ([bool]$remote.merged) {
+                        $repo.impact = "yes"
+                        $repo.impactType = "implementation_required"
+                        $repo.pr.url = [string]$remote.url
+                        $repo.pr.number = $remote.number
+                        $repo.pr.state = "merged"
+                        $repo.merge.sha = [string]$remote.mergeSha
+                        $repo.merge.mergedAtUtc = [string]$remote.mergedAtUtc
+                        $repo.validation.conclusion = "success"
+                        $repo.validation.errorCode = ""
+                        $repo.validation.nextAction = ""
+                        $repo.status = "merged"
+                        $changed = $true
+                        $action = "merged"
+                    }
+                    else {
+                        $dependency = Get-OrchestrationDependencyReadiness -Repo $repo -ReposByName $reposByName
+                        if (-not $dependency.ready) {
+                            $repo.pr.state = "waiting_dependencies"
+                            $repo.status = "waiting_dependencies"
+                            $repo.validation.nextAction = "Wait for: " + ($dependency.pending -join "; ")
+                            $repo.validation.errorCode = ""
+                            $changed = $true
+                            $action = "waiting_dependencies"
+                            $nextAction = [string]$repo.validation.nextAction
+                        }
+                        elseif ([bool]$remote.exists) {
+                            $repo.pr.url = [string]$remote.url
+                            $repo.pr.number = $remote.number
+                            $fingerprint = Get-OrchestrationDependencyFingerprint -Repo $repo -ReposByName $reposByName
+                            $runId = Get-OrchestrationCheckRunId -Checks @($remote.checks)
+                            if (-not [string]::IsNullOrWhiteSpace($fingerprint) -and $fingerprint -ne [string]$repo.validation.dependencySha) {
+                                try {
+                                    Invoke-OrchestrationValidationRerun -Repo ([string]$repoContext.githubRepo) -RunId $runId
+                                    $repo.validation.runId = $runId
+                                    $repo.validation.dependencySha = $fingerprint
+                                    $repo.validation.conclusion = "pending"
+                                    $repo.pr.state = "ci_pending"
+                                    $repo.status = "ci_pending"
+                                    $repo.validation.errorCode = ""
+                                    $repo.validation.nextAction = "CI was restarted for the newly merged dependency SHA."
+                                    $changed = $true
+                                    $action = "ci_rerun"
+                                    $nextAction = [string]$repo.validation.nextAction
+                                }
+                                catch {
+                                    $repo.pr.state = "blocked"
+                                    $repo.status = "blocked"
+                                    $repo.validation.errorCode = "OPSXJ_VALIDATION_RERUN_UNAVAILABLE"
+                                    $repo.validation.nextAction = "Trigger the required validation manually, then retry -Resume."
+                                    $changed = $true
+                                    $action = "blocked"
+                                    $errorCode = [string]$repo.validation.errorCode
+                                    $nextAction = [string]$repo.validation.nextAction
+                                }
+                            }
+                            else {
+                                $checkSummary = Get-OrchestrationCheckSummary -Checks @($remote.checks)
+                                $repo.validation.runId = $runId
+                                $repo.validation.conclusion = [string]$checkSummary.conclusion
+                                $repo.validation.lastCheckedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+                                $repo.validation.errorCode = ""
+                                $repo.validation.nextAction = [string]$checkSummary.nextAction
+                                if ($checkSummary.outcome -eq "passed") {
+                                    $repo.pr.state = "ready_to_merge"
+                                    $repo.status = "ready_to_merge"
+                                    $action = "ready_to_merge"
+                                    if ($AutoMerge) {
+                                        $merge = Invoke-OrchestrationAutoMerge -Repo ([string]$repoContext.githubRepo) -PullRequestNumber ([int]$repo.pr.number) -PullRequestUrl ([string]$repo.pr.url)
+                                        $repo.pr.state = "merged"
+                                        $repo.merge.sha = [string]$merge.sha
+                                        $repo.merge.mergedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+                                        $repo.status = "merged"
+                                        $action = "merged"
+                                    }
+                                }
+                                elseif ($checkSummary.outcome -eq "failed") {
+                                    $repo.pr.state = "ci_failed"
+                                    $repo.status = "ci_failed"
+                                    $action = "ci_failed"
+                                    if ($AutoMerge) { [void]$autoMergeRejected.Add($repoName) }
+                                }
+                                else {
+                                    $repo.pr.state = "ci_pending"
+                                    $repo.status = "ci_pending"
+                                    $action = "ci_pending"
+                                    if ($AutoMerge) { [void]$autoMergeRejected.Add($repoName) }
+                                }
+                                $changed = $true
+                                $nextAction = [string]$repo.validation.nextAction
+                            }
+                        }
+                        else {
+                            $publish = Invoke-OrchestratedRepoPublish -WorkspaceRoot (Get-OrchestratorWorkspaceRoot -RepoRoot $RepoRoot) -RepoName $repoName -ChangeName $changeName -Issue $issue -CoordinatorRepoRoot $RepoRoot -Mode $Mode
+                            if ([bool]$publish.published) {
+                                $repo.pr.url = [string]$publish.url
+                                $repo.pr.number = Get-PullRequestNumberFromUrl -Url ([string]$publish.url)
+                                $repo.pr.state = "pr_created"
+                                $repo.status = "in_review"
+                                $repo.opsNew = "done"
+                                $action = "pr_created"
+                                if ($Output -eq "text") {
+                                    $label = if ([bool]$publish.created) { "created" } else { "already exists" }
+                                    Write-Output ("Satellite PR {0} [{1}]: {2}" -f $label, $repoName, [string]$publish.url)
+                                }
+                            }
+                            else {
+                                # Only a node with no persisted PR, no merge and no real diff may
+                                # become traceability-only. A merged implementation never enters here.
+                                $repo.impactType = "traceability_only"
+                                $repo.reason = "sin PR, sin merge y sin diff real en publish resume"
+                                $repo.pr.url = "n/a"
+                                $repo.pr.number = $null
+                                $repo.pr.state = "not_required"
+                                $repo.status = "tracked"
+                                $repo.opsNew = "n/a"
+                                $action = "traceability_only"
+                            }
+                            $changed = $true
+                        }
+                    }
+                }
+            }
+
+            if ($changed) {
+                $syncChanged = Save-OrchestrationResumeProjection -StatePath $statePath -SyncPath $syncPath -State $state
+                $changesPersisted = $true
+                Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_resume_transition" -Status "ok" -Message "Persisted publish resume transition." -Data @{ flowRunId = [string]$state.flowRunId; repo = $repoName; pr = [string]$repo.pr.url; sha = [string]$repo.merge.sha; dependency = (Get-OrchestrationDependencyFingerprint -Repo $repo -ReposByName $reposByName); durationMs = [int](([datetime]::UtcNow - $repoStartedUtc).TotalMilliseconds); errorCode = $errorCode; metaStatus = [string]$repo.status; syncChanged = [bool]$syncChanged } -Mode $Mode
+            }
+            [void]$results.Add([pscustomobject]@{ repo = $repoName; action = $action; prState = [string]$repo.pr.state; pr = [string]$repo.pr.url; sha = [string]$repo.merge.sha; errorCode = $errorCode; nextAction = $nextAction })
+        }
+
+        if ($changesPersisted) {
+            Invoke-OpenSpec -RepoRoot $RepoRoot -CliArgs @("validate", $changeName)
+            Push-Location $RepoRoot
+            try {
+                $coordinatorRepoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
+                $commitMessage = "$($issue.key): reconcile resumable publish state"
+                $createdCommit = Ensure-CommitForChangeArtifacts -ChangeName $changeName -CommitMessage $commitMessage
+                if ($createdCommit -and $env:OPSXJ_TEST_SKIP_GIT_PUSH -ne "1") {
+                    Invoke-Git -CliArgs @("push", "--set-upstream", $coordinatorRepoContext.remoteName, $changeName) | Out-Null
+                }
+            }
+            finally {
+                Pop-Location
+            }
+        }
+
+        $pending = @($results | Where-Object { $_.prState -in @("waiting_dependencies", "ci_pending", "ci_failed", "blocked") })
+        $result = [pscustomobject]@{
+            issueKey = [string]$issue.key
+            changeName = $changeName
+            resume = $true
+            autoMerge = [bool]$AutoMerge
+            flowRunId = [string]$state.flowRunId
+            status = if ($autoMergeRejected.Count -gt 0) { "blocked" } elseif ($pending.Count -gt 0) { "pending" } else { "ready" }
+            nextAction = if ($autoMergeRejected.Count -gt 0) { "OPSXJ_AUTOMERGE_CHECKS_NOT_PASSED: wait for all required checks to pass before retrying -AutoMerge." } elseif ($pending.Count -gt 0) { "Resolve the reported dependency/CI state and run opsxj:orchestrate:publish -Resume." } else { "Merge ready PRs manually, or run -AutoMerge when explicitly authorized." }
+            repos = @($results.ToArray())
+            durationMs = [int](([datetime]::UtcNow - $startedUtc).TotalMilliseconds)
+        }
+        if ($Output -eq "json") {
+            $result | ConvertTo-Json -Depth 12
+        }
+        else {
+            Write-Output ("OPSXJ Publish Resume: {0} ({1})" -f $issue.key, $result.status)
+            $result | ConvertTo-Json -Depth 12
+        }
+        return $result
+    }
+    finally {
+        Complete-OpsxjTiming -Timing $timing -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:publish" -Mode $Mode
+    }
+}
+
 function Invoke-OrchestratePublish {
     param(
         [string]$RepoRoot,
@@ -6080,11 +6635,21 @@ function Invoke-OrchestratePublish {
         [switch]$ForceIncompleteTasks,
         [switch]$RequireValidationEvidence,
         [switch]$TemporaryPublicRepos,
+        [switch]$Resume,
+        [switch]$AutoMerge,
+        [ValidateSet("text", "json")]
+        [string]$Output = "text",
         [string]$Mode = "legacy"
     )
 
     if ((Split-Path -Leaf $RepoRoot) -ne "DocuArchiCore") {
         throw "opsxj:orchestrate:publish must run from the DocuArchiCore orchestrator repository."
+    }
+
+    # The historical no-flag path intentionally remains untouched for
+    # compatibility. Resume/AutoMerge use persisted remote reconciliation.
+    if ($Resume -or $AutoMerge) {
+        return (Invoke-OrchestratePublishResume -RepoRoot $RepoRoot -IssueKey $IssueKey -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -AutoMerge:$AutoMerge -Mode $Mode -Output $Output)
     }
 
     $timing = New-OpsxjTimingContext
@@ -6865,10 +7430,15 @@ function Invoke-Archive {
 function Get-ArchiveCheckoutSnapshot {
     param([string]$RepoRoot)
 
+    $rawStatus = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("status", "--porcelain=v1") -IgnoreExitCode
+    $statusLines = @()
+    if (-not [string]::IsNullOrWhiteSpace($rawStatus)) {
+        $statusLines = @($rawStatus -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+    }
     return [pscustomobject]@{
         branch = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "--abbrev-ref", "HEAD")
         head = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "HEAD")
-        status = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("status", "--porcelain=v1") -IgnoreExitCode
+        status = (@(Get-EffectiveDirtyLines -DirtyLines $statusLines) -join "`n")
     }
 }
 
@@ -6905,7 +7475,7 @@ function Assert-ArchiveCheckoutSnapshot {
         ([string]$current.head -eq [string]$Snapshot.head) -and
         ([string]$current.status -eq [string]$Snapshot.status)
     if (-not $same) {
-        throw "Archive altered the original checkout. Expected branch '$($Snapshot.branch)' at '$($Snapshot.head)' with its original status; found '$($current.branch)' at '$($current.head)'."
+        throw "Archive altered the original checkout. Expected branch '$($Snapshot.branch)' at '$($Snapshot.head)' with status '$($Snapshot.status)'; found '$($current.branch)' at '$($current.head)' with status '$($current.status)'."
     }
     return $true
 }
@@ -8024,7 +8594,7 @@ try {
         if ($SkipJira) {
             throw "Policy enforced: -SkipJira is not allowed in opsxj:orchestrate:publish."
         }
-        Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -TemporaryPublicRepos:$TemporaryPublicRepos -Mode $executionMode
+        Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -TemporaryPublicRepos:$TemporaryPublicRepos -Resume:$Resume -AutoMerge:$AutoMerge -Output $Output -Mode $executionMode
     }
     elseif ($Command -eq "orchestrate:status") {
         Invoke-OrchestrateStatus -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Output $Output

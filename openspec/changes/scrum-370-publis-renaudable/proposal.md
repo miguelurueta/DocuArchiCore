@@ -1,24 +1,22 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+Después de que un PR satélite se fusiona, el diff local puede desaparecer y el publish histórico puede reducir erróneamente un cambio real a `traceability_only`. Esto obliga a reconstruir manualmente la secuencia de PR, checks y merges.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-370.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
-
-## Capabilities
-
-### New Capabilities
-- jira-scrum-370: Inicio de cambio OpenSpec originado en Jira issue SCRUM-370.
-
-### Modified Capabilities
-- None.
+- Agregar `-Resume` y habilitar `-AutoMerge` explícito en `opsxj:orchestrate:publish`.
+- Reconciliar el estado versionado con GitHub antes de evaluar diffs.
+- Mantener los nodos `implementation_required` cuando su PR fue fusionado.
+- Controlar dependencias, reintento único de CI por SHA y proyección compatible de `sync.md`.
+- Agregar pruebas focales y documentación de operación/observabilidad.
 
 ## Impact
 
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-370
-- OpenSpec change path: openspec/changes/scrum-370-publis-renaudable/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Jira: SCRUM-370.
+- Código: `Tools/jira-open/opsxj.ps1` y prueba focal de publish.
+- Documentación: `Docs/Architecture/orquestador/Core/SCRUM-370-publish-resume-opsxj/`.
+- No modifica APIs, DTOs, modelos, DI, repositorios ni bases de datos.
+
+## Compatibility
+
+La invocación de `opsxj:orchestrate:publish` sin `-Resume` conserva su ruta histórica. Las transiciones remotas y el merge automático solo ocurren con banderas explícitas.
