@@ -2,16 +2,16 @@
     "schemaVersion":  "1.0",
     "issueKey":  "SCRUM-370",
     "changeName":  "scrum-370-publis-renaudable",
-    "phase":  "planning",
+    "phase":  "publishing",
     "flowRunId":  "6420cc8527d545e3b0bd7b5592cf531b",
     "topologyTemplate":  "none",
-    "updatedAtUtc":  "2026-08-11T03:38:18.4493333Z",
+    "updatedAtUtc":  "2026-08-11T04:45:05.5265201Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
                       "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "reason":  "sin PR, sin merge y sin diff real en publish resume",
                       "dependsOn":  [
 
                                     ],
@@ -24,13 +24,17 @@
                       "validation":  {
                                          "mode":  "not_required",
                                          "runId":  "",
-                                         "conclusion":  "pending"
+                                         "conclusion":  "pending",
+                                         "nextAction":  "",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  ""
                                      },
                       "merge":  {
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "n/a",
                       "opsArchive":  "pending",
                       "status":  "tracked"
                   },
@@ -46,12 +50,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/496",
                                  "number":  496,
-                                 "state":  "pr_created"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending"
+                                         "runId":  "31459435192",
+                                         "conclusion":  "pending",
+                                         "nextAction":  "Wait for required GitHub checks to complete.",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-08-11T04:45:02.7579604Z",
+                                         "errorCode":  ""
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -59,7 +67,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -78,7 +86,11 @@
                       "validation":  {
                                          "mode":  "not_required",
                                          "runId":  "",
-                                         "conclusion":  "pending"
+                                         "conclusion":  "pending",
+                                         "nextAction":  "",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  ""
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -105,7 +117,11 @@
                       "validation":  {
                                          "mode":  "not_required",
                                          "runId":  "",
-                                         "conclusion":  "pending"
+                                         "conclusion":  "pending",
+                                         "nextAction":  "",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  ""
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -119,7 +135,7 @@
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
                       "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "reason":  "sin PR, sin merge y sin diff real en publish resume",
                       "dependsOn":  [
 
                                     ],
@@ -132,13 +148,17 @@
                       "validation":  {
                                          "mode":  "not_required",
                                          "runId":  "",
-                                         "conclusion":  "pending"
+                                         "conclusion":  "pending",
+                                         "nextAction":  "",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  ""
                                      },
                       "merge":  {
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "n/a",
                       "opsArchive":  "pending",
                       "status":  "tracked"
                   },
@@ -146,7 +166,7 @@
                       "name":  "MiApp.Services",
                       "impact":  "yes",
                       "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "reason":  "sin PR, sin merge y sin diff real en publish resume",
                       "dependsOn":  [
 
                                     ],
@@ -159,13 +179,17 @@
                       "validation":  {
                                          "mode":  "not_required",
                                          "runId":  "",
-                                         "conclusion":  "pending"
+                                         "conclusion":  "pending",
+                                         "nextAction":  "",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  ""
                                      },
                       "merge":  {
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "n/a",
                       "opsArchive":  "pending",
                       "status":  "tracked"
                   },
@@ -173,7 +197,7 @@
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
                       "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "reason":  "sin PR, sin merge y sin diff real en publish resume",
                       "dependsOn":  [
 
                                     ],
@@ -186,13 +210,17 @@
                       "validation":  {
                                          "mode":  "not_required",
                                          "runId":  "",
-                                         "conclusion":  "pending"
+                                         "conclusion":  "pending",
+                                         "nextAction":  "",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  ""
                                      },
                       "merge":  {
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "n/a",
                       "opsArchive":  "pending",
                       "status":  "tracked"
                   },
@@ -200,7 +228,7 @@
                       "name":  "MiApp.Models",
                       "impact":  "yes",
                       "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "reason":  "sin PR, sin merge y sin diff real en publish resume",
                       "dependsOn":  [
 
                                     ],
@@ -213,13 +241,17 @@
                       "validation":  {
                                          "mode":  "not_required",
                                          "runId":  "",
-                                         "conclusion":  "pending"
+                                         "conclusion":  "pending",
+                                         "nextAction":  "",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  ""
                                      },
                       "merge":  {
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "n/a",
                       "opsArchive":  "pending",
                       "status":  "tracked"
                   }
