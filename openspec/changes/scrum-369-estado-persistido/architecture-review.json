@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-369-estado-persistido",
+  "issueKey": "SCRUM-369",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-11T01:47:26.3667361Z",
+  "reviewedBy": "Codex",
+  "commitSha": "6d09992ae19528e02ba6fd1fce8947772db4ec47",
+  "status": "passed",
+  "scope": {
+    "repos": [
+      "DocuArchiCore"
+    ],
+    "areas": [
+      "Tools/jira-open",
+      "openspec/changes/scrum-369-estado-persistido",
+      "Docs/Architecture/orquestador/Core/SCRUM-369-estado-persistido"
+    ],
+    "httpContract": "not_applicable",
+    "database": "not_applicable",
+    "dependencyInjection": "not_applicable"
+  },
+  "findings": [
+    {
+      "id": "ARCH-369-OBS-01",
+      "severity": "medium",
+      "blocking": false,
+      "classification": "deferred",
+      "summary": "La suite completa conserva un fallo de reanudación Publish/worktree después de clasificar un repositorio como traceability_only.",
+      "evidence": "El fallo pertenece a la reconciliación remota y reanudación de publicación, fuera de PROMPT-07.",
+      "recommendedAction": "Resolver en PROMPT-08 antes de depender de Publish reanudable."
+    }
+  ],
+  "requiredE2E": false,
+  "e2eEvidence": "No requerido: cambio de tooling local sin API HTTP, UI, persistencia ni flujo de negocio end-to-end.",
+  "validationEvidence": [
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-orchestration-state",
+      "result": "passed"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-impact",
+      "result": "passed"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-pr-composition",
+      "result": "passed"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-new-architecture-tasks",
+      "result": "passed"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-architecture-review-gate",
+      "result": "passed"
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln --no-restore",
+      "result": "passed_with_preexisting_warnings"
+    },
+    {
+      "command": "openspec.cmd validate scrum-369-estado-persistido --strict",
+      "result": "passed"
+    }
+  ]
+}
