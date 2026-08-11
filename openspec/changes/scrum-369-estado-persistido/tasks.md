@@ -51,5 +51,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales.
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente (PASS con `-ForceIncompleteTasks`: cinco satélites quedan como trazabilidad, sin PR adicional).
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales (entrega: estado persistido, proyección compatible, Publish de trazabilidad, evidencia y riesgo PROMPT-08).
