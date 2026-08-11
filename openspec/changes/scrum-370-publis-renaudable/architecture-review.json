@@ -1,11 +1,11 @@
 {
   "skill": "backend-architecture-review",
-  "reviewedAtUtc": "2026-08-11T04:46:39Z",
+  "reviewedAtUtc": "2026-08-11T04:57:31Z",
   "reviewedBy": "Codex",
-  "commitSha": "a42594214003f74d986d270a4178331fea20173d",
+  "commitSha": "9d70e9b76a0f2f6234f5103643d0081bdae989e8",
   "status": "passed",
   "requiredE2E": false,
   "e2eEvidence": "No aplica: cambio de tooling CLI cubierto con pruebas Git/GitHub simuladas y pruebas focales OPSXJ.",
   "findings": [],
-  "summary": "Cambio de tooling sin API, DI, DTO, modelo ni persistencia de negocio. Se validaron persistencia atómica, errores remotos seguros, AutoMerge explícito, compatibilidad del flujo legado, publicación sin override circular y el snapshot real pendiente de CI."
+  "summary": "Cambio de tooling sin API, DI, DTO, modelo ni persistencia de negocio. Se validaron persistencia atómica, errores remotos seguros, AutoMerge explícito, compatibilidad del flujo legado, publicación sin override circular y el snapshot remoto listo para merge, pendiente de CI sobre su SHA actual."
 }
