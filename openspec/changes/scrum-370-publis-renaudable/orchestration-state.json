@@ -5,7 +5,7 @@
     "phase":  "publishing",
     "flowRunId":  "6420cc8527d545e3b0bd7b5592cf531b",
     "topologyTemplate":  "none",
-    "updatedAtUtc":  "2026-08-11T04:45:05.5265201Z",
+    "updatedAtUtc":  "2026-08-11T04:56:35.4522778Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -50,15 +50,15 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/496",
                                  "number":  496,
-                                 "state":  "ci_pending"
+                                 "state":  "ready_to_merge"
                              },
                       "validation":  {
                                          "mode":  "not_required",
-                                         "runId":  "31459435192",
-                                         "conclusion":  "pending",
-                                         "nextAction":  "Wait for required GitHub checks to complete.",
+                                         "runId":  "31459583569",
+                                         "conclusion":  "success",
+                                         "nextAction":  "PR is ready to merge.",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-08-11T04:45:02.7579604Z",
+                                         "lastCheckedAtUtc":  "2026-08-11T04:56:32.6645937Z",
                                          "errorCode":  ""
                                      },
                       "merge":  {
@@ -67,7 +67,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "status":  "ready_to_merge"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
