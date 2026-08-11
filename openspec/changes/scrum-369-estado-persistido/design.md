@@ -142,10 +142,19 @@ Toda prueba E2E debe ejecutarse en `Tools/e2e-agent/` o contar con justificació
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-369-estado-persistido.
+- Persistir el estado después de resolver el PR coordinador y antes de proyectar `sync.md`.
+- Validar estado existente antes del guard de workspace para devolver errores de JSON accionables.
+- Conservar `sync.md` como proyección, sin eliminar sus columnas ni sus consumidores.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
+
+Topology template: none
+
+Allowed topology templates:
+- none
+- dto-service-api-core
 
 Allowed values:
 - docs_only
@@ -154,12 +163,12 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | tooling suite PASS |
