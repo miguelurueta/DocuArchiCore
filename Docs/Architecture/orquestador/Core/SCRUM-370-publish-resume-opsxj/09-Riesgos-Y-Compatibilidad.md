@@ -7,6 +7,7 @@
 | CI duplicado | Huella de dependencias persistida. |
 | Merge indebido | `-AutoMerge` es explícito y exige `success`. |
 | Estado/sync divergentes | Estado atómico seguido de proyección tras cada transición. |
+| Gate circular de tareas | Solo 8.1/8.2 con marcador `opsxj:post-publish` se difieren durante publish; todas las demás tareas pendientes bloquean. |
 
 Comparación con SCRUM-368: se elimina la reconstrucción manual de PR/SHA/orden al reanudar; el tiempo objetivo pasa de investigación manual por satélite a una sola ejecución de reconciliación con salida estructurada.
 

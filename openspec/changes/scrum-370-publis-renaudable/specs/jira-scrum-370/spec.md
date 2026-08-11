@@ -78,3 +78,12 @@ Every meaningful transition MUST atomically persist the state and then update th
 
 - **WHEN** an operator executes `orchestrate:publish` without `-Resume` or `-AutoMerge`
 - **THEN** the historical diff-based behavior remains available.
+
+### Requirement: Publish without a circular task override
+
+`opsxj:orchestrate:publish` MUST allow the explicitly marked terminal publication and handoff tasks to remain pending while it executes. All other pending OpenSpec tasks MUST continue to block the flow; `-ForceIncompleteTasks` is not the normal publication path.
+
+#### Scenario: Terminal publication tasks are pending
+
+- **WHEN** implementation, validation and review tasks are complete but the generated tasks 8.1 and 8.2 remain pending with `opsxj:post-publish`
+- **THEN** `orchestrate:publish` proceeds without `-ForceIncompleteTasks`, records the deferred terminal tasks, and the tasks remain visible until publication and handoff really occur.

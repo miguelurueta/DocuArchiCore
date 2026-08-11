@@ -43,6 +43,18 @@ function Complete-TasksForChange {
     Set-Content -Path $tasksPath -Value $tasksText -NoNewline
 }
 
+function Reopen-PostPublishTasks {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $tasksPath = Join-Path $RepoRoot ("openspec/changes/{0}/tasks.md" -f $ChangeName)
+    $tasksText = Get-Content -Path $tasksPath -Raw
+    $tasksText = $tasksText -replace '(?m)^- \[x\] (8\.[12].*<!--\s*opsxj:post-publish\s*-->)$', '- [ ] $1'
+    Set-Content -Path $tasksPath -Value $tasksText -NoNewline
+}
+
 function Complete-PrCompositionStrategyForChange {
     param(
         [string]$RepoRoot,
@@ -430,6 +442,10 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
 
             $changeName = "opsxj-3000-publish-only-real-satellite-diffs"
             Complete-TasksForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
+            # The two terminal actions remain pending. Publish must proceed
+            # without the unsafe ForceIncompleteTasks override while all
+            # actual implementation and review tasks have been completed.
+            Reopen-PostPublishTasks -RepoRoot $orchestratorRoot -ChangeName $changeName
             Complete-PrCompositionStrategyForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
             Mark-ServiceImplementationRequired -RepoRoot $orchestratorRoot -ChangeName $changeName
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"), (Join-Path "openspec/changes/$changeName" "sync.md"))

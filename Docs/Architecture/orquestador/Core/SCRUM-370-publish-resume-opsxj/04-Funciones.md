@@ -15,6 +15,7 @@
 | `Invoke-OrchestrationValidationRerun` | repo, runId | Relanza Actions o devuelve `OPSXJ_VALIDATION_RERUN_UNAVAILABLE`. |
 | `Invoke-OrchestrationAutoMerge` | repo, número, URL | Merge explícito, solo tras checks exitosos. |
 | `Save-OrchestrationResumeProjection` | statePath, syncPath, state | Escritura atómica y proyección compatible. |
+| `Assert-TasksCompletedForFlow` | change, flujo, `ForceIncompleteTasks` | En publish difiere solo tareas terminales marcadas `opsxj:post-publish`; cualquier otra pendiente bloquea. |
 
 Los mensajes no incluyen tokens, payloads, stack traces ni errores crudos de GitHub.
 
@@ -23,3 +24,4 @@ Los mensajes no incluyen tokens, payloads, stack traces ni errores crudos de Git
 | `Invoke-OrchestratePublishResume(...)` | Orquesta reanudación. | issue, flags, output. | Resultado por repo. | flowRunId/durationMs. | publish flow. |
 | `Get-OrchestrationPullRequestRemoteSnapshot(...)` | Consulta GitHub segura. | PR, repo. | Snapshot/checks. | errorCode/metaStatus. | publish flow. |
 | `Save-OrchestrationResumeProjection(...)` | Persiste/proyecta. | paths, state. | bool sync. | flowRunId/SHA. | state test. |
+| `Assert-TasksCompletedForFlow(...)` | Evita el gate circular de publicar/entregar. | flujo y tareas. | Continúa o bloquea. | tareas diferidas. | publish flow. |

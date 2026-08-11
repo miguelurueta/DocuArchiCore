@@ -5427,8 +5427,8 @@ function Write-ChangeArtifacts {
         "",
         "## 8. Publicacion",
         "",
-        "- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente.",
-        "- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales."
+        "- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->",
+        "- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->"
     ) -join "`n"
 
     $spec = @(
@@ -5655,10 +5655,20 @@ function Assert-TasksCompletedForFlow {
         [switch]$ForceIncompleteTasks
     )
 
-    $pendingItems = @(Get-OpenSpecPendingTasks -RepoRoot $RepoRoot -ChangeName $ChangeName)
+    $allPendingItems = @(Get-OpenSpecPendingTasks -RepoRoot $RepoRoot -ChangeName $ChangeName)
+    # Publication and handoff are terminal actions.  Requiring them before
+    # publish creates a circular gate that previously required the unsafe
+    # -ForceIncompleteTasks override.  Only tasks explicitly marked by the
+    # generated template are deferred; every other pending task still blocks.
+    $deferredItems = @()
+    if ($FlowName -eq "opsxj:orchestrate:publish") {
+        $deferredItems = @($allPendingItems | Where-Object { $_ -match '<!--\s*opsxj:post-publish\s*-->' })
+    }
+    $pendingItems = @($allPendingItems | Where-Object { $_ -notin $deferredItems })
     $pendingCount = $pendingItems.Count
     if ($pendingCount -eq 0) {
-        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "tasks_validation" -Status "ok" -Message "tasks.md validation passed." -Data @{ change = $ChangeName; pendingCount = 0; pendingItems = @(); forceOverride = [bool]$ForceIncompleteTasks; flow = $FlowName } -Mode $Mode
+        $message = if ($deferredItems.Count -gt 0) { "tasks.md validation passed; post-publish tasks are deferred." } else { "tasks.md validation passed." }
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "tasks_validation" -Status "ok" -Message $message -Data @{ change = $ChangeName; pendingCount = 0; pendingItems = @(); deferredPostPublishItems = @($deferredItems); forceOverride = [bool]$ForceIncompleteTasks; flow = $FlowName } -Mode $Mode
         return
     }
 
