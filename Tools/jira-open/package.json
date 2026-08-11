@@ -12,6 +12,7 @@
     "opsxj:test-orchestrate-worktree": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-worktree-flow.ps1",
     "opsxj:test-orchestrate-publish": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-publish-flow.ps1",
     "opsxj:test-orchestrate-new-architecture-tasks": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-new-architecture-tasks.ps1",
+    "opsxj:test-orchestration-state": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestration-state.ps1",
     "opsxj:test-architecture-review-gate": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-architecture-review-gate.ps1",
     "opsxj:test-pr-composition": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-pr-composition-strategy.ps1",
     "opsxj:test-multirepo-dependencies": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-multirepo-dependency-flow.ps1",

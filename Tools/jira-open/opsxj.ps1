@@ -710,6 +710,12 @@ function Get-PrCompositionStrategyTemplate {
         "",
         "Strategy: pending",
         "",
+        "Topology template: none",
+        "",
+        "Allowed topology templates:",
+        "- none",
+        "- dto-service-api-core",
+        "",
         "Allowed values:",
         "- docs_only",
         "- single_repo",
@@ -740,31 +746,13 @@ function Normalize-PrCompositionValue {
     return $text.Trim().Replace([string][char]96, "").Trim()
 }
 
-function Get-ChangePrCompositionStrategy {
+function Get-PrCompositionStrategyFromText {
     param(
-        [string]$RepoRoot,
-        [string]$ChangeName
+        [string]$Raw,
+        [string]$SourcePath = ""
     )
 
-    $changeRoot = Join-Path $RepoRoot ("openspec\changes\{0}" -f $ChangeName)
-    $candidatePaths = @(
-        (Join-Path $changeRoot "design.md"),
-        (Join-Path $changeRoot "sync.md")
-    )
-
-    $sourcePath = $null
-    $raw = ""
-    foreach ($path in $candidatePaths) {
-        if (-not (Test-Path -LiteralPath $path)) { continue }
-        $candidate = Get-Content -LiteralPath $path -Raw
-        if ($candidate -match '(?im)^\s*##\s+PR Composition Strategy\s*$') {
-            $sourcePath = $path
-            $raw = $candidate
-            break
-        }
-    }
-
-    if ([string]::IsNullOrWhiteSpace($sourcePath)) {
+    if ([string]::IsNullOrWhiteSpace($Raw) -or $Raw -notmatch '(?im)^\s*##\s+PR Composition Strategy\s*$') {
         return [pscustomobject]@{
             exists = $false
             sourcePath = ""
@@ -827,6 +815,30 @@ function Get-ChangePrCompositionStrategy {
         fullReconstructPolicy = $fullReconstructPolicy
         plan = @($plan.ToArray())
     }
+}
+
+function Get-ChangePrCompositionStrategy {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $changeRoot = Join-Path $RepoRoot ("openspec\changes\{0}" -f $ChangeName)
+    $candidatePaths = @(
+        (Join-Path $changeRoot "design.md"),
+        (Join-Path $changeRoot "sync.md")
+    )
+
+    foreach ($path in $candidatePaths) {
+        if (-not (Test-Path -LiteralPath $path)) { continue }
+        $candidate = Get-Content -LiteralPath $path -Raw
+        $composition = Get-PrCompositionStrategyFromText -Raw $candidate -SourcePath $path
+        if ($composition.exists) {
+            return $composition
+        }
+    }
+
+    return (Get-PrCompositionStrategyFromText -Raw "")
 }
 
 function Split-PrCompositionDependencies {
@@ -2329,6 +2341,30 @@ function Assert-CleanWorkingTree {
     }
 }
 
+function Assert-OrchestrationStateBeforeWorkspaceGuard {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueOrChange
+    )
+
+    if ([string]::IsNullOrWhiteSpace($IssueOrChange) -or $IssueOrChange -notmatch "^[A-Za-z]+-\d+$") {
+        return
+    }
+
+    try {
+        $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $IssueOrChange.ToUpperInvariant()
+    }
+    catch {
+        # No active change is the expected first-run condition.
+        return
+    }
+
+    $statePath = Get-OrchestrationStatePath -RepoRoot $RepoRoot -ChangeName $changeName
+    if (Test-Path -LiteralPath $statePath) {
+        Read-OrchestrationState -StatePath $statePath | Out-Null
+    }
+}
+
 function Invoke-Preflight {
     param(
         [string]$RepoRoot,
@@ -2390,6 +2426,10 @@ function Invoke-Preflight {
         if ($Mode -ne "noninteractive" -and [string]::IsNullOrWhiteSpace([string]$toolConfig.githubToken)) {
             throw "Missing GITHUB_TOKEN. Token-based GitHub connection is required."
         }
+    }
+
+    if ($CommandName -eq "orchestrate:new") {
+        Assert-OrchestrationStateBeforeWorkspaceGuard -RepoRoot $RepoRoot -IssueOrChange $IssueOrChange
     }
 
     if ($CommandName -in @("new", "orchestrate:new", "orchestrate:publish", "archive")) {
@@ -3623,6 +3663,335 @@ function Ensure-RepoMarkerPullRequest {
     finally {
         Pop-Location
     }
+}
+
+function Get-OrchestrationStatePath {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    return (Join-Path $RepoRoot ("openspec\changes\{0}\orchestration-state.json" -f $ChangeName))
+}
+
+function Get-OrchestrationStatePropertyValue {
+    param(
+        [object]$Object,
+        [string]$Name,
+        [object]$DefaultValue = $null
+    )
+
+    if ($null -eq $Object) { return $DefaultValue }
+    $property = $Object.PSObject.Properties[$Name]
+    if ($null -eq $property -or $null -eq $property.Value) { return $DefaultValue }
+    Write-Output -NoEnumerate $property.Value
+}
+
+function Assert-OrchestrationState {
+    param(
+        [object]$State,
+        [string]$StatePath = ""
+    )
+
+    if ($null -eq $State) {
+        throw "OPSXJ_STATE_INVALID: orchestration state is empty. Next action: regenerate the state with opsxj:orchestrate:new."
+    }
+
+    $schemaVersion = [string](Get-OrchestrationStatePropertyValue -Object $State -Name "schemaVersion")
+    if ($schemaVersion -ne "1.0") {
+        throw "OPSXJ_STATE_SCHEMA_UNSUPPORTED: expected schemaVersion '1.0' at '$StatePath'. Next action: migrate or regenerate orchestration-state.json."
+    }
+
+    foreach ($requiredProperty in @("issueKey", "changeName", "phase", "updatedAtUtc", "repos", "archive")) {
+        $value = Get-OrchestrationStatePropertyValue -Object $State -Name $requiredProperty
+        if ($null -eq $value -or (($value -is [string]) -and [string]::IsNullOrWhiteSpace([string]$value))) {
+            throw "OPSXJ_STATE_INVALID: required property '$requiredProperty' is missing at '$StatePath'. Next action: repair orchestration-state.json."
+        }
+    }
+
+    $allowedRepoStates = @("planned", "pr_created", "waiting_dependencies", "ci_pending", "ci_failed", "ready_to_merge", "merged", "blocked", "not_required")
+    foreach ($repo in @($State.repos)) {
+        $repoName = [string](Get-OrchestrationStatePropertyValue -Object $repo -Name "name")
+        if ([string]::IsNullOrWhiteSpace($repoName)) {
+            throw "OPSXJ_STATE_INVALID: a repo without name was found at '$StatePath'. Next action: repair orchestration-state.json."
+        }
+
+        foreach ($requiredProperty in @("impact", "impactType", "dependsOn", "branch", "pr", "validation", "merge")) {
+            if ($null -eq (Get-OrchestrationStatePropertyValue -Object $repo -Name $requiredProperty)) {
+                throw "OPSXJ_STATE_INVALID: repo '$repoName' is missing '$requiredProperty' at '$StatePath'. Next action: repair orchestration-state.json."
+            }
+        }
+
+        $prState = [string](Get-OrchestrationStatePropertyValue -Object (Get-OrchestrationStatePropertyValue -Object $repo -Name "pr") -Name "state")
+        if ($allowedRepoStates -notcontains $prState) {
+            throw "OPSXJ_STATE_INVALID: repo '$repoName' has unsupported PR state '$prState'. Next action: repair orchestration-state.json."
+        }
+    }
+
+    $archive = Get-OrchestrationStatePropertyValue -Object $State -Name "archive"
+    foreach ($requiredProperty in @("state", "prUrl", "commitSha")) {
+        if ($null -eq (Get-OrchestrationStatePropertyValue -Object $archive -Name $requiredProperty)) {
+            throw "OPSXJ_STATE_INVALID: archive is missing '$requiredProperty' at '$StatePath'. Next action: repair orchestration-state.json."
+        }
+    }
+}
+
+function Read-OrchestrationState {
+    param([string]$StatePath)
+
+    if (-not (Test-Path -LiteralPath $StatePath)) {
+        return $null
+    }
+
+    try {
+        $raw = Get-Content -LiteralPath $StatePath -Raw -ErrorAction Stop
+        $state = $raw | ConvertFrom-Json -ErrorAction Stop
+    }
+    catch {
+        throw "OPSXJ_STATE_INVALID: invalid JSON at '$StatePath'. Next action: repair or remove the state before re-running orchestrate:new."
+    }
+
+    Assert-OrchestrationState -State $state -StatePath $StatePath
+    return $state
+}
+
+function Write-OrchestrationStateAtomically {
+    param(
+        [string]$StatePath,
+        [object]$State
+    )
+
+    Assert-OrchestrationState -State $State -StatePath $StatePath
+    $directory = Split-Path -Parent $StatePath
+    if (-not (Test-Path -LiteralPath $directory)) {
+        New-Item -ItemType Directory -Path $directory -Force | Out-Null
+    }
+
+    $tempPath = Join-Path $directory (([System.IO.Path]::GetRandomFileName()) + ".tmp")
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    try {
+        $json = $State | ConvertTo-Json -Depth 12
+        [System.IO.File]::WriteAllText($tempPath, $json, $utf8NoBom)
+        if (Test-Path -LiteralPath $StatePath) {
+            [System.IO.File]::Replace($tempPath, $StatePath, $null)
+        }
+        else {
+            [System.IO.File]::Move($tempPath, $StatePath)
+        }
+    }
+    finally {
+        if (Test-Path -LiteralPath $tempPath) {
+            Remove-Item -LiteralPath $tempPath -Force -ErrorAction SilentlyContinue
+        }
+    }
+}
+
+function Update-OrchestrationState {
+    param(
+        [string]$StatePath,
+        [scriptblock]$Mutation
+    )
+
+    $state = Read-OrchestrationState -StatePath $StatePath
+    if ($null -eq $state) {
+        throw "OPSXJ_STATE_NOT_FOUND: orchestration state was not found at '$StatePath'. Next action: run opsxj:orchestrate:new."
+    }
+
+    & $Mutation $state
+    $state.updatedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+    Write-OrchestrationStateAtomically -StatePath $StatePath -State $state
+    return $state
+}
+
+function Get-OrchestrationTopologyTemplateFromText {
+    param(
+        [string]$Text,
+        [string]$SourcePath = ""
+    )
+
+    $template = "none"
+    if ($Text -match '(?im)^\s*Topology template\s*:\s*(?<value>.+?)\s*$') {
+        $template = (Normalize-PrCompositionValue -Value $Matches["value"]).ToLowerInvariant()
+    }
+
+    if ($template -notin @("none", "dto-service-api-core")) {
+        throw "OPSXJ_TOPOLOGY_TEMPLATE_INVALID: '$template' is not supported. Next action: use 'none' or 'dto-service-api-core' in design.md."
+    }
+    return $template
+}
+
+function Get-OrchestrationTopologyTemplate {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $designPath = Join-Path $RepoRoot ("openspec\changes\{0}\design.md" -f $ChangeName)
+    if (-not (Test-Path -LiteralPath $designPath)) { return "none" }
+
+    return (Get-OrchestrationTopologyTemplateFromText -Text (Get-Content -LiteralPath $designPath -Raw) -SourcePath $designPath)
+}
+
+function Get-OrchestrationDependenciesFromPlan {
+    param(
+        [object]$Composition,
+        [array]$Entries,
+        [string]$TopologyTemplate
+    )
+
+    $entryLookup = @{}
+    foreach ($entry in @($Entries)) {
+        $entryLookup[([string]$entry.repo).ToLowerInvariant()] = [string]$entry.repo
+    }
+
+    $planRows = @($Composition.plan | Where-Object {
+            $repo = ([string]$_.repo).Trim().ToLowerInvariant()
+            $repo -notin @("", "pending")
+        })
+    $hasExplicitDependencies = @($planRows | Where-Object {
+            @(Split-PrCompositionDependencies -Value ([string]$_.dependsOn)).Count -gt 0
+        }).Count -gt 0
+    if ($TopologyTemplate -ne "none" -and $hasExplicitDependencies) {
+        throw "OPSXJ_TOPOLOGY_PLAN_CONFLICT: PR Plan declares dependencies and topology '$TopologyTemplate'. Next action: keep only the explicit PR Plan or set Topology template to none."
+    }
+
+    $dependenciesByRepo = @{}
+    foreach ($row in $planRows) {
+        $repoName = [string]$row.repo
+        if (-not $entryLookup.ContainsKey($repoName.Trim().ToLowerInvariant())) {
+            throw "OPSXJ_PR_PLAN_REPO_INVALID: '$repoName' is not in sync.md. Next action: correct the PR Plan or the selected repositories."
+        }
+        $resolvedDependencies = New-Object System.Collections.Generic.List[string]
+        foreach ($dependency in @(Split-PrCompositionDependencies -Value ([string]$row.dependsOn))) {
+            $key = $dependency.ToLowerInvariant()
+            if ($entryLookup.ContainsKey($key)) {
+                [void]$resolvedDependencies.Add($entryLookup[$key])
+            }
+            elseif ($dependency -notmatch "\s") {
+                throw "OPSXJ_PR_PLAN_DEPENDENCY_INVALID: '$dependency' for '$repoName' is not in sync.md. Next action: correct the PR Plan."
+            }
+        }
+        $dependenciesByRepo[$repoName.ToLowerInvariant()] = @($resolvedDependencies.ToArray())
+    }
+
+    if ($TopologyTemplate -eq "dto-service-api-core") {
+        $templateEdges = @(
+            @{ repo = "MiApp.DTOs"; dependsOn = @() },
+            @{ repo = "MiApp.Services"; dependsOn = @("MiApp.DTOs") },
+            @{ repo = "DocuArchi.Api"; dependsOn = @("MiApp.Services") },
+            @{ repo = "DocuArchiCore"; dependsOn = @("DocuArchi.Api") }
+        )
+        foreach ($edge in $templateEdges) {
+            $repoKey = ([string]$edge.repo).ToLowerInvariant()
+            if (-not $entryLookup.ContainsKey($repoKey)) { continue }
+            $dependenciesByRepo[$repoKey] = @($edge.dependsOn | Where-Object { $entryLookup.ContainsKey(([string]$_).ToLowerInvariant()) })
+        }
+    }
+
+    return $dependenciesByRepo
+}
+
+function Get-PullRequestNumberFromUrl {
+    param([string]$Url)
+
+    if ([string]$Url -match '/pull/(?<number>\d+)(?:/)?$') {
+        return [int]$Matches["number"]
+    }
+    return $null
+}
+
+function New-OrchestrationStateFromPlan {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [hashtable]$Issue,
+        [string]$CoordinatorPrUrl,
+        [hashtable]$RepoUpdates = @{}
+    )
+
+    $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
+    $composition = Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $ChangeName
+    $template = Get-OrchestrationTopologyTemplate -RepoRoot $RepoRoot -ChangeName $ChangeName
+    $dependenciesByRepo = Get-OrchestrationDependenciesFromPlan -Composition $composition -Entries $entries -TopologyTemplate $template
+    $planByRepo = @{}
+    foreach ($row in @($composition.plan)) {
+        $repoName = ([string]$row.repo).Trim()
+        if ($repoName -and $repoName.ToLowerInvariant() -ne "pending") {
+            $planByRepo[$repoName.ToLowerInvariant()] = $row
+        }
+    }
+
+    $repos = New-Object System.Collections.Generic.List[object]
+    foreach ($entry in $entries) {
+        $repoName = [string]$entry.repo
+        $repoKey = $repoName.ToLowerInvariant()
+        $update = if ($RepoUpdates.ContainsKey($repoName)) { $RepoUpdates[$repoName] } else { $null }
+        $impact = if ($null -ne $update -and $null -ne $update.impact) { [string]$update.impact } else { [string]$entry.impact }
+        $impactType = if ($null -ne $update -and $null -ne $update.impactType) { [string]$update.impactType } else { [string]$entry.impactType }
+        $reason = if ($null -ne $update -and $null -ne $update.reason) { [string]$update.reason } else { [string]$entry.reason }
+        $opsNew = if ($null -ne $update -and $null -ne $update.opsNew) { [string]$update.opsNew } else { [string]$entry.opsNew }
+        $opsArchive = if ($null -ne $update -and $null -ne $update.opsArchive) { [string]$update.opsArchive } else { [string]$entry.opsArchive }
+        $status = if ($null -ne $update -and $null -ne $update.status) { [string]$update.status } else { [string]$entry.status }
+        $dependencies = if ($dependenciesByRepo.ContainsKey($repoKey)) { @($dependenciesByRepo[$repoKey]) } else { @() }
+        $planRow = if ($planByRepo.ContainsKey($repoKey)) { $planByRepo[$repoKey] } else { $null }
+        $validationMode = if ($null -ne $planRow -and -not [string]::IsNullOrWhiteSpace([string]$planRow.validationMode) -and [string]$planRow.validationMode -ne "pending") { [string]$planRow.validationMode } else { "not_required" }
+        $prUrl = if ($null -ne $update -and $null -ne $update.pr) { [string]$update.pr } else { [string]$entry.pr }
+        if ($repoName -eq "DocuArchiCore" -and -not [string]::IsNullOrWhiteSpace($CoordinatorPrUrl)) {
+            $prUrl = $CoordinatorPrUrl
+        }
+        $hasPullRequest = -not [string]::IsNullOrWhiteSpace($prUrl) -and $prUrl.ToLowerInvariant() -notin @("pending", "n/a", "na", "-")
+        $prState = if ($impactType -in @("traceability_only", "no_code_change")) { "not_required" } elseif ($hasPullRequest) { "pr_created" } elseif ($dependencies.Count -gt 0) { "waiting_dependencies" } else { "planned" }
+
+        [void]$repos.Add([pscustomobject]@{
+                name = $repoName
+                impact = $impact
+                impactType = $impactType
+                reason = $reason
+                dependsOn = @($dependencies)
+                branch = $ChangeName
+                pr = [pscustomobject]@{ url = if ($hasPullRequest) { $prUrl } else { "n/a" }; number = Get-PullRequestNumberFromUrl -Url $prUrl; state = $prState }
+                validation = [pscustomobject]@{ mode = $validationMode; runId = ""; conclusion = "pending" }
+                merge = [pscustomobject]@{ sha = ""; mergedAtUtc = "" }
+                opsNew = $opsNew
+                opsArchive = $opsArchive
+                status = $status
+            })
+    }
+
+    return [pscustomobject]@{
+        schemaVersion = "1.0"
+        issueKey = [string]$Issue.key
+        changeName = $ChangeName
+        phase = "planning"
+        flowRunId = [guid]::NewGuid().ToString("N")
+        topologyTemplate = $template
+        updatedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+        repos = @($repos.ToArray())
+        archive = [pscustomobject]@{ state = "not_started"; prUrl = ""; commitSha = "" }
+    }
+}
+
+function Update-SyncFromOrchestrationState {
+    param(
+        [string]$SyncPath,
+        [object]$State
+    )
+
+    Assert-OrchestrationState -State $State
+    $repoUpdates = @{}
+    foreach ($repo in @($State.repos)) {
+        $repoUpdates[[string]$repo.name] = @{
+            impact = [string]$repo.impact
+            impactType = [string]$repo.impactType
+            reason = [string]$repo.reason
+            opsNew = [string]$repo.opsNew
+            pr = [string]$repo.pr.url
+            opsArchive = [string]$repo.opsArchive
+            status = [string]$repo.status
+        }
+    }
+
+    return (Update-SyncRows -SyncPath $SyncPath -RepoUpdates $repoUpdates)
 }
 
 function Update-SyncRows {
@@ -5113,11 +5482,20 @@ function Write-ChangeArtifacts {
     }
 
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    [System.IO.File]::WriteAllText($proposalPath, $proposal, $utf8NoBom)
-    [System.IO.File]::WriteAllText($designPath, $design, $utf8NoBom)
-    [System.IO.File]::WriteAllText($tasksPath, $tasks, $utf8NoBom)
-    [System.IO.File]::WriteAllText($specPath, $spec, $utf8NoBom)
-    [System.IO.File]::WriteAllText($syncPath, $sync, $utf8NoBom)
+    # A second orchestrate:new run must preserve human refinements and the
+    # persisted orchestration state. Missing artifacts are still generated so
+    # partially-created changes remain recoverable.
+    foreach ($artifact in @(
+            @{ path = $proposalPath; content = $proposal },
+            @{ path = $designPath; content = $design },
+            @{ path = $tasksPath; content = $tasks },
+            @{ path = $specPath; content = $spec },
+            @{ path = $syncPath; content = $sync }
+        )) {
+        if (-not (Test-Path -LiteralPath ([string]$artifact.path))) {
+            [System.IO.File]::WriteAllText([string]$artifact.path, [string]$artifact.content, $utf8NoBom)
+        }
+    }
 }
 
 function Get-ChangeTasksPath {
@@ -5548,6 +5926,22 @@ function Invoke-OrchestrateNew {
 
     $workspaceRoot = Get-OrchestratorWorkspaceRoot -RepoRoot $RepoRoot
     $issue = Get-JiraIssueData -IssueKey $IssueKey.ToUpperInvariant()
+    $existingChangeName = $null
+    try {
+        $existingChangeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $issue.key
+    }
+    catch {
+        # The initial run has no active change yet. Any existing state is read
+        # before Invoke-New so corrupt JSON never permits a sync.md rewrite.
+        $existingChangeName = $null
+    }
+    if (-not [string]::IsNullOrWhiteSpace($existingChangeName)) {
+        $existingStatePath = Get-OrchestrationStatePath -RepoRoot $RepoRoot -ChangeName $existingChangeName
+        if (Test-Path -LiteralPath $existingStatePath) {
+            Read-OrchestrationState -StatePath $existingStatePath | Out-Null
+        }
+    }
+
     $repoCatalog = Get-ImpactRepoCatalog
     $catalogLookup = @{}
     foreach ($repo in $repoCatalog) {
@@ -5568,12 +5962,30 @@ function Invoke-OrchestrateNew {
     }
     $impactPlan = Resolve-OrchestratedImpactTypes -SelectedRepos $selectedRepos -RepoCatalog $repoCatalog
 
+    # The Jira description is the only source available before Invoke-New
+    # generates design.md. Reject an invalid graph before artifacts, Jira
+    # transitions or a coordinator PR can be created.
+    $issueComposition = Get-PrCompositionStrategyFromText -Raw ([string]$issue.description) -SourcePath "Jira issue $($issue.key)"
+    $issueTopology = Get-OrchestrationTopologyTemplateFromText -Text ([string]$issue.description) -SourcePath "Jira issue $($issue.key)"
+    $issuePlanEntries = @($selectedRepos | ForEach-Object { [pscustomobject]@{ repo = [string]$_ } })
+    Get-OrchestrationDependenciesFromPlan -Composition $issueComposition -Entries $issuePlanEntries -TopologyTemplate $issueTopology | Out-Null
+
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_repo_detection" -Status "ok" -Message "Orchestrated impacted repositories resolved." -Data @{ repos = @($selectedRepos) } -Mode $Mode
 
     Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:new" -GuardMode "advisory" -Mode $Mode | Out-Null
 
     Invoke-New -RepoRoot $RepoRoot -IssueKey $IssueKey -SelectRepos:$SelectRepos -Reopen:$Reopen -Mode $Mode
     $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $issue.key
+    $statePath = Get-OrchestrationStatePath -RepoRoot $RepoRoot -ChangeName $changeName
+
+    # Validate the graph before creating or resolving the coordinator PR. A
+    # contradictory PR Plan must not leave an external PR side effect behind.
+    if (-not (Test-Path -LiteralPath $statePath)) {
+        $stateEntries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
+        $stateComposition = Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName
+        $stateTopology = Get-OrchestrationTopologyTemplate -RepoRoot $RepoRoot -ChangeName $changeName
+        Get-OrchestrationDependenciesFromPlan -Composition $stateComposition -Entries $stateEntries -TopologyTemplate $stateTopology | Out-Null
+    }
 
     $coordinatorRepoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
     $coordinatorPr = Ensure-GitHubPullRequest -RepoRoot $RepoRoot -ChangeName $changeName -Issue $issue -Mode $Mode
@@ -5619,8 +6031,20 @@ function Invoke-OrchestrateNew {
     }
 
     $syncPath = Join-Path $RepoRoot "openspec\changes\$changeName\sync.md"
-    $syncChanged = Update-SyncRows -SyncPath $syncPath -RepoUpdates $repoUpdates
-    if ($syncChanged) {
+    $state = Read-OrchestrationState -StatePath $statePath
+    $stateChanged = $false
+    if ($null -eq $state) {
+        $state = New-OrchestrationStateFromPlan -RepoRoot $RepoRoot -ChangeName $changeName -Issue $issue -CoordinatorPrUrl ([string]$coordinatorPr.url) -RepoUpdates $repoUpdates
+        Write-OrchestrationStateAtomically -StatePath $statePath -State $state
+        $stateChanged = $true
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestration_state_created" -Status "ok" -Message "Persisted orchestration state was created." -Data @{ change = $changeName; flowRunId = [string]$state.flowRunId; topologyTemplate = [string]$state.topologyTemplate } -Mode $Mode
+    }
+    elseif ([string]$state.issueKey -ne [string]$issue.key -or [string]$state.changeName -ne $changeName) {
+        throw "OPSXJ_STATE_IDENTITY_INVALID: state at '$statePath' does not match '$($issue.key)/$changeName'. Next action: repair or regenerate orchestration-state.json."
+    }
+
+    $stateProjectionChanged = Update-SyncFromOrchestrationState -SyncPath $syncPath -State $state
+    if ($stateChanged -or $stateProjectionChanged) {
         Invoke-OpenSpec -RepoRoot $RepoRoot -CliArgs @("validate", $changeName)
         Push-Location $RepoRoot
         try {
