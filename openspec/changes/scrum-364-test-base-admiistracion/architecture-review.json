@@ -1,0 +1,70 @@
+{
+  "skill": "backend-architecture-review",
+  "issueKey": "SCRUM-364",
+  "changeName": "scrum-364-test-base-admiistracion",
+  "reviewedAtUtc": "2026-08-12T14:30:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "5822198a77cc911a8f291cf75594eaae04ad5b2c",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Pendiente: el ambiente E2E local configurado en http://localhost:5000 no estaba disponible; la evidencia DBA de SQL y la implementacion FE-01 React tampoco estan disponibles. Esta ausencia se conserva como bloqueo operativo y no se sustituye por mocks.",
+  "findings": [],
+  "observations": [
+    {
+      "severity": "medium",
+      "area": "external-e2e",
+      "detail": "El dictamen integral requiere SQL manual autorizado, API aislada en ejecucion, identidades RBAC de prueba, aislamiento por alias y FE-01 antes de validar frontend, 403 directos y revocacion."
+    },
+    {
+      "severity": "low",
+      "area": "scope",
+      "detail": "El cambio no modifica codigo de produccion ni contratos HTTP; agrega pruebas focales coordinadas, artefactos OpenSpec y documentacion QA."
+    },
+    {
+      "severity": "low",
+      "area": "dependencies",
+      "detail": "La compilacion reporta advertencias preexistentes de nulabilidad y una alerta conocida de Microsoft.OpenApi 2.3.0; no se introdujeron errores de compilacion ni advertencias nuevas atribuibles a SCRUM-364."
+    }
+  ],
+  "checks": [
+    {
+      "name": "OpenSpec strict validation",
+      "command": "openspec.cmd validate scrum-364-test-base-admiistracion --strict",
+      "result": "passed"
+    },
+    {
+      "name": "OpenSpec multi-repo context gate",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validate-OpenSpecContextReference.ps1 -ChangeName scrum-364-test-base-admiistracion",
+      "result": "passed"
+    },
+    {
+      "name": "Enterprise documentation review",
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- SCRUM-364",
+      "result": "passed"
+    },
+    {
+      "name": "Solution build",
+      "command": "dotnet build --no-restore DocuArchiCore.sln",
+      "result": "passed",
+      "summary": "0 errors; existing warnings recorded in QA documentation"
+    },
+    {
+      "name": "RBAC menu safety-net",
+      "command": "dotnet test --no-restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~AdministracionMenuRbacTests",
+      "result": "passed",
+      "summary": "3 passed"
+    },
+    {
+      "name": "RBAC claims and dependency injection",
+      "command": "dotnet test --no-restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~AdministracionClaimsProviderTests\"",
+      "result": "passed",
+      "summary": "7 passed"
+    },
+    {
+      "name": "Existing live E2E runner recognition",
+      "command": "node --test Tools/e2e-agent/test/scrum362RbacClaims.live.e2e.test.js",
+      "result": "skipped",
+      "summary": "Expected skip until RUN_SCRUM362_RBAC_CLAIMS_LIVE_E2E=1 and live prerequisites are supplied"
+    }
+  ]
+}
