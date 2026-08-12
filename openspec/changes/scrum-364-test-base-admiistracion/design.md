@@ -161,7 +161,7 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/503
+Final integration PR: pendiente de creación en la rama limpia `scrum-364-e2e-rbac-clean`.
 
 Full reconstruct policy: final_pr_only
 
