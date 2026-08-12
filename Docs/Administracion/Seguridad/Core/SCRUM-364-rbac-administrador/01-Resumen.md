@@ -11,7 +11,8 @@ claims JWT, el menú y las APIs administrativas.
 - Se agregan pruebas focales de `MenuL` para el filtro declarativo RBAC.
 - Se ejecutan las pruebas ya existentes de emisión de claims y registro DI.
 - Se documenta una matriz ejecutable para la validación live con base de datos,
-  API y frontend React reales.
+  API y frontend React reales, incluyendo la separación entre permisos
+  administrativos `ADM_*` y permisos legacy-operativos de Contexto Histórico.
 
 No se modifica código de producción ni se ejecuta DDL, seeds o
 autorreparación desde la aplicación o sus pruebas.
@@ -35,7 +36,9 @@ siendo seguro.
 
 ## Estado de aceptación
 
-Las pruebas locales que no requieren infraestructura externa están en PASS.
-La certificación integral permanece pendiente de la evidencia manual de SQL,
-la disponibilidad de un ambiente de prueba y la implementación del frontend
-FE-01. El dictamen final no puede ser aprobado hasta completar esa evidencia.
+Las pruebas focales y dos escenarios E2E contra la API local están en PASS:
+consulta de Contexto Histórico sin operación y usuario sin `ADM_*` con acceso
+directo denegado. La certificación integral permanece pendiente de la
+evidencia manual de SQL, las demás identidades de la matriz, aislamiento por
+alias y la implementación del frontend FE-01. El dictamen final no puede ser
+aprobado hasta completar esa evidencia.

@@ -7,6 +7,9 @@ Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reduci
 - Crear artefactos base del cambio a partir del issue SCRUM-364.
 - Usar summary y description de Jira como contexto inicial de propuesta.
 - Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Permitir que el host E2E local de DocuArchi.Api ejecute HTTP sin depender de
+  certificado de desarrollo o permisos de Windows Event Log, mediante switches
+  de entorno desactivados por defecto.
 
 ## Capabilities
 

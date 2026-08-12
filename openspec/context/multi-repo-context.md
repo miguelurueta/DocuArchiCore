@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-08-12 09:06:02 -05:00
+- Generated: 2026-08-12 11:44:15 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -41,7 +41,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
 - Branch: scrum-364-test-base-admiistracion
-- Last commit: 5d3a090c | 2026-08-12
+- Last commit: 7feec459 | 2026-08-12
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
