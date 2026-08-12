@@ -2,12 +2,12 @@
   "skill": "backend-architecture-review",
   "issueKey": "SCRUM-364",
   "changeName": "scrum-364-test-base-admiistracion",
-  "reviewedAtUtc": "2026-08-12T16:47:27Z",
+  "reviewedAtUtc": "2026-08-12T17:24:12Z",
   "reviewedBy": "Codex",
-  "commitSha": "0da3907340e68e99c105b8b0be738a426533203c",
+  "commitSha": "51247a95340e61d72737ed3116ea91fcc9e84f69",
   "status": "passed",
   "requiredE2E": true,
-  "e2eEvidence": "PASS local con API en http://localhost:5000: consulta de Contexto Historico obtiene menu 200 y estado 200, y backfill 403 sin permiso operativo; el segundo escenario emite cero ADM_*, no muestra Administrador y deniega el acceso directo 403 frente a tampering. La matriz restante conserva gates externos de SQL manual, alias, Homonimia y FE-01.",
+  "e2eEvidence": "PASS contra la instancia local disponible durante la ejecución: consulta de Contexto Historico obtiene menu 200 y estado 200, y backfill 403 sin permiso operativo; el segundo escenario emite cero ADM_*, no muestra Administrador y deniega el acceso directo 403 frente a tampering. El runner no configura host, API ni base de datos. La matriz restante conserva gates externos de SQL manual, alias, Homonimia y FE-01.",
   "findings": [],
   "observations": [
     {
@@ -18,7 +18,7 @@
     {
       "severity": "low",
       "area": "scope",
-      "detail": "El cambio agrega una E2E, evidencia OpenSpec y documentacion QA en DocuArchiCore, y dos switches de hosting en DocuArchi.Api. No modifica DTOs, rutas ni contratos HTTP publicos."
+      "detail": "El cambio agrega una E2E, evidencia OpenSpec y documentacion QA en DocuArchiCore. DocuArchi.Api se consulta únicamente como dependencia externa: no queda cambio de código, hosting ni configuración, y no se modifican DTOs, rutas ni contratos HTTP públicos."
     },
     {
       "severity": "low",
@@ -52,7 +52,13 @@
       "name": "Swagger host contract",
       "command": "GET http://localhost:5000/swagger/v1/swagger.json",
       "result": "passed",
-      "summary": "HTTP 200; OpenAPI 3.0.4; 120 paths"
+      "summary": "HTTP 200; OpenAPI 3.0.4; 120 paths en la instancia disponible durante la ejecución E2E"
+    },
+    {
+      "name": "API scope after host-switch reversal",
+      "command": "git -C ../DocuArchi.Api diff 8dd9351..HEAD -- Program.cs; dotnet build --no-restore DocuArchi.Api.csproj",
+      "result": "passed",
+      "summary": "Program.cs sin diff frente al commit previo a SCRUM-364; compilación 0 errores tras detener el proceso E2E anterior"
     },
     {
       "name": "RBAC menu safety-net",
