@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-372-ci-multi-repo",
+  "issueKey": "SCRUM-372",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-12T02:14:19.5965662Z",
+  "reviewedBy": "Codex",
+  "commitSha": "1a9c33b61f99d44c2d52c42feb52513af20f4dc4",
+  "status": "passed",
+  "scope": {
+    "toolingOnly": true,
+    "businessApiChanged": false,
+    "satelliteRepositoriesChanged": false,
+    "requiredE2E": false
+  },
+  "findings": [],
+  "evidence": {
+    "openspecStrict": "passed",
+    "opsxjSuite": "passed",
+    "ciClassification": "passed",
+    "manifestPinnedCheckout": "passed",
+    "publishResumeReadOnly": "passed",
+    "archiveIdempotency": "passed"
+  },
+  "requiredE2E": false,
+  "e2eEvidence": null,
+  "residualRisks": [
+    "MULTIREPO_READ_TOKEN y las reglas de protección de ramas requieren configuración administrativa en GitHub.",
+    "La compilación completa se ejecuta en GitHub Actions porque depende de repositorios privados satélite."
+  ]
+}
