@@ -52,4 +52,4 @@
 ## 8. Publicacion
 
 - [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Publish ejecutado para la PR limpia #504; ventana pública temporal restaurada para seis repos y workflow `Multi Repo Backend Build` finalizó SUCCESS en el intento 4. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Entrega: PR limpia #504, E2E live y documentación RBAC; `dotnet build` 0 errores, pruebas RBAC 10 PASS, contratos 5 PASS y CI SUCCESS. Riesgos externos documentados: SQL DBA/idempotencia, Homonimia, aislamiento por alias y FE-01 React. La PR queda en borrador a la espera de revisión y autorización de merge. <!-- opsxj:post-publish -->
