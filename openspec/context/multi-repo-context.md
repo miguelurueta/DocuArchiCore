@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-08-10 13:26:17 -05:00
+- Generated: 2026-08-12 11:44:15 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-368-fix-contrato-lista-documentos-radicados
-- Last commit: 3c96f57 | 2026-08-10
+- Branch: scrum-364-test-base-admiistracion
+- Last commit: 8dd9351 | 2026-08-10
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -40,8 +40,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-368-fix-contrato-lista-documentos-radicados
-- Last commit: b5216485 | 2026-08-10
+- Branch: scrum-364-test-base-admiistracion
+- Last commit: 7feec459 | 2026-08-12
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -119,8 +119,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-368-fix-contrato-lista-documentos-radicados
-- Last commit: e7598f4 | 2026-08-09
+- Branch: scrum-364-test-base-admiistracion
+- Last commit: 4eca8f8 | 2026-08-10
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -132,7 +132,7 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-368-fix-contrato-lista-documentos-radicados
+- Branch: scrum-364-test-base-admiistracion
 - Last commit: e9e7b27 | 2026-08-07
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
@@ -145,7 +145,7 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-368-fix-contrato-lista-documentos-radicados
+- Branch: scrum-364-test-base-admiistracion
 - Last commit: 9c556d6 | 2026-08-09
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
@@ -158,8 +158,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-368-fix-contrato-lista-documentos-radicados
-- Last commit: 544fb34 | 2026-08-09
+- Branch: scrum-364-test-base-admiistracion
+- Last commit: 8e24ed6 | 2026-08-10
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
