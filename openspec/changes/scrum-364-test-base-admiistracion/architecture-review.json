@@ -2,9 +2,9 @@
   "skill": "backend-architecture-review",
   "issueKey": "SCRUM-364",
   "changeName": "scrum-364-test-base-admiistracion",
-  "reviewedAtUtc": "2026-08-12T18:23:46Z",
+  "reviewedAtUtc": "2026-08-12T18:45:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "7650739664a114557eacee5e3e4057cc97c78248",
+  "commitSha": "abc1848ecf4866c1b414dd512eff8074e9ad38c0",
   "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": "PASS contra la instancia local disponible durante la ejecución: consulta de Contexto Historico obtiene menu 200 y estado 200, y backfill 403 sin permiso operativo; el segundo escenario emite cero ADM_*, no muestra Administrador y deniega el acceso directo 403 frente a tampering. El runner no configura host, API ni base de datos. La matriz restante conserva gates externos de SQL manual, alias, Homonimia y FE-01.",
@@ -53,6 +53,12 @@
       "command": "git diff --name-only 0937e0b3 fcd28487",
       "result": "passed",
       "summary": "La rama limpia elimina únicamente artefactos OpenSpec archivados no relacionados y ajusta la trazabilidad de SCRUM-364; no introduce diferencias de código fuente ni de pruebas respecto del árbol previamente reconstruido."
+    },
+    {
+      "name": "Orchestrated publish and CI",
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-364 -NonInteractive -TemporaryPublicRepos; gh run rerun 31627612930",
+      "result": "passed",
+      "summary": "La ventana pública temporal restauró los seis repos a PRIVATE. El intento 4 de Multi Repo Backend Build terminó SUCCESS para la PR #504; Detect incoming validation mode y CI flow summary pasaron, con multirepo-build omitido por clasificación docs/evidence-only."
     },
     {
       "name": "Swagger host contract",
