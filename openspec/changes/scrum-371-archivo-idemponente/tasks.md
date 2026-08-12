@@ -25,5 +25,5 @@
 
 - [x] 3.1 Documentar el contrato CLI/JSON, observabilidad y riesgos.
 - [x] 3.2 Ejecutar pruebas focales de evidence, archive, status y workflow.
-- [ ] 3.3 Ejecutar validación OpenSpec y revisión arquitectónica de tooling.
-- [ ] 3.4 Registrar evidencia de revisión y preparar publicación.
+- [x] 3.3 Ejecutar validación OpenSpec y revisión arquitectónica de tooling.
+- [x] 3.4 Registrar evidencia de revisión y preparar publicación.
