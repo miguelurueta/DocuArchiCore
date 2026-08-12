@@ -128,13 +128,19 @@ jobs:
         working-directory: DocuArchiCore
         shell: pwsh
         run: |
-          npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
-            -WorkspaceRoot "${{ github.workspace }}" `
-            -ManifestPath "${{ inputs.manifest_path }}" `
-            -SyncMode fetch `
-            -SkipBuild `
-            -SkipApiValidation `
-            -NonInteractive
+          $reconstructArgs = @(
+            "-WorkspaceRoot", "${{ github.workspace }}",
+            "-SyncMode", "fetch",
+            "-SkipBuild",
+            "-SkipApiValidation",
+            "-NonInteractive"
+          )
+          $manifestPath = "${{ inputs.manifest_path }}"
+          if (-not [string]::IsNullOrWhiteSpace($manifestPath)) {
+            $reconstructArgs += @("-ManifestPath", $manifestPath)
+          }
+          & npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- @reconstructArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Checkout changed satellite repository ref
         if: ${{ inputs.validation_mode == 'full_reconstruct' && inputs.manifest_path == '' && inputs.changed_repo != 'DocuArchiCore' }}
