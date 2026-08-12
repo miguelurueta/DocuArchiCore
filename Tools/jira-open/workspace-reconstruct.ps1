@@ -350,7 +350,15 @@ try {
     foreach ($finding in @(Test-CatalogContract $catalog)) { $errors.Add($finding) | Out-Null }
 
     if ($errors.Count -eq 0 -and -not [string]::IsNullOrWhiteSpace($ManifestPath)) {
-        $manifestFullPath = [System.IO.Path]::GetFullPath($ManifestPath)
+        # Workflow inputs describe a versioned path inside the coordinator
+        # checkout. Resolve relative values from RepoRoot rather than from the
+        # caller's current directory (npm --prefix changes it to Tools/jira-open).
+        $manifestFullPath = if ([System.IO.Path]::IsPathRooted($ManifestPath)) {
+            [System.IO.Path]::GetFullPath($ManifestPath)
+        }
+        else {
+            [System.IO.Path]::GetFullPath((Join-Path $RepoRoot $ManifestPath))
+        }
         $manifestArgs = @(
             "-Command", "materialize",
             "-ManifestPath", $manifestFullPath,
