@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-364`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | traceability_only | Consultado como dependencia de contrato y host de prueba; no hay diff funcional ni de configuración | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador OpenSpec central; publicación separada de cambios previos no relacionados | done | pending | pending | ready_to_publish |
+| DocuArchiCore | yes | implementation_required | orquestador OpenSpec central; publicación separada de cambios previos no relacionados | done | https://github.com/miguelurueta/DocuArchiCore/pull/504 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
