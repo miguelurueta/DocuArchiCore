@@ -114,6 +114,33 @@ Program.cs solo contiene `builder.Services.Add<Modulo>(builder.Configuration)`.
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-364-test-base-admiistracion.
 
+## Verification Design
+
+SCRUM-364 is a QA and evidence change. The production implementation remains
+in the prior RBAC deliveries: persistence (BE-01), claims (BE-02) and
+declarative menu filtering (BE-03). The coordinator therefore adds focused
+tests and technical documentation rather than duplicating production code.
+
+`AdministracionMenuRbacTests` constructs the real `MenuL` with mocked
+boundary interfaces. It verifies the security-relevant result of the existing
+algorithm in three cases: a protected node without its required permission is
+removed, an authorized child preserves its ancestor and an unavailable RBAC
+source fails closed for every administrative node.
+
+The live matrix is deliberately not simulated. SQL provision must be executed
+manually by a DBA or authorized operator; the test environment must expose a
+running API and isolated identities; and FE-01 must exist in the React
+repository before route and frontend tampering tests can be executed. Missing
+prerequisites remain explicit blockers in the QA verdict.
+
+## Scope Decision
+
+- `DocuArchiCore`: test project, OpenSpec and QA documentation change.
+- `DocuArchi.Api`, `MiApp.Services`, `MiApp.Repository`, `MiApp.DTOs` and
+  `MiApp.Models`: inspected for evidence only; no code changes are needed.
+- `DocuArchiCore.react`: a required external dependency for the full matrix;
+  its implementation is not present in the local source tree.
+
 ## PR Composition Strategy
 
 Strategy: pending
