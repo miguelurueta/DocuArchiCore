@@ -32,5 +32,5 @@
 
 - [x] 5.1 Documentar contrato JSON, funciones, flujos Mermaid, CLI/JSON, observabilidad, compatibilidad y riesgos en la carpeta SCRUM-372.
 - [x] 5.2 Ejecutar OpenSpec strict validation, las suites focales y build proporcional; justificar las no aplicables.
-- [ ] 5.3 Registrar resultados y riesgos residuales en documentación; preparar revisión arquitectónica antes de publish. <!-- opsxj:post-publish -->
-- [ ] 5.4 Publicar únicamente mediante un comando explícito autorizado y entregar la evidencia final. <!-- opsxj:post-publish -->
+- [x] 5.3 Registrar resultados y riesgos residuales en documentación; preparar revisión arquitectónica antes de publish. <!-- opsxj:post-publish -->
+- [x] 5.4 Publicar únicamente mediante un comando explícito autorizado y entregar la evidencia final. <!-- opsxj:post-publish -->
