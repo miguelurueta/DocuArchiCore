@@ -28,11 +28,18 @@ function Invoke-Decision {
         [string]$MetadataPath,
         [string]$EventName = "pull_request",
         [string]$RefName = "feature",
-        [string]$ChangedRepo = "DocuArchiCore"
+        [string]$ChangedRepo = "DocuArchiCore",
+        [string[]]$ChangedFiles = @(),
+        [bool]$RangeAvailable = $false
     )
 
     $scriptPath = Join-Path $PSScriptRoot "ci-pr-validation.ps1"
-    $json = & powershell -NoProfile -ExecutionPolicy Bypass -File $scriptPath -MetadataPath $MetadataPath -EventName $EventName -RefName $RefName -ChangedRepo $ChangedRepo
+    $arguments = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $scriptPath, "-MetadataPath", $MetadataPath, "-EventName", $EventName, "-RefName", $RefName, "-ChangedRepo", $ChangedRepo, "-RangeAvailable", $RangeAvailable)
+    if (@($ChangedFiles).Count -gt 0) {
+        $arguments += "-ChangedFiles"
+        $arguments += @($ChangedFiles)
+    }
+    $json = & powershell @arguments
     if ($LASTEXITCODE -ne 0) {
         throw "ci-pr-validation.ps1 failed unexpectedly. $json"
     }
@@ -105,19 +112,19 @@ try {
 
     $docsPath = Join-Path $tempRoot "docs.json"
     Write-Metadata -Path $docsPath -ValidationMode "docs_only" -Repo "DocuArchiCore" -PrType "documentation"
-    $docsDecision = Invoke-Decision -MetadataPath $docsPath
+    $docsDecision = Invoke-Decision -MetadataPath $docsPath -ChangedFiles @("Docs/Architecture/readme.md") -RangeAvailable $true
     Assert-Equals -Actual ([string]$docsDecision.effective_validation_mode) -Expected "docs_only" -Message "docs_only should remain docs_only for PR."
 
     $repoBuildPath = Join-Path $tempRoot "repo-build.json"
     Write-Metadata -Path $repoBuildPath -ValidationMode "repo_build" -Repo "MiApp.Services"
-    $repoBuildDecision = Invoke-Decision -MetadataPath $repoBuildPath
-    Assert-Equals -Actual ([string]$repoBuildDecision.effective_validation_mode) -Expected "repo_build" -Message "repo_build should remain repo_build for PR."
+    $repoBuildDecision = Invoke-Decision -MetadataPath $repoBuildPath -ChangedFiles @("MiApp.Services/Service.cs") -RangeAvailable $true
+    Assert-Equals -Actual ([string]$repoBuildDecision.effective_validation_mode) -Expected "full_reconstruct" -Message "Source changes must force full_reconstruct."
     Assert-Equals -Actual ([string]$repoBuildDecision.build_target) -Expected "..\MiApp.Services\MiApp.Services.csproj" -Message "repo_build target mismatch."
 
     $guardPath = Join-Path $tempRoot "guard.json"
     Write-Metadata -Path $guardPath -ValidationMode "architecture_guard" -Repo "MiApp.Models" -PrType "cleanup" -Guards @("models_no_storage_dtos")
-    $guardDecision = Invoke-Decision -MetadataPath $guardPath
-    Assert-Equals -Actual ([string]$guardDecision.effective_validation_mode) -Expected "architecture_guard" -Message "architecture_guard should remain architecture_guard for PR."
+    $guardDecision = Invoke-Decision -MetadataPath $guardPath -ChangedFiles @("MiApp.Models/Model.cs") -RangeAvailable $true
+    Assert-Equals -Actual ([string]$guardDecision.effective_validation_mode) -Expected "full_reconstruct" -Message "Source changes override narrow metadata modes."
     Assert-Equals -Actual ([string]@($guardDecision.guards)[0]) -Expected "models_no_storage_dtos" -Message "Guard allowlist output mismatch."
 
     $unknownGuardPath = Join-Path $tempRoot "unknown-guard.json"
@@ -127,13 +134,19 @@ try {
 
     $finalPath = Join-Path $tempRoot "final.json"
     Write-Metadata -Path $finalPath -ValidationMode "repo_build" -Repo "DocuArchiCore" -PrType "final_integration" -FinalIntegration $true
-    $finalDecision = Invoke-Decision -MetadataPath $finalPath
+    $finalDecision = Invoke-Decision -MetadataPath $finalPath -ChangedFiles @("DocuArchiCore.csproj") -RangeAvailable $true
     Assert-Equals -Actual ([string]$finalDecision.effective_validation_mode) -Expected "full_reconstruct" -Message "finalIntegration must force full_reconstruct."
 
     $pushPath = Join-Path $tempRoot "push.json"
     Write-Metadata -Path $pushPath -ValidationMode "docs_only" -Repo "DocuArchiCore" -PrType "documentation"
-    $pushDecision = Invoke-Decision -MetadataPath $pushPath -EventName "push" -RefName "main"
-    Assert-Equals -Actual ([string]$pushDecision.effective_validation_mode) -Expected "full_reconstruct" -Message "push main must force full_reconstruct."
+    $pushDecision = Invoke-Decision -MetadataPath $pushPath -EventName "push" -RefName "main" -ChangedFiles @("openspec/changes/archive/2026-01-01-sample/tasks.md") -RangeAvailable $true
+    Assert-Equals -Actual ([string]$pushDecision.effective_validation_mode) -Expected "docs_only" -Message "Archive-only pushes to main must not rebuild the solution."
+
+    $toolingDecision = Invoke-Decision -MetadataPath $missingPath -ChangedFiles @("Tools/jira-open/opsxj.ps1") -RangeAvailable $true
+    Assert-Equals -Actual ([string]$toolingDecision.effective_validation_mode) -Expected "fast_check" -Message "Tooling-only changes must select the lightweight mode."
+
+    $manifestDecision = Invoke-Decision -MetadataPath $missingPath -ChangedFiles @("openspec/changes/scrum-372/build-manifest.json") -RangeAvailable $true
+    Assert-Equals -Actual ([string]$manifestDecision.effective_validation_mode) -Expected "full_reconstruct" -Message "A manifest change must force complete reconstruction."
 
     Write-Output "PASS: ci-pr-validation metadata decision rules."
 }

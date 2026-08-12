@@ -485,13 +485,20 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             Assert-Contains -Value $visibilityLog -Expected "public|example/DocuArchiCore,example/MiApp.DTOs,example/MiApp.Services,example/MiApp.Models"
             Assert-Contains -Value $visibilityLog -Expected "private|example/DocuArchiCore,example/MiApp.DTOs,example/MiApp.Services,example/MiApp.Models"
 
-            # Resume must reconcile remote merge history before considering a
-            # local diff. The fixture also proves dependency ordering, one
-            # CI rerun per new dependency SHA, safe AutoMerge and no-diff
-            # traceability classification.
+            # Resume is a read-only remote reconciliation. It must not turn a
+            # retry into a commit, push, CI rerun, PR creation or merge.
             Set-ResumeFixture -RepoRoot $orchestratorRoot -ChangeName $changeName
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "orchestration-state.json"), (Join-Path "openspec/changes/$changeName" "sync.md"))
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 resume fixture")
+            $statePath = Join-Path $orchestratorRoot "openspec/changes/$changeName/orchestration-state.json"
+            $fixtureState = Get-Content -Path $statePath -Raw | ConvertFrom-Json
+            $fixtureService = @($fixtureState.repos | Where-Object { $_.name -eq "MiApp.Services" })[0]
+            $fixtureService.pr.url = "https://github.com/example/MiApp.Services/pull/302"
+            $fixtureService.pr.number = 302
+            $fixtureService.pr.state = "pr_created"
+            Set-Content -Path $statePath -Value ($fixtureState | ConvertTo-Json -Depth 12) -NoNewline
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "orchestration-state.json"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 service PR fixture")
             $global:RemotePullRequests["301"] = [pscustomobject]@{
                 state = "OPEN"; merged = $false; mergedAt = ""; mergeSha = "";
                 url = "https://github.com/example/MiApp.DTOs/pull/301"; headSha = "dto-head";
@@ -503,60 +510,45 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
                 checks = @((New-RemoteCheck -Status "COMPLETED" -Conclusion "SUCCESS" -RunId "702"))
             }
 
+            $headBeforeResume = (& git -C $orchestratorRoot rev-parse HEAD).Trim()
+            $statusBeforeResume = (& git -C $orchestratorRoot status --porcelain) -join "`n"
+            $stateBeforeResume = Get-Content -Path $statePath -Raw
             $waitingRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume 2>&1 | Out-String)
             Assert-Contains -Value $waitingRun -Expected '"waiting_dependencies"'
-            $statePath = Join-Path $orchestratorRoot "openspec/changes/$changeName/orchestration-state.json"
-            $resumeState = Get-Content -Path $statePath -Raw | ConvertFrom-Json
-            $serviceState = @($resumeState.repos | Where-Object { $_.name -eq "MiApp.Services" })[0]
-            $modelsState = @($resumeState.repos | Where-Object { $_.name -eq "MiApp.Models" })[0]
-            if ($serviceState.pr.state -ne "waiting_dependencies") { throw "Expected Services to wait for DTOs before a PR is opened." }
-            if ($modelsState.impactType -ne "traceability_only") { throw "Expected a repo with no PR, no merge and no diff to remain traceability_only." }
+            Assert-Contains -Value $waitingRun -Expected '"readOnly":  true'
+            if ((& git -C $orchestratorRoot rev-parse HEAD).Trim() -ne $headBeforeResume) { throw "Resume must not change HEAD." }
+            if (((& git -C $orchestratorRoot status --porcelain) -join "`n") -ne $statusBeforeResume) { throw "Resume must not change git status." }
+            if ((Get-Content -Path $statePath -Raw) -ne $stateBeforeResume) { throw "Resume must not rewrite orchestration-state.json." }
+            if ($global:RerunCount -ne 0) { throw "Read-only Resume must not rerun CI." }
 
             $global:RemotePullRequests["301"].merged = $true
             $global:RemotePullRequests["301"].state = "MERGED"
             $global:RemotePullRequests["301"].mergeSha = "dto-merge-1"
             $global:RemotePullRequests["301"].mergedAt = "2026-08-11T00:00:00Z"
-            $resumeState = Get-Content -Path $statePath -Raw | ConvertFrom-Json
-            $serviceState = @($resumeState.repos | Where-Object { $_.name -eq "MiApp.Services" })[0]
-            $serviceState.pr.url = "https://github.com/example/MiApp.Services/pull/302"
-            $serviceState.pr.number = 302
-            $serviceState.pr.state = "pr_created"
-            $serviceState.status = "in_review"
-            Set-Content -Path $statePath -Value ($resumeState | ConvertTo-Json -Depth 12) -NoNewline
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "orchestration-state.json"))
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 service PR fixture")
-
-            $rerunRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume 2>&1 | Out-String)
-            Assert-Contains -Value $rerunRun -Expected '"ci_rerun"'
-            if ($global:RerunCount -ne 1) { throw "Expected exactly one CI rerun for the new DTO merge SHA." }
-            $resumeState = Get-Content -Path $statePath -Raw | ConvertFrom-Json
-            $dtoState = @($resumeState.repos | Where-Object { $_.name -eq "MiApp.DTOs" })[0]
-            $serviceState = @($resumeState.repos | Where-Object { $_.name -eq "MiApp.Services" })[0]
-            if ($dtoState.impactType -ne "implementation_required" -or $dtoState.pr.state -ne "merged" -or $dtoState.merge.sha -ne "dto-merge-1") {
-                throw "Expected merged DTO PR to preserve implementation_required and merge metadata."
-            }
-            if ($serviceState.pr.state -ne "ci_pending") { throw "Expected Services CI to be pending immediately after the rerun." }
-
             $readyRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume 2>&1 | Out-String)
+            Assert-Contains -Value $readyRun -Expected '"merged"'
             Assert-Contains -Value $readyRun -Expected '"ready_to_merge"'
-            if ($global:RerunCount -ne 1) { throw "A retry with the same dependency SHA must not rerun CI again." }
+            if ($global:RerunCount -ne 0) { throw "Read-only Resume must never rerun CI." }
+            if ((Get-Content -Path $statePath -Raw) -ne $stateBeforeResume) { throw "Remote reconciliation must not persist state." }
 
             $global:RemotePullRequests["302"].checks = @((New-RemoteCheck -Status "COMPLETED" -Conclusion "FAILURE" -RunId "702"))
             $failedRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume 2>&1 | Out-String)
             Assert-Contains -Value $failedRun -Expected '"ci_failed"'
-            $global:RemotePullRequests["302"].checks = @((New-RemoteCheck -Status "IN_PROGRESS" -Conclusion "" -RunId "702"))
-            $autoRejectedRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume -AutoMerge 2>&1 | Out-String)
-            Assert-Contains -Value $autoRejectedRun -Expected 'OPSXJ_AUTOMERGE_CHECKS_NOT_PASSED'
-            if ([bool]$global:RemotePullRequests["302"].merged) { throw "AutoMerge must reject pending required checks." }
-
-            $global:RemotePullRequests["302"].checks = @((New-RemoteCheck -Status "COMPLETED" -Conclusion "SUCCESS" -RunId "702"))
-            $autoMergeRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume -AutoMerge 2>&1 | Out-String)
-            Assert-Contains -Value $autoMergeRun -Expected '"merged"'
-            $resumeState = Get-Content -Path $statePath -Raw | ConvertFrom-Json
-            $serviceState = @($resumeState.repos | Where-Object { $_.name -eq "MiApp.Services" })[0]
-            if ($serviceState.pr.state -ne "merged" -or $serviceState.impactType -ne "implementation_required") {
-                throw "Expected AutoMerge to persist the merged implementation state."
+            $previousErrorActionPreference = $ErrorActionPreference
+            try {
+                $ErrorActionPreference = "Continue"
+                try {
+                    $readOnlyReject = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume -AutoMerge 2>&1 | Out-String)
+                }
+                catch {
+                    $readOnlyReject = $_ | Out-String
+                }
             }
+            finally {
+                $ErrorActionPreference = $previousErrorActionPreference
+            }
+            Assert-Contains -Value $readOnlyReject -Expected 'OPSXJ_RESUME_READ_ONLY'
+            if ([bool]$global:RemotePullRequests["302"].merged) { throw "Resume with AutoMerge must not merge a PR." }
         }
         finally {
             Pop-Location

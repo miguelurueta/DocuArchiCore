@@ -287,6 +287,17 @@ PR Plan:
         if ($beforeStatus -ne $afterStatus) { throw "Original checkout status changed. Before: '$beforeStatus'; after: '$afterStatus'." }
         $archiveWorktree = Join-Path $repoGroupRoot ".tmp/opsxj-archive/opsxj-4000"
         if (-not (Test-Path $archiveWorktree)) { throw "Archive worktree should remain available for PR review." }
+        $preparedArchive = Get-ChildItem -Path (Join-Path $archiveWorktree "openspec") -Recurse -Directory | Where-Object { $_.Name -like "*-$changeName" } | Select-Object -First 1
+        if ($null -eq $preparedArchive) { throw "Prepared archive directory should exist in the retained worktree." }
+        $preparedStatePath = Join-Path $preparedArchive.FullName "orchestration-state.json"
+        if (-not (Test-Path $preparedStatePath)) { throw "Prepared archive must retain orchestration state." }
+        $preparedState = Get-Content -Path $preparedStatePath -Raw | ConvertFrom-Json
+        if ([string]$preparedState.archive.state -ne "prepared") { throw "Prepared archive state must be persisted before retry." }
+        if (-not (Test-Path (Join-Path $preparedArchive.FullName "operationalSnapshot.json"))) { throw "Prepared archive must include operationalSnapshot.json." }
+        if (-not (Test-Path (Join-Path $preparedArchive.FullName "flow-metrics.json"))) { throw "Prepared archive must include flow-metrics.json." }
+        $resumeOutput = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive 2>&1 | Out-String)
+        Assert-Contains -Value $resumeOutput -Expected "Archive state:"
+        if ($resumeOutput -match "Assert-TasksCompletedForFlow|proposal.md|tasks.md") { throw "Prepared archive retry must not run gates for active artifacts." }
     }
     finally {
         Pop-Location
