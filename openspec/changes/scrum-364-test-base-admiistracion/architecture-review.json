@@ -2,9 +2,9 @@
   "skill": "backend-architecture-review",
   "issueKey": "SCRUM-364",
   "changeName": "scrum-364-test-base-admiistracion",
-  "reviewedAtUtc": "2026-08-12T18:25:00Z",
+  "reviewedAtUtc": "2026-08-12T18:23:46Z",
   "reviewedBy": "Codex",
-  "commitSha": "7e1593af3dbf3c02bcbbf4e2b4db2995b43e927b",
+  "commitSha": "7650739664a114557eacee5e3e4057cc97c78248",
   "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": "PASS contra la instancia local disponible durante la ejecución: consulta de Contexto Historico obtiene menu 200 y estado 200, y backfill 403 sin permiso operativo; el segundo escenario emite cero ADM_*, no muestra Administrador y deniega el acceso directo 403 frente a tampering. El runner no configura host, API ni base de datos. La matriz restante conserva gates externos de SQL manual, alias, Homonimia y FE-01.",
@@ -46,7 +46,13 @@
       "name": "Solution build",
       "command": "dotnet build --no-restore DocuArchiCore.sln",
       "result": "passed",
-      "summary": "0 errors; 9 warnings preexistentes registradas en la documentación QA"
+      "summary": "0 errors; 9 warnings preexistentes registradas en la documentación QA. La rama limpia conserva el mismo árbol fuente y de pruebas de SCRUM-364; la worktree aislada no se reconstruye directamente porque la solución resuelve repos hermanos por rutas relativas fuera de ella."
+    },
+    {
+      "name": "Clean branch scope comparison",
+      "command": "git diff --name-only 0937e0b3 fcd28487",
+      "result": "passed",
+      "summary": "La rama limpia elimina únicamente artefactos OpenSpec archivados no relacionados y ajusta la trazabilidad de SCRUM-364; no introduce diferencias de código fuente ni de pruebas respecto del árbol previamente reconstruido."
     },
     {
       "name": "Swagger host contract",
