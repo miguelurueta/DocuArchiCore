@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-364`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador OpenSpec central; publicación separada de cambios previos no relacionados | done | https://github.com/miguelurueta/DocuArchiCore/pull/504 | pending | in_review |
+| DocuArchi.Api | yes | traceability_only | sin diff real publicado | n/a | n/a | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador OpenSpec central; publicación separada de cambios previos no relacionados | done | https://github.com/miguelurueta/DocuArchiCore/pull/504 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | sin diff real publicado | n/a | n/a | pending | tracked |
+| MiApp.DTOs | yes | traceability_only | sin diff real publicado | n/a | n/a | done | archived |
+| MiApp.Services | yes | traceability_only | sin diff real publicado | n/a | n/a | done | archived |
+| MiApp.Repository | yes | traceability_only | sin diff real publicado | n/a | n/a | done | archived |
+| MiApp.Models | yes | traceability_only | sin diff real publicado | n/a | n/a | done | archived |
 
 ## Operating Rule
 
