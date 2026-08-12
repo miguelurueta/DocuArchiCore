@@ -1,0 +1,43 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-08-12T04:40:31.5102619Z",
+  "commitSha": "361097076e09ac017511df77b46e8cc4d5ed06d6",
+  "status": "passed",
+  "requiredE2E": false,
+  "e2eEvidence": "not_applicable_tooling_only",
+  "scope": {
+    "repos": [
+      "DocuArchiCore"
+    ],
+    "paths": [
+      "Tools/jira-open/opsxj.ps1",
+      ".github/workflows/multirepo-backend-build.yml",
+      "Tools/jira-open/test-*.ps1",
+      "Docs/Architecture/orquestador/Core/SCRUM-371-archive-idempotente-opsxj"
+    ],
+    "businessApi": false,
+    "database": false,
+    "frontend": false
+  },
+  "checks": [
+    "PowerShell parser",
+    "OpenSpec strict validation",
+    "OPSXJ evidence/archive/status/CI tests",
+    "orchestration state and publish/worktree tests",
+    "docs review",
+    "dotnet build",
+    "dotnet test"
+  ],
+  "findings": [
+    {
+      "severity": "INFO",
+      "code": "OUT_OF_SCOPE_BUSINESS_LAYERS",
+      "message": "No API, DTO, service, repository, DI or database change was introduced."
+    },
+    {
+      "severity": "INFO",
+      "code": "BASELINE_BUILD_WARNINGS",
+      "message": "The solution build completed with existing package and nullable warnings; no errors were introduced."
+    }
+  ]
+}
