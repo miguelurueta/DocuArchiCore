@@ -163,10 +163,10 @@ Allowed values:
 
 Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/503
 
-Full reconstruct policy: not_required
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | implementation | repo_build | none | Compilación sin errores, pruebas RBAC y evidencia E2E contra una API externa ya disponible. |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | Reconstrucción completa, pruebas RBAC y evidencia E2E contra una API externa ya disponible. |
