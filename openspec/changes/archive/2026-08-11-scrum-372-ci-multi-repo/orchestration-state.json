@@ -2,10 +2,10 @@
     "schemaVersion":  "1.0",
     "issueKey":  "SCRUM-372",
     "changeName":  "scrum-372-ci-multi-repo",
-    "phase":  "planning",
+    "phase":  "archived",
     "flowRunId":  "bab7ca7e122c4068aea0212e12aed45a",
     "topologyTemplate":  "none",
-    "updatedAtUtc":  "2026-08-11T23:54:58.1556079Z",
+    "updatedAtUtc":  "2026-08-12T03:50:00.0000000Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -257,8 +257,12 @@
                   }
               ],
     "archive":  {
-                    "state":  "not_started",
-                    "prUrl":  "",
-                    "commitSha":  ""
+                    "state":  "prepared",
+                    "branch":  "archive/scrum-372-ci-multi-repo",
+                    "prUrl":  "https://github.com/miguelurueta/DocuArchiCore/pull/500",
+                    "prNumber":  500,
+                    "archiveCommitSha":  "847ddf07571076a3bef1a648fb51bd32baaac2e8",
+                    "preparedAtUtc":  "2026-08-12T03:57:00.0000000Z",
+                    "remoteVerifiedAtUtc":  ""
                 }
 }
