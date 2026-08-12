@@ -7,7 +7,7 @@
 | `dotnet test --no-restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~AdministracionMenuRbacTests` | PASS, 3/3 | Ausencia de permiso, ancestro autorizado y fail closed. |
 | `dotnet test --no-restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~AdministracionClaimsProviderTests"` | PASS, 7/7 | Servicio, DI y claims administrativos. |
 | `dotnet build --no-restore DocuArchiCore.sln` | PASS, 0 errores | Reconstrucción completa del coordinador y proyectos enlazados; permanecen 9 advertencias preexistentes de nulabilidad, dependencia redundante y `Microsoft.OpenApi` 2.3.0. |
-| `GET http://localhost:5000/swagger/v1/swagger.json` | PASS, `200` | OpenAPI `3.0.4`, 120 rutas; confirma que los switches locales de hosting no alteran la publicación de Swagger. |
+| `GET http://localhost:5000/swagger/v1/swagger.json` | PASS, `200` | OpenAPI `3.0.4`, 120 rutas; confirma que la API disponible para el ambiente E2E expone su contrato. |
 | `node --test Tools/e2e-agent/test/contractValidator.test.js` | PASS, 5/5 | El validador detecta formas inválidas, metadatos faltantes y errores incompletos de `AppResponses`; acepta el formato PascalCase compatible. SCRUM-364 no modificó DTO, ruta, método ni JSON público. |
 | `node --test Tools/e2e-agent/test/scrum362RbacClaims.live.e2e.test.js` | SKIPPED esperado | El runner reconoce la prueba; falta ambiente live para habilitarla. |
 | `node --test Tools/e2e-agent/test/scrum364RbacContextHistory.live.e2e.test.js` | SKIPPED esperado, 2 casos | Valida la definición de los runners live sin crear doubles ni enviar solicitudes. |
@@ -47,23 +47,13 @@ ejecutar ambos escenarios simultáneamente porque el menú de Contexto Históric
 está protegido por el perfil administrativo; la evidencia los registra como
 ejecuciones independientes y no como una matriz concurrente.
 
-## Host local utilizado por la E2E
+## API como prerrequisito de la E2E
 
-Se corrigió el host de `DocuArchi.Api` para que dos opciones sólo de entorno
-permitan ejecutar E2E HTTP cuando la cuenta local no puede usar Windows Event
-Log ni un certificado de desarrollo. Ambas opciones conservan el valor seguro
-por defecto en producción:
-
-- `Hosting__EnableHttpsRedirection=false` desactiva la redirección sólo en el
-  proceso E2E local; por defecto HTTPS sigue activo.
-- `Hosting__DisableDefaultLoggingProviders=true` sustituye los proveedores
-  predeterminados por consola para evitar que un aviso de AutoMapper falle al
-  escribir en Windows Event Log.
-
-La API quedó escuchando en `http://localhost:5000`; la compilación de
-`DocuArchi.Api` terminó con 0 errores. La comprobación de salud y la E2E
-confirmaron que no hubo excepciones no controladas del host. Persisten las
-advertencias existentes de nulabilidad y `Microsoft.OpenApi` 2.3.0.
+La E2E no configura ni modifica el host, la API ni la base de datos. Requiere
+que el ambiente de prueba entregue previamente una instancia aislada de la API
+y una URL alcanzable. La comprobación de Swagger registrada arriba sólo valida
+esa disponibilidad; SCRUM-364 no conserva cambios de hosting en
+`DocuArchi.Api`.
 
 La ejecución compiló los repositorios enlazados. Se emitieron advertencias
 preexistentes de nulabilidad, una consulta de vulnerabilidades de NuGet sin
