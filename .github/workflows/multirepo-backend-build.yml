@@ -19,7 +19,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: multirepo-backend-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # The repository and pull-request number make this cancellation domain
+  # precise: a new commit supersedes only its own PR, never another PR.
+  group: multirepo-backend-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
@@ -35,6 +37,7 @@ jobs:
       validation_mode: ${{ steps.classify.outputs.validation_mode }}
       reason: ${{ steps.classify.outputs.reason }}
       manifest_path: ${{ steps.classify.outputs.manifest_path }}
+      started_at: ${{ steps.classify.outputs.started_at }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -75,6 +78,7 @@ jobs:
           echo "validation_mode=$validation_mode" >> "$GITHUB_OUTPUT"
           echo "reason=$reason" >> "$GITHUB_OUTPUT"
           echo "manifest_path=$manifest_path" >> "$GITHUB_OUTPUT"
+          echo "started_at=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_OUTPUT"
           printf 'Incoming range reliable: %s\n' "$range_available"
           printf 'Validation mode: %s (%s)\n' "$validation_mode" "$reason"
           cat "$changed_files_path"
@@ -94,3 +98,31 @@ jobs:
       run_tests: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests || false }}
     secrets:
       MULTIREPO_READ_TOKEN: ${{ secrets.MULTIREPO_READ_TOKEN }}
+
+  ci-summary:
+    name: CI flow summary
+    needs:
+      - detect-changes
+      - multirepo-build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish validation summary
+        shell: bash
+        run: |
+          conclusion="${{ needs.multirepo-build.result }}"
+          if [[ "$conclusion" == "skipped" && "${{ needs.detect-changes.outputs.validation_mode }}" == "docs_only" ]]; then
+            conclusion="success"
+          fi
+          {
+            echo "## OPSXJ CI flow summary"
+            echo
+            echo "| Field | Value |"
+            echo "|---|---|"
+            echo "| Run ID | ${{ github.run_id }} |"
+            echo "| SHA | ${{ github.event.pull_request.head.sha || github.sha }} |"
+            echo "| Started | ${{ needs.detect-changes.outputs.started_at }} |"
+            echo "| Reported | $(date -u +'%Y-%m-%dT%H:%M:%SZ') |"
+            echo "| Validation mode | ${{ needs.detect-changes.outputs.validation_mode }} |"
+            echo "| Conclusion | $conclusion |"
+          } >> "$GITHUB_STEP_SUMMARY"

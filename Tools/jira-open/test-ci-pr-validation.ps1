@@ -148,6 +148,13 @@ try {
     $manifestDecision = Invoke-Decision -MetadataPath $missingPath -ChangedFiles @("openspec/changes/scrum-372/build-manifest.json") -RangeAvailable $true
     Assert-Equals -Actual ([string]$manifestDecision.effective_validation_mode) -Expected "full_reconstruct" -Message "A manifest change must force complete reconstruction."
 
+    $workflowPath = Join-Path $PSScriptRoot "../../.github/workflows/multirepo-backend-build.yml"
+    $workflowText = Get-Content -LiteralPath $workflowPath -Raw
+    Assert-Contains -Value $workflowText -Expected "github.repository"
+    Assert-Contains -Value $workflowText -Expected "github.event.pull_request.number || github.ref"
+    Assert-Contains -Value $workflowText -Expected "ci-summary:"
+    Assert-Contains -Value $workflowText -Expected "OPSXJ CI flow summary"
+
     Write-Output "PASS: ci-pr-validation metadata decision rules."
 }
 finally {

@@ -1,55 +1,29 @@
-## 1. Discovery
+## 1. Discovery and design
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-371 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Confirmar el alcance de SCRUM-371 y los problemas de evidencia,
+  reintento y métricas.
+- [x] 1.2 Confirmar `DocuArchiCore` como único repo con implementación y los
+  satélites como `traceability_only`.
+- [x] 1.3 Definir estrategia `single_repo` y validación final
+  `full_reconstruct`.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Implementation
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Escribir evidencia versionada y conservar la caché compatible.
+- [x] 2.2 Priorizar evidencia versionada en gates y status, incluida evidencia
+  ya archivada.
+- [x] 2.3 Persistir el contrato de estado de archive y validar la ruta segura
+  del worktree.
+- [x] 2.4 Reanudar archives preparados sin compuertas de artefactos activos ni
+  PR/worktree duplicados.
+- [x] 2.5 Bloquear `-AutoMerge` hasta que los checks requeridos sean exitosos y
+  confirmar remoto antes de Jira.
+- [x] 2.6 Crear métricas archivadas y exponerlas en status JSON.
+- [x] 2.7 Aislar concurrencia CI por repositorio/PR y publicar resumen de CI.
 
-## 3. Especificacion
+## 3. Documentation and verification
 
-- [ ] 3.1 Completar specs/jira-scrum-371/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
-
-## 4. Implementacion Por Repo
-
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-
-## 5. Documentacion Tecnica
-
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-
-## 6. Pruebas
-
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end.
-
-## 7. Revision Arquitectonica Antes De Publish
-
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-
-## 8. Publicacion
-
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 3.1 Documentar el contrato CLI/JSON, observabilidad y riesgos.
+- [x] 3.2 Ejecutar pruebas focales de evidence, archive, status y workflow.
+- [ ] 3.3 Ejecutar validación OpenSpec y revisión arquitectónica de tooling.
+- [ ] 3.4 Registrar evidencia de revisión y preparar publicación.
