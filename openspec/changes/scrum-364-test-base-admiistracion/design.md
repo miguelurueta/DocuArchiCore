@@ -136,14 +136,19 @@ prerequisites remain explicit blockers in the QA verdict.
 ## Scope Decision
 
 - `DocuArchiCore`: test project, OpenSpec and QA documentation change.
-- `DocuArchi.Api`, `MiApp.Services`, `MiApp.Repository`, `MiApp.DTOs` and
-  `MiApp.Models`: inspected for evidence only; no code changes are needed.
+- `DocuArchi.Api`: incorpora dos switches de entorno para el host E2E local
+  (`Hosting:EnableHttpsRedirection` y
+  `Hosting:DisableDefaultLoggingProviders`), ambos seguros por defecto en
+  producción. Permiten que la prueba HTTP local no falle por el certificado de
+  desarrollo o por permisos de Windows Event Log.
+- `MiApp.Services`, `MiApp.Repository`, `MiApp.DTOs` and `MiApp.Models`:
+  inspected for evidence only; no code changes are needed.
 - `DocuArchiCore.react`: a required external dependency for the full matrix;
   its implementation is not present in the local source tree.
 
 ## PR Composition Strategy
 
-Strategy: single_repo
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -166,4 +171,5 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | final_integration | full_reconstruct | none | Manual merge after the live RBAC gate is approved |
+| 1 | DocuArchi.Api | implementation | repo_build | none | Compilación 0 errores y Swagger disponible con la configuración segura por defecto. |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | DocuArchi.Api | Reconstrucción multi-repo, matriz E2E disponible y revisión RBAC vigente. |

@@ -35,4 +35,28 @@
 - **Errores:** `400` ante resultado funcional no exitoso y `500` sanitizado ante excepción inesperada.
 - **Dependencias:** `IMenuL`, `IMenuR`, `ISesionActual` e `ICurrentUserService`.
 - **Respuesta:** contrato `AppResponses` de menú existente, sin modificación en SCRUM-364.
-- **Prueba live pendiente:** requiere API disponible y usuarios de prueba provisionados.
+- **Prueba live ejecutada:** el menú respondió `200` en ambos escenarios. Con
+  cero `ADM_*` no incluyó Administrador; con el perfil administrativo activo
+  incluyó el marcador de Contexto Histórico.
+
+## API operativa de Contexto Histórico validada por E2E
+
+### `GET /api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/estado`
+
+- **Autorización validada:** `gcor.ctxhist.index.estado` presente en el JWT
+  recién emitido.
+- **Parámetros usados:** alias `DA`, `desdeIdRespuestaRadicado=1`,
+  `hastaIdRespuestaRadicado=14` y `maxDocumentos=20`.
+- **Resultado live:** `200` con respuesta funcional exitosa.
+- **Límite:** esta validación corresponde al permiso legacy-operativo y no
+  sustituye los permisos `ADM_CTX_HIST_*` del módulo Administrador.
+
+### `POST /api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/backfill`
+
+- **Autorización validada:** ausencia de `gcor.ctxhist.index.operar`.
+- **Parámetros usados:** rango SCRUM-293 `0-14`, `batchSize=14` y
+  `dryRun=true`.
+- **Tampering probado:** el cliente declaró `gcor.ctxhist.index.operar` en el
+  body, query y header `X-Client-Permissions`.
+- **Resultado live:** `403` y respuesta funcional no exitosa; la declaración
+  enviada por el cliente no modificó los permisos emitidos por el servidor.

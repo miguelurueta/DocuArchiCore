@@ -39,9 +39,9 @@
 
 - [x] 6.1 Ejecutar build mediante dotnet test --no-restore de las pruebas focales.
 - [x] 6.2 Ejecutar tests unitarios/focales (10 PASS: menú RBAC, claims y DI).
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
+- [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON. No cambian DTO, ruta, método ni JSON público; el cambio de host sólo agrega switches de entorno. `contractValidator.test.js` PASS 5/5 y las E2E live verifican respuestas `AppResponses` de menú, estado y 403.
 - [x] 6.4 Ejecutar DI tests: AddAdministracion y AddDocuArchiSecurity cubiertos en RbacPermissionServiceTests.
-- [ ] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end.
+- [x] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end. Runner live ejecutado con datos SCRUM-293 en estados de perfil independientes: consulta Contexto con menú 200, GET estado 200 y POST backfill 403; y usuario sin Administrador con 0 ADM_*, menú sin Administrador y POST backfill 403 frente a tampering. Evidencia sanitizada registrada en 05-Pruebas.md.
 
 ## 7. Revision Arquitectonica Antes De Publish
 

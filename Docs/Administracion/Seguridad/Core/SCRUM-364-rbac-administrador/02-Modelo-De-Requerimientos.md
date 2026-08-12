@@ -34,6 +34,9 @@ inconsistencias entre claims, menú, rutas y APIs.
 3. El endpoint `POST /api/Menu/inicioMenu` conserva su contrato de respuesta.
 4. Los cambios de perfil requieren un login nuevo para regenerar los claims.
 5. La aplicación y las pruebas funcionales no ejecutan DDL, seeds ni reparaciones del esquema.
+6. Los permisos `ADM_*` del módulo Administrador y los permisos legacy
+   `gcor.ctxhist.index.*` de la API operativa son familias independientes; la
+   presencia de uno no sustituye ni infiere la del otro.
 
 ## Flujo
 
@@ -41,6 +44,18 @@ inconsistencias entre claims, menú, rutas y APIs.
 2. QA inicia sesión con una identidad controlada y evalúa los claims `perm`.
 3. QA solicita el menú, navega por la ruta React y llama la API directamente.
 4. QA registra resultado, `requestId`, duración y evidencia sanitizada.
+
+## Modelo de permisos verificado
+
+| Familia | Módulo | Permisos relevantes | Regla validada |
+|---|---|---|---|
+| Administrativa | Administrador | `ADM_MENU_VER`, `ADM_CTX_HIST_*`, `ADM_TERCEROS_HOMONIMIA_*` | La ausencia total de `ADM_*` oculta Administrador y no concede acceso por manipulación del cliente. |
+| Legacy-operativa | Gestión de Correspondencia → Respuestas → Contexto Histórico → Indexación | `gcor.ctxhist.index.estado`, `gcor.ctxhist.index.operar` | `estado` permite consultar; sin `operar`, `backfill` debe responder `403`. |
+
+La E2E no afirma que cada permiso `ADM_*` se haya evaluado individualmente:
+para el escenario sin perfil administrativo exige cero claims con ese prefijo.
+La evaluación individual de `ADM_CTX_HIST_CONSULTA` en la jerarquía de menú se
+mantiene cubierta por `AdministracionMenuRbacTests`.
 
 ## Criterios de aceptación
 
