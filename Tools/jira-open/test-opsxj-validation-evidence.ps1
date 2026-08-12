@@ -220,6 +220,15 @@ try {
 
         $recordOutput = (& $scriptPath validation:evidence -IssueKey OPSXJ-8100 -Type dotnet_build -Scope full_reconstruct -Status PASS 2>&1 | Out-String)
         Assert-Contains -Value $recordOutput -Expected "Validation evidence recorded: dotnet_build full_reconstruct PASS"
+        $versionedEvidencePath = Join-Path $orchestratorRoot "openspec/changes/$changeName/validation-evidence.json"
+        $cacheEvidencePath = Join-Path $orchestratorRoot "Tools/jira-open/.opsxj/reports/validation-evidence.json"
+        Assert-True (Test-Path -LiteralPath $versionedEvidencePath) "Validation evidence must be written with the active OpenSpec change."
+        Assert-True (Test-Path -LiteralPath $cacheEvidencePath) "Validation evidence cache must remain available for compatible CI runners."
+        $versionedEvidence = Get-Content -LiteralPath $versionedEvidencePath -Raw | ConvertFrom-Json
+        Assert-True ([string]$versionedEvidence.issueKey -eq "OPSXJ-8100") "Versioned evidence issue key mismatch."
+        Assert-True ([string]$versionedEvidence.changeName -eq $changeName) "Versioned evidence change name mismatch."
+        Assert-True (-not [string]::IsNullOrWhiteSpace([string]$versionedEvidence.createdAtUtc)) "Versioned evidence must include timestamps."
+        Assert-True ([string]$versionedEvidence.result -eq "PASS") "Versioned evidence must include aggregate result."
         Commit-All -RepoRoot $orchestratorRoot -Message "OPSXJ-8100 record build evidence"
 
         $strictOutput = (& $scriptPath orchestrate:publish OPSXJ-8100 -NonInteractive -RequireValidationEvidence 2>&1 | Out-String)
@@ -228,6 +237,7 @@ try {
         $statusJsonText = (& $scriptPath orchestrate:status OPSXJ-8100 -Output json 2>&1 | Out-String)
         $statusJson = $statusJsonText | ConvertFrom-Json
         Assert-True ($statusJson.validationEvidence.exists -eq $true) "Expected status JSON to include validation evidence."
+        Assert-True ([string]$statusJson.validationEvidence.source -eq "versioned") "Status must prefer versioned evidence over the local cache."
         Assert-True (@($statusJson.validationEvidence.matched).Count -gt 0) "Expected status JSON to report matched evidence."
 
         $docsChange = "opsxj-8101-docs-only-validation-evidence"
@@ -257,7 +267,7 @@ try {
         Assert-Contains -Value $failOutput -Expected "Failed:"
         Assert-Contains -Value $failOutput -Expected "dotnet_build full_reconstruct PASS"
 
-        $invalidPath = Join-Path $orchestratorRoot "Tools/jira-open/.opsxj/reports/validation-evidence.json"
+        $invalidPath = Join-Path $orchestratorRoot "openspec/changes/$failChange/validation-evidence.json"
         Set-Content -Path $invalidPath -Value "{ invalid json" -NoNewline
         Commit-All -RepoRoot $orchestratorRoot -Message "OPSXJ-8102 invalid evidence json"
         $invalidOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-8102 -NonInteractive -RequireValidationEvidence }
