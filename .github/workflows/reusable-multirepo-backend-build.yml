@@ -12,11 +12,16 @@ on:
         required: false
         type: string
         default: main
-      dotnet_version:
-        description: .NET SDK version used by the backend solution.
+      validation_mode:
+        description: Validation mode computed from the incoming commit range.
         required: false
         type: string
-        default: 10.0.x
+        default: full_reconstruct
+      manifest_path:
+        description: Versioned build manifest path for an immutable functional snapshot.
+        required: false
+        type: string
+        default: ""
       node_version:
         description: Node.js version used by OPSXJ tooling.
         required: false
@@ -87,7 +92,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: ${{ inputs.dotnet_version }}
+          global-json-file: DocuArchiCore/global.json
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -119,19 +124,20 @@ jobs:
             -Output github
 
       - name: Reconstruct multi-repo workspace
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
+        if: ${{ inputs.validation_mode == 'full_reconstruct' }}
         working-directory: DocuArchiCore
         shell: pwsh
         run: |
           npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
             -WorkspaceRoot "${{ github.workspace }}" `
+            -ManifestPath "${{ inputs.manifest_path }}" `
             -SyncMode fetch `
             -SkipBuild `
             -SkipApiValidation `
             -NonInteractive
 
       - name: Checkout changed satellite repository ref
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' && inputs.changed_repo != 'DocuArchiCore' }}
+        if: ${{ inputs.validation_mode == 'full_reconstruct' && inputs.manifest_path == '' && inputs.changed_repo != 'DocuArchiCore' }}
         shell: pwsh
         run: |
           $repo = "${{ inputs.changed_repo }}"
@@ -155,7 +161,7 @@ jobs:
             nuget-${{ runner.os }}-
 
       - name: Print reconstructed repository heads
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
+        if: ${{ inputs.validation_mode == 'full_reconstruct' }}
         shell: pwsh
         run: |
           $repos = @(
@@ -181,19 +187,19 @@ jobs:
           }
 
       - name: Restore backend solution
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
+        if: ${{ inputs.validation_mode == 'full_reconstruct' }}
         working-directory: DocuArchiCore
         shell: pwsh
         run: dotnet restore DocuArchiCore.sln
 
       - name: Build backend solution
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
+        if: ${{ inputs.validation_mode == 'full_reconstruct' }}
         working-directory: DocuArchiCore
         shell: pwsh
         run: dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
 
       - name: Docs-only validation
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'docs_only' }}
+        if: ${{ inputs.validation_mode == 'docs_only' }}
         shell: pwsh
         run: |
           Write-Host "docs_only selected. Skipping workspace:reconstruct, dotnet restore and dotnet build."
@@ -202,7 +208,7 @@ jobs:
           }
 
       - name: Fast check validation
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'fast_check' }}
+        if: ${{ inputs.validation_mode == 'fast_check' }}
         shell: pwsh
         run: |
           Write-Host "fast_check selected. Running lightweight repository checks."
@@ -212,7 +218,7 @@ jobs:
           }
 
       - name: Build changed repository
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'repo_build' }}
+        if: ${{ inputs.validation_mode == 'repo_build' }}
         shell: pwsh
         run: |
           $repo = "${{ steps.opsxj_validation.outputs.repo }}"
@@ -243,7 +249,7 @@ jobs:
           dotnet build $projectPath --configuration Release --no-restore -warnaserror:MSB9008
 
       - name: Architecture guard validation
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'architecture_guard' }}
+        if: ${{ inputs.validation_mode == 'architecture_guard' }}
         shell: pwsh
         run: |
           $repo = "${{ steps.opsxj_validation.outputs.repo }}"
@@ -291,7 +297,7 @@ jobs:
           }
 
       - name: Test backend solution
-        if: ${{ inputs.run_tests && steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
+        if: ${{ inputs.run_tests && inputs.validation_mode == 'full_reconstruct' }}
         working-directory: DocuArchiCore
         shell: pwsh
         run: dotnet test DocuArchiCore.sln --configuration Release --no-build --logger trx --results-directory TestResults

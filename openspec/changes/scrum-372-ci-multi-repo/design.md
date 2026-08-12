@@ -159,6 +159,20 @@ Entregar:
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-372-ci-multi-repo.
 
+## Implementation Decisions
+
+### Functional snapshot versus manifest commit
+
+Git cannot contain its own resulting commit SHA inside a tracked file: changing the manifest changes the commit hash. Therefore `coordinator.sha` identifies the immediately preceding **functional** commit and the manifest is committed afterward as an evidence-only commit. CI builds that functional SHA plus the pinned satellite SHAs. The classifier treats a later manifest edit as build-relevant, and any later functional edit requires a new manifest. This preserves immutable functional snapshots without pretending to solve a cryptographic self-reference.
+
+### Compatibility
+
+The manifest path is optional only for legacy branches that predate this change; their CI preserves the current safe `full_reconstruct` behavior. OPSXJ-created final integration changes must include a manifest and CI rejects an invalid supplied manifest. `publish -Resume` never creates a compatibility manifest because it is read-only.
+
+### Non-applicable backend rules
+
+`openspec/context/OPSXJ_BACKEND_RULES.md` and the architecture-review standard were reviewed. Controller, DTO, model, service, repository, DI, HTTP error-contract and E2E tasks are not applicable because SCRUM-372 changes no business API or data flow. The applicable controls are safe error messages, no secrets in logs, deterministic topology, focused tooling tests and technical documentation.
+
 ## PR Composition Strategy
 
 Strategy: pending

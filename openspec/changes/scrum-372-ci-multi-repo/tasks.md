@@ -1,55 +1,36 @@
-## 1. Discovery
+## 1. Descubrimiento y especificación
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-372 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Revisar SCRUM-372, la exploración CI multi-repo y los prompts 07, 08, 09 y 10.
+- [x] 1.2 Confirmar que el alcance es tooling/CI/documentación y que no se modifican repositorios satélite ni código de negocio.
+- [x] 1.3 Localizar la documentación técnica vigente de orquestación y definir la ruta `Docs/Architecture/orquestador/Core/SCRUM-372-ci-multirepo-reproducible/`.
+- [x] 1.4 Reemplazar la especificación y tareas genéricas por requisitos CI/OPSXJ verificables.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Manifest y reconstrucción reproducible
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Implementar helper de manifest: generar, validar schema/catálogo/SHAs/remotos y materializar repositorios requeridos en HEAD detached.
+- [x] 2.2 Integrar la creación del manifest en la publicación inicial sin permitir que `-Resume` lo regenere o modifique estado versionado.
+- [x] 2.3 Usar el manifest en `workspace-reconstruct.ps1` y mantener la ruta heredada sólo para cambios sin manifest.
+- [x] 2.4 Añadir `global.json` con el SDK exacto y configurar CI para respetarlo.
+- [x] 2.5 Cubrir manifest válido, SHA/remoto/nombre inválido, duplicados, omisión de un repo y checkout exacto.
 
-## 3. Especificacion
+## 3. Clasificador y workflows
 
-- [ ] 3.1 Completar specs/jira-scrum-372/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Extender `ci-pr-validation.ps1` con clasificación allowlist por archivos del rango entrante y fallback seguro.
+- [x] 3.2 Actualizar el detector PR/push para usar `before..after`, publicar modo/razón y declarar concurrencia por PR/ref.
+- [x] 3.3 Ajustar workflow reusable: manifest para full reconstruction, checkout pinneado, `docs_only` visible y `fast_check` para tooling.
+- [x] 3.4 Ejecutar la suite OPSXJ para cambios de tooling y añadir pruebas de clasificación PR/push/documentación/código.
 
-## 4. Implementacion Por Repo
+## 4. Resume, checks y archive
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.1 Eliminar toda mutación de archivos versionados y Git del camino `publish -Resume`; devolver únicamente reconciliación JSON remota.
+- [x] 4.2 Detectar archive remoto/preparado antes de gates activos y reutilizar su ruta/PR/worktree idempotentemente.
+- [x] 4.3 Persistir `operationalSnapshot` y `flow-metrics.json` al archivar, sin commit posterior al merge.
+- [x] 4.4 Aplicar política explícita para `skipped`, pending, missing y failed en checks requeridos.
+- [x] 4.5 Añadir pruebas de no mutación Resume, archive preparado y política de checks.
 
-## 5. Documentacion Tecnica
+## 5. Documentación, revisión y validación
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-
-## 6. Pruebas
-
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end.
-
-## 7. Revision Arquitectonica Antes De Publish
-
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-
-## 8. Publicacion
-
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 5.1 Documentar contrato JSON, funciones, flujos Mermaid, CLI/JSON, observabilidad, compatibilidad y riesgos en la carpeta SCRUM-372.
+- [x] 5.2 Ejecutar OpenSpec strict validation, las suites focales y build proporcional; justificar las no aplicables.
+- [ ] 5.3 Registrar resultados y riesgos residuales en documentación; preparar revisión arquitectónica antes de publish. <!-- opsxj:post-publish -->
+- [ ] 5.4 Publicar únicamente mediante un comando explícito autorizado y entregar la evidencia final. <!-- opsxj:post-publish -->

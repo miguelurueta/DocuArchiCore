@@ -46,3 +46,6 @@ jobs:
 
       - name: Run opsxj:test-ci-pr-validation
         run: npm run opsxj:test-ci-pr-validation
+
+      - name: Run opsxj:test-multirepo-manifest
+        run: npm run opsxj:test-multirepo-manifest

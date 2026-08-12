@@ -7,6 +7,8 @@ param(
 
     [string[]]$IncludeOptionalRepos = @(),
 
+    [string]$ManifestPath = "",
+
     [switch]$DryRun,
     [switch]$SkipRestore,
     [switch]$SkipBuild,
@@ -331,6 +333,7 @@ $guardStep = New-StepResult -Name "guard"
 $doctorStep = New-StepResult -Name "doctor"
 $apiStep = New-StepResult -Name "apiValidation"
 $buildStep = New-StepResult -Name "build"
+$manifestStep = New-StepResult -Name "manifest" -Message "No manifest supplied; using legacy workspace reconstruction."
 
 try {
     foreach ($command in @("git", "dotnet", "node", "npm")) {
@@ -345,6 +348,22 @@ try {
     $catalogPath = Join-Path $RepoRoot "openspec\context\repo-catalog.json"
     $catalog = Read-JsonFile -Path $catalogPath -Name "repo-catalog.json"
     foreach ($finding in @(Test-CatalogContract $catalog)) { $errors.Add($finding) | Out-Null }
+
+    if ($errors.Count -eq 0 -and -not [string]::IsNullOrWhiteSpace($ManifestPath)) {
+        $manifestFullPath = [System.IO.Path]::GetFullPath($ManifestPath)
+        $manifestArgs = @(
+            "-Command", "materialize",
+            "-ManifestPath", $manifestFullPath,
+            "-CatalogPath", $catalogPath,
+            "-WorkspaceRoot", $WorkspaceRoot,
+            "-CoordinatorPath", $RepoRoot,
+            "-Output", "json"
+        )
+        $manifestStep = Invoke-ToolScript -Name "manifest" -ScriptName "multirepo-manifest.ps1" -Arguments $manifestArgs
+        if ($manifestStep.status -ne "PASS") {
+            $errors.Add((New-Finding "error" "manifest_materialization_failed" "The multi-repo build manifest could not be validated and materialized. Restore a valid manifest before build." $manifestFullPath)) | Out-Null
+        }
+    }
 
     if ($errors.Count -eq 0) {
         $syncResults = Invoke-GitSync -Catalog $catalog -Warnings $warnings -Errors $errors
@@ -464,6 +483,7 @@ $report = [pscustomobject]@{
     workspaceRoot = (ConvertTo-DisplayPath $WorkspaceRoot)
     materialization = $Materialization
     syncMode = $SyncMode
+    manifestPath = if ([string]::IsNullOrWhiteSpace($ManifestPath)) { "" } else { ConvertTo-DisplayPath $ManifestPath }
     dryRun = [bool]$DryRun
     reposCloned = @($repoArray | Where-Object { $_.status -eq "cloned" })
     reposExisting = @($repoArray | Where-Object { $_.status -eq "existing" })
@@ -476,6 +496,7 @@ $report = [pscustomobject]@{
     doctor = $doctorStep
     build = $buildStep
     apiValidation = $apiStep
+    manifest = $manifestStep
     warnings = $warnings.ToArray()
     errors = $errors.ToArray()
     durationMs = $duration
@@ -501,6 +522,7 @@ else {
     Write-Output "Doctor: $($report.doctor.status)"
     Write-Output "Build: $($report.build.status)"
     Write-Output "ApiValidation: $($report.apiValidation.status)"
+    Write-Output "Manifest: $($report.manifest.status)"
     Write-Output "Warnings: $(@($report.warnings).Count)"
     Write-Output "Errors: $(@($report.errors).Count)"
     foreach ($finding in @($report.errors + $report.warnings)) {

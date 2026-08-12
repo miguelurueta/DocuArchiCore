@@ -18,6 +18,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: multirepo-backend-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 env:
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
   DOTNET_NOLOGO: "1"
@@ -25,60 +29,68 @@ env:
 
 jobs:
   detect-changes:
-    name: Detect Build-Relevant Changes
+    name: Detect incoming validation mode
     runs-on: ubuntu-latest
     outputs:
-      should_build: ${{ steps.filter.outputs.should_build }}
+      validation_mode: ${{ steps.classify.outputs.validation_mode }}
+      reason: ${{ steps.classify.outputs.reason }}
+      manifest_path: ${{ steps.classify.outputs.manifest_path }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Detect build-relevant changes
-        id: filter
+      - name: Classify incoming commit range
+        id: classify
         shell: bash
         run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            echo "should_build=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          after="${{ github.event.pull_request.head.sha || github.sha }}"
+          before="${{ github.event.before }}"
+          range_available=false
+          changed_files_path="$RUNNER_TEMP/incoming-changed-files.txt"
+          : > "$changed_files_path"
 
-          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            git fetch origin "${{ github.base_ref }}" --depth=1
-            changed_files="$(git diff --name-only "origin/${{ github.base_ref }}"...HEAD)"
-          else
-            before="${{ github.event.before }}"
-            if [[ "$before" =~ ^0+$ ]]; then
-              changed_files="$(git diff --name-only HEAD~1 HEAD 2>/dev/null || git ls-files)"
-            else
-              changed_files="$(git diff --name-only "$before" "${{ github.sha }}")"
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            range_available=false
+          elif [[ "$before" =~ ^[0-9a-f]{40}$ && ! "$before" =~ ^0+$ && "$after" =~ ^[0-9a-f]{40}$ ]]; then
+            if git cat-file -e "${before}^{commit}" 2>/dev/null && git cat-file -e "${after}^{commit}" 2>/dev/null; then
+              git diff --name-only "$before" "$after" > "$changed_files_path"
+              range_available=true
             fi
           fi
 
-          should_build=false
-          while IFS= read -r file; do
-            [[ -z "$file" ]] && continue
-            case "$file" in
-              Docs/*|docs/*|openspec/*|*.md|*.png|*.jpg|*.jpeg|*.gif|*.svg|*.pdf|*.drawio)
-                ;;
-              *)
-                should_build=true
-                break
-                ;;
-            esac
-          done <<< "$changed_files"
+          decision="$(pwsh Tools/jira-open/ci-pr-validation.ps1 \
+            -MetadataPath .opsxj/pr-validation.json \
+            -ChangedFilesPath "$changed_files_path" \
+            -RangeAvailable "$range_available" \
+            -EventName "${{ github.event_name }}" \
+            -RefName "${{ github.ref_name }}" \
+            -ChangedRepo DocuArchiCore \
+            -Output json)"
+          validation_mode="$(printf '%s' "$decision" | jq -r '.effective_validation_mode')"
+          reason="$(printf '%s' "$decision" | jq -r '.reason')"
+          manifest_path="$(grep -E '^openspec/changes/[^/]+/build-manifest\.json$' "$changed_files_path" | head -n 1 || true)"
 
-          printf '%s\n' "$changed_files"
-          echo "should_build=$should_build" >> "$GITHUB_OUTPUT"
+          echo "validation_mode=$validation_mode" >> "$GITHUB_OUTPUT"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          echo "manifest_path=$manifest_path" >> "$GITHUB_OUTPUT"
+          printf 'Incoming range reliable: %s\n' "$range_available"
+          printf 'Validation mode: %s (%s)\n' "$validation_mode" "$reason"
+          cat "$changed_files_path"
 
   multirepo-build:
     needs: detect-changes
-    if: needs.detect-changes.outputs.should_build == 'true'
+    # The required workflow is always created. Documentation-only commits leave
+    # this job visibly skipped rather than using path filters that leave a
+    # required check pending.
+    if: needs.detect-changes.outputs.validation_mode != 'docs_only'
     uses: ./.github/workflows/reusable-multirepo-backend-build.yml
     with:
       changed_repo: DocuArchiCore
       changed_ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      validation_mode: ${{ needs.detect-changes.outputs.validation_mode }}
+      manifest_path: ${{ needs.detect-changes.outputs.manifest_path }}
       run_tests: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests || false }}
     secrets:
       MULTIREPO_READ_TOKEN: ${{ secrets.MULTIREPO_READ_TOKEN }}
