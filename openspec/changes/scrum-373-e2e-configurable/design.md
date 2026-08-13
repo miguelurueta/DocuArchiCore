@@ -56,3 +56,19 @@ flowchart LR
 | Carga declarada multiidentidad con token compartido | Perfiles únicos obligatorios y pruebas de aislamiento de token. |
 | OPSXJ acumula responsabilidad E2E | Solo renderiza y valida texto; no ejecuta el inventario. |
 | Runners vivos pierden cobertura | No se reemplazan; las pruebas nuevas se agregan alrededor de módulos reutilizables. |
+
+## PR Composition Strategy
+
+Strategy: single_repo
+
+Topology template: none
+
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/506
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | Una única actualización del PR #506; la CI se ejecuta solo tras el push final. |
