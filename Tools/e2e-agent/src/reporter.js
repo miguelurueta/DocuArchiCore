@@ -93,6 +93,22 @@ function buildFlowReport({
   });
 }
 
+function buildScenarioReport({ config, scenario, evidence, scenarioPath }) {
+  return mask({
+    runId: `api-e2e-scenario-${slug(scenario.id)}-${timestamp()}`,
+    scenario: {
+      id: scenario.id,
+      ticket: scenario.ticket,
+      tags: scenario.tags,
+      source: scenarioPath
+    },
+    environment: config.environment || 'local',
+    baseUrl: config.baseUrl,
+    status: evidence.outcome,
+    evidence
+  });
+}
+
 function slug(value) {
   return String(value || '')
     .toLowerCase()
@@ -231,6 +247,29 @@ function renderFlowHtml(report) {
 </html>`;
 }
 
+function renderScenarioHtml(report) {
+  const stepRows = (report.evidence?.steps || []).map((step) => `
+    <tr class="${escapeHtml(step.passed === false ? 'failed' : step.classification || 'passed')}">
+      <td>${escapeHtml(step.id)}</td>
+      <td>${escapeHtml(step.method)}</td>
+      <td>${escapeHtml(step.path)}</td>
+      <td>${escapeHtml(step.statusCode ?? '')}</td>
+      <td>${escapeHtml(step.durationMs ?? '')}</td>
+      <td>${escapeHtml(step.passed ?? step.classification ?? '')}</td>
+    </tr>
+  `).join('');
+  return `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>${escapeHtml(report.runId)}</title>
+<style>body{font-family:Arial;margin:24px;color:#222}table{border-collapse:collapse;width:100%;margin-bottom:24px}th,td{border:1px solid #ddd;padding:8px;font-size:13px}th{background:#f2f2f2;text-align:left}.failed{background:#ffe1e1}.passed{background:#e7f8ed}.blocked_by_policy{background:#fff4cc}code{background:#f6f6f6;padding:2px 4px}</style>
+</head><body><h1>DocuArchi E2E Scenario</h1>
+<p><strong>Run:</strong> <code>${escapeHtml(report.runId)}</code></p>
+<p><strong>Scenario:</strong> ${escapeHtml(report.scenario?.id)} | <strong>Status:</strong> ${escapeHtml(report.status)}</p>
+<h2>Claims sanitizados</h2><pre>${escapeHtml(JSON.stringify(report.evidence?.claims || {}, null, 2))}</pre>
+<h2>Pasos</h2><table><thead><tr><th>ID</th><th>Method</th><th>Path</th><th>HTTP</th><th>Duración ms</th><th>Resultado</th></tr></thead><tbody>${stepRows}</tbody></table>
+<h2>Fallos</h2><pre>${escapeHtml(JSON.stringify(report.evidence?.failures || [], null, 2))}</pre>
+</body></html>`;
+}
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -257,6 +296,16 @@ function writeFlowReports(report) {
   fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2), 'utf8');
   fs.writeFileSync(htmlPath, renderFlowHtml(report), 'utf8');
   return { jsonPath, htmlPath };
+}
+
+function writeScenarioReports(report) {
+  const reportsDir = repoRelative('reports', `${report.runId}-${slug(report.scenario?.id)}`);
+  ensureDir(reportsDir);
+  const jsonPath = path.join(reportsDir, `${report.runId}.summary.json`);
+  const htmlPath = path.join(reportsDir, `${report.runId}.report.html`);
+  fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2), 'utf8');
+  fs.writeFileSync(htmlPath, renderScenarioHtml(report), 'utf8');
+  return { reportsDir, jsonPath, htmlPath };
 }
 
 function writeFlowInputTemplate(report, template) {
@@ -286,11 +335,14 @@ function writeFlowInputExcel(report, excelText) {
 module.exports = {
   buildReport,
   buildFlowReport,
+  buildScenarioReport,
   renderHtml,
   renderFlowHtml,
+  renderScenarioHtml,
   reportFolderName,
   writeReports,
   writeFlowReports,
+  writeScenarioReports,
   writeFlowInputCsv,
   writeFlowInputExcel,
   writeFlowInputTemplate

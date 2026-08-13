@@ -5515,7 +5515,7 @@ function Write-ChangeArtifacts {
         "- [ ] 6.2 Ejecutar tests unitarios/focales.",
         "- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.",
         "- [ ] 6.4 Ejecutar DI tests si toca composicion.",
-        "- [ ] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end.",
+        "- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.",
         "",
         "## 7. Revision Arquitectonica Antes De Publish",
         "",
@@ -8592,6 +8592,9 @@ function Test-PromptReview {
     $requiresE2E = Test-PromptContainsAny -Text $lower -Patterns @("implementaci[oó]n\s+grande|implementacion\s+grande", "end\s+to\s+end", "\be2e\b", "flujo\s+completo")
     if ($requiresE2E -and -not (Test-PromptContainsAny -Text $text -Patterns @("Tools[\\/]+e2e-agent", "justificaci[oó]n|justificacion"))) {
         Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "E2E_REQUIRED" -Message "Implementacion grande/end-to-end debe exigir E2E en Tools/e2e-agent o justificacion formal." -Expected "Tools/e2e-agent/ o justificacion." -Evidence $null
+    }
+    elseif ($requiresE2E -and -not (Test-PromptContainsAny -Text $lower -Patterns @("e2e:inventory", "inventario\s+(local\s+)?e2e", "exploraci[oó]n\s+e2e"))) {
+        Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "E2E_EXPLORATION_REQUIRED" -Message "Implementacion grande/end-to-end debe exigir inventario o exploracion E2E y registrar la evidencia de la decision." -Expected "e2e:inventory o exploracion E2E con evidencia." -Evidence $null
     }
 
     if ($touchesCriticalApi) {

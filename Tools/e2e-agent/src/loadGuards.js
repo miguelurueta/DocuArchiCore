@@ -32,6 +32,7 @@ function normalizeLoadOptions(config, options = {}) {
     maxFailures,
     stopOnError: options.stopOnError === true || defaults.stopOnError === true,
     authPerUser: options.authPerUser === true || defaults.authPerUser === true,
+    authProfiles: [...new Set((options.authProfiles || defaults.authProfiles || []).map((item) => String(item).trim()).filter(Boolean))],
     allowMutations: options.allowMutations === true || defaults.allowMutations === true,
     allowDestructiveMethods: options.allowDestructiveMethods === true || defaults.allowDestructiveMethods === true,
     force: options.force === true,
@@ -54,6 +55,13 @@ function validateLoadGuards(loadOptions) {
       classification: 'load_guard_blocked',
       reason: `iterations_exceeds_limit:${loadOptions.iterations}>${loadOptions.maxIterationsWithoutForce}`,
       suggestion: 'Use --force only after validating the risk.'
+    });
+  }
+  if (loadOptions.authPerUser && loadOptions.authProfiles.length < loadOptions.users) {
+    failures.push({
+      classification: 'load_guard_blocked',
+      reason: `auth_profiles_insufficient:${loadOptions.authProfiles.length}<${loadOptions.users}`,
+      suggestion: 'Configure load.authProfiles with one distinct local profile alias per virtual user.'
     });
   }
   return {
