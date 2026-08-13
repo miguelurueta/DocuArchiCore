@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-373-e2e-configurable",
+  "issueKey": "SCRUM-373",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-13T01:11:35.3481320Z",
+  "reviewedBy": "Codex",
+  "commitSha": "c3c332f95c9d99f91b23f4d40412383d0edca318",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "advisory",
+      "code": "LIVE_E2E_NOT_EXECUTED",
+      "message": "La E2E viva no se ejecutó porque requiere ambiente, datos y perfiles locales expresamente autorizados; la evidencia local no la sustituye."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "Validación local: e2e:inventory SCRUM-364 produjo 20 hallazgos (1 live_e2e, 1 declared_scenario, 18 documentación) y scenario:dry scrum-364-context-read-only validó tres pasos sin red. Suite del agente: 107 aprobadas, 0 fallos y 68 E2E vivas omitidas por sus gates de ambiente."
+}
