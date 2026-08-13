@@ -3,8 +3,9 @@ const assert = require('node:assert/strict');
 const { normalizeLoadOptions, validateLoadGuards } = require('../src/loadGuards');
 const { runLoadSchedule } = require('../src/loadScheduler');
 const { calculateMetrics } = require('../src/loadMetrics');
-const { replacePlaceholders } = require('../src/loadRunner');
+const { replacePlaceholders, runFlowLoad } = require('../src/loadRunner');
 const { buildLoadReport } = require('../src/loadReporter');
+const { createVirtualUserTokenResolver } = require('../src/cli');
 
 const baseConfig = {
   environment: 'local',
@@ -111,4 +112,50 @@ test('buildLoadReport masks auth token and exposes metrics', () => {
   });
   assert.equal(report.summary.totalRequests, 1);
   assert.notEqual(report.auth.tokenPreview, 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.payload.signature');
+});
+
+test('runFlowLoad resolves an isolated token for each virtual user', async () => {
+  const profiles = [];
+  const authorizations = [];
+  const schedule = await runFlowLoad({
+    plan: { flow: 'read', steps: [{ name: 'read', method: 'GET', path: '/api/test', requiresAuth: true }], missingInputs: [] },
+    openApi: {},
+    config: { baseUrl: 'http://localhost', defaults: {}, fixtures: { files: {} }, flow: { allowMutations: false, allowDestructiveMethods: false, stopOnFailure: true, requestDelayMs: 0 } },
+    httpClient: { async request(request) { authorizations.push(request.headers.Authorization); return { ok: true, statusCode: 200, durationMs: 1, data: {} }; } },
+    loadOptions: normalizeLoadOptions(baseConfig, { users: 2, iterations: 1, authPerUser: true, authProfiles: ['lectura-a', 'lectura-b'] }),
+    tokenResolver: async ({ virtualUserId }) => {
+      profiles.push(virtualUserId);
+      return { token: `token-${virtualUserId}`, authProfile: `perfil-${virtualUserId}` };
+    }
+  });
+  assert.deepEqual(profiles.sort(), ['vu-001', 'vu-002']);
+  assert.deepEqual(authorizations.sort(), ['Bearer token-vu-001', 'Bearer token-vu-002']);
+  assert.equal(schedule.virtualUsers.every((user) => user.identity?.isolated === true), true);
+});
+
+test('virtual user resolver logs in once per virtual user with a distinct profile', async () => {
+  const calls = [];
+  const config = {
+    auth: { body: { IdEmpresa: 1 } },
+    authProfiles: {
+      alpha: { body: { User: 'alpha' } },
+      beta: { body: { User: 'beta' } }
+    }
+  };
+  const resolver = createVirtualUserTokenResolver({
+    config,
+    httpClient: {},
+    loadOptions: { authProfiles: ['alpha', 'beta'] },
+    loginFn: async (profileConfig) => {
+      calls.push(profileConfig.auth.body.User);
+      return { token: `token-${profileConfig.auth.body.User}` };
+    }
+  });
+  const first = await resolver({ virtualUserId: 'vu-001' });
+  const firstAgain = await resolver({ virtualUserId: 'vu-001' });
+  const second = await resolver({ virtualUserId: 'vu-002' });
+  assert.deepEqual(calls, ['alpha', 'beta']);
+  assert.equal(first.token, firstAgain.token);
+  assert.notEqual(first.token, second.token);
+  assert.equal(second.authProfile, 'beta');
 });

@@ -6,6 +6,10 @@
   "type": "commonjs",
   "scripts": {
     "e2e-agent": "node src/cli.js e2e-agent",
+    "e2e:inventory": "node src/cli.js e2e:inventory",
+    "scenario:dry": "node src/cli.js scenario:dry",
+    "scenario:run": "node src/cli.js scenario:run",
+    "scenario:load": "node src/cli.js scenario:load",
     "list:apis": "node src/cli.js list:apis --config config.local.json",
     "probe": "node src/cli.js probe",
     "probe:dry": "node src/cli.js probe --config config.local.json --dry-run",

@@ -49,10 +49,13 @@ function configForIteration(config, inputData, context) {
   return next;
 }
 
-async function runFlowLoad({ plan, openApi, config, httpClient, token, inputData, loadOptions, runtime = {} }) {
+async function runFlowLoad({ plan, openApi, config, httpClient, token, tokenResolver, inputData, loadOptions, runtime = {} }) {
   return runLoadSchedule({
     loadOptions,
     iterationFn: async ({ virtualUserId, iteration, sequence, requestId }) => {
+      const resolvedAuth = tokenResolver
+        ? await tokenResolver({ virtualUserId })
+        : { token, authProfile: null };
       const context = {
         runId: runtime.runId,
         timestamp: new Date().toISOString(),
@@ -72,7 +75,7 @@ async function runFlowLoad({ plan, openApi, config, httpClient, token, inputData
         openApi,
         config: iterationConfig,
         httpClient,
-        token,
+        token: resolvedAuth.token,
         options: {
           env: iterationConfig.environment,
           allowMutations: loadOptions.allowMutations,
@@ -82,6 +85,7 @@ async function runFlowLoad({ plan, openApi, config, httpClient, token, inputData
         }
       });
       return {
+        identity: { authProfile: resolvedAuth.authProfile || null, isolated: Boolean(tokenResolver) },
         flowResult: result,
         items: (result.executedSteps || []).map((step) => ({
           ...step,
@@ -94,16 +98,19 @@ async function runFlowLoad({ plan, openApi, config, httpClient, token, inputData
   });
 }
 
-async function runProbeLoad({ endpoints, openApi, config, httpClient, token, loadOptions, runtime = {} }) {
+async function runProbeLoad({ endpoints, openApi, config, httpClient, token, tokenResolver, loadOptions, runtime = {} }) {
   return runLoadSchedule({
     loadOptions,
     iterationFn: async ({ virtualUserId, iteration, requestId }) => {
+      const resolvedAuth = tokenResolver
+        ? await tokenResolver({ virtualUserId })
+        : { token, authProfile: null };
       const results = await runProbe({
         endpoints,
         openApi,
         config,
         httpClient,
-        token,
+        token: resolvedAuth.token,
         dryRun: false,
         runtime: {
           rateLimiter: runtime.rateLimiter,
@@ -111,6 +118,7 @@ async function runProbeLoad({ endpoints, openApi, config, httpClient, token, loa
         }
       });
       return {
+        identity: { authProfile: resolvedAuth.authProfile || null, isolated: Boolean(tokenResolver) },
         items: results.map((item) => ({
           ...item,
           virtualUserId,

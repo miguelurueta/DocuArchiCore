@@ -120,6 +120,7 @@ Repository debe usar DapperCrudEngine + QueryOptions.
 
 ## PRUEBAS OBLIGATORIAS
 Ejecutar build, unit, focal, contract, DI, repository y E2E en Tools/e2e-agent/ para flujo completo.
+Ejecutar e2e:inventory y registrar evidencia de la exploracion E2E antes de crear una prueba nueva.
 
 ## DOCUMENTACION TECNICA
 Crear Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/ con:
@@ -152,6 +153,16 @@ Archivos, pruebas, reporte y riesgos.
     $valid = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-valid.md"
     Assert-ExitCode -Actual $valid.exitCode -Expected 0 -Context "valid enterprise prompt" -Output $valid.output
     Assert-Contains -Value $valid.output -Expected "PASS prompt-review"
+
+    $missingExplorationPrompt = $validPrompt.Replace(
+        "Ejecutar e2e:inventory y registrar evidencia de la exploracion E2E antes de crear una prueba nueva.",
+        ""
+    )
+    $missingExplorationPath = Join-Path $promptDir "PROMPT-missing-e2e-exploration.md"
+    Write-Prompt -Path $missingExplorationPath -Content $missingExplorationPrompt
+    $missingExploration = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-missing-e2e-exploration.md"
+    Assert-ExitCode -Actual $missingExploration.exitCode -Expected 1 -Context "large prompt without E2E exploration" -Output $missingExploration.output
+    Assert-Contains -Value $missingExploration.output -Expected "E2E_EXPLORATION_REQUIRED"
 
     $validSubcomponentPrompt = $validPrompt.Replace(
         "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/",

@@ -9,7 +9,9 @@ const CRITICAL_CLASSIFICATIONS = new Set([
   'contract_invalid',
   'metadata_missing',
   'response_incomplete',
-  'client_validation_failed'
+  'client_validation_failed',
+  'scenario_expectation_failed',
+  'scenario_precondition_failed'
 ]);
 
 function isFailure(item) {

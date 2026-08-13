@@ -43,6 +43,7 @@ function buildLoadReport({ config, auth, mode, target, plan, loadOptions, schedu
       requestDelayMs: loadOptions.requestDelayMs,
       timeoutMs: loadOptions.timeoutMs,
       authPerUser: loadOptions.authPerUser,
+      authProfiles: loadOptions.authPerUser ? loadOptions.authProfiles : [],
       allowMutations: loadOptions.allowMutations,
       allowDestructiveMethods: loadOptions.allowDestructiveMethods,
       force: loadOptions.force

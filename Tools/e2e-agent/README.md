@@ -34,6 +34,43 @@ $env:E2E_PASSWORD="password"
 
 `config.local.json`, `.env`, `reports/` y `.tmp/` estan ignorados por git.
 
+## Elegir una prueba antes de crear otra
+
+Antes de crear un runner, un flujo o una prueba de carga nueva, ejecute el inventario local. No requiere API, Swagger, `config.local.json`, usuario ni secreto:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope "contexto historico" --format json
+```
+
+El inventario deriva sus hallazgos de archivos versionados: runners `*.live.e2e.test.js`, flows y escenarios declarados, capacidades de carga/concurrencia y documentación. Clasifica la evidencia como `live_e2e`, `declared_flow`, `declared_scenario`, `generic_flow`, `load`, `unit_concurrency`, `contract` o `documentation` y propone un siguiente comando. No ejecuta la recomendación ni lee archivos locales de secretos.
+
+Ruta de decisión:
+
+1. Si aparece `live_e2e`, reutilizar o extender ese runner específico.
+2. Si aparece `declared_flow` o `generic_flow`, empezar por `flow:dry`.
+3. Si se necesita semántica de permisos, claims, un `403` esperado o manipulación de body/query/header, declarar un escenario seguro.
+4. Usar carga o concurrencia solo después de decidir datos y, si aplica RBAC, perfiles aislados por usuario virtual.
+
+## Escenarios declarativos seguros
+
+Los escenarios versionados viven en `scenarios/*.scenario.json`. Contienen objetivo, alias de perfil local, claims requeridos/prohibidos, pasos HTTP y expectativas; nunca contienen URL, usuario, contraseña, JWT ni connection string.
+
+Validar y planificar un escenario sin configurar ni llamar a la API:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run scenario:dry -- --scenario scrum-364-context-read-only
+```
+
+Ejecutarlo contra un ambiente local autorizado:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run scenario:run -- --scenario scrum-364-context-read-only --config config.local.json --allow-mutations
+```
+
+`scenario:run` obtiene el token mediante el perfil referenciado, verifica las precondiciones de claims antes de cualquier paso de negocio y guarda evidencia JSON/HTML sanitizada. Una mutación está denegada por defecto. Un `POST` negativo seguro requiere `--allow-mutations`; `DELETE` requiere además aprobación revisada en el escenario, `flow.allowDestructiveMethods=true` y `--allow-destructive`.
+
+El ejemplo `scrum-364-context-read-only` modela lectura permitida y `backfill` denegado con `dryRun`; se debe completar localmente `authProfiles.contextReadOnly`, `defaults.desdeId` y `defaults.hastaId` antes de ejecutar una E2E real.
+
 ## Probe
 
 Listar APIs descubiertas:
@@ -250,11 +287,20 @@ Concurrencia:
 npm.cmd --prefix Tools/e2e-agent run e2e-agent -- --config config.local.json --flow auto --concurrency 20 --duration 30s --no-interactive
 ```
 
+La concurrencia de ese comando no es una afirmación de RBAC multiidentidad. Para carga con identidades aisladas use `flow:load` o `probe:load` con perfiles locales distintos:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run scenario:load -- --scenario scrum-364-context-read-only --config config.local.json --users 2 --iterations 5 --auth-per-user --allow-mutations
+```
+
+Con `--auth-per-user`, `load.authProfiles` debe contener un alias local diferente por usuario virtual. El agente hace un login por usuario virtual y no reutiliza tokens entre ellos. `scenario:load` reutiliza el scheduler, las guardas y los reportes de carga para escenarios semánticos; `flow:load` sigue disponible para flows declarados o inferidos desde OpenAPI.
+
 ## Guias tecnicas
 
 Para evitar que este README crezca demasiado, las guias largas viven en `docs/`:
 
 - [Configuracion y comandos](docs/CONFIGURACION.md)
+- [Carga y aislamiento de identidades](docs/LOAD_TESTING.md)
 - [Ejemplo real: AlmacenamientoDocumentalController](docs/ALMACENAMIENTO_DOCUMENTAL.md)
 
 ## Clasificaciones

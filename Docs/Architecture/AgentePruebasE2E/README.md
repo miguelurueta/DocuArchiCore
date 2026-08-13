@@ -19,6 +19,15 @@ Principio central:
 JWT fijo -> Swagger discovery -> planner generico -> ejecucion segura
 ```
 
+Desde SCRUM-373, la selección inicia con inventario local y puede usar escenarios declarativos de autorización. El orquestador de tickets solo solicita esta exploración; la fuente de verdad y los comandos siguen en `Tools/e2e-agent/`.
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope "<modulo-o-ticket>" --format json
+npm.cmd --prefix Tools/e2e-agent run scenario:dry -- --scenario <id>
+```
+
+La carga con JWT compartido no equivale a una E2E RBAC multiidentidad. Esa afirmación solo es válida al usar perfiles locales distintos con `--auth-per-user`.
+
 El agente no debe depender de un flujo fijo como `almacenamiento-documental` o `eliminar-documento`. Esos casos pueden ser detectados, documentados o declarados por configuracion, pero no son pasos obligatorios hardcodeados.
 
 ## Estado actual SCRUM-229

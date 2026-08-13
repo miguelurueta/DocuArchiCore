@@ -162,6 +162,8 @@ try {
             Assert-Contains -Value $spec -Expected "Code/UserMessage/requestId error contract"
             Assert-Contains -Value $tasks -Expected "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/"
             Assert-Contains -Value $tasks -Expected "Tools/e2e-agent/"
+            Assert-Contains -Value $tasks -Expected "e2e:inventory"
+            Assert-Contains -Value $tasks -Expected "El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local."
             Assert-Contains -Value $tasks -Expected "architecture-review.json"
         }
         finally {

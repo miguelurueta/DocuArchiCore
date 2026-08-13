@@ -1,55 +1,55 @@
-## 1. Discovery
+## 1. Descubrimiento y arquitectura
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-373 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Revisar SCRUM-373 y confirmar que el alcance es E2E configurable, reutilizable y descubrible.
+- [x] 1.2 Inspeccionar el agente E2E, runners SCRUM-293/325/362/364, carga, concurrencia, documentación y puntos mínimos de OPSXJ.
+- [x] 1.3 Confirmar repositorio único y no aplicabilidad de tablas, Controllers, DTOs, Models, Services, Repositories, AutoMapper, DI y API de producto.
+- [x] 1.4 Leer `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md` y aplicar sus reglas de documentación, seguridad y separación de responsabilidades.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Especificación
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Refinar propuesta, diseño y especificación con requisitos testeables para inventario, escenarios, carga por identidad y OPSXJ.
+- [x] 2.2 Incluir referencia a `openspec/context/OPSXJ_BACKEND_RULES.md` y registrar las reglas no aplicables a capas backend.
+- [x] 2.3 Definir la ruta documental `Docs/Architecture/AgentePruebasE2E/Core/SCRUM-373-e2e-configurable-reutilizable/`.
 
-## 3. Especificacion
+## 3. Inventario local
 
-- [ ] 3.1 Completar specs/jira-scrum-373/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Implementar módulo y comando `e2e:inventory` sin red, configuración local ni secretos.
+- [x] 3.2 Clasificar evidencia derivada y recomendaciones estables por ámbito.
+- [x] 3.3 Agregar pruebas de detección de runners, cobertura vacía, orden y sanitización.
 
-## 4. Implementacion Por Repo
+## 4. Escenarios declarativos seguros
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.1 Implementar esquema versionado, cargador y validación de escenarios sin secretos.
+- [x] 4.2 Implementar `scenario:dry` y `scenario:run` reutilizando autenticación, HTTP, contrato, enmascaramiento y reporte existentes.
+- [x] 4.3 Asegurar claims requeridos/prohibidos, expectativas HTTP/contrato y manipulación body/query/header controlada.
+- [x] 4.4 Agregar denegación predeterminada de mutaciones y aprobaciones explícitas para mutación/destrucción.
+- [x] 4.5 Agregar ejemplo RBAC no ejecutable automáticamente y pruebas unitarias del runner y esquema.
 
-## 5. Documentacion Tecnica
+## 5. Carga y concurrencia por identidad
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 5.1 Agregar perfiles de autenticación locales y resolución segura de alias.
+- [x] 5.2 Implementar `--auth-per-user` con perfiles suficientes y tokens aislados por usuario virtual.
+- [x] 5.3 Actualizar reportes y pruebas para distinguir token único de identidades aisladas.
 
-## 6. Pruebas
+## 6. Integración ligera con OPSXJ
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Ejecutar E2E en Tools/e2e-agent/ si el cambio es grande o end to end.
+- [x] 6.1 Actualizar la tarea E2E generada para exigir inventario y evidencia de decisión, sin ejecución automática.
+- [x] 6.2 Actualizar el validador de prompts y sus pruebas PowerShell para requerir exploración E2E documentada.
 
-## 7. Revision Arquitectonica Antes De Publish
+## 7. Documentación técnica
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.1 Actualizar `Tools/e2e-agent/README.md` y documentación de carga/configuración con comandos exactos y límites.
+- [x] 7.2 Crear resumen, arquitectura, modelo de escenarios, comandos, estrategia de pruebas e integración OPSXJ bajo la carpeta SCRUM-373.
+- [x] 7.3 Documentar que una prueba unitaria de concurrencia no equivale a una E2E HTTP multiidentidad.
 
-## 8. Publicacion
+## 8. Validación
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 8.1 Ejecutar pruebas Node focales y regresiones de carga/concurrencia.
+- [x] 8.2 Ejecutar las pruebas PowerShell focales de OPSXJ y `openspec.cmd validate scrum-373-e2e-configurable --strict`.
+- [x] 8.3 Ejecutar `e2e:inventory` real local; no ejecutar E2E viva sin ambiente autorizado y documentar esa limitación.
+
+## 9. Revisión y publicación
+
+- [x] 9.1 Ejecutar revisión arquitectónica sobre el diff, registrar `architecture-review.json` ligado a HEAD y corregir blockers.
+- [ ] 9.2 Ejecutar `opsxj:orchestrate:publish` únicamente con revisión aprobada y vigente. <!-- opsxj:post-publish -->
+- [ ] 9.3 Entregar archivos, pruebas, documentación, evidencia y riesgos residuales. <!-- opsxj:post-publish -->
