@@ -51,5 +51,5 @@
 ## 9. Revisión y publicación
 
 - [x] 9.1 Ejecutar revisión arquitectónica sobre el diff, registrar `architecture-review.json` ligado a HEAD y corregir blockers.
-- [ ] 9.2 Ejecutar `opsxj:orchestrate:publish` únicamente con revisión aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 9.3 Entregar archivos, pruebas, documentación, evidencia y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 9.2 Ejecutar `opsxj:orchestrate:publish` únicamente con revisión aprobada y vigente. <!-- opsxj:post-publish -->
+- [x] 9.3 Entregar archivos, pruebas, documentación, evidencia y riesgos residuales. <!-- opsxj:post-publish -->
