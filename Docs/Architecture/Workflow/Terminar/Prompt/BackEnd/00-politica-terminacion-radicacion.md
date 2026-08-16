@@ -4,12 +4,16 @@
 
 La pantalla legacy del Radicador no ofrece siempre la misma acción. Determina la interfaz de salida desde la configuración del tipo de trámite y, sólo para el modo Workflow/Ruta, desde el indicador de respuesta obligatoria asociado a la plantilla y al tipo de trámite.
 
-La evidencia obligatoria está en el repositorio legacy:
+La evidencia obligatoria está en el repositorio legacy, que se consulta sólo en lectura:
 
-- "radicador/Class_tipo_doc_entrante.vb", función "Solicita_tipo_modulo_soporte_documental_envio": obtiene "util_tipo_modulo_envio" de "tipo_doc_entrante".
-- "radicador/Class_tipo_doc_entrante.vb", función "Retorna_tipo_respuesta_tramite_radicado": obtiene "requiere_respuesta" por plantilla y descripción de trámite.
-- "radicador/Class_estados_modulo_radicacion.vb", función "Asignar_radicado": decide qué panel mostrar.
-- "radicador/WebFormRadicacionEntrante.aspx.vb": muestra que la acción llamada "AutoTerminar" resuelve un destino, solicita confirmación y después termina una tarea Workflow; la acción "Terminar radicado" sólo actualiza el estado del registro de Radicación.
+```txt
+D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\
+```
+
+- `D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\radicador\Class_tipo_doc_entrante.vb`, función `Solicita_tipo_modulo_soporte_documental_envio`: obtiene `util_tipo_modulo_envio` de `tipo_doc_entrante`.
+- `D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\radicador\Class_tipo_doc_entrante.vb`, función `Retorna_tipo_respuesta_tramite_radicado`: obtiene `requiere_respuesta` por plantilla y descripción de trámite.
+- `D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\radicador\Class_estados_modulo_radicacion.vb`, función `Asignar_radicado`: decide qué panel mostrar.
+- `D:\imagenesda\GestorDocumental\Desarrollo\old\oldanterior\GestionDocumental-Docuarchi.net\radicador\WebFormRadicacionEntrante.aspx.vb`: muestra que la acción llamada `AutoTerminar` resuelve un destino, solicita confirmación y después termina una tarea Workflow; la acción `Terminar radicado` sólo actualiza el estado del registro de Radicación.
 
 El nombre legacy "AutoTerminar" es impreciso. No describe una transición automática sin intervención humana ni una nueva clase de conector: el usuario inicia la acción, el servidor resuelve el destino y el usuario confirma antes de completar la tarea. Tampoco se debe confundir "Terminar radicado" con "Terminar tarea Workflow".
 
