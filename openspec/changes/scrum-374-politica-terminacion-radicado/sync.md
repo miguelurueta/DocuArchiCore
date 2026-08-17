@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-374`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/510 | pending | in_review |
+| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | https://github.com/miguelurueta/DocuArchi.Api/pull/203 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/510 | pending | ci_failed |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | https://github.com/miguelurueta/MiApp.DTOs/pull/147 | pending | in_review |
+| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | https://github.com/miguelurueta/MiApp.Services/pull/262 | pending | in_review |
+| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | https://github.com/miguelurueta/MiApp.Repository/pull/157 | pending | in_review |
+| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | https://github.com/miguelurueta/MiApp.Models/pull/113 | pending | in_review |
 
 ## Operating Rule
 
