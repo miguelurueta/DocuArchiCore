@@ -1,55 +1,32 @@
-## 1. Discovery
+## 1. Refinamiento y frontera
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-374 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Confirmar que SCRUM-374 implementa Prompt 00 como política de lectura, no comandos Workflow. Origen: D-01, RQ-01.
+- [x] 1.2 Confirmar repos satélite, ramas y rutas canónicas. Origen: D-02, RQ-06.
+- [x] 1.3 Confirmar que no se crea tabla ni migración. Origen: D-03, RQ-02.
+- [x] 1.4 Registrar dependencia de Prompts 01–03 y gate de activación. Origen: D-04, D-06, RQ-03, RQ-05.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Contratos y política
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Crear DTOs HTTP de política, acción, workflow y siguiente acción. Área: `MiApp.DTOs/DTOs/Radicacion/Terminar/`. Origen: D-03, RQ-04.
+- [x] 2.2 Crear modelos internos y puerto tipado Workflow. Área: `MiApp.Models/Models/Radicacion/Terminar/`. Origen: D-02, D-04, RQ-02, RQ-03.
+- [x] 2.3 Implementar consulta DA parametrizada de una fila, sin escritura. Área: `MiApp.Repository/Repositorio/Radicacion/Terminar/`. Origen: D-02, D-03, RQ-02.
+- [x] 2.4 Implementar adaptador Workflow sin capacidad y seguro por defecto. Área: `MiApp.Services/Service/Radicacion/Terminar/`. Origen: D-04, RQ-03, RQ-05.
+- [x] 2.5 Implementar servicio: pertenencia, estado seleccionable, coherencia y matriz cerrada de modos. Origen: D-01, D-03, D-05, RQ-01, RQ-02, RQ-04.
+- [x] 2.6 Implementar catálogo/factory de errores sanitizados. Origen: D-05, RQ-01, RQ-04.
 
-## 3. Especificacion
+## 3. HTTP y composición
 
-- [ ] 3.1 Completar specs/jira-scrum-374/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Crear controller autenticado y contrato OpenAPI sin SQL ni reglas de negocio. Área: `DocuArchi.Api/Controllers/Radicacion/Terminar/`. Origen: D-01, D-05, RQ-01, RQ-04.
+- [x] 3.2 Registrar DI modular y llamada de alto nivel en `Program.cs`. Origen: D-02, D-04, RQ-06.
+- [x] 3.3 Agregar `RADICACION_TERMINATION_POLICY=false` y verificar su respuesta temprana. Origen: D-06, RQ-05.
 
-## 4. Implementacion Por Repo
+## 4. Pruebas y documentación
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.1 Crear pruebas focales de controller, servicio y repositorio: modos, acceso, conflicto, flag, parámetros y ausencia de efectos. Origen: D-03, D-05, D-06, RQ-01, RQ-02, RQ-04, RQ-05.
+- [x] 4.2 Documentar contrato, Frontend, riesgos, observabilidad y diagramas en `Docs/Radicacion/Terminar/Core/SCRUM-374-politica-terminacion-radicado/`. Origen: D-02, D-04, D-06, RQ-06.
+- [x] 4.3 Ejecutar `dotnet build`, 10 pruebas focales, OpenSpec estricto y revisión de documentación. Origen: RQ-06.
 
-## 5. Documentacion Tecnica
+## 5. Publicación
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-
-## 6. Pruebas
-
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-
-## 7. Revision Arquitectonica Antes De Publish
-
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-
-## 8. Publicacion
-
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 5.1 Ejecutar revisión arquitectónica y registrar `architecture-review.json` ligado al HEAD. Origen: D-02, D-05, RQ-06.
+- [ ] 5.2 Publicar sólo repos con diff funcional y actualizar el PR coordinador. Origen: D-06, RQ-06.
