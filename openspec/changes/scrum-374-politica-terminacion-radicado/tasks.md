@@ -28,5 +28,5 @@
 
 ## 5. Publicación
 
-- [ ] 5.1 Ejecutar revisión arquitectónica y registrar `architecture-review.json` ligado al HEAD. Origen: D-02, D-05, RQ-06.
-- [ ] 5.2 Publicar sólo repos con diff funcional y actualizar el PR coordinador. Origen: D-06, RQ-06.
+- [x] 5.1 Ejecutar revisión arquitectónica y registrar `architecture-review.json` ligado al HEAD. Origen: D-02, D-05, RQ-06.
+- [x] 5.2 Publicar sólo repos con diff funcional y actualizar el PR coordinador. Origen: D-06, RQ-06.
