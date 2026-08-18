@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-374-politica-terminacion-radicado",
+  "issueKey": "SCRUM-374",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-17T23:30:00.0000000Z",
+  "reviewedBy": "Codex",
+  "commitSha": "5343cfd94dc43250b7ee301599ec3947445b6763",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "advisory",
+      "code": "WORKFLOW_IMPLEMENTATION_DEFERRED",
+      "message": "Los modos Workflow permanecen detrás de un adaptador sin capacidad y de la feature flag deshabilitada hasta que los Prompts 01–03 entreguen sus contratos y pruebas integradas."
+    }
+  ],
+  "requiredE2E": false,
+  "e2eEvidence": "P00 no ejecuta una transacción ni integra Workflow. La evidencia local incluye build de API, 10 pruebas focalizadas, OpenSpec estricto y docs-review aprobado. La E2E será obligatoria antes de activar la feature flag."
+}
