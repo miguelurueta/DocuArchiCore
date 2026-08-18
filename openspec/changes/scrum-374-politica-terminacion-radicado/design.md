@@ -110,6 +110,6 @@ PR Plan:
 | 1 | MiApp.DTOs | implementation | repo_build | none | contrato compilado y pruebas focales. |
 | 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs | modelos/puerto compilados. |
 | 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | lecturas parametrizadas y pruebas focales. |
-| 4 | MiApp.Services | implementation | repo_build | DTOs, Models, Repository | política, sanitización y pruebas unitarias. |
-| 5 | DocuArchi.Api | implementation | repo_build | Services | controller, DI, flag y pruebas de contrato. |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | política, sanitización y pruebas unitarias. |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.Services | controller, DI, flag y pruebas de contrato. |
 | 6 | DocuArchiCore | final_integration | full_reconstruct | PRs satélite fusionados | build multi-repo, OpenSpec, documentación y revisión aprobados. |
