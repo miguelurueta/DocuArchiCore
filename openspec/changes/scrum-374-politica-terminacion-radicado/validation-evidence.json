@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-08-12T16:50:14Z",
+    "generatedAtUtc":  "2026-08-18T23:16:26Z",
+    "updatedAtUtc":  "2026-08-18T23:16:26Z",
+    "issueKey":  "SCRUM-374",
+    "changeName":  "scrum-374-politica-terminacion-radicado",
+    "commitSha":  "2430d91c987de16954413fc8eee0a04aabaa3e71",
+    "source":  "local_full_reconstruct",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "local_dotnet_build",
+                       "generatedAtUtc":  "2026-08-18T23:16:25Z",
+                       "commitSha":  "2430d91c987de16954413fc8eee0a04aabaa3e71"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "local_full_reconstruct",
+                       "generatedAtUtc":  "2026-08-18T23:16:26Z",
+                       "commitSha":  "2430d91c987de16954413fc8eee0a04aabaa3e71"
+                   }
+               ]
+}
