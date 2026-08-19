@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "4dd0ca19e3e24bfaa2dc9e474373b248",
+    "issueKey":  "SCRUM-374",
+    "changeName":  "scrum-374-politica-terminacion-radicado",
+    "capturedAtUtc":  "2026-08-19T00:22:07.1659346Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-08-17T18:44:22.8455978Z",
+                                    "completedAtUtc":  "2026-08-19T00:22:07.1659346Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-08-17T18:44:22.8455978Z",
+                                       "completedAtUtc":  "2026-08-19T00:22:07.1659346Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-08-19T00:22:07.1659346Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-08-19T00:22:07.1659346Z",
+                                    "completedAtUtc":  "2026-08-19T00:22:07.1659346Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-08-19T00:21:37.7116053Z",
+                                   "completedAtUtc":  "2026-08-19T00:22:07.1659346Z",
+                                   "durationMs":  29454,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
