@@ -1,4 +1,10 @@
-## ADDED Requirements
+# jira-scrum-374 Specification
+
+## Purpose
+
+Define the server-resolved, authorized, read-only termination policy for Radicación, while keeping workflow-dependent capabilities disabled until their required dependencies are available.
+
+## Requirements
 
 ### Requirement: RQ-01 — Política autenticada y de sólo lectura
 
