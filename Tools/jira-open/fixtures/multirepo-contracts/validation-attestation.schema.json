@@ -1,0 +1,1 @@
+{ "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "validation-attestation", "type": "object", "required": ["schemaVersion", "origin", "validationUnitId", "functionalSha", "manifestDigest", "runId", "conclusion", "materializedHeads"], "properties": { "schemaVersion": { "const": 1 }, "origin": { "const": "remote" }, "materializedHeads": { "type": "array" } } }

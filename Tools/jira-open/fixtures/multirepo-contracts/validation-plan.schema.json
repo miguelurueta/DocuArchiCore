@@ -1,0 +1,1 @@
+{ "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "validation-plan", "type": "object", "required": ["schemaVersion", "functionalSha", "manifestDigest", "validationUnitId", "profiles", "requiredChecks"], "properties": { "schemaVersion": { "const": 1 }, "profiles": { "type": "array" }, "requiredChecks": { "type": "array" } } }

@@ -1,24 +1,39 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+Las piezas existentes de manifest, reconstrucción, clasificación y estado cubren parte
+del modelo multi-repo, pero no comparten contratos versionados ni fixtures locales.
+Sin esa base, los Prompts 11 a 16 pueden introducir representaciones incompatibles de
+la misma unidad de integración.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-382.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Definir contratos JSON versionados para resolución de dependencias, manifiesto,
+  plan de validación y atestación.
+- Añadir muestras válidas/inválidas, un catálogo de siete repositorios y helpers de
+  Git bare temporales que funcionen sin red.
+- Añadir helpers de prueba para normalización determinista, digest y
+  `validationUnitId`, clasificación y validación de contratos.
+- Documentar qué entregas posteriores consumen cada contrato.
+
+## Non-goals
+
+- No se modifica la interfaz ni el comportamiento de `orchestrate:new`,
+  `workspace:reconstruct`, CI ni archive.
+- No se modifican repositorios satélite ni se consulta GitHub durante las pruebas.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-382: Inicio de cambio OpenSpec originado en Jira issue SCRUM-382.
+
+- `jira-scrum-382`: contratos y fixtures deterministas para la integración
+  multi-repo.
 
 ### Modified Capabilities
+
 - None.
 
 ## Impact
 
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-382
-- OpenSpec change path: openspec/changes/scrum-382-contrato-integracion-multi-repo/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Jira: SCRUM-382.
+- Código y fixtures: `Tools/jira-open`.
+- Consumidores posteriores: Prompts 11 a 16.
