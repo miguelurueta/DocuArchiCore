@@ -21,5 +21,5 @@
 ## 4. Revisión y publicación
 
 - [x] 4.1 Validar el cambio OpenSpec y revisar el diff.
-- [ ] 4.2 Confirmar la publicación de la implementación en el PR existente #517. <!-- opsxj:post-publish -->
-- [ ] 4.3 Fusionar mediante visibilidad pública temporal y restaurar todos los repositorios afectados a privado. <!-- opsxj:post-publish -->
+- [x] 4.2 Confirmar la publicación de la implementación en el PR existente #517. <!-- opsxj:post-publish -->
+- [x] 4.3 Fusionar mediante visibilidad pública temporal y restaurar todos los repositorios afectados a privado. <!-- opsxj:post-publish -->
