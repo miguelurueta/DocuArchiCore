@@ -9,6 +9,10 @@ param(
 
     [string]$ManifestPath = "",
 
+    [string]$ValidationProfilePath = "",
+
+    [string]$ValidationPlanPath = "",
+
     [switch]$DryRun,
     [switch]$SkipRestore,
     [switch]$SkipBuild,
@@ -57,10 +61,10 @@ function ConvertTo-DisplayPath {
             if ([string]::IsNullOrWhiteSpace($relative)) { return "." }
             return ($relative -replace "\\", "/")
         }
-        return ($full -replace "\\", "/")
+        return "<external>"
     }
     catch {
-        return ($Path -replace "\\", "/")
+        return "<external>"
     }
 }
 
@@ -91,6 +95,91 @@ function Read-JsonFile {
     catch {
         throw "$Name is invalid JSON: $($_.Exception.Message)"
     }
+}
+
+function Test-PathEqualOrDescendant {
+    param([string]$Candidate, [string]$Parent)
+    $candidateFull = [System.IO.Path]::GetFullPath($Candidate).TrimEnd([char[]]@('\', '/'))
+    $parentFull = [System.IO.Path]::GetFullPath($Parent).TrimEnd([char[]]@('\', '/'))
+    return $candidateFull.Equals($parentFull, [System.StringComparison]::OrdinalIgnoreCase) -or $candidateFull.StartsWith($parentFull + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)
+}
+
+function Assert-ManagedIntegrationWorkspace {
+    param($Catalog)
+    $developmentRoot = [System.IO.Path]::GetFullPath((Join-Path $RepoRoot ".."))
+    if ((Test-PathEqualOrDescendant $WorkspaceRoot $developmentRoot) -or (Test-PathEqualOrDescendant $developmentRoot $WorkspaceRoot)) {
+        throw "OPSXJ_MULTIREPO_RECONSTRUCT_WORKSPACE_NOT_DEDICATED: WorkspaceRoot overlaps the development workspace. Next action: provide an empty integration directory outside the coordinator workspace."
+    }
+    if (-not (Test-Path -LiteralPath $WorkspaceRoot)) { return }
+    $markerPath = Join-Path $WorkspaceRoot ".opsxj-integration-workspace.json"
+    $items = @(Get-ChildItem -LiteralPath $WorkspaceRoot -Force)
+    if ($items.Count -eq 0) { return }
+    if (-not (Test-Path -LiteralPath $markerPath)) {
+        throw "OPSXJ_MULTIREPO_RECONSTRUCT_WORKSPACE_UNMANAGED: WorkspaceRoot is not an OPSXJ managed integration workspace. Next action: use a new empty integration directory."
+    }
+    $marker = Read-JsonFile -Path $markerPath -Name "integration workspace marker"
+    if ([int]$marker.schemaVersion -ne 1 -or [string]$marker.kind -ne "opsxj-integration-workspace") {
+        throw "OPSXJ_MULTIREPO_RECONSTRUCT_WORKSPACE_MARKER_INVALID: WorkspaceRoot has an unsupported integration workspace marker. Next action: use a new empty integration directory."
+    }
+    $expected = @($Catalog.repos | Where-Object { [bool]$_.requiredForBackendBuild } | ForEach-Object { [string]$_.canonicalName }) + ".opsxj-integration-workspace.json"
+    foreach ($item in $items) {
+        if ($item.Name -notin $expected) {
+            throw "OPSXJ_MULTIREPO_RECONSTRUCT_WORKSPACE_UNMANAGED: WorkspaceRoot contains unmanaged item '$($item.Name)'. Next action: use a new empty integration directory."
+        }
+    }
+}
+
+function Initialize-ManagedIntegrationWorkspace {
+    param($Catalog)
+    if ($DryRun) { return }
+    New-Item -ItemType Directory -Path $WorkspaceRoot -Force | Out-Null
+    $markerPath = Join-Path $WorkspaceRoot ".opsxj-integration-workspace.json"
+    if (-not (Test-Path -LiteralPath $markerPath)) {
+        [pscustomobject]@{
+            schemaVersion = 1
+            kind = "opsxj-integration-workspace"
+            catalogVersion = [string]$Catalog.catalogVersion
+            repositories = @($Catalog.repos | Where-Object { [bool]$_.requiredForBackendBuild } | ForEach-Object { [string]$_.canonicalName } | Sort-Object)
+        } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $markerPath -Encoding utf8
+    }
+}
+
+function Get-IntegrationValidationProfile {
+    param([string]$Path)
+    $profile = Read-JsonFile -Path $Path -Name "integration validation profile"
+    . (Join-Path $PSScriptRoot "multirepo-contracts.ps1")
+    [void](Assert-IntegrationValidationProfileContract $profile)
+    return $profile
+}
+
+function Get-IntegrationSdkVersion {
+    param([string]$CoordinatorPath)
+    $sdk = Read-JsonFile -Path (Join-Path $CoordinatorPath "global.json") -Name "global.json"
+    if ($null -eq $sdk.sdk -or [string]::IsNullOrWhiteSpace([string]$sdk.sdk.version)) {
+        throw "OPSXJ_MULTIREPO_RECONSTRUCT_SDK_INVALID: global.json does not declare sdk.version. Next action: restore the coordinator functional snapshot."
+    }
+    return [string]$sdk.sdk.version
+}
+
+function Invoke-IntegrationDotNetStep {
+    param([string]$Name, [string]$CoordinatorPath, [string[]]$Arguments, [switch]$Skip)
+    if ($Skip) { return New-StepResult -Name $Name -Status "SKIPPED" -Message "Skipped by parameter." }
+    if ($DryRun) { return New-StepResult -Name $Name -Status "SKIPPED" -Message "Skipped in DryRun." }
+    $startedStep = Get-Date
+    $previousPreference = $ErrorActionPreference
+    try {
+        Push-Location $CoordinatorPath
+        $ErrorActionPreference = "Continue"
+        $output = & dotnet @Arguments 2>&1
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        if ($null -ne (Get-Location)) { Pop-Location }
+        $ErrorActionPreference = $previousPreference
+    }
+    $duration = [int]((Get-Date) - $startedStep).TotalMilliseconds
+    $status = if ($exitCode -eq 0) { "PASS" } else { "FAIL" }
+    return New-StepResult -Name $Name -Status $status -ExitCode $exitCode -Message "$Name $($status.ToLowerInvariant())." -DurationMs $duration
 }
 
 function Test-RequiredCommand {
@@ -334,6 +423,15 @@ $doctorStep = New-StepResult -Name "doctor"
 $apiStep = New-StepResult -Name "apiValidation"
 $buildStep = New-StepResult -Name "build"
 $manifestStep = New-StepResult -Name "manifest" -Message "No manifest supplied; using legacy workspace reconstruction."
+$restoreStep = New-StepResult -Name "restore"
+$validationPlanStep = New-StepResult -Name "validationPlan" -Status "SKIPPED" -Message "No validation plan supplied."
+$isManifestMode = -not [string]::IsNullOrWhiteSpace($ManifestPath)
+$effectiveCoordinatorPath = $RepoRoot
+$integrationProfileReport = $null
+if ($isManifestMode) {
+    $ReportDir = Join-Path ([System.IO.Path]::GetTempPath()) "opsxj\reports"
+    $ReportPath = Join-Path $ReportDir "workspace-reconstruction-report.json"
+}
 
 try {
     foreach ($command in @("git", "dotnet", "node", "npm")) {
@@ -343,13 +441,13 @@ try {
     }
 
     if (-not (Test-Path -LiteralPath $RepoRoot)) { throw "RepoRoot does not exist: $RepoRoot" }
-    if (-not (Test-Path -LiteralPath $WorkspaceRoot)) { throw "WorkspaceRoot does not exist: $WorkspaceRoot" }
+    if (-not $isManifestMode -and -not (Test-Path -LiteralPath $WorkspaceRoot)) { throw "WorkspaceRoot does not exist: $WorkspaceRoot" }
 
     $catalogPath = Join-Path $RepoRoot "openspec\context\repo-catalog.json"
     $catalog = Read-JsonFile -Path $catalogPath -Name "repo-catalog.json"
     foreach ($finding in @(Test-CatalogContract $catalog)) { $errors.Add($finding) | Out-Null }
 
-    if ($errors.Count -eq 0 -and -not [string]::IsNullOrWhiteSpace($ManifestPath)) {
+    if ($errors.Count -eq 0 -and $isManifestMode) {
         # Workflow inputs describe a versioned path inside the coordinator
         # checkout. Resolve relative values from RepoRoot rather than from the
         # caller's current directory (npm --prefix changes it to Tools/jira-open).
@@ -359,8 +457,11 @@ try {
         else {
             [System.IO.Path]::GetFullPath((Join-Path $RepoRoot $ManifestPath))
         }
+        Assert-ManagedIntegrationWorkspace -Catalog $catalog
+        $manifestCommand = if ($DryRun) { "plan" } else { "materialize" }
+        if (-not $DryRun) { Initialize-ManagedIntegrationWorkspace -Catalog $catalog }
         $manifestArgs = @(
-            "-Command", "materialize",
+            "-Command", $manifestCommand,
             "-ManifestPath", $manifestFullPath,
             "-CatalogPath", $catalogPath,
             "-WorkspaceRoot", $WorkspaceRoot,
@@ -369,15 +470,33 @@ try {
         )
         $manifestStep = Invoke-ToolScript -Name "manifest" -ScriptName "multirepo-manifest.ps1" -Arguments $manifestArgs
         if ($manifestStep.status -ne "PASS") {
+            $manifestStep.report = $null
+            $manifestStep.message = "Manifest $manifestCommand failed."
             $errors.Add((New-Finding "error" "manifest_materialization_failed" "The multi-repo build manifest could not be validated and materialized. Restore a valid manifest before build." $manifestFullPath)) | Out-Null
+        }
+        else {
+            $manifestReport = $manifestStep.report
+            $manifestStep.report = [pscustomobject]@{
+                command = [string]$manifestReport.command
+                repositoryCount = [int]$manifestReport.repositoryCount
+                manifestDigest = [string]$manifestReport.manifestDigest
+                coordinatorSha = [string]$manifestReport.coordinatorSha
+                heads = if ($DryRun) { @($manifestReport.plannedHeads) } else { @($manifestReport.heads) }
+            }
+            if (-not $DryRun) {
+                $effectiveCoordinatorPath = Join-Path $WorkspaceRoot ([string]$catalog.workspace.coordinatorRepo)
+                if (-not (Test-Path -LiteralPath $effectiveCoordinatorPath)) {
+                    throw "OPSXJ_MULTIREPO_RECONSTRUCT_COORDINATOR_MISSING: The manifest materialization did not produce the coordinator. Next action: use a new managed integration workspace."
+                }
+            }
         }
     }
 
-    if ($errors.Count -eq 0) {
+    if ($errors.Count -eq 0 -and -not $isManifestMode) {
         $syncResults = Invoke-GitSync -Catalog $catalog -Warnings $warnings -Errors $errors
     }
 
-    if ($errors.Count -eq 0) {
+    if ($errors.Count -eq 0 -and -not $isManifestMode) {
         $commonArgs = @("-RepoRoot", $RepoRoot, "-WorkspaceRoot", $WorkspaceRoot, "-Output", "json")
 
         $hygieneStep = Invoke-ToolScript -Name "hygiene" -ScriptName "workspace-hygiene.ps1" -Arguments $commonArgs
@@ -467,7 +586,64 @@ try {
         }
     }
 
-    $workspaceMode = if ($null -ne $catalog) { Get-WorkspaceMode @($catalog.repos) } else { "UNKNOWN" }
+    if ($errors.Count -eq 0 -and $isManifestMode) {
+        $profileFullPath = if ([string]::IsNullOrWhiteSpace($ValidationProfilePath)) {
+            Join-Path $PSScriptRoot "integration-validation-profile.json"
+        }
+        elseif ([System.IO.Path]::IsPathRooted($ValidationProfilePath)) {
+            [System.IO.Path]::GetFullPath($ValidationProfilePath)
+        }
+        else {
+            [System.IO.Path]::GetFullPath((Join-Path $RepoRoot $ValidationProfilePath))
+        }
+        $profile = Get-IntegrationValidationProfile -Path $profileFullPath
+        $sdkVersion = if ($DryRun) { "deferred" } else { Get-IntegrationSdkVersion -CoordinatorPath $effectiveCoordinatorPath }
+        $integrationProfileReport = [pscustomobject]@{
+            profileId = [string]$profile.profileId
+            schemaVersion = [int]$profile.schemaVersion
+            sdkVersion = $sdkVersion
+            restore = [string]$profile.restore.command
+            build = [string]$profile.build.command
+            testPlan = [string]$profile.testPlan.execution
+        }
+
+        if ($DryRun) {
+            $restoreStep = New-StepResult -Name "restore" -Status "SKIPPED" -Message "Skipped in DryRun."
+            $buildStep = New-StepResult -Name "build" -Status "SKIPPED" -Message "Skipped in DryRun."
+            $apiStep = New-StepResult -Name "apiValidation" -Status "SKIPPED" -Message "Deferred to received validation plan."
+        }
+        else {
+            $restoreStep = Invoke-IntegrationDotNetStep -Name "restore" -CoordinatorPath $effectiveCoordinatorPath -Arguments @("restore", "DocuArchiCore.sln") -Skip:$SkipRestore
+            if ($restoreStep.status -eq "FAIL") {
+                $errors.Add((New-Finding "error" "integration_restore_failed" "The managed integration restore failed." "")) | Out-Null
+            }
+            if ($errors.Count -eq 0) {
+                $buildStep = Invoke-IntegrationDotNetStep -Name "build" -CoordinatorPath $effectiveCoordinatorPath -Arguments @("build", "DocuArchiCore.sln", "--configuration", "Release", "--no-restore") -Skip:$SkipBuild
+                if ($buildStep.status -eq "FAIL") {
+                    $errors.Add((New-Finding "error" "integration_build_failed" "The managed integration Release build failed." "")) | Out-Null
+                }
+            }
+            else {
+                $buildStep = New-StepResult -Name "build" -Status "SKIPPED" -Message "Skipped because restore failed."
+            }
+            $apiStep = New-StepResult -Name "apiValidation" -Status "SKIPPED" -Message "Deferred to received validation plan."
+        }
+
+        if (-not [string]::IsNullOrWhiteSpace($ValidationPlanPath)) {
+            $validationPlanFullPath = if ([System.IO.Path]::IsPathRooted($ValidationPlanPath)) {
+                [System.IO.Path]::GetFullPath($ValidationPlanPath)
+            }
+            else {
+                [System.IO.Path]::GetFullPath((Join-Path $RepoRoot $ValidationPlanPath))
+            }
+            . (Join-Path $PSScriptRoot "multirepo-contracts.ps1")
+            $validationPlan = Read-JsonFile -Path $validationPlanFullPath -Name "validation plan"
+            [void](Assert-ValidationPlanContract $validationPlan)
+            $validationPlanStep = New-StepResult -Name "validationPlan" -Status "PASS" -Message "Received validation plan accepted; execution is deferred." -Report ([pscustomobject]@{ schemaVersion = [int]$validationPlan.schemaVersion; validationUnitId = [string]$validationPlan.validationUnitId; profiles = @($validationPlan.profiles) })
+        }
+    }
+
+    $workspaceMode = if ($isManifestMode -and $errors.Count -eq 0) { "MANIFEST_INTEGRATION" } elseif ($null -ne $catalog) { Get-WorkspaceMode @($catalog.repos) } else { "UNKNOWN" }
     $status = if ($errors.Count -gt 0) { "FAIL" } elseif ($warnings.Count -gt 0) { "WARN" } else { "PASS" }
 }
 catch {
@@ -491,7 +667,7 @@ $report = [pscustomobject]@{
     workspaceRoot = (ConvertTo-DisplayPath $WorkspaceRoot)
     materialization = $Materialization
     syncMode = $SyncMode
-    manifestPath = if ([string]::IsNullOrWhiteSpace($ManifestPath)) { "" } else { ConvertTo-DisplayPath $ManifestPath }
+    manifestPath = if ([string]::IsNullOrWhiteSpace($ManifestPath)) { "" } else { "provided" }
     dryRun = [bool]$DryRun
     reposCloned = @($repoArray | Where-Object { $_.status -eq "cloned" })
     reposExisting = @($repoArray | Where-Object { $_.status -eq "existing" })
@@ -502,16 +678,24 @@ $report = [pscustomobject]@{
     bootstrap = $bootstrapStep
     guard = $guardStep
     doctor = $doctorStep
+    restore = $restoreStep
     build = $buildStep
     apiValidation = $apiStep
     manifest = $manifestStep
+    manifestDigest = if ($null -ne $manifestStep.report -and $manifestStep.report.PSObject.Properties.Name -contains "manifestDigest") { [string]$manifestStep.report.manifestDigest } else { "" }
+    materializedHeads = if ($null -ne $manifestStep.report -and $manifestStep.report.PSObject.Properties.Name -contains "heads") { @($manifestStep.report.heads) } else { @() }
+    integrationProfile = $integrationProfileReport
+    validationPlan = $validationPlanStep
     warnings = $warnings.ToArray()
     errors = $errors.ToArray()
     durationMs = $duration
 }
 
-New-Item -ItemType Directory -Path $ReportDir -Force | Out-Null
-$report | ConvertTo-Json -Depth 14 | Set-Content -LiteralPath $ReportPath -Encoding UTF8
+$reportPersisted = -not ($isManifestMode -and $DryRun)
+if ($reportPersisted) {
+    New-Item -ItemType Directory -Path $ReportDir -Force | Out-Null
+    $report | ConvertTo-Json -Depth 14 | Set-Content -LiteralPath $ReportPath -Encoding UTF8
+}
 
 if ($Output -eq "json") {
     $report | ConvertTo-Json -Depth 14
@@ -523,11 +707,12 @@ else {
     Write-Output "CatalogVersion: $($report.catalogVersion)"
     Write-Output "SyncMode: $($report.syncMode)"
     Write-Output "DryRun: $($report.dryRun)"
-    Write-Output "Report: $(ConvertTo-DisplayPath $ReportPath)"
+    Write-Output "Report: $(if ($reportPersisted) { ConvertTo-DisplayPath $ReportPath } else { "not persisted in DryRun" })"
     Write-Output "Hygiene: $($report.hygiene.status)"
     Write-Output "Bootstrap: $($report.bootstrap.status)"
     Write-Output "Guard: $($report.guard.status)"
     Write-Output "Doctor: $($report.doctor.status)"
+    Write-Output "Restore: $($report.restore.status)"
     Write-Output "Build: $($report.build.status)"
     Write-Output "ApiValidation: $($report.apiValidation.status)"
     Write-Output "Manifest: $($report.manifest.status)"

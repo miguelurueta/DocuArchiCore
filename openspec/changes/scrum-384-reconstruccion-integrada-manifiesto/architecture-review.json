@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-384-reconstruccion-integrada-manifiesto",
+  "issueKey": "SCRUM-384",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-20T21:01:29.0364287Z",
+  "reviewedBy": "Codex",
+  "commitSha": "82a480f5feccdce14d26d4a22dd74cae406df301",
+  "status": "passed",
+  "scope": {
+    "kind": "opsxj_multirepo_tooling",
+    "repositoriesChanged": [
+      "DocuArchiCore"
+    ],
+    "publicHttpContractChanged": false,
+    "apiOrDiChanged": false,
+    "persistenceChanged": false
+  },
+  "findings": [],
+  "risksReviewed": [
+    "El manifiesto exige los siete repositorios declarados por el catálogo y verifica remote/SHA antes de materializar.",
+    "La reconstrucción con manifiesto no ejecuta sync, bootstrap, doctor ni API sobre el checkout de desarrollo.",
+    "El destino se valida como workspace dedicado; DryRun no crea destino, marcador ni reporte persistido.",
+    "Los reportes eliminan rutas locales, credenciales y salida cruda de Git.",
+    "El PR Plan declara los antecedentes SCRUM-382 y SCRUM-383 como archivados, no como dependencias de repos activos.",
+    "La matriz sync.md conserva a los satélites como traceability_only; los PRs erróneos fueron cerrados sin borrar sus ramas."
+  ],
+  "evidence": {
+    "tests": [
+      "opsxj:test-multirepo-contracts",
+      "opsxj:test-multirepo-manifest",
+      "opsxj:test-workspace-reconstruct",
+      "opsxj:test-workspace-reconstruct-manifest",
+      "opsxj:test-multirepo-dependencies",
+      "opsxj:test-ci-pr-validation"
+    ],
+    "openspec": "openspec.cmd validate scrum-384-reconstruccion-integrada-manifiesto --strict",
+    "context": "Tools/Validate-OpenSpecContextReference.ps1"
+  },
+  "requiredE2E": false,
+  "e2eEvidence": "No aplica: no cambia flujos funcionales, frontend, API, seguridad, persistencia ni contratos HTTP; las pruebas bare Git locales cubren el comportamiento introducido."
+}

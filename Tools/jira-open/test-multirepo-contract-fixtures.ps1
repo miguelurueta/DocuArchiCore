@@ -65,6 +65,7 @@ try {
     Assert-Equal (Assert-OrchestrationStateContract (Read-Fixture "orchestration-state.1.0.valid.json")).mode "legacy" "Legacy state was not accepted."
     Assert-Equal (Assert-OrchestrationStateContract (Read-Fixture "orchestration-state.1.1.valid.json")).mode "current" "Current state was not accepted."
     [void](Assert-ValidationPlanContract (Read-Fixture "validation-plan.valid.json"))
+    [void](Assert-IntegrationValidationProfileContract (Read-Fixture "integration-validation-profile.valid.json"))
 
     $equivalent = ($manifest | ConvertTo-Json -Depth 20 | ConvertFrom-Json)
     $equivalent.repositories = @($equivalent.repositories | Sort-Object repo -Descending)
@@ -98,7 +99,8 @@ try {
     [void](Assert-PostSnapshotEvidencePaths @("Docs/Architecture/fixture.md", "openspec/changes/archive/x/validation-evidence.json"))
     Assert-ExpectedFailure { Assert-PostSnapshotEvidencePaths @("MiApp.Services/Service.cs") | Out-Null } "OPSXJ_CONTRACT_FUNCTIONAL_CHANGE_AFTER_SNAPSHOT"
 
-    $workspace = Join-Path $tempRoot "workspace"
+    $workspace = Join-Path $tempRoot "development"
+    $integrationWorkspace = Join-Path $tempRoot "integration"
     New-Item -ItemType Directory -Path $workspace -Force | Out-Null
     $remotes = @{}
     foreach ($repo in @(Get-RequiredCatalogRepositories $catalog)) { $remotes[$repo.canonicalName] = New-LocalBareRepository $tempRoot $repo.canonicalName }
@@ -118,17 +120,17 @@ try {
     $manifestPath = Join-Path $tempRoot "build-manifest.json"
     $catalog | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $catalogPath -Encoding utf8
     $localManifest | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $manifestPath -Encoding utf8
-    $materialize = & powershell -NoProfile -ExecutionPolicy Bypass -File $manifestScript -Command materialize -ManifestPath $manifestPath -CatalogPath $catalogPath -WorkspaceRoot $workspace -CoordinatorPath $corePath -Output json 2>&1
+    $materialize = & powershell -NoProfile -ExecutionPolicy Bypass -File $manifestScript -Command materialize -ManifestPath $manifestPath -CatalogPath $catalogPath -WorkspaceRoot $integrationWorkspace -CoordinatorPath $corePath -Output json 2>&1
     if ($LASTEXITCODE -ne 0) { throw "Local seven-repository materialization failed: $($materialize -join ' ')" }
     $result = (($materialize -join "`n") | ConvertFrom-Json)
     Assert-Equal @($result.heads).Count 7 "Materialization did not resolve seven local SHAs."
     $localManifest.repositories[0].sha = ("f" * 40)
     $localManifest | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $manifestPath -Encoding utf8
     $old = $ErrorActionPreference
-    try { $ErrorActionPreference = "Continue"; $unreachable = & powershell -NoProfile -ExecutionPolicy Bypass -File $manifestScript -Command materialize -ManifestPath $manifestPath -CatalogPath $catalogPath -WorkspaceRoot $workspace -CoordinatorPath $corePath -Output json 2>&1 | Out-String; $exit = $LASTEXITCODE }
+    try { $ErrorActionPreference = "Continue"; $unreachable = & powershell -NoProfile -ExecutionPolicy Bypass -File $manifestScript -Command materialize -ManifestPath $manifestPath -CatalogPath $catalogPath -WorkspaceRoot $integrationWorkspace -CoordinatorPath $corePath -Output json 2>&1 | Out-String; $exit = $LASTEXITCODE }
     finally { $ErrorActionPreference = $old }
     Assert-True ($exit -ne 0) "Inaccessible SHA must fail against the local bare remote."
-    Assert-True ($unreachable.Contains("OPSXJ_MULTIREPO_MANIFEST_INVALID")) "Inaccessible SHA did not return the manifest error code."
+    Assert-True ($unreachable.Contains("OPSXJ_MULTIREPO_MANIFEST_SHA_UNREACHABLE")) "Inaccessible SHA did not return the manifest error code: $unreachable"
 
     Write-Output "PASS: deterministic multi-repo contract fixtures."
 }

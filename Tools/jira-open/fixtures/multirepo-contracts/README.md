@@ -8,6 +8,7 @@ memoria por repositorios bare temporales antes de probar Git.
 |---|---:|---|
 | `dependency-resolution` | `1.0` | Prompt 11 |
 | `build-manifest` | `1` | Prompt 12 |
+| `integration-validation-profile` | `1` | Prompt 12; el plan recibido se ejecuta en Prompt 13 |
 | `validation-plan` | `1` | Prompts 13 y 14 |
 | `validation-attestation` | `1` | Prompts 14 y 15 |
 

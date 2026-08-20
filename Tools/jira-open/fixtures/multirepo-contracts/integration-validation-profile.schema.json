@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OPSXJ integration validation profile",
+  "type": "object",
+  "required": ["schemaVersion", "profileId", "sdk", "restore", "build", "testPlan"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "profileId": { "type": "string", "minLength": 1 },
+    "sdk": {
+      "type": "object",
+      "required": ["source"],
+      "properties": { "source": { "const": "global.json" } }
+    },
+    "restore": {
+      "type": "object",
+      "required": ["command", "sources"],
+      "properties": {
+        "command": { "const": "dotnet restore DocuArchiCore.sln" },
+        "sources": { "const": "NuGet.config" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["command"],
+      "properties": { "command": { "const": "dotnet build DocuArchiCore.sln --configuration Release --no-restore" } }
+    },
+    "testPlan": {
+      "type": "object",
+      "required": ["source", "execution"],
+      "properties": {
+        "source": { "const": "received-validation-plan" },
+        "execution": { "const": "deferred-to-prompt-13" }
+      }
+    }
+  },
+  "additionalProperties": false
+}
