@@ -254,8 +254,18 @@ try {
             $firstRun = (& $scriptPath orchestrate:new OPSXJ-2000 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $firstRun -Expected "Orchestrated repos: DocuArchiCore, MiApp.Services"
             Assert-Contains -Value $firstRun -Expected "Satellite repo deferred [MiApp.Services]"
+            Assert-Contains -Value $firstRun -Expected "opsxj:workspace:reconstruct -- -NonInteractive"
 
             $changeName = "opsxj-2000-implementacion-worktree-orchestration"
+            $metadataPath = Join-Path $orchestratorRoot ".opsxj/orchestrator/worktrees/opsxj-2000/miapp-services.json"
+            $satelliteBranchAfterNew = (git -C $satelliteRoot branch --show-current | Out-String).Trim()
+            if ($satelliteBranchAfterNew -ne "scrum-86-ocupado") {
+                throw "orchestrate:new must not switch a busy satellite branch. Actual: '$satelliteBranchAfterNew'"
+            }
+            if (Test-Path $metadataPath) {
+                throw "orchestrate:new must not create satellite worktree metadata."
+            }
+
             Complete-TasksForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
             Complete-PrCompositionStrategyForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"))
@@ -263,7 +273,6 @@ try {
             $publishWithoutDiff = (& $scriptPath orchestrate:publish OPSXJ-2000 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $publishWithoutDiff -Expected "Satellite repo tracked without PR [MiApp.Services]: no diff detected"
 
-            $metadataPath = Join-Path $orchestratorRoot ".opsxj/orchestrator/worktrees/opsxj-2000/miapp-services.json"
             if (-not (Test-Path $metadataPath)) {
                 throw "Expected worktree metadata not found: $metadataPath"
             }

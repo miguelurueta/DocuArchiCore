@@ -48,6 +48,80 @@ function Get-StateRepo {
     return $repo[0]
 }
 
+function New-TopologyIssueDescription {
+    param([string]$DependencyResolution = "")
+
+    return @"
+## PR Composition Strategy
+
+Strategy: multi_repo_compatible_sequence
+
+Topology template: dto-service-api-core
+
+Final integration PR: DocuArchiCore coordinator PR
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | MiApp.DTOs | implementation | repo_build | none | build PASS |
+| 2 | MiApp.Services | implementation | repo_build | none | DTOs merged |
+| 3 | DocuArchi.Api | implementation | repo_build | none | Services merged |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | none | API merged |
+
+$DependencyResolution
+"@
+}
+
+function Assert-ResolutionBlocked {
+    param(
+        [string]$RepoRoot,
+        [string]$ScriptPath,
+        [string]$IssueKey,
+        [string]$ExpectedCode
+    )
+
+    $changeName = "opsxj-$($IssueKey.Split('-')[1])-persisted-orchestration-state"
+    $statePath = Join-Path $RepoRoot "openspec/changes/$changeName/orchestration-state.json"
+    Push-Location $RepoRoot
+    try {
+        try {
+            $output = (& $ScriptPath orchestrate:new $IssueKey -NonInteractive 2>&1 | Out-String)
+            if ($LASTEXITCODE -eq 0) {
+                throw "Expected dependency-resolution failure for '$IssueKey'."
+            }
+        }
+        catch {
+            $output = $output + ($_ | Out-String)
+        }
+    }
+    finally {
+        Pop-Location
+    }
+
+    Assert-Contains -Value $output -Expected $ExpectedCode
+    if (Test-Path -LiteralPath $statePath) {
+        throw "A blocked dependency resolution must not create orchestration-state.json for '$IssueKey'."
+    }
+    Assert-Equal -Actual $global:CreatedPullRequests.Count -Expected 1 -Message "A blocked dependency resolution must not create a coordinator PR"
+    Assert-Equal -Actual $global:IssueStates[$IssueKey] -Expected "Por hacer" -Message "A blocked dependency resolution must not transition Jira"
+}
+
+function Commit-TestChanges {
+    param(
+        [string]$RepoRoot,
+        [string]$Message
+    )
+
+    $status = (& git -C $RepoRoot status --short | Out-String).Trim()
+    if (-not [string]::IsNullOrWhiteSpace($status)) {
+        Run-Git -RepoRoot $RepoRoot -CliArgs @("add", ".")
+        Run-Git -RepoRoot $RepoRoot -CliArgs @("commit", "-m", $Message)
+    }
+}
+
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("opsxj-orchestration-state-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 
@@ -66,6 +140,7 @@ try {
     }
 
     Copy-Item -Path (Join-Path $PSScriptRoot "opsxj.ps1") -Destination (Join-Path $toolDir "opsxj.ps1") -Force
+    Copy-Item -Path (Join-Path $PSScriptRoot "../../openspec/context/repo-catalog.json") -Destination (Join-Path $orchestratorRoot "openspec/context/repo-catalog.json") -Force
     Set-Content -Path (Join-Path $fakeBin "openspec.cmd") -Value "@echo off`r`nexit /b 0" -NoNewline
     Set-Content -Path (Join-Path $orchestratorRoot "README.md") -Value "orchestrator repo" -NoNewline
     Set-Content -Path (Join-Path $orchestratorRoot ".gitignore") -Value "openspec/logs/" -NoNewline
@@ -101,6 +176,10 @@ try {
 
     $global:IssueStates = @{}
     $global:CreatedPullRequests = @{}
+    $global:DependencyResolutionApiMode = "valid"
+    $global:ExpectedCoordinatorStatePath = ""
+    $global:CoordinatorPrObservedPersistedState = $false
+    $global:CoordinatorPrOrderingFailure = ""
     $global:IssueDescription = @'
 ## PR Composition Strategy
 
@@ -181,7 +260,29 @@ PR Plan:
             return @()
         }
 
+        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/commits/main") {
+            if ($global:DependencyResolutionApiMode -eq "permission_denied") {
+                throw "GitHub returned HTTP 403."
+            }
+            if ($global:DependencyResolutionApiMode -eq "missing_sha") {
+                return @{ sha = "not-a-sha" }
+            }
+            return @{ sha = ("a" * 40) }
+        }
+
         if ($Method -ieq "Post" -and $Uri -like "https://api.github.com/repos/*/pulls") {
+            if ([string]::IsNullOrWhiteSpace($global:ExpectedCoordinatorStatePath) -or -not (Test-Path -LiteralPath $global:ExpectedCoordinatorStatePath)) {
+                $global:CoordinatorPrOrderingFailure = "Coordinator PR was attempted before orchestration state persistence."
+            }
+            else {
+                $stateAtPublication = Get-Content -LiteralPath $global:ExpectedCoordinatorStatePath -Raw | ConvertFrom-Json
+                if ([string]$stateAtPublication.schemaVersion -ne "1.1" -or $null -eq $stateAtPublication.dependencyResolution) {
+                    $global:CoordinatorPrOrderingFailure = "Coordinator PR was attempted before a valid immutable dependency resolution."
+                }
+                else {
+                    $global:CoordinatorPrObservedPersistedState = $true
+                }
+            }
             $bodyText = if ($Body -is [byte[]]) { [System.Text.Encoding]::UTF8.GetString($Body) } else { [string]$Body }
             $payload = $bodyText | ConvertFrom-Json
             $number = 3690 + $global:CreatedPullRequests.Count
@@ -198,6 +299,7 @@ PR Plan:
         $changeName = "opsxj-3690-persisted-orchestration-state"
         $statePath = Join-Path $orchestratorRoot "openspec/changes/$changeName/orchestration-state.json"
         $syncPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/sync.md"
+        $global:ExpectedCoordinatorStatePath = $statePath
 
         Push-Location $orchestratorRoot
         try {
@@ -211,7 +313,14 @@ PR Plan:
             throw "orchestration-state.json was not created."
         }
         $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
-        Assert-Equal -Actual $state.schemaVersion -Expected "1.0" -Message "Unexpected state schema"
+        Assert-Equal -Actual $state.schemaVersion -Expected "1.1" -Message "Unexpected state schema"
+        Assert-Equal -Actual @($state.dependencyResolution.entries).Count -Expected 3 -Message "Dependency resolution did not persist every topology dependency"
+        Assert-Equal -Actual (@($state.dependencyResolution.entries | Where-Object { $_.repo -eq "MiApp.DTOs" })[0].sha) -Expected ("a" * 40) -Message "Dependency SHA was not persisted"
+        Assert-Equal -Actual $global:CoordinatorPrObservedPersistedState -Expected $true -Message "Coordinator PR was not ordered after immutable state persistence"
+        Assert-Equal -Actual $global:CoordinatorPrOrderingFailure -Expected "" -Message "Coordinator PR ordering assertion failed"
+        $syncAfterCreate = Get-Content -LiteralPath $syncPath -Raw
+        Assert-Contains -Value $syncAfterCreate -Expected "## Dependency Resolution"
+        Assert-Contains -Value $syncAfterCreate -Expected "| MiApp.DTOs | development_dependency | merged_base |"
         Assert-Equal -Actual (Get-StateRepo -State $state -Name "MiApp.Services").dependsOn[0] -Expected "MiApp.DTOs" -Message "Services dependency was not projected from template"
         Assert-Equal -Actual (Get-StateRepo -State $state -Name "DocuArchi.Api").dependsOn[0] -Expected "MiApp.Services" -Message "API dependency was not projected from template"
         Assert-Equal -Actual (Get-StateRepo -State $state -Name "DocuArchiCore").dependsOn[0] -Expected "DocuArchi.Api" -Message "Core dependency was not projected from template"
@@ -230,6 +339,23 @@ PR Plan:
         Assert-Equal -Actual $global:CreatedPullRequests.Count -Expected 1 -Message "orchestrate:new created a duplicate PR"
         Assert-Equal -Actual (Get-Content -LiteralPath $statePath -Raw) -Expected $stateBeforeRetry -Message "orchestrate:new rewrote the persisted state on retry"
         Assert-Equal -Actual (Get-Content -LiteralPath $syncPath -Raw) -Expected $syncBeforeRetry -Message "sync.md changed on an idempotent retry"
+
+        $legacyState = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+        $legacyState.schemaVersion = "1.0"
+        $legacyState.PSObject.Properties.Remove("dependencyResolution")
+        $legacyStateRaw = $legacyState | ConvertTo-Json -Depth 20
+        Set-Content -LiteralPath $statePath -Value $legacyStateRaw -NoNewline
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "orchestration-state.json"))
+        Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3690 legacy state fixture")
+        Push-Location $orchestratorRoot
+        try {
+            & $scriptPath orchestrate:new OPSXJ-3690 -NonInteractive | Out-Null
+        }
+        finally {
+            Pop-Location
+        }
+        Assert-Equal -Actual (Get-Content -LiteralPath $statePath -Raw) -Expected $legacyStateRaw -Message "A legacy state must be migrated only in memory"
+        Assert-Equal -Actual $global:CreatedPullRequests.Count -Expected 1 -Message "A legacy-state retry must reuse the coordinator PR"
 
         $global:IssueDescription = @'
 ## PR Composition Strategy
@@ -273,6 +399,72 @@ PR Plan:
         Assert-Equal -Actual $global:CreatedPullRequests.Count -Expected 1 -Message "A conflicting plan must not create a coordinator PR"
         $conflictWorkingTree = (& git -C $orchestratorRoot status --short | Out-String).Trim()
         Assert-Equal -Actual $conflictWorkingTree -Expected "" -Message "A conflicting plan left local changes"
+
+        $global:IssueDescription = New-TopologyIssueDescription -DependencyResolution @'
+## Dependency Resolution
+
+| Repo | Selection | PR | SHA |
+|---|---|---|---|
+| MiApp.DTOs | declared_pr | 41 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa |
+| MiApp.DTOs | declared_pr | 42 | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+'@
+        Assert-ResolutionBlocked -RepoRoot $orchestratorRoot -ScriptPath $scriptPath -IssueKey "OPSXJ-3692" -ExpectedCode "OPSXJ_DEPENDENCY_AMBIGUOUS_PR"
+        Commit-TestChanges -RepoRoot $orchestratorRoot -Message "OPSXJ-3692 blocked resolution fixtures"
+
+        $global:IssueDescription = New-TopologyIssueDescription -DependencyResolution @'
+## Dependency Resolution
+
+| Repo | Selection | PR | SHA |
+|---|---|---|---|
+| Unknown.Backend | merged_base | n/a | |
+'@
+        Assert-ResolutionBlocked -RepoRoot $orchestratorRoot -ScriptPath $scriptPath -IssueKey "OPSXJ-3696" -ExpectedCode "OPSXJ_DEPENDENCY_REPO_INVALID"
+        Commit-TestChanges -RepoRoot $orchestratorRoot -Message "OPSXJ-3696 blocked resolution fixtures"
+
+        $catalogPath = Join-Path $orchestratorRoot "openspec/context/repo-catalog.json"
+        $catalogBeforeRemoteFailure = Get-Content -LiteralPath $catalogPath -Raw
+        $catalog = $catalogBeforeRemoteFailure | ConvertFrom-Json
+        (@($catalog.repos | Where-Object { $_.canonicalName -eq "MiApp.DTOs" })[0]).remoteUrl = "https://gitlab.example.invalid/MiApp.DTOs.git"
+        $catalog | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $catalogPath -NoNewline
+        Commit-TestChanges -RepoRoot $orchestratorRoot -Message "OPSXJ catalog invalid remote fixture"
+        $global:IssueDescription = New-TopologyIssueDescription
+        Assert-ResolutionBlocked -RepoRoot $orchestratorRoot -ScriptPath $scriptPath -IssueKey "OPSXJ-3693" -ExpectedCode "OPSXJ_DEPENDENCY_REMOTE_INVALID"
+        Set-Content -LiteralPath $catalogPath -Value $catalogBeforeRemoteFailure -NoNewline
+        Commit-TestChanges -RepoRoot $orchestratorRoot -Message "OPSXJ-3693 blocked resolution fixtures"
+
+        $global:DependencyResolutionApiMode = "missing_sha"
+        Assert-ResolutionBlocked -RepoRoot $orchestratorRoot -ScriptPath $scriptPath -IssueKey "OPSXJ-3694" -ExpectedCode "OPSXJ_DEPENDENCY_SHA_INVALID"
+        Commit-TestChanges -RepoRoot $orchestratorRoot -Message "OPSXJ-3694 blocked resolution fixtures"
+
+        $global:DependencyResolutionApiMode = "permission_denied"
+        Assert-ResolutionBlocked -RepoRoot $orchestratorRoot -ScriptPath $scriptPath -IssueKey "OPSXJ-3695" -ExpectedCode "OPSXJ_DEPENDENCY_READ_FAILED"
+        $global:DependencyResolutionApiMode = "valid"
+        Commit-TestChanges -RepoRoot $orchestratorRoot -Message "OPSXJ-3695 blocked resolution fixtures"
+
+        $dirtyCoordinatorStatePath = Join-Path $orchestratorRoot "openspec/changes/opsxj-3697-persisted-orchestration-state/orchestration-state.json"
+        Add-Content -LiteralPath (Join-Path $orchestratorRoot "README.md") -Value "`ndirty coordinator fixture"
+        Push-Location $orchestratorRoot
+        try {
+            try {
+                $dirtyCoordinatorOutput = (& $scriptPath orchestrate:new OPSXJ-3697 -NonInteractive 2>&1 | Out-String)
+                if ($LASTEXITCODE -eq 0) {
+                    throw "A dirty coordinator must block orchestrate:new."
+                }
+            }
+            catch {
+                $dirtyCoordinatorOutput = $dirtyCoordinatorOutput + ($_ | Out-String)
+            }
+        }
+        finally {
+            Pop-Location
+        }
+        Assert-Contains -Value $dirtyCoordinatorOutput -Expected "Working tree must be clean"
+        if (Test-Path -LiteralPath $dirtyCoordinatorStatePath) {
+            throw "A dirty coordinator must not create orchestration state."
+        }
+        Assert-Equal -Actual $global:CreatedPullRequests.Count -Expected 1 -Message "A dirty coordinator must not create a PR"
+        Set-Content -LiteralPath (Join-Path $orchestratorRoot "README.md") -Value "orchestrator repo" -NoNewline
+        Commit-TestChanges -RepoRoot $orchestratorRoot -Message "Restore coordinator fixture"
 
         Set-Content -LiteralPath $statePath -Value "{" -NoNewline
         $syncBeforeCorruptRun = Get-Content -LiteralPath $syncPath -Raw

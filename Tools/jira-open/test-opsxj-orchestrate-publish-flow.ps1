@@ -441,6 +441,15 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             Assert-Contains -Value $firstRun -Expected "Satellite repo deferred [MiApp.Services]"
 
             $changeName = "opsxj-3000-publish-only-real-satellite-diffs"
+            $metadataPath = Join-Path $orchestratorRoot ".opsxj/orchestrator/worktrees/opsxj-3000/miapp-services.json"
+            $satelliteBranchAfterNew = (git -C $satelliteRoot branch --show-current | Out-String).Trim()
+            if ($satelliteBranchAfterNew -ne "main") {
+                throw "orchestrate:new must not change a clean satellite checkout. Actual: '$satelliteBranchAfterNew'"
+            }
+            if (Test-Path $metadataPath) {
+                throw "orchestrate:new must not create satellite worktree metadata."
+            }
+
             Complete-TasksForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
             # The two terminal actions remain pending. Publish must proceed
             # without the unsafe ForceIncompleteTasks override while all
@@ -450,14 +459,11 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             Mark-ServiceImplementationRequired -RepoRoot $orchestratorRoot -ChangeName $changeName
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"), (Join-Path "openspec/changes/$changeName" "sync.md"))
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 complete OpenSpec gates before publish")
+            $prepareRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive 2>&1 | Out-String)
+            Assert-Contains -Value $prepareRun -Expected "Satellite repo tracked without PR [MiApp.Services]: no diff detected"
             $satelliteBranch = (git -C $satelliteRoot branch --show-current | Out-String).Trim()
             if ($satelliteBranch -ne $changeName) {
-                throw "Expected orchestrate:new to prepare the primary satellite checkout on '$changeName'. Actual: '$satelliteBranch'"
-            }
-
-            $metadataPath = Join-Path $orchestratorRoot ".opsxj/orchestrator/worktrees/opsxj-3000/miapp-services.json"
-            if (Test-Path $metadataPath) {
-                throw "Did not expect a managed worktree metadata file when the primary checkout is clean."
+                throw "Expected explicit orchestrate:publish to prepare the primary satellite checkout on '$changeName'. Actual: '$satelliteBranch'"
             }
 
             Push-Location $satelliteRoot

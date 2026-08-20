@@ -2975,18 +2975,6 @@ function Ensure-GitHubPullRequest {
             throw "Unable to create commit for change artifacts. $($_.Exception.Message)"
         }
 
-        if ($env:OPSXJ_TEST_SKIP_GIT_PUSH -eq "1") {
-            # Test-only escape hatch to avoid network/remote side effects in automated tests.
-        }
-        else {
-            try {
-                Invoke-Git -CliArgs @("push", "--set-upstream", $remoteName, $branchName) | Out-Null
-            }
-            catch {
-                throw "Unable to push branch '$branchName' to remote '$remoteName'. $($_.Exception.Message)"
-            }
-        }
-
         if ($fakePrUrl) {
             $fakePrPath = Join-Path $RepoRoot "openspec\\changes\\$ChangeName\\.opsxj-pr-url.txt"
             if (Test-Path $fakePrPath) {
@@ -3018,6 +3006,18 @@ function Ensure-GitHubPullRequest {
                 title = [string]$existing.title
                 branch = $branchName
                 committed = $createdCommit
+            }
+        }
+
+        if ($env:OPSXJ_TEST_SKIP_GIT_PUSH -eq "1") {
+            # Test-only escape hatch to avoid network/remote side effects in automated tests.
+        }
+        else {
+            try {
+                Invoke-Git -CliArgs @("push", "--set-upstream", $remoteName, $branchName) | Out-Null
+            }
+            catch {
+                throw "Unable to push branch '$branchName' to remote '$remoteName'. $($_.Exception.Message)"
             }
         }
 
@@ -3774,6 +3774,74 @@ function Get-OrchestrationStatePropertyValue {
     Write-Output -NoEnumerate $property.Value
 }
 
+function Add-OrchestrationStateCompatibilityShape {
+    param(
+        [object]$State,
+        [string]$StatePath = ""
+    )
+
+    if ($null -eq $State) {
+        throw "OPSXJ_STATE_INVALID: orchestration state is empty. Next action: regenerate the state with opsxj:orchestrate:new."
+    }
+
+    $schemaVersion = [string](Get-OrchestrationStatePropertyValue -Object $State -Name "schemaVersion")
+    if ($schemaVersion -eq "1.0") {
+        if ($null -eq $State.PSObject.Properties["dependencyResolution"]) {
+            $State | Add-Member -NotePropertyName "dependencyResolution" -NotePropertyValue ([pscustomobject]@{
+                    schemaVersion = "1.0"
+                    resolvedAtUtc = ""
+                    source = "legacy_state_1_0"
+                    entries = @()
+                })
+        }
+        $State.schemaVersion = "1.1"
+        return $State
+    }
+
+    if ($schemaVersion -ne "1.1") {
+        throw "OPSXJ_STATE_SCHEMA_UNSUPPORTED: expected schemaVersion '1.0' or '1.1' at '$StatePath'. Next action: migrate or regenerate orchestration-state.json."
+    }
+
+    return $State
+}
+
+function Assert-DependencyResolution {
+    param(
+        [object]$DependencyResolution,
+        [string]$StatePath = ""
+    )
+
+    if ($null -eq $DependencyResolution) {
+        throw "OPSXJ_STATE_INVALID: dependencyResolution is missing at '$StatePath'. Next action: regenerate orchestration-state.json."
+    }
+
+    foreach ($requiredProperty in @("schemaVersion", "resolvedAtUtc", "source", "entries")) {
+        if ($null -eq (Get-OrchestrationStatePropertyValue -Object $DependencyResolution -Name $requiredProperty)) {
+            throw "OPSXJ_STATE_INVALID: dependencyResolution is missing '$requiredProperty' at '$StatePath'. Next action: repair orchestration-state.json."
+        }
+    }
+
+    if ([string](Get-OrchestrationStatePropertyValue -Object $DependencyResolution -Name "schemaVersion") -ne "1.0") {
+        throw "OPSXJ_STATE_INVALID: dependencyResolution has unsupported schemaVersion at '$StatePath'. Next action: regenerate orchestration-state.json."
+    }
+
+    foreach ($entry in @($DependencyResolution.entries)) {
+        foreach ($requiredProperty in @("repo", "purpose", "selection", "remote", "sha", "pr", "reasonCode")) {
+            if ($null -eq (Get-OrchestrationStatePropertyValue -Object $entry -Name $requiredProperty)) {
+                throw "OPSXJ_STATE_INVALID: dependencyResolution entry is missing '$requiredProperty' at '$StatePath'. Next action: repair orchestration-state.json."
+            }
+        }
+
+        $selection = [string](Get-OrchestrationStatePropertyValue -Object $entry -Name "selection")
+        if ($selection -notin @("merged_base", "declared_pr")) {
+            throw "OPSXJ_STATE_INVALID: dependencyResolution entry has unsupported selection '$selection' at '$StatePath'. Next action: repair orchestration-state.json."
+        }
+        if ([string](Get-OrchestrationStatePropertyValue -Object $entry -Name "sha") -notmatch "^[0-9a-fA-F]{40}$") {
+            throw "OPSXJ_STATE_INVALID: dependencyResolution entry has invalid SHA at '$StatePath'. Next action: repair orchestration-state.json."
+        }
+    }
+}
+
 function Assert-OrchestrationState {
     param(
         [object]$State,
@@ -3785,8 +3853,8 @@ function Assert-OrchestrationState {
     }
 
     $schemaVersion = [string](Get-OrchestrationStatePropertyValue -Object $State -Name "schemaVersion")
-    if ($schemaVersion -ne "1.0") {
-        throw "OPSXJ_STATE_SCHEMA_UNSUPPORTED: expected schemaVersion '1.0' at '$StatePath'. Next action: migrate or regenerate orchestration-state.json."
+    if ($schemaVersion -ne "1.1") {
+        throw "OPSXJ_STATE_SCHEMA_UNSUPPORTED: expected schemaVersion '1.1' at '$StatePath'. Next action: migrate or regenerate orchestration-state.json."
     }
 
     foreach ($requiredProperty in @("issueKey", "changeName", "phase", "updatedAtUtc", "repos", "archive")) {
@@ -3834,6 +3902,8 @@ function Assert-OrchestrationState {
             }
         }
     }
+
+    Assert-DependencyResolution -DependencyResolution (Get-OrchestrationStatePropertyValue -Object $State -Name "dependencyResolution") -StatePath $StatePath
 }
 
 function Read-OrchestrationState {
@@ -3851,8 +3921,9 @@ function Read-OrchestrationState {
         throw "OPSXJ_STATE_INVALID: invalid JSON at '$StatePath'. Next action: repair or remove the state before re-running orchestrate:new."
     }
 
-    Assert-OrchestrationState -State $state -StatePath $StatePath
-    return $state
+    $compatibleState = Add-OrchestrationStateCompatibilityShape -State $state -StatePath $StatePath
+    Assert-OrchestrationState -State $compatibleState -StatePath $StatePath
+    return $compatibleState
 }
 
 function Write-OrchestrationStateAtomically {
@@ -3995,6 +4066,246 @@ function Get-OrchestrationDependenciesFromPlan {
     return $dependenciesByRepo
 }
 
+function Get-DependencyResolutionDeclarationsFromText {
+    param(
+        [string]$Raw,
+        [string]$SourcePath = ""
+    )
+
+    $declarations = New-Object System.Collections.Generic.List[object]
+    if ([string]::IsNullOrWhiteSpace($Raw)) {
+        return @($declarations.ToArray())
+    }
+
+    $inSection = $false
+    foreach ($line in @($Raw -split "`r?`n")) {
+        $text = [string]$line
+        if (-not $inSection) {
+            if ($text -match '(?im)^\s*##\s+Dependency Resolution\s*$') {
+                $inSection = $true
+            }
+            continue
+        }
+        if ($text -match '^\s*##\s+') { break }
+        if ($text -notmatch '^\s*\|') { continue }
+
+        $cells = @($text.Trim().Trim("|").Split("|") | ForEach-Object { Normalize-PrCompositionValue -Value $_ })
+        if ($cells.Count -lt 4) { continue }
+        if ($cells[0] -match '(?i)^repo$' -or $cells[0] -match '^-+$') { continue }
+
+        [void]$declarations.Add([pscustomobject]@{
+                repo = [string]$cells[0]
+                selection = ([string]$cells[1]).Trim().ToLowerInvariant()
+                pr = [string]$cells[2]
+                sha = [string]$cells[3]
+                sourcePath = $SourcePath
+            })
+    }
+
+    return @($declarations.ToArray())
+}
+
+function Get-DependencyResolutionCatalog {
+    param([string]$RepoRoot)
+
+    $catalogPath = Join-Path $RepoRoot "openspec\context\repo-catalog.json"
+    if (-not (Test-Path -LiteralPath $catalogPath)) {
+        throw "OPSXJ_DEPENDENCY_CATALOG_MISSING: '$catalogPath' is required. Next action: restore the versioned repo catalog before orchestrating."
+    }
+
+    try {
+        $catalog = Get-Content -LiteralPath $catalogPath -Raw | ConvertFrom-Json -ErrorAction Stop
+    }
+    catch {
+        throw "OPSXJ_DEPENDENCY_CATALOG_INVALID: '$catalogPath' is not valid JSON. Next action: repair repo-catalog.json."
+    }
+
+    $byName = @{}
+    foreach ($entry in @($catalog.repos)) {
+        $name = [string]$entry.name
+        $canonicalName = [string]$entry.canonicalName
+        $remoteUrl = [string]$entry.remoteUrl
+        if ([string]::IsNullOrWhiteSpace($name) -or
+            [string]::IsNullOrWhiteSpace($canonicalName) -or
+            $name -ne $canonicalName -or
+            [string]::IsNullOrWhiteSpace($remoteUrl)) {
+            throw "OPSXJ_DEPENDENCY_CATALOG_INVALID: a repository entry is missing canonical identity or remote. Next action: repair repo-catalog.json."
+        }
+        $byName[$canonicalName.ToLowerInvariant()] = $entry
+    }
+
+    return [pscustomobject]@{
+        path = $catalogPath
+        entries = $byName
+    }
+}
+
+function Get-DependencyResolutionBaseBranch {
+    param([object]$CatalogEntry)
+
+    $branches = @($CatalogEntry.allowedBaseBranches | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) } | Select-Object -Unique)
+    if ($branches -contains "main") {
+        return "main"
+    }
+    if ($branches.Count -ne 1) {
+        throw "OPSXJ_DEPENDENCY_BASE_BRANCH_INVALID: '$($CatalogEntry.canonicalName)' has no deterministic authorized base branch. Next action: declare main or exactly one allowed base branch in repo-catalog.json."
+    }
+    return [string]$branches[0]
+}
+
+function Assert-DependencyResolutionSha {
+    param(
+        [string]$Sha,
+        [string]$RepoName,
+        [string]$Context
+    )
+
+    if ([string]$Sha -notmatch '^[0-9a-fA-F]{40}$') {
+        throw "OPSXJ_DEPENDENCY_SHA_INVALID: '$RepoName' returned no valid 40-character SHA for $Context. Next action: verify the declared PR or authorized base branch."
+    }
+    return $Sha.ToLowerInvariant()
+}
+
+function Resolve-DependencyResolution {
+    param(
+        [string]$RepoRoot,
+        [hashtable]$DependenciesByRepo,
+        [string[]]$SelectedRepos,
+        [string]$TicketText
+    )
+
+    $dependencyNames = New-Object System.Collections.Generic.List[string]
+    foreach ($repoName in @($SelectedRepos)) {
+        $key = ([string]$repoName).ToLowerInvariant()
+        if (-not $DependenciesByRepo.ContainsKey($key)) { continue }
+        foreach ($dependency in @($DependenciesByRepo[$key])) {
+            $name = [string]$dependency
+            if (-not [string]::IsNullOrWhiteSpace($name) -and -not $dependencyNames.Contains($name)) {
+                [void]$dependencyNames.Add($name)
+            }
+        }
+    }
+
+    $declarationsByRepo = @{}
+    foreach ($declaration in @(Get-DependencyResolutionDeclarationsFromText -Raw $TicketText -SourcePath "Jira ticket")) {
+        $key = ([string]$declaration.repo).ToLowerInvariant()
+        if ([string]::IsNullOrWhiteSpace($key)) {
+            throw "OPSXJ_DEPENDENCY_DECLARATION_INVALID: a dependency declaration has no repository. Next action: correct the Dependency Resolution table."
+        }
+        if ($declarationsByRepo.ContainsKey($key)) {
+            throw "OPSXJ_DEPENDENCY_AMBIGUOUS_PR: '$($declaration.repo)' has more than one declared dependency row. Next action: keep exactly one declared PR or merged base selection per repository."
+        }
+        $declarationsByRepo[$key] = $declaration
+    }
+
+    $catalog = $null
+    if ($dependencyNames.Count -gt 0 -or $declarationsByRepo.Count -gt 0) {
+        $catalog = Get-DependencyResolutionCatalog -RepoRoot $RepoRoot
+        $requiredDependencies = @{}
+        foreach ($dependencyName in @($dependencyNames)) {
+            $requiredDependencies[$dependencyName.ToLowerInvariant()] = $true
+        }
+        foreach ($declarationKey in @($declarationsByRepo.Keys)) {
+            if (-not $catalog.entries.ContainsKey($declarationKey)) {
+                throw "OPSXJ_DEPENDENCY_REPO_INVALID: '$($declarationsByRepo[$declarationKey].repo)' is not a canonical repository in repo-catalog.json. Next action: correct the Dependency Resolution table."
+            }
+            if (-not $requiredDependencies.ContainsKey($declarationKey)) {
+                throw "OPSXJ_DEPENDENCY_DECLARATION_UNUSED: '$($declarationsByRepo[$declarationKey].repo)' is not required by the resolved PR Plan. Next action: remove the declaration or declare the repository as a dependency."
+            }
+        }
+    }
+
+    if ($dependencyNames.Count -eq 0) {
+        return [pscustomobject]@{
+            schemaVersion = "1.0"
+            resolvedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+            source = "opsxj:orchestrate:new"
+            entries = @()
+        }
+    }
+
+    $toolConfig = Get-ToolConfig
+    $token = [string]$toolConfig.githubToken
+    if ([string]::IsNullOrWhiteSpace($token)) {
+        throw "OPSXJ_DEPENDENCY_AUTH_REQUIRED: GitHub read credentials are required. Next action: configure GITHUB_TOKEN and retry."
+    }
+
+    $entries = New-Object System.Collections.Generic.List[object]
+    foreach ($dependencyName in @($dependencyNames | Sort-Object)) {
+        $key = $dependencyName.ToLowerInvariant()
+        if (-not $catalog.entries.ContainsKey($key)) {
+            throw "OPSXJ_DEPENDENCY_REPO_INVALID: '$dependencyName' is not a canonical repository in repo-catalog.json. Next action: correct the PR Plan or catalog."
+        }
+
+        $catalogEntry = $catalog.entries[$key]
+        $remote = [string]$catalogEntry.remoteUrl
+        $githubRepo = Convert-RemoteUrlToGitHubRepo -RemoteUrl $remote
+        if ([string]::IsNullOrWhiteSpace($githubRepo)) {
+            throw "OPSXJ_DEPENDENCY_REMOTE_INVALID: '$dependencyName' has an unauthorized GitHub remote '$remote'. Next action: repair repo-catalog.json."
+        }
+
+        $declaration = if ($declarationsByRepo.ContainsKey($key)) { $declarationsByRepo[$key] } else { $null }
+        $selection = if ($null -eq $declaration -or [string]::IsNullOrWhiteSpace([string]$declaration.selection)) { "merged_base" } else { [string]$declaration.selection }
+        if ($selection -notin @("merged_base", "declared_pr")) {
+            throw "OPSXJ_DEPENDENCY_SELECTION_INVALID: '$dependencyName' uses '$selection'. Next action: use merged_base or declared_pr in the Dependency Resolution table."
+        }
+
+        try {
+            if ($selection -eq "declared_pr") {
+                $prText = if ($null -eq $declaration) { "" } else { ([string]$declaration.pr).Trim() }
+                if ($prText -notmatch '^\d+$') {
+                    throw "OPSXJ_DEPENDENCY_PR_INVALID: '$dependencyName' requires exactly one numeric PR in the Dependency Resolution table. Next action: declare one PR number."
+                }
+                $prNumber = [int]$prText
+                $prResponse = Invoke-GitHubApi -Method "Get" -Uri "https://api.github.com/repos/$githubRepo/pulls/$prNumber" -Body $null -Token $token
+                $prState = if ([bool]$prResponse.merged) { "merged" } else { ([string]$prResponse.state).ToLowerInvariant() }
+                if ($prState -notin @("open", "merged")) {
+                    throw "OPSXJ_DEPENDENCY_PR_STATE_INVALID: '$dependencyName' PR #$prNumber is '$prState'. Next action: declare an open or merged PR."
+                }
+                $sha = Assert-DependencyResolutionSha -Sha ([string]$prResponse.head.sha) -RepoName $dependencyName -Context "declared PR #$prNumber"
+                if ($null -ne $declaration -and -not [string]::IsNullOrWhiteSpace([string]$declaration.sha) -and ([string]$declaration.sha).ToLowerInvariant() -ne $sha) {
+                    throw "OPSXJ_DEPENDENCY_SHA_MISMATCH: '$dependencyName' declared SHA does not match PR #$prNumber. Next action: update the ticket with the verified PR head SHA."
+                }
+                $commitResponse = Invoke-GitHubApi -Method "Get" -Uri "https://api.github.com/repos/$githubRepo/commits/$sha" -Body $null -Token $token
+                $sha = Assert-DependencyResolutionSha -Sha ([string]$commitResponse.sha) -RepoName $dependencyName -Context "declared PR commit"
+                $pr = [pscustomobject]@{ number = $prNumber; url = [string]$prResponse.html_url; headSha = $sha; state = $prState }
+                $purpose = "development_dependency"
+                $reasonCode = "DECLARED_TICKET_DEPENDENCY"
+            }
+            else {
+                $baseBranch = Get-DependencyResolutionBaseBranch -CatalogEntry $catalogEntry
+                $commitResponse = Invoke-GitHubApi -Method "Get" -Uri "https://api.github.com/repos/$githubRepo/commits/$baseBranch" -Body $null -Token $token
+                $sha = Assert-DependencyResolutionSha -Sha ([string]$commitResponse.sha) -RepoName $dependencyName -Context "merged base '$baseBranch'"
+                $pr = [pscustomobject]@{ number = $null; url = ""; headSha = ""; state = "merged" }
+                $purpose = "development_dependency"
+                $reasonCode = "MERGED_BASELINE"
+            }
+        }
+        catch {
+            $message = $_.Exception.Message
+            if ($message -match '^OPSXJ_DEPENDENCY_') { throw }
+            throw "OPSXJ_DEPENDENCY_READ_FAILED: '$dependencyName' could not be resolved from '$githubRepo'. Next action: verify GitHub read permission, remote accessibility, and the declared SHA. $message"
+        }
+
+        [void]$entries.Add([pscustomobject]@{
+                repo = [string]$catalogEntry.canonicalName
+                purpose = $purpose
+                selection = $selection
+                remote = $remote
+                sha = $sha
+                pr = $pr
+                reasonCode = $reasonCode
+            })
+    }
+
+    return [pscustomobject]@{
+        schemaVersion = "1.0"
+        resolvedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
+        source = "opsxj:orchestrate:new"
+        entries = @($entries.ToArray())
+    }
+}
+
 function Get-PullRequestNumberFromUrl {
     param([string]$Url)
 
@@ -4010,7 +4321,8 @@ function New-OrchestrationStateFromPlan {
         [string]$ChangeName,
         [hashtable]$Issue,
         [string]$CoordinatorPrUrl,
-        [hashtable]$RepoUpdates = @{}
+        [hashtable]$RepoUpdates = @{},
+        [object]$DependencyResolution = $null
     )
 
     $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
@@ -4062,8 +4374,17 @@ function New-OrchestrationStateFromPlan {
             })
     }
 
+    if ($null -eq $DependencyResolution) {
+        $DependencyResolution = [pscustomobject]@{
+            schemaVersion = "1.0"
+            resolvedAtUtc = ""
+            source = "opsxj:orchestrate:new"
+            entries = @()
+        }
+    }
+
     return [pscustomobject]@{
-        schemaVersion = "1.0"
+        schemaVersion = "1.1"
         issueKey = [string]$Issue.key
         changeName = $ChangeName
         phase = "planning"
@@ -4072,6 +4393,7 @@ function New-OrchestrationStateFromPlan {
         createdAtUtc = (Get-Date).ToUniversalTime().ToString("o")
         updatedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
         repos = @($repos.ToArray())
+        dependencyResolution = $DependencyResolution
         archive = [pscustomobject]@{
             state = "not_started"
             worktreePath = ""
@@ -4084,6 +4406,49 @@ function New-OrchestrationStateFromPlan {
             remoteVerifiedAtUtc = ""
         }
     }
+}
+
+function Update-DependencyResolutionProjection {
+    param(
+        [string]$SyncPath,
+        [object]$DependencyResolution
+    )
+
+    if (-not (Test-Path -LiteralPath $SyncPath)) {
+        throw "sync.md not found: $SyncPath"
+    }
+
+    $rows = New-Object System.Collections.Generic.List[string]
+    [void]$rows.Add("## Dependency Resolution")
+    [void]$rows.Add("")
+    [void]$rows.Add(("Schema version: {0}" -f [string]$DependencyResolution.schemaVersion))
+    [void]$rows.Add(("Source: {0}" -f [string]$DependencyResolution.source))
+    [void]$rows.Add("")
+    [void]$rows.Add("| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |")
+    [void]$rows.Add("| --- | --- | --- | --- | --- | --- | --- | --- |")
+
+    $entries = @($DependencyResolution.entries | Sort-Object { [string]$_.repo })
+    if ($entries.Count -eq 0) {
+        [void]$rows.Add("| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |")
+    }
+    else {
+        foreach ($entry in $entries) {
+            $pr = Get-OrchestrationStatePropertyValue -Object $entry -Name "pr" -DefaultValue $null
+            $prNumber = [string](Get-OrchestrationStatePropertyValue -Object $pr -Name "number" -DefaultValue "n/a")
+            $prState = [string](Get-OrchestrationStatePropertyValue -Object $pr -Name "state" -DefaultValue "n/a")
+            [void]$rows.Add(("| {0} | {1} | {2} | {3} | {4} | {5} | {6} | {7} |" -f [string]$entry.repo, [string]$entry.purpose, [string]$entry.selection, [string]$entry.remote, [string]$entry.sha, $prNumber, $prState, [string]$entry.reasonCode))
+        }
+    }
+
+    $content = Get-Content -LiteralPath $SyncPath -Raw
+    $withoutProjection = [regex]::Replace($content, "(?ms)^## Dependency Resolution\s*.*?(?=^##\s|\z)", "").TrimEnd()
+    $updatedContent = $withoutProjection + [Environment]::NewLine + [Environment]::NewLine + ($rows -join [Environment]::NewLine) + [Environment]::NewLine
+    if ($updatedContent -eq $content) {
+        return $false
+    }
+
+    [System.IO.File]::WriteAllText($SyncPath, $updatedContent, (New-Object System.Text.UTF8Encoding($false)))
+    return $true
 }
 
 function Update-SyncFromOrchestrationState {
@@ -4106,7 +4471,9 @@ function Update-SyncFromOrchestrationState {
         }
     }
 
-    return (Update-SyncRows -SyncPath $SyncPath -RepoUpdates $repoUpdates)
+    $rowsUpdated = Update-SyncRows -SyncPath $SyncPath -RepoUpdates $repoUpdates
+    $resolutionUpdated = Update-DependencyResolutionProjection -SyncPath $SyncPath -DependencyResolution $State.dependencyResolution
+    return ($rowsUpdated -or $resolutionUpdated)
 }
 
 function Update-SyncRows {
@@ -6143,7 +6510,6 @@ function Invoke-OrchestrateNew {
         throw "opsxj:orchestrate:new must run from the DocuArchiCore orchestrator repository."
     }
 
-    $workspaceRoot = Get-OrchestratorWorkspaceRoot -RepoRoot $RepoRoot
     $issue = Get-JiraIssueData -IssueKey $IssueKey.ToUpperInvariant()
     $existingChangeName = $null
     try {
@@ -6193,67 +6559,49 @@ function Invoke-OrchestrateNew {
 
     Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:new" -GuardMode "advisory" -Mode $Mode | Out-Null
 
-    Invoke-New -RepoRoot $RepoRoot -IssueKey $IssueKey -SelectRepos:$SelectRepos -Reopen:$Reopen -Mode $Mode
+    Invoke-New -RepoRoot $RepoRoot -IssueKey $IssueKey -SelectRepos:$SelectRepos -Reopen:$Reopen -DeferPublication -Mode $Mode | Out-Null
     $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $issue.key
     $statePath = Get-OrchestrationStatePath -RepoRoot $RepoRoot -ChangeName $changeName
 
-    # Validate the graph before creating or resolving the coordinator PR. A
-    # contradictory PR Plan must not leave an external PR side effect behind.
-    if (-not (Test-Path -LiteralPath $statePath)) {
-        $stateEntries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
-        $stateComposition = Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName
-        $stateTopology = Get-OrchestrationTopologyTemplate -RepoRoot $RepoRoot -ChangeName $changeName
-        Get-OrchestrationDependenciesFromPlan -Composition $stateComposition -Entries $stateEntries -TopologyTemplate $stateTopology | Out-Null
-    }
-
-    $coordinatorRepoContext = Resolve-GitHubRepoForRepoRoot -RepoRoot $RepoRoot
-    $coordinatorPr = Ensure-GitHubPullRequest -RepoRoot $RepoRoot -ChangeName $changeName -Issue $issue -Mode $Mode
-    if (-not $coordinatorPr) {
-        throw "Coordinator PR could not be resolved after opsxj:new for '$changeName'."
-    }
-
-    $repoUpdates = @{
-        "DocuArchiCore" = @{
-            impact = "yes"
-            impactType = "implementation_required"
-            reason = "orquestador openspec central"
-            opsNew = "done"
-            pr = [string]$coordinatorPr.url
-            opsArchive = "pending"
-            status = "in_review"
-        }
-    }
-
-    foreach ($repoName in ($selectedRepos | Where-Object { $_ -ne "DocuArchiCore" })) {
-        $impactEntry = $impactPlan[$repoName]
-        $impactType = [string]$impactEntry.impactType
-        $executionMode = "not_applicable"
-        $executionRoot = ""
-
-        if ([string]$impactEntry.impact -eq "yes") {
-            $repoExecution = Resolve-OrchestratedRepoExecutionContext -WorkspaceRoot $workspaceRoot -RepoName $repoName -ChangeName $changeName -Issue $issue -CoordinatorRepoRoot $RepoRoot
-            $executionMode = [string]$repoExecution.mode
-            $executionRoot = [string]$repoExecution.executionRoot
-            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_repo_prepare" -Status "ok" -Message "Satellite local workspace prepared for orchestrated implementation." -Data @{ repo = $repoName; impactType = $impactType; executionMode = $executionMode; executionRoot = $executionRoot } -Mode $Mode
-        }
-
-        $repoUpdates[$repoName] = @{
-            impact = [string]$impactEntry.impact
-            impactType = $impactType
-            reason = [string]$impactEntry.reason
-            opsNew = "pending"
-            pr = "n/a"
-            opsArchive = "pending"
-            status = if ($impactType -eq "implementation_required") { "todo" } elseif ($impactType -eq "traceability_only") { "tracked" } else { "n_a" }
-        }
-        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_repo_deferred" -Status "ok" -Message "Satellite repo deferred for orchestrated publish." -Data @{ repo = $repoName; impactType = $impactType; executionMode = $executionMode; executionRoot = $executionRoot } -Mode $Mode
-    }
-
-    $syncPath = Join-Path $RepoRoot "openspec\changes\$changeName\sync.md"
     $state = Read-OrchestrationState -StatePath $statePath
     $stateChanged = $false
     if ($null -eq $state) {
-        $state = New-OrchestrationStateFromPlan -RepoRoot $RepoRoot -ChangeName $changeName -Issue $issue -CoordinatorPrUrl ([string]$coordinatorPr.url) -RepoUpdates $repoUpdates
+        # Resolve every declared dependency from the catalog and GitHub before
+        # mutating state, publishing a coordinator PR or transitioning Jira.
+        $stateEntries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
+        $stateComposition = Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName
+        $stateTopology = Get-OrchestrationTopologyTemplate -RepoRoot $RepoRoot -ChangeName $changeName
+        $dependenciesByRepo = Get-OrchestrationDependenciesFromPlan -Composition $stateComposition -Entries $stateEntries -TopologyTemplate $stateTopology
+        $dependencyResolution = Resolve-DependencyResolution -RepoRoot $RepoRoot -DependenciesByRepo $dependenciesByRepo -SelectedRepos $selectedRepos -TicketText ([string]$issue.description)
+
+        $repoUpdates = @{
+            "DocuArchiCore" = @{
+                impact = "yes"
+                impactType = "implementation_required"
+                reason = "orquestador openspec central"
+                opsNew = "pending"
+                pr = "n/a"
+                opsArchive = "pending"
+                status = "todo"
+            }
+        }
+
+        foreach ($repoName in ($selectedRepos | Where-Object { $_ -ne "DocuArchiCore" })) {
+            $impactEntry = $impactPlan[$repoName]
+            $impactType = [string]$impactEntry.impactType
+            $repoUpdates[$repoName] = @{
+                impact = [string]$impactEntry.impact
+                impactType = $impactType
+                reason = [string]$impactEntry.reason
+                opsNew = "pending"
+                pr = "n/a"
+                opsArchive = "pending"
+                status = if ($impactType -eq "implementation_required") { "todo" } elseif ($impactType -eq "traceability_only") { "tracked" } else { "n_a" }
+            }
+            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_repo_deferred" -Status "ok" -Message "Satellite repo deferred for orchestrated publish." -Data @{ repo = $repoName; impactType = $impactType; executionMode = "deferred"; executionRoot = "" } -Mode $Mode
+        }
+
+        $state = New-OrchestrationStateFromPlan -RepoRoot $RepoRoot -ChangeName $changeName -Issue $issue -CoordinatorPrUrl "" -RepoUpdates $repoUpdates -DependencyResolution $dependencyResolution
         Write-OrchestrationStateAtomically -StatePath $statePath -State $state
         $stateChanged = $true
         Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestration_state_created" -Status "ok" -Message "Persisted orchestration state was created." -Data @{ change = $changeName; flowRunId = [string]$state.flowRunId; topologyTemplate = [string]$state.topologyTemplate } -Mode $Mode
@@ -6262,33 +6610,61 @@ function Invoke-OrchestrateNew {
         throw "OPSXJ_STATE_IDENTITY_INVALID: state at '$statePath' does not match '$($issue.key)/$changeName'. Next action: repair or regenerate orchestration-state.json."
     }
 
-    $stateProjectionChanged = Update-SyncFromOrchestrationState -SyncPath $syncPath -State $state
-    if ($stateChanged -or $stateProjectionChanged) {
+    if ($stateChanged) {
+        $syncPath = Join-Path $RepoRoot "openspec\changes\$changeName\sync.md"
+        Update-SyncFromOrchestrationState -SyncPath $syncPath -State $state | Out-Null
         Invoke-OpenSpec -RepoRoot $RepoRoot -CliArgs @("validate", $changeName)
-        Push-Location $RepoRoot
-        try {
-            $commitMessage = "$($issue.key): sync orchestrated PRs"
-            if ($commitMessage.Length -gt 120) {
-                $commitMessage = $commitMessage.Substring(0, 120)
-            }
-            $createdCommit = Ensure-CommitForChangeArtifacts -ChangeName $changeName -CommitMessage $commitMessage
-            if ($createdCommit -and $env:OPSXJ_TEST_SKIP_GIT_PUSH -ne "1") {
-                Invoke-Git -CliArgs @("push", "--set-upstream", $coordinatorRepoContext.remoteName, $changeName) | Out-Null
-            }
-        }
-        finally {
-            Pop-Location
-        }
+    }
+
+    $coordinatorPr = Ensure-GitHubPullRequest -RepoRoot $RepoRoot -ChangeName $changeName -Issue $issue -Mode $Mode
+    if (-not $coordinatorPr) {
+        throw "Coordinator PR could not be resolved after orchestration state creation for '$changeName'."
+    }
+    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "pr_create" -Status "ok" -Message "Coordinator PR ensured after immutable dependency resolution." -Data @{ url = $coordinatorPr.url; branch = $coordinatorPr.branch; created = [bool]$coordinatorPr.created } -Mode $Mode
+
+    $currentJiraState = [string]$issue.status
+    $reviewStates = @("en revision", "en revisión", "in review", "review", "code review", "revision", "revisión")
+    $doneStates = @("done", "terminado", "terminada", "hecho", "closed", "cerrado", "cerrada", "resolved", "resuelto", "completado", "completada", "finalizado", "finalizada")
+    if (-not (Test-JiraStateMatch -State $currentJiraState -Candidates ($reviewStates + $doneStates))) {
+        $inProgressState = Set-JiraIssueToInProgress -IssueKey $issue.key
+        $currentJiraState = $inProgressState
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "jira_transition_in_progress" -Status "ok" -Message "Jira issue transitioned after immutable orchestration state creation." -Data @{ state = $inProgressState; change = $changeName } -Mode $Mode
+    }
+
+    if (-not (Test-JiraStateMatch -State $currentJiraState -Candidates ($reviewStates + $doneStates))) {
+        $reviewState = Set-JiraIssueToReview -IssueKey $issue.key
+        $currentJiraState = $reviewState
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "jira_transition_review" -Status "ok" -Message "Jira issue transitioned to review after coordinator PR availability." -Data @{ state = $reviewState; url = $coordinatorPr.url; created = [bool]$coordinatorPr.created } -Mode $Mode
+    }
+
+    if ($coordinatorPr.created) {
+        $commentText = @(
+            "PR creado: $($coordinatorPr.url)",
+            "Merge requerido: manual.",
+            "El ticket no debe archivarse ni cerrarse hasta que todos los PR asociados esten en estado MERGED."
+        ) -join " "
+        Add-JiraIssueComment -IssueKey $issue.key -CommentText $commentText
+        Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "jira_comment_pr" -Status "ok" -Message "Jira comment added after coordinator PR creation." -Data @{ url = $coordinatorPr.url } -Mode $Mode
     }
 
     Invoke-DocsReviewAdvisory -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:new" -Mode $Mode
 
+    Write-Output "Created/updated OpenSpec change: $changeName"
+    Write-Output "Path: openspec/changes/$changeName"
+    Write-Output "Branch: $($coordinatorPr.branch)"
+    if ($coordinatorPr.created) {
+        Write-Output "Pull request created: $($coordinatorPr.url)"
+    }
+    else {
+        Write-Output "Pull request already exists: $($coordinatorPr.url)"
+    }
     Write-Output "Orchestrated repos: $($selectedRepos -join ', ')"
     foreach ($repoName in ($selectedRepos | Where-Object { $_ -ne "DocuArchiCore" })) {
         $impactEntry = $impactPlan[$repoName]
         if ($null -eq $impactEntry) { continue }
         Write-Output ("Satellite repo deferred [{0}]: {1}" -f $repoName, [string]$impactEntry.impactType)
     }
+    Write-Output "Next action: npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive"
 }
 
 function Ensure-OrchestrationResumeValidationShape {
@@ -7573,6 +7949,7 @@ function Invoke-New {
         [string]$IssueKey,
         [switch]$SelectRepos,
         [switch]$Reopen,
+        [switch]$DeferPublication,
         [string]$Mode = "legacy"
     )
 
@@ -7633,6 +8010,14 @@ function Invoke-New {
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "openspec_artifacts" -Status "ok" -Message "OpenSpec artifacts generated." -Data @{ change = $changeName } -Mode $Mode
     Invoke-OpenSpec -RepoRoot $RepoRoot -CliArgs @("validate", $changeName)
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "openspec_validate" -Status "ok" -Message "OpenSpec validation passed." -Data @{ change = $changeName } -Mode $Mode
+
+    if ($DeferPublication) {
+        return [pscustomobject]@{
+            issue = $issue
+            changeName = $changeName
+            selectedRepos = @($selectedRepos)
+        }
+    }
 
     $currentJiraState = [string]$issue.status
     $reviewStates = @("en revision", "en revisión", "in review", "review", "code review", "revision", "revisión")
