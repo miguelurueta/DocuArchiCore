@@ -94,9 +94,66 @@ Entregar diagrama antes/después, contrato de estado, archivos cambiados, prueba
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-383-resolucion-inmutable.
 
+## Decisions
+
+### D-01 — Publication is deferred internally
+
+`Invoke-New` gains an internal deferred-publication path that creates and
+validates OpenSpec artifacts only. `Invoke-OrchestrateNew` uses it, resolves
+dependencies, writes state and sync, validates again, and only then uses the
+existing coordinator commit/push/PR flow and Jira lifecycle.
+
+### D-02 — Resolution is catalog-backed and explicit
+
+The resolution reads canonical names and authorized remotes from
+`openspec/context/repo-catalog.json`. The ticket can declare a `Dependency
+Resolution` table. A `declared_pr` requires one PR number; otherwise the
+resolver records the remote merged base SHA. It never searches by branch name
+or selects the first remote PR result.
+
+### D-03 — State 1.1 is backward readable
+
+New state is `1.1`. Its `dependencyResolution` follows the Prompt 10 contract
+and never contains secrets or local paths. A `1.0` state is normalized in
+memory for existing readers; a retry never persists that migration or replaces
+an established resolution.
+
+### D-04 — Satellite materialization belongs to reconstruction
+
+The existing worktree helpers remain available to `orchestrate:publish` and
+the dedicated reconstructor. `orchestrate:new` only describes the follow-up
+reconstruction command and never calls `Resolve-OrchestratedRepoExecutionContext`.
+
+## Dependency Resolution Input
+
+Tickets may include this optional Markdown table. Rows not declared use the
+authorized base branch; duplicate rows for one repository are rejected.
+
+| Repo | Selection | PR | SHA |
+|---|---|---|---|
+| MiApp.DTOs | declared_pr | 123 | optional expected 40-hex SHA |
+
+Only `merged_base` and `declared_pr` are valid selections. An open declared PR
+is a development dependency only and cannot be reused as a final manifest.
+
+## State and sync projection
+
+```text
+orchestration-state.json (schema 1.1)
+  dependencyResolution (schema 1.0)
+    entries[]: canonical repo, purpose, selection, remote, SHA, PR, reason
+sync.md
+  Dependency Resolution: deterministic non-secret table
+```
+
+The coordinator PR URL is intentionally not rewritten into the just-persisted
+plan after creation: doing so would require a second coordinator commit and
+would violate the single-publication flow. Status may resolve its remote state
+separately.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Topology template: none
 
@@ -111,12 +168,27 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | focused OPSXJ tests PASS |
+
+## Implementation evidence
+
+Validated on 2026-08-20 with local fixtures and mocked GitHub/Jira calls:
+
+- `powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestration-state.ps1`
+- `powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestrate-worktree-flow.ps1`
+- `powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestrate-publish-flow.ps1`
+- `npm.cmd --prefix Tools/jira-open test`
+- `openspec.cmd validate scrum-383-resolucion-inmutable --strict`
+
+No external publication was performed during validation. A real run still
+requires an authorized `GITHUB_TOKEN` with read access to every catalog remote;
+when that access is absent the command stops before state, PR, Jira, or
+satellite mutation with an actionable `OPSXJ_DEPENDENCY_*` error.
