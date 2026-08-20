@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "ea045b8213aa4cb1ae63f828c21c41d2",
+    "issueKey":  "SCRUM-389",
+    "changeName":  "scrum-389-publicacion-satelite-impacto",
+    "capturedAtUtc":  "2026-08-20T22:59:58.0510682Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-08-20T21:55:57.9164979Z",
+                                    "completedAtUtc":  "2026-08-20T22:59:58.0510682Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-08-20T21:55:57.9164979Z",
+                                       "completedAtUtc":  "2026-08-20T22:59:58.0510682Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-08-20T22:59:58.0510682Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-08-20T22:59:58.0510682Z",
+                                    "completedAtUtc":  "2026-08-20T22:59:58.0510682Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-08-20T22:59:23.9650470Z",
+                                   "completedAtUtc":  "2026-08-20T22:59:58.0510682Z",
+                                   "durationMs":  34086,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
