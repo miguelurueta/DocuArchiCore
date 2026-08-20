@@ -27,6 +27,6 @@
 ## 5. Revisión y publicación
 
 - [x] 5.1 Validar OpenSpec, el contexto cross-repo y el diff; registrar los comandos y resultados.
-- [ ] 5.2 Registrar revisión arquitectónica vigente ligada al HEAD. <!-- opsxj:post-publish -->
-- [ ] 5.3 Publicar/actualizar el PR coordinador solamente tras la revisión aprobada. <!-- opsxj:post-publish -->
-- [ ] 5.4 Fusionar el PR coordinador mediante visibilidad temporal y restaurar el repositorio a privado. <!-- opsxj:post-publish -->
+- [x] 5.2 Registrar revisión arquitectónica vigente ligada al HEAD. <!-- opsxj:post-publish -->
+- [x] 5.3 Publicar/actualizar el PR coordinador solamente tras la revisión aprobada. <!-- opsxj:post-publish -->
+- [x] 5.4 Fusionar el PR coordinador mediante visibilidad temporal y restaurar el repositorio a privado. <!-- opsxj:post-publish -->
