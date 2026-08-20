@@ -48,6 +48,22 @@ Esta entrega valida fixtures y helpers. Los consumidores quedan definidos así:
 | Prompt 15 | atestación compatible y allowlist de evidencia |
 | Prompt 16 | perfil/reportes de validación |
 
+## PR Composition Strategy
+
+Strategy: single_repo
+
+Topology template: none
+
+Final integration PR: DocuArchiCore coordinator PR
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | validation required by branch policy |
+
 ## Verification
 
 La suite nueva valida JSON, invariantes, clasificación y Git local. También ejecuta
