@@ -268,7 +268,28 @@ try {
 
             Complete-TasksForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
             Complete-PrCompositionStrategyForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"))
+            $syncPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/sync.md"
+            $syncText = Get-Content -Path $syncPath -Raw
+            $syncText = $syncText -replace "(?m)^\|\s*MiApp\.Services\s*\|[^\r\n]*$", "| MiApp.Services | yes | implementation_required | fixture requires worktree publication | pending | pending | pending | todo |"
+            if ($syncText -notmatch "(?m)^\|\s*MiApp\.Services\s*\|\s*yes\s*\|\s*implementation_required\s*\|") {
+                throw "Fixture could not declare MiApp.Services as implementation_required in sync.md."
+            }
+            Set-Content -Path $syncPath -Value $syncText -NoNewline
+
+            $statePath = Join-Path $orchestratorRoot "openspec/changes/$changeName/orchestration-state.json"
+            $state = Get-Content -Path $statePath -Raw | ConvertFrom-Json
+            $serviceState = @($state.repos | Where-Object { [string]$_.name -eq "MiApp.Services" }) | Select-Object -First 1
+            $serviceState.impact = "yes"
+            $serviceState.impactType = "implementation_required"
+            $serviceState.reason = "fixture requires worktree publication"
+            $serviceState.pr.url = "n/a"
+            $serviceState.pr.number = $null
+            $serviceState.pr.state = "planned"
+            $serviceState.validation.mode = "repo_build"
+            $serviceState.status = "todo"
+            $state | ConvertTo-Json -Depth 14 | Set-Content -Path $statePath -NoNewline
+
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"), (Join-Path "openspec/changes/$changeName" "sync.md"), (Join-Path "openspec/changes/$changeName" "orchestration-state.json"))
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-2000 complete OpenSpec gates before publish")
             $publishWithoutDiff = (& $scriptPath orchestrate:publish OPSXJ-2000 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $publishWithoutDiff -Expected "Satellite repo tracked without PR [MiApp.Services]: no diff detected"
