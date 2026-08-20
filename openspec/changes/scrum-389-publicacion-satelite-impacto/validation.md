@@ -17,4 +17,4 @@ SCRUM-389 no ejecuta GitHub, Jira ni repositorios reales durante sus pruebas. Lo
 | `Tools/Validate-OpenSpecContextReference.ps1 -ChangeName scrum-389-publicacion-satelite-impacto` | PASS — referencias de contexto completas. |
 | `git diff --check` | PASS — sin errores de whitespace. |
 
-Pendiente antes de publish: revisión arquitectónica registrada contra el commit de implementación.
+La revisión arquitectónica aprobada quedó registrada en `architecture-review.json` y ligada al commit de implementación `fd1b1bedecf55b8f38461fd0f5666a76faef93f1`.

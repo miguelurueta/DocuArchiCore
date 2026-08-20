@@ -28,7 +28,7 @@
 
 ## 5. Revisión y publicación
 
-- [ ] 5.1 Ejecutar revisión contra `backend-architecture-review` y registrar `architecture-review.json` ligado al HEAD.
-- [ ] 5.2 Corregir hallazgos bloqueantes antes de publicar.
+- [x] 5.1 Ejecutar revisión contra `backend-architecture-review` y registrar `architecture-review.json` ligado al HEAD.
+- [x] 5.2 Corregir hallazgos bloqueantes antes de publicar.
 - [ ] 5.3 Ejecutar `opsxj:orchestrate:publish` solo con revisión arquitectónica aprobada y vigente. <!-- opsxj:post-publish -->
 - [ ] 5.4 Entregar archivos modificados, pruebas ejecutadas, documentación actualizada y riesgos residuales. <!-- opsxj:post-publish -->
