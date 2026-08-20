@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "functionalSha": "1111111111111111111111111111111111111111",
+  "manifestDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "validationUnitId": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "classifierVersion": "1.0",
+  "profiles": ["backend", "opsxj", "e2e-node", "docs"],
+  "requiredChecks": ["backend-build", "opsxj-tests", "node-e2e", "docs-structure"],
+  "postSnapshotAllowlist": ["Docs/**", "openspec/**/validation-evidence.json", "openspec/changes/archive/**"]
+}
