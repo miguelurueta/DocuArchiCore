@@ -124,7 +124,7 @@ Preferred integrated flow for publish when GitHub Actions is blocked by private-
 npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-000 -NonInteractive -TemporaryPublicRepos
 ```
 
-`-TemporaryPublicRepos` is explicit opt-in. It reads impacted repositories from `sync.md`, changes only those repositories to `PUBLIC` for the validation window, runs the normal publish flow, and restores them to `PRIVATE` in a `finally` block even if publish fails.
+`-TemporaryPublicRepos` is explicit opt-in. Before opening the window, publish validates that the persisted `orchestration-state.json` and `sync.md` agree on each repository's declared impact. It changes only repositories declared `implementation_required` to `PUBLIC`, runs the normal publish flow, and restores them to `PRIVATE` in a `finally` block even if publish fails. A `traceability_only` or `no_code_change` row never authorizes a worktree, branch, commit, push, PR lookup/creation, or visibility change; local divergence must be handled in a separate ticket.
 
 The first command is a dry run. The second command applies the change to the standard backend repositories:
 

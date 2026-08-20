@@ -100,6 +100,38 @@ function Mark-ServiceImplementationRequired {
     $syncText = Get-Content -Path $syncPath -Raw
     $syncText = [regex]::Replace($syncText, '(?m)^\|\s*MiApp\.Services\s*\|.*$', '| MiApp.Services | yes | implementation_required | fixture requires real diff | pending | pending | pending | todo |')
     Set-Content -Path $syncPath -Value $syncText -NoNewline
+
+    $statePath = Join-Path $RepoRoot ("openspec/changes/{0}/orchestration-state.json" -f $ChangeName)
+    $state = Get-Content -Path $statePath -Raw | ConvertFrom-Json
+    $service = @($state.repos | Where-Object { $_.name -eq "MiApp.Services" })[0]
+    $service.impact = "yes"
+    $service.impactType = "implementation_required"
+    $service.reason = "fixture requires real diff"
+    $service.pr.url = "n/a"
+    $service.pr.number = $null
+    $service.pr.state = "planned"
+    $service.validation.mode = "repo_build"
+    $service.status = "todo"
+    Set-Content -Path $statePath -Value ($state | ConvertTo-Json -Depth 12) -NoNewline
+}
+
+function Add-TraceabilityDivergence {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [string]$FileName
+    )
+
+    Push-Location $RepoRoot
+    try {
+        & git switch -c $ChangeName | Out-Null
+        Add-Content -Path $FileName -Value "`ntraceability divergence"
+        & git add $FileName | Out-Null
+        & git commit -m "OPSXJ traceability divergence" | Out-Null
+    }
+    finally {
+        Pop-Location
+    }
 }
 
 function New-RemoteCheck {
@@ -199,8 +231,10 @@ try {
     $workspaceRoot = Join-Path $tempRoot "workspace"
     $repoGroupRoot = Join-Path $workspaceRoot "DocuArchiCore"
     $orchestratorRoot = Join-Path $repoGroupRoot "DocuArchiCore"
+    $apiRoot = Join-Path $repoGroupRoot "DocuArchi.Api"
     $dtoRoot = Join-Path $repoGroupRoot "MiApp.DTOs"
     $satelliteRoot = Join-Path $repoGroupRoot "MiApp.Services"
+    $repositoryRoot = Join-Path $repoGroupRoot "MiApp.Repository"
     $modelsRoot = Join-Path $repoGroupRoot "MiApp.Models"
     $toolDir = Join-Path $orchestratorRoot "Tools/jira-open"
     $fakeBin = Join-Path $tempRoot "fake-bin"
@@ -208,8 +242,10 @@ try {
 
     New-Item -ItemType Directory -Path $toolDir -Force | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $orchestratorRoot "openspec/context") -Force | Out-Null
+    New-Item -ItemType Directory -Path $apiRoot -Force | Out-Null
     New-Item -ItemType Directory -Path $dtoRoot -Force | Out-Null
     New-Item -ItemType Directory -Path $satelliteRoot -Force | Out-Null
+    New-Item -ItemType Directory -Path $repositoryRoot -Force | Out-Null
     New-Item -ItemType Directory -Path $modelsRoot -Force | Out-Null
     New-Item -ItemType Directory -Path $fakeBin -Force | Out-Null
 
@@ -241,17 +277,11 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
     Run-Git -RepoRoot $orchestratorRoot -CliArgs @("branch", "-M", "main")
     Run-Git -RepoRoot $orchestratorRoot -CliArgs @("remote", "add", "origin", "https://github.com/example/DocuArchiCore.git")
 
-    Set-Content -Path (Join-Path $satelliteRoot "service.txt") -Value "base" -NoNewline
-    Run-Git -RepoRoot $satelliteRoot -CliArgs @("init")
-    Run-Git -RepoRoot $satelliteRoot -CliArgs @("config", "user.email", "opsxj-test@example.com")
-    Run-Git -RepoRoot $satelliteRoot -CliArgs @("config", "user.name", "opsxj-test")
-    Run-Git -RepoRoot $satelliteRoot -CliArgs @("add", ".")
-    Run-Git -RepoRoot $satelliteRoot -CliArgs @("commit", "-m", "init")
-    Run-Git -RepoRoot $satelliteRoot -CliArgs @("branch", "-M", "main")
-    Run-Git -RepoRoot $satelliteRoot -CliArgs @("remote", "add", "origin", "https://github.com/example/MiApp.Services.git")
-
     foreach ($repo in @(
+            @{ root = $apiRoot; file = "api.txt"; remote = "https://github.com/example/DocuArchi.Api.git" },
             @{ root = $dtoRoot; file = "dto.txt"; remote = "https://github.com/example/MiApp.DTOs.git" },
+            @{ root = $satelliteRoot; file = "service.txt"; remote = "https://github.com/example/MiApp.Services.git" },
+            @{ root = $repositoryRoot; file = "repository.txt"; remote = "https://github.com/example/MiApp.Repository.git" },
             @{ root = $modelsRoot; file = "model.txt"; remote = "https://github.com/example/MiApp.Models.git" }
         )) {
         Set-Content -Path (Join-Path $repo.root $repo.file) -Value "base" -NoNewline
@@ -266,7 +296,7 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
 
     $previousPath = $env:PATH
     $env:PATH = "$fakeBin;$previousPath"
-    $env:OPSXJ_IMPACT_REPOS = "MiApp.DTOs,MiApp.Services,MiApp.Models"
+    $env:OPSXJ_IMPACT_REPOS = "DocuArchi.Api,MiApp.DTOs,MiApp.Services,MiApp.Repository,MiApp.Models"
     $env:OPSXJ_TEST_SKIP_GIT_PUSH = "1"
     $env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE = "0"
     $env:JIRA_BASE_URL = "https://example.atlassian.net"
@@ -450,15 +480,141 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
                 throw "orchestrate:new must not create satellite worktree metadata."
             }
 
+            $traceabilitySatellites = @(
+                @{ root = $apiRoot; file = "api.txt"; repo = "DocuArchi.Api" },
+                @{ root = $dtoRoot; file = "dto.txt"; repo = "MiApp.DTOs" },
+                @{ root = $satelliteRoot; file = "service.txt"; repo = "MiApp.Services" },
+                @{ root = $repositoryRoot; file = "repository.txt"; repo = "MiApp.Repository" },
+                @{ root = $modelsRoot; file = "model.txt"; repo = "MiApp.Models" }
+            )
+            foreach ($traceabilitySatellite in $traceabilitySatellites) {
+                Add-TraceabilityDivergence -RepoRoot $traceabilitySatellite.root -ChangeName $changeName -FileName $traceabilitySatellite.file
+            }
+
             Complete-TasksForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
             # The two terminal actions remain pending. Publish must proceed
             # without the unsafe ForceIncompleteTasks override while all
             # actual implementation and review tasks have been completed.
             Reopen-PostPublishTasks -RepoRoot $orchestratorRoot -ChangeName $changeName
             Complete-PrCompositionStrategyForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 complete OpenSpec gates before traceability publish")
+
+            $traceabilityRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -TemporaryPublicRepos 2>&1 | Out-String)
+            foreach ($traceabilitySatellite in $traceabilitySatellites) {
+                Assert-Contains -Value $traceabilityRun -Expected ("Satellite repo deferred [{0}]: traceability_only (OPSXJ_TRACEABILITY_DIVERGENCE_IGNORED)" -f $traceabilitySatellite.repo)
+                $currentBranch = (git -C $traceabilitySatellite.root branch --show-current | Out-String).Trim()
+                if ($currentBranch -ne $changeName) {
+                    throw "traceability_only satellite '$($traceabilitySatellite.repo)' was changed by publish. Actual branch: '$currentBranch'"
+                }
+            }
+            if ($global:CreatedPullRequests.Count -ne 1) {
+                throw "traceability_only divergences must not create satellite PRs. Actual PR count: $($global:CreatedPullRequests.Count)"
+            }
+            $traceabilityVisibilityLog = Get-Content -Path $visibilityLogPath -Raw
+            Assert-Contains -Value $traceabilityVisibilityLog -Expected "public|example/DocuArchiCore"
+            Assert-Contains -Value $traceabilityVisibilityLog -Expected "private|example/DocuArchiCore"
+            if ($traceabilityVisibilityLog -match "MiApp\.DTOs|MiApp\.Services|MiApp\.Repository|MiApp\.Models|DocuArchi\.Api") {
+                throw "traceability_only satellites must not enter the temporary visibility window. Actual: $traceabilityVisibilityLog"
+            }
+
+            $statePath = Join-Path $orchestratorRoot "openspec/changes/$changeName/orchestration-state.json"
+            $syncPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/sync.md"
+            $stateWithTraceabilityPr = Get-Content -Path $statePath -Raw | ConvertFrom-Json
+            $apiState = @($stateWithTraceabilityPr.repos | Where-Object { $_.name -eq "DocuArchi.Api" })[0]
+            $apiState.pr.url = "https://github.com/example/DocuArchi.Api/pull/451"
+            $apiState.pr.number = 451
+            $apiState.pr.state = "not_required"
+            Set-Content -Path $statePath -Value ($stateWithTraceabilityPr | ConvertTo-Json -Depth 12) -NoNewline
+            $syncWithTraceabilityPr = Get-Content -Path $syncPath -Raw
+            $syncWithTraceabilityPr = [regex]::Replace($syncWithTraceabilityPr, '(?m)^\|\s*DocuArchi\.Api\s*\|.*$', '| DocuArchi.Api | yes | traceability_only | fixture existing traceability PR | pending | https://github.com/example/DocuArchi.Api/pull/451 | pending | tracked |')
+            Set-Content -Path $syncPath -Value $syncWithTraceabilityPr -NoNewline
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "orchestration-state.json"), (Join-Path "openspec/changes/$changeName" "sync.md"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 traceability PR fixture")
+            $existingTraceabilityPrRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive 2>&1 | Out-String)
+            Assert-Contains -Value $existingTraceabilityPrRun -Expected "Satellite repo deferred [DocuArchi.Api]: traceability_only (OPSXJ_TRACEABILITY_PR_PRESENT)"
+            if ($global:CreatedPullRequests.Count -ne 1) {
+                throw "An existing traceability-only PR must not be queried or replaced. Actual PR count: $($global:CreatedPullRequests.Count)"
+            }
+
+            $restoredTraceabilityState = Get-Content -Path $statePath -Raw | ConvertFrom-Json
+            $restoredApiState = @($restoredTraceabilityState.repos | Where-Object { $_.name -eq "DocuArchi.Api" })[0]
+            $restoredApiState.pr.url = "n/a"
+            $restoredApiState.pr.number = $null
+            $restoredApiState.pr.state = "not_required"
+            Set-Content -Path $statePath -Value ($restoredTraceabilityState | ConvertTo-Json -Depth 12) -NoNewline
+            $restoredSync = Get-Content -Path $syncPath -Raw
+            $restoredSync = [regex]::Replace($restoredSync, '(?m)^\|\s*DocuArchi\.Api\s*\|.*$', '| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |')
+            Set-Content -Path $syncPath -Value $restoredSync -NoNewline
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "orchestration-state.json"), (Join-Path "openspec/changes/$changeName" "sync.md"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 restore traceability PR fixture")
+
+            $promotedSync = Get-Content -Path $syncPath -Raw
+            $invalidPromotionSync = [regex]::Replace($promotedSync, '(?m)^\|\s*MiApp\.Models\s*\|.*$', '| MiApp.Models | yes | implementation_required | invalid automatic promotion fixture | pending | pending | pending | todo |')
+            Set-Content -Path $syncPath -Value $invalidPromotionSync -NoNewline
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "sync.md"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 invalid traceability promotion fixture")
+            $previousErrorActionPreference = $ErrorActionPreference
+            try {
+                $ErrorActionPreference = "Continue"
+                try {
+                    $invalidPromotionRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive 2>&1 | Out-String)
+                    if ($LASTEXITCODE -eq 0) {
+                        throw "Promoting a traceability_only row must fail."
+                    }
+                }
+                catch {
+                    $invalidPromotionRun = $invalidPromotionRun + ($_ | Out-String)
+                }
+            }
+            finally {
+                $ErrorActionPreference = $previousErrorActionPreference
+            }
+            Assert-Contains -Value $invalidPromotionRun -Expected "OPSXJ_PUBLISH_IMPACT_TYPE_MISMATCH"
+            if ($global:CreatedPullRequests.Count -ne 1) {
+                throw "An invalid impact promotion must not create a PR. Actual PR count: $($global:CreatedPullRequests.Count)"
+            }
+            Set-Content -Path $syncPath -Value $promotedSync -NoNewline
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "sync.md"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 restore traceability promotion fixture")
+
+            $stateBeforeTraceabilityAutoMerge = Get-Content -Path $statePath -Raw
+            $syncBeforeTraceabilityAutoMerge = Get-Content -Path $syncPath -Raw
+            $traceabilityAutoMergeState = $stateBeforeTraceabilityAutoMerge | ConvertFrom-Json
+            $coordinatorState = @($traceabilityAutoMergeState.repos | Where-Object { $_.name -eq "DocuArchiCore" })[0]
+            $coordinatorState.impact = "no"
+            $coordinatorState.impactType = "no_code_change"
+            $coordinatorState.reason = "traceability auto-merge fixture"
+            $coordinatorState.pr.url = "n/a"
+            $coordinatorState.pr.number = $null
+            $coordinatorState.pr.state = "not_required"
+            $coordinatorState.status = "n_a"
+            Set-Content -Path $statePath -Value ($traceabilityAutoMergeState | ConvertTo-Json -Depth 12) -NoNewline
+            $traceabilityAutoMergeSync = [regex]::Replace($syncBeforeTraceabilityAutoMerge, '(?m)^\|\s*DocuArchiCore\s*\|.*$', '| DocuArchiCore | no | no_code_change | traceability auto-merge fixture | n/a | n/a | n/a | n_a |')
+            Set-Content -Path $syncPath -Value $traceabilityAutoMergeSync -NoNewline
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "orchestration-state.json"), (Join-Path "openspec/changes/$changeName" "sync.md"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 traceability auto-merge fixture")
+            $traceabilityAutoMergeRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -AutoMerge 2>&1 | Out-String)
+            Assert-Contains -Value $traceabilityAutoMergeRun -Expected '"autoMerge":  true'
+            if ($global:CreatedPullRequests.Count -ne 1) {
+                throw "AutoMerge must not create or merge a traceability-only satellite PR. Actual PR count: $($global:CreatedPullRequests.Count)"
+            }
+            Set-Content -Path $statePath -Value $stateBeforeTraceabilityAutoMerge -NoNewline
+            Set-Content -Path $syncPath -Value $syncBeforeTraceabilityAutoMerge -NoNewline
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "orchestration-state.json"), (Join-Path "openspec/changes/$changeName" "sync.md"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 restore traceability auto-merge fixture")
+
+            Push-Location $satelliteRoot
+            try {
+                & git reset --hard main | Out-Null
+            }
+            finally {
+                Pop-Location
+            }
+
             Mark-ServiceImplementationRequired -RepoRoot $orchestratorRoot -ChangeName $changeName
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"), (Join-Path "openspec/changes/$changeName" "sync.md"))
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 complete OpenSpec gates before publish")
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "sync.md"), (Join-Path "openspec/changes/$changeName" "orchestration-state.json"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 declare service implementation fixture")
             $prepareRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $prepareRun -Expected "Satellite repo tracked without PR [MiApp.Services]: no diff detected"
             $satelliteBranch = (git -C $satelliteRoot branch --show-current | Out-String).Trim()
@@ -483,13 +639,12 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             Assert-Contains -Value $publishRun -Expected "Timing summary"
             Assert-Contains -Value $publishRun -Expected "publishMs"
 
-            $syncPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/sync.md"
             $syncText = Get-Content -Path $syncPath -Raw
             Assert-Contains -Value $syncText -Expected '| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/example/repo/pull/'
 
             $visibilityLog = Get-Content -Path $visibilityLogPath -Raw
-            Assert-Contains -Value $visibilityLog -Expected "public|example/DocuArchiCore,example/MiApp.DTOs,example/MiApp.Services,example/MiApp.Models"
-            Assert-Contains -Value $visibilityLog -Expected "private|example/DocuArchiCore,example/MiApp.DTOs,example/MiApp.Services,example/MiApp.Models"
+            Assert-Contains -Value $visibilityLog -Expected "public|example/DocuArchiCore,example/MiApp.Services"
+            Assert-Contains -Value $visibilityLog -Expected "private|example/DocuArchiCore,example/MiApp.Services"
 
             # Resume is a read-only remote reconciliation. It must not turn a
             # retry into a commit, push, CI rerun, PR creation or merge.

@@ -107,15 +107,18 @@ Usar fixtures Git bare locales y dobles explícitos de GitHub. Añadir o extende
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-389-publicacion-satelite-impacto.
+- El cambio es `single_repo`: solamente modifica el tooling y las pruebas de `DocuArchiCore`.
+- `orchestration-state.json` es la declaración persistida de autorización por repositorio. `sync.md` es su proyección legible y debe conservar el mismo `impact` e `impactType` durante publish.
+- Antes de resolver worktrees, consultar GitHub, cambiar visibilidad, crear commits, hacer push o crear PRs satélite, `orchestrate:publish` valida que estado y proyección sean completos, sin duplicados y coherentes.
+- Sólo las filas declaradas como `implementation_required` pueden invocar `Invoke-OrchestratedRepoPublish`. Una fila `traceability_only` o `no_code_change` se informa y finaliza sin acceder al checkout satélite.
+- Una divergencia local no se inspecciona ni altera el alcance. Para trazabilidad se registra `OPSXJ_TRACEABILITY_DIVERGENCE_IGNORED`; una referencia de PR persistida se informa como `OPSXJ_TRACEABILITY_PR_PRESENT` sin consulta ni mutación remota.
+- La visibilidad temporal se calcula sobre las entradas autorizadas y contiene únicamente repositorios `implementation_required`, incluido el coordinador cuando aplique.
+- La falta de diff de un repositorio autorizado no abre una PR vacía y tampoco cambia su tipo de impacto. Un cambio de tipo exige un ticket nuevo.
+- Validar con fixtures Git temporales, mocks explícitos de Jira/GitHub y `openspec.cmd validate scrum-389-publicacion-satelite-impacto --strict`.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Topology template: none
 
@@ -130,12 +133,12 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | pruebas focales OPSXJ PASS |

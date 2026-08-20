@@ -1752,15 +1752,17 @@ function Resolve-GitHubOwnerFromRepo {
 function Resolve-TemporaryPublicRepoNames {
     param(
         [string]$RepoRoot,
-        [string]$ChangeName
+        [string]$ChangeName,
+        [object[]]$Entries = @()
     )
 
     $owner = Resolve-GitHubOwnerFromRepo -RepoRoot $RepoRoot
-    $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
+    $entries = if ($Entries.Count -gt 0) { @($Entries) } else { @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName) }
     $repos = New-Object System.Collections.ArrayList
 
     foreach ($entry in $entries) {
         if ($entry.impact -ne "yes") { continue }
+        if (([string]$entry.impactType).ToLowerInvariant() -ne "implementation_required") { continue }
 
         $repoName = ([string]$entry.repo).Trim()
         if ([string]::IsNullOrWhiteSpace($repoName)) { continue }
@@ -5320,9 +5322,11 @@ function Get-SyncImpactEntries {
         $repo = [string]$row.repo
         if ($repo -eq "Repo") { continue }
         if ($repo.Trim() -match "^-+$") { continue }
+        $impact = ([string]$row.impact).Trim().ToLowerInvariant()
+        if ($impact -notin @("yes", "no")) { continue }
         [void]$entries.Add([pscustomobject]@{
                 repo = $repo.Trim()
-                impact = ([string]$row.impact).ToLowerInvariant()
+                impact = $impact
                 impactType = ([string]$row.impactType).ToLowerInvariant()
                 reason = [string]$row.reason
                 pr = [string]$row.pr
@@ -5333,6 +5337,92 @@ function Get-SyncImpactEntries {
     }
 
     return @($entries.ToArray())
+}
+
+function Get-PublishAuthorizedImpactEntries {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName
+    )
+
+    $statePath = Get-OrchestrationStatePath -RepoRoot $RepoRoot -ChangeName $ChangeName
+    $state = Read-OrchestrationState -StatePath $statePath
+    if ($null -eq $state) {
+        throw "OPSXJ_PUBLISH_IMPACT_STATE_REQUIRED: orchestration-state.json is required before satellite publication. Next action: run opsxj:orchestrate:new again or repair the persisted state."
+    }
+    if ([string]$state.changeName -ne $ChangeName) {
+        throw "OPSXJ_PUBLISH_IMPACT_STATE_IDENTITY_INVALID: orchestration-state.json does not belong to '$ChangeName'. Next action: repair the state before publishing."
+    }
+
+    $syncEntries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
+    if ($syncEntries.Count -eq 0) {
+        throw "OPSXJ_PUBLISH_IMPACT_SYNC_REQUIRED: sync.md does not contain impact rows for '$ChangeName'. Next action: regenerate the impact plan before publishing."
+    }
+
+    $syncByRepo = @{}
+    foreach ($entry in $syncEntries) {
+        $repoKey = ([string]$entry.repo).Trim().ToLowerInvariant()
+        if ([string]::IsNullOrWhiteSpace($repoKey)) { continue }
+        if ($syncByRepo.ContainsKey($repoKey)) {
+            throw "OPSXJ_PUBLISH_IMPACT_SYNC_DUPLICATE: sync.md declares '$($entry.repo)' more than once. Next action: keep one canonical row before publishing."
+        }
+        $syncByRepo[$repoKey] = $entry
+    }
+
+    $stateByRepo = @{}
+    foreach ($stateRepo in @($state.repos)) {
+        $repoKey = ([string]$stateRepo.name).Trim().ToLowerInvariant()
+        if ([string]::IsNullOrWhiteSpace($repoKey)) {
+            throw "OPSXJ_PUBLISH_IMPACT_STATE_INVALID: orchestration-state.json contains a repo without a name. Next action: repair the persisted state before publishing."
+        }
+        if ($stateByRepo.ContainsKey($repoKey)) {
+            throw "OPSXJ_PUBLISH_IMPACT_STATE_DUPLICATE: orchestration-state.json declares '$($stateRepo.name)' more than once. Next action: repair the persisted state before publishing."
+        }
+        $stateByRepo[$repoKey] = $stateRepo
+    }
+
+    foreach ($repoKey in $stateByRepo.Keys) {
+        if (-not $syncByRepo.ContainsKey($repoKey)) {
+            throw "OPSXJ_PUBLISH_IMPACT_SYNC_MISSING: sync.md is missing '$($stateByRepo[$repoKey].name)' from orchestration-state.json. Next action: regenerate sync.md before publishing."
+        }
+    }
+
+    $authorizedEntries = New-Object System.Collections.Generic.List[object]
+    foreach ($entry in $syncEntries) {
+        $repoKey = ([string]$entry.repo).Trim().ToLowerInvariant()
+        if (-not $stateByRepo.ContainsKey($repoKey)) {
+            throw "OPSXJ_PUBLISH_IMPACT_STATE_MISSING: orchestration-state.json does not declare '$($entry.repo)'. Next action: regenerate the state before publishing."
+        }
+
+        $stateRepo = $stateByRepo[$repoKey]
+        $stateImpact = ([string]$stateRepo.impact).Trim().ToLowerInvariant()
+        $stateImpactType = ([string]$stateRepo.impactType).Trim().ToLowerInvariant()
+        $syncImpact = ([string]$entry.impact).Trim().ToLowerInvariant()
+        $syncImpactType = ([string]$entry.impactType).Trim().ToLowerInvariant()
+        if ($stateImpactType -notin @("implementation_required", "traceability_only", "no_code_change")) {
+            throw "OPSXJ_PUBLISH_IMPACT_TYPE_INVALID: '$($stateRepo.name)' has unsupported declared impactType '$($stateRepo.impactType)'. Next action: repair the persisted state before publishing."
+        }
+        if ($syncImpact -ne $stateImpact) {
+            throw "OPSXJ_PUBLISH_IMPACT_MISMATCH: '$($entry.repo)' has impact '$syncImpact' in sync.md but '$stateImpact' in orchestration-state.json. Next action: create a new ticket for a scope change or restore the declared plan."
+        }
+        if ($syncImpactType -ne $stateImpactType) {
+            throw "OPSXJ_PUBLISH_IMPACT_TYPE_MISMATCH: '$($entry.repo)' cannot change from declared '$stateImpactType' to '$syncImpactType' during publish. Next action: create a new ticket for a scope change or restore sync.md."
+        }
+
+        [void]$authorizedEntries.Add([pscustomobject]@{
+                repo = [string]$entry.repo
+                impact = $syncImpact
+                impactType = $stateImpactType
+                reason = [string]$entry.reason
+                pr = [string]$entry.pr
+                declaredPr = [string]$stateRepo.pr.url
+                status = [string]$entry.status
+                opsNew = [string]$entry.opsNew
+                opsArchive = [string]$entry.opsArchive
+            })
+    }
+
+    return @($authorizedEntries.ToArray())
 }
 
 function Assert-SyncHasConcreteRepos {
@@ -6986,6 +7076,7 @@ function Invoke-OrchestratePublishResumeLegacyMutable {
     if ([string]$state.issueKey -ne [string]$issue.key -or [string]$state.changeName -ne $changeName) {
         throw "OPSXJ_STATE_IDENTITY_INVALID: persisted state does not match '$($issue.key)/$changeName'. Next action: repair or regenerate orchestration-state.json."
     }
+    [void](Get-PublishAuthorizedImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
 
     $reposByName = @{}
     foreach ($repo in @($state.repos)) {
@@ -7007,10 +7098,9 @@ function Invoke-OrchestratePublishResumeLegacyMutable {
             $errorCode = ""
             $nextAction = ""
             $impactType = ([string]$repo.impactType).ToLowerInvariant()
-            if ($impactType -eq "no_code_change") {
-                $repo.pr.state = "not_required"
-                $repo.status = "n_a"
+            if ($impactType -in @("traceability_only", "no_code_change")) {
                 $action = "not_required"
+                $nextAction = if ($impactType -eq "traceability_only") { "No functional PR is authorized for this traceability-only repository." } else { "No functional PR is required for this repository." }
             }
             else {
                 try {
@@ -7148,16 +7238,14 @@ function Invoke-OrchestratePublishResumeLegacyMutable {
                                 }
                             }
                             else {
-                                # Only a node with no persisted PR, no merge and no real diff may
-                                # become traceability-only. A merged implementation never enters here.
-                                $repo.impactType = "traceability_only"
-                                $repo.reason = "sin PR, sin merge y sin diff real en publish resume"
+                                # An authorized implementation without a functional diff must not
+                                # create an empty PR, but its declared impact remains immutable.
                                 $repo.pr.url = "n/a"
                                 $repo.pr.number = $null
-                                $repo.pr.state = "not_required"
-                                $repo.status = "tracked"
-                                $repo.opsNew = "n/a"
-                                $action = "traceability_only"
+                                $repo.pr.state = "planned"
+                                $repo.status = "planned"
+                                $action = "no_diff"
+                                $nextAction = "Add the declared functional diff before retrying publish."
                             }
                             $changed = $true
                         }
@@ -7242,6 +7330,7 @@ function Invoke-OrchestratePublishResume {
     if ($null -eq $state -or [string]$state.issueKey -ne $issueKeyNormalized -or [string]$state.changeName -ne $changeName) {
         throw "OPSXJ_STATE_IDENTITY_INVALID: the immutable orchestration plan is unavailable or does not match '$issueKeyNormalized/$changeName'."
     }
+    [void](Get-PublishAuthorizedImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
 
     $workspaceRoot = Get-OrchestratorWorkspaceRoot -RepoRoot $RepoRoot
     $remoteByName = @{}
@@ -7390,7 +7479,7 @@ function Invoke-OrchestratePublish {
     Add-OpsxjTimingPhase -Timing $timing -Name "preflightMs" -StartedUtc $phaseStarted
 
     $phaseStarted = [datetime]::UtcNow
-    $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
+    $entries = @(Get-PublishAuthorizedImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
     if ($entries.Count -eq 0) {
         throw "sync.md does not contain impacted repos for '$changeName'."
     }
@@ -7401,7 +7490,7 @@ function Invoke-OrchestratePublish {
     $visibilityRepos = @()
     $visibilityOpened = $false
     if ($TemporaryPublicRepos) {
-        $visibilityRepos = @(Resolve-TemporaryPublicRepoNames -RepoRoot $RepoRoot -ChangeName $changeName)
+        $visibilityRepos = @(Resolve-TemporaryPublicRepoNames -RepoRoot $RepoRoot -ChangeName $changeName -Entries $entries)
         $visibilityOpened = $true
     }
 
@@ -7425,24 +7514,25 @@ function Invoke-OrchestratePublish {
             }
 
             $impactType = ([string]$entry.impactType).ToLowerInvariant()
-            if ($impactType -eq "no_code_change") {
-                $trackedResults += $repoName
-                $repoUpdates[$repoName] = @{
-                    impact = [string]$entry.impact
-                    impactType = [string]$entry.impactType
-                    reason = [string]$entry.reason
-                    opsNew = "n/a"
-                    pr = "n/a"
-                    opsArchive = [string]$entry.opsArchive
-                    status = "tracked"
+            if ($impactType -in @("traceability_only", "no_code_change")) {
+                $declaredPr = [string]$entry.declaredPr
+                $syncPr = [string]$entry.pr
+                $hasDeclaredPr = -not [string]::IsNullOrWhiteSpace($declaredPr) -and $declaredPr.ToLowerInvariant() -notin @("pending", "n/a", "na", "-")
+                $hasSyncPr = -not [string]::IsNullOrWhiteSpace($syncPr) -and $syncPr.ToLowerInvariant() -notin @("pending", "n/a", "na", "-")
+                if ($impactType -eq "traceability_only" -and ($hasDeclaredPr -or $hasSyncPr)) {
+                    Write-Output ("Satellite repo deferred [{0}]: traceability_only (OPSXJ_TRACEABILITY_PR_PRESENT)" -f $repoName)
+                    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_traceability_pr_present" -Status "warning" -Message "OPSXJ_TRACEABILITY_PR_PRESENT: a traceability-only satellite has an existing PR and will not be queried, updated or merged." -Data @{ repo = $repoName; impactType = $impactType; declaredPr = $declaredPr; syncPr = $syncPr; nextAction = "Review the existing PR separately; create a new ticket if functional scope is required." } -Mode $Mode
                 }
-                Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_skip" -Status "ok" -Message "Satellite repo skipped by declared impact type." -Data @{ repo = $repoName; impactType = $impactType } -Mode $Mode
+                elseif ($impactType -eq "traceability_only") {
+                    Write-Output ("Satellite repo deferred [{0}]: traceability_only (OPSXJ_TRACEABILITY_DIVERGENCE_IGNORED)" -f $repoName)
+                    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_traceability_skip" -Status "ok" -Message "OPSXJ_TRACEABILITY_DIVERGENCE_IGNORED: traceability-only satellites are not inspected or published." -Data @{ repo = $repoName; impactType = $impactType; nextAction = "Review any local divergence separately; create a new ticket before changing satellite scope." } -Mode $Mode
+                }
+                else {
+                    Write-Output ("Satellite repo deferred [{0}]: no_code_change" -f $repoName)
+                    Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_skip" -Status "ok" -Message "Satellite repo skipped by declared impact type." -Data @{ repo = $repoName; impactType = $impactType } -Mode $Mode
+                }
                 continue
             }
-
-            # traceability_only is a historical observation, not an immutable
-            # prohibition: an operator may add a real diff after a first
-            # publication attempt. Only Resume is forbidden from promoting it.
 
             $result = Invoke-OrchestratedRepoPublish -WorkspaceRoot $workspaceRoot -RepoName $repoName -ChangeName $changeName -Issue $issue -CoordinatorRepoRoot $RepoRoot -Mode $Mode
             if ($result.published) {
@@ -7462,14 +7552,14 @@ function Invoke-OrchestratePublish {
                 $trackedResults += $repoName
                 $repoUpdates[$repoName] = @{
                     impact = "yes"
-                    impactType = "traceability_only"
-                    reason = "sin diff real publicado"
-                    opsNew = "n/a"
+                    impactType = "implementation_required"
+                    reason = [string]$entry.reason
+                    opsNew = [string]$entry.opsNew
                     pr = "n/a"
-                    opsArchive = "pending"
-                    status = "tracked"
+                    opsArchive = [string]$entry.opsArchive
+                    status = [string]$entry.status
                 }
-                Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_skip" -Status "ok" -Message "Satellite repo kept as traceability only because no diff was detected." -Data @{ repo = $repoName; executionMode = [string]$result.executionMode; executionRoot = [string]$result.executionRoot; baseBranch = [string]$result.baseBranch; hasWorkingChanges = [bool]$result.hasWorkingChanges; hasCommittedDiff = [bool]$result.hasCommittedDiff } -Mode $Mode
+                Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_repo_no_diff" -Status "ok" -Message "An implementation-required satellite has no functional diff; no empty PR was created and its declared impact was preserved." -Data @{ repo = $repoName; impactType = $impactType; executionMode = [string]$result.executionMode; executionRoot = [string]$result.executionRoot; baseBranch = [string]$result.baseBranch; hasWorkingChanges = [bool]$result.hasWorkingChanges; hasCommittedDiff = [bool]$result.hasCommittedDiff } -Mode $Mode
             }
         }
 
