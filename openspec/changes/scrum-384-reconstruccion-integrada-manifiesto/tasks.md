@@ -1,55 +1,32 @@
-## 1. Discovery
+## 1. Contrato y alcance
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-384 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Alinear propuesta, diseño, spec y matriz de impacto con el Prompt 12 y el contexto multi-repo regenerado.
+- [x] 1.2 Definir el perfil integrado versionado y su fixture sin duplicar el plan de pruebas de Prompts 13/14.
+- [x] 1.3 Documentar fuentes finales admisibles, digest y límites frente al Prompt 9.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Manifiesto inmutable
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Consumir los contratos SCRUM-382 y validar versión, catálogo, solución, `functional_commit`, cardinalidad y digest.
+- [x] 2.2 Verificar SHA alcanzable desde el remote autorizado en scratch temporal y rechazar fuentes transitorias o mutables.
+- [x] 2.3 Añadir modo de planificación no mutante y materialización de los siete repositorios únicamente bajo el destino indicado.
 
-## 3. Especificacion
+## 3. Reconstrucción dedicada
 
-- [ ] 3.1 Completar specs/jira-scrum-384/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Validar que el destino de integración sea explícito, dedicado, limpio o gestionado y distinto del workspace de desarrollo.
+- [x] 3.2 Integrar el manifiesto al comando existente sin ejecutar bootstrap/sync sobre el checkout de desarrollo.
+- [x] 3.3 Ejecutar perfil de restore/build Release y proyectar el plan de pruebas recibido sin duplicar scripts.
+- [x] 3.4 Emitir reporte sanitizado con digest, SHAs, SDK, perfil, comandos y duración.
 
-## 4. Implementacion Por Repo
+## 4. Pruebas y documentación
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.1 Añadir fixtures y pruebas Git bare locales para siete repositorios, remotes/SHAs inválidos y avance posterior de `main`.
+- [x] 4.2 Cubrir destino no dedicado, caller dirty, DryRun no mutante, perfil y reporte sanitizado.
+- [x] 4.3 Ejecutar regresiones de contratos, manifiesto, reconstrucción y resolución de dependencias.
+- [x] 4.4 Documentar el comando oficial, seguridad del workspace y consumidores posteriores.
 
-## 5. Documentacion Tecnica
+## 5. Revisión y publicación
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-
-## 6. Pruebas
-
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-
-## 7. Revision Arquitectonica Antes De Publish
-
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-
-## 8. Publicacion
-
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 5.1 Validar OpenSpec, el contexto cross-repo y el diff; registrar los comandos y resultados.
+- [ ] 5.2 Registrar revisión arquitectónica vigente ligada al HEAD. <!-- opsxj:post-publish -->
+- [ ] 5.3 Publicar/actualizar el PR coordinador solamente tras la revisión aprobada. <!-- opsxj:post-publish -->
+- [ ] 5.4 Fusionar el PR coordinador mediante visibilidad temporal y restaurar el repositorio a privado. <!-- opsxj:post-publish -->

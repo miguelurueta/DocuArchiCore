@@ -220,6 +220,34 @@ function Assert-ValidationAttestationContract {
     return $Attestation
 }
 
+function Assert-IntegrationValidationProfileContract {
+    param([object]$Profile)
+    if ([int](Get-ContractProperty $Profile "schemaVersion") -ne 1) {
+        Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_SCHEMA_INVALID" "integration-validation-profile.schemaVersion must be 1."
+    }
+    foreach ($field in @("profileId", "sdk", "restore", "build", "testPlan")) {
+        if ($null -eq (Get-ContractProperty $Profile $field)) {
+            Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_INCOMPLETE" "Integration validation profile is missing '$field'."
+        }
+    }
+    if ([string]::IsNullOrWhiteSpace([string]$Profile.profileId)) {
+        Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_ID_INVALID" "Integration validation profile must declare profileId."
+    }
+    if ([string]$Profile.sdk.source -ne "global.json") {
+        Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_SDK_INVALID" "Integration validation profile must obtain the SDK from global.json."
+    }
+    if ([string]$Profile.restore.command -ne "dotnet restore DocuArchiCore.sln" -or [string]$Profile.restore.sources -ne "NuGet.config") {
+        Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_RESTORE_INVALID" "Integration validation profile must use the declared solution and NuGet.config."
+    }
+    if ([string]$Profile.build.command -ne "dotnet build DocuArchiCore.sln --configuration Release --no-restore") {
+        Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_BUILD_INVALID" "Integration validation profile must build the declared solution in Release without restore."
+    }
+    if ([string]$Profile.testPlan.source -ne "received-validation-plan" -or [string]$Profile.testPlan.execution -ne "deferred-to-prompt-13") {
+        Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_TEST_PLAN_INVALID" "Integration validation profile must defer received validation-plan execution to Prompt 13."
+    }
+    return $Profile
+}
+
 function Get-ContractChangeClassification {
     param([string[]]$Paths)
     $profiles = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)

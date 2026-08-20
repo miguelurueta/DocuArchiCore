@@ -1,133 +1,75 @@
 ## Context
 
-- Jira issue key: SCRUM-384
-- Jira summary: RECONSTRUCCION-INTEGRADA-MANIFIESTO
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-384
+- Jira: SCRUM-384 — RECONSTRUCCION-INTEGRADA-MANIFIESTO.
+- Decision source: Modelo multi-repo §5.4, RF-12 to RF-25, RNF-03 and RNF-04.
+- Previous delivery: SCRUM-382 provides the normalized manifest, dependency,
+  validation-plan and attestation contracts; SCRUM-383 prevents
+  `orchestrate:new` from materializing satellites.
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
-- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/repo-catalog.json`
+- `Docs/Architecture/MultiRepo/Prompts/PROMPT-09-reconstruir-workspace-completo-desde-repos-git.md`
+- `Docs/Architecture/MultiRepo/Prompts/Implementacion-Integracion-MultiRepo/PROMPT-12-manifest-reconstruccion-integrada-segura.md`
 
-## Problem Statement
+## Design
 
-# PROMPT 12 - Manifiesto funcional y reconstrucción integrada segura
+`multirepo-manifest.ps1` remains the sole manifest implementation. It imports
+the SCRUM-382 normalization helpers and makes the final-manifest contract
+operational: seven catalog repositories, canonical remotes, 40-hex SHA,
+`functional_commit`, normalized digest and a source classification. A temporary
+bare Git scratch repository verifies an SHA from the authorized remote without
+mutating a development checkout. A final source is an allowed merged base or a
+named, explicitly approved integration branch; an open dependency can never be
+used as a final input.
 
-## Metadata
+`workspace-reconstruct.ps1` retains its legacy bootstrap orchestration when no
+manifest is provided. With `-ManifestPath`, it validates the target before any
+write, creates or reuses only a managed integration workspace, and delegates
+all Git materialization to `multirepo-manifest.ps1`. The coordinator is cloned
+under the dedicated workspace like every other repository; the caller checkout
+is read only. In `-DryRun`, the manifest command produces a plan and no
+directory, marker, clone, fetch or checkout is performed.
 
-| Campo | Valor |
-| --- | --- |
-| Fuente de decisión | Modelo §5.4, RF-12 a RF-25 y RNF-03/RNF-04 |
-| Tipo | Reproducibilidad, manifest y workspace dedicado |
-| Prioridad | 2 |
-| Dependencia | Prompts 10 y 11; reutiliza Prompt 9 |
-| Desbloquea | Prompts 13 a 15 |
-| Ámbito | `multirepo-manifest.ps1`, `workspace-reconstruct.ps1`, pruebas y documentación |
+The integration profile is JSON-versioned and contains the SDK source,
+authorized restore/build templates and a reference to a received validation
+plan. It deliberately does not duplicate .NET or Node test lists; Prompt 13
+supplies the plan and Prompt 14 consumes the same profile in CI.
 
-## Prompt
+## Safety and compatibility
 
-````text
-Actúa como implementador senior de Git multi-repo, PowerShell y .NET. Crea un cambio OpenSpec independiente que complete el manifiesto de integración y la reconstrucción segura. Reutiliza los comandos existentes; no crees un bootstrap paralelo.
-
-Lee Prompt 9, los contratos del Prompt 10, la salida de `orchestrate:new` del Prompt 11, `openspec/context/repo-catalog.json`, `Tools/jira-open/multirepo-manifest.ps1`, `workspace-reconstruct.ps1` y sus pruebas.
-
-## Objetivo
-
-Un snapshot funcional debe quedar serializado en:
-
-```text
-openspec/changes/<cambio>/build-manifest.json
-```
-
-y poder materializarse únicamente en un workspace limpio, dedicado y explícitamente indicado. Dado el mismo manifiesto, local y CI deben obtener los mismos siete commits backend.
-
-## Contrato obligatorio
-
-El manifiesto debe contener exactamente los siete repositorios backend requeridos por catálogo, con nombre canónico, remote permitido y SHA de 40 caracteres. Debe incluir coordinador, solución, `catalogVersion` y `snapshotKind=functional_commit`.
-
-El generador debe:
-
-- resolver sólo commits fusionados o una rama formal de integración aprobada;
-- validar alcanzabilidad de cada SHA desde su remote autorizado;
-- rechazar duplicados, faltantes, repos adicionales y dependencias de PR transitorias;
-- calcular digest JSON normalizado conforme al Prompt 10;
-- impedir más de un manifiesto candidato por cambio.
-
-## Reconstrucción
-
-Extender `opsxj:workspace:reconstruct` para consumir el manifiesto sin alterar el workspace de desarrollo:
-
-```powershell
-npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
-  -ManifestPath openspec/changes/<cambio>/build-manifest.json `
-  -WorkspaceRoot <ruta-limpia-dedicada> -NonInteractive
-```
-
-Reglas:
-
-1. Exigir una ruta dedicada, distinta del workspace activo y validada como limpia/gestionada para integración.
-2. No hacer `checkout --detach`, `fetch`, clonación ni worktree sobre rutas de desarrollo.
-3. `-DryRun` no puede crear directorios, clonar, hacer fetch ni modificar Git.
-4. Materializar cada repo por SHA, verificar el HEAD real y emitir reporte sanitizado.
-5. Fallar si workspace, remote, SHA, catálogo, solución o topología no coinciden.
-6. Mantener `DocuArchiCore.Web` fuera del conjunto backend obligatorio salvo solicitud explícita del catálogo.
-
-## Perfil integrado compartido
-
-Definir un contrato versionado de perfil que será consumido por el Prompt 13 y CI:
-
-- SDK desde `global.json`;
-- `dotnet restore` contra fuentes autorizadas;
-- `dotnet build DocuArchiCore.sln --configuration Release --no-restore`;
-- plan de pruebas recibido, no una lista duplicada de scripts.
-
-No convertir aún la validación local completa en un comando nuevo: deja el perfil disponible y probado para el Prompt 13.
-
-## Pruebas obligatorias
-
-- manifiesto válido materializa exactamente siete SHA locales;
-- manifiesto con SHA, remote, nombre o cardinalidad inválida falla antes de build;
-- `main` satélite puede avanzar sin modificar la materialización del manifiesto;
-- workspace activo dirty permanece idéntico;
-- ruta de integración dirty o no dedicada se rechaza;
-- `DryRun` no muta;
-- reporte contiene digest, SHA materializados, SDK y perfil, sin secretos.
-
-No usar GitHub real en pruebas. Documentar la ruta oficial de reconstrucción y los límites frente al Prompt 9.
-````
-
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-384-reconstruccion-integrada-manifiesto.
+- Legacy reconstruction keeps its existing public parameters and behavior.
+- Manifest reconstruction rejects the coordinator, its parent workspace and
+  unmanaged non-empty destinations.
+- Existing managed destinations must contain only catalog repositories, have
+  matching origins and no dirty Git state.
+- Git tests create bare repositories only beneath the test temporary root;
+  neither tests nor production code contact GitHub to prove a fixture.
+- Reports use canonical repository names and SHAs, never credentials, local
+  absolute paths or raw Git output.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Topology template: none
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: DocuArchiCore coordinator PR
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | SCRUM-382, SCRUM-383 | validation required by branch policy |
+
+## Verification
+
+The focused suite uses seven local bare remotes. It proves cardinality,
+canonical remote/name/SHA rejection, inaccessible SHA, immutable materialized
+heads after a satellite advances, a dirty caller workspace, unsafe targets,
+non-mutating dry run and sanitized profile/report fields. Existing manifest,
+workspace reconstruction, contract and dependency-state suites remain part of
+the regression set.
