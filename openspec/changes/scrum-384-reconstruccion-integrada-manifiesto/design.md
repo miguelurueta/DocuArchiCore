@@ -63,7 +63,7 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | final_integration | full_reconstruct | SCRUM-382, SCRUM-383 | validation required by branch policy |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none (SCRUM-382 y SCRUM-383 archivados) | validation required by branch policy |
 
 ## Verification
 
