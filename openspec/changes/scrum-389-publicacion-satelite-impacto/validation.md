@@ -16,5 +16,10 @@ SCRUM-389 no ejecuta GitHub, Jira ni repositorios reales durante sus pruebas. Lo
 | `openspec.cmd validate scrum-389-publicacion-satelite-impacto --strict` | PASS — artefactos del cambio válidos. |
 | `Tools/Validate-OpenSpecContextReference.ps1 -ChangeName scrum-389-publicacion-satelite-impacto` | PASS — referencias de contexto completas. |
 | `git diff --check` | PASS — sin errores de whitespace. |
+| `npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-389 -NonInteractive` | PASS — cinco satélites diferidos con `OPSXJ_TRACEABILITY_DIVERGENCE_IGNORED`; no se creó ni mutó una PR, rama, worktree, commit, push o visibilidad satélite. |
 
 La revisión arquitectónica aprobada quedó registrada en `architecture-review.json` y ligada al commit de implementación `fd1b1bedecf55b8f38461fd0f5666a76faef93f1`.
+
+## Riesgo residual
+
+El comportamiento de GitHub Actions no es una condición de este cambio: la publicación no consulta ni modifica satélites de trazabilidad. La integración se limita a la PR coordinadora; para mergear con límites de Actions se usa la ventana temporal pública únicamente en `DocuArchiCore`, seguida de la restauración inmediata a privado.
