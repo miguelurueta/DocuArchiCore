@@ -8,6 +8,10 @@ detect-plan ──► multirepo-build (sólo si es necesario) ──► validati
 ```
 
 1. `detect-plan` fija el rango del evento, el manifest y el plan normalizado.
+   Un cambio activo aporta su propio `build-manifest.json`, que fija los siete
+   heads de la unidad funcional. La ruta de archive se habilita únicamente si
+   el diff contiene el manifiesto archivado; no basta con que exista un
+   manifiesto histórico en el repositorio.
 2. Si no existe evidencia reutilizable, el workflow reutilizable construye la
    unidad inmutable y publica la atestación schema 2.
 3. `validation-gate` se ejecuta siempre después del job pesado opcional. En el

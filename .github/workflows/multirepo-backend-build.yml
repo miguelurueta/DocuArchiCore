@@ -110,6 +110,10 @@ jobs:
           attestation_run_id=""
           attestation_run_status=""
           attestation_run_conclusion=""
+          archive_manifest_changed="false"
+          if grep -Eq '^openspec/changes/archive/.+/build-manifest\.json$' "$CHANGED_FILES_PATH"; then
+            archive_manifest_changed="true"
+          fi
           archive_evidence="false"
           post_snapshot_path="$RUNNER_TEMP/post-snapshot-diff.txt"
           : > "$post_snapshot_path"
@@ -117,7 +121,7 @@ jobs:
           # Archive branches carry only allowlisted OpenSpec evidence. Their
           # source unit is the successful run recorded by the already-merged
           # coordinator PR, rather than a new docs-only unit.
-          if [[ "$MANIFEST_PATH" == openspec/changes/archive/* ]]; then
+          if [[ "$archive_manifest_changed" == "true" ]]; then
             archive_evidence="true"
             archive_state_path="$(dirname "$MANIFEST_PATH")/orchestration-state.json"
             archive_run_id="$(jq -r '.repos[]? | select(.name == "DocuArchiCore") | .validation.runId // empty' "$archive_state_path" 2>/dev/null | head -n 1 || true)"

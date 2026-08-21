@@ -280,6 +280,7 @@ try {
     Assert-Contains -Value $workflowText -Expected "validation-gate.ps1"
     Assert-Contains -Value $workflowText -Expected "needs.multirepo-build.result"
     Assert-Contains -Value $workflowText -Expected "ArchiveEvidence"
+    Assert-Contains -Value $workflowText -Expected "archive_manifest_changed"
     Assert-Contains -Value $workflowText -Expected "plan_base64"
     Assert-Contains -Value $workflowText -Expected "openspec/changes/archive"
     Assert-NotContains -Value $workflowText -Unexpected "github.event.before"

@@ -7,6 +7,21 @@ atestación remota válida de la unidad funcional que pretende fusionar. El chec
 no compila, no publica artefactos y no ejecuta merge: sólo verifica evidencia
 inmutable y entrega un código y una acción correctiva.
 
+## Objetivo
+
+Impedir que una PR de tooling o archive se fusione sin una atestación remota
+compatible con la unidad funcional que realmente se validó.
+
+## Repos
+
+`DocuArchiCore` es el único repositorio con implementación. Los repositorios
+satélite se mantienen como trazabilidad y no contienen cambios de este SCRUM.
+
+## Endpoint
+
+No aplica: no se crea ni modifica un endpoint HTTP, contrato JSON o integración
+de frontend.
+
 ## Alcance
 
 | Repositorio | Cambio | Motivo |
