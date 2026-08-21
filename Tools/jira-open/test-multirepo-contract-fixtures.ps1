@@ -65,6 +65,13 @@ try {
     Assert-Equal (Assert-OrchestrationStateContract (Read-Fixture "orchestration-state.1.0.valid.json")).mode "legacy" "Legacy state was not accepted."
     Assert-Equal (Assert-OrchestrationStateContract (Read-Fixture "orchestration-state.1.1.valid.json")).mode "current" "Current state was not accepted."
     [void](Assert-ValidationPlanContract (Read-Fixture "validation-plan.valid.json"))
+    $opsxjOnlyPlan = (Read-Fixture "validation-plan.valid.json" | ConvertTo-Json -Depth 20 | ConvertFrom-Json)
+    $opsxjOnlyPlan.profiles = @("opsxj")
+    $opsxjOnlyPlan.requiredChecks = @("opsxj-tests")
+    [void](Assert-ValidationPlanContract $opsxjOnlyPlan)
+    $invalidProfilePlan = ($opsxjOnlyPlan | ConvertTo-Json -Depth 20 | ConvertFrom-Json)
+    $invalidProfilePlan.profiles = @("untrusted-profile")
+    Assert-ExpectedFailure { Assert-ValidationPlanContract $invalidProfilePlan | Out-Null } "OPSXJ_CONTRACT_PLAN_PROFILE_INVALID"
     [void](Assert-IntegrationValidationProfileContract (Read-Fixture "integration-validation-profile.valid.json"))
 
     $equivalent = ($manifest | ConvertTo-Json -Depth 20 | ConvertFrom-Json)

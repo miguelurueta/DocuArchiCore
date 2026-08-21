@@ -83,15 +83,55 @@ No activar todavía una protección de rama administrativa: reportar su nombre y
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-386-plan-ci-atestacion.
+- D-01 — Extraer un clasificador/planificador único en
+  `Tools/jira-open/ci-validation-plan.ps1`. El script importa los contratos de
+  SCRUM-382, acepta los SHA/rutas de cambio explícitos y escribe sólo JSON
+  sanitizado; el workflow y las pruebas lo invocan sin reimplementar reglas.
+- D-02 — Para PR, el workflow calcula siempre el diff completo con
+  `pull_request.base.sha..pull_request.head.sha`. Para `push` usa
+  `before..after` únicamente después de verificar ambos commits. Un rango,
+  manifiesto o SHA no verificable devuelve `blocked`; jamás `docs_only`.
+- D-03 — La unidad funcional se identifica mediante el manifiesto inmutable,
+  `functionalSha`, digest, conjunto de perfiles y versión de clasificador. El
+  clasificador usa la allowlist versionada de evidencia para permitir la
+  reutilización únicamente con una atestación remota exitosa y compatible.
+- D-04 — El workflow principal conserva un gate ligero visible para todo evento
+  y pasa el plan serializado al workflow reusable. La ejecución pesada usa una
+  concurrencia por `validationUnitId`; la concurrencia del gate se limita a PR
+  o ref. Ningún job se filtra mediante `paths`.
+- D-05 — El workflow reusable valida/ejecuta el plan con el entrypoint de
+  SCRUM-385 y, si todos los checks requeridos pasan, genera
+  `validation-attestation.json` con `origin=remote`, run ID, comandos,
+  conclusión y heads materializados. El artefacto se nombra por unidad y no se
+  sobrescribe.
+
+### Scope and non-scope
+
+- Se modifican exclusivamente `Tools/jira-open`, `.github/workflows`, pruebas,
+  fixtures y documentación de `DocuArchiCore`.
+- No se crean Controllers, DTOs, Models, Services, Repositories, esquemas de
+  datos ni registros DI; por tanto las reglas de API de
+  `OPSXJ_BACKEND_RULES.md` se verifican como no aplicables.
+- No se habilita protección administrativa de ramas: el futuro gate de Prompt
+  15 consumirá las atestaciones publicadas aquí.
+- La recuperación desde runs anteriores se abstrae en un input de atestación
+  compatible para no incrustar tokens ni lógica de GitHub en el clasificador.
+  Prompt 15 será el consumidor/autorizador remoto de dicha evidencia.
+
+### Verification plan
+
+- Prueba determinista de clasificación para apertura, sincronización,
+  reapertura y push, incluyendo ausencia de `before` en PR.
+- Prueba de perfiles individuales/unión, evidencia compatible/incompatible y
+  cambio funcional posterior.
+- Prueba estructural de workflows: SHA explícitos de PR, ausencia de
+  `github.event.before` en PR, plan base64, gate visible y grupos de
+  concurrencia separados.
+- Validación estricta OpenSpec y suites focales sin red.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Topology template: none
 
@@ -106,12 +146,13 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: coordinator PR #529 (single-repo CI/tooling change)
 
-Full reconstruct policy: pending
+Full reconstruct policy: validation unit attestation required; final integration
+PR requires a full reconstruct for a new unit.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | SCRUM-382, SCRUM-384 y SCRUM-385 | architecture review + immutable remote attestation |
