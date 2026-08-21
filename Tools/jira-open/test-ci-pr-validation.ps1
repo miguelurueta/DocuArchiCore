@@ -271,6 +271,9 @@ try {
     Assert-Contains -Value $reusableText -Expected "multirepo-heavy-"
     Assert-Contains -Value $reusableText -Expected "validation-attestation.json"
     Assert-Contains -Value $reusableText -Expected 'origin = "remote"'
+    Assert-Contains -Value $reusableText -Expected "OPSXJ_INTEGRATION_WORKSPACE"
+    Assert-Contains -Value $reusableText -Expected "runner.temp"
+    Assert-NotContains -Value $reusableText -Unexpected '-WorkspaceRoot "${{ github.workspace }}"'
 
     Write-Output "PASS: ci-pr-validation immutable plan and attestation rules."
 }

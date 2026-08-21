@@ -45,6 +45,11 @@ jobs:
     name: Validate immutable multi-repo unit
     runs-on: windows-latest
     timeout-minutes: 45
+    env:
+      # The manifest materialization must never overlap the checked-out
+      # development workspace. A per-attempt runner-temp directory is clean
+      # and keeps reconstruction isolated from the workflow source checkout.
+      OPSXJ_INTEGRATION_WORKSPACE: ${{ runner.temp }}\opsxj-integration-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Enable long Git paths
         shell: pwsh
@@ -103,7 +108,7 @@ jobs:
         shell: pwsh
         run: |
           & npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
-            -WorkspaceRoot "${{ github.workspace }}" `
+            -WorkspaceRoot "$env:OPSXJ_INTEGRATION_WORKSPACE" `
             -ManifestPath "${{ inputs.manifest_path }}" `
             -SyncMode fetch `
             -SkipBuild `
@@ -118,7 +123,7 @@ jobs:
           & npm.cmd --prefix Tools/jira-open run opsxj:ci:validate -- `
             -ManifestPath "${{ inputs.manifest_path }}" `
             -ValidationPlanPath "Tools/jira-open/.opsxj/reports/validation-plan.json" `
-            -WorkspaceRoot "${{ github.workspace }}" `
+            -WorkspaceRoot "$env:OPSXJ_INTEGRATION_WORKSPACE" `
             -Output json | Set-Content -Encoding utf8 "Tools/jira-open/.opsxj/reports/local-preflight.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
