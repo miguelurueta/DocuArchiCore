@@ -1,4 +1,5 @@
 $ErrorActionPreference = "Stop"
+$powerShellExecutable = if (Get-Command pwsh -ErrorAction SilentlyContinue) { "pwsh" } else { "powershell" }
 
 function Assert-Equal {
     param([object]$Actual, [object]$Expected, [string]$Message)
@@ -12,7 +13,7 @@ function Invoke-ValidationGate {
     if (-not [string]::IsNullOrWhiteSpace($AttestationPath)) { $arguments += @("-AttestationPath", $AttestationPath) }
     if (-not [string]::IsNullOrWhiteSpace($RemoteRunStatus)) { $arguments += @("-RemoteRunStatus", $RemoteRunStatus) }
     if (-not [string]::IsNullOrWhiteSpace($RemoteRunConclusion)) { $arguments += @("-RemoteRunConclusion", $RemoteRunConclusion) }
-    $json = & powershell @arguments
+    $json = & $powerShellExecutable @arguments
     if ($LASTEXITCODE -ne 0) { throw "validation-gate.ps1 failed unexpectedly. $json" }
     return ($json | ConvertFrom-Json)
 }
@@ -43,7 +44,7 @@ try {
     $fixture = Join-Path $PSScriptRoot "fixtures/multirepo-contracts/build-manifest.valid.json"
     ((Get-Content -LiteralPath $fixture -Raw) -replace "https://example.invalid/", "https://github.com/miguelurueta/") | Set-Content -LiteralPath $manifestPath -Encoding utf8
     $planScript = Join-Path $PSScriptRoot "ci-validation-plan.ps1"
-    $planJson = & powershell -NoProfile -ExecutionPolicy Bypass -File $planScript -ManifestPath $manifestPath -BaseSha ("a" * 40) -HeadSha ("b" * 40) -FullChangedFiles "Tools/jira-open/validation-gate.ps1" -Output json
+    $planJson = & $powerShellExecutable -NoProfile -ExecutionPolicy Bypass -File $planScript -ManifestPath $manifestPath -BaseSha ("a" * 40) -HeadSha ("b" * 40) -FullChangedFiles "Tools/jira-open/validation-gate.ps1" -Output json
     if ($LASTEXITCODE -ne 0) { throw "Could not create gate test plan: $planJson" }
     $plan = $planJson | ConvertFrom-Json
     Assert-Equal ([string]$plan.status) "ready" "Gate fixture plan must be ready."
@@ -55,6 +56,14 @@ try {
     $attestation | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $attestationPath -Encoding utf8
     $passed = Invoke-ValidationGate -PlanPath $planPath -AttestationPath $attestationPath
     Assert-Equal ([string]$passed.status) "passed" "Matching schema-2 attestation must pass the gate."
+
+    $blockedPlan = $plan | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $blockedPlan.status = "blocked"
+    $blockedPlan.failureCode = "OPSXJ_PLAN_FIXTURE_BLOCKED"
+    $blockedPlan | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $planPath -Encoding utf8
+    $blocked = Invoke-ValidationGate -PlanPath $planPath -AttestationPath $attestationPath
+    Assert-Equal ([string]$blocked.failureCode) "OPSXJ_PLAN_FIXTURE_BLOCKED" "A blocked plan must return its failure code without an interpreter error."
+    $plan | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $planPath -Encoding utf8
 
     $missing = Invoke-ValidationGate -PlanPath $planPath
     Assert-Equal ([string]$missing.failureCode) "OPSXJ_GATE_ATTESTATION_MISSING" "Missing attestation must block."

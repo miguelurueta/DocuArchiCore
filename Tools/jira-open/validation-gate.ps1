@@ -95,7 +95,13 @@ catch {
 }
 
 if ([string]$plan.status -ne "ready") {
-    Write-GateResult (New-GateResult -Status "blocked" -Code (if ([string]::IsNullOrWhiteSpace([string]$plan.failureCode)) { "OPSXJ_GATE_PLAN_BLOCKED" } else { [string]$plan.failureCode }) -Action "Resolve the plan failure before requesting merge." -Reason ([string]$plan.reason) -Plan $plan)
+    $planFailureCode = if ([string]::IsNullOrWhiteSpace([string]$plan.failureCode)) {
+        "OPSXJ_GATE_PLAN_BLOCKED"
+    }
+    else {
+        [string]$plan.failureCode
+    }
+    Write-GateResult (New-GateResult -Status "blocked" -Code $planFailureCode -Action "Resolve the plan failure before requesting merge." -Reason ([string]$plan.reason) -Plan $plan)
     exit 0
 }
 
