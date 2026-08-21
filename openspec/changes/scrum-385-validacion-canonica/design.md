@@ -112,11 +112,11 @@ Allowed values:
 
 Final integration PR: coordinator PR #526 (single-repo tooling change)
 
-Full reconstruct policy: required for manifest/backend profile; docs-only plans may skip build only when explicitly declared.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | implementation | full_reconstruct | none | architecture review + local preflight |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | architecture review + local preflight |
 | 1 | pending | pending | pending | pending | pending |
