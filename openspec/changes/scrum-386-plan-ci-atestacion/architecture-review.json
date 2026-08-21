@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-386",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-21T14:29:00Z",
+  "reviewedAtUtc": "2026-08-21T14:39:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "e2317699b69b8e598c8ed0a6128216c8d7285b31",
+  "commitSha": "2be2c04bea01d23eb55613532c0f530194165c07",
   "status": "passed",
   "scope": {
     "kind": "opsxj_ci_tooling",
@@ -27,6 +27,7 @@
     "La reconstruccion se materializa en un directorio temporal dedicado por intento, calculado despues de asignar el runner; todos los perfiles seleccionados consumen ese snapshot y no el checkout fuente.",
     "El perfil OPSXJ instala de forma versionada su CLI OpenSpec y publica su binario en PATH antes de validar el snapshot.",
     "Los fixtures OPSXJ aislan el contexto de eventos de GitHub para que sus repositorios temporales no dependan de un remoto inexistente.",
+    "El preflight se ejecuta directamente y persiste JSON puro, de modo que la atestacion remota no depende de la salida decorativa de npm.",
     "Los artifacts y reportes no contienen tokens, credenciales, rutas locales ni errores crudos."
   ],
   "evidence": {
