@@ -154,4 +154,4 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | final_integration | full_reconstruct | SCRUM-382, SCRUM-384 y SCRUM-385 | architecture review + immutable remote attestation |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | architecture review + immutable remote attestation; contracts from archived SCRUM-382, SCRUM-384 and SCRUM-385 |
