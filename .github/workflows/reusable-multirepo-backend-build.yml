@@ -85,6 +85,8 @@ jobs:
           New-Item -ItemType Directory -Force -Path (Split-Path -Parent $path) | Out-Null
           [IO.File]::WriteAllText($path, $json, [Text.UTF8Encoding]::new($false))
           "profiles=$(@($plan.profiles) -join ',')" >> $env:GITHUB_OUTPUT
+          $integrationWorkspace = Join-Path $env:RUNNER_TEMP "opsxj-integration-${{ github.run_id }}-${{ github.run_attempt }}"
+          "workspace_root=$integrationWorkspace" >> $env:GITHUB_OUTPUT
 
       - name: Configure private repository access
         shell: pwsh
@@ -98,15 +100,14 @@ jobs:
           git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $encoded"
 
       - name: Reconstruct manifest workspace
-        if: contains(steps.plan.outputs.profiles, 'backend')
         working-directory: DocuArchiCore
         shell: pwsh
         run: |
-          # This per-attempt runner-temp directory is outside the checked-out
-          # development workspace and is therefore safe for materialization.
-          $integrationWorkspace = Join-Path $env:RUNNER_TEMP "opsxj-integration-${{ github.run_id }}-${{ github.run_attempt }}"
+          # The plan creates this per-attempt runner-temp directory outside
+          # the source checkout. Every selected profile consumes this frozen
+          # materialization rather than its development checkout.
           & npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
-            -WorkspaceRoot $integrationWorkspace `
+            -WorkspaceRoot "${{ steps.plan.outputs.workspace_root }}" `
             -ManifestPath "${{ inputs.manifest_path }}" `
             -SyncMode fetch `
             -SkipBuild `
@@ -118,17 +119,16 @@ jobs:
         working-directory: DocuArchiCore
         shell: pwsh
         run: |
-          $integrationWorkspace = Join-Path $env:RUNNER_TEMP "opsxj-integration-${{ github.run_id }}-${{ github.run_attempt }}"
           & npm.cmd --prefix Tools/jira-open run opsxj:ci:validate -- `
             -ManifestPath "${{ inputs.manifest_path }}" `
             -ValidationPlanPath "Tools/jira-open/.opsxj/reports/validation-plan.json" `
-            -WorkspaceRoot $integrationWorkspace `
+            -WorkspaceRoot "${{ steps.plan.outputs.workspace_root }}" `
             -Output json | Set-Content -Encoding utf8 "Tools/jira-open/.opsxj/reports/local-preflight.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Restore and build backend profile
         if: contains(steps.plan.outputs.profiles, 'backend')
-        working-directory: DocuArchiCore
+        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
         shell: pwsh
         run: |
           dotnet restore DocuArchiCore.sln
@@ -136,19 +136,19 @@ jobs:
 
       - name: Run OPSXJ profile
         if: contains(steps.plan.outputs.profiles, 'opsxj')
-        working-directory: DocuArchiCore
+        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
         shell: pwsh
         run: npm.cmd --prefix Tools/jira-open test
 
       - name: Run Node E2E profile
         if: contains(steps.plan.outputs.profiles, 'e2e-node')
-        working-directory: DocuArchiCore
+        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
         shell: pwsh
         run: npm.cmd --prefix Tools/e2e-agent test
 
       - name: Run documentation structure profile
         if: contains(steps.plan.outputs.profiles, 'docs')
-        working-directory: DocuArchiCore
+        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
         shell: pwsh
         run: |
           if (-not (Test-Path "Docs") -or -not (Test-Path "openspec")) {
