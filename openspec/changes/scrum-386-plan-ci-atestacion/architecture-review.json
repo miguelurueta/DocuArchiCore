@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-386",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-21T13:39:00Z",
+  "reviewedAtUtc": "2026-08-21T13:43:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "7419f82d37c93d0ea2141b5e5ecd924ffa10eb8d",
+  "commitSha": "cce5dfbe501a448cf0f5381b8715d0c686f1241b",
   "status": "passed",
   "scope": {
     "kind": "opsxj_ci_tooling",
@@ -20,6 +20,7 @@
   "findings": [],
   "risksReviewed": [
     "Los pull requests calculan el diff con sus SHA explicitos de base y head; los rangos ambiguos quedan bloqueados.",
+    "El manifiesto activo fija el commit funcional y los SHA de los siete repositorios requeridos antes de que CI reconstruya el workspace.",
     "La identidad de la unidad incorpora SHA funcional, digest del manifiesto, topologia, union de perfiles y version del clasificador.",
     "La reutilizacion exige una atestacion remota exitosa, compatible y evidencia posterior allowlisted; no hay verde artificial.",
     "Los grupos de concurrencia separan gate ligero por PR/ref y validacion pesada por validationUnitId.",
