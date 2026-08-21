@@ -45,11 +45,6 @@ jobs:
     name: Validate immutable multi-repo unit
     runs-on: windows-latest
     timeout-minutes: 45
-    env:
-      # The manifest materialization must never overlap the checked-out
-      # development workspace. A per-attempt runner-temp directory is clean
-      # and keeps reconstruction isolated from the workflow source checkout.
-      OPSXJ_INTEGRATION_WORKSPACE: ${{ runner.temp }}\opsxj-integration-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Enable long Git paths
         shell: pwsh
@@ -107,8 +102,11 @@ jobs:
         working-directory: DocuArchiCore
         shell: pwsh
         run: |
+          # This per-attempt runner-temp directory is outside the checked-out
+          # development workspace and is therefore safe for materialization.
+          $integrationWorkspace = Join-Path $env:RUNNER_TEMP "opsxj-integration-${{ github.run_id }}-${{ github.run_attempt }}"
           & npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
-            -WorkspaceRoot "$env:OPSXJ_INTEGRATION_WORKSPACE" `
+            -WorkspaceRoot $integrationWorkspace `
             -ManifestPath "${{ inputs.manifest_path }}" `
             -SyncMode fetch `
             -SkipBuild `
@@ -120,10 +118,11 @@ jobs:
         working-directory: DocuArchiCore
         shell: pwsh
         run: |
+          $integrationWorkspace = Join-Path $env:RUNNER_TEMP "opsxj-integration-${{ github.run_id }}-${{ github.run_attempt }}"
           & npm.cmd --prefix Tools/jira-open run opsxj:ci:validate -- `
             -ManifestPath "${{ inputs.manifest_path }}" `
             -ValidationPlanPath "Tools/jira-open/.opsxj/reports/validation-plan.json" `
-            -WorkspaceRoot "$env:OPSXJ_INTEGRATION_WORKSPACE" `
+            -WorkspaceRoot $integrationWorkspace `
             -Output json | Set-Content -Encoding utf8 "Tools/jira-open/.opsxj/reports/local-preflight.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
