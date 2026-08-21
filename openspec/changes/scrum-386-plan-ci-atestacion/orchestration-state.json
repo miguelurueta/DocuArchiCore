@@ -6,7 +6,7 @@
     "flowRunId":  "c288806946b546889939404a9ed175f4",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-08-21T12:35:12.9858357Z",
-    "updatedAtUtc":  "2026-08-21T12:35:12.9858357Z",
+    "updatedAtUtc":  "2026-08-21T14:43:26Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -49,26 +49,26 @@
                                     ],
                       "branch":  "scrum-386-plan-ci-atestacion",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/529",
+                                 "number":  529,
+                                 "state":  "merged"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "32493281297",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "c8f2e85cd6b13f8034858c592427f24918071278",
+                                         "lastCheckedAtUtc":  "2026-08-21T14:43:26Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "5318c8ea15e0ec0834ba41fa89a51bf8441ff81d",
+                                    "mergedAtUtc":  "2026-08-21T14:43:26Z"
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
