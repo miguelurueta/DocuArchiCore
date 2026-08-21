@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-387",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-21T21:05:00Z",
+  "reviewedAtUtc": "2026-08-21T21:14:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "12c81cf8d34b1e21121f88df876bc5733071c629",
+  "commitSha": "5d9b104e00625f61e61c4ed3963de7388e2f9319",
   "status": "passed",
   "scope": {
     "kind": "opsxj_ci_governance",
@@ -22,6 +22,7 @@
     "El gate depende de una atestación remota schema 2, compara unidad, SHA funcional, digest, perfiles, siete heads y checks antes de permitir merge.",
     "La evidencia allowlisted no crea una unidad ni una reconstrucción nueva; las rutas funcionales posteriores bloquean reutilización.",
     "El archive mantiene worktree dedicado, PR recuperable por rama, verificación remota antes de Jira Done y un único commit de archive.",
+    "La estrategia declara una integración final con full_reconstruct por política OPSXJ; la ejecución remota sigue siendo condicional al plan inmutable y no reconstruye evidencia allowlisted.",
     "La protección de rama y visibilidad de repositorio no se alteran; la activación administrativa queda documentada y requiere autorización explícita.",
     "No se modifica API, DTO, modelo, servicio, repositorio, DI ni flujo de negocio; no requiere contrato HTTP ni prueba E2E de aplicación."
   ],
