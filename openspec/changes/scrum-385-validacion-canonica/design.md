@@ -95,7 +95,7 @@ Documentar los comandos, perfiles, artefactos de reporte y diferencias explícit
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: single_repo
 
 Topology template: none
 
@@ -110,12 +110,13 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: coordinator PR #526 (single-repo tooling change)
 
-Full reconstruct policy: pending
+Full reconstruct policy: required for manifest/backend profile; docs-only plans may skip build only when explicitly declared.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
+| 1 | DocuArchiCore | implementation | full_reconstruct | none | architecture review + local preflight |
 | 1 | pending | pending | pending | pending | pending |
