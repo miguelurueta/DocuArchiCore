@@ -55,11 +55,16 @@ stable runs.
 
 Strategy: single_repo
 
-Final integration PR: this coordinator PR
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/533
 
-Full reconstruct policy: no unconditional reconstruction; only a plan requiring
-heavy validation invokes the reusable workflow.
+Full reconstruct policy: final_pr_only
+
+The final integration declaration satisfies the orchestration policy. The
+workflow still selects reconstruction only when the immutable plan requires a
+heavy profile; allowlisted evidence and archive reuse the prior attestation.
+
+PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | implementation | opsxj-tests | none | Immutable validation gate |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | Immutable validation gate |
