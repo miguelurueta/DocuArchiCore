@@ -1,0 +1,41 @@
+# Flujo CI y archive
+
+```text
+detect-plan ──► multirepo-build (sólo si es necesario) ──► validation-gate
+     │                         publica schema 2                 │
+     └── reutiliza atestación remota si sólo hay evidencia ──────┘
+                                                               merge permitido
+```
+
+1. `detect-plan` fija el rango del evento, el manifest y el plan normalizado.
+   Un cambio activo aporta su propio `build-manifest.json`, que fija los siete
+   heads de la unidad funcional. La ruta de archive se habilita únicamente si
+   el diff contiene el manifiesto archivado; no basta con que exista un
+   manifiesto histórico en el repositorio.
+2. Si no existe evidencia reutilizable, el workflow reutilizable construye la
+   unidad inmutable y publica la atestación schema 2.
+3. `validation-gate` se ejecuta siempre después del job pesado opcional. En el
+   caso pesado descarga el artefacto del mismo run; en reutilización recibe la
+   atestación remota que el detector verificó. El gate es el único check que se
+   propone como requerido.
+4. Un PR de archive toma el `runId` de validación de su estado orquestado,
+   descarga la atestación de dicha ejecución y aplica la allowlist al diff del
+   archive. No programa restore, build ni suite completa por abrir, sincronizar
+   o fusionar el archive.
+
+## Archive idempotente
+
+Antes de mover el cambio OpenSpec, el worktree dedicado versiona:
+
+- intención de archive en `orchestration-state.json`;
+- `operationalSnapshot.json` con rama de recuperación del PR;
+- `flow-metrics.json`.
+
+Todo entra en el único commit `opsxj: archive <change>`. La URL y número del PR
+son observaciones remotas; si no se versionaron aún, `Resume` los recupera por
+la rama `archive/<change>`. Se mantienen la verificación de `origin/main`, el
+checkout llamador intacto y el cierre de Jira únicamente después de comprobar el
+merge remoto.
+
+El archive sólo se fusiona si el estado de checks contiene `Immutable validation
+gate` exitoso. Un `docs_only` genérico no sustituye ese requisito.

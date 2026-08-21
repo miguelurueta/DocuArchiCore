@@ -177,14 +177,18 @@ jobs:
           $preflightPath = "Tools/jira-open/.opsxj/reports/local-preflight.json"
           $plan = Get-Content -Raw $planPath | ConvertFrom-Json
           $preflight = Get-Content -Raw $preflightPath | ConvertFrom-Json
+          $checkResults = foreach ($checkName in @($plan.requiredChecks)) {
+            [ordered]@{ name = [string]$checkName; conclusion = "success"; applicable = $true }
+          }
           $attestation = [ordered]@{
-            schemaVersion = 1
+            schemaVersion = 2
             origin = "remote"
             validationUnitId = [string]$plan.validationUnitId
             functionalSha = [string]$plan.functionalSha
             manifestDigest = [string]$plan.manifestDigest
             profiles = @($plan.profiles)
             requiredChecks = @($plan.requiredChecks)
+            checkResults = @($checkResults)
             runId = "${{ github.run_id }}"
             conclusion = "success"
             snapshotHeadSha = "${{ inputs.changed_ref }}"

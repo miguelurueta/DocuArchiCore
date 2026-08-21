@@ -12,6 +12,7 @@ param(
     [string[]]$PostSnapshotChangedFiles = @(),
     [string]$PostSnapshotChangedFilesPath = "",
     [string]$AttestationPath = "",
+    [switch]$ArchiveEvidence,
     [string]$Output = "json",
     [string]$GithubOutputPath = $env:GITHUB_OUTPUT
 )
@@ -234,6 +235,7 @@ if (-not [string]::IsNullOrWhiteSpace($ManifestPath)) {
     if (@($PostSnapshotChangedFiles).Count -gt 0) { $arguments += @("-PostSnapshotChangedFiles", @($PostSnapshotChangedFiles)) }
     if (-not [string]::IsNullOrWhiteSpace($PostSnapshotChangedFilesPath)) { $arguments += @("-PostSnapshotChangedFilesPath", $PostSnapshotChangedFilesPath) }
     if (-not [string]::IsNullOrWhiteSpace($AttestationPath)) { $arguments += @("-AttestationPath", $AttestationPath) }
+    if ($ArchiveEvidence) { $arguments += "-ArchiveEvidence" }
     if ($Output -eq "github") { $arguments += @("-GithubOutputPath", $GithubOutputPath) }
 
     & powershell @arguments

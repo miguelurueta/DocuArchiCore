@@ -6878,7 +6878,8 @@ function Get-OrchestrationCheckRunId {
 function Get-OrchestrationCheckSummary {
     param(
         [array]$Checks,
-        [string]$ValidationMode = ""
+        [string]$ValidationMode = "",
+        [string[]]$RequiredCheckNames = @()
     )
 
     $items = @($Checks)
@@ -6901,6 +6902,16 @@ function Get-OrchestrationCheckSummary {
         })
     if ($notSuccessful.Count -gt 0) {
         return [pscustomobject]@{ outcome = "failed"; conclusion = "failed"; nextAction = "Repair or explicitly resolve failed/skipped required GitHub checks." }
+    }
+
+    foreach ($requiredName in @($RequiredCheckNames | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })) {
+        $matching = @($items | Where-Object { [string]$_.name -eq [string]$requiredName })
+        if ($matching.Count -eq 0) {
+            return [pscustomobject]@{ outcome = "missing"; conclusion = "pending"; nextAction = "Wait for required GitHub check '$requiredName' to be reported before merging." }
+        }
+        if (@($matching | Where-Object { ([string]$_.conclusion).ToLowerInvariant() -ne "success" }).Count -gt 0) {
+            return [pscustomobject]@{ outcome = "failed"; conclusion = "failed"; nextAction = "Repair required GitHub check '$requiredName' before merging." }
+        }
     }
 
     return [pscustomobject]@{ outcome = "passed"; conclusion = "success"; nextAction = "PR is ready to merge." }
@@ -8477,10 +8488,11 @@ function Invoke-ArchivePullRequestMerge {
         [string]$Repo,
         [array]$Checks,
         [string]$ValidationMode = "docs_only",
+        [string[]]$RequiredCheckNames = @(),
         [string]$Mode = "legacy"
     )
 
-    $checkSummary = Get-OrchestrationCheckSummary -Checks @($Checks) -ValidationMode $ValidationMode
+    $checkSummary = Get-OrchestrationCheckSummary -Checks @($Checks) -ValidationMode $ValidationMode -RequiredCheckNames $RequiredCheckNames
     if ($checkSummary.outcome -ne "passed") {
         throw "OPSXJ_ARCHIVE_CHECKS_NOT_PASSED: archive PR checks are '$($checkSummary.outcome)'. Next action: $($checkSummary.nextAction)"
     }
@@ -8568,9 +8580,22 @@ function Invoke-PreparedArchiveResume {
 
     $prUrl = if ($null -ne $state -and $null -ne $state.archive) { [string]$state.archive.prUrl } else { "" }
     if ([string]::IsNullOrWhiteSpace($prUrl)) {
-        Write-Output "Archive state: archive_pr_pending"
-        Write-Output "Next action: recover the existing archive PR for branch archive/$ChangeName; active change gates were intentionally not rerun."
-        return [pscustomobject]@{ state = "archive_pr_pending"; archivePath = $ArchivePath; remoteVerified = $false; prUrl = "" }
+        $archiveBranch = if ($null -ne $state -and $null -ne $state.archive) { [string]$state.archive.branch } else { "" }
+        $existing = $null
+        if ($env:OPSXJ_TEST_SKIP_GIT_PUSH -eq "1") {
+            $fakePrUrl = [string]$env:OPSXJ_TEST_FAKE_ARCHIVE_PR_URL
+            if ([string]::IsNullOrWhiteSpace($fakePrUrl)) { $fakePrUrl = "https://github.com/example/DocuArchiCore/pull/999" }
+            $existing = [pscustomobject]@{ url = $fakePrUrl; number = "" }
+        }
+        elseif (-not [string]::IsNullOrWhiteSpace($archiveBranch)) {
+            $existing = Get-ExistingPullRequest -BranchName $archiveBranch -Repo ([string]$repoContext.githubRepo)
+        }
+        if ($null -eq $existing -or [string]::IsNullOrWhiteSpace([string]$existing.url)) {
+            Write-Output "Archive state: archive_pr_pending"
+            Write-Output "Next action: recover the existing archive PR for branch archive/$ChangeName; active change gates were intentionally not rerun."
+            return [pscustomobject]@{ state = "archive_pr_pending"; archivePath = $ArchivePath; remoteVerified = $false; prUrl = "" }
+        }
+        $prUrl = [string]$existing.url
     }
 
     $prSnapshot = Get-OrchestrationPullRequestRemoteSnapshot -PrReference $prUrl -Repo ([string]$repoContext.githubRepo)
@@ -8590,7 +8615,8 @@ function Invoke-PreparedArchiveResume {
         return [pscustomobject]@{ state = "completed"; archivePath = $ArchivePath; remoteVerified = $true; prUrl = $prUrl; jiraState = $doneState }
     }
 
-    $checkSummary = Get-OrchestrationCheckSummary -Checks @($prSnapshot.checks) -ValidationMode "docs_only"
+    $archiveRequiredChecks = @("Immutable validation gate")
+    $checkSummary = Get-OrchestrationCheckSummary -Checks @($prSnapshot.checks) -ValidationMode "docs_only" -RequiredCheckNames $archiveRequiredChecks
     if ($checkSummary.outcome -ne "passed") {
         $resumeState = if ($checkSummary.outcome -eq "pending" -or $checkSummary.outcome -eq "missing") { "ci_pending" } else { "archive_pr_pending" }
         Write-Output ("Archive state: {0}" -f $resumeState)
@@ -8604,7 +8630,7 @@ function Invoke-PreparedArchiveResume {
         return [pscustomobject]@{ state = "ready_to_merge"; archivePath = $ArchivePath; remoteVerified = $false; prUrl = $prUrl; checks = @($prSnapshot.checks) }
     }
     if ($env:OPSXJ_TEST_SKIP_GIT_PUSH -eq "1") { throw "Cannot finalize archive while OPSXJ_TEST_SKIP_GIT_PUSH=1; remote merge verification is required." }
-    Invoke-ArchivePullRequestMerge -PrUrl $prUrl -Repo ([string]$repoContext.githubRepo) -Checks @($prSnapshot.checks) -ValidationMode "docs_only" -Mode $Mode | Out-Null
+    Invoke-ArchivePullRequestMerge -PrUrl $prUrl -Repo ([string]$repoContext.githubRepo) -Checks @($prSnapshot.checks) -ValidationMode "docs_only" -RequiredCheckNames $archiveRequiredChecks -Mode $Mode | Out-Null
     $remoteArchive = Test-ArchivePresentOnRemoteMain -RepoRoot $RepoRoot -RemoteName $remoteName -BaseBranch $baseBranch -ChangeName $ChangeName
     if (-not $remoteArchive.archived -or $remoteArchive.active) {
         Write-Output "Archive state: remote_verification_pending"
@@ -8697,6 +8723,30 @@ function Invoke-OrchestrateArchive {
             if (Test-Path -LiteralPath $sourceArchiveStatePath) {
                 $sourceArchiveState = Get-Content -LiteralPath $sourceArchiveStatePath -Raw | ConvertFrom-Json
             }
+            if ($null -eq $sourceArchiveState) {
+                $sourceArchiveState = [pscustomobject]@{ schemaVersion = "1.1"; issueKey = $issueKey; changeName = $changeName; flowRunId = [guid]::NewGuid().ToString("N") }
+            }
+            if ($null -eq $sourceArchiveState.archive) {
+                $sourceArchiveState | Add-Member -MemberType NoteProperty -Name archive -Value ([pscustomobject]@{}) -Force
+            }
+            # Persist the archive intent and evidence before moving the change so
+            # they are carried by the single archive commit. PR URL and merge
+            # status remain remote observations and are recovered by branch on a
+            # retry; serializing them afterwards would create an avoidable commit.
+            foreach ($property in @{
+                    state = "prepared"; worktreePath = (Get-SafeArchiveWorktreePath -RepoRoot $RepoRoot -WorktreePath ([string]$archiveWorktree.worktreePath)); branch = [string]$archiveWorktree.branch
+                    prUrl = ""; prNumber = ""; commitSha = ""; archiveCommitSha = ""
+                    preparedAtUtc = [datetime]::UtcNow.ToString("o"); remoteVerifiedAtUtc = ""
+                }.GetEnumerator()) {
+                $sourceArchiveState.archive | Add-Member -MemberType NoteProperty -Name $property.Key -Value $property.Value -Force
+            }
+            $sourceArchiveState | ConvertTo-Json -Depth 16 | Set-Content -LiteralPath $sourceArchiveStatePath -Encoding UTF8
+            [pscustomobject]@{
+                schemaVersion = 1; issueKey = $issueKey; changeName = $changeName; capturedAtUtc = [datetime]::UtcNow.ToString("o")
+                archive = [pscustomobject]@{ branch = [string]$archiveWorktree.branch; prLookupBranch = [string]$archiveWorktree.branch; baseBranch = [string]$archiveWorktree.baseBranch; prUrl = ""; prNumber = ""; commitSha = "pending_single_archive_commit" }
+            } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $activeArchivePath "operationalSnapshot.json") -Encoding UTF8
+            $flowMetrics = New-ArchiveFlowMetrics -IssueKey $issueKey -ChangeName $changeName -OrchestrationState $sourceArchiveState -ArchiveStartedUtc $archiveStartedUtc
+            $flowMetrics | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $activeArchivePath "flow-metrics.json") -Encoding UTF8
             $existingArchivePath = Get-ArchivedChangeDirectory -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName
             if (Test-Path -LiteralPath $activeArchivePath) {
                 Invoke-OpenSpec -RepoRoot $archiveWorktree.worktreePath -CliArgs @("validate", $changeName)
@@ -8726,32 +8776,6 @@ function Invoke-OrchestrateArchive {
             Write-Output ("Archive PR: {0}" -f [string]$pr.url)
             $archivedChangePath = Get-ArchivedChangeDirectory -RepoRoot $archiveWorktree.worktreePath -ChangeName $changeName
             if (-not $archivedChangePath) { throw "Archive was prepared but its archived change directory could not be resolved." }
-            $archiveStatePath = Join-Path $archivedChangePath "orchestration-state.json"
-            $archiveState = if (Test-Path -LiteralPath $archiveStatePath) { Get-Content -LiteralPath $archiveStatePath -Raw | ConvertFrom-Json } elseif ($null -ne $sourceArchiveState) { $sourceArchiveState } else { [pscustomobject]@{ schemaVersion = "1.0"; issueKey = $issueKey; changeName = $changeName } }
-            if ($null -eq $archiveState.archive) { $archiveState | Add-Member -MemberType NoteProperty -Name archive -Value ([pscustomobject]@{}) -Force }
-            $archiveCommitSha = [string](Invoke-GitAtRepoRoot -RepoRoot $archiveWorktree.worktreePath -CliArgs @("rev-parse", "HEAD"))
-            foreach ($property in @{
-                    state = "prepared"; worktreePath = (Get-SafeArchiveWorktreePath -RepoRoot $RepoRoot -WorktreePath ([string]$archiveWorktree.worktreePath)); branch = [string]$archiveWorktree.branch
-                    prUrl = [string]$pr.url; prNumber = [string]$pr.number; commitSha = $archiveCommitSha; archiveCommitSha = $archiveCommitSha
-                    preparedAtUtc = [datetime]::UtcNow.ToString("o"); remoteVerifiedAtUtc = ""
-                }.GetEnumerator()) {
-                $archiveState.archive | Add-Member -MemberType NoteProperty -Name $property.Key -Value $property.Value -Force
-            }
-            $archiveState | ConvertTo-Json -Depth 16 | Set-Content -LiteralPath $archiveStatePath -Encoding UTF8
-            [pscustomobject]@{
-                schemaVersion = 1; issueKey = $issueKey; changeName = $changeName; capturedAtUtc = [datetime]::UtcNow.ToString("o")
-                archive = [pscustomobject]@{ branch = [string]$archiveWorktree.branch; prUrl = [string]$pr.url; prNumber = [string]$pr.number; baseBranch = [string]$archiveWorktree.baseBranch; commitSha = [string](Invoke-GitAtRepoRoot -RepoRoot $archiveWorktree.worktreePath -CliArgs @("rev-parse", "HEAD")) }
-            } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $archivedChangePath "operationalSnapshot.json") -Encoding UTF8
-            $flowMetrics = New-ArchiveFlowMetrics -IssueKey $issueKey -ChangeName $changeName -OrchestrationState $archiveState -ArchiveStartedUtc $archiveStartedUtc
-            $flowMetrics | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $archivedChangePath "flow-metrics.json") -Encoding UTF8
-            Push-Location $archiveWorktree.worktreePath
-            try {
-                $evidencePaths = @("openspec/changes")
-                if (Test-Path -LiteralPath "openspec/archive") { $evidencePaths += "openspec/archive" }
-                $evidenceCommit = Ensure-CommitForPaths -Paths $evidencePaths -CommitMessage "opsxj: archive evidence $changeName"
-                if ($evidenceCommit -and $env:OPSXJ_TEST_SKIP_GIT_PUSH -ne "1") { Invoke-Git -CliArgs @("push", "--set-upstream", $archiveWorktree.remoteName, $archiveWorktree.branch) | Out-Null }
-            }
-            finally { Pop-Location }
             $archivePrepared = $true
             $shouldFinalize = [bool]$AutoMerge -or [bool]$Finalize
             if (-not $shouldFinalize) {

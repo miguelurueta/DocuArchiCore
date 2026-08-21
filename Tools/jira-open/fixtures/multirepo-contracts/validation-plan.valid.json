@@ -6,5 +6,14 @@
   "classifierVersion": "1.0",
   "profiles": ["backend", "opsxj", "e2e-node", "docs"],
   "requiredChecks": ["backend-build", "opsxj-tests", "node-e2e", "docs-structure"],
+  "materializedHeads": [
+    { "repo": "DocuArchiCore", "sha": "1111111111111111111111111111111111111111" },
+    { "repo": "DocuArchi.Api", "sha": "2222222222222222222222222222222222222222" },
+    { "repo": "DocuArchiCore.Abstractions", "sha": "3333333333333333333333333333333333333333" },
+    { "repo": "MiApp.DTOs", "sha": "4444444444444444444444444444444444444444" },
+    { "repo": "MiApp.Models", "sha": "5555555555555555555555555555555555555555" },
+    { "repo": "MiApp.Repository", "sha": "6666666666666666666666666666666666666666" },
+    { "repo": "MiApp.Services", "sha": "7777777777777777777777777777777777777777" }
+  ],
   "postSnapshotAllowlist": ["Docs/**", "openspec/**/validation-evidence.json", "openspec/changes/archive/**"]
 }
