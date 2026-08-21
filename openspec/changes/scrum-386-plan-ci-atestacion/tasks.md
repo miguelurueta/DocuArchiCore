@@ -16,6 +16,7 @@
 - [x] 3.1 [M] Add a reusable deterministic validation-plan generator with explicit base/head SHA and changed-path inputs. Área/archivos: `Tools/jira-open/ci-validation-plan.ps1`. Origen: D-01, D-02, RQ-02. Verificación: JSON includes normalized identity, profiles, required checks, reasons and `blocked` state without leaking paths or credentials.
 - [x] 3.2 [M] Classify full PR snapshots, reliable push ranges and the post-snapshot evidence allowlist. Área/archivos: `Tools/jira-open/ci-validation-plan.ps1`, `Tools/jira-open/multirepo-contracts.ps1`. Origen: D-02, D-03, RQ-02, RQ-03. Verificación: functional changes create a new unit; allowlisted paths require compatible remote evidence; incomplete inputs remain blocked.
 - [x] 3.3 [S] Extend the CLI compatibility wrapper to return plan fields through JSON and `GITHUB_OUTPUT`. Área/archivos: `Tools/jira-open/ci-pr-validation.ps1`. Origen: D-01, D-04, RQ-02. Verificación: existing metadata guard validation remains supported and workflow-facing outputs include plan state/unit/checks.
+- [x] 3.4 [S] Pin the implementation snapshot to the exact seven-repository manifest used by the new CI plan. Área/archivos: `openspec/changes/scrum-386-plan-ci-atestacion/build-manifest.json`. Origen: D-03, RQ-02, RQ-03. Verificación: `multirepo-manifest.ps1 validate` accepts the manifest and its coordinator SHA is the functional implementation commit.
 
 ## 4. CI workflows and remote attestation
 

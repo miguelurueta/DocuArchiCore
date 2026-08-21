@@ -34,6 +34,10 @@ evidencia posterior reutilizable.
 Resolver evento → calcular diff → clasificar plan → buscar atestación →
 reutilizar gate ligero o ejecutar perfiles → publicar evidencia remota.
 
+El cambio incluye `openspec/changes/scrum-386-plan-ci-atestacion/build-manifest.json`.
+Su SHA coordinador es el commit funcional de implementación; los commits
+posteriores sólo contienen planificación, documentación y evidencia.
+
 ## Criterios
 
 El plan contiene identidad, digest, perfiles, checks, razones y allowlist. La
