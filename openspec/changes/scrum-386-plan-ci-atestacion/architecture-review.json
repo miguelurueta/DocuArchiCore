@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-386",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-21T13:43:00Z",
+  "reviewedAtUtc": "2026-08-21T13:54:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "cce5dfbe501a448cf0f5381b8715d0c686f1241b",
+  "commitSha": "2324fa941ea8d896aaab378bdbb5ceb956be8b67",
   "status": "passed",
   "scope": {
     "kind": "opsxj_ci_tooling",
@@ -24,6 +24,7 @@
     "La identidad de la unidad incorpora SHA funcional, digest del manifiesto, topologia, union de perfiles y version del clasificador.",
     "La reutilizacion exige una atestacion remota exitosa, compatible y evidencia posterior allowlisted; no hay verde artificial.",
     "Los grupos de concurrencia separan gate ligero por PR/ref y validacion pesada por validationUnitId.",
+    "La reconstruccion se materializa en un directorio temporal dedicado por intento, fuera del checkout de desarrollo del runner.",
     "Los artifacts y reportes no contienen tokens, credenciales, rutas locales ni errores crudos."
   ],
   "evidence": {
