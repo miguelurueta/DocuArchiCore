@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "c288806946b546889939404a9ed175f4",
+    "issueKey":  "SCRUM-386",
+    "changeName":  "scrum-386-plan-ci-atestacion",
+    "capturedAtUtc":  "2026-08-21T19:48:46.4934635Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-08-21T12:35:12.9858357Z",
+                                    "completedAtUtc":  "2026-08-21T19:48:46.4934635Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-08-21T12:35:12.9858357Z",
+                                       "completedAtUtc":  "2026-08-21T19:48:46.4934635Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-08-21T19:48:46.4934635Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-08-21T19:48:46.4934635Z",
+                                    "completedAtUtc":  "2026-08-21T19:48:46.4934635Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-08-21T19:48:17.8450173Z",
+                                   "completedAtUtc":  "2026-08-21T19:48:46.4934635Z",
+                                   "durationMs":  28648,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
