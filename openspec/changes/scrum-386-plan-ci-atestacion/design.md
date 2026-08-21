@@ -148,8 +148,7 @@ Allowed values:
 
 Final integration PR: coordinator PR #529 (single-repo CI/tooling change)
 
-Full reconstruct policy: validation unit attestation required; final integration
-PR requires a full reconstruct for a new unit.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
