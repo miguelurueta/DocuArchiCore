@@ -201,8 +201,15 @@ function Assert-ValidationPlanContract {
         if ($null -eq (Get-ContractProperty $Plan $field)) { Throw-MultirepoContractError "OPSXJ_CONTRACT_PLAN_INCOMPLETE" "Validation plan is missing '$field'." }
     }
     [void](Assert-ContractSha $Plan.functionalSha "validation-plan.functionalSha")
-    foreach ($profile in @("backend", "opsxj", "e2e-node", "docs")) {
-        if (@($Plan.profiles) -notcontains $profile) { Throw-MultirepoContractError "OPSXJ_CONTRACT_PLAN_PROFILE_MISSING" "Validation plan must declare profile '$profile' in this comprehensive fixture." }
+    $allowedProfiles = @("backend", "opsxj", "e2e-node", "docs")
+    $declaredProfiles = @($Plan.profiles | ForEach-Object { ([string]$_).Trim() } | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Sort-Object -Unique)
+    if ($declaredProfiles.Count -eq 0) {
+        Throw-MultirepoContractError "OPSXJ_CONTRACT_PLAN_PROFILE_MISSING" "Validation plan must declare at least one applicable profile."
+    }
+    foreach ($profile in $declaredProfiles) {
+        if ($allowedProfiles -notcontains $profile) {
+            Throw-MultirepoContractError "OPSXJ_CONTRACT_PLAN_PROFILE_INVALID" "Validation plan declares unsupported profile '$profile'."
+        }
     }
     return $Plan
 }

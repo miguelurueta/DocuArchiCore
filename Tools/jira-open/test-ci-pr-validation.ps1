@@ -23,6 +23,17 @@ function Assert-Contains {
     }
 }
 
+function Assert-NotContains {
+    param(
+        [string]$Value,
+        [string]$Unexpected
+    )
+
+    if ($Value.Contains($Unexpected)) {
+        throw "Output must not contain '$Unexpected'. Actual: $Value"
+    }
+}
+
 function Invoke-Decision {
     param(
         [string]$MetadataPath,
@@ -96,6 +107,50 @@ function Write-Metadata {
     $payload | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $Path -NoNewline
 }
 
+function Invoke-ValidationPlan {
+    param(
+        [string]$ManifestPath,
+        [string]$BaseSha,
+        [string]$HeadSha,
+        [string]$EventName = "pull_request",
+        [string[]]$ChangedFiles = @(),
+        [string[]]$PostSnapshotChangedFiles = @(),
+        [string]$AttestationPath = ""
+    )
+
+    $scriptPath = Join-Path $PSScriptRoot "ci-validation-plan.ps1"
+    $arguments = @(
+        "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $scriptPath,
+        "-ManifestPath", $ManifestPath,
+        "-EventName", $EventName,
+        "-Output", "json"
+    )
+    if (-not [string]::IsNullOrWhiteSpace($BaseSha)) { $arguments += @("-BaseSha", $BaseSha) }
+    if (-not [string]::IsNullOrWhiteSpace($HeadSha)) { $arguments += @("-HeadSha", $HeadSha) }
+    $changedFilesPath = ""
+    $postSnapshotChangedFilesPath = ""
+    if (@($ChangedFiles).Count -gt 0) {
+        $changedFilesPath = Join-Path ([IO.Path]::GetTempPath()) ("opsxj-plan-paths-" + [guid]::NewGuid().ToString("N") + ".txt")
+        @($ChangedFiles) | Set-Content -LiteralPath $changedFilesPath -Encoding utf8
+        $arguments += @("-FullChangedFilesPath", $changedFilesPath)
+    }
+    if (@($PostSnapshotChangedFiles).Count -gt 0) {
+        $postSnapshotChangedFilesPath = Join-Path ([IO.Path]::GetTempPath()) ("opsxj-plan-post-paths-" + [guid]::NewGuid().ToString("N") + ".txt")
+        @($PostSnapshotChangedFiles) | Set-Content -LiteralPath $postSnapshotChangedFilesPath -Encoding utf8
+        $arguments += @("-PostSnapshotChangedFilesPath", $postSnapshotChangedFilesPath)
+    }
+    if (-not [string]::IsNullOrWhiteSpace($AttestationPath)) { $arguments += @("-AttestationPath", $AttestationPath) }
+    try {
+        $json = & powershell @arguments
+        if ($LASTEXITCODE -ne 0) { throw "ci-validation-plan.ps1 failed unexpectedly. $json" }
+        return ($json | ConvertFrom-Json)
+    }
+    finally {
+        if (-not [string]::IsNullOrWhiteSpace($changedFilesPath)) { Remove-Item -LiteralPath $changedFilesPath -Force -ErrorAction SilentlyContinue }
+        if (-not [string]::IsNullOrWhiteSpace($postSnapshotChangedFilesPath)) { Remove-Item -LiteralPath $postSnapshotChangedFilesPath -Force -ErrorAction SilentlyContinue }
+    }
+}
+
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("opsxj-ci-pr-validation-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 
@@ -148,14 +203,82 @@ try {
     $manifestDecision = Invoke-Decision -MetadataPath $missingPath -ChangedFiles @("openspec/changes/scrum-372/build-manifest.json") -RangeAvailable $true
     Assert-Equals -Actual ([string]$manifestDecision.effective_validation_mode) -Expected "full_reconstruct" -Message "A manifest change must force complete reconstruction."
 
+    $planManifestPath = Join-Path $tempRoot "build-manifest.json"
+    $fixtureManifestPath = Join-Path $PSScriptRoot "fixtures/multirepo-contracts/build-manifest.valid.json"
+    ((Get-Content -LiteralPath $fixtureManifestPath -Raw) -replace "https://example.invalid/", "https://github.com/miguelurueta/") | Set-Content -LiteralPath $planManifestPath -Encoding utf8
+    $baseSha = "a" * 40
+    $headSha = "b" * 40
+    $newUnit = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Tools/jira-open/ci-pr-validation.ps1")
+    Assert-Equals -Actual ([string]$newUnit.status) -Expected "ready" -Message "OPSXJ functional change must produce a plan."
+    Assert-Equals -Actual ([string]$newUnit.decision) -Expected "validate_new_unit" -Message "Functional change must require remote validation."
+    Assert-Equals -Actual ((@($newUnit.profiles) -join ",")) -Expected "opsxj" -Message "OPSXJ profile was not selected."
+    Assert-Equals -Actual ((@($newUnit.requiredChecks) -join ",")) -Expected "opsxj-tests" -Message "OPSXJ required check mismatch."
+
+    $wrapperChangedFilesPath = Join-Path $tempRoot "wrapper-changed-files.txt"
+    $wrapperGithubOutputPath = Join-Path $tempRoot "wrapper-github-output.txt"
+    Set-Content -LiteralPath $wrapperChangedFilesPath -Value "Tools/jira-open/ci-pr-validation.ps1" -NoNewline
+    $wrapperScriptPath = Join-Path $PSScriptRoot "ci-pr-validation.ps1"
+    $wrapperOutput = & powershell -NoProfile -ExecutionPolicy Bypass -File $wrapperScriptPath -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFilesPath $wrapperChangedFilesPath -Output github -GithubOutputPath $wrapperGithubOutputPath 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "Plan compatibility wrapper failed: $($wrapperOutput -join ' ')" }
+    $wrapperGithubOutput = Get-Content -LiteralPath $wrapperGithubOutputPath -Raw
+    Assert-Contains -Value $wrapperGithubOutput -Expected "plan_base64="
+    Assert-Contains -Value $wrapperGithubOutput -Expected "validation_unit_id=$($newUnit.validationUnitId)"
+
+    $attestationPath = Join-Path $tempRoot "validation-attestation.json"
+    [ordered]@{
+        schemaVersion = 1
+        origin = "remote"
+        validationUnitId = [string]$newUnit.validationUnitId
+        functionalSha = [string]$newUnit.functionalSha
+        manifestDigest = [string]$newUnit.manifestDigest
+        profiles = @($newUnit.profiles)
+        runId = "fixture-run-386"
+        conclusion = "success"
+        snapshotHeadSha = $baseSha
+        materializedHeads = @([ordered]@{ repo = "DocuArchiCore"; sha = [string]$newUnit.functionalSha })
+    } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $attestationPath -Encoding utf8
+    $reusedUnit = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Tools/jira-open/ci-pr-validation.ps1") -PostSnapshotChangedFiles @("Docs/Architecture/evidence.md") -AttestationPath $attestationPath
+    Assert-Equals -Actual ([string]$reusedUnit.decision) -Expected "reuse_attestation" -Message "Allowlisted evidence with matching remote attestation must reuse the unit."
+    Assert-Equals -Actual ([bool]$reusedUnit.requiresHeavyValidation) -Expected $false -Message "Reused evidence must not schedule a redundant heavy validation."
+
+    $docsWithoutEvidence = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Docs/Architecture/new-evidence.md")
+    Assert-Equals -Actual ([string]$docsWithoutEvidence.status) -Expected "blocked" -Message "Documentation without an attestation must be visibly blocked."
+    Assert-Equals -Actual ([string]$docsWithoutEvidence.failureCode) -Expected "OPSXJ_PLAN_ATTESTATION_REQUIRED" -Message "Missing attestation error mismatch."
+
+    $laterFunctionalChange = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Tools/jira-open/ci-pr-validation.ps1", "MiApp.Services/Service.cs") -PostSnapshotChangedFiles @("MiApp.Services/Service.cs") -AttestationPath $attestationPath
+    Assert-Equals -Actual ([string]$laterFunctionalChange.decision) -Expected "validate_new_unit" -Message "A later functional change must create a new validation unit."
+    if ([string]$laterFunctionalChange.validationUnitId -eq [string]$newUnit.validationUnitId) { throw "Later functional change reused the previous validation unit." }
+
+    $missingPrSha = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha "" -HeadSha $headSha -ChangedFiles @("Tools/jira-open/ci-pr-validation.ps1")
+    Assert-Equals -Actual ([string]$missingPrSha.failureCode) -Expected "OPSXJ_PLAN_SHA_UNVERIFIABLE" -Message "Missing PR SHA must not fall back to a green result."
+
+    $profileUnion = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -EventName "push" -ChangedFiles @("DocuArchiCore.csproj", "Tools/jira-open/ci-pr-validation.ps1", "Tools/e2e-agent/test/example.test.js")
+    Assert-Equals -Actual ((@($profileUnion.profiles) -join ",")) -Expected "backend,e2e-node,opsxj" -Message "Profile union mismatch."
+
     $workflowPath = Join-Path $PSScriptRoot "../../.github/workflows/multirepo-backend-build.yml"
     $workflowText = Get-Content -LiteralPath $workflowPath -Raw
     Assert-Contains -Value $workflowText -Expected "github.repository"
     Assert-Contains -Value $workflowText -Expected "github.event.pull_request.number || github.ref"
     Assert-Contains -Value $workflowText -Expected "ci-summary:"
     Assert-Contains -Value $workflowText -Expected "OPSXJ CI flow summary"
+    Assert-Contains -Value $workflowText -Expected "github.event.pull_request.base.sha"
+    Assert-Contains -Value $workflowText -Expected "github.event.pull_request.head.sha"
+    Assert-Contains -Value $workflowText -Expected "validation-gate:"
+    Assert-Contains -Value $workflowText -Expected "plan_base64"
+    Assert-NotContains -Value $workflowText -Unexpected "github.event.before"
+    $reusablePath = Join-Path $PSScriptRoot "../../.github/workflows/reusable-multirepo-backend-build.yml"
+    $reusableText = Get-Content -LiteralPath $reusablePath -Raw
+    Assert-Contains -Value $reusableText -Expected "multirepo-heavy-"
+    Assert-Contains -Value $reusableText -Expected "validation-attestation.json"
+    Assert-Contains -Value $reusableText -Expected 'origin = "remote"'
+    Assert-Contains -Value $reusableText -Expected "workspace_root=`$integrationWorkspace"
+    Assert-Contains -Value $reusableText -Expected "steps.plan.outputs.workspace_root"
+    Assert-Contains -Value $reusableText -Expected "@fission-ai/openspec@1.7.0"
+    Assert-Contains -Value $reusableText -Expected "openspec.cmd --version"
+    Assert-Contains -Value $reusableText -Expected "-File Tools/jira-open/ci-validate.ps1"
+    Assert-NotContains -Value $reusableText -Unexpected '-WorkspaceRoot "${{ github.workspace }}"'
 
-    Write-Output "PASS: ci-pr-validation metadata decision rules."
+    Write-Output "PASS: ci-pr-validation immutable plan and attestation rules."
 }
 finally {
     Remove-Item -LiteralPath $tempRoot -Recurse -Force -ErrorAction SilentlyContinue

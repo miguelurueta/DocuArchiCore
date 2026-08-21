@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-386-plan-ci-atestacion",
+  "issueKey": "SCRUM-386",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-21T14:39:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "2be2c04bea01d23eb55613532c0f530194165c07",
+  "status": "passed",
+  "scope": {
+    "kind": "opsxj_ci_tooling",
+    "repositoriesChanged": [
+      "DocuArchiCore"
+    ],
+    "publicHttpContractChanged": false,
+    "apiOrDiChanged": false,
+    "persistenceChanged": false
+  },
+  "findings": [],
+  "risksReviewed": [
+    "Los pull requests calculan el diff con sus SHA explicitos de base y head; los rangos ambiguos quedan bloqueados.",
+    "El manifiesto activo fija el commit funcional y los SHA de los siete repositorios requeridos antes de que CI reconstruya el workspace.",
+    "La identidad de la unidad incorpora SHA funcional, digest del manifiesto, topologia, union de perfiles y version del clasificador.",
+    "La reutilizacion exige una atestacion remota exitosa, compatible y evidencia posterior allowlisted; no hay verde artificial.",
+    "Los grupos de concurrencia separan gate ligero por PR/ref y validacion pesada por validationUnitId.",
+    "La reconstruccion se materializa en un directorio temporal dedicado por intento, calculado despues de asignar el runner; todos los perfiles seleccionados consumen ese snapshot y no el checkout fuente.",
+    "El perfil OPSXJ instala de forma versionada su CLI OpenSpec y publica su binario en PATH antes de validar el snapshot.",
+    "Los fixtures OPSXJ aislan el contexto de eventos de GitHub para que sus repositorios temporales no dependan de un remoto inexistente.",
+    "El preflight se ejecuta directamente y persiste JSON puro, de modo que la atestacion remota no depende de la salida decorativa de npm.",
+    "Los artifacts y reportes no contienen tokens, credenciales, rutas locales ni errores crudos."
+  ],
+  "evidence": {
+    "tests": [
+      "dotnet build DocuArchiCore.sln --configuration Release --no-restore (PASS, warnings heredadas)",
+      "dotnet test DocuArchiCore.sln --configuration Release --no-build (PASS)",
+      "npm.cmd --prefix Tools/e2e-agent test (PASS: 107 local, 68 live skipped)",
+      "npm.cmd --prefix Tools/jira-open run opsxj:test-ci-pr-validation (PASS)",
+      "test-opsxj-tooling-governance-guard.ps1 con GITHUB_EVENT_NAME=pull_request (PASS)",
+      "npm.cmd --prefix Tools/jira-open run opsxj:test-multirepo-contracts (PASS)",
+      "npm.cmd --prefix Tools/jira-open run opsxj:test-ci-validate (PASS)",
+      "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- SCRUM-386 (PASS)"
+    ],
+    "openspec": "openspec.cmd validate scrum-386-plan-ci-atestacion --strict (PASS)",
+    "documentation": "Docs/Architecture/Opsxj/Core/SCRUM-386-plan-ci-atestacion/"
+  },
+  "requiredE2E": false,
+  "e2eEvidence": "No se modifica API, frontend, persistencia, seguridad ni flujo de negocio. Se ejecuto la suite Node local; los escenarios live permanecieron omitidos por no estar en alcance."
+}

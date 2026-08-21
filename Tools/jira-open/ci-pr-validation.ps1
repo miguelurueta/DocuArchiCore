@@ -6,6 +6,12 @@ param(
     [string[]]$ChangedFiles = @(),
     [string]$ChangedFilesPath = "",
     [string]$RangeAvailable = "",
+    [string]$ManifestPath = "",
+    [string]$BaseSha = "",
+    [string]$HeadSha = "",
+    [string[]]$PostSnapshotChangedFiles = @(),
+    [string]$PostSnapshotChangedFilesPath = "",
+    [string]$AttestationPath = "",
     [string]$Output = "json",
     [string]$GithubOutputPath = $env:GITHUB_OUTPUT
 )
@@ -208,6 +214,30 @@ function Get-ValidationDecision {
         incoming_range_reliable = [bool]$incoming.rangeReliable
         changed_files = @($incoming.files)
     }
+}
+
+if (-not [string]::IsNullOrWhiteSpace($ManifestPath)) {
+    $planScript = Join-Path $PSScriptRoot "ci-validation-plan.ps1"
+    $planEventName = if ([string]::IsNullOrWhiteSpace($EventName)) { "pull_request" } else { $EventName }
+    $arguments = @(
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-File", $planScript,
+        "-ManifestPath", $ManifestPath,
+        "-BaseSha", $BaseSha,
+        "-HeadSha", $HeadSha,
+        "-EventName", $planEventName,
+        "-Output", $Output
+    )
+    if (@($ChangedFiles).Count -gt 0) { $arguments += @("-FullChangedFiles", @($ChangedFiles)) }
+    if (-not [string]::IsNullOrWhiteSpace($ChangedFilesPath)) { $arguments += @("-FullChangedFilesPath", $ChangedFilesPath) }
+    if (@($PostSnapshotChangedFiles).Count -gt 0) { $arguments += @("-PostSnapshotChangedFiles", @($PostSnapshotChangedFiles)) }
+    if (-not [string]::IsNullOrWhiteSpace($PostSnapshotChangedFilesPath)) { $arguments += @("-PostSnapshotChangedFilesPath", $PostSnapshotChangedFilesPath) }
+    if (-not [string]::IsNullOrWhiteSpace($AttestationPath)) { $arguments += @("-AttestationPath", $AttestationPath) }
+    if ($Output -eq "github") { $arguments += @("-GithubOutputPath", $GithubOutputPath) }
+
+    & powershell @arguments
+    exit $LASTEXITCODE
 }
 
 $decision = Get-ValidationDecision -MetadataPath $MetadataPath -EventName $EventName -RefName $RefName -ChangedRepo $ChangedRepo

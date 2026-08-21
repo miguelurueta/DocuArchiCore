@@ -8,20 +8,16 @@ on:
     branches:
       - main
   workflow_dispatch:
-    inputs:
-      run_tests:
-        description: Run .NET tests after build.
-        required: false
-        type: boolean
-        default: false
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
-  # The repository and pull-request number make this cancellation domain
-  # precise: a new commit supersedes only its own PR, never another PR.
-  group: multirepo-backend-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
+  # This is the lightweight required gate. Heavy work has its own immutable
+  # validation-unit group in the reusable workflow and is never cancelled by
+  # a later documentation/evidence event.
+  group: multirepo-gate-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
@@ -30,79 +26,176 @@ env:
   NUGET_XMLDOC_MODE: skip
 
 jobs:
-  detect-changes:
-    name: Detect incoming validation mode
+  detect-plan:
+    name: Detect immutable validation plan
     runs-on: ubuntu-latest
     outputs:
-      validation_mode: ${{ steps.classify.outputs.validation_mode }}
-      reason: ${{ steps.classify.outputs.reason }}
-      manifest_path: ${{ steps.classify.outputs.manifest_path }}
-      started_at: ${{ steps.classify.outputs.started_at }}
+      plan_base64: ${{ steps.plan.outputs.plan_base64 }}
+      status: ${{ steps.plan.outputs.status }}
+      decision: ${{ steps.plan.outputs.decision }}
+      reason: ${{ steps.plan.outputs.reason }}
+      failure_code: ${{ steps.plan.outputs.failure_code }}
+      validation_unit_id: ${{ steps.plan.outputs.validation_unit_id }}
+      requires_heavy_validation: ${{ steps.plan.outputs.requires_heavy_validation }}
+      reused_remote_attestation: ${{ steps.plan.outputs.reused_remote_attestation }}
+      manifest_path: ${{ steps.event.outputs.manifest_path }}
+      changed_ref: ${{ steps.event.outputs.head_sha }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Classify incoming commit range
-        id: classify
+      - name: Resolve explicit event SHAs and changed paths
+        id: event
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_HEAD_SHA: ${{ github.sha }}
         run: |
-          after="${{ github.event.pull_request.head.sha || github.sha }}"
-          before="${{ github.event.before }}"
-          range_available=false
-          changed_files_path="$RUNNER_TEMP/incoming-changed-files.txt"
+          set -euo pipefail
+          base_sha=""
+          head_sha=""
+          changed_files_path="$RUNNER_TEMP/full-pr-or-push-diff.txt"
           : > "$changed_files_path"
 
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            range_available=false
-          elif [[ "$before" =~ ^[0-9a-f]{40}$ && ! "$before" =~ ^0+$ && "$after" =~ ^[0-9a-f]{40}$ ]]; then
-            if git cat-file -e "${before}^{commit}" 2>/dev/null && git cat-file -e "${after}^{commit}" 2>/dev/null; then
-              git diff --name-only "$before" "$after" > "$changed_files_path"
-              range_available=true
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            # A PR always uses its explicit base/head payload fields.
+            base_sha="$PR_BASE_SHA"
+            head_sha="$PR_HEAD_SHA"
+          elif [[ "$EVENT_NAME" == "push" ]]; then
+            base_sha="$(jq -r '.before // empty' "$GITHUB_EVENT_PATH")"
+            head_sha="$PUSH_HEAD_SHA"
+          fi
+
+          if [[ "$base_sha" =~ ^[0-9a-f]{40}$ && "$head_sha" =~ ^[0-9a-f]{40}$ ]] && \
+             git cat-file -e "${base_sha}^{commit}" 2>/dev/null && \
+             git cat-file -e "${head_sha}^{commit}" 2>/dev/null; then
+            git diff --name-only "$base_sha" "$head_sha" > "$changed_files_path"
+          fi
+
+          manifest_path="$(find openspec/changes -path '*/build-manifest.json' -not -path '*/archive/*' -print | head -n 1 || true)"
+          manifest_path="${manifest_path#./}"
+          printf 'base_sha=%s\n' "$base_sha" >> "$GITHUB_OUTPUT"
+          printf 'head_sha=%s\n' "$head_sha" >> "$GITHUB_OUTPUT"
+          printf 'changed_files_path=%s\n' "$changed_files_path" >> "$GITHUB_OUTPUT"
+          printf 'manifest_path=%s\n' "$manifest_path" >> "$GITHUB_OUTPUT"
+          printf 'Event: %s; base: %s; head: %s\n' "$EVENT_NAME" "$base_sha" "$head_sha"
+          cat "$changed_files_path"
+
+      - name: Create plan and locate a compatible remote attestation
+        id: plan
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ steps.event.outputs.base_sha }}
+          HEAD_SHA: ${{ steps.event.outputs.head_sha }}
+          CHANGED_FILES_PATH: ${{ steps.event.outputs.changed_files_path }}
+          MANIFEST_PATH: ${{ steps.event.outputs.manifest_path }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          initial_plan="$RUNNER_TEMP/validation-plan-initial.json"
+          final_plan="$RUNNER_TEMP/validation-plan.json"
+          attestation_dir="$RUNNER_TEMP/compatible-attestation"
+          attestation_path=""
+          post_snapshot_path="$RUNNER_TEMP/post-snapshot-diff.txt"
+          : > "$post_snapshot_path"
+
+          pwsh Tools/jira-open/ci-validation-plan.ps1 \
+            -ManifestPath "$MANIFEST_PATH" \
+            -BaseSha "$BASE_SHA" \
+            -HeadSha "$HEAD_SHA" \
+            -EventName "$EVENT_NAME" \
+            -FullChangedFilesPath "$CHANGED_FILES_PATH" \
+            -Output json > "$initial_plan"
+
+          validation_unit_id="$(jq -r '.validationUnitId // empty' "$initial_plan")"
+          if [[ -n "$validation_unit_id" ]]; then
+            artifact_name="validation-attestation-${validation_unit_id#sha256:}"
+            artifact_id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=${artifact_name}&per_page=1" --jq '.artifacts | map(select(.expired == false)) | first.id // empty' 2>/dev/null || true)"
+            if [[ -n "$artifact_id" ]]; then
+              mkdir -p "$attestation_dir"
+              gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" > "$attestation_dir/attestation.zip"
+              unzip -q "$attestation_dir/attestation.zip" -d "$attestation_dir"
+              attestation_path="$(find "$attestation_dir" -name validation-attestation.json -print -quit || true)"
+              snapshot_head="$(jq -r '.snapshotHeadSha // empty' "$attestation_path")"
+              if [[ "$snapshot_head" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "${snapshot_head}^{commit}" 2>/dev/null; then
+                git diff --name-only "$snapshot_head" "$HEAD_SHA" > "$post_snapshot_path"
+              fi
             fi
           fi
 
-          decision="$(pwsh Tools/jira-open/ci-pr-validation.ps1 \
-            -MetadataPath .opsxj/pr-validation.json \
-            -ChangedFilesPath "$changed_files_path" \
-            -RangeAvailable "$range_available" \
-            -EventName "${{ github.event_name }}" \
-            -RefName "${{ github.ref_name }}" \
-            -ChangedRepo DocuArchiCore \
-            -Output json)"
-          validation_mode="$(printf '%s' "$decision" | jq -r '.effective_validation_mode')"
-          reason="$(printf '%s' "$decision" | jq -r '.reason')"
-          manifest_path="$(grep -E '^openspec/changes/[^/]+/build-manifest\.json$' "$changed_files_path" | head -n 1 || true)"
+          plan_args=(
+            -ManifestPath "$MANIFEST_PATH"
+            -BaseSha "$BASE_SHA"
+            -HeadSha "$HEAD_SHA"
+            -EventName "$EVENT_NAME"
+            -FullChangedFilesPath "$CHANGED_FILES_PATH"
+            -PostSnapshotChangedFilesPath "$post_snapshot_path"
+            -Output json
+          )
+          if [[ -n "$attestation_path" ]]; then
+            plan_args+=( -AttestationPath "$attestation_path" )
+          fi
+          pwsh Tools/jira-open/ci-validation-plan.ps1 "${plan_args[@]}" > "$final_plan"
 
-          echo "validation_mode=$validation_mode" >> "$GITHUB_OUTPUT"
-          echo "reason=$reason" >> "$GITHUB_OUTPUT"
-          echo "manifest_path=$manifest_path" >> "$GITHUB_OUTPUT"
-          echo "started_at=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_OUTPUT"
-          printf 'Incoming range reliable: %s\n' "$range_available"
-          printf 'Validation mode: %s (%s)\n' "$validation_mode" "$reason"
-          cat "$changed_files_path"
+          plan_base64="$(base64 -w 0 "$final_plan")"
+          {
+            echo "plan_base64=$plan_base64"
+            echo "status=$(jq -r '.status' "$final_plan")"
+            echo "decision=$(jq -r '.decision' "$final_plan")"
+            echo "reason=$(jq -r '.reason' "$final_plan")"
+            echo "failure_code=$(jq -r '.failureCode' "$final_plan")"
+            echo "validation_unit_id=$(jq -r '.validationUnitId' "$final_plan")"
+            echo "requires_heavy_validation=$(jq -r '.requiresHeavyValidation' "$final_plan")"
+            echo "reused_remote_attestation=$(jq -r '.reusedRemoteAttestation' "$final_plan")"
+          } >> "$GITHUB_OUTPUT"
+          jq . "$final_plan"
+
+  validation-gate:
+    name: Immutable validation gate
+    needs: detect-plan
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report plan decision
+        shell: bash
+        run: |
+          {
+            echo "## Immutable validation gate"
+            echo
+            echo "| Field | Value |"
+            echo "|---|---|"
+            echo "| Status | ${{ needs.detect-plan.outputs.status }} |"
+            echo "| Decision | ${{ needs.detect-plan.outputs.decision }} |"
+            echo "| Reason | ${{ needs.detect-plan.outputs.reason }} |"
+            echo "| Unit | ${{ needs.detect-plan.outputs.validation_unit_id }} |"
+            echo "| Reused attestation | ${{ needs.detect-plan.outputs.reused_remote_attestation }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          test "${{ needs.detect-plan.outputs.status }}" = "ready"
 
   multirepo-build:
-    needs: detect-changes
-    # The required workflow is always created. Documentation-only commits leave
-    # this job visibly skipped rather than using path filters that leave a
-    # required check pending.
-    if: needs.detect-changes.outputs.validation_mode != 'docs_only'
+    name: Validate immutable unit
+    needs: detect-plan
+    if: needs.detect-plan.outputs.status == 'ready' && needs.detect-plan.outputs.requires_heavy_validation == 'true'
     uses: ./.github/workflows/reusable-multirepo-backend-build.yml
     with:
       changed_repo: DocuArchiCore
-      changed_ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      validation_mode: ${{ needs.detect-changes.outputs.validation_mode }}
-      manifest_path: ${{ needs.detect-changes.outputs.manifest_path }}
-      run_tests: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests || false }}
+      changed_ref: ${{ needs.detect-plan.outputs.changed_ref }}
+      manifest_path: ${{ needs.detect-plan.outputs.manifest_path }}
+      validation_plan_base64: ${{ needs.detect-plan.outputs.plan_base64 }}
+      validation_unit_id: ${{ needs.detect-plan.outputs.validation_unit_id }}
     secrets:
       MULTIREPO_READ_TOKEN: ${{ secrets.MULTIREPO_READ_TOKEN }}
 
   ci-summary:
     name: CI flow summary
     needs:
-      - detect-changes
+      - detect-plan
+      - validation-gate
       - multirepo-build
     if: always()
     runs-on: ubuntu-latest
@@ -110,19 +203,16 @@ jobs:
       - name: Publish validation summary
         shell: bash
         run: |
-          conclusion="${{ needs.multirepo-build.result }}"
-          if [[ "$conclusion" == "skipped" && "${{ needs.detect-changes.outputs.validation_mode }}" == "docs_only" ]]; then
-            conclusion="success"
-          fi
           {
             echo "## OPSXJ CI flow summary"
             echo
             echo "| Field | Value |"
             echo "|---|---|"
             echo "| Run ID | ${{ github.run_id }} |"
-            echo "| SHA | ${{ github.event.pull_request.head.sha || github.sha }} |"
-            echo "| Started | ${{ needs.detect-changes.outputs.started_at }} |"
-            echo "| Reported | $(date -u +'%Y-%m-%dT%H:%M:%SZ') |"
-            echo "| Validation mode | ${{ needs.detect-changes.outputs.validation_mode }} |"
-            echo "| Conclusion | $conclusion |"
+            echo "| SHA | ${{ needs.detect-plan.outputs.changed_ref }} |"
+            echo "| Plan status | ${{ needs.detect-plan.outputs.status }} |"
+            echo "| Decision | ${{ needs.detect-plan.outputs.decision }} |"
+            echo "| Validation unit | ${{ needs.detect-plan.outputs.validation_unit_id }} |"
+            echo "| Heavy validation | ${{ needs.multirepo-build.result }} |"
+            echo "| Gate | ${{ needs.validation-gate.result }} |"
           } >> "$GITHUB_STEP_SUMMARY"
