@@ -128,7 +128,9 @@ jobs:
         working-directory: DocuArchiCore
         shell: pwsh
         run: |
-          & npm.cmd --prefix Tools/jira-open run opsxj:ci:validate -- `
+          # Invoke the script directly: npm's banner would make the persisted
+          # preflight report invalid JSON for the attestation step.
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/ci-validate.ps1 `
             -ManifestPath "${{ inputs.manifest_path }}" `
             -ValidationPlanPath "Tools/jira-open/.opsxj/reports/validation-plan.json" `
             -WorkspaceRoot "${{ steps.plan.outputs.workspace_root }}" `

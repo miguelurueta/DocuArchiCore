@@ -275,6 +275,7 @@ try {
     Assert-Contains -Value $reusableText -Expected "steps.plan.outputs.workspace_root"
     Assert-Contains -Value $reusableText -Expected "@fission-ai/openspec@1.7.0"
     Assert-Contains -Value $reusableText -Expected "openspec.cmd --version"
+    Assert-Contains -Value $reusableText -Expected "-File Tools/jira-open/ci-validate.ps1"
     Assert-NotContains -Value $reusableText -Unexpected '-WorkspaceRoot "${{ github.workspace }}"'
 
     Write-Output "PASS: ci-pr-validation immutable plan and attestation rules."
