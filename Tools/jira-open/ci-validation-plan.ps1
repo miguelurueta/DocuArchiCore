@@ -221,16 +221,11 @@ if ($attestationCompatible -and (Test-PostSnapshotAllowlist $postPaths)) {
     exit 0
 }
 
-if (-not $hasFunctionalProfile) {
-    Write-Plan (New-BlockedPlan -Reason "compatible_remote_attestation_required" -FailureCode "OPSXJ_PLAN_ATTESTATION_REQUIRED" -ChangedPaths $fullPaths -PostPaths $postPaths)
-    exit 0
-}
-
 $plan = [ordered]@{
     schemaVersion = 1
     status = "ready"
     decision = "validate_new_unit"
-    reason = "functional_snapshot_requires_remote_attestation"
+    reason = if ($hasFunctionalProfile) { "functional_snapshot_requires_remote_attestation" } else { "documentation_snapshot_requires_remote_attestation" }
     failureCode = ""
     classifierVersion = $classifierVersion
     eventName = $EventName

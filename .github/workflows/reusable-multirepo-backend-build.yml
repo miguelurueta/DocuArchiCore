@@ -159,7 +159,9 @@ jobs:
 
       - name: Run documentation structure profile
         if: contains(steps.plan.outputs.profiles, 'docs')
-        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
+        # Documentation is intentionally validated at the submitted head,
+        # while executable profiles consume the immutable materialization.
+        working-directory: DocuArchiCore
         shell: pwsh
         run: |
           if (-not (Test-Path "Docs") -or -not (Test-Path "openspec")) {

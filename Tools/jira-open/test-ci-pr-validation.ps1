@@ -242,8 +242,11 @@ try {
     Assert-Equals -Actual ([bool]$reusedUnit.requiresHeavyValidation) -Expected $false -Message "Reused evidence must not schedule a redundant heavy validation."
 
     $docsWithoutEvidence = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Docs/Architecture/new-evidence.md")
-    Assert-Equals -Actual ([string]$docsWithoutEvidence.status) -Expected "blocked" -Message "Documentation without an attestation must be visibly blocked."
-    Assert-Equals -Actual ([string]$docsWithoutEvidence.failureCode) -Expected "OPSXJ_PLAN_ATTESTATION_REQUIRED" -Message "Missing attestation error mismatch."
+    Assert-Equals -Actual ([string]$docsWithoutEvidence.status) -Expected "ready" -Message "Documentation without an attestation must schedule its own visible validation."
+    Assert-Equals -Actual ([string]$docsWithoutEvidence.decision) -Expected "validate_new_unit" -Message "Documentation without an attestation must validate a new unit."
+    Assert-Equals -Actual ((@($docsWithoutEvidence.profiles) -join ",")) -Expected "docs" -Message "Documentation-only validation must select the docs profile."
+    Assert-Equals -Actual ((@($docsWithoutEvidence.requiredChecks) -join ",")) -Expected "docs-structure" -Message "Documentation-only validation must expose its required check."
+    Assert-Equals -Actual ([bool]$docsWithoutEvidence.requiresHeavyValidation) -Expected $true -Message "Documentation without reusable evidence must not skip validation."
 
     $laterFunctionalChange = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Tools/jira-open/ci-pr-validation.ps1", "MiApp.Services/Service.cs") -PostSnapshotChangedFiles @("MiApp.Services/Service.cs") -AttestationPath $attestationPath
     Assert-Equals -Actual ([string]$laterFunctionalChange.decision) -Expected "validate_new_unit" -Message "A later functional change must create a new validation unit."
@@ -265,6 +268,7 @@ try {
     Assert-Contains -Value $workflowText -Expected "github.event.pull_request.head.sha"
     Assert-Contains -Value $workflowText -Expected "validation-gate:"
     Assert-Contains -Value $workflowText -Expected "plan_base64"
+    Assert-Contains -Value $workflowText -Expected "openspec/changes/archive"
     Assert-NotContains -Value $workflowText -Unexpected "github.event.before"
     $reusablePath = Join-Path $PSScriptRoot "../../.github/workflows/reusable-multirepo-backend-build.yml"
     $reusableText = Get-Content -LiteralPath $reusablePath -Raw
@@ -276,6 +280,7 @@ try {
     Assert-Contains -Value $reusableText -Expected "@fission-ai/openspec@1.7.0"
     Assert-Contains -Value $reusableText -Expected "openspec.cmd --version"
     Assert-Contains -Value $reusableText -Expected "-File Tools/jira-open/ci-validate.ps1"
+    Assert-Contains -Value $reusableText -Expected "Documentation is intentionally validated at the submitted head"
     Assert-NotContains -Value $reusableText -Unexpected '-WorkspaceRoot "${{ github.workspace }}"'
 
     Write-Output "PASS: ci-pr-validation immutable plan and attestation rules."

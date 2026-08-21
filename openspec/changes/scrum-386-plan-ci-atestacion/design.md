@@ -51,7 +51,7 @@ Generar un `validation-plan` normalizado con base/head del PR, `functionalSha`, 
 - Para PR, obtener explícitamente `base.sha` y `head.sha`; no depender de un campo inexistente o ambiguo. Si no puede determinarse el cambio entrante, evaluar el PR completo y consultar atestaciones compatibles antes de decidir costo.
 - Determinar el snapshot funcional mediante manifiesto y diff completo PR; cambios posteriores sólo pueden reutilizarlo si pertenecen a la allowlist.
 - `.cs`, `.csproj`, `.sln`, props/targets, NuGet, lock, manifest, solución, reconstrucción y workflow de build invalidan la unidad previa.
-- `Tools/jira-open/**` exige perfil OPSXJ; `Tools/e2e-agent/**` exige Node; documentación, evidencia y archive permitido sólo pueden ser livianos si existe atestación compatible.
+- `Tools/jira-open/**` exige perfil OPSXJ; `Tools/e2e-agent/**` exige Node; documentación, evidencia y archive permitido reutilizan una atestación compatible o ejecutan una unidad aislada de perfil `docs`.
 - Rango ausente, manifiesto ambiguo, SHA inexistente o clasificación insuficiente nunca producen un verde artificial: la unidad queda bloqueada o exige validación explícita.
 
 ## Atestación remota
@@ -61,7 +61,7 @@ Tras una validación CI exitosa publicar un artefacto JSON inmutable conforme al
 ## Workflows
 
 - El detector y el futuro gate se crean para todo PR; no usar filtros `paths` que dejen checks requeridos pendientes.
-- La validación pesada se ejecuta sólo para una unidad funcional sin atestación compatible.
+- La validación pesada se ejecuta para una unidad funcional sin atestación compatible y para una unidad documental aislada que aún no tenga evidencia remota; ésta ejecuta únicamente el perfil `docs`.
 - Los jobs invocan el mismo perfil canónico del Prompt 13 y reconstruyen por manifiesto.
 - La concurrencia pesada se agrupa por `validationUnitId`; los commits documentales no cancelan una validación funcional de esa misma unidad.
 - Separar la concurrencia liviana de gate por PR.
@@ -71,7 +71,7 @@ Tras una validación CI exitosa publicar un artefacto JSON inmutable conforme al
 
 - payload de apertura, sincronización, reapertura y push a main con fixtures realistas;
 - archive/evidencia en PR con atestación compatible: detector+gate, sin build;
-- archive/evidencia sin atestación: bloqueo visible, no verde;
+- archive/evidencia sin atestación: unidad `docs` visible, sin verde por omisión;
 - cambio funcional posterior: nueva unidad y nueva atestación;
 - manifest y SHA de satélites exactos en el artefacto remoto;
 - perfiles backend, OPSXJ y Node; unión de perfiles;
@@ -104,6 +104,9 @@ No activar todavía una protección de rama administrativa: reportar su nombre y
   `validation-attestation.json` con `origin=remote`, run ID, comandos,
   conclusión y heads materializados. El artefacto se nombra por unidad y no se
   sobrescribe.
+- D-06 — El detector resuelve un `build-manifest.json` archivado sólo cuando no
+  existe uno activo. La estructura documental se comprueba en el HEAD enviado;
+  los perfiles ejecutables siguen consumiendo el workspace materializado.
 
 ### Scope and non-scope
 
