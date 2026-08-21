@@ -69,6 +69,15 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install OpenSpec CLI
+        shell: pwsh
+        run: |
+          npm.cmd install --global @fission-ai/openspec@1.7.0
+          $npmPrefix = (& npm.cmd prefix --global).Trim()
+          $npmPrefix >> $env:GITHUB_PATH
+          $env:Path = "$npmPrefix;$env:Path"
+          & openspec.cmd --version
+
       - name: Materialize normalized validation plan
         id: plan
         shell: pwsh
