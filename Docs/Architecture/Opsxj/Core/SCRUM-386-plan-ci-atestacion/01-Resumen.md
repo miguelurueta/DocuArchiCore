@@ -20,5 +20,6 @@ contrato de API público.
 ## Resultado
 
 Un PR usa `pull_request.base.sha` y `pull_request.head.sha`; un push verifica
-`before..after`. Datos ambiguos quedan `blocked` y no producen un verde
-documental artificial.
+`before..after`. Datos ambiguos quedan `blocked`; un PR documental sin
+atestación reutilizable ejecuta explícitamente el perfil `docs`, en vez de
+producir un verde documental artificial.

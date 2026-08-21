@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-386",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-21T14:39:00Z",
+  "reviewedAtUtc": "2026-08-21T15:03:22Z",
   "reviewedBy": "Codex",
-  "commitSha": "2be2c04bea01d23eb55613532c0f530194165c07",
+  "commitSha": "b83a1d2b62188a24198a85ecbe2139888ec96e91",
   "status": "passed",
   "scope": {
     "kind": "opsxj_ci_tooling",
@@ -28,6 +28,8 @@
     "El perfil OPSXJ instala de forma versionada su CLI OpenSpec y publica su binario en PATH antes de validar el snapshot.",
     "Los fixtures OPSXJ aislan el contexto de eventos de GitHub para que sus repositorios temporales no dependan de un remoto inexistente.",
     "El preflight se ejecuta directamente y persiste JSON puro, de modo que la atestacion remota no depende de la salida decorativa de npm.",
+    "Un PR documental sin atestacion reutilizable ejecuta una unidad aislada con perfil docs; la estructura documental se verifica en el HEAD entregado y no se omite el gate.",
+    "Un PR de archive resuelve el manifiesto archivado solo si no existe uno activo, manteniendo el digest y los SHA inmutables de la unidad.",
     "Los artifacts y reportes no contienen tokens, credenciales, rutas locales ni errores crudos."
   ],
   "evidence": {

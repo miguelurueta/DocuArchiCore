@@ -62,12 +62,14 @@ attestation is present.
   digest and validation unit
 - **THEN** the plan reuses that unit and schedules only the lightweight gate
 
-#### Scenario: Evidence change has no compatible attestation
+#### Scenario: Documentation change has no compatible attestation
 
-- **WHEN** the post-snapshot paths are allowlisted but no compatible successful
-  remote attestation is available
-- **THEN** the plan is `blocked` and explains that a remote attestation is
-  required
+- **WHEN** a documentation, reconciliation or archive PR has no compatible
+  successful remote attestation
+- **THEN** the plan schedules a new immutable unit with the `docs` profile and
+  a visible `docs-structure` required check
+- **AND** it does not report success until that unit publishes a successful
+  remote attestation
 
 ### Requirement: Profile union and explicit failure policy
 
@@ -84,8 +86,15 @@ MUST remain visible as `blocked`; they MUST NOT be downgraded to `docs_only`.
 #### Scenario: Documentation-only PR has no reusable unit
 
 - **WHEN** a documentation-only PR has no compatible attestation
-- **THEN** the workflow creates a visible blocking result rather than silently
-  skipping the required validation
+- **THEN** the workflow executes an isolated `docs` validation unit rather than
+  silently skipping the required validation
+
+#### Scenario: Archive PR resolves its manifest
+
+- **WHEN** an OpenSpec archive PR has moved its active `build-manifest.json`
+  under `openspec/changes/archive`
+- **THEN** the detector resolves that archived manifest and validates the
+  archive with the same deterministic plan contract
 
 ### Requirement: Remote attestation publication
 

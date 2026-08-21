@@ -77,6 +77,12 @@ jobs:
           fi
 
           manifest_path="$(find openspec/changes -path '*/build-manifest.json' -not -path '*/archive/*' -print | head -n 1 || true)"
+          # An archive PR moves the active change, including its immutable
+          # manifest, below openspec/changes/archive. The archive still needs
+          # the same deterministic unit to validate its documentation profile.
+          if [[ -z "$manifest_path" ]]; then
+            manifest_path="$(find openspec/changes/archive -path '*/build-manifest.json' -print | sort | tail -n 1 || true)"
+          fi
           manifest_path="${manifest_path#./}"
           printf 'base_sha=%s\n' "$base_sha" >> "$GITHUB_OUTPUT"
           printf 'head_sha=%s\n' "$head_sha" >> "$GITHUB_OUTPUT"
