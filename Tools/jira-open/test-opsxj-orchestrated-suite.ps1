@@ -11,6 +11,7 @@ $tests = @(
     "test-opsxj-prompt-review.ps1",
     "test-opsxj-orchestrate-archive-flow.ps1",
     "test-opsxj-tooling-governance-guard.ps1",
+    "test-validation-gate.ps1",
     "test-opsxj-workspace-guard-cli-flow.ps1"
 )
 

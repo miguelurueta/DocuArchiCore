@@ -8,17 +8,23 @@ param(
     [string[]]$PostSnapshotChangedFiles = @(),
     [string]$PostSnapshotChangedFilesPath = "",
     [string]$AttestationPath = "",
+    [switch]$ArchiveEvidence,
     [string]$RepoRoot = "",
     [ValidateSet("json", "github")][string]$Output = "json",
     [string]$GithubOutputPath = $env:GITHUB_OUTPUT
 )
 
 $ErrorActionPreference = "Stop"
-$classifierVersion = "2.0"
+$classifierVersion = "2.1"
 $postSnapshotAllowlist = @(
     "Docs/**",
     "docs/**",
     "openspec/**/validation-evidence.json",
+    "openspec/**/architecture-review.json",
+    "openspec/**/operationalSnapshot.json",
+    "openspec/**/flow-metrics.json",
+    "openspec/**/orchestration-state.json",
+    "openspec/**/sync.md",
     "openspec/changes/archive/**"
 )
 
@@ -64,7 +70,8 @@ function Test-PostSnapshotAllowlist {
         $allowed = $normalized -like "Docs/*" -or
             $normalized -like "docs/*" -or
             $normalized -like "openspec/changes/archive/*" -or
-            $normalized -match "^openspec/.+/validation-evidence\.json$"
+            $normalized -match "^openspec/.+/(validation-evidence|architecture-review|operationalSnapshot|flow-metrics|orchestration-state)\.json$" -or
+            $normalized -match "^openspec/.+/sync\.md$"
         if (-not $allowed) { return $false }
     }
     return $true
@@ -108,6 +115,7 @@ function New-BlockedPlan {
         validationUnitId = ""
         profiles = @()
         requiredChecks = @()
+        materializedHeads = @()
         postSnapshotAllowlist = @($postSnapshotAllowlist)
         changedPaths = @($ChangedPaths)
         postSnapshotChangedPaths = @($PostPaths)
@@ -173,24 +181,58 @@ catch {
 
 $profiles = @(Get-ContractChangeClassification $fullPaths)
 $functionalSha = [string]$manifest.coordinator.sha
+$referencedAttestation = $null
+if ($ArchiveEvidence) {
+    if ([string]::IsNullOrWhiteSpace($AttestationPath) -or -not (Test-Path -LiteralPath $AttestationPath)) {
+        Write-Plan (New-BlockedPlan -Reason "archive_requires_referenced_remote_attestation" -FailureCode "OPSXJ_PLAN_ARCHIVE_ATTESTATION_MISSING" -ChangedPaths $fullPaths -PostPaths $postPaths)
+        exit 0
+    }
+    try {
+        $referencedAttestation = Get-Content -LiteralPath $AttestationPath -Raw | ConvertFrom-Json
+        [void](Assert-ValidationAttestationContract -Attestation $referencedAttestation -ExpectedValidationUnitId "" -RequireGateSchema)
+        if ([string]$referencedAttestation.conclusion -ne "success" -or
+            [string]$referencedAttestation.functionalSha -ne $functionalSha -or
+            [string]$referencedAttestation.manifestDigest -ne [string]$manifestCheck.digest) {
+            throw "OPSXJ_PLAN_ARCHIVE_ATTESTATION_INCOMPATIBLE: archive reference does not match its immutable manifest."
+        }
+        $profiles = @($referencedAttestation.profiles | ForEach-Object { [string]$_ } | Sort-Object -Unique)
+    }
+    catch {
+        $failureCode = if ($_.Exception.Message -match "OPSXJ_[A-Z_]+") { $Matches[0] } else { "OPSXJ_PLAN_ARCHIVE_ATTESTATION_INVALID" }
+        Write-Plan (New-BlockedPlan -Reason "archive_referenced_attestation_invalid" -FailureCode $failureCode -ChangedPaths $fullPaths -PostPaths $postPaths)
+        exit 0
+    }
+}
 $profileIdentity = @($profiles | Sort-Object) -join "+"
 $validationUnitId = Get-ValidationUnitId -FunctionalSha $functionalSha -Manifest $manifest -Profile $profileIdentity -ClassifierVersion $classifierVersion
 $requiredChecks = Get-RequiredChecks $profiles
+$materializedHeads = @(Get-ManifestMaterializedHeads -Manifest $manifest)
 $hasFunctionalProfile = @($profiles | Where-Object { $_ -ne "docs" }).Count -gt 0
 $attestation = $null
 $attestationCompatible = $false
 
 if (-not [string]::IsNullOrWhiteSpace($AttestationPath) -and (Test-Path -LiteralPath $AttestationPath)) {
     try {
-        $attestation = Get-Content -LiteralPath $AttestationPath -Raw | ConvertFrom-Json
-        [void](Assert-ValidationAttestationContract -Attestation $attestation -ExpectedValidationUnitId $validationUnitId)
+        $attestation = if ($null -ne $referencedAttestation) { $referencedAttestation } else { Get-Content -LiteralPath $AttestationPath -Raw | ConvertFrom-Json }
+        [void](Assert-ValidationAttestationContract -Attestation $attestation -ExpectedValidationUnitId $validationUnitId -RequireGateSchema)
+        $attestationProfiles = @($attestation.profiles | ForEach-Object { [string]$_ } | Sort-Object -Unique)
+        $expectedProfiles = @($profiles | ForEach-Object { [string]$_ } | Sort-Object -Unique)
+        $attestationHeads = @($attestation.materializedHeads | ForEach-Object { "{0}:{1}" -f ([string]$_.repo).ToLowerInvariant(), ([string]$_.sha).ToLowerInvariant() } | Sort-Object)
+        $expectedHeads = @($materializedHeads | ForEach-Object { "{0}:{1}" -f ([string]$_.repo).ToLowerInvariant(), ([string]$_.sha).ToLowerInvariant() } | Sort-Object)
         $attestationCompatible = [string]$attestation.conclusion -eq "success" -and
             [string]$attestation.functionalSha -eq $functionalSha -and
-            [string]$attestation.manifestDigest -eq [string]$manifestCheck.digest
+            [string]$attestation.manifestDigest -eq [string]$manifestCheck.digest -and
+            @((Compare-Object -ReferenceObject $expectedProfiles -DifferenceObject $attestationProfiles)).Count -eq 0 -and
+            @((Compare-Object -ReferenceObject $expectedHeads -DifferenceObject $attestationHeads)).Count -eq 0
     }
     catch {
         $attestationCompatible = $false
     }
+}
+
+if (@($postPaths).Count -gt 0 -and -not (Test-PostSnapshotAllowlist $postPaths)) {
+    Write-Plan (New-BlockedPlan -Reason "functional_change_after_attestation_snapshot" -FailureCode "OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED" -ChangedPaths $fullPaths -PostPaths $postPaths)
+    exit 0
 }
 
 if ($attestationCompatible -and (Test-PostSnapshotAllowlist $postPaths)) {
@@ -208,8 +250,9 @@ if ($attestationCompatible -and (Test-PostSnapshotAllowlist $postPaths)) {
         manifestDigest = [string]$manifestCheck.digest
         validationUnitId = $validationUnitId
         profiles = @($profiles)
-        requiredChecks = @("attestation-gate", "docs-structure")
-        attestedRequiredChecks = @(Get-RequiredChecks @($attestation.profiles))
+        requiredChecks = @($requiredChecks)
+        attestedRequiredChecks = @($attestation.requiredChecks)
+        materializedHeads = @($materializedHeads)
         postSnapshotAllowlist = @($postSnapshotAllowlist)
         changedPaths = @($fullPaths)
         postSnapshotChangedPaths = @($postPaths)
@@ -236,6 +279,7 @@ $plan = [ordered]@{
     validationUnitId = $validationUnitId
     profiles = @($profiles)
     requiredChecks = @($requiredChecks)
+    materializedHeads = @($materializedHeads)
     postSnapshotAllowlist = @($postSnapshotAllowlist)
     changedPaths = @($fullPaths)
     postSnapshotChangedPaths = @($postPaths)

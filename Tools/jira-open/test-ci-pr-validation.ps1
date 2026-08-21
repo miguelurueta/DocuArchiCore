@@ -115,7 +115,8 @@ function Invoke-ValidationPlan {
         [string]$EventName = "pull_request",
         [string[]]$ChangedFiles = @(),
         [string[]]$PostSnapshotChangedFiles = @(),
-        [string]$AttestationPath = ""
+        [string]$AttestationPath = "",
+        [switch]$ArchiveEvidence
     )
 
     $scriptPath = Join-Path $PSScriptRoot "ci-validation-plan.ps1"
@@ -140,6 +141,7 @@ function Invoke-ValidationPlan {
         $arguments += @("-PostSnapshotChangedFilesPath", $postSnapshotChangedFilesPath)
     }
     if (-not [string]::IsNullOrWhiteSpace($AttestationPath)) { $arguments += @("-AttestationPath", $AttestationPath) }
+    if ($ArchiveEvidence) { $arguments += "-ArchiveEvidence" }
     try {
         $json = & powershell @arguments
         if ($LASTEXITCODE -ne 0) { throw "ci-validation-plan.ps1 failed unexpectedly. $json" }
@@ -226,20 +228,28 @@ try {
 
     $attestationPath = Join-Path $tempRoot "validation-attestation.json"
     [ordered]@{
-        schemaVersion = 1
+        schemaVersion = 2
         origin = "remote"
         validationUnitId = [string]$newUnit.validationUnitId
         functionalSha = [string]$newUnit.functionalSha
         manifestDigest = [string]$newUnit.manifestDigest
         profiles = @($newUnit.profiles)
+        requiredChecks = @($newUnit.requiredChecks)
+        checkResults = @($newUnit.requiredChecks | ForEach-Object { [ordered]@{ name = [string]$_; conclusion = "success"; applicable = $true } })
         runId = "fixture-run-386"
         conclusion = "success"
         snapshotHeadSha = $baseSha
-        materializedHeads = @([ordered]@{ repo = "DocuArchiCore"; sha = [string]$newUnit.functionalSha })
+        materializedHeads = @($newUnit.materializedHeads)
     } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $attestationPath -Encoding utf8
     $reusedUnit = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Tools/jira-open/ci-pr-validation.ps1") -PostSnapshotChangedFiles @("Docs/Architecture/evidence.md") -AttestationPath $attestationPath
     Assert-Equals -Actual ([string]$reusedUnit.decision) -Expected "reuse_attestation" -Message "Allowlisted evidence with matching remote attestation must reuse the unit."
     Assert-Equals -Actual ([bool]$reusedUnit.requiresHeavyValidation) -Expected $false -Message "Reused evidence must not schedule a redundant heavy validation."
+
+    $archiveReuse = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("openspec/changes/archive/2026-08-21-sample/operationalSnapshot.json", "openspec/changes/archive/2026-08-21-sample/flow-metrics.json") -PostSnapshotChangedFiles @("openspec/changes/archive/2026-08-21-sample/operationalSnapshot.json", "openspec/changes/archive/2026-08-21-sample/flow-metrics.json") -AttestationPath $attestationPath -ArchiveEvidence
+    Assert-Equals -Actual ([string]$archiveReuse.decision) -Expected "reuse_attestation" -Message "Allowlisted archive evidence must reuse its recorded functional unit."
+    Assert-Equals -Actual ([bool]$archiveReuse.requiresHeavyValidation) -Expected $false -Message "Archive evidence must not schedule a heavy reconstruction."
+    $archiveWithoutEvidence = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("openspec/changes/archive/2026-08-21-sample/operationalSnapshot.json") -PostSnapshotChangedFiles @("openspec/changes/archive/2026-08-21-sample/operationalSnapshot.json") -ArchiveEvidence
+    Assert-Equals -Actual ([string]$archiveWithoutEvidence.failureCode) -Expected "OPSXJ_PLAN_ARCHIVE_ATTESTATION_MISSING" -Message "Archive evidence without its recorded remote attestation must block."
 
     $docsWithoutEvidence = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Docs/Architecture/new-evidence.md")
     Assert-Equals -Actual ([string]$docsWithoutEvidence.status) -Expected "ready" -Message "Documentation without an attestation must schedule its own visible validation."
@@ -249,8 +259,8 @@ try {
     Assert-Equals -Actual ([bool]$docsWithoutEvidence.requiresHeavyValidation) -Expected $true -Message "Documentation without reusable evidence must not skip validation."
 
     $laterFunctionalChange = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Tools/jira-open/ci-pr-validation.ps1", "MiApp.Services/Service.cs") -PostSnapshotChangedFiles @("MiApp.Services/Service.cs") -AttestationPath $attestationPath
-    Assert-Equals -Actual ([string]$laterFunctionalChange.decision) -Expected "validate_new_unit" -Message "A later functional change must create a new validation unit."
-    if ([string]$laterFunctionalChange.validationUnitId -eq [string]$newUnit.validationUnitId) { throw "Later functional change reused the previous validation unit." }
+    Assert-Equals -Actual ([string]$laterFunctionalChange.status) -Expected "blocked" -Message "A later functional change must block attestation reuse."
+    Assert-Equals -Actual ([string]$laterFunctionalChange.failureCode) -Expected "OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED" -Message "Later functional change must name the invalidated snapshot."
 
     $missingPrSha = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha "" -HeadSha $headSha -ChangedFiles @("Tools/jira-open/ci-pr-validation.ps1")
     Assert-Equals -Actual ([string]$missingPrSha.failureCode) -Expected "OPSXJ_PLAN_SHA_UNVERIFIABLE" -Message "Missing PR SHA must not fall back to a green result."
@@ -267,6 +277,9 @@ try {
     Assert-Contains -Value $workflowText -Expected "github.event.pull_request.base.sha"
     Assert-Contains -Value $workflowText -Expected "github.event.pull_request.head.sha"
     Assert-Contains -Value $workflowText -Expected "validation-gate:"
+    Assert-Contains -Value $workflowText -Expected "validation-gate.ps1"
+    Assert-Contains -Value $workflowText -Expected "needs.multirepo-build.result"
+    Assert-Contains -Value $workflowText -Expected "ArchiveEvidence"
     Assert-Contains -Value $workflowText -Expected "plan_base64"
     Assert-Contains -Value $workflowText -Expected "openspec/changes/archive"
     Assert-NotContains -Value $workflowText -Unexpected "github.event.before"

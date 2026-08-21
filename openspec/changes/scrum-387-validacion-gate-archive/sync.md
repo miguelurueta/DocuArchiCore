@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-387`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | no | no_code_change | El ajuste local de Swagger no se incorpora en este ticket ni modifica su contrato. | n/a | n/a | n/a | n_a |
+| DocuArchiCore | yes | implementation_required | Gate, workflow, archive, pruebas y documentación del orquestador. | done | https://github.com/miguelurueta/DocuArchiCore/pull/533 | pending | in_progress |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | no | no_code_change | Sin cambio de contrato público. | n/a | n/a | n/a | n_a |
+| MiApp.Services | no | no_code_change | Sin caso de uso o lógica de negocio. | n/a | n/a | n/a | n_a |
+| MiApp.Repository | no | no_code_change | Sin persistencia ni consulta. | n/a | n/a | n/a | n_a |
+| MiApp.Models | no | no_code_change | Sin modelo o tabla. | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 

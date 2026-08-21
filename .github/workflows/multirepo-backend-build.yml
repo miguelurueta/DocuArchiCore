@@ -14,9 +14,9 @@ permissions:
   contents: read
 
 concurrency:
-  # This is the lightweight required gate. Heavy work has its own immutable
-  # validation-unit group in the reusable workflow and is never cancelled by
-  # a later documentation/evidence event.
+  # The gate is intentionally cancellable per PR/ref. Heavy validation uses an
+  # immutable unit group in the reusable workflow and is never cancelled by a
+  # later evidence-only commit.
   group: multirepo-gate-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
@@ -38,6 +38,10 @@ jobs:
       validation_unit_id: ${{ steps.plan.outputs.validation_unit_id }}
       requires_heavy_validation: ${{ steps.plan.outputs.requires_heavy_validation }}
       reused_remote_attestation: ${{ steps.plan.outputs.reused_remote_attestation }}
+      attestation_base64: ${{ steps.plan.outputs.attestation_base64 }}
+      attestation_run_status: ${{ steps.plan.outputs.attestation_run_status }}
+      attestation_run_conclusion: ${{ steps.plan.outputs.attestation_run_conclusion }}
+      attestation_artifact_name: ${{ steps.plan.outputs.attestation_artifact_name }}
       manifest_path: ${{ steps.event.outputs.manifest_path }}
       changed_ref: ${{ steps.event.outputs.head_sha }}
     steps:
@@ -62,7 +66,6 @@ jobs:
           : > "$changed_files_path"
 
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
-            # A PR always uses its explicit base/head payload fields.
             base_sha="$PR_BASE_SHA"
             head_sha="$PR_HEAD_SHA"
           elif [[ "$EVENT_NAME" == "push" ]]; then
@@ -77,9 +80,6 @@ jobs:
           fi
 
           manifest_path="$(find openspec/changes -path '*/build-manifest.json' -not -path '*/archive/*' -print | head -n 1 || true)"
-          # An archive PR moves the active change, including its immutable
-          # manifest, below openspec/changes/archive. The archive still needs
-          # the same deterministic unit to validate its documentation profile.
           if [[ -z "$manifest_path" ]]; then
             manifest_path="$(find openspec/changes/archive -path '*/build-manifest.json' -print | sort | tail -n 1 || true)"
           fi
@@ -107,30 +107,66 @@ jobs:
           final_plan="$RUNNER_TEMP/validation-plan.json"
           attestation_dir="$RUNNER_TEMP/compatible-attestation"
           attestation_path=""
+          attestation_run_id=""
+          attestation_run_status=""
+          attestation_run_conclusion=""
+          archive_evidence="false"
           post_snapshot_path="$RUNNER_TEMP/post-snapshot-diff.txt"
           : > "$post_snapshot_path"
 
-          pwsh Tools/jira-open/ci-validation-plan.ps1 \
-            -ManifestPath "$MANIFEST_PATH" \
-            -BaseSha "$BASE_SHA" \
-            -HeadSha "$HEAD_SHA" \
-            -EventName "$EVENT_NAME" \
-            -FullChangedFilesPath "$CHANGED_FILES_PATH" \
-            -Output json > "$initial_plan"
+          # Archive branches carry only allowlisted OpenSpec evidence. Their
+          # source unit is the successful run recorded by the already-merged
+          # coordinator PR, rather than a new docs-only unit.
+          if [[ "$MANIFEST_PATH" == openspec/changes/archive/* ]]; then
+            archive_evidence="true"
+            archive_state_path="$(dirname "$MANIFEST_PATH")/orchestration-state.json"
+            archive_run_id="$(jq -r '.repos[]? | select(.name == "DocuArchiCore") | .validation.runId // empty' "$archive_state_path" 2>/dev/null | head -n 1 || true)"
+            if [[ -n "$archive_run_id" ]]; then
+              archive_artifact_json="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${archive_run_id}/artifacts?per_page=100" --jq '.artifacts | map(select(.expired == false and (.name | startswith("validation-attestation-"))) | first // empty' 2>/dev/null || true)"
+              artifact_id="$(jq -r '.id // empty' <<< "$archive_artifact_json")"
+              artifact_name="$(jq -r '.name // empty' <<< "$archive_artifact_json")"
+              attestation_run_id="$archive_run_id"
+              if [[ -n "$artifact_id" ]]; then
+                mkdir -p "$attestation_dir"
+                gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" > "$attestation_dir/attestation.zip"
+                unzip -q "$attestation_dir/attestation.zip" -d "$attestation_dir"
+                attestation_path="$(find "$attestation_dir" -name validation-attestation.json -print -quit || true)"
+              fi
+            fi
+          fi
+
+          initial_args=(
+            -ManifestPath "$MANIFEST_PATH"
+            -BaseSha "$BASE_SHA"
+            -HeadSha "$HEAD_SHA"
+            -EventName "$EVENT_NAME"
+            -FullChangedFilesPath "$CHANGED_FILES_PATH"
+            -Output json
+          )
+          if [[ "$archive_evidence" == "true" ]]; then initial_args+=( -ArchiveEvidence ); fi
+          if [[ -n "$attestation_path" ]]; then initial_args+=( -AttestationPath "$attestation_path" ); fi
+          pwsh Tools/jira-open/ci-validation-plan.ps1 "${initial_args[@]}" > "$initial_plan"
 
           validation_unit_id="$(jq -r '.validationUnitId // empty' "$initial_plan")"
-          if [[ -n "$validation_unit_id" ]]; then
+          if [[ -z "$attestation_path" && -n "$validation_unit_id" ]]; then
             artifact_name="validation-attestation-${validation_unit_id#sha256:}"
-            artifact_id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=${artifact_name}&per_page=1" --jq '.artifacts | map(select(.expired == false)) | first.id // empty' 2>/dev/null || true)"
+            artifact_json="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=${artifact_name}&per_page=1" --jq '.artifacts | map(select(.expired == false)) | first // empty' 2>/dev/null || true)"
+            artifact_id="$(jq -r '.id // empty' <<< "$artifact_json")"
+            attestation_run_id="$(jq -r '.workflow_run.id // empty' <<< "$artifact_json")"
             if [[ -n "$artifact_id" ]]; then
               mkdir -p "$attestation_dir"
               gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" > "$attestation_dir/attestation.zip"
               unzip -q "$attestation_dir/attestation.zip" -d "$attestation_dir"
               attestation_path="$(find "$attestation_dir" -name validation-attestation.json -print -quit || true)"
-              snapshot_head="$(jq -r '.snapshotHeadSha // empty' "$attestation_path")"
-              if [[ "$snapshot_head" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "${snapshot_head}^{commit}" 2>/dev/null; then
-                git diff --name-only "$snapshot_head" "$HEAD_SHA" > "$post_snapshot_path"
-              fi
+            fi
+          fi
+
+          if [[ "$archive_evidence" == "true" ]]; then
+            cp "$CHANGED_FILES_PATH" "$post_snapshot_path"
+          elif [[ -n "$attestation_path" ]]; then
+            snapshot_head="$(jq -r '.snapshotHeadSha // empty' "$attestation_path")"
+            if [[ "$snapshot_head" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "${snapshot_head}^{commit}" 2>/dev/null; then
+              git diff --name-only "$snapshot_head" "$HEAD_SHA" > "$post_snapshot_path"
             fi
           fi
 
@@ -143,10 +179,21 @@ jobs:
             -PostSnapshotChangedFilesPath "$post_snapshot_path"
             -Output json
           )
+          if [[ "$archive_evidence" == "true" ]]; then plan_args+=( -ArchiveEvidence ); fi
           if [[ -n "$attestation_path" ]]; then
             plan_args+=( -AttestationPath "$attestation_path" )
           fi
           pwsh Tools/jira-open/ci-validation-plan.ps1 "${plan_args[@]}" > "$final_plan"
+
+          if [[ -n "$attestation_run_id" ]]; then
+            run_json="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${attestation_run_id}" 2>/dev/null || true)"
+            attestation_run_status="$(jq -r '.status // empty' <<< "$run_json")"
+            attestation_run_conclusion="$(jq -r '.conclusion // empty' <<< "$run_json")"
+          fi
+          attestation_base64=""
+          if [[ "$(jq -r '.decision' "$final_plan")" == "reuse_attestation" && -n "$attestation_path" ]]; then
+            attestation_base64="$(base64 -w 0 "$attestation_path")"
+          fi
 
           plan_base64="$(base64 -w 0 "$final_plan")"
           {
@@ -158,30 +205,12 @@ jobs:
             echo "validation_unit_id=$(jq -r '.validationUnitId' "$final_plan")"
             echo "requires_heavy_validation=$(jq -r '.requiresHeavyValidation' "$final_plan")"
             echo "reused_remote_attestation=$(jq -r '.reusedRemoteAttestation' "$final_plan")"
+            echo "attestation_base64=$attestation_base64"
+            echo "attestation_run_status=$attestation_run_status"
+            echo "attestation_run_conclusion=$attestation_run_conclusion"
+            echo "attestation_artifact_name=$artifact_name"
           } >> "$GITHUB_OUTPUT"
           jq . "$final_plan"
-
-  validation-gate:
-    name: Immutable validation gate
-    needs: detect-plan
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - name: Report plan decision
-        shell: bash
-        run: |
-          {
-            echo "## Immutable validation gate"
-            echo
-            echo "| Field | Value |"
-            echo "|---|---|"
-            echo "| Status | ${{ needs.detect-plan.outputs.status }} |"
-            echo "| Decision | ${{ needs.detect-plan.outputs.decision }} |"
-            echo "| Reason | ${{ needs.detect-plan.outputs.reason }} |"
-            echo "| Unit | ${{ needs.detect-plan.outputs.validation_unit_id }} |"
-            echo "| Reused attestation | ${{ needs.detect-plan.outputs.reused_remote_attestation }} |"
-          } >> "$GITHUB_STEP_SUMMARY"
-          test "${{ needs.detect-plan.outputs.status }}" = "ready"
 
   multirepo-build:
     name: Validate immutable unit
@@ -197,12 +226,108 @@ jobs:
     secrets:
       MULTIREPO_READ_TOKEN: ${{ secrets.MULTIREPO_READ_TOKEN }}
 
+  validation-gate:
+    name: Immutable validation gate
+    needs:
+      - detect-plan
+      - multirepo-build
+    if: always() && needs.detect-plan.result == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      status: ${{ steps.gate.outputs.status }}
+      failure_code: ${{ steps.gate.outputs.failure_code }}
+      next_action: ${{ steps.gate.outputs.next_action }}
+    steps:
+      - name: Checkout gate implementation
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Materialize validation-gate inputs
+        id: input
+        shell: bash
+        env:
+          PLAN_BASE64: ${{ needs.detect-plan.outputs.plan_base64 }}
+          REQUIRES_HEAVY_VALIDATION: ${{ needs.detect-plan.outputs.requires_heavy_validation }}
+          HEAVY_RESULT: ${{ needs.multirepo-build.result }}
+          REUSED_ATTESTATION_BASE64: ${{ needs.detect-plan.outputs.attestation_base64 }}
+          REUSED_RUN_STATUS: ${{ needs.detect-plan.outputs.attestation_run_status }}
+          REUSED_RUN_CONCLUSION: ${{ needs.detect-plan.outputs.attestation_run_conclusion }}
+        run: |
+          set -euo pipefail
+          input_dir="$RUNNER_TEMP/validation-gate-input"
+          mkdir -p "$input_dir"
+          printf '%s' "$PLAN_BASE64" | base64 --decode > "$input_dir/validation-plan.json"
+          echo "plan_path=$input_dir/validation-plan.json" >> "$GITHUB_OUTPUT"
+          echo "attestation_path=$input_dir/validation-attestation.json" >> "$GITHUB_OUTPUT"
+          if [[ "$REQUIRES_HEAVY_VALIDATION" == "true" && "$HEAVY_RESULT" == "success" ]]; then
+            echo "remote_run_status=completed" >> "$GITHUB_OUTPUT"
+            echo "remote_run_conclusion=success" >> "$GITHUB_OUTPUT"
+          else
+            if [[ -n "$REUSED_ATTESTATION_BASE64" ]]; then
+              printf '%s' "$REUSED_ATTESTATION_BASE64" | base64 --decode > "$input_dir/validation-attestation.json"
+            fi
+            echo "remote_run_status=$REUSED_RUN_STATUS" >> "$GITHUB_OUTPUT"
+            echo "remote_run_conclusion=$REUSED_RUN_CONCLUSION" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download current immutable attestation
+        if: needs.detect-plan.outputs.requires_heavy_validation == 'true' && needs.multirepo-build.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.detect-plan.outputs.attestation_artifact_name }}
+          path: ${{ runner.temp }}/validation-gate-input/current-attestation
+
+      - name: Evaluate immutable validation gate
+        id: gate
+        shell: bash
+        env:
+          PLAN_PATH: ${{ steps.input.outputs.plan_path }}
+          ATTESTATION_PATH: ${{ steps.input.outputs.attestation_path }}
+          REMOTE_RUN_STATUS: ${{ steps.input.outputs.remote_run_status }}
+          REMOTE_RUN_CONCLUSION: ${{ steps.input.outputs.remote_run_conclusion }}
+          REQUIRES_HEAVY_VALIDATION: ${{ needs.detect-plan.outputs.requires_heavy_validation }}
+        run: |
+          set -euo pipefail
+          if [[ "$REQUIRES_HEAVY_VALIDATION" == "true" ]]; then
+            found_attestation="$(find "$(dirname "$ATTESTATION_PATH")/current-attestation" -name validation-attestation.json -print -quit 2>/dev/null || true)"
+            if [[ -n "$found_attestation" ]]; then
+              ATTESTATION_PATH="$found_attestation"
+            fi
+          fi
+          result_path="$RUNNER_TEMP/validation-gate-result.json"
+          pwsh Tools/jira-open/validation-gate.ps1 \
+            -PlanPath "$PLAN_PATH" \
+            -AttestationPath "$ATTESTATION_PATH" \
+            -RemoteRunStatus "$REMOTE_RUN_STATUS" \
+            -RemoteRunConclusion "$REMOTE_RUN_CONCLUSION" \
+            -Output json > "$result_path"
+          status="$(jq -r '.status' "$result_path")"
+          code="$(jq -r '.failureCode' "$result_path")"
+          action="$(jq -r '.nextAction' "$result_path")"
+          {
+            echo "status=$status"
+            echo "failure_code=$code"
+            echo "next_action=$action"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "## Immutable validation gate"
+            echo
+            echo "| Field | Value |"
+            echo "|---|---|"
+            echo "| Status | $status |"
+            echo "| Code | $code |"
+            echo "| Action | $action |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          test "$status" = "passed"
+
   ci-summary:
     name: CI flow summary
     needs:
       - detect-plan
-      - validation-gate
       - multirepo-build
+      - validation-gate
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -221,4 +346,5 @@ jobs:
             echo "| Validation unit | ${{ needs.detect-plan.outputs.validation_unit_id }} |"
             echo "| Heavy validation | ${{ needs.multirepo-build.result }} |"
             echo "| Gate | ${{ needs.validation-gate.result }} |"
+            echo "| Gate code | ${{ needs.validation-gate.outputs.failure_code }} |"
           } >> "$GITHUB_STEP_SUMMARY"

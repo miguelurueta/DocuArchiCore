@@ -194,10 +194,25 @@ function Get-ValidationUnitId {
     return Get-ContractSha256 (ConvertTo-CanonicalContractJson $identity)
 }
 
+function Get-ManifestMaterializedHeads {
+    param([object]$Manifest)
+
+    $entries = @($Manifest.coordinator) + @($Manifest.repositories)
+    if ($entries.Count -ne 7) {
+        Throw-MultirepoContractError "OPSXJ_CONTRACT_MATERIALIZED_HEADS_INVALID" "A validation unit requires exactly seven manifest heads."
+    }
+    return @($entries | ForEach-Object {
+            [pscustomobject]@{
+                repo = [string]$_.repo
+                sha = Assert-ContractSha -Sha ([string]$_.sha) -Context "materialized head '$([string]$_.repo)'"
+            }
+        } | Sort-Object repo)
+}
+
 function Assert-ValidationPlanContract {
     param([object]$Plan)
     if ([int](Get-ContractProperty $Plan "schemaVersion") -ne 1) { Throw-MultirepoContractError "OPSXJ_CONTRACT_PLAN_SCHEMA_INVALID" "validation-plan.schemaVersion must be 1." }
-    foreach ($field in @("functionalSha", "manifestDigest", "validationUnitId", "classifierVersion", "profiles", "requiredChecks")) {
+    foreach ($field in @("functionalSha", "manifestDigest", "validationUnitId", "classifierVersion", "profiles", "requiredChecks", "materializedHeads")) {
         if ($null -eq (Get-ContractProperty $Plan $field)) { Throw-MultirepoContractError "OPSXJ_CONTRACT_PLAN_INCOMPLETE" "Validation plan is missing '$field'." }
     }
     [void](Assert-ContractSha $Plan.functionalSha "validation-plan.functionalSha")
@@ -215,14 +230,36 @@ function Assert-ValidationPlanContract {
 }
 
 function Assert-ValidationAttestationContract {
-    param([object]$Attestation, [string]$ExpectedValidationUnitId)
-    if ([int](Get-ContractProperty $Attestation "schemaVersion") -ne 1) { Throw-MultirepoContractError "OPSXJ_CONTRACT_ATTESTATION_SCHEMA_INVALID" "validation-attestation.schemaVersion must be 1." }
+    param(
+        [object]$Attestation,
+        [string]$ExpectedValidationUnitId,
+        [switch]$RequireGateSchema
+    )
+    $schemaVersion = [int](Get-ContractProperty $Attestation "schemaVersion")
+    if ($schemaVersion -notin @(1, 2)) { Throw-MultirepoContractError "OPSXJ_CONTRACT_ATTESTATION_SCHEMA_INVALID" "validation-attestation.schemaVersion must be 1 or 2." }
+    if ($RequireGateSchema -and $schemaVersion -ne 2) { Throw-MultirepoContractError "OPSXJ_CONTRACT_ATTESTATION_LEGACY_SCHEMA" "validation-gate requires schemaVersion 2 with check results." "Run a current immutable validation; legacy artifacts cannot authorize a merge." }
     if ([string]$Attestation.origin -ne "remote") { Throw-MultirepoContractError "OPSXJ_CONTRACT_ATTESTATION_ORIGIN_INVALID" "Attestation origin must be remote." }
     foreach ($field in @("validationUnitId", "functionalSha", "manifestDigest", "profiles", "runId", "conclusion", "materializedHeads")) {
         if ($null -eq (Get-ContractProperty $Attestation $field)) { Throw-MultirepoContractError "OPSXJ_CONTRACT_ATTESTATION_INCOMPLETE" "Attestation is missing '$field'." }
     }
     if (-not [string]::IsNullOrWhiteSpace($ExpectedValidationUnitId) -and [string]$Attestation.validationUnitId -ne $ExpectedValidationUnitId) {
         Throw-MultirepoContractError "OPSXJ_CONTRACT_ATTESTATION_UNIT_MISMATCH" "Attestation belongs to another validationUnitId." "Obtain a successful remote attestation for the current functional snapshot."
+    }
+    if ($schemaVersion -eq 2) {
+        foreach ($field in @("requiredChecks", "checkResults", "snapshotHeadSha")) {
+            if ($null -eq (Get-ContractProperty $Attestation $field)) { Throw-MultirepoContractError "OPSXJ_CONTRACT_ATTESTATION_INCOMPLETE" "Schema 2 attestation is missing '$field'." }
+        }
+        $heads = @(Get-ContractProperty $Attestation "materializedHeads")
+        if ($heads.Count -ne 7) { Throw-MultirepoContractError "OPSXJ_CONTRACT_ATTESTATION_HEADS_INVALID" "Schema 2 attestation must declare seven materialized heads." }
+        foreach ($head in $heads) {
+            if ([string]::IsNullOrWhiteSpace([string](Get-ContractProperty $head "repo"))) { Throw-MultirepoContractError "OPSXJ_CONTRACT_ATTESTATION_HEADS_INVALID" "A materialized head is missing repo." }
+            [void](Assert-ContractSha -Sha ([string](Get-ContractProperty $head "sha")) -Context "attestation materialized head")
+        }
+        foreach ($check in @(Get-ContractProperty $Attestation "checkResults")) {
+            foreach ($field in @("name", "conclusion", "applicable")) {
+                if ($null -eq (Get-ContractProperty $check $field)) { Throw-MultirepoContractError "OPSXJ_CONTRACT_ATTESTATION_CHECK_RESULT_INVALID" "A check result is missing '$field'." }
+            }
+        }
     }
     return $Attestation
 }

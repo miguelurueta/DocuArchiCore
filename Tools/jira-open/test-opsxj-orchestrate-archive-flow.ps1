@@ -193,6 +193,7 @@ PR Plan:
     $env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED = "1"
     $env:OPSXJ_OPENSPEC_REVIEWED_BY = "opsxj-test"
     $script:jiraTransitions = 0
+    $global:archiveCheckMode = "pending"
 
     function global:Invoke-RestMethod {
         param(
@@ -221,6 +222,13 @@ PR Plan:
         }
 
         if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/commits/*/check-runs?per_page=100") {
+            if ($global:archiveCheckMode -eq "missing_gate") {
+                return @{
+                    check_runs = @(
+                        @{ name = "Multi Repo Backend Build"; status = "completed"; conclusion = "success"; details_url = "https://github.com/example/DocuArchiCore/actions/runs/1" }
+                    )
+                }
+            }
             return @{
                 check_runs = @(
                     @{ name = "Multi Repo Backend Build"; status = "in_progress"; conclusion = $null; details_url = "https://github.com/example/DocuArchiCore/actions/runs/1" }
@@ -320,6 +328,8 @@ PR Plan:
         }
         if (-not (Test-Path (Join-Path $preparedArchive.FullName "operationalSnapshot.json"))) { throw "Prepared archive must include operationalSnapshot.json." }
         if (-not (Test-Path (Join-Path $preparedArchive.FullName "flow-metrics.json"))) { throw "Prepared archive must include flow-metrics.json." }
+        $archiveCommitCount = [int]((& git -C $archiveWorktree rev-list --count "main..HEAD").Trim())
+        if ($archiveCommitCount -ne 1) { throw "Archive evidence must be included in the single archive commit; found $archiveCommitCount commits." }
         $flowMetrics = Get-Content -LiteralPath (Join-Path $preparedArchive.FullName "flow-metrics.json") -Raw | ConvertFrom-Json
         foreach ($phase in @("planning", "publication", "dependencyWait", "ci", "merge", "evidence", "archive", "jira")) {
             if ($null -eq $flowMetrics.phases.PSObject.Properties[$phase]) { throw "flow-metrics.json is missing '$phase'." }
@@ -328,6 +338,9 @@ PR Plan:
         Assert-Contains -Value $resumeOutput -Expected "Archive state: ci_pending"
         if ($resumeOutput -match "Assert-TasksCompletedForFlow|proposal.md|tasks.md") { throw "Prepared archive retry must not run gates for active artifacts." }
         if ($script:jiraTransitions -ne 0) { throw "Pending archive CI must not transition Jira." }
+        $global:archiveCheckMode = "missing_gate"
+        $missingGateOutput = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive -Resume 2>&1 | Out-String)
+        Assert-Contains -Value $missingGateOutput -Expected "Immutable validation gate"
     }
     finally {
         Pop-Location
@@ -343,6 +356,7 @@ PR Plan:
         Remove-Item Env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_OPENSPEC_REVIEWED_BY -ErrorAction SilentlyContinue
+        Remove-Item Variable:global:archiveCheckMode -ErrorAction SilentlyContinue
     }
 
     Write-Output "PASS: opsxj:orchestrate:archive trusts merged PRs and cleans issue artifacts."
