@@ -23,7 +23,7 @@
 
 - [x] 4.1 Document contract, functions, allowlist, risks, tests and manual GitHub administrative rollout.
 - [x] 4.2 Run OpenSpec validation, focused OPSXJ tests and workflow/static contract tests; record results.
-- [ ] 4.3 Execute the architecture review, persist `architecture-review.json`, and correct blocking findings.
+- [x] 4.3 Execute the architecture review, persist `architecture-review.json`, and correct blocking findings.
 
 ## 5. Publication
 
