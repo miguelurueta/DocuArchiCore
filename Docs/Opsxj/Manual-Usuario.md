@@ -159,6 +159,18 @@ Archivar despues de merge de PRs impactados:
 npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:archive -- SCRUM-123 -NonInteractive
 ```
 
+### Reconciliacion local al finalizar archive
+
+Cuando el archive ya esta confirmado en la rama remota, el flujo limpia el worktree dedicado de `.tmp/opsxj-archive/`, elimina exclusivamente su metadata coincidente y deja el checkout coordinador en la rama base actualizada, normalmente `main`. Esto evita que OpenSpec local siga mostrando el cambio archivado como activo.
+
+La misma regla se ejecuta con `-Resume`, incluso si el archive se completo antes de actualizar esta herramienta:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:archive -- SCRUM-123 -NonInteractive -Resume
+```
+
+Si hay cambios locales efectivos en el worktree dedicado o en el checkout coordinador, o si `main` divergio de `origin/main`, el archive remoto y Jira se conservan como completados. La salida reporta `Archive local reconciliation: pending` con el motivo y no descarta cambios ni fuerza referencias. Resolver la condicion y repetir `-Resume` completa la normalizacion.
+
 ## Gate obligatorio antes de publish/archive
 
 Antes de publicar o archivar:

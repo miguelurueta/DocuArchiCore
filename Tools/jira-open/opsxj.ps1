@@ -8568,6 +8568,296 @@ function Get-OrchestratedArchiveState {
     catch { throw "OPSXJ_ARCHIVE_STATE_INVALID: archived orchestration-state.json is invalid." }
 }
 
+function Test-OrchestratedArchiveMetadataIdentity {
+    param(
+        [object]$Metadata,
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$ChangeName
+    )
+
+    if ($null -eq $Metadata) { return $false }
+    if (-not ([string]$Metadata.issueKey).Equals($IssueKey, [System.StringComparison]::OrdinalIgnoreCase)) { return $false }
+    if (-not ([string]$Metadata.changeName).Equals($ChangeName, [System.StringComparison]::OrdinalIgnoreCase)) { return $false }
+    if ([string]::IsNullOrWhiteSpace([string]$Metadata.repoRoot)) { return $false }
+    try {
+        $metadataRepoRoot = [System.IO.Path]::GetFullPath([string]$Metadata.repoRoot).TrimEnd('\', '/')
+        $normalizedRepoRoot = [System.IO.Path]::GetFullPath($RepoRoot).TrimEnd('\', '/')
+        return $metadataRepoRoot.Equals($normalizedRepoRoot, [System.StringComparison]::OrdinalIgnoreCase)
+    }
+    catch {
+        return $false
+    }
+}
+
+function Remove-OrchestratedArchiveTransientWorktreeArtifacts {
+    param([string]$WorktreePath)
+
+    $rawStatus = Invoke-GitAtRepoRoot -RepoRoot $WorktreePath -CliArgs @("status", "--porcelain=v1") -IgnoreExitCode
+    if ([string]::IsNullOrWhiteSpace($rawStatus)) { return 0 }
+
+    $normalizedWorktree = [System.IO.Path]::GetFullPath($WorktreePath).TrimEnd('\', '/')
+    $removed = 0
+    foreach ($line in @($rawStatus -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })) {
+        if ($line -notmatch '^(?<status>.{2})\s+(?<path>.+)$') { continue }
+        $status = [string]$Matches["status"]
+        $relativePath = ([string]$Matches["path"]).Trim().Trim('"').Replace('/', '\')
+        $isTransient = (
+            $relativePath -match '^openspec\\logs(\\|$)' -or
+            $relativePath -match '^\.opsxj(\\|$)' -or
+            $relativePath -match '^openspec\\changes\\.+\\.opsxj-pr-url\.txt$'
+        )
+        if (-not $isTransient) { continue }
+        try {
+            $candidate = [System.IO.Path]::GetFullPath((Join-Path $WorktreePath $relativePath)).TrimEnd('\', '/')
+            if (-not $candidate.StartsWith(($normalizedWorktree + [System.IO.Path]::DirectorySeparatorChar), [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+            if ($status -eq "??") {
+                if (Remove-ItemIfExists -Path $candidate) { $removed++ }
+            }
+            else {
+                Invoke-GitAtRepoRoot -RepoRoot $WorktreePath -CliArgs @("restore", "--source=HEAD", "--staged", "--worktree", "--", $relativePath) | Out-Null
+                $removed++
+            }
+        }
+        catch {
+            continue
+        }
+    }
+
+    return $removed
+}
+
+function Invoke-OrchestratedArchiveLocalReconciliation {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$ChangeName,
+        [object]$ArchiveState,
+        [string]$RemoteName,
+        [string]$BaseBranch
+    )
+
+    $actions = New-Object System.Collections.Generic.List[string]
+    $pending = New-Object System.Collections.Generic.List[string]
+    $workspaceRoot = Get-OrchestratorWorkspaceRoot -RepoRoot $RepoRoot
+    $archiveRoot = Join-Path $workspaceRoot ".tmp\opsxj-archive"
+    $metadataPath = Join-Path $archiveRoot ("metadata\{0}.json" -f $IssueKey.ToLowerInvariant())
+    $metadata = Read-OrchestratedWorktreeMetadata -MetadataPath $metadataPath
+    $metadataMatches = Test-OrchestratedArchiveMetadataIdentity -Metadata $metadata -RepoRoot $RepoRoot -IssueKey $IssueKey -ChangeName $ChangeName
+    $stateWorktreePath = ""
+    $expectedBranch = ""
+    if ($null -ne $ArchiveState -and $null -ne $ArchiveState.archive) {
+        $stateWorktreePath = [string]$ArchiveState.archive.worktreePath
+        $expectedBranch = [string]$ArchiveState.archive.branch
+    }
+    if ([string]::IsNullOrWhiteSpace($expectedBranch) -and $metadataMatches) {
+        $expectedBranch = [string]$metadata.branch
+    }
+
+    $worktreePath = ""
+    $archiveResourceTrustworthy = $true
+    if (-not [string]::IsNullOrWhiteSpace($stateWorktreePath)) {
+        $worktreePath = Get-SafeArchiveWorktreePath -RepoRoot $RepoRoot -WorktreePath $stateWorktreePath
+        if ([string]::IsNullOrWhiteSpace($worktreePath)) {
+            $pending.Add("archive_worktree_path_unsafe") | Out-Null
+            $archiveResourceTrustworthy = $false
+        }
+    }
+    if ($null -ne $metadata) {
+        if (-not $metadataMatches) {
+            $pending.Add("archive_metadata_identity_mismatch") | Out-Null
+            $archiveResourceTrustworthy = $false
+        }
+        else {
+            $metadataWorktreePath = Get-SafeArchiveWorktreePath -RepoRoot $RepoRoot -WorktreePath ([string]$metadata.worktreePath)
+            if ([string]::IsNullOrWhiteSpace($metadataWorktreePath)) {
+                $pending.Add("archive_metadata_worktree_path_unsafe") | Out-Null
+                $archiveResourceTrustworthy = $false
+            }
+            elseif ([string]::IsNullOrWhiteSpace($worktreePath)) {
+                $worktreePath = $metadataWorktreePath
+            }
+            elseif (-not $metadataWorktreePath.Equals($worktreePath, [System.StringComparison]::OrdinalIgnoreCase)) {
+                $pending.Add("archive_worktree_metadata_mismatch") | Out-Null
+                $archiveResourceTrustworthy = $false
+            }
+        }
+    }
+
+    if (-not $archiveResourceTrustworthy) {
+        # A stale or malformed state record must never authorize deletion.
+        $worktreePath = ""
+    }
+
+    $canRemoveMetadata = $metadataMatches
+    $worktreeRemovedOrAbsent = $false
+    if ([string]::IsNullOrWhiteSpace($worktreePath)) {
+        if ($null -eq $metadata) {
+            $actions.Add("archive_worktree_not_recorded") | Out-Null
+        }
+    }
+    elseif (-not (Test-Path -LiteralPath $worktreePath)) {
+        if (Test-OrchestratedGitWorktreeRegistered -RepoRoot $RepoRoot -WorktreePath $worktreePath) {
+            $pending.Add("archive_worktree_missing_on_disk") | Out-Null
+        }
+        else {
+            $worktreeRemovedOrAbsent = $true
+            $actions.Add("archive_worktree_already_absent") | Out-Null
+        }
+    }
+    elseif (-not (Test-OrchestratedGitWorktreeRegistered -RepoRoot $RepoRoot -WorktreePath $worktreePath)) {
+        $pending.Add("archive_worktree_not_registered") | Out-Null
+    }
+    else {
+        $worktreeSnapshot = Get-ArchiveCheckoutSnapshot -RepoRoot $worktreePath
+        $actualBranch = [string]$worktreeSnapshot.branch
+        if (-not [string]::IsNullOrWhiteSpace($expectedBranch) -and $actualBranch -ne $expectedBranch) {
+            $pending.Add("archive_worktree_branch_mismatch") | Out-Null
+        }
+        elseif (-not [string]::IsNullOrWhiteSpace([string]$worktreeSnapshot.status)) {
+            $pending.Add("archive_worktree_dirty") | Out-Null
+        }
+        else {
+            $transientRemoved = Remove-OrchestratedArchiveTransientWorktreeArtifacts -WorktreePath $worktreePath
+            if ($transientRemoved -gt 0) {
+                $actions.Add("archive_worktree_transient_artifacts_removed") | Out-Null
+            }
+            $remainingStatus = Invoke-GitAtRepoRoot -RepoRoot $worktreePath -CliArgs @("status", "--porcelain=v1") -IgnoreExitCode
+            $remainingLines = if ([string]::IsNullOrWhiteSpace($remainingStatus)) { @() } else { @($remainingStatus -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }) }
+            $remainingEffectiveDirty = @(Get-EffectiveDirtyLines -DirtyLines $remainingLines)
+            if ($remainingEffectiveDirty.Count -gt 0) {
+                $statusPreview = (($remainingStatus -split "`r?`n" | Select-Object -First 3) -join "; ")
+                $pending.Add("archive_worktree_dirty: $statusPreview") | Out-Null
+            }
+            else {
+                try {
+                    # A force removal is allowed only after effective user changes
+                    # are absent; residual entries are OPSXJ/OpenSpec logs ignored by policy.
+                    Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("worktree", "remove", "--force", $worktreePath) | Out-Null
+                    if (Test-Path -LiteralPath $worktreePath) {
+                        $pending.Add("archive_worktree_remove_incomplete") | Out-Null
+                    }
+                    else {
+                        $worktreeRemovedOrAbsent = $true
+                        $actions.Add("archive_worktree_removed") | Out-Null
+                    }
+                }
+                catch {
+                    $pending.Add("archive_worktree_remove_failed: $($_.Exception.Message)") | Out-Null
+                }
+            }
+        }
+    }
+
+    if ($null -ne $metadata) {
+        if (-not $canRemoveMetadata) {
+            # The metadata is not proven to belong to this archive, so it must be preserved.
+        }
+        elseif ($worktreeRemovedOrAbsent) {
+            if (Remove-ItemIfExists -Path $metadataPath) {
+                $actions.Add("archive_metadata_removed") | Out-Null
+                Remove-DirectoryIfEmpty -Path (Split-Path -Parent $metadataPath)
+            }
+            else {
+                $pending.Add("archive_metadata_remove_failed") | Out-Null
+            }
+        }
+    }
+
+    $rootSnapshot = Get-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot
+    if (-not [string]::IsNullOrWhiteSpace([string]$rootSnapshot.status)) {
+        $pending.Add("coordinator_checkout_dirty") | Out-Null
+    }
+    else {
+        $localBaseRef = "refs/heads/$BaseBranch"
+        $localBaseSha = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "--verify", "$localBaseRef^{commit}") -IgnoreExitCode
+        if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($localBaseSha)) {
+            $pending.Add("coordinator_base_branch_missing") | Out-Null
+        }
+        else {
+            $remoteBaseRef = "$RemoteName/$BaseBranch"
+            $remoteBaseSha = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "--verify", "$remoteBaseRef^{commit}") -IgnoreExitCode
+            if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($remoteBaseSha)) {
+                if ($env:OPSXJ_TEST_SKIP_REMOTE_FETCH -eq "1") {
+                    $remoteBaseRef = $BaseBranch
+                    $remoteBaseSha = $localBaseSha
+                }
+                else {
+                    $pending.Add("coordinator_remote_base_unavailable") | Out-Null
+                }
+            }
+
+            if ($pending -notcontains "coordinator_remote_base_unavailable") {
+                Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("merge-base", "--is-ancestor", $localBaseRef, $remoteBaseRef) -IgnoreExitCode | Out-Null
+                if ($LASTEXITCODE -ne 0) {
+                    $pending.Add("coordinator_base_branch_diverged") | Out-Null
+                }
+                else {
+                    try {
+                        if ([string]$rootSnapshot.branch -ne $BaseBranch) {
+                            Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("switch", $BaseBranch) | Out-Null
+                        }
+                        if ($localBaseSha -ne $remoteBaseSha) {
+                            # --ff-only updates a clean local base without a merge commit or ref overwrite.
+                            Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("merge", "--ff-only", $remoteBaseRef) | Out-Null
+                        }
+                        $actions.Add("coordinator_checkout_on_$BaseBranch") | Out-Null
+                    }
+                    catch {
+                        $pending.Add("coordinator_checkout_normalization_failed: $($_.Exception.Message)") | Out-Null
+                    }
+                }
+            }
+        }
+    }
+
+    return [pscustomobject]@{
+        state = if ($pending.Count -eq 0) { "completed" } else { "pending" }
+        actions = @($actions.ToArray())
+        pending = @($pending.ToArray())
+        worktreePath = $worktreePath
+        metadataPath = $metadataPath
+        baseBranch = $BaseBranch
+    }
+}
+
+function Complete-OrchestratedArchiveAfterRemoteVerification {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$ChangeName,
+        [string]$ArchivePath,
+        [object]$ArchiveState,
+        [string]$RemoteName,
+        [string]$BaseBranch,
+        [string]$PrUrl,
+        [string]$CompletionMessage = ""
+    )
+
+    $doneState = Complete-JiraIssueAfterArchiveVerification -IssueKey $IssueKey
+    $localReconciliation = Invoke-OrchestratedArchiveLocalReconciliation -RepoRoot $RepoRoot -IssueKey $IssueKey -ChangeName $ChangeName -ArchiveState $ArchiveState -RemoteName $RemoteName -BaseBranch $BaseBranch
+    if (-not [string]::IsNullOrWhiteSpace($CompletionMessage)) {
+        Write-Output $CompletionMessage
+    }
+    Write-Output ("Archive local reconciliation: {0}" -f [string]$localReconciliation.state)
+    foreach ($action in @($localReconciliation.actions)) {
+        Write-Output ("Archive local reconciliation action: {0}" -f $action)
+    }
+    foreach ($reason in @($localReconciliation.pending)) {
+        Write-Output ("Archive local reconciliation pending: {0}" -f $reason)
+    }
+    Write-Output ("Jira issue confirmed: {0} -> {1}" -f $IssueKey, $doneState)
+    Write-Output "Archive state: completed"
+    return [pscustomobject]@{
+        state = "completed"
+        archivePath = $ArchivePath
+        remoteVerified = $true
+        prUrl = $PrUrl
+        jiraState = $doneState
+        localReconciliation = $localReconciliation
+    }
+}
+
 function Invoke-PreparedArchiveResume {
     param(
         [string]$RepoRoot,
@@ -8585,11 +8875,8 @@ function Invoke-PreparedArchiveResume {
     $baseBranch = if ([string]::IsNullOrWhiteSpace([string]$repoContext.baseBranch)) { "main" } else { [string]$repoContext.baseBranch }
     $remoteArchive = Test-ArchivePresentOnRemoteMain -RepoRoot $RepoRoot -RemoteName $remoteName -BaseBranch $baseBranch -ChangeName $ChangeName
     if ($remoteArchive.archived -and -not $remoteArchive.active) {
-        $doneState = Complete-JiraIssueAfterArchiveVerification -IssueKey $IssueKey
-        Write-Output "Archive state: completed"
-        Write-Output "Archive already exists on $remoteName/$baseBranch; no active artifacts or worktree were recreated."
-        Write-Output ("Jira issue confirmed: {0} -> {1}" -f $IssueKey, $doneState)
-        return [pscustomobject]@{ state = "completed"; archivePath = $ArchivePath; remoteVerified = $true; prUrl = if ($null -ne $state -and $null -ne $state.archive) { [string]$state.archive.prUrl } else { "" }; jiraState = $doneState }
+        $archivedPrUrl = if ($null -ne $state -and $null -ne $state.archive) { [string]$state.archive.prUrl } else { "" }
+        return (Complete-OrchestratedArchiveAfterRemoteVerification -RepoRoot $RepoRoot -IssueKey $IssueKey -ChangeName $ChangeName -ArchivePath $ArchivePath -ArchiveState $state -RemoteName $remoteName -BaseBranch $baseBranch -PrUrl $archivedPrUrl -CompletionMessage "Archive already exists on $remoteName/$baseBranch; reconciling managed local archive state.")
     }
 
     $prUrl = if ($null -ne $state -and $null -ne $state.archive) { [string]$state.archive.prUrl } else { "" }
@@ -8623,10 +8910,7 @@ function Invoke-PreparedArchiveResume {
             Write-Output "Next action: wait for origin/main to expose the archive, then rerun without recreating worktree or PR."
             return [pscustomobject]@{ state = "remote_verification_pending"; archivePath = $ArchivePath; remoteVerified = $false; prUrl = $prUrl }
         }
-        $doneState = Complete-JiraIssueAfterArchiveVerification -IssueKey $IssueKey
-        Write-Output "Archive state: completed"
-        Write-Output ("Jira issue confirmed: {0} -> {1}" -f $IssueKey, $doneState)
-        return [pscustomobject]@{ state = "completed"; archivePath = $ArchivePath; remoteVerified = $true; prUrl = $prUrl; jiraState = $doneState }
+        return (Complete-OrchestratedArchiveAfterRemoteVerification -RepoRoot $RepoRoot -IssueKey $IssueKey -ChangeName $ChangeName -ArchivePath $ArchivePath -ArchiveState $state -RemoteName $remoteName -BaseBranch $baseBranch -PrUrl $prUrl -CompletionMessage "Archive PR is merged and remote archive verification passed; reconciling managed local archive state.")
     }
 
     $archiveRequiredChecks = @("Immutable validation gate")
@@ -8651,10 +8935,7 @@ function Invoke-PreparedArchiveResume {
         Write-Output "Next action: wait for origin/main verification before Jira is updated."
         return [pscustomobject]@{ state = "remote_verification_pending"; archivePath = $ArchivePath; remoteVerified = $false; prUrl = $prUrl }
     }
-    $doneState = Complete-JiraIssueAfterArchiveVerification -IssueKey $IssueKey
-    Write-Output ("Jira issue transitioned: {0} -> {1}" -f $IssueKey, $doneState)
-    Write-Output "Archive state: completed"
-    return [pscustomobject]@{ state = "completed"; archivePath = $ArchivePath; remoteVerified = $true; prUrl = $prUrl }
+    return (Complete-OrchestratedArchiveAfterRemoteVerification -RepoRoot $RepoRoot -IssueKey $IssueKey -ChangeName $ChangeName -ArchivePath $ArchivePath -ArchiveState $state -RemoteName $remoteName -BaseBranch $baseBranch -PrUrl $prUrl -CompletionMessage "Archive PR merge and remote verification passed; reconciling managed local archive state.")
 }
 
 function Invoke-OrchestrateArchive {
@@ -8705,6 +8986,7 @@ function Invoke-OrchestrateArchive {
         }
     }
     $snapshot = Get-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot
+    $archiveCompleted = $false
     $visibilitySnapshot = $null
     try {
         if ($TemporaryPublicRepos) {
@@ -8798,10 +9080,7 @@ function Invoke-OrchestrateArchive {
                 return
             }
             $resumeResult = Invoke-PreparedArchiveResume -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeName $changeName -ArchivePath $archivedChangePath -AutoMerge:$AutoMerge -Finalize:$Finalize -Mode $Mode
-            if ([string]$resumeResult.state -eq "completed") {
-                Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("worktree", "remove", "--force", $archiveWorktree.worktreePath) -IgnoreExitCode | Out-Null
-                Remove-ItemIfExists -Path $archiveWorktree.metadataPath | Out-Null
-            }
+            $archiveCompleted = [string]$resumeResult.state -eq "completed"
             return $resumeResult
         }
         finally {
@@ -8809,14 +9088,18 @@ function Invoke-OrchestrateArchive {
                 Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("worktree", "remove", "--force", $archiveWorktree.worktreePath) -IgnoreExitCode | Out-Null
                 Remove-ItemIfExists -Path $archiveWorktree.metadataPath | Out-Null
             }
-            Assert-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot -Snapshot $snapshot | Out-Null
+            if (-not $archiveCompleted) {
+                Assert-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot -Snapshot $snapshot | Out-Null
+            }
         }
     }
     finally {
         if ($null -ne $visibilitySnapshot) {
             Set-RepositoryVisibilityExact -Snapshot $visibilitySnapshot
         }
-        Assert-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot -Snapshot $snapshot | Out-Null
+        if (-not $archiveCompleted) {
+            Assert-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot -Snapshot $snapshot | Out-Null
+        }
     }
 }
 

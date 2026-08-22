@@ -149,6 +149,10 @@ Orchestrated multi-repo archive from `DocuArchiCore`:
 npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:archive -- <ISSUE-KEY|CHANGE-NAME> -NonInteractive
 ```
 
+After remote verification succeeds, the command reconciles the coordinator locally: it removes only the dedicated `.tmp/opsxj-archive/<issue>` worktree and matching metadata, then returns a clean coordinator checkout to the updated base branch (normally `main`). The same reconciliation runs with `-Resume` when the archive already existed on the remote base, so it also repairs archives completed by an earlier version of the flow.
+
+If the dedicated worktree has meaningful local changes, the coordinator checkout is dirty, or local `main` diverges from the remote base, the archive remains remotely completed and Jira remains finalized. The command reports `Archive local reconciliation: pending` with a reason, preserves local state, and can be rerun with `-Resume` after the condition is resolved; it never resets, overwrites divergent refs, or deletes another change's worktree.
+
 Review enterprise technical documentation structure against the architecture skill and Almacenamiento reference:
 
 ```powershell
@@ -381,7 +385,7 @@ npm.cmd --prefix Tools/jira-open run opsxj:jira-pending -- [PROJECT-KEY|ISSUE-KE
 - `opsxj:archive` / `opsxj:orchestrate:archive` now enforce OpenSpec gates before archive: completed `tasks.md` and explicit review confirmation.
 - `opsxj:orchestrate:archive` now validates PR Composition Strategy consistency with `sync.md` and requires the final integration row to declare `full_reconstruct`.
 - `opsxj:orchestrate:archive` now uses merged satellite PRs as the primary signal and tolerates deleted remote branches after merge.
-- `opsxj:orchestrate:archive` cleans managed worktrees, worktree metadata, and issue logs created by the current orchestrated issue.
+- `opsxj:orchestrate:archive` reconciles the dedicated archive worktree and matching metadata after remote completion, returns a clean coordinator checkout to the current base branch, and reports safe local cleanup as pending when user state must be preserved.
 - `opsxj:new` requires a valid Jira issue. If Jira lookup fails, the command stops and does not create artifacts.
 - `opsxj:doctor` validates tooling, clean working tree, Jira/GitHub token configuration, git remote/base branch, and optional Jira issue lookup.
 - `opsxj:doctor -NonInteractive` reports `execution_mode: noninteractive` and validates the same flow for headless use.
