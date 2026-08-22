@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-388`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | proyecto con `PackageReference`; requiere política y lock file | done | https://github.com/miguelurueta/DocuArchi.Api/pull/206 | pending | merged (`6fa01c21`) |
-| DocuArchiCore | yes | implementation_required | coordinador, solución, configuración NuGet, dos locks, perfil, CI, pruebas y documentación | done | https://github.com/miguelurueta/DocuArchiCore/pull/544 | pending | ci_pending: evidencia y revisión OpenSpec final |
+| DocuArchiCore | yes | implementation_required | coordinador, solución, configuración NuGet, dos locks, perfil, CI, pruebas y documentación | done | https://github.com/miguelurueta/DocuArchiCore/pull/544 | pending | merged (`f6fd9f3f`); publicación OPSXJ bloqueada por token GitHub 401 y verificada directamente con GitHub CLI |
 | DocuArchiCore.Abstractions | no | no_code_change | sin `PackageReference`; no se crean lock files vacíos | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | sin `PackageReference`; no se crean lock files vacíos | n/a | n/a | n/a | n_a |
