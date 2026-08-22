@@ -91,6 +91,12 @@ Reglas:
 - `OPSXJ_READONLY_REPOS` sigue excluyendo repos de impacto real y los deja como `no_code_change`
 - `opsxj:orchestrate:archive` acepta PR satelite `MERGED` aunque GitHub ya haya borrado la branch remota del cambio
 
+## Reconciliacion local despues del archive remoto
+
+Tras confirmar que el archive existe en la rama base remota, `opsxj:orchestrate:archive` reconcilia solo los recursos locales que identifica para ese issue: el worktree dedicado bajo `.tmp/opsxj-archive/` y su metadata. Con un checkout coordinador limpio y una rama base fast-forwardable, cambia el coordinador a `main` (o la base configurada) y actualiza esa rama sin crear un commit de merge. De este modo `openspec list` deja de encontrar el cambio archivado como activo en el checkout coordinador.
+
+La reconciliacion tambien se ejecuta en `-Resume`. Si detecta cambios locales, una referencia base divergente, metadata inconsistente o un worktree que no pertenece de forma verificable al issue, informa `Archive local reconciliation: pending` y conserva ese estado para recuperacion manual. No realiza resets, no sobrescribe referencias y no toca worktrees de otros cambios.
+
 ## Checkout principal y worktrees gestionados
 
 Cuando el repo satelite principal esta limpio y no esta en `HEAD` detached, `opsxj:orchestrate:new` intenta dejarlo directamente en la rama del ticket. Ese es el camino preferido para implementar localmente y revisar el codigo sin depender de un worktree temporal.
