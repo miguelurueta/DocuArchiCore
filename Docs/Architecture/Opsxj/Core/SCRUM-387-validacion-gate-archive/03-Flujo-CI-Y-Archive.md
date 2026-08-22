@@ -39,3 +39,7 @@ merge remoto.
 
 El archive sólo se fusiona si el estado de checks contiene `Immutable validation
 gate` exitoso. Un `docs_only` genérico no sustituye ese requisito.
+
+Las tareas señaladas con `<!-- opsxj:post-publish -->` son acciones terminales
+de entrega. Se excluyen de los gates de publicación y archive para evitar un
+ciclo; cualquier otra tarea pendiente sigue bloqueando el flujo.

@@ -122,6 +122,7 @@ PR Plan:
 ## 1. Discovery
 
 - [x] 1.1 done
+- [ ] 1.2 handoff after archive <!-- opsxj:post-publish -->
 '@ -NoNewline
     Set-Content -Path (Join-Path $orchestratorRoot "openspec/changes/$changeName/sync.md") -Value @'
 ## Repo Impact Plan
