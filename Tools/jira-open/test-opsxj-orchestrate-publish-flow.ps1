@@ -426,7 +426,7 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             return @{ merged = $true; sha = [string]$remote.mergeSha }
         }
 
-        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=all*") {
+        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=open*") {
             $headMatch = [regex]::Match($Uri, "head=[^:]+:(?<branch>[^&]+)")
             $branchName = if ($headMatch.Success) { [uri]::UnescapeDataString($headMatch.Groups["branch"].Value) } else { "" }
             $repoMatch = [regex]::Match($Uri, "repos/(?<repo>[^/]+/[^/]+)/pulls")
