@@ -22,7 +22,9 @@ detect-plan ──► multirepo-build (sólo si es necesario) ──► validati
 4. Un PR de archive usa primero el `runId` de validación de su estado
    orquestado. Si ese dato no quedó persistido, deriva la misma unidad desde
    `validationProfiles` del manifiesto inmutable y busca su atestación remota
-   por nombre de artefacto. Después aplica la allowlist al diff del archive. No
+   por nombre de artefacto. Después aplica la allowlist al diff del archive,
+   incluido únicamente el `openspec/specs/<capacidad>/spec.md` sincronizado por
+   ese archive marcado. No
    programa restore, build ni suite completa por abrir, sincronizar o fusionar
    el archive.
 5. La revisión arquitectónica admite la SHA revisada o un equivalente de merge

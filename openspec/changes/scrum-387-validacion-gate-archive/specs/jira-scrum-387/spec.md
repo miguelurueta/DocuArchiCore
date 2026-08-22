@@ -50,8 +50,18 @@ plan; a required skipped, pending, cancelled or failed check MUST block the gate
 
 Only `Docs/**`, `docs/**`, archived OpenSpec artifacts, `sync.md`, architecture
 review, validation evidence, `operationalSnapshot.json` and `flow-metrics.json`
-may follow a functional snapshot without creating a new unit. Source code,
+may follow a functional snapshot without creating a new unit. The canonical
+`openspec/specs/<capability>/spec.md` synchronized by that archive is also
+allowed only when the plan is explicitly marked as archive evidence. Source code,
 manifests, solutions, profiles, tooling and workflow files MUST invalidate reuse.
+
+#### Scenario: Archive synchronizes its canonical specification
+
+- **WHEN** an archive diff contains its archived artifacts and the matching
+  `openspec/specs/<capability>/spec.md` synchronization
+- **THEN** the detector and gate accept that canonical specification only for
+  the marked archive evidence plan, while the same path in any other reuse plan
+  requires a new unit.
 
 #### Scenario: Functional path after snapshot
 

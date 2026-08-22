@@ -40,6 +40,7 @@ the final gate because they lack required-check results.
 |---|---|
 | `Docs/**`, `docs/**` | Yes |
 | `openspec/changes/archive/**` | Yes |
+| `openspec/specs/<capability>/spec.md` | Yes, only when synchronized by a plan explicitly marked as archive evidence |
 | OpenSpec `sync.md`, `architecture-review.json`, `validation-evidence.json` | Yes |
 | OpenSpec `operationalSnapshot.json`, `flow-metrics.json`, `orchestration-state.json` | Yes |
 | `.cs`, project/solution, manifest, profile, `Tools/**`, workflow | No |

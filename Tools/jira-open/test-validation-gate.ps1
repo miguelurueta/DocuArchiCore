@@ -107,6 +107,15 @@ try {
     $postSnapshotBlocked = Invoke-ValidationGate -PlanPath $planPath -AttestationPath $attestationPath
     Assert-Equal ([string]$postSnapshotBlocked.failureCode) "OPSXJ_GATE_POST_SNAPSHOT_NOT_ALLOWLISTED" "A source change after snapshot must block reuse."
 
+    $archiveSyncPlan = $plan | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $archiveSyncPlan.decision = "reuse_attestation"
+    $archiveSyncPlan.reusedRemoteAttestation = $true
+    $archiveSyncPlan.archiveEvidence = $true
+    $archiveSyncPlan.postSnapshotChangedPaths = @("openspec/changes/archive/2026-08-22-sample/sync.md", "openspec/specs/jira-scrum-387/spec.md")
+    $archiveSyncPlan | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $planPath -Encoding utf8
+    $archiveSyncPassed = Invoke-ValidationGate -PlanPath $planPath -AttestationPath $attestationPath
+    Assert-Equal ([string]$archiveSyncPassed.status) "passed" "The gate must accept the canonical specification synchronized by a marked archive."
+
     $plan | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $planPath -Encoding utf8
     $pending = Invoke-ValidationGate -PlanPath $planPath -AttestationPath $attestationPath -RemoteRunStatus "in_progress" -RemoteRunConclusion ""
     Assert-Equal ([string]$pending.failureCode) "OPSXJ_GATE_ATTESTATION_REMOTE_PENDING" "Pending remote run must block."
