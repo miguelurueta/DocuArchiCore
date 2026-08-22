@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-388`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | proyecto con `PackageReference`; requiere política y lock file | done | https://github.com/miguelurueta/DocuArchi.Api/pull/206 | pending | in_review |
-| DocuArchiCore | yes | implementation_required | coordinador, solución, configuración NuGet, dos locks, perfil, CI, pruebas y documentación | done | https://github.com/miguelurueta/DocuArchiCore/pull/544 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | proyecto con `PackageReference`; requiere política y lock file | done | https://github.com/miguelurueta/DocuArchi.Api/pull/206 | pending | merged (`6fa01c21`) |
+| DocuArchiCore | yes | implementation_required | coordinador, solución, configuración NuGet, dos locks, perfil, CI, pruebas y documentación | done | https://github.com/miguelurueta/DocuArchiCore/pull/544 | pending | ci_pending: evidencia y revisión OpenSpec final |
 | DocuArchiCore.Abstractions | no | no_code_change | sin `PackageReference`; no se crean lock files vacíos | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | sin `PackageReference`; no se crean lock files vacíos | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | proyecto con `PackageReference`; requiere política y lock file | done | https://github.com/miguelurueta/MiApp.Services/pull/265 | pending | in_review |
-| MiApp.Repository | yes | implementation_required | proyecto con `PackageReference`; requiere política y lock file | done | https://github.com/miguelurueta/MiApp.Repository/pull/160 | pending | in_review |
+| MiApp.Services | yes | implementation_required | proyecto con `PackageReference`; requiere política y lock file | done | https://github.com/miguelurueta/MiApp.Services/pull/265 | pending | merged (`f7deb97a`) |
+| MiApp.Repository | yes | implementation_required | proyecto con `PackageReference`; requiere política y lock file | done | https://github.com/miguelurueta/MiApp.Repository/pull/160 | pending | merged (`7afcffb3`) |
 | MiApp.Models | no | no_code_change | sin `PackageReference`; no se crean lock files vacíos | n/a | n/a | n/a | n_a |
 
 ## Operating Rule

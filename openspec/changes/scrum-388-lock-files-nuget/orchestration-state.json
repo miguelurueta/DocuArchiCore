@@ -2,11 +2,11 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-388",
     "changeName":  "scrum-388-lock-files-nuget",
-    "phase":  "implementation",
+    "phase":  "validation",
     "flowRunId":  "407ce84d1b7242b0b8c983f1649a25f0",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-08-22T16:27:50.6537395Z",
-    "updatedAtUtc":  "2026-08-22T16:53:00.0000000Z",
+    "updatedAtUtc":  "2026-08-22T19:25:51.0000000Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -20,24 +20,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/206",
                                  "number":  206,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "6fa01c21f4af4816f1285819a5aa99a3f86ce1e2",
+                                    "mergedAtUtc":  "2026-08-22T19:25:51Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -53,7 +53,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/544",
                                  "number":  544,
-                                 "state":  "pr_created"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -62,7 +62,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Record final validation evidence and obtain OpenSpec review confirmation before publish."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -70,7 +70,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -153,10 +153,10 @@
                       "reason":  "proyecto con PackageReference; política y lock file versionados",
                       "dependsOn":  [],
                       "branch":  "scrum-388-lock-files-nuget",
-                      "pr":  { "url":  "https://github.com/miguelurueta/MiApp.Services/pull/265", "number":  265, "state":  "pr_created" },
-                      "validation":  { "mode":  "repo_build", "runId":  "", "conclusion":  "pending", "dependencySha":  "", "lastCheckedAtUtc":  "", "errorCode":  "", "nextAction":  "" },
-                      "merge":  { "sha":  "", "mergedAtUtc":  "" },
-                      "opsNew":  "done", "opsArchive":  "pending", "status":  "in_review"
+                      "pr":  { "url":  "https://github.com/miguelurueta/MiApp.Services/pull/265", "number":  265, "state":  "merged" },
+                      "validation":  { "mode":  "repo_build", "runId":  "", "conclusion":  "success", "dependencySha":  "", "lastCheckedAtUtc":  "", "errorCode":  "", "nextAction":  "" },
+                      "merge":  { "sha":  "f7deb97a8465f81e81f41634b3721efec83d8ebe", "mergedAtUtc":  "2026-08-22T19:25:00Z" },
+                      "opsNew":  "done", "opsArchive":  "pending", "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -165,10 +165,10 @@
                       "reason":  "proyecto con PackageReference; política y lock file versionados",
                       "dependsOn":  [],
                       "branch":  "scrum-388-lock-files-nuget",
-                      "pr":  { "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/160", "number":  160, "state":  "pr_created" },
-                      "validation":  { "mode":  "repo_build", "runId":  "", "conclusion":  "pending", "dependencySha":  "", "lastCheckedAtUtc":  "", "errorCode":  "", "nextAction":  "" },
-                      "merge":  { "sha":  "", "mergedAtUtc":  "" },
-                      "opsNew":  "done", "opsArchive":  "pending", "status":  "in_review"
+                      "pr":  { "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/160", "number":  160, "state":  "merged" },
+                      "validation":  { "mode":  "repo_build", "runId":  "", "conclusion":  "success", "dependencySha":  "", "lastCheckedAtUtc":  "", "errorCode":  "", "nextAction":  "" },
+                      "merge":  { "sha":  "7afcffb330738193a38b780548a1a3a9ffff5564", "mergedAtUtc":  "2026-08-22T19:23:49Z" },
+                      "opsNew":  "done", "opsArchive":  "pending", "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Models",
