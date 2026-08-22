@@ -208,6 +208,9 @@ try {
     $planManifestPath = Join-Path $tempRoot "build-manifest.json"
     $fixtureManifestPath = Join-Path $PSScriptRoot "fixtures/multirepo-contracts/build-manifest.valid.json"
     ((Get-Content -LiteralPath $fixtureManifestPath -Raw) -replace "https://example.invalid/", "https://github.com/miguelurueta/") | Set-Content -LiteralPath $planManifestPath -Encoding utf8
+    $planManifest = Get-Content -LiteralPath $planManifestPath -Raw | ConvertFrom-Json
+    $planManifest | Add-Member -NotePropertyName validationProfiles -NotePropertyValue @("opsxj")
+    $planManifest | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $planManifestPath -Encoding utf8
     $baseSha = "a" * 40
     $headSha = "b" * 40
     $newUnit = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Tools/jira-open/ci-pr-validation.ps1")
@@ -250,6 +253,8 @@ try {
     Assert-Equals -Actual ([bool]$archiveReuse.requiresHeavyValidation) -Expected $false -Message "Archive evidence must not schedule a heavy reconstruction."
     $archiveWithoutEvidence = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("openspec/changes/archive/2026-08-21-sample/operationalSnapshot.json") -PostSnapshotChangedFiles @("openspec/changes/archive/2026-08-21-sample/operationalSnapshot.json") -ArchiveEvidence
     Assert-Equals -Actual ([string]$archiveWithoutEvidence.failureCode) -Expected "OPSXJ_PLAN_ARCHIVE_ATTESTATION_MISSING" -Message "Archive evidence without its recorded remote attestation must block."
+    Assert-Equals -Actual ([string]$archiveWithoutEvidence.validationUnitId) -Expected ([string]$newUnit.validationUnitId) -Message "Archive identity must remain available to recover a remote attestation without state.runId."
+    Assert-Equals -Actual ((@($archiveWithoutEvidence.profiles) -join ",")) -Expected ((@($newUnit.profiles) -join ",")) -Message "Archive identity must use the manifest snapshot profiles."
 
     $docsWithoutEvidence = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Docs/Architecture/new-evidence.md")
     Assert-Equals -Actual ([string]$docsWithoutEvidence.status) -Expected "ready" -Message "Documentation without an attestation must schedule its own visible validation."
@@ -281,6 +286,7 @@ try {
     Assert-Contains -Value $workflowText -Expected "needs.multirepo-build.result"
     Assert-Contains -Value $workflowText -Expected "ArchiveEvidence"
     Assert-Contains -Value $workflowText -Expected "archive_manifest_changed"
+    Assert-Contains -Value $workflowText -Expected 'artifact_name=""'
     Assert-Contains -Value $workflowText -Expected "plan_base64"
     Assert-Contains -Value $workflowText -Expected "openspec/changes/archive"
     Assert-NotContains -Value $workflowText -Unexpected "github.event.before"

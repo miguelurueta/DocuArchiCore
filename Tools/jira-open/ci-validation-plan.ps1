@@ -97,7 +97,13 @@ function New-BlockedPlan {
         [string]$Reason,
         [string]$FailureCode,
         [string[]]$ChangedPaths = @(),
-        [string[]]$PostPaths = @()
+        [string[]]$PostPaths = @(),
+        [string]$FunctionalSha = "",
+        [string]$ManifestDigest = "",
+        [string]$ValidationUnitId = "",
+        [string[]]$Profiles = @(),
+        [string[]]$RequiredChecks = @(),
+        [array]$MaterializedHeads = @()
     )
 
     return [ordered]@{
@@ -110,12 +116,12 @@ function New-BlockedPlan {
         eventName = $EventName
         baseSha = $BaseSha.ToLowerInvariant()
         headSha = $HeadSha.ToLowerInvariant()
-        functionalSha = ""
-        manifestDigest = ""
-        validationUnitId = ""
-        profiles = @()
-        requiredChecks = @()
-        materializedHeads = @()
+        functionalSha = $FunctionalSha
+        manifestDigest = $ManifestDigest
+        validationUnitId = $ValidationUnitId
+        profiles = @($Profiles)
+        requiredChecks = @($RequiredChecks)
+        materializedHeads = @($MaterializedHeads)
         postSnapshotAllowlist = @($postSnapshotAllowlist)
         changedPaths = @($ChangedPaths)
         postSnapshotChangedPaths = @($PostPaths)
@@ -181,26 +187,42 @@ catch {
 
 $profiles = @(Get-ContractChangeClassification $fullPaths)
 $functionalSha = [string]$manifest.coordinator.sha
+$archiveProfileValues = if ($null -ne $manifest.PSObject.Properties["validationProfiles"]) { @($manifest.validationProfiles) } else { @() }
+$archiveProfiles = @($archiveProfileValues | ForEach-Object { ([string]$_).Trim().ToLowerInvariant() } | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Sort-Object -Unique)
+$allowedProfiles = @("backend", "docs", "e2e-node", "opsxj")
+$invalidArchiveProfiles = @($archiveProfiles | Where-Object { $_ -notin $allowedProfiles })
 $referencedAttestation = $null
 if ($ArchiveEvidence) {
     if ([string]::IsNullOrWhiteSpace($AttestationPath) -or -not (Test-Path -LiteralPath $AttestationPath)) {
-        Write-Plan (New-BlockedPlan -Reason "archive_requires_referenced_remote_attestation" -FailureCode "OPSXJ_PLAN_ARCHIVE_ATTESTATION_MISSING" -ChangedPaths $fullPaths -PostPaths $postPaths)
-        exit 0
-    }
-    try {
-        $referencedAttestation = Get-Content -LiteralPath $AttestationPath -Raw | ConvertFrom-Json
-        [void](Assert-ValidationAttestationContract -Attestation $referencedAttestation -ExpectedValidationUnitId "" -RequireGateSchema)
-        if ([string]$referencedAttestation.conclusion -ne "success" -or
-            [string]$referencedAttestation.functionalSha -ne $functionalSha -or
-            [string]$referencedAttestation.manifestDigest -ne [string]$manifestCheck.digest) {
-            throw "OPSXJ_PLAN_ARCHIVE_ATTESTATION_INCOMPATIBLE: archive reference does not match its immutable manifest."
+        if ($archiveProfiles.Count -eq 0 -or $invalidArchiveProfiles.Count -gt 0) {
+            $failureCode = if ($invalidArchiveProfiles.Count -gt 0) { "OPSXJ_PLAN_ARCHIVE_PROFILE_IDENTITY_INVALID" } else { "OPSXJ_PLAN_ARCHIVE_PROFILE_IDENTITY_MISSING" }
+            Write-Plan (New-BlockedPlan -Reason "archive_requires_manifest_profile_identity" -FailureCode $failureCode -ChangedPaths $fullPaths -PostPaths $postPaths -FunctionalSha $functionalSha -ManifestDigest ([string]$manifestCheck.digest))
+            exit 0
         }
-        $profiles = @($referencedAttestation.profiles | ForEach-Object { [string]$_ } | Sort-Object -Unique)
+        # Archive diffs are intentionally documentation-only. The profiles of
+        # the functional snapshot therefore come from the immutable manifest,
+        # allowing a missing state.runId to locate its attestation by unit ID.
+        $profiles = @($archiveProfiles)
     }
-    catch {
-        $failureCode = if ($_.Exception.Message -match "OPSXJ_[A-Z_]+") { $Matches[0] } else { "OPSXJ_PLAN_ARCHIVE_ATTESTATION_INVALID" }
-        Write-Plan (New-BlockedPlan -Reason "archive_referenced_attestation_invalid" -FailureCode $failureCode -ChangedPaths $fullPaths -PostPaths $postPaths)
-        exit 0
+    else {
+        try {
+            $referencedAttestation = Get-Content -LiteralPath $AttestationPath -Raw | ConvertFrom-Json
+            [void](Assert-ValidationAttestationContract -Attestation $referencedAttestation -ExpectedValidationUnitId "" -RequireGateSchema)
+            if ([string]$referencedAttestation.conclusion -ne "success" -or
+                [string]$referencedAttestation.functionalSha -ne $functionalSha -or
+                [string]$referencedAttestation.manifestDigest -ne [string]$manifestCheck.digest) {
+                throw "OPSXJ_PLAN_ARCHIVE_ATTESTATION_INCOMPATIBLE: archive reference does not match its immutable manifest."
+            }
+            $profiles = @($referencedAttestation.profiles | ForEach-Object { [string]$_ } | Sort-Object -Unique)
+            if ($archiveProfiles.Count -gt 0 -and @((Compare-Object -ReferenceObject $archiveProfiles -DifferenceObject $profiles)).Count -gt 0) {
+                throw "OPSXJ_PLAN_ARCHIVE_PROFILE_IDENTITY_MISMATCH: archive manifest profiles do not match its referenced attestation."
+            }
+        }
+        catch {
+            $failureCode = if ($_.Exception.Message -match "OPSXJ_[A-Z_]+") { $Matches[0] } else { "OPSXJ_PLAN_ARCHIVE_ATTESTATION_INVALID" }
+            Write-Plan (New-BlockedPlan -Reason "archive_referenced_attestation_invalid" -FailureCode $failureCode -ChangedPaths $fullPaths -PostPaths $postPaths -FunctionalSha $functionalSha -ManifestDigest ([string]$manifestCheck.digest))
+            exit 0
+        }
     }
 }
 $profileIdentity = @($profiles | Sort-Object) -join "+"
@@ -208,6 +230,11 @@ $validationUnitId = Get-ValidationUnitId -FunctionalSha $functionalSha -Manifest
 $requiredChecks = Get-RequiredChecks $profiles
 $materializedHeads = @(Get-ManifestMaterializedHeads -Manifest $manifest)
 $hasFunctionalProfile = @($profiles | Where-Object { $_ -ne "docs" }).Count -gt 0
+$archiveAttestationMissing = $ArchiveEvidence -and ([string]::IsNullOrWhiteSpace($AttestationPath) -or -not (Test-Path -LiteralPath $AttestationPath))
+if ($archiveAttestationMissing) {
+    Write-Plan (New-BlockedPlan -Reason "archive_requires_referenced_remote_attestation" -FailureCode "OPSXJ_PLAN_ARCHIVE_ATTESTATION_MISSING" -ChangedPaths $fullPaths -PostPaths $postPaths -FunctionalSha $functionalSha -ManifestDigest ([string]$manifestCheck.digest) -ValidationUnitId $validationUnitId -Profiles $profiles -RequiredChecks $requiredChecks -MaterializedHeads $materializedHeads)
+    exit 0
+}
 $attestation = $null
 $attestationCompatible = $false
 

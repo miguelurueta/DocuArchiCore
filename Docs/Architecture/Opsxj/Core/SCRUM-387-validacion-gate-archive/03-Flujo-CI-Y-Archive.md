@@ -19,10 +19,12 @@ detect-plan ──► multirepo-build (sólo si es necesario) ──► validati
    caso pesado descarga el artefacto del mismo run; en reutilización recibe la
    atestación remota que el detector verificó. El gate es el único check que se
    propone como requerido.
-4. Un PR de archive toma el `runId` de validación de su estado orquestado,
-   descarga la atestación de dicha ejecución y aplica la allowlist al diff del
-   archive. No programa restore, build ni suite completa por abrir, sincronizar
-   o fusionar el archive.
+4. Un PR de archive usa primero el `runId` de validación de su estado
+   orquestado. Si ese dato no quedó persistido, deriva la misma unidad desde
+   `validationProfiles` del manifiesto inmutable y busca su atestación remota
+   por nombre de artefacto. Después aplica la allowlist al diff del archive. No
+   programa restore, build ni suite completa por abrir, sincronizar o fusionar
+   el archive.
 
 ## Archive idempotente
 

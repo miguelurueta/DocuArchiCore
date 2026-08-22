@@ -110,6 +110,7 @@ jobs:
           attestation_run_id=""
           attestation_run_status=""
           attestation_run_conclusion=""
+          artifact_name=""
           archive_manifest_changed="false"
           if grep -Eq '^openspec/changes/archive/.+/build-manifest\.json$' "$CHANGED_FILES_PATH"; then
             archive_manifest_changed="true"
