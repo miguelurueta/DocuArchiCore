@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-387`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | El ajuste local de Swagger no se incorpora en este ticket; se conserva trazabilidad central sin diff funcional. | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | Gate, workflow, archive, pruebas y documentación del orquestador. | done | https://github.com/miguelurueta/DocuArchiCore/pull/533 | pending | in_progress |
+| DocuArchi.Api | yes | traceability_only | El ajuste local de Swagger no se incorpora en este ticket; se conserva trazabilidad central sin diff funcional. | pending | n/a | done | archived |
+| DocuArchiCore | yes | implementation_required | Gate, workflow, archive, pruebas y documentación del orquestador. | done | https://github.com/miguelurueta/DocuArchiCore/pull/533 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | Trazabilidad centralizada sin cambio de contrato público. | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | Trazabilidad centralizada sin caso de uso o lógica de negocio. | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | Trazabilidad centralizada sin persistencia ni consulta. | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | Trazabilidad centralizada sin modelo o tabla. | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | traceability_only | Trazabilidad centralizada sin cambio de contrato público. | pending | n/a | done | archived |
+| MiApp.Services | yes | traceability_only | Trazabilidad centralizada sin caso de uso o lógica de negocio. | pending | n/a | done | archived |
+| MiApp.Repository | yes | traceability_only | Trazabilidad centralizada sin persistencia ni consulta. | pending | n/a | done | archived |
+| MiApp.Models | yes | traceability_only | Trazabilidad centralizada sin modelo o tabla. | pending | n/a | done | archived |
 
 ## Operating Rule
 
