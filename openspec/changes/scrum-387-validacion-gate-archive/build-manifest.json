@@ -5,9 +5,14 @@
   "coordinator": {
     "repo": "DocuArchiCore",
     "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
-    "sha": "4b635a8585e5d321c271848fae05670559402b56",
+    "sha": "5cb74de887c272fbe87a5a695f589d70a6fd4d81",
     "snapshotKind": "functional_commit"
   },
+  "validationProfiles": [
+    "backend",
+    "docs",
+    "opsxj"
+  ],
   "repositories": [
     {
       "repo": "DocuArchi.Api",
