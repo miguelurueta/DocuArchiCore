@@ -29,6 +29,9 @@ detect-plan ──► multirepo-build (sólo si es necesario) ──► validati
    squash solamente cuando el diff entre ambos árboles contiene exclusivamente
    `architecture-review.json`; cualquier otra diferencia continúa bloqueando la
    publicación o el archive.
+6. La recuperación idempotente considera sólo PRs abiertos para la rama de
+   archive. Un PR cerrado es histórico: al reutilizar la rama, se crea un PR
+   nuevo para el commit y las comprobaciones actuales.
 
 ## Archive idempotente
 

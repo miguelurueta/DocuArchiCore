@@ -44,6 +44,9 @@ try {
     New-Item -ItemType Directory -Path $fakeBin -Force | Out-Null
 
     Copy-Item -Path (Join-Path $PSScriptRoot "opsxj.ps1") -Destination (Join-Path $toolDir "opsxj.ps1") -Force
+    $opsxjSource = Get-Content -LiteralPath (Join-Path $toolDir "opsxj.ps1") -Raw
+    Assert-Contains -Value $opsxjSource -Expected 'pulls?state=open&head=$head&per_page=1'
+    Assert-Contains -Value $opsxjSource -Expected '"--state", "open", "--json", "number,title,url"'
 
     Set-Content -Path (Join-Path $repoRoot "README.md") -Value "temp repo" -NoNewline
     Run-Git -RepoRoot $repoRoot -CliArgs @("init")
@@ -313,7 +316,7 @@ try {
                     return @{ id = "10002" }
                 }
 
-                if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=all*") {
+                if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=open*") {
                     return @()
                 }
 

@@ -231,7 +231,7 @@ try {
             return @{ id = "10001" }
         }
 
-        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=all*") {
+        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=open*") {
             return @()
         }
 

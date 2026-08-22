@@ -214,7 +214,7 @@ try {
             return @{ id = "10001" }
         }
 
-        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=all*") {
+        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=open*") {
             $headMatch = [regex]::Match($Uri, "head=[^:]+:(?<branch>[^&]+)")
             $branchName = if ($headMatch.Success) { [uri]::UnescapeDataString($headMatch.Groups["branch"].Value) } else { "" }
             if ($global:CreatedPullRequests.ContainsKey($branchName)) {
