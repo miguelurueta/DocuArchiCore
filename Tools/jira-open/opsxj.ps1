@@ -6305,12 +6305,13 @@ function Assert-TasksCompletedForFlow {
     )
 
     $allPendingItems = @(Get-OpenSpecPendingTasks -RepoRoot $RepoRoot -ChangeName $ChangeName)
-    # Publication and handoff are terminal actions.  Requiring them before
-    # publish creates a circular gate that previously required the unsafe
-    # -ForceIncompleteTasks override.  Only tasks explicitly marked by the
-    # generated template are deferred; every other pending task still blocks.
+    # Publication and handoff are terminal actions. Requiring them before
+    # publish or archive creates a circular gate that previously required the
+    # unsafe -ForceIncompleteTasks override. Only tasks explicitly marked by
+    # the generated template are deferred; every other pending task still
+    # blocks.
     $deferredItems = @()
-    if ($FlowName -eq "opsxj:orchestrate:publish") {
+    if ($FlowName -in @("opsxj:orchestrate:publish", "opsxj:orchestrate:archive", "opsxj:archive")) {
         $deferredItems = @($allPendingItems | Where-Object { $_ -match '<!--\s*opsxj:post-publish\s*-->' })
     }
     $pendingItems = @($allPendingItems | Where-Object { $_ -notin $deferredItems })
