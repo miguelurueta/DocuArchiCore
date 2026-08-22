@@ -64,15 +64,37 @@ Documentar el procedimiento de actualización de dependencias, comandos oficiale
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-388-lock-files-nuget.
+- Fijar `NuGet.config` en el repositorio coordinador con fuentes autorizadas, sin secretos ni feeds privados.
+- Versionar una política MSBuild de lock files en `DocuArchiCore`, `DocuArchi.Api`, `MiApp.Services` y `MiApp.Repository`; el proyecto de pruebas hereda la política de `DocuArchiCore`.
+- Generar y revisar los cinco lock files aplicables. `DocuArchiCore.Abstractions`, `MiApp.DTOs` y `MiApp.Models` no tienen `PackageReference`, por lo que quedan explícitamente fuera para no crear archivos vacíos.
+- Cambiar el perfil canónico, el preflight local y el workflow reutilizable para ejecutar el mismo restore bloqueado con `NuGet.config` antes de compilar o probar.
+- Añadir pruebas deterministas para lock válido, lock obsoleto, fuente no autorizada, paridad local/CI e identidad de lock files en el reporte.
+- Documentar el procedimiento de actualización y los riesgos para los repositorios satélite en `Docs/Architecture/Opsxj/Core/SCRUM-388-lock-files-nuget/`.
+- Aplicar el estándar `backend-architecture-review` y validar con `openspec.cmd validate scrum-388-lock-files-nuget --strict` antes de publicar.
+
+## Scope and Repository Responsibility
+
+| Repo | Responsibility | Change |
+| --- | --- | --- |
+| DocuArchiCore | Coordinador, solución, validación local, CI, documentación y dos proyectos con paquetes | `NuGet.config`, política MSBuild, dos lock files, perfil, scripts, pruebas y workflow |
+| DocuArchi.Api | Frontera HTTP, sin cambio de API | Política MSBuild y lock file del proyecto |
+| MiApp.Services | Servicios, sin cambio funcional | Política MSBuild y lock file del proyecto |
+| MiApp.Repository | Persistencia, sin cambio funcional | Política MSBuild y lock file del proyecto |
+| DocuArchiCore.Abstractions | Contratos compartidos | Sin `PackageReference`; no lock file |
+| MiApp.DTOs | Contratos DTO | Sin `PackageReference`; no lock file |
+| MiApp.Models | Modelos internos | Sin `PackageReference`; no lock file |
+
+No se crean controllers, DTOs, modelos de tabla, servicios de negocio, repositorios, registros DI, rutas HTTP ni contratos `AppResponses`; por ello tampoco se requiere estructura de tabla ni E2E live.
+
+## Restore Policy
+
+- El comando canónico es `dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config`.
+- La actualización intencional usa `dotnet restore DocuArchiCore.sln --force-evaluate --use-lock-file --configfile NuGet.config`, seguida de revisión de todos los diffs de `packages.lock.json` y de una ejecución bloqueada.
+- El cache de CI no es evidencia: la evidencia es el restore bloqueado, los build/test aplicables y las identidades SHA-256 de los lock files.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -87,12 +109,15 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Repository | implementation | repo_build | none | policy and lock file committed; locked restore passes |
+| 2 | MiApp.Services | implementation | repo_build | none | policy and lock file committed; locked restore passes |
+| 3 | DocuArchi.Api | implementation | repo_build | none | policy and lock file committed; locked restore passes |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository, MiApp.Services, DocuArchi.Api merged | all applicable locks committed; canonical locked restore, Release build, focal tests, OpenSpec validation and architecture review pass |

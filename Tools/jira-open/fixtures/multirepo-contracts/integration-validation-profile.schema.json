@@ -15,7 +15,7 @@
       "type": "object",
       "required": ["command", "sources"],
       "properties": {
-        "command": { "const": "dotnet restore DocuArchiCore.sln" },
+        "command": { "const": "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config" },
         "sources": { "const": "NuGet.config" }
       }
     },

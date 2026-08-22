@@ -2,28 +2,28 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-388",
     "changeName":  "scrum-388-lock-files-nuget",
-    "phase":  "planning",
+    "phase":  "implementation",
     "flowRunId":  "407ce84d1b7242b0b8c983f1649a25f0",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-08-22T16:27:50.6537395Z",
-    "updatedAtUtc":  "2026-08-22T16:27:50.6537395Z",
+    "updatedAtUtc":  "2026-08-22T16:53:00.0000000Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "proyecto con PackageReference; política y lock file versionados",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-388-lock-files-nuget",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/206",
+                                 "number":  206,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -35,26 +35,28 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "coordinador, configuración NuGet, locks, validación, CI y documentación",
                       "dependsOn":  [
-
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
                                     ],
                       "branch":  "scrum-388-lock-files-nuget",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/544",
+                                 "number":  544,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -66,9 +68,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -134,127 +136,51 @@
                   },
                   {
                       "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "sin PackageReference; no se crean lock files vacíos",
+                      "dependsOn":  [],
                       "branch":  "scrum-388-lock-files-nuget",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "pr":  { "url":  "n/a", "number":  null, "state":  "not_required" },
+                      "validation":  { "mode":  "not_required", "runId":  "", "conclusion":  "pending", "dependencySha":  "", "lastCheckedAtUtc":  "", "errorCode":  "", "nextAction":  "" },
+                      "merge":  { "sha":  "", "mergedAtUtc":  "" },
+                      "opsNew":  "n/a", "opsArchive":  "n/a", "status":  "n_a"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
+                      "impactType":  "implementation_required",
+                      "reason":  "proyecto con PackageReference; política y lock file versionados",
+                      "dependsOn":  [],
                       "branch":  "scrum-388-lock-files-nuget",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "pr":  { "url":  "https://github.com/miguelurueta/MiApp.Services/pull/265", "number":  265, "state":  "pr_created" },
+                      "validation":  { "mode":  "repo_build", "runId":  "", "conclusion":  "pending", "dependencySha":  "", "lastCheckedAtUtc":  "", "errorCode":  "", "nextAction":  "" },
+                      "merge":  { "sha":  "", "mergedAtUtc":  "" },
+                      "opsNew":  "done", "opsArchive":  "pending", "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
+                      "impactType":  "implementation_required",
+                      "reason":  "proyecto con PackageReference; política y lock file versionados",
+                      "dependsOn":  [],
                       "branch":  "scrum-388-lock-files-nuget",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "pr":  { "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/160", "number":  160, "state":  "pr_created" },
+                      "validation":  { "mode":  "repo_build", "runId":  "", "conclusion":  "pending", "dependencySha":  "", "lastCheckedAtUtc":  "", "errorCode":  "", "nextAction":  "" },
+                      "merge":  { "sha":  "", "mergedAtUtc":  "" },
+                      "opsNew":  "done", "opsArchive":  "pending", "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "sin PackageReference; no se crean lock files vacíos",
+                      "dependsOn":  [],
                       "branch":  "scrum-388-lock-files-nuget",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "pr":  { "url":  "n/a", "number":  null, "state":  "not_required" },
+                      "validation":  { "mode":  "not_required", "runId":  "", "conclusion":  "pending", "dependencySha":  "", "lastCheckedAtUtc":  "", "errorCode":  "", "nextAction":  "" },
+                      "merge":  { "sha":  "", "mergedAtUtc":  "" },
+                      "opsNew":  "n/a", "opsArchive":  "n/a", "status":  "n_a"
                   }
               ],
     "dependencyResolution":  {

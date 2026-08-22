@@ -12,20 +12,20 @@ Use this template at the start of each Jira ticket (`SCRUM-388`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
+| DocuArchi.Api | yes | implementation_required | proyecto con `PackageReference`; requiere política y lock file | done | https://github.com/miguelurueta/DocuArchi.Api/pull/206 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | coordinador, solución, configuración NuGet, dos locks, perfil, CI, pruebas y documentación | done | https://github.com/miguelurueta/DocuArchiCore/pull/544 | pending | in_review |
+| DocuArchiCore.Abstractions | no | no_code_change | sin `PackageReference`; no se crean lock files vacíos | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | no | no_code_change | sin `PackageReference`; no se crean lock files vacíos | n/a | n/a | n/a | n_a |
+| MiApp.Services | yes | implementation_required | proyecto con `PackageReference`; requiere política y lock file | done | https://github.com/miguelurueta/MiApp.Services/pull/265 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | proyecto con `PackageReference`; requiere política y lock file | done | https://github.com/miguelurueta/MiApp.Repository/pull/160 | pending | in_review |
+| MiApp.Models | no | no_code_change | sin `PackageReference`; no se crean lock files vacíos | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
 Run `opsxj:new SCRUM-388` only in rows with `Impacta? = yes`.
 Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
+Repos with `no_code_change` stay in `sync.md` without empty PRs.
 Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 
 ## Typical API Change Pattern

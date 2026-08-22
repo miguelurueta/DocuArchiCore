@@ -280,8 +280,8 @@ function Assert-IntegrationValidationProfileContract {
     if ([string]$Profile.sdk.source -ne "global.json") {
         Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_SDK_INVALID" "Integration validation profile must obtain the SDK from global.json."
     }
-    if ([string]$Profile.restore.command -ne "dotnet restore DocuArchiCore.sln" -or [string]$Profile.restore.sources -ne "NuGet.config") {
-        Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_RESTORE_INVALID" "Integration validation profile must use the declared solution and NuGet.config."
+    if ([string]$Profile.restore.command -ne "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config" -or [string]$Profile.restore.sources -ne "NuGet.config") {
+        Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_RESTORE_INVALID" "Integration validation profile must use the declared solution, locked mode, and NuGet.config."
     }
     if ([string]$Profile.build.command -ne "dotnet build DocuArchiCore.sln --configuration Release --no-restore") {
         Throw-MultirepoContractError "OPSXJ_CONTRACT_INTEGRATION_PROFILE_BUILD_INVALID" "Integration validation profile must build the declared solution in Release without restore."

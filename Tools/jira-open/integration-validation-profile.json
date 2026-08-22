@@ -5,7 +5,7 @@
     "source": "global.json"
   },
   "restore": {
-    "command": "dotnet restore DocuArchiCore.sln",
+    "command": "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config",
     "sources": "NuGet.config"
   },
   "build": {

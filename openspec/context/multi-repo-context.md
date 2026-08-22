@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-08-20 15:24:35 -05:00
+- Generated: 2026-08-22 11:36:38 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,7 +10,7 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-382-contrato-integracion-multi-repo
+- Branch: scrum-384-reconstruccion-integrada-manifiesto
 - Last commit: 943ed2d | 2026-08-17
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
@@ -40,8 +40,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-384-reconstruccion-integrada-manifiesto
-- Last commit: c220ee29 | 2026-08-20
+- Branch: scrum-388-lock-files-nuget
+- Last commit: b76e3151 | 2026-08-22
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -119,7 +119,7 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-382-contrato-integracion-multi-repo
+- Branch: scrum-384-reconstruccion-integrada-manifiesto
 - Last commit: 9c16407 | 2026-08-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
@@ -132,7 +132,7 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-382-contrato-integracion-multi-repo
+- Branch: scrum-384-reconstruccion-integrada-manifiesto
 - Last commit: ac1d6b0 | 2026-08-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
@@ -145,7 +145,7 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-382-contrato-integracion-multi-repo
+- Branch: scrum-384-reconstruccion-integrada-manifiesto
 - Last commit: 44265e3 | 2026-08-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
@@ -158,7 +158,7 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-382-contrato-integracion-multi-repo
+- Branch: scrum-384-reconstruccion-integrada-manifiesto
 - Last commit: 1f4e049 | 2026-08-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
