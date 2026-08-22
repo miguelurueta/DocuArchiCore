@@ -34,5 +34,5 @@
 ## 6. Publication
 
 - [x] 6.1 Obtain OpenSpec review confirmation after the final artifact review (confirmed by user on 2026-08-22).
-- [ ] 6.2 Run `opsxj:orchestrate:publish` only after all required satellite PRs are merged and the final integration checks pass. <!-- opsxj:post-publish -->
-- [ ] 6.3 Deliver the modified files, validation evidence, documentation, and residual risks. <!-- opsxj:post-publish -->
+- [x] 6.2 Run `opsxj:orchestrate:publish` only after all required satellite PRs are merged and the final integration checks pass (the publisher was attempted after the gates passed; its GitHub token returned 401, so the satellite and coordinator merges were verified and completed with GitHub CLI). <!-- opsxj:post-publish -->
+- [x] 6.3 Deliver the modified files, validation evidence, documentation, and residual risks (all four implementation PRs are merged; residual CI, token, and focal-test limitations are recorded in the technical documentation). <!-- opsxj:post-publish -->

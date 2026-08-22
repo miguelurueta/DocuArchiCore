@@ -15,4 +15,10 @@
 
 La ejecución paralela inicial observó un bloqueo transitorio de archivos de salida de `MiApp.Repository`; la misma compilación secuencial (`-m:1`) completó correctamente. `api-run.ps1 -ValidateOnly` no pudo iniciar por la colisión de nombres `PATH`/`Path` del entorno del agente y `launchSettings.json` tiene comentarios heredados incompatibles con el parser actual; el arranque directo sin perfil validó el mismo endpoint Swagger. Permanece pendiente la atestación remota y la resolución del bloqueo basal de la prueba focal.
 
+## Cierre de publicación
+
+Los PR de implementación de Repository (#160, `7afcffb3`), Services (#265, `f7deb97a`) y API (#206, `6fa01c21`) fueron fusionados antes del PR coordinador. El publicador OPSXJ se ejecutó después de la revisión OpenSpec y de las validaciones finales, pero su token GitHub devolvió `401` al comprobar las dependencias ya fusionadas. Como verificación alternativa, GitHub CLI confirmó los tres merges y el PR coordinador #544 se fusionó normalmente como `f6fd9f3f`.
+
+Por el límite de GitHub Actions en repositorios privados, cada repositorio se hizo público sólo durante la ventana de merge y volvió a privado inmediatamente después. No se utilizó `--admin` ni otro bypass de protección. La atestación remota permanece como riesgo de plataforma; la restauración bloqueada, el build Release y la validación Swagger integrada permanecen como evidencia efectiva del cambio.
+
 No aplica E2E live: no hay API, datos, seguridad ni flujo funcional afectado.

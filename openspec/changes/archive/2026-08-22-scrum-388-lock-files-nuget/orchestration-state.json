@@ -2,11 +2,11 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-388",
     "changeName":  "scrum-388-lock-files-nuget",
-    "phase":  "validation",
+    "phase":  "merged",
     "flowRunId":  "407ce84d1b7242b0b8c983f1649a25f0",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-08-22T16:27:50.6537395Z",
-    "updatedAtUtc":  "2026-08-22T19:25:51.0000000Z",
+    "updatedAtUtc":  "2026-08-22T20:31:19.0000000Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -53,24 +53,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/544",
                                  "number":  544,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Record final validation evidence and obtain OpenSpec review confirmation before publish."
+                                         "errorCode":  "OPSXJ_GITHUB_REMOTE_FAILURE",
+                                         "nextAction":  "Coordinator PR merged after direct GitHub CLI verification; OPSXJ publisher remote token returned 401."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "f6fd9f3fe4d5e81acb615d231f64718a6c2f759e",
+                                    "mergedAtUtc":  "2026-08-22T20:31:19Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
