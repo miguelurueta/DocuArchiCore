@@ -9,7 +9,8 @@ detect-plan ──► multirepo-build (sólo si es necesario) ──► validati
 
 1. `detect-plan` fija el rango del evento, el manifest y el plan normalizado.
    Un cambio activo aporta su propio `build-manifest.json`, que fija los siete
-   heads de la unidad funcional. La ruta de archive se habilita únicamente si
+   heads de la unidad funcional, incluido el commit funcional de
+   `DocuArchiCore` que se debe reconstruir. La ruta de archive se habilita únicamente si
    el diff contiene el manifiesto archivado; no basta con que exista un
    manifiesto histórico en el repositorio.
 2. Si no existe evidencia reutilizable, el workflow reutilizable construye la
