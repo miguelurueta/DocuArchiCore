@@ -281,6 +281,14 @@ try {
             Commit-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -Message "OPSXJ-7100 valid architecture review fixture"
             $validOutput = (& $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $validOutput -Expected "Codex agent hint [orchestrate:publish] OPSXJ-7100"
+
+            $reviewedCommit = $head
+            $squashTree = Run-Git -RepoRoot $orchestratorRoot -CliArgs @("rev-parse", "HEAD^{tree}")
+            $squashParent = Run-Git -RepoRoot $orchestratorRoot -CliArgs @("rev-parse", "$reviewedCommit^")
+            $squashCommit = Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit-tree", $squashTree, "-p", $squashParent, "-m", "OPSXJ-7100 squash architecture review fixture")
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("update-ref", "refs/heads/main", $squashCommit) | Out-Null
+            $squashOutput = (& $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive 2>&1 | Out-String)
+            Assert-Contains -Value $squashOutput -Expected "Codex agent hint [orchestrate:publish] OPSXJ-7100"
         }
         finally {
             Pop-Location

@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-387",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-22T00:50:03Z",
+  "reviewedAtUtc": "2026-08-22T01:07:51Z",
   "reviewedBy": "Codex",
-  "commitSha": "e89000d19b7a9277922bda0d23de7e710fb92e06",
+  "commitSha": "5fef57ee27a00a898a7517ce97055b92198e6359",
   "status": "passed",
   "scope": {
     "kind": "opsxj_ci_governance",
@@ -23,6 +23,7 @@
     "La evidencia allowlisted no crea una unidad ni una reconstrucción nueva; las rutas funcionales posteriores bloquean reutilización.",
     "La clasificación de archive depende ahora del manifiesto archivado incluido en el diff; una PR activa fija su propio manifiesto y no puede tomar un snapshot histórico de otro SCRUM.",
     "Si el estado orquestado no persistió validation.runId, el manifiesto declara los perfiles del snapshot para recalcular la unidad y localizar sólo la atestación remota compatible; perfiles ausentes, inválidos o distintos bloquean el archive.",
+    "Un merge squash sólo conserva la revisión si los árboles del commit revisado y del destino difieren exclusivamente en architecture-review.json; una diferencia funcional posterior sigue bloqueando el flujo.",
     "El archive mantiene worktree dedicado, PR recuperable por rama, verificación remota antes de Jira Done y un único commit de archive.",
     "Las tareas de entrega marcadas post-publicación se difieren tanto en publicación como en archive; cualquier tarea pendiente sin el marcador continúa bloqueando.",
     "La estrategia declara una integración final con full_reconstruct por política OPSXJ; la ejecución remota sigue siendo condicional al plan inmutable y no reconstruye evidencia allowlisted.",
@@ -38,6 +39,7 @@
       "Tools/jira-open/test-opsxj-orchestrate-archive-flow.ps1 (PASS)",
       "Tools/jira-open/test-ci-pr-validation.ps1 (PASS: recuperación de identidad de archive sin state.runId)",
       "Tools/jira-open/test-opsxj-architecture-review-gate.ps1 (PASS)",
+      "Tools/jira-open/test-opsxj-architecture-review-gate.ps1 (PASS: equivalencia segura de merge squash)",
       "Tools/jira-open/test-opsxj-prompt-review.ps1 (PASS)",
       "Tools/jira-open/test-opsxj-tooling-governance-guard.ps1 (PASS)",
       "Tools/jira-open/test-opsxj-workspace-guard-cli-flow.ps1 (PASS)"

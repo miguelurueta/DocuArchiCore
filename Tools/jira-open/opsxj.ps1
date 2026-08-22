@@ -6444,20 +6444,30 @@ function Test-ArchitectureReviewEvidenceCommit {
         return $false
     }
 
-    $parent = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "$CurrentHead^") -IgnoreExitCode
-    if ([string]::IsNullOrWhiteSpace($parent) -or $parent.Trim() -ne $ReviewedCommitSha.Trim()) {
-        return $false
-    }
-
-    $changedFilesRaw = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("diff-tree", "--no-commit-id", "--name-only", "-r", $CurrentHead)
-    $changedFiles = @($changedFilesRaw -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
-    if ($changedFiles.Count -ne 1) {
-        return $false
-    }
-
     $expectedPath = ("openspec/changes/{0}/architecture-review.json" -f $ChangeName)
-    $normalized = ([string]$changedFiles[0]).Replace("\", "/")
-    return ($normalized -eq $expectedPath)
+    $parent = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "$CurrentHead^") -IgnoreExitCode
+    if (-not [string]::IsNullOrWhiteSpace($parent) -and $parent.Trim() -eq $ReviewedCommitSha.Trim()) {
+        $changedFilesRaw = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("diff-tree", "--no-commit-id", "--name-only", "-r", $CurrentHead)
+        $changedFiles = @($changedFilesRaw -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+        if ($changedFiles.Count -eq 1 -and ([string]$changedFiles[0]).Replace("\", "/") -eq $expectedPath) {
+            return $true
+        }
+    }
+
+    # A squash merge replaces the reviewed commit SHA. It remains safe to
+    # accept it only when the target tree differs from the reviewed tree by
+    # the review evidence itself, proving no implementation changed after the
+    # recorded review.
+    $reviewedCommit = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "$ReviewedCommitSha^{commit}") -IgnoreExitCode
+    if ([string]::IsNullOrWhiteSpace($reviewedCommit) -or $LASTEXITCODE -ne 0) {
+        return $false
+    }
+    $changedFilesRaw = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("diff", "--name-only", $ReviewedCommitSha, $CurrentHead) -IgnoreExitCode
+    if ($LASTEXITCODE -ne 0) {
+        return $false
+    }
+    $changedFiles = @($changedFilesRaw -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+    return ($changedFiles.Count -eq 1 -and ([string]$changedFiles[0]).Replace("\", "/") -eq $expectedPath)
 }
 
 function Assert-ArchitectureReviewGate {
