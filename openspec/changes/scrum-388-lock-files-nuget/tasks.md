@@ -29,7 +29,7 @@
 
 - [x] 5.1 Run the relevant OPSXJ/contract tests, locked restore, Release build, and focal tests. Evidence: locked restore and OPSXJ tests pass; Release build and focal tests expose documented baseline blockers unrelated to lock files.
 - [x] 5.2 Run `openspec.cmd validate scrum-388-lock-files-nuget --strict`.
-- [ ] 5.3 Perform the backend architecture review, save `architecture-review.json` linked to the final commit, and correct blocking findings.
+- [x] 5.3 Perform the backend architecture review, save `architecture-review.json` linked to the final commit, and correct blocking findings. The review has no blocking finding for SCRUM-388; inherited build/test blockers are documented separately.
 
 ## 6. Publication
 
