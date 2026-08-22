@@ -73,6 +73,9 @@ try {
     $invalidProfilePlan.profiles = @("untrusted-profile")
     Assert-ExpectedFailure { Assert-ValidationPlanContract $invalidProfilePlan | Out-Null } "OPSXJ_CONTRACT_PLAN_PROFILE_INVALID"
     [void](Assert-IntegrationValidationProfileContract (Read-Fixture "integration-validation-profile.valid.json"))
+    $unlockedProfile = (Read-Fixture "integration-validation-profile.valid.json" | ConvertTo-Json -Depth 20 | ConvertFrom-Json)
+    $unlockedProfile.restore.command = "dotnet restore DocuArchiCore.sln"
+    Assert-ExpectedFailure { Assert-IntegrationValidationProfileContract $unlockedProfile | Out-Null } "OPSXJ_CONTRACT_INTEGRATION_PROFILE_RESTORE_INVALID"
 
     $equivalent = ($manifest | ConvertTo-Json -Depth 20 | ConvertFrom-Json)
     $equivalent.repositories = @($equivalent.repositories | Sort-Object repo -Descending)

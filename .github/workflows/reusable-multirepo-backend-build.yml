@@ -137,12 +137,13 @@ jobs:
             -Output json | Set-Content -Encoding utf8 "Tools/jira-open/.opsxj/reports/local-preflight.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Restore and build backend profile
+      - name: Build backend profile
         if: contains(steps.plan.outputs.profiles, 'backend')
         working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
         shell: pwsh
         run: |
-          dotnet restore DocuArchiCore.sln
+          # ci-validate.ps1 already ran the canonical restore:
+          # dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config
           dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
 
       - name: Run OPSXJ profile
