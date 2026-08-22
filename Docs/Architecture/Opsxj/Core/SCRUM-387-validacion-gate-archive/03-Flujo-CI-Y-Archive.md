@@ -25,6 +25,10 @@ detect-plan ──► multirepo-build (sólo si es necesario) ──► validati
    por nombre de artefacto. Después aplica la allowlist al diff del archive. No
    programa restore, build ni suite completa por abrir, sincronizar o fusionar
    el archive.
+5. La revisión arquitectónica admite la SHA revisada o un equivalente de merge
+   squash solamente cuando el diff entre ambos árboles contiene exclusivamente
+   `architecture-review.json`; cualquier otra diferencia continúa bloqueando la
+   publicación o el archive.
 
 ## Archive idempotente
 
