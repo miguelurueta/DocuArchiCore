@@ -60,13 +60,14 @@ function Get-HeadKeys {
 }
 
 function Test-AllowedEvidencePaths {
-    param([string[]]$Paths)
+    param([string[]]$Paths, [bool]$ArchiveEvidence = $false)
     if (@($Paths).Count -eq 0) { return $false }
     foreach ($path in @($Paths)) {
         $normalized = ([string]$path).Replace("\\", "/")
         $allowed = $normalized -like "Docs/*" -or
             $normalized -like "docs/*" -or
             $normalized -like "openspec/changes/archive/*" -or
+            ($ArchiveEvidence -and $normalized -match "^openspec/specs/[^/]+/spec\.md$") -or
             $normalized -match "^openspec/.+/(validation-evidence|architecture-review|operationalSnapshot|flow-metrics|orchestration-state)\.json$" -or
             $normalized -match "^openspec/.+/sync\.md$"
         if (-not $allowed) { return $false }
@@ -113,7 +114,7 @@ catch {
     exit 0
 }
 
-if ([string]$plan.decision -eq "reuse_attestation" -and -not (Test-AllowedEvidencePaths @($plan.postSnapshotChangedPaths))) {
+if ([string]$plan.decision -eq "reuse_attestation" -and -not (Test-AllowedEvidencePaths -Paths @($plan.postSnapshotChangedPaths) -ArchiveEvidence ([bool]$plan.archiveEvidence))) {
     Write-GateResult (New-GateResult -Status "blocked" -Code "OPSXJ_GATE_POST_SNAPSHOT_NOT_ALLOWLISTED" -Action "Create a new functional manifest and remote validation for the changed paths." -Reason "post_snapshot_paths_not_allowlisted" -Plan $plan)
     exit 0
 }

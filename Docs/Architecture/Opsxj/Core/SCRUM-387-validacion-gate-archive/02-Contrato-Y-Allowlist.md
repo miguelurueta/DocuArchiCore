@@ -40,6 +40,7 @@ carecen de resultados por check.
 |---|---|
 | `Docs/**`, `docs/**` | Sí |
 | `openspec/changes/archive/**` | Sí |
+| `openspec/specs/<capacidad>/spec.md` | Sí, únicamente cuando el plan está marcado como evidencia de archive y sincroniza ese archive. |
 | `openspec/**/sync.md` | Sí |
 | `openspec/**/architecture-review.json` | Sí |
 | `openspec/**/validation-evidence.json` | Sí |

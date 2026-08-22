@@ -25,7 +25,8 @@ $postSnapshotAllowlist = @(
     "openspec/**/flow-metrics.json",
     "openspec/**/orchestration-state.json",
     "openspec/**/sync.md",
-    "openspec/changes/archive/**"
+    "openspec/changes/archive/**",
+    "openspec/specs/*/spec.md (archive sync only)"
 )
 
 if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
@@ -62,7 +63,7 @@ function Test-Sha {
 }
 
 function Test-PostSnapshotAllowlist {
-    param([string[]]$Paths)
+    param([string[]]$Paths, [switch]$ArchiveEvidence)
 
     if (@($Paths).Count -eq 0) { return $false }
     foreach ($path in @($Paths)) {
@@ -70,6 +71,7 @@ function Test-PostSnapshotAllowlist {
         $allowed = $normalized -like "Docs/*" -or
             $normalized -like "docs/*" -or
             $normalized -like "openspec/changes/archive/*" -or
+            ($ArchiveEvidence -and $normalized -match "^openspec/specs/[^/]+/spec\.md$") -or
             $normalized -match "^openspec/.+/(validation-evidence|architecture-review|operationalSnapshot|flow-metrics|orchestration-state)\.json$" -or
             $normalized -match "^openspec/.+/sync\.md$"
         if (-not $allowed) { return $false }
@@ -125,6 +127,7 @@ function New-BlockedPlan {
         postSnapshotAllowlist = @($postSnapshotAllowlist)
         changedPaths = @($ChangedPaths)
         postSnapshotChangedPaths = @($PostPaths)
+        archiveEvidence = [bool]$ArchiveEvidence
         requiresHeavyValidation = $false
         reusedRemoteAttestation = $false
     }
@@ -257,12 +260,12 @@ if (-not [string]::IsNullOrWhiteSpace($AttestationPath) -and (Test-Path -Literal
     }
 }
 
-if (@($postPaths).Count -gt 0 -and -not (Test-PostSnapshotAllowlist $postPaths)) {
+if (@($postPaths).Count -gt 0 -and -not (Test-PostSnapshotAllowlist -Paths $postPaths -ArchiveEvidence:$ArchiveEvidence)) {
     Write-Plan (New-BlockedPlan -Reason "functional_change_after_attestation_snapshot" -FailureCode "OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED" -ChangedPaths $fullPaths -PostPaths $postPaths)
     exit 0
 }
 
-if ($attestationCompatible -and (Test-PostSnapshotAllowlist $postPaths)) {
+if ($attestationCompatible -and (Test-PostSnapshotAllowlist -Paths $postPaths -ArchiveEvidence:$ArchiveEvidence)) {
     $plan = [ordered]@{
         schemaVersion = 1
         status = "ready"
@@ -283,6 +286,7 @@ if ($attestationCompatible -and (Test-PostSnapshotAllowlist $postPaths)) {
         postSnapshotAllowlist = @($postSnapshotAllowlist)
         changedPaths = @($fullPaths)
         postSnapshotChangedPaths = @($postPaths)
+        archiveEvidence = [bool]$ArchiveEvidence
         requiresHeavyValidation = $false
         reusedRemoteAttestation = $true
         attestationRunId = [string]$attestation.runId
@@ -310,6 +314,7 @@ $plan = [ordered]@{
     postSnapshotAllowlist = @($postSnapshotAllowlist)
     changedPaths = @($fullPaths)
     postSnapshotChangedPaths = @($postPaths)
+    archiveEvidence = [bool]$ArchiveEvidence
     requiresHeavyValidation = $true
     reusedRemoteAttestation = $false
 }
