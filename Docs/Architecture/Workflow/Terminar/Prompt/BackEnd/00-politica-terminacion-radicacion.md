@@ -2,7 +2,11 @@
 
 ## CONTEXTO
 
-La pantalla legacy del Radicador no ofrece siempre la misma acción. Determina la interfaz de salida desde la configuración del tipo de trámite y, sólo para el modo Workflow/Ruta, desde el indicador de respuesta obligatoria asociado a la plantilla y al tipo de trámite.
+La pantalla legacy del Radicador no ofrece siempre la misma acción. El nuevo adaptador
+debe resolver capacidades autorizadas desde configuración y contexto confiables, pero
+la evidencia legacy no demuestra que `requiere_respuesta` sea por sí solo el selector
+entre AutoTerminar y envío de actividad. En Workflow, la visibilidad observada también
+depende del tipo de actividad (`TIPOACTIVIDADWF = ENLASE`), estado abierto y permisos.
 
 La evidencia obligatoria está en el repositorio legacy, que se consulta sólo en lectura:
 
@@ -25,12 +29,13 @@ Este prompt es un adaptador de Radicación que consume, cuando corresponde, el m
 
 ## OBJETIVO
 
-Exponer una política declarativa y segura para que el frontend de Radicación represente únicamente la opción que el servidor autoriza:
+Exponer una política declarativa y segura para que el frontend de Radicación represente
+las capacidades que el servidor autoriza, sin ejecutar ninguna operación:
 
 | Condición efectiva | Modo declarado | Acción de interfaz | Propietario de la escritura posterior |
 |---|---|---|---|
-| "util_tipo_modulo_envio = 2" y "requiere_respuesta = 1" | "WorkflowManagedDestination" | "Enviar a gestión", con confirmación | Workflow/Terminar; destino resuelto nuevamente en servidor. |
-| "util_tipo_modulo_envio = 2" y "requiere_respuesta != 1" | "WorkflowConnectorSelection" | "Enviar a flujo", con lista de conectores | Workflow/Terminar; el usuario selecciona un conector permitido. |
+| "util_tipo_modulo_envio = 2" y capacidad gestionada aprobada | "WorkflowManagedDestination" | "Enviar a gestión", con confirmación | Workflow/Terminar; destino resuelto nuevamente en servidor. |
+| "util_tipo_modulo_envio = 2" y capacidad de conectores aprobada | "WorkflowConnectorSelection" | "Enviar a flujo", con lista de conectores | Workflow/Terminar; el usuario selecciona un conector permitido. |
 | "util_tipo_modulo_envio = 3" | "CloseRadication" | "Terminar radicado", con confirmación si la política funcional lo exige | Caso de uso separado de Radicación; no usar el endpoint de terminar tarea Workflow. |
 
 El frontend no consulta "tipo_doc_entrante", no recibe esos campos crudos, no evalúa la matriz anterior y no inventa destinos ni conectores. Sólo consume el modo, etiqueta, requisitos de confirmación y referencias seguras retornadas por el backend.
@@ -45,7 +50,8 @@ Implementar "ConsultarPoliticaTerminacionRadicacion":
    - tipo de trámite efectivo;
    - plantilla de radicación efectiva;
    - "util_tipo_modulo_envio";
-   - "requiere_respuesta" cuando el módulo sea Workflow/Ruta;
+   - "requiere_respuesta" como requisito declarativo cuando corresponda, no como selector único de capacidad;
+   - tipo de actividad, estado de instancia y permisos efectivos cuando sean necesarios para habilitar una capacidad;
    - tarea, instancia, ruta o flujo efectivos cuando el modo requiera Workflow.
 4. Normalizar la configuración en "RadicationCompletionPolicy", sin exponer nombres de tablas, SQL, alias físicos, flags internos ni configuración administrativa.
 5. Para "WorkflowConnectorSelection", devolver una referencia segura al preview del Prompt 01 y no duplicar en este endpoint la resolución de conectores del Prompt 02.
@@ -168,8 +174,8 @@ No revelar si existe un registro, tarea, destino o configuración a quien no pos
 
 Agregar pruebas unitarias y focales de integración según las convenciones existentes. Cubrir como mínimo:
 
-1. Modo "WorkflowManagedDestination" para "util_tipo_modulo_envio = 2" y "requiere_respuesta = 1": respuesta declarativa, confirmación y ninguna escritura.
-2. Modo "WorkflowConnectorSelection" para "util_tipo_modulo_envio = 2" y "requiere_respuesta != 1": referencia al preview Workflow y ninguna lista fija de conectores en la política.
+1. Capacidad "WorkflowManagedDestination" para "util_tipo_modulo_envio = 2" cuando la política/contexto la aprueben: respuesta declarativa, confirmación y ninguna escritura.
+2. Capacidad "WorkflowConnectorSelection" para "util_tipo_modulo_envio = 2" cuando la política/contexto la aprueben: referencia al preview Workflow y ninguna lista fija de conectores en la política.
 3. Modo "CloseRadication" para "util_tipo_modulo_envio = 3": no expone ni invoca el comando Workflow.
 4. Registro no disponible, usuario no autorizado, tarea ausente/inactiva y configuración no encontrada: error sanitizado sin filtrar información.
 5. Configuración contradictoria, valores no soportados o plantilla/tipo incompatibles: fallo cerrado.
@@ -182,7 +188,7 @@ Ejecutar "dotnet build" y "dotnet test" sobre los proyectos afectados. Reportar 
 
 ## CRITERIOS DE ACEPTACIÓN
 
-- El frontend recibe una sola política autorizada y no replica la condición legacy.
+- El frontend recibe las capacidades autorizadas por el servidor y no replica la condición legacy.
 - El modo de envío a gestión se diferencia de un conector automático y de un cierre de Radicación.
 - La selección manual de conectores sigue siendo dinámica y se delega al preview del módulo Workflow/Terminar.
 - La terminación directa del registro queda separada del cierre de una tarea Workflow.

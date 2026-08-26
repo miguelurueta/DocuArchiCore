@@ -21,7 +21,7 @@ El resultado debe permitir que el front presente requisitos y que el comando pos
 Implementar estos componentes internos:
 
 1. `ITransitionConnectorRepository` y sus consultas para conectores por Ruta y por Flujo.
-2. `ITransitionConnectorResolver`, que unifica, elimina duplicados de manera determinista y clasifica conectores `Normal`, `Final`, `Automatico` y `Reasignacion`.
+2. `ITransitionConnectorResolver`, que unifica y elimina duplicados de manera determinista, identifica `ConnectorSource` (`Ruta`/`Flujo`) y valida la operación explícita mediante el resolver especializado; no clasifica automáticamente el conector por sus flags técnicos.
 3. `ITransitionRuleValidator`, que evalúa reglas declarativas y devuelve un `ConnectorRuleValidationResult` con violaciones estructuradas.
 4. `ConnectorRuleSet` tipado, trazable y extensible para autorización, respuesta, firma/autorización digital, anexos o documentos relacionados, expediente, copias, balance y reglas específicas de Radicación.
 5. Mapeos entre columnas/configuración heredada y el modelo nuevo, con valor explícito, origen y versión de configuración cuando exista.
@@ -55,7 +55,7 @@ Como regla transversal, la forma canónica para artefactos es `MiApp.DTOs/DTOs/<
 - Todas las lecturas son parametrizadas. Está prohibido componer sentencias con valores externos, identificadores de cliente o nombres de tabla; los pocos identificadores dinámicos admisibles deben provenir de metadatos confiables y una allowlist cerrada.
 - El resolver y el validador son de solo lectura. No actualizan Workflow, Radicación, auditoría, outbox, notificaciones, estado de tarea ni realizan llamadas a servicios externos.
 - No codificar conectores, rutas, actividades, grupos o reglas en C#. La configuración se obtiene de las fuentes dinámicas y se normaliza en un modelo estable.
-- Un conector final se representa declarativamente como `Final`; no causa el cierre de la tarea ni crea una sucesora en este corte.
+- La operación `Final` queda fuera de SCRUM-375; no se infiere ni se ejecuta por ausencia de destino o por `actividad_final`.
 - Las reglas de Radicación son una política adicional de la misma transición, no un segundo motor; su activación depende estrictamente de configuración.
 - La validación de permisos se basa en el contexto autenticado, claims normalizados y asignaciones vigentes. No exponer conectores ni detalles internos al usuario no autorizado.
 - Si se modifica el límite HTTP existente, el controller debe usar `[ApiController]`, `[Authorize]` y `AppResponses<T>`. **No SQL, no acceso directo a repositorios; delegar a service/use case.**
@@ -119,7 +119,7 @@ Agregar pruebas unitarias del resolver y validador, y pruebas focales de reposit
 1. Conectores de Ruta por actividad origen, grupo y ruta efectivos.
 2. Conectores de Flujo por actividad origen y usuario fuente permitido.
 3. Mezcla Ruta/Flujo, duplicados y precedencia estable documentada.
-4. Conector `Normal`, `Final`, `Automatico` y `Reasignacion` sin efectos de terminación.
+4. Operación explícita y resolvers Ruta/Flujo sin efectos de terminación en el preview.
 5. Usuario autorizado, grupo inválido, usuario fuente restringido y conector alterado desde cliente.
 6. Reglas de respuesta, anexo, firma, autorización, expediente, copias, balance y Radicación conforme a configuración.
 7. Configuración ausente, contradictoria o incompleta como error funcional, sin seleccionar valores por defecto inseguros.

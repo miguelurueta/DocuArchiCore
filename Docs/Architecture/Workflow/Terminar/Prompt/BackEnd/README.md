@@ -71,7 +71,7 @@ Implementa el primer corte seguro y de sólo lectura:
 
 - Expone `GET /api/workflow/tareas/{idTarea}/transiciones`.
 - Lee la tarea activa y resuelve la ruta efectiva, no la ruta inferida por tipo documental.
-- Devuelve conectores permitidos, destino, tipo (`Normal`, `Final`, `Automatico`, `Reasignacion`) y requisitos declarativos.
+- Devuelve conectores permitidos, `ConnectorSource` (`Ruta`/`Flujo`), destino y requisitos declarativos. La operación (`Normal`, `Automatico`, `Final` o `Reasignacion`) se solicita explícitamente y se valida mediante su resolver; no se infiere automáticamente desde la tabla del conector.
 - Aplica autorización con contexto y claims confiables en backend.
 
 No cierra tareas, no actualiza DA, no ejecuta scripts, no inserta outbox ni envía correo. Es la base contractual para que el front no invente transiciones y para que los comandos posteriores validen el conector contra la tarea activa.
