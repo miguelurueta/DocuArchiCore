@@ -38,7 +38,7 @@ Implementa el caso de uso `ConsultarTransicionesDisponibles`:
    - por ruta: `actividades_disponibles_envio`;
    - por flujo: `wf_registro_conectores_actividades_envio_flujo_trabajo`.
 5. Aplicar autorización por usuario, grupo, rol o asignación según los datos disponibles, sin confiar en datos enviados por el cliente.
-6. Devolver contratos estables que distingan conector normal, final, automático o reasignación, destino, reglas/requisitos configurados y autorización efectiva.
+6. Devolver contratos estables con `ConnectorSource` (`Ruta`/`Flujo`), destino, reglas/requisitos configurados y autorización efectiva. La operación solicitada se valida explícitamente por el resolver correspondiente; el preview no infiere `Normal`, `Final`, `Automatico` o `Reasignacion` desde los campos técnicos del conector.
 7. Producir errores funcionales controlados: tarea no encontrada/inactiva, formato inválido y acceso denegado.
 
 Fuera de alcance explícito: terminar una tarea, crear una sucesora, cambiar estados, actualizar Radicación (`DA`), ejecutar scripts dinámicos, publicar eventos, escribir outbox, enviar correo, compilar código en tiempo de ejecución o usar componentes del repositorio legado.
@@ -67,7 +67,7 @@ Como convención transversal y verificable del multi-repo, toda API debe declara
 - Usar el contexto autenticado y claims normalizados para alias y usuario. El `DefaultAlias`/`defaulaliaswf` efectivo se toma del contexto confiable de la solicitud, no del body, query string o ruta.
 - La operación es read-only. No debe abrir transacciones de escritura ni modificar tablas de Workflow, Radicación, auditoría, outbox o notificaciones.
 - No revelar información de conectores o tareas a un usuario no autorizado. Si la tarea existe pero el usuario no puede verla, devolver el error funcional definido sin filtrar datos internos.
-- Los conectores son dinámicos: no codificar una lista de botones/transiciones en C# ni asumir que el nombre de un conector determina su comportamiento. El campo de tipo de transición es declarativo y debe soportar `Normal`, `Final`, `Automatico` y `Reasignacion`.
+- Los conectores son dinámicos: no codificar una lista de botones/transiciones en C# ni asumir que el nombre o los flags de un conector determinan su operación. El cliente solicita una capacidad explícita y el backend la valida con un resolver especializado. `Final` y `Reasignacion` permanecen fuera de la ejecución de SCRUM-375.
 - Las reglas se devuelven como requisitos declarativos para el front; su validación autoritativa ocurrirá nuevamente en el comando de terminación posterior.
 
 ## CONTRATO HTTP Y OPENAPI
@@ -177,7 +177,7 @@ Ejecutar `dotnet build` sobre la solución o proyectos impactados y `dotnet test
 - El endpoint autenticado devuelve `AppResponses<T>` y se publica correctamente en Swagger/OpenAPI.
 - Controller, DTOs, modelos, servicios, repositorios y DI quedan en las rutas canónicas del multi-repo.
 - El preview refleja únicamente la tarea activa y la ruta efectiva; no usa una ruta inferida por tipo documental.
-- Los conectores se obtienen de configuración dinámica y distinguen normal, final, automático y reasignación.
+- Los conectores se obtienen de configuración dinámica, distinguen su origen Ruta/Flujo y exponen requisitos; las operaciones se validan explícitamente y no se autodeterminan en este corte.
 - La autorización se aplica en backend con el contexto autenticado; no se exponen transiciones no permitidas.
 - La respuesta representa reglas declarativas, sin ejecutar código dinámico ni integrar servicios externos.
 - No hay escrituras ni efectos secundarios en Workflow, Radicación, auditoría, outbox o notificaciones.

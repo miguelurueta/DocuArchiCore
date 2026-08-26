@@ -4,7 +4,7 @@
 
 Este documento fija el comportamiento observado y la frontera de responsabilidades para terminar una actuación desde **Radicación / Documentos**. Es una referencia de diseño para FE-00 a FE-05 y para los prompts Backend 00 a 07; no es una especificación ejecutable ni autoriza que React replique reglas legacy.
 
-La conclusión central es que el frontend parte de una sola identidad: `idEstadoRadicado`, que corresponde a `ra_rad_estados_modulo_radicacion.id_estado_radicado`. Con ella, el backend resuelve la política completa y retorna **una sola opción autorizada**. El navegador la representa; no decide entre terminar, enviar a gestión o seleccionar un conector.
+La conclusión central es que el frontend parte de una sola identidad: `idEstadoRadicado`, que corresponde a `ra_rad_estados_modulo_radicacion.id_estado_radicado`. Con ella, el backend resuelve las capacidades autorizadas. El navegador las representa; no decide por su cuenta entre terminar, enviar a gestión o seleccionar un conector.
 
 ```text
 idEstadoRadicado

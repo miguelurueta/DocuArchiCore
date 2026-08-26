@@ -46,6 +46,72 @@ Prompt 01 — Contratos y preview de terminación de tarea Workflow ROL ESPERADO
   "requestId": "..."
 } tokenVersion es un valor opaco de concurrencia asociado a la tarea y al preview resuelto. El cliente sólo puede conservarlo para enviarlo sin transformarlo en el comando posterior; no puede interpretarlo, fabricarlo, registrarlo ni reutilizarlo después de refrescar/cambiar el preview. El comando vuelve a validar tarea, autorización, conector y token. No exponer alias, cadenas de conexión, SQL, estados internos del motor ni campos de administración que el front no necesita. Si la convención de AppResponses<T> ya define envoltura, nombres o meta , reutilízala y adapta el DTO al estándar existente en vez de crear una respuesta competidora. MANEJO DE ERRORES Y SEGURIDAD Integra el patrón existente de ErrorCatalog , ErrorDescriptor , ErrorResponseFactory y Sanitizacion . Toda respuesta de error debe tener Code estable, UserMessage seguro y requestId /meta de correlación. No ex.Message crudo hacia frontend : nunca devolver ex.Message , stack trace, SQL ni detalles de infraestructura; usar un mensaje sanitizado y UserMessage . Define o registra errores equivalentes a: WORKFLOW_TASK_ID_INVALID → 400. WORKFLOW_TASK_NOT_FOUND_OR_INACTIVE → 404, sin detallar datos internos. WORKFLOW_TASK_ACCESS_DENIED → 403. WORKFLOW_PREVIEW_UNEXPECTED_ERROR → 500 con mensaje genérico y trazabilidad interna. Los logs deben estar estructurados e incluir requestId , usuarioId , idTarea sólo si no es sensible, alias lógico permitido, fase/stage, resultado y durationMs . Aplicar Sanitizacion : no registrar tokens, passwords, connection strings, contenido documental ni SQL sensible. Para error controlado incluir errorCode y, cuando aplique, metaStatus ; no registrar el cuerpo completo de la petición ni datos personales innecesarios. DISEÑO INTERNO OBLIGATORIO Define interfaces pequeñas y testeables, por ejemplo: IConsultarTransicionesDisponiblesService o caso de uso equivalente. IWorkflowTaskPreviewRepository para tarea activa, ruta efectiva y actividad actual. IWorkflowConnectorPreviewRepository para conectores/rules dinámicas. IWorkflowAuthorizationService o adaptación explícita al servicio de autorización ya existente. El servicio debe orquestar autenticación/autorización, lectura de tarea, resolución de ruta efectiva, conectores y mapeo de respuesta. El repositorio encapsula MySQL y consultas parametrizadas. Para operaciones CRUD convencionales, usa DapperCrudEngine y QueryOptions conforme a los patrones del repositorio; para la consulta compuesta de preview, usa Dapper parametrizado y explica por qué no corresponde a un CRUD genérico. Nunca construir SQL con interpolación de datos de usuario. Registrar dependencias mediante una extensión modular en DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs ; para este módulo, el archivo concreto es DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs . La extensión expone AddWorkflowTerminar(IServiceCollection services, IConfiguration configuration) . En Program.cs sólo se permite la llamada de alto nivel builder.Services.Add<Modulo>(builder.Configuration) ; en este caso, builder.Services.AddWorkflowTerminar(builder.Configuration) . Las dependencias concretas quedan encapsuladas en la extensión modular; no usar un método RegisterServices monolítico, BuildServiceProvider o service locator. DOCUMENTACION TECNICA Durante la implementación, crear o actualizar la documentación formal en la ruta canónica Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/ ; para este cambio, se materializa como Docs/Workflow/Terminar/Core/SCRUM-000-terminar-tarea-workflow/ . Debe incluir, como mínimo, estos documentos de control del cambio: 01-Resumen.md , 02-Cambios-Tecnicos.md , 03-Funciones.md , 04-Contratos.md , 05-Pruebas.md , 06-Observabilidad.md y 09-Riesgos-Y-Compatibilidad.md . Para el estándar end-to-end, complementar con 02-Modelo-De-Requerimientos.md , 03-Cambios-Tecnicos.md , 04-Funciones.md , 05-Contratos-Api.md , 06-Documento-Tecnico-Frontend.md , 07-Pruebas.md , 08-Observabilidad.md y diagramas en Diagramas/01-Casos-De-Uso.md , Diagramas/02-Secuencia.md , Diagramas/03-Estados.md , Diagramas/04-Clases.md . En 03-Funciones.md documentar por cada función pública parámetros, retorno, errores, autorización, lecturas y ausencia de escrituras. En 05-Contratos-Api.md describir endpoint, DTOs, códigos HTTP, catálogo de errores, ejemplos y compatibilidad. La documentación de observabilidad debe describir logs, requestId , durationMs , errorCode , metaStatus y política de sanitización. PRUEBAS OBLIGATORIAS Agregar pruebas unitarias del caso de uso y pruebas de integración/focales del endpoint o repositorio usando las convenciones existentes. Como mínimo cubrir: Tarea activa con conectores configurados de ruta y de flujo. Resolución desde la ruta efectiva de la tarea, no desde tipo documental. Conector final mostrado como Final , sin crear ni cerrar tareas. Usuario autorizado y usuario sin grupo/rol/asignación. Identificador inválido, tarea inexistente e inactiva. Ausencia de conectores como resultado válido documentado. Inyección SQL: todos los parámetros llegan parametrizados al repositorio. Confirmar que el preview no realiza escrituras ni dispara eventos, correos u outbox. Propagación de CancellationToken y saneamiento del error inesperado. Ejecutar dotnet build sobre la solución o proyectos impactados y dotnet test sobre las pruebas focales y las pruebas afectadas. Reportar los comandos reales, resultado, número de pruebas ejecutadas y cualquier limitación reproducible. CRITERIOS DE ACEPTACION El endpoint autenticado devuelve AppResponses<T> y se publica correctamente en Swagger/OpenAPI. Controller, DTOs, modelos, servicios, repositorios y DI quedan en las rutas canónicas del multi-repo. El preview refleja únicamente la tarea activa y la ruta efectiva; no usa una ruta inferida por tipo documental. Los conectores se obtienen de configuración dinámica y distinguen normal, final, automático y reasignación. La autorización se aplica en backend con el contexto autenticado; no se exponen transiciones no permitidas. La respuesta representa reglas declarativas, sin ejecutar código dinámico ni integrar servicios externos. No hay escrituras ni efectos secundarios en Workflow, Radicación, auditoría, outbox o notificaciones. Los errores siguen ErrorCatalog / ErrorDescriptor / ErrorResponseFactory , son sanitizados y no filtran detalles técnicos. Consultas parametrizadas, DapperCrudEngine / QueryOptions donde aplican, DI modular y CancellationToken están verificados por código y pruebas. Build, tests, documentación técnica, contratos API y observabilidad quedan actualizados. ENTREGABLE FINAL Entrega: Lista de archivos creados/modificados con su ruta física. Contrato HTTP final, DTOs y catálogo de errores con ejemplos sanitizados. Explicación de cómo se resolvió la ruta efectiva, conectores dinámicos, autorización y requisitos. Evidencia de dotnet build y dotnet test , incluyendo resultados y limitaciones si existen. Enlaces a la documentación técnica y diagramas actualizados. Riesgos, supuestos y decisiones pendientes para el Prompt 02, sin implementar todavía el comando de terminación.
 
+## Discovery decisions
+
+- **Scope confirmed:** this first vertical slice is a new authenticated, read-only
+  Workflow preview API. Terminating tasks, dynamic-script execution, Workflow or
+  Radicacion writes, events, email, and outbox remain out of scope for `SCRUM-375`.
+- **Legacy contrast completed:** the legacy implementation identifies active tasks
+  from the persisted task state (`ESTADO_TAREA = 0` and no completion date), resolves
+  connectors from the route or flow table, and applies group/user/source-user data.
+  These observations define the new contract only; no VB, Session, WebForms,
+  `DataSet`, concatenated SQL, or legacy executor is reusable implementation code.
+- **Classification correction:** `RUTA` and `FLUJO` are connector provenance, not
+  functional transition kinds. The legacy read repositories choose one source from
+  `FLUJO_TRABAJO_WF` and emit those values as `TipoDecision`/`TipoTransicion`; they
+  do not evidence `Normal`, `Final`, `Automatico`, or `Reasignacion`. The new
+  contract therefore carries `ConnectorSource = Ruta | Flujo` separately from the
+  canonical `TransitionKind` enum.
+- **Classification gate:** a returned connector needs a versioned, inventory-backed
+  classification with a functional owner. `RUTA`/`FLUJO`, a connector label, a
+  missing destination, or `actividad_final=1` are not defaults or inference rules.
+  A raw connector whose classification is absent blocks the preview with the safe
+  functional error `WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE`; it is not
+  returned as `Normal` and is not hidden as an empty successful list.
+- **OpenAPI correction:** the copied Jira prompt initially enumerated only
+  `200/400/401/403/404/500`. The final preview contract additionally documents
+  `409` for `WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE`, because a raw connector
+  without approved classification is neither an empty result nor an infrastructure
+  failure.
+- **Contract-example correction:** the JSON example embedded in the copied Jira
+  prompt is illustrative and superseded by the OpenSpec requirement. It omits
+  `ConnectorSource` and asserts `anexoObligatorio` without a verified source. The
+  final DTO may expose only source-backed rules and priority, and it must never use
+  an example value as configuration or a default.
+- **Legacy semantic boundaries:** the historical archive operation reaches a global
+  `actividad_final=1`, but this is evidence for D-03 and not an explicit terminal
+  connector. `Auto_terminar_flujo_documental` resolves a server-managed recipient
+  and requests human confirmation, but the observed confirmation call passes `0` as
+  positional `id_Tarea` to `Terminar_Tarea_Workflow`, whose first guard returns
+  `YES` for that value. This version therefore proves only resolution/confirmation,
+  not a successful ordinary termination, and it does not establish
+  `TransitionKind.Automatico`. Reassignment is a privileged action with
+  `id_conector=0`, owner/balancing exceptions and separate mutation semantics; it
+  does not establish a route/flow connector of type `Reasignacion`.
+- **Rules provenance:** a preview rule is exposed only with an authoritative source
+  and mapping. In particular, the legacy response requirement comes from the
+  Radicacion document-type policy, while a generic connector-level mandatory
+  attachment has not been evidenced. The legacy has two distinct priority values:
+  `Prioridad_Actividad` is persisted on a route connector but no consumption by the
+  termination path was found, whereas task `ESTADO_PRIORIDAD` is user-changeable,
+  shown in task lists, and copied to a successor. The preview cannot select or merge
+  either semantic without an approved mapping and a flow equivalent. Missing mappings
+  must not become `false`, synthetic priority, or client-side rules.
+- **Repository and route confirmation:** the vertical slice requires canonical
+  `Workflow/Terminar` components in `DocuArchi.Api`, `MiApp.DTOs`, `MiApp.Models`,
+  `MiApp.Services`, and `MiApp.Repository`; `DocuArchiCore` retains the coordinator,
+  technical documentation, and focal test responsibilities. `DocuArchiCore.Web` is
+  not part of this backend-only cut.
+- **Persistence decision amended:** the preview remains read-only, but its
+  `TransitionKind` needs an authoritative existing field or an approved, versioned
+  mapping source. No implementation may assume that no mapping/persistence work is
+  necessary before this source is identified. If no source is approved, the change
+  remains blocked at preview classification rather than compiling a default mapping.
+- **Documentation route:** `Docs/Workflow/Terminar/Core/SCRUM-000-terminar-tarea-workflow/`.
+- **Workspace safety:** existing satellite primary checkouts contain work for another
+  ticket. Any implementation must use isolated `SCRUM-375` worktrees and must not
+  modify, reset, or clean those primary checkouts.
+
 ## Approach
 
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
@@ -56,9 +122,9 @@ Prompt 01 — Contratos y preview de terminación de tarea Workflow ROL ESPERADO
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: docs_only
 
-Topology template: none
+Topology template: none (coordinación documental)
 
 Allowed topology templates:
 - none
@@ -71,12 +137,28 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: not_required
 
-Full reconstruct policy: pending
+Full reconstruct policy: not_required
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | documentation | docs_only | none | OpenSpec validation; no PR |
+## Final scope correction: reuse functional policy; no parallel classification table
+
+The legacy connector tables `actividades_disponibles_envio` (Ruta) and
+`wf_registro_conectores_actividades_envio_flujo_trabajo` (Flujo) store technical
+connectors, source/destination activities and requirements. They do not determine
+the functional operation (`Normal`, `Automatico`, `Final` or `Reasignacion`). The
+functional policy already exists in legacy Radicacion/Workflow behavior and must be
+reproduced through an equivalent backend use case, not duplicated in a new
+`wf_transicion_clasificacion` table for this change.
+
+SCRUM-375 receives an explicit operation/capability request and validates it against
+the active task, trusted Radicacion policy and matching Ruta/Flujo connector.
+Specialized resolvers perform operation-specific queries. The
+`wf_transicion_clasificacion` table and SQL seed are outside this change's
+implementation scope. `Final` remains future; execution commands and writes remain
+out of scope.
