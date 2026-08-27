@@ -34,11 +34,15 @@ las capacidades que el servidor autoriza, sin ejecutar ninguna operación:
 
 | Condición efectiva | Modo declarado | Acción de interfaz | Propietario de la escritura posterior |
 |---|---|---|---|
-| "util_tipo_modulo_envio = 2" y capacidad gestionada aprobada | "WorkflowManagedDestination" | "Enviar a gestión", con confirmación | Workflow/Terminar; destino resuelto nuevamente en servidor. |
-| "util_tipo_modulo_envio = 2" y capacidad de conectores aprobada | "WorkflowConnectorSelection" | "Enviar a flujo", con lista de conectores | Workflow/Terminar; el usuario selecciona un conector permitido. |
+| "util_tipo_modulo_envio = 2", política gestionada aprobada y contexto efectivo válido | "WorkflowManagedDestination" | "Enviar a gestión", con confirmación | Workflow/Terminar; destino resuelto nuevamente en servidor. |
+| "util_tipo_modulo_envio = 2", política de conectores aprobada y contexto efectivo válido | "WorkflowConnectorSelection" | "Enviar a flujo", con lista de conectores | Workflow/Terminar; el usuario selecciona un conector permitido. |
 | "util_tipo_modulo_envio = 3" | "CloseRadication" | "Terminar radicado", con confirmación si la política funcional lo exige | Caso de uso separado de Radicación; no usar el endpoint de terminar tarea Workflow. |
 
-El frontend no consulta "tipo_doc_entrante", no recibe esos campos crudos, no evalúa la matriz anterior y no inventa destinos ni conectores. Sólo consume el modo, etiqueta, requisitos de confirmación y referencias seguras retornadas por el backend.
+`requiere_respuesta` puede ser un requisito declarativo, pero no decide por sí solo el
+modo. La fuente aprobada debe considerar, cuando aplique, tipo de actividad, estado
+abierto de la instancia y permisos. El frontend no consulta "tipo_doc_entrante", no
+recibe esos campos crudos, no evalúa la matriz anterior y no inventa destinos ni
+conectores.
 
 ## ALCANCE FUNCIONAL
 
@@ -126,7 +130,7 @@ Documentar respuestas "200", "400", "401", "403", "404", "409" y "500" cuando ap
 1. Este Prompt 00 se ejecuta antes del Prompt 01 para el consumidor Radicación.
 2. El Prompt 01 continúa resolviendo transiciones desde la tarea activa y su ruta efectiva. No debe inferir una ruta por tipo documental.
 3. El Prompt 02 conserva la resolución dinámica de conectores por Ruta/Flujo. Sólo se invoca cuando la política sea "WorkflowConnectorSelection".
-4. El Prompt 03 debe aceptar "WorkflowManagedDestination" como una terminación "Normal" cuyo destino se resuelve en backend. No debe clasificarla como "TransitionKind.Automatico" ni permitir que el cliente elija el destino.
+4. El Prompt 03 debe aceptar "WorkflowManagedDestination" como una terminación "Normal" con una rama de entrada explícita: `policyVersion` y un selector de destino opaco emitido por esta política. El backend vuelve a resolver conector y destino; el cliente no elige destino ni se clasifica como "TransitionKind.Automatico".
 5. "CloseRadication" no se implementa en Workflow/Terminar. Requiere un prompt/caso de uso propio de Radicación que defina autorización, confirmación, auditoría, concurrencia e idempotencia de cierre.
 
 ## RUTAS CANÓNICAS DEL MULTI-REPO
@@ -153,6 +157,7 @@ Si la solución tiene nombres físicos distintos, conservar la misma separación
 - La política es de sólo lectura: no modifica WF, DA, auditoría, idempotencia, outbox, notificaciones ni configuraciones.
 - "WorkflowManagedDestination" no equivale a "TransitionKind.Automatico"; requiere una acción explícita del usuario y confirmación cuando la política lo indique.
 - "CloseRadication" no equivale a "TransitionKind.Final"; su semántica y escritura pertenecen a Radicación.
+- Si una política, regla o capacidad necesaria no tiene procedencia aprobada, fallar cerrado con un error de configuración incompleta; no degradar a otro modo.
 - Ante un modo no reconocido o combinación contradictoria, fallar cerrado. No degradar a "Enviar a flujo", "Enviar a gestión" o "Terminar radicado".
 - Aplicar "ErrorCatalog", "ErrorDescriptor", "ErrorResponseFactory" y "Sanitizacion". Nunca devolver "ex.Message", SQL, stack trace, rutas físicas, secretos o datos no autorizados.
 
@@ -167,6 +172,7 @@ Definir códigos estables, con "UserMessage" y "requestId" seguros:
 - "WORKFLOW_TASK_NOT_ACTIVE".
 - "WORKFLOW_MANAGED_DESTINATION_UNAVAILABLE".
 - "WORKFLOW_COMPLETION_PREVIEW_TOKEN_INVALID".
+- "RADICACION_COMPLETION_POLICY_CONFIGURATION_INCOMPLETE".
 
 No revelar si existe un registro, tarea, destino o configuración a quien no posee visibilidad autorizada.
 

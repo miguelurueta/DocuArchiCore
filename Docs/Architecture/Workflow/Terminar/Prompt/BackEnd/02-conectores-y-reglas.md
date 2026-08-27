@@ -23,7 +23,7 @@ Implementar estos componentes internos:
 1. `ITransitionConnectorRepository` y sus consultas para conectores por Ruta y por Flujo.
 2. `ITransitionConnectorResolver`, que unifica y elimina duplicados de manera determinista, identifica `ConnectorSource` (`Ruta`/`Flujo`) y valida la operación explícita mediante el resolver especializado; no clasifica automáticamente el conector por sus flags técnicos.
 3. `ITransitionRuleValidator`, que evalúa reglas declarativas y devuelve un `ConnectorRuleValidationResult` con violaciones estructuradas.
-4. `ConnectorRuleSet` tipado, trazable y extensible para autorización, respuesta, firma/autorización digital, anexos o documentos relacionados, expediente, copias, balance y reglas específicas de Radicación.
+4. `ConnectorRuleSet` tipado, trazable y extensible para autorización, respuesta, firma/autorización digital, expediente, copias, balance y reglas específicas de Radicación. Anexos o documentos relacionados sólo se incorporan cuando exista una fuente funcional aprobada; de lo contrario quedan indeterminados.
 5. Mapeos entre columnas/configuración heredada y el modelo nuevo, con valor explícito, origen y versión de configuración cuando exista.
 
 El resolver debe leer, como mínimo, la configuración equivalente a:
@@ -57,6 +57,7 @@ Como regla transversal, la forma canónica para artefactos es `MiApp.DTOs/DTOs/<
 - No codificar conectores, rutas, actividades, grupos o reglas en C#. La configuración se obtiene de las fuentes dinámicas y se normaliza en un modelo estable.
 - La operación `Final` queda fuera de SCRUM-375; no se infiere ni se ejecuta por ausencia de destino o por `actividad_final`.
 - Las reglas de Radicación son una política adicional de la misma transición, no un segundo motor; su activación depende estrictamente de configuración.
+- Una regla necesaria sin fuente aprobada, incluidos anexos obligatorios y clasificación funcional, produce `WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE` (409); nunca se transforma silenciosamente en `false`.
 - La validación de permisos se basa en el contexto autenticado, claims normalizados y asignaciones vigentes. No exponer conectores ni detalles internos al usuario no autorizado.
 - Si se modifica el límite HTTP existente, el controller debe usar `[ApiController]`, `[Authorize]` y `AppResponses<T>`. **No SQL, no acceso directo a repositorios; delegar a service/use case.**
 
@@ -82,6 +83,7 @@ Registrar errores funcionales equivalentes a:
 - `WORKFLOW_CONNECTOR_ACCESS_DENIED`.
 - `WORKFLOW_RULE_CONFIGURATION_MISSING`.
 - `WORKFLOW_RULE_VALIDATION_FAILED`.
+- `WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE`.
 - `WORKFLOW_CONNECTOR_RESOLUTION_UNEXPECTED_ERROR`.
 
 Emitir logs estructurados por fase/stage (`ResolveRoute`, `ResolveFlow`, `Merge`, `ValidateRules`) con `requestId`, `usuarioId`, id de tarea/conector únicamente cuando no sea sensible, alias lógico permitido, `durationMs`, `errorCode` y `metaStatus`. Aplicar `Sanitizacion`: no registrar tokens, passwords, connection strings, contenido documental ni SQL sensible. No registrar cuerpos completos, datos de documentos, secretos o datos personales innecesarios.
@@ -121,7 +123,7 @@ Agregar pruebas unitarias del resolver y validador, y pruebas focales de reposit
 3. Mezcla Ruta/Flujo, duplicados y precedencia estable documentada.
 4. Operación explícita y resolvers Ruta/Flujo sin efectos de terminación en el preview.
 5. Usuario autorizado, grupo inválido, usuario fuente restringido y conector alterado desde cliente.
-6. Reglas de respuesta, anexo, firma, autorización, expediente, copias, balance y Radicación conforme a configuración.
+6. Reglas de respuesta, firma, autorización, expediente, copias, balance y Radicación conforme a configuración; anexo sólo con fuente aprobada y, de faltar ésta, bloqueo controlado.
 7. Configuración ausente, contradictoria o incompleta como error funcional, sin seleccionar valores por defecto inseguros.
 8. Consultas parametrizadas ante valores maliciosos y allowlist para cualquier metadato dinámico.
 9. Garantía de lectura: no hay escrituras, eventos, correos, outbox ni actualizaciones de Radicación.
@@ -132,7 +134,7 @@ Ejecutar `dotnet build` en la solución o proyectos impactados y `dotnet test` s
 ## CRITERIOS DE ACEPTACION
 
 - Ruta y Flujo se resuelven desde la tarea activa y el contexto confiable, no desde valores remitidos por el cliente.
-- El resultado usa contratos tipados, clasifica todos los tipos de conector y expresa reglas de manera declarativa y trazable.
+- El resultado usa contratos tipados, resuelve origen técnico Ruta/Flujo y expresa reglas de manera declarativa y trazable; no clasifica automáticamente el conector en `Normal`, `Final`, `Automatico` o `Reasignacion`.
 - La combinación de fuentes, duplicados, precedencia y conflictos está especificada y cubierta por pruebas.
 - El acceso se autoriza en backend y no filtra conectores o detalles a usuarios no permitidos.
 - No hay SQL con valores interpolados, código dinámico, dependencias legacy ni efectos de escritura o integración.

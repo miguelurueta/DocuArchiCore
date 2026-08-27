@@ -38,8 +38,8 @@ Implementa el caso de uso `ConsultarTransicionesDisponibles`:
    - por ruta: `actividades_disponibles_envio`;
    - por flujo: `wf_registro_conectores_actividades_envio_flujo_trabajo`.
 5. Aplicar autorización por usuario, grupo, rol o asignación según los datos disponibles, sin confiar en datos enviados por el cliente.
-6. Devolver contratos estables con `ConnectorSource` (`Ruta`/`Flujo`), destino, reglas/requisitos configurados y autorización efectiva. La operación solicitada se valida explícitamente por el resolver correspondiente; el preview no infiere `Normal`, `Final`, `Automatico` o `Reasignacion` desde los campos técnicos del conector.
-7. Producir errores funcionales controlados: tarea no encontrada/inactiva, formato inválido y acceso denegado.
+6. Devolver contratos estables con `ConnectorSource` (`Ruta`/`Flujo`), destino, reglas/requisitos configurados y autorización efectiva. La capacidad solicitada se valida explícitamente por el resolver y la política aprobada; el preview no infiere `Normal`, `Final`, `Automatico` o `Reasignacion` desde los campos técnicos del conector.
+7. Producir errores funcionales controlados: tarea no encontrada/inactiva, formato inválido, acceso denegado y configuración o procedencia incompleta.
 
 Fuera de alcance explícito: terminar una tarea, crear una sucesora, cambiar estados, actualizar Radicación (`DA`), ejecutar scripts dinámicos, publicar eventos, escribir outbox, enviar correo, compilar código en tiempo de ejecución o usar componentes del repositorio legado.
 
@@ -76,7 +76,7 @@ Implementa y documenta con Swagger/OpenAPI el endpoint:
 
 `GET /api/workflow/tareas/{idTarea}/transiciones`
 
-El controller debe declarar respuestas documentadas (`ProducesResponseType`) para `200`, `400`, `401`, `403`, `404` y `500`, y retornar siempre `AppResponses<T>`.
+El controller debe declarar respuestas documentadas (`ProducesResponseType`) para `200`, `400`, `401`, `403`, `404`, `409` y `500`, y retornar siempre `AppResponses<T>`.
 
 Contrato de éxito (`200`):
 
@@ -96,13 +96,13 @@ Contrato de éxito (`200`):
       {
         "idConector": 7,
         "nombre": "Enviar a gestión",
+        "connectorSource": "Ruta",
         "idActividadDestino": 31,
         "nombreActividadDestino": "Gestión",
-        "tipo": "Normal",
         "permitida": true,
         "requisitos": {
           "respuestaObligatoria": false,
-          "anexoObligatorio": true,
+          "anexoObligatorio": null,
           "firmaObligatoria": false,
           "autorizacionObligatoria": false,
           "expedienteObligatorio": false,
@@ -115,6 +115,12 @@ Contrato de éxito (`200`):
   "requestId": "..."
 }
 ```
+
+El preview no publica `tipo` o `TransitionKind` inferido desde el conector. Una
+capacidad funcional sólo puede exponerse cuando la política/resolver la aprueba. El
+valor `null` de un requisito significa que no tiene fuente comprobada y no puede
+interpretarse como `false`; si es necesario para resolver la capacidad se devuelve
+`409 WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE`.
 
 `tokenVersion` es un valor opaco de concurrencia asociado a la tarea y al preview resuelto. El cliente sólo puede conservarlo para enviarlo sin transformarlo en el comando posterior; no puede interpretarlo, fabricarlo, registrarlo ni reutilizarlo después de refrescar/cambiar el preview. El comando vuelve a validar tarea, autorización, conector y token.
 
@@ -129,6 +135,7 @@ Define o registra errores equivalentes a:
 - `WORKFLOW_TASK_ID_INVALID` → 400.
 - `WORKFLOW_TASK_NOT_FOUND_OR_INACTIVE` → 404, sin detallar datos internos.
 - `WORKFLOW_TASK_ACCESS_DENIED` → 403.
+- `WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE` → 409, cuando una capacidad o regla necesaria carece de procedencia aprobada.
 - `WORKFLOW_PREVIEW_UNEXPECTED_ERROR` → 500 con mensaje genérico y trazabilidad interna.
 
 Los logs deben estar estructurados e incluir `requestId`, `usuarioId`, `idTarea` sólo si no es sensible, alias lógico permitido, fase/stage, resultado y `durationMs`. Aplicar `Sanitizacion`: no registrar tokens, passwords, connection strings, contenido documental ni SQL sensible. Para error controlado incluir `errorCode` y, cuando aplique, `metaStatus`; no registrar el cuerpo completo de la petición ni datos personales innecesarios.
@@ -162,7 +169,7 @@ Agregar pruebas unitarias del caso de uso y pruebas de integración/focales del 
 
 1. Tarea activa con conectores configurados de ruta y de flujo.
 2. Resolución desde la ruta efectiva de la tarea, no desde tipo documental.
-3. Conector final mostrado como `Final`, sin crear ni cerrar tareas.
+3. Conector o regla sin procedencia funcional aprobada: `409 WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE`, sin crear ni cerrar tareas. `Final` no se anuncia como ejecutable hasta que D-03 esté aprobada.
 4. Usuario autorizado y usuario sin grupo/rol/asignación.
 5. Identificador inválido, tarea inexistente e inactiva.
 6. Ausencia de conectores como resultado válido documentado.
