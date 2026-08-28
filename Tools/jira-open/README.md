@@ -55,6 +55,33 @@ Orchestrated multi-repo mode from `DocuArchiCore`:
 npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:new -- <ISSUE-KEY> -NonInteractive
 ```
 
+`orchestrate:new` is plan-first. Before it creates an OpenSpec artifact, branch, commit, PR, Jira transition or Jira comment, the Jira description must contain a complete plan from this same ticket snapshot:
+
+```markdown
+## Implementación por repositorio
+
+| Repositorio | Responsabilidad |
+|---|---|
+| `MiApp.Services` | caso de uso |
+| `DocuArchiCore` | coordinador |
+
+## PR Composition Strategy
+
+Strategy: multi_repo_independent
+Topology template: none
+Final integration PR: DocuArchiCore coordinator PR
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | MiApp.Services | implementation | repo_build | none | build PASS |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | none | services merged |
+```
+
+The repository table declares only implementation repositories; all other catalog entries remain explicitly `no_code_change` in the generated matrix. Jira rich-text (ADF) headings and tables are supported. Placeholder, missing or contradictory plans stop with `OPSXJ_EXECUTION_PLAN_REQUIRED` or `OPSXJ_EXECUTION_PLAN_INVALID`; complete the ticket and rerun the same command. It also runs the workspace guard as a required gate and verifies coordinator GitHub push access before any local or remote mutation. `OPSXJ_IMPACT_REPOS` is not a fallback for this orchestrated command when a Jira plan is required.
+
 Inspect orchestrated ticket status without changing Jira, GitHub, Git, or OpenSpec:
 
 ```powershell
@@ -368,7 +395,7 @@ npm.cmd --prefix Tools/jira-open run opsxj:jira-pending -- [PROJECT-KEY|ISSUE-KE
   - agente principal para Jira/Git/GitHub, PRs, archive, validacion final y decisiones multi-repo
 - `opsxj:new` creates/updates `openspec/changes/<change-name>/` artifacts (including `sync.md` impact matrix), runs `openspec.cmd validate`, transitions Jira to `En curso` after successful OpenSpec validation, creates/pushes a branch, opens or reuses a GitHub PR, transitions Jira to `En Revision` when the PR is available, and adds a Jira comment with the PR URL plus the manual-merge reminder when the PR is newly created.
 - `opsxj:new -NonInteractive` keeps the same flow but requires preauthorized Jira/GitHub credentials and blocks interactive GitHub auth fallback.
-- `opsxj:orchestrate:new -NonInteractive` must run from `DocuArchiCore`, keeps OpenSpec centralized there, opens only the coordinator PR, and prepares clean satellite primary checkouts on the ticket branch before deferring PR creation to `opsxj:orchestrate:publish`.
+- `opsxj:orchestrate:new -NonInteractive` must run from `DocuArchiCore`, validates one complete Jira execution plan before any mutation, keeps OpenSpec centralized there, opens only the coordinator PR, and defers satellite work/PR creation to `opsxj:orchestrate:publish`. Jira is transitioned or commented only after the coordinator PR is available; retries reuse persisted state and PR evidence.
 - `opsxj:orchestrate:publish -NonInteractive` promotes only satellite repos with real diffs to `implementation_required`, publishes from the prepared primary checkout when available, creates/reuses managed worktrees only as fallback, and opens PRs only for those repos.
 - `opsxj:orchestrate:publish` now enforces OpenSpec gates before publishing: `tasks.md` must have no pending `- [ ]` items and review confirmation must be provided.
 - `opsxj:orchestrate:publish` now enforces PR Composition Strategy before satellite PR publication. This is the integration point between OPSXJ planning and GitHub workflow expectations; GitHub Actions optimization remains a separate phase.

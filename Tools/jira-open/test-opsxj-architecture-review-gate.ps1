@@ -137,6 +137,32 @@ function Invoke-ExpectedFailure {
     }
 }
 
+function New-CompleteIssueDescription {
+    return @'
+## Implementación por repositorio
+
+| Repositorio | Responsabilidad |
+|---|---|
+| `DocuArchiCore` | coordinador |
+
+## PR Composition Strategy
+
+Strategy: single_repo
+
+Topology template: none
+
+Final integration PR: DocuArchiCore coordinator PR
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | build PASS |
+'@
+}
+
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("opsxj-architecture-gate-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 
@@ -206,7 +232,7 @@ try {
                             @{
                                 type = "paragraph"
                                 content = @(
-                                    @{ type = "text"; text = "Validate architecture review before publish." }
+                                    @{ type = "text"; text = (New-CompleteIssueDescription) }
                                 )
                             }
                         )

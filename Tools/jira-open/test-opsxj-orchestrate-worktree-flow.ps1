@@ -78,6 +78,34 @@ PR Plan:
     Set-Content -Path $designPath -Value $designText -NoNewline
 }
 
+function New-CompleteIssueDescription {
+    return @'
+## Implementación por repositorio
+
+| Repositorio | Responsabilidad |
+|---|---|
+| `MiApp.Services` | caso de uso |
+| `DocuArchiCore` | coordinador |
+
+## PR Composition Strategy
+
+Strategy: multi_repo_independent
+
+Topology template: none
+
+Final integration PR: DocuArchiCore coordinator PR
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | MiApp.Services | implementation | repo_build | none | build PASS |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | none | services merged |
+'@
+}
+
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("opsxj-orchestrate-worktree-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 
@@ -158,7 +186,7 @@ try {
                             @{
                                 type = "paragraph"
                                 content = @(
-                                    @{ type = "text"; text = "Impacts MiApp.Services and needs orchestrated repo management." }
+                                    @{ type = "text"; text = (New-CompleteIssueDescription) }
                                 )
                             }
                         )
@@ -252,7 +280,7 @@ try {
         Push-Location $orchestratorRoot
         try {
             $firstRun = (& $scriptPath orchestrate:new OPSXJ-2000 -NonInteractive 2>&1 | Out-String)
-            Assert-Contains -Value $firstRun -Expected "Orchestrated repos: DocuArchiCore, MiApp.Services"
+            Assert-Contains -Value $firstRun -Expected "Orchestrated repos: MiApp.Services, DocuArchiCore"
             Assert-Contains -Value $firstRun -Expected "Satellite repo deferred [MiApp.Services]"
             Assert-Contains -Value $firstRun -Expected "opsxj:workspace:reconstruct -- -NonInteractive"
 
