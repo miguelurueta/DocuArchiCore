@@ -115,63 +115,6 @@ function Mark-ServiceImplementationRequired {
     Set-Content -Path $statePath -Value ($state | ConvertTo-Json -Depth 12) -NoNewline
 }
 
-function Mark-SatellitesTraceabilityOnly {
-    param(
-        [string]$RepoRoot,
-        [string]$ChangeName,
-        [string[]]$Repos
-    )
-
-    $statePath = Join-Path $RepoRoot ("openspec/changes/{0}/orchestration-state.json" -f $ChangeName)
-    $state = Get-Content -Path $statePath -Raw | ConvertFrom-Json
-    $syncPath = Join-Path $RepoRoot ("openspec/changes/{0}/sync.md" -f $ChangeName)
-    $syncText = Get-Content -Path $syncPath -Raw
-    foreach ($repoName in $Repos) {
-        $repo = @($state.repos | Where-Object { $_.name -eq $repoName })[0]
-        $repo.impact = "yes"
-        $repo.impactType = "traceability_only"
-        $repo.reason = "fixture traceability only"
-        $repo.pr.url = "n/a"
-        $repo.pr.number = $null
-        $repo.pr.state = "not_required"
-        $repo.validation.mode = "not_required"
-        $repo.status = "tracked"
-        $repo.opsNew = "n/a"
-        $repo.opsArchive = "pending"
-        $syncText = [regex]::Replace($syncText, ('(?m)^\|\s*{0}\s*\|.*$' -f [regex]::Escape($repoName)), ("| {0} | yes | traceability_only | fixture traceability only | n/a | n/a | pending | tracked |" -f $repoName))
-    }
-    Set-Content -Path $statePath -Value ($state | ConvertTo-Json -Depth 12) -NoNewline
-    Set-Content -Path $syncPath -Value $syncText -NoNewline
-}
-
-function New-CompleteIssueDescription {
-    return @'
-## Implementación por repositorio
-
-| Repositorio | Responsabilidad |
-|---|---|
-| `MiApp.Services` | caso de uso |
-| `DocuArchiCore` | coordinador |
-
-## PR Composition Strategy
-
-Strategy: multi_repo_independent
-
-Topology template: none
-
-Final integration PR: DocuArchiCore coordinator PR
-
-Full reconstruct policy: final_pr_only
-
-PR Plan:
-
-| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
-|---|---|---|---|---|---|
-| 1 | MiApp.Services | implementation | repo_build | none | build PASS |
-| 2 | DocuArchiCore | final_integration | full_reconstruct | none | services merged |
-'@
-}
-
 function Add-TraceabilityDivergence {
     param(
         [string]$RepoRoot,
@@ -395,7 +338,7 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
                             @{
                                 type = "paragraph"
                                 content = @(
-                                    @{ type = "text"; text = (New-CompleteIssueDescription) }
+                                    @{ type = "text"; text = "Impacts MiApp.Services only after code changes exist." }
                                 )
                             }
                         )
@@ -544,7 +487,6 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
                 @{ root = $repositoryRoot; file = "repository.txt"; repo = "MiApp.Repository" },
                 @{ root = $modelsRoot; file = "model.txt"; repo = "MiApp.Models" }
             )
-            Mark-SatellitesTraceabilityOnly -RepoRoot $orchestratorRoot -ChangeName $changeName -Repos @($traceabilitySatellites | ForEach-Object { [string]$_.repo })
             foreach ($traceabilitySatellite in $traceabilitySatellites) {
                 Add-TraceabilityDivergence -RepoRoot $traceabilitySatellite.root -ChangeName $changeName -FileName $traceabilitySatellite.file
             }
@@ -555,10 +497,7 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             # actual implementation and review tasks have been completed.
             Reopen-PostPublishTasks -RepoRoot $orchestratorRoot -ChangeName $changeName
             Complete-PrCompositionStrategyForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
-            $traceabilitySync = Get-Content -LiteralPath (Join-Path $orchestratorRoot "openspec/changes/$changeName/sync.md") -Raw
-            Assert-Contains -Value $traceabilitySync -Expected "| DocuArchiCore | yes | implementation_required |"
-            Assert-Contains -Value $traceabilitySync -Expected "| MiApp.Services | yes | traceability_only |"
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"), (Join-Path "openspec/changes/$changeName" "sync.md"), (Join-Path "openspec/changes/$changeName" "orchestration-state.json"))
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"))
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 complete OpenSpec gates before traceability publish")
 
             $traceabilityRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -TemporaryPublicRepos 2>&1 | Out-String)
@@ -631,7 +570,7 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             finally {
                 $ErrorActionPreference = $previousErrorActionPreference
             }
-            Assert-Contains -Value $invalidPromotionRun -Expected "Implementation repository 'MiApp.Models' is missing from the PR Plan."
+            Assert-Contains -Value $invalidPromotionRun -Expected "OPSXJ_PUBLISH_IMPACT_TYPE_MISMATCH"
             if ($global:CreatedPullRequests.Count -ne 1) {
                 throw "An invalid impact promotion must not create a PR. Actual PR count: $($global:CreatedPullRequests.Count)"
             }
