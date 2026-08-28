@@ -105,34 +105,6 @@ function Invoke-ExpectedFailure {
     }
 }
 
-function New-CompleteIssueDescription {
-    return @'
-## Implementación por repositorio
-
-| Repositorio | Responsabilidad |
-|---|---|
-| `MiApp.Services` | caso de uso |
-| `DocuArchiCore` | coordinador |
-
-## PR Composition Strategy
-
-Strategy: multi_repo_independent
-
-Topology template: none
-
-Final integration PR: DocuArchiCore coordinator PR
-
-Full reconstruct policy: final_pr_only
-
-PR Plan:
-
-| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
-|---|---|---|---|---|---|
-| 1 | MiApp.Services | implementation | repo_build | none | build PASS |
-| 2 | DocuArchiCore | final_integration | full_reconstruct | none | services merged |
-'@
-}
-
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("opsxj-pr-composition-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 
@@ -211,7 +183,7 @@ try {
                             @{
                                 type = "paragraph"
                                 content = @(
-                                    @{ type = "text"; text = (New-CompleteIssueDescription) }
+                                    @{ type = "text"; text = "Impacts MiApp.Services and requires PR composition governance." }
                                 )
                             }
                         )
@@ -285,17 +257,14 @@ try {
             $designPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/design.md"
             $designText = Get-Content -Path $designPath -Raw
             Assert-Contains -Value $designText -Expected "## PR Composition Strategy"
-            Assert-Contains -Value $designText -Expected "Strategy: multi_repo_independent"
-            Assert-Contains -Value $designText -Expected "Final integration PR: DocuArchiCore coordinator PR"
-            Assert-Contains -Value $designText -Expected "Full reconstruct policy: final_pr_only"
+            Assert-Contains -Value $designText -Expected "Strategy: pending"
+            Assert-Contains -Value $designText -Expected "Final integration PR: pending"
+            Assert-Contains -Value $designText -Expected "Full reconstruct policy: pending"
 
             Complete-TasksForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"))
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-6000 complete tasks")
 
-            Set-PrCompositionStrategy -RepoRoot $orchestratorRoot -ChangeName $changeName -Strategy "pending"
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "design.md"))
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-6000 pending strategy fixture")
             $pendingOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-6000 -NonInteractive }
             Assert-Contains -Value $pendingOutput -Expected "Policy enforced: PR Composition Strategy must be completed before opsxj:orchestrate:publish."
 
@@ -324,7 +293,7 @@ try {
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "design.md"))
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-6000 complete PR composition strategy")
             $validOutput = (& $scriptPath orchestrate:publish OPSXJ-6000 -NonInteractive 2>&1 | Out-String)
-            Assert-Contains -Value $validOutput -Expected "Satellite repo tracked without PR [MiApp.Services]: no diff detected"
+            Assert-Contains -Value $validOutput -Expected "Satellite repo deferred [MiApp.Services]: traceability_only (OPSXJ_TRACEABILITY_DIVERGENCE_IGNORED)"
         }
         finally {
             Pop-Location

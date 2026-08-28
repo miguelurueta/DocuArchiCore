@@ -42,32 +42,6 @@ function Run-Git {
     }
 }
 
-function New-CompleteIssueDescription {
-    return @'
-## Implementación por repositorio
-
-| Repositorio | Responsabilidad |
-|---|---|
-| `DocuArchiCore` | coordinador |
-
-## PR Composition Strategy
-
-Strategy: single_repo
-
-Topology template: none
-
-Final integration PR: DocuArchiCore coordinator PR
-
-Full reconstruct policy: final_pr_only
-
-PR Plan:
-
-| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
-|---|---|---|---|---|---|
-| 1 | DocuArchiCore | final_integration | full_reconstruct | none | build PASS |
-'@
-}
-
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("opsxj-architecture-tasks-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 
@@ -102,7 +76,6 @@ try {
     $env:JIRA_API_TOKEN = "token"
     $env:GITHUB_TOKEN = "test-token"
     $env:OPSXJ_TEST_SKIP_GIT_PUSH = "1"
-    $env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE = "0"
     $env:OPSXJ_TEST_FAKE_PR_URL = "https://github.com/example/DocuArchiCore/pull/700"
     $env:OPSXJ_IMPACT_REPOS = "DocuArchiCore"
 
@@ -133,7 +106,7 @@ try {
                             @{
                                 type = "paragraph"
                                 content = @(
-                                    @{ type = "text"; text = (New-CompleteIssueDescription) }
+                                    @{ type = "text"; text = "Integrar backend architecture review al flujo OPSXJ." }
                                 )
                             }
                         )
@@ -205,7 +178,6 @@ try {
         Remove-Item Env:JIRA_API_TOKEN -ErrorAction SilentlyContinue
         Remove-Item Env:GITHUB_TOKEN -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_TEST_SKIP_GIT_PUSH -ErrorAction SilentlyContinue
-        Remove-Item Env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_TEST_FAKE_PR_URL -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_IMPACT_REPOS -ErrorAction SilentlyContinue
     }

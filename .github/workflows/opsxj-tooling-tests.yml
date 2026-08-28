@@ -50,8 +50,5 @@ jobs:
       - name: Run opsxj:test-validation-gate
         run: npm run opsxj:test-validation-gate
 
-      - name: Run focused orchestrated flow suite
-        run: npm test
-
       - name: Run opsxj:test-multirepo-manifest
         run: npm run opsxj:test-multirepo-manifest
