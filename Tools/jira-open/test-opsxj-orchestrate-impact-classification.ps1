@@ -399,10 +399,25 @@ try {
             Assert-Contains -Value $syncTextWithImplementation -Expected '| DocuArchi.Api | no | no_code_change |'
 
             $prompt10Path = Join-Path $PSScriptRoot "../../Docs/Architecture/Workflow/Terminar/Prompt/BackEnd/10-implementacion-preview-workflow.md"
-            if (-not (Test-Path -LiteralPath $prompt10Path)) {
-                throw "Prompt 10 fixture not found: $prompt10Path"
+            $prompt10Text = if (Test-Path -LiteralPath $prompt10Path) {
+                Get-Content -LiteralPath $prompt10Path -Raw
             }
-            $global:IssueDescription = Get-Content -LiteralPath $prompt10Path -Raw
+            else {
+                @'
+## Prompt 10 — Implementación preview workflow
+
+## Implementación por repositorio
+
+| Repositorio | Responsabilidad |
+|---|---|
+| `DocuArchiCore` | coordinador |
+| `MiApp.DTOs` | contratos |
+| `MiApp.Models` | modelos |
+| `MiApp.Services` | caso de uso |
+| `MiApp.Repository` | persistencia |
+'@
+            }
+            $global:IssueDescription = $prompt10Text
 
             $prompt10BlockedOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:new OPSXJ-2010 -NonInteractive }
             Assert-Contains -Value $prompt10BlockedOutput -Expected "OPSXJ_EXECUTION_PLAN_INVALID"
@@ -411,7 +426,7 @@ try {
                 throw "Prompt 10 without PR Composition Strategy must not create artifacts."
             }
 
-            $global:IssueDescription = ((Get-Content -LiteralPath $prompt10Path -Raw) + "`n`n" + (New-CompleteExecutionPlanText -ImplementationRepos @("DocuArchiCore", "MiApp.DTOs", "MiApp.Models", "MiApp.Services", "MiApp.Repository")))
+            $global:IssueDescription = ($prompt10Text + "`n`n" + (New-CompleteExecutionPlanText -ImplementationRepos @("DocuArchiCore", "MiApp.DTOs", "MiApp.Models", "MiApp.Services", "MiApp.Repository")))
             $prompt10Output = (& $scriptPath orchestrate:new OPSXJ-2011 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $prompt10Output -Expected "Orchestrated repos: DocuArchiCore, MiApp.DTOs, MiApp.Models, MiApp.Services, MiApp.Repository"
 
