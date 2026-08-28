@@ -554,7 +554,8 @@ function Prompt-SelectImpactRepos {
 function Apply-ImpactSelectionToSync {
     param(
         [string]$SyncText,
-        [string[]]$SelectedRepos
+        [string[]]$SelectedRepos,
+        [string[]]$ImplementationRepos = @()
     )
 
     if ($null -eq $SelectedRepos) {
@@ -584,6 +585,11 @@ function Apply-ImpactSelectionToSync {
     $implementationSet = @{}
     foreach ($repo in $implementationRepos) {
         $implementationSet[$repo.ToLowerInvariant()] = $true
+    }
+    foreach ($repo in $ImplementationRepos) {
+        if (-not [string]::IsNullOrWhiteSpace($repo)) {
+            $implementationSet[$repo.ToLowerInvariant()] = $true
+        }
     }
 
     $repoCatalogSet = @{}
@@ -734,6 +740,34 @@ function Get-PrCompositionStrategyTemplate {
         "|---|---|---|---|---|---|",
         "| 1 | pending | pending | pending | pending | pending |"
     ) -join "`n"
+}
+
+function Format-PrCompositionStrategy {
+    param(
+        [object]$Composition,
+        [string]$TopologyTemplate = "none"
+    )
+
+    $lines = New-Object System.Collections.Generic.List[string]
+    [void]$lines.Add("## PR Composition Strategy")
+    [void]$lines.Add("")
+    [void]$lines.Add("Strategy: $([string]$Composition.strategy)")
+    [void]$lines.Add("")
+    [void]$lines.Add("Topology template: $TopologyTemplate")
+    [void]$lines.Add("")
+    [void]$lines.Add("Final integration PR: $([string]$Composition.finalIntegrationPr)")
+    [void]$lines.Add("")
+    [void]$lines.Add("Full reconstruct policy: $([string]$Composition.fullReconstructPolicy)")
+    [void]$lines.Add("")
+    [void]$lines.Add("PR Plan:")
+    [void]$lines.Add("")
+    [void]$lines.Add("| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |")
+    [void]$lines.Add("|---|---|---|---|---|---|")
+    foreach ($row in @($Composition.plan)) {
+        [void]$lines.Add(("| {0} | {1} | {2} | {3} | {4} | {5} |" -f [string]$row.order, [string]$row.repo, [string]$row.prType, [string]$row.validationMode, [string]$row.dependsOn, [string]$row.mergeGate))
+    }
+
+    return ($lines -join "`n")
 }
 
 function Normalize-PrCompositionValue {
@@ -978,17 +1012,14 @@ function Assert-PrCompositionDependenciesReady {
     return $status
 }
 
-function Assert-PrCompositionStrategy {
+function Get-PrCompositionStrategyValidationErrors {
     param(
-        [string]$RepoRoot,
-        [string]$ChangeName,
-        [string]$IssueKey,
-        [string]$Mode,
-        [ValidateSet("publish", "archive")]
-        [string]$Stage
+        [object]$Composition,
+        [ValidateSet("new", "publish", "archive")]
+        [string]$Stage,
+        [array]$Entries = @()
     )
 
-    $composition = Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $ChangeName
     $errors = New-Object System.Collections.Generic.List[string]
 
     $allowedStrategies = @("docs_only", "single_repo", "multi_repo_independent", "multi_repo_compatible_sequence", "multi_repo_breaking_sequence")
@@ -1084,7 +1115,7 @@ function Assert-PrCompositionStrategy {
             }
         }
 
-        if ($Stage -in @("publish", "archive") -and $strategy -ne "docs_only") {
+        if ($Stage -in @("new", "publish", "archive") -and $strategy -ne "docs_only") {
             $finalRows = @($nonPlaceholderRows | Where-Object { ([string]$_.prType).ToLowerInvariant() -eq "final_integration" })
             $fullRows = @($finalRows | Where-Object { ([string]$_.validationMode).ToLowerInvariant() -eq "full_reconstruct" })
             if ($fullRows.Count -eq 0) {
@@ -1092,10 +1123,9 @@ function Assert-PrCompositionStrategy {
             }
         }
 
-        if ($Stage -eq "archive") {
-            $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
+        if ($Stage -in @("new", "publish", "archive")) {
             $syncByRepo = @{}
-            foreach ($entry in $entries) {
+            foreach ($entry in @($Entries)) {
                 if (-not [string]::IsNullOrWhiteSpace([string]$entry.repo)) {
                     $syncByRepo[([string]$entry.repo).ToLowerInvariant()] = $entry
                 }
@@ -1104,20 +1134,46 @@ function Assert-PrCompositionStrategy {
             foreach ($row in $nonPlaceholderRows) {
                 $repoKey = ([string]$row.repo).ToLowerInvariant()
                 if (-not $syncByRepo.ContainsKey($repoKey)) {
-                    [void]$errors.Add("PR Plan repo '$($row.repo)' is not present in sync.md.")
+                    [void]$errors.Add("PR Plan repo '$($row.repo)' is not present in the execution plan.")
                     continue
                 }
                 $entry = $syncByRepo[$repoKey]
                 $prType = ([string]$row.prType).ToLowerInvariant()
                 if ($prType -notin @("documentation", "coordinator", "final_integration") -and ([string]$entry.impactType).ToLowerInvariant() -eq "no_code_change") {
-                    [void]$errors.Add("PR Plan repo '$($row.repo)' declares implementation work but sync.md marks no_code_change.")
+                    [void]$errors.Add("PR Plan repo '$($row.repo)' declares implementation work but the execution plan marks no_code_change.")
+                }
+            }
+
+            foreach ($entry in @($Entries | Where-Object { ([string]$_.impact).ToLowerInvariant() -eq "yes" -and ([string]$_.impactType).ToLowerInvariant() -eq "implementation_required" })) {
+                $entryKey = ([string]$entry.repo).ToLowerInvariant()
+                if (-not $syncByRepo.ContainsKey($entryKey)) { continue }
+                $matchingRows = @($nonPlaceholderRows | Where-Object { ([string]$_.repo).ToLowerInvariant() -eq $entryKey })
+                if ($matchingRows.Count -eq 0) {
+                    [void]$errors.Add("Implementation repository '$($entry.repo)' is missing from the PR Plan.")
                 }
             }
 
         }
     }
 
-    if ($errors.Count -gt 0) {
+    return @($errors.ToArray())
+}
+
+function Assert-PrCompositionStrategy {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [string]$IssueKey,
+        [string]$Mode,
+        [ValidateSet("publish", "archive")]
+        [string]$Stage
+    )
+
+    $composition = Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $ChangeName
+    $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
+    $errors = @(Get-PrCompositionStrategyValidationErrors -Composition $composition -Stage $Stage -Entries $entries)
+
+    if (@($errors).Count -gt 0) {
         Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "pr_composition_strategy" -Status "error" -Message "PR Composition Strategy validation failed." -Data @{ change = $ChangeName; stage = $Stage; errors = @($errors) } -Mode $Mode
         $flowName = if ($Stage -eq "archive") { "opsxj:orchestrate:archive" } else { "opsxj:orchestrate:publish" }
         throw "Policy enforced: PR Composition Strategy must be completed before $flowName.`n$($errors -join "`n")"
@@ -2097,11 +2153,70 @@ function Try-ResolveMigrationNetFunctionName {
     return $null
 }
 
+function Get-DeclaredImplementationReposFromIssue {
+    param(
+        [hashtable]$Issue,
+        [string[]]$RepoCatalog
+    )
+
+    $description = [string]$Issue.description
+    if ([string]::IsNullOrWhiteSpace($description)) {
+        return @()
+    }
+
+    $catalogByName = @{}
+    foreach ($repo in $RepoCatalog) {
+        $catalogByName[$repo.ToLowerInvariant()] = $repo
+    }
+
+    $inImplementationSection = $false
+    $sectionFound = $false
+    $resolved = New-Object System.Collections.Generic.List[string]
+    foreach ($line in ($description -split "`r?`n")) {
+        if ($line -match '(?i)^\s*##\s+implementaci(?:o|ó)n\s+por\s+repositorio\s*$') {
+            $inImplementationSection = $true
+            $sectionFound = $true
+            continue
+        }
+        if ($inImplementationSection -and $line -match '^\s*##\s+') {
+            break
+        }
+        if (-not $inImplementationSection -or $line -notmatch '^\s*\|') {
+            continue
+        }
+
+        $cells = @($line.Trim().Trim('|').Split('|') | ForEach-Object { Normalize-SyncCellValue -Value ([string]$_) })
+        if ($cells.Count -eq 0) { continue }
+        $candidate = [string]$cells[0]
+        if ([string]::IsNullOrWhiteSpace($candidate) -or
+            $candidate -match '^(?i:repositorio)$' -or
+            $candidate -match '^-+$') {
+            continue
+        }
+
+        $key = $candidate.ToLowerInvariant()
+        if (-not $catalogByName.ContainsKey($key)) {
+            throw "OPSXJ_IMPLEMENTATION_PLAN_REPO_INVALID: Jira declares unknown repository '$candidate' in 'Implementación por repositorio'. Allowed values: $($RepoCatalog -join ', ')."
+        }
+        $canonical = $catalogByName[$key]
+        if (-not $resolved.Contains($canonical)) {
+            $resolved.Add($canonical)
+        }
+    }
+
+    if ($sectionFound -and $resolved.Count -eq 0) {
+        throw "OPSXJ_IMPLEMENTATION_PLAN_EMPTY: Jira includes 'Implementación por repositorio' but declares no valid repositories. Next action: correct the ticket plan before running orchestrate:new."
+    }
+
+    return @($resolved)
+}
+
 function Resolve-ImpactReposForIssue {
     param(
         [hashtable]$Issue,
         [string[]]$RepoCatalog,
-        [switch]$SelectRepos
+        [switch]$SelectRepos,
+        [string[]]$DeclaredImplementationRepos = @()
     )
 
     if ($SelectRepos) {
@@ -2114,6 +2229,19 @@ function Resolve-ImpactReposForIssue {
     foreach ($repo in $readOnlyRepos) { $readOnlySet[$repo.ToLowerInvariant()] = $true }
     if ($readOnlyRepos.Count -gt 0) {
         Write-Output ("Read-only repos (solo consulta) from OPSXJ_READONLY_REPOS: {0}" -f ($readOnlyRepos -join ", "))
+    }
+
+    if ($DeclaredImplementationRepos.Count -gt 0) {
+        $resolved = New-Object System.Collections.Generic.List[string]
+        foreach ($repo in $DeclaredImplementationRepos) {
+            if ($readOnlySet.ContainsKey($repo.ToLowerInvariant())) {
+                throw "OPSXJ_IMPLEMENTATION_PLAN_READONLY_CONFLICT: Jira declares '$repo' as implementation_required but OPSXJ_READONLY_REPOS marks it read-only. Next action: correct the ticket plan or the read-only configuration before running orchestrate:new."
+            }
+            if (-not $resolved.Contains($repo)) { $resolved.Add($repo) }
+        }
+
+        Write-Output ("Impacted implementation repos from Jira plan: {0}" -f ($resolved -join ", "))
+        return @($resolved)
     }
 
     $configuredImpactRepos = Resolve-ConfiguredRepoList -ConfigKey "OPSXJ_IMPACT_REPOS" -ConfigPath $configPath -RepoCatalog $RepoCatalog
@@ -2151,7 +2279,8 @@ function Resolve-ImpactReposForIssue {
 function Resolve-OrchestratedImpactTypes {
     param(
         [string[]]$SelectedRepos,
-        [string[]]$RepoCatalog
+        [string[]]$RepoCatalog,
+        [string[]]$DeclaredImplementationRepos = @()
     )
 
     $configPath = Join-Path $PSScriptRoot ".jira-open.env"
@@ -2164,6 +2293,11 @@ function Resolve-OrchestratedImpactTypes {
     $implementationSet = @{}
     foreach ($repo in $implementationRepos) {
         $implementationSet[$repo.ToLowerInvariant()] = $true
+    }
+    foreach ($repo in $DeclaredImplementationRepos) {
+        if (-not [string]::IsNullOrWhiteSpace($repo)) {
+            $implementationSet[$repo.ToLowerInvariant()] = $true
+        }
     }
 
     $selectedSet = @{}
@@ -2199,6 +2333,74 @@ function Resolve-OrchestratedImpactTypes {
     }
 
     return $plan
+}
+
+function New-OrchestrationExecutionPlan {
+    param(
+        [hashtable]$Issue,
+        [string[]]$RepoCatalog,
+        [switch]$SelectRepos
+    )
+
+    $declaredImplementationRepos = @(Get-DeclaredImplementationReposFromIssue -Issue $Issue -RepoCatalog $RepoCatalog)
+    if ($declaredImplementationRepos.Count -eq 0) {
+        throw "OPSXJ_EXECUTION_PLAN_REQUIRED: Jira issue '$($Issue.key)' must declare '## Implementación por repositorio' before running orchestrate:new. Next action: complete the ticket execution plan."
+    }
+
+    $catalogLookup = @{}
+    foreach ($repo in $RepoCatalog) {
+        $catalogLookup[$repo.ToLowerInvariant()] = $repo
+    }
+
+    $resolvedRepos = @(Resolve-ImpactReposForIssue -Issue $Issue -RepoCatalog $RepoCatalog -SelectRepos:$SelectRepos -DeclaredImplementationRepos $declaredImplementationRepos)
+    $selectedRepos = @(
+        $resolvedRepos |
+        Where-Object {
+            $candidate = [string]$_
+            -not [string]::IsNullOrWhiteSpace($candidate) -and $catalogLookup.ContainsKey($candidate.ToLowerInvariant())
+        } |
+        ForEach-Object { $catalogLookup[([string]$_).ToLowerInvariant()] } |
+        Select-Object -Unique
+    )
+    if ($selectedRepos -notcontains "DocuArchiCore") {
+        $selectedRepos = @("DocuArchiCore") + @($selectedRepos | Where-Object { $_ -ne "DocuArchiCore" })
+    }
+
+    $impactPlan = Resolve-OrchestratedImpactTypes -SelectedRepos $selectedRepos -RepoCatalog $RepoCatalog -DeclaredImplementationRepos $declaredImplementationRepos
+    # Keep the same complete matrix in the execution plan, generated sync.md and
+    # persisted orchestration state.  A no_code_change row is still part of the
+    # declared plan; omitting it here makes publish see a sync/state mismatch.
+    $entries = @(
+        foreach ($repoName in $RepoCatalog) {
+            $impact = $impactPlan[$repoName]
+            [pscustomobject]@{
+                repo = $repoName
+                impact = [string]$impact.impact
+                impactType = [string]$impact.impactType
+                reason = [string]$impact.reason
+            }
+        }
+    )
+
+    $composition = Get-PrCompositionStrategyFromText -Raw ([string]$Issue.description) -SourcePath "Jira issue $($Issue.key)"
+    $validationErrors = @(Get-PrCompositionStrategyValidationErrors -Composition $composition -Stage "new" -Entries $entries)
+    if ($validationErrors.Count -gt 0) {
+        throw "OPSXJ_EXECUTION_PLAN_INVALID: Jira issue '$($Issue.key)' cannot be orchestrated. $($validationErrors -join ' ') Next action: complete and align the execution plan before running orchestrate:new."
+    }
+
+    $topology = Get-OrchestrationTopologyTemplateFromText -Text ([string]$Issue.description) -SourcePath "Jira issue $($Issue.key)"
+    $dependenciesByRepo = Get-OrchestrationDependenciesFromPlan -Composition $composition -Entries $entries -TopologyTemplate $topology
+
+    return [pscustomobject]@{
+        issue = $Issue
+        declaredImplementationRepos = @($declaredImplementationRepos)
+        selectedRepos = @($selectedRepos)
+        impactPlan = $impactPlan
+        entries = @($entries)
+        composition = $composition
+        topologyTemplate = $topology
+        dependenciesByRepo = $dependenciesByRepo
+    }
 }
 
 function To-KebabCase {
@@ -2852,6 +3054,45 @@ function Assert-GitHubPrerequisites {
         catch {
             throw "GitHub CLI is not authenticated. Run 'gh auth login' and retry."
         }
+    }
+}
+
+function Assert-GitHubCoordinatorWriteAccess {
+    param(
+        [string]$RepoRoot,
+        [string]$Mode = "legacy"
+    )
+
+    Push-Location $RepoRoot
+    try {
+        $toolConfig = Get-ToolConfig
+        $remoteName = [string]$toolConfig.gitRemoteName
+        if ([string]::IsNullOrWhiteSpace($remoteName)) { $remoteName = "origin" }
+        $githubRepo = [string]$toolConfig.githubRepo
+        $githubToken = [string]$toolConfig.githubToken
+        if ([string]::IsNullOrWhiteSpace($githubRepo)) {
+            $githubRepo = Resolve-GitHubRepoFromRemote -RemoteName $remoteName
+        }
+
+        Assert-GitHubPrerequisites -RemoteName $remoteName -Mode $Mode
+        if ($env:OPSXJ_TEST_SKIP_GIT_PUSH -eq "1") {
+            return
+        }
+        if ([string]::IsNullOrWhiteSpace($githubToken) -or [string]::IsNullOrWhiteSpace($githubRepo)) {
+            throw "OPSXJ_GITHUB_WRITE_ACCESS_UNVERIFIED: coordinator repository write access could not be verified. Next action: configure a GitHub token with push permission."
+        }
+
+        $repository = Invoke-GitHubApi -Method "Get" -Uri "https://api.github.com/repos/$githubRepo" -Body $null -Token $githubToken
+        $canPush = $false
+        if ($repository -and $repository.permissions -and $null -ne $repository.permissions.push) {
+            $canPush = [bool]$repository.permissions.push
+        }
+        if (-not $canPush) {
+            throw "OPSXJ_GITHUB_WRITE_ACCESS_DENIED: GitHub token cannot push to '$githubRepo'. Next action: grant coordinator repository write access before running orchestrate:new."
+        }
+    }
+    finally {
+        Pop-Location
     }
 }
 
@@ -4327,13 +4568,17 @@ function New-OrchestrationStateFromPlan {
         [hashtable]$Issue,
         [string]$CoordinatorPrUrl,
         [hashtable]$RepoUpdates = @{},
-        [object]$DependencyResolution = $null
+        [object]$DependencyResolution = $null,
+        [object]$Entries = $null,
+        [object]$Composition = $null,
+        [string]$TopologyTemplate = "",
+        [hashtable]$DependenciesByRepo = $null
     )
 
-    $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
-    $composition = Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $ChangeName
-    $template = Get-OrchestrationTopologyTemplate -RepoRoot $RepoRoot -ChangeName $ChangeName
-    $dependenciesByRepo = Get-OrchestrationDependenciesFromPlan -Composition $composition -Entries $entries -TopologyTemplate $template
+    $entries = if ($null -ne $Entries) { @($Entries) } else { @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName) }
+    $composition = if ($null -ne $Composition) { $Composition } else { Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $ChangeName }
+    $template = if (-not [string]::IsNullOrWhiteSpace($TopologyTemplate)) { $TopologyTemplate } else { Get-OrchestrationTopologyTemplate -RepoRoot $RepoRoot -ChangeName $ChangeName }
+    $dependenciesByRepo = if ($null -ne $DependenciesByRepo) { $DependenciesByRepo } else { Get-OrchestrationDependenciesFromPlan -Composition $composition -Entries $entries -TopologyTemplate $template }
     $planByRepo = @{}
     foreach ($row in @($composition.plan)) {
         $repoName = ([string]$row.repo).Trim()
@@ -5219,6 +5464,11 @@ function Read-AdfNodeText {
     if ($null -eq $Node) { return "" }
     if ($Node -is [string]) { return $Node }
 
+    $nodeType = [string]$Node.type
+    if ($nodeType -eq "text" -and $Node.text) {
+        return [string]$Node.text
+    }
+
     $parts = New-Object System.Collections.Generic.List[string]
 
     if ($Node.text) {
@@ -5234,11 +5484,33 @@ function Read-AdfNodeText {
         }
     }
 
-    if ($Node.type -in @("paragraph", "heading", "bulletList", "orderedList", "listItem")) {
-        $parts.Add("`n")
+    $content = ($parts -join " ").Trim()
+    if ($nodeType -eq "heading") {
+        $level = 2
+        if ($Node.attrs -and $Node.attrs.level) {
+            $candidateLevel = 0
+            if ([int]::TryParse([string]$Node.attrs.level, [ref]$candidateLevel) -and $candidateLevel -ge 1 -and $candidateLevel -le 6) {
+                $level = $candidateLevel
+            }
+        }
+        return (("#" * $level) + " " + $content).Trim()
     }
 
-    return ($parts -join " ").Trim()
+    if ($nodeType -eq "tableRow") {
+        $cells = @($parts | ForEach-Object { ([string]$_).Trim().Replace("`r", " ").Replace("`n", " ") })
+        return ("| " + ($cells -join " | ") + " |")
+    }
+    if ($nodeType -eq "table") {
+        return (($parts | ForEach-Object { ([string]$_).Trim() }) -join "`n")
+    }
+    if ($nodeType -eq "doc") {
+        return (($parts | ForEach-Object { ([string]$_).Trim() }) -join "`n")
+    }
+    if ($nodeType -in @("paragraph", "bulletList", "orderedList", "listItem")) {
+        return $content.Trim()
+    }
+
+    return $content
 }
 
 function Get-JiraIssueData {
@@ -5861,6 +6133,8 @@ function Write-ChangeArtifacts {
         [string]$ChangeName,
         [hashtable]$Issue,
         [string[]]$SelectedRepos,
+        [string[]]$ImplementationRepos = @(),
+        [object]$ExecutionPlan = $null,
         [string[]]$MigrationReadOnlyRepoPaths,
         [string]$MigrationFunctionName
     )
@@ -6007,6 +6281,128 @@ function Write-ChangeArtifacts {
         "- **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch, Code/UserMessage/requestId error contract, sanitization and test requirements"
     ) -join "`n"
 
+    if ($null -ne $ExecutionPlan) {
+        # Preserve the existing generated delivery safeguards.  The execution
+        # plan narrows scope; it must not erase established architecture,
+        # validation and evidence requirements from the coordinator artifacts.
+        $legacyProposal = $proposal
+        $legacyDesign = $design
+        $legacyTasks = $tasks
+        $legacySpec = $spec
+        $planRows = @($ExecutionPlan.entries | Where-Object { ([string]$_.impact).ToLowerInvariant() -eq "yes" })
+        $implementationRows = @($planRows | Where-Object { ([string]$_.impactType).ToLowerInvariant() -eq "implementation_required" })
+        $planRepositories = @($planRows | ForEach-Object { "- ``$($_.repo)``: $($_.impactType) — $($_.reason)" })
+        $implementationTasks = New-Object System.Collections.Generic.List[string]
+        $taskNumber = 1
+        foreach ($entry in $implementationRows) {
+            [void]$implementationTasks.Add(("- [ ] 2.{0} Implementar y probar el alcance declarado para ``{1}``." -f $taskNumber, [string]$entry.repo))
+            $taskNumber++
+        }
+
+        $proposal = @(
+            "## Why",
+            "",
+            "El ticket $($Issue.key) declara un plan de ejecución validado que requiere coordinación trazable entre repositorios.",
+            "",
+            "## What Changes",
+            "",
+            "- Materializar únicamente el alcance, repositorios y estrategia PR aprobados en Jira.",
+            "- Mantener la publicación satélite diferida hasta `opsxj:orchestrate:publish` y un diff funcional real.",
+            "",
+            "## Capabilities",
+            "",
+            "### New Capabilities",
+            "- ${capability}: Cambio OpenSpec trazable al plan validado de Jira $($Issue.key).",
+            "",
+            "### Modified Capabilities",
+            "- None.",
+            "",
+            "## Impact",
+            "",
+            "- Jira issue: $($Issue.url)",
+            "- OpenSpec change path: openspec/changes/$ChangeName/",
+            "- Repositories:",
+            $planRepositories,
+            "- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md"
+            "",
+            "## Established delivery safeguards",
+            "",
+            $legacyProposal
+        ) -join "`n"
+
+        $design = @(
+            "## Context",
+            "",
+            "- Jira issue key: $($Issue.key)",
+            "- Jira summary: $($Issue.summary)",
+            "- Jira URL: $($Issue.url)",
+            "",
+            "## Context Reference",
+            "",
+            "- openspec/context/multi-repo-context.md",
+            "- openspec/context/OPSXJ_BACKEND_RULES.md",
+            "",
+            "## Validated Execution Plan",
+            "",
+            $planRepositories,
+            "",
+            (Format-PrCompositionStrategy -Composition $ExecutionPlan.composition -TopologyTemplate $ExecutionPlan.topologyTemplate),
+            "",
+            "## Approach",
+            "",
+            "- Implementar sólo los repositorios marcados como implementation_required.",
+            "- Mantener dependencias y trazabilidad conforme al plan validado.",
+            "- Validar con openspec.cmd validate $ChangeName antes de publicar."
+            "",
+            "## Established safeguards",
+            "",
+            $legacyDesign
+        ) -join "`n"
+
+        $tasks = @(
+            "## 1. Scope confirmation",
+            "",
+            "- [ ] 1.1 Confirmar que el alcance implementado preserva el plan validado de Jira $($Issue.key).",
+            "- [ ] 1.2 No modificar repositorios fuera de la matriz de impacto.",
+            "",
+            "## 2. Implementation by repository",
+            "",
+            $implementationTasks.ToArray(),
+            "",
+            "## 3. Verification and publication",
+            "",
+            "- [ ] 3.1 Ejecutar pruebas focales, contractuales y de DI que correspondan al alcance.",
+            "- [ ] 3.2 Registrar revisión arquitectónica vigente antes de orchestrate:publish.",
+            "- [ ] 3.3 Ejecutar orchestrate:publish respetando el PR Plan. <!-- opsxj:post-publish -->"
+            "",
+            "## Established delivery safeguards",
+            "",
+            $legacyTasks
+        ) -join "`n"
+
+        $spec = @(
+            "## ADDED Requirements",
+            "",
+            "### Requirement: Validated execution plan traceability",
+            "The system MUST keep Jira $($Issue.key), the declared repository impact, and the PR composition strategy traceable in the generated change.",
+            "",
+            "#### Scenario: Reviewer inspects generated artifacts",
+            "- **WHEN** a reviewer opens proposal, design, tasks, spec or sync",
+            "- **THEN** each artifact identifies the same Jira issue and validated execution plan",
+            "",
+            "### Requirement: Declared repository scope",
+            "The change MUST not require implementation work outside the repositories declared in the validated execution plan.",
+            "",
+            "#### Scenario: Repository is outside the declared plan",
+            "- **WHEN** a repository is marked no_code_change in the impact matrix",
+            "- **THEN** the change does not create an implementation task or mandatory satellite PR for that repository"
+            "",
+            "## Existing Requirements",
+            "",
+            $legacySpec
+        ) -join "`n"
+    }
+
     $templatePath = Join-Path $RepoRoot "openspec\\context\\REPO_IMPACT_TEMPLATE.md"
     if (Test-Path $templatePath) {
         $sync = Get-Content -Path $templatePath -Raw
@@ -6043,7 +6439,7 @@ function Write-ChangeArtifacts {
             '- `no_code_change` deja el repo explicitamente fuera de cambios.'
         ) -join "`n"
     }
-    $sync = Apply-ImpactSelectionToSync -SyncText $sync -SelectedRepos $SelectedRepos
+    $sync = Apply-ImpactSelectionToSync -SyncText $sync -SelectedRepos $SelectedRepos -ImplementationRepos $ImplementationRepos
     if ($MigrationReadOnlyRepoPaths -and $MigrationReadOnlyRepoPaths.Count -gt 0) {
         $title = "## Migration Read-Only Repositories"
         if (-not [string]::IsNullOrWhiteSpace($MigrationFunctionName)) {
@@ -6631,39 +7027,17 @@ function Invoke-OrchestrateNew {
         }
     }
 
-    $repoCatalog = Get-ImpactRepoCatalog
-    $catalogLookup = @{}
-    foreach ($repo in $repoCatalog) {
-        $catalogLookup[$repo.ToLowerInvariant()] = $repo
-    }
-    $resolvedRepos = @(Resolve-ImpactReposForIssue -Issue $issue -RepoCatalog $repoCatalog -SelectRepos:$SelectRepos)
-    $selectedRepos = @(
-        $resolvedRepos |
-            Where-Object {
-                $candidate = [string]$_
-                -not [string]::IsNullOrWhiteSpace($candidate) -and $catalogLookup.ContainsKey($candidate.ToLowerInvariant())
-            } |
-            ForEach-Object { $catalogLookup[([string]$_).ToLowerInvariant()] } |
-            Select-Object -Unique
-    )
-    if ($selectedRepos -notcontains "DocuArchiCore") {
-        $selectedRepos = @("DocuArchiCore") + @($selectedRepos | Where-Object { $_ -ne "DocuArchiCore" })
-    }
-    $impactPlan = Resolve-OrchestratedImpactTypes -SelectedRepos $selectedRepos -RepoCatalog $repoCatalog
-
-    # The Jira description is the only source available before Invoke-New
-    # generates design.md. Reject an invalid graph before artifacts, Jira
-    # transitions or a coordinator PR can be created.
-    $issueComposition = Get-PrCompositionStrategyFromText -Raw ([string]$issue.description) -SourcePath "Jira issue $($issue.key)"
-    $issueTopology = Get-OrchestrationTopologyTemplateFromText -Text ([string]$issue.description) -SourcePath "Jira issue $($issue.key)"
-    $issuePlanEntries = @($selectedRepos | ForEach-Object { [pscustomobject]@{ repo = [string]$_ } })
-    Get-OrchestrationDependenciesFromPlan -Composition $issueComposition -Entries $issuePlanEntries -TopologyTemplate $issueTopology | Out-Null
+    $executionPlan = New-OrchestrationExecutionPlan -Issue $issue -RepoCatalog (Get-ImpactRepoCatalog) -SelectRepos:$SelectRepos
+    $declaredImplementationRepos = @($executionPlan.declaredImplementationRepos)
+    $selectedRepos = @($executionPlan.selectedRepos)
+    $impactPlan = $executionPlan.impactPlan
 
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_repo_detection" -Status "ok" -Message "Orchestrated impacted repositories resolved." -Data @{ repos = @($selectedRepos) } -Mode $Mode
 
-    Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:new" -GuardMode "advisory" -Mode $Mode | Out-Null
+    Invoke-WorkspaceGuardGate -RepoRoot $RepoRoot -IssueKey $issue.key -FlowName "opsxj:orchestrate:new" -GuardMode "strict" -Required -Mode $Mode | Out-Null
+    Assert-GitHubCoordinatorWriteAccess -RepoRoot $RepoRoot -Mode $Mode
 
-    Invoke-New -RepoRoot $RepoRoot -IssueKey $IssueKey -SelectRepos:$SelectRepos -Reopen:$Reopen -DeferPublication -Mode $Mode | Out-Null
+    Invoke-New -RepoRoot $RepoRoot -IssueKey $IssueKey -Issue $issue -ExecutionPlan $executionPlan -SelectRepos:$SelectRepos -Reopen:$Reopen -DeferPublication -DeclaredImplementationRepos $declaredImplementationRepos -Mode $Mode | Out-Null
     $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $issue.key
     $statePath = Get-OrchestrationStatePath -RepoRoot $RepoRoot -ChangeName $changeName
 
@@ -6672,11 +7046,7 @@ function Invoke-OrchestrateNew {
     if ($null -eq $state) {
         # Resolve every declared dependency from the catalog and GitHub before
         # mutating state, publishing a coordinator PR or transitioning Jira.
-        $stateEntries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
-        $stateComposition = Get-ChangePrCompositionStrategy -RepoRoot $RepoRoot -ChangeName $changeName
-        $stateTopology = Get-OrchestrationTopologyTemplate -RepoRoot $RepoRoot -ChangeName $changeName
-        $dependenciesByRepo = Get-OrchestrationDependenciesFromPlan -Composition $stateComposition -Entries $stateEntries -TopologyTemplate $stateTopology
-        $dependencyResolution = Resolve-DependencyResolution -RepoRoot $RepoRoot -DependenciesByRepo $dependenciesByRepo -SelectedRepos $selectedRepos -TicketText ([string]$issue.description)
+        $dependencyResolution = Resolve-DependencyResolution -RepoRoot $RepoRoot -DependenciesByRepo $executionPlan.dependenciesByRepo -SelectedRepos $selectedRepos -TicketText ([string]$issue.description)
 
         $repoUpdates = @{
             "DocuArchiCore" = @{
@@ -6705,7 +7075,7 @@ function Invoke-OrchestrateNew {
             Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_repo_deferred" -Status "ok" -Message "Satellite repo deferred for orchestrated publish." -Data @{ repo = $repoName; impactType = $impactType; executionMode = "deferred"; executionRoot = "" } -Mode $Mode
         }
 
-        $state = New-OrchestrationStateFromPlan -RepoRoot $RepoRoot -ChangeName $changeName -Issue $issue -CoordinatorPrUrl "" -RepoUpdates $repoUpdates -DependencyResolution $dependencyResolution
+        $state = New-OrchestrationStateFromPlan -RepoRoot $RepoRoot -ChangeName $changeName -Issue $issue -CoordinatorPrUrl "" -RepoUpdates $repoUpdates -DependencyResolution $dependencyResolution -Entries $executionPlan.entries -Composition $executionPlan.composition -TopologyTemplate $executionPlan.topologyTemplate -DependenciesByRepo $executionPlan.dependenciesByRepo
         Write-OrchestrationStateAtomically -StatePath $statePath -State $state
         $stateChanged = $true
         Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestration_state_created" -Status "ok" -Message "Persisted orchestration state was created." -Data @{ change = $changeName; flowRunId = [string]$state.flowRunId; topologyTemplate = [string]$state.topologyTemplate } -Mode $Mode
@@ -8065,6 +8435,9 @@ function Invoke-New {
         [switch]$SelectRepos,
         [switch]$Reopen,
         [switch]$DeferPublication,
+        [string[]]$DeclaredImplementationRepos = @(),
+        [hashtable]$Issue = $null,
+        [object]$ExecutionPlan = $null,
         [string]$Mode = "legacy"
     )
 
@@ -8072,7 +8445,10 @@ function Invoke-New {
         throw "Issue key must match format ABC-123."
     }
 
-    $issue = Get-JiraIssueData -IssueKey $IssueKey.ToUpperInvariant()
+    $issue = if ($null -ne $Issue) { $Issue } else { Get-JiraIssueData -IssueKey $IssueKey.ToUpperInvariant() }
+    if ([string]$issue.key -ne $IssueKey.ToUpperInvariant()) {
+        throw "OPSXJ_ISSUE_SNAPSHOT_INVALID: supplied Jira snapshot does not match '$IssueKey'."
+    }
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "jira_issue_loaded" -Status "ok" -Message "Jira issue loaded for new." -Data @{ skipJira = $false } -Mode $Mode
 
     $summarySlug = To-KebabCase $issue.summary
@@ -8092,7 +8468,17 @@ function Invoke-New {
         Write-Output "Reopen flag detected. Regenerating archived change '$changeName'."
     }
 
-    $selectedRepos = Resolve-ImpactReposForIssue -Issue $issue -RepoCatalog (Get-ImpactRepoCatalog) -SelectRepos:$SelectRepos
+    $repoCatalog = Get-ImpactRepoCatalog
+    if ($null -ne $ExecutionPlan) {
+        $DeclaredImplementationRepos = @($ExecutionPlan.declaredImplementationRepos)
+        $selectedRepos = @($ExecutionPlan.selectedRepos)
+    }
+    else {
+        if ($DeclaredImplementationRepos.Count -eq 0) {
+            $DeclaredImplementationRepos = @(Get-DeclaredImplementationReposFromIssue -Issue $issue -RepoCatalog $repoCatalog)
+        }
+        $selectedRepos = Resolve-ImpactReposForIssue -Issue $issue -RepoCatalog $repoCatalog -SelectRepos:$SelectRepos -DeclaredImplementationRepos $DeclaredImplementationRepos
+    }
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "repo_detection" -Status "ok" -Message "Impacted repositories resolved." -Data @{ repos = @($selectedRepos) } -Mode $Mode
     $configPath = Join-Path $PSScriptRoot ".jira-open.env"
     $migrationFunctionName = Try-ResolveMigrationNetFunctionName -Issue $issue
@@ -8121,7 +8507,7 @@ function Invoke-New {
         }
     }
 
-    Write-ChangeArtifacts -RepoRoot $RepoRoot -ChangeName $changeName -Issue $issue -SelectedRepos $selectedRepos -MigrationReadOnlyRepoPaths $migrationReadOnlyRepoPaths -MigrationFunctionName $migrationFunctionName
+    Write-ChangeArtifacts -RepoRoot $RepoRoot -ChangeName $changeName -Issue $issue -SelectedRepos $selectedRepos -ImplementationRepos $DeclaredImplementationRepos -ExecutionPlan $ExecutionPlan -MigrationReadOnlyRepoPaths $migrationReadOnlyRepoPaths -MigrationFunctionName $migrationFunctionName
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "openspec_artifacts" -Status "ok" -Message "OpenSpec artifacts generated." -Data @{ change = $changeName } -Mode $Mode
     Invoke-OpenSpec -RepoRoot $RepoRoot -CliArgs @("validate", $changeName)
     Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "openspec_validate" -Status "ok" -Message "OpenSpec validation passed." -Data @{ change = $changeName } -Mode $Mode
