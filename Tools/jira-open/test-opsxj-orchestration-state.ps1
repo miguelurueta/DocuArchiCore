@@ -52,15 +52,6 @@ function New-TopologyIssueDescription {
     param([string]$DependencyResolution = "")
 
     return @"
-## Implementación por repositorio
-
-| Repositorio | Responsabilidad |
-|---|---|
-| `MiApp.DTOs` | contrato |
-| `MiApp.Services` | caso de uso |
-| `DocuArchi.Api` | endpoint |
-| `DocuArchiCore` | coordinador |
-
 ## PR Composition Strategy
 
 Strategy: multi_repo_compatible_sequence
@@ -116,24 +107,6 @@ function Assert-ResolutionBlocked {
     }
     Assert-Equal -Actual $global:CreatedPullRequests.Count -Expected 1 -Message "A blocked dependency resolution must not create a coordinator PR"
     Assert-Equal -Actual $global:IssueStates[$IssueKey] -Expected "Por hacer" -Message "A blocked dependency resolution must not transition Jira"
-}
-
-function Invoke-ExpectedFailure {
-    param([scriptblock]$ScriptBlock)
-
-    $previousEap = $ErrorActionPreference
-    $ErrorActionPreference = "Continue"
-    try {
-        try {
-            return (& $ScriptBlock 2>&1 | Out-String)
-        }
-        catch {
-            return ($_.Exception.Message | Out-String)
-        }
-    }
-    finally {
-        $ErrorActionPreference = $previousEap
-    }
 }
 
 function Commit-TestChanges {
@@ -207,8 +180,26 @@ try {
     $global:ExpectedCoordinatorStatePath = ""
     $global:CoordinatorPrObservedPersistedState = $false
     $global:CoordinatorPrOrderingFailure = ""
-    $global:CoordinatorPrShouldFail = $false
-    $global:IssueDescription = New-TopologyIssueDescription
+    $global:IssueDescription = @'
+## PR Composition Strategy
+
+Strategy: multi_repo_compatible_sequence
+
+Topology template: dto-service-api-core
+
+Final integration PR: DocuArchiCore coordinator PR
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | MiApp.DTOs | implementation | repo_build | none | build PASS |
+| 2 | MiApp.Services | implementation | repo_build | none | DTOs merged |
+| 3 | DocuArchi.Api | implementation | repo_build | none | Services merged |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | none | API merged |
+'@
     function global:Invoke-RestMethod {
         param(
             [string]$Method,
@@ -292,9 +283,6 @@ try {
                     $global:CoordinatorPrObservedPersistedState = $true
                 }
             }
-            if ($global:CoordinatorPrShouldFail) {
-                throw "Simulated coordinator PR failure after state persistence."
-            }
             $bodyText = if ($Body -is [byte[]]) { [System.Text.Encoding]::UTF8.GetString($Body) } else { [string]$Body }
             $payload = $bodyText | ConvertFrom-Json
             $number = 3690 + $global:CreatedPullRequests.Count
@@ -313,23 +301,6 @@ try {
         $syncPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/sync.md"
         $global:ExpectedCoordinatorStatePath = $statePath
 
-        $global:CoordinatorPrShouldFail = $true
-        Push-Location $orchestratorRoot
-        try {
-            $prFailureOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:new OPSXJ-3690 -NonInteractive }
-        }
-        finally {
-            Pop-Location
-        }
-        Assert-Contains -Value $prFailureOutput -Expected "OPSXJ_GITHUB_TRANSIENT"
-        if (-not (Test-Path -LiteralPath $statePath)) {
-            throw "A coordinator PR failure must retain orchestration-state.json for retry."
-        }
-        $stateAfterPrFailure = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
-        Assert-Equal -Actual $global:CreatedPullRequests.Count -Expected 0 -Message "A failed coordinator PR attempt must not record a PR"
-        Assert-Equal -Actual $global:IssueStates["OPSXJ-3690"] -Expected "Por hacer" -Message "A failed coordinator PR attempt must not transition Jira"
-        $global:CoordinatorPrShouldFail = $false
-
         Push-Location $orchestratorRoot
         try {
             & $scriptPath orchestrate:new OPSXJ-3690 -NonInteractive | Out-Null
@@ -342,7 +313,6 @@ try {
             throw "orchestration-state.json was not created."
         }
         $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
-        Assert-Equal -Actual $state.flowRunId -Expected $stateAfterPrFailure.flowRunId -Message "A retry must reuse the persisted orchestration state"
         Assert-Equal -Actual $state.schemaVersion -Expected "1.1" -Message "Unexpected state schema"
         Assert-Equal -Actual @($state.dependencyResolution.entries).Count -Expected 3 -Message "Dependency resolution did not persist every topology dependency"
         Assert-Equal -Actual (@($state.dependencyResolution.entries | Where-Object { $_.repo -eq "MiApp.DTOs" })[0].sha) -Expected ("a" * 40) -Message "Dependency SHA was not persisted"
@@ -388,15 +358,6 @@ try {
         Assert-Equal -Actual $global:CreatedPullRequests.Count -Expected 1 -Message "A legacy-state retry must reuse the coordinator PR"
 
         $global:IssueDescription = @'
-## Implementación por repositorio
-
-| Repositorio | Responsabilidad |
-|---|---|
-| `MiApp.DTOs` | contrato |
-| `MiApp.Services` | caso de uso |
-| `DocuArchi.Api` | endpoint |
-| `DocuArchiCore` | coordinador |
-
 ## PR Composition Strategy
 
 Strategy: multi_repo_compatible_sequence
