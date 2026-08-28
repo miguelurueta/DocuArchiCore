@@ -149,5 +149,5 @@ Entregar:
 2. Contratos `ResolvedTransitionConnector`, `ConnectorRuleSet`, violaciones y resultados de validación.
 3. Tabla de correspondencia legacy → propiedad nueva y decisión de precedencia Ruta/Flujo.
 4. Catálogo de errores, autorización, sanitización y campos de observabilidad aplicados.
-5. Resultado de `dotnet build` y `dotnet test`, con pruebas ejecutadas y limitaciones.
+codex5. Resultado de `dotnet build` y `dotnet test`, con pruebas ejecutadas y limitaciones.
 6. Enlaces a documentación y diagramas actualizados, riesgos y decisiones pendientes para el Prompt 03.
