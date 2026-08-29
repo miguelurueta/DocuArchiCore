@@ -180,16 +180,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/266",
                                  "number":  266,
-                                 "state":  "pr_created"
+                   "state":  "ready_to_merge"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                           "runId":  "33264881775",
+                           "conclusion":  "success",
+                           "dependencySha":  "MiApp.DTOs=767556f7f4560601e939557c058478dea44e4630;MiApp.Models=b7f5002957a7bff160cb6d613740f81918b21de0;MiApp.Repository=686c46654b55318ab7ae17301c6dd1c40de6d94d",
+                           "lastCheckedAtUtc":  "2026-08-29T17:13:54.4655410Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: blocked"
+                           "nextAction":  "Manual revalidation completed after all satellite dependencies merged."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -197,7 +197,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ready_to_merge"
                   },
                   {
                       "name":  "MiApp.Repository",
