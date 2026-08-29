@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-391",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-29T17:17:52.8474524Z",
+  "reviewedAtUtc": "2026-08-29T17:35:59.5490365Z",
   "reviewedBy": "Codex",
-  "commitSha": "d08950763743c6e0d502a19a5a2b34d49e70e596",
+  "commitSha": "1f9e4514d06929d73b1735e3539f8098a24bb403",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -94,6 +94,10 @@
     {
       "check": "opsxj coordinator final publish",
       "result": "passed; reutiliza el checkout activo de DocuArchiCore para evitar adjuntar la misma rama en un segundo worktree"
+    },
+    {
+      "check": "integracion con main y trazabilidad de publicacion",
+      "result": "passed; merge 5f6adf381a367629840e25ed8faceaa745769b65 conserva la politica y contratos Workflow, y combina el documento Frontend con la actualizacion SCRUM-391; los cuatro PRs satelite estan fusionados y la PR final #554 fue publicada"
     }
   ],
   "findings": [
