@@ -881,9 +881,23 @@ function Get-PrCompositionDependencyStatus {
             $order = 0
             if ([int]::TryParse([string]$_.order, [ref]$order)) { return $order }
             return [int]::MaxValue
-        })
+    })
     $pending = New-Object System.Collections.Generic.List[string]
+    $pendingByRepo = @{}
     $errors = New-Object System.Collections.Generic.List[string]
+
+    function Add-DependencyPending {
+        param(
+            [string]$RepoKey,
+            [string]$Message
+        )
+
+        [void]$pending.Add($Message)
+        if (-not $pendingByRepo.ContainsKey($RepoKey)) {
+            $pendingByRepo[$RepoKey] = New-Object System.Collections.Generic.List[string]
+        }
+        [void]$pendingByRepo[$RepoKey].Add($Message)
+    }
 
     foreach ($row in $orderedRows) {
         $repoName = ([string]$row.repo).Trim()
@@ -912,7 +926,7 @@ function Get-PrCompositionDependencyStatus {
 
             $prReference = [string]$dependencyEntry.pr
             if ([string]::IsNullOrWhiteSpace($prReference) -or $prReference.Trim().ToLowerInvariant() -in @("pending", "n/a", "na", "-")) {
-                [void]$pending.Add(("{0} waits for {1}: PR is pending" -f $repoName, $dependency))
+                Add-DependencyPending -RepoKey $repoKey -Message ("{0} waits for {1}: PR is pending" -f $repoName, $dependency)
                 continue
             }
             if (-not $CheckRemote) { continue }
@@ -920,11 +934,11 @@ function Get-PrCompositionDependencyStatus {
             try {
                 $mergeStatus = Get-PullRequestMergeStatus -PrReference $prReference -Repo ""
                 if (-not [bool]$mergeStatus.merged) {
-                    [void]$pending.Add(("{0} waits for {1}: {2} [{3}]" -f $repoName, $dependency, $prReference, [string]$mergeStatus.state))
+                    Add-DependencyPending -RepoKey $repoKey -Message ("{0} waits for {1}: {2} [{3}]" -f $repoName, $dependency, $prReference, [string]$mergeStatus.state)
                 }
             }
             catch {
-                [void]$pending.Add(("{0} waits for {1}: unable to confirm merge status ({2})" -f $repoName, $dependency, $_.Exception.Message))
+                Add-DependencyPending -RepoKey $repoKey -Message ("{0} waits for {1}: unable to confirm merge status ({2})" -f $repoName, $dependency, $_.Exception.Message)
             }
         }
     }
@@ -946,12 +960,18 @@ function Get-PrCompositionDependencyStatus {
         }
     }
 
+    $publishableEntries = @($orderedEntries | Where-Object {
+            $repoKey = ([string]$_.repo).Trim().ToLowerInvariant()
+            -not $pendingByRepo.ContainsKey($repoKey)
+        })
+
     return [pscustomobject]@{
         ready = ($errors.Count -eq 0 -and $pending.Count -eq 0)
         errors = @($errors.ToArray())
         pending = @($pending.ToArray())
         orderedRows = @($orderedRows)
         orderedEntries = @($orderedEntries.ToArray())
+        publishableEntries = @($publishableEntries)
         nextAction = if ($pending.Count -gt 0) { "Mergear las dependencias pendientes y reintentar orchestrate:publish." } elseif ($errors.Count -gt 0) { "Corregir el PR Plan y sync.md antes de publicar." } else { "Continuar con la validación y publicación en el orden del PR Plan." }
     }
 }
@@ -963,12 +983,21 @@ function Assert-PrCompositionDependenciesReady {
         [string]$IssueKey,
         [string]$Mode,
         [object]$Composition,
-        [array]$Entries
+        [array]$Entries,
+        [switch]$AllowPublishableRoots
     )
 
     $status = Get-PrCompositionDependencyStatus -RepoRoot $RepoRoot -ChangeName $ChangeName -Composition $Composition -Entries $Entries -CheckRemote
     if (-not $status.ready) {
         $details = @($status.errors + $status.pending)
+        $publishableImplementationEntries = @($status.publishableEntries | Where-Object {
+                ([string]$_.impact).ToLowerInvariant() -eq "yes" -and
+                ([string]$_.impactType).ToLowerInvariant() -notin @("traceability_only", "no_code_change")
+            })
+        if ($AllowPublishableRoots -and $status.errors.Count -eq 0 -and $publishableImplementationEntries.Count -gt 0) {
+            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "pr_dependency_gate" -Status "warning" -Message "PR dependency graph is partially ready; publishing root repositories only." -Data @{ change = $ChangeName; pending = @($status.pending); publishableRepos = @($publishableImplementationEntries | ForEach-Object { [string]$_.repo }); nextAction = [string]$status.nextAction } -Mode $Mode
+            return $status
+        }
         Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "pr_dependency_gate" -Status "error" -Message "PR dependency graph is not ready." -Data @{ change = $ChangeName; errors = @($details); nextAction = [string]$status.nextAction } -Mode $Mode
         Write-Output (($status | Select-Object ready, errors, pending, nextAction | ConvertTo-Json -Depth 6))
         throw ("Policy enforced: PR dependency graph is not ready. {0} Next action: {1}" -f ($details -join "; "), [string]$status.nextAction)
@@ -7508,8 +7537,8 @@ function Invoke-OrchestratePublish {
     if ($entries.Count -eq 0) {
         throw "sync.md does not contain impacted repos for '$changeName'."
     }
-    $dependencyStatus = Assert-PrCompositionDependenciesReady -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -Composition $composition -Entries $entries
-    $orderedEntries = @($dependencyStatus.orderedEntries)
+    $dependencyStatus = Assert-PrCompositionDependenciesReady -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -Composition $composition -Entries $entries -AllowPublishableRoots
+    $orderedEntries = if ($dependencyStatus.ready) { @($dependencyStatus.orderedEntries) } else { @($dependencyStatus.publishableEntries) }
     Add-OpsxjTimingPhase -Timing $timing -Name "impactDetectionMs" -StartedUtc $phaseStarted
 
     $visibilityRepos = @()
