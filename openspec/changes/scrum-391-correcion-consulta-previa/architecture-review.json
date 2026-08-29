@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-391-correcion-consulta-previa",
+  "issueKey": "SCRUM-391",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-29T01:12:33.4979704Z",
+  "reviewedBy": "Codex",
+  "commitSha": "e7d2f49eae8338ccc79dfda51719bad7314d55d7",
+  "status": "passed",
+  "scope": {
+    "repositories": [
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchiCore"
+    ],
+    "endpoint": "POST /api/radicacion/consulta-previa/copiar-datos",
+    "decision": "La extensión de referencia especial es aditiva; el controller y DI existentes conservan la frontera HTTP, mientras que servicio y repositorio resuelven internamente la lista blanca y las lecturas de solo lectura."
+  },
+  "satelliteCommits": {
+    "MiApp.DTOs": "858e51addd4eac3db0403861fe62d32e95b338b7",
+    "MiApp.Models": "21f84679c23c6b88347a4a74d08eb03ca52a0548",
+    "MiApp.Repository": "10eeb8a9796c064cae2334d2f2b2d6c845a2c2b6",
+    "MiApp.Services": "8573597cde2da7a3d6bb70aced963a090d9dd14b"
+  },
+  "evidence": [
+    {
+      "check": "openspec.cmd validate scrum-391-correcion-consulta-previa --strict",
+      "result": "passed"
+    },
+    {
+      "check": "opsxj:docs-review SCRUM-391",
+      "result": "passed"
+    },
+    {
+      "check": "dotnet build integrado",
+      "result": "passed; 0 errores; warnings preexistentes no bloqueantes"
+    },
+    {
+      "check": "dotnet test focal ConsultaPreviaRadicadoServiceTests",
+      "result": "passed; 49/49"
+    },
+    {
+      "check": "E2E live SCRUM-391 referencias especiales",
+      "result": "passed; 1/1; login 200, preview 200, 14 campos mapeados, 3 no mapeados, origen inmutable y negativos 400/404/401"
+    },
+    {
+      "check": "revisión multi-repo integrada",
+      "result": "passed; contrato aditivo en DTOs, modelo interno, lecturas parametrizadas, lista blanca en servicio y controller/DI reutilizados"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "ARCHITECTURE_BOUNDARY_PASS",
+      "message": "No se creó endpoint, controlador, DI ni repositorio paralelo. El alias autenticado y las reglas existentes se conservan en sus capas correctas."
+    },
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "READ_ONLY_AND_PRIVACY_PASS",
+      "message": "Las nuevas consultas son parametrizadas y de solo lectura; los logs agregados solo registran conteo de referencias, sin IDs de terceros o usuarios."
+    },
+    {
+      "severity": "non_blocking",
+      "blocking": false,
+      "code": "E2E_CLAIM_FIXTURE_PENDING",
+      "message": "No existe un JWT E2E sin defaulalias; ese negativo queda cubierto por las pruebas focales hasta disponer del fixture live."
+    },
+    {
+      "severity": "non_blocking",
+      "blocking": false,
+      "code": "LEGACY_USER_LOOKUP_CANCELLATION",
+      "message": "La consulta reutilizada IRemitDestInternoR no expone CancellationToken; el servicio verifica cancelación antes y después de invocarla. Las lecturas nuevas sí propagan CancellationToken."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "RUN_CONSULTA_PREVIA_COPIAR_DATOS_LIVE_E2E=1 y CONSULTA_PREVIA_BASE_URL=http://127.0.0.1:5089: PASS 1/1. Evidencia: Tools/e2e-agent/reports/consulta-previa-radicado-copiar-datos/evidence-2026-08-29T00-49-32-846Z.json."
+}
