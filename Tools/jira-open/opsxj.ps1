@@ -7106,8 +7106,16 @@ function Invoke-OrchestrationValidationRerun {
     $toolConfig = Get-ToolConfig
     $githubToken = [string]$toolConfig.githubToken
     if (-not [string]::IsNullOrWhiteSpace($githubToken)) {
-        Invoke-GitHubApi -Method "Post" -Uri "https://api.github.com/repos/$Repo/actions/runs/$RunId/rerun" -Token $githubToken -Body @{} | Out-Null
-        return
+        try {
+            Invoke-GitHubApi -Method "Post" -Uri "https://api.github.com/repos/$Repo/actions/runs/$RunId/rerun" -Token $githubToken -Body @{} | Out-Null
+            return
+        }
+        catch {
+            # The configured API credential can be stale or have a narrower
+            # permission set than the authenticated GitHub CLI session. Fall
+            # back to gh; the outer publish flow still blocks if this retry
+            # also fails.
+        }
     }
 
     Invoke-Gh -CliArgs @("run", "rerun", $RunId, "--repo", $Repo) | Out-Null
