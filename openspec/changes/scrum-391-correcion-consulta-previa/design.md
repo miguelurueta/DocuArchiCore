@@ -101,14 +101,14 @@ Allowed values:
 
 Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/554
 
-Full reconstruct policy: required before publish
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Models | satellite | build del proyecto | none | modelo interno disponible |
-| 2 | MiApp.DTOs | satellite | build del proyecto | none | DTO aditivo disponible |
-| 3 | MiApp.Repository | satellite | build del proyecto | MiApp.Models | lecturas `QueryOptions` disponibles |
-| 4 | MiApp.Services | satellite | pruebas focales | MiApp.Models, MiApp.DTOs, MiApp.Repository | reglas y validaciones resueltas |
-| 5 | DocuArchiCore | integración | solución y pruebas focales | satélites 1 a 4 | documentación, E2E y trazabilidad |
+| 1 | MiApp.Models | implementation | repo_build | none | modelo interno disponible |
+| 2 | MiApp.DTOs | implementation | repo_build | none | DTO aditivo disponible |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | lecturas `QueryOptions` disponibles |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository | reglas y validaciones resueltas |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | satélites 1 a 4 | documentación, E2E y trazabilidad |
