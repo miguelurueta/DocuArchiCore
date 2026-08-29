@@ -13,13 +13,13 @@ Use this template at the start of each Jira ticket (`SCRUM-391`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | integración, pruebas y trazabilidad central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contrato aditivo `referencia` | pending | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | lista blanca y validación de referencias | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | lecturas técnicas parametrizadas | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | modelos internos de referencias | pending | n/a | pending | todo |
 
 ## Operating Rule
 
@@ -44,4 +44,8 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+| MiApp.Models | modelo interno | directo | pendiente | `21f8467` | pendiente | pendiente | base de Repository y Services |
+| MiApp.DTOs | contrato público | directo | pendiente | `858e51a` | pendiente | pendiente | base de Services |
+| MiApp.Repository | persistencia | MiApp.Models | pendiente | `10eeb8a` | pendiente | pendiente | requiere el modelo interno |
+| MiApp.Services | caso de uso | MiApp.Models, MiApp.DTOs, MiApp.Repository | pendiente | `8573597` | pendiente | pendiente | requiere contratos, modelos y repositorio |
+| DocuArchiCore | integración final | satélites 1 a 4 | pendiente | `1a3ac9e3` | pendiente | pendiente | documentación, E2E y reconstrucción completa |
