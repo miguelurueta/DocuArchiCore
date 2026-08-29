@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-391",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-29T01:43:22.8102494Z",
+  "reviewedAtUtc": "2026-08-29T01:49:53.3012554Z",
   "reviewedBy": "Codex",
-  "commitSha": "58da9920275bc4555db6b9b53e450f032acca27b",
+  "commitSha": "a09c63ccee78907449c8a861c974be169059e55e",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -66,6 +66,10 @@
     {
       "check": "opsxj visibility restore",
       "result": "passed; test-opsxj-orchestrate-publish-flow verifica publicación, reconciliación de dependencias y restauración de visibilidad"
+    },
+    {
+      "check": "opsxj impact matrix scope",
+      "result": "passed; Get-SyncImpactEntries procesa únicamente la sección Impact Matrix y no confunde la trazabilidad de dependencias con impactos publicables"
     }
   ],
   "findings": [
