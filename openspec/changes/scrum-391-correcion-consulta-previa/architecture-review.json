@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-391",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-29T02:15:34.4098084Z",
+  "reviewedAtUtc": "2026-08-29T16:10:05.3140535Z",
   "reviewedBy": "Codex",
-  "commitSha": "348348a636c7ae71f4e9a4368affb4155ce2dba9",
+  "commitSha": "435439fda78781c5aa918d13dad4f89d4bad940a",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -78,6 +78,10 @@
     {
       "check": "multi-repo CI roots",
       "result": "passed; MiApp.Models #116 (2m53s) y MiApp.DTOs #150 (3m23s) validan el SDK 10.0.302 exigido por global.json"
+    },
+    {
+      "check": "opsxj validation rerun fallback",
+      "result": "passed; ante fallo de la credencial API, Invoke-OrchestrationValidationRerun delega al GitHub CLI autenticado y mantiene el bloqueo si ambos mecanismos fallan"
     }
   ],
   "findings": [
