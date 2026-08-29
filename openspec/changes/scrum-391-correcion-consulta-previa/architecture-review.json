@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-391",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-29T01:27:49.5607201Z",
+  "reviewedAtUtc": "2026-08-29T01:35:42.2438933Z",
   "reviewedBy": "Codex",
-  "commitSha": "befa666d8092061bdb94865d7d8add375816adb9",
+  "commitSha": "99daf66d2de4ce96ccfb9aac80d1bb570bb8d0cf",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -58,6 +58,10 @@
     {
       "check": "impacto multi-repo",
       "result": "passed; sync y orchestration-state declaran como implementation_required los cuatro satélites que contienen cambios reales"
+    },
+    {
+      "check": "opsxj dependency-root publication",
+      "result": "passed; parse de PowerShell, test-opsxj-multirepo-dependency-flow y test-opsxj-orchestrate-worktree-flow"
     }
   ],
   "findings": [
