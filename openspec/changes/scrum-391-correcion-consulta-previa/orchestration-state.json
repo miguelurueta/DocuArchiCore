@@ -6,7 +6,7 @@
     "flowRunId":  "efd5e3a003e848b3a4d0cdcfb517c440",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-08-28T21:54:18.7313328Z",
-    "updatedAtUtc":  "2026-08-29T01:51:14.7259935Z",
+    "updatedAtUtc":  "2026-08-29T01:58:03.5480277Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -63,7 +63,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.DTOs: pr_created; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: ci_failed; MiApp.DTOs: ci_failed; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -147,16 +147,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/150",
                                  "number":  150,
-                                 "state":  "pr_created"
+                                 "state":  "ci_failed"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "33227040781",
+                                         "conclusion":  "failed",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-08-29T01:58:01.9568133Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -164,7 +164,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_failed"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -189,7 +189,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.DTOs: pr_created; MiApp.Repository: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: ci_failed; MiApp.DTOs: ci_failed; MiApp.Repository: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -220,7 +220,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created"
+                                         "nextAction":  "Wait for: MiApp.Models: ci_failed"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -242,16 +242,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Models/pull/116",
                                  "number":  116,
-                                 "state":  "pr_created"
+                                 "state":  "ci_failed"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "33227037638",
+                                         "conclusion":  "failed",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-08-29T01:58:03.1784343Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -259,7 +259,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_failed"
                   }
               ],
     "dependencyResolution":  {
