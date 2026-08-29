@@ -6513,6 +6513,41 @@ function Test-ArchitectureReviewEvidenceCommit {
     return ($changedFiles.Count -eq 1 -and ([string]$changedFiles[0]).Replace("\", "/") -eq $expectedPath)
 }
 
+function Test-ArchitectureReviewCoordinatorMetadataCommits {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [string]$ReviewedCommitSha,
+        [string]$CurrentHead
+    )
+
+    if ([string]::IsNullOrWhiteSpace($ReviewedCommitSha) -or [string]::IsNullOrWhiteSpace($CurrentHead)) {
+        return $false
+    }
+
+    # Publish reconciliation changes only operational metadata. Accepting this
+    # narrow set avoids invalidating the architecture review between a PR
+    # publication cycle and the following controlled auto-merge cycle, while
+    # continuing to reject every functional or documentation change.
+    $reviewedCommit = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "$ReviewedCommitSha^{commit}") -IgnoreExitCode
+    if ([string]::IsNullOrWhiteSpace($reviewedCommit) -or $LASTEXITCODE -ne 0) {
+        return $false
+    }
+
+    $changedFilesRaw = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("diff", "--name-only", $ReviewedCommitSha, $CurrentHead) -IgnoreExitCode
+    if ($LASTEXITCODE -ne 0) {
+        return $false
+    }
+
+    $allowedPaths = @(
+        ("openspec/changes/{0}/architecture-review.json" -f $ChangeName),
+        ("openspec/changes/{0}/orchestration-state.json" -f $ChangeName),
+        ("openspec/changes/{0}/sync.md" -f $ChangeName)
+    )
+    $changedFiles = @($changedFilesRaw -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { ([string]$_).Replace("\", "/") })
+    return ($changedFiles.Count -gt 0 -and @($changedFiles | Where-Object { $_ -notin $allowedPaths }).Count -eq 0)
+}
+
 function Assert-ArchitectureReviewGate {
     param(
         [string]$RepoRoot,
@@ -6562,8 +6597,12 @@ function Assert-ArchitectureReviewGate {
             $currentHead = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "HEAD")
             if (-not [string]::IsNullOrWhiteSpace([string]$review.commitSha) -and ([string]$review.commitSha).Trim() -ne $currentHead.Trim()) {
                 $isEvidenceCommit = Test-ArchitectureReviewEvidenceCommit -RepoRoot $RepoRoot -ChangeName $ChangeName -ReviewedCommitSha ([string]$review.commitSha) -CurrentHead $currentHead
+                $isCoordinatorMetadataOnly = $false
                 if (-not $isEvidenceCommit) {
-                    [void]$errors.Add("commitSha does not match current HEAD or the parent of an evidence-only HEAD commit.")
+                    $isCoordinatorMetadataOnly = Test-ArchitectureReviewCoordinatorMetadataCommits -RepoRoot $RepoRoot -ChangeName $ChangeName -ReviewedCommitSha ([string]$review.commitSha) -CurrentHead $currentHead
+                }
+                if (-not $isEvidenceCommit -and -not $isCoordinatorMetadataOnly) {
+                    [void]$errors.Add("commitSha does not match current HEAD, review evidence, or coordinator metadata-only commits.")
                 }
             }
 
