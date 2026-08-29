@@ -112,3 +112,13 @@ PR Plan:
 | 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | lecturas `QueryOptions` disponibles |
 | 4 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository | reglas y validaciones resueltas |
 | 5 | DocuArchiCore | final_integration | full_reconstruct | satélites 1 a 4 | documentación, E2E y trazabilidad |
+
+## Validación inmutable de la integración final
+
+La integración final mantiene su propio `build-manifest.json`. El manifiesto
+fija el snapshot funcional del coordinador, las cabeceras `main` ya fusionadas
+de los cuatro satélites y los repositorios sin cambio. No se reutiliza un
+manifiesto archivado de otro SCRUM: este no representa las versiones ni el
+`NuGet.config` de la integración actual. El pipeline materializa únicamente
+esas siete cabeceras y conserva `--locked-mode`; no se relajan locks ni fuentes
+de paquetes para resolver errores de CI.
