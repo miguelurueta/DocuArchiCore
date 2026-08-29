@@ -2,11 +2,11 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-391",
     "changeName":  "scrum-391-correcion-consulta-previa",
-    "phase":  "planning",
+    "phase":  "publishing",
     "flowRunId":  "efd5e3a003e848b3a4d0cdcfb517c440",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-08-28T21:54:18.7313328Z",
-    "updatedAtUtc":  "2026-08-28T21:54:18.7313328Z",
+    "updatedAtUtc":  "2026-08-29T01:51:14.7259935Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -54,7 +54,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -63,7 +63,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.DTOs: pr_created; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -71,7 +71,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -145,9 +145,9 @@
                                     ],
                       "branch":  "scrum-391-correcion-consulta-previa",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                   "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/150",
+                                 "number":  150,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -162,9 +162,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -180,7 +180,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                   "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -189,7 +189,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.DTOs: pr_created; MiApp.Repository: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -197,7 +197,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -211,7 +211,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                   "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -220,7 +220,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Models: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -228,7 +228,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -240,9 +240,9 @@
                                     ],
                       "branch":  "scrum-391-correcion-consulta-previa",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                   "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/116",
+                                 "number":  116,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -257,9 +257,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   }
               ],
     "dependencyResolution":  {
