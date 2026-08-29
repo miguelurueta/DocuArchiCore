@@ -270,7 +270,7 @@ function writeEvidence(evidence) {
   return filePath;
 }
 
-test('SCRUM-353 E2E live preparar copia de datos consulta previa', { skip: RUN_LIVE && HAS_DB ? false : 'set RUN_CONSULTA_PREVIA_COPIAR_DATOS_LIVE_E2E=1 y DB real para ejecutar' }, async (t) => {
+test('SCRUM-391 E2E live referencias especiales de copiar datos consulta previa', { skip: RUN_LIVE && HAS_DB ? false : 'set RUN_CONSULTA_PREVIA_COPIAR_DATOS_LIVE_E2E=1 y DB real para ejecutar' }, async (t) => {
   const missing = ['E2E_USER', 'E2E_PASSWORD'].filter((name) => !process.env[name]);
   if (!HAS_DB) missing.push('CONSULTA_PREVIA_MYSQL_CONNECTION_STRING or appsettings MySqlConnection_DA');
   assert.deepEqual(missing, [], `missing live E2E env vars: ${missing.join(', ')}`);
@@ -394,7 +394,7 @@ test('SCRUM-353 E2E live preparar copia de datos consulta previa', { skip: RUN_L
   }
 
   const evidencePath = writeEvidence({
-    issueKey: 'SCRUM-353',
+    issueKey: 'SCRUM-391',
     endpoint: '/api/radicacion/consulta-previa/copiar-datos',
     baseUrl: config.baseUrl,
     generatedAtUtc: new Date().toISOString(),
@@ -420,6 +420,6 @@ test('SCRUM-353 E2E live preparar copia de datos consulta previa', { skip: RUN_L
     resultadoValidacionesNegativas: validacionesNegativas
   });
 
-  t.diagnostic(`SCRUM-353 evidence: ${evidencePath}`);
+  t.diagnostic(`SCRUM-391 evidence: ${evidencePath}`);
   assert.ok(fs.existsSync(evidencePath), 'debe escribir evidencia JSON de E2E real');
 });
