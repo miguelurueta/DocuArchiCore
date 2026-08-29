@@ -1,5 +1,9 @@
 # Modelo De Requerimientos
 
+## Requerimiento adicional SCRUM-391
+
+El preview permite aplicar atómicamente la pareja valor visible/ID técnico sólo cuando el servidor emite una `referencia` validada. La solicitud no contiene ruta, actividad, usuario, alias, tabla, tipo ni ID técnico de destino.
+
 ## Objetivo
 
 Preparar datos copiables de un radicado existente hacia una plantilla destino sin guardar automaticamente.

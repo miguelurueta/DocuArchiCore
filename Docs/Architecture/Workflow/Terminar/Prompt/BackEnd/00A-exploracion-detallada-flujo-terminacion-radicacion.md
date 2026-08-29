@@ -1,5 +1,9 @@
 # Exploración detallada — terminación desde Radicación
 
+> **Estado:** referencia de diseño obligatoria para los prompts Backend y Frontend;
+> no es un prompt de implementación ni convierte las condiciones legacy observadas en
+> una matriz funcional aprobada.
+
 ## Propósito y resultado de la exploración
 
 Este documento fija el comportamiento observado y la frontera de responsabilidades para terminar una actuación desde **Radicación / Documentos**. Es una referencia de diseño para FE-00 a FE-05 y para los prompts Backend 00 a 07; no es una especificación ejecutable ni autoriza que React replique reglas legacy.
@@ -68,17 +72,24 @@ No son parámetros válidos para la política:
 | `idTareaWorkflow` | Es un dato derivado de la fila de estado. No cubre el cierre que no es Workflow y permitiría saltar el contexto de Radicación. |
 | Parámetro de URL, nombre de trámite o fila seleccionada | No tienen la semántica ni la autoridad del estado de radicación. |
 
-## Regla de decisión preservada en backend
+## Política de decisión que debe quedar aprobada en backend
 
 El backend resuelve la plantilla y su tipo documental asociado, y aplica la regla heredada sin trasladarla al navegador:
 
 | Condición interna de servidor | `mode` expuesto | Intención visible | Naturaleza |
 | --- | --- | --- | --- |
-| `util_tipo_modulo_envio = 2` y `requiere_respuesta = 1` | `WorkflowManagedDestination` | Enviar a gestión | Terminación Workflow solicitada por una persona; destino resuelto por servidor. |
-| `util_tipo_modulo_envio = 2` y `requiere_respuesta != 1` | `WorkflowConnectorSelection` | Enviar a flujo | Terminación Workflow tras selección de conector autorizado. |
+| `util_tipo_modulo_envio = 2` y política gestionada aprobada, con actividad, instancia y permisos válidos | `WorkflowManagedDestination` | Enviar a gestión | Terminación Workflow solicitada por una persona; destino resuelto por servidor. |
+| `util_tipo_modulo_envio = 2` y política de conectores aprobada, con actividad, instancia y permisos válidos | `WorkflowConnectorSelection` | Enviar a flujo | Terminación Workflow tras selección de conector autorizado. |
 | `util_tipo_modulo_envio = 3` | `CloseRadication` | Terminar radicado | Cambio de estado del registro de Radicación, independiente de Workflow. |
 
-`WorkflowManagedDestination` no significa `TransitionKind.Automatico`. Hay una persona que inicia y confirma la acción, y el servidor debe verificar de nuevo autorización, estado, respuesta requerida, destinatario, mapeo de grupo/actividad, concurrencia e idempotencia. `CloseRadication` tampoco equivale a `TransitionKind.Final`.
+`requiere_respuesta` es un requisito declarativo que puede participar en la política,
+pero no constituye por sí solo una fuente suficiente para seleccionar el modo. La
+evidencia de visibilidad legacy incluye además `TIPOACTIVIDADWF = ENLASE`, estado
+abierto y permisos. `WorkflowManagedDestination` no significa
+`TransitionKind.Automatico`: una persona inicia y confirma la acción, y el servidor
+debe verificar de nuevo autorización, estado, respuesta requerida, destinatario,
+mapeo de grupo/actividad, concurrencia e idempotencia. `CloseRadication` tampoco
+equivale a `TransitionKind.Final`.
 
 ## Contrato de lectura: política de terminación
 

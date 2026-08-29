@@ -1,5 +1,9 @@
 # Observabilidad
 
+## SCRUM-391
+
+El log de éxito agrega únicamente `referenciasEspecialesCount` junto con `requestId`, tipo, modo, conteos y duración. No debe contener texto del remitente/destinatario ni IDs técnicos. Los fallos de persistencia mantienen el manejo sanitizado existente.
+
 El servicio registra eventos estructurados:
 
 ## Fase

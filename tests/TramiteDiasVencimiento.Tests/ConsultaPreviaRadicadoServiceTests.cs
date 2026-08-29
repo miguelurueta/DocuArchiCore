@@ -4,7 +4,9 @@ using MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia;
 using MiApp.DTOs.DTOs.UI.MuiTable;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.Radicacion.ConsultaPrevia;
+using MiApp.Models.Models.GestorDocumental.usuario;
 using MiApp.Repository.DataAccess;
+using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Estructura;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query;
@@ -15,10 +17,12 @@ using MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Estructura;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Query;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
+using MiApp.Services.Service.Usuario;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
+using System.Text.Json;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
@@ -280,6 +284,138 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.True(result.data.RequiereConfirmacionSobrescritura);
         Assert.Contains(result.data.CamposNoMapeados, c => c.NombreCanonico == "radicado" && c.Motivo == "campo_operativo_no_copiable");
         Assert.Contains(result.data.CamposNoMapeados, c => c.NombreCanonico == "campoSinDestino" && c.Motivo == "sin_campo_destino_compatible");
+    }
+
+    [Fact]
+    public async Task CopiarDatosAsync_CuandoRemitenteExternoExiste_RetornaReferenciaSinUsarCamposDestinoActuales()
+    {
+        var detalle = BuildDetalleEspecial("remitente");
+        var estructura = BuildEstructuraEspecial("remitente");
+        var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
+        repository
+            .Setup(r => r.GetReferenciasEspecialesOrigenAsync("2796", 10, "entrante", "DA", "req-391", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel { IdTerceroExterno = 321 });
+        repository
+            .Setup(r => r.TerceroExternoExistsAsync(321, "DA", "req-391", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+
+        var service = new ConsultaPreviaRadicadoActionService(
+            detalle.Object,
+            estructura.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            repository.Object);
+
+        var result = await service.CopiarDatosAsync(new ConsultaPreviaRadicadoCopiarDatosRequestDto
+        {
+            RadicadoOrigen = "2796",
+            IdPlantillaOrigen = 10,
+            IdPlantillaDestino = 20,
+            TipoDestino = "entrante",
+            Modo = "agrega",
+            CamposDestinoActuales = new Dictionary<string, object?>
+            {
+                ["Destinatario_Externo_id_Dest_Ext"] = 999999L
+            }
+        }, "DA", 5, "req-391", CancellationToken.None);
+
+        var campo = Assert.Single(result.data.Campos);
+        Assert.NotNull(campo.Referencia);
+        Assert.Equal("remitente", campo.Referencia.Rol);
+        Assert.Equal("tercero_externo", campo.Referencia.Tipo);
+        Assert.Equal(321, campo.Referencia.Id);
+        Assert.Equal("Destinatario_Externo_id_Dest_Ext", campo.Referencia.NombreCampoIdDestino);
+        repository.Verify(r => r.TerceroExternoExistsAsync(321, "DA", "req-391", It.IsAny<CancellationToken>()), Times.Once);
+        repository.Verify(r => r.TerceroExternoExistsAsync(999999, It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(321)]
+    public async Task CopiarDatosAsync_CuandoRemitenteExternoNoExiste_OmiteReferenciaDelJson(long idTerceroExterno)
+    {
+        var detalle = BuildDetalleEspecial("remitente");
+        var estructura = BuildEstructuraEspecial("remitente");
+        var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
+        repository
+            .Setup(r => r.GetReferenciasEspecialesOrigenAsync("2796", 10, "entrante", "DA", "req-391", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel { IdTerceroExterno = idTerceroExterno });
+        repository
+            .Setup(r => r.TerceroExternoExistsAsync(321, "DA", "req-391", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        var service = new ConsultaPreviaRadicadoActionService(
+            detalle.Object,
+            estructura.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            repository.Object);
+
+        var result = await service.CopiarDatosAsync(BuildCopiarDatosEspecialRequest(), "DA", 5, "req-391", CancellationToken.None);
+
+        var campo = Assert.Single(result.data.Campos);
+        Assert.Null(campo.Referencia);
+        var json = JsonSerializer.Serialize(campo, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+        Assert.DoesNotContain("\"referencia\"", json, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task CopiarDatosAsync_CuandoDestinatarioInternoActivo_RetornaReferencia()
+    {
+        var detalle = BuildDetalleEspecial("destinatario");
+        var estructura = BuildEstructuraEspecial("destinatario");
+        var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
+        repository
+            .Setup(r => r.GetReferenciasEspecialesOrigenAsync("2796", 10, "entrante", "DA", "req-391", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel { IdRemitenteInterno = 40 });
+        var interno = new Mock<IRemitDestInternoR>();
+        interno
+            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(40, "DA"))
+            .ReturnsAsync(RespuestaUsuarioInterno(existe: true, estado: 1));
+
+        var service = new ConsultaPreviaRadicadoActionService(
+            detalle.Object,
+            estructura.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            repository.Object,
+            null,
+            interno.Object);
+
+        var result = await service.CopiarDatosAsync(BuildCopiarDatosEspecialRequest(), "DA", 5, "req-391", CancellationToken.None);
+
+        var campo = Assert.Single(result.data.Campos);
+        Assert.NotNull(campo.Referencia);
+        Assert.Equal("destinatario", campo.Referencia.Rol);
+        Assert.Equal("remitente_interno", campo.Referencia.Tipo);
+        Assert.Equal(40, campo.Referencia.Id);
+        Assert.Equal("Remit_Dest_Interno_id_Remit_Dest_Int", campo.Referencia.NombreCampoIdDestino);
+    }
+
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 0)]
+    public async Task CopiarDatosAsync_CuandoDestinatarioInternoNoEstaDisponible_OmiteReferencia(bool existe, int estado)
+    {
+        var detalle = BuildDetalleEspecial("destinatario");
+        var estructura = BuildEstructuraEspecial("destinatario");
+        var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
+        repository
+            .Setup(r => r.GetReferenciasEspecialesOrigenAsync("2796", 10, "entrante", "DA", "req-391", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel { IdRemitenteInterno = 40 });
+        var interno = new Mock<IRemitDestInternoR>();
+        interno
+            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(40, "DA"))
+            .ReturnsAsync(RespuestaUsuarioInterno(existe, estado));
+
+        var service = new ConsultaPreviaRadicadoActionService(
+            detalle.Object,
+            estructura.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            repository.Object,
+            null,
+            interno.Object);
+
+        var result = await service.CopiarDatosAsync(BuildCopiarDatosEspecialRequest(), "DA", 5, "req-391", CancellationToken.None);
+
+        Assert.Null(Assert.Single(result.data.Campos).Referencia);
     }
 
     [Theory]
@@ -1399,6 +1535,35 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.Equal("2796", dataQuery.RawParameters["radicado"]);
     }
 
+    [Fact]
+    public async Task ActionRepository_ReferenciasEspeciales_UsaConsultasParametrizadasDelOrigen()
+    {
+        var dapper = new CapturingDapperCrudEngine();
+        var repository = new ConsultaPreviaRadicadoActionRepository(dapper, Mock.Of<IDbConnectionFactory>());
+
+        await repository.GetReferenciasEspecialesOrigenAsync("2796", 10, "entrante", "DA", "req-391", CancellationToken.None);
+        await repository.TerceroExternoExistsAsync(321, "DA", "req-391", CancellationToken.None);
+
+        var origen = dapper.Captured[0];
+        Assert.Equal("rad_gestion AS r", origen.TableName);
+        Assert.Equal("DA", origen.DefaultAlias);
+        Assert.Equal(1, origen.Limit);
+        Assert.Contains("Destinatario_Externo_id_Dest_Ext", origen.RawSelect);
+        Assert.Contains("Remit_Dest_Interno_id_Remit_Dest_Int", origen.RawSelect);
+        Assert.Contains("@idPlantilla", origen.SubQuery);
+        Assert.Contains("@tipoCodigo", origen.SubQuery);
+        Assert.Contains("@radicado", origen.SubQuery);
+        Assert.Equal(10L, origen.RawParameters["idPlantilla"]);
+        Assert.Equal(1, origen.RawParameters["tipoCodigo"]);
+        Assert.Equal("2796", origen.RawParameters["radicado"]);
+
+        var tercero = dapper.Captured[1];
+        Assert.Equal("destinatario_externo", tercero.TableName);
+        Assert.Equal("DA", tercero.DefaultAlias);
+        Assert.Equal(321L, tercero.Filters["id_Dest_Ext"]);
+        Assert.Equal(1, tercero.Limit);
+    }
+
     private static Mock<IClaimValidationService> BuildClaimService(string alias, string usuarioId)
     {
         var claimService = new Mock<IClaimValidationService>();
@@ -1420,6 +1585,94 @@ public sealed class ConsultaPreviaRadicadoServiceTests
             });
 
         return claimService;
+    }
+
+    private static Mock<IConsultaPreviaRadicadoDetalleService> BuildDetalleEspecial(string nombreCanonico)
+    {
+        var detalle = new Mock<IConsultaPreviaRadicadoDetalleService>();
+        detalle
+            .Setup(s => s.GetDetalleAsync("2796", 10, "entrante", "DA", 5, "req-391", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<ConsultaPreviaRadicadoDetalleDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ConsultaPreviaRadicadoDetalleDto
+                {
+                    Radicado = "2796",
+                    IdPlantilla = 10,
+                    Tipo = "entrante",
+                    Campos =
+                    [
+                        new ConsultaPreviaRadicadoDetalleCampoDto
+                        {
+                            NombreCampo = nombreCanonico.ToUpperInvariant(),
+                            NombreCanonico = nombreCanonico,
+                            Etiqueta = nombreCanonico,
+                            Valor = "valor visible",
+                            Visible = true,
+                            Orden = 1
+                        }
+                    ]
+                },
+                errors = []
+            });
+        return detalle;
+    }
+
+    private static Mock<IConsultaPreviaRadicadoEstructuraService> BuildEstructuraEspecial(string nombreCanonico)
+    {
+        var estructura = new Mock<IConsultaPreviaRadicadoEstructuraService>();
+        estructura
+            .Setup(s => s.GetEstructuraAsync(20, "entrante", "DA", 5, "req-391", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<ConsultaPreviaRadicadoEstructuraDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ConsultaPreviaRadicadoEstructuraDto
+                {
+                    IdPlantilla = 20,
+                    Tipo = "entrante",
+                    Campos = [Campo(nombreCanonico.ToUpperInvariant() + "_DESTINO", nombreCanonico, nombreCanonico, "text", 1, visible: true)]
+                },
+                errors = []
+            });
+        return estructura;
+    }
+
+    private static ConsultaPreviaRadicadoCopiarDatosRequestDto BuildCopiarDatosEspecialRequest()
+    {
+        return new ConsultaPreviaRadicadoCopiarDatosRequestDto
+        {
+            RadicadoOrigen = "2796",
+            IdPlantillaOrigen = 10,
+            IdPlantillaDestino = 20,
+            TipoDestino = "entrante",
+            Modo = "agrega"
+        };
+    }
+
+    private static AppResponses<RemitDestInterno> RespuestaUsuarioInterno(bool existe, int estado)
+    {
+        if (!existe)
+        {
+            return new AppResponses<RemitDestInterno>
+            {
+                success = false,
+                message = "NO",
+                data = null!,
+                errors = []
+            };
+        }
+
+        var usuario = new Mock<RemitDestInterno>();
+        usuario.Object.Estado_Usuario = estado;
+        return new AppResponses<RemitDestInterno>
+        {
+            success = true,
+            message = "OK",
+            data = usuario.Object,
+            errors = []
+        };
     }
 
     private static ConsultaPreviaRadicadoQueryService BuildQueryService(
@@ -1511,6 +1764,11 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         public Task<QueryResult<T>> GetAllAsync<T>(QueryOptions option) where T : class
         {
             Captured.Add(option);
+
+            if (typeof(T).Name == "ConsultaPreviaRadicadoReferenciaExisteRow")
+            {
+                return Task.FromResult(new QueryResult<T> { Success = true, Data = [] });
+            }
 
             if (typeof(T) == typeof(object))
             {

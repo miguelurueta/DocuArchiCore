@@ -20,8 +20,8 @@ La reapertura no es una transición inversa ni un reintento de finalización: qu
 
 Extender el comando y el modelo de transición existentes con:
 
-1. `TransitionKind` tipado: `Normal`, `Final`, `Automatico` y `Reasignacion`. Estos son los valores serializados canónicos del contrato, iguales a los Prompts 01–03 y a los consumidores Frontend.
-2. Regla de ejecución: `Final` cierra la tarea activa y termina la instancia/ruta conforme a D-03; no crea una sucesora activa. `Normal` conserva el comportamiento del Prompt 03. `Automatico` y `Reasignacion` permanecen fuera de alcance hasta tener política propia.
+1. En este corte sólo `Normal` y `Final` son resultados ejecutables. `Automatico` y `Reasignacion` son capacidades reservadas con contratos separados; no se serializan como conectores ejecutables ni se infieren desde flags técnicos.
+2. Regla de ejecución: `Final` cierra la tarea activa y termina la instancia/ruta conforme a D-03; no crea una sucesora activa. `Normal` conserva el comportamiento del Prompt 03. La variante de destino gestionado continúa siendo `Normal` y no habilita `Automatico`.
 3. `BeforeFinalization` puro y determinista, capaz de vetar antes de mutar. No ejecuta scripts legacy ni efectos externos.
 4. Registro de auditoría append-only de la transición con estado inicial/final, ruta efectiva, actividad, conector, usuario lógico, aliases lógicos, modo de consistencia, correlación, fecha, resultado y referencias de outbox.
 5. Registro de idempotencia persistente con alcance, hash canónico del comando, resultado y vínculo a auditoría/transición.

@@ -8,7 +8,7 @@ La exploración ya identificó alias lógicos distintos (`WF` y `DA`) y una topo
 
 ## ROL ESPERADO
 
-Actúa como arquitecto de persistencia y desarrollador backend senior .NET 10/MySQL. Implementa el motor de transición de escritura sólo cuando las compuertas `G-01` (prueba real de transacción cruzada) y `G-04` (política de consistencia aprobada) estén cumplidas y trazables. Inspecciona patrones de la solución antes de modificar código; no copies el motor, SQL o componentes del repositorio legado.
+Actúa como arquitecto de persistencia y desarrollador backend senior .NET 10/MySQL. Implementa el motor de transición de escritura sólo cuando las compuertas `G-01` (prueba real de transacción cruzada y política D-01) y `G-04` (contrato D-05 de idempotencia y concurrencia) estén cumplidas y trazables. Inspecciona patrones de la solución antes de modificar código; no copies el motor, SQL o componentes del repositorio legado.
 
 ## OBJETIVO
 
@@ -22,7 +22,7 @@ Implementar el flujo siguiente sólo para conectores `Normal` aprobados por los 
 
 ```text
 claims + idTarea + idConector + tokenVersion + idempotencyKey
-  -> validar request, usuario y G-01/G-04
+  -> validar request, usuario, G-01 y G-04
   -> resolver tarea activa, ruta efectiva, conector y reglas vigentes
   -> adquirir conexión única elegible para WF y DA
   -> BEGIN
@@ -35,7 +35,13 @@ claims + idTarea + idConector + tokenVersion + idempotencyKey
   -> devolver resultado confirmado
 ```
 
-El corte no ejecuta scripts, eventos dinámicos, envío de correo, publicación, despacho de outbox ni `FINALIZAR`. Los conectores `Final`, `Automatico` y `Reasignacion` deben ser rechazados con error funcional de “aún no soportado” hasta el Prompt 05, sin cambiar ningún estado.
+El corte no ejecuta scripts, eventos dinámicos, envío de correo, publicación, despacho de outbox ni `FINALIZAR`. `Final` se difiere al Prompt 05. `Automatico` y `Reasignacion` se rechazan hasta disponer de sus políticas y contratos propios; no se habilitan automáticamente con el Prompt 05.
+
+`WorkflowManagedDestination` del Prompt 00 es una variante de `Normal`, no un
+`Automatico`. Para esta rama, el request incluye `policyVersion` y un selector de
+destino opaco emitido por la política; para la selección manual incluye `idConector`.
+Las dos formas son mutuamente excluyentes. El backend recalcula la política, el
+conector y el destino usando el `idTarea` real antes de abrir la transacción.
 
 ## RUTAS CANONICAS DEL MULTI-REPO
 
@@ -69,7 +75,7 @@ Exponer y documentar en Swagger/OpenAPI:
 
 `POST /api/workflow/tareas/{idTarea}/terminaciones`
 
-El request incluye exclusivamente `idConector`, `tokenVersion` y los datos funcionales que el Prompt 02 permita para validar reglas. `Idempotency-Key` llega como header obligatorio y se asocia a usuario, tarea y operación. No recibir alias, usuario, destino, ruta, actividad, estado ni decisión de consistencia desde cliente.
+El request manual incluye `idConector`, `tokenVersion` y los datos funcionales que el Prompt 02 permita para validar reglas. La rama de destino gestionado incluye `policyVersion`, `managedDestinationPreviewToken` y `tokenVersion`; no acepta `idConector`, usuario ni destino proporcionados por el cliente. `Idempotency-Key` llega como header obligatorio y se asocia a usuario, tarea y operación. No recibir alias, usuario, destino, ruta, actividad, estado ni decisión de consistencia desde cliente.
 
 El response `200`/`201` devuelve `AppResponses<T>` con id de tarea cerrada, tarea sucesora cuando exista, estado de sincronización DA, modo de consistencia aplicado e identificador de auditoría seguros. Declarar `ProducesResponseType` y documentar `400`, `401`, `403`, `404`, `409`, `422`, `500` y `503` cuando apliquen.
 
@@ -88,6 +94,7 @@ Definir o registrar códigos equivalentes a:
 - `WORKFLOW_RULE_VALIDATION_FAILED` → 422.
 - `WORKFLOW_TASK_CONCURRENCY_CONFLICT` → 409.
 - `WORKFLOW_IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_PAYLOAD` → 409.
+- `WORKFLOW_MANAGED_DESTINATION_UNAVAILABLE` o `WORKFLOW_COMPLETION_PREVIEW_TOKEN_INVALID` → 409/422, sin escrituras.
 - `WORKFLOW_TRANSACTION_UNEXPECTED_ERROR` → 500, con rollback y mensaje genérico.
 
 Registrar logs estructurados por fase/stage (`Preconditions`, `Resolve`, `Begin`, `CloseTask`, `CreateSuccessor`, `UpdateRadicacion`, `Audit`, `Commit`, `Rollback`) con `requestId`, `usuarioId`, alias lógico permitido, identificadores no sensibles, `durationMs`, `errorCode` y `metaStatus`. `Sanitizacion` prohíbe registrar tokens, passwords, connection strings, contenido documental y SQL sensible; tampoco registrar el request completo, secretos o datos personales innecesarios.
@@ -130,7 +137,8 @@ Agregar pruebas unitarias, de integración focales y de base de datos transaccio
 5. Fallo inducido después de cerrar WF y antes de actualizar DA: rollback completo y ninguna auditoría/idempotencia confirmada.
 6. Conexión/alias no elegible o privilegios insuficientes: `WORKFLOW_ATOMICITY_UNAVAILABLE` antes de mutar.
 7. Prueba real de una conexión escribiendo WF y DA seguida de rollback, verificando ambas tablas para cada topología habilitada.
-8. Conector final, automático o reasignación: rechazo controlado sin cerrar tarea.
+8. Destino gestionado válido: recalcula política y destino, usa `idTarea` real y ejecuta una sola transición `Normal`; token o política obsoletos no escriben.
+9. Conector final, automático no gestionado o reasignación: rechazo controlado sin cerrar tarea.
 9. Cancelación durante la operación y excepción inesperada: rollback, respuesta sanitizada y sin eventos/correos/outbox.
 
 Ejecutar `dotnet build` sobre la solución o proyectos impactados y `dotnet test` sobre pruebas unit y focales/afectadas. Reportar comandos reales, resultado, número de pruebas y toda limitación reproducible de infraestructura.

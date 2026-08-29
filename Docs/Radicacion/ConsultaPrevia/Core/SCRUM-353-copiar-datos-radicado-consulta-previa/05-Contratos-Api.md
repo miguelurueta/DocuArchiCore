@@ -1,5 +1,24 @@
 # Contratos API
 
+## Extension de respuesta SCRUM-391
+
+La ruta y el request no cambian. En cada elemento de `data.campos` la respuesta puede incluir:
+
+```json
+{
+  "nombreCanonico": "remitente",
+  "valor": "Nombre visible",
+  "referencia": {
+    "rol": "remitente",
+    "tipo": "tercero_externo",
+    "id": 123,
+    "nombreCampoIdDestino": "Destinatario_Externo_id_Dest_Ext"
+  }
+}
+```
+
+Para un campo común o una referencia no válida, `referencia` se omite. Los únicos pares son `remitente/tercero_externo/Destinatario_Externo_id_Dest_Ext` y `destinatario/remitente_interno/Remit_Dest_Interno_id_Remit_Dest_Int`.
+
 Metodo: `POST`
 
 Ruta: `/api/radicacion/consulta-previa/copiar-datos`

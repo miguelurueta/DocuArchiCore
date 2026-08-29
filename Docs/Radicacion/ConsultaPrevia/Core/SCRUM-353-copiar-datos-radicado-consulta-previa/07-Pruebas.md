@@ -1,5 +1,9 @@
 # Pruebas
 
+## Cobertura SCRUM-391
+
+Las pruebas unitarias cubren tercero externo existente/no existente, interno activo/inactivo/no existente, omisión JSON y el intento de sembrar un ID con `camposDestinoActuales`. El E2E live selecciona un origen con ambos pares válidos, verifica los contratos y confirma que el preview no persiste cambios.
+
 | Tipo | Comando | Resultado |
 |---|---|---|
 | Build API | `dotnet build ..\DocuArchi.Api\DocuArchi.Api.csproj --no-restore` | Exitoso, 0 errores. Warnings existentes del repo. |

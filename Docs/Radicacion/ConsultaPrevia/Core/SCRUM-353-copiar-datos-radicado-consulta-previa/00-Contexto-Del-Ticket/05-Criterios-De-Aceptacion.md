@@ -1,5 +1,12 @@
 # Criterios De Aceptacion
 
+## Criterios adicionales SCRUM-391
+
+- Un `remitente` externo válido retorna `rol`, `tipo`, `id` y `nombreCampoIdDestino` permitidos.
+- Un `destinatario` interno solo retorna referencia si su usuario está activo.
+- IDs nulos, cero, inexistentes o inactivos conservan el campo visible de SCRUM-353 y omiten la referencia.
+- No hay cambio de códigos HTTP, autorización, detalle, persistencia ni comportamiento de campos no especiales.
+
 | Criterio | Estado | Evidencia |
 |---|---|---|
 | Existe `POST /api/radicacion/consulta-previa/copiar-datos` | Cumple | Controller actualizado. |

@@ -881,9 +881,23 @@ function Get-PrCompositionDependencyStatus {
             $order = 0
             if ([int]::TryParse([string]$_.order, [ref]$order)) { return $order }
             return [int]::MaxValue
-        })
+    })
     $pending = New-Object System.Collections.Generic.List[string]
+    $pendingByRepo = @{}
     $errors = New-Object System.Collections.Generic.List[string]
+
+    function Add-DependencyPending {
+        param(
+            [string]$RepoKey,
+            [string]$Message
+        )
+
+        [void]$pending.Add($Message)
+        if (-not $pendingByRepo.ContainsKey($RepoKey)) {
+            $pendingByRepo[$RepoKey] = New-Object System.Collections.Generic.List[string]
+        }
+        [void]$pendingByRepo[$RepoKey].Add($Message)
+    }
 
     foreach ($row in $orderedRows) {
         $repoName = ([string]$row.repo).Trim()
@@ -912,7 +926,7 @@ function Get-PrCompositionDependencyStatus {
 
             $prReference = [string]$dependencyEntry.pr
             if ([string]::IsNullOrWhiteSpace($prReference) -or $prReference.Trim().ToLowerInvariant() -in @("pending", "n/a", "na", "-")) {
-                [void]$pending.Add(("{0} waits for {1}: PR is pending" -f $repoName, $dependency))
+                Add-DependencyPending -RepoKey $repoKey -Message ("{0} waits for {1}: PR is pending" -f $repoName, $dependency)
                 continue
             }
             if (-not $CheckRemote) { continue }
@@ -920,11 +934,11 @@ function Get-PrCompositionDependencyStatus {
             try {
                 $mergeStatus = Get-PullRequestMergeStatus -PrReference $prReference -Repo ""
                 if (-not [bool]$mergeStatus.merged) {
-                    [void]$pending.Add(("{0} waits for {1}: {2} [{3}]" -f $repoName, $dependency, $prReference, [string]$mergeStatus.state))
+                    Add-DependencyPending -RepoKey $repoKey -Message ("{0} waits for {1}: {2} [{3}]" -f $repoName, $dependency, $prReference, [string]$mergeStatus.state)
                 }
             }
             catch {
-                [void]$pending.Add(("{0} waits for {1}: unable to confirm merge status ({2})" -f $repoName, $dependency, $_.Exception.Message))
+                Add-DependencyPending -RepoKey $repoKey -Message ("{0} waits for {1}: unable to confirm merge status ({2})" -f $repoName, $dependency, $_.Exception.Message)
             }
         }
     }
@@ -946,12 +960,18 @@ function Get-PrCompositionDependencyStatus {
         }
     }
 
+    $publishableEntries = @($orderedEntries | Where-Object {
+            $repoKey = ([string]$_.repo).Trim().ToLowerInvariant()
+            -not $pendingByRepo.ContainsKey($repoKey)
+        })
+
     return [pscustomobject]@{
         ready = ($errors.Count -eq 0 -and $pending.Count -eq 0)
         errors = @($errors.ToArray())
         pending = @($pending.ToArray())
         orderedRows = @($orderedRows)
         orderedEntries = @($orderedEntries.ToArray())
+        publishableEntries = @($publishableEntries)
         nextAction = if ($pending.Count -gt 0) { "Mergear las dependencias pendientes y reintentar orchestrate:publish." } elseif ($errors.Count -gt 0) { "Corregir el PR Plan y sync.md antes de publicar." } else { "Continuar con la validación y publicación en el orden del PR Plan." }
     }
 }
@@ -963,12 +983,21 @@ function Assert-PrCompositionDependenciesReady {
         [string]$IssueKey,
         [string]$Mode,
         [object]$Composition,
-        [array]$Entries
+        [array]$Entries,
+        [switch]$AllowPublishableRoots
     )
 
     $status = Get-PrCompositionDependencyStatus -RepoRoot $RepoRoot -ChangeName $ChangeName -Composition $Composition -Entries $Entries -CheckRemote
     if (-not $status.ready) {
         $details = @($status.errors + $status.pending)
+        $publishableImplementationEntries = @($status.publishableEntries | Where-Object {
+                ([string]$_.impact).ToLowerInvariant() -eq "yes" -and
+                ([string]$_.impactType).ToLowerInvariant() -notin @("traceability_only", "no_code_change")
+            })
+        if ($AllowPublishableRoots -and $status.errors.Count -eq 0 -and $publishableImplementationEntries.Count -gt 0) {
+            Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "pr_dependency_gate" -Status "warning" -Message "PR dependency graph is partially ready; publishing root repositories only." -Data @{ change = $ChangeName; pending = @($status.pending); publishableRepos = @($publishableImplementationEntries | ForEach-Object { [string]$_.repo }); nextAction = [string]$status.nextAction } -Mode $Mode
+            return $status
+        }
         Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $IssueKey -Step "pr_dependency_gate" -Status "error" -Message "PR dependency graph is not ready." -Data @{ change = $ChangeName; errors = @($details); nextAction = [string]$status.nextAction } -Mode $Mode
         Write-Output (($status | Select-Object ready, errors, pending, nextAction | ConvertTo-Json -Depth 6))
         throw ("Policy enforced: PR dependency graph is not ready. {0} Next action: {1}" -f ($details -join "; "), [string]$status.nextAction)
@@ -3593,7 +3622,16 @@ function Resolve-OrchestratedRepoExecutionContext {
         [string]$CoordinatorRepoRoot
     )
 
-    $targetRepoRoot = Resolve-RepoRootForCatalogName -WorkspaceRoot $WorkspaceRoot -RepoName $RepoName
+    # The coordinator can be a nested worktree below the workspace root. Its
+    # active change branch must be reused for the final integration PR instead
+    # of resolving the parent checkout and attempting to attach that same
+    # branch in a second worktree.
+    $targetRepoRoot = if ($RepoName -eq "DocuArchiCore" -and -not [string]::IsNullOrWhiteSpace($CoordinatorRepoRoot)) {
+        $CoordinatorRepoRoot
+    }
+    else {
+        Resolve-RepoRootForCatalogName -WorkspaceRoot $WorkspaceRoot -RepoName $RepoName
+    }
     $checkoutState = Get-OrchestratedRepoCheckoutState -RepoRoot $targetRepoRoot -ChangeName $ChangeName
     if ($checkoutState.requiresIsolation) {
         $cleanupState = Try-Cleanup-OrchestratedPrimaryCheckoutSafeArtifacts -RepoRoot $targetRepoRoot -ChangeName $ChangeName
@@ -5319,7 +5357,18 @@ function Get-SyncImpactEntries {
 
     $entries = New-Object System.Collections.ArrayList
     $lines = Get-Content -Path $syncPath
+    $hasImpactMatrixSection = @($lines | Where-Object { $_ -match '^##\s+Impact Matrix\s*$' }).Count -gt 0
+    $inImpactMatrixSection = -not $hasImpactMatrixSection
     foreach ($line in $lines) {
+        if ($hasImpactMatrixSection -and $line -match '^##\s+Impact Matrix\s*$') {
+            $inImpactMatrixSection = $true
+            continue
+        }
+        if ($hasImpactMatrixSection -and $inImpactMatrixSection -and $line -match '^##\s+') {
+            break
+        }
+        if (-not $inImpactMatrixSection) { continue }
+
         $row = ConvertFrom-SyncRow -Line $line
         if ($null -eq $row) { continue }
         $repo = [string]$row.repo
@@ -6473,6 +6522,41 @@ function Test-ArchitectureReviewEvidenceCommit {
     return ($changedFiles.Count -eq 1 -and ([string]$changedFiles[0]).Replace("\", "/") -eq $expectedPath)
 }
 
+function Test-ArchitectureReviewCoordinatorMetadataCommits {
+    param(
+        [string]$RepoRoot,
+        [string]$ChangeName,
+        [string]$ReviewedCommitSha,
+        [string]$CurrentHead
+    )
+
+    if ([string]::IsNullOrWhiteSpace($ReviewedCommitSha) -or [string]::IsNullOrWhiteSpace($CurrentHead)) {
+        return $false
+    }
+
+    # Publish reconciliation changes only operational metadata. Accepting this
+    # narrow set avoids invalidating the architecture review between a PR
+    # publication cycle and the following controlled auto-merge cycle, while
+    # continuing to reject every functional or documentation change.
+    $reviewedCommit = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "$ReviewedCommitSha^{commit}") -IgnoreExitCode
+    if ([string]::IsNullOrWhiteSpace($reviewedCommit) -or $LASTEXITCODE -ne 0) {
+        return $false
+    }
+
+    $changedFilesRaw = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("diff", "--name-only", $ReviewedCommitSha, $CurrentHead) -IgnoreExitCode
+    if ($LASTEXITCODE -ne 0) {
+        return $false
+    }
+
+    $allowedPaths = @(
+        ("openspec/changes/{0}/architecture-review.json" -f $ChangeName),
+        ("openspec/changes/{0}/orchestration-state.json" -f $ChangeName),
+        ("openspec/changes/{0}/sync.md" -f $ChangeName)
+    )
+    $changedFiles = @($changedFilesRaw -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { ([string]$_).Replace("\", "/") })
+    return ($changedFiles.Count -gt 0 -and @($changedFiles | Where-Object { $_ -notin $allowedPaths }).Count -eq 0)
+}
+
 function Assert-ArchitectureReviewGate {
     param(
         [string]$RepoRoot,
@@ -6522,8 +6606,12 @@ function Assert-ArchitectureReviewGate {
             $currentHead = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("rev-parse", "HEAD")
             if (-not [string]::IsNullOrWhiteSpace([string]$review.commitSha) -and ([string]$review.commitSha).Trim() -ne $currentHead.Trim()) {
                 $isEvidenceCommit = Test-ArchitectureReviewEvidenceCommit -RepoRoot $RepoRoot -ChangeName $ChangeName -ReviewedCommitSha ([string]$review.commitSha) -CurrentHead $currentHead
+                $isCoordinatorMetadataOnly = $false
                 if (-not $isEvidenceCommit) {
-                    [void]$errors.Add("commitSha does not match current HEAD or the parent of an evidence-only HEAD commit.")
+                    $isCoordinatorMetadataOnly = Test-ArchitectureReviewCoordinatorMetadataCommits -RepoRoot $RepoRoot -ChangeName $ChangeName -ReviewedCommitSha ([string]$review.commitSha) -CurrentHead $currentHead
+                }
+                if (-not $isEvidenceCommit -and -not $isCoordinatorMetadataOnly) {
+                    [void]$errors.Add("commitSha does not match current HEAD, review evidence, or coordinator metadata-only commits.")
                 }
             }
 
@@ -6881,9 +6969,23 @@ function Get-OrchestrationCheckRunId {
     param([array]$Checks)
 
     foreach ($check in @($Checks)) {
-        $detailsUrl = [string]$check.detailsUrl
-        if ($detailsUrl -match "/runs/(?<runId>\d+)") {
-            return [string]$Matches["runId"]
+        if ($null -eq $check) { continue }
+
+        # REST check-runs uses details_url while GraphQL uses detailsUrl.
+        # Keep both shapes because a resumed publication can use either
+        # transport depending on the available credential.
+        $urls = New-Object System.Collections.Generic.List[string]
+        foreach ($propertyName in @("detailsUrl", "details_url", "url")) {
+            $property = $check.PSObject.Properties[$propertyName]
+            if ($null -ne $property -and -not [string]::IsNullOrWhiteSpace([string]$property.Value)) {
+                [void]$urls.Add([string]$property.Value)
+            }
+        }
+
+        foreach ($detailsUrl in @($urls.ToArray())) {
+            if ($detailsUrl -match "/runs/(?<runId>\d+)") {
+                return [string]$Matches["runId"]
+            }
         }
     }
     return ""
@@ -7027,8 +7129,16 @@ function Invoke-OrchestrationValidationRerun {
     $toolConfig = Get-ToolConfig
     $githubToken = [string]$toolConfig.githubToken
     if (-not [string]::IsNullOrWhiteSpace($githubToken)) {
-        Invoke-GitHubApi -Method "Post" -Uri "https://api.github.com/repos/$Repo/actions/runs/$RunId/rerun" -Token $githubToken -Body @{} | Out-Null
-        return
+        try {
+            Invoke-GitHubApi -Method "Post" -Uri "https://api.github.com/repos/$Repo/actions/runs/$RunId/rerun" -Token $githubToken -Body @{} | Out-Null
+            return
+        }
+        catch {
+            # The configured API credential can be stale or have a narrower
+            # permission set than the authenticated GitHub CLI session. Fall
+            # back to gh; the outer publish flow still blocks if this retry
+            # also fails.
+        }
     }
 
     Invoke-Gh -CliArgs @("run", "rerun", $RunId, "--repo", $Repo) | Out-Null
@@ -7482,7 +7592,30 @@ function Invoke-OrchestratePublish {
         return (Invoke-OrchestratePublishResume -RepoRoot $RepoRoot -IssueKey $IssueKey -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -AutoMerge:$AutoMerge -Mode $Mode -Output $Output)
     }
     if ($AutoMerge) {
-        return (Invoke-OrchestratePublishResumeLegacyMutable -RepoRoot $RepoRoot -IssueKey $IssueKey -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -AutoMerge:$AutoMerge -Mode $Mode -Output $Output)
+        $visibilityRepos = @()
+        $visibilityOpened = $false
+        try {
+            if ($TemporaryPublicRepos) {
+                $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $IssueKey.ToUpperInvariant()
+                if ([string]::IsNullOrWhiteSpace($changeName)) {
+                    throw "Active change could not be resolved for '$IssueKey'. Run opsxj:orchestrate:new first."
+                }
+
+                $entries = @(Get-PublishAuthorizedImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
+                $visibilityRepos = @(Resolve-TemporaryPublicRepoNames -RepoRoot $RepoRoot -ChangeName $changeName -Entries $entries)
+                if ($visibilityRepos.Count -gt 0) {
+                    Invoke-TemporaryRepositoryVisibility -RepoRoot $RepoRoot -Visibility "public" -Repos $visibilityRepos -IssueKey $IssueKey.ToUpperInvariant() -Mode $Mode
+                    $visibilityOpened = $true
+                }
+            }
+
+            return (Invoke-OrchestratePublishResumeLegacyMutable -RepoRoot $RepoRoot -IssueKey $IssueKey -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -AutoMerge:$AutoMerge -Mode $Mode -Output $Output)
+        }
+        finally {
+            if ($visibilityOpened) {
+                Invoke-TemporaryRepositoryVisibility -RepoRoot $RepoRoot -Visibility "private" -Repos $visibilityRepos -IssueKey $IssueKey.ToUpperInvariant() -Mode $Mode
+            }
+        }
     }
 
     $timing = New-OpsxjTimingContext
@@ -7508,8 +7641,8 @@ function Invoke-OrchestratePublish {
     if ($entries.Count -eq 0) {
         throw "sync.md does not contain impacted repos for '$changeName'."
     }
-    $dependencyStatus = Assert-PrCompositionDependenciesReady -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -Composition $composition -Entries $entries
-    $orderedEntries = @($dependencyStatus.orderedEntries)
+    $dependencyStatus = Assert-PrCompositionDependenciesReady -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issue.key -Mode $Mode -Composition $composition -Entries $entries -AllowPublishableRoots
+    $orderedEntries = if ($dependencyStatus.ready) { @($dependencyStatus.orderedEntries) } else { @($dependencyStatus.publishableEntries) }
     Add-OpsxjTimingPhase -Timing $timing -Name "impactDetectionMs" -StartedUtc $phaseStarted
 
     $visibilityRepos = @()

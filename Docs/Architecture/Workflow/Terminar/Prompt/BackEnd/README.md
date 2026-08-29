@@ -5,7 +5,9 @@ Estos prompts implementan el motor nuevo de forma incremental. Deben ejecutarse 
 ## Documentos obligatorios
 
 - [Exploración arquitectónica](../../Exploracion/exploracion-terminar-tarea-workflow.md)
+- [Exploración consolidada y decisiones vigentes](../../Exploracion/exploracion-consolidada-legacy-y-flujo-nuevo.md)
 - [Modelo de requerimientos y decisiones](../../Exploracion/modelo-requerimientos-decision-terminar-tarea-workflow.md)
+- [00A — exploración detallada de Radicación](00A-exploracion-detallada-flujo-terminacion-radicacion.md), que es lectura previa de diseño y no un prompt de implementación Backend.
 
 ## Gates antes de escribir en producción
 
@@ -16,19 +18,24 @@ Estos prompts implementan el motor nuevo de forma incremental. Deben ejecutarse 
 | G-03 | D-03: conectores `Final` y estado DA terminal identificados. |
 | G-04 | D-05: contrato de idempotencia y concurrencia aprobado. |
 | G-05 | D-08: contrato del nuevo Servicio de Notificaciones aprobado. |
+| G-06 | Política de reasignación aprobada: permiso, candidatos, propietario, relación Gestión/Workflow, balanceo y auditoría. |
+| G-07 | Contrato de cierre de Radicación aprobado: autorización, estado terminal, concurrencia, idempotencia y auditoría. |
 
 La ausencia de un gate no bloquea la implementación de lectura, contratos o pruebas. Sí bloquea la activación de escritura para la ruta afectada.
 
 ## Orden de ejecución
 
-1. [00 — Política de terminación de Radicación](00-politica-terminacion-radicacion.md)
-2. [01 — Contratos y preview](01-contratos-y-preview.md)
-3. [02 — Conectores y reglas](02-conectores-y-reglas.md)
-4. [03 — Transición atómica](03-transicion-atomica.md)
-5. [04 — Eventos y extensibilidad](04-eventos-y-extensibilidad.md)
-6. [05 — Finalización, idempotencia y auditoría](05-finalizacion-idempotencia-y-auditoria.md)
-7. [06 — Notificaciones y outbox](06-notificaciones-y-outbox.md)
-8. [07 — Pruebas, rollout y observabilidad](07-pruebas-rollout-y-observabilidad.md)
+1. Leer [00A — Exploración detallada de Radicación](00A-exploracion-detallada-flujo-terminacion-radicacion.md).
+2. [00 — Política de terminación de Radicación](00-politica-terminacion-radicacion.md)
+3. [01 — Contratos y preview](01-contratos-y-preview.md)
+4. [02 — Conectores y reglas](02-conectores-y-reglas.md)
+5. [03 — Transición atómica](03-transicion-atomica.md)
+6. [04 — Eventos y extensibilidad](04-eventos-y-extensibilidad.md)
+7. [05 — Finalización, idempotencia y auditoría](05-finalizacion-idempotencia-y-auditoria.md)
+8. [06 — Notificaciones y outbox](06-notificaciones-y-outbox.md)
+9. [08 — Reasignación Workflow/Radicación](08-reasignacion-workflow-radicacion.md), sólo tras G-06.
+10. [09 — Cierre de Radicación](09-cierre-radicacion.md), sólo tras G-07.
+11. [07 — Pruebas, rollout y observabilidad](07-pruebas-rollout-y-observabilidad.md), que debe incorporar evidencia de cada capacidad que se habilite.
 
 ## Reglas transversales para todos los prompts
 
@@ -39,6 +46,15 @@ La ausencia de un gate no bloquea la implementación de lectura, contratos o pru
 - Conservar `requestId`, idempotency key y códigos de error sanitizados.
 - Añadir pruebas proporcionales al cambio y documentar evidencia de ejecución.
 - Si una decisión funcional o de seguridad está pendiente, detener solo la parte bloqueada y reportar el gate exacto.
+
+## Prompt ejecutable posterior al cambio documental
+
+SCRUM-375 fue archivado como cambio documental/OpenSpec; no creó código. Para abrir el
+ticket de implementación real del primer corte, usar
+[10 — Implementación ejecutable del preview](10-implementacion-preview-workflow.md).
+Este prompt incorpora referencias de sólo lectura al legacy en
+`D:\imagenesda\DocuachiNet\DocuArchiNet\` y sustituye el uso del OpenSpec archivado
+como instrucción de implementación.
 
 ## Vista arquitectónica de la serie
 
@@ -53,14 +69,17 @@ La serie construye el motor de terminación por cortes verticales y dependientes
 | [04](04-eventos-y-extensibilidad.md) | Eventos seguros y outbox | Reemplazar scripts runtime legacy | Veto previo, handlers aprobados, outbox, worker y reintentos. |
 | [05](05-finalizacion-idempotencia-y-auditoria.md) | Finalización, auditoría e idempotencia | Finalizar sin sucesora ni doble ejecución | Conector final, evidencia inmutable y evento final lógico. |
 | [06](06-notificaciones-y-outbox.md) | Notificaciones desacopladas | Integrar el nuevo servicio de notificaciones | Intenciones por outbox e `INotificationGateway`; sin correo legacy. |
+| [08](08-reasignacion-workflow-radicacion.md) | Reasignación como caso separado | Cambiar responsable sin tratarlo como conector | Candidato opaco, permisos, WF/DA, balanceo, auditoría e idempotencia. |
+| [09](09-cierre-radicacion.md) | Cierre de Radicación | Cerrar el registro sin invocar Workflow | Comando DA propio, concurrencia, auditoría e idempotencia. |
 | [07](07-pruebas-rollout-y-observabilidad.md) | Calidad y despliegue seguro | Habilitar el motor de forma controlada | Regresión, métricas, flags, dry-run, reversa y retiro por ruta. |
 
 ### 00 — Política de terminación de Radicación
 
-Resuelve la política de interfaz desde configuración confiable del tipo de trámite, plantilla y registro de Radicación:
+Resuelve la política de interfaz desde configuración confiable del tipo de trámite,
+plantilla, registro de Radicación, actividad efectiva, estado de instancia y permisos:
 
-- "util_tipo_modulo_envio = 2" y "requiere_respuesta = 1" devuelve "WorkflowManagedDestination": enviar a gestión con destino resuelto por servidor y confirmación.
-- "util_tipo_modulo_envio = 2" y "requiere_respuesta != 1" devuelve "WorkflowConnectorSelection": el frontend consulta el preview del Prompt 01 y presenta los conectores dinámicos con "AppTable".
+- "util_tipo_modulo_envio = 2" habilita una capacidad Workflow sólo si la política aprobada y el contexto efectivo la permiten. `requiere_respuesta` es un requisito declarativo; no es el selector único entre destino gestionado y conectores.
+- "WorkflowManagedDestination" y "WorkflowConnectorSelection" se devuelven únicamente tras comprobar su fuente de política, tipo de actividad, estado abierto y permisos aplicables.
 - "util_tipo_modulo_envio = 3" devuelve "CloseRadication": una operación de Radicación separada, no una transición Workflow.
 
 El frontend no consulta tablas ni replica condiciones legacy; sólo representa la política autorizada. Este prompt es de lectura y no completa tareas ni cierra radicados. El envío a gestión no se clasifica como "Automatico": sigue siendo una terminación Workflow iniciada y confirmada por una persona, con destino controlado por el servidor.
@@ -71,7 +90,7 @@ Implementa el primer corte seguro y de sólo lectura:
 
 - Expone `GET /api/workflow/tareas/{idTarea}/transiciones`.
 - Lee la tarea activa y resuelve la ruta efectiva, no la ruta inferida por tipo documental.
-- Devuelve conectores permitidos, `ConnectorSource` (`Ruta`/`Flujo`), destino y requisitos declarativos. La operación (`Normal`, `Automatico`, `Final` o `Reasignacion`) se solicita explícitamente y se valida mediante su resolver; no se infiere automáticamente desde la tabla del conector.
+- Devuelve conectores permitidos, `ConnectorSource` (`Ruta`/`Flujo`), destino y requisitos declarativos. La capacidad funcional se valida mediante su resolver y política aprobada; no se infiere desde la tabla del conector. Si una regla o capacidad necesaria no tiene procedencia aprobada, devuelve `409 WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE`.
 - Aplica autorización con contexto y claims confiables en backend.
 
 No cierra tareas, no actualiza DA, no ejecuta scripts, no inserta outbox ni envía correo. Es la base contractual para que el front no invente transiciones y para que los comandos posteriores validen el conector contra la tarea activa.
@@ -83,7 +102,7 @@ Implementa el núcleo de decisión funcional:
 - Lee conectores por Ruta desde `actividades_disponibles_envio`.
 - Lee conectores por Flujo desde `wf_registro_conectores_actividades_envio_flujo_trabajo`.
 - Unifica fuentes, elimina duplicados de forma determinista y documenta su precedencia.
-- Modela `ConnectorRuleSet` para respuesta, anexos, firma, autorización, expediente, copias, balance y reglas de Radicación.
+- Modela `ConnectorRuleSet` para respuesta, firma, autorización, expediente, copias, balance y reglas de Radicación. Un requisito de anexo sólo se incorpora si existe fuente aprobada; de lo contrario queda indeterminado y bloquea de forma segura cuando sea necesario.
 - Devuelve violaciones estructuradas sin efectos de escritura.
 
 El cliente sólo propone `idConector`; ruta, actividad, destino, grupo, permiso y requisitos se recalculan exclusivamente en servidor.
@@ -175,7 +194,9 @@ La reversa detiene nuevas transiciones del motor nuevo para el alcance afectado,
         -> 04 Eventos y outbox genérico
           -> 05 Finalización
           -> 06 Notificaciones mediante gateway
-            -> 07 Evidencia, rollout y retiro por ruta
+          -> 08 Reasignación separada
+  -> 09 Cierre de Radicación separado
+    -> 07 Evidencia, rollout y retiro por ruta
 ```
 
 - Los Prompts 01 y 02 pueden avanzar sin habilitar escritura productiva.
@@ -184,8 +205,11 @@ La reversa detiene nuevas transiciones del motor nuevo para el alcance afectado,
 - El Prompt 04 modifica la transición para insertar la intención de outbox en la misma transacción; el dispatcher opera después del commit.
 - El Prompt 05 depende de que D-03 defina qué representa el final y cuál es el estado DA terminal.
 - El Prompt 06 depende de D-08 y sólo consume el puerto `INotificationGateway` del servicio nuevo.
+- Los Prompts 08 y 09 no se habilitan sin sus gates funcionales propios; no son conectores Ruta/Flujo ni extensiones implícitas de la terminación normal.
 - El Prompt 07 no habilita producción automáticamente: exige gates, aprobación y evidencia operacional por cada alcance.
 
 ## Observación de consistencia de gates
 
-El README define G-04 como la aprobación de D-05 (idempotencia y concurrencia). En el Prompt 03, toda referencia a G-04 debe entenderse con ese significado. La política de atomicidad/conexión compartida pertenece a D-01 y G-01. Mantener esta nomenclatura evita habilitar escritura por una decisión de gate equivocada.
+G-04 significa exclusivamente la aprobación de D-05 (idempotencia y concurrencia).
+La política de atomicidad/conexión compartida pertenece a D-01 y G-01. Ningún prompt
+debe usar G-04 como sinónimo de política de consistencia.

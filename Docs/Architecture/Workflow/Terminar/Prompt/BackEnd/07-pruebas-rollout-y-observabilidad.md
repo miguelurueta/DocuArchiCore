@@ -22,6 +22,10 @@ Proveer evidencia repetible de corrección funcional, atomicidad, seguridad, con
 
 El resultado debe permitir una secuencia controlada: preview de lectura, dry-run seguro, piloto, habilitación de Radicación bajo atomicidad comprobada, eventos/notificaciones por outbox y retiro por ruta del motor legado.
 
+Las capacidades de reasignación y cierre de Radicación no pueden activarse por los
+flags de terminación normal: requieren respectivamente G-06 y G-07, sus contratos
+separados y evidencia específica de esta estrategia.
+
 ## ALCANCE FUNCIONAL
 
 Implementar o completar, respetando la arquitectura de los Prompts 01–06:

@@ -1,5 +1,9 @@
 # Funciones
 
+## Funciones agregadas por SCRUM-391
+
+`GetReferenciasEspecialesOrigenAsync` consulta los IDs técnicos con radicado, plantilla, tipo y alias ya validados. `TerceroExternoExistsAsync` valida existencia. `ResolverReferenciasEspecialesAsync` sólo adjunta referencias de la lista blanca; una precondición funcional incumplida devuelve el preview sin esa propiedad.
+
 ## `ConsultaPreviaRadicadoController.CopiarDatosAsync`
 
 Ruta: `DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs`
