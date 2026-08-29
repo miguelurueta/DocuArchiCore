@@ -3622,7 +3622,16 @@ function Resolve-OrchestratedRepoExecutionContext {
         [string]$CoordinatorRepoRoot
     )
 
-    $targetRepoRoot = Resolve-RepoRootForCatalogName -WorkspaceRoot $WorkspaceRoot -RepoName $RepoName
+    # The coordinator can be a nested worktree below the workspace root. Its
+    # active change branch must be reused for the final integration PR instead
+    # of resolving the parent checkout and attempting to attach that same
+    # branch in a second worktree.
+    $targetRepoRoot = if ($RepoName -eq "DocuArchiCore" -and -not [string]::IsNullOrWhiteSpace($CoordinatorRepoRoot)) {
+        $CoordinatorRepoRoot
+    }
+    else {
+        Resolve-RepoRootForCatalogName -WorkspaceRoot $WorkspaceRoot -RepoName $RepoName
+    }
     $checkoutState = Get-OrchestratedRepoCheckoutState -RepoRoot $targetRepoRoot -ChangeName $ChangeName
     if ($checkoutState.requiresIsolation) {
         $cleanupState = Try-Cleanup-OrchestratedPrimaryCheckoutSafeArtifacts -RepoRoot $targetRepoRoot -ChangeName $ChangeName

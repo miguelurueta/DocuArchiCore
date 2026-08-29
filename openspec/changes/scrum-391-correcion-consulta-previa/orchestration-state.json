@@ -6,7 +6,7 @@
     "flowRunId":  "efd5e3a003e848b3a4d0cdcfb517c440",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-08-28T21:54:18.7313328Z",
-    "updatedAtUtc":  "2026-08-29T17:04:45.6669258Z",
+    "updatedAtUtc":  "2026-08-29T17:15:03.4056079Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -180,24 +180,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/266",
                                  "number":  266,
-                   "state":  "ready_to_merge"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                           "runId":  "33264881775",
-                           "conclusion":  "success",
-                           "dependencySha":  "MiApp.DTOs=767556f7f4560601e939557c058478dea44e4630;MiApp.Models=b7f5002957a7bff160cb6d613740f81918b21de0;MiApp.Repository=686c46654b55318ab7ae17301c6dd1c40de6d94d",
-                           "lastCheckedAtUtc":  "2026-08-29T17:13:54.4655410Z",
+                                         "runId":  "33264881775",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=767556f7f4560601e939557c058478dea44e4630;MiApp.Models=b7f5002957a7bff160cb6d613740f81918b21de0;MiApp.Repository=686c46654b55318ab7ae17301c6dd1c40de6d94d",
+                                         "lastCheckedAtUtc":  "2026-08-29T17:15:01.5894657Z",
                                          "errorCode":  "",
-                           "nextAction":  "Manual revalidation completed after all satellite dependencies merged."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "93904c8f93f8986384ecb687d0cb825848d3e38e",
+                                    "mergedAtUtc":  "2026-08-29T17:15:03.4056079Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ready_to_merge"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -220,11 +220,11 @@
                                          "dependencySha":  "MiApp.Models=b7f5002957a7bff160cb6d613740f81918b21de0",
                                          "lastCheckedAtUtc":  "2026-08-29T17:04:39.0738968Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "686c46654b55318ab7ae17301c6dd1c40de6d94d",
-                                    "mergedAtUtc":  "2026-08-29T17:04:41.1335831Z"
+                                    "mergedAtUtc":  "2026-08-29T17:04:39Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
