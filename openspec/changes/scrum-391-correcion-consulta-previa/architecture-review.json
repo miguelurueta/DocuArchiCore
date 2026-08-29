@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-391",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-29T16:44:09.9943008Z",
+  "reviewedAtUtc": "2026-08-29T17:17:52.8474524Z",
   "reviewedBy": "Codex",
-  "commitSha": "93484880ac94f7b18945130e6a30d6c4b9c71e19",
+  "commitSha": "d08950763743c6e0d502a19a5a2b34d49e70e596",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -21,10 +21,10 @@
     "decision": "La extensión de referencia especial es aditiva; el controller y DI existentes conservan la frontera HTTP, mientras que servicio y repositorio resuelven internamente la lista blanca y las lecturas de solo lectura."
   },
   "satelliteCommits": {
-    "MiApp.DTOs": "65edfc7db49144d5c1f8bcebaaddcb68f34e1b7d",
-    "MiApp.Models": "6b5b2223c9123baa8e574b3d92fcb0479d26f39a",
-    "MiApp.Repository": "10eeb8a9796c064cae2334d2f2b2d6c845a2c2b6",
-    "MiApp.Services": "8573597cde2da7a3d6bb70aced963a090d9dd14b"
+    "MiApp.DTOs": "767556f7f4560601e939557c058478dea44e4630",
+    "MiApp.Models": "b7f5002957a7bff160cb6d613740f81918b21de0",
+    "MiApp.Repository": "686c46654b55318ab7ae17301c6dd1c40de6d94d",
+    "MiApp.Services": "93904c8f93f8986384ecb687d0cb825848d3e38e"
   },
   "evidence": [
     {
@@ -86,6 +86,14 @@
     {
       "check": "opsxj validation run ID extraction",
       "result": "passed; extrae el run ID de details_url (REST) y detailsUrl (GraphQL), verificado con los URLs reales de Repository #161"
+    },
+    {
+      "check": "multi-repo CI Services",
+      "result": "passed; MiApp.Services #266 aprobó en 2m41s la reconstrucción con Models, DTOs y Repository ya fusionados"
+    },
+    {
+      "check": "opsxj coordinator final publish",
+      "result": "passed; reutiliza el checkout activo de DocuArchiCore para evitar adjuntar la misma rama en un segundo worktree"
     }
   ],
   "findings": [
