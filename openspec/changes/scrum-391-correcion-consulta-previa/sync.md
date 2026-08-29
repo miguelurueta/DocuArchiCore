@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-391`) to decide exact
 | DocuArchiCore | yes | implementation_required | integración, pruebas y trazabilidad central | pending | n/a | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato aditivo referencia | done | https://github.com/miguelurueta/MiApp.DTOs/pull/150 | pending | ci_failed |
+| MiApp.DTOs | yes | implementation_required | contrato aditivo referencia | done | https://github.com/miguelurueta/MiApp.DTOs/pull/150 | pending | merged |
 | MiApp.Services | yes | implementation_required | lista blanca y validación de referencias | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | lecturas técnicas parametrizadas | pending | n/a | pending | waiting_dependencies |
-| MiApp.Models | yes | implementation_required | modelos internos de referencias | done | https://github.com/miguelurueta/MiApp.Models/pull/116 | pending | ci_failed |
+| MiApp.Repository | yes | implementation_required | lecturas técnicas parametrizadas | done | https://github.com/miguelurueta/MiApp.Repository/pull/161 | pending | in_review |
+| MiApp.Models | yes | implementation_required | modelos internos de referencias | done | https://github.com/miguelurueta/MiApp.Models/pull/116 | pending | merged |
 
 ## Operating Rule
 
