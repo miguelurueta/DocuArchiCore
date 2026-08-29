@@ -52,26 +52,26 @@
                                     ],
                       "branch":  "scrum-391-correcion-consulta-previa",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+               "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/554",
+               "number":  554,
+               "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
+                       "dependencySha":  "MiApp.DTOs=767556f7f4560601e939557c058478dea44e4630;MiApp.Models=b7f5002957a7bff160cb6d613740f81918b21de0;MiApp.Repository=686c46654b55318ab7ae17301c6dd1c40de6d94d;MiApp.Services=93904c8f93f8986384ecb687d0cb825848d3e38e",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
+                       "nextAction":  "Wait for full-reconstruct validation of PR #554."
                                      },
                       "merge":  {
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+    "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+    "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
