@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-391",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-29T01:56:23.7994941Z",
+  "reviewedAtUtc": "2026-08-29T02:15:34.4098084Z",
   "reviewedBy": "Codex",
-  "commitSha": "d76d8cae416203d478b2036dee890bc8b55229a6",
+  "commitSha": "348348a636c7ae71f4e9a4368affb4155ce2dba9",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -21,8 +21,8 @@
     "decision": "La extensión de referencia especial es aditiva; el controller y DI existentes conservan la frontera HTTP, mientras que servicio y repositorio resuelven internamente la lista blanca y las lecturas de solo lectura."
   },
   "satelliteCommits": {
-    "MiApp.DTOs": "858e51addd4eac3db0403861fe62d32e95b338b7",
-    "MiApp.Models": "21f84679c23c6b88347a4a74d08eb03ca52a0548",
+    "MiApp.DTOs": "65edfc7db49144d5c1f8bcebaaddcb68f34e1b7d",
+    "MiApp.Models": "6b5b2223c9123baa8e574b3d92fcb0479d26f39a",
     "MiApp.Repository": "10eeb8a9796c064cae2334d2f2b2d6c845a2c2b6",
     "MiApp.Services": "8573597cde2da7a3d6bb70aced963a090d9dd14b"
   },
@@ -74,6 +74,10 @@
     {
       "check": "opsxj architecture review metadata reconciliation",
       "result": "passed; test-opsxj-architecture-review-gate acepta solo architecture-review.json, sync.md y orchestration-state.json entre ciclos y rechaza todo diff funcional"
+    },
+    {
+      "check": "multi-repo CI roots",
+      "result": "passed; MiApp.Models #116 (2m53s) y MiApp.DTOs #150 (3m23s) validan el SDK 10.0.302 exigido por global.json"
     }
   ],
   "findings": [
