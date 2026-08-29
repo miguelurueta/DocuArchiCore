@@ -6960,9 +6960,23 @@ function Get-OrchestrationCheckRunId {
     param([array]$Checks)
 
     foreach ($check in @($Checks)) {
-        $detailsUrl = [string]$check.detailsUrl
-        if ($detailsUrl -match "/runs/(?<runId>\d+)") {
-            return [string]$Matches["runId"]
+        if ($null -eq $check) { continue }
+
+        # REST check-runs uses details_url while GraphQL uses detailsUrl.
+        # Keep both shapes because a resumed publication can use either
+        # transport depending on the available credential.
+        $urls = New-Object System.Collections.Generic.List[string]
+        foreach ($propertyName in @("detailsUrl", "details_url", "url")) {
+            $property = $check.PSObject.Properties[$propertyName]
+            if ($null -ne $property -and -not [string]::IsNullOrWhiteSpace([string]$property.Value)) {
+                [void]$urls.Add([string]$property.Value)
+            }
+        }
+
+        foreach ($detailsUrl in @($urls.ToArray())) {
+            if ($detailsUrl -match "/runs/(?<runId>\d+)") {
+                return [string]$Matches["runId"]
+            }
         }
     }
     return ""
