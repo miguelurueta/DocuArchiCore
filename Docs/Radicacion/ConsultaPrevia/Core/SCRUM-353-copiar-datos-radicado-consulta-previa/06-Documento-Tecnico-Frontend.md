@@ -1,36 +1,5 @@
 # Documento Tecnico Frontend - SCRUM-353
 
-## Actualizacion SCRUM-391
-
-Si un campo trae `referencia`, el cliente escribe en el mismo borrador el valor visible en `nombreCampoDestino` y el ID en `referencia.nombreCampoIdDestino`. Sin la propiedad, no crea ni infiere un ID. El cliente no reenvía `referencia` ni usa `camposDestinoActuales` para fabricarla.
-
-## Objetivo
-
-Permitir que el preview de copiar datos aplique referencias especiales validadas por el backend sin cambiar la ruta HTTP ni el flujo normal de guardado del formulario.
-
-## Tabla De Flujo
-
-| Paso | Entrada | Regla | Resultado |
-|---|---|---|---|
-| Preparar | `POST copiar-datos` | conservar request existente | preview con campos |
-| Evaluar | campo con `referencia` | usar sólo pares permitidos emitidos por API | valor visible e ID técnico preparados |
-| Confirmar | usuario acepta sobrescritura | aplicar de forma atómica al borrador | no persiste el origen |
-| Omitir | no hay `referencia` | no inferir ID | aplicar sólo valor visible según SCRUM-353 |
-
-## Estados UI
-
-`idle → loadingPreview → reviewPreview → awaitingOverwriteConfirmation → applyingDraft → ready`. Una respuesta 400/404/409/500 retorna a `reviewPreview` con error sanitizado; nunca inventa ni conserva un ID técnico no emitido.
-
-## Manejo De Errores
-
-El cliente usa el contrato `AppResponses` y su `requestId`, muestra el mensaje de negocio disponible y conserva el borrador previo. Para error, reintento o cancelación no aplica parcialmente el par valor/ID y no reenvía valores internos al backend.
-
-## Valores Que Frontend Debe Conservar
-
-- `nombreCampoDestino`, `valor`, `estrategia` y `sobrescribeValorExistente` existentes.
-- `referencia.rol`, `referencia.tipo`, `referencia.id` y `referencia.nombreCampoIdDestino` sólo cuando la API los entrega.
-- El borrador anterior hasta la confirmación y el `requestId` para trazabilidad.
-
 ## 1. Proposito y limite del caso de uso
 
 Implementar en React la accion **Copiar datos del radicado** desde una fila de Consulta Previa hacia el formulario de radicacion que ya esta abierto.
@@ -38,6 +7,17 @@ Implementar en React la accion **Copiar datos del radicado** desde una fila de C
 El endpoint prepara una **previsualizacion tipada** de valores compatibles; no guarda, no modifica el formulario remoto y no representa una transaccion de dos pasos. La aplicacion al borrador es responsabilidad exclusiva del frontend y la persistencia solo sucede cuando el usuario ejecuta el flujo normal de radicacion.
 
 Este documento complementa el contrato normativo de [05-Contratos-Api.md](05-Contratos-Api.md). Ante una discrepancia, prevalece el contrato API y se debe reportar antes de implementar una interpretacion nueva.
+
+## Actualizacion SCRUM-391
+
+El contrato puede incluir la propiedad aditiva `referencia`. Si existe, el cliente escribe en el mismo borrador el valor visible en `nombreCampoDestino` y el ID en `referencia.nombreCampoIdDestino`. Si no existe, no crea ni infiere un ID. El cliente no reenvia `referencia` ni usa `camposDestinoActuales` para fabricarla.
+
+| Paso | Entrada | Regla | Resultado |
+|---|---|---|---|
+| Preparar | `POST copiar-datos` | conservar request existente | preview con campos |
+| Evaluar | campo con `referencia` | usar sólo pares permitidos emitidos por API | valor visible e ID técnico preparados |
+| Confirmar | usuario acepta sobrescritura | aplicar de forma atómica al borrador | no persiste el origen |
+| Omitir | no hay `referencia` | no inferir ID | aplicar sólo valor visible según SCRUM-353 |
 
 ### Incluye
 
@@ -80,6 +60,13 @@ El componente de tabla, el modal y el formulario no deben acoplarse entre si med
 
 El adaptador protege al formulario dinámico de variaciones de nombres físicos y de la biblioteca de formularios. Su única llave pública debe ser `nombreCanonico`; `nombreCampoDestino` puede usarse internamente solo si la metadata del formulario lo resuelve de forma explícita.
 
+El flujo es `idle → loadingPreview → reviewPreview → awaitingOverwriteConfirmation → applyingDraft → ready`. Una respuesta `400`/`404`/`409`/`500` retorna a `reviewPreview` con error sanitizado; nunca inventa ni conserva un ID técnico no emitido. El cliente usa el contrato `AppResponses` y su `requestId`, muestra el mensaje de negocio disponible y conserva el borrador previo. Para error, reintento o cancelación no aplica parcialmente el par valor/ID ni reenvía valores internos al backend.
+
+## Valores Que Frontend Debe Conservar
+
+- `nombreCampoDestino`, `valor`, `estrategia` y `sobrescribeValorExistente` existentes.
+- `referencia.rol`, `referencia.tipo`, `referencia.id` y `referencia.nombreCampoIdDestino` sólo cuando la API los entrega.
+- El borrador anterior hasta la confirmación y el `requestId` para trazabilidad.
 ## 4. Flujo y maquina de estados
 
 ```mermaid
@@ -106,7 +93,6 @@ stateDiagram-v2
 | 4. Confirmar | Si `requiereConfirmacionSobrescritura=true`, exigir una confirmacion explicita. | El boton principal debe describir cuantos campos se reemplazaran. |
 | 5. Aplicar | Convertir solo campos permitidos en un lote de estado local. | Si el formulario cambio desde el snapshot, cancelar y solicitar una nueva previsualizacion. |
 | 6. Continuar | Cerrar el dialogo y mostrar resumen no sensible. | No marcar el radicado como guardado ni disparar submit. |
-
 Mientras el dialogo esta abierto, se recomienda bloquear la edicion de los campos candidatos. Si el producto permite editar el formulario en paralelo, comparar el snapshot antes de aplicar; ante cualquier diferencia en los campos candidatos, descartar la previsualizacion y volver a prepararla. Esto evita aceptar un conflicto calculado sobre valores ya obsoletos.
 
 ## 5. Contrato HTTP y tipos TypeScript
