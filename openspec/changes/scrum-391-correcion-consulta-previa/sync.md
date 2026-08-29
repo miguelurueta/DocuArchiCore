@@ -42,10 +42,12 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 Schema version: 1.0
 Source: opsxj:orchestrate:new
 
-| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/116 | pending | in_review |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/150 | pending | in_review |
-| MiApp.Repository | persistencia | MiApp.Models | pendiente | `10eeb8a` | pendiente | pendiente | requiere el modelo interno |
-| MiApp.Services | caso de uso | MiApp.Models, MiApp.DTOs, MiApp.Repository | pendiente | `8573597` | pendiente | pendiente | requiere contratos, modelos y repositorio |
-| DocuArchiCore | integración final | satélites 1 a 4 | pendiente | `1a3ac9e3` | pendiente | pendiente | documentación, E2E y reconstrucción completa |
+- `MiApp.Models`: modelo interno (`21f8467`), PR #116; es la base de
+  Repository y Services.
+- `MiApp.DTOs`: contrato público (`858e51a`), PR #150; es la base de
+  Services.
+- `MiApp.Repository`: persistencia (`10eeb8a`), depende de `MiApp.Models`.
+- `MiApp.Services`: caso de uso (`8573597`), depende de Models, DTOs y
+  Repository.
+- `DocuArchiCore`: integración final; depende de los cuatro satélites y reúne
+  documentación, E2E y reconstrucción completa.

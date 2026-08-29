@@ -5348,7 +5348,18 @@ function Get-SyncImpactEntries {
 
     $entries = New-Object System.Collections.ArrayList
     $lines = Get-Content -Path $syncPath
+    $hasImpactMatrixSection = @($lines | Where-Object { $_ -match '^##\s+Impact Matrix\s*$' }).Count -gt 0
+    $inImpactMatrixSection = -not $hasImpactMatrixSection
     foreach ($line in $lines) {
+        if ($hasImpactMatrixSection -and $line -match '^##\s+Impact Matrix\s*$') {
+            $inImpactMatrixSection = $true
+            continue
+        }
+        if ($hasImpactMatrixSection -and $inImpactMatrixSection -and $line -match '^##\s+') {
+            break
+        }
+        if (-not $inImpactMatrixSection) { continue }
+
         $row = ConvertFrom-SyncRow -Line $line
         if ($null -eq $row) { continue }
         $repo = [string]$row.repo
