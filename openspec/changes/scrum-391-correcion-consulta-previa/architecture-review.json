@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-391",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-29T01:35:42.2438933Z",
+  "reviewedAtUtc": "2026-08-29T01:43:22.8102494Z",
   "reviewedBy": "Codex",
-  "commitSha": "99daf66d2de4ce96ccfb9aac80d1bb570bb8d0cf",
+  "commitSha": "58da9920275bc4555db6b9b53e450f032acca27b",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -62,6 +62,10 @@
     {
       "check": "opsxj dependency-root publication",
       "result": "passed; parse de PowerShell, test-opsxj-multirepo-dependency-flow y test-opsxj-orchestrate-worktree-flow"
+    },
+    {
+      "check": "opsxj visibility restore",
+      "result": "passed; test-opsxj-orchestrate-publish-flow verifica publicación, reconciliación de dependencias y restauración de visibilidad"
     }
   ],
   "findings": [
