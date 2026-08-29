@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-391",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-29T01:12:33.4979704Z",
+  "reviewedAtUtc": "2026-08-29T01:21:57.0330274Z",
   "reviewedBy": "Codex",
-  "commitSha": "e7d2f49eae8338ccc79dfda51719bad7314d55d7",
+  "commitSha": "09b189bb761bef5b67abcc3944f35edf7eabc8ca",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -50,6 +50,10 @@
     {
       "check": "revisión multi-repo integrada",
       "result": "passed; contrato aditivo en DTOs, modelo interno, lecturas parametrizadas, lista blanca en servicio y controller/DI reutilizados"
+    },
+    {
+      "check": "PR Composition Strategy",
+      "result": "passed; valores canónicos y reconstrucción completa declarada en la integración final"
     }
   ],
   "findings": [
