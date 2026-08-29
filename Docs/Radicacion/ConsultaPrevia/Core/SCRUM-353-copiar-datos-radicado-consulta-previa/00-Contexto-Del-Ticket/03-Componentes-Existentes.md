@@ -1,5 +1,12 @@
 # Componentes Existentes
 
+## Reutilizacion en SCRUM-391
+
+- `ConsultaPreviaRadicadoActionService` conserva la orquestación del preview y resuelve la lista blanca.
+- `ConsultaPreviaRadicadoActionRepository` hace las lecturas técnicas parametrizadas del origen y valida la existencia del tercero externo.
+- `IRemitDestInternoR` ya existente valida que el destinatario interno exista y tenga `Estado_Usuario = 1`.
+- El controller, los claims, `AppResponses`, OpenAPI y DI existentes se conservan sin nueva responsabilidad.
+
 | Componente | Ruta | Uso en SCRUM-353 |
 |---|---|---|
 | Controller consulta previa | `DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs` | Se agrega accion `CopiarDatosAsync`. |

@@ -1,5 +1,16 @@
 # Cambios Tecnicos
 
+## SCRUM-391 — Referencias especiales
+
+| Componente | Cambio | Responsabilidad |
+|---|---|---|
+| DTO y modelo de copiar datos | `Referencia` opcional con `rol`, `tipo`, `id`, `nombreCampoIdDestino` | Contrato aditivo y tipado |
+| Action repository | Lectura de IDs del origen y existencia del tercero externo | Persistencia de solo lectura |
+| Action service | Lista blanca y validación de interno activo mediante `IRemitDestInternoR` | Regla funcional |
+| Controller / DI | Sin cambio funcional | Auth, claims, respuesta y composición existentes |
+
+No hay `INSERT`, `UPDATE`, `DELETE`, transacción de escritura ni columnas técnicas añadidas al endpoint de detalle.
+
 | Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
 |---|---|---|---|---|---|---|
 | DocuArchi.Api | `Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs` | Controller | `CopiarDatosAsync` valida body/claims y delega. | Body JSON, JWT | `ActionResult<AppResponses<...>>` | API HTTP |

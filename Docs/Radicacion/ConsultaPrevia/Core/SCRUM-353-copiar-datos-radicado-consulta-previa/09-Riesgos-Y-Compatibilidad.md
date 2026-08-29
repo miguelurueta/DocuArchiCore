@@ -1,5 +1,9 @@
 # Riesgos Y Compatibilidad
 
+## SCRUM-391
+
+El riesgo residual es un ID ausente, tercero inexistente o usuario interno inactivo. En los tres casos se omite la referencia sin romper el preview visible. La lista blanca evita otras columnas o tipos cruzados; no cambian request, endpoint, códigos HTTP ni propiedades existentes.
+
 | Riesgo | Mitigacion |
 |---|---|
 | Copia entre tipos distintos no modelada | El contrato actual solo trae `tipoDestino`; se usa tambien para origen. Extender con `tipoOrigen` si negocio lo exige. |

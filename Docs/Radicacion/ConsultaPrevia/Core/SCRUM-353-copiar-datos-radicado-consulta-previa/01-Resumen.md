@@ -1,5 +1,9 @@
 # Resumen
 
+## Extension compatible SCRUM-391
+
+Cada elemento de `campos` puede incluir opcionalmente `referencia` para dos pares especiales: remitente externo y destinatario interno. El texto visible, los campos no mapeados y la confirmación de sobrescritura mantienen la semántica de SCRUM-353.
+
 SCRUM-353 agrega la preparacion segura de datos para copiar un radicado consultado hacia el formulario de radicacion.
 
 ## Objetivo

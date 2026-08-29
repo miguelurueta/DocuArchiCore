@@ -1,5 +1,9 @@
 # Alcance
 
+## Extension SCRUM-391
+
+Se habilitan solamente `remitente → tercero_externo` y `destinatario → remitente_interno`, para el mismo tipo de radicación y cuando el campo visible está mapeado en la plantilla destino. No se agregan endpoints, no se modifica el detalle y no se habilitan pares configurables desde el cliente.
+
 Incluye:
 
 - Endpoint `POST /api/radicacion/consulta-previa/copiar-datos`.

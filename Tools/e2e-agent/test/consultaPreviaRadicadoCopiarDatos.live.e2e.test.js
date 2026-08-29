@@ -93,13 +93,13 @@ function discoverScenario() {
   const configuredRadicado = process.env.CONSULTA_PREVIA_COPIAR_RADICADO || process.env.CONSULTA_PREVIA_DETALLE_RADICADO;
   const configuredId = Number(process.env.CONSULTA_PREVIA_COPIAR_ID_PLANTILLA || process.env.CONSULTA_PREVIA_ID_PLANTILLA || 0);
   if (configuredRadicado && configuredId > 0) {
-    return {
+    return withReferenciasEspeciales({
       radicado: configuredRadicado,
       idPlantillaOrigen: configuredId,
       idPlantillaDestino: Number(process.env.CONSULTA_PREVIA_COPIAR_ID_PLANTILLA_DESTINO || configuredId),
       tipo: process.env.CONSULTA_PREVIA_COPIAR_TIPO || process.env.CONSULTA_PREVIA_TIPO || 'entrante',
       source: 'env'
-    };
+    });
   }
 
   const candidates = rows(`
@@ -112,12 +112,19 @@ function discoverScenario() {
     FROM rad_gestion r
     INNER JOIN detalle_plantilla_radicado d
       ON d.System_Plantilla_Radicado_id_Plantilla = r.System_Plantilla_Radicado_id_Plantilla
+    INNER JOIN destinatario_externo de
+      ON de.id_Dest_Ext = r.Destinatario_Externo_id_Dest_Ext
+    INNER JOIN remit_dest_interno rdi
+      ON rdi.id_Remit_Dest_Int = r.Remit_Dest_Interno_id_Remit_Dest_Int
     WHERE r.System_Plantilla_Radicado_id_Plantilla IS NOT NULL
       AND r.Consecutivo_Rad IS NOT NULL
       AND r.Consecutivo_Rad <> ''
       AND COALESCE(d.Estado_Campo, 0) = 1
       AND d.Campo_Plantilla IS NOT NULL
       AND d.Campo_Plantilla <> ''
+      AND COALESCE(r.Destinatario_Externo_id_Dest_Ext, 0) > 0
+      AND COALESCE(r.Remit_Dest_Interno_id_Remit_Dest_Int, 0) > 0
+      AND rdi.Estado_Usuario = 1
     GROUP BY r.Consecutivo_Rad, r.System_Plantilla_Radicado_id_Plantilla, CASE WHEN r.Tipo_radicado_plantilla = 2 THEN 'saliente' ELSE 'entrante' END, r.id_Radicado
     HAVING camposVisibles > 0
     ORDER BY r.id_Radicado DESC
@@ -126,7 +133,7 @@ function discoverScenario() {
 
   assert.ok(candidates.length > 0, 'debe existir un radicado real con plantilla y campos visibles');
   const [radicado, idPlantilla, tipo, idRadicado, camposVisibles] = candidates[0];
-  return {
+  return withReferenciasEspeciales({
     radicado,
     idPlantillaOrigen: Number(idPlantilla),
     idPlantillaDestino: Number(idPlantilla),
@@ -134,6 +141,37 @@ function discoverScenario() {
     idRadicado: Number(idRadicado),
     camposVisibles: Number(camposVisibles),
     source: 'rad_gestion + detalle_plantilla_radicado'
+  });
+}
+
+function withReferenciasEspeciales(scenario) {
+  const tipoCodigo = String(scenario.tipo).toLowerCase() === 'saliente' ? 2 : 1;
+  const referencias = rows(`
+    SELECT
+      r.Destinatario_Externo_id_Dest_Ext,
+      r.Remit_Dest_Interno_id_Remit_Dest_Int
+    FROM rad_gestion r
+    INNER JOIN destinatario_externo de
+      ON de.id_Dest_Ext = r.Destinatario_Externo_id_Dest_Ext
+    INNER JOIN remit_dest_interno rdi
+      ON rdi.id_Remit_Dest_Int = r.Remit_Dest_Interno_id_Remit_Dest_Int
+    WHERE r.System_Plantilla_Radicado_id_Plantilla = ${Number(scenario.idPlantillaOrigen)}
+      AND r.Tipo_radicado_plantilla = ${tipoCodigo}
+      AND r.Consecutivo_Rad = '${String(scenario.radicado).replace(/'/g, "''")}'
+      AND COALESCE(r.Destinatario_Externo_id_Dest_Ext, 0) > 0
+      AND COALESCE(r.Remit_Dest_Interno_id_Remit_Dest_Int, 0) > 0
+      AND rdi.Estado_Usuario = 1
+    LIMIT 1
+  `);
+
+  assert.equal(referencias.length, 1, 'el escenario debe tener tercero externo existente y destinatario interno activo');
+  const [idTerceroExterno, idRemitenteInterno] = referencias[0];
+  return {
+    ...scenario,
+    referenciasEspeciales: {
+      idTerceroExterno: Number(idTerceroExterno),
+      idRemitenteInterno: Number(idRemitenteInterno)
+    }
   };
 }
 
@@ -183,6 +221,19 @@ function canonicalField(field) {
 
 function fieldValue(field) {
   return firstValue(field, ['valor', 'Valor']);
+}
+
+function fieldReference(field) {
+  return firstValue(field, ['referencia', 'Referencia']) ?? null;
+}
+
+function assertReferenciaEspecial(field, expected) {
+  const referencia = fieldReference(field);
+  assert.ok(referencia, `${expected.rol} debe incluir referencia`);
+  assert.equal(String(firstValue(referencia, ['rol', 'Rol'])), expected.rol);
+  assert.equal(String(firstValue(referencia, ['tipo', 'Tipo'])), expected.tipo);
+  assert.equal(Number(firstValue(referencia, ['id', 'Id'])), expected.id);
+  assert.equal(String(firstValue(referencia, ['nombreCampoIdDestino', 'NombreCampoIdDestino'])), expected.nombreCampoIdDestino);
 }
 
 function removeRequestIds(value) {
@@ -256,6 +307,31 @@ test('SCRUM-353 E2E live preparar copia de datos consulta previa', { skip: RUN_L
 
   const forbiddenCanonicos = new Set(['radicado', 'codigoBarras', 'fechaRadicacion', 'idRadicado', 'idPlantilla', 'tipo', 'idExpedienteActual', 'idEstadoRadicado', 'idTarea', 'acciones']);
   assert.equal(campos.some((campo) => forbiddenCanonicos.has(canonicalField(campo))), false, 'no debe copiar campos operativos como nuevo radicado');
+
+  const referenciasEsperadas = [
+    {
+      nombreCanonico: 'remitente',
+      rol: 'remitente',
+      tipo: 'tercero_externo',
+      id: scenario.referenciasEspeciales.idTerceroExterno,
+      nombreCampoIdDestino: 'Destinatario_Externo_id_Dest_Ext'
+    },
+    {
+      nombreCanonico: 'destinatario',
+      rol: 'destinatario',
+      tipo: 'remitente_interno',
+      id: scenario.referenciasEspeciales.idRemitenteInterno,
+      nombreCampoIdDestino: 'Remit_Dest_Interno_id_Remit_Dest_Int'
+    }
+  ];
+  for (const expected of referenciasEsperadas) {
+    const campo = campos.find((candidate) => canonicalField(candidate).toLowerCase() === expected.nombreCanonico);
+    assert.ok(campo, `${expected.nombreCanonico} debe estar mapeado en el escenario E2E`);
+    assertReferenciaEspecial(campo, expected);
+  }
+  for (const campo of campos.filter((candidate) => !referenciasEsperadas.some((expected) => expected.nombreCanonico === canonicalField(candidate).toLowerCase()))) {
+    assert.equal(fieldReference(campo), null, `el campo no especial ${canonicalField(campo)} no debe incluir referencia`);
+  }
 
   const overwriteTarget = campos.find((campo) => {
     const value = fieldValue(campo);
@@ -338,6 +414,7 @@ test('SCRUM-353 E2E live preparar copia de datos consulta previa', { skip: RUN_L
     camposNoMapeadosCount: camposNoMapeados.length,
     campoSobrescrituraProbado: overwriteKey,
     requiereConfirmacionSobrescritura: firstValue(overwriteData, ['requiereConfirmacionSobrescritura', 'RequiereConfirmacionSobrescritura']),
+    referenciasEspeciales: referenciasEsperadas.map(({ nombreCanonico, rol, tipo, nombreCampoIdDestino }) => ({ nombreCanonico, rol, tipo, nombreCampoIdDestino, validada: true })),
     noPersisteMutacionOrigen: true,
     requestId: firstValue(data, ['requestId', 'RequestId']) || firstValue(meta, ['requestId', 'RequestId']),
     resultadoValidacionesNegativas: validacionesNegativas
