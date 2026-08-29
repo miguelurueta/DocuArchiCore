@@ -7511,7 +7511,30 @@ function Invoke-OrchestratePublish {
         return (Invoke-OrchestratePublishResume -RepoRoot $RepoRoot -IssueKey $IssueKey -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -AutoMerge:$AutoMerge -Mode $Mode -Output $Output)
     }
     if ($AutoMerge) {
-        return (Invoke-OrchestratePublishResumeLegacyMutable -RepoRoot $RepoRoot -IssueKey $IssueKey -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -AutoMerge:$AutoMerge -Mode $Mode -Output $Output)
+        $visibilityRepos = @()
+        $visibilityOpened = $false
+        try {
+            if ($TemporaryPublicRepos) {
+                $changeName = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $IssueKey.ToUpperInvariant()
+                if ([string]::IsNullOrWhiteSpace($changeName)) {
+                    throw "Active change could not be resolved for '$IssueKey'. Run opsxj:orchestrate:new first."
+                }
+
+                $entries = @(Get-PublishAuthorizedImpactEntries -RepoRoot $RepoRoot -ChangeName $changeName)
+                $visibilityRepos = @(Resolve-TemporaryPublicRepoNames -RepoRoot $RepoRoot -ChangeName $changeName -Entries $entries)
+                if ($visibilityRepos.Count -gt 0) {
+                    Invoke-TemporaryRepositoryVisibility -RepoRoot $RepoRoot -Visibility "public" -Repos $visibilityRepos -IssueKey $IssueKey.ToUpperInvariant() -Mode $Mode
+                    $visibilityOpened = $true
+                }
+            }
+
+            return (Invoke-OrchestratePublishResumeLegacyMutable -RepoRoot $RepoRoot -IssueKey $IssueKey -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -AutoMerge:$AutoMerge -Mode $Mode -Output $Output)
+        }
+        finally {
+            if ($visibilityOpened) {
+                Invoke-TemporaryRepositoryVisibility -RepoRoot $RepoRoot -Visibility "private" -Repos $visibilityRepos -IssueKey $IssueKey.ToUpperInvariant() -Mode $Mode
+            }
+        }
     }
 
     $timing = New-OpsxjTimingContext
