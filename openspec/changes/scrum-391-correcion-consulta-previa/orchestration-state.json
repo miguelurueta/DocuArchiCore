@@ -211,16 +211,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/161",
                                  "number":  161,
-                                 "state":  "blocked"
+                   "state":  "ready_to_merge"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                           "runId":  "33228669424",
+                           "conclusion":  "success",
+                           "dependencySha":  "MiApp.Models=b7f5002957a7bff160cb6d613740f81918b21de0",
+                           "lastCheckedAtUtc":  "2026-08-29T16:44:09.9943008Z",
+                           "errorCode":  "",
+                           "nextAction":  "Manual revalidation completed after MiApp.Models merge."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -228,7 +228,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "ready_to_merge"
                   },
                   {
                       "name":  "MiApp.Models",
