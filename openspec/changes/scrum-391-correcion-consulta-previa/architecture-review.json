@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-391",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-08-29T16:10:05.3140535Z",
+  "reviewedAtUtc": "2026-08-29T16:44:09.9943008Z",
   "reviewedBy": "Codex",
-  "commitSha": "435439fda78781c5aa918d13dad4f89d4bad940a",
+  "commitSha": "93484880ac94f7b18945130e6a30d6c4b9c71e19",
   "status": "passed",
   "scope": {
     "repositories": [
@@ -82,6 +82,10 @@
     {
       "check": "opsxj validation rerun fallback",
       "result": "passed; ante fallo de la credencial API, Invoke-OrchestrationValidationRerun delega al GitHub CLI autenticado y mantiene el bloqueo si ambos mecanismos fallan"
+    },
+    {
+      "check": "opsxj validation run ID extraction",
+      "result": "passed; extrae el run ID de details_url (REST) y detailsUrl (GraphQL), verificado con los URLs reales de Repository #161"
     }
   ],
   "findings": [
