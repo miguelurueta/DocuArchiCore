@@ -6,7 +6,7 @@
     "flowRunId":  "efd5e3a003e848b3a4d0cdcfb517c440",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-08-28T21:54:18.7313328Z",
-    "updatedAtUtc":  "2026-08-29T16:48:29.1182287Z",
+    "updatedAtUtc":  "2026-08-29T17:04:45.6669258Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -63,7 +63,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: blocked; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -178,9 +178,9 @@
                                     ],
                       "branch":  "scrum-391-correcion-consulta-previa",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/266",
+                                 "number":  266,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -195,9 +195,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -211,24 +211,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/161",
                                  "number":  161,
-                   "state":  "ready_to_merge"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                           "runId":  "33228669424",
-                           "conclusion":  "success",
-                           "dependencySha":  "MiApp.Models=b7f5002957a7bff160cb6d613740f81918b21de0",
-                           "lastCheckedAtUtc":  "2026-08-29T16:44:09.9943008Z",
-                           "errorCode":  "",
-                           "nextAction":  "Manual revalidation completed after MiApp.Models merge."
+                                         "runId":  "33228669424",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.Models=b7f5002957a7bff160cb6d613740f81918b21de0",
+                                         "lastCheckedAtUtc":  "2026-08-29T17:04:39.0738968Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "686c46654b55318ab7ae17301c6dd1c40de6d94d",
+                                    "mergedAtUtc":  "2026-08-29T17:04:41.1335831Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ready_to_merge"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Models",
