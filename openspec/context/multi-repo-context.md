@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-08-22 11:36:38 -05:00
+- Generated: 2026-08-31 11:09:57 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -40,8 +40,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-388-lock-files-nuget
-- Last commit: b76e3151 | 2026-08-22
+- Branch: scrum-391-archive
+- Last commit: f5d71918 | 2026-08-29
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -145,8 +145,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-384-reconstruccion-integrada-manifiesto
-- Last commit: 44265e3 | 2026-08-17
+- Branch: scrum-391-correcion-consulta-previa
+- Last commit: c05f499 | 2026-08-28
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -158,8 +158,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-384-reconstruccion-integrada-manifiesto
-- Last commit: 1f4e049 | 2026-08-17
+- Branch: scrum-391-correcion-consulta-previa
+- Last commit: 760c8a5 | 2026-08-29
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
