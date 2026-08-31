@@ -22,6 +22,15 @@ Prompt 02 — Resolución de conectores y reglas configurables CONTEXTO El motor
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-376-conectores-regla-terminar-tarea.
 
+## Evidencia de esquema de persistencia
+
+El DDL suministrado para este cambio confirma las siguientes fuentes de lectura:
+
+- `actividades_disponibles_envio`: PK `id_actividades_disponibles_envio`; actividad origen `Listado_Actividades_Workflow_Id_Actividad`; destino `Id_Actividad_Siguiente`; ruta `id_Ruta`; prioridad `Prioridad_Actividad`; banderas de respuesta, autorización, firma, copia, expediente y balance.
+- `wf_registro_conectores_actividades_envio_flujo_trabajo`: PK `ID_REGISTRO_ACTIVIDAD_ENVIO`; flujo `wf_flujos_trabajo_ID_WF_FLUJOS_TRABAJO`; actividades origen/destino y sus identificadores de flujo; usuario fuente/destino opcionales; mismas banderas y `Estado_copia_estructura_total`; FK al flujo `wf_flujos_trabajo`.
+
+Las consultas usarán exclusivamente estos nombres de tabla/columna mediante `QueryOptions` y parámetros. No se crean tablas ni se realizan escrituras.
+
 ## PR Composition Strategy
 
 Strategy: pending
@@ -48,3 +57,26 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | pending | pending | pending | pending | pending |
+
+## Refinamiento arquitectónico — 2026-08-31
+
+### Decisiones verificadas
+
+| ID | Decisión | Evidencia y consecuencia |
+|---|---|---|
+| D-376-01 | El host HTTP es `DocuArchi.Api`; `DocuArchiCore` coordina OpenSpec, pruebas y documentación. | `DocuArchi.Api` contiene controllers, Swagger y extensiones DI; no se crea un controller paralelo en el coordinador. |
+| D-376-02 | La identidad confiable se compone de `login` y `defaulaliaswf` claims, y se resuelve servidor-a-servidor contra `usuario_workflow`. | No se usa `Session`, `ISesionWorkflow` ni valores de ruta, grupo o destino enviados por el cliente. |
+| D-376-03 | Las proyecciones de lectura parten de `estados_tarea_workflow`, `rutas_workflow` y `configuracion_listado_ruta`. | La tarea debe estar seleccionada, activa, sin fecha fin y pertenecer al usuario Workflow efectivo. Los identificadores dinámicos `dat_adic_tar{Nombre_Ruta}` y los campos configurados se aceptan sólo tras allowlist `^[A-Za-z0-9_]+$`. |
+| D-376-04 | Una tarea de Flujo (`FLUJO_TRABAJO_WF > 0`) consulta exclusivamente el conector de Flujo; en otro caso consulta Ruta. | Ruta filtra grupo, actividad y ruta efectivos; Flujo filtra flujo, actividad fuente y usuario fuente permitido. El resolver conserva una fusión determinista para entradas mixtas: duplicado equivalente conserva `Flujo`; duplicado contradictorio devuelve configuración incompleta. |
+| D-376-05 | `ConnectorRuleSet` normaliza los flags configurados de correo, autorización, firma de autorización, copia de estructura, expediente, firma digital, balanceo y copia total de Flujo. | Anexos/documentos relacionados se representan como indeterminados: nunca se publican como satisfechos ni como `false` sin fuente aprobada. |
+| D-376-06 | Las lecturas usan `IDapperCrudEngine` y `QueryOptions`; se añade una sobrecarga con `CancellationToken` para el camino nuevo. | Las uniones, selecciones y condiciones son constantes de código; todos los valores son parámetros. No se abre conexión manual ni se escriben datos. |
+| D-376-07 | El contrato HTTP de preview queda diferido al Prompt 03; SCRUM-376 entrega únicamente el motor interno de resolución/validación. | No se crea controller ni endpoint en este corte. El futuro endpoint deberá usar `[ApiController]` + `[Authorize]`, `AppResponses<T>`, Swagger y catálogo/factory de errores con `requestId`, `Code` y `UserMessage` seguros. |
+| D-376-08 | Los PRs siguen compatibilidad ascendente: DTOs → Models → Repository → Services → API → Core. | Cada PR publica sólo contratos ya disponibles en `main`; el PR Core reúne pruebas, documentación y manifiesto de integración. |
+
+### Mapeo de configuración legado a contrato
+
+| Fuente | Columnas verificadas | Propiedad tipada | Tratamiento |
+|---|---|---|---|
+| Ruta | `Estado_evia_correo`, `Estado_soicita_autorizacion`, `Estado_soicita_autorizacion_firma_digital`, `Estado_copia_estructura`, `Estado_asigna_expediente`, `Estado_firma_digital`, `estado_valida_balanceo` | `Notificar`, `RequiereAutorizacion`, `RequiereFirmaAutorizacion`, `CopiaEstructura`, `AsignaExpediente`, `RequiereFirmaDigital`, `ValidaBalanceo` | `0`/nulo es no requerido; valor distinto de cero es requerido. |
+| Flujo | Las columnas de Ruta y `Estado_copia_estructura_total` | Las propiedades anteriores y `CopiaEstructuraTotal` | Se conserva la fuente `Flujo`; usuario origen/destino sólo filtra en servidor y no se expone. |
+| Sin fuente aprobada | No existe columna genérica de anexos relacionados. | `AnexosRelacionados = Indeterminado` | Si una política exige esa capacidad, se devuelve `WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE` (409). |
