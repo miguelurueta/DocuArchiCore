@@ -1,4 +1,4 @@
-# SCRUM-375 — Resumen de alcance
+# SCRUM-376 — Resumen de alcance
 
 SCRUM-375 queda como cambio documental/OpenSpec. Su objetivo es fijar el contrato y
 la exploración del preview de capacidades de terminación, sin implementar comandos ni
