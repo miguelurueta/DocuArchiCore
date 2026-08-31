@@ -10,7 +10,16 @@ Este documento complementa el contrato normativo de [05-Contratos-Api.md](05-Con
 
 ## Actualizacion SCRUM-391
 
-El contrato puede incluir la propiedad aditiva `referencia`. Si existe, el cliente escribe en el mismo borrador el valor visible en `nombreCampoDestino` y el ID en `referencia.nombreCampoIdDestino`. Si no existe, no crea ni infiere un ID. El cliente no reenvia `referencia` ni usa `camposDestinoActuales` para fabricarla.
+El contrato puede incluir la propiedad aditiva `referencia`. Si existe, el cliente escribe en el mismo borrador el valor visible en `nombreCampoDestino` y el ID en `referencia.nombreCampoIdDestino`. Ambos valores son un par atómico: si el adaptador no puede resolver o validar ambos destinos, no aplica ninguno. Si `referencia` no existe, no crea ni infiere un ID. El cliente no reenvía `referencia` ni usa `camposDestinoActuales` para fabricarla.
+
+La lista permitida es cerrada y la valida tanto API como adaptador:
+
+| `nombreCanonico` | `referencia.rol` | `referencia.tipo` | `referencia.nombreCampoIdDestino` |
+|---|---|---|---|
+| `remitente` | `remitente` | `tercero_externo` | `Destinatario_Externo_id_Dest_Ext` |
+| `destinatario` | `destinatario` | `remitente_interno` | `Remit_Dest_Interno_id_Remit_Dest_Int` |
+
+`referencia.id` es técnico: no se presenta como texto de negocio, no se manda a telemetría y no se acepta para canónicos distintos de esta lista. Un ID nulo, cero, no positivo, con rol/tipo/campo destino inconsistente o no verificable se trata como una respuesta no aplicable para ese campo; no degrada el lote a una escritura parcial.
 
 | Paso | Entrada | Regla | Resultado |
 |---|---|---|---|
@@ -131,6 +140,15 @@ type CopiarDatosRequest = {
   camposDestinoActuales?: Record<string, ValorCopiable> | null;
 };
 
+type ReferenciaCampoCopiable = {
+  rol: 'remitente' | 'destinatario';
+  tipo: 'tercero_externo' | 'remitente_interno';
+  id: number;
+  nombreCampoIdDestino:
+    | 'Destinatario_Externo_id_Dest_Ext'
+    | 'Remit_Dest_Interno_id_Remit_Dest_Int';
+};
+
 type CampoCopiable = {
   nombreCampoOrigen: string;
   nombreCampoDestino: string;
@@ -139,6 +157,7 @@ type CampoCopiable = {
   valor: ValorCopiable;
   estrategia: 'copiar' | 'sugerir' | 'ignorar';
   sobrescribeValorExistente: boolean;
+  referencia?: ReferenciaCampoCopiable;
 };
 
 type CampoNoMapeado = {
@@ -201,6 +220,12 @@ Usar `AbortController` o el mecanismo equivalente del cliente HTTP al cerrar el 
 3. `nombreCampoDestino` no sustituye al canónico. Solo puede ser un detalle de diagnóstico o una resolución interna respaldada por metadata del formulario.
 4. Aplicar un campo solo si el adaptador reconoce el canónico y el valor es de un tipo soportado.
 5. Ignorar de forma segura campos duplicados, desconocidos, vacíos o con un valor no representable; incluirlos en el resumen de no aplicados localmente.
+
+### Referencias técnicas SCRUM-391
+
+El adaptador debe verificar la tupla completa `(nombreCanonico, rol, tipo, nombreCampoIdDestino)` contra la tabla permitida antes de construir el patch. Para una referencia válida, el patch contiene exactamente dos escrituras: el valor visible en `nombreCampoDestino` y el ID en `referencia.nombreCampoIdDestino`. Ninguna de ellas puede ejecutarse de forma aislada.
+
+Si el campo no trae `referencia`, se conserva el comportamiento SCRUM-353: se prepara y aplica únicamente el valor visible, siempre que el campo sea compatible. Si la respuesta trae una referencia inválida o el formulario no registra el control técnico destino, se omite el par completo, se conserva el borrador y se muestra un aviso técnico no sensible. El frontend nunca consulta, reconstruye, transforma ni adivina IDs de destinatario o remitente.
 
 La API ya excluye los canónicos operativos `radicado`, `codigoBarras`, `fechaRadicacion`, `idRadicado`, `idPlantilla`, `tipo`, `idExpedienteActual`, `idEstadoRadicado`, `idTarea` y `acciones`. El adaptador debe mantener una denegación defensiva equivalente; una regresión del backend no puede sobrescribirlos desde el navegador.
 
@@ -312,7 +337,7 @@ function confirmarAplicacion() {
 }
 ```
 
-`toPatch` debe devolver una estructura previamente validada y `applyPatch` debe actualizar el formulario en una única operación lógica, preservando las reglas de validación, dirty state y cálculos derivados del formulario existente. Si el framework no soporta lote, suspender renderizados intermedios o usar su API oficial de actualización agrupada.
+`toPatch` debe devolver una estructura previamente validada y `applyPatch` debe actualizar el formulario en una única operación lógica, preservando las reglas de validación, dirty state y cálculos derivados del formulario existente. Para una referencia SCRUM-391, la validación y construcción del par visible/ID ocurre antes de añadir cualquiera de sus operaciones al lote. Si el framework no soporta lote, suspender renderizados intermedios o usar su API oficial de actualización agrupada.
 
 ## 11. Pruebas frontend requeridas
 
@@ -320,16 +345,18 @@ function confirmarAplicacion() {
 |---|---|---|
 | Unitario: request | Construye request desde fila, contexto y snapshot. | Solo envía llaves canónicas y valores serializables. |
 | Unitario: adaptador | Campo reconocido, desconocido, operativo y duplicado. | Solo el reconocido y permitido entra al patch. |
+| Unitario: referencia | `remitente` y `destinatario` con la tupla permitida. | El patch contiene valor visible e ID técnico correctos en una misma operación lógica. |
+| Unitario: referencia inválida | ID cero, tupla no permitida o control técnico ausente. | No se aplica ninguna mitad del par y el borrador permanece intacto. |
 | Unitario: conflicto | Backend marca uno o más campos. | No se invoca `applyPatch` hasta confirmar. |
 | Unitario: snapshot | Usuario cambia un campo mientras ve el modal. | Se invalida preview y no se escriben valores obsoletos. |
 | Unitario: errores | `400`, `401`, `404`, `409`, `500` y red. | Mensaje sanitizado, borrador intacto y política de reintento correcta. |
 | Componente | Carga, resumen, no mapeados, dialogo accesible y foco. | Acciones y anuncios accesibles correctos. |
 | Integración | `200` con campos y sin conflicto. | El patch se aplica localmente y no se llama a guardar. |
 | Integración | `200` con `requiereConfirmacionSobrescritura=true`. | Se muestran valor actual/propuesto y confirmación obligatoria. |
-| Contrato | Fixture de `05-Contratos-Api.md`, arrays vacíos y campos inesperados. | No rompe ni aplica valores desconocidos. |
+| Contrato | Fixture de `05-Contratos-Api.md`, arrays vacíos, campos inesperados y `referencia` opcional. | No rompe, no infiere IDs y solo acepta la lista permitida. |
 | E2E UI | Selección de fila → preview → aceptar → radicación normal posterior. | La copia modifica el borrador; la persistencia ocurre solo en el submit normal. |
 
-Usar fixtures sin datos personales reales. Para una prueba contra ambiente integrado, el caso E2E backend documentado usa el radicado `2600466700062`, plantilla `67`, tipo `entrante`, con 14 campos mapeados, 3 no mapeados y conflicto en `remitente`; no convertir esos valores en dependencia fija de la UI.
+Usar fixtures sin datos personales reales. El E2E live focal ejecutado el 31-08-2026 aprobó (1/1, 0 fallos) la respuesta `200`, ambos pares de referencia permitidos, 14 campos mapeados, 3 no mapeados, confirmación de sobrescritura y la ausencia de mutación del origen. También verificó `400` para modo y plantilla destino inválidos, `404` para origen inexistente y `401` sin token. No se fijan radicados, plantillas ni IDs de esa ejecución como dependencia de UI. El negativo JWT sin `defaulalias` queda pendiente de un fixture autenticado específico (`bloqueado_sin_jwt_fixture`).
 
 ## 12. Checklist de entrega frontend
 
@@ -340,6 +367,8 @@ Usar fixtures sin datos personales reales. Para una prueba contra ambiente integ
 - [ ] El modal muestra campos, conflictos, no mapeados y `requestId` sin exponer telemetría sensible.
 - [ ] Ningún valor se aplica antes de la confirmación de usuario; los conflictos siempre requieren confirmación.
 - [ ] El adaptador deniega campos operativos, desconocidos y no serializables.
+- [ ] El adaptador valida la tupla permitida de `referencia` y aplica valor visible e ID técnico como un único par atómico.
+- [ ] Una referencia ausente conserva la copia visible; una inválida, incompleta o no resoluble no escribe ningún ID.
 - [ ] Aplicar la copia no ejecuta submit, navegación, recarga ni endpoint de persistencia.
 - [ ] Se definió y aprobó la semántica de `modo` y `estrategia` antes de habilitarla para usuarios finales.
 - [ ] Pruebas unitarias, de componente e integración cubren la matriz de la sección 11.
@@ -347,3 +376,7 @@ Usar fixtures sin datos personales reales. Para una prueba contra ambiente integ
 ## 13. Compatibilidad
 
 La integración es incremental y no cambia los contratos de estructura, query ni detalle. No consumir ni generar `CheckBox_val_remplaza`, `CheckBox_val_agrega`, `Button_Asignar_nuevo_radicado`, `Hidden_selecion_radicado`, `UpdatePanel`, `FindControl` o `__doPostBack`; el contrato moderno es JSON tipado envuelto en `AppResponses<T>`.
+
+## 14. Cancelación y limitación conocida
+
+El frontend debe cancelar o descartar la previsualización con `AbortController` al cerrar el diálogo, cambiar de fila o iniciar una operación nueva. En el backend, la lectura de tercero externo y del origen propaga `CancellationToken`; la consulta legacy de usuario interno aún no lo acepta. El servicio verifica la cancelación antes y después de esa llamada para evitar aplicar una respuesta obsoleta. Esta limitación no cambia el contrato ni autoriza al frontend a reintentar automáticamente; debe eliminarse cuando la API legacy acepte `CancellationToken`.
