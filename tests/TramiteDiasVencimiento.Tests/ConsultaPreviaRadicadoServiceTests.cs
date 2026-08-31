@@ -418,6 +418,31 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.Null(Assert.Single(result.data.Campos).Referencia);
     }
 
+    [Fact]
+    public async Task CopiarDatosAsync_CuandoCampoOrdinario_OmiteReferenciaSinConsultarIdentificadoresTecnicos()
+    {
+        var detalle = BuildDetalleEspecial("placa");
+        var estructura = BuildEstructuraEspecial("placa");
+        var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
+        var service = new ConsultaPreviaRadicadoActionService(
+            detalle.Object,
+            estructura.Object,
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            repository.Object);
+
+        var result = await service.CopiarDatosAsync(BuildCopiarDatosEspecialRequest(), "DA", 5, "req-391", CancellationToken.None);
+
+        Assert.True(result.success);
+        Assert.Null(Assert.Single(result.data.Campos).Referencia);
+        repository.Verify(r => r.GetReferenciasEspecialesOrigenAsync(
+            It.IsAny<string>(),
+            It.IsAny<long>(),
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<string>(),
+            It.IsAny<CancellationToken>()), Times.Never);
+    }
+
     [Theory]
     [InlineData("", 10, 20, "entrante", "remplaza", ConsultaPreviaRadicadoErrorCatalog.CopiarRadicadoOrigenInvalido)]
     [InlineData("2796", 0, 20, "entrante", "remplaza", ConsultaPreviaRadicadoErrorCatalog.CopiarPlantillaOrigenInvalida)]
@@ -1562,6 +1587,25 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.Equal("DA", tercero.DefaultAlias);
         Assert.Equal(321L, tercero.Filters["id_Dest_Ext"]);
         Assert.Equal(1, tercero.Limit);
+    }
+
+    [Fact]
+    public async Task ActionRepository_ReferenciasEspeciales_CuandoCancelado_NoConsultaDatos()
+    {
+        var dapper = new CapturingDapperCrudEngine();
+        var repository = new ConsultaPreviaRadicadoActionRepository(dapper, Mock.Of<IDbConnectionFactory>());
+        using var cancellation = new CancellationTokenSource();
+        cancellation.Cancel();
+
+        await Assert.ThrowsAsync<OperationCanceledException>(() => repository.GetReferenciasEspecialesOrigenAsync(
+            "2796",
+            10,
+            "entrante",
+            "DA",
+            "req-391",
+            cancellation.Token));
+
+        Assert.Empty(dapper.Captured);
     }
 
     private static Mock<IClaimValidationService> BuildClaimService(string alias, string usuarioId)
