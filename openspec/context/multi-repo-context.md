@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-08-31 11:09:57 -05:00
+- Generated: 2026-08-31 17:56:06 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-384-reconstruccion-integrada-manifiesto
-- Last commit: 943ed2d | 2026-08-17
+- Branch: scrum-376-conectores-regla-terminar-tarea
+- Last commit: c4f5433 | 2026-08-31
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -40,8 +40,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-391-archive
-- Last commit: f5d71918 | 2026-08-29
+- Branch: scrum-376-conectores-regla-terminar-tarea
+- Last commit: c10c1c8d | 2026-08-31
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -119,8 +119,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-384-reconstruccion-integrada-manifiesto
-- Last commit: 9c16407 | 2026-08-17
+- Branch: scrum-376-conectores-regla-terminar-tarea
+- Last commit: d950838 | 2026-08-31
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -132,8 +132,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-384-reconstruccion-integrada-manifiesto
-- Last commit: ac1d6b0 | 2026-08-17
+- Branch: scrum-376-conectores-regla-terminar-tarea
+- Last commit: 29e91bb | 2026-08-31
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -145,8 +145,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-391-correcion-consulta-previa
-- Last commit: c05f499 | 2026-08-28
+- Branch: scrum-376-conectores-regla-terminar-tarea
+- Last commit: 3e652ad | 2026-08-31
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -158,8 +158,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-391-correcion-consulta-previa
-- Last commit: 760c8a5 | 2026-08-29
+- Branch: scrum-376-conectores-regla-terminar-tarea
+- Last commit: 03413bf | 2026-08-31
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
