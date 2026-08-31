@@ -1,0 +1,279 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-376",
+    "changeName":  "scrum-376-conectores-regla-terminar-tarea",
+    "phase":  "planning",
+    "flowRunId":  "3546ec79291940fa86bd7ba54135330a",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-08-31T22:01:23.8724122Z",
+    "updatedAtUtc":  "2026-08-31T22:01:23.8724122Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-376-conectores-regla-terminar-tarea",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-376-conectores-regla-terminar-tarea",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "planned"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "todo"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-376-conectores-regla-terminar-tarea",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-376-conectores-regla-terminar-tarea",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-376-conectores-regla-terminar-tarea",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-376-conectores-regla-terminar-tarea",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-376-conectores-regla-terminar-tarea",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-376-conectores-regla-terminar-tarea",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-08-31T22:01:23.8388793Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

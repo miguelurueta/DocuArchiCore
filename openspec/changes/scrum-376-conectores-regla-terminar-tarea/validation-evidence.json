@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-08-12T16:50:14Z",
+    "generatedAtUtc":  "2026-08-31T23:21:51Z",
+    "updatedAtUtc":  "2026-08-31T23:21:51Z",
+    "issueKey":  "SCRUM-376",
+    "changeName":  "scrum-376-conectores-regla-terminar-tarea",
+    "commitSha":  "2076809531da79343eecaf53b2dd9f34e05cdc69",
+    "source":  "manual",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-08-31T23:21:50Z",
+                       "commitSha":  "2076809531da79343eecaf53b2dd9f34e05cdc69"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-08-31T23:21:51Z",
+                       "commitSha":  "2076809531da79343eecaf53b2dd9f34e05cdc69"
+                   }
+               ]
+}

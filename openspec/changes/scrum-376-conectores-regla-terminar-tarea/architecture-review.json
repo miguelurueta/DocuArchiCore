@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-376-conectores-regla-terminar-tarea",
+  "issueKey": "SCRUM-376",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-31T00:00:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "f8d5871b",
+  "status": "passed",
+  "requiredE2E": false,
+  "e2eEvidence": {
+    "command": "npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope scrum-376 --format json",
+    "result": "specificCoverageFound:false",
+    "decision": "No aplica: este corte entrega motor interno sin endpoint HTTP; preview se difiere al Prompt 03."
+  },
+  "findings": [],
+  "limitations": [
+    "La prueba focal quedó bloqueada por Access denied al escribir MiApp.DTOs/obj; builds de Repository, Services y API fueron exitosos."
+  ]
+}

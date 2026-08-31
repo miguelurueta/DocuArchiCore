@@ -1,4 +1,4 @@
-# SCRUM-375 — Resumen de alcance
+# SCRUM-376 — Resumen de alcance
 
 SCRUM-375 queda como cambio documental/OpenSpec. Su objetivo es fijar el contrato y
 la exploración del preview de capacidades de terminación, sin implementar comandos ni
@@ -21,3 +21,10 @@ escrituras.
 La trazabilidad completa se encuentra en
 `Docs/Architecture/Workflow/Terminar/Exploracion/exploracion-consolidada-legacy-y-flujo-nuevo.md`
 y en los prompts backend asociados.
+
+## SCRUM-376 — conectores y reglas
+
+Se implementó la lectura parametrizada de conectores Ruta/Flujo, contratos tipados,
+resolución determinista y validación declarativa sin efectos de terminación. El cambio
+usa las tablas heredadas confirmadas por DDL y deja la operación de cerrar tareas para
+un cambio posterior.
