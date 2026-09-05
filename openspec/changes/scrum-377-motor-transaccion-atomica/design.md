@@ -3,12 +3,48 @@
 - Jira issue key: SCRUM-377
 - Jira summary: MOTOR-TRANSACCION-ATOMICA
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-377
+- Effective documentation directory: `Docs/Workflow/Terminar/Core/SCRUM-377-motor-transaccion-atomica-terminar-tarea/` (renamed at the user's request).
 
 ## Context Reference
 
 - openspec/context/multi-repo-context.md
 - openspec/context/OPSXJ_BACKEND_RULES.md
 - Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+
+## Multi-engine scope extension
+
+The original Jira prompt and first implementation are MySQL-specific. At the user's
+request, this scope is extended to multi-engine atomic persistence. This section
+supersedes MySQL-only statements in the Problem Statement where they conflict with the
+following decisions.
+
+- Support is opt-in through an approved engine matrix. No provider is enabled merely
+  because a connection string exists.
+- `IWorkflowDatabaseDialect` owns provider metadata checks, trusted identifier quoting,
+  locking/CAS syntax, id generation and transaction-capability validation. The UoW owns
+  one provider-neutral `IDbConnection`/`IDbTransaction` supplied by that dialect/factory.
+- `DapperCrudEngine`/`QueryOptions` remain the default for conventional CRUD when they
+  receive the caller-owned connection and transaction. Parameterized dialect queries are
+  retained for compound primitives that require lock semantics, exact row counts,
+  idempotency conflict handling or generated identifiers.
+- AtomicRequired never spans two database engines or two local transaction domains. Such
+  a topology fails closed with `WORKFLOW_ATOMICITY_UNAVAILABLE`; no distributed commit,
+  compensation or eventual fallback is introduced.
+- G-01 and G-04 are per-engine gates. Each enabled engine requires its own disposable
+  fixture proving shared-transaction rollback, idempotency replay and concurrency.
+
+### Approved engine matrix
+
+The owner approved MySQL 5.1 (`MySql.Data` 9.5.0) and SQL Server 2022
+(`Microsoft.Data.SqlClient` 6.1.3) as the target engines for this change. PostgreSQL is
+explicitly disabled because no effective alias, dialect, DDL or disposable fixture is
+available. MySQL permits WF and DA in separate databases only when both aliases resolve
+to the same server/port and one local transaction can address both. SQL Server permits
+WF and DA only in the same database and transaction domain, using trusted `wf` and `da`
+schemas. Neither target is enabled for production writes until its disposable fixture
+proves G-01/G-04 (commit, rollback, replay and concurrency); the existing MySQL path must
+not be advertised as multi-engine support until the provider-neutral refactor and both
+engine fixtures pass.
 
 ## Problem Statement
 
@@ -35,7 +71,7 @@ Prompt 03 — Motor de transición atómica WF y DA CONTEXTO La terminación de 
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -50,12 +86,123 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/560
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | Merge before Models |
+| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs | Merge after DTOs validation |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.DTOs, MiApp.Models | Merge after contracts and models |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository | Merge after persistence contracts |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services | Merge after service/API contract validation |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | DocuArchi.Api | All satellite PRs merged; full reconstruction and Swagger validation pass |
+## Arquitectura extensible de terminación
+
+SCRUM-377 mantiene un único orquestador atómico (`CompleteWorkflowTaskService`) y
+selecciona una estrategia de terminación por tipo. En este corte solo se habilita
+`NormalConnectorTerminationStrategy`; Automático, Reasignación y Final quedan
+diferidos hasta contar con políticas y contratos propios. Las estrategias no crean
+conexiones ni transacciones: reciben el `WorkflowTransitionScope` del orquestador.
+
+### Actividades virtuales de responsable
+
+La evidencia del legado (`workflow/ClassWorkflow.vb`, `Terminar_Tarea_Workflow`) demuestra
+que `USUARIORESPONSABLE` y `USUARIORESPONSABLERADICADOR` son actividades virtuales con
+resolución dinámica de destino. No deben tratarse como una simple enumeración de tipo ni
+aceptar destino aportado por el cliente. Se incorporan al diseño como una política
+`DestinationResolutionPolicy` server-side, inicialmente dentro de la variante Normal,
+con estas reglas: resolver plantilla/radicado, usuario de gestión, usuario Workflow,
+grupo y actividad; exigir la relación radicador→gestión para `USUARIORESPONSABLERADICADOR`;
+rechazar relaciones faltantes; y rechazar flujos externos. La política queda separada de
+la autorización del actor y de la creación de la sucesora.
+
+### Decisión de alcance SCRUM-377
+
+Dentro de este SCRUM se registra y prueba el contrato, las fuentes, los rechazos y la
+trazabilidad de ambas políticas. La implementación productiva del lector/resolver
+server-side se deja como tarea verificable posterior del mismo SCRUM, porque el resolver
+permanece fail-closed cuando una política obligatoria carece de datos o lector moderno.
+La composición productiva usa `WorkflowTerminationPreparationResolver` y sus puertos
+tipados; no habilita una terminación si la preparación no queda completamente resuelta.
+
+### Regla confirmada por el propietario
+
+Queda aprobada la regla de que `USUARIORESPONSABLE` y
+`USUARIORESPONSABLERADICADOR` son actividades virtuales con destino calculado
+exclusivamente por el servidor. El cliente no puede suministrar ni alterar usuario,
+grupo o actividad sucesora; las relaciones faltantes o la incompatibilidad con flujo
+externo producen rechazo sin escrituras. Esta decisión es base obligatoria para la tarea
+de implementación del resolver.
+
+### Sucesora individual o grupal
+
+El propietario aprobó que una transición Normal pueda crear una sucesora individual o
+grupal. Para destino individual, el plan contiene un `WorkflowUserId` concreto. Para
+destino grupal, `WorkflowUserId` es nulo y el plan contiene el `WorkflowGroupId` confiable;
+la fila de `estados_tarea_workflow` persiste la actividad sin `Id_Usuario`, y el grupo se
+deriva y valida mediante `grupos_workflow.id_Actividad` más la ruta efectiva. Las dos
+modalidades son mutuamente excluyentes y se calculan en servidor. No resolver un usuario
+no es error cuando existe exactamente un grupo activo y coherente; sí son errores la
+ausencia de ambos destinos y cualquier relación ambigua. Esta decisión reemplaza la
+recomendación previa de exigir siempre `WorkflowUserId > 0`.
+
+### `BalancedUser` fuera de alcance
+
+El propietario aprobó bloquear `BalancedUser` hasta un cambio específico. SCRUM-377
+habilita sólo `DirectUser` y `Group`. Si el conector exige balanceo
+(`estado_valida_balanceo = 1`) y no trae un destino individual ya resuelto por una
+política permitida, el servidor rechaza la preparación antes de abrir la UoW. No invoca
+el balanceador legacy, no selecciona por contadores y no degrada automáticamente a una
+tarea grupal. El cambio futuro deberá resolver selección determinista, concurrencia,
+contadores, auditoría, idempotencia y rollback como una unidad coherente.
+
+### Origen Ruta/Flujo derivado de la tarea
+
+El propietario aprobó conservar sólo `ConnectorId` en el request. El servidor determina
+el origen de forma mutuamente excluyente desde la tarea activa:
+`ID_FLUJO_TRABAJO = 0` consulta exclusivamente conectores de Ruta y
+`ID_FLUJO_TRABAJO > 0` consulta exclusivamente conectores de Flujo, exigiendo en este
+último caso una actividad de flujo fuente válida y coherente. El cliente no declara el
+origen. La preparación rechaza estados incompletos, cero o múltiples coincidencias, y el
+lock/CAS vuelve a verificar flujo y actividad antes de escribir. Así, identificadores
+numéricamente iguales en las dos tablas no generan ambigüedad.
+
+### Política Normal por defecto y actividades virtuales
+
+La actividad destino se consulta mediante el join server-side
+`wf.listado_actividades_workflow.Actividades_Generales_Workflow_Id_Actividad_General`
+→ `wf.actividades_generales_workflow.Id_Actividad_General`. La evidencia legacy confirma
+en la tabla general las columnas `Tipo_Actividad`, `Nombre_tipo_actividad` y
+`Agrupacion_actividad`, y confirma que `USUARIORESPONSABLE` y
+`USUARIORESPONSABLERADICADOR` se discriminan por `Nombre_tipo_actividad`. Esta lectura no
+clasifica la operación de terminación.
+
+`TerminarTarea` de SCRUM-377 aplica Normal por defecto. Los dos nombres especiales sólo
+seleccionan una política virtual de resolución de destino dentro de Normal. Cualquier otro
+nombre de actividad continúa como Normal ordinaria; no requiere una fila de mapeo moderna.
+Automática, Final y Reasignación serán políticas futuras activadas por contratos explícitos
+propios, no por el tipo o nombre de actividad. `actividad_final` tampoco selecciona ni veta
+la política de este endpoint. Los IDs de actividad general no se codifican en C#.
+
+### Requisitos documentales sin lector moderno
+
+Las banderas `Estado_soicita_autorizacion`,
+`Estado_soicita_autorizacion_firma_digital`, `Estado_copia_estructura`,
+`Estado_asigna_expediente`, `estado_firma_digital` y, para Flujo,
+`Estado_copia_estructura_total` aplican una política temporal fail-closed. Cero significa
+que la comprobación no es exigida. Un valor activo exige un lector moderno registrado y
+una respuesta satisfecha y vigente. Si no existe lector, la fuente es indeterminada o la
+respuesta no acredita el requisito, la preparación rechaza antes de abrir la UoW; nunca
+supone el requisito cumplido ni invoca el ejecutor legacy.
+
+### Cardinalidad aprobada del estado DA
+
+Cuando el plan server-side exige sincronización DA, debe resolver exactamente una fila
+objetivo coherente con tarea, radicado y estado esperado. Cero filas y más de una fila son
+conflictos controlados: se rechazan antes de la UoW cuando se detectan en preparación y se
+vuelven a verificar mediante escritura condicional dentro de la transacción. Ningún caso
+permite cerrar Workflow ni modificar DA parcialmente.

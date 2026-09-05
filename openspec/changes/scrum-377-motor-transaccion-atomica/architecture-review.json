@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-377-motor-transaccion-atomica",
+  "issueKey": "SCRUM-377",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-05T18:45:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "c1059d0c871cab974837fa26e135cd1d523d11af",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "command": "npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope scrum-377 --format json",
+    "result": "local_read_only; six related documents; no SCRUM-377 scenario; no login or writes",
+    "decision": "No business-environment E2E mutation was run. G-01/G-04 were executed only on authorized disposable MySQL and SQL Server containers."
+  },
+  "scope": {
+    "endpoint": "POST /api/workflow/tareas/{idTarea}/terminaciones",
+    "repositories": [
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchiCore"
+    ],
+    "satelliteHeads": {
+      "DocuArchi.Api": "e76bfd25ba52be334b9f3c6741e1916c10e5461f",
+      "MiApp.DTOs": "888ab4aad5742536d8d653668bf498340d242529",
+      "MiApp.Models": "008f219fcdd5da91df07a321a117e492ca8d8184",
+      "MiApp.Repository": "4159ddabf98cc554ef9593b14fc3ebc93e93f01f",
+      "MiApp.Services": "ccfeb059c605096c1608e402f62c57a34a2944d0"
+    },
+    "integration": {
+      "coordinatorBaseHead": "c1059d0c871cab974837fa26e135cd1d523d11af",
+      "state": "not_integrated",
+      "reason": "Architecture passed for the current working tree; final integration SHA and publish provenance remain pending."
+    }
+  },
+  "evidence": [
+    {
+      "check": "openspec.cmd validate scrum-377-motor-transaccion-atomica --strict",
+      "result": "passed"
+    },
+    {
+      "check": "opsxj:docs-review SCRUM-377",
+      "result": "passed after adding review-compatible indices while preserving the canonical 03-Funciones.md"
+    },
+    {
+      "check": "workspace-guard strict changed-only",
+      "result": "passed; 0 violations"
+    },
+    {
+      "check": "dotnet build tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore",
+      "result": "passed; 0 errors; 72 pre-existing warnings and NU1903 advisory; SCRUM-376 prerequisite merged temporarily then aborted"
+    },
+    {
+      "check": "dotnet test focal termination filter",
+      "result": "passed; 52/52; SCRUM-376 prerequisite merged temporarily then aborted"
+    },
+    {
+      "check": "static layer and SQL review",
+      "result": "controller/service contain no repository calls or SQL; repository values use Dapper parameters; each mutation receives WorkflowTransitionScope; the task lock now also requires FECHA_SELECCION IS NOT NULL"
+    },
+    {
+      "check": "focused service and CAS test after selected-task correction",
+      "result": "passed; 10/10; SCRUM-376 prerequisite merged temporarily then aborted"
+    },
+    {
+      "check": "dotnet test Workflow.Terminar excluding IntegrationTests",
+      "result": "passed; 125/125"
+    },
+    {
+      "check": "disposable MySQL and SQL Server G-01/G-04 fixtures",
+      "result": "passed; 4/4; commit/replay, rollback and concurrency; TestResults/SCRUM-377-MultiEngine/scrum377-multiengine.trx"
+    },
+    {
+      "check": "provider boundary and DapperCrud static review",
+      "result": "passed; no provider branch or SQL in controller/service; conventional writes use IDapperCrudTransactionalEngine and one WorkflowTransitionScope"
+    }
+  ],
+  "findings": [],
+  "advisories": [
+    {
+      "code": "DEPENDENCY_AND_NULLABILITY_WARNINGS",
+      "message": "Build completed with 72 existing nullability warnings and the existing Microsoft.OpenApi 2.3.0 NU1903 advisory. They were not suppressed and are outside this change's remediation scope."
+    }
+  ]
+}

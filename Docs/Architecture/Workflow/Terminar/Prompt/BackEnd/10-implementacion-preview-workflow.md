@@ -243,7 +243,7 @@ Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
 ```
 
 Para este ticket, materializarla como
-`Docs/Workflow/Terminar/Core/SCRUM-000-terminar-tarea-workflow/` e incluir o actualizar:
+`Docs/Workflow/Terminar/Core/SCRUM-377-motor-transaccion-atomica-terminar-tarea/` e incluir o actualizar:
 
 ```text
 01-Resumen.md

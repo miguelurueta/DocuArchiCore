@@ -6,21 +6,24 @@
     "flowRunId":  "de3add5964464fea914d761c57163353",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-09-01T12:24:47.1247871Z",
-    "updatedAtUtc":  "2026-09-01T12:24:47.1247871Z",
+    "updatedAtUtc":  "2026-09-01T12:42:29.2110345Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "endpoint HTTP y composicion DI del motor de terminacion",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-377-motor-transaccion-atomica",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -37,7 +40,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -45,13 +48,13 @@
                       "impactType":  "implementation_required",
                       "reason":  "orquestador openspec central",
                       "dependsOn":  [
-
+                                        "DocuArchi.Api"
                                     ],
                       "branch":  "scrum-377-motor-transaccion-atomica",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/560",
+                                 "number":  560,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -135,8 +138,8 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "contratos HTTP de terminacion e idempotencia",
                       "dependsOn":  [
 
                                     ],
@@ -144,7 +147,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -161,21 +164,23 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "caso de uso, validaciones, errores y coordinacion transaccional",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-377-motor-transaccion-atomica",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -192,21 +197,22 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "unidad de trabajo y persistencia WF/DA, auditoria e idempotencia",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models"
                                     ],
                       "branch":  "scrum-377-motor-transaccion-atomica",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -223,21 +229,21 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Models",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "comandos, resultados y modelos internos de transicion",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs"
                                     ],
                       "branch":  "scrum-377-motor-transaccion-atomica",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -254,7 +260,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   }
               ],
     "dependencyResolution":  {

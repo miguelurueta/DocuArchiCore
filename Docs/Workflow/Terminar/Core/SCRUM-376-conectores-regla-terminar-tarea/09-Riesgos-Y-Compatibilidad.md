@@ -7,3 +7,6 @@
 - No existe aún endpoint de preview en este corte; no se crea un controller alterno.
 - La terminación, cambios de estado, scripts legacy, eventos y notificaciones permanecen fuera
   de SCRUM-376.
+- Que exista un conector en el preview no habilita una escritura: SCRUM-377 debe comprobar
+  autorización, tarea activa, token, topología atómica, tabla D-05 y todas sus reglas antes
+  de mutar. G-01/G-04 ausentes o una preparación no confiable obligan a rechazar sin efectos.

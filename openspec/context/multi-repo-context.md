@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-08-31 17:56:06 -05:00
+- Generated: 2026-09-04 21:02:46 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-376-conectores-regla-terminar-tarea
-- Last commit: c4f5433 | 2026-08-31
+- Branch: scrum-377-motor-transaccion-atomica
+- Last commit: cc35a9c | 2026-09-01
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -40,15 +40,16 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-376-conectores-regla-terminar-tarea
-- Last commit: c10c1c8d | 2026-08-31
+- Branch: scrum-377-motor-transaccion-atomica
+- Last commit: c1059d0c | 2026-09-04
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
   - .sln: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.sln
-  - .csproj count: 2
+  - .csproj count: 3
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj
+    - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\MySqlToSqlServerMigration\MySqlToSqlServerMigration.csproj
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\bin\Debug\net10.0\Tools\e2e-agent\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\bin\Debug\net10.0\Tools\iis-deploy\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\bin\Debug\net10.0\Tools\jira-open\package.json
@@ -119,8 +120,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-376-conectores-regla-terminar-tarea
-- Last commit: d950838 | 2026-08-31
+- Branch: scrum-377-motor-transaccion-atomica
+- Last commit: 888ab4a | 2026-09-01
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -132,8 +133,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-376-conectores-regla-terminar-tarea
-- Last commit: 29e91bb | 2026-08-31
+- Branch: scrum-377-motor-transaccion-atomica
+- Last commit: bac8493 | 2026-09-01
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -145,8 +146,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-376-conectores-regla-terminar-tarea
-- Last commit: 3e652ad | 2026-08-31
+- Branch: scrum-377-motor-transaccion-atomica
+- Last commit: 8605903 | 2026-09-01
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -158,8 +159,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-376-conectores-regla-terminar-tarea
-- Last commit: 03413bf | 2026-08-31
+- Branch: scrum-377-motor-transaccion-atomica
+- Last commit: 052a679 | 2026-09-01
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
@@ -206,11 +207,11 @@
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:39: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:40: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:41: <ProjectReference Include="..\MiApp.Services\MiApp.Services.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:26: <ProjectReference Include="..\..\..\DocuArchi.Api\DocuArchi.Api.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:27: <ProjectReference Include="..\..\..\MiApp.Repository\MiApp.Repository.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:28: <ProjectReference Include="..\..\..\MiApp.Services\MiApp.Services.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:29: <ProjectReference Include="..\..\..\MiApp.DTOs\MiApp.DTOs.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:30: <ProjectReference Include="..\..\..\MiApp.Models\MiApp.Models.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:27: <ProjectReference Include="..\..\..\DocuArchi.Api\DocuArchi.Api.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:28: <ProjectReference Include="..\..\..\MiApp.Repository\MiApp.Repository.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:29: <ProjectReference Include="..\..\..\MiApp.Services\MiApp.Services.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:30: <ProjectReference Include="..\..\..\MiApp.DTOs\MiApp.DTOs.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:31: <ProjectReference Include="..\..\..\MiApp.Models\MiApp.Models.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models\MiApp.Models.csproj:10: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\MiApp.Repository.csproj:19: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\MiApp.Repository.csproj:20: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />

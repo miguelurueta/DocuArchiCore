@@ -16,3 +16,8 @@
 
 Las lecturas usan `DapperCrudEngine`, `QueryOptions`, columnas allowlist y parámetros.
 No se ejecutan comandos, eventos, outbox ni actualizaciones de estado.
+
+El registro DI de SCRUM-376 puede ser consumido por SCRUM-377 para resolver conectores,
+pero no registra por sí mismo una capacidad de escritura. La unidad de trabajo, bloqueo
+condicional, idempotencia, auditoría y actualización DA se declaran y validan por separado
+en el módulo de transición atómica.
