@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-377`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint HTTP y composicion DI del motor de terminacion | pending | n/a | pending | waiting_dependencies |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/560 | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | endpoint HTTP y composicion DI del motor de terminacion | pending | n/a | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/560 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contratos HTTP de terminacion e idempotencia | done | https://github.com/miguelurueta/MiApp.DTOs/pull/153 | pending | in_review |
-| MiApp.Services | yes | implementation_required | caso de uso, validaciones, errores y coordinacion transaccional | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | unidad de trabajo y persistencia WF/DA, auditoria e idempotencia | pending | n/a | pending | waiting_dependencies |
-| MiApp.Models | yes | implementation_required | comandos, resultados y modelos internos de transicion | pending | n/a | pending | waiting_dependencies |
+| MiApp.DTOs | yes | implementation_required | contratos HTTP de terminacion e idempotencia | done | https://github.com/miguelurueta/MiApp.DTOs/pull/153 | done | archived |
+| MiApp.Services | yes | implementation_required | caso de uso, validaciones, errores y coordinacion transaccional | pending | n/a | done | archived |
+| MiApp.Repository | yes | implementation_required | unidad de trabajo y persistencia WF/DA, auditoria e idempotencia | pending | n/a | done | archived |
+| MiApp.Models | yes | implementation_required | comandos, resultados y modelos internos de transicion | pending | n/a | done | archived |
 
 ## Operating Rule
 
