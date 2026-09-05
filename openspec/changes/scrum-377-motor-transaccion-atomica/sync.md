@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-377`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint HTTP y composicion DI del motor de terminacion | pending | pending | pending | todo |
-| DocuArchiCore | yes | implementation_required | coordinador OpenSpec, pruebas focales, documentacion e integracion final | pending | https://github.com/miguelurueta/DocuArchiCore/pull/560 | pending | todo |
+| DocuArchi.Api | yes | implementation_required | endpoint HTTP y composicion DI del motor de terminacion | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/560 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/153 | pending | in_review |
-| MiApp.Services | yes | implementation_required | caso de uso, validaciones, errores y coordinacion transaccional | pending | pending | pending | todo |
-| MiApp.Repository | yes | implementation_required | unidad de trabajo y persistencia WF/DA, auditoria e idempotencia | pending | pending | pending | todo |
-| MiApp.Models | yes | implementation_required | comandos, resultados y modelos internos de transicion | pending | pending | pending | todo |
+| MiApp.DTOs | yes | implementation_required | contratos HTTP de terminacion e idempotencia | done | https://github.com/miguelurueta/MiApp.DTOs/pull/153 | pending | in_review |
+| MiApp.Services | yes | implementation_required | caso de uso, validaciones, errores y coordinacion transaccional | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | unidad de trabajo y persistencia WF/DA, auditoria e idempotencia | pending | n/a | pending | waiting_dependencies |
+| MiApp.Models | yes | implementation_required | comandos, resultados y modelos internos de transicion | pending | n/a | pending | waiting_dependencies |
 
 ## Operating Rule
 
@@ -117,15 +117,6 @@ a su fixture descartable G-01/G-04.
 - `MiApp.Models`: optional (only if model changes)
 - `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
 
-## Dependency Resolution
-
-Schema version: 1.0
-Source: opsxj:orchestrate:new
-
-| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
-
 ## Revisión arquitectónica fallida — 2026-09-02
 
 La revisión estática y la evidencia se registraron en `architecture-review.json` con
@@ -180,3 +171,12 @@ completo.
 1. `NormalConnector` exige que el actor autenticado coincida con `estados_tarea_workflow.Id_Usuario`.
 2. `inicio_tareas_workflow.Flag_sistema` es informativo sobre el arranque del flujo y no es una precondición de terminación.
 3. `NormalConnector` solo puede continuar cuando `wf.rutas_workflow.Estado_Ruta = 1` y la ruta coincide con la tarea.
+
+## Dependency Resolution
+
+Schema version: 1.0
+Source: opsxj:orchestrate:new
+
+| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
