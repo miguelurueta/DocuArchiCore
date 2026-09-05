@@ -103,7 +103,7 @@ Registrar telemetría estructurada por fase/stage (`ValidateFinal`, `Idempotency
 
 ## DOCUMENTACION TECNICA
 
-Antes de documentar, ubicar documentación existente de Workflow/Terminar y actualizar documentación existente sobre finalización, auditoría o idempotencia; si no se encuentra, solicitar ruta al usuario antes de crear documentación paralela. Mantener el cambio en `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`; para este módulo, `Docs/Workflow/Terminar/Core/SCRUM-000-terminar-tarea-workflow/`.
+Antes de documentar, ubicar documentación existente de Workflow/Terminar y actualizar documentación existente sobre finalización, auditoría o idempotencia; si no se encuentra, solicitar ruta al usuario antes de crear documentación paralela. Mantener el cambio en `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`; para este módulo, `Docs/Workflow/Terminar/Core/SCRUM-377-motor-transaccion-atomica-terminar-tarea/`.
 
 Incluir o actualizar `01-Resumen.md`, `02-Cambios-Tecnicos.md`, `03-Funciones.md`, `04-Contratos.md`, `05-Pruebas.md`, `06-Observabilidad.md` y `09-Riesgos-Y-Compatibilidad.md`. En `03-Funciones.md`, documentar cada función pública con parámetros, retorno, errores, autorización, transacción, auditoría e idempotencia.
 

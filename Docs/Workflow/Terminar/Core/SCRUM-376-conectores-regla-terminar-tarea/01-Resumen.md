@@ -28,3 +28,11 @@ Se implementó la lectura parametrizada de conectores Ruta/Flujo, contratos tipa
 resolución determinista y validación declarativa sin efectos de terminación. El cambio
 usa las tablas heredadas confirmadas por DDL y deja la operación de cerrar tareas para
 un cambio posterior.
+
+## Límite frente a SCRUM-377
+
+SCRUM-376 es únicamente el antecedente de lectura para los conectores y las reglas.
+No abre una transacción de escritura, no cierra `estados_tarea_workflow`, no crea
+sucesoras, no actualiza Radicación, no registra auditoría y no reserva idempotencia.
+Esas responsabilidades pertenecen al motor SCRUM-377 y sólo pueden activarse después
+de las compuertas G-01/G-04 y de su preparación server-side confiable.

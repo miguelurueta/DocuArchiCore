@@ -1,0 +1,285 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-377",
+    "changeName":  "scrum-377-motor-transaccion-atomica",
+    "phase":  "publishing",
+    "flowRunId":  "de3add5964464fea914d761c57163353",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-09-01T12:24:47.1247871Z",
+    "updatedAtUtc":  "2026-09-05T19:09:15.1639570Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "endpoint HTTP y composicion DI del motor de terminacion",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-377-motor-transaccion-atomica",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created; MiApp.Models: waiting_dependencies; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "waiting_dependencies"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-377-motor-transaccion-atomica",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/560",
+                                 "number":  560,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: DocuArchi.Api: waiting_dependencies"
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "waiting_dependencies"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-377-motor-transaccion-atomica",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-377-motor-transaccion-atomica",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "contratos HTTP de terminacion e idempotencia",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-377-motor-transaccion-atomica",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/153",
+                                 "number":  153,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_review"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "caso de uso, validaciones, errores y coordinacion transaccional",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-377-motor-transaccion-atomica",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created; MiApp.Models: waiting_dependencies; MiApp.Repository: waiting_dependencies"
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "waiting_dependencies"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "unidad de trabajo y persistencia WF/DA, auditoria e idempotencia",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models"
+                                    ],
+                      "branch":  "scrum-377-motor-transaccion-atomica",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created; MiApp.Models: waiting_dependencies"
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "waiting_dependencies"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "comandos, resultados y modelos internos de transicion",
+                      "dependsOn":  [
+                                        "MiApp.DTOs"
+                                    ],
+                      "branch":  "scrum-377-motor-transaccion-atomica",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created"
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "waiting_dependencies"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-09-01T12:24:47.0849345Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

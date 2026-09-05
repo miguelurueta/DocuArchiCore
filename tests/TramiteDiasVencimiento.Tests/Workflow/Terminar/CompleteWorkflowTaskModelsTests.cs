@@ -1,0 +1,91 @@
+using MiApp.Models.Models.Workflow.Terminar;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
+
+public sealed class CompleteWorkflowTaskModelsTests
+{
+    [Fact]
+    public void Command_PreservesIdempotencyTokenAndCanonicalReplayResult()
+    {
+        var key = new WorkflowIdempotencyKey(101, 27, WorkflowTransitionOperation.Normal, "idem-101");
+        var hash = new WorkflowPayloadHash(new string('a', 64));
+        var command = new CompleteWorkflowTaskCommand(
+            TaskId: 101,
+            WorkflowUserId: 27,
+            TokenVersion: 44,
+            ConnectorId: 19,
+            PolicyVersion: null,
+            ManagedDestinationPreviewToken: null,
+            IdempotencyKey: key,
+            PayloadHash: hash);
+        var result = new CompleteWorkflowTaskResult(
+            ClosedTaskId: 101,
+            SuccessorTaskId: 102,
+            RadicacionUpdated: true,
+            ConsistencyMode: WorkflowTransitionConsistencyMode.AtomicRequired,
+            AuditLogId: 103);
+        var record = new WorkflowIdempotencyRecord(
+            key,
+            hash,
+            WorkflowIdempotencyState.Completed,
+            result);
+
+        Assert.True(command.HasManualSelection);
+        Assert.True(command.HasExactlyOneSelection);
+        Assert.Equal(44, command.TokenVersion);
+        Assert.Equal("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", hash.Value);
+        Assert.Equal(WorkflowIdempotencyResolution.Replay, record.Resolve(hash));
+        Assert.Equal(result, record.CanonicalResult);
+        Assert.Equal(102, record.CanonicalResult!.SuccessorTaskId);
+    }
+
+    [Fact]
+    public void IdempotencyRecord_RejectsPayloadHashReuseWithDifferentPayload()
+    {
+        var record = new WorkflowIdempotencyRecord(
+            new WorkflowIdempotencyKey(101, 27, WorkflowTransitionOperation.Normal, "idem-101"),
+            new WorkflowPayloadHash(new string('a', 64)),
+            WorkflowIdempotencyState.Reserved,
+            CanonicalResult: null);
+
+        Assert.Equal(
+            WorkflowIdempotencyResolution.Conflict,
+            record.Resolve(new WorkflowPayloadHash(new string('b', 64))));
+    }
+
+    [Fact]
+    public void AtomicTopology_RequiresTrustedSameInstanceTransactionalPrerequisites()
+    {
+        var workflowEndpoint = new MySqlEndpointIdentity("trusted-wf", 3306, "MySQL");
+        var eligible = new WorkflowAtomicTopology(
+            WorkflowAlias: "WF",
+            WorkflowSchema: "trusted_wf_schema",
+            WorkflowEndpoint: workflowEndpoint,
+            RadicacionAlias: "DA",
+            RadicacionSchema: "trusted_da_schema",
+            RadicacionEndpoint: new MySqlEndpointIdentity("trusted-wf", 3306, "MySQL"),
+            RequiresRadicacionUpdate: true,
+            WorkflowTableIsInnoDb: true,
+            RadicacionTableIsInnoDb: true,
+            HasCrossSchemaWritePrivilege: true,
+            IdempotencySchemaContractSatisfied: true);
+        var differentEndpoint = eligible with
+        {
+            RadicacionEndpoint = new MySqlEndpointIdentity("other-server", 3306, "MySQL")
+        };
+
+        Assert.True(eligible.IsSingleConnectionEligible);
+        Assert.False(differentEndpoint.IsSingleConnectionEligible);
+    }
+
+    [Theory]
+    [InlineData(0, 27, "idem-101")]
+    [InlineData(101, 0, "idem-101")]
+    [InlineData(101, 27, " ")]
+    public void IdempotencyKey_RejectsInvalidIntention(long taskId, int userId, string requestId)
+    {
+        Assert.ThrowsAny<ArgumentException>(() =>
+            new WorkflowIdempotencyKey(taskId, userId, WorkflowTransitionOperation.Normal, requestId));
+    }
+}

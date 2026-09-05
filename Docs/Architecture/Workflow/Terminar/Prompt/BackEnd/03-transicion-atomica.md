@@ -120,7 +120,7 @@ En `Program.cs` sólo se permite la llamada de alto nivel `builder.Services.Add<
 
 ## DOCUMENTACION TECNICA
 
-Antes de documentar, ubicar documentación existente de Workflow/Terminar y actualizar documentación existente que describa transiciones, consistencia o Radicación; si no se encuentra, solicitar ruta al usuario antes de crear documentación paralela. Usar la ruta canónica `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`; para este cambio, `Docs/Workflow/Terminar/Core/SCRUM-000-terminar-tarea-workflow/`.
+Antes de documentar, ubicar documentación existente de Workflow/Terminar y actualizar documentación existente que describa transiciones, consistencia o Radicación; si no se encuentra, solicitar ruta al usuario antes de crear documentación paralela. Usar la ruta canónica `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`; para este cambio, `Docs/Workflow/Terminar/Core/SCRUM-377-motor-transaccion-atomica-terminar-tarea/`.
 
 Incluir `01-Resumen.md`, `02-Cambios-Tecnicos.md`, `03-Funciones.md`, `04-Contratos.md`, `05-Pruebas.md`, `06-Observabilidad.md` y `09-Riesgos-Y-Compatibilidad.md`. Para el estándar end-to-end agregar o actualizar `02-Modelo-De-Requerimientos.md`, `03-Cambios-Tecnicos.md`, `04-Funciones.md`, `05-Contratos-Api.md`, `06-Documento-Tecnico-Frontend.md`, `07-Pruebas.md`, `08-Observabilidad.md` y `Diagramas/01-Casos-De-Uso.md`, `Diagramas/02-Secuencia.md`, `Diagramas/03-Estados.md`, `Diagramas/04-Clases.md`.
 
