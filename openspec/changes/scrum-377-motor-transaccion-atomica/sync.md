@@ -16,7 +16,7 @@ Use this template at the start of each Jira ticket (`SCRUM-377`) to decide exact
 | DocuArchiCore | yes | implementation_required | coordinador OpenSpec, pruebas focales, documentacion e integracion final | pending | https://github.com/miguelurueta/DocuArchiCore/pull/560 | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contratos HTTP de terminacion e idempotencia | pending | pending | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/153 | pending | in_review |
 | MiApp.Services | yes | implementation_required | caso de uso, validaciones, errores y coordinacion transaccional | pending | pending | pending | todo |
 | MiApp.Repository | yes | implementation_required | unidad de trabajo y persistencia WF/DA, auditoria e idempotencia | pending | pending | pending | todo |
 | MiApp.Models | yes | implementation_required | comandos, resultados y modelos internos de transicion | pending | pending | pending | todo |
