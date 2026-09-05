@@ -88,5 +88,5 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 [S] Publicar en la secuencia de PR aprobada sólo tras revisión vigente y G-01/G-04 demostradas para cada motor habilitado. Área/archivos: PRs satélite y coordinador. Origen: D-01, D-05, D-06, RQ-02, RQ-06, RQ-08. Verificación: `opsxj:orchestrate:publish` reporta composición y evidencia válida. <!-- opsxj:post-publish -->
-- [ ] 8.2 [S] Entregar cambios, contratos, pruebas, documentación, riesgos y alcance diferido. Área/archivos: resumen de entrega SCRUM-377. Origen: RQ-01 a RQ-08. Verificación: cada archivo, comando y limitación queda trazado. <!-- opsxj:post-publish -->
+- [x] 8.1 [S] Publicar en la secuencia de PR aprobada sólo tras revisión vigente y G-01/G-04 demostradas para cada motor habilitado. Área/archivos: PRs satélite y coordinador. Origen: D-01, D-05, D-06, RQ-02, RQ-06, RQ-08. Verificación: `opsxj:orchestrate:publish` reporta composición y evidencia válida. Evidencia 2026-09-05: fusionados DTOs #153, Models #119, Repository #164, Services #269, API #208 y coordinador #560; todos los repos fueron restaurados a privados. <!-- opsxj:post-publish -->
+- [x] 8.2 [S] Entregar cambios, contratos, pruebas, documentación, riesgos y alcance diferido. Área/archivos: resumen de entrega SCRUM-377. Origen: RQ-01 a RQ-08. Verificación: cada archivo, comando y limitación queda trazado. Evidencia 2026-09-05: `sync.md` registra PR/SHA, contratos, persistencia DapperCrud, 125/125 pruebas focales, fixtures 4/4, documentación y políticas diferidas. <!-- opsxj:post-publish -->
