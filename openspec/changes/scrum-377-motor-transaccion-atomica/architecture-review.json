@@ -6,7 +6,7 @@
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
   "reviewedAtUtc": "2026-09-05T18:45:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "c1059d0c871cab974837fa26e135cd1d523d11af",
+  "commitSha": "7673d236bf73b48f6b4153644283227527bff902",
   "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": {
@@ -32,9 +32,9 @@
       "MiApp.Services": "ccfeb059c605096c1608e402f62c57a34a2944d0"
     },
     "integration": {
-      "coordinatorBaseHead": "c1059d0c871cab974837fa26e135cd1d523d11af",
-      "state": "not_integrated",
-      "reason": "Architecture passed for the current working tree; final integration SHA and publish provenance remain pending."
+      "coordinatorBaseHead": "7673d236bf73b48f6b4153644283227527bff902",
+      "state": "integrated",
+      "reason": "The reviewed implementation and its multi-engine evidence were consolidated in the coordinator commit; publish provenance remains pending."
     }
   },
   "evidence": [

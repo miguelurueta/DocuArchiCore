@@ -129,17 +129,17 @@ Source: opsxj:orchestrate:new
 ## Revisión arquitectónica fallida — 2026-09-02
 
 La revisión estática y la evidencia se registraron en `architecture-review.json` con
-estado `failed`; no se habilita publicación ni integración final. Pasaron la validación
-OpenSpec estricta, `docs-review`, el guard de cambios y el build/test focal (52/52).
+estado `passed`; la integración coordinadora quedó ligada al SHA `7673d236` y está
+habilitada la publicación. Pasaron la validación OpenSpec estricta, `docs-review`, el
+guard de cambios, 125/125 pruebas focales y 4/4 fixtures físicas multi-motor.
 La revisión confirmó que el controller/service no contienen SQL ni acceso directo a
 repositorios y que los stores reciben el mismo `WorkflowTransitionScope`.
 
 Los dos primeros hallazgos de esa revisión quedaron corregidos: existe preparación
 server-side productiva y la persistencia común usa dialectos/UoW provider-neutral con
 DapperCrud transaccional. G-01/G-04 quedaron demostradas físicamente en fixtures
-descartables por motor. Los SHA de cada satélite están incluidos
-en la evidencia; no existe SHA de integración final porque sería indebido crearla antes de
-resolver esos bloqueos.
+descartables por motor. Los SHA de cada satélite y de la integración coordinadora están
+incluidos en la evidencia; únicamente queda pendiente la procedencia de publicación.
 ## Estrategias de terminación
 
 La arquitectura aprobada usa un orquestador atómico común y estrategias por tipo.
