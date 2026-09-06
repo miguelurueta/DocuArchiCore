@@ -1,20 +1,36 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+Los consumidores documentales necesitan obtener un contexto canónico de un
+radicado sin depender de sesión legacy ni inferir su origen. También se requiere
+un modo `CONSULTA` estrictamente de lectura que no pueda elevar privilegios al
+manipular parámetros del cliente.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-392.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Agregar `GET /api/gestor-documental/radicados/{radicado}/contexto-documental`.
+- Resolver explícitamente contextos `RADICACION` y `WORKFLOW`, sin fallback ni
+  precedencia implícita.
+- Incorporar la política central `CONSULTA -> consulta -> documentsOnly` y
+  limitar permisos efectivos a `pdf.view` y `pdf.zoom`.
+- Revalidar identidad, contexto, acceso al recurso y capacidad en listado,
+  visualización y mutaciones; no implementar `contextToken` en v1.
+- Sembrar configuración MySQL 5.1 idempotente, sin tablas nuevas ni asignación
+  masiva de perfiles.
+- Entregar contratos, errores sanitizados, DI modular, Swagger, pruebas y
+  documentación técnica end-to-end.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-392: Inicio de cambio OpenSpec originado en Jira issue SCRUM-392.
+- jira-scrum-392: Contexto documental global y modo CONSULTA de solo lectura.
 
 ### Modified Capabilities
-- None.
+- listado-documentos-radicado: valida el contexto canónico y elimina acciones
+  mutables para CONSULTA.
+- permisos-visor-pdf: incorpora la implementación `consulta` con allowlist
+  máxima posterior a la precedencia configurada.
+- visualizacion-documento: revalida permiso y pertenencia antes de emitir URL
+  temporal.
 
 ## Impact
 

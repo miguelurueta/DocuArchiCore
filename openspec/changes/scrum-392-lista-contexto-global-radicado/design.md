@@ -118,9 +118,9 @@ Diagramas/04-Clases.md Para esta API end-to-end, 03-Cambios-Tecnicos.md y 07-Pru
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -133,12 +133,24 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/566
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | modelos y catálogos internos aditivos disponibles |
+| 2 | MiApp.DTOs | implementation | repo_build | none | contrato de contexto documental aditivo disponible |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | consultas parametrizadas con `QueryOptions` y sin escrituras |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository | resolutores, autorización y reglas de negocio verificadas |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | endpoint, DI, errores y Swagger verificados |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | reconstrucción inmutable, pruebas de integración/E2E, documentación y revisión arquitectónica |
+
+La secuencia es compatible y aditiva: no elimina contratos ni comportamientos
+existentes. Los repos satélite se integran en el orden anterior y el PR del
+coordinador se actualiza al final con el manifiesto inmutable que fija sus SHA.
+La reconstrucción completa se ejecuta una sola vez en el PR de integración
+final; cada satélite conserva como puerta previa su compilación y pruebas
+focales.
