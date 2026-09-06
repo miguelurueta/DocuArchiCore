@@ -120,7 +120,7 @@ Diagramas/04-Clases.md Para esta API end-to-end, 03-Cambios-Tecnicos.md y 07-Pru
 
 Strategy: multi_repo_compatible_sequence
 
-Topology template: dto-service-api-core
+Topology template: none
 
 Allowed topology templates:
 - none
