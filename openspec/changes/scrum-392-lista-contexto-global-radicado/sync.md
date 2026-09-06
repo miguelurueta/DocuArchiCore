@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-392`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint, DI, autorización, errores y Swagger | pending | pending | pending | todo |
+| DocuArchi.Api | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato aditivo de contexto documental | pending | pending | pending | todo |
-| MiApp.Services | yes | implementation_required | resolutores, autorización y reglas de contexto | pending | pending | pending | todo |
-| MiApp.Repository | yes | implementation_required | lecturas parametrizadas con `DapperCrudEngine` y `QueryOptions` | pending | pending | pending | todo |
-| MiApp.Models | yes | implementation_required | modelos internos y catálogos del contexto | pending | pending | pending | todo |
+| MiApp.DTOs | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
 
 ## Operating Rule
 
@@ -44,4 +44,8 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+| DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | 14cb957c9122bbad9b0533b6d8bdc5e42b5dd8d5 | n/a | merged | MERGED_BASELINE |
+| MiApp.DTOs | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.DTOs.git | c93c64bab66fe41e27963189a96e41ec800d7a87 | n/a | merged | MERGED_BASELINE |
+| MiApp.Models | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Models.git | 8e1f8a493238e2af116d352ebe24658bc12cc1cf | n/a | merged | MERGED_BASELINE |
+| MiApp.Repository | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | 54867d4d80f43f05312ae10af963856f170038bc | n/a | merged | MERGED_BASELINE |
+| MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | 913410d4f8b340c4687802913f567c5d47192a18 | n/a | merged | MERGED_BASELINE |
