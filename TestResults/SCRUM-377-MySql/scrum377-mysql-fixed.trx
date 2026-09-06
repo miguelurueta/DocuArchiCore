@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="df5093b5-716c-4645-b4aa-4a4be60339a6" name="maum_@WORKFLOW 2026-09-05 13:31:21" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-09-05T13:31:21.8759048-05:00" queuing="2026-09-05T13:31:21.8759055-05:00" start="2026-09-05T13:30:58.5413127-05:00" finish="2026-09-05T13:32:04.4196753-05:00" />
+  <TestSettings name="default" id="d1267e38-4875-4acf-a586-16d335f87359">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-09-05_13_31_21" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="6c886b24-4b89-4ecc-bc62-9e93a4d33ec4" testId="16569f8d-b311-94b1-4ddf-48bc87fad0df" testName="TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_FailureAfterRadicacionUpdate_RollsBackWorkflowRadicacionAuditAndIdempotency" computerName="WORKFLOW" duration="00:00:00.0362406" startTime="2026-09-05T13:31:47.6223371-05:00" endTime="2026-09-05T13:31:47.6223375-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6c886b24-4b89-4ecc-bc62-9e93a4d33ec4" />
+    <UnitTestResult executionId="62090bd4-2a0d-426d-a94f-f70663e1aa0d" testId="40a4741d-edd5-6cea-aa80-2872ce177b6d" testName="TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_CommitAndReplay_PersistsOneAtomicNormalTransition" computerName="WORKFLOW" duration="00:00:00.0935083" startTime="2026-09-05T13:32:04.3098418-05:00" endTime="2026-09-05T13:32:04.3098424-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62090bd4-2a0d-426d-a94f-f70663e1aa0d" />
+    <UnitTestResult executionId="eb041289-341b-4ac7-b01e-6c1c4e7e2a65" testId="e039cfb5-3281-ed62-3438-16fb5139417e" testName="TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_ParallelDistinctKeys_LeavesOneCommittedTransition" computerName="WORKFLOW" duration="00:00:00.4559976" startTime="2026-09-05T13:31:21.8297553-05:00" endTime="2026-09-05T13:31:21.8299016-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb041289-341b-4ac7-b01e-6c1c4e7e2a65" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_FailureAfterRadicacionUpdate_RollsBackWorkflowRadicacionAuditAndIdempotency" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="16569f8d-b311-94b1-4ddf-48bc87fad0df">
+      <Execution id="6c886b24-4b89-4ecc-bc62-9e93a4d33ec4" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests" name="ExecuteAsync_FailureAfterRadicacionUpdate_RollsBackWorkflowRadicacionAuditAndIdempotency" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_CommitAndReplay_PersistsOneAtomicNormalTransition" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="40a4741d-edd5-6cea-aa80-2872ce177b6d">
+      <Execution id="62090bd4-2a0d-426d-a94f-f70663e1aa0d" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests" name="ExecuteAsync_CommitAndReplay_PersistsOneAtomicNormalTransition" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_ParallelDistinctKeys_LeavesOneCommittedTransition" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="e039cfb5-3281-ed62-3438-16fb5139417e">
+      <Execution id="eb041289-341b-4ac7-b01e-6c1c4e7e2a65" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests" name="ExecuteAsync_ParallelDistinctKeys_LeavesOneCommittedTransition" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="16569f8d-b311-94b1-4ddf-48bc87fad0df" executionId="6c886b24-4b89-4ecc-bc62-9e93a4d33ec4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="40a4741d-edd5-6cea-aa80-2872ce177b6d" executionId="62090bd4-2a0d-426d-a94f-f70663e1aa0d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e039cfb5-3281-ed62-3438-16fb5139417e" executionId="eb041289-341b-4ac7-b01e-6c1c4e7e2a65" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="3" executed="3" passed="3" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.10)&#xD;
+[xUnit.net 00:00:00.12]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.34]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.35]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[testcontainers.org 00:00:00.07] Connected to Docker:&#xD;
+  Host: npipe://./pipe/docker_engine&#xD;
+  Server Version: 28.5.1&#xD;
+  Kernel Version: 6.6.87.2-microsoft-standard-WSL2&#xD;
+  API Version: 1.51&#xD;
+  Operating System: Docker Desktop&#xD;
+  Total Memory: 7.58 GB&#xD;
+  Labels: &#xD;
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli&#xD;
+[testcontainers.org 00:00:00.29] Docker container 3dda48b657dc created&#xD;
+[testcontainers.org 00:00:00.35] Start Docker container 3dda48b657dc&#xD;
+[testcontainers.org 00:00:00.64] Wait for Docker container 3dda48b657dc to complete readiness checks&#xD;
+[testcontainers.org 00:00:00.65] Docker container 3dda48b657dc ready&#xD;
+[testcontainers.org 00:00:00.82] Docker container 84950b318583 created&#xD;
+[testcontainers.org 00:00:00.84] Start Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:01.16] Execute "mkdir /var/lib/mysql-files" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:01.17] Add file to tar archive: Content length: 46 byte(s), Target file: "/etc/mysql/my.cnf"&#xD;
+[testcontainers.org 00:00:01.18] Copy tar archive to container: Content length: 46 byte(s), Docker container: 84950b318583&#xD;
+[testcontainers.org 00:00:01.24] Wait for Docker container 84950b318583 to complete readiness checks&#xD;
+[testcontainers.org 00:00:01.25] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:02.35] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:03.43] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:04.56] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:05.66] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:06.75] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:07.84] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:08.92] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:10.00] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:11.07] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:12.15] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:13.24] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:14.33] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:15.43] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:16.50] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:17.59] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:18.67] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:19.75] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:19.84] Docker container 84950b318583 ready&#xD;
+[testcontainers.org 00:00:21.79] Delete Docker container 84950b318583&#xD;
+[testcontainers.org 00:00:22.75] Docker container 86378301a625 created&#xD;
+[testcontainers.org 00:00:22.76] Start Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:23.18] Execute "mkdir /var/lib/mysql-files" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:23.18] Add file to tar archive: Content length: 46 byte(s), Target file: "/etc/mysql/my.cnf"&#xD;
+[testcontainers.org 00:00:23.18] Copy tar archive to container: Content length: 46 byte(s), Docker container: 86378301a625&#xD;
+[testcontainers.org 00:00:23.26] Wait for Docker container 86378301a625 to complete readiness checks&#xD;
+[testcontainers.org 00:00:23.27] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:24.36] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:25.45] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:26.55] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:27.64] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:28.73] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:29.81] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:30.89] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:31.98] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:33.06] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:34.16] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:35.25] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:36.32] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:37.41] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:38.50] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:39.59] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:40.67] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:41.76] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:42.85] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:43.94] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:45.02] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:46.11] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:47.20] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:47.27] Docker container 86378301a625 ready&#xD;
+[testcontainers.org 00:00:47.82] Delete Docker container 86378301a625&#xD;
+[testcontainers.org 00:00:48.33] Docker container abc1610a123e created&#xD;
+[testcontainers.org 00:00:48.34] Start Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:48.56] Execute "mkdir /var/lib/mysql-files" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:48.56] Add file to tar archive: Content length: 46 byte(s), Target file: "/etc/mysql/my.cnf"&#xD;
+[testcontainers.org 00:00:48.56] Copy tar archive to container: Content length: 46 byte(s), Docker container: abc1610a123e&#xD;
+[testcontainers.org 00:00:48.63] Wait for Docker container abc1610a123e to complete readiness checks&#xD;
+[testcontainers.org 00:00:48.64] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:49.72] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:50.81] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:51.90] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:52.97] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:54.06] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:55.13] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:56.21] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:57.28] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:58.36] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:00:59.45] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:01:00.54] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:01:01.62] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:01:02.71] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:01:03.79] Execute "mysql scrum377_bootstrap --wait --silent --execute=SELECT 1;" at Docker container abc1610a123e&#xD;
+[testcontainers.org 00:01:03.86] Docker container abc1610a123e ready&#xD;
+[testcontainers.org 00:01:04.48] Delete Docker container abc1610a123e&#xD;
+[xUnit.net 00:01:05.38]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
