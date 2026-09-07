@@ -1,51 +1,38 @@
-# Repo Impact Plan Template
-
-Use this template at the start of each Jira ticket (`SCRUM-392`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+# Plan de impacto y sincronización multi-repo
 
 ## Ticket
 
-- Jira key: `SCRUM-392`
-- Summary: `LISTA-CONTEXTO-GLOBAL-RADICADO`
-- Coordinator change: `openspec/changes/scrum-392-lista-contexto-global-radicado/`
+- Jira: SCRUM-392
+- Resumen: LISTA-CONTEXTO-GLOBAL-RADICADO
+- Cambio coordinador: openspec/changes/scrum-392-lista-contexto-global-radicado/
 
-## Impact Matrix
+## Matriz de impacto final
 
-| Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
+| Repo | Impacta | Tipo | Motivo | opsxj:new | PR definitivo | opsxj:archive | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint autenticado, Swagger, errores y DI modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/209 | pending | merged |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato aditivo de contexto documental | done | https://github.com/miguelurueta/MiApp.DTOs/pull/154 | pending | in_review |
-| MiApp.Services | yes | implementation_required | resolvers, política CONSULTA y observabilidad sanitizada | done | https://github.com/miguelurueta/MiApp.Services/pull/270 | pending | merged |
-| MiApp.Repository | yes | implementation_required | lecturas parametrizadas con DapperCrudEngine y QueryOptions | done | https://github.com/miguelurueta/MiApp.Repository/pull/165 | pending | in_review |
-| MiApp.Models | yes | implementation_required | modelos internos y catálogo CONSULTA | done | https://github.com/miguelurueta/MiApp.Models/pull/120 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | endpoint, Swagger, errores y DI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/209 | pending | merged |
+| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas y documentación | done | https://github.com/miguelurueta/DocuArchiCore/pull/568 | pending | merged |
+| DocuArchiCore.Abstractions | no | no_code_change | sin cambios | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | sin cambios | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | yes | implementation_required | contratos aditivos | done | https://github.com/miguelurueta/MiApp.DTOs/pull/154 | pending | merged |
+| MiApp.Services | yes | implementation_required | orquestación, resolvers y listado | done | https://github.com/miguelurueta/MiApp.Services/pull/271 | pending | merged |
+| MiApp.Repository | yes | implementation_required | DapperCrud y compatibilidad legacy | done | https://github.com/miguelurueta/MiApp.Repository/pull/166 | pending | merged |
+| MiApp.Models | yes | implementation_required | modelos y catálogo central | done | https://github.com/miguelurueta/MiApp.Models/pull/121 | pending | merged |
 
-## Operating Rule
+## Resolución de dependencias
 
-Run `opsxj:new SCRUM-392` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+Schema version: 1.0  
+Fuente: verificación GitHub posterior a merges
 
-## Typical API Change Pattern
+| Repo | Purpose | Selection | Remote | SHA merge | PR | State | Reason |
+|---|---|---|---|---|---|---|---|
+| DocuArchi.Api | implementation | merged_change | https://github.com/miguelurueta/DocuArchi.Api.git | ebb0f64e3af0982c766427ece6a65fb2f4ac6159 | 209 | merged | SCRUM-392 definitivo |
+| MiApp.DTOs | implementation | merged_change | https://github.com/miguelurueta/MiApp.DTOs.git | 0e4e18f8534d42bb5199b3814acb0b64cb23a76a | 154 | merged | SCRUM-392 definitivo |
+| MiApp.Models | implementation | merged_change | https://github.com/miguelurueta/MiApp.Models.git | 12223789e2370ff94a67289b5756d0b8da45bc0f | 121 | merged | SCRUM-392 definitivo |
+| MiApp.Repository | implementation | merged_change | https://github.com/miguelurueta/MiApp.Repository.git | 54c3a68a47e2e5fd01b928248e1cbec2cc5e3a14 | 166 | merged | SCRUM-392 definitivo |
+| MiApp.Services | implementation | merged_change | https://github.com/miguelurueta/MiApp.Services.git | 9c15d0302b72e3a59865a34223256982270acb9e | 271 | merged | SCRUM-392 definitivo |
+| DocuArchiCore | coordination | merged_change | https://github.com/miguelurueta/DocuArchiCore.git | 38d4f6afd03fa8ab8711e4d6a78fe43f8b900f0a | 568 | merged | cierre documental y evidencia |
 
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+## Observación operativa
 
-## Dependency Resolution
-
-Schema version: 1.0
-Source: opsxj:orchestrate:new
-
-| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | 14cb957c9122bbad9b0533b6d8bdc5e42b5dd8d5 | n/a | merged | MERGED_BASELINE |
-| MiApp.DTOs | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.DTOs.git | c93c64bab66fe41e27963189a96e41ec800d7a87 | n/a | merged | MERGED_BASELINE |
-| MiApp.Models | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Models.git | 8e1f8a493238e2af116d352ebe24658bc12cc1cf | n/a | merged | MERGED_BASELINE |
-| MiApp.Repository | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | 54867d4d80f43f05312ae10af963856f170038bc | n/a | merged | MERGED_BASELINE |
-| MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | 913410d4f8b340c4687802913f567c5d47192a18 | n/a | merged | MERGED_BASELINE |
+El PR API #210 fue generado como duplicado por un intento de publish posterior al merge definitivo y no pertenece a la entrega aprobada. Debe permanecer cerrado. Las pruebas E2E reales se validan localmente y su evidencia documental no constituye un gate de CI.
