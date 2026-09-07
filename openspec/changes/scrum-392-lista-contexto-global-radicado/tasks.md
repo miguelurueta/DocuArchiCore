@@ -37,7 +37,7 @@
 
 ## 6. Pruebas
 
-- [ ] 6.1 Ejecutar build.
+- [x] 6.1 Ejecutar build. Evidencia: API #209, workflow multi-repo `34143980268`, build y tests remotos aprobados; builds locales de Services/API sin errores.
 - [x] 6.2 Ejecutar tests unitarios/focales. Evidencia: filtro `ContextoDocumentalRadicado`, 8/8 pruebas superadas.
 - [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON. Evidencia: camelCase explícito y envelope canónico verificados en el set focal.
 - [x] 6.4 Ejecutar DI tests si toca composicion. Evidencia: registros del servicio, ambos resolvers y repository verificados en el set focal.
