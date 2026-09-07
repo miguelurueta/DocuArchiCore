@@ -205,15 +205,15 @@
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "\u003cdefinir alcance\u003e",
+                      "reason":  "lecturas parametrizadas con DapperCrudEngine y QueryOptions",
                       "dependsOn":  [
                                         "MiApp.Models"
                                     ],
                       "branch":  "scrum-392-lista-contexto-global-radicado",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/165",
+                                 "number":  165,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -228,9 +228,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Models",
