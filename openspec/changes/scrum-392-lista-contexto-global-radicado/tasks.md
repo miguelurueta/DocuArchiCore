@@ -41,7 +41,7 @@
 - [x] 6.2 Ejecutar tests unitarios/focales. Evidencia: filtro `ContextoDocumentalRadicado`, 8/8 pruebas superadas.
 - [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON. Evidencia: camelCase explícito y envelope canónico verificados en el set focal.
 - [x] 6.4 Ejecutar DI tests si toca composicion. Evidencia: registros del servicio, ambos resolvers y repository verificados en el set focal.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
+- [x] 6.5 Inventario E2E ejecutado para `SCRUM-392 contexto documental radicado workflow permisos visor lista documentos`: 0 coberturas específicas. Se creó y ejecutó un runner live especializado reutilizando autenticación, `appsettings` y utilidades MySQL existentes. Evidencia real aprobada: Radicación 200, filtro de tipo 404, Workflow 200, mismatch 409, fuente inválida 400 y sin token 401; los radicados se persistieron únicamente como hashes. El flow genérico no expresa por sí solo conflictos 409, claims condicionales ni aislamiento CONSULTA. Carga/concurrencia no aplica al endpoint GET inicial.
 
 ## 7. Revision Arquitectonica Antes De Publish
 

@@ -20,6 +20,22 @@ namespace TramiteDiasVencimiento.Tests;
 
 public sealed class ContextoDocumentalRadicadoTests
 {
+    [Theory]
+    [InlineData("RADICADO")]
+    [InlineData("ENLASE")]
+    [InlineData("NUMERORADICA")]
+    [InlineData("RECIBOCAJA")]
+    public void CatalogoCampoRadicado_AceptaNombresV2YLegacyVerificados(string field)
+    {
+        Assert.True(ContextoDocumentalPolicyCatalog.IsAllowedRadicadoField(field));
+    }
+
+    [Fact]
+    public void CatalogoCampoRadicado_RechazaNombreNoControlado()
+    {
+        Assert.False(ContextoDocumentalPolicyCatalog.IsAllowedRadicadoField("OTRO_CAMPO"));
+    }
+
     [Fact]
     public async Task Service_InvocaUnicamenteResolverSeleccionado()
     {
