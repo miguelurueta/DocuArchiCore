@@ -30,10 +30,10 @@
 
 ## 5. Documentacion Tecnica
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 5.1 Documentación creada en `Docs/ListaDocumentosRadicado/ContextoDocumental/Core/SCRUM-392-lista-contexto-global-radicado/`.
+- [x] 5.2 Se revisó y enlazó la documentación existente del listado de documentos; el ajuste actual queda documentado en su componente de contexto.
+- [x] 5.3 Modelo de requerimientos, contratos API, documento frontend y cuatro diagramas Mermaid creados.
+- [x] 5.4 Funciones, parámetros, retornos, rutas, errores, pruebas, observabilidad y riesgos documentados. Evidencia: `docs-review` aprobado.
 
 ## 6. Pruebas
 
@@ -45,9 +45,9 @@
 
 ## 7. Revision Arquitectonica Antes De Publish
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.1 Revisión ejecutada contra `backend-architecture-review-skill-draft.md`.
+- [x] 7.2 Evidencia preparada para registrarse en `architecture-review.json` mediante commit exclusivo ligado al HEAD revisado.
+- [x] 7.3 Sin hallazgos bloqueantes; documentación corregida hasta obtener `PASS docs-review`.
 
 ## 8. Publicacion
 
