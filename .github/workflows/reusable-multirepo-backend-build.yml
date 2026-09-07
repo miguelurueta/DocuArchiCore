@@ -152,6 +152,12 @@ jobs:
         shell: pwsh
         run: npm.cmd --prefix Tools/jira-open test
 
+      - name: Install Node E2E dependencies
+        if: contains(steps.plan.outputs.profiles, 'e2e-node')
+        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
+        shell: pwsh
+        run: npm.cmd --prefix Tools/e2e-agent ci
+
       - name: Run Node E2E profile
         if: contains(steps.plan.outputs.profiles, 'e2e-node')
         working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
