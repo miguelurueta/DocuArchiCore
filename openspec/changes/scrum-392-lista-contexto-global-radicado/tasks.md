@@ -20,13 +20,13 @@
 
 ## 4. Implementacion Por Repo
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
+- [x] 4.1 Controller autenticado implementado en DocuArchi.Api con ruta canónica, claims confiables y contrato Swagger. Evidencia: PR #209.
 - [x] 4.2 DTOs implementados exclusivamente en `MiApp.DTOs/DTOs/GestorDocumental/ContextoDocumental/` con contrato JSON explícito.
 - [x] 4.3 Models y catálogos implementados exclusivamente en `MiApp.Models/Models/GestorDocumental/ContextoDocumental/`; CONSULTA se reconoce para auditoría y permanece excluido de eliminación.
 - [x] 4.4 Services/UseCases implementados en MiApp.Services mediante orquestador y resolvers explícitos, política CONSULTA y observabilidad sanitizada. Evidencia: PR #270; build sin errores.
 - [x] 4.5 Repository implementado exclusivamente en `MiApp.Repository` usando `IDapperCrudEngine + QueryOptions` para Radicación, Workflow, gabinete y campo documental.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.6 DI registrado dentro de `AddGestorDocumental`; `Program.cs` conserva únicamente la llamada modular existente.
+- [x] 4.7 Manejo de errores implementado con catálogo, descriptor, factory, `AppResponses<T>`, Code, UserMessage, requestId y respuesta pública sanitizada.
 
 ## 5. Documentacion Tecnica
 
@@ -38,9 +38,9 @@
 ## 6. Pruebas
 
 - [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
+- [x] 6.2 Ejecutar tests unitarios/focales. Evidencia: filtro `ContextoDocumentalRadicado`, 8/8 pruebas superadas.
+- [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON. Evidencia: camelCase explícito y envelope canónico verificados en el set focal.
+- [x] 6.4 Ejecutar DI tests si toca composicion. Evidencia: registros del servicio, ambos resolvers y repository verificados en el set focal.
 - [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
 
 ## 7. Revision Arquitectonica Antes De Publish

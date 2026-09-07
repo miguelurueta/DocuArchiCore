@@ -12,7 +12,7 @@ Use this template at the start of each Jira ticket (`SCRUM-392`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | endpoint autenticado, Swagger, errores y DI modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/209 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
