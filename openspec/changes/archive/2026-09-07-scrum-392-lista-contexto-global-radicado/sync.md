@@ -9,14 +9,14 @@
 
 | Repo | Impacta | Tipo | Motivo | opsxj:new | PR definitivo | opsxj:archive | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint, Swagger, errores y DI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/209 | pending | merged |
-| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas y documentación | done | https://github.com/miguelurueta/DocuArchiCore/pull/568 | pending | merged |
+| DocuArchi.Api | yes | implementation_required | endpoint, Swagger, errores y DI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/209 | done | archived |
+| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas y documentación | done | https://github.com/miguelurueta/DocuArchiCore/pull/568 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | sin cambios | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | sin cambios | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contratos aditivos | done | https://github.com/miguelurueta/MiApp.DTOs/pull/154 | pending | merged |
-| MiApp.Services | yes | implementation_required | orquestación, resolvers y listado | done | https://github.com/miguelurueta/MiApp.Services/pull/271 | pending | merged |
-| MiApp.Repository | yes | implementation_required | DapperCrud y MySQL legacy | done | https://github.com/miguelurueta/MiApp.Repository/pull/166 | pending | merged |
-| MiApp.Models | yes | implementation_required | modelos y catálogo | done | https://github.com/miguelurueta/MiApp.Models/pull/121 | pending | merged |
+| MiApp.DTOs | yes | implementation_required | contratos aditivos | done | https://github.com/miguelurueta/MiApp.DTOs/pull/154 | done | archived |
+| MiApp.Services | yes | implementation_required | orquestación, resolvers y listado | done | https://github.com/miguelurueta/MiApp.Services/pull/271 | done | archived |
+| MiApp.Repository | yes | implementation_required | DapperCrud y MySQL legacy | done | https://github.com/miguelurueta/MiApp.Repository/pull/166 | done | archived |
+| MiApp.Models | yes | implementation_required | modelos y catálogo | done | https://github.com/miguelurueta/MiApp.Models/pull/121 | done | archived |
 
 ## Evidencia de merges
 
