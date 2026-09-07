@@ -23,7 +23,7 @@
 - [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
 - [x] 4.2 DTOs implementados exclusivamente en `MiApp.DTOs/DTOs/GestorDocumental/ContextoDocumental/` con contrato JSON explícito.
 - [x] 4.3 Models y catálogos implementados exclusivamente en `MiApp.Models/Models/GestorDocumental/ContextoDocumental/`; CONSULTA se reconoce para auditoría y permanece excluido de eliminación.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
+- [x] 4.4 Services/UseCases implementados en MiApp.Services mediante orquestador y resolvers explícitos, política CONSULTA y observabilidad sanitizada. Evidencia: PR #270; build sin errores.
 - [x] 4.5 Repository implementado exclusivamente en `MiApp.Repository` usando `IDapperCrudEngine + QueryOptions` para Radicación, Workflow, gabinete y campo documental.
 - [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
 - [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
