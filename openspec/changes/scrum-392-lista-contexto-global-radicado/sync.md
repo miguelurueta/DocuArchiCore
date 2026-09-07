@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-392`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | contrato aditivo de contexto documental | done | https://github.com/miguelurueta/MiApp.DTOs/pull/154 | pending | in_review |
 | MiApp.Services | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
 | MiApp.Repository | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | modelos internos y catálogo CONSULTA | done | https://github.com/miguelurueta/MiApp.Models/pull/120 | pending | in_review |
 
 ## Operating Rule
 

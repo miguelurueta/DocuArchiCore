@@ -21,8 +21,8 @@
 ## 4. Implementacion Por Repo
 
 - [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
+- [x] 4.2 DTOs implementados exclusivamente en `MiApp.DTOs/DTOs/GestorDocumental/ContextoDocumental/` con contrato JSON explícito.
+- [x] 4.3 Models y catálogos implementados exclusivamente en `MiApp.Models/Models/GestorDocumental/ContextoDocumental/`; CONSULTA se reconoce para auditoría y permanece excluido de eliminación.
 - [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
 - [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
 - [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.

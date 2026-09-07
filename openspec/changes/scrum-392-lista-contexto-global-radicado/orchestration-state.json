@@ -12,7 +12,7 @@
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "\u003cdefinir alcance\u003e",
+                      "reason":  "endpoint, DI, autorización, errores y Swagger",
                       "dependsOn":  [
                                         "MiApp.DTOs",
                                         "MiApp.Services"
@@ -141,15 +141,15 @@
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "\u003cdefinir alcance\u003e",
+                      "reason":  "contrato aditivo de contexto documental",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-392-lista-contexto-global-radicado",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                   "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/154",
+                                   "number":  154,
+                                   "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -164,15 +164,15 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "\u003cdefinir alcance\u003e",
+                      "reason":  "resolutores, autorización y reglas de contexto",
                       "dependsOn":  [
                                         "MiApp.Models",
                                         "MiApp.DTOs",
@@ -236,15 +236,15 @@
                       "name":  "MiApp.Models",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "\u003cdefinir alcance\u003e",
+                      "reason":  "modelos internos y catálogo CONSULTA",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-392-lista-contexto-global-radicado",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                   "url":  "https://github.com/miguelurueta/MiApp.Models/pull/120",
+                                   "number":  120,
+                                   "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -259,9 +259,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   }
               ],
     "dependencyResolution":  {
