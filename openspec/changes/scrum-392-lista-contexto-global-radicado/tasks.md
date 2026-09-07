@@ -41,7 +41,7 @@
 - [x] 6.2 Ejecutar tests unitarios/focales. Evidencia: filtro `ContextoDocumentalRadicado`, 8/8 pruebas superadas.
 - [x] 6.3 Ejecutar contract tests si toca API/DTO/JSON. Evidencia: camelCase explícito y envelope canónico verificados en el set focal.
 - [x] 6.4 Ejecutar DI tests si toca composicion. Evidencia: registros del servicio, ambos resolvers y repository verificados en el set focal.
-- [x] 6.5 Inventario E2E ejecutado para `SCRUM-392 contexto documental radicado workflow permisos visor lista documentos`: 0 coberturas específicas. Se creó y ejecutó un runner live especializado reutilizando autenticación, `appsettings` y utilidades MySQL existentes. Evidencia real aprobada: Radicación 200, filtro de tipo 404, Workflow 200, mismatch 409, fuente inválida 400 y sin token 401; los radicados se persistieron únicamente como hashes. El flow genérico no expresa por sí solo conflictos 409, claims condicionales ni aislamiento CONSULTA. Carga/concurrencia no aplica al endpoint GET inicial.
+- [x] 6.5 Inventario E2E ejecutado para `SCRUM-392 contexto documental radicado workflow permisos visor lista documentos`: 0 coberturas específicas. Se creó y ejecutó un runner live especializado reutilizando autenticación, `appsettings` y utilidades MySQL existentes. Aprobación funcional real: el contexto de Radicación alimentó `ListaDocumentosRadicados/query`, que retornó HTTP 200, `success=true`, `rows=3` y `total=3`; además se verificaron Workflow 200, tipo no coincidente 404, mismatch 409, fuente inválida 400 y sin token 401. La prueba falla si la colección o el total son cero. Los radicados se persisten únicamente como hashes. Carga/concurrencia no aplica al endpoint GET inicial.
 
 ## 7. Revision Arquitectonica Antes De Publish
 

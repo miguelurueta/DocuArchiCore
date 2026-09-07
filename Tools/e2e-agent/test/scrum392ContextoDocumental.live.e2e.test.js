@@ -125,6 +125,30 @@ async function callContext(config, client, token, radicado, parameters) {
   });
 }
 
+async function callDocumentList(config, client, token, context) {
+  return client.request({
+    method: 'POST',
+    url: joinUrl(config.baseUrl, '/api/GestorDocumental/Documentos/ListaDocumentosRadicados/query'),
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' },
+    data: {
+      ColumnMode: 2, SearchType: 1, SortField: 'ID', SortDir: 'ASC', Page: 1, PageSize: 25,
+      StructuredFilters: [], IncludeConfig: false, EnablePagination: true, ViewMode: 'flatDocuments',
+      TableId: 'InboxListaDocumentosRadicado', NombreGabinete: context.gabinete,
+      CampoRadicado: context.campo, Radicado: context.radicado,
+      DocumentRelationScope: 'documentsOnly', SourceModule: 'CONSULTA'
+    }
+  });
+}
+
+function documentListResult(response) {
+  const data = response.data?.data ?? response.data?.Data;
+  const meta = response.data?.meta ?? response.data?.Meta;
+  return {
+    rows: data?.rows ?? data?.Rows ?? [],
+    total: meta?.total ?? meta?.Total ?? data?.totalRecords ?? data?.TotalRecords ?? 0
+  };
+}
+
 function errorCode(response) {
   const errors = response.data?.errors ?? response.data?.Errors ?? [];
   return errors[0]?.code ?? errors[0]?.Code;
@@ -162,7 +186,12 @@ function summarize(name, response, radicado) {
   };
 }
 
-test('SCRUM-392 E2E live contexto documental Radicación y Workflow', {
+function summarizeDocumentList(response, radicado) {
+  const result = documentListResult(response);
+  return { ...summarize('lista-documentos-real', response, radicado), rowCount: result.rows.length, total: result.total };
+}
+
+test('SCRUM-392 E2E live contexto y lista real de documentos por radicado', {
   skip: RUN_LIVE ? false : 'set RUN_SCRUM392_CONTEXT_LIVE_E2E=1 para ejecutar contra API y MySQL reales'
 }, async () => {
   assert.ok(process.env.E2E_USER && process.env.E2E_PASSWORD, 'E2E_USER y E2E_PASSWORD son obligatorios');
@@ -183,29 +212,46 @@ test('SCRUM-392 E2E live contexto documental Radicación y Workflow', {
 
   let radicacion;
   let radicacionOk;
+  let documentListOk;
   const discardedStatuses = {};
   for (const candidate of candidates) {
     const response = await callContext(config, client, auth.token, candidate.radicado,
       { sourceModule: 'CONSULTA', resolutionSource: 'RADICACION', tipo: candidate.tipo });
     if (response.statusCode === 200 && response.data?.success === true) {
-      radicacionOk = response;
-      radicacion = {
+      const resolved = {
         ...candidate,
         gabinete: response.data.data.nombreGabinete,
         campo: response.data.data.campoRadicado
       };
-      break;
+      const listResponse = await callDocumentList(config, client, auth.token, resolved);
+      const listResult = documentListResult(listResponse);
+      if (listResponse.statusCode === 200 && listResponse.data?.success === true && listResult.rows.length > 0 && listResult.total > 0) {
+        radicacionOk = response;
+        radicacion = resolved;
+        documentListOk = listResponse;
+        break;
+      }
+      const listRejection = `LIST:${listResponse.statusCode}:${errorCode(listResponse) || listResponse.data?.message || 'EMPTY'}`;
+      discardedStatuses[listRejection] = (discardedStatuses[listRejection] || 0) + 1;
+      continue;
     }
     const rejection = `${response.statusCode}:${errorCode(response) || 'NO_CODE'}`;
     discardedStatuses[rejection] = (discardedStatuses[rejection] || 0) + 1;
   }
-  if (!(radicacion && radicacionOk)) {
+  if (!(radicacion && radicacionOk && documentListOk)) {
     const configuredFields = rows(documentConnection,
       'SELECT CAST(CAMPO AS CHAR), COUNT(*) FROM detalle_gabienete WHERE CAMPO_RADICADO=1 GROUP BY CAST(CAMPO AS CHAR)');
-    assert.fail(`al menos un candidato real debe resolver; estados descartados=${JSON.stringify(discardedStatuses)}; campos configurados=${JSON.stringify(configuredFields)}`);
+    assert.fail(`al menos un candidato real debe resolver y traer documentos; estados descartados=${JSON.stringify(discardedStatuses)}; campos configurados=${JSON.stringify(configuredFields)}`);
   }
   assertSuccess(radicacionOk, radicacion, radicacion.tipo);
   checks.push(summarize('radicacion-real', radicacionOk, radicacion.radicado));
+  const documentList = documentListResult(documentListOk);
+  assert.ok(documentList.rows.length > 0, 'la lista real debe contener al menos un documento');
+  assert.ok(documentList.total > 0, 'el total real de documentos debe ser mayor que cero');
+  if (process.env.PRINT_SCRUM392_DOCUMENT_LIST === '1') {
+    console.log('SCRUM392_DOCUMENT_LIST=' + JSON.stringify(documentListOk.data?.data ?? documentListOk.data?.Data, null, 2));
+  }
+  checks.push(summarizeDocumentList(documentListOk, radicacion.radicado));
 
   const wrongType = radicacion.tipo === 'entrante' ? 'saliente' : 'entrante';
   const filtered = await callContext(config, client, auth.token, radicacion.radicado,
@@ -245,5 +291,5 @@ test('SCRUM-392 E2E live contexto documental Radicación y Workflow', {
   const outDir = path.resolve(__dirname, '..', 'reports', 'scrum-392-contexto-documental-live');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify(evidence, null, 2));
-  assert.equal(checks.length, 6);
+  assert.equal(checks.length, 7);
 });
