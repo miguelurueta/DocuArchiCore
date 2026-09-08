@@ -1,46 +1,43 @@
 {
-  "skill": "backend-architecture-review",
-  "reviewedAtUtc": "2026-06-20T16:11:20.4580981Z",
-  "commitSha": "c4ae19ce3f8a7538beeea76ad7ebd80ceaef5113",
-  "status": "passed",
-  "requiredE2E": false,
-  "e2eEvidence": "",
-  "summary": "SCRUM-241 documentation expansion reviewed after technical changes document update. No blocking findings.",
-  "findings": [],
-  "checks": [
-    {
-      "name": "orchestrate_publish",
-      "status": "passed",
-      "evidence": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-241 -NonInteractive -ForceIncompleteTasks completed successfully before the documentation expansion."
-    },
-    {
-      "name": "documentation_scope",
-      "status": "passed",
-      "evidence": "02-Cambios-Tecnicos.md now includes implementation route, operational description, role, return details, technical implementation detail, scope, and covered phase."
-    },
-    {
-      "name": "openspec_strict",
-      "status": "passed",
-      "evidence": "openspec.cmd validate scrum-241-dapper-repositorio-email-service --strict passed."
-    },
-    {
-      "name": "repository_layer_scope",
-      "status": "passed",
-      "evidence": "Documentation preserves SCRUM-241 scope as Repository Layer only and confirms controller, service, worker, queue producer, providers, webhooks, DDL and migrations remain out of scope."
-    },
-    {
-      "name": "dapper_crud_engine_only",
-      "status": "passed",
-      "evidence": "New Email repository uses IDapperCrudEngine and QueryOptions. No direct Dapper or manual SQL found in Repositorio/Email."
-    },
-    {
-      "name": "di_modular",
-      "status": "passed",
-      "evidence": "Program.cs only calls AddEmailDispatchEngine; granular wiring is in EmailServiceCollectionExtensions."
-    }
-  ],
-  "residualRisk": [
-    "DapperCrudEngine does not expose CancellationToken-aware methods; repository validates cancellation before invoking the engine.",
-    "No focal unit test project exists for Email Repository/DI in the current workspace."
-  ]
+    "skill":  "backend-architecture-review",
+    "reviewedAtUtc":  "2026-09-08T23:58:42.5257139Z",
+    "commitSha":  "033de62e598ccd497873706a881aaca241c7d39c",
+    "status":  "passed",
+    "requiredE2E":  false,
+    "e2eEvidence":  "No HTTP/worker/provider endpoint in scope. Real Service -\u003e Repository -\u003e DapperCrudEngine -\u003e MySQL integration covers atomic persistence.",
+    "summary":  "SCRUM-241: revision posterior a integracion de main; registro atomico, DI y nueve FK de catalogos. CI remoto se verifica por separado antes de merge.",
+    "findings":  [
+
+                 ],
+    "checks":  [
+                   {
+                       "status":  "passed",
+                       "evidence":  "29/29 on SDK 10.0.302, MySQL 8.0.45; TRX email-mysql-test-ab6d81226bc24735a4424efa2b2bc43a/results/email-mysql.trx. Concurrency, rollback, replay, nine FK rejection/cascade/restrict assertions.",
+                       "name":  "mysql_integration"
+                   },
+                   {
+                       "status":  "passed",
+                       "evidence":  "Build PASS; ApiValidation PASS; 0 errors; hygiene/guard/doctor advisory warnings.",
+                       "name":  "workspace_reconstruct"
+                   },
+                   {
+                       "status":  "passed",
+                       "evidence":  "SQL confined to DapperCrudEngine; repository composes QueryOptions; service validates and coordinates replay; modular DI.",
+                       "name":  "persistence_boundary"
+                   },
+                   {
+                       "status":  "passed",
+                       "evidence":  "Preserved IDapperCrudTransactionalEngine and partial engine extension; preserved main module registrations and AddEmailDispatchEngine.",
+                       "name":  "conflict_resolution"
+                   },
+                   {
+                       "status":  "passed",
+                       "evidence":  "Nine catalog FK documented and tested in disposable schema. No deployed database mutation.",
+                       "name":  "ddl_scope"
+                   }
+               ],
+    "residualRisk":  [
+                         "Existing test dependency SSH.NET NU1903.",
+                         "No verification of a deployed database or external mail delivery."
+                     ]
 }

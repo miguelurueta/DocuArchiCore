@@ -98,3 +98,5 @@ La instancia temporal se apaga al finalizar. La prueba demuestra atomicidad de p
 La suite MySQL se ejecuto nuevamente sobre las diez tablas Email extraidas del DDL canonico actualizado. Resultado: 29 pruebas aprobadas, cero fallidas y cero omitidas; se ampliaron las aserciones de integracion para las nueve FK de proveedor/tipo: rechazo de referencias inexistentes, ON DELETE RESTRICT y ON UPDATE CASCADE. Se mantienen las verificaciones de concurrencia, rollback y reintentos.
 TRX: C:/Users/Melissa Urueta/AppData/Local/Temp/email-mysql-test-b4ef7410ca584eec82fbd85937d65aed/results/email-mysql.trx.
 El cambio de DDL es documental y de fixtures desechables, no una migracion ejecutada sobre una base desplegada. El flujo Service -> Repository -> Engine -> MySQL se valida con integracion real; E2E HTTP/proveedor no aplica porque no existe endpoint ni envio externo en este alcance.
+
+Integracion de main: SDK 10.0.302; suite 29/29 (TRX email-mysql-test-ab6d81226bc24735a4424efa2b2bc43a/results/email-mysql.trx). Reconstruccion: Build PASS, ApiValidation PASS, 0 errores; advertencias advisory de hygiene/guard/doctor. El perfil invalido inicial se resolvio al integrar main.
