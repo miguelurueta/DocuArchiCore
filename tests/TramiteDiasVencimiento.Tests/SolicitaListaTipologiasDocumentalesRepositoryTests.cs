@@ -9,6 +9,27 @@ namespace TramiteDiasVencimiento.Tests;
 public sealed class SolicitaListaTipologiasDocumentalesRepositoryTests
 {
     [Fact]
+    public async Task SolicitaPoliticaGlobalAsync_UsaQueryOptionsParametrizado()
+    {
+        var engine = new Mock<IDapperCrudEngine>();
+        QueryOptions? captured = null;
+        engine.Setup(e => e.GetAllAsync<SolicitaListaTipologiasDocumentalesRepository.ConfiguracionTipologiaGlobalRow>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(o => captured = o)
+            .ReturnsAsync(new QueryResult<SolicitaListaTipologiasDocumentalesRepository.ConfiguracionTipologiaGlobalRow>
+            {
+                Success = true,
+                Data = [new SolicitaListaTipologiasDocumentalesRepository.ConfiguracionTipologiaGlobalRow { RequiereTipologia = 1 }]
+            });
+        var repository = new SolicitaListaTipologiasDocumentalesRepository(engine.Object, Mock.Of<ILogger<SolicitaListaTipologiasDocumentalesRepository>>());
+
+        var result = await repository.SolicitaPoliticaGlobalAsync(9, false, "DA", "req-1");
+
+        Assert.True(result);
+        Assert.Equal("RA_DIG_CONFIG_DIGITALIZACION", captured!.TableName);
+        Assert.Equal(9L, captured.Filters["tipo_doc_saliente_id_Tip_Doc_Saliente"]);
+        Assert.Equal(1, captured.Limit);
+    }
+    [Fact]
     public async Task SolicitaIdRutaWorkflowPorTareaAsync_ConstruyeQueryOptionsEsperado()
     {
         var engine = new Mock<IDapperCrudEngine>();

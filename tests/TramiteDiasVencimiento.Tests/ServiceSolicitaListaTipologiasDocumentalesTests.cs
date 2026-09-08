@@ -202,6 +202,52 @@ public sealed class ServiceSolicitaListaTipologiasDocumentalesTests
         Assert.DoesNotContain("SELECT", result.message, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact]
+    public async Task SolicitaListaTipologiasDocumentalesV2Async_ConsolidaPoliticaObligatorioYUnico()
+    {
+        var repository = new Mock<ISolicitaListaTipologiasDocumentalesRepository>();
+        repository.Setup(r => r.SolicitaDetallePorTramiteAsync(4, true, "DA", "req-1"))
+            .ReturnsAsync([
+                new TipologiaDocumentalDto { Id = 101, Descripcion = "Identidad", Obligatorio = true },
+                new TipologiaDocumentalDto { Id = 101, Descripcion = "Identidad", Unico = true }
+            ]);
+        repository.Setup(r => r.SolicitaPoliticaGlobalAsync(4, true, "DA", "req-1")).ReturnsAsync(true);
+        var service = BuildService(repository.Object);
+
+        var result = await service.SolicitaListaTipologiasDocumentalesV2Async(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "RADICACION", IdTipoTramite = 4, TipoPlantillaTramite = "RADICACION ENTRANTE", VersionContrato = 2
+            }, "DA", "req-1");
+
+        Assert.True(result.success);
+        Assert.True(result.data.RequiereTipologia);
+        Assert.Equal("RA_DIG_CONFIG_DIGITALIZACION", result.data.FuenteConfiguracion);
+        var item = Assert.Single(result.data.Tipologias);
+        Assert.True(item.Obligatorio);
+        Assert.True(item.Unico);
+        Assert.Equal(101, item.Id);
+    }
+
+    [Fact]
+    public async Task SolicitaListaTipologiasDocumentalesV2Async_ContextoTrd_NoInventaReglas()
+    {
+        var repository = new Mock<ISolicitaListaTipologiasDocumentalesRepository>();
+        repository.Setup(r => r.SolicitaPorSerieAsync(10, "DA", "req-1"))
+            .ReturnsAsync([new ResponseDropdownDto { Id = 20, Descripcion = "Acta" }]);
+        var service = BuildService(repository.Object);
+
+        var result = await service.SolicitaListaTipologiasDocumentalesV2Async(
+            new SolicitaListaTipologiasDocumentalesRequest { Contexto = "TRD_SERIE", IdSerie = 10, VersionContrato = 2 },
+            "DA", "req-1");
+
+        Assert.True(result.success);
+        Assert.False(result.data.RequiereTipologia);
+        Assert.Equal("NO_APLICA_AL_CONTEXTO", result.data.FuenteConfiguracion);
+        Assert.False(Assert.Single(result.data.Tipologias).Obligatorio);
+        repository.Verify(r => r.SolicitaPoliticaGlobalAsync(It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+    }
+
     private static ServiceSolicitaListaTipologiasDocumentales BuildService(
         ISolicitaListaTipologiasDocumentalesRepository repository,
         IContextoTipologiaResolverService? resolver = null)
