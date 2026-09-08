@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "dc1a23278ccd413a8636616a48e7cd47",
+    "issueKey":  "SCRUM-393",
+    "changeName":  "scrum-393-implementacion-tipologia-obligatoria",
+    "capturedAtUtc":  "2026-09-08T04:48:02.4612098Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-09-08T02:54:50.4515840Z",
+                                    "completedAtUtc":  "2026-09-08T04:48:02.4612098Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-09-08T02:54:50.4515840Z",
+                                       "completedAtUtc":  "2026-09-08T04:48:02.4612098Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-09-08T04:48:02.4612098Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-09-08T04:48:02.4612098Z",
+                                    "completedAtUtc":  "2026-09-08T04:48:02.4612098Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-09-08T04:47:16.6164602Z",
+                                   "completedAtUtc":  "2026-09-08T04:48:02.4612098Z",
+                                   "durationMs":  45845,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
