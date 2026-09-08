@@ -1,0 +1,71 @@
+{
+    "schemaVersion":  1,
+    "catalogVersion":  "2026.06.07",
+    "solution":  "DocuArchiCore.sln",
+    "coordinator":  {
+                        "repo":  "DocuArchiCore",
+                        "remote":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                        "sha":  "fe6d70e27769309a3cccbc7652903c744b882876",
+                        "snapshotKind":  "functional_commit",
+                        "source":  {
+                                       "selection":  "approved_integration_branch",
+                                       "branch":  "scrum-241-dapper-repositorio-email-service"
+                                   }
+                    },
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                             "sha":  "85627022619985d72d281e1cf66cf24e6ad44b8d",
+                             "source":  {
+                                            "selection":  "approved_integration_branch",
+                                            "branch":  "scrum-241-dapper-repositorio-email-service"
+                                        }
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "remote":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                             "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                             "sha":  "314770605da16eccbefcecd293eeaa6dcfb52712",
+                             "source":  {
+                                            "selection":  "approved_integration_branch",
+                                            "branch":  "scrum-241-dapper-repositorio-email-service"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Models.git",
+                             "sha":  "a7ec6417de489ca88f2fe3810b5a349c21bd0225",
+                             "source":  {
+                                            "selection":  "approved_integration_branch",
+                                            "branch":  "scrum-241-dapper-repositorio-email-service"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                             "sha":  "b764570c99106c682b0b568b6924521e7fcafe3f",
+                             "source":  {
+                                            "selection":  "approved_integration_branch",
+                                            "branch":  "scrum-241-dapper-repositorio-email-service"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                             "sha":  "4713bbd8b755deac7043e12371f5d3891f55f161",
+                             "source":  {
+                                            "selection":  "approved_integration_branch",
+                                            "branch":  "scrum-241-dapper-repositorio-email-service"
+                                        }
+                         }
+                     ]
+}
