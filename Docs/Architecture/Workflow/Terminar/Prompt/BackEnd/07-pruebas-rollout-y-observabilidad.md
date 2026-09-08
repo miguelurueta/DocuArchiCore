@@ -119,7 +119,7 @@ Criterios mínimos para avanzar:
 
 ## DOCUMENTACION TECNICA
 
-Antes de documentar, ubicar documentación existente de Workflow/Terminar y actualizar documentación existente sobre pruebas, observabilidad, rollout o feature flags; si no se encuentra, solicitar ruta al usuario antes de crear documentación paralela. Mantener la documentación en `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`; para este cambio, `Docs/Workflow/Terminar/Core/SCRUM-000-terminar-tarea-workflow/`.
+Antes de documentar, ubicar documentación existente de Workflow/Terminar y actualizar documentación existente sobre pruebas, observabilidad, rollout o feature flags; si no se encuentra, solicitar ruta al usuario antes de crear documentación paralela. Mantener la documentación en `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`; para este cambio, `Docs/Workflow/Terminar/Core/SCRUM-377-motor-transaccion-atomica-terminar-tarea/`.
 
 Incluir o actualizar `01-Resumen.md`, `02-Cambios-Tecnicos.md`, `03-Funciones.md`, `04-Contratos.md`, `05-Pruebas.md`, `06-Observabilidad.md` y `09-Riesgos-Y-Compatibilidad.md`. Para cualquier ajuste del límite HTTP, agregar `05-Contratos-Api.md`, `06-Documento-Tecnico-Frontend.md` y diagramas `Diagramas/01-Casos-De-Uso.md`, `Diagramas/02-Secuencia.md`, `Diagramas/03-Estados.md`, `Diagramas/04-Clases.md`.
 

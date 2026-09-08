@@ -1,8 +1,12 @@
 using DocuArchi.Api.Infrastructure.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using MiApp.Repository.DataAccess;
+using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.Repository.Repositorio.Workflow.Terminar;
+using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using MiApp.Services.Service.Workflow.Terminar;
+using Moq;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
@@ -13,7 +17,15 @@ public sealed class WorkflowTerminarDependencyInjectionTests
     public void AddWorkflowTerminar_RegistraContratosModulares()
     {
         var services = new ServiceCollection();
-        services.AddWorkflowTerminar(new ConfigurationBuilder().Build());
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["DbEngine"] = "mysql" })
+            .Build();
+        services.AddSingleton<IConfiguration>(configuration);
+        services.AddScoped<IDbConnectionFactory>(_ => new Mock<IDbConnectionFactory>().Object);
+        services.AddScoped<IDapperCrudEngine>(_ => new Mock<IDapperCrudEngine>().Object);
+        services.AddScoped<IDapperCrudTransactionalEngine>(_ => new Mock<IDapperCrudTransactionalEngine>().Object);
+        services.AddScoped<ICurrentUserService>(_ => new Mock<ICurrentUserService>().Object);
+        services.AddWorkflowTerminar(configuration);
         Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(ITransitionConnectorRepository)
             && descriptor.ImplementationType == typeof(TransitionConnectorRepository)
             && descriptor.Lifetime == ServiceLifetime.Scoped);
@@ -23,5 +35,63 @@ public sealed class WorkflowTerminarDependencyInjectionTests
         Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(ITransitionRuleValidator)
             && descriptor.ImplementationType == typeof(TransitionRuleValidator)
             && descriptor.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowActivityMetadataRepository)
+            && descriptor.ImplementationType == typeof(WorkflowActivityMetadataRepository));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowActivityDestinationPolicyResolver)
+            && descriptor.ImplementationType == typeof(WorkflowActivityDestinationPolicyResolver));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowDocumentRequirementEvaluator)
+            && descriptor.ImplementationType == typeof(WorkflowDocumentRequirementEvaluator));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowRadicacionPreparationRepository)
+            && descriptor.ImplementationType == typeof(WorkflowRadicacionPreparationRepository));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowSuccessorDestinationRepository)
+            && descriptor.ImplementationType == typeof(WorkflowSuccessorDestinationRepository));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowSuccessorDestinationResolver)
+            && descriptor.ImplementationType == typeof(WorkflowSuccessorDestinationResolver));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowTerminationPreparationTaskRepository)
+            && descriptor.ImplementationType == typeof(WorkflowTerminationPreparationTaskRepository));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowTerminationPreparationResolver)
+            && descriptor.ImplementationType == typeof(WorkflowTerminationPreparationResolver));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowAtomicTopologyGate)
+            && descriptor.ImplementationType == typeof(WorkflowAtomicTopologyGate));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowDatabaseDialect)
+            && descriptor.ImplementationType == typeof(MySqlWorkflowDatabaseDialect));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowTransitionUnitOfWork)
+            && descriptor.ImplementationType == typeof(MySqlWorkflowTransitionUnitOfWork));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(ICompleteWorkflowTaskService)
+            && descriptor.ImplementationType == typeof(CompleteWorkflowTaskService));
+
+        using var provider = services.BuildServiceProvider(new ServiceProviderOptions
+        {
+            ValidateScopes = true,
+            ValidateOnBuild = true
+        });
+        using var scope = provider.CreateScope();
+
+        Assert.IsType<CompleteWorkflowTaskService>(scope.ServiceProvider.GetRequiredService<ICompleteWorkflowTaskService>());
+        Assert.IsType<WorkflowAtomicTopologyGate>(scope.ServiceProvider.GetRequiredService<IWorkflowAtomicTopologyGate>());
+        Assert.IsType<MySqlWorkflowTransitionUnitOfWork>(scope.ServiceProvider.GetRequiredService<IWorkflowTransitionUnitOfWork>());
+        Assert.IsType<DapperCrudWorkflowIdempotencyStore>(scope.ServiceProvider.GetRequiredService<IWorkflowIdempotencyStore>());
+        Assert.IsType<DapperCrudWorkflowTaskTransitionStore>(scope.ServiceProvider.GetRequiredService<IWorkflowTaskTransitionStore>());
+        Assert.IsType<DapperCrudWorkflowSuccessorTaskStore>(scope.ServiceProvider.GetRequiredService<IWorkflowSuccessorTaskStore>());
+        Assert.IsType<DapperCrudWorkflowRadicacionTransitionStore>(scope.ServiceProvider.GetRequiredService<IWorkflowRadicacionTransitionStore>());
+        Assert.IsType<DapperCrudWorkflowTerminationAuditStore>(scope.ServiceProvider.GetRequiredService<IWorkflowTerminationAuditStore>());
+        Assert.IsType<WorkflowDocumentRequirementEvaluator>(scope.ServiceProvider.GetRequiredService<IWorkflowDocumentRequirementEvaluator>());
+        Assert.IsType<WorkflowRadicacionPreparationRepository>(scope.ServiceProvider.GetRequiredService<IWorkflowRadicacionPreparationRepository>());
+        Assert.IsType<WorkflowTerminationPreparationResolver>(scope.ServiceProvider.GetRequiredService<IWorkflowTerminationPreparationResolver>());
+        Assert.IsType<MySqlWorkflowDatabaseDialect>(scope.ServiceProvider.GetRequiredService<IWorkflowDatabaseDialect>());
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("postgresql")]
+    public void AddWorkflowTerminar_RejectsMissingOrUnsupportedEngine(string? engine)
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["DbEngine"] = engine })
+            .Build();
+
+        Assert.Throws<InvalidOperationException>(() =>
+            new ServiceCollection().AddWorkflowTerminar(configuration));
     }
 }

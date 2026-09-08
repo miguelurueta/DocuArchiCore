@@ -1,0 +1,2 @@
+-- DDL generada desde MySQL 5.1; revisar antes de ejecutar
+IF SCHEMA_ID(N'da') IS NULL EXEC('CREATE SCHEMA [da]'); IF OBJECT_ID(N'da.system_plantilla_consecutivo_radicado',N'U') IS NULL CREATE TABLE [da].[system_plantilla_consecutivo_radicado] ([id_consecutivo_radicado] INT IDENTITY(1,1) NOT NULL ,[Consecutivo_Rad] NVARCHAR(120)  NOT NULL ,[Consecutivo_CodBarra] NVARCHAR(120)  NOT NULL ,[fecha_registro] DATETIME2  NOT NULL ,[anualidad] NVARCHAR(4)  NOT NULL , CONSTRAINT [PK_system_plantilla_consecutivo_radicado] PRIMARY KEY ([id_consecutivo_radicado] ));

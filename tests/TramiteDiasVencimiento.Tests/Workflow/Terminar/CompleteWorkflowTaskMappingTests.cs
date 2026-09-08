@@ -1,0 +1,59 @@
+using AutoMapper;
+using Microsoft.Extensions.Logging.Abstractions;
+using MiApp.DTOs.DTOs.Workflow.Terminar;
+using MiApp.Models.Models.Workflow.Terminar;
+using MiApp.Services.Service.Mapping;
+using MiApp.Services.Service.Mapping.Workflow.Terminar;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
+
+public sealed class CompleteWorkflowTaskMappingTests
+{
+    [Fact]
+    public void Profile_MapsApprovedRequestAndResponseWithoutClientControlledServerFields()
+    {
+        var configuration = new MapperConfiguration(
+            options => options.AddProfile<AutoMapperProfile>(),
+            NullLoggerFactory.Instance);
+        var mapper = configuration.CreateMapper();
+        var key = new WorkflowIdempotencyKey(501, 71, WorkflowTransitionOperation.Normal, "mapping-key");
+        var hash = new WorkflowPayloadHash(new string('b', 64));
+
+        var command = mapper.Map<CompleteWorkflowTaskCommand>(
+            new CompleteWorkflowTaskRequestDto(901, 44),
+            options =>
+            {
+                options.Items[WorkflowTerminationMappingContextKeys.TaskId] = 501L;
+                options.Items[WorkflowTerminationMappingContextKeys.WorkflowUserId] = 71;
+                options.Items[WorkflowTerminationMappingContextKeys.IdempotencyKey] = key;
+                options.Items[WorkflowTerminationMappingContextKeys.PayloadHash] = hash;
+            });
+        var response = mapper.Map<CompleteWorkflowTaskResponseDto>(
+            new CompleteWorkflowTaskResult(501, 777, true, WorkflowTransitionConsistencyMode.AtomicRequired, 111));
+
+        Assert.Equal(501, command.TaskId);
+        Assert.Equal(71, command.WorkflowUserId);
+        Assert.Equal(44, command.ConnectorId);
+        Assert.Equal(key, command.IdempotencyKey);
+        Assert.Equal(hash, command.PayloadHash);
+        Assert.Equal(501, response.IdTareaCerrada);
+        Assert.Equal(777, response.IdTareaSucesora);
+        Assert.True(response.RadicacionActualizada);
+        Assert.Equal(WorkflowTransitionConsistencyDto.AtomicRequired, response.ModoConsistencia);
+        Assert.Equal(111, response.IdAuditoria);
+    }
+
+    [Fact]
+    public void Profile_RejectsMissingServerBoundMappingItems()
+    {
+        var mapper = new MapperConfiguration(
+            options => options.AddProfile<AutoMapperProfile>(),
+            NullLoggerFactory.Instance).CreateMapper();
+
+        var exception = Assert.Throws<InvalidOperationException>(() =>
+            mapper.Map<CompleteWorkflowTaskCommand>(new CompleteWorkflowTaskRequestDto(901, 44)));
+
+        Assert.Contains("workflowTermination.taskId", exception.Message, StringComparison.Ordinal);
+    }
+}
