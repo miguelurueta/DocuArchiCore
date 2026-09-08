@@ -1,8 +1,22 @@
 # Modelo de requerimientos
 
+## Objetivo funcional
+
+Entregar al consumidor las reglas preventivas de tipología configuradas por trámite, sin trasladar lógica legacy al frontend.
+
 Actores: frontend de carga documental, consumidor legado, API autenticada y administrador de configuracion.
 
 Precondiciones: JWT valido con `defaulalias`; contexto e identificadores validos. Postcondicion: respuesta trazable por `requestId`, sin IDs internos.
+
+## Postcondiciones
+
+- V1 conserva exactamente su forma histórica.
+- V2 devuelve política, procedencia y lista consolidada.
+- Una falla no filtra información técnica.
+
+## Flujo principal
+
+Controller valida identidad; service valida y resuelve contexto; repository consulta reglas parametrizadas; service agrupa y construye AppResponses; controller asigna HTTP.
 
 Reglas:
 

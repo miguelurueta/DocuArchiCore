@@ -7,3 +7,7 @@ Repos impactados: `DocuArchi.Api`, `MiApp.DTOs`, `MiApp.Services`, `MiApp.Reposi
 La compatibilidad es opt-in: sin `versionContrato` se conserva `data: []`; con `versionContrato=2`, `data` es `TipologiasDocumentalesResponseDto`. No se modifica almacenamiento ni la validacion de terminacion Workflow.
 
 Fuentes: `RA_DIG_CONFIG_DIGITALIZACION.OBLIGA_LISTA_CHEQUEO`, `ra_dig_tipos_docum_lista_chequeo.OBLIGATORIO` y `UNICO`.
+
+## Endpoint
+
+`GET /api/gestor-documental/tipologias-documentales`; autenticado, misma ruta física y HTTP de SCRUM-303/304/309.
