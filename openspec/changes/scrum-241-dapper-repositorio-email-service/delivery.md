@@ -2,6 +2,10 @@
 
 ## Estado
 
+Cierre documental local revisado el 2026-09-07. La publicacion, revision arquitectonica ligada a commit y estados PR consignados abajo son evidencia historica de la fase inicial; no acreditan publicacion ni aprobacion de la ampliacion del servicio o de este cierre.
+
+Se alinearon propuesta, especificacion, dependencias (incluido MiApp.Services), arquitectura, tareas y documentacion operativa con el registro atomico ya existente. Se revisaron consumidores sin encontrar llamadas individuales de produccion que migrar. La suite en MySQL 8.0.45 temporal paso 29/29 sin omisiones y la API compilo sin errores. Evidencia reproducible y TRX en `Docs/EmailDispatch/SCRUMCORE-EMAIL-02/05-Pruebas.md`.
+
 - OpenSpec change: `scrum-241-dapper-repositorio-email-service`
 - Estado OpenSpec: validado con `openspec.cmd validate scrum-241-dapper-repositorio-email-service --strict`
 - Progreso funcional: implementacion, documentacion, build y revision arquitectonica completadas
@@ -37,6 +41,12 @@
 - `MiApp.Repository/Repositorio/Email/IRepositorioCorreo.cs`
 - `MiApp.Repository/Repositorio/Email/RepositorioCorreo.cs`
 - `MiApp.Repository/Repositorio/Email/RepositorioCorreoHealthCheck.cs`
+- `MiApp.Repository/Repositorio/Email/RepositorioCorreo.Transactions.cs`
+- `MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Transactions.cs`
+
+### MiApp.Services
+
+- `MiApp.Services/Service/Email/ServicioCorreo.cs` (incluye IServicioCorreo)
 
 ### DocuArchi.Api
 
@@ -69,9 +79,9 @@
 ## Confirmaciones
 
 - No se agrego controller/API.
-- No se agrego service/use case.
+- Se agrego ServicioCorreo mediante la ampliacion autorizada: registro atomico e idempotente, sin entrega externa.
 - No se agrego worker, queue, webhook, Azure ACS ni Certimail.
-- No se crearon, alteraron ni eliminaron tablas.
+- No se modificaron tablas desplegadas. Los fixtures de integracion crean y alteran exclusivamente el esquema desechable.
 - No se modificaron contratos globales `AppResponses<T>`, `AppError`, `AppMeta`, `ErrorCatalog`, `ErrorDescriptor` ni `ErrorResponseFactory`.
 - El repository usa `DapperCrudEngine` + `QueryOptions`.
 - No hay SQL manual en el repository nuevo.
@@ -79,6 +89,8 @@
 
 ## Riesgos Residuales
 
-- `DapperCrudEngine` no expone sobrecargas con `CancellationToken`; el repository valida cancelacion antes de invocar el engine, pero la cancelacion durante IO requiere extension del engine.
-- No existe proyecto de pruebas focal para Email Repository/DI; la validacion automatizada queda cubierta por build, busquedas de cumplimiento, revision DI y OpenSpec strict.
+- La cancelacion durante IO sigue limitada en metodos historicos; InsertRelatedAtomicAsync ya propaga el token a comandos y commit, con rollback no cancelable.
+- La suite focal EmailRepository.Tests cubre servicio, repositorio, contratos, DI e integracion MySQL. Persiste NU1903 en SSH.NET transitivo de pruebas; su actualizacion requiere seguimiento separado.
+- Base desplegada no identificada ni verificada: comprobar InnoDB/UNIQUE antes del despliegue. El motor verifica estas condiciones antes de cada registro atomico; el health check de proveedor no las certifica.
+- Pendientes de entrega externa: verificar publicacion de la ampliacion en todos los repos afectados, revision arquitectonica vigente y full reconstruct antes de integracion final. Este cierre no archiva OpenSpec ni cambia Jira.
 - `opsxj:orchestrate:publish` no es un cmdlet directo de PowerShell; debe invocarse mediante `npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- <ISSUE>`.

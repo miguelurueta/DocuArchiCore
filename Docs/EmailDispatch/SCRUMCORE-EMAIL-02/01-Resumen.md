@@ -2,7 +2,7 @@
 
 ## Alcance
 
-SCRUM-241 implementa la capa Repository del Email Dispatch Engine. El cambio principal queda en `MiApp.Repository/Repositorio/Email/` y agrega la DI modular en `DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs`.
+SCRUM-241 implementa la capa Repository y, mediante la ampliacion autorizada, el servicio de registro atomico del Email Dispatch Engine. `IServicioCorreo.RegistrarEnvioAsync` valida la solicitud, recupera el envio original en reintentos y registra outbox e idempotencia en una sola transaccion. La DI modular queda en `DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs`.
 
 No se implementa API, controller, worker, envio real de correo, Azure ACS, Certimail, webhook, queue producer, ni cambios de tablas.
 
@@ -12,11 +12,16 @@ No se implementa API, controller, worker, envio real de correo, Azure ACS, Certi
 |---|---|
 | Interface repository | `MiApp.Repository/Repositorio/Email/IRepositorioCorreo.cs` |
 | Implementacion repository | `MiApp.Repository/Repositorio/Email/RepositorioCorreo.cs` |
+| Registro atomico repository | `MiApp.Repository/Repositorio/Email/RepositorioCorreo.Transactions.cs` |
+| Transaccion del motor | `MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Transactions.cs` |
+| Servicio y contrato | `MiApp.Services/Service/Email/ServicioCorreo.cs` |
 | Health check repository | `MiApp.Repository/Repositorio/Email/RepositorioCorreoHealthCheck.cs` |
 | DI modular API | `DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs` |
 | Llamada de alto nivel | `DocuArchi.Api/Program.cs` |
 
 ## PRs Relacionados
+
+Referencias historicas de la fase inicial; no acreditan publicacion de la ampliacion ni de este cierre local. La matriz de impacto vigente esta en `openspec/changes/scrum-241-dapper-repositorio-email-service/sync.md`.
 
 | Repo | PR |
 |---|---|

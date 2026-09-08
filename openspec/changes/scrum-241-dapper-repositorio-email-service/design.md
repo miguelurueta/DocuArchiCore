@@ -24,17 +24,17 @@ PROMPT ARQUITECTÓNICO — Ticket BE SCRUMCORE-EMAIL-02 — Crear RepositorioCor
 
 ## Scope Alignment
 
-- SCRUM-241 / SCRUMCORE-EMAIL-02 implementa la capa Repository del Email Dispatch Engine.
+- SCRUM-241 / SCRUMCORE-EMAIL-02 implementa la capa Repository y el servicio de registro atomico del Email Dispatch Engine conforme a la ampliacion autorizada.
 - El repositorio principal de implementacion es `MiApp.Repository/Repositorio/Email/`.
 - El alcance incluye la alineacion de modelos `MiApp.Models/Models/Email/` contra el DDL canonico documentado en `Docs/DataModel/StorageEngine-Tables.md`, por instruccion explicita posterior del usuario.
 - El registro DI modular aplica en `DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs`.
 - `Program.cs` solo puede invocar una llamada de alto nivel como `builder.Services.AddEmailDispatchEngine(builder.Configuration)`.
 - No se implementan controller/API, worker, queue producer, Azure ACS, Certimail, webhooks ni envio real de correos en este ticket.
-- No se crean, alteran ni borran tablas; el DDL/seed queda solo como referencia documental en `Docs/DataModel/StorageEngine-Tables.md`.
+- No se crean, alteran ni borran tablas de ambientes desplegados. El DDL/seed de tests se ejecuta exclusivamente en una base desechable para validar constraints y rollback.
 - No se permite SQL manual, SQL concatenado, SQL interpolado, `QueryAsync`, `ExecuteAsync`, `connection.Query`, `connection.Execute` ni Dapper directo fuera de `DapperCrudEngine`.
 - Si `DapperCrudEngine` no soporta escrituras, transacciones, UnitOfWork o CancellationToken, se documenta deuda tecnica critica y no se reemplaza por SQL manual.
 - La documentacion tecnica canonica del ticket debe quedar en `Docs/EmailDispatch/SCRUMCORE-EMAIL-02/`.
-- La estructura enterprise equivalente para tooling queda trazada como `Docs/EmailDispatch/Core/SCRUM-241-repositorio-correo/`.
+- La ruta documental existente es `Docs/EmailDispatch/SCRUMCORE-EMAIL-02/`; no existe un paquete duplicado bajo `Docs/EmailDispatch/Core/`.
 - Las referencias de contratos DTO se mantienen en `MiApp.DTOs/DTOs/Email/Core/`, `MiApp.DTOs/DTOs/Email/Queue/`, `MiApp.DTOs/DTOs/Email/Dlq/`, `MiApp.DTOs/DTOs/Email/Webhook/` y `MiApp.DTOs/DTOs/Email/Evidencia/`.
 
 ## PR Composition Strategy
@@ -48,7 +48,7 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: DocuArchiCore PR #375 after MiApp.Repository and DocuArchi.Api PRs are merged
+Final integration: DocuArchiCore despues de integrar Models, DTOs, Repository, Services y DI API. PR #375 es referencia historica; este cierre local no verifica su estado remoto ni acredita publicacion de la ampliacion.
 
 Full reconstruct policy: final_pr_only
 
@@ -57,6 +57,15 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.Models | implementation | repo_build | none | build |
-| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | build + repository focal tests |
-| 3 | DocuArchi.Api | implementation | repo_build | MiApp.Repository | build + DI tests |
-| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, DocuArchi.Api | OpenSpec validate + full reconstruct evidence |
+| 2 | MiApp.DTOs | contract compatibility | repo_build | contratos Email base | contract tests |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models, MiApp.DTOs (AppResponses existente) | build + repository focal tests |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository | service + MySQL integration tests |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.Repository, MiApp.Services | build + DI tests |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | OpenSpec validate + full reconstruct evidence |
+
+## Ampliacion autorizada: servicio y atomicidad
+El usuario autoriza implementar servicio de registro, transaccion conjunta, respuesta de reintento y verificacion de esquema. Se agrega IServicioCorreo/ServicioCorreo en MiApp.Services/Service/Email y DI modular en DocuArchi.Api. No se agrega proveedor externo ni endpoint HTTP.
+
+La escritura usa InsertRelatedAtomicAsync del motor con QueryOptions: outbox primero, idempotencia referenciada despues, commit conjunto. Cualquier fallo revierte ambos; el perdedor de una carrera lee el envio ganador fuera de la transaccion. La primera solicitud ganadora define los datos de una clave permanente; los reintentos devuelven identificador, correlacion y estado originales.
+
+El motor verifica en la conexion real que ambas tablas sean InnoDB y exista indice UNIQUE de una sola columna completa sobre idempotency_key. Un esquema incompatible bloquea la escritura. Las consultas Email solicitan proyeccion de atributos Column en el motor, sin SQL manual en repositorio.
