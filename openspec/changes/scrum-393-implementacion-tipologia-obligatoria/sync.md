@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-393`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | contrato HTTP V2 opt-in | done | pending | pending | in_progress |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | request y response V2 | done | pending | pending | in_progress |
+| MiApp.Services | yes | implementation_required | reglas, consolidacion y observabilidad V2 | done | pending | pending | in_progress |
+| MiApp.Repository | yes | implementation_required | politica y banderas con DapperCrud | done | pending | pending | in_progress |
+| MiApp.Models | no | no_code_change | no se requiere entidad persistente nueva | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 

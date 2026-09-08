@@ -92,16 +92,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: DocuArchiCore
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/573
 
-Full reconstruct policy: required before publish
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | compatible | build | none | DTO V2 camelCase |
-| 2 | MiApp.Repository | compatible | build + focal | MiApp.DTOs | DapperCrud + QueryOptions |
-| 3 | MiApp.Services | compatible | build + focal | DTOs, Repository | reglas y sanitizacion |
-| 4 | DocuArchi.Api | compatible | contract + E2E | anteriores | V1 preservado |
-| 5 | DocuArchiCore | integration | OpenSpec/docs/tests | todos | architecture review |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO V2 camelCase |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | DapperCrud + QueryOptions |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | reglas y sanitizacion |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | V1 preservado y Swagger |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | build, pruebas, E2E, docs y review |
