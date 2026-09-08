@@ -1,0 +1,276 @@
+{
+  "success": true,
+  "data": {
+    "nodos": [
+      {
+        "id": "nivel:100",
+        "tipo": "nivel",
+        "padreId": null,
+        "nombre": "Expedientes",
+        "orden": 1,
+        "profundidad": 0,
+        "nivel": {
+          "idNivel": 100,
+          "esCompartido": false,
+          "propietario": {
+            "id": 45,
+            "nombre": "Maria Rodriguez",
+            "cargo": "Coordinadora de Gestion Documental"
+          }
+        },
+        "expediente": null,
+        "permisos": {
+          "consultar": true,
+          "crearNivel": true,
+          "crearExpediente": true,
+          "cargarDocumento": false,
+          "editar": true,
+          "eliminar": false,
+          "mover": true
+        }
+      },
+      {
+        "id": "nivel:110",
+        "tipo": "nivel",
+        "padreId": "nivel:100",
+        "nombre": "Contratacion",
+        "orden": 1,
+        "profundidad": 1,
+        "nivel": {
+          "idNivel": 110,
+          "esCompartido": false,
+          "propietario": {
+            "id": 45,
+            "nombre": "Maria Rodriguez",
+            "cargo": "Coordinadora de Gestion Documental"
+          }
+        },
+        "expediente": null,
+        "permisos": {
+          "consultar": true,
+          "crearNivel": true,
+          "crearExpediente": true,
+          "cargarDocumento": false,
+          "editar": true,
+          "eliminar": true,
+          "mover": true
+        }
+      },
+      {
+        "id": "expediente:8501",
+        "tipo": "expediente",
+        "padreId": "nivel:110",
+        "nombre": "Contrato de prestacion de servicios 045-2026",
+        "orden": 1,
+        "profundidad": 2,
+        "nivel": null,
+        "expediente": {
+          "idExpediente": 8501,
+          "idRelacionNivel": 32001,
+          "codigo": "CONT-045-2026",
+          "serie": "CONTRATOS",
+          "subserie": "Contratos de prestacion de servicios",
+          "estado": "abierto"
+        },
+        "permisos": {
+          "consultar": true,
+          "crearNivel": false,
+          "crearExpediente": false,
+          "cargarDocumento": true,
+          "editar": true,
+          "eliminar": true,
+          "mover": true
+        }
+      },
+      {
+        "id": "expediente:8502",
+        "tipo": "expediente",
+        "padreId": "nivel:110",
+        "nombre": "Contrato de suministro 012-2026",
+        "orden": 2,
+        "profundidad": 2,
+        "nivel": null,
+        "expediente": {
+          "idExpediente": 8502,
+          "idRelacionNivel": 32002,
+          "codigo": "SUM-012-2026",
+          "serie": "CONTRATOS",
+          "subserie": "Contratos de suministro",
+          "estado": "cerrado"
+        },
+        "permisos": {
+          "consultar": true,
+          "crearNivel": false,
+          "crearExpediente": false,
+          "cargarDocumento": false,
+          "editar": false,
+          "eliminar": false,
+          "mover": false
+        }
+      },
+      {
+        "id": "nivel:120",
+        "tipo": "nivel",
+        "padreId": "nivel:100",
+        "nombre": "Talento Humano",
+        "orden": 2,
+        "profundidad": 1,
+        "nivel": {
+          "idNivel": 120,
+          "esCompartido": false,
+          "propietario": {
+            "id": 45,
+            "nombre": "Maria Rodriguez",
+            "cargo": "Coordinadora de Gestion Documental"
+          }
+        },
+        "expediente": null,
+        "permisos": {
+          "consultar": true,
+          "crearNivel": true,
+          "crearExpediente": true,
+          "cargarDocumento": false,
+          "editar": true,
+          "eliminar": true,
+          "mover": true
+        }
+      },
+      {
+        "id": "nivel:121",
+        "tipo": "nivel",
+        "padreId": "nivel:120",
+        "nombre": "Historias laborales",
+        "orden": 1,
+        "profundidad": 2,
+        "nivel": {
+          "idNivel": 121,
+          "esCompartido": false,
+          "propietario": {
+            "id": 45,
+            "nombre": "Maria Rodriguez",
+            "cargo": "Coordinadora de Gestion Documental"
+          }
+        },
+        "expediente": null,
+        "permisos": {
+          "consultar": true,
+          "crearNivel": true,
+          "crearExpediente": true,
+          "cargarDocumento": false,
+          "editar": true,
+          "eliminar": true,
+          "mover": true
+        }
+      },
+      {
+        "id": "expediente:9104",
+        "tipo": "expediente",
+        "padreId": "nivel:121",
+        "nombre": "Historia laboral - Ana Torres",
+        "orden": 1,
+        "profundidad": 3,
+        "nivel": null,
+        "expediente": {
+          "idExpediente": 9104,
+          "idRelacionNivel": 32115,
+          "codigo": "HL-1032456789",
+          "serie": "HISTORIAS LABORALES",
+          "subserie": null,
+          "estado": "abierto"
+        },
+        "permisos": {
+          "consultar": true,
+          "crearNivel": false,
+          "crearExpediente": false,
+          "cargarDocumento": true,
+          "editar": true,
+          "eliminar": false,
+          "mover": true
+        }
+      },
+      {
+        "id": "nivel:130",
+        "tipo": "nivel",
+        "padreId": "nivel:100",
+        "nombre": "Planeacion - sin expedientes",
+        "orden": 3,
+        "profundidad": 1,
+        "nivel": {
+          "idNivel": 130,
+          "esCompartido": false,
+          "propietario": {
+            "id": 45,
+            "nombre": "Maria Rodriguez",
+            "cargo": "Coordinadora de Gestion Documental"
+          }
+        },
+        "expediente": null,
+        "permisos": {
+          "consultar": true,
+          "crearNivel": true,
+          "crearExpediente": true,
+          "cargarDocumento": false,
+          "editar": true,
+          "eliminar": true,
+          "mover": true
+        }
+      },
+      {
+        "id": "nivel:300",
+        "tipo": "nivel",
+        "padreId": null,
+        "nombre": "Archivo Juridico compartido",
+        "orden": 2,
+        "profundidad": 0,
+        "nivel": {
+          "idNivel": 300,
+          "esCompartido": true,
+          "propietario": {
+            "id": 81,
+            "nombre": "Carlos Perez",
+            "cargo": "Jefe Juridico"
+          }
+        },
+        "expediente": null,
+        "permisos": {
+          "consultar": true,
+          "crearNivel": false,
+          "crearExpediente": false,
+          "cargarDocumento": false,
+          "editar": false,
+          "eliminar": false,
+          "mover": false
+        }
+      },
+      {
+        "id": "expediente:12001",
+        "tipo": "expediente",
+        "padreId": "nivel:300",
+        "nombre": "Proceso judicial 2026-00128",
+        "orden": 1,
+        "profundidad": 1,
+        "nivel": null,
+        "expediente": {
+          "idExpediente": 12001,
+          "idRelacionNivel": 41001,
+          "codigo": "PJ-2026-00128",
+          "serie": "PROCESOS JUDICIALES",
+          "subserie": "Procesos administrativos",
+          "estado": "abierto"
+        },
+        "permisos": {
+          "consultar": true,
+          "crearNivel": false,
+          "crearExpediente": false,
+          "cargarDocumento": false,
+          "editar": false,
+          "eliminar": false,
+          "mover": false
+        }
+      }
+    ],
+    "totalNiveles": 6,
+    "totalExpedientes": 4
+  },
+  "errors": []
+}
