@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-393-implementacion-tipologia-obligatoria",
+  "issueKey": "SCRUM-393",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-08T03:49:32.7036452Z",
+  "reviewedBy": "Codex",
+  "commitSha": "69d9dc302f36d9ffcc05f57373ce8433c6cb1235",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/GestorDocumental/TipologiasDocumentales/Core/SCRUM-393-obligatoriedad-tipologias-documentales/Evidencias/e2e-real.json",
+  "summary": {
+    "architecture": "Actualizacion compatible del GET existente: V1 permanece por defecto y V2 es opt-in; Controller delega, Service resuelve y consolida, Repository usa DapperCrudEngine y QueryOptions.",
+    "scope": "API, DTOs, Services, Repository, pruebas y documentacion; sin cambios en Models, Program.cs, almacenamiento documental ni terminacion Workflow.",
+    "validation": "Build correcto, 44/44 pruebas focales, docs-review y OpenSpec strict pasan.",
+    "e2e": "E2E local real paso con login/API/DB para RADICACION, WORKFLOW, PRODUCCION, TRD_SERIE, TRD_SUBSERIE y MIGRACION; contrato legado preservado."
+  },
+  "satelliteCommits": {
+    "DocuArchi.Api": "9625727a72050e6636d4d3e58817ed87d91101be",
+    "MiApp.DTOs": "082a9451c26c24d241445151ae6c8502dfb4405f",
+    "MiApp.Services": "17c79e157f3c950f68450b2adf0aa0a787817c75",
+    "MiApp.Repository": "806ff7a406791c9fe4176e3f9a5ba583e1bea91a"
+  },
+  "checks": [
+    { "name": "Architecture boundaries", "status": "passed", "evidence": "No SQL/repository in controller; no SQL in service; no EF; no Program.cs or storage changes." },
+    { "name": "DapperCrudEngine + QueryOptions", "status": "passed", "evidence": "Repository tests inspect parameterized filters and real E2E exercises both queries." },
+    { "name": "Build and focal tests", "status": "passed", "evidence": "dotnet test focal: 44/44; build: 0 errors." },
+    { "name": "Contract compatibility and all contexts", "status": "passed", "evidence": "E2E compara V1/V2 y obtiene datos reales en los seis contextos soportados." },
+    { "name": "Documentation review", "status": "passed", "evidence": "opsxj.ps1 docs-review returned PASS." },
+    { "name": "OpenSpec strict", "status": "passed", "evidence": "openspec.cmd validate scrum-393-implementacion-tipologia-obligatoria --strict." }
+  ],
+  "notes": [
+    "MySQL 5.1/8 compatible projection avoids COALESCE in RawSelect because the current engine parser splits function commas.",
+    "Errors remain AppResponses with catalog/factory, requestId and sanitization.",
+    "No internal checklist ID is exposed."
+  ]
+}

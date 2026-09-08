@@ -9,6 +9,10 @@ const { joinUrl } = require('../src/utils');
 
 const RUN_LIVE = process.env.RUN_SCRUM393_LIVE_E2E === '1';
 const MAX_TRAMITE = Number(process.env.SCRUM393_MAX_TRAMITE || 500);
+const MAX_TAREA_WF = Number(process.env.SCRUM393_MAX_TAREA_WF || 5000);
+const MAX_EXPEDIENTE = Number(process.env.SCRUM393_MAX_EXPEDIENTE || 1000);
+const MAX_SERIE = Number(process.env.SCRUM393_MAX_SERIE || 500);
+const MAX_SUBSERIE = Number(process.env.SCRUM393_MAX_SUBSERIE || 1000);
 
 function config() {
   const value = loadConfig(process.env.E2E_CONFIG || path.resolve(__dirname, '..', 'config.local.json'));
@@ -41,6 +45,42 @@ function assertV2(payload) {
   assert.equal(JSON.stringify(payload).includes('ID_TIPO_DOCUMENTAL_CHEQUEO'), false);
 }
 
+function v2Data(payload) {
+  return payload?.data ?? payload?.Data;
+}
+
+function v2Rows(payload) {
+  const data = v2Data(payload);
+  return data?.tipologias ?? data?.Tipologias ?? [];
+}
+
+async function findFirstV2(client, baseUrl, token, context, parameter, max, extra = {}) {
+  const attempts = [];
+  for (let value = 1; value <= max; value += 1) {
+    const query = { contexto: context, [parameter]: value, versionContrato: 2, ...extra };
+    const response = await get(client, baseUrl, token, query);
+    const rows = v2Rows(response.data);
+    attempts.push({ value, statusCode: response.statusCode, rows: rows.length });
+    if (response.statusCode === 200 && (response.data?.success ?? response.data?.Success) === true && rows.length > 0) {
+      assertV2(response.data);
+      return { context, parameter, value, query, response, data: v2Data(response.data), rows };
+    }
+  }
+  assert.fail(`${context} debe traer datos reales buscando ${parameter}=1..${max}. Últimos intentos: ${JSON.stringify(attempts.slice(-10))}`);
+}
+
+function evidenceOf(result) {
+  return {
+    contexto: result.context,
+    query: result.query,
+    statusCode: result.response.statusCode,
+    rows: result.rows.length,
+    requiereTipologia: result.data.requiereTipologia ?? result.data.RequiereTipologia,
+    fuenteConfiguracion: result.data.fuenteConfiguracion ?? result.data.FuenteConfiguracion,
+    tipologias: result.rows
+  };
+}
+
 test('SCRUM-393 E2E real conserva legado y retorna reglas V2', { skip: RUN_LIVE ? false : 'set RUN_SCRUM393_LIVE_E2E=1' }, async () => {
   const cfg = config();
   const client = createHttpClient(cfg);
@@ -67,10 +107,24 @@ test('SCRUM-393 E2E real conserva legado y retorna reglas V2', { skip: RUN_LIVE 
   const tipologias = v2Data.tipologias ?? v2Data.Tipologias;
   assert.ok(Array.isArray(legacyData), 'contrato sin versionContrato debe permanecer como arreglo');
   assertV2(match.v2.data);
+  const workflow = await findFirstV2(client, cfg.baseUrl, auth.token, 'WORKFLOW', 'idTareaWf', MAX_TAREA_WF);
+  const produccion = await findFirstV2(client, cfg.baseUrl, auth.token, 'PRODUCCION', 'idExpediente', MAX_EXPEDIENTE);
+  const serie = await findFirstV2(client, cfg.baseUrl, auth.token, 'TRD_SERIE', 'idSerie', MAX_SERIE);
+  const subserie = await findFirstV2(client, cfg.baseUrl, auth.token, 'TRD_SUBSERIE', 'idSubSerie', MAX_SUBSERIE);
+  const migracion = await findFirstV2(client, cfg.baseUrl, auth.token, 'MIGRACION', 'idSubSerie', subserie.value);
+  for (const result of [produccion, serie, subserie, migracion]) {
+    assert.equal(result.data.requiereTipologia ?? result.data.RequiereTipologia, false, `${result.context} no debe inventar política`);
+    assert.equal(result.data.fuenteConfiguracion ?? result.data.FuenteConfiguracion, 'NO_APLICA_AL_CONTEXTO');
+    for (const item of result.rows) {
+      assert.equal(item.obligatorio ?? item.Obligatorio, false);
+      assert.equal(item.unico ?? item.Unico, false);
+    }
+  }
   const evidence = {
     status: 'passed', baseUrl: cfg.baseUrl, idTipoTramite: match.idTipoTramite,
     legacy: { statusCode: match.legacy.statusCode, rows: legacyData.length },
-    v2: { statusCode: match.v2.statusCode, requiereTipologia: v2Data.requiereTipologia ?? v2Data.RequiereTipologia, fuenteConfiguracion: v2Data.fuenteConfiguracion ?? v2Data.FuenteConfiguracion, rows: tipologias.length, tipologias }
+    v2: { statusCode: match.v2.statusCode, requiereTipologia: v2Data.requiereTipologia ?? v2Data.RequiereTipologia, fuenteConfiguracion: v2Data.fuenteConfiguracion ?? v2Data.FuenteConfiguracion, rows: tipologias.length, tipologias },
+    contextos: [evidenceOf(workflow), evidenceOf(produccion), evidenceOf(serie), evidenceOf(subserie), evidenceOf(migracion)]
   };
   const dir = path.resolve(__dirname, '..', 'reports', 'scrum-393-tipologias-obligatorias-live');
   fs.mkdirSync(dir, { recursive: true });

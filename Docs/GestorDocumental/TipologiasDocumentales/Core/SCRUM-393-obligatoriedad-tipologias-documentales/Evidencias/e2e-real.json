@@ -13,5 +13,45 @@
       { "id": 85, "descripcion": "Derecho De Petición", "obligatorio": true, "unico": true },
       { "id": 86, "descripcion": "Respuesta", "obligatorio": false, "unico": false }
     ]
-  }
+  },
+  "contextos": [
+    {
+      "contexto": "WORKFLOW", "idTareaWf": 156, "statusCode": 200,
+      "requiereTipologia": true, "fuenteConfiguracion": "RA_DIG_CONFIG_DIGITALIZACION", "rows": 2,
+      "tipologias": [
+        { "id": 85, "descripcion": "Derecho De Petición", "obligatorio": true, "unico": true },
+        { "id": 86, "descripcion": "Respuesta", "obligatorio": false, "unico": false }
+      ]
+    },
+    {
+      "contexto": "PRODUCCION", "idExpediente": 2, "statusCode": 200,
+      "requiereTipologia": false, "fuenteConfiguracion": "NO_APLICA_AL_CONTEXTO", "rows": 9,
+      "tipologias": [
+        { "id": 48, "descripcion": "Causación", "obligatorio": false, "unico": false },
+        { "id": 46, "descripcion": "Certificación Bancaria", "obligatorio": false, "unico": false },
+        { "id": 43, "descripcion": "Comprobante De Egreso", "obligatorio": false, "unico": false },
+        { "id": 60, "descripcion": "Correspondencia", "obligatorio": false, "unico": false },
+        { "id": 45, "descripcion": "Cuenta De Cobro", "obligatorio": false, "unico": false },
+        { "id": 44, "descripcion": "Factura", "obligatorio": false, "unico": false },
+        { "id": 74, "descripcion": "Radicado", "obligatorio": false, "unico": false },
+        { "id": 47, "descripcion": "Registro Único Tributario", "obligatorio": false, "unico": false },
+        { "id": 77, "descripcion": "Rotulo Radicado", "obligatorio": false, "unico": false }
+      ]
+    },
+    {
+      "contexto": "TRD_SERIE", "idSerie": 5, "statusCode": 200,
+      "requiereTipologia": false, "fuenteConfiguracion": "NO_APLICA_AL_CONTEXTO", "rows": 1,
+      "tipologias": [{ "id": 49, "descripcion": "Documento Extremo", "obligatorio": false, "unico": false }]
+    },
+    {
+      "contexto": "TRD_SUBSERIE", "idSubSerie": 1, "statusCode": 200,
+      "requiereTipologia": false, "fuenteConfiguracion": "NO_APLICA_AL_CONTEXTO", "rows": 1,
+      "tipologias": [{ "id": 53, "descripcion": "Actas De Cómite De Archivo", "obligatorio": false, "unico": false }]
+    },
+    {
+      "contexto": "MIGRACION", "idSubSerie": 1, "statusCode": 200,
+      "requiereTipologia": false, "fuenteConfiguracion": "NO_APLICA_AL_CONTEXTO", "rows": 1,
+      "tipologias": [{ "id": 53, "descripcion": "Actas De Cómite De Archivo", "obligatorio": false, "unico": false }]
+    }
+  ]
 }
