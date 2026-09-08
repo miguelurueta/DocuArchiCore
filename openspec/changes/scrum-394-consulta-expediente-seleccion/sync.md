@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-394`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | cuatro controllers y composicion DI | completed | pending | pending | implemented |
+| DocuArchi.Api | yes | implementation_required | correccion administrativa: cuatro controllers y composicion DI previstos por el alcance original | done | https://github.com/miguelurueta/DocuArchi.Api/pull/213 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/156 | pending | in_review |
-| MiApp.Services | yes | implementation_required | caso de uso, validaciones y errores | completed | pending | pending | implemented |
-| MiApp.Repository | yes | implementation_required | consultas DapperCrudEngine sobre expediente_archivo | completed | pending | pending | implemented |
-| MiApp.Models | yes | traceability_only | modelo existente reutilizado, sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | correccion administrativa: contratos publicos normalizados previstos por el alcance original | pending | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | correccion administrativa: caso de uso y validaciones previstos por el alcance original | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | correccion administrativa: consultas DapperCrudEngine previstas por el alcance original | pending | n/a | pending | todo |
+| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
 
