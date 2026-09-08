@@ -227,9 +227,9 @@
                   },
                   {
                       "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "no se requiere entidad persistente nueva",
                       "dependsOn":  [
 
                                     ],
@@ -252,9 +252,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
                   }
               ],
     "dependencyResolution":  {
