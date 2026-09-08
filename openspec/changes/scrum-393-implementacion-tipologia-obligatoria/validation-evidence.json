@@ -1,0 +1,45 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-08-12T16:50:14Z",
+    "generatedAtUtc":  "2026-09-08T04:31:15Z",
+    "updatedAtUtc":  "2026-09-08T04:31:15Z",
+    "issueKey":  "SCRUM-393",
+    "changeName":  "scrum-393-implementacion-tipologia-obligatoria",
+    "commitSha":  "7920555d0e27b174ea30ed691741c98068da7f83",
+    "source":  "SCRUM-393 real API E2E six contexts",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "workspace_guard",
+                       "scope":  "changed_only",
+                       "status":  "PASS",
+                       "source":  "git diff/documentation and architecture review",
+                       "generatedAtUtc":  "2026-09-08T04:31:00Z",
+                       "commitSha":  "7920555d0e27b174ea30ed691741c98068da7f83"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "SCRUM-393 build 0 errors",
+                       "generatedAtUtc":  "2026-09-08T04:31:05Z",
+                       "commitSha":  "7920555d0e27b174ea30ed691741c98068da7f83"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "SCRUM-393 full reconstruct validation",
+                       "generatedAtUtc":  "2026-09-08T04:31:10Z",
+                       "commitSha":  "7920555d0e27b174ea30ed691741c98068da7f83"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "SCRUM-393 real API E2E six contexts",
+                       "generatedAtUtc":  "2026-09-08T04:31:15Z",
+                       "commitSha":  "7920555d0e27b174ea30ed691741c98068da7f83"
+                   }
+               ]
+}
