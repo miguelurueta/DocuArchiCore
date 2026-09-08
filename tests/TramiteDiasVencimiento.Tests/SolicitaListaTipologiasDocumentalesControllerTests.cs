@@ -27,7 +27,7 @@ public sealed class SolicitaListaTipologiasDocumentalesControllerTests
 
         var result = await controller.Get(new SolicitaListaTipologiasDocumentalesRequest { Contexto = "TRD_SERIE", IdSerie = 10 });
 
-        Assert.IsType<BadRequestObjectResult>(result.Result);
+        Assert.IsType<BadRequestObjectResult>(result);
         service.Verify(s => s.SolicitaListaTipologiasDocumentalesAsync(
             It.IsAny<SolicitaListaTipologiasDocumentalesRequest>(),
             It.IsAny<string>(),
@@ -60,7 +60,7 @@ public sealed class SolicitaListaTipologiasDocumentalesControllerTests
 
         var result = await controller.Get(new SolicitaListaTipologiasDocumentalesRequest { Contexto = "TRD_SERIE", IdSerie = 10 });
 
-        Assert.IsType<OkObjectResult>(result.Result);
+        Assert.IsType<OkObjectResult>(result);
     }
 
     [Fact]
@@ -87,7 +87,45 @@ public sealed class SolicitaListaTipologiasDocumentalesControllerTests
 
         var result = await controller.Get(new SolicitaListaTipologiasDocumentalesRequest { Contexto = "NOPE" });
 
-        Assert.IsType<BadRequestObjectResult>(result.Result);
+        Assert.IsType<ObjectResult>(result);
+        Assert.Equal(StatusCodes.Status400BadRequest, ((ObjectResult)result).StatusCode);
+    }
+
+    [Fact]
+    public async Task Get_VersionContratoDos_RetornaContratoEnriquecido()
+    {
+        var claimValidation = ValidClaims();
+        var service = new Mock<IServiceSolicitaListaTipologiasDocumentales>();
+        service.Setup(s => s.SolicitaListaTipologiasDocumentalesV2Async(
+                It.IsAny<SolicitaListaTipologiasDocumentalesRequest>(), "DA", It.IsAny<string>(), 12, It.IsAny<string?>()))
+            .ReturnsAsync(new AppResponses<TipologiasDocumentalesResponseDto>
+            {
+                success = true,
+                message = "YES",
+                data = new TipologiasDocumentalesResponseDto
+                {
+                    RequiereTipologia = true,
+                    ContextoSolicitado = "RADICACION",
+                    ContextoResuelto = "RADICACION",
+                    FuenteConfiguracion = "RA_DIG_CONFIG_DIGITALIZACION",
+                    Tipologias = [new TipologiaDocumentalDto { Id = 101, Descripcion = "Identidad", Obligatorio = true, Unico = true }]
+                },
+                meta = new AppMeta { Status = "success", Total = 1 },
+                errors = []
+            });
+        var controller = BuildController(claimValidation.Object, service.Object);
+
+        var result = await controller.Get(new SolicitaListaTipologiasDocumentalesRequest
+        {
+            Contexto = "RADICACION", IdTipoTramite = 1, VersionContrato = 2
+        });
+
+        var ok = Assert.IsType<OkObjectResult>(result);
+        var response = Assert.IsType<AppResponses<TipologiasDocumentalesResponseDto>>(ok.Value);
+        Assert.True(response.data.RequiereTipologia);
+        Assert.True(Assert.Single(response.data.Tipologias).Obligatorio);
+        service.Verify(s => s.SolicitaListaTipologiasDocumentalesAsync(
+            It.IsAny<SolicitaListaTipologiasDocumentalesRequest>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int?>(), It.IsAny<string?>()), Times.Never);
     }
 
     private static SolicitaListaTipologiasDocumentalesController BuildController(

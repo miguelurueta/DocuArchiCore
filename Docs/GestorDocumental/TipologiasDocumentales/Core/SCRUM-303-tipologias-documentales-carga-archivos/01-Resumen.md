@@ -1,5 +1,7 @@
 # SCRUM-303 - Resumen
 
+> Evolucion vigente: SCRUM-393 agrega el contrato opt-in `versionContrato=2` con politica global, obligatoriedad y unicidad. Véase `../SCRUM-393-obligatoriedad-tipologias-documentales/`.
+
 ## Identificacion
 
 SCRUM: SCRUM-303

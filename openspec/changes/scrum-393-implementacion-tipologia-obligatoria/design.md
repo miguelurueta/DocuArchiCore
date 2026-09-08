@@ -77,9 +77,9 @@ Diagramas/04-Clases.md Los cuatro diagramas deben usar Mermaid o una representac
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -92,12 +92,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: required before publish
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | compatible | build | none | DTO V2 camelCase |
+| 2 | MiApp.Repository | compatible | build + focal | MiApp.DTOs | DapperCrud + QueryOptions |
+| 3 | MiApp.Services | compatible | build + focal | DTOs, Repository | reglas y sanitizacion |
+| 4 | DocuArchi.Api | compatible | contract + E2E | anteriores | V1 preservado |
+| 5 | DocuArchiCore | integration | OpenSpec/docs/tests | todos | architecture review |

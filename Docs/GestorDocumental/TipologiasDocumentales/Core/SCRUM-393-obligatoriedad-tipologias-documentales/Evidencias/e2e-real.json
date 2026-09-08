@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "baseUrl": "http://localhost:5000",
+  "idTipoTramite": 1,
+  "direccion": "RADICACION ENTRANTE",
+  "legacy": { "statusCode": 200, "rows": 2 },
+  "v2": {
+    "statusCode": 200,
+    "requiereTipologia": true,
+    "fuenteConfiguracion": "RA_DIG_CONFIG_DIGITALIZACION",
+    "rows": 2,
+    "tipologias": [
+      { "id": 85, "descripcion": "Derecho De Petición", "obligatorio": true, "unico": true },
+      { "id": 86, "descripcion": "Respuesta", "obligatorio": false, "unico": false }
+    ]
+  }
+}

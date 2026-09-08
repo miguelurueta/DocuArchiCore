@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-09-04 21:02:46 -05:00
+- Generated: 2026-09-07 22:01:50 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-377-motor-transaccion-atomica
-- Last commit: cc35a9c | 2026-09-01
+- Branch: scrum-392-lista-contexto-global-radicado
+- Last commit: df7425a | 2026-09-07
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -40,8 +40,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-377-motor-transaccion-atomica
-- Last commit: c1059d0c | 2026-09-04
+- Branch: scrum-393-implementacion-tipologia-obligatoria
+- Last commit: d60f070b | 2026-09-07
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -120,8 +120,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-377-motor-transaccion-atomica
-- Last commit: 888ab4a | 2026-09-01
+- Branch: scrum-392-lista-contexto-global-radicado
+- Last commit: 7c09eb7 | 2026-09-06
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -133,8 +133,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-377-motor-transaccion-atomica
-- Last commit: bac8493 | 2026-09-01
+- Branch: scrum-392-lista-contexto-global-radicado
+- Last commit: 5dfc861 | 2026-09-06
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -146,8 +146,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-377-motor-transaccion-atomica
-- Last commit: 8605903 | 2026-09-01
+- Branch: scrum-392-lista-contexto-global-radicado
+- Last commit: cdf729b | 2026-09-07
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -159,8 +159,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-377-motor-transaccion-atomica
-- Last commit: 052a679 | 2026-09-01
+- Branch: scrum-392-lista-contexto-global-radicado
+- Last commit: 9c15d03 | 2026-09-07
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
@@ -202,11 +202,11 @@
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum250-anexo\DocuArchi.Api.csproj:21: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum250-anexo\DocuArchi.Api.csproj:22: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum250-anexo\DocuArchi.Api.csproj:23: <ProjectReference Include="..\MiApp.Services\MiApp.Services.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:37: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:38: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:39: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:40: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:41: <ProjectReference Include="..\MiApp.Services\MiApp.Services.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:41: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:42: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:43: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:44: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:45: <ProjectReference Include="..\MiApp.Services\MiApp.Services.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:27: <ProjectReference Include="..\..\..\DocuArchi.Api\DocuArchi.Api.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:28: <ProjectReference Include="..\..\..\MiApp.Repository\MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:29: <ProjectReference Include="..\..\..\MiApp.Services\MiApp.Services.csproj" />

@@ -1,12 +1,13 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+El GET de tipologias solo expone id y descripcion. Debe informar politica global, obligatoriedad y unicidad reales sin romper consumidores existentes.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-393.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Extender el mismo GET mediante el contrato opt-in `versionContrato=2`.
+- Conservar por defecto el contrato legado con `data` como arreglo.
+- Consultar las reglas con DapperCrudEngine + QueryOptions y consolidar por ID canonico.
+- Cubrir contrato, repository, DI, regresion focal y E2E real.
 
 ## Capabilities
 

@@ -1,5 +1,7 @@
 # Contratos API
 
+> SCRUM-393 conserva este contrato por defecto y agrega V2 opt-in mediante `versionContrato=2`; véase `../SCRUM-393-obligatoriedad-tipologias-documentales/05-Contratos-Api.md`.
+
 ## Endpoint
 
 `GET /api/gestor-documental/tipologias-documentales`
