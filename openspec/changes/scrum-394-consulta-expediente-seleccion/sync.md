@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-394`) to decide exact
 | MiApp.DTOs | yes | implementation_required | contratos publicos normalizados | completed | pending | pending | implemented |
 | MiApp.Services | yes | implementation_required | caso de uso, validaciones y errores | completed | pending | pending | implemented |
 | MiApp.Repository | yes | implementation_required | consultas DapperCrudEngine sobre expediente_archivo | completed | pending | pending | implemented |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Models | yes | traceability_only | modelo existente reutilizado, sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
 
