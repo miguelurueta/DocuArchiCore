@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-348-implementacion-pruebas-ubicacion-tercero",
+  "issueKey": "SCRUM-348",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-24T21:26:10.6062403Z",
+  "reviewedBy": "Codex",
+  "commitSha": "3c3a58ac2d626b469579fa4a5e7bec1ad07ef80d",
+  "status": "passed",
+  "summary": "Revision arquitectonica aprobada para SCRUM-348. El cambio endurece pruebas de ubicacion condicional de terceros/remitentes sin modificar codigo productivo ni contratos HTTP. La cobertura nueva valida Controller/Swagger por reflexion, AppResponses<TerceroFormularioResponseDto>, DTOs modernos, errores funcionales con requestId, parametros invalidos de cascadas, metadata incompleta, valores historicos sin IDs inventados, DI modular y ausencia de deuda WebForms/drowlist en archivos productivos.",
+  "requiredE2E": false,
+  "e2eEvidence": "No se requiere E2E nueva en SCRUM-348 porque no hay cambio productivo ni contrato nuevo. La E2E real vigente de SCRUM-347 cubre API/JWT/DB reales en Tools/e2e-agent/test/scrum347TercerosUbicacion.live.e2e.test.js con evidencia Tools/e2e-agent/reports/scrum-347-terceros-ubicacion-live/summary.json.",
+  "validationEvidence": [
+    {
+      "command": "dotnet build tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore",
+      "status": "passed",
+      "result": "Compilacion correcta, 0 errores."
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"TercerosPlantillaValidacion|TercerosPlantillaUbicacion\"",
+      "status": "passed",
+      "result": "68/68 tests superados."
+    },
+    {
+      "command": "npm.cmd --prefix Tools\\jira-open run opsxj:docs-review -- Docs\\Radicacion\\TercerosRemitentes\\Core\\SCRUM-348-pruebas-ubicacion-tercero",
+      "status": "passed",
+      "result": "PASS docs-review."
+    },
+    {
+      "command": "openspec.cmd validate scrum-348-implementacion-pruebas-ubicacion-tercero --strict",
+      "status": "passed",
+      "result": "Change is valid."
+    }
+  ],
+  "findings": []
+}

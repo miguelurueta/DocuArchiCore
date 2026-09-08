@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-309-actualizacion-idrutawf-opcional-contexto",
+  "issueKey": "SCRUM-309",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-30T23:35:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "d4004cdbff5fd926191f50ad28d80cd935c39c99",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/tipologias-contexto-resolver-live/summary.json",
+  "summary": "SCRUM-309 conserva el endpoint existente y mueve la fuente de verdad de ruta workflow al backend mediante INICIO_TAREAS_WORKFLOW. idRutaWf queda como hint opcional validado. La consulta nueva usa DapperCrudEngine + QueryOptions y no introduce SQL manual con valores de usuario.",
+  "checks": [
+    {
+      "id": "controller-boundary",
+      "status": "passed",
+      "evidence": "Sin cambio de controller; GET /api/gestor-documental/tipologias-documentales conserva Authorize, AppResponses y delegacion al service."
+    },
+    {
+      "id": "service-flow",
+      "status": "passed",
+      "evidence": "ContextoTipologiaResolverService resuelve idRutaWf desde idTareaWf, valida mismatch y conserva flujo directo con idTipoTramite."
+    },
+    {
+      "id": "repository-standard",
+      "status": "passed",
+      "evidence": "SolicitaIdRutaWorkflowPorTareaAsync usa IDapperCrudEngine.GetAllAsync con QueryOptions sobre INICIO_TAREAS_WORKFLOW."
+    },
+    {
+      "id": "errors",
+      "status": "passed",
+      "evidence": "Errores funcionales TIPDOC-WF-ROUTE-NOT-RESOLVED y TIPDOC-WF-ROUTE-MISMATCH se propagan por AppResponses."
+    },
+    {
+      "id": "tests",
+      "status": "passed",
+      "evidence": "dotnet build correcto; dotnet test focal: 40 superadas, 0 fallidas, 0 omitidas."
+    },
+    {
+      "id": "e2e",
+      "status": "passed",
+      "evidence": "npm E2E live: 1 pass, 0 fail, 0 skipped; escenarios con idRutaWf omitido, cero, correcto e inconsistente."
+    },
+    {
+      "id": "documentation",
+      "status": "passed",
+      "evidence": "Documentacion SCRUM-304 actualizada y carpeta SCRUM-309 creada con resumen, contrato, pruebas, observabilidad y riesgos."
+    }
+  ],
+  "findings": []
+}

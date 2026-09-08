@@ -214,7 +214,7 @@ try {
             return @{ id = "10001" }
         }
 
-        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=all*") {
+        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=open*") {
             $headMatch = [regex]::Match($Uri, "head=[^:]+:(?<branch>[^&]+)")
             $branchName = if ($headMatch.Success) { [uri]::UnescapeDataString($headMatch.Groups["branch"].Value) } else { "" }
             if ($global:CreatedPullRequests.ContainsKey($branchName)) {
@@ -254,16 +254,46 @@ try {
             $firstRun = (& $scriptPath orchestrate:new OPSXJ-2000 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $firstRun -Expected "Orchestrated repos: DocuArchiCore, MiApp.Services"
             Assert-Contains -Value $firstRun -Expected "Satellite repo deferred [MiApp.Services]"
+            Assert-Contains -Value $firstRun -Expected "opsxj:workspace:reconstruct -- -NonInteractive"
 
             $changeName = "opsxj-2000-implementacion-worktree-orchestration"
+            $metadataPath = Join-Path $orchestratorRoot ".opsxj/orchestrator/worktrees/opsxj-2000/miapp-services.json"
+            $satelliteBranchAfterNew = (git -C $satelliteRoot branch --show-current | Out-String).Trim()
+            if ($satelliteBranchAfterNew -ne "scrum-86-ocupado") {
+                throw "orchestrate:new must not switch a busy satellite branch. Actual: '$satelliteBranchAfterNew'"
+            }
+            if (Test-Path $metadataPath) {
+                throw "orchestrate:new must not create satellite worktree metadata."
+            }
+
             Complete-TasksForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
             Complete-PrCompositionStrategyForChange -RepoRoot $orchestratorRoot -ChangeName $changeName
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"))
+            $syncPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/sync.md"
+            $syncText = Get-Content -Path $syncPath -Raw
+            $syncText = $syncText -replace "(?m)^\|\s*MiApp\.Services\s*\|[^\r\n]*$", "| MiApp.Services | yes | implementation_required | fixture requires worktree publication | pending | pending | pending | todo |"
+            if ($syncText -notmatch "(?m)^\|\s*MiApp\.Services\s*\|\s*yes\s*\|\s*implementation_required\s*\|") {
+                throw "Fixture could not declare MiApp.Services as implementation_required in sync.md."
+            }
+            Set-Content -Path $syncPath -Value $syncText -NoNewline
+
+            $statePath = Join-Path $orchestratorRoot "openspec/changes/$changeName/orchestration-state.json"
+            $state = Get-Content -Path $statePath -Raw | ConvertFrom-Json
+            $serviceState = @($state.repos | Where-Object { [string]$_.name -eq "MiApp.Services" }) | Select-Object -First 1
+            $serviceState.impact = "yes"
+            $serviceState.impactType = "implementation_required"
+            $serviceState.reason = "fixture requires worktree publication"
+            $serviceState.pr.url = "n/a"
+            $serviceState.pr.number = $null
+            $serviceState.pr.state = "planned"
+            $serviceState.validation.mode = "repo_build"
+            $serviceState.status = "todo"
+            $state | ConvertTo-Json -Depth 14 | Set-Content -Path $statePath -NoNewline
+
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "tasks.md"), (Join-Path "openspec/changes/$changeName" "design.md"), (Join-Path "openspec/changes/$changeName" "sync.md"), (Join-Path "openspec/changes/$changeName" "orchestration-state.json"))
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-2000 complete OpenSpec gates before publish")
             $publishWithoutDiff = (& $scriptPath orchestrate:publish OPSXJ-2000 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $publishWithoutDiff -Expected "Satellite repo tracked without PR [MiApp.Services]: no diff detected"
 
-            $metadataPath = Join-Path $orchestratorRoot ".opsxj/orchestrator/worktrees/opsxj-2000/miapp-services.json"
             if (-not (Test-Path $metadataPath)) {
                 throw "Expected worktree metadata not found: $metadataPath"
             }
@@ -284,6 +314,8 @@ try {
 
             Add-Content -Path (Join-Path $worktreePath "service.txt") -Value "`npublish-ready"
 
+            # A mutating publication is explicit. -Resume only reports remote
+            # state and must not create the satellite PR.
             $publishWithDiff = (& $scriptPath orchestrate:publish OPSXJ-2000 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $publishWithDiff -Expected "Satellite PR created [MiApp.Services]"
 

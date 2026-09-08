@@ -150,6 +150,7 @@ try {
             $tasks = Get-Content -Path (Join-Path $changeRoot "tasks.md") -Raw
             $proposal = Get-Content -Path (Join-Path $changeRoot "proposal.md") -Raw
             $design = Get-Content -Path (Join-Path $changeRoot "design.md") -Raw
+            $spec = Get-Content -Path (Join-Path $changeRoot "specs/jira-opsxj-7000/spec.md") -Raw
 
             Assert-Contains -Value $tasks -Expected "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md"
             Assert-Contains -Value $proposal -Expected "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md"
@@ -157,8 +158,12 @@ try {
             Assert-NotContains -Value $tasks -Unexpected "Registrar interfaces en Program.cs"
             Assert-Contains -Value $tasks -Expected "extension method del modulo"
             Assert-Contains -Value $tasks -Expected "DapperCrudEngine + QueryOptions"
+            Assert-Contains -Value $tasks -Expected "Code, UserMessage, requestId, sanitizacion"
+            Assert-Contains -Value $spec -Expected "Code/UserMessage/requestId error contract"
             Assert-Contains -Value $tasks -Expected "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/"
             Assert-Contains -Value $tasks -Expected "Tools/e2e-agent/"
+            Assert-Contains -Value $tasks -Expected "e2e:inventory"
+            Assert-Contains -Value $tasks -Expected "El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local."
             Assert-Contains -Value $tasks -Expected "architecture-review.json"
         }
         finally {

@@ -4,29 +4,25 @@ on:
   workflow_call:
     inputs:
       changed_repo:
-        description: Repository that owns the pull request or pushed change.
+        description: Repository that owns the immutable unit.
         required: true
         type: string
       changed_ref:
-        description: Branch, tag, or commit SHA to validate for changed_repo.
-        required: false
+        description: Head SHA that triggered this validation.
+        required: true
         type: string
-        default: main
-      dotnet_version:
-        description: .NET SDK version used by the backend solution.
-        required: false
+      manifest_path:
+        description: Versioned build manifest for the unit.
+        required: true
         type: string
-        default: 10.0.x
-      node_version:
-        description: Node.js version used by OPSXJ tooling.
-        required: false
+      validation_plan_base64:
+        description: Base64-encoded normalized validation plan from the detector.
+        required: true
         type: string
-        default: "22"
-      run_tests:
-        description: Run .NET tests after build.
-        required: false
-        type: boolean
-        default: false
+      validation_unit_id:
+        description: Immutable heavy-validation concurrency key.
+        required: true
+        type: string
     secrets:
       MULTIREPO_READ_TOKEN:
         description: Fine-grained token with read access to every backend repository.
@@ -35,6 +31,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: multirepo-heavy-${{ github.repository }}-${{ inputs.validation_unit_id }}
+  cancel-in-progress: false
+
 env:
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
   DOTNET_NOLOGO: "1"
@@ -42,262 +42,184 @@ env:
 
 jobs:
   multirepo-build:
-    name: Multi Repo Backend Build
+    name: Validate immutable multi-repo unit
     runs-on: windows-latest
     timeout-minutes: 45
-
     steps:
+      - name: Enable long Git paths
+        shell: pwsh
+        run: git config --global core.longpaths true
+
       - name: Checkout DocuArchiCore
         uses: actions/checkout@v4
         with:
           repository: miguelurueta/DocuArchiCore
-          ref: ${{ inputs.changed_repo == 'DocuArchiCore' && inputs.changed_ref || 'main' }}
+          ref: ${{ inputs.changed_ref }}
           path: DocuArchiCore
           token: ${{ secrets.MULTIREPO_READ_TOKEN || github.token }}
           fetch-depth: 0
 
-      - name: Normalize DocuArchiCore origin
-        shell: pwsh
-        run: |
-          git -C DocuArchiCore remote set-url origin https://github.com/miguelurueta/DocuArchiCore.git
-          git -C DocuArchiCore config --local --unset-all http.https://github.com/.extraheader 2>$null
-          git -C DocuArchiCore remote get-url origin
-
-      - name: Validate multi-repo read token
-        shell: pwsh
-        run: |
-          if ("${{ secrets.MULTIREPO_READ_TOKEN }}" -eq "") {
-            throw "Missing GitHub Actions secret MULTIREPO_READ_TOKEN. Configure it with read access to every backend repository before enabling this workflow as a required check."
-          }
-
-      - name: Checkout changed repository metadata
-        if: ${{ inputs.changed_repo != 'DocuArchiCore' }}
-        uses: actions/checkout@v4
-        with:
-          repository: miguelurueta/${{ inputs.changed_repo }}
-          ref: ${{ inputs.changed_ref }}
-          path: .opsxj-changed-repo
-          token: ${{ secrets.MULTIREPO_READ_TOKEN || github.token }}
-          fetch-depth: 1
-
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: ${{ inputs.dotnet_version }}
+          global-json-file: DocuArchiCore/global.json
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ inputs.node_version }}
+          node-version: "22"
+
+      - name: Install OpenSpec CLI
+        shell: pwsh
+        run: |
+          npm.cmd install --global @fission-ai/openspec@1.7.0
+          $npmPrefix = (& npm.cmd prefix --global).Trim()
+          $npmPrefix >> $env:GITHUB_PATH
+          $env:Path = "$npmPrefix;$env:Path"
+          & openspec.cmd --version
+
+      - name: Materialize normalized validation plan
+        id: plan
+        shell: pwsh
+        run: |
+          $json = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String("${{ inputs.validation_plan_base64 }}"))
+          $plan = $json | ConvertFrom-Json
+          if ($plan.status -ne "ready" -or -not [bool]$plan.requiresHeavyValidation) {
+            throw "OPSXJ_CI_PLAN_NOT_HEAVY: reusable workflow received a non-heavy plan."
+          }
+          if ($plan.validationUnitId -ne "${{ inputs.validation_unit_id }}") {
+            throw "OPSXJ_CI_PLAN_UNIT_MISMATCH: workflow input does not match the serialized plan."
+          }
+          $path = "DocuArchiCore\Tools\jira-open\.opsxj\reports\validation-plan.json"
+          New-Item -ItemType Directory -Force -Path (Split-Path -Parent $path) | Out-Null
+          [IO.File]::WriteAllText($path, $json, [Text.UTF8Encoding]::new($false))
+          "profiles=$(@($plan.profiles) -join ',')" >> $env:GITHUB_OUTPUT
+          $integrationWorkspace = Join-Path $env:RUNNER_TEMP "opsxj-integration-${{ github.run_id }}-${{ github.run_attempt }}"
+          "workspace_root=$integrationWorkspace" >> $env:GITHUB_OUTPUT
 
       - name: Configure private repository access
         shell: pwsh
         run: |
           $token = "${{ secrets.MULTIREPO_READ_TOKEN }}"
+          if ([string]::IsNullOrWhiteSpace($token)) {
+            throw "OPSXJ_CI_TOKEN_MISSING: MULTIREPO_READ_TOKEN is required for immutable materialization."
+          }
           $bytes = [Text.Encoding]::ASCII.GetBytes("x-access-token:$token")
           $encoded = [Convert]::ToBase64String($bytes)
           git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $encoded"
 
-      - name: Read OPSXJ PR validation metadata
-        id: opsxj_validation
-        shell: pwsh
-        run: |
-          $metadataPath = "DocuArchiCore\.opsxj\pr-validation.json"
-          if ("${{ inputs.changed_repo }}" -ne "DocuArchiCore") {
-            $metadataPath = ".opsxj-changed-repo\.opsxj\pr-validation.json"
-          }
-
-          powershell -NoProfile -ExecutionPolicy Bypass -File "DocuArchiCore\Tools\jira-open\ci-pr-validation.ps1" `
-            -MetadataPath $metadataPath `
-            -EventName "${{ github.event_name }}" `
-            -RefName "${{ github.ref_name }}" `
-            -ChangedRepo "${{ inputs.changed_repo }}" `
-            -Output github
-
-      - name: Reconstruct multi-repo workspace
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
+      - name: Reconstruct manifest workspace
         working-directory: DocuArchiCore
         shell: pwsh
         run: |
-          npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
-            -WorkspaceRoot "${{ github.workspace }}" `
+          # The plan creates this per-attempt runner-temp directory outside
+          # the source checkout. Every selected profile consumes this frozen
+          # materialization rather than its development checkout.
+          & npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- `
+            -WorkspaceRoot "${{ steps.plan.outputs.workspace_root }}" `
+            -ManifestPath "${{ inputs.manifest_path }}" `
             -SyncMode fetch `
+            -SkipBuild `
             -SkipApiValidation `
             -NonInteractive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Checkout changed satellite repository ref
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' && inputs.changed_repo != 'DocuArchiCore' }}
+      - name: Run canonical local preflight
+        working-directory: DocuArchiCore
         shell: pwsh
         run: |
-          $repo = "${{ inputs.changed_repo }}"
-          $ref = "${{ inputs.changed_ref }}"
-          $repoPath = Join-Path "${{ github.workspace }}" $repo
+          # Invoke the script directly: npm's banner would make the persisted
+          # preflight report invalid JSON for the attestation step.
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/ci-validate.ps1 `
+            -ManifestPath "${{ inputs.manifest_path }}" `
+            -ValidationPlanPath "Tools/jira-open/.opsxj/reports/validation-plan.json" `
+            -WorkspaceRoot "${{ steps.plan.outputs.workspace_root }}" `
+            -Output json | Set-Content -Encoding utf8 "Tools/jira-open/.opsxj/reports/local-preflight.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-          if (-not (Test-Path (Join-Path $repoPath ".git"))) {
-            throw "Changed repository was not materialized by workspace reconstruction: $repoPath"
+      - name: Build backend profile
+        if: contains(steps.plan.outputs.profiles, 'backend')
+        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
+        shell: pwsh
+        run: |
+          # ci-validate.ps1 already ran the canonical restore:
+          # dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config
+          dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
+
+      - name: Run OPSXJ profile
+        if: contains(steps.plan.outputs.profiles, 'opsxj')
+        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
+        shell: pwsh
+        run: npm.cmd --prefix Tools/jira-open test
+
+      - name: Run Node E2E profile
+        if: contains(steps.plan.outputs.profiles, 'e2e-node')
+        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
+        shell: pwsh
+        run: npm.cmd --prefix Tools/e2e-agent test
+
+      - name: Run documentation structure profile
+        if: contains(steps.plan.outputs.profiles, 'docs')
+        # Documentation is intentionally validated at the submitted head,
+        # while executable profiles consume the immutable materialization.
+        working-directory: DocuArchiCore
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "Docs") -or -not (Test-Path "openspec")) {
+            throw "OPSXJ_CI_DOCS_STRUCTURE_INVALID: Docs and openspec directories are required."
           }
 
-          git -C $repoPath fetch origin $ref --depth=1
-          git -C $repoPath checkout --detach FETCH_HEAD
-          git -C $repoPath log -1 --oneline
+      - name: Publish immutable remote attestation
+        id: attestation
+        working-directory: DocuArchiCore
+        shell: pwsh
+        run: |
+          $planPath = "Tools/jira-open/.opsxj/reports/validation-plan.json"
+          $preflightPath = "Tools/jira-open/.opsxj/reports/local-preflight.json"
+          $plan = Get-Content -Raw $planPath | ConvertFrom-Json
+          $preflight = Get-Content -Raw $preflightPath | ConvertFrom-Json
+          $checkResults = foreach ($checkName in @($plan.requiredChecks)) {
+            [ordered]@{ name = [string]$checkName; conclusion = "success"; applicable = $true }
+          }
+          $attestation = [ordered]@{
+            schemaVersion = 2
+            origin = "remote"
+            validationUnitId = [string]$plan.validationUnitId
+            functionalSha = [string]$plan.functionalSha
+            manifestDigest = [string]$plan.manifestDigest
+            profiles = @($plan.profiles)
+            requiredChecks = @($plan.requiredChecks)
+            checkResults = @($checkResults)
+            runId = "${{ github.run_id }}"
+            conclusion = "success"
+            snapshotHeadSha = "${{ inputs.changed_ref }}"
+            materializedHeads = @($preflight.materializedHeads)
+            commands = @(
+              "opsxj:ci:validate",
+              "workspace:reconstruct when backend profile applies",
+              "profile checks selected by validation plan"
+            )
+          }
+          $directory = "Tools/jira-open/.opsxj/reports/attestation"
+          New-Item -ItemType Directory -Force -Path $directory | Out-Null
+          $path = Join-Path $directory "validation-attestation.json"
+          $attestation | ConvertTo-Json -Depth 12 | Set-Content -Encoding utf8 $path
+          "artifact_name=validation-attestation-$(([string]$plan.validationUnitId).Replace('sha256:', ''))" >> $env:GITHUB_OUTPUT
 
-      - name: Cache NuGet packages
-        uses: actions/cache@v4
+      - name: Upload validation attestation
+        uses: actions/upload-artifact@v4
         with:
-          path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/Directory.Packages.props', '**/NuGet.config', '**/packages.lock.json') }}
-          restore-keys: |
-            nuget-${{ runner.os }}-
+          name: ${{ steps.attestation.outputs.artifact_name }}
+          if-no-files-found: error
+          retention-days: 30
+          path: DocuArchiCore/Tools/jira-open/.opsxj/reports/attestation/validation-attestation.json
 
-      - name: Print reconstructed repository heads
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
-        shell: pwsh
-        run: |
-          $repos = @(
-            "DocuArchiCore",
-            "DocuArchi.Api",
-            "DocuArchiCore.Abstractions",
-            "MiApp.DTOs",
-            "MiApp.Models",
-            "MiApp.Repository",
-            "MiApp.Services"
-          )
-
-          foreach ($repo in $repos) {
-            $repoPath = Join-Path "${{ github.workspace }}" $repo
-            if (Test-Path (Join-Path $repoPath ".git")) {
-              Write-Host "## $repo"
-              git -C $repoPath status --short --branch
-              git -C $repoPath log -1 --oneline
-            }
-            else {
-              Write-Host "## $repo not found"
-            }
-          }
-
-      - name: Restore backend solution
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
-        working-directory: DocuArchiCore
-        shell: pwsh
-        run: dotnet restore DocuArchiCore.sln
-
-      - name: Build backend solution
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
-        working-directory: DocuArchiCore
-        shell: pwsh
-        run: dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
-
-      - name: Docs-only validation
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'docs_only' }}
-        shell: pwsh
-        run: |
-          Write-Host "docs_only selected. Skipping workspace:reconstruct, dotnet restore and dotnet build."
-          if (Test-Path "DocuArchiCore\openspec\changes") {
-            Write-Host "OpenSpec changes directory found."
-          }
-
-      - name: Fast check validation
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'fast_check' }}
-        shell: pwsh
-        run: |
-          Write-Host "fast_check selected. Running lightweight repository checks."
-          git -C DocuArchiCore status --short
-          if ("${{ inputs.changed_repo }}" -ne "DocuArchiCore") {
-            git -C .opsxj-changed-repo status --short
-          }
-
-      - name: Build changed repository
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'repo_build' }}
-        shell: pwsh
-        run: |
-          $repo = "${{ steps.opsxj_validation.outputs.repo }}"
-          if ([string]::IsNullOrWhiteSpace($repo)) {
-            $repo = "${{ inputs.changed_repo }}"
-          }
-
-          $projectByRepo = @{
-            "DocuArchiCore" = "DocuArchiCore.sln"
-            "DocuArchi.Api" = "DocuArchi.Api.csproj"
-            "DocuArchiCore.Abstractions" = "DocuArchiCore.Abstractions.csproj"
-            "MiApp.DTOs" = "MiApp.DTOs.csproj"
-            "MiApp.Models" = "MiApp.Models.csproj"
-            "MiApp.Repository" = "MiApp.Repository.csproj"
-            "MiApp.Services" = "MiApp.Services.csproj"
-          }
-          if (-not $projectByRepo.ContainsKey($repo)) {
-            throw "Unsupported repo_build repo: $repo"
-          }
-
-          $repoPath = if ($repo -eq "DocuArchiCore") { "DocuArchiCore" } else { ".opsxj-changed-repo" }
-          $projectPath = Join-Path $repoPath $projectByRepo[$repo]
-          if (-not (Test-Path $projectPath)) {
-            throw "Focal build target not found: $projectPath"
-          }
-
-          dotnet restore $projectPath
-          dotnet build $projectPath --configuration Release --no-restore -warnaserror:MSB9008
-
-      - name: Architecture guard validation
-        if: ${{ steps.opsxj_validation.outputs.effective_validation_mode == 'architecture_guard' }}
-        shell: pwsh
-        run: |
-          $repo = "${{ steps.opsxj_validation.outputs.repo }}"
-          $repoPath = if ($repo -eq "DocuArchiCore") { "DocuArchiCore" } else { ".opsxj-changed-repo" }
-          $guards = "${{ steps.opsxj_validation.outputs.guards }}" -split "," | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
-
-          foreach ($guard in $guards) {
-            switch ($guard) {
-              "models_no_storage_dtos" {
-                $path = Join-Path $repoPath "Models\GestorDocumental\AlmacenamientoDocumental"
-                if (Test-Path $path) {
-                  $matches = @(Get-ChildItem -Path $path -Recurse -Filter *.cs | Select-String -Pattern "MiApp.DTOs")
-                  if ($matches.Count -gt 0) {
-                    throw "Guard failed: models_no_storage_dtos"
-                  }
-                }
-              }
-              "program_no_storage_di" {
-                $programPath = Join-Path $repoPath "Program.cs"
-                if (Test-Path $programPath) {
-                  $matches = @(Select-String -Path $programPath -Pattern "AlmacenamientoDocumental|EliminarDocumento|StorageDelete")
-                  if ($matches.Count -gt 0) {
-                    throw "Guard failed: program_no_storage_di"
-                  }
-                }
-              }
-              "no_project_reference_missing" {
-                $csprojs = @(Get-ChildItem -Path $repoPath -Recurse -Filter *.csproj)
-                foreach ($csproj in $csprojs) {
-                  [xml]$xml = Get-Content -LiteralPath $csproj.FullName
-                  $refs = @($xml.Project.ItemGroup.ProjectReference.Include)
-                  foreach ($ref in $refs) {
-                    if ([string]::IsNullOrWhiteSpace($ref)) { continue }
-                    $resolved = Join-Path (Split-Path -Parent $csproj.FullName) $ref
-                    if (-not (Test-Path $resolved)) {
-                      throw "Guard failed: no_project_reference_missing ($resolved)"
-                    }
-                  }
-                }
-              }
-              default {
-                throw "Unsupported architecture guard: $guard"
-              }
-            }
-          }
-
-      - name: Test backend solution
-        if: ${{ inputs.run_tests && steps.opsxj_validation.outputs.effective_validation_mode == 'full_reconstruct' }}
-        working-directory: DocuArchiCore
-        shell: pwsh
-        run: dotnet test DocuArchiCore.sln --configuration Release --no-build --logger trx --results-directory TestResults
-
-      - name: Upload validation artifacts
+      - name: Upload validation reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: multirepo-build-reports
+          name: validation-reports-${{ github.run_id }}
           if-no-files-found: ignore
+          include-hidden-files: true
           path: |
             DocuArchiCore/Tools/jira-open/.opsxj/reports/*.json
-            DocuArchiCore/TestResults/*.trx
-            **/TestResults/*.trx

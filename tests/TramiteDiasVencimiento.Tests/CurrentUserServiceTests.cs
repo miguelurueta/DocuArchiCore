@@ -88,6 +88,15 @@ public sealed class CurrentUserServiceTests
         Assert.Throws<SecurityException>(() => service.ResolveAliasOrThrow());
     }
 
+    [Fact]
+    public void HasPermission_recognizes_administrative_claim_without_special_case()
+    {
+        var service = BuildService(new Claim("perm", "ADM_MENU_VER"));
+
+        Assert.True(service.HasPermission("ADM_MENU_VER"));
+        Assert.False(service.HasPermission("ADM_CTX_HIST_OPERAR"));
+    }
+
     private static CurrentUserService BuildService(params Claim[] claims)
     {
         var httpContext = new DefaultHttpContext

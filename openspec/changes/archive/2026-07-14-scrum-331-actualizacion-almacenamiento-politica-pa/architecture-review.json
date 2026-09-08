@@ -1,0 +1,87 @@
+{
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-14T13:12:00.0000000Z",
+  "reviewedBy": "Codex",
+  "commitSha": "c3ea12eb20594f3a2d5437623b5c80bcc8a960a6",
+  "issueKey": "SCRUM-331",
+  "changeName": "scrum-331-actualizacion-almacenamiento-politica-pa",
+  "status": "passed",
+  "requiredE2E": false,
+  "e2eEvidence": "",
+  "summary": "SCRUM-331 hace configurable la politica de paginas por carpeta del StorageEngine, conserva default legacy 230, configura valor operativo 700, mantiene semantica por paginas y operador legacy >, bloquea carpeta superior a 99999 y agrega warning operacional cerca del limite.",
+  "checks": [
+    {
+      "id": "repository-boundaries",
+      "status": "passed",
+      "detail": "Options en MiApp.Models, policy/allocator en MiApp.Services, DI/configuracion en DocuArchi.Api y pruebas/documentacion/OpenSpec en DocuArchiCore. No se crean controller, DTO, repository ni modelos de tabla."
+    },
+    {
+      "id": "legacy-page-semantics",
+      "status": "passed",
+      "detail": "StorageIdentityPolicy conserva NUMPAG_CARP como paginas acumuladas y mantiene operador >. No se introduce conteo de archivos/documentos."
+    },
+    {
+      "id": "configuration-and-defaults",
+      "status": "passed",
+      "detail": "StorageFolderPolicyOptions define default tecnico 230, MaxNumeroCarpeta 99999, WarnNumeroCarpetaDesde 90000 y validacion explicita. appsettings configura valor operativo recomendado 700."
+    },
+    {
+      "id": "guardrail",
+      "status": "passed",
+      "detail": "La politica lanza StorageTransactionException si la rotacion intentaria devolver carpeta mayor que MaxNumeroCarpeta, evitando carpeta 100000."
+    },
+    {
+      "id": "observability",
+      "status": "passed",
+      "detail": "El warning se emite en StorageIdentityAllocator, donde existe contexto operacional, con requestId, usuarioId, gabinete, disco, carpeta, paginas y umbrales configurados."
+    },
+    {
+      "id": "di",
+      "status": "passed",
+      "detail": "La configuracion se registra en StorageServiceCollectionExtensions.AddStorageOptions; Program.cs no recibe registros directos nuevos."
+    },
+    {
+      "id": "contracts",
+      "status": "passed",
+      "detail": "No hay cambios de API, controller, DTO publico, Swagger, frontend ni delete."
+    },
+    {
+      "id": "tests",
+      "status": "passed",
+      "detail": "dotnet build OK; pruebas focales StorageIdentityPolicy|StorageIdentityAllocator|Almacenamiento: 23/23 OK; regresion Storage|Almacenamiento|Delete: 430 OK, 3 skip Docker/Testcontainers existentes; openspec strict OK."
+    },
+    {
+      "id": "documentation",
+      "status": "passed",
+      "detail": "Documentacion creada en Docs/GestorDocumental/AlmacenamientoDocumental/Core/SCRUM-331-politica-configurable-paginas-carpeta y referencia vigente SCRUM-189 actualizada."
+    }
+  ],
+  "findings": [],
+  "residualRisks": [
+    "La configuracion efectiva de produccion debe revisarse por ambiente; si se elimina la seccion, el sistema vuelve al default legacy 230.",
+    "No se ejecuto E2E live porque no hay contrato API/frontend nuevo y la validacion solicitada para el ticket fue focal/regresion; se deja cubierto por unit tests y regresion Storage/Delete."
+  ],
+  "validations": [
+    {
+      "command": "dotnet build",
+      "status": "passed",
+      "result": "Build succeeded, 0 errors, 9 warnings in DocuArchiCore unrelated to SCRUM-331."
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"StorageIdentityPolicy|StorageIdentityAllocator|Almacenamiento\" -nologo",
+      "status": "passed",
+      "result": "23 passed, 0 failed, 0 skipped."
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"Storage|Almacenamiento|Delete\" -nologo",
+      "status": "passed",
+      "result": "430 passed, 0 failed, 3 skipped for existing Docker/Testcontainers scenarios."
+    },
+    {
+      "command": "openspec.cmd validate scrum-331-actualizacion-almacenamiento-politica-pa --strict",
+      "status": "passed",
+      "result": "Change is valid. PostHog telemetry flush failed due restricted network after validation."
+    }
+  ]
+}

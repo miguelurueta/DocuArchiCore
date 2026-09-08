@@ -4,6 +4,12 @@
 
 Este documento describe el flujo completo que debe ejecutar el frontend para almacenar un archivo y asociarlo opcionalmente como anexo de una respuesta de radicado mediante `AnexoRespuesta`.
 
+Para el caso especifico de anexos cargados desde workflow con generacion de indices mediante `CabinetIndexSeed.ProviderKey=RADICACION`, consultar tambien:
+
+```text
+Docs/GestorDocumental/AlmacenamientoDocumental/Arquitectura-Final/SCRUM-250-Documento-Tecnico-Frontend-AnexosRespuesta-Workflow.md
+```
+
 El flujo no inicia en `POST /api/gestor-documental/almacenamiento`. Antes de esa llamada, el frontend debe crear y completar un upload temporal:
 
 ```text
@@ -643,31 +649,64 @@ Reglas:
 
 ## 11. Respuesta Esperada del Almacenamiento Final
 
+Desde SCRUM-302 el contrato publico exitoso de almacenamiento queda versionado por bloques. El request no cambia; solo cambia la forma recomendada de consumir la respuesta. Para el caso workflow/RADICACION, ver tambien `SCRUM-250-Documento-Tecnico-Frontend-AnexosRespuesta-Workflow.md`.
+
 ```json
 {
   "success": true,
-  "message": "Documento almacenado correctamente",
+  "message": "OK",
   "data": {
-    "IdAlmacen": 9931,
-    "IdRegistroProduccionDocumental": 5001,
-    "NombreArchivoFinal": "DIG00009931.pdf",
-    "RequestId": "SCRUM-250-E2E-20260603-001",
-    "Estado": "Completed"
+    "Documento": {
+      "IdAlmacen": 9985,
+      "IdRegistroProduccionDocumental": 23063,
+      "NombreArchivoFinal": "DIG00009985.pdf"
+    },
+    "AnexoRespuesta": {
+      "IdAnexoRespuesta": 150,
+      "IdRespuestaRadicado": 672,
+      "IdAlmacen": 9985,
+      "NombreGabinete": "CORRESPO",
+      "NombreArchivo": "small.pdf",
+      "Created": true
+    },
+    "Indice": {
+      "ProviderKey": "RADICACION",
+      "Resolved": true,
+      "SourceTrace": "expediente_archivo"
+    },
+    "Workflow": {
+      "LogInserted": true,
+      "IdTareaWorkflow": 933,
+      "IdRutaWorkflow": 9
+    }
   },
   "meta": {
     "Status": "success",
-    "RequestId": "SCRUM-250-E2E-20260603-001"
+    "RequestId": "scrum-282-radicacion-provider-usr_141_ce9e1e2d31d44bbe95308d3d391c0b6c",
+    "ResponseVersion": "1.1"
   },
   "errors": []
 }
 ```
+
+Reglas de consumo frontend:
+
+- `data.Documento` siempre debe existir en respuesta exitosa.
+- `data.Documento.IdAlmacen` reemplaza el consumo legacy de `data.IdAlmacen`.
+- `data.Documento.NombreArchivoFinal` reemplaza el consumo legacy de `data.NombreArchivoFinal`.
+- `data.AnexoRespuesta` aparece solo cuando el backend crea o reporta la relacion de anexo.
+- `data.AnexoRespuesta.IdAlmacen` corresponde al mismo identificador de imagen/gabinete del documento.
+- `data.Indice` aparece si el backend resolvio provider/indice con informacion ya disponible.
+- `data.Workflow` aparece si el flujo reporta informacion workflow.
+- `meta.RequestId` y `meta.ResponseVersion` deben usarse para trazabilidad.
+- No se debe buscar `Status` ni `RequestId` dentro de `data`; esos datos pertenecen a `meta`.
 
 Cuando `AnexoRespuesta` viene informado y la transaccion confirma, debe existir una fila en `ra_anexos_respuesta` con:
 
 | Columna | Valor |
 |---|---|
 | `ra_respuesta_radicado_ID_RESPUESTA_RADICADO` | `AnexoRespuesta.IdRespuestaRadicado` |
-| `id_imagen_gabinete` | `data.IdAlmacen` |
+| `id_imagen_gabinete` | `data.Documento.IdAlmacen` |
 | `nombre_gabinete` | `NombreGabinete` |
 | `nombre_archivo` | `AnexoRespuesta.NombreArchivo` normalizado/truncado |
 
@@ -704,5 +743,7 @@ Despues de almacenamiento exitoso:
 - Usar `RutaTemporalId` y `ArchivoTemporalId` devueltos por `init` en el almacenamiento final.
 - Enviar `AnexoRespuesta` solo si se quiere crear relacion con respuesta.
 - Enviar `AnexoRespuesta.NombreArchivo` desde el archivo seleccionado por el usuario.
+- Leer el identificador resultante desde `data.Documento.IdAlmacen`.
+- Validar `meta.ResponseVersion === "1.1"` para el contrato versionado por bloques.
 - No enviar rutas locales completas.
 - Guardar `RequestId` para soporte.

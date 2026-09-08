@@ -42,6 +42,45 @@ $env:E2E_USER="usuario.prueba"
 $env:E2E_PASSWORD="password"
 ```
 
+## Inventario y escenarios
+
+El inventario no usa esta configuración. Se ejecuta directamente desde la raíz y solo lee artefactos versionados:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope "SCRUM-364" --format json
+```
+
+Para un escenario declarativo, el alias `authProfile` del archivo bajo `Tools/e2e-agent/scenarios/` debe existir en `authProfiles` de `config.local.json`. Cada alias solo sobreescribe el login base; los secretos se resuelven desde variables de entorno y no se versionan:
+
+```json
+{
+  "authProfiles": {
+    "contextReadOnly": {
+      "body": {
+        "User": "${E2E_CONTEXT_READ_USER}",
+        "Password": "${E2E_CONTEXT_READ_PASSWORD}"
+      }
+    }
+  },
+  "defaults": {
+    "desdeId": 1,
+    "hastaId": 14
+  }
+}
+```
+
+Planificar un escenario no requiere este archivo:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run scenario:dry -- --scenario scrum-364-context-read-only
+```
+
+La ejecución real sí lo requiere y queda bloqueada si faltan claims o datos de plantilla:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run scenario:run -- --scenario scrum-364-context-read-only --config config.local.json --allow-mutations
+```
+
 ## De donde salen los valores
 
 El agente no inventa credenciales ni datos de negocio. Los valores vienen de cuatro fuentes:
@@ -803,7 +842,8 @@ La seccion `load` controla `flow:load` y `probe:load`:
     "maxIterationsWithoutForce": 100,
     "defaultRampUpSeconds": 0,
     "defaultRequestDelayMs": 0,
-    "authPerUser": false,
+  "authPerUser": false,
+  "authProfiles": [],
     "stopOnError": false,
     "maxFailures": 0,
     "allowMutations": false,
@@ -821,7 +861,8 @@ La seccion `load` controla `flow:load` y `probe:load`:
 - `maxIterationsWithoutForce`: limite local de iteraciones sin `--force`.
 - `defaultRampUpSeconds`: ventana de inicio progresivo de usuarios.
 - `defaultRequestDelayMs`: pausa entre iteraciones por usuario virtual.
-- `authPerUser`: reservado para autenticacion por usuario virtual; por defecto se reutiliza el JWT de la corrida.
+- `authPerUser`: cuando es `true` y se usa `--auth-per-user`, hace un login aislado por usuario virtual.
+- `authProfiles`: aliases locales, distintos y suficientes para los usuarios virtuales; no son usuarios ni secretos en el archivo versionado.
 - `stopOnError`: detiene ante el primer fallo critico.
 - `maxFailures`: detiene cuando se alcanza el numero de fallos criticos.
 - `allowMutations`: permite mutaciones no destructivas en carga ligera.
@@ -834,4 +875,18 @@ Comandos:
 npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --dry-run
 npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --input-file reports\...\inputs.json --users 3 --iterations 5 --allow-mutations
 npm.cmd --prefix Tools/e2e-agent run probe:load -- --tag GestorDocumental --users 5 --iterations 10
+```
+
+Ejemplo multiidentidad, solo contra ambiente autorizado:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:load -- --target contexto-historico --users 2 --iterations 5 --auth-per-user
+```
+
+Si los aliases configurados son menos que `--users`, la guarda falla antes de hacer solicitudes de negocio.
+
+Para ejecutar el mismo patrón sobre un escenario RBAC, se conserva la semántica de sus claims y expectativas:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run scenario:load -- --scenario scrum-364-context-read-only --config config.local.json --users 2 --iterations 5 --auth-per-user --allow-mutations
 ```

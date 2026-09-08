@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-365-correcion-estado-id-ruta",
+  "issueKey": "SCRUM-365",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-07T07:17:56.7119958Z",
+  "reviewedBy": "Codex",
+  "commitSha": "5e956b67a79be24b831d3de1750170037d535fca",
+  "status": "passed",
+  "scope": {
+    "repositories": [
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchiCore"
+    ],
+    "endpoint": "GET /api/radicacion/pendientes/estado-activo",
+    "decision": "La ruta efectiva se obtiene de INICIO_TAREAS_WORKFLOW por ID_TAREA y la ruta configurada permanece separada."
+  },
+  "evidence": [
+    {
+      "check": "openspec.cmd validate scrum-365-correcion-estado-id-ruta --strict",
+      "result": "passed"
+    },
+    {
+      "check": "opsxj:docs-review SCRUM-365",
+      "result": "passed"
+    },
+    {
+      "check": "dotnet build aislado",
+      "result": "passed; 0 errores"
+    },
+    {
+      "check": "dotnet test focal aislado",
+      "result": "passed; 29/29"
+    },
+    {
+      "check": "opsxj:workspace:guard strict changed-only",
+      "result": "passed; 0 violations"
+    },
+    {
+      "check": "opsxj:api:run validate-only",
+      "result": "passed; Swagger validado en http://localhost:5022/swagger/v1/swagger.json"
+    },
+    {
+      "check": "SCRUM-365 E2E live estado activo ruta workflow",
+      "result": "passed; login 200, endpoint 200, tarea activa y ambas rutas expuestas"
+    },
+    {
+      "check": "revisión multi-repo de implementación integrada",
+      "result": "passed; DTOs #141, Models #112, Repository #153, Services #256 y API #200 con CI multi-repositorio aprobado y mergeado"
+    },
+    {
+      "check": "workspace:reconstruct con raíz absoluta",
+      "result": "passed; DocuArchiCore, Api, Abstractions, DTOs, Models, Repository y Services compilan con 0 errores"
+    },
+    {
+      "check": "api:run Swagger final",
+      "result": "passed; Swagger validado temporalmente en http://localhost:5022/swagger/v1/swagger.json y proceso detenido"
+    },
+    {
+      "check": "sincronización de especificación y entrega OpenSpec",
+      "result": "passed; la especificación jira-scrum-365 fue incorporada a openspec/specs y 32/32 tareas quedaron completadas"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "E2E_LIVE_PASS",
+      "message": "La E2E autenticada de solo lectura validó una tarea activa y los campos idRutaWorkflow e idRutaWorkflowConfigurada; la evidencia no contiene token ni contenido documental."
+    },
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "MULTIREPO_INTEGRATION_PASS",
+      "message": "La revisión renovada confirma responsabilidades por capa, DI modular, acceso parametrizado con DapperCrudEngine y QueryOptions, y ausencia de fallback de la ruta efectiva hacia la configurada."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "RUN_SCRUM365_ESTADO_ACTIVO_LIVE_E2E=1 y E2E_BASE_URL=http://localhost:5022: PASS 1/1. Login 200; GET /api/radicacion/pendientes/estado-activo 200 con tarea activa, idRutaWorkflow=9 e idRutaWorkflowConfigurada=9. Evidencia: Tools/e2e-agent/reports/scrum-365-estado-activo-ruta-workflow-live/summary.json."
+}

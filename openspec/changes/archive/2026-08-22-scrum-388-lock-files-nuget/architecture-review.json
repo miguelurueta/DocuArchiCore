@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-388-lock-files-nuget",
+  "issueKey": "SCRUM-388",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-22T20:23:25Z",
+  "reviewedBy": "Codex",
+  "commitSha": "1628c3f11d72eba136c492deadfdc30e17171925",
+  "status": "passed",
+  "scope": {
+    "kind": "opsxj_ci_tooling",
+    "repositoriesChanged": [
+      "DocuArchiCore",
+      "DocuArchi.Api",
+      "MiApp.Services",
+      "MiApp.Repository"
+    ],
+    "publicHttpContractChanged": false,
+    "apiOrDiChanged": false,
+    "persistenceChanged": false
+  },
+  "findings": [],
+  "risksReviewed": [
+    "Los bloqueos se generan sólo para proyectos con PackageReference directo; no se introducen archivos vacíos en Abstractions, DTOs ni Models.",
+    "La restauración usa una única fuente pública explícita y packageSourceMapping; no incorpora fuentes privadas, credenciales ni --ignore-failed-sources.",
+    "El perfil canónico y ci-validate ejecutan el mismo restore en modo bloqueado, y la compilación posterior no restaura paquetes de nuevo.",
+    "Los satélites API, Services y Repository ya están integrados en main y sus repositorios regresaron a privado de forma inmediata después de cada merge normal.",
+    "La restauración integrada y el build Release secuencial pasan; la prueba focal sigue bloqueada por tipos de Radicación ausentes en las bases satélite, ajenos al cambio.",
+    "Los runners públicos actuales instalan 10.0.303 mientras global.json exige 10.0.302; la atestación remota queda pendiente de esa compatibilidad de plataforma, sin sustituir la validación integrada realizada con el SDK fijado.",
+    "No se modifica API HTTP, DI, persistencia, modelo de dominio ni comportamiento funcional; no se requiere prueba E2E de aplicación."
+  ],
+  "evidence": {
+    "tests": [
+      "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config con los satélites fusionados (PASS; advertencias heredadas NU1510 y NU1903)",
+      "dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008 -m:1 (PASS; advertencias heredadas NU1510 y NU1903)",
+      "dotnet run --project DocuArchi.Api.csproj --configuration Release --no-build --no-launch-profile y GET /swagger/v1/swagger.json (PASS: HTTP 200, OpenAPI 3.0.4)",
+      "dotnet restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --locked-mode --configfile NuGet.config (PASS)",
+      "Tools/jira-open/test-ci-validate.ps1 (PASS)",
+      "Tools/jira-open/test-multirepo-contract-fixtures.ps1 (PASS)",
+      "Tools/jira-open/test-ci-pr-validation.ps1 (PASS)",
+      "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore (BLOCKED: tipos Radicacion ausentes en las bases satélite, ajeno a SCRUM-388)"
+    ],
+    "openspec": "openspec.cmd validate scrum-388-lock-files-nuget --strict (PASS)",
+    "documentation": "Docs/Architecture/Opsxj/Core/SCRUM-388-lock-files-nuget/"
+  },
+  "requiredE2E": false,
+  "e2eEvidence": "No se modifica API, frontend, persistencia, seguridad de aplicación ni contrato consumido por UI. La cobertura proporcional es la restauración bloqueada integrada y las pruebas de tooling y contratos."
+}

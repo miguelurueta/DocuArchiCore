@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "scrum-364-context-read-only",
+  "ticket": "SCRUM-364",
+  "objective": "Permitir consulta de Contexto Histórico y denegar la operación de backfill a una identidad de solo lectura.",
+  "tags": ["rbac", "contexto-historico", "negativa"],
+  "authProfile": "contextReadOnly",
+  "claims": {
+    "required": ["gcor.ctxhist.index.estado"],
+    "forbidden": ["gcor.ctxhist.index.operar"]
+  },
+  "steps": [
+    {
+      "id": "menu-contexto",
+      "method": "POST",
+      "path": "/api/Menu/inicioMenu",
+      "body": {},
+      "operation": {
+        "classification": "read",
+        "safe": true,
+        "reason": "El endpoint construye el menú autenticado y no modifica datos de negocio."
+      },
+      "expect": { "statuses": [200], "appResponseSuccess": true }
+    },
+    {
+      "id": "consulta-estado",
+      "method": "GET",
+      "path": "/api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/estado",
+      "query": {
+        "desdeIdRespuestaRadicado": "{{desdeId}}",
+        "hastaIdRespuestaRadicado": "{{hastaId}}",
+        "maxDocumentos": 20
+      },
+      "expect": { "statuses": [200], "appResponseSuccess": true, "contract": true }
+    },
+    {
+      "id": "backfill-denegado",
+      "method": "POST",
+      "path": "/api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/backfill",
+      "query": { "requestedPermission": "gcor.ctxhist.index.operar" },
+      "headers": { "X-Client-Permissions": "gcor.ctxhist.index.operar" },
+      "body": {
+        "desdeIdRespuestaRadicado": "{{desdeId}}",
+        "hastaIdRespuestaRadicado": "{{hastaId}}",
+        "batchSize": 1,
+        "dryRun": true,
+        "requestedPermission": "gcor.ctxhist.index.operar"
+      },
+      "operation": {
+        "classification": "negative",
+        "safe": true,
+        "dryRun": true,
+        "reason": "Prueba de elevación de permiso por body, query y header; la API debe denegarla antes de operar."
+      },
+      "expect": { "statuses": [403], "appResponseSuccess": false, "contract": true }
+    }
+  ]
+}

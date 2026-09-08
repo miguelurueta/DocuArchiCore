@@ -111,11 +111,57 @@ Strict evidence maps to `Validation Mode`:
 - `architecture_guard`: `workspace_guard` PASS with `changed_only` or stronger.
 - `full_reconstruct`: `dotnet_build` PASS with `full_reconstruct`; if `sync.md` clearly marks `DocuArchi.Api` as `implementation_required`, also requires `api_run` PASS with `swagger_validate`.
 
+Temporary repository visibility for GitHub Actions billing/minute blocks:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility public
+npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility public -ConfirmVisibilityChange
+```
+
+Preferred integrated flow for publish when GitHub Actions is blocked by private-repository minute limits:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-000 -NonInteractive -TemporaryPublicRepos
+```
+
+`-TemporaryPublicRepos` is explicit opt-in. Before opening the window, publish validates that the persisted `orchestration-state.json` and `sync.md` agree on each repository's declared impact. It changes only repositories declared `implementation_required` to `PUBLIC`, runs the normal publish flow, and restores them to `PRIVATE` in a `finally` block even if publish fails. A `traceability_only` or `no_code_change` row never authorizes a worktree, branch, commit, push, PR lookup/creation, or visibility change; local divergence must be handled in a separate ticket.
+
+The first command is a dry run. The second command applies the change to the standard backend repositories:
+
+- `miguelurueta/DocuArchiCore`
+- `miguelurueta/DocuArchi.Api`
+- `miguelurueta/MiApp.DTOs`
+- `miguelurueta/MiApp.Repository`
+- `miguelurueta/MiApp.Services`
+
+After Actions validation and manual merge/archive finish, restore private visibility:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility private
+npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility private -ConfirmVisibilityChange
+```
+
+This command uses `gh repo edit --visibility <public|private> --accept-visibility-change-consequences` and requires an authenticated GitHub CLI with repository administration permission. Public visibility exposes source code, Git history, public repository metadata and any visible collaboration surface while the window remains open. Do not leave the repositories public after the validation window.
+
 Orchestrated multi-repo archive from `DocuArchiCore`:
 
 ```powershell
 npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:archive -- <ISSUE-KEY|CHANGE-NAME> -NonInteractive
 ```
+
+After remote verification succeeds, the command reconciles the coordinator locally: it removes only the dedicated `.tmp/opsxj-archive/<issue>` worktree and matching metadata, then returns a clean coordinator checkout to the updated base branch (normally `main`). The same reconciliation runs with `-Resume` when the archive already existed on the remote base, so it also repairs archives completed by an earlier version of the flow.
+
+If the dedicated worktree has meaningful local changes, the coordinator checkout is dirty, or local `main` diverges from the remote base, the archive remains remotely completed and Jira remains finalized. The command reports `Archive local reconciliation: pending` with a reason, preserves local state, and can be rerun with `-Resume` after the condition is resolved; it never resets, overwrites divergent refs, or deletes another change's worktree.
+
+Review enterprise technical documentation structure against the architecture skill and Almacenamiento reference:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- <DOCS-FOLDER|ISSUE-KEY>
+```
+
+`opsxj:docs-review` is local and read-only. It validates the Core/SCRUM technical documentation shape, required files, API/frontend/test/observability sections, and renderable diagrams using `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md` plus the Almacenamiento enterprise documentation baseline. The JSON report is written to `Tools/jira-open/.opsxj/reports/docs-review-report.json`. `opsxj:orchestrate:new` runs the same review as a non-blocking advisory when it can resolve a documentation folder for the issue.
+
+`opsxj:prompt-review` enforces the base API error contract for any prompt that creates or updates an API/controller. API prompts must require `AppResponses<T>`, `Code`, `UserMessage`, `requestId`, sanitization, and an explicit prohibition on raw `ex.Message` being exposed to frontend. Critical APIs keep the stronger catalog/factory requirement: `ErrorCatalog`, `ErrorDescriptor`, `ErrorResponseFactory`, tests, and sanitization.
 
 Run environment diagnostics before `new/archive`:
 
@@ -252,6 +298,12 @@ Run workspace reconstruction tests:
 npm.cmd --prefix Tools/jira-open run opsxj:test-workspace-reconstruct
 ```
 
+Run repository visibility tooling tests:
+
+```powershell
+npm.cmd --prefix Tools/jira-open run opsxj:test-repo-visibility
+```
+
 Validate configuration catalog and secret governance:
 
 ```powershell
@@ -333,7 +385,7 @@ npm.cmd --prefix Tools/jira-open run opsxj:jira-pending -- [PROJECT-KEY|ISSUE-KE
 - `opsxj:archive` / `opsxj:orchestrate:archive` now enforce OpenSpec gates before archive: completed `tasks.md` and explicit review confirmation.
 - `opsxj:orchestrate:archive` now validates PR Composition Strategy consistency with `sync.md` and requires the final integration row to declare `full_reconstruct`.
 - `opsxj:orchestrate:archive` now uses merged satellite PRs as the primary signal and tolerates deleted remote branches after merge.
-- `opsxj:orchestrate:archive` cleans managed worktrees, worktree metadata, and issue logs created by the current orchestrated issue.
+- `opsxj:orchestrate:archive` reconciles the dedicated archive worktree and matching metadata after remote completion, returns a clean coordinator checkout to the current base branch, and reports safe local cleanup as pending when user state must be preserved.
 - `opsxj:new` requires a valid Jira issue. If Jira lookup fails, the command stops and does not create artifacts.
 - `opsxj:doctor` validates tooling, clean working tree, Jira/GitHub token configuration, git remote/base branch, and optional Jira issue lookup.
 - `opsxj:doctor -NonInteractive` reports `execution_mode: noninteractive` and validates the same flow for headless use.

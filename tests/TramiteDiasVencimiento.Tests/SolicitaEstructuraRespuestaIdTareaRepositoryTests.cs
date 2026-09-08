@@ -1,5 +1,5 @@
 using MiApp.Repository.DataAccess;
-using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta;
+using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core;
 using Microsoft.Extensions.Logging;
 using System.Data;
 using Xunit;

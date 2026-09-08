@@ -1,8 +1,8 @@
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.DTOs.DTOs.Workflow.RutaTrabajo;
-using MiApp.Models.Models.GestionCorrespondencia;
-using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta;
-using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta;
+using MiApp.Models.Models.GestionCorrespondencia.Core;
+using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core;
+using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core;
 using MiApp.Services.Service.Workflow.RutaTrabajo;
 using Microsoft.Extensions.Logging;
 using Moq;

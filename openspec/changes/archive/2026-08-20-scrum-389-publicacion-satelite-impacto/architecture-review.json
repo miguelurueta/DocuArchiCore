@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-389-publicacion-satelite-impacto",
+  "issueKey": "SCRUM-389",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-20T22:42:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "981a2cc5d824e8b144dd2048d483fce152bbf09c",
+  "status": "passed",
+  "scope": {
+    "type": "opsxj_tooling",
+    "repositories": [
+      "DocuArchiCore"
+    ],
+    "publicHttpContractChanged": false,
+    "controllersChanged": false,
+    "dtoChanged": false,
+    "modelsChanged": false,
+    "servicesChanged": false,
+    "repositoriesChanged": false,
+    "dependencyInjectionChanged": false,
+    "persistenceChanged": false
+  },
+  "checks": [
+    {
+      "name": "Authorization boundary",
+      "status": "passed",
+      "evidence": "Get-PublishAuthorizedImpactEntries exige coherencia entre orchestration-state.json y sync.md antes de cualquier publicación satélite."
+    },
+    {
+      "name": "Multi-repo safety",
+      "status": "passed",
+      "evidence": "traceability_only y no_code_change se omiten antes de worktree, branch, commit, push, consulta/creación de PR o visibilidad temporal; la promoción de tipo falla de forma segura."
+    },
+    {
+      "name": "Regression coverage",
+      "status": "passed",
+      "evidence": "Fixtures Git temporales cubren cinco satélites divergentes, PR de trazabilidad existente, promoción inconsistente, publicación autorizada, Resume, AutoMerge y ausencia de diff."
+    },
+    {
+      "name": "OpenSpec and context",
+      "status": "passed",
+      "evidence": "openspec.cmd validate scrum-389-publicacion-satelite-impacto --strict y Tools/Validate-OpenSpecContextReference.ps1 pasan."
+    }
+  ],
+  "findings": [],
+  "requiredE2E": false,
+  "e2eEvidence": "No aplica: no cambia una API, UI, contrato HTTP, persistencia ni flujo runtime; la validación se realiza con pruebas PowerShell deterministas y repositorios Git temporales.",
+  "notes": [
+    "No se crean componentes backend funcionales ni se modifican repositorios satélite en SCRUM-389.",
+    "La composición es single_repo: la PR coordinadora de DocuArchiCore contiene tooling, pruebas, documentación y OpenSpec.",
+    "Los cambios de alcance de un satélite requieren un ticket nuevo y no pueden promoverse durante publish."
+  ]
+}

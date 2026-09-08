@@ -251,6 +251,44 @@ Test-ReconstructCase "pull is explicit and dirty repo is protected" {
     }
 }
 
+Test-ReconstructCase "relative manifest path is resolved from coordinator root" {
+    $ws = New-TestWorkspace -WithMocks
+    try {
+        $manifestRelativePath = "openspec\\changes\\test\\build-manifest.json"
+        $expectedManifestPath = Join-Path $ws.RepoRoot $manifestRelativePath
+        $integrationRoot = Join-Path $ws.Root "Integration"
+        Set-TextFile $expectedManifestPath "{}"
+        $manifestMock = @'
+param(
+    [string]$Command,
+    [string]$ManifestPath,
+    [string]$CatalogPath,
+    [string]$WorkspaceRoot,
+    [string]$CoordinatorPath,
+    [string]$Output = "human"
+)
+[pscustomobject]@{ status = "PASS"; command = $Command; manifestPath = $ManifestPath } | ConvertTo-Json -Depth 5
+'@
+        Set-TextFile (Join-Path $ws.ToolRoot "multirepo-manifest.ps1") $manifestMock
+
+        Push-Location $ws.ToolRoot
+        try {
+            $result = Invoke-Reconstruct -RepoRoot $ws.RepoRoot -WorkspaceRoot $integrationRoot -ToolRoot $ws.ToolRoot -ExtraArgs @("-DryRun", "-SkipRestore", "-ManifestPath", $manifestRelativePath)
+        }
+        finally {
+            Pop-Location
+        }
+
+        Assert-True ($result.ExitCode -eq 0) "Expected relative manifest path to be accepted. $($result.Output)"
+        Assert-True ($result.Json.manifest.status -eq "PASS") "Expected manifest plan to pass."
+        Assert-True ($result.Json.manifest.report.command -eq "plan") "Expected DryRun to invoke the non-mutating manifest plan."
+        Assert-True ($result.Json.manifestPath -eq "provided") "Expected the report to avoid exposing the local manifest path."
+    }
+    finally {
+        Remove-Item -LiteralPath $ws.Root -Recurse -Force
+    }
+}
+
 Test-ReconstructCase "report file is generated" {
     $ws = New-TestWorkspace -WithMocks
     try {

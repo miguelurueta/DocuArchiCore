@@ -192,6 +192,38 @@ try {
     Assert-Equals -Actual $json.issueKey -Expected "SCRUM-9000" -Message "JSON issueKey mismatch."
     Assert-Equals -Actual $json.changeName -Expected "scrum-9000-status-command" -Message "JSON changeName mismatch."
 
+    $activeChangeRoot = Join-Path $orchestratorRoot "openspec/changes/scrum-9000-status-command"
+    $archiveChangeRoot = Join-Path $orchestratorRoot "openspec/changes/archive/2026-07-19-scrum-9000-status-command"
+    New-Item -ItemType Directory -Path (Split-Path -Parent $archiveChangeRoot) -Force | Out-Null
+    Move-Item -Path $activeChangeRoot -Destination $archiveChangeRoot
+    Set-Content -Path (Join-Path $archiveChangeRoot "flow-metrics.json") -Value @'
+{
+  "schemaVersion": 1,
+  "flowRunId": "status-fixture",
+  "issueKey": "SCRUM-9000",
+  "changeName": "scrum-9000-status-command",
+  "phases": {
+    "planning": { "state": "observed", "durationMs": 0 },
+    "publication": { "state": "observed", "durationMs": 0 },
+    "dependencyWait": { "state": "not_measured", "durationMs": 0 },
+    "ci": { "state": "success", "durationMs": 1 },
+    "merge": { "state": "completed", "durationMs": 1 },
+    "evidence": { "state": "completed", "durationMs": 1 },
+    "archive": { "state": "completed", "durationMs": 1 },
+    "jira": { "state": "completed", "durationMs": 1 }
+  }
+}
+'@ -NoNewline
+    $archivedOutput = (& $scriptPath "orchestrate:status" "SCRUM-9000" 2>&1 | Out-String)
+    Assert-Contains -Value $archivedOutput -Expected "Lifecycle: archived"
+    Assert-Contains -Value $archivedOutput -Expected "Archive path:"
+    $archivedJsonText = (& $scriptPath "orchestrate:status" "SCRUM-9000" -Output json 2>&1 | Out-String)
+    $archivedJson = $archivedJsonText | ConvertFrom-Json
+    Assert-Equals -Actual $archivedJson.lifecycle -Expected "archived" -Message "JSON lifecycle mismatch."
+    Assert-Equals -Actual $archivedJson.flowMetrics.flowRunId -Expected "status-fixture" -Message "Archived status must include persisted flow metrics."
+    Assert-Equals -Actual $archivedJson.jira.status -Expected "not_configured" -Message "Archived status must report Jira availability without requiring active review variables."
+    Move-Item -Path $archiveChangeRoot -Destination $activeChangeRoot
+
     Write-ChangeArtifacts -RepoRoot $orchestratorRoot -ChangeName "scrum-9000-status-command" -IssueKey "SCRUM-9000" -CompleteStrategy -CompleteTasks -RequiredPr
     Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", ".") | Out-Null
     Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "status fixture") | Out-Null

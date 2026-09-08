@@ -160,7 +160,7 @@ Reglas de mensaje:
 2. No se usa `ESTADO_ELIMINA_PRODUCION_DOCUMENTAL=1` como resultado de la API de eliminacion.
 3. `ra_cert_indice_expediente` se elimina por `ID_REGISTRO_PRODUCION_DOCUMENTAL` cuando aplica.
 4. Los contadores de expediente se recalculan dentro de la misma transaccion. Si `NUMERO_FOLIOS_CONTENIDOS` o `NUMERO_ELECTRONICO_CONTENIDO` quedarian negativos por datos historicos, se persisten en `0` y se registra warning tecnico.
-5. Los contadores de disco siguen siendo estrictos: `NUMERO_IMAGENES` y `NUMPAG_CARP` no pueden quedar negativos.
+5. Desde SCRUM-330, los contadores de disco siguen paridad legacy: `NUMERO_IMAGENES` solo se resta si el valor actual es mayor a las paginas liberadas; `NUMPAG_CARP` no se decrementa ni bloquea delete.
 6. `logdocuarchi.MODULO_REGISTRO` debe recibir el modulo oficial normalizado (`DOCUARCHI`, `WORKFLOW` o `PRODUCCION`) y no el alias legacy recibido en el request.
 
 ## Política XML índice expediente

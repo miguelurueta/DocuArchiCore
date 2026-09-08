@@ -1,0 +1,106 @@
+{
+  "skill": "backend-architecture-review",
+  "issueKey": "SCRUM-364",
+  "changeName": "scrum-364-test-base-admiistracion",
+  "reviewedAtUtc": "2026-08-12T18:47:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "a44778d5c3597c9e7008d267864da86935091156",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "PASS contra la instancia local disponible durante la ejecución: consulta de Contexto Historico obtiene menu 200 y estado 200, y backfill 403 sin permiso operativo; el segundo escenario emite cero ADM_*, no muestra Administrador y deniega el acceso directo 403 frente a tampering. El runner no configura host, API ni base de datos. La matriz restante conserva gates externos de SQL manual, alias, Homonimia y FE-01.",
+  "findings": [],
+  "observations": [
+    {
+      "severity": "medium",
+      "area": "external-e2e",
+      "detail": "La E2E de Contexto Historico y el acceso sin Administrador ya tienen evidencia local. El dictamen integral aun requiere evidencia DBA de idempotencia SQL, identidades de Homonimia y revocacion, aislamiento por alias y FE-01 React."
+    },
+    {
+      "severity": "low",
+      "area": "scope",
+      "detail": "El cambio agrega una E2E, evidencia OpenSpec y documentacion QA en DocuArchiCore. DocuArchi.Api se consulta únicamente como dependencia externa: no queda cambio de código, hosting ni configuración, y no se modifican DTOs, rutas ni contratos HTTP públicos."
+    },
+    {
+      "severity": "low",
+      "area": "dependencies",
+      "detail": "La compilacion reporta advertencias preexistentes de nulabilidad y una alerta conocida de Microsoft.OpenApi 2.3.0; no se introdujeron errores de compilacion ni advertencias nuevas atribuibles a SCRUM-364."
+    }
+  ],
+  "checks": [
+    {
+      "name": "OpenSpec strict validation",
+      "command": "openspec.cmd validate scrum-364-test-base-admiistracion --strict",
+      "result": "passed"
+    },
+    {
+      "name": "OpenSpec multi-repo context gate",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validate-OpenSpecContextReference.ps1 -ChangeName scrum-364-test-base-admiistracion",
+      "result": "passed"
+    },
+    {
+      "name": "Enterprise documentation review",
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- SCRUM-364",
+      "result": "passed"
+    },
+    {
+      "name": "Solution build",
+      "command": "dotnet build --no-restore DocuArchiCore.sln",
+      "result": "passed",
+      "summary": "0 errors; 9 warnings preexistentes registradas en la documentación QA. La rama limpia conserva el mismo árbol fuente y de pruebas de SCRUM-364; la worktree aislada no se reconstruye directamente porque la solución resuelve repos hermanos por rutas relativas fuera de ella."
+    },
+    {
+      "name": "Clean branch scope comparison",
+      "command": "git diff --name-only 0937e0b3 fcd28487",
+      "result": "passed",
+      "summary": "La rama limpia elimina únicamente artefactos OpenSpec archivados no relacionados y ajusta la trazabilidad de SCRUM-364; no introduce diferencias de código fuente ni de pruebas respecto del árbol previamente reconstruido."
+    },
+    {
+      "name": "Orchestrated publish and CI",
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-364 -NonInteractive -TemporaryPublicRepos; gh run rerun 31627612930",
+      "result": "passed",
+      "summary": "La ventana pública temporal restauró los seis repos a PRIVATE. El intento 4 de Multi Repo Backend Build terminó SUCCESS para la PR #504; Detect incoming validation mode y CI flow summary pasaron, con multirepo-build omitido por clasificación docs/evidence-only."
+    },
+    {
+      "name": "Final delivery handoff",
+      "command": "openspec.cmd status --change scrum-364-test-base-admiistracion --json",
+      "result": "passed",
+      "summary": "Las 32 tareas quedan completadas con archivos, pruebas, documentación y riesgos residuales entregados. La PR #504 permanece en borrador y requiere revisión y autorización explícita antes de merge."
+    },
+    {
+      "name": "Swagger host contract",
+      "command": "GET http://localhost:5000/swagger/v1/swagger.json",
+      "result": "passed",
+      "summary": "HTTP 200; OpenAPI 3.0.4; 120 paths en la instancia disponible durante la ejecución E2E"
+    },
+    {
+      "name": "API scope after host-switch reversal",
+      "command": "git -C ../DocuArchi.Api diff 8dd9351..HEAD -- Program.cs; dotnet build --no-restore DocuArchi.Api.csproj",
+      "result": "passed",
+      "summary": "Program.cs sin diff frente al commit previo a SCRUM-364; compilación 0 errores tras detener el proceso E2E anterior"
+    },
+    {
+      "name": "RBAC menu safety-net",
+      "command": "dotnet test --no-restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~AdministracionMenuRbacTests",
+      "result": "passed",
+      "summary": "3 passed"
+    },
+    {
+      "name": "RBAC claims and dependency injection",
+      "command": "dotnet test --no-restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~RbacPermissionServiceTests|FullyQualifiedName~AdministracionClaimsProviderTests\"",
+      "result": "passed",
+      "summary": "7 passed"
+    },
+    {
+      "name": "E2E live Contexto Historico",
+      "command": "RUN_SCRUM364_RBAC_CONTEXT_LIVE_E2E=1 node --test Tools/e2e-agent/test/scrum364RbacContextHistory.live.e2e.test.js",
+      "result": "passed",
+      "summary": "Estados de perfil separados: consulta permitida y operacion 403; cero ADM_* sin Administrador y acceso directo 403 frente a tampering"
+    },
+    {
+      "name": "AppResponses contract validator",
+      "command": "node --test Tools/e2e-agent/test/contractValidator.test.js",
+      "result": "passed",
+      "summary": "5 passed"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { Command } = require('commander');
-const { loadConfig, ConfigError } = require('./config');
+const { loadConfig, ConfigError, configForAuthProfile } = require('./config');
 const { createHttpClient } = require('./httpClient');
 const { login, AuthError } = require('./auth');
 const { fetchOpenApi, discoverEndpoints, OpenApiError } = require('./openapi');
@@ -24,6 +24,11 @@ const { resolveFixture } = require('./fixtureManager');
 const { normalizeLoadOptions, validateLoadGuards } = require('./loadGuards');
 const { runFlowLoad, runProbeLoad } = require('./loadRunner');
 const { buildLoadReport, writeLoadReports } = require('./loadReporter');
+const { buildE2eInventory, renderE2eInventory } = require('./e2eInventory');
+const { loadScenario, ScenarioError } = require('./scenarioSchema');
+const { runScenario, buildScenarioDryRun } = require('./scenarioRunner');
+const { runScenarioLoad } = require('./scenarioLoadRunner');
+const { buildScenarioReport, writeScenarioReports } = require('./reporter');
 
 function buildAuth(loginResult) {
   return {
@@ -606,6 +611,136 @@ function loadModeTarget(options = {}) {
   return options.target || options.tag || options.path || options.operationId || options.dependency || options.method || 'all';
 }
 
+function runInventoryCommand(options) {
+  try {
+    const format = String(options.format || 'human').toLowerCase();
+    if (!['human', 'json'].includes(format)) throw new ConfigError('--format must be human or json');
+    const inventory = buildE2eInventory({ scope: options.scope || '' });
+    console.log(format === 'json' ? JSON.stringify(inventory, null, 2) : renderE2eInventory(inventory));
+    process.exitCode = 0;
+  } catch (error) {
+    console.error(mask(error.message));
+    process.exitCode = 2;
+  }
+}
+
+function virtualUserIndex(virtualUserId) {
+  const match = /-(\d+)$/.exec(String(virtualUserId));
+  return match ? Number(match[1]) - 1 : -1;
+}
+
+function createVirtualUserTokenResolver({ config, httpClient, loadOptions, loginFn = login }) {
+  const tokenByVirtualUser = new Map();
+  return async ({ virtualUserId }) => {
+    if (tokenByVirtualUser.has(virtualUserId)) return tokenByVirtualUser.get(virtualUserId);
+    const index = virtualUserIndex(virtualUserId);
+    const authProfile = loadOptions.authProfiles[index];
+    if (!authProfile) throw new ConfigError(`No auth profile configured for ${virtualUserId}`);
+    const profileConfig = configForAuthProfile(config, authProfile);
+    const loginResult = await loginFn(profileConfig, httpClient);
+    const resolved = { token: loginResult.token, authProfile };
+    tokenByVirtualUser.set(virtualUserId, resolved);
+    return resolved;
+  };
+}
+
+async function runScenarioCommand(options, dryRun) {
+  try {
+    const loaded = loadScenario(options.scenario);
+    if (dryRun) {
+      console.log(JSON.stringify(buildScenarioDryRun(loaded.scenario), null, 2));
+      process.exitCode = 0;
+      return;
+    }
+    const config = configForAuthProfile(loadConfig(options.config), loaded.scenario.authProfile);
+    const evidence = await runScenario({
+      scenario: loaded.scenario,
+      config,
+      httpClient: createHttpClient(config),
+      options: {
+        allowMutations: options.allowMutations === true,
+        allowDestructive: options.allowDestructive === true
+      }
+    });
+    const report = buildScenarioReport({
+      config,
+      scenario: loaded.scenario,
+      evidence,
+      scenarioPath: loaded.absolutePath
+    });
+    const paths = writeScenarioReports(report);
+    console.log(`Scenario status: ${evidence.outcome}`);
+    console.log(`Report JSON: ${paths.jsonPath}`);
+    console.log(`Report HTML: ${paths.htmlPath}`);
+    process.exitCode = evidence.outcome === 'passed' ? 0 : (evidence.outcome.startsWith('blocked') ? 3 : 1);
+  } catch (error) {
+    console.error(mask(error.message));
+    process.exitCode = error instanceof ConfigError || error instanceof ScenarioError ? 2 : 4;
+  }
+}
+
+async function runScenarioLoadCommand(options) {
+  let config;
+  try {
+    const startedAt = new Date().toISOString();
+    const loaded = loadScenario(options.scenario);
+    config = loadConfig(options.config);
+    const loadOptions = normalizeLoadOptions(config, {
+      ...options,
+      durationSeconds: options.duration ? parseDurationSeconds(options.duration, 0) : null
+    });
+    const guard = validateLoadGuards(loadOptions);
+    const plan = {
+      flow: loaded.scenario.id,
+      mode: 'declared_scenario',
+      filters: { scenario: loaded.scenario.id },
+      steps: loaded.scenario.steps.map((step) => ({
+        name: step.id,
+        method: step.method,
+        path: step.path,
+        mutating: ['POST', 'PUT', 'PATCH'].includes(step.method),
+        destructive: step.method === 'DELETE'
+      })),
+      missingInputs: []
+    };
+    const auth = loadOptions.authPerUser
+      ? { loginStatus: 'per_virtual_user', tokenPresent: false, authProfiles: loadOptions.authProfiles }
+      : { loginStatus: 'scenario_profile', tokenPresent: false, authProfile: loaded.scenario.authProfile };
+    let schedule = { items: [], errors: [], virtualUsers: [], startedAtMs: Date.now(), finishedAtMs: Date.now() };
+    if (guard.ok && !options.dryRun) {
+      config.probe.timeoutMs = loadOptions.timeoutMs;
+      schedule = await runScenarioLoad({
+        scenario: loaded.scenario,
+        config,
+        httpClient: createHttpClient(config),
+        loadOptions,
+        runtime: { runId: `scenario-load-${Date.now()}` }
+      });
+    }
+    const report = buildLoadReport({
+      config,
+      auth,
+      mode: 'scenario:load',
+      target: loaded.scenario.id,
+      plan,
+      loadOptions,
+      schedule,
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      dryRun: options.dryRun === true,
+      guard
+    });
+    const paths = writeLoadReports(report);
+    console.log(`Scenario load status: ${report.status}`);
+    console.log(`Report JSON: ${paths.jsonPath}`);
+    console.log(`Report HTML: ${paths.htmlPath}`);
+    process.exitCode = guard.ok ? (report.status === 'failed' ? 1 : 0) : 3;
+  } catch (error) {
+    console.error(mask(error.message));
+    process.exitCode = error instanceof ConfigError || error instanceof ScenarioError ? 2 : 4;
+  }
+}
+
 function writeLoadDryInputs(paths, report, plan, openApi, config) {
   if (!plan) return {};
   const generated = buildRequestDefaults({ plan, openApi, config });
@@ -662,8 +797,20 @@ async function runLoadCommand(mode, options) {
       return;
     }
 
-    const loginResult = await login(config, httpClient);
-    auth = buildAuth(loginResult);
+    let token = null;
+    let tokenResolver = null;
+    if (loadOptions.authPerUser) {
+      tokenResolver = createVirtualUserTokenResolver({ config, httpClient, loadOptions });
+      auth = {
+        loginStatus: 'per_virtual_user',
+        tokenPresent: false,
+        authProfiles: loadOptions.authProfiles
+      };
+    } else {
+      const loginResult = await login(config, httpClient);
+      token = loginResult.token;
+      auth = buildAuth(loginResult);
+    }
     const openApi = await fetchOpenApi(config, httpClient);
     const discovered = discoverEndpoints(openApi, config);
     const filters = endpointFiltersFromOptions(options);
@@ -685,7 +832,8 @@ async function runLoadCommand(mode, options) {
           openApi,
           config,
           httpClient,
-          token: loginResult.token,
+          token,
+          tokenResolver,
           inputData: inputFile?.data,
           loadOptions,
           runtime: {
@@ -702,7 +850,8 @@ async function runLoadCommand(mode, options) {
           openApi,
           config,
           httpClient,
-          token: loginResult.token,
+          token,
+          tokenResolver,
           loadOptions,
           runtime: { rateLimiter, circuitBreaker }
         });
@@ -790,6 +939,25 @@ program
   .description('DocuArchi.Api technical E2E probe agent');
 
 program
+  .command('e2e:inventory')
+  .option('--scope <text>', 'Functional scope or ticket to discover')
+  .option('--format <format>', 'human or json', 'human')
+  .action(runInventoryCommand);
+
+program
+  .command('scenario:dry')
+  .requiredOption('--scenario <id-or-path>', 'Versioned scenario id or JSON path')
+  .action((options) => runScenarioCommand(options, true));
+
+program
+  .command('scenario:run')
+  .requiredOption('--scenario <id-or-path>', 'Versioned scenario id or JSON path')
+  .requiredOption('--config <path>', 'Path to local config JSON')
+  .option('--allow-mutations', 'Allow explicitly safe negative or mutating scenario steps')
+  .option('--allow-destructive', 'Allow reviewed DELETE only when configuration also permits it')
+  .action((options) => runScenarioCommand(options, false));
+
+program
   .command('list:apis')
   .requiredOption('--config <path>', 'Path to local config JSON')
   .option('--target <text>', 'Filter endpoints by route or operationId text')
@@ -865,6 +1033,7 @@ function addLoadOptions(command) {
     .option('--timeout-ms <number>', 'HTTP timeout override')
     .option('--max-failures <number>', 'Stop after this many critical failures')
     .option('--stop-on-error', 'Stop on first critical error')
+    .option('--auth-per-user', 'Use one configured local auth profile and isolated login per virtual user')
     .option('--allow-mutations', 'Allow POST/PUT/PATCH flow steps')
     .option('--allow-destructive-methods', 'Allow destructive methods when flow policy also permits it')
     .option('--force', 'Allow exceeding local load limits')
@@ -883,6 +1052,12 @@ addLoadOptions(
   program
     .command('probe:load')
 ).action((options) => runLoadCommand('probe:load', options));
+
+addLoadOptions(
+  program
+    .command('scenario:load')
+    .requiredOption('--scenario <id-or-path>', 'Versioned scenario id or JSON path')
+).action(runScenarioLoadCommand);
 
 program
   .command('input:add')
@@ -905,4 +1080,11 @@ program
   .requiredOption('--excel <path>', 'Excel .xls generated by flow:dry')
   .action(runInputImportExcelCommand);
 
-program.parseAsync(process.argv);
+if (require.main === module) {
+  program.parseAsync(process.argv);
+}
+
+module.exports = {
+  createVirtualUserTokenResolver,
+  virtualUserIndex
+};

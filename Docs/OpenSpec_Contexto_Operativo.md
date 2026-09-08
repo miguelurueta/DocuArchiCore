@@ -2,10 +2,10 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-02-28 07:36:35 -05:00
+- Updated: 2026-09-07 22:02:02 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
-- Repositories found: 7
+- Repositories found: 9
 
 ## Reglas Obligatorias
 
@@ -19,31 +19,39 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
 
 - DocuArchi.Api
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-  - Branch: master
+  - Branch: scrum-392-lista-contexto-global-radicado
   - Remote(origin): https://github.com/miguelurueta/DocuArchi.Api.git
+- DocuArchi.Api.scrum205-local
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum205-local
+  - Branch: scrum-205-crea-api-lista-documentos-radicados
+  - Remote(origin): D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/..\DocuArchi.Api
 - DocuArchiCore
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-  - Branch: opsxj-777-issue-opsxj-777
+  - Branch: scrum-393-implementacion-tipologia-obligatoria
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.git
+- DocuArchiCore.Abstractions
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions
+  - Branch: main
+  - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
 - DocuArchiCore.Abstractions
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions
   - Branch: main
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
 - MiApp.DTOs
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-  - Branch: main
+  - Branch: scrum-392-lista-contexto-global-radicado
   - Remote(origin): https://github.com/miguelurueta/MiApp.DTOs.git
 - MiApp.Models
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-  - Branch: main
+  - Branch: scrum-392-lista-contexto-global-radicado
   - Remote(origin): https://github.com/miguelurueta/MiApp.Models.git
 - MiApp.Repository
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-  - Branch: main
+  - Branch: scrum-392-lista-contexto-global-radicado
   - Remote(origin): https://github.com/miguelurueta/MiApp.Repository.git
 - MiApp.Services
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-  - Branch: main
+  - Branch: scrum-392-lista-contexto-global-radicado
   - Remote(origin): https://github.com/miguelurueta/MiApp.Services.git
 
 ## Referencias

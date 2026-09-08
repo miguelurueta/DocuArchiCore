@@ -85,12 +85,15 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public void ResponseAndResult_ShouldIncludeRequestIdAndEstado()
+        public void ResponseAndResult_ShouldIncludeDocumentoMetaAndEstado()
         {
             var response = new AlmacenarDocumentoResponse
             {
-                IdAlmacen = 10,
-                RequestId = "req-2"
+                Documento = new AlmacenarDocumentoInfo
+                {
+                    IdAlmacen = 10,
+                    NombreArchivoFinal = "DIG00000010.pdf"
+                }
             };
 
             var result = new AlmacenarDocumentoResult
@@ -100,7 +103,9 @@ namespace TramiteDiasVencimiento.Tests
                 Estado = StorageDocumentState.PhysicalFailed
             };
 
-            Assert.Equal("req-2", response.RequestId);
+            Assert.Equal(10, response.Documento.IdAlmacen);
+            Assert.Equal("DIG00000010.pdf", response.Documento.NombreArchivoFinal);
+            Assert.Equal("req-2", result.RequestId);
             Assert.Equal(StorageDocumentState.PhysicalFailed, result.Estado);
         }
 

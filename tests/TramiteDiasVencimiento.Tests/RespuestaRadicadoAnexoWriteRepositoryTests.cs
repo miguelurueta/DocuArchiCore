@@ -21,7 +21,7 @@ using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Validation;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Workflow;
 using MiApp.Models.Models.GestorDocumental.AlmacenamientoDocumental.Xml;
 using MiApp.Repository.DataAccess;
-using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta;
+using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core;
 using Moq;
 using Xunit;
 

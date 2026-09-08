@@ -1,0 +1,14 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-08-20T00:00:00Z",
+  "commitSha": "b85f98a876d5abc2744da0f85488e72cb09f8ec0",
+  "status": "passed",
+  "requiredE2E": false,
+  "findings": [],
+  "scope": "DocuArchiCore OPSXJ tooling only; no API, DTO, model, service, repository or DI changes",
+  "evidence": [
+    "Tools/jira-open/ci-validate.ps1",
+    "Tools/jira-open/test-ci-validate.ps1",
+    "Docs/Architecture/Core/Opsxj/SCRUM-385-validacion-canonica/"
+  ]
+}

@@ -27,6 +27,7 @@ async function runLoadSchedule({ loadOptions, iterationFn }) {
       const iterationStarted = Date.now();
       const requestId = `e2e-load-${virtualUserId}-it-${String(iteration).padStart(3, '0')}-${sequence}`;
       const result = await iterationFn({ virtualUserId, iteration, sequence, requestId });
+      if (result.identity && !userRecord.identity) userRecord.identity = result.identity;
       const items = result.items || [];
       allItems.push(...items);
       const failed = items.filter(isFailure);

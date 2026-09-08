@@ -4,6 +4,7 @@ participant "Orchestrator" as OR
 participant "StorageTransactionCoordinator" as TC
 participant "IDbConnectionFactory" as CF
 participant "IStorageIdentityAllocator" as IA
+participant "IStorageIdentityPolicy" as IP
 participant "IStorageDiskQuotaRepository" as DQ
 participant "IInventarioDocumentalBuilder" as IB
 participant "IInventarioDocumentalRepository" as IR
@@ -16,6 +17,13 @@ TC -> CF : GetOpenConnectionAsync(alias)
 CF --> TC : connection
 TC -> DB : BEGIN TRANSACTION (Serializable)
 TC -> IA : ReserveAsync(context, connection, tx)
+IA -> DB : SELECT system1 FOR UPDATE
+DB --> IA : SystemStorageRow{PROXID, NUMCARP, NUMPAG_CARP, TAMDISC}
+IA -> IP : Calculate(current, paginasDocumento)
+IP --> IA : StorageIdentityReservationResult\n(default 230/configurado 700, guardrail 99999)
+opt NewFolder >= WarnNumeroCarpetaDesde
+  IA -> IA : LogWarning(folder number near limit)
+end
 IA --> TC : StorageIdentityReservationResult
 TC -> DQ : LockDiskStatusAsync(gabinete, disco)
 DQ --> TC : diskStatus

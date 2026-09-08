@@ -6,7 +6,7 @@
 Migrar consultas de datos a `DapperCrudEngine` en el modulo `GestionCorrespondencia` sin cambiar contratos publicos ni comportamiento funcional.
 
 ## REPOSITORIO Y RUTAS
-- `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\GestionCorrespondencia\GestionRespuesta\SolicitaEstructuraRespuestaIdTareaRepository.cs`
+- `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\GestionCorrespondencia\GestionRespuesta\Core\SolicitaEstructuraRespuestaIdTareaRepository.cs`
 - `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\Repositorio\GestionCorrespondencia\PlantillaValidacion\SolicitaCorreoElectronicoRemitente\SolicitaCorreoElectronicoRemitenteRepository.cs`
 
 ## FUNCIONES A INTERVENIR

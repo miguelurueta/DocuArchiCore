@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "1564d484db8047bfbdeeb0a8d86ea7b5",
+    "issueKey":  "SCRUM-383",
+    "changeName":  "scrum-383-resolucion-inmutable",
+    "capturedAtUtc":  "2026-08-20T16:18:55.2298354Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-08-20T15:01:31.8256879Z",
+                                    "completedAtUtc":  "2026-08-20T16:18:55.2298354Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-08-20T15:01:31.8256879Z",
+                                       "completedAtUtc":  "2026-08-20T16:18:55.2298354Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-08-20T16:18:55.2298354Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-08-20T16:18:55.2298354Z",
+                                    "completedAtUtc":  "2026-08-20T16:18:55.2298354Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-08-20T16:18:12.2907799Z",
+                                   "completedAtUtc":  "2026-08-20T16:18:55.2298354Z",
+                                   "durationMs":  42939,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}

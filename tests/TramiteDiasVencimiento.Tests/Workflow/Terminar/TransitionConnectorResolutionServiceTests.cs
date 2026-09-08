@@ -1,0 +1,81 @@
+using MiApp.Models.Models.Workflow.Terminar;
+using MiApp.Repository.Repositorio.Workflow.Terminar;
+using MiApp.Services.Service.Workflow.Terminar;
+using Moq;
+using Xunit;
+
+namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
+
+public sealed class TransitionConnectorResolutionServiceTests
+{
+    [Fact]
+    public async Task ResolveAsync_FlujoConsultaSoloFuenteFlujo()
+    {
+        var repository = new Mock<ITransitionConnectorRepository>();
+        repository.Setup(r => r.GetRouteConnectorsAsync(7, 10, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new RouteTransitionConnectorRecord { id_actividades_disponibles_envio = 2, Listado_Actividades_Workflow_Id_Actividad = 10, Id_Actividad_Siguiente = 11, Prioridad_Actividad = 2 }]);
+        repository.Setup(r => r.GetFlowConnectorsAsync(3, 20, 99, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new FlowTransitionConnectorRecord { ID_REGISTRO_ACTIVIDAD_ENVIO = 1, ID_ACTIVIDAD_FUENTE = 10, ID_ACTIVIDAD_DESTINO = 12, IDENT_ACTIVIDAD_FLUJO_TRAB_FUENTE = 20, IDENT_ACTIVIDAD_FLUJO_TRAB_DESTINO = 21 }]);
+
+        var result = await new TransitionConnectorResolver(repository.Object).ResolveAsync(
+            new TransitionResolutionContext(100, 99, 7, 10, 20, 3, null, "WF"), CancellationToken.None);
+
+        var connector = Assert.Single(result);
+        Assert.Equal(ConnectorSource.Flujo, connector.Source);
+        Assert.Equal(21, result[0].DestinationFlowActivityId);
+        Assert.Null(result[0].DestinationWorkflowUserId);
+        Assert.Equal("wf_registro_conectores_actividades_envio_flujo_trabajo", result[0].Rules.Traceability["sourceTable"]);
+        repository.Verify(r => r.GetRouteConnectorsAsync(
+            It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ResolveAsync_FlujoPreservesPersistedDestinationUser()
+    {
+        var repository = new Mock<ITransitionConnectorRepository>(MockBehavior.Strict);
+        repository.Setup(r => r.GetFlowConnectorsAsync(3, 20, 99, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new FlowTransitionConnectorRecord
+            {
+                ID_REGISTRO_ACTIVIDAD_ENVIO = 1, ID_ACTIVIDAD_FUENTE = 10, ID_ACTIVIDAD_DESTINO = 12,
+                IDENT_ACTIVIDAD_FLUJO_TRAB_FUENTE = 20, IDENT_ACTIVIDAD_FLUJO_TRAB_DESTINO = 21,
+                ID_USUARIO_WORKFLOW_DESTINO = 71
+            }]);
+
+        var connector = Assert.Single(await new TransitionConnectorResolver(repository.Object).ResolveAsync(
+            new TransitionResolutionContext(100, 99, 7, 10, 20, 3, null, "WF"), CancellationToken.None));
+
+        Assert.Equal(71, connector.DestinationWorkflowUserId);
+    }
+
+    [Fact]
+    public async Task ResolveAsync_RutaConsultaSoloFuenteRuta()
+    {
+        var repository = new Mock<ITransitionConnectorRepository>(MockBehavior.Strict);
+        repository.Setup(r => r.GetRouteConnectorsAsync(7, 10, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new RouteTransitionConnectorRecord
+            {
+                id_actividades_disponibles_envio = 2,
+                Listado_Actividades_Workflow_Id_Actividad = 10,
+                Id_Actividad_Siguiente = 11,
+                Prioridad_Actividad = 2
+            }]);
+
+        var result = await new TransitionConnectorResolver(repository.Object).ResolveAsync(
+            new TransitionResolutionContext(100, 99, 7, 10, null, null, null, "WF"), CancellationToken.None);
+
+        Assert.Equal(ConnectorSource.Ruta, Assert.Single(result).Source);
+    }
+
+    [Fact]
+    public async Task ValidateAsync_BloqueaRequisitoPendiente()
+    {
+        var connector = new ResolvedTransitionConnector(1, 10, 11, null, null, null, null, 1, ConnectorSource.Ruta, true,
+            new ConnectorRuleSet(true, false, false, false, false, false, false, false, new HashSet<string>(), new Dictionary<string, string>()));
+
+        var result = await new TransitionRuleValidator().ValidateAsync(connector, null, CancellationToken.None);
+
+        Assert.False(result.Allowed);
+        Assert.Contains(result.Violations, violation => violation.Code == "WORKFLOW_RULE_VALIDATION_FAILED" && violation.Rule == "response");
+        Assert.Contains("response", result.PendingRequirements);
+    }
+}

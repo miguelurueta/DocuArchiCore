@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "flowRunId": "scrum-376-20260831",
+  "issueKey": "SCRUM-376",
+  "changeName": "scrum-376-conectores-regla-terminar-tarea",
+  "capturedAtUtc": "2026-08-31T23:40:00Z",
+  "phases": {
+    "planning": { "state": "completed", "durationMs": 0, "source": "orchestration-state" },
+    "implementation": { "state": "completed", "durationMs": 0, "source": "multi-repo commits" },
+    "validation": { "state": "completed_with_warnings", "durationMs": 0, "source": "dotnet build and focal tests" },
+    "publication": { "state": "completed", "durationMs": 0, "source": "PR #558" },
+    "merge": { "state": "completed", "durationMs": 0, "source": "GitHub PR #558" },
+    "archive": { "state": "completed", "durationMs": 0, "source": "openspec archive" }
+  },
+  "retries": 1,
+  "blockingCause": "CI immutable-plan metadata required reconciliation; resolved before merge.",
+  "notes": [
+    "Full build completed with 0 errors and pre-existing warnings.",
+    "Repository visibility was restored to private after merge."
+  ]
+}

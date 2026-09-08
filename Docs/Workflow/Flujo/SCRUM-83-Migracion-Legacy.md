@@ -16,10 +16,12 @@
   - `ID_USUARIO_WORKFLOW`
 - Si no hay fila, retorna `YES` y deja los ids en `0`.
 - Si `ID_USUARIO_WORKFLOW` es `NULL`, lo normaliza a `0`.
+- SCRUM-338 corrige la consulta migrada para que la normalizacion `NULL -> 0` use `RawSelect` con `COALESCE(ID_USUARIO_WORKFLOW, 0)`. Esto evita que `DapperCrudEngine` sanitice la expresion como si fuera un nombre simple de columna.
 
 ## Decision de migracion
 
 - Se implementa solo `Repository`, `DTO` y `Model`.
 - No se crea `Service` ni `Controller` en este alcance.
 - La consulta usa `QueryOptions` y `DapperCrudEngine`.
+- Las expresiones SQL controladas dentro del `SELECT`, como `COALESCE`, deben ir en `QueryOptions.RawSelect`; `QueryOptions.Columns` queda reservado para columnas simples.
 - El alias esperado para workflow es `MySqlConnection_WF`.

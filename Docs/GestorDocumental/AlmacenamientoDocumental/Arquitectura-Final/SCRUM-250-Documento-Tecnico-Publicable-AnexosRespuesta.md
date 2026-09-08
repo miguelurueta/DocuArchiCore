@@ -338,7 +338,60 @@ El reporte `StorageAnexoRespuestaMutationReport` conserva:
 - `MutationStep`;
 - `DurationMs`.
 
-## 12. Evidencia de Pruebas
+## 12. Contrato de salida versionado SCRUM-302
+
+SCRUM-302 no cambia el request de almacenamiento ni las reglas de `AnexoRespuesta`; solo organiza la respuesta exitosa en bloques versionables. Para integraciones frontend nuevas, el identificador resultante debe leerse desde `data.Documento.IdAlmacen`, no desde `data.IdAlmacen`.
+
+Shape vigente:
+
+```json
+{
+  "success": true,
+  "message": "OK",
+  "data": {
+    "Documento": {
+      "IdAlmacen": 9985,
+      "IdRegistroProduccionDocumental": 23063,
+      "NombreArchivoFinal": "DIG00009985.pdf"
+    },
+    "AnexoRespuesta": {
+      "IdAnexoRespuesta": 150,
+      "IdRespuestaRadicado": 672,
+      "IdAlmacen": 9985,
+      "NombreGabinete": "CORRESPO",
+      "NombreArchivo": "small.pdf",
+      "Created": true
+    },
+    "Indice": {
+      "ProviderKey": "RADICACION",
+      "Resolved": true,
+      "SourceTrace": "expediente_archivo"
+    },
+    "Workflow": {
+      "LogInserted": true,
+      "IdTareaWorkflow": 933,
+      "IdRutaWorkflow": 9
+    }
+  },
+  "meta": {
+    "Status": "success",
+    "RequestId": "scrum-282-radicacion-provider-usr_141_ce9e1e2d31d44bbe95308d3d391c0b6c",
+    "ResponseVersion": "1.1"
+  },
+  "errors": []
+}
+```
+
+Reglas:
+
+- `data.Documento` siempre existe en exito.
+- `data.AnexoRespuesta` solo aparece si se creo o reporto relacion de anexo.
+- `data.Indice` solo aparece si el backend ya resolvio provider/indice.
+- `data.Workflow` solo aparece si el flujo reporta evidencia workflow.
+- `meta.ResponseVersion` es obligatorio y vale `1.1`.
+- `meta.RequestId` reemplaza cualquier lectura legacy de `data.RequestId`.
+
+## 13. Evidencia de Pruebas
 
 Pruebas unitarias enfocadas ejecutadas:
 
@@ -379,7 +432,7 @@ Concurrencia (`flow:load`):
 - `throughputPerSecond=14.34`.
 - `/DELETE /upload-temporal/...` clasificado como `businessOrValidation` en 6 solicitudes por estado de idempotencia de temporal consumido.
 
-## 13. Documentos de Soporte No Final
+## 14. Documentos de Soporte No Final
 
 Los siguientes documentos quedan fuera de `Arquitectura-Final` como respaldo especializado de trabajo. No son la fuente publicable principal:
 
@@ -390,7 +443,7 @@ Los siguientes documentos quedan fuera de `Arquitectura-Final` como respaldo esp
 - `../StorageEngine/SCRUM-250-ADR-AnexosRespuesta.md`
 - `../StorageEngine/SCRUM-250-Metadata.md`
 
-## 14. Estado
+## 15. Estado
 
 Estado tecnico:
 

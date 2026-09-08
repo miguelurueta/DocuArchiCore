@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-366-actualizacion-pr-multirepo",
+  "issueKey": "SCRUM-366",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-08T00:00:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "6b0054a3e3230692fdd7e91fede704fd54db4ebb",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": false,
+  "e2eEvidence": null,
+  "scope": "Tooling OPSXJ dependency gate, OpenSpec composition strategy and focused PowerShell tests",
+  "checks": [
+    "No API, DTO, model, service, repository or DI contract changed",
+    "Satellite traceability-only rows do not create empty PRs",
+    "Pending dependencies fail closed with a structured nextAction",
+    "npm.cmd --prefix Tools/jira-open test passed"
+  ]
+}

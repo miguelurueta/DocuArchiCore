@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-368-fix-contrato-lista-documentos-radicados",
+  "issueKey": "SCRUM-368",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-08-10T20:03:51.9682858Z",
+  "reviewedBy": "Codex",
+  "commitSha": "299b789ec33dbddb735fb178735fa9860b47320c",
+  "workingTreeStatus": "clean",
+  "status": "passed",
+  "requiredE2E": false,
+  "e2eEvidence": "Tools/e2e-agent/docs/SCRUM-368-E2E-no-ejecutado.md",
+  "scope": {
+    "publicApi": true,
+    "controllerCreated": false,
+    "dtoPublicCreated": false,
+    "modelDdlChanged": false,
+    "reposTouched": [
+      "MiApp.DTOs",
+      "MiApp.Services",
+      "DocuArchi.Api",
+      "DocuArchiCore"
+    ],
+    "documentationFolder": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/"
+  },
+  "evidence": [
+    {
+      "type": "dto",
+      "path": "MiApp.DTOs/DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs",
+      "result": "SourceModule es contexto explícito de la pantalla; el DTO no incluye reglas de autorización."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs",
+      "result": "Normaliza el origen con DeleteSourceModuleCatalog, expone metadata solo cuando es válida y no informa deleted ficticio."
+    },
+    {
+      "type": "controller",
+      "path": "DocuArchi.Api/Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs",
+      "result": "Conserva claims y frontera HTTP; sanitiza errores y correlaciona RequestId con HttpContext.TraceIdentifier."
+    },
+    {
+      "type": "repository",
+      "path": "MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/",
+      "result": "Sin cambio: el identificador existente ya corresponde a IdAlmacen; no se introduce SQL, DDL ni acceso alterno."
+    },
+    {
+      "type": "tests",
+      "path": "tests/TramiteDiasVencimiento.Tests/ListaDocumentosRadicadoServiceTests.cs",
+      "result": "19 pruebas focales superadas, incluyendo contratos de metadata, acción DELETE cliente y sanitización."
+    },
+    {
+      "type": "documentation",
+      "path": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/",
+      "result": "Contrato, integración frontend, riesgos, observabilidad y diagramas documentados; documentación existente actualizada."
+    },
+    {
+      "type": "integration",
+      "path": "openspec/changes/scrum-368-fix-contrato-lista-documentos-radicados/sync.md",
+      "result": "Los PRs de DTOs #146, Services #261 y API #202 están fusionados en el orden DTOs -> Services -> API; la trazabilidad del coordinador registra esos estados."
+    }
+  ],
+  "commands": [
+    {
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~ListaDocumentosRadicadoServiceTests|FullyQualifiedName~ListaDocumentosRadicadosContractRegressionTests\"",
+      "result": "passed",
+      "notes": "19 superadas, 0 fallidas; el proyecto compiló DTOs, Services y API."
+    },
+    {
+      "command": "openspec.cmd validate scrum-368-fix-contrato-lista-documentos-radicados --strict",
+      "result": "passed",
+      "notes": "Artefactos OpenSpec válidos."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados",
+      "result": "passed",
+      "notes": "Documentación técnica validada."
+    },
+    {
+      "command": "gh pr view 146/261/202 --json state,mergedAt,mergeCommit",
+      "result": "passed",
+      "notes": "DTOs, Services y API fusionados con los commits b3e87117, 24084520 y fe07304a respectivamente."
+    }
+  ],
+  "findings": [],
+  "residualRisks": [
+    "El frontend debe enviar SourceModule explícitamente y ejecutar el client_event hacia el DELETE existente.",
+    "La E2E viva requiere un documento efímero y un gabinete de pruebas autorizado; su no ejecución está justificada formalmente."
+  ],
+  "verdict": "approved_for_publish"
+}

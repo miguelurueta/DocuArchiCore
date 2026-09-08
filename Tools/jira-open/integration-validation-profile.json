@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "profileId": "backend-integration-release-v1",
+  "sdk": {
+    "source": "global.json"
+  },
+  "restore": {
+    "command": "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config",
+    "sources": "NuGet.config"
+  },
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Release --no-restore"
+  },
+  "testPlan": {
+    "source": "received-validation-plan",
+    "execution": "deferred-to-prompt-13"
+  }
+}

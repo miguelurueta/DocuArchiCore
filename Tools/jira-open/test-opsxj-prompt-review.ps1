@@ -114,11 +114,13 @@ Controller con [ApiController], [Authorize], ruta HTTP coherente y AppResponses<
 Swagger/OpenAPI debe documentar request, response success/error, codigos HTTP y OperationFilter si hay archivos.
 API critica debe usar ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests de catalogo, Tests de controller y Sanitizacion.
 Debe incluir requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus, Code y UserMessage.
+No ex.Message crudo hacia frontend; usar mensaje tecnico sanitizado y UserMessage.
 No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible.
 Repository debe usar DapperCrudEngine + QueryOptions.
 
 ## PRUEBAS OBLIGATORIAS
 Ejecutar build, unit, focal, contract, DI, repository y E2E en Tools/e2e-agent/ para flujo completo.
+Ejecutar e2e:inventory y registrar evidencia de la exploracion E2E antes de crear una prueba nueva.
 
 ## DOCUMENTACION TECNICA
 Crear Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/ con:
@@ -152,6 +154,26 @@ Archivos, pruebas, reporte y riesgos.
     Assert-ExitCode -Actual $valid.exitCode -Expected 0 -Context "valid enterprise prompt" -Output $valid.output
     Assert-Contains -Value $valid.output -Expected "PASS prompt-review"
 
+    $missingExplorationPrompt = $validPrompt.Replace(
+        "Ejecutar e2e:inventory y registrar evidencia de la exploracion E2E antes de crear una prueba nueva.",
+        ""
+    )
+    $missingExplorationPath = Join-Path $promptDir "PROMPT-missing-e2e-exploration.md"
+    Write-Prompt -Path $missingExplorationPath -Content $missingExplorationPrompt
+    $missingExploration = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-missing-e2e-exploration.md"
+    Assert-ExitCode -Actual $missingExploration.exitCode -Expected 1 -Context "large prompt without E2E exploration" -Output $missingExploration.output
+    Assert-Contains -Value $missingExploration.output -Expected "E2E_EXPLORATION_REQUIRED"
+
+    $validSubcomponentPrompt = $validPrompt.Replace(
+        "Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/",
+        "Docs/<Dominio>/<Componente>/<Subcomponente>/Core/SCRUM-000-resumen-del-asunto/"
+    )
+    $validSubcomponentPath = Join-Path $promptDir "PROMPT-valid-subcomponent-docs.md"
+    Write-Prompt -Path $validSubcomponentPath -Content $validSubcomponentPrompt
+    $validSubcomponent = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-valid-subcomponent-docs.md"
+    Assert-ExitCode -Actual $validSubcomponent.exitCode -Expected 0 -Context "valid enterprise prompt with subcomponent documentation path" -Output $validSubcomponent.output
+    Assert-Contains -Value $validSubcomponent.output -Expected "PASS prompt-review"
+
     $missingRolePath = Join-Path $promptDir "PROMPT-missing-role.md"
     Write-Prompt -Path $missingRolePath -Content "## CONTEXTO`nPrompt incompleto."
     $missingRole = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-missing-role.md"
@@ -181,6 +203,44 @@ Reporte.
     $apiWithoutSwagger = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-api-no-swagger.md"
     Assert-ExitCode -Actual $apiWithoutSwagger.exitCode -Expected 1 -Context "API prompt without Swagger" -Output $apiWithoutSwagger.output
     Assert-Contains -Value $apiWithoutSwagger.output -Expected "SWAGGER_REQUIRED"
+
+    $apiWithoutBaseErrorContractPath = Join-Path $promptDir "PROMPT-api-no-base-error-contract.md"
+    Write-Prompt -Path $apiWithoutBaseErrorContractPath -Content @'
+## ROL ESPERADO
+Arquitecto.
+## CONTEXTO
+API nueva.
+## OBJETIVO
+Crear API nueva con controller nuevo.
+## RESTRICCIONES CRITICAS
+No SQL.
+No acceso directo a repositories desde controller.
+Delegar a service/use case.
+## ESTRUCTURA AFECTADA
+- DocuArchi.Api/Controllers/<Dominio>/<Componente>/
+## FLUJO OFICIAL
+Controller con [ApiController], [Authorize], ruta HTTP coherente y AppResponses<T>.
+Swagger/OpenAPI debe documentar request y response.
+## DOCUMENTACION TECNICA
+Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
+01-Resumen.md
+02-Cambios-Tecnicos.md
+05-Pruebas.md
+05-Contratos-Api.md
+06-Documento-Tecnico-Frontend.md
+Diagramas/01-Casos-De-Uso.md
+Diagramas/02-Secuencia.md
+Diagramas/03-Estados.md
+Diagramas/04-Clases.md
+Documentar funciones, parametros, retorno y errores.
+## CRITERIOS DE ACEPTACION
+Validado.
+## ENTREGABLE FINAL
+Reporte.
+'@
+    $apiWithoutBaseErrorContract = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-api-no-base-error-contract.md"
+    Assert-ExitCode -Actual $apiWithoutBaseErrorContract.exitCode -Expected 1 -Context "API prompt without base error contract" -Output $apiWithoutBaseErrorContract.output
+    Assert-Contains -Value $apiWithoutBaseErrorContract.output -Expected "API_BASE_ERROR_CONTRACT_REQUIRED"
 
     $repositoryPath = Join-Path $promptDir "PROMPT-repository-no-dapper.md"
     Write-Prompt -Path $repositoryPath -Content @'

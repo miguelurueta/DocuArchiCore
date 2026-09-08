@@ -15,7 +15,7 @@ Ejemplo:
 
 ## Contrato de respuesta
 
-Tipo: `AppResponses<List<RaConfiguracionUploadModel>>`
+Tipo desde SCRUM-315: `AppResponses<List<ConfiguracionUploadResponseDto>>`
 
 ### Wrapper: `AppResponses<T>`
 
@@ -23,25 +23,25 @@ Definición (DTO real): `..\MiApp.DTOs\DTOs\Utilidades\AppResponses.cs`
 
 - `success` (bool): indica si la operación fue exitosa.
 - `message` (string): mensaje de estado (`YES`, `Sin resultados`, mensaje de validación/error).
-- `data` (T): para este endpoint, lista de `RaConfiguracionUploadModel`.
+- `data` (T): para este endpoint, lista de `ConfiguracionUploadResponseDto`.
 - `meta` (AppMeta|null): no se usa en este endpoint (puede venir `null`).
 - `errors` (object[]|null): lista de errores. En validación/errores controlados suele contener `AppError`.
 
-### DTO: `RaConfiguracionUploadModel`
+### DTO: `ConfiguracionUploadResponseDto`
 
-Definición (modelo real): `..\MiApp.Models\Models\GestorDocumental\ConfiguracionUpload\RaConfiguracionUploadModel.cs`
+Definición: `..\MiApp.DTOs\DTOs\GestorDocumental\ConfiguracionUpload\ConfiguracionUploadResponseDto.cs`
 
-- `idConfigUploadGestion` (int?)
-- `extensionUpload` (string?) 
-- `lengUpload` (long?)
-- `nameProceso` (string?)
-- `estadoProceso` (int?)
+- `IdConfigUploadGestion` (int?)
+- `ExtensionUpload` (string?)
+- `LengUpload` (long?)
+- `NameProceso` (string?)
+- `EstadoProceso` (int?)
 
 Campos:
 
 - `success`: `true | false`
 - `message`: texto de estado
-- `data`: lista de `RaConfiguracionUploadModel`
+- `data`: lista de `ConfiguracionUploadResponseDto`
 - `errors`: lista de errores (si aplica)
 
 ## Ejemplos de respuesta
@@ -68,6 +68,30 @@ Campos:
 
 - `success = true`
 - `data` contiene elementos
+
+SCRUM-315 mantiene compatibilidad funcional con el request frontend existente. En el ambiente publicado validado, el request esperado es:
+
+`GET /DocuArchiApi/api/gestor-documental/configuracion-upload?nameProceso=CORRESPO`
+
+El response debe venir poblado, no con campos `null`:
+
+```json
+{
+  "success": true,
+  "message": "YES",
+  "data": [
+    {
+      "IdConfigUploadGestion": 3,
+      "ExtensionUpload": ".PDF,.DOC,.DOCX,.ZIP,.XLS,.XLSX",
+      "LengUpload": 600000000,
+      "NameProceso": "CORRESPO",
+      "EstadoProceso": 1
+    }
+  ],
+  "meta": null,
+  "errors": []
+}
+```
 
 ### 2) Sin resultados (`message = "Sin resultados"`)
 

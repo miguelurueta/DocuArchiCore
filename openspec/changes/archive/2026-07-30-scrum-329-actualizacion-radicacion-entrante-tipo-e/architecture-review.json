@@ -1,0 +1,50 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-07-11T17:56:48.5816867Z",
+  "reviewedBy": "Codex",
+  "commitSha": "a7ce984c305a1b2a36b209cf28963c94d5d0e3db",
+  "issueKey": "SCRUM-329",
+  "changeName": "scrum-329-actualizacion-radicacion-entrante-tipo-e",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Live E2E ejecutado con RUN_SCRUM329_LIVE_E2E=1 y SCRUM329_SKIP_CLEANUP=1 contra http://localhost:5000. Resultado: 2/2 OK. Registro final: id_estado_radicado=210, id_radicado=941, consecutivo=2600456700051, id_tarea_workflow=955, tipo_plantilla_radicado=1.",
+  "summary": "SCRUM-329 corrige la fuente canonica de Q08 para radicacion entrante, alinea workflow legacy para util_tipo_modulo_envio=2 aun sin ID_WF_FLUJOS_TRABAJO, normaliza fechas dinamicas de workflow y corrige tipo_plantilla_radicado para que venga de la plantilla backend.",
+  "checks": [
+    {
+      "id": "source-of-truth",
+      "status": "passed",
+      "detail": "RegistroRadicacionPolicyService prioriza tipo_doc_entrante.util_tipo_modulo_envio > 0 sobre request.tipoModuloRadicacion."
+    },
+    {
+      "id": "legacy-workflow-parity",
+      "status": "passed",
+      "detail": "Para util_tipo_modulo_envio=2, la API registra tarea workflow por ruta cuando el flujo explicito es 0, con INICIO_TAREAS_WORKFLOW, DAT_ADIC_TAR{ruta} y ESTADOS_TAREA_WORKFLOW."
+    },
+    {
+      "id": "tipo-plantilla-radicado",
+      "status": "passed",
+      "detail": "ra_rad_estados_modulo_radicacion.tipo_plantilla_radicado se resuelve desde SystemPlantillaRadicado.Tipo_Plantilla backend; RADICACION ENTRANTE produce 1 aunque el DTO del front envie INTERNA/2."
+    },
+    {
+      "id": "contract-compatibility",
+      "status": "passed",
+      "detail": "No se crean endpoints nuevos, no hay migraciones y el request del front se mantiene compatible."
+    },
+    {
+      "id": "transaction-boundary",
+      "status": "passed",
+      "detail": "Las inserciones Q03/Q05/Q06/Q07/Q08 y workflow mantienen boundaries repository/transaccion existentes; no se mueve SQL al controller o service."
+    },
+    {
+      "id": "tests",
+      "status": "passed",
+      "detail": "Pruebas focales ejecutadas: RegistrarRadicacionEntranteRepositoryTransactionTests 22/22 OK; RegistrarRadicacionEntranteServiceTests y RegistroRadicadoTareaWorkflowRepositoryTests previamente OK. Live E2E SCRUM-329 2/2 OK."
+    },
+    {
+      "id": "documentation",
+      "status": "passed",
+      "detail": "OpenSpec design/spec/proposal/tasks actualizados con paridad workflow, tipo_plantilla_radicado y estrategia PR valida."
+    }
+  ],
+  "findings": []
+}

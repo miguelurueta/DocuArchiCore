@@ -2,6 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $tests = @(
     "test-opsxj-pr-composition-strategy.ps1",
+    "test-opsxj-multirepo-dependency-flow.ps1",
     "test-opsxj-orchestrate-impact-classification.ps1",
     "test-opsxj-orchestrate-worktree-flow.ps1",
     "test-opsxj-orchestrate-publish-flow.ps1",
@@ -10,6 +11,7 @@ $tests = @(
     "test-opsxj-prompt-review.ps1",
     "test-opsxj-orchestrate-archive-flow.ps1",
     "test-opsxj-tooling-governance-guard.ps1",
+    "test-validation-gate.ps1",
     "test-opsxj-workspace-guard-cli-flow.ps1"
 )
 

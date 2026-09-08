@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1200" viewBox="0 0 1900 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Casos de uso de Workflow Terminar</title>
+  <desc id="desc">Diagrama de casos de uso con el preview de transiciones de SCRUM-375 y las operaciones futuras Normal, Automático, Reasignación y Final.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#526273"/>
+    </marker>
+    <style>
+      .title { font: 700 34px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .subtitle { font: 400 19px 'Segoe UI', Arial, sans-serif; fill: #526273; }
+      .boundary { fill: #fbfdff; stroke: #315d84; stroke-width: 3; }
+      .section { font: 700 22px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .case { fill: #eef6ff; stroke: #2169a8; stroke-width: 2.5; }
+      .future { fill: #f6f7f9; stroke: #778596; stroke-width: 2.5; }
+      .blocked { fill: #fff3f2; stroke: #c24d45; stroke-width: 2.5; }
+      .caseText { font: 600 19px 'Segoe UI', Arial, sans-serif; fill: #17324d; text-anchor: middle; }
+      .small { font: 400 15px 'Segoe UI', Arial, sans-serif; fill: #526273; text-anchor: middle; }
+      .label { font: 600 15px 'Segoe UI', Arial, sans-serif; fill: #526273; text-anchor: middle; }
+      .actor { font: 600 18px 'Segoe UI', Arial, sans-serif; fill: #17324d; text-anchor: middle; }
+      .line { fill: none; stroke: #526273; stroke-width: 2.2; marker-end: url(#arrow); }
+      .include { fill: none; stroke: #778596; stroke-width: 1.8; stroke-dasharray: 8 6; marker-end: url(#arrow); }
+      .futureBoundary { fill: #fcfcfd; stroke: #9aa6b2; stroke-width: 2; stroke-dasharray: 10 7; }
+      .note { font: 400 15px 'Segoe UI', Arial, sans-serif; fill: #3e4d5c; }
+    </style>
+  </defs>
+
+  <rect width="1900" height="1200" fill="#ffffff"/>
+  <text x="80" y="66" class="title">Workflow / Terminar — Diagrama de casos de uso</text>
+  <text x="80" y="98" class="subtitle">Verde/azul: alcance actual de SCRUM-375 · Gris: operaciones futuras · Rojo: bloqueo seguro</text>
+
+  <!-- Actores -->
+  <g aria-label="Usuario autenticado">
+    <circle cx="170" cy="245" r="24" fill="#fff" stroke="#17324d" stroke-width="3"/>
+    <path d="M170 269 L170 337 M126 291 L214 291 M170 337 L130 385 M170 337 L210 385" fill="none" stroke="#17324d" stroke-width="3"/>
+    <text x="170" y="418" class="actor">Usuario autenticado</text>
+  </g>
+  <g aria-label="Servicio de identidad y claims">
+    <circle cx="170" cy="550" r="24" fill="#fff" stroke="#17324d" stroke-width="3"/>
+    <path d="M170 574 L170 642 M126 596 L214 596 M170 642 L130 690 M170 642 L210 690" fill="none" stroke="#17324d" stroke-width="3"/>
+    <text x="170" y="723" class="actor">Servicio de identidad</text>
+    <text x="170" y="746" class="actor">y claims</text>
+  </g>
+  <g aria-label="Radicación">
+    <circle cx="170" cy="845" r="24" fill="#fff" stroke="#17324d" stroke-width="3"/>
+    <path d="M170 869 L170 937 M126 891 L214 891 M170 937 L130 985 M170 937 L210 985" fill="none" stroke="#17324d" stroke-width="3"/>
+    <text x="170" y="1018" class="actor">Radicación</text>
+    <text x="170" y="1041" class="actor">política y datos</text>
+  </g>
+
+  <!-- Límite del sistema -->
+  <rect x="350" y="142" width="1480" height="970" rx="24" class="boundary"/>
+  <text x="390" y="184" class="section">Sistema Workflow / Terminar</text>
+
+  <!-- Preview actual -->
+  <text x="395" y="224" class="section">Preview de transiciones — alcance SCRUM-375</text>
+  <ellipse cx="830" cy="295" rx="270" ry="65" class="case"/>
+  <text x="830" y="289" class="caseText">Consultar transiciones</text>
+  <text x="830" y="314" class="caseText">disponibles</text>
+  <text x="830" y="339" class="small">GET /tareas/{idTarea}/transiciones</text>
+
+  <ellipse cx="530" cy="492" rx="180" ry="55" class="case"/>
+  <text x="530" y="486" class="caseText">Validar tarea activa</text>
+  <text x="530" y="510" class="small">ruta y actividad efectivas</text>
+
+  <ellipse cx="880" cy="492" rx="160" ry="55" class="case"/>
+  <text x="880" y="486" class="caseText">Autorizar acceso</text>
+  <text x="880" y="510" class="small">claims confiables</text>
+
+  <ellipse cx="1210" cy="492" rx="180" ry="55" class="case"/>
+  <text x="1210" y="486" class="caseText">Resolver conectores</text>
+  <text x="1210" y="510" class="small">Ruta / Flujo</text>
+
+  <ellipse cx="1570" cy="492" rx="195" ry="55" class="case"/>
+  <text x="1570" y="486" class="caseText">Resolver política y reglas</text>
+  <text x="1570" y="510" class="small">procedencia comprobada</text>
+
+  <ellipse cx="880" cy="642" rx="230" ry="58" class="case"/>
+  <text x="880" y="634" class="caseText">Construir preview seguro</text>
+  <text x="880" y="658" class="small">capacidades, requisitos, destino y tokenVersion</text>
+
+  <ellipse cx="1515" cy="642" rx="245" ry="58" class="blocked"/>
+  <text x="1515" y="634" class="caseText">Bloquear configuración incompleta</text>
+  <text x="1515" y="658" class="small">409 · regla necesaria sin fuente aprobada</text>
+
+  <!-- Relaciones de preview -->
+  <path d="M214 291 L554 291" class="line"/>
+  <text x="380" y="277" class="label">solicita</text>
+  <path d="M760 358 C690 392 590 412 548 437" class="include"/>
+  <path d="M820 360 C832 392 860 412 875 435" class="include"/>
+  <path d="M890 358 C1010 392 1132 414 1194 438" class="include"/>
+  <path d="M960 343 C1160 372 1430 405 1532 438" class="include"/>
+  <path d="M840 360 L880 579" class="include"/>
+  <text x="687" y="400" class="label">«include»</text>
+  <text x="1012" y="399" class="label">«include»</text>
+  <text x="1265" y="400" class="label">«include»</text>
+  <text x="1080" y="452" class="label">«include»</text>
+  <text x="902" y="472" class="label">«include»</text>
+  <path d="M1530 585 C1550 560 1570 552 1570 548" class="include"/>
+  <text x="1690" y="580" class="label">«extend»</text>
+  <path d="M214 596 L710 500" class="line"/>
+  <path d="M214 891 L1370 520" class="line"/>
+
+  <!-- Futuro -->
+  <rect x="400" y="730" width="1390" height="340" rx="20" class="futureBoundary"/>
+  <text x="435" y="770" class="section">Casos de uso futuros — fuera de SCRUM-375</text>
+
+  <ellipse cx="650" cy="865" rx="190" ry="61" class="future"/>
+  <text x="650" y="858" class="caseText">Ejecutar terminación Normal</text>
+  <text x="650" y="882" class="small">revalidar, cerrar tarea y crear sucesora</text>
+
+  <ellipse cx="1105" cy="865" rx="195" ry="61" class="future"/>
+  <text x="1105" y="858" class="caseText">Terminación Automático</text>
+  <text x="1105" y="882" class="small">confirmar destino gestionado por backend</text>
+
+  <ellipse cx="1530" cy="865" rx="195" ry="61" class="future"/>
+  <text x="1530" y="858" class="caseText">Reasignar tarea y respuesta</text>
+  <text x="1530" y="882" class="small">coordinar Workflow y Radicación</text>
+
+  <ellipse cx="1050" cy="1000" rx="230" ry="52" class="future"/>
+  <text x="1050" y="994" class="caseText">Ejecutar finalización terminal</text>
+  <text x="1050" y="1017" class="small">requiere estado terminal, atomicidad y auditoría aprobados</text>
+
+  <path d="M214 337 C320 420 390 804 452 842" class="line"/>
+  <path d="M214 337 C390 430 645 756 955 837" class="line"/>
+  <path d="M214 337 C520 440 1050 755 1340 842" class="line"/>
+  <path d="M214 337 C465 460 620 920 822 980" class="line"/>
+  <path d="M912 865 L850 865" class="include"/>
+  <text x="880" y="845" class="label">«include»</text>
+  <path d="M170 937 C350 930 990 900 1335 875" class="line"/>
+  <path d="M170 937 C420 965 720 992 814 1000" class="line"/>
+
+  <!-- Leyenda y restricciones -->
+  <rect x="420" y="1090" width="1370" height="82" rx="12" fill="#f4f8fb" stroke="#cbd7e2" stroke-width="1.5"/>
+  <text x="450" y="1123" class="note">El cliente sólo usa identificadores opacos y tokenVersion; no determina ruta, actividad, usuario/grupo destino ni reglas.</text>
+  <text x="450" y="1152" class="note">Automático no es silencioso y nunca reutiliza el patrón legacy con idTarea = 0. Final no se habilita todavía.</text>
+</svg>

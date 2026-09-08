@@ -111,6 +111,18 @@ function validateConfig(config) {
     throw new ConfigError('flow.requestDelayMs must be zero or greater');
   }
   config.flows = config.flows || {};
+  config.authProfiles = config.authProfiles || {};
+  if (!config.authProfiles || typeof config.authProfiles !== 'object' || Array.isArray(config.authProfiles)) {
+    throw new ConfigError('authProfiles must be an object');
+  }
+  for (const [alias, profile] of Object.entries(config.authProfiles)) {
+    if (!alias.trim() || !profile || typeof profile !== 'object' || Array.isArray(profile)) {
+      throw new ConfigError('authProfiles entries must be objects with a non-empty alias');
+    }
+    if (profile.body != null && (typeof profile.body !== 'object' || Array.isArray(profile.body))) {
+      throw new ConfigError(`authProfiles.${alias}.body must be an object`);
+    }
+  }
   config.fixtures = config.fixtures || { files: {} };
   config.fixtures.files = config.fixtures.files || {};
   config.defaults = config.defaults || {};
@@ -159,6 +171,15 @@ function validateConfig(config) {
   config.load.defaultRampUpSeconds = Number(config.load.defaultRampUpSeconds ?? 0);
   config.load.defaultRequestDelayMs = Number(config.load.defaultRequestDelayMs ?? 0);
   config.load.authPerUser = config.load.authPerUser === true;
+  config.load.authProfiles = config.load.authProfiles || [];
+  if (!Array.isArray(config.load.authProfiles) || config.load.authProfiles.some((alias) => typeof alias !== 'string' || !alias.trim())) {
+    throw new ConfigError('load.authProfiles must be an array of non-empty aliases');
+  }
+  for (const alias of config.load.authProfiles) {
+    if (!config.authProfiles[alias]) {
+      throw new ConfigError(`load.authProfiles references an unknown auth profile: ${alias}`);
+    }
+  }
   config.load.stopOnError = config.load.stopOnError === true;
   config.load.maxFailures = Number(config.load.maxFailures ?? 0);
   config.load.allowMutations = config.load.allowMutations === true;
@@ -176,10 +197,28 @@ function validateConfig(config) {
   if (!Number.isFinite(config.load.timeoutMs) || config.load.timeoutMs <= 0) throw new ConfigError('load.timeoutMs must be greater than zero');
 }
 
+function configForAuthProfile(config, alias) {
+  if (!alias) return config;
+  const profile = config.authProfiles?.[alias];
+  if (!profile) throw new ConfigError(`auth profile not found: ${alias}`);
+  return {
+    ...config,
+    auth: {
+      ...config.auth,
+      ...profile,
+      body: {
+        ...(config.auth?.body || {}),
+        ...(profile.body || {})
+      }
+    }
+  };
+}
+
 module.exports = {
   ConfigError,
   loadConfig,
   validateConfig,
+  configForAuthProfile,
   resolveEnvPlaceholders,
   VALID_METHODS
 };

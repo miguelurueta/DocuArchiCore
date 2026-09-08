@@ -1,5 +1,15 @@
 $ErrorActionPreference = "Stop"
 
+# This fixture builds its own repository without a remote. It must not inherit
+# a GitHub Actions PR context, because the guard would then legitimately try
+# to fetch origin/<base> from the fixture repository.
+$githubEnvironmentNames = @("GITHUB_EVENT_NAME", "GITHUB_EVENT_PATH", "GITHUB_BASE_REF")
+$githubEnvironmentSnapshot = @{}
+foreach ($name in $githubEnvironmentNames) {
+    $githubEnvironmentSnapshot[$name] = [Environment]::GetEnvironmentVariable($name, "Process")
+    Remove-Item -Path "Env:$name" -ErrorAction SilentlyContinue
+}
+
 function Assert-Contains {
     param(
         [string]$Value,
@@ -98,6 +108,15 @@ try {
 }
 finally {
     Remove-Item -LiteralPath $tempRoot -Recurse -Force -ErrorAction SilentlyContinue
+    foreach ($name in $githubEnvironmentNames) {
+        $value = $githubEnvironmentSnapshot[$name]
+        if ($null -eq $value) {
+            Remove-Item -Path "Env:$name" -ErrorAction SilentlyContinue
+        }
+        else {
+            Set-Item -Path "Env:$name" -Value $value
+        }
+    }
 }
 
 Write-Output "PASS: opsxj tooling governance guard validates structured evidence."

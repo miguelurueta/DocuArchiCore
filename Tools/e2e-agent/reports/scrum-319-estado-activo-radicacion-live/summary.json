@@ -1,0 +1,42 @@
+{
+  "issueKey": "SCRUM-319",
+  "baseUrl": "http://localhost:5022",
+  "generatedAtUtc": "2026-07-06T21:46:04.999Z",
+  "login": {
+    "statusCode": 200,
+    "durationMs": 699
+  },
+  "checks": [
+    {
+      "name": "GET-estado-activo-radicacion",
+      "status": "passed",
+      "httpStatus": 200,
+      "success": true,
+      "requestId": "0HNMRKVQQF8AO:00000002",
+      "metaStatus": "multiple-active-warning",
+      "tieneActivoEstado0": true,
+      "idEstadoRadicado": 197,
+      "idRadicado": 906,
+      "consecutivoRadicado": "2600466700013",
+      "idTareaWorkflow": 945,
+      "estadoActual": 0,
+      "tramite": "DERECHOS DE PETECION",
+      "remitente": "EMSA",
+      "plantillaId": 67,
+      "tipoPlantillaId": 67,
+      "requiereGestionDocumental": true,
+      "tieneTramiteDocumentalActivoEstado0": true,
+      "destinoPostRegistro": "documentos",
+      "contextoDocumental": {
+        "IdGabinete": 0,
+        "NombreGabinete": "CORRESPO",
+        "IdTipoTramite": 1,
+        "NombreTramite": "DERECHOS DE PETECION",
+        "UtilEstadoPendienteRad": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "rawPayload": "{\"success\":true,\"message\":\"OK\",\"data\":{\"TieneActivoEstado0\":true,\"IdEstadoRadicado\":197,\"IdRadicado\":906,\"ConsecutivoRadicado\":\"2600466700013\",\"IdTareaWorkflow\":945,\"EstadoActual\":0,\"Tramite\":\"DERECHOS DE PETECION\",\"Remitente\":\"EMSA\",\"PlantillaId\":67,\"TipoPlantillaId\":67,\"RequiereGestionDocumental\":true,\"TieneTramiteDocumentalActivoEstado0\":true,\"DestinoPostRegistro\":\"documentos\",\"ContextoDocumental\":{\"IdGabinete\":0,\"NombreGabinete\":\"CORRESPO\",\"IdTipoTramite\":1,\"NombreTramite\":\"DERECHOS DE PETECION\",\"UtilEstadoPendienteRad\":true}},\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"multiple-active-warning\",\"RequestId\":\"0HNMRKVQQF8AO:00000002\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[]}"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "skill": "backend-architecture-review",
+  "issueKey": "SCRUM-363",
+  "changeName": "scrum-363-integracion-menu-inicio",
+  "reviewedAtUtc": "2026-08-09T00:00:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "66208ad7b87f00add34cdce12a461850150f6e13",
+  "status": "passed",
+  "requiredE2E": false,
+  "e2eEvidence": "Pendiente de ambiente RBAC provisionado externamente; no se sustituyó por mocks.",
+  "findings": [],
+  "observations": [
+    {
+      "severity": "medium",
+      "area": "e2e",
+      "detail": "La prueba E2E con JWT real y conteo de consultas requiere un ambiente objetivo con adm_menu_permiso provisionado por DBA."
+    },
+    {
+      "severity": "low",
+      "area": "compatibility",
+      "detail": "El contrato HTTP de inicioMenu no cambia; el DTO nuevo es interno para resolver permisos en lote."
+    }
+  ],
+  "checks": [
+    {
+      "name": "openspec validate",
+      "command": "openspec.cmd validate scrum-363-integracion-menu-inicio --strict",
+      "result": "passed"
+    },
+    {
+      "name": "build DTOs",
+      "command": "dotnet build MiApp.DTOs.csproj --no-restore",
+      "result": "passed",
+      "summary": "0 errors"
+    },
+    {
+      "name": "build Repository",
+      "command": "dotnet build MiApp.Repository.csproj --no-restore",
+      "result": "passed",
+      "summary": "0 errors"
+    },
+    {
+      "name": "build Services",
+      "command": "dotnet build MiApp.Services.csproj --no-restore",
+      "result": "passed",
+      "summary": "0 errors"
+    },
+    {
+      "name": "build API",
+      "command": "dotnet build DocuArchi.Api.csproj --no-restore",
+      "result": "passed",
+      "summary": "0 errors"
+    }
+  ]
+}

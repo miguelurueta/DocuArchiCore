@@ -50,6 +50,11 @@ Cliente -> Controller (valida claim + query) -> Service (reglas) -> Repository (
 ## flujo end-to-end
 JWT/Session -> claim `defaulalias` -> GET con `idRespuestaRadicado` -> query en `ra_anexos_respuesta` sin joins -> deduplicación -> límite 100 -> respuesta normalizada.
 
+## contrato de nombre de archivo
+Cada elemento de `data` debe exponer `NombreArchivo`.
+
+La fuente oficial es `ra_anexos_respuesta.nombre_archivo`. El backend no debe sintetizar este valor desde `IdImagen`, `Gabinete`, rutas físicas ni nombres temporales. Si la columna llega nula o vacía, el contrato mantiene `NombreArchivo` como cadena vacía para no romper consumidores existentes.
+
 ## reglas de seguridad
 - endpoint con `[Authorize]`
 - no exposición de rutas internas de almacenamiento
@@ -80,3 +85,4 @@ Máximo 100 registros en salida.
 - mantener `AppResponses<List<T>>`
 - aplicar deduplicación en service (regla de negocio)
 - consultar `ra_anexos_respuesta` como fuente oficial de adjuntos sin joins
+- proyectar `nombre_archivo AS NombreArchivo` como parte obligatoria del contrato de retorno

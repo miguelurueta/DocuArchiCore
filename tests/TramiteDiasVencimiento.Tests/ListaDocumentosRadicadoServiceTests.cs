@@ -16,13 +16,136 @@ public sealed class ListaDocumentosRadicadoServiceTests
         var repository = new Mock<IListaDocumentosRadicadosRepository>();
         repository
             .Setup(r => r.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), "DA"))
-            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<List<ListaDocumentosRadicadosLegacyRowDto>>
+            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<ListaDocumentosRadicadosQueryResultDto>
             {
                 success = true,
                 message = "OK",
-                data =
-                [
-                    new ListaDocumentosRadicadosLegacyRowDto
+                data = new ListaDocumentosRadicadosQueryResultDto
+                {
+                    TotalRecords = 43,
+                    Rows =
+                    [
+                        new ListaDocumentosRadicadosLegacyRowDto
+                        {
+                            ID = 9921,
+                            DBT = -2,
+                            PAG = 1,
+                            TIPODOCUMENTO = "",
+                            ESTADO_FIRMA_DIGITAL = "0",
+                            ENLASE = "2500466700035"
+                        }
+                    ]
+                },
+                errors = []
+            });
+
+        var service = new ListaDocumentosRadicadoService(repository.Object, Mock.Of<ILogger<ListaDocumentosRadicadoService>>());
+
+        var result = await service.SolicitaListaDocumentosRadicadosTreeAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                IncludeConfig = true,
+                EnablePagination = true,
+                ViewMode = "flatDocuments",
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035",
+                SourceModule = "RADICACION"
+            },
+            141,
+            "DA");
+
+        Assert.True(result.success);
+        Assert.Equal(43, result.meta?.Total);
+        var payload = Assert.IsType<DynamicUiTableDto>(result.data);
+        Assert.NotNull(payload.Pagination);
+        Assert.Equal(43, payload.Pagination!.Total);
+        Assert.Single(payload.Rows);
+        Assert.False(Assert.IsType<bool>(payload.Rows[0].Meta!["CanDelete"]));
+        Assert.Null(payload.Rows[0].Meta["SourceModule"]);
+
+        var menuActions = payload.MenuActions.ToDictionary(action => action.ActionId, StringComparer.OrdinalIgnoreCase);
+        var accionesAvanzadas = menuActions["acciones_avanzadas"];
+        Assert.DoesNotContain(accionesAvanzadas.Children!, action => action.ActionId == "eliminar_item");
+    }
+
+    [Fact]
+    public async Task Query_DocumentRelationScopeAusente_NormalizaDocumentsOnlyAntesDeConsultarRepository()
+    {
+        ListaDocumentosRadicadosTreeQueryRequestDto? captured = null;
+        var repository = new Mock<IListaDocumentosRadicadosRepository>();
+        repository
+            .Setup(r => r.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), "DA"))
+            .Callback<ListaDocumentosRadicadosTreeQueryRequestDto, string>((req, _) => captured = req)
+            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<ListaDocumentosRadicadosQueryResultDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ListaDocumentosRadicadosQueryResultDto(),
+                errors = []
+            });
+
+        var service = new ListaDocumentosRadicadoService(repository.Object, Mock.Of<ILogger<ListaDocumentosRadicadoService>>());
+
+        var result = await service.SolicitaListaDocumentosRadicadosTreeAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                DocumentRelationScope = "",
+                ViewMode = "flatDocuments",
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035"
+            },
+            141,
+            "DA");
+
+        Assert.True(result.success);
+        Assert.NotNull(captured);
+        Assert.Equal("documentsOnly", captured!.DocumentRelationScope);
+    }
+
+    [Fact]
+    public async Task Query_DocumentRelationScopeInvalido_RetornaValidationYSinConsultarRepository()
+    {
+        var repository = new Mock<IListaDocumentosRadicadosRepository>();
+        var service = new ListaDocumentosRadicadoService(repository.Object, Mock.Of<ILogger<ListaDocumentosRadicadoService>>());
+
+        var result = await service.SolicitaListaDocumentosRadicadosTreeAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                DocumentRelationScope = "todos",
+                ViewMode = "flatDocuments",
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035"
+            },
+            141,
+            "DA");
+
+        Assert.False(result.success);
+        Assert.Equal("validation", result.meta?.Status);
+        Assert.Equal("DocumentRelationScope invalido", result.message);
+        repository.Verify(
+            repo => repo.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), It.IsAny<string>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task Query_IncludeConfigTrue_PropagaTotalRecordsRealAPaginacionYMeta()
+    {
+        var repository = new Mock<IListaDocumentosRadicadosRepository>();
+        repository
+            .Setup(r => r.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), "DA"))
+            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<ListaDocumentosRadicadosQueryResultDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ListaDocumentosRadicadosQueryResultDto
+                {
+                    TotalRecords = 1,
+                    Rows =
+                    [
+                        new ListaDocumentosRadicadosLegacyRowDto
                     {
                         ID = 9921,
                         DBT = -2,
@@ -31,7 +154,8 @@ public sealed class ListaDocumentosRadicadoServiceTests
                         ESTADO_FIRMA_DIGITAL = "0",
                         ENLASE = "2500466700035"
                     }
-                ],
+                    ]
+                },
                 errors = []
             });
 
@@ -44,7 +168,8 @@ public sealed class ListaDocumentosRadicadoServiceTests
                 ViewMode = "flatDocuments",
                 NombreGabinete = "CORRESPO",
                 CampoRadicado = "ENLASE",
-                Radicado = "2500466700035"
+                Radicado = "2500466700035",
+                SourceModule = "GD_PRODUCCION"
             },
             141,
             "DA");
@@ -56,8 +181,15 @@ public sealed class ListaDocumentosRadicadoServiceTests
         Assert.Equal("doc-9921", payload.Rows[0].RowId);
         Assert.Equal("DOC 9921", payload.Rows[0].Values["TIPODOCUMENTO"]);
         Assert.Equal("CORRESPO", payload.Rows[0].Values["NOMBRE_GABINETE"]);
+        Assert.Equal(9921L, payload.Rows[0].Values["ID_ALMACEN"]);
+        Assert.Equal("PRODUCCION", payload.Rows[0].Values["SOURCE_MODULE"]);
         Assert.Equal("DOC 9921", payload.Rows[0].Cells["TIPODOCUMENTO"]);
         Assert.Equal("CORRESPO", payload.Rows[0].Cells["NOMBRE_GABINETE"]);
+        Assert.Equal(9921L, payload.Rows[0].Meta!["DocumentId"]);
+        Assert.Equal(9921L, payload.Rows[0].Meta["IdAlmacen"]);
+        Assert.Equal("CORRESPO", payload.Rows[0].Meta["NombreGabinete"]);
+        Assert.Equal("PRODUCCION", payload.Rows[0].Meta["SourceModule"]);
+        Assert.True(Assert.IsType<bool>(payload.Rows[0].Meta["CanDelete"]));
 
         Assert.Equal(2, payload.Columns.Count);
         Assert.Equal("TIPODOCUMENTO", payload.Columns[0].Key);
@@ -88,7 +220,14 @@ public sealed class ListaDocumentosRadicadoServiceTests
         Assert.Equal("menu_group", accionesAvanzadas.Behavior);
         Assert.NotNull(accionesAvanzadas.Children);
         Assert.Contains(accionesAvanzadas.Children!, action => action.ActionId == "agregar_item");
-        Assert.Contains(accionesAvanzadas.Children!, action => action.ActionId == "eliminar_item");
+        var eliminarItem = Assert.Single(accionesAvanzadas.Children!, action => action.ActionId == "eliminar_item");
+        Assert.Equal("client_event", eliminarItem.Behavior);
+        Assert.Equal("ID_ALMACEN", eliminarItem.Request!.RowIdField);
+        Assert.Equal("ID_ALMACEN", eliminarItem.Request.PayloadFields!["IdAlmacen"]);
+        Assert.Equal("NOMBRE_GABINETE", eliminarItem.Request.PayloadFields["NombreGabinete"]);
+        Assert.Equal("SOURCE_MODULE", eliminarItem.Request.PayloadFields["SourceModule"]);
+        Assert.Equal("/api/gestor-documental/eliminar-documento/{IdAlmacen}", eliminarItem.BehaviorConfig!["endpoint"]);
+        Assert.Equal("DELETE", eliminarItem.BehaviorConfig["method"]);
     }
 
     [Fact]
@@ -97,11 +236,15 @@ public sealed class ListaDocumentosRadicadoServiceTests
         var repository = new Mock<IListaDocumentosRadicadosRepository>();
         repository
             .Setup(r => r.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), "DA"))
-            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<List<ListaDocumentosRadicadosLegacyRowDto>>
+            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<ListaDocumentosRadicadosQueryResultDto>
             {
                 success = true,
                 message = "OK",
-                data = [new ListaDocumentosRadicadosLegacyRowDto { ID = 1, TIPODOCUMENTO = "Radicado" }],
+                data = new ListaDocumentosRadicadosQueryResultDto
+                {
+                    TotalRecords = 1,
+                    Rows = [new ListaDocumentosRadicadosLegacyRowDto { ID = 1, TIPODOCUMENTO = "Radicado" }]
+                },
                 errors = []
             });
 
@@ -127,6 +270,8 @@ public sealed class ListaDocumentosRadicadoServiceTests
         Assert.Equal("doc-1", payload.Rows[0].RowId);
         Assert.Equal("Radicado", payload.Rows[0].Values["TIPODOCUMENTO"]);
         Assert.Equal("Radicado", payload.Rows[0].Cells["TIPODOCUMENTO"]);
+        Assert.False(Assert.IsType<bool>(payload.Rows[0].Meta!["CanDelete"]));
+        Assert.Null(payload.Rows[0].Meta["SourceModule"]);
     }
 
     [Fact]
@@ -158,6 +303,57 @@ public sealed class ListaDocumentosRadicadoServiceTests
     }
 
     [Fact]
+    public async Task Action_EliminarItem_NoDevuelveDeletedFicticio()
+    {
+        var service = new ListaDocumentosRadicadoService(
+            Mock.Of<IListaDocumentosRadicadosRepository>(),
+            Mock.Of<ILogger<ListaDocumentosRadicadoService>>());
+
+        var result = await service.EjecutaAccionListaDocumentosRadicadosTreeAsync(
+            new ListaDocumentosRadicadosTreeActionRequestDto
+            {
+                ActionId = "eliminar_item",
+                RowId = "doc-9921"
+            },
+            141,
+            "DA");
+
+        Assert.False(result.success);
+        Assert.Equal("validation", result.meta?.Status);
+        Assert.Null(result.data);
+    }
+
+    [Fact]
+    public async Task Query_CuandoRepositoryFalla_SanitizaElErrorYGeneraRequestId()
+    {
+        var repository = new Mock<IListaDocumentosRadicadosRepository>();
+        repository
+            .Setup(r => r.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), "DA"))
+            .ThrowsAsync(new InvalidOperationException("SELECT password FROM secreto"));
+
+        var service = new ListaDocumentosRadicadoService(repository.Object, Mock.Of<ILogger<ListaDocumentosRadicadoService>>());
+
+        var result = await service.SolicitaListaDocumentosRadicadosTreeAsync(
+            new ListaDocumentosRadicadosTreeQueryRequestDto
+            {
+                ViewMode = "flatDocuments",
+                NombreGabinete = "CORRESPO",
+                CampoRadicado = "ENLASE",
+                Radicado = "2500466700035"
+            },
+            141,
+            "DA");
+
+        Assert.False(result.success);
+        Assert.Equal("error", result.meta?.Status);
+        Assert.False(string.IsNullOrWhiteSpace(result.meta?.RequestId));
+        var error = Assert.IsType<MiApp.DTOs.DTOs.Errors.AppError>(result.errors![0]);
+        Assert.Equal("GD_LISTA_DOCUMENTOS_QUERY_ERROR", error.Code);
+        Assert.Equal("No fue posible consultar la lista de documentos", error.UserMessage);
+        Assert.False(error.Message.Contains("password", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
     public async Task Action_CuandoActionIdNoSoportado_RetornaErrorValidacion()
     {
         var service = new ListaDocumentosRadicadoService(
@@ -179,21 +375,25 @@ public sealed class ListaDocumentosRadicadoServiceTests
         var repository = new Mock<IListaDocumentosRadicadosRepository>();
         repository
             .Setup(r => r.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), "DA"))
-            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<List<ListaDocumentosRadicadosLegacyRowDto>>
+            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<ListaDocumentosRadicadosQueryResultDto>
             {
                 success = true,
                 message = "OK",
-                data =
-                [
-                    new ListaDocumentosRadicadosLegacyRowDto
-                    {
-                        ID = 100,
-                        PAG = 3,
-                        TIPODOCUMENTO = "Contrato",
-                        ESTADO_FIRMA_DIGITAL = "FIRMADO",
-                        ENLASE = "2500"
-                    }
-                ],
+                data = new ListaDocumentosRadicadosQueryResultDto
+                {
+                    TotalRecords = 1,
+                    Rows =
+                    [
+                        new ListaDocumentosRadicadosLegacyRowDto
+                        {
+                            ID = 100,
+                            PAG = 3,
+                            TIPODOCUMENTO = "Contrato",
+                            ESTADO_FIRMA_DIGITAL = "FIRMADO",
+                            ENLASE = "2500"
+                        }
+                    ]
+                },
                 errors = []
             });
 
@@ -206,7 +406,8 @@ public sealed class ListaDocumentosRadicadoServiceTests
                 ViewMode = "hierarchical",
                 NombreGabinete = "CORRESPO",
                 CampoRadicado = "ENLASE",
-                Radicado = "2500466700035"
+                Radicado = "2500466700035",
+                SourceModule = "DOCUARCHI"
             },
             141,
             "DA");

@@ -32,6 +32,16 @@ Integrar el punto de resolucion de Cabinet Index en el flujo real de almacenamie
 
 Cuando el request trae `CabinetIndexSeed` o campos de indexacion, el contexto llega al orquestador con `StorageContext.CabinetIndexResolution` y/o `StorageContext.StorageEffectiveCamposIndexacion` resueltos. Requests legacy sin seed ni campos conservan el flujo anterior.
 
+## Relacion con SCRUM-304
+
+SCRUM-304 reutiliza las fuentes del provider RADICACION como referencia para resolver contexto de tipologias externas:
+
+- `ra_sii_cache_exepediente`: expediente por matricula y gabinete.
+- `ra_relacion_radicado_externo_expediente`: expediente por radicado externo.
+- `ra_rel_copia_wf_produccion`: relacion workflow-produccion cuando aplique.
+
+La regla de compatibilidad es no duplicar SQL si una fuente del provider ya resuelve el mismo dato bajo `DapperCrudEngine + QueryOptions`. Si se crea un repository especifico para tipologias, debe documentar por que no puede reutilizar directamente la fuente de almacenamiento.
+
 ## Mapa documental
 
 | Documento | Proposito |

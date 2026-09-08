@@ -62,5 +62,26 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.Equal(StorageAnexoRespuestaErrorCatalog.Unexpected, descriptor.Code);
         }
+
+        [Fact]
+        public void Factory_ShouldNotDuplicateTechnicalMessage_WhenDetailAlreadyContainsIt()
+        {
+            var factory = new StorageAnexoRespuestaErrorFactory();
+            var technicalMessage = StorageAnexoRespuestaErrorCatalog
+                .Resolve(StorageAnexoRespuestaErrorCatalog.Inactive)
+                .TechnicalMessage;
+
+            var response = factory.Build<object>(
+                StorageAnexoRespuestaErrorCatalog.Inactive,
+                "documental-1",
+                technicalDetail: $"{technicalMessage}: La respuesta asociada esta inactiva o anulada. Verifica que la respuesta este activa antes de adjuntar documentos.");
+
+            Assert.Equal(
+                $"{technicalMessage}: La respuesta asociada esta inactiva o anulada. Verifica que la respuesta este activa antes de adjuntar documentos.",
+                response.message);
+            Assert.Equal("documental-1", response.meta?.RequestId);
+            var error = Assert.IsType<AppError>(Assert.Single(response.errors!));
+            Assert.Equal(StorageAnexoRespuestaErrorCatalog.Inactive, error.Code);
+        }
     }
 }

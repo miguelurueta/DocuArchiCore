@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { validateConfig, resolveEnvPlaceholders, ConfigError } = require('../src/config');
+const { validateConfig, configForAuthProfile, resolveEnvPlaceholders, ConfigError } = require('../src/config');
 
 function validConfig() {
   return {
@@ -53,4 +53,19 @@ test('resolveEnvPlaceholders fails when required env var is missing', () => {
     () => resolveEnvPlaceholders({ user: '${E2E_AGENT_TEST_MISSING}' }),
     ConfigError
   );
+});
+
+test('configForAuthProfile overlays local auth body without changing base config', () => {
+  const config = validConfig();
+  config.authProfiles = { readonly: { body: { User: 'readonly-user', Password: 'readonly-password' } } };
+  const resolved = configForAuthProfile(config, 'readonly');
+  assert.equal(resolved.auth.body.User, 'readonly-user');
+  assert.equal(config.auth.body.User, 'user');
+});
+
+test('validateConfig rejects a load profile alias that is not declared locally', () => {
+  const config = validConfig();
+  config.authProfiles = { readonly: { body: { User: 'readonly-user' } } };
+  config.load = { authProfiles: ['missing-profile'] };
+  assert.throws(() => validateConfig(config), /unknown auth profile: missing-profile/);
 });

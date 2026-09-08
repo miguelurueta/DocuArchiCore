@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-298-agente-resp-context-history-extraccion-o",
+  "issueKey": "SCRUM-298",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-25T00:00:00.0000000Z",
+  "reviewedBy": "Codex",
+  "commitSha": "e96ef7f603397559a6cd83c9f8e9f12c95053750",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "warning",
+      "blocking": false,
+      "code": "CTX_HIST_DOC_EXTRACTION_ROOT_SERVICES_LARGE",
+      "message": "Los servicios existentes en DocumentExtraction siguen siendo archivos grandes en la raiz del componente. No bloquea SCRUM-298 porque el nuevo alcance Office queda encapsulado en DocumentExtraction/Office y mover los servicios base ampliaria el riesgo de namespaces, DI y pruebas.",
+      "evidence": "MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/IRespuestaHistoricalDocumentExtractionService.cs y IRespuestaHistoricalDocumentExtractionAdminService.cs."
+    },
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "CTX_HIST_DOC_ROUTE_EXCEPTION_CONFIRMED",
+      "message": "La documentacion tecnica de SCRUM-298 se ubica en la raiz funcional de ContextoHistorico por decision explicita del usuario, consistente con los SCRUM historicos del componente.",
+      "evidence": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-298-agente-resp-context-history-extraccion-office/."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "status": "passed",
+    "command": "$env:RUN_SCRUM293_LIVE_E2E='1'; $env:E2E_DEFAULT_ALIAS='DA'; $env:SCRUM293_FROM_ID='1'; $env:SCRUM293_TO_ID='14'; $env:SCRUM293_REINDEX_ID='14'; $env:SCRUM293_DOC_EXTRACTION_ID='573'; $env:SCRUM293_REQUIRED_PERMISSION='gcor.ctxhist.index.operar'; $env:SCRUM293_EXPECT_PENDING_OCR='0'; node .\\test\\scrum293ContextHistoryFullPipeline.live.e2e.test.js",
+    "agentPath": "Tools/e2e-agent/test/scrum293ContextHistoryFullPipeline.live.e2e.test.js",
+    "dataset": "id_respuesta_radicado=573",
+    "result": "PASS 1/1, API real local, login/JWT real, permiso real gcor.ctxhist.index.operar, sin SCRUM293_EMULATE_PERMISSION.",
+    "postState": {
+      "Documentos": 5,
+      "DocumentosListos": 4,
+      "DocumentosOmitidos": 1,
+      "DocumentosPendientes": 0,
+      "DocumentosFallidos": 0,
+      "DocumentosPendientesOcr": 0,
+      "Fragmentos": 4,
+      "FragmentosPersistidos": 4,
+      "DocumentosPorEstado": [
+        {
+          "Estado": "ready",
+          "Total": 4
+        },
+        {
+          "Estado": "skipped_duplicate",
+          "Total": 1
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "type": "build",
+      "command": "dotnet build D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\DocuArchi.Api.csproj --no-restore",
+      "result": "PASS, 0 errors"
+    },
+    {
+      "type": "test",
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"RespuestaHistoricalDocumentExtractionServiceTests|RespuestaHistoricalContextDependencyInjectionTests\"",
+      "result": "PASS, 7/7"
+    },
+    {
+      "type": "openspec",
+      "command": "openspec.cmd validate scrum-298-agente-resp-context-history-extraccion-o --strict",
+      "result": "PASS"
+    }
+  ],
+  "layerReview": {
+    "api": "No se agregan controllers ni contratos HTTP nuevos; se registra DI/configuracion en extension modular existente de DocuArchi.Api.",
+    "dtos": "Sin DTOs publicos nuevos.",
+    "models": "Sin modelos nuevos.",
+    "repository": "Sin repositorios ni SQL nuevos.",
+    "services": "La extraccion Office se agrega en MiApp.Services bajo DocumentExtraction/Office; el flujo existente extraer-documentos conserva contrato y estados operativos.",
+    "documentation": "Documentacion tecnica completa ubicada en Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-298-agente-resp-context-history-extraccion-office/."
+  },
+  "verdict": "approved_with_non_blocking_observations"
+}

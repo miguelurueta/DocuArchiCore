@@ -17,10 +17,10 @@ flowchart LR
 ```mermaid
 classDiagram
     class TramiteController {
-      +SolicitaFechaLimiteRespuesta(int idTipoTramite)
+      +SolicitaFechaLimiteRespuesta(int idTipoTramite, DateTime? fechaBase = null)
     }
     class IFechaLimiteRespuestaService {
-      +SolicitaFechaLimiteRespuesta(int idTipoTramite, string defaultDbAlias)
+      +SolicitaFechaLimiteRespuesta(int idTipoTramite, string defaultDbAlias, DateTime? fechaBase = null)
     }
     class FechaLimiteRespuestaService
     class ISystemPlantillaRadicadoR
@@ -51,14 +51,15 @@ sequenceDiagram
     participant D as DiasVencimientoRepository
     participant F as FeriadosRepository
 
-    U->>C: GET /api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=...
-    C->>S: SolicitaFechaLimiteRespuesta(idTipoTramite, defaultDbAlias)
+    U->>C: GET /api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=...&fechaBase=yyyy-MM-dd
+    C->>S: SolicitaFechaLimiteRespuesta(idTipoTramite, defaultDbAlias, fechaBase)
     S->>P: SolicitaEstructuraPlantillaRadicacionDefault(alias)
     P-->>S: id_Plantilla
     S->>D: SolicitaTotalDiasVencimientoTramite(idPlantilla, idTipoTramite, alias)
     D-->>S: numero_dias_vence
     S->>F: SolicitaListaDiasFeriados(alias)
     F-->>S: lista de fechas
+    S->>S: startDate = (fechaBase ?? todayProvider()).Date
     S-->>C: AppResponses<FechaLimiteRespuestaDto>
     C-->>U: 200/400 + payload
 ```

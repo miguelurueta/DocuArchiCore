@@ -32,6 +32,33 @@ Probe tecnico concurrente:
 npm.cmd --prefix Tools/e2e-agent run probe:load -- --tag GestorDocumental --users 5 --iterations 10
 ```
 
+Carga con identidades aisladas:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run flow:load -- --target contexto-historico --users 2 --iterations 5 --auth-per-user
+```
+
+Carga de un escenario semántico de permisos:
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run scenario:load -- --scenario scrum-364-context-read-only --config config.local.json --users 2 --iterations 5 --auth-per-user --allow-mutations
+```
+
+Antes de ese comando, `config.local.json` debe declarar exactamente un alias por usuario virtual en `load.authProfiles`; cada alias debe existir en `authProfiles`. Ejemplo local sin valores reales:
+
+```json
+{
+  "load": {
+    "authPerUser": false,
+    "authProfiles": ["perfilLecturaA", "perfilLecturaB"]
+  },
+  "authProfiles": {
+    "perfilLecturaA": { "body": { "User": "${E2E_USER_A}", "Password": "${E2E_PASSWORD_A}" } },
+    "perfilLecturaB": { "body": { "User": "${E2E_USER_B}", "Password": "${E2E_PASSWORD_B}" } }
+  }
+}
+```
+
 Desde la carpeta del agente:
 
 ```powershell
@@ -75,6 +102,8 @@ npm.cmd --prefix Tools/e2e-agent run flow:load -- --target almacenamiento --inpu
 - `--request-delay-ms <number>`: espera entre iteraciones.
 - `--max-failures <number>`: detiene al superar fallos criticos.
 - `--stop-on-error`: detiene al primer fallo critico.
+- `--auth-per-user`: requiere perfiles locales distintos y hace un login aislado por usuario virtual.
+- `scenario:load`: reutiliza scheduler, guardas, métricas y reportes para un escenario declarativo; conserva sus claims y expectativas HTTP.
 - `--allow-mutations`: permite POST/PUT/PATCH.
 - `--allow-destructive-methods`: permite destructivos si la politica tambien lo permite.
 - `--force`: permite superar limites locales de carga.
@@ -92,6 +121,8 @@ Por defecto:
 - No expone headers sensibles.
 
 `--force` solo supera limites locales de usuarios/iteraciones. No activa destructivos.
+
+Sin `--auth-per-user`, la carga conserva el comportamiento histórico de un token de login compartido para la corrida. Ese modo sirve para carga técnica, pero no debe describirse como validación de concurrencia entre usuarios o perfiles RBAC. Con `--auth-per-user`, el reporte enumera el alias asignado a cada usuario virtual sin registrar el token.
 
 ## Placeholders por iteracion
 

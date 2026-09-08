@@ -1,0 +1,53 @@
+{
+  "issueKey": "SCRUM-321",
+  "baseUrl": "http://localhost:5024",
+  "generatedAtUtc": "2026-07-06T23:25:47.793Z",
+  "login": {
+    "statusCode": 200,
+    "durationMs": 742
+  },
+  "checks": [
+    {
+      "name": "GET-estado-activo-previo",
+      "httpStatus": 200,
+      "success": true,
+      "message": "OK",
+      "requestId": "0HNMRMNK86VCU:00000002",
+      "tieneActivoEstado0": true,
+      "idEstadoRadicado": 197,
+      "estadoActual": 0,
+      "consecutivoRadicado": "2600466700013",
+      "rawPayload": "{\"success\":true,\"message\":\"OK\",\"data\":{\"TieneActivoEstado0\":true,\"IdEstadoRadicado\":197,\"IdRadicado\":906,\"ConsecutivoRadicado\":\"2600466700013\",\"IdTareaWorkflow\":945,\"EstadoActual\":0,\"Tramite\":\"DERECHOS DE PETECION\",\"Remitente\":\"EMSA\",\"PlantillaId\":67,\"TipoPlantillaId\":67,\"RequiereGestionDocumental\":true,\"TieneTramiteDocumentalActivoEstado0\":true,\"DestinoPostRegistro\":\"documentos\",\"ContextoDocumental\":{\"IdGabinete\":0,\"NombreGabinete\":\"CORRESPO\",\"IdTipoTramite\":1,\"NombreTramite\":\"DERECHOS DE PETECION\",\"UtilEstadoPendienteRad\":true}},\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"multiple-active-warning\",\"RequestId\":\"0HNMRMNK86VCU:00000002\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[]}"
+    },
+    {
+      "name": "POST-enviar-pendiente-success",
+      "status": "passed",
+      "httpStatus": 200,
+      "success": true,
+      "message": "OK",
+      "requestId": "0HNMRMNK86VCU:00000003",
+      "metaStatus": "ok",
+      "idEstadoRadicado": 197,
+      "consecutivoRadicado": "2600466700013",
+      "estadoAnterior": 0,
+      "estadoActual": 1,
+      "tieneTramiteDocumentalActivoEstado0": false,
+      "destinoPostRegistro": "resumen",
+      "errorCode": null,
+      "errorMessage": null,
+      "rawPayload": "{\"success\":true,\"message\":\"OK\",\"data\":{\"IdEstadoRadicado\":197,\"ConsecutivoRadicado\":\"2600466700013\",\"EstadoAnterior\":0,\"EstadoActual\":1,\"TieneTramiteDocumentalActivoEstado0\":false,\"DestinoPostRegistro\":\"resumen\",\"Mensaje\":\"Radicado enviado a pendiente correctamente.\"},\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"ok\",\"RequestId\":\"0HNMRMNK86VCU:00000003\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[]}"
+    },
+    {
+      "name": "POST-enviar-pendiente-concurrency-reject",
+      "status": "passed",
+      "httpStatus": 400,
+      "success": false,
+      "message": "El radicado ya se encuentra pendiente.. Code=RADICACION_ENVIAR_PENDIENTE_ALREADY_PENDING; requestId=0HNMRMNK86VCU:00000004",
+      "requestId": "0HNMRMNK86VCU:00000004",
+      "metaStatus": "ERROR",
+      "errorCode": "RADICACION_ENVIAR_PENDIENTE_ALREADY_PENDING",
+      "errorMessage": "El radicado ya se encuentra pendiente.",
+      "rawPayload": "{\"success\":false,\"message\":\"El radicado ya se encuentra pendiente.. Code=RADICACION_ENVIAR_PENDIENTE_ALREADY_PENDING; requestId=0HNMRMNK86VCU:00000004\",\"data\":null,\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"ERROR\",\"RequestId\":\"0HNMRMNK86VCU:00000004\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null},\"errors\":[{\"Type\":\"Error\",\"Code\":\"RADICACION_ENVIAR_PENDIENTE_ALREADY_PENDING\",\"Message\":\"El radicado ya se encuentra pendiente.\",\"UserMessage\":\"El radicado ya fue enviado a pendiente.\",\"Field\":\"estado\"}]}"
+    }
+  ]
+}

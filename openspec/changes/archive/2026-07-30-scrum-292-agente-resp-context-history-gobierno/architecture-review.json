@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-292-agente-resp-context-history-gobierno",
+  "issueKey": "SCRUM-292",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-06-24T15:05:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "757de1c9ef6b8e75f5496bbf0e05f694d2f31f33",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": false,
+  "e2eEvidence": "No aplica en esta fase: SCRUM-292 materializa OpenSpec, documentacion y gobierno de criterios sin cambios runtime en API, services, repositories, DTOs, models o DI.",
+  "scope": {
+    "summary": "Gobierno, calidad y operacion del contexto historico de respuestas: estados deterministas, scoring, priorizacion, deteccion de mala clasificacion, retencion, versionado, observabilidad y documentacion AgentContext.",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "prs": [
+          "https://github.com/miguelurueta/DocuArchiCore/pull/385"
+        ],
+        "status": "in_review"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "prs": [],
+        "status": "traceability_only"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "prs": [],
+        "status": "traceability_only"
+      },
+      {
+        "name": "MiApp.Services",
+        "prs": [],
+        "status": "traceability_only"
+      },
+      {
+        "name": "MiApp.Repository",
+        "prs": [],
+        "status": "traceability_only"
+      },
+      {
+        "name": "MiApp.Models",
+        "prs": [],
+        "status": "traceability_only"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "openspec strict validation",
+      "command": "openspec.cmd validate scrum-292-agente-resp-context-history-gobierno --strict",
+      "result": "passed"
+    },
+    {
+      "name": "DocuArchiCore solution build",
+      "command": "dotnet build DocuArchiCore.sln",
+      "result": "passed",
+      "evidence": "9 warnings, 0 errors; warnings are nullable/package warnings outside SCRUM-292 runtime scope."
+    },
+    {
+      "name": "DocuArchiCore solution tests",
+      "command": "dotnet test DocuArchiCore.sln --no-build",
+      "result": "passed",
+      "evidence": "Exit code 0; command produced no detailed test output."
+    },
+    {
+      "name": "validation evidence",
+      "command": "opsxj:validation:evidence -IssueKey SCRUM-292 -Type dotnet_build -Scope full_reconstruct -Status PASS",
+      "result": "passed",
+      "evidence": "Recorded for commit a2042c35c489860006538aa4ce4b34e867175cd0 before checklist-only commit."
+    }
+  ],
+  "validation": {
+    "apiAdministrativeScope": "No se crea API administrativa en SCRUM-292.",
+    "dtoScope": "No se crean DTOs publicos nuevos en SCRUM-292.",
+    "dapperCrudEngine": "No se modifica DapperCrudEngine ni repositories runtime.",
+    "workflow": "No se modifica GitHub Actions ni flujo opsxj.",
+    "documentationRoute": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-292-agente-resp-context-history-gobierno/"
+  },
+  "observations": [
+    "La ruta documental usa AgentContext, no Core, conforme a la correccion solicitada.",
+    "Los satelites quedan traceability_only; no se abren PRs vacios.",
+    "La busqueda semantica queda opcional y gobernada por filtros estructurados.",
+    "La revision no encontro hallazgos bloqueantes porque el cambio no introduce runtime ni contratos ejecutables nuevos."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "issueKey": "SCRUM-312",
+  "changeName": "scrum-312-servicio-oficce-conversion",
+  "reviewedAtUtc": "2026-07-02T00:00:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "08e2e8ed56471056e560d85f108e64b5b96ada3b",
+  "status": "passed",
+  "requiredE2E": false,
+  "e2eEvidence": "E2E LibreOffice/validador/base real no ejecutado en SCRUM-312; requiere binarios externos configurados y ra_office_* aplicado. Se cubre con tests focales de estados controlados, PDF/A unavailable/valid/invalid, DI y OpenSpec strict.",
+  "findings": [],
+  "checks": {
+    "apiPublicaNueva": "No aplica; no se crean controllers ni contratos HTTP nuevos.",
+    "diModular": "PASS: registros en AddDocumentProcessing para conversion, conversor y validador PDF/A.",
+    "repositorios": "PASS: no se agregan repositorios; se reutilizan repos ra_office_* existentes.",
+    "servicios": "PASS: servicios internos en DocumentProcessing/Office subcarpetas especializadas; conversion y validacion PDF/A quedan desacopladas por interfaces.",
+    "documentacion": "PASS: Docs/DocumentProcessing/Office/Core/SCRUM-312-artefactos-conversion-pdf-pdfa-retencion.",
+    "observabilidad": "PASS: eventos office_conversion_started/completed/failed y reporte PDF/A documentados.",
+    "seguridad": "PASS: no OCR, no macros, no contenido documental en logs; PDF/A no se marca valido sin evidencia del validador."
+  },
+  "commands": [
+    {
+      "command": "openspec.cmd validate scrum-312-servicio-oficce-conversion --strict",
+      "status": "PASS"
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln --no-restore",
+      "status": "PASS"
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"OfficeExtractionServicesTests|OcrDependencyInjectionTests\" --no-restore",
+      "status": "PASS"
+    }
+  ],
+  "residualRisks": [
+    "PDF/A real depende de configurar validador externo; sin ejecutable/servicio retorna OFFICE_PDFA_UNAVAILABLE.",
+    "PDF convertido puede fallar validacion PDF/A y retorna OFFICE_PDFA_VALIDATION_FAILED.",
+    "Conversion PDF real depende de LibreOffice instalado/configurado.",
+    "E2E con DB real queda pendiente de ambiente con ra_office_* aplicado."
+  ]
+}

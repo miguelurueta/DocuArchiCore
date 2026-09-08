@@ -24,7 +24,7 @@ rg -n "public (class|interface|...)" ..\MiApp.Services\...\AlmacenamientoDocumen
 | `.../StorageTransactionCoordinator.cs` | `StorageTransactionCoordinator` | `TryInsertInventarioAsync` | context, reservation, conn, tx | `Task<long?>` | inventory builder/repository | ExecuteAsync | 7/17 | Implementado | Gobernado por options |
 | `.../StorageTransactionCoordinator.cs` | `StorageTransactionCoordinator` | `TryExecuteExpedienteUnidadLegacyAsync` | context, conn, tx | `Task<ExpedienteUnidadLegacyResult?>` | expediente legacy service | ExecuteAsync | 8/18 | Implementado | Actualiza estado en context |
 | `.../StorageIdentityAllocator.cs` | `StorageIdentityAllocator` | `ReserveAsync` | context, conn, tx | `Task<StorageIdentityReservationResult>` | `ISystemStorageRepository`, `IStorageIdentityPolicy` | TransactionCoordinator | 5 | Implementado | Reserva proxid + carpeta |
-| `.../StorageIdentityPolicy.cs` | `StorageIdentityPolicy` | `Calculate` | system row, pages | `StorageIdentityReservationResult` | n/a | IdentityAllocator | 5 | Implementado | Reglas NUMPAG_CARP legacy |
+| `.../StorageIdentityPolicy.cs` | `StorageIdentityPolicy` | `Calculate` | system row, pages | `StorageIdentityReservationResult` | Options `StorageEngine:FolderPolicy` | IdentityAllocator | 5/331 | Implementado | Reglas NUMPAG_CARP legacy con umbral configurable |
 | `.../StorageDiskQuotaPolicy.cs` | `StorageDiskQuotaPolicy` | `ValidateDiskAvailable` | status | `void` | n/a | Identity/Tx | 5/6 | Implementado | Estado SL/overflow |
 | `.../StoragePhysicalPhaseExecutor.cs` | `StoragePhysicalPhaseExecutor` | `ExecuteAsync` | context, txResult | `Task<StoragePhysicalStatusModel>` | path service, writer, xml, compensation | Orchestrator | 9 | Implementado | Control fase post-commit |
 | `.../StoragePhysicalPathService.cs` | `StoragePhysicalPathService` | `ResolveAsync` | context, identity | `Task<StoragePhysicalPathModel>` | route repo, folder policy | Physical executor / Tx | 14 | Implementado | Ruta legacy SYSTEM1RUT |
@@ -62,8 +62,10 @@ rg -n "public (class|interface|...)" ..\MiApp.Services\...\AlmacenamientoDocumen
 2. La cobertura de pruebas unitarias es amplia; integración E2E full con Docker sigue parcialmente diferida en casos `Skip`.
 3. Se mantiene separación correcta entre transacción DB y fase física con compensación.
 4. El mapping de `logdocuarchi` ya preserva semántica legacy crítica (`id_tran`, `RUT_DOCU`, `TIPOLOGIA_DOCUMENTAL`, `IP_TRANS`).
+5. Desde SCRUM-331, la rotación de carpeta sigue basada en páginas acumuladas (`NUMPAG_CARP`) y operador legacy `>`, pero el máximo de páginas por carpeta se resuelve por `StorageFolderPolicyOptions` con default técnico 230 y configuración operativa recomendada 700.
 
 ## 4. Recomendaciones de control
 1. Consolidar orquestación completa en `DocumentStorageOrchestrator` eliminando puntos de integración opcional.
 2. Ejecutar de forma obligatoria la suite de concurrencia real en pipeline protegido.
 3. Mantener snapshot de inventario automático de funciones por release para detectar drift arquitectónico.
+4. Monitorear warnings de carpeta cercana al límite (`WarnNumeroCarpetaDesde`) para anticipar gabinetes que puedan llegar a `MaxNumeroCarpeta`.

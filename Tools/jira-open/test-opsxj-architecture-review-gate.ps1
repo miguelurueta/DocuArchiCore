@@ -231,7 +231,7 @@ try {
             return @{ id = "10001" }
         }
 
-        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=all*") {
+        if ($Method -ieq "Get" -and $Uri -like "https://api.github.com/repos/*/pulls?state=open*") {
             return @()
         }
 
@@ -268,7 +268,7 @@ try {
             Write-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -IssueKey "OPSXJ-7100" -CommitSha "0000000000000000000000000000000000000000" -Status "passed"
             Commit-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -Message "OPSXJ-7100 stale architecture review fixture"
             $staleOutput = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive }
-            Assert-Contains -Value $staleOutput -Expected "commitSha does not match current HEAD or the parent of an evidence-only HEAD commit"
+            Assert-Contains -Value $staleOutput -Expected "commitSha does not match current HEAD, review evidence, or coordinator metadata-only commits"
 
             $head = Run-Git -RepoRoot $orchestratorRoot -CliArgs @("rev-parse", "HEAD")
             Write-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -IssueKey "OPSXJ-7100" -CommitSha $head -Status "passed" -RequiredE2E $true
@@ -281,6 +281,24 @@ try {
             Commit-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -Message "OPSXJ-7100 valid architecture review fixture"
             $validOutput = (& $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $validOutput -Expected "Codex agent hint [orchestrate:publish] OPSXJ-7100"
+
+            # A publish pass persists only coordinator metadata. It must not
+            # invalidate the prior architecture review before the next
+            # controlled publish/merge cycle.
+            $syncPath = Join-Path $orchestratorRoot ("openspec/changes/{0}/sync.md" -f $changeName)
+            Add-Content -Path $syncPath -Value "`n<!-- coordinator metadata-only fixture -->"
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", "openspec/changes/$changeName/sync.md") | Out-Null
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-7100 reconcile resumable publish state fixture") | Out-Null
+            $metadataOnlyOutput = (& $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive 2>&1 | Out-String)
+            Assert-Contains -Value $metadataOnlyOutput -Expected "Codex agent hint [orchestrate:publish] OPSXJ-7100"
+
+            $reviewedCommit = $head
+            $squashTree = Run-Git -RepoRoot $orchestratorRoot -CliArgs @("rev-parse", "HEAD^{tree}")
+            $squashParent = Run-Git -RepoRoot $orchestratorRoot -CliArgs @("rev-parse", "$reviewedCommit^")
+            $squashCommit = Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit-tree", $squashTree, "-p", $squashParent, "-m", "OPSXJ-7100 squash architecture review fixture")
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @("update-ref", "refs/heads/main", $squashCommit) | Out-Null
+            $squashOutput = (& $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive 2>&1 | Out-String)
+            Assert-Contains -Value $squashOutput -Expected "Codex agent hint [orchestrate:publish] OPSXJ-7100"
         }
         finally {
             Pop-Location

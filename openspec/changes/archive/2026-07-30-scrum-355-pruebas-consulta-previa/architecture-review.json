@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-355-pruebas-consulta-previa",
+  "issueKey": "SCRUM-355",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-07-30T02:20:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "7d63feeb3b0fbe25d721a9f3014b5f4c503fdfed",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "E2E reales PASS contra http://localhost:5288 con API y datos reales. Escenarios: estructura idPlantilla=67 tipo=entrante 17 campos; query total=783 rows=5 columns=18 search dinamico 892002; detalle radicado=2600466700062 idRadicado=954 17 campos; copiar datos origen=2600466700062 mapped=14 unmapped=3; acciones origen=2500466700033 destino=2500496700032 expediente=Egresos mayo 16-31 2025 status=200 duplicadoEvitado=true cleanupApplied=true. Evidencias: Tools/e2e-agent/reports/consulta-previa-radicado-estructura/evidence-2026-07-30T02-00-55-963Z.json; Tools/e2e-agent/reports/consulta-previa-radicado-query/evidence-2026-07-30T02-00-56-114Z.json; Tools/e2e-agent/reports/consulta-previa-radicado-detalle/evidence-2026-07-30T02-01-03-929Z.json; Tools/e2e-agent/reports/consulta-previa-radicado-copiar-datos/evidence-2026-07-30T02-00-56-046Z.json; Tools/e2e-agent/reports/consulta-previa-radicado-acciones/evidence-2026-07-30T02-01-14-711Z.json.",
+  "e2eEvidenceDetails": [
+    {
+      "scenario": "consulta-previa-radicado-estructura",
+      "status": "passed",
+      "evidencePath": "Tools/e2e-agent/reports/consulta-previa-radicado-estructura/evidence-2026-07-30T02-00-55-963Z.json",
+      "realData": {
+        "idPlantilla": 67,
+        "tipo": "entrante",
+        "fields": 17,
+        "fixedFields": 10,
+        "templateFields": 7
+      }
+    },
+    {
+      "scenario": "consulta-previa-radicado-query",
+      "status": "passed",
+      "evidencePath": "Tools/e2e-agent/reports/consulta-previa-radicado-query/evidence-2026-07-30T02-00-56-114Z.json",
+      "realData": {
+        "idPlantilla": 67,
+        "tipo": "entrante",
+        "total": 783,
+        "rows": 5,
+        "columns": 18,
+        "dynamicSearchValue": "892002"
+      }
+    },
+    {
+      "scenario": "consulta-previa-radicado-detalle",
+      "status": "passed",
+      "evidencePath": "Tools/e2e-agent/reports/consulta-previa-radicado-detalle/evidence-2026-07-30T02-01-03-929Z.json",
+      "realData": {
+        "radicado": "2600466700062",
+        "idRadicado": 954,
+        "fields": 17,
+        "highlightedFields": 6
+      }
+    },
+    {
+      "scenario": "consulta-previa-radicado-copiar-datos",
+      "status": "passed",
+      "evidencePath": "Tools/e2e-agent/reports/consulta-previa-radicado-copiar-datos/evidence-2026-07-30T02-00-56-046Z.json",
+      "realData": {
+        "radicadoOrigen": "2600466700062",
+        "idPlantillaOrigen": 67,
+        "idPlantillaDestino": 67,
+        "mappedFields": 14,
+        "unmappedFields": 3,
+        "requiresOverwriteConfirmation": true
+      }
+    },
+    {
+      "scenario": "consulta-previa-radicado-acciones",
+      "status": "passed",
+      "evidencePath": "Tools/e2e-agent/reports/consulta-previa-radicado-acciones/evidence-2026-07-30T02-01-14-711Z.json",
+      "realData": {
+        "radicadoOrigen": "2500466700033",
+        "radicadoDestino": "2500496700032",
+        "expediente": "Egresos mayo 16-31 2025",
+        "statusCode": 200,
+        "duplicadoEvitado": true,
+        "cleanupApplied": true
+      }
+    }
+  ],
+  "commands": [
+    {
+      "command": "openspec.cmd validate scrum-355-pruebas-consulta-previa --strict",
+      "status": "passed"
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln",
+      "status": "passed",
+      "summary": "0 errors; existing warnings only"
+    },
+    {
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"ConsultaPreviaRadicado\"",
+      "status": "passed",
+      "summary": "47 passed; 0 failed"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/consultaPreviaRadicadoEstructura.live.e2e.test.js test/consultaPreviaRadicadoQuery.live.e2e.test.js test/consultaPreviaRadicadoDetalle.live.e2e.test.js test/consultaPreviaRadicadoCopiarDatos.live.e2e.test.js test/consultaPreviaRadicadoAcciones.live.e2e.test.js",
+      "status": "passed",
+      "summary": "5 passed; 0 failed"
+    },
+    {
+      "command": "powershell -ExecutionPolicy Bypass -File .\\Tools\\jira-open\\opsxj.ps1 docs-review D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\ConsultaPrevia\\Core\\SCRUM-355-pruebas-consulta-previa -NonInteractive",
+      "status": "passed"
+    }
+  ],
+  "architectureDecision": {
+    "strategy": "single_repo",
+    "runtimeChanges": false,
+    "satelliteRepos": "traceability_only",
+    "reason": "SCRUM-355 hardens Consulta Previa with tests and technical documentation without modifying runtime APIs, DTOs, models, services or repositories."
+  }
+}

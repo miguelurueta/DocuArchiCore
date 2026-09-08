@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogVersion": "fixture-1",
+  "workspace": { "coordinatorRepo": "DocuArchiCore", "solutionRelativePath": "DocuArchiCore.sln" },
+  "repos": [
+    { "name": "DocuArchiCore", "canonicalName": "DocuArchiCore", "relativePath": ".", "remoteUrl": "https://example.invalid/DocuArchiCore.git", "requiredForBackendBuild": true },
+    { "name": "DocuArchi.Api", "canonicalName": "DocuArchi.Api", "relativePath": "../DocuArchi.Api", "remoteUrl": "https://example.invalid/DocuArchi.Api.git", "requiredForBackendBuild": true },
+    { "name": "DocuArchiCore.Abstractions", "canonicalName": "DocuArchiCore.Abstractions", "relativePath": "../DocuArchiCore.Abstractions", "remoteUrl": "https://example.invalid/DocuArchiCore.Abstractions.git", "requiredForBackendBuild": true },
+    { "name": "MiApp.DTOs", "canonicalName": "MiApp.DTOs", "relativePath": "../MiApp.DTOs", "remoteUrl": "https://example.invalid/MiApp.DTOs.git", "requiredForBackendBuild": true },
+    { "name": "MiApp.Models", "canonicalName": "MiApp.Models", "relativePath": "../MiApp.Models", "remoteUrl": "https://example.invalid/MiApp.Models.git", "requiredForBackendBuild": true },
+    { "name": "MiApp.Repository", "canonicalName": "MiApp.Repository", "relativePath": "../MiApp.Repository", "remoteUrl": "https://example.invalid/MiApp.Repository.git", "requiredForBackendBuild": true },
+    { "name": "MiApp.Services", "canonicalName": "MiApp.Services", "relativePath": "../MiApp.Services", "remoteUrl": "https://example.invalid/MiApp.Services.git", "requiredForBackendBuild": true },
+    { "name": "DocuArchiCore.Web", "canonicalName": "DocuArchiCore.Web", "relativePath": "../DocuArchiCore.Web", "remoteUrl": "https://example.invalid/DocuArchiCore.Front.git", "requiredForBackendBuild": false }
+  ]
+}

@@ -8,6 +8,7 @@ param(
     [string]$OutputPath,
     [string]$SitePath,
     [string]$DataPath,
+    [string]$AppPoolName,
     [string]$ProjectConfiguration = "Release",
     [switch]$WhatIf,
     [switch]$AllowSecrets
@@ -177,7 +178,86 @@ function Get-ExpectedWebConfigEnvironmentVariableNames {
         "StoragePaths__Uploads",
         "StoragePaths__Avatars",
         "StoragePaths__Exports",
-        "StoragePaths__Logs"
+        "StoragePaths__Logs",
+        "RuntimePaths__Root",
+        "RuntimePaths__DataProtectionKeys",
+        "DataProtection__KeysPath",
+        "DocumentProcessing__OcrWorker__Enabled",
+        "DocumentProcessing__OcrWorker__DefaultDbAlias",
+        "DocumentProcessing__OcrWorker__WorkerUser",
+        "DocumentProcessing__OcrWorker__PollIntervalSeconds",
+        "DocumentProcessing__OcrWorker__MaxBatchSize",
+        "DocumentProcessing__OfficeWorker__Enabled",
+        "DocumentProcessing__OfficeWorker__DefaultDbAlias",
+        "DocumentProcessing__OfficeWorker__WorkerUser",
+        "DocumentProcessing__OfficeWorker__PollIntervalSeconds",
+        "DocumentProcessing__OfficeWorker__MaxBatchSize",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__Enabled",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__Provider",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__TesseractExecutablePath",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__OcrMyPdfExecutablePath",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__GhostscriptExecutablePath",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__Languages",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactsRootPath",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactStorage__Provider",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactStorage__RootKey",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactStorage__RootPath",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactStorage__RelativeBasePath",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactStorage__CreateDirectories",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__ArtifactStorage__WriteManifest",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__TextChunking__Enabled",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__TextChunking__MaxCharsPerChunk",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__TextChunking__OverlapChars",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__SyncExecution__AllowSynchronousExecution",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__SyncExecution__MaxSyncFileBytes",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__SyncExecution__MaxSyncDurationSeconds",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__TimeoutSeconds",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__MinMeanConfidence",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__MinTextLength",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__OcrMyPdfJobs",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__OcrMyPdfOptimize",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__OcrMyPdfDeskew",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__OcrMyPdfForceOcr",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__OcrMyPdfRedoOcr",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__OcrMyPdfSkipText",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__KeepArtifactsOnSuccess",
+        "RespuestaHistoricalContext__DocumentExtraction__Ocr__KeepArtifactsOnFailure",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__EnableDocxExtraction",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__EnableXlsxExtraction",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__EnableLegacyDocConversion",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__LibreOfficeExecutablePath",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__ArtifactsRoot",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__ConversionTimeoutSeconds",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__MaxConvertedFileBytes",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__CleanupArtifacts",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__ArtifactStorage__Provider",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__ArtifactStorage__RootKey",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__ArtifactStorage__RootPath",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__ArtifactStorage__RelativeBasePath",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__ArtifactStorage__CreateDirectories",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__TextChunking__Enabled",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__TextChunking__MaxCharsPerChunk",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__TextChunking__OverlapChars",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__PdfaValidation__ExecutablePath",
+        "RespuestaHistoricalContext__DocumentExtraction__Office__PdfaValidation__TimeoutSeconds",
+        "ContextoHistorico__DocumentExtraction__Office__EnableDocxExtraction",
+        "ContextoHistorico__DocumentExtraction__Office__EnableXlsxExtraction",
+        "ContextoHistorico__DocumentExtraction__Office__EnableLegacyDocConversion",
+        "ContextoHistorico__DocumentExtraction__Office__LibreOfficeExecutablePath",
+        "ContextoHistorico__DocumentExtraction__Office__ArtifactsRoot",
+        "ContextoHistorico__DocumentExtraction__Office__ConversionTimeoutSeconds",
+        "ContextoHistorico__DocumentExtraction__Office__MaxConvertedFileBytes",
+        "ContextoHistorico__DocumentExtraction__Office__CleanupArtifacts",
+        "ContextoHistorico__DocumentExtraction__Office__ArtifactStorage__Provider",
+        "ContextoHistorico__DocumentExtraction__Office__ArtifactStorage__RootKey",
+        "ContextoHistorico__DocumentExtraction__Office__ArtifactStorage__RootPath",
+        "ContextoHistorico__DocumentExtraction__Office__ArtifactStorage__RelativeBasePath",
+        "ContextoHistorico__DocumentExtraction__Office__ArtifactStorage__CreateDirectories",
+        "ContextoHistorico__DocumentExtraction__Office__TextChunking__Enabled",
+        "ContextoHistorico__DocumentExtraction__Office__TextChunking__MaxCharsPerChunk",
+        "ContextoHistorico__DocumentExtraction__Office__TextChunking__OverlapChars",
+        "ContextoHistorico__DocumentExtraction__Office__PdfaValidation__ExecutablePath",
+        "ContextoHistorico__DocumentExtraction__Office__PdfaValidation__TimeoutSeconds"
     )
 }
 
@@ -574,10 +654,43 @@ function Ensure-Directory {
     Write-Output "[PASS] Created directory: $Path"
 }
 
+function Grant-IisAppPoolPermission {
+    param(
+        [string]$Path,
+        [string]$AppPoolName,
+        [string]$Permission,
+        [switch]$WhatIf
+    )
+
+    if ([string]::IsNullOrWhiteSpace($AppPoolName)) {
+        return
+    }
+
+    if (-not (Test-Path $Path)) {
+        throw "Cannot grant permissions because path does not exist: $Path"
+    }
+
+    $identity = "IIS AppPool\$AppPoolName"
+    $grant = "{0}:(OI)(CI)({1})" -f $identity, $Permission
+
+    if ($WhatIf) {
+        Write-Output "[WHATIF] icacls `"$Path`" /grant `"$grant`" /T"
+        return
+    }
+
+    & icacls $Path /grant $grant /T | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        throw "icacls failed for $Path and identity $identity"
+    }
+
+    Write-Output "[PASS] Granted $Permission to $identity on $Path"
+}
+
 function Invoke-Prepare {
     param(
         [string]$SitePath,
         [string]$DataPath,
+        [string]$AppPoolName,
         [switch]$WhatIf
     )
 
@@ -589,8 +702,13 @@ function Invoke-Prepare {
     Ensure-Directory -Path $SitePath -WhatIf:$WhatIf
     Ensure-Directory -Path $DataPath -WhatIf:$WhatIf
 
-    foreach ($folder in @("temp", "uploads", "avatars", "exports", "logs")) {
+    foreach ($folder in @("temp", "uploads", "avatars", "exports", "logs", "dataprotection-keys", "ocr-artifacts", "office-artifacts")) {
         Ensure-Directory -Path (Join-Path $DataPath $folder) -WhatIf:$WhatIf
+    }
+
+    if (-not [string]::IsNullOrWhiteSpace($AppPoolName)) {
+        Grant-IisAppPoolPermission -Path $SitePath -AppPoolName $AppPoolName -Permission "RX" -WhatIf:$WhatIf
+        Grant-IisAppPoolPermission -Path $DataPath -AppPoolName $AppPoolName -Permission "M" -WhatIf:$WhatIf
     }
 
     Write-Output "Prepare completed."
@@ -723,7 +841,7 @@ switch ($Command) {
         Invoke-Doctor -PublishPath $PublishPath -AllowSecrets:$AllowSecrets
     }
     "prepare" {
-        Invoke-Prepare -SitePath $SitePath -DataPath $DataPath -WhatIf:$WhatIf
+        Invoke-Prepare -SitePath $SitePath -DataPath $DataPath -AppPoolName $AppPoolName -WhatIf:$WhatIf
     }
     "publish-package" {
         Invoke-PublishPackage -PublishPath $PublishPath -ProjectPath $ProjectPath -OutputPath $OutputPath -ProjectConfiguration $ProjectConfiguration -WhatIf:$WhatIf -AllowSecrets:$AllowSecrets

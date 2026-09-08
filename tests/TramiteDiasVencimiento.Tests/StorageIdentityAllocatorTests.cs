@@ -168,6 +168,62 @@ namespace TramiteDiasVencimiento.Tests
             identityPolicy.Verify(x => x.Calculate(systemRow, 9), Times.Once);
         }
 
+        [Fact]
+        public async Task ReserveAsync_ShouldLogWarning_WhenReservedFolderReachesWarningThreshold()
+        {
+            var systemRepo = new Mock<ISystemStorageRepository>();
+            var diskRepo = new Mock<IStorageDiskQuotaRepository>();
+            var identityPolicy = new Mock<IStorageIdentityPolicy>();
+            var diskPolicy = new Mock<IStorageDiskQuotaPolicy>();
+            var logger = new Mock<ILogger<StorageIdentityAllocator>>();
+
+            var systemRow = new SystemStorageRow { Disco = 2, ProxId = 10, TamDisc = 572523149, NumCarp = 89999, NumPagCarp = 700 };
+            var reservation = new StorageIdentityReservationResult
+            {
+                Identity = new StorageIdentityModel { IdAlmacen = 11, Disco = 2, Carpeta = 90000, NumeroPaginasCarpeta = 1 },
+                PreviousProxId = 10,
+                NewProxId = 11,
+                PreviousFolder = 89999,
+                NewFolder = 90000,
+                PreviousFolderPages = 700,
+                NewFolderPages = 1,
+                TamDisc = 572523149,
+                MaxPaginasPorCarpeta = 700,
+                MaxNumeroCarpeta = 99999,
+                WarnNumeroCarpetaDesde = 90000
+            };
+
+            systemRepo
+                .Setup(x => x.LockByGabineteAsync(It.IsAny<string>(), It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
+                .ReturnsAsync(systemRow);
+            identityPolicy
+                .Setup(x => x.Calculate(systemRow, 2))
+                .Returns(reservation);
+            diskRepo
+                .Setup(x => x.LockDiskStatusAsync(It.IsAny<string>(), 2, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
+                .ReturnsAsync(new DiskQuotaStatusModel { Disco = 2, NombreGabinete = "gab", NumeroImagenes = 20, NumPagCarp = 700 });
+            systemRepo
+                .Setup(x => x.UpdateReservationAsync(It.IsAny<string>(), reservation, It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
+                .ReturnsAsync(1);
+            diskRepo
+                .Setup(x => x.UpdateDiskUsageAsync(It.IsAny<DiskQuotaUpdateModel>(), It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>()))
+                .ReturnsAsync(1);
+
+            var allocator = new StorageIdentityAllocator(
+                systemRepo.Object,
+                identityPolicy.Object,
+                diskRepo.Object,
+                diskPolicy.Object,
+                logger.Object);
+
+            var conn = new Mock<IDbConnection>();
+            conn.SetupGet(x => x.State).Returns(ConnectionState.Open);
+
+            await allocator.ReserveAsync(BuildContext(), conn.Object, Mock.Of<IDbTransaction>());
+
+            logger.VerifyLog(LogLevel.Warning, Times.Once());
+        }
+
         private static StorageContext BuildContext()
         {
             return new StorageContext

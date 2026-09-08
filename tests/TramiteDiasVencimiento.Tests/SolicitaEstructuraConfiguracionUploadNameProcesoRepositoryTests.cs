@@ -70,8 +70,10 @@ namespace TramiteDiasVencimiento.Tests
         public async Task con_resultados_retorna_success_true_y_lista()
         {
             var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
+            QueryOptions? capturedOptions = null;
             engine
                 .Setup(e => e.GetAllAsync<RaConfiguracionUploadModel>(It.IsAny<QueryOptions>()))
+                .Callback<QueryOptions>(options => capturedOptions = options)
                 .ReturnsAsync(new QueryResult<RaConfiguracionUploadModel>
                 {
                     Success = true,
@@ -93,6 +95,16 @@ namespace TramiteDiasVencimiento.Tests
             Assert.True(res.success);
             Assert.Single(res.data);
             Assert.Equal("YES", res.message);
+            Assert.NotNull(capturedOptions);
+            Assert.Equal("ra_config_upload_gestion", capturedOptions!.TableName);
+            Assert.Equal("db1", capturedOptions.DefaultAlias);
+            Assert.Equal("PROC", capturedOptions.Filters["NAME_PROCESO"]);
+            Assert.DoesNotContain("SELECT *", capturedOptions.RawSelect, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("ID_CONFIG_UPLOAD_GESTION AS IdConfigUploadGestion", capturedOptions!.RawSelect);
+            Assert.Contains("EXTENSION_UPLOAD AS ExtensionUpload", capturedOptions.RawSelect);
+            Assert.Contains("LENG_UPLOAD AS LengUpload", capturedOptions.RawSelect);
+            Assert.Contains("NAME_PROCESO AS NameProceso", capturedOptions.RawSelect);
+            Assert.Contains("ESTADO_PROCESO AS EstadoProceso", capturedOptions.RawSelect);
         }
 
         [Fact]

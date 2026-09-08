@@ -1,0 +1,260 @@
+-- ============================================================================
+-- Alta idempotente de permisos del visor PDF para Radicacion
+-- Base validada: docuarchi / MySQL 5.1.37-community
+-- Alcance:
+--   1. Registra o reactiva codigo_impl = radicacion.
+--   2. Inicializa defaults seguros (pdf.view=1; resto=0).
+--   3. Registra o reactiva el perfil RADICADOR.
+--   4. Concede al perfil todos los permisos activos del catalogo.
+--   5. Asigna el perfil RADICADOR a los usuarios 136 y 141.
+--   6. Inactiva overrides de esos usuarios en radicacion para que el perfil
+--      sea la fuente efectiva y no queden denegaciones individuales previas.
+--
+-- IMPORTANTE: revisar primero el bloque PREVALIDACION. Ejecutar el bloque de
+-- escritura solo en el alias/base DA correspondiente a la empresa objetivo.
+-- ============================================================================
+
+-- --------------------------------------------------------------------------
+-- A. PREVALIDACION (solo lectura)
+-- --------------------------------------------------------------------------
+SELECT DATABASE() AS base_actual, VERSION() AS version_mysql;
+
+SELECT id_Remit_Dest_Int AS id_usuario
+FROM remit_dest_interno
+WHERE id_Remit_Dest_Int IN (136, 141)
+ORDER BY id_Remit_Dest_Int;
+
+SELECT id_perm, codigo_perm, estado
+FROM ra_vis_per_permiso
+WHERE estado = 1
+ORDER BY id_perm;
+
+SELECT id_impl, codigo_impl, nombre_impl, estado, id_empresa
+FROM ra_vis_per_implementacion
+WHERE codigo_impl = 'radicacion'
+  AND id_empresa = 0;
+
+-- Resultado esperado en la base revisada:
+--   - base_actual = docuarchi
+--   - usuarios encontrados = 136 y 141
+--   - permisos activos = 13
+
+-- --------------------------------------------------------------------------
+-- B. ESCRITURA TRANSACCIONAL E IDEMPOTENTE
+-- --------------------------------------------------------------------------
+START TRANSACTION;
+
+SET @p_codigo_impl := 'radicacion';
+SET @p_id_empresa := 0;
+SET @p_codigo_perfil := 'RADICADOR';
+
+-- B1. Implementacion. En la base real fecha_creacion es NOT NULL y no tiene
+-- DEFAULT; por eso se envia NOW() explicitamente.
+INSERT INTO ra_vis_per_implementacion
+(
+    codigo_impl,
+    nombre_impl,
+    descripcion,
+    estado,
+    id_empresa,
+    fecha_creacion
+)
+VALUES
+(
+    @p_codigo_impl,
+    'Radicacion',
+    'Visor PDF del modulo de radicacion',
+    1,
+    @p_id_empresa,
+    NOW()
+)
+ON DUPLICATE KEY UPDATE
+    id_impl = LAST_INSERT_ID(id_impl),
+    nombre_impl = VALUES(nombre_impl),
+    descripcion = VALUES(descripcion),
+    estado = 1;
+
+SET @p_id_impl := LAST_INSERT_ID();
+
+-- Respaldo para sesiones/drivers donde LAST_INSERT_ID no sea conservado como
+-- se espera despues del ON DUPLICATE KEY UPDATE.
+SELECT id_impl INTO @p_id_impl
+FROM ra_vis_per_implementacion
+WHERE codigo_impl = @p_codigo_impl
+  AND id_empresa = @p_id_empresa
+  AND estado = 1
+LIMIT 1;
+
+-- B2. Defaults fail-closed para usuarios sin perfil: solo abrir el visor.
+INSERT INTO ra_vis_per_impl_perm_default
+(
+    id_impl,
+    id_perm,
+    permitido
+)
+SELECT
+    @p_id_impl,
+    p.id_perm,
+    CASE WHEN p.codigo_perm = 'pdf.view' THEN 1 ELSE 0 END
+FROM ra_vis_per_permiso p
+WHERE p.estado = 1
+ON DUPLICATE KEY UPDATE
+    permitido = VALUES(permitido);
+
+-- B3. Perfil RADICADOR.
+INSERT INTO ra_vis_per_perfil
+(
+    id_impl,
+    codigo_perfil,
+    nombre_perfil,
+    descripcion,
+    estado
+)
+VALUES
+(
+    @p_id_impl,
+    @p_codigo_perfil,
+    'Radicador',
+    'Perfil operativo de radicacion con acceso total al visor PDF',
+    1
+)
+ON DUPLICATE KEY UPDATE
+    id_perfil = LAST_INSERT_ID(id_perfil),
+    nombre_perfil = VALUES(nombre_perfil),
+    descripcion = VALUES(descripcion),
+    estado = 1;
+
+SET @p_id_perfil := LAST_INSERT_ID();
+
+SELECT id_perfil INTO @p_id_perfil
+FROM ra_vis_per_perfil
+WHERE id_impl = @p_id_impl
+  AND codigo_perfil = @p_codigo_perfil
+  AND estado = 1
+LIMIT 1;
+
+-- B4. Todos los permisos activos del catalogo quedan permitidos para RADICADOR.
+-- En la base revisada este SELECT carga 13 permisos.
+INSERT INTO ra_vis_per_perfil_permiso
+(
+    id_perfil,
+    id_perm,
+    permitido
+)
+SELECT
+    @p_id_perfil,
+    p.id_perm,
+    1
+FROM ra_vis_per_permiso p
+WHERE p.estado = 1
+ON DUPLICATE KEY UPDATE
+    permitido = 1;
+
+-- B5. Asignacion usuario -> perfil. El SELECT evita insertar IDs inexistentes
+-- y respeta la FK hacia remit_dest_interno.
+INSERT INTO ra_vis_per_usuario_perfil
+(
+    id_usuario,
+    id_impl,
+    id_perfil,
+    estado,
+    fecha_inicio,
+    fecha_fin
+)
+SELECT
+    u.id_Remit_Dest_Int,
+    @p_id_impl,
+    @p_id_perfil,
+    1,
+    CURDATE(),
+    NULL
+FROM remit_dest_interno u
+WHERE u.id_Remit_Dest_Int IN (136, 141)
+ON DUPLICATE KEY UPDATE
+    id_perfil = VALUES(id_perfil),
+    estado = 1,
+    fecha_inicio = VALUES(fecha_inicio),
+    fecha_fin = NULL;
+
+-- B6. Un override tiene precedencia sobre el perfil. Se inactivan posibles
+-- overrides previos para garantizar que los 13 permisos provengan de RADICADOR.
+UPDATE ra_vis_per_usuario_override
+SET estado = 0
+WHERE id_impl = @p_id_impl
+  AND id_usuario IN (136, 141)
+  AND estado <> 0;
+
+COMMIT;
+
+-- --------------------------------------------------------------------------
+-- C. VERIFICACION POSTERIOR (solo lectura)
+-- --------------------------------------------------------------------------
+
+-- C1. Debe retornar una implementacion activa y un perfil activo.
+SELECT
+    i.id_impl,
+    i.codigo_impl,
+    i.estado AS implementacion_activa,
+    pf.id_perfil,
+    pf.codigo_perfil,
+    pf.estado AS perfil_activo
+FROM ra_vis_per_implementacion i
+JOIN ra_vis_per_perfil pf
+  ON pf.id_impl = i.id_impl
+WHERE i.codigo_impl = 'radicacion'
+  AND i.id_empresa = 0
+  AND pf.codigo_perfil = 'RADICADOR';
+
+-- C2. Debe retornar total_permisos=13, permitidos=13 y denegados=0 en la base
+-- revisada. Si el catalogo crece, total_permisos debe coincidir con el total de
+-- permisos activos vigente al momento de ejecutar el script.
+SELECT
+    COUNT(*) AS total_permisos,
+    SUM(CASE WHEN pp.permitido = 1 THEN 1 ELSE 0 END) AS permitidos,
+    SUM(CASE WHEN pp.permitido = 0 THEN 1 ELSE 0 END) AS denegados
+FROM ra_vis_per_perfil_permiso pp
+JOIN ra_vis_per_perfil pf
+  ON pf.id_perfil = pp.id_perfil
+JOIN ra_vis_per_implementacion i
+  ON i.id_impl = pf.id_impl
+JOIN ra_vis_per_permiso p
+  ON p.id_perm = pp.id_perm
+WHERE i.codigo_impl = 'radicacion'
+  AND i.id_empresa = 0
+  AND pf.codigo_perfil = 'RADICADOR'
+  AND p.estado = 1;
+
+-- C3. Debe retornar exactamente los usuarios 136 y 141 con RADICADOR activo.
+SELECT
+    up.id_usuario,
+    i.codigo_impl,
+    pf.codigo_perfil,
+    up.estado,
+    up.fecha_inicio,
+    up.fecha_fin
+FROM ra_vis_per_usuario_perfil up
+JOIN ra_vis_per_implementacion i
+  ON i.id_impl = up.id_impl
+JOIN ra_vis_per_perfil pf
+  ON pf.id_perfil = up.id_perfil
+WHERE i.codigo_impl = 'radicacion'
+  AND i.id_empresa = 0
+  AND up.id_usuario IN (136, 141)
+ORDER BY up.id_usuario;
+
+-- C4. Debe retornar cero filas: no quedan overrides activos que puedan cambiar
+-- la matriz concedida por RADICADOR.
+SELECT
+    uo.id_usuario,
+    p.codigo_perm,
+    uo.permitido,
+    uo.estado
+FROM ra_vis_per_usuario_override uo
+JOIN ra_vis_per_implementacion i
+  ON i.id_impl = uo.id_impl
+JOIN ra_vis_per_permiso p
+  ON p.id_perm = uo.id_perm
+WHERE i.codigo_impl = 'radicacion'
+  AND i.id_empresa = 0
+  AND uo.id_usuario IN (136, 141)
+  AND uo.estado = 1;
