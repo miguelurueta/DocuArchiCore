@@ -16,7 +16,7 @@ Use this template at the start of each Jira ticket (`SCRUM-394`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | correccion administrativa: contratos publicos normalizados previstos por el alcance original | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | correccion administrativa: contratos publicos normalizados previstos por el alcance original | done | https://github.com/miguelurueta/MiApp.DTOs/pull/156 | pending | merged |
 | MiApp.Services | yes | implementation_required | correccion administrativa: caso de uso y validaciones previstos por el alcance original | pending | n/a | pending | todo |
 | MiApp.Repository | yes | implementation_required | correccion administrativa: consultas DapperCrudEngine previstas por el alcance original | pending | n/a | pending | todo |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
