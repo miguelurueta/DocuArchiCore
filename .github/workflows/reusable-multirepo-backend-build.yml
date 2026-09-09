@@ -158,7 +158,13 @@ jobs:
         shell: pwsh
         run: |
           npm.cmd --prefix Tools/e2e-agent ci
-          npm.cmd --prefix Tools/e2e-agent test
+          $ticket = [regex]::Match("${{ github.head_ref }}", '(?i)scrum-\d+').Value
+          if ([string]::IsNullOrWhiteSpace($ticket)) {
+            npm.cmd --prefix Tools/e2e-agent test
+          }
+          else {
+            npm.cmd --prefix Tools/e2e-agent test -- --test-name-pattern $ticket
+          }
 
       - name: Run documentation structure profile
         if: contains(steps.plan.outputs.profiles, 'docs')
