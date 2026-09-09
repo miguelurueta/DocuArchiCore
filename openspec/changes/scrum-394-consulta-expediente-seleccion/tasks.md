@@ -66,3 +66,10 @@
 - [x] 9.8 Actualizar `03-Cambios-Tecnicos.md`, `04-Funciones.md`, `05-Contratos-Api.md`, `06-Documento-Tecnico-Frontend.md`, `07-Pruebas.md` y `09-Riesgos-Y-Compatibilidad.md`.
 - [x] 9.9 Ejecutar `opsxj:docs-review SCRUM-394 -NonInteractive`, OpenSpec strict y renovar la revision arquitectonica.
 - [x] 9.10 Sincronizar el flujo multi-repo de SCRUM-394 y publicar los PRs incrementales en orden DTO, frontend y Core.
+
+## 10. Profundizacion Documental
+
+- [x] 10.1 Completar contratos API campo por campo, valores permitidos, dependencias entre campos y ejemplos reales de request/response.
+- [x] 10.2 Convertir el inventario de funciones en una matriz completa con capa, firma, ruta física, objetivo, entradas, salida, errores y pruebas.
+- [x] 10.3 Detallar los diagramas de casos de uso, secuencia, estados y clases incluyendo seguridad, validaciones, errores y consumo frontend.
+- [x] 10.4 Ejecutar `opsxj:docs-review SCRUM-394 -NonInteractive` y OpenSpec strict.
