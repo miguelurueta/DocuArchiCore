@@ -156,7 +156,9 @@ jobs:
         if: contains(steps.plan.outputs.profiles, 'e2e-node')
         working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
         shell: pwsh
-        run: npm.cmd --prefix Tools/e2e-agent test
+        run: |
+          npm.cmd --prefix Tools/e2e-agent ci
+          npm.cmd --prefix Tools/e2e-agent test
 
       - name: Run documentation structure profile
         if: contains(steps.plan.outputs.profiles, 'docs')
