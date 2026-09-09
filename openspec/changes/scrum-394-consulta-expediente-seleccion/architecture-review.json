@@ -6,7 +6,7 @@
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
   "reviewedAtUtc": "2026-09-08T21:31:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "570cefafd6c7f2d3ebbc83ede521f37df1318f1f",
+  "commitSha": "d8fc94f51e729d70c3a0d092e33822e71c9592e1",
   "status": "passed",
   "findings": [],
   "requiredE2E": true,
@@ -31,7 +31,8 @@
     { "name": "Build and focal tests", "status": "passed", "evidence": "dotnet build: 0 errores; ExpedientesApiTests: 6/6." },
     { "name": "Live E2E", "status": "passed", "evidence": "Runner oficial Tools/e2e-agent con valor de busqueda 9097: 1/1 PASS." },
     { "name": "Documentation review", "status": "passed", "evidence": "opsxj:docs-review SCRUM-394 retorno PASS." },
-    { "name": "OpenSpec strict", "status": "passed", "evidence": "openspec validate scrum-394-consulta-expediente-seleccion --strict retorno valid." }
+    { "name": "OpenSpec strict", "status": "passed", "evidence": "openspec validate scrum-394-consulta-expediente-seleccion --strict retorno valid." },
+    { "name": "CI Node dependency restore", "status": "passed", "evidence": "El workflow usa npm ci sobre Tools/e2e-agent antes de ejecutar node --test; package-lock declara dotenv y demas dependencias." }
   ],
   "notes": [
     "Capabilities refleja acceso autenticado en esta entrega; la granularidad final queda sujeta al catalogo RBAC vigente.",
