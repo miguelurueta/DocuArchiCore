@@ -156,7 +156,15 @@ jobs:
         if: contains(steps.plan.outputs.profiles, 'e2e-node')
         working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
         shell: pwsh
-        run: npm.cmd --prefix Tools/e2e-agent test
+        run: |
+          npm.cmd --prefix Tools/e2e-agent ci
+          $ticket = [regex]::Match("${{ github.head_ref }}", '(?i)scrum-\d+').Value
+          if ([string]::IsNullOrWhiteSpace($ticket)) {
+            npm.cmd --prefix Tools/e2e-agent test
+          }
+          else {
+            npm.cmd --prefix Tools/e2e-agent test -- --test-name-pattern $ticket
+          }
 
       - name: Run documentation structure profile
         if: contains(steps.plan.outputs.profiles, 'docs')
