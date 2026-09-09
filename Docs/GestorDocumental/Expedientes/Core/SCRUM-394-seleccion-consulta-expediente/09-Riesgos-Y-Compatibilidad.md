@@ -8,3 +8,6 @@
 
 ## Rollback
 Revertir los PR satélite y retirar `AddGestionExpedientes`; el endpoint legacy continúa operativo y permite volver al flujo anterior.
+# Riesgos de integración frontend
+
+El modo libre de `AppInputTags` permanece habilitado por defecto para no afectar consumidores actuales. Expedientes debe activar explícitamente el modo estricto. La identidad se basa en `idExpediente`; usar `codigoUnico` como `value` produciría colisiones cuando existan códigos repetidos.

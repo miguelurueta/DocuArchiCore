@@ -53,3 +53,23 @@
 
 - [x] 8.1 Publicacion habilitada con revision arquitectonica aprobada y vigente; ejecucion controlada a continuacion. <!-- opsxj:post-publish -->
 - [x] 8.2 Entrega consolidada en documentacion, pruebas, E2E y evidencia arquitectonica. <!-- opsxj:post-publish -->
+
+## 9. Compatibilidad Controles Frontend
+
+- [x] 9.1 Actualizar la documentacion tecnica existente de SCRUM-394 antes de publicar, incluyendo el hallazgo de compatibilidad con `AppInputTags`, `AppInput`, `AppInputSelect` y `AppInputSearch`.
+- [x] 9.2 Ampliar de forma aditiva el resultado de busqueda con `id`, `value`, `label` y `disabled`, conservando los campos de dominio existentes.
+- [x] 9.3 Ajustar `AppInputTags` de forma retrocompatible para conservar la opcion seleccionada, renderizar su `label` y soportar `allowCustomValue=false`.
+- [x] 9.4 Exponer `onSelectOption` sin retirar `onAddTag` y validar que el identificador unico del expediente se conserve.
+- [x] 9.5 Verificar compatibilidad estructural con controles normales `AppInput`, `AppInputSelect` y `AppInputSearch`.
+- [x] 9.6 Agregar pruebas backend/frontend para proyeccion UI, codigos duplicados, etiqueta visible y rechazo de texto libre.
+- [x] 9.7 Repetir E2E real con busqueda `9097` y validar el contrato UI retornado.
+- [x] 9.8 Actualizar `03-Cambios-Tecnicos.md`, `04-Funciones.md`, `05-Contratos-Api.md`, `06-Documento-Tecnico-Frontend.md`, `07-Pruebas.md` y `09-Riesgos-Y-Compatibilidad.md`.
+- [x] 9.9 Ejecutar `opsxj:docs-review SCRUM-394 -NonInteractive`, OpenSpec strict y renovar la revision arquitectonica.
+- [x] 9.10 Sincronizar el flujo multi-repo de SCRUM-394 y publicar los PRs incrementales en orden DTO, frontend y Core.
+
+## 10. Profundizacion Documental
+
+- [x] 10.1 Completar contratos API campo por campo, valores permitidos, dependencias entre campos y ejemplos reales de request/response.
+- [x] 10.2 Convertir el inventario de funciones en una matriz completa con capa, firma, ruta física, objetivo, entradas, salida, errores y pruebas.
+- [x] 10.3 Detallar los diagramas de casos de uso, secuencia, estados y clases incluyendo seguridad, validaciones, errores y consumo frontend.
+- [x] 10.4 Ejecutar `opsxj:docs-review SCRUM-394 -NonInteractive` y OpenSpec strict.
