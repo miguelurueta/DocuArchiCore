@@ -65,4 +65,4 @@
 - [x] 9.7 Repetir E2E real con busqueda `9097` y validar el contrato UI retornado.
 - [x] 9.8 Actualizar `03-Cambios-Tecnicos.md`, `04-Funciones.md`, `05-Contratos-Api.md`, `06-Documento-Tecnico-Frontend.md`, `07-Pruebas.md` y `09-Riesgos-Y-Compatibilidad.md`.
 - [x] 9.9 Ejecutar `opsxj:docs-review SCRUM-394 -NonInteractive`, OpenSpec strict y renovar la revision arquitectonica.
-- [ ] 9.10 Sincronizar el flujo multi-repo de SCRUM-394 y publicar los PRs incrementales en orden DTO, frontend y Core.
+- [x] 9.10 Sincronizar el flujo multi-repo de SCRUM-394 y publicar los PRs incrementales en orden DTO, frontend y Core.

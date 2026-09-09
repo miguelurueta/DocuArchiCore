@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-394`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | correccion administrativa: cuatro controllers y composicion DI previstos por el alcance original | done | https://github.com/miguelurueta/DocuArchi.Api/pull/213 | pending | in_review |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
-| DocuArchiCore.react | yes | implementation_required | compatibilidad retrocompatible de AppInputTags para seleccion estricta de expedientes | done | pending | pending | implemented |
+| DocuArchi.Api | yes | implementation_required | correccion administrativa: cuatro controllers y composicion DI previstos por el alcance original | done | https://github.com/miguelurueta/DocuArchi.Api/pull/213 | pending | merged |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central y evidencia incremental de compatibilidad frontend | done | https://github.com/miguelurueta/DocuArchiCore/pull/579 | pending | in_review |
+| DocuArchiCore.react | yes | implementation_required | compatibilidad retrocompatible de AppInputTags para seleccion estricta de expedientes | done | https://github.com/miguelurueta/DocuArchiCore.react/pull/432 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/158 | pending | in_review |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/274 | pending | in_review |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/169 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion base fusionada y contrato UI incremental publicado | done | https://github.com/miguelurueta/MiApp.DTOs/pull/159 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/274 | pending | merged |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/169 | pending | merged |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
