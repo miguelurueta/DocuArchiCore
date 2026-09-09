@@ -15,7 +15,7 @@ Backend update requests MUST follow repository, architecture and testing constra
 - **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch and test requirements
 
 ### Requirement: Repository layer scope
-SCRUM-241 / SCRUMCORE-EMAIL-02 MUST implement only the Repository Layer for Email Dispatch Engine unless the ticket is explicitly expanded.
+SCRUM-241 / SCRUMCORE-EMAIL-02 MUST implement the Repository Layer and the explicitly authorized atomic registration service for Email Dispatch Engine. External sending and HTTP endpoints remain outside this change.
 
 #### Scenario: Repository files are created in canonical route
 - **WHEN** implementation is completed
@@ -42,11 +42,12 @@ All Email Dispatch repository data access MUST use the project standard `DapperC
 - **AND** technical documentation records the critical debt and required engine extension
 
 ### Requirement: Database schema immutability
-SCRUM-241 MUST NOT create, alter or drop database tables.
+SCRUM-241 MUST NOT create, alter or drop application tables in deployed environments. Integration tests MAY create and alter their isolated disposable schema to verify rollback and schema rejection.
 
 #### Scenario: Schema changes are not introduced
 - **WHEN** changed files are reviewed
-- **THEN** no migration, DDL, `CREATE TABLE`, `ALTER TABLE` or `DROP TABLE` is added for Email Dispatch
+- **THEN** no deployment migration or application DDL mutation is added for Email Dispatch
+- **AND** test schema and destructive schema checks target only a disposable test database
 - **AND** existing table references are documented against `Docs/DataModel/StorageEngine-Tables.md`
 
 ### Requirement: Email models align with canonical DDL
@@ -149,3 +150,44 @@ The deliverable MUST include focused validation evidence proportional to reposit
 - **AND** DI extension method and HealthCheck tests when API composition is changed
 - **AND** `openspec validate scrum-241-dapper-repositorio-email-service --strict`
 - **AND** any command not executed has a concrete technical reason
+
+### Requirement: Permanent idempotency keys and duplicate conflicts
+Email idempotency keys MUST be required, trimmed and limited to 180 normalized characters for lookups and inserts. An inactive row MUST continue reserving its key.
+
+#### Scenario: Invalid input
+- **WHEN** a lookup or email/idempotency insert receives an empty or oversized key
+- **THEN** it returns a validation error without calling the persistence engine
+
+#### Scenario: Duplicate insert
+- **WHEN** MySQL rejects an idempotency insert with error 1062
+- **THEN** the engine returns a structured 409 conflict and the repository returns EMAIL_IDEMPOTENCY_DUPLICATE
+- **AND** the unique constraint remains the concurrency guarantee regardless of row state
+
+### Requirement: Atomic email registration and replay
+The service MUST register outbox and its idempotency row in one transaction and return the original response on replay.
+
+#### Scenario: Concurrent registration
+- **WHEN** multiple service calls use the same normalized key
+- **THEN** exactly one outbox and one associated idempotency row are committed
+- **AND** all successful responses identify the same original email
+- **AND** only the winner returns FueIdempotente=false
+
+#### Scenario: Partial insert failure
+- **WHEN** either insert fails
+- **THEN** neither row is committed
+- **AND** a subsequent retry can register successfully
+
+#### Scenario: Inactive original and orphan key
+- **WHEN** a registered email or key is inactive
+- **THEN** replay returns the original identifier, correlation and current state without another outbox
+- **AND** a reserved key with no original email returns EMAIL_IDEMPOTENCY_ORPHAN without writing
+
+#### Scenario: Schema verification on the selected database
+- **WHEN** atomic registration starts
+- **THEN** the engine verifies both tables are InnoDB and the child key has a full single-column UNIQUE index
+- **AND** an incompatible schema returns EMAIL_SCHEMA_INVALID before any insert
+
+#### Scenario: Service composition
+- **WHEN** AddEmailDispatchEngine is invoked
+- **THEN** IServicioCorreo resolves through scoped dependency injection
+- **AND** registering the module twice does not duplicate service or repository registrations

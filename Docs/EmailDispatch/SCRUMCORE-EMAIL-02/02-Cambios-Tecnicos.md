@@ -6,7 +6,7 @@
 
 ## Alcance De La Implementacion
 
-SCRUM-241 cubre la fase Repository Layer del Email Dispatch Engine. La implementacion habilita persistencia y consulta controlada sobre las tablas `ra_email_*` mediante `DapperCrudEngine` y `QueryOptions`, dejando preparadas las capacidades de trazabilidad para futuros servicios, workers, webhooks y controllers.
+SCRUM-241 cubre Repository Layer y el servicio de registro atomico autorizado posteriormente. La implementacion habilita persistencia y consulta sobre `ra_email_*` mediante `DapperCrudEngine` y `QueryOptions`. El punto de entrada del registro completo es `IServicioCorreo.RegistrarEnvioAsync`; los workers, webhooks y controllers quedan para integraciones posteriores.
 
 Esta fase cubre:
 
@@ -14,12 +14,12 @@ Esta fase cubre:
 - Implementacion concreta de repository sin SQL manual.
 - Health check tecnico del repository.
 - Registro DI modular en API.
+- Servicio de registro, recuperacion del envio original y transaccion conjunta outbox/idempotencia.
 - Documentacion tecnica enterprise del componente.
 
 Esta fase no cubre:
 
 - Controller HTTP.
-- Service/use case de aplicacion.
 - Worker de envio.
 - Queue producer.
 - Integracion Azure ACS.
@@ -70,7 +70,7 @@ Los retornos se normalizan a `AppResponses<T>` con:
 | `ObtenerTipoEnvioAsync` | `codigoTipoEnvio`, `defaultDbAlias`, `ct` | `AppResponses<RaEmailTipoEnvio?>` | `ra_email_tipo_envio` | `Filters(codigo, estado)`, `Limit=1` |
 | `ObtenerEstadoCatalogoAsync` | `codigoEstado`, `defaultDbAlias`, `ct` | `AppResponses<RaEmailEstadoCatalogo?>` | `ra_email_estado_catalogo` | `Filters(codigo, estado)`, `Limit=1` |
 | `ExisteIdempotenciaAsync` | `idempotencyKey`, `defaultDbAlias`, `ct` | `AppResponses<bool>` | `ra_email_idempotencia` | Reusa consulta por `idempotency_key` |
-| `ObtenerIdempotenciaAsync` | `idempotencyKey`, `defaultDbAlias`, `ct` | `AppResponses<RaEmailIdempotencia?>` | `ra_email_idempotencia` | `Filters(idempotency_key, estado)`, `Limit=1` |
+| `ObtenerIdempotenciaAsync` | `idempotencyKey`, `defaultDbAlias`, `ct` | `AppResponses<RaEmailIdempotencia?>` | `ra_email_idempotencia` | `Filters(idempotency_key)`, `Limit=1`; incluye inactivos |
 | `RegistrarOutboxAsync` | `RaEmailOutbox`, `defaultDbAlias`, `ct` | `AppResponses<int>` | `ra_email_outbox` | `CampoParameterRegla`, `ReglasValidacionCampo`, `DefaultAlias` |
 | `RegistrarIdempotenciaAsync` | `RaEmailIdempotencia`, `defaultDbAlias`, `ct` | `AppResponses<int>` | `ra_email_idempotencia` | Escritura dinamica por engine |
 | `RegistrarEstadoAsync` | `RaEmailEstado`, `defaultDbAlias`, `ct` | `AppResponses<int>` | `ra_email_estado` | Escritura dinamica por engine |
@@ -138,7 +138,7 @@ Esta documentacion corresponde a la fase de implementacion `Repository + DI modu
 - Identificadores `id_*` mayores a cero.
 - Paginacion `page >= 1`.
 - Paginacion `pageSize` entre `1` y `200`.
-- Si `ct.IsCancellationRequested`, se retorna `AppResponses<T>` controlado y no se ejecuta escritura.
+- Los metodos individuales devuelven error controlado ante cancelacion previa. El servicio y motor transaccional propagan `OperationCanceledException`; el motor revierte la transaccion si falla antes de confirmar.
 
 ## Errores Esperados
 
@@ -156,3 +156,44 @@ Esta documentacion corresponde a la fase de implementacion `Repository + DI modu
 ## Acceso A Datos
 
 Todo acceso a datos se hace por `DapperCrudEngine` y `QueryOptions`. No se agrego SQL manual, Dapper directo, `QueryAsync`, `ExecuteAsync`, `connection.Query` ni `connection.Execute` en `Repositorio/Email`.
+
+## Correccion de idempotencia (2026-09-05)
+
+- ObtenerIdempotenciaAsync y ExisteIdempotenciaAsync validan clave obligatoria, Trim y maximo 180 caracteres normalizados. Una clave inactiva sigue reservada.
+- RegistrarIdempotenciaAsync y RegistrarOutboxAsync aplican la misma validacion y normalizacion antes de persistir; rechazan entidad nula y no modifican el objeto recibido.
+- Errores de entrada: EMAIL_IDEMPOTENCY_KEY_REQUIRED y EMAIL_IDEMPOTENCY_KEY_TOO_LONG.
+- InsertDynamicWithValidationAsync convierte MySqlException.Number 1062 a QueryResult.ErrorCode 409, con mensaje generico sin el valor duplicado. Las demas excepciones mantienen 500.
+- RegistrarIdempotenciaAsync convierte ese conflicto en EMAIL_IDEMPOTENCY_DUPLICATE, success=false y data=0. El consumidor debe detener el envio ante este resultado.
+- Se conserva UNIQUE uq_email_idempotencia_key del DDL canonico. No se ejecuto una migracion ni se verifico una base desplegada.
+- ExisteIdempotenciaAsync es una consulta previa: la garantia ante carreras depende del UNIQUE al insertar, no de la consulta.
+- RegistrarOutboxAsync y RegistrarIdempotenciaAsync siguen siendo operaciones independientes. La ampliacion posterior agrega RegistrarEnvioAtomicoAsync y ServicioCorreo.RegistrarEnvioAsync para garantizar el registro conjunto; el consumidor del registro completo debe usar el servicio.
+
+## Registro atomico y servicio (2026-09-05)
+
+Esta ampliacion sustituye la limitacion anterior para el nuevo flujo: IServicioCorreo.RegistrarEnvioAsync utiliza exclusivamente RegistrarEnvioAtomicoAsync. Las operaciones individuales se conservan por compatibilidad y no deben combinarse manualmente para nuevos envios.
+
+| Componente | Funcion |
+|---|---|
+| MiApp.Services/Service/Email/ServicioCorreo.cs | IServicioCorreo.RegistrarEnvioAsync(SolicitudEnvioCorreoDto, defaultDbAlias, ct) devuelve AppResponses<RespuestaEnvioCorreoDto>. Valida entrada, proceso/proveedor/tipo activos y radicado requerido; registra EN_COLA o devuelve el original. |
+| MiApp.Repository/Repositorio/Email/RepositorioCorreo.Transactions.cs | RegistrarEnvioAtomicoAsync(RaEmailOutbox, alias, ct) devuelve el ID confirmado; ObtenerEnvioPorIdempotenciaAsync(key, alias, ct) recupera el original sin filtrar estado. |
+| MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Transactions.cs | InsertRelatedAtomicAsync(QueryOptions parent, QueryOptions child, parentKey, childForeignKey, uniqueColumn, ct) verifica esquema y ejecuta ambas escrituras en la misma conexion/transaccion. |
+| DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs | Registra IServicioCorreo/ServicioCorreo con alcance scoped mediante TryAddScoped. |
+
+Secuencia: validar -> buscar original -> validar catalogos para nuevo envio -> verificar InnoDB/UNIQUE -> iniciar transaccion -> insertar outbox -> insertar idempotencia con ID outbox -> commit. Ante fallo: rollback. Ante duplicado: rollback y lectura del ganador en una conexion nueva.
+
+Regla de reintento: la primera solicitud confirmada define el contenido de la clave. Una solicitud posterior con la misma clave devuelve MessageId, IdEmailOutbox, CorrelationId y estado actuales del original, con FueIdempotente=true. No reemplaza datos ni crea otro correo, incluso si el original o la clave estan inactivos.
+
+Errores nuevos:
+- EMAIL_TRANSACTION_FAILED: fallo de escritura; no confirmar ni enviar al proveedor.
+- EMAIL_SCHEMA_INVALID: las tablas no son InnoDB o falta UNIQUE completo de una sola columna sobre idempotency_key; corregir esquema mediante migracion revisada.
+- EMAIL_IDEMPOTENCY_ORPHAN: clave reservada sin envio original coherente; requiere revision de datos, no se libera automaticamente.
+- EMAIL_PROCESS_NOT_FOUND / EMAIL_PROVIDER_NOT_FOUND / EMAIL_TYPE_NOT_FOUND: catalogo requerido no activo.
+- EMAIL_RADICADO_REQUIRED / EMAIL_REQUEST_INVALID: solicitud invalida.
+
+QueryOptions.MapColumnAttributes permite al motor proyectar ColumnAttribute como nombres de propiedades .NET. Se activa en consultas Email para recuperar correctamente IDs, correlacion y estado originales, sin cambiar las consultas de otros modulos ni agregar SQL al repositorio.
+
+El CancellationToken se propaga a comandos transaccionales y commit; rollback usa CancellationToken.None. Los metodos historicos de consulta conservan su limitacion de cancelacion del motor existente. Si se pierde la respuesta del commit, el cliente debe reintentar la misma clave.
+
+El esquema se comprueba contra DATABASE() en la conexion seleccionada por el alias antes de nuevas escrituras. No se ha inspeccionado una base desplegada concreta: falta identificar alias/entorno. No se ejecuto migracion ni se modifico el servicio MySQL 5.1 local.
+
+Alcance: registro durable de un correo pendiente. Este cambio no implementa worker/proveedor ni entrega externa. No agrega endpoint HTTP; los consumidores internos deben inyectar IServicioCorreo.

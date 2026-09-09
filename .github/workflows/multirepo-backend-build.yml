@@ -79,7 +79,17 @@ jobs:
             git diff --name-only "$base_sha" "$head_sha" > "$changed_files_path"
           fi
 
-          manifest_path="$(find openspec/changes -path '*/build-manifest.json' -not -path '*/archive/*' -print | head -n 1 || true)"
+          changed_manifests="$(grep -E '^openspec/changes/.+/build-manifest\.json$' "$changed_files_path" | while IFS= read -r candidate; do
+            [[ -f "$candidate" ]] && printf '%s\n' "$candidate"
+          done || true)"
+          if [[ "$(printf '%s\n' "$changed_manifests" | grep -c . || true)" -gt 1 ]]; then
+            echo "Multiple changed build manifests require an explicit validation unit." >&2
+            exit 1
+          fi
+          manifest_path="$changed_manifests"
+          if [[ -z "$manifest_path" ]]; then
+            manifest_path="$(find openspec/changes -path '*/build-manifest.json' -not -path '*/archive/*' -print | head -n 1 || true)"
+          fi
           if [[ -z "$manifest_path" ]]; then
             manifest_path="$(find openspec/changes/archive -path '*/build-manifest.json' -print | sort | tail -n 1 || true)"
           fi

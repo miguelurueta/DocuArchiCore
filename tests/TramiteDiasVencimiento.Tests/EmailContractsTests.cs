@@ -60,6 +60,7 @@ public sealed class EmailContractsTests
             EntidadNegocio = "usuarios",
             IdEntidadNegocio = "42",
             CorrelationId = "corr-123",
+            IdempotencyKey = "otp-usuario-42-intento-123",
             FromEmail = "no-reply@example.com",
             To = new[] { new CorreoDestinatarioDto { Email = "user@example.com", Name = "User" } },
             Subject = "OTP",

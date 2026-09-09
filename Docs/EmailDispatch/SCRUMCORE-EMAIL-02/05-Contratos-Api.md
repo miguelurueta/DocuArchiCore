@@ -34,4 +34,4 @@ Los errores controlados del repository se documentan en `02-Cambios-Tecnicos.md`
 
 ## RequestId
 
-El repository asigna `AppMeta.RequestId` cuando retorna `AppResponses<T>`. La exposicion HTTP queda fuera de alcance hasta que exista controller/service.
+El repository y el servicio usan `AppResponses<T>` con `AppMeta.RequestId`. Existe `IServicioCorreo.RegistrarEnvioAsync` como contrato interno con `SolicitudEnvioCorreoDto` y `RespuestaEnvioCorreoDto`; la exposicion HTTP queda fuera de alcance hasta que exista controller.

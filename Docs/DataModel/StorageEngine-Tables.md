@@ -558,7 +558,17 @@ CREATE TABLE ra_email_proceso (
  PRIMARY KEY (id_email_proceso),
  UNIQUE KEY uq_email_proceso_codigo (codigo),
  KEY idx_email_proceso_proveedor (proveedor_envio_defecto),
- KEY idx_email_proceso_tipo_envio (tipo_envio_defecto)
+ KEY idx_email_proceso_tipo_envio (tipo_envio_defecto),
+ CONSTRAINT fk_email_proceso_proveedor_codigo
+  FOREIGN KEY (proveedor_envio_defecto)
+  REFERENCES ra_email_proveedor (codigo)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT,
+ CONSTRAINT fk_email_proceso_tipo_envio
+  FOREIGN KEY (tipo_envio_defecto)
+  REFERENCES ra_email_tipo_envio (codigo)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT
 )
 ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -622,7 +632,17 @@ CREATE TABLE ra_email_outbox (
   REFERENCES ra_email_proceso (id_email_proceso),
  CONSTRAINT fk_email_outbox_origen
   FOREIGN KEY (id_email_outbox_origen)
-  REFERENCES ra_email_outbox (id_email_outbox)
+  REFERENCES ra_email_outbox (id_email_outbox),
+ CONSTRAINT fk_email_outbox_proveedor
+  FOREIGN KEY (proveedor_envio)
+  REFERENCES ra_email_proveedor (codigo)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT,
+ CONSTRAINT fk_email_outbox_tipo_envio
+  FOREIGN KEY (tipo_envio)
+  REFERENCES ra_email_tipo_envio (codigo)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT
 )
 ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -692,7 +712,17 @@ CREATE TABLE ra_email_estado (
  KEY idx_email_estado_estado_envio (estado_envio),
  CONSTRAINT fk_email_estado_outbox
   FOREIGN KEY (id_email_outbox)
-  REFERENCES ra_email_outbox (id_email_outbox)
+  REFERENCES ra_email_outbox (id_email_outbox),
+ CONSTRAINT fk_email_estado_proveedor
+  FOREIGN KEY (proveedor_envio)
+  REFERENCES ra_email_proveedor (codigo)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT,
+ CONSTRAINT fk_email_estado_tipo_envio
+  FOREIGN KEY (tipo_envio)
+  REFERENCES ra_email_tipo_envio (codigo)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT
 )
 ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -732,7 +762,17 @@ CREATE TABLE ra_email_dlq (
  KEY idx_email_dlq_reprocesado (reprocesado),
  CONSTRAINT fk_email_dlq_outbox
   FOREIGN KEY (id_email_outbox)
-  REFERENCES ra_email_outbox (id_email_outbox)
+  REFERENCES ra_email_outbox (id_email_outbox),
+ CONSTRAINT fk_email_dlq_proveedor
+  FOREIGN KEY (proveedor_envio)
+  REFERENCES ra_email_proveedor (codigo)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT,
+ CONSTRAINT fk_email_dlq_tipo_envio
+  FOREIGN KEY (tipo_envio)
+  REFERENCES ra_email_tipo_envio (codigo)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT
 )
 ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -812,7 +852,12 @@ CREATE TABLE ra_email_webhook_evento (
  KEY idx_email_webhook_correlation_id (correlation_id),
  KEY idx_email_webhook_provider_message (provider_message_id),
  KEY idx_email_webhook_certimail (certimail_message_id),
- KEY idx_email_webhook_estado_interno (estado_interno)
+ KEY idx_email_webhook_estado_interno (estado_interno),
+ CONSTRAINT fk_email_webhook_proveedor
+  FOREIGN KEY (proveedor_envio)
+  REFERENCES ra_email_proveedor (codigo)
+  ON UPDATE CASCADE
+  ON DELETE RESTRICT
 )
 ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
