@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-394-consulta-expediente-seleccion",
+  "issueKey": "SCRUM-394",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-08T21:31:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "ae495e96b7b70f974eb0071845c8ab63e47a10e5",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-394-expedientes-seleccion-live/summary.json",
+  "summary": {
+    "architecture": "Componente independiente GestorDocumental/Expedientes con cuatro controllers por capacidad, servicio de aplicacion, repositorio DapperCrudEngine/QueryOptions, contratos DTO y DI modular.",
+    "scope": "API, DTOs, Services, Repository, pruebas, E2E, documentacion y OpenSpec; sin nuevo modelo ni escritura sobre expedientes.",
+    "validation": "Build correcto, 6/6 pruebas focales, docs-review y OpenSpec strict pasan.",
+    "e2e": "E2E real paso con busqueda 9097, login, JWT, API y MySQL; expediente real 574, detalle, seleccion, capabilities, seguridad y compatibilidad legacy."
+  },
+  "satelliteCommits": {
+    "DocuArchi.Api": "fc89a528e2cfa31829c61f6b4f14430d0b960fd1",
+    "MiApp.DTOs": "c5457eed60e34b85cde50da4a381467cbd2b19ea",
+    "MiApp.Services": "301eba15f11d34ef853a5ec7a007cf4742869ec8",
+    "MiApp.Repository": "6b06d4a42ae4989907a9180b520585577f45946c"
+  },
+  "checks": [
+    { "name": "Architecture boundaries", "status": "passed", "evidence": "Controllers delegan al service; service no contiene SQL; repository no construye respuestas HTTP." },
+    { "name": "Canonical paths and DI", "status": "passed", "evidence": "Rutas simetricas GestorDocumental/Expedientes y registro scoped mediante AddGestionExpedientes." },
+    { "name": "DapperCrudEngine + QueryOptions", "status": "passed", "evidence": "Consultas parametrizadas, paginadas y limitadas a 50 sobre expediente_archivo." },
+    { "name": "Security and errors", "status": "passed", "evidence": "Authorize, alias desde claim confiable, AppResponses, codigos estables, requestId y mensajes sanitizados." },
+    { "name": "Build and focal tests", "status": "passed", "evidence": "dotnet build: 0 errores; ExpedientesApiTests: 6/6." },
+    { "name": "Live E2E", "status": "passed", "evidence": "Runner oficial Tools/e2e-agent con valor de busqueda 9097: 1/1 PASS." },
+    { "name": "Documentation review", "status": "passed", "evidence": "opsxj:docs-review SCRUM-394 retorno PASS." },
+    { "name": "OpenSpec strict", "status": "passed", "evidence": "openspec validate scrum-394-consulta-expediente-seleccion --strict retorno valid." },
+    { "name": "CI Node dependency restore", "status": "passed", "evidence": "El workflow usa npm ci y selecciona automaticamente el identificador SCRUM de la rama para ejecutar el E2E focal; package-lock declara dotenv y demas dependencias." }
+  ],
+  "notes": [
+    "Capabilities refleja acceso autenticado en esta entrega; la granularidad final queda sujeta al catalogo RBAC vigente.",
+    "Total representa la cantidad de la pagina devuelta; un conteo global requeriria una consulta adicional.",
+    "No se persisten credenciales ni el valor de busqueda fuera de configuracion/evidencia de prueba."
+  ]
+}
