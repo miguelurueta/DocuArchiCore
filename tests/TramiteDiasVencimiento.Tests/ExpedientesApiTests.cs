@@ -60,12 +60,28 @@ public sealed class ExpedientesApiTests
     [Fact]
     public void ContratosJson_ExponenCamelCaseYNoColumnasLegacy()
     {
-        var json = JsonSerializer.Serialize(new ExpedienteSearchResultDto { IdExpediente = 574, CodigoUnico = "EXP-9097", IdentificacionResponsable = "***" });
+        var json = JsonSerializer.Serialize(new ExpedienteSearchResultDto { IdExpediente = 574, CodigoUnico = "EXP-9097", NombreResponsable = "SERVICIO AL CIUDADANO", IdentificacionResponsable = "***", Seleccionable = false });
         using var document = JsonDocument.Parse(json);
         Assert.Equal(574, document.RootElement.GetProperty("idExpediente").GetInt32());
         Assert.Equal("EXP-9097", document.RootElement.GetProperty("codigoUnico").GetString());
+        Assert.Equal(574, document.RootElement.GetProperty("id").GetInt32());
+        Assert.Equal("574", document.RootElement.GetProperty("value").GetString());
+        Assert.Equal("EXP-9097 — SERVICIO AL CIUDADANO", document.RootElement.GetProperty("label").GetString());
+        Assert.True(document.RootElement.GetProperty("disabled").GetBoolean());
         Assert.DoesNotContain("ID_EXPEDIENTE", json, StringComparison.Ordinal);
         Assert.DoesNotContain("IDENFICACION", json, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ContratoUi_UsaIdComoValueAunqueElCodigoUnicoSeRepita()
+    {
+        var first = new ExpedienteSearchResultDto { IdExpediente = 574, CodigoUnico = "EXP-9097", Seleccionable = true };
+        var second = new ExpedienteSearchResultDto { IdExpediente = 575, CodigoUnico = "EXP-9097", Seleccionable = true };
+
+        Assert.Equal("574", first.Value);
+        Assert.Equal("575", second.Value);
+        Assert.NotEqual(first.Value, second.Value);
+        Assert.False(first.Disabled);
     }
 
     [Fact]

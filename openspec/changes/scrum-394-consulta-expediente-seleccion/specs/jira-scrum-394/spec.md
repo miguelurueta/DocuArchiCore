@@ -68,3 +68,27 @@ The system MUST preserve the existing `POST /api/PlantillaRadicado/solicitaAutoC
 #### Scenario: New APIs are introduced
 - **WHEN** the independent Expedientes component is deployed
 - **THEN** the existing PlantillaRadicado autocomplete endpoint continues to pass its compatibility tests
+
+### Requirement: Contrato compatible con controles frontend
+La busqueda MUST conservar sus campos de dominio y agregar una proyeccion UI con `id`, `value`, `label` y `disabled`. `value` MUST representar `idExpediente` como string unico; `disabled` MUST ser el inverso de `seleccionable`.
+
+#### Scenario: Consumo directo por controles de seleccion
+- **WHEN** frontend recibe `data.items`
+- **THEN** cada item puede consumirse como opcion por `AppInput`, `AppInputSelect`, `AppInputSearch` y `AppInputTags`
+- **AND** conserva `idExpediente`, `codigoUnico` y los restantes campos de dominio
+
+### Requirement: Seleccion de expediente sin texto libre
+`AppInputTags` MUST mantener compatibilidad con consumidores existentes y permitir que un consumidor de dominio exija una opcion real.
+
+#### Scenario: Seleccion estricta
+- **WHEN** `allowCustomValue` es `false`
+- **THEN** Enter no agrega texto que no corresponda a una opcion exacta
+- **AND** una opcion seleccionada emite su `value` por `onAddTag` y la opcion completa por `onSelectOption`
+- **AND** el tag visible usa `label` sin perder el identificador unico
+
+### Requirement: Documentacion tecnica incremental
+La ampliacion MUST actualizar la documentacion tecnica existente de SCRUM-394 y registrar pruebas backend, frontend, contrato y E2E real antes de publicar.
+
+#### Scenario: Evidencia tecnica antes de publicar
+- **WHEN** se completa la ampliacion de compatibilidad frontend
+- **THEN** la documentacion existente registra el contrato, los controles compatibles y los resultados de pruebas backend, frontend y E2E real

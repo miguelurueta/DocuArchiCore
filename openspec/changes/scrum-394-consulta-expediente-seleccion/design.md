@@ -179,6 +179,14 @@ Docs/GestorDocumental/Expedientes/Core/SCRUM-394-seleccion-consulta-expediente/ 
 
 Strategy: multi_repo_compatible_sequence
 
+## Extension De Compatibilidad Frontend
+
+La ampliacion posterior al E2E conserva el contrato de dominio y agrega una proyeccion aditiva comun a los controles UI: `id`, `value`, `label` y `disabled`. `value` usa el `idExpediente` serializado como string para evitar colisiones de `codigoUnico`; `label` es la representacion humana; `disabled` refleja `!seleccionable`.
+
+`AppInputTags` mantiene sus props existentes y agrega `allowCustomValue` (default `true`) y `onSelectOption`. Las opciones completas no se descartan y los tags resuelven el label asociado al value. El consumidor de expedientes usa `mode=single` y `allowCustomValue=false`, llama la busqueda con debounce y valida la seleccion en backend.
+
+Repos incrementales: `MiApp.DTOs` para el contrato; `DocuArchiCore.react` para el control reusable y pruebas; `DocuArchiCore` para pruebas contractuales, documentacion, OpenSpec y E2E. No se requiere cambio en Models, Repository, Services ni Controllers.
+
 Topology template: dto-service-api-core
 
 Allowed topology templates:
@@ -205,3 +213,11 @@ PR Plan:
 | 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | reglas de busqueda, seleccion, permisos y sanitizacion |
 | 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | endpoints, DI modular, Swagger y compatibilidad legacy |
 | 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | build, pruebas focales, E2E real, documentacion y revision arquitectonica |
+
+## Incremento De Compatibilidad Frontend
+
+La proyeccion UI se agrega al DTO de busqueda sin reemplazar campos existentes. `value` usa `idExpediente` y no `codigoUnico`, porque la evidencia real demuestra codigos repetidos. `label` es la representacion humana y `disabled` deriva de `seleccionable`.
+
+`AppInputTags` conserva sus callbacks actuales y agrega `onSelectOption` y `allowCustomValue`. El componente mantiene internamente el valor estable, muestra el label resuelto desde options y bloquea texto libre solo cuando el consumidor lo solicita. Los controles normales consumen la misma proyeccion sin logica de dominio.
+
+La documentacion se mantiene centralizada en `Docs/GestorDocumental/Expedientes/Core/SCRUM-394-seleccion-consulta-expediente/` y debe actualizarse antes del publish incremental.

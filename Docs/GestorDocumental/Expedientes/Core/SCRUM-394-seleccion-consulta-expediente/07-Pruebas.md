@@ -10,3 +10,6 @@
 `dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~ExpedientesApiTests"`.
 
 Resultado: PASS 6/6. Evidencia E2E: `Tools/e2e-agent/reports/scrum-394-expedientes-seleccion-live/summary.json`.
+# Pruebas de compatibilidad UI
+
+Se verifican serialización de `id/value/label/disabled`, unicidad de `value` ante códigos duplicados, rechazo de texto libre en modo estricto, entrega de opción completa y representación de la etiqueta visible. El E2E real debe repetir la búsqueda `9097` y comprobar estos campos en la respuesta efectiva.

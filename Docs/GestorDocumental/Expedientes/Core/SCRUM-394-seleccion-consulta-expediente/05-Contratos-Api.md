@@ -21,3 +21,6 @@ Autenticación JWT obligatoria; claim `defaulalias` resuelve la base confiable.
 El endpoint legacy de PlantillaRadicado permanece disponible.
 ## Sanitizacion
 No expone SQL, stack traces, tokens, conexiones ni contenido documental.
+# Campos aditivos para controles
+
+Cada elemento de búsqueda expone `id: number`, `value: string`, `label: string` y `disabled: boolean`, además de los campos de dominio existentes. `value` corresponde al identificador único del expediente convertido a texto; no usa `codigoUnico`, porque este puede repetirse.

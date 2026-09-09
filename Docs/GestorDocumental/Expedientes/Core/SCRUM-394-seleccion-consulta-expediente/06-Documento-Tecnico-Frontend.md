@@ -23,3 +23,11 @@ Interpretar HTTP y mostrar `UserMessage` con `requestId` para soporte.
 - Debounce y limit aplicados.
 - Selección revalidada antes de guardar.
 - Errores y estados vacíos representados.
+# Compatibilidad de controles
+
+- `AppInputTags`: compatible directamente; para expedientes debe usarse `allowCustomValue={false}`, `mode="single"`, `options={items}` y opcionalmente `onSelectOption`.
+- `AppInputSelect`: compatible con `label`, `value`, `disabled` y `meta`.
+- `AppInput`: compatible al proyectar `items` como sus opciones `label/value`.
+- `AppInputSearch`: compatible con `value` y `label`.
+
+La selección persiste `value` (ID del expediente), mientras la etiqueta visible usa `label`.

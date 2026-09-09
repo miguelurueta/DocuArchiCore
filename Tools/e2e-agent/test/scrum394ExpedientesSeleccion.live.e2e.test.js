@@ -151,6 +151,14 @@ test('SCRUM-394 E2E real consulta y valida seleccion de expediente', {
     const items = first(searchData, ['items']);
     assert.ok(Array.isArray(items) && items.length > 0, 'busqueda por codigo real retorna resultados');
     assert.ok(items.some((item) => Number(first(item, ['idExpediente'])) === expediente.idExpediente));
+    for (const item of items) {
+      const idExpediente = Number(first(item, ['idExpediente']));
+      assert.equal(Number(first(item, ['id'])), idExpediente, 'id UI conserva idExpediente');
+      assert.equal(first(item, ['value']), String(idExpediente), 'value UI es el id unico serializado');
+      assert.equal(typeof first(item, ['label']), 'string', 'label UI es texto');
+      assert.ok(first(item, ['label']).trim().length > 0, 'label UI no es vacio');
+      assert.equal(first(item, ['disabled']), !Boolean(first(item, ['seleccionable'])), 'disabled refleja seleccionable');
+    }
 
     const textCandidate = expediente.aliasExpediente || expediente.nombreResponsable;
     let textSearch = null;
@@ -199,7 +207,7 @@ test('SCRUM-394 E2E real consulta y valida seleccion de expediente', {
       capabilities: summary(capabilities), unauthenticated: summary(unauthenticated), legacy: summary(legacy)
     };
     evidence.assertions = {
-      realDatabaseFixture: true, normalizedContract: true, noIndexXml: true,
+      realDatabaseFixture: true, normalizedContract: true, uiControlContract: true, noIndexXml: true,
       selectionRadicacion: true, invalidModuleRejected: true, unauthenticatedRejected: true,
       legacyEndpointNotBroken: true
     };
