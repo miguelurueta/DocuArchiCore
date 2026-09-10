@@ -67,7 +67,9 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration: DocuArchiCore después de integrar MiApp.Models, MiApp.DTOs, MiApp.Repository, MiApp.Services y DocuArchi.Api.
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/584
+
+DocuArchiCore se integra después de MiApp.Models, MiApp.DTOs, MiApp.Repository, MiApp.Services y DocuArchi.Api.
 
 Full reconstruct policy: final_pr_only
 
