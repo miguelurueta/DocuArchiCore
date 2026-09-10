@@ -1,70 +1,114 @@
-# Inventario de funciones
+# Inventario de funciones implementadas
 
-## Detalle enterprise
+Este inventario refleja las funciones existentes en el código de SCRUM-404. No incluye nombres históricos que no existen en los repositorios actuales.
 
-### `IsDocumentRelationField`
+## API
 
-- Ruta: `MiApp.Models/Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs`.
-- Firma: `bool IsDocumentRelationField(string? field)`.
-- Responsabilidad: reconocer únicamente `ENLASE` sin distinguir mayúsculas.
-- Parametros: nombre de campo nullable.
-- Retorno: verdadero solo para ENLASE.
-- Errores: no lanza; valores nulos o distintos retornan falso.
-- Dependencias: `DocumentRelationField`.
-- Observabilidad: no registra datos.
-- Pruebas: aceptación/rechazo de campos canónicos e índices.
+### `ContextoDocumentalRadicadoController.Get`
 
-### `HasDocumentRelationFieldAsync`
+- Ruta: `DocuArchi.Api/Controllers/GestorDocumental/ContextoDocumental/ContextoDocumentalRadicadoController.cs`.
+- Endpoint: `GET /api/gestor-documental/radicados/{radicado}/contexto-documental`.
+- Valida `defaulalias`, `usuarioid` y, para WORKFLOW, `defaulaliaswf`.
+- Construye `ContextoDocumentalRequest`, delega en `IContextoDocumentalRadicadoService.ResolveAsync` y mapea `AppResponses` con `requestId`.
 
-- Ruta: `MiApp.Repository/Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs`.
-- Firma: operación asíncrona por servidor y gabinete.
-- Responsabilidad: comprobar metadata física `CAMPO=ENLASE`.
-- Parametros: servidor, gabinete y cancelación.
-- Retorno: booleano de existencia.
-- Errores: infraestructura se propaga al servicio para sanitización.
-- Dependencias: conexión y consulta parametrizada de metadata.
-- Observabilidad: no expone SQL ni credenciales.
-- Pruebas: ENLASE presente, ausente y duplicado.
+### `ListaDocumentosRadicadoController.Query`
+
+- Ruta: `DocuArchi.Api/Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs`.
+- Endpoint: `POST /api/GestorDocumental/Documentos/ListaDocumentosRadicados/query`.
+- Valida claims, obtiene aliases y delega en `SolicitaListaDocumentosRadicadosTreeAsync`.
+- Devuelve éxito o error controlado con `GD_LISTA_DOCUMENTOS_QUERY_UNEXPECTED` ante excepción no controlada.
+
+### `ListaDocumentosRadicadoController.Action`
+
+- Endpoint: `POST /api/GestorDocumental/Documentos/ListaDocumentosRadicados/action`.
+- Delega acciones de UI en `EjecutaAccionListaDocumentosRadicadosTreeAsync`.
+- `eliminar_item` se rechaza y debe utilizar el endpoint DELETE especializado.
+
+## Servicios
+
+### `ContextoDocumentalRadicadoService.ResolveAsync`
+
+- Ruta: `MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs`.
+- Valida request, `SourceModule`, `ResolutionSource` y parámetros exclusivos de cada fuente.
+- Selecciona exactamente un resolver registrado por `ContextoDocumentalResolutionSource`.
+- Convierte estados del repository en códigos `GD_DOCUMENT_CONTEXT_*` y construye `ContextoDocumentalRadicadoDto`.
+- Conserva `requestId`, hash del radicado y duración en logs sin exponer el radicado.
 
 ### `RadicacionContextResolver.ResolveAsync`
 
-- Ruta: `MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs`.
-- Firma: resolución asíncrona de contexto por request.
-- Responsabilidad: localizar por índice funcional, deduplicar, validar ENLASE y construir contexto.
-- Parametros: radicado, tipo, fuente y cancelación.
-- Retorno: contexto con `CampoRadicado=ENLASE`.
-- Errores: not-found, conflict y configuration-invalid.
-- Dependencias: repositorio, catálogo de política y logger.
-- Observabilidad: requestId, fase, resolver, candidatos y duración.
-- Pruebas: 200, 404, 409, metadata inválida y deduplicación.
+- Delega `ResolveRadicacionAsync` al repository.
+- Deduplica candidatos y llama `HasDocumentRelationFieldAsync` por gabinete.
+- Devuelve el campo relacional definido por `ContextoDocumentalPolicyCatalog`.
 
-### `ListaDocumentosRadicadoService.RevalidateContextAsync`
+### `WorkflowContextResolver.ResolveAsync`
 
-- Ruta: `MiApp.Services/Service/GestorDocumental/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs`.
-- Firma: revalidación asíncrona previa al listado.
-- Responsabilidad: reconstruir el contexto desde el radicado y comparar gabinete/campo.
-- Parametros: solicitud normalizada y cancelación.
-- Retorno: finaliza sin valor cuando el contexto coincide.
-- Errores: request inválido o configuración inconsistente.
-- Dependencias: repositorio de contexto y política ENLASE.
-- Observabilidad: rechazo correlacionado sin datos sensibles.
-- Pruebas: gabinete manipulado, campo inválido y flujo válido.
+- Delega `ResolveWorkflowAsync` con radicado, ruta, tarea, alias Workflow y alias documental.
+- No hace fallback a RADICACION.
 
-## Agregadas
+### `ListaDocumentosRadicadoService.SolicitaListaDocumentosRadicadosTreeAsync`
 
-- `ContextoDocumentalPolicyCatalog.DocumentRelationField`.
-- `ContextoDocumentalPolicyCatalog.IsDocumentRelationField`.
-- `IContextoDocumentalRepository.HasDocumentRelationFieldAsync`.
-- `ListaDocumentosRadicadoService.RevalidateContextAsync`.
+- Ruta: `MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs`.
+- Normaliza y valida el request.
+- Ejecuta `RevalidateContextAsync` antes de acceder a documentos.
+- Sobrescribe `req.NombreGabinete` y `req.CampoRadicado` con el contexto resuelto.
+- Delega `SolicitaDocumentosRelacionadosAsync`, calcula payload, llama `MapRows` y opcionalmente `BuildTable`.
+- Fuerza respuesta de solo lectura (`CanDelete=false`).
 
-## Modificadas
+### `RevalidateContextAsync`
 
-- `RadicacionContextResolver.ResolveAsync`: deduplica y asigna `ENLASE`.
-- `ContextoDocumentalRepository.ResolveWorkflowAsync`: valida `ENLASE` antes de retornar contexto.
-- `ListaDocumentosRadicadoService.ValidateAndNormalizeQueryRequest`: normaliza CONSULTA y sólo permite `documentsOnly`/`ENLASE`.
-- `ListaDocumentosRadicadoService.MapRows`: mantiene `CanDelete=false`.
+- Construye `ContextoDocumentalRequest` con identidad, aliases, fuente, tipo, ruta, tarea y `requestId`.
+- Rechaza el listado si el contexto no es válido; no compara ni acepta valores legacy del cliente.
 
-## Eliminadas o reemplazadas
+### Funciones de composición del listado
 
-- `ResolveCampoRadicadoAsync` fue reemplazada por una operación semántica de validación.
-- `IsAllowedRadicadoField` fue reemplazada; ya no existe allowlist ambigua.
+- `ValidateAndNormalizeQueryRequest`: normaliza `Radicado`, fuente, scope, paginación y modo de vista.
+- `MapRows`: transforma filas legacy en `UiRowDto` y marca solo lectura.
+- `BuildTable`: compone la configuración de tabla cuando `IncludeConfig=true`.
+- `EjecutaAccionListaDocumentosRadicadosTreeAsync`: atiende `ver_documento` y `agregar_item`; rechaza eliminación por este canal.
+
+## Repositories
+
+### `ContextoDocumentalRepository.ResolveRadicacionAsync`
+
+- Usa `IDapperCrudEngine.GetAllAsync` sobre `ra_rad_estados_modulo_radicacion` con join a `tipo_doc_entrante`.
+- Filtra por radicado y opcionalmente por tipo entrante/saliente.
+- Devuelve `NotFound`, `Ambiguous` o candidato listo.
+
+### `ContextoDocumentalRepository.ResolveWorkflowAsync`
+
+- Consulta `rutas_workflow` por `idRutaWorkflow`.
+- Valida el identificador de tabla dinámica `DAT_ADIC_TAR`.
+- Consulta la tarea por `idTareaWorkflow` y verifica que su radicado coincida.
+- Consulta `configuracion_gabinete`, obtiene el nombre y valida el campo relacional.
+- Devuelve `WorkflowMismatch`, `NotFound`, `Ambiguous`, `InvalidConfiguration` o candidato listo.
+
+### `ContextoDocumentalRepository.HasDocumentRelationFieldAsync`
+
+- Consulta `detalle_gabienete` mediante `IDapperCrudEngine`.
+- Verifica la existencia única del campo configurado por `ContextoDocumentalPolicyCatalog`.
+
+### `ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync`
+
+- Valida gabinete, campo, radicado, scope, filtros, ordenamiento y paginación.
+- Construye `QueryOptions` con whitelist y filtro de relación canónico.
+- Usa `IDapperCrudEngine.GetAllAsync` para filas y una segunda consulta para el total.
+- Aplica las condiciones de `DocumentRelationScope` y devuelve `AppResponses`.
+
+## Política y contratos
+
+### `ContextoDocumentalPolicyCatalog.IsDocumentRelationField`
+
+- Ruta: `MiApp.Models/Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs`.
+- Valida el campo relacional definido por la política; en SCRUM-404 el valor vigente es `ENLASE`.
+
+### `ContextoDocumentalPolicyCatalog`
+
+- Define `DocumentRelationField`, `DocumentsOnlyScope`, `ConsultaSourceModule`, código de implementación y nombre de módulo.
+- Es la única fuente de la política; Controller y frontend no la codifican.
+
+## Dependencias transversales
+
+- `IClaimValidationService`: identidad y aliases desde JWT.
+- `IDapperCrudEngine`: acceso parametrizado mediante `QueryOptions`.
+- `CancellationToken`: propagado por GET, resolvers y repositories.
+- `ILogger`: trazabilidad con requestId, resolver, duración y conteos sin datos sensibles.

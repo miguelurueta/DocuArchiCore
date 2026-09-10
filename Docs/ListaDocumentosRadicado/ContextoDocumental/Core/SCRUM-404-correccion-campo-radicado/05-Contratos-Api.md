@@ -16,6 +16,21 @@ Requiere los mismos claims/permisos del contrato vigente. El servicio exige `Res
 
 Request requerido relevante: `Radicado`, `ResolutionSource`, `SourceModule` y `DocumentRelationScope`. `Tipo` aplica a Radicación; `IdRutaWorkflow` e `IdTareaWorkflow` aplican a Workflow. `NombreGabinete` y `CampoRadicado` son legacy opcionales: el servidor los ignora y sobrescribe. Response: árbol/lista vigente; cada elemento retorna `CanDelete=false` en CONSULTA.
 
+Ejemplo mínimo efectivo para Workflow:
+
+```json
+{
+  "Radicado": "2400466700011",
+  "ResolutionSource": "WORKFLOW",
+  "IdRutaWorkflow": 9,
+  "IdTareaWorkflow": 879,
+  "SourceModule": "CONSULTA",
+  "DocumentRelationScope": "documentsOnly"
+}
+```
+
+El alias Workflow se obtiene exclusivamente del claim autenticado `defaulaliaswf`. La ruta, tarea y radicado se validan conjuntamente. Los errores implementados incluyen `GD_DOCUMENT_CONTEXT_NOT_FOUND` (404) y `GD_DOCUMENT_CONTEXT_WORKFLOW_MISMATCH` (409); una fuente o combinación incompatible retorna 400.
+
 ## Codigos HTTP y Codigos Funcionales
 
 | HTTP | Código/causa |

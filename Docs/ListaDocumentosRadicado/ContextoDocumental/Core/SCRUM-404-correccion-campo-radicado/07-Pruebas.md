@@ -28,4 +28,18 @@ Runner: `Tools/e2e-agent/test/scrum392ContextoDocumental.live.e2e.test.js`.
 
 La ejecución posterior al ajuste contractual repitió el flujo con un POST que omite `NombreGabinete` y `CampoRadicado`: 1 prueba superada, 0 fallidas, 56.7 segundos. El backend resolvió ambos valores internamente.
 
+### E2E WORKFLOW dirigido
+
+Fixture real ejecutado contra el binario local compilado, con autenticación y bases configuradas:
+
+```text
+Radicado=2400466700011 | IdRutaWorkflow=9 | IdTareaWorkflow=879
+```
+
+GET de contexto: HTTP 200, `RequestId=0HNOF9O6060QV:00000002`, `nombreGabinete=CONTABIL`, `campoRadicado=ENLASE`, `idTareaWorkflow=879` y `businessKey=2400466700011`.
+
+POST de listado: HTTP 200, `Total=3`; documentos `15219`, `15221` y `15222`, todos con `NOMBRE_GABINETE=CONTABIL` y `ENLASE=2400466700011`. El request omitió `NombreGabinete` y `CampoRadicado`.
+
+La evidencia histórica de build corresponde al gate multirrepositorio. Una reconstrucción local puede quedar bloqueada cuando `DocuArchi.Api` se encuentra adelantado respecto de los repositorios paralelos de Email; esa dependencia no pertenece a SCRUM-404 y no se replica en este cambio.
+
 Las credenciales, JWT y cadenas de conexión no se incluyen en evidencia.
