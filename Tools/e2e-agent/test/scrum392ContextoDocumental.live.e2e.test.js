@@ -11,6 +11,7 @@ const { joinUrl } = require('../src/utils');
 
 const repoRoot = path.resolve(__dirname, '..', '..', '..');
 const RUN_LIVE = process.env.RUN_SCRUM392_CONTEXT_LIVE_E2E === '1';
+const DOCUMENT_RELATION_FIELD = 'ENLASE';
 
 function stripJsonComments(text) {
   return text.split(/\r?\n/).map((line) => line.replace(/\s+\/\/.*$/, '')).join('\n');
@@ -100,10 +101,10 @@ function findWorkflowFixture(workflowConnection, documentConnection) {
       const gabinete = cabinets[0][0];
       const safeGabinete = String(gabinete).replace(/'/g, "''");
       const fields = rows(documentConnection,
-        `SELECT CAMPO FROM detalle_gabienete WHERE GABINETE = '${safeGabinete}' AND CAMPO_RADICADO = 1 LIMIT 2`);
-      const allowed = [...new Set(fields.map((x) => String(x[0]).trim().toUpperCase()))]
-        .filter((x) => ['RADICADO', 'ENLASE', 'NUMERORADICA', 'RECIBOCAJA'].includes(x));
-      if (allowed.length === 1) return { idRuta: Number(idRuta), idTarea: Number(idTarea), radicado, gabinete, campo: allowed[0] };
+        `SELECT CAMPO FROM detalle_gabienete WHERE GABINETE = '${safeGabinete}' AND UPPER(TRIM(CAMPO)) = '${DOCUMENT_RELATION_FIELD}' LIMIT 2`);
+      if (fields.length === 1) {
+        return { idRuta: Number(idRuta), idTarea: Number(idTarea), radicado, gabinete, campo: DOCUMENT_RELATION_FIELD };
+      }
     }
   }
   assert.fail('debe existir una tarea Workflow real con gabinete/campo documental válidos');
@@ -133,8 +134,8 @@ async function callDocumentList(config, client, token, context) {
     data: {
       ColumnMode: 2, SearchType: 1, SortField: 'ID', SortDir: 'ASC', Page: 1, PageSize: 25,
       StructuredFilters: [], IncludeConfig: false, EnablePagination: true, ViewMode: 'flatDocuments',
-      TableId: 'InboxListaDocumentosRadicado', NombreGabinete: context.gabinete,
-      CampoRadicado: context.campo, Radicado: context.radicado,
+      TableId: 'InboxListaDocumentosRadicado', Radicado: context.radicado,
+      ResolutionSource: context.resolutionSource || 'RADICACION', Tipo: context.tipo || null,
       DocumentRelationScope: 'documentsOnly', SourceModule: 'CONSULTA'
     }
   });
@@ -210,6 +211,37 @@ test('SCRUM-392 E2E live contexto y lista real de documentos por radicado', {
   const candidates = findRadicacionCandidates(documentConnection);
   const checks = [];
 
+  const directedResults = [];
+  for (const directed of [
+    { radicado: '2500496700021', tipo: 'entrante', mustListDocuments: true },
+    { radicado: '2600496700085', tipo: 'entrante', mustListDocuments: false }
+  ]) {
+    const contextResponse = await callContext(config, client, auth.token, directed.radicado,
+      { sourceModule: 'CONSULTA', resolutionSource: 'RADICACION', tipo: directed.tipo });
+    const result = { ...summarize('contexto-dirigido', contextResponse, directed.radicado), radicado: directed.radicado };
+    if (contextResponse.statusCode === 200 && contextResponse.data?.success === true) {
+      const data = contextResponse.data.data ?? contextResponse.data.Data;
+      const listResponse = await callDocumentList(config, client, auth.token, {
+        radicado: directed.radicado,
+        gabinete: data.nombreGabinete ?? data.NombreGabinete,
+        campo: data.campoRadicado ?? data.CampoRadicado
+      });
+      Object.assign(result, {
+        campoRadicado: data.campoRadicado ?? data.CampoRadicado,
+        lista: summarizeDocumentList(listResponse, directed.radicado)
+      });
+      if (directed.mustListDocuments) {
+        const list = documentListResult(listResponse);
+        assert.equal(listResponse.statusCode, 200, `${directed.radicado} debe completar el POST`);
+        assert.ok(list.rows.length > 0, `${directed.radicado} debe devolver documentos reales`);
+      }
+    } else if (directed.mustListDocuments) {
+      assert.fail(`${directed.radicado} debe resolver contexto; resultado=${JSON.stringify(result)}`);
+    }
+    directedResults.push(result);
+  }
+  console.log('SCRUM404_DIRECTED_RESULTS=' + JSON.stringify(directedResults));
+
   let radicacion;
   let radicacionOk;
   let documentListOk;
@@ -239,9 +271,9 @@ test('SCRUM-392 E2E live contexto y lista real de documentos por radicado', {
     discardedStatuses[rejection] = (discardedStatuses[rejection] || 0) + 1;
   }
   if (!(radicacion && radicacionOk && documentListOk)) {
-    const configuredFields = rows(documentConnection,
-      'SELECT CAST(CAMPO AS CHAR), COUNT(*) FROM detalle_gabienete WHERE CAMPO_RADICADO=1 GROUP BY CAST(CAMPO AS CHAR)');
-    assert.fail(`al menos un candidato real debe resolver y traer documentos; estados descartados=${JSON.stringify(discardedStatuses)}; campos configurados=${JSON.stringify(configuredFields)}`);
+    const relationFields = rows(documentConnection,
+      `SELECT GABINETE, COUNT(*) FROM detalle_gabienete WHERE UPPER(TRIM(CAMPO))='${DOCUMENT_RELATION_FIELD}' GROUP BY GABINETE`);
+    assert.fail(`al menos un candidato real debe resolver y traer documentos; estados descartados=${JSON.stringify(discardedStatuses)}; gabinetesConEnlase=${relationFields.length}`);
   }
   assertSuccess(radicacionOk, radicacion, radicacion.tipo);
   checks.push(summarize('radicacion-real', radicacionOk, radicacion.radicado));
@@ -285,10 +317,10 @@ test('SCRUM-392 E2E live contexto y lista real de documentos por radicado', {
   checks.push(summarize('sin-token', noToken, radicacion.radicado));
 
   const evidence = {
-    issueKey: 'SCRUM-392', generatedAtUtc: new Date().toISOString(), baseUrl: config.baseUrl,
-    login: { statusCode: auth.statusCode, durationMs: auth.durationMs }, checks
+    issueKey: 'SCRUM-404', generatedAtUtc: new Date().toISOString(), baseUrl: config.baseUrl,
+    login: { statusCode: auth.statusCode, durationMs: auth.durationMs }, directedResults, checks
   };
-  const outDir = path.resolve(__dirname, '..', 'reports', 'scrum-392-contexto-documental-live');
+  const outDir = path.resolve(__dirname, '..', 'reports', 'scrum-404-campo-radicado-live');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify(evidence, null, 2));
   assert.equal(checks.length, 7);

@@ -23,7 +23,9 @@ public sealed class ListaDocumentosRadicadosContractRegressionTests
         var claims = BuildClaimService("DA", "10");
         var service = new Mock<IListaDocumentosRadicadoService>();
         service
-            .Setup(s => s.SolicitaListaDocumentosRadicadosTreeAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), 10, "DA"))
+            .Setup(s => s.SolicitaListaDocumentosRadicadosTreeAsync(
+                It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), 10, "DA", null,
+                It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new AppResponses<object>
             {
                 success = true,
@@ -37,7 +39,10 @@ public sealed class ListaDocumentosRadicadosContractRegressionTests
                 errors = []
             });
 
-        var controller = new ListaDocumentosRadicadoController(claims.Object, service.Object);
+        var controller = new ListaDocumentosRadicadoController(claims.Object, service.Object)
+        {
+            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
+        };
 
         var result = await controller.Query(new ListaDocumentosRadicadosTreeQueryRequestDto());
 
@@ -73,7 +78,9 @@ public sealed class ListaDocumentosRadicadosContractRegressionTests
         var claims = BuildClaimService("DA", "10");
         var service = new Mock<IListaDocumentosRadicadoService>();
         service
-            .Setup(s => s.SolicitaListaDocumentosRadicadosTreeAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), 10, "DA"))
+            .Setup(s => s.SolicitaListaDocumentosRadicadosTreeAsync(
+                It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), 10, "DA", null,
+                It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new InvalidOperationException("C:\\secretos\\connection-string"));
 
         var controller = new ListaDocumentosRadicadoController(claims.Object, service.Object)

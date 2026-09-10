@@ -5,6 +5,7 @@ using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
 using Moq;
 using Xunit;
 
@@ -48,7 +49,9 @@ public sealed class ListaDocumentosRadicadoControllerTests
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "10", Response = null });
 
         service
-            .Setup(svc => svc.SolicitaListaDocumentosRadicadosTreeAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), 10, "DA"))
+            .Setup(svc => svc.SolicitaListaDocumentosRadicadosTreeAsync(
+                It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), 10, "DA", null,
+                It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new AppResponses<object>
             {
                 success = true,
@@ -57,13 +60,18 @@ public sealed class ListaDocumentosRadicadoControllerTests
                 errors = []
             });
 
-        var controller = new ListaDocumentosRadicadoController(claimValidation.Object, service.Object);
+        var controller = new ListaDocumentosRadicadoController(claimValidation.Object, service.Object)
+        {
+            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
+        };
 
         var result = await controller.Query(new ListaDocumentosRadicadosTreeQueryRequestDto());
 
         Assert.IsType<OkObjectResult>(result.Result);
         service.Verify(
-            svc => svc.SolicitaListaDocumentosRadicadosTreeAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), 10, "DA"),
+            svc => svc.SolicitaListaDocumentosRadicadosTreeAsync(
+                It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), 10, "DA", null,
+                It.IsAny<string>(), It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -80,7 +88,10 @@ public sealed class ListaDocumentosRadicadoControllerTests
 
         var controller = new ListaDocumentosRadicadoController(
             claimValidation.Object,
-            Mock.Of<IListaDocumentosRadicadoService>());
+            Mock.Of<IListaDocumentosRadicadoService>())
+        {
+            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
+        };
 
         var result = await controller.Action(new ListaDocumentosRadicadosTreeActionRequestDto { ActionId = "ver_documento" });
 

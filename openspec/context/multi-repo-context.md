@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-09-07 22:01:50 -05:00
+- Generated: 2026-09-09 18:00:53 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-392-lista-contexto-global-radicado
-- Last commit: df7425a | 2026-09-07
+- Branch: scrum-394-consulta-expediente-seleccion
+- Last commit: fc89a52 | 2026-09-08
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -40,14 +40,15 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-393-implementacion-tipologia-obligatoria
-- Last commit: d60f070b | 2026-09-07
+- Branch: scrum-404-correccion-campo-radicado
+- Last commit: 99d6ced0 | 2026-09-09
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
   - .sln: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.sln
-  - .csproj count: 3
+  - .csproj count: 4
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj
+    - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\MySqlToSqlServerMigration\MySqlToSqlServerMigration.csproj
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\bin\Debug\net10.0\Tools\e2e-agent\package.json
@@ -120,8 +121,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-392-lista-contexto-global-radicado
-- Last commit: 7c09eb7 | 2026-09-06
+- Branch: scrum-394-consulta-expediente-seleccion
+- Last commit: d2842f0 | 2026-09-09
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -146,8 +147,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-392-lista-contexto-global-radicado
-- Last commit: cdf729b | 2026-09-07
+- Branch: scrum-394-consulta-expediente-seleccion
+- Last commit: 6b06d4a | 2026-09-08
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -159,8 +160,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-392-lista-contexto-global-radicado
-- Last commit: 9c15d03 | 2026-09-07
+- Branch: scrum-394-consulta-expediente-seleccion
+- Last commit: 301eba1 | 2026-09-08
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
@@ -207,6 +208,8 @@
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:43: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:44: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:45: <ProjectReference Include="..\MiApp.Services\MiApp.Services.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj:16: <ProjectReference Include="../../../MiApp.Repository/MiApp.Repository.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj:17: <ProjectReference Include="../../../MiApp.Services/MiApp.Services.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:27: <ProjectReference Include="..\..\..\DocuArchi.Api\DocuArchi.Api.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:28: <ProjectReference Include="..\..\..\MiApp.Repository\MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:29: <ProjectReference Include="..\..\..\MiApp.Services\MiApp.Services.csproj" />
