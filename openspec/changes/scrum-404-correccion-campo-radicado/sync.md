@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-404`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | entrega aliases autenticados y requestId al resolver explícito del POST | done | pending | pending | committed |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | entrega aliases autenticados y requestId al resolver explícito del POST | done | #214 | pending | merged |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | #584 | pending | published |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | hace explícita la fuente y mantiene campos legacy opcionales | done | pending | pending | committed |
-| MiApp.Services | yes | implementation_required | aplica política ENLASE y cierre fail-closed en contexto/listado | done | pending | pending | committed |
-| MiApp.Repository | yes | implementation_required | separa índice funcional de validación metadata ENLASE | done | pending | pending | committed |
-| MiApp.Models | yes | implementation_required | define política canónica DocumentRelationField=ENLASE | done | pending | pending | committed |
+| MiApp.DTOs | yes | implementation_required | hace explícita la fuente y mantiene campos legacy opcionales | done | #160 | pending | merged |
+| MiApp.Services | yes | implementation_required | aplica política ENLASE y cierre fail-closed en contexto/listado | done | #275 | pending | merged |
+| MiApp.Repository | yes | implementation_required | separa índice funcional de validación metadata ENLASE | done | #170 | pending | merged |
+| MiApp.Models | yes | implementation_required | define política canónica DocumentRelationField=ENLASE | done | #122 | pending | merged |
 
 ## Operating Rule
 
@@ -44,8 +44,8 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.Models | policy contract | branch | origin | 59bb3e3d5b903c076d08fa08b49443569acdb196 | pending | committed | Required by Repository and Services |
-| MiApp.DTOs | public request compatibility | branch | origin | e45d6a9ec90d079f8ef666e087d3d9800f687b3 | pending | committed | Required by Services; explicit source and legacy optional fields |
-| MiApp.Repository | persistence implementation | branch | origin | 618f2bfb9b3b874ad746cf05d3a459f0994a4805 | pending | committed | Depends on MiApp.Models |
-| MiApp.Services | application implementation | branch | origin | 1d906688fdd05bc3fb2adb3c95af5f77b188c10b | pending | committed | Depends on MiApp.Models, MiApp.DTOs and MiApp.Repository |
-| DocuArchi.Api | HTTP boundary | branch | origin | 777de40cccb8a0d6afcaabf20fbaa135db471cd9 | pending | committed | Depends on MiApp.DTOs and MiApp.Services |
+| MiApp.Models | policy contract | branch | origin | 99fd09b | #122 | merged | Required by Repository and Services |
+| MiApp.DTOs | public request compatibility | branch | origin | e45d6a9ec90d079f8ef666e087d3d9800f687b3 | #160 | merged | Required by Services; explicit source and legacy optional fields |
+| MiApp.Repository | persistence implementation | branch | origin | 618f2bfb9b3b874ad746cf05d3a459f0994a4805 | #170 | merged | Depends on MiApp.Models |
+| MiApp.Services | application implementation | branch | origin | 1d906688fdd05bc3fb2adb3c95af5f77b188c10b | #275 | merged | Depends on MiApp.Models, MiApp.DTOs and MiApp.Repository |
+| DocuArchi.Api | HTTP boundary | branch | origin | 777de40cccb8a0d6afcaabf20fbaa135db471cd9 | #214 | merged | Depends on MiApp.DTOs and MiApp.Services |
