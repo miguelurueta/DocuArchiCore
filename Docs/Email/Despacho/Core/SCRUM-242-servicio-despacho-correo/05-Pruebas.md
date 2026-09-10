@@ -1,0 +1,35 @@
+# Evidencia de pruebas
+
+Fecha: 2026-09-09. Cambios locales aun no publicados ni ligados a un commit final.
+
+Comando ejecutado (se retiro EMAIL_TEST_MYSQL_CONNECTION solo del proceso para impedir uso de una DB externa):
+
+```powershell
+dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --verbosity quiet --logger 'trx;LogFileName=scrum242.trx'
+```
+
+Resultado: 42 aprobadas, 0 fallidas, 1 omitida. Compilaron Models, DTOs, Abstractions, Repository, Services y el proyecto de pruebas. Adicionalmente se ejecuto dotnet build ../DocuArchi.Api/DocuArchi.Api.csproj --no-restore --verbosity quiet /clp:ErrorsOnly: compilacion completa de API correcta, 0 errores y 18 advertencias.
+
+Evidencia conservada: [Evidencias/scrum242.trx](Evidencias/scrum242.trx). Resultado previo de 39 pruebas excluia MySQL y fue anterior a agregar cobertura DI/transaccional; no sumar ambas ejecuciones como pruebas distintas.
+
+Casos nuevos: validar contenido/CRLF sin efectos; publicacion solo tras persistencia atomica con mismos IDs; error de cola sanitizado conservando identidad; no publicar cuando falla persistencia; replay sin degradacion ni escritura; conflicto de contenido; perdedor concurrente; partial success configurable; cancelacion post-persistencia sin publicar; consulta de estados sin escritura; DI deshabilitado por defecto y rechazo al habilitar sin publicador; resolucion sin duplicados; tres QueryOptions en una sola operacion; clave determinista independiente del orden/IDs y sensible a contenido/alias. Se incluyen pruebas de regresion existentes del contrato y servicio anterior.
+
+MySQL real: prueba extendida para fallo en tercer INSERT con rollback de las tres tablas, reintento posterior correcto y ocho registros concurrentes con un solo ganador. Omitida porque Docker no esta disponible; no afirmar rollback o concurrencia real verificados. Se debe ejecutar en CI con MySQL desechable antes de aceptar/publicar.
+
+E2E: el primer inventario fallo por ausencia del paquete commander. Tras npm.cmd --prefix Tools/e2e-agent ci --ignore-scripts --no-audit --no-fund, se ejecuto npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-242 --format json. Resultado: local_read_only, findings=0, specificCoverageFound=false. No existe broker implementado ni endpoint nuevo de este servicio: no se ejecutaron publicacion real, ACK/NACK, recuperacion ni entrega de correo. Los mocks cubren la orquestacion, no esas garantias. No se creo un endpoint ficticio para habilitar E2E.
+
+Advertencias de compilacion existentes incluyen nulabilidad/plataforma y avisos NuGet NU1510/NU1903. No se actualizaron paquetes compartidos como parte de este ticket.
+
+## Validacion MySQL real - 2026-09-10
+
+Se encontro MySQL 8.0.45 portatil ya disponible en TEMP/email-mysql-8.0.45/mysql-8.0.45-winx64/bin. Se ejecuto:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin "<TEMP>/email-mysql-8.0.45/mysql-8.0.45-winx64/bin"
+```
+
+Resultado final: **43 aprobadas, 0 fallidas, 0 omitidas**. El lanzador creo una base nueva en un puerto local libre, ejecuto las pruebas y detuvo exclusivamente su servidor. No utilizo las bases MySQL instaladas ni requirio descargar software.
+
+El test real verifica rollback cuando falla el tercer INSERT, reintento correcto tras retirar el fallo y ocho escrituras concurrentes con una sola ganadora. Incluye regresion del servicio legado, restricciones de catalogos y unicidad persistente. Evidencia: [Evidencias/email-mysql.trx](Evidencias/email-mysql.trx). La omision por Docker registrada arriba describe la ejecucion anterior, ya superada mediante esta alternativa.
+
+Validacion OpenSpec estricta aprobada despues de concretar la secuencia de PR. La integracion real con broker/recuperacion continua pendiente de EMAIL-05.

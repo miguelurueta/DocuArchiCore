@@ -16,6 +16,15 @@ PROMPT ARQUITECTÓNICO — Ticket BE SCRUMCORE-EMAIL-03 — Crear ServicioDespac
 
 ## Approach
 
+- Revision concreta de dependencias y bloqueos: [revision-dependencias.md](revision-dependencias.md).
+- EMAIL-05 esta pendiente segun confirmacion del usuario. Su contrato propuesto PublicarAsync(EmailQueueMessageV1, CancellationToken) permite preparar pruebas del servicio; reutilizar el mensaje de MiApp.DTOs con IdEmailOutbox long. La infraestructura real y recuperacion siguen pendientes; no duplicar DTOs ni registrar publicadores ficticios en produccion.
+- Implementacion local: RegistrarDespachoAtomicoAsync y extension IDapperCrudDispatchTransactionEngine permiten tres entidades sin alterar el registro legado. Prueba MySQL real pendiente. ServicioDespachoCorreo depende de IServicioColaCorreo, preparado como contrato sin publicador de produccion. La aceptacion integral queda condicionada a EMAIL-05 con recuperacion.
+- PartialSuccess se representa en meta.Status=partial_success y meta.Metadata.PartialSuccess. Huella SHA-256 del contenido canonico y alias; comparacion de contenido del Outbox persistido sin columnas nuevas. EnableStrictIdempotency=false solo ignora nombres de presentacion.
+- Activacion optativa: EmailDispatch:EnableDispatchService=true. Ausente o false conserva exclusivamente el servicio legado. Habilitar sin un publicador real registrado falla validacion DI.
+- Preservar IServicioCorreo existente y extender AddEmailDispatchEngine en EmailServiceCollectionExtensions.cs; el nombre AddEmailDispatch del prompt es orientativo frente al modulo ya existente.
+- Ubicar codigo en los repos hermanos MiApp.Services y DocuArchi.Api y documentos en Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/.
+- La estrategia de PR y las dependencias permanecen pendientes hasta identificar las ramas/PR reales; no publicar con la clasificacion traceability_only generada para Services/API.
+
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
@@ -24,7 +33,7 @@ PROMPT ARQUITECTÓNICO — Ticket BE SCRUMCORE-EMAIL-03 — Crear ServicioDespac
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -39,12 +48,17 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/583
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Repository | implementation | repo_build | none | Pruebas de atomicidad y concurrencia MySQL aprobadas |
+| 2 | MiApp.Services | consumer | repo_build | MiApp.Repository | Dependencia Repository integrada y pruebas del servicio aprobadas |
+| 3 | DocuArchi.Api | consumer | repo_build | MiApp.Services | Dependencia Services integrada; DI optativa verificada |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | DocuArchi.Api | Revision final y recuperacion/publicacion EMAIL-05 verificadas |
+
+Las dependencias de esta tabla son el plan de integracion, no SHAs remotos resueltos. El estado continua en planning y no autoriza merge ni afirmaciones de E2E real antes de EMAIL-05.

@@ -89,7 +89,43 @@ public sealed class IdempotenciaMySqlTests
         using var count = new MySqlCommand("SELECT COUNT(*) FROM ra_email_idempotencia WHERE idempotency_key = 'concurrent-key'", connection);
         Assert.Equal(1L, Convert.ToInt64(await count.ExecuteScalarAsync()));
         await VerifyAtomicServiceAsync(connection, config);
+        await VerifyAtomicDispatchAsync(connection, config);
         await VerifyCatalogIntegrityAsync(connection);
+    }
+
+    private static async Task VerifyAtomicDispatchAsync(MySqlConnection connection, IConfiguration config)
+    {
+        RepositorioCorreo Repository() => new(new DapperCrudEngine(new DbConnectionFactoryImpl(config, "email")), NullLogger<RepositorioCorreo>.Instance);
+        async Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<int>> Register(string key, string id)
+        {
+            return await Repository().RegistrarDespachoAtomicoAsync(
+                new() { MessageId = id, CorrelationId = "dispatch", IdempotencyKey = key, CodigoProceso = "TEST",
+                    FromEmail = "sender@example.com", ToEmails = "[]", Subject = "Atomic dispatch", TextBody = "Body" },
+                new() { MessageId = id, CorrelationId = "dispatch", IdempotencyKey = key, CodigoProceso = "TEST" },
+                new() { MessageId = id, CorrelationId = "dispatch", EstadoEnvio = "EN_COLA", CodigoProceso = "TEST" }, "email");
+        }
+        async Task Execute(string sql) { using var command = new MySqlCommand(sql, connection); await command.ExecuteNonQueryAsync(); }
+        async Task<long> Count(string table, string messageId)
+        {
+            using var command = new MySqlCommand($"SELECT COUNT(*) FROM {table} WHERE message_id = @id", connection);
+            command.Parameters.AddWithValue("@id", messageId);
+            return Convert.ToInt64(await command.ExecuteScalarAsync());
+        }
+        await Execute("CREATE TRIGGER reject_initial_state BEFORE INSERT ON ra_email_estado FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Test third insert failure'");
+        try
+        {
+            Assert.False((await Register("dispatch-rollback", "dispatch-failed")).success);
+            foreach (var table in new[] { "ra_email_outbox", "ra_email_idempotencia", "ra_email_estado" })
+                Assert.Equal(0, await Count(table, "dispatch-failed"));
+        }
+        finally { await Execute("DROP TRIGGER reject_initial_state"); }
+        Assert.True((await Register("dispatch-rollback", "dispatch-ok")).success);
+        foreach (var table in new[] { "ra_email_outbox", "ra_email_idempotencia", "ra_email_estado" })
+            Assert.Equal(1, await Count(table, "dispatch-ok"));
+        var attempts = Enumerable.Range(0, 8).Select(n => Register("dispatch-concurrent", "dispatch-concurrent-" + n));
+        var results = await Task.WhenAll(attempts);
+        Assert.Single(results, r => r.success);
+        Assert.All(results.Where(r => !r.success), r => Assert.Equal("EMAIL_IDEMPOTENCY_DUPLICATE", Assert.IsType<AppError>(Assert.Single(r.errors!)).Code));
     }
 
     private static async Task VerifyCatalogIntegrityAsync(MySqlConnection connection)
