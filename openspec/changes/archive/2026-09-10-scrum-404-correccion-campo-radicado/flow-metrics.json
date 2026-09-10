@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "81227bf2766a4b5cbeb0d6172ab19721",
+    "issueKey":  "SCRUM-404",
+    "changeName":  "scrum-404-correccion-campo-radicado",
+    "capturedAtUtc":  "2026-09-10T16:40:16.7389354Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-09-09T22:35:22.9767355Z",
+                                    "completedAtUtc":  "2026-09-10T16:40:16.7389354Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-09-09T22:35:22.9767355Z",
+                                       "completedAtUtc":  "2026-09-10T16:40:16.7389354Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-09-10T16:40:16.7389354Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-09-10T16:40:16.7389354Z",
+                                    "completedAtUtc":  "2026-09-10T16:40:16.7389354Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-09-10T16:39:20.4592598Z",
+                                   "completedAtUtc":  "2026-09-10T16:40:16.7389354Z",
+                                   "durationMs":  56280,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
