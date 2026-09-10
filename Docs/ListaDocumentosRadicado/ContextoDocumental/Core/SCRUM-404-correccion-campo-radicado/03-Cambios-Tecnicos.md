@@ -12,10 +12,16 @@
 
 ## Controller
 
-El Controller conserva rutas, DTO, autorización y mapeo HTTP. No contiene la política ENLASE ni acceso a datos.
+El Controller conserva rutas, DTO, autorización y mapeo HTTP. No contiene la política del campo relacional ni acceso a datos.
+
+## Implementación efectiva
+
+El POST pasa por `ListaDocumentosRadicadoController` y `ListaDocumentosRadicadoService`. El servicio valida la fuente, scope y parámetros condicionales, reutiliza `IContextoDocumentalRadicadoService` y no confía en `NombreGabinete` ni `CampoRadicado` recibidos. `ContextoDocumentalService` selecciona exactamente `RadicacionContextoDocumentalResolver` o `WorkflowContextoDocumentalResolver`; no existe fallback entre ambos. El resolver obtiene el gabinete desde la fuente correspondiente y `ContextoDocumentalPolicyCatalog` entrega el campo relacional canónico configurado, que en este cambio se valida como `ENLASE`. La consulta documental se ejecuta únicamente con ese contexto revalidado.
+
+Archivos de referencia: `MiApp.DTOs/DTOs/GestorDocumental/ContextoDocumental/ContextoDocumentalRadicadoDtos.cs`, `MiApp.DTOs/DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs`, `MiApp.Services/Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs`, `MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/` y `DocuArchi.Api/Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadoController.cs`.
 
 ## Arquitectura
 
 Models es dueño de la política; Repository verifica metadata parametrizada; Services orquesta y revalida; Core compone y prueba. La secuencia de despliegue es Models → Repository → Services → Core.
 
-No se modifican DTOs públicos, rutas, tablas ni datos.
+Se agregaron al DTO del listado los campos de selección explícita (`ResolutionSource`, `Tipo`, `IdRutaWorkflow`, `IdTareaWorkflow`, `DocumentRelationScope` y `SourceModule`); se conservaron `NombreGabinete` y `CampoRadicado` sólo por compatibilidad de entrada. No se modifican tablas ni datos.

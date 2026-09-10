@@ -20,13 +20,40 @@ Esta guía complementa el documento de SCRUM-392 y sustituye únicamente su regl
 | Paso | Acción | Request/valor | Resultado conservado | Estado UI |
 |---|---|---|---|---|
 | 1 | Validar radicado | valor no vacío | radicado activo | `idle` |
-| 2 | Resolver contexto | GET con `Tipo`, `ResolutionSource=RADICACION` y `SourceModule=CONSULTA` | existencia del contexto | `resolving-context` |
+| 2 | Resolver contexto | GET con `ResolutionSource` explícito, `SourceModule=CONSULTA` y parámetros de la fuente | existencia del contexto | `resolving-context` |
 | 3 | Validar respuesta | confirmar resolución exitosa | radicado habilitado | `context-ready` |
 | 4 | Preparar listado | copiar contexto y establecer `SourceModule=CONSULTA` | request de consulta | `loading-documents` |
 | 5 | Ejecutar listado | POST del request preparado | filas y paginación | `ready` o `empty` |
 | 6 | Cambiar radicado/tipo | cancelar o ignorar respuestas anteriores | ningún contexto previo | `idle` |
 
 Importante: `ResolutionSource` selecciona el resolver (`RADICACION` o `WORKFLOW`). `SourceModule` identifica al consumidor de solo lectura y debe ser `CONSULTA` tanto en GET como en POST.
+
+## Opciones de resolución
+
+### `ResolutionSource=RADICACION`
+
+Usar cuando el radicado pertenece al expediente principal de Radicación y puede localizarse en la fuente documental de radicación.
+
+- GET: enviar `Radicado`, `ResolutionSource=RADICACION`, `SourceModule=CONSULTA` y, si se conoce el tipo, `Tipo=entrante` o `Tipo=saliente`.
+- POST: repetir `Radicado`, `ResolutionSource=RADICACION`, `Tipo`, `SourceModule=CONSULTA` y `DocumentRelationScope=documentsOnly`.
+- No enviar `IdRutaWorkflow` ni `IdTareaWorkflow`.
+- El backend consulta `ra_rad_estados_modulo_radicacion`, obtiene el gabinete asociado al tipo documental y valida su metadata.
+- Si existe más de un contexto distinto, el backend no elige arbitrariamente: devuelve conflicto.
+
+### `ResolutionSource=WORKFLOW`
+
+Usar cuando el radicado se origina o se identifica por una tarea de Workflow y no debe resolverse desde Radicación.
+
+- GET: enviar `Radicado`, `ResolutionSource=WORKFLOW`, `IdRutaWorkflow`, `IdTareaWorkflow` y `SourceModule=CONSULTA`.
+- POST: repetir esos identificadores y agregar `DocumentRelationScope=documentsOnly`.
+- No enviar `Tipo`.
+- No enviar alias de base de datos: el backend obtiene `defaulaliaswf` del JWT autenticado.
+- El backend consulta la ruta, la tabla dinámica de tareas, el gabinete configurado y la metadata física del campo relacional.
+- La tarea debe pertenecer al radicado recibido; de lo contrario devuelve `409 GD_DOCUMENT_CONTEXT_WORKFLOW_MISMATCH`.
+
+### Reglas comunes
+
+`SourceModule=CONSULTA` describe el consumidor de solo lectura; no selecciona el resolver. `ResolutionSource` debe conservarse igual en GET y POST. El frontend no debe intentar cambiar de `RADICACION` a `WORKFLOW` ante un 404 o 409, porque ambos representan contextos funcionalmente distintos. El gabinete, `CampoRadicado` y `ENLASE` son resultados del backend, no opciones calculadas por la pantalla.
 
 ## Request
 
@@ -55,12 +82,38 @@ Construir el body usando el contexto retornado, sin derivar valores desde la pan
 
 `NombreGabinete` y `CampoRadicado` no son requeridos. El backend usa `ResolutionSource` para resolver el gabinete y aplica internamente `ENLASE`. Para Workflow se envían `ResolutionSource=WORKFLOW`, `IdRutaWorkflow` e `IdTareaWorkflow`, sin `Tipo`.
 
+Ejemplo Workflow dirigido:
+
+```http
+GET /api/gestor-documental/radicados/2400466700011/contexto-documental?ResolutionSource=WORKFLOW&IdRutaWorkflow=9&IdTareaWorkflow=879&SourceModule=CONSULTA
+```
+
+```json
+{
+  "Radicado": "2400466700011",
+  "ResolutionSource": "WORKFLOW",
+  "IdRutaWorkflow": 9,
+  "IdTareaWorkflow": 879,
+  "DocumentRelationScope": "documentsOnly",
+  "SourceModule": "CONSULTA",
+  "Page": 1,
+  "PageSize": 25,
+  "EnablePagination": true,
+  "ViewMode": "flatDocuments",
+  "TableId": "InboxListaDocumentosRadicado"
+}
+```
+
+El frontend debe omitir el POST si el GET no devuelve `success=true`. No debe intentar resolver el gabinete consultando bases, tablas de Workflow ni metadata de gabinetes.
+
 ## Response
 
 El GET 200 conserva el envelope vigente y entrega el contexto canónico. Para esta integración deben utilizarse, como mínimo:
 
 - `Radicado`.
 - `DocumentRelationScope`, cuyo valor esperado es `documentsOnly`.
+
+`NombreGabinete`, `CampoRadicado`, `IdTareaWorkflow` y `BusinessKey` pueden mostrarse sólo para diagnóstico o trazabilidad; no deben convertirse en valores de entrada del POST ni usarse para elegir el resolver.
 
 El POST 200 conserva la estructura de filas/árbol y paginación ya utilizada. Las filas consumidas desde `CONSULTA` deben tratarse como solo lectura y retornar `CanDelete=false`.
 
@@ -75,6 +128,9 @@ Durante una consulta activa se conservan juntos:
 | `Radicado` | selección activa/contexto | Debe coincidir con la consulta vigente. |
 | `DocumentRelationScope` | GET/política | Debe ser `documentsOnly`. |
 | `ResolutionSource` | flujo activo | `RADICACION` o `WORKFLOW`, explícita en GET y POST. |
+| `Tipo` | resolución RADICACION | `entrante` o `saliente`; no enviar en WORKFLOW. |
+| `IdRutaWorkflow` | resolución WORKFLOW | Positivo y obligatorio; no enviar en RADICACION. |
+| `IdTareaWorkflow` | resolución WORKFLOW | Positivo y obligatorio; no enviar en RADICACION. |
 | `SourceModule` del listado | política del POST | Debe ser `CONSULTA`. |
 | Página y tamaño | estado de consulta | Reiniciar página al cambiar contexto. |
 
@@ -115,6 +171,8 @@ Usar conjuntamente el HTTP y el primer código funcional del envelope. No presen
 ## Ejemplo validado
 
 Para `2500496700021`, la prueba real obtuvo GET 200 con `CampoRadicado=ENLASE` y POST 200 con una fila. Para `2600496700085`, el resultado real fue GET 404 `GD_DOCUMENT_CONTEXT_NOT_FOUND`; en ese caso el cliente no debe ejecutar el POST.
+
+Para el fixture Workflow `2400466700011`, con ruta `9` y tarea `879`, el GET y POST reales devolvieron HTTP 200; el backend resolvió `CONTABIL` y `ENLASE`, y el listado devolvió tres documentos. Estos valores son evidencia, no parámetros que el frontend deba calcular.
 
 ## Checklist
 
