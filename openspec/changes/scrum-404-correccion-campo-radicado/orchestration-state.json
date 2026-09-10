@@ -11,8 +11,8 @@
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "frontera HTTP entrega aliases autenticados y requestId al resolver del POST",
                       "dependsOn":  [
 
                                     ],
@@ -135,8 +135,8 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "contrato público incorpora fuente explícita y campos workflow",
                       "dependsOn":  [
 
                                     ],
@@ -166,8 +166,8 @@
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquesta resolución canónica y política ENLASE",
                       "dependsOn":  [
 
                                     ],
@@ -197,8 +197,8 @@
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "separa índice funcional de relación documental",
                       "dependsOn":  [
 
                                     ],
@@ -228,8 +228,8 @@
                   {
                       "name":  "MiApp.Models",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "define política canónica DocumentRelationField=ENLASE",
                       "dependsOn":  [
 
                                     ],
