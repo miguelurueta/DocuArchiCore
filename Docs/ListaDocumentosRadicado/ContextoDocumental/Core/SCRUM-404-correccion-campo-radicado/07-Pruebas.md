@@ -14,9 +14,9 @@ Comando:
 dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~ListaDocumentosRadicadoServiceTests|FullyQualifiedName~ContextoDocumentalRadicadoTests"
 ```
 
-Último resultado: 30 superadas, 0 fallidas, 0 omitidas.
+Último gate ampliado `FullyQualifiedName~ListaDocumentosRadicado`: 34 superadas, 0 fallidas y 1 integración Testcontainers omitida explícitamente.
 
-La cobertura incluye política ENLASE, selección de resolver, errores 404/409/500, deduplicación, contrato/DI, rechazo de índices funcionales, sólo lectura y rechazo de gabinete manipulado.
+La cobertura incluye política ENLASE, selección explícita RADICACION/WORKFLOW en el POST, ausencia de fuente, claims, errores 404/409/500, deduplicación, contrato/DI, rechazo de índices funcionales, sólo lectura y sobrescritura de gabinete/campo manipulados.
 
 ## E2E live API
 
