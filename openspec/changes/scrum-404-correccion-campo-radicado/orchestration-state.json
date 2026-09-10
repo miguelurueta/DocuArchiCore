@@ -1,0 +1,279 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-404",
+    "changeName":  "scrum-404-correccion-campo-radicado",
+    "phase":  "planning",
+    "flowRunId":  "81227bf2766a4b5cbeb0d6172ab19721",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-09-09T22:35:22.9767355Z",
+    "updatedAtUtc":  "2026-09-09T22:35:22.9787412Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "frontera HTTP entrega aliases autenticados y requestId al resolver del POST",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-404-correccion-campo-radicado",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/214",
+                                 "number":  214,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "ac6dd5cd007249ba71a987f9107a9c3d046a5d0c",
+                                    "mergedAtUtc":  "2026-09-10T14:04:58Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-404-correccion-campo-radicado",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/584",
+                                 "number":  584,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "todo"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-404-correccion-campo-radicado",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-404-correccion-campo-radicado",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "contrato público incorpora fuente explícita y campos workflow",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-404-correccion-campo-radicado",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/160",
+                                 "number":  160,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "4481a90ebfe38575d6ae03e4093c49dd4bc1de24",
+                                    "mergedAtUtc":  "2026-09-10T14:04:30Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquesta resolución canónica y política ENLASE",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-404-correccion-campo-radicado",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/275",
+                                 "number":  275,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "e2561e4157b3a982506cce57dc57dcc080fca5fc",
+                                    "mergedAtUtc":  "2026-09-10T14:04:48Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "separa índice funcional de relación documental",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-404-correccion-campo-radicado",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/170",
+                                 "number":  170,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "4eab3a813c385b86ab9e25f6f94c65850603ab6c",
+                                    "mergedAtUtc":  "2026-09-10T14:04:42Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "define política canónica DocumentRelationField=ENLASE",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-404-correccion-campo-radicado",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/122",
+                                 "number":  122,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "b65d67c551100x",
+                                    "mergedAtUtc":  "2026-09-10T14:10:02Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-09-09T22:35:22.9071285Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

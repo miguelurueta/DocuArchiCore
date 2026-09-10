@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-404-correccion-campo-radicado",
+  "issueKey": "SCRUM-404",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-10T17:00:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "64bc4763",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/ListaDocumentosRadicado/ContextoDocumental/Core/SCRUM-404-correccion-campo-radicado/07-Pruebas.md",
+  "summary": {
+    "architecture": "ResolutionSource selecciona un resolver canónico; SourceModule mantiene CONSULTA y ENLASE se resuelve exclusivamente en backend.",
+    "scope": "Models, DTOs, Repository, Services, API, pruebas, E2E, documentación y OpenSpec; sin React ni migraciones.",
+    "validation": "OpenSpec strict y sintaxis E2E pasan; gate focal: 34 aprobadas, 0 fallidas y 1 integración omitida.",
+    "e2e": "2500496700021 completó GET 200 y POST 200; 2600496700085 devolvió GET 404 catalogado."
+  },
+  "satelliteCommits": {
+    "DocuArchi.Api": "777de40cccb8a0d6afcaabf20fbaa135db471cd9",
+    "MiApp.DTOs": "e45d6a9ec90d079f8ef666e087d3d9800f687b3",
+    "MiApp.Models": "99fd09b",
+    "MiApp.Repository": "618f2bfb9b3b874ad746cf05d3a459f0994a4805",
+    "MiApp.Services": "1d906688fdd05bc3fb2adb3c95af5f77b188c10b"
+  },
+  "checks": [
+    {
+      "name": "Layer boundaries",
+      "status": "passed",
+      "evidence": "Controller valida claims y delega; Services no contiene SQL; Repository no contiene decisiones HTTP."
+    },
+    {
+      "name": "Explicit resolver selection",
+      "status": "passed",
+      "evidence": "RADICACION o WORKFLOW se selecciona sin fallback; Workflow exige ruta, tarea y alias autenticado."
+    },
+    {
+      "name": "Canonical document relation",
+      "status": "passed",
+      "evidence": "Los valores legacy se ignoran y backend establece ENLASE después de validar metadata."
+    },
+    {
+      "name": "Contracts and security",
+      "status": "passed",
+      "evidence": "SourceModule=CONSULTA, documentsOnly, CanDelete=false, requestId y errores sanitizados."
+    },
+    {
+      "name": "Multi-repo composition",
+      "status": "passed",
+      "evidence": "Secuencia Models, DTOs, Repository, Services, API y Core con SHAs fijados."
+    }
+  ],
+  "notes": [
+    "NU1903 de Microsoft.OpenApi 2.3.0 es preexistente y no fue introducida por SCRUM-404.",
+    "La integración MySQL Testcontainers quedó omitida por infraestructura; el E2E live cubre la ruta real."
+  ]
+}

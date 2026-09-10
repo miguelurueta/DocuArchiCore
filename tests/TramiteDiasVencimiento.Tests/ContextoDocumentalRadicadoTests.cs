@@ -21,19 +21,22 @@ namespace TramiteDiasVencimiento.Tests;
 public sealed class ContextoDocumentalRadicadoTests
 {
     [Theory]
-    [InlineData("RADICADO")]
     [InlineData("ENLASE")]
-    [InlineData("NUMERORADICA")]
-    [InlineData("RECIBOCAJA")]
-    public void CatalogoCampoRadicado_AceptaNombresV2YLegacyVerificados(string field)
+    [InlineData("enlase")]
+    [InlineData(" ENLASE ")]
+    public void CatalogoCampoRelacion_AceptaUnicamenteEnlase(string field)
     {
-        Assert.True(ContextoDocumentalPolicyCatalog.IsAllowedRadicadoField(field));
+        Assert.True(ContextoDocumentalPolicyCatalog.IsDocumentRelationField(field));
     }
 
-    [Fact]
-    public void CatalogoCampoRadicado_RechazaNombreNoControlado()
+    [Theory]
+    [InlineData("RADICADO")]
+    [InlineData("NUMERORADICA")]
+    [InlineData("RECIBOCAJA")]
+    [InlineData("OTRO_CAMPO")]
+    public void CatalogoCampoRelacion_RechazaIndicesFuncionales(string field)
     {
-        Assert.False(ContextoDocumentalPolicyCatalog.IsAllowedRadicadoField("OTRO_CAMPO"));
+        Assert.False(ContextoDocumentalPolicyCatalog.IsDocumentRelationField(field));
     }
 
     [Fact]
@@ -67,6 +70,46 @@ public sealed class ContextoDocumentalRadicadoTests
         Assert.False(result.Success);
         Assert.Equal(http, result.HttpStatus);
         Assert.Equal(code, result.Code);
+    }
+
+    [Fact]
+    public async Task RadicacionResolver_UsaEnlaseAunqueElIndiceFuncionalSeaOtro()
+    {
+        var repository = new Mock<IContextoDocumentalRepository>();
+        repository.Setup(x => x.ResolveRadicacionAsync("R-1", "entrante", "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ContextoDocumentalQueryResult(ContextoDocumentalQueryStatus.Ready,
+            [new ContextoDocumentalCandidate
+            {
+                Radicado = "R-1", Tipo = "entrante", NombreGabinete = "CONTABIL", BusinessKey = "R-1"
+            }]));
+        repository.Setup(x => x.HasDocumentRelationFieldAsync("CONTABIL", "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+
+        var result = await new RadicacionContextResolver(repository.Object).ResolveAsync(
+            Request("RADICACION") with { Tipo = "entrante" }, CancellationToken.None);
+
+        Assert.Equal(ContextoDocumentalQueryStatus.Ready, result.Status);
+        Assert.Equal(ContextoDocumentalPolicyCatalog.DocumentRelationField, Assert.Single(result.Candidates).CampoRadicado);
+    }
+
+    [Fact]
+    public async Task RadicacionResolver_SinEnlase_FallaConfiguracionYCandidatosDuplicadosSeValidanUnaVez()
+    {
+        var duplicate = new ContextoDocumentalCandidate
+        {
+            Radicado = "R-1", Tipo = "entrante", NombreGabinete = "CONTABIL", BusinessKey = "R-1"
+        };
+        var repository = new Mock<IContextoDocumentalRepository>();
+        repository.Setup(x => x.ResolveRadicacionAsync("R-1", "entrante", "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ContextoDocumentalQueryResult(ContextoDocumentalQueryStatus.Ready, [duplicate, duplicate]));
+        repository.Setup(x => x.HasDocumentRelationFieldAsync("CONTABIL", "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        var result = await new RadicacionContextResolver(repository.Object).ResolveAsync(
+            Request("RADICACION") with { Tipo = "entrante" }, CancellationToken.None);
+
+        Assert.Equal(ContextoDocumentalQueryStatus.InvalidConfiguration, result.Status);
+        repository.Verify(x => x.HasDocumentRelationFieldAsync("CONTABIL", "DA", It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -145,7 +188,7 @@ public sealed class ContextoDocumentalRadicadoTests
 
     private static ContextoDocumentalCandidate Candidate() => new()
     {
-        Radicado = "R-1", Tipo = "entrante", NombreGabinete = "GAB", CampoRadicado = "RADICADO", BusinessKey = "R-1"
+        Radicado = "R-1", Tipo = "entrante", NombreGabinete = "GAB", CampoRadicado = "ENLASE", BusinessKey = "R-1"
     };
 
     private static Mock<IClaimValidationService> ValidClaims()
