@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-395",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-09-11T22:34:00Z",
+  "reviewedAtUtc": "2026-09-11T23:08:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "06f0bbf74d81d26982e6592d52135d378a9441ad",
+  "commitSha": "6c78d35685450abbaab55a91255e9e334884cd63",
   "status": "passed",
   "findings": [],
   "requiredE2E": true,
@@ -14,7 +14,7 @@
   "summary": {
     "architecture": "Controller delgado, scope autorizado por policy, orquestación en service, consultas parametrizadas en repository y contratos aditivos en DTOs.",
     "scope": "El manager obtiene GLOBAL; el usuario restringido usa exclusivamente el organigrama activo resuelto por backend. El cliente no controla scope, organigrama ni alias.",
-    "validation": "Build integral, 9/9 pruebas focales, OpenSpec strict y revisión documental enterprise pasan.",
+    "validation": "Build integral, 9/9 pruebas focales, 3/3 pruebas estructurales de documentación, OpenSpec strict y revisión documental enterprise pasan.",
     "e2e": "Manager y usuario restringido pasaron listado y detalle reales; la evidencia registra contrato y muestras sanitizadas de datos del negocio."
   },
   "repositories": [
@@ -44,6 +44,11 @@
       "name": "Backend focal tests",
       "status": "passed",
       "evidence": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter InstrumentoArchivisticoQuery|InstrumentoArchivisticoScope; 9/9 passed"
+    },
+    {
+      "name": "Documentation diagram contract tests",
+      "status": "passed",
+      "evidence": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~InstrumentosArchivisticosDocumentationContractTests; 3/3 passed"
     },
     {
       "name": "SCRUM-395 real E2E",
