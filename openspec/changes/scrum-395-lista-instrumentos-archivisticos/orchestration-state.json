@@ -11,8 +11,8 @@
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "controller y DI del modulo",
                       "dependsOn":  [
 
                                     ],
@@ -135,8 +135,8 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "DTOs publicos de instrumentos",
                       "dependsOn":  [
 
                                     ],
@@ -166,8 +166,8 @@
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "query service y scope policy",
                       "dependsOn":  [
 
                                     ],
@@ -197,8 +197,8 @@
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "repository DapperCrudEngine/QueryOptions",
                       "dependsOn":  [
 
                                     ],
