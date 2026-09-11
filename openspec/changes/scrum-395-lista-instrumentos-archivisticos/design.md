@@ -212,6 +212,8 @@ MiApp.Repository/Repositorio/GestorDocumental/InstrumentosArchivisticos/Instrume
 - Tipo `2` se normaliza a `TVD`.
 - Detalle inexistente retorna error funcional.
 - Error repository queda sanitizado.
+- E2E real de listado y detalle con usuario manager y usuario restringido por organigrama.
+- Evidencia E2E registra status HTTP, requestId, contrato sanitizado y commit probado.
 
 Comando:
 
@@ -262,9 +264,9 @@ Endpoints de listado/detalle, DTOs, query service, scope policy, repository, DI,
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -277,12 +279,30 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: required in `DocuArchiCore` after satellite PRs merge.
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
+
+The DocuArchiCore implementation PR must validate the complete solution against the merged satellite repositories without creating implementation PRs in traceability-only repositories.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO build and contract tests |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | repository build and focused tests |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | service/policy tests |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services, MiApp.Repository | API/DI build and contract tests |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | complete build, focal tests, docs and OpenSpec validation |
+
+### Impact classification
+
+- `MiApp.DTOs`: implementation required for public list/detail DTOs.
+- `MiApp.Repository`: implementation required for `DapperCrudEngine`/`QueryOptions` access.
+- `MiApp.Services`: implementation required for query service and scope policy.
+- `DocuArchi.Api`: implementation required for controllers and module DI registration.
+- `DocuArchiCore`: integration required for full reconstruct, tests and technical documentation.
+- `MiApp.Models`: implementation only if inspection proves the persistence model is absent; otherwise traceability only.
+- `DocuArchiCore.Abstractions` and `DocuArchiCore.Web`: no code change unless compile-time inspection proves a contract dependency.
+
+The implementation PR must not expand into the traceability-only repositories without a separately approved design change.

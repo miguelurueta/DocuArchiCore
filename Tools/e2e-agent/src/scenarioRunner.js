@@ -104,7 +104,23 @@ function policyForStep(step, config, options) {
     : { ok: false, reason: 'mutation_requires_allow_mutations' };
 }
 
+function sanitizeInstrumentData(data) {
+  const project = (item) => {
+    if (!item || typeof item !== 'object') return item;
+    const allowed = [
+      'idInstrumento', 'nombreInstrumento', 'idTipoInstrumento',
+      'tipoInstrumento', 'idOrganigrama', 'activo', 'scopeEfectivo',
+      'descripcion'
+    ];
+    return Object.fromEntries(allowed.filter((key) => Object.prototype.hasOwnProperty.call(item, key)).map((key) => [key, item[key]]));
+  };
+  return Array.isArray(data) ? data.slice(0, 5).map(project) : project(data);
+}
+
 function buildEvidenceStep(step, response, assertions, resolvedPath) {
+  const appResponse = response.data || {};
+  const meta = appResponse.meta || appResponse.Meta || {};
+  const errors = appResponse.errors || appResponse.Errors || [];
   return mask({
     id: step.id,
     method: step.method,
@@ -119,6 +135,14 @@ function buildEvidenceStep(step, response, assertions, resolvedPath) {
     statusCode: response.statusCode,
     durationMs: response.durationMs,
     appResponseSuccess: appResponseSuccess(response.data),
+    responseContract: {
+      requestId: meta.requestId ?? meta.RequestId ?? null,
+      metaStatus: meta.status ?? meta.Status ?? null,
+      errorCodes: Array.isArray(errors)
+        ? errors.map((error) => error?.code ?? error?.Code).filter(Boolean)
+        : []
+    },
+    responseDataSample: sanitizeInstrumentData(appResponse.data ?? appResponse.Data),
     assertions,
     passed: assertions.every((item) => item.passed)
   });
