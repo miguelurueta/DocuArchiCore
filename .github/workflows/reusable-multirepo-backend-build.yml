@@ -177,6 +177,16 @@ jobs:
             throw "OPSXJ_CI_DOCS_STRUCTURE_INVALID: Docs and openspec directories are required."
           }
 
+      - name: Validate documentation diagrams against compiled code
+        if: contains(steps.plan.outputs.profiles, 'docs')
+        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
+        shell: pwsh
+        run: |
+          dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj `
+            --configuration Release `
+            --no-restore `
+            --filter "FullyQualifiedName~InstrumentosArchivisticosDocumentationContractTests"
+
       - name: Publish immutable remote attestation
         id: attestation
         working-directory: DocuArchiCore

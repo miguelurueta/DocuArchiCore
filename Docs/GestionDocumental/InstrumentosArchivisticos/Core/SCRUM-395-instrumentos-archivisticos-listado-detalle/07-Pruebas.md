@@ -28,3 +28,15 @@ El runner capturó `data[0].idInstrumento` para el detalle y registró hasta cin
 - Restringido: `Tools/e2e-agent/reports/api-e2e-scenario-scrum-395-instrumentos-organigrama-20260911T213335Z-scrum-395-instrumentos-organigrama/api-e2e-scenario-scrum-395-instrumentos-organigrama-20260911T213335Z.summary.json`.
 
 Los reportes contienen contrato de salida, HTTP, `meta.status`, códigos funcionales, `requestId`, duración y muestra real sanitizada.
+
+## Prueba automática de documentación
+
+Comando ejecutado:
+
+```powershell
+dotnet test tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~InstrumentosArchivisticosDocumentationContractTests" --verbosity minimal
+```
+
+Resultado: PASS, 3/3 pruebas. Valida el inventario explícito de cuatro diagramas requeridos, bloques Mermaid y su gramática estructural admitida, etiquetas `CODE/EXT/CONCEPT`, tipos, propietarios de métodos, selección de sobrecarga, parámetros, retornos y propiedades DTO mediante metadatos de assemblies compilados. Está integrado al perfil `docs` de `.github/workflows/reusable-multirepo-backend-build.yml`.
+
+La prueba detecta ausencia, bloque Mermaid incompleto, construcción no reconocida dentro de la convención usada, símbolo/assembly inexistente, método en propietario incorrecto y firma divergente. Esta verificación demuestra existencia y correspondencia estructural; por sí sola no prueba fidelidad conductual completa ni que estén documentados todos los casos de uso. Esa fidelidad se revisó adicionalmente contra código y E2E.
