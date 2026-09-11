@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "scrum-395-instrumentos-organigrama",
+  "ticket": "SCRUM-395",
+  "objective": "Validar que un usuario no manager consulte únicamente instrumentos de su organigrama.",
+  "tags": ["gestion-documental", "instrumentos-archivisticos", "organigrama", "scope"],
+  "authProfile": "instrumentosOrganigrama",
+  "claims": { "forbidden": ["gd.manager.gestion"] },
+  "steps": [
+    { "id": "listado-organigrama", "method": "GET", "path": "/api/instrumentos-archivisticos", "query": { "soloActivos": true }, "operation": { "classification": "read", "safe": true, "reason": "El backend resuelve y filtra por el organigrama activo sin aceptar el scope del cliente." }, "expect": { "statuses": [200], "appResponseSuccess": true, "contract": true, "fields": [{ "path": "data.0.idInstrumento", "exists": true }, { "path": "data.0.scopeEfectivo", "equals": "ORGANIGRAMA" }, { "path": "data.0.activo", "equals": true }] }, "save": { "idInstrumentoOrganigrama": "data.0.idInstrumento" } },
+    { "id": "detalle-organigrama", "method": "GET", "path": "/api/instrumentos-archivisticos/{{idInstrumentoOrganigrama}}", "operation": { "classification": "read", "safe": true, "reason": "El detalle usa un instrumento retornado dentro del scope backend del organigrama activo." }, "expect": { "statuses": [200], "appResponseSuccess": true, "contract": true, "fields": [{ "path": "data.scopeEfectivo", "equals": "ORGANIGRAMA" }, { "path": "data.activo", "equals": true }] } }
+  ]
+}

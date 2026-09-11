@@ -60,7 +60,7 @@ test('scenario checks claims and records sanitized evidence for a negative permi
       async request(request) {
         requests.push(request);
         if (request.url.endsWith('/login')) return { ok: true, statusCode: 200, durationMs: 2, data: { data: { token } }, headers: {} };
-        if (request.url.includes('/api/estado')) return { ok: true, statusCode: 200, durationMs: 3, data: { success: true, message: 'OK', data: {} }, headers: {} };
+        if (request.url.includes('/api/estado')) return { ok: true, statusCode: 200, durationMs: 3, data: { success: true, message: 'OK', data: { idInstrumento: 3, nombreInstrumento: 'TRD real', secreto: 'omitido' }, meta: { requestId: 'req-estado', status: 'ok' } }, headers: {} };
         return { ok: true, statusCode: 403, durationMs: 4, data: { success: false, message: 'Forbidden', data: null }, headers: {} };
       }
     }
@@ -69,6 +69,9 @@ test('scenario checks claims and records sanitized evidence for a negative permi
   assert.equal(evidence.claims.required['permiso.lectura'], true);
   assert.equal(evidence.claims.forbidden['permiso.operar'], false);
   assert.equal(evidence.steps[1].requestTransports.headerKeys[0], 'X-Client-Permissions');
+  assert.equal(evidence.steps[0].responseContract.requestId, 'req-estado');
+  assert.equal(evidence.steps[0].responseContract.metaStatus, 'ok');
+  assert.deepEqual(evidence.steps[0].responseDataSample, { idInstrumento: 3, nombreInstrumento: 'TRD real' });
   assert.equal(JSON.stringify(evidence).includes(token), false);
   assert.equal(requests.length, 3);
 });

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-395-lista-instrumentos-archivisticos",
+  "issueKey": "SCRUM-395",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-11T22:34:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "06f0bbf74d81d26982e6592d52135d378a9441ad",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/api-e2e-scenario-scrum-395-instrumentos-manager-20260911T213335Z-scrum-395-instrumentos-manager/api-e2e-scenario-scrum-395-instrumentos-manager-20260911T213335Z.summary.json; Tools/e2e-agent/reports/api-e2e-scenario-scrum-395-instrumentos-organigrama-20260911T213335Z-scrum-395-instrumentos-organigrama/api-e2e-scenario-scrum-395-instrumentos-organigrama-20260911T213335Z.summary.json",
+  "summary": {
+    "architecture": "Controller delgado, scope autorizado por policy, orquestación en service, consultas parametrizadas en repository y contratos aditivos en DTOs.",
+    "scope": "El manager obtiene GLOBAL; el usuario restringido usa exclusivamente el organigrama activo resuelto por backend. El cliente no controla scope, organigrama ni alias.",
+    "validation": "Build integral, 9/9 pruebas focales, OpenSpec strict y revisión documental enterprise pasan.",
+    "e2e": "Manager y usuario restringido pasaron listado y detalle reales; la evidencia registra contrato y muestras sanitizadas de datos del negocio."
+  },
+  "repositories": [
+    { "name": "MiApp.DTOs", "commitSha": "e062d9034d0c90bb46f035dd869f3872c629c74f" },
+    { "name": "MiApp.Repository", "commitSha": "69170e1" },
+    { "name": "MiApp.Services", "commitSha": "a2a45d0" },
+    { "name": "DocuArchi.Api", "commitSha": "35900a7" },
+    { "name": "DocuArchiCore", "commitSha": "44998efe9cd4e190fd8dd897468f22f397174bad" }
+  ],
+  "checks": [
+    {
+      "name": "OpenSpec strict validation",
+      "status": "passed",
+      "evidence": "openspec.cmd validate scrum-395-lista-instrumentos-archivisticos --strict"
+    },
+    {
+      "name": "Documentation review",
+      "status": "passed",
+      "evidence": "opsxj.ps1 docs-review Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-395-instrumentos-archivisticos-listado-detalle"
+    },
+    {
+      "name": "Full solution build",
+      "status": "passed",
+      "evidence": "dotnet build DocuArchiCore.sln --no-restore --verbosity minimal; 0 errors"
+    },
+    {
+      "name": "Backend focal tests",
+      "status": "passed",
+      "evidence": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter InstrumentoArchivisticoQuery|InstrumentoArchivisticoScope; 9/9 passed"
+    },
+    {
+      "name": "SCRUM-395 real E2E",
+      "status": "passed",
+      "evidence": "manager=0 organigrama=0; listado y detalle con requestId y responseDataSample sanitizado"
+    }
+  ],
+  "notes": [
+    "No existe SQL en controller ni acceso directo del controller al repository.",
+    "Las consultas usan parámetros y alias derivado de la identidad autenticada.",
+    "Los errores entregan código funcional, mensaje seguro, meta.status y requestId sin excepción, SQL ni ruta física.",
+    "La ruta pública aprobada se conserva para compatibilidad contractual."
+  ]
+}

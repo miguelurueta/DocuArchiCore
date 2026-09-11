@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-08-12T16:50:14Z",
+    "generatedAtUtc":  "2026-09-11T22:40:38Z",
+    "updatedAtUtc":  "2026-09-11T22:40:38Z",
+    "issueKey":  "SCRUM-395",
+    "changeName":  "scrum-395-lista-instrumentos-archivisticos",
+    "commitSha":  "0654b00b3d7ff7ede97f39ffc036304e12db0194",
+    "source":  "manual",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-09-11T22:40:36Z",
+                       "commitSha":  "0654b00b3d7ff7ede97f39ffc036304e12db0194"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-09-11T22:40:38Z",
+                       "commitSha":  "0654b00b3d7ff7ede97f39ffc036304e12db0194"
+                   }
+               ]
+}

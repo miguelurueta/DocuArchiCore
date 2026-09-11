@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "scrum-395-instrumentos-manager",
+  "ticket": "SCRUM-395",
+  "objective": "Validar listado y detalle de instrumentos para un manager con alcance global.",
+  "tags": ["gestion-documental", "instrumentos-archivisticos", "manager"],
+  "authProfile": "instrumentosManager",
+  "claims": { "required": ["gd.manager.gestion"] },
+  "steps": [
+    { "id": "listado-global", "method": "GET", "path": "/api/instrumentos-archivisticos", "query": { "soloActivos": true }, "operation": { "classification": "read", "safe": true, "reason": "Consulta de instrumentos activos sin mutación." }, "expect": { "statuses": [200], "appResponseSuccess": true, "contract": true, "fields": [{ "path": "data.0.idInstrumento", "exists": true }, { "path": "data.0.scopeEfectivo", "equals": "GLOBAL" }, { "path": "data.0.activo", "equals": true }] }, "save": { "idInstrumento": "data.0.idInstrumento" } },
+    { "id": "detalle-instrumento", "method": "GET", "path": "/api/instrumentos-archivisticos/{{idInstrumento}}", "operation": { "classification": "read", "safe": true, "reason": "Consulta de detalle por identificador de prueba." }, "expect": { "statuses": [200], "appResponseSuccess": true, "contract": true } }
+  ]
+}
