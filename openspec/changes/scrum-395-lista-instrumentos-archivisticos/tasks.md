@@ -36,5 +36,5 @@
 
 - [x] 6.1 [M] Crear o actualizar documentación técnica, contratos, funciones y diagramas. Área: `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-395-*`. Origen: D-07. Verificación: refleja exactamente la implementación.
 - [x] 6.2 [S] Registrar revisión arquitectónica ligada al commit final. Área: `openspec/changes/scrum-395-lista-instrumentos-archivisticos`. Origen: D-08. Verificación: `architecture-review.json` vigente.
-- [ ] 6.3 [M] Publicar PRs compatibles en `MiApp.DTOs`, `MiApp.Repository`, `MiApp.Services` y `DocuArchi.Api` en el orden de dependencias. Área: ramas y PRs de cada repositorio. Origen: D-01, D-06. Verificación: cada PR mergea antes de habilitar el siguiente.
-- [ ] 6.4 [M] Ejecutar integración final en `DocuArchiCore` con `full_reconstruct`. Área: solución y documentación de `DocuArchiCore`. Origen: D-01, D-06. Verificación: build completo, pruebas focales, documentación y validación OpenSpec pasan.
+- [x] 6.3 [M] Publicar PRs compatibles en `MiApp.DTOs`, `MiApp.Repository`, `MiApp.Services` y `DocuArchi.Api` en el orden de dependencias. Área: ramas y PRs de cada repositorio. Origen: D-01, D-06. Verificación: cada PR mergea antes de habilitar el siguiente.
+- [x] 6.4 [M] Ejecutar integración final en `DocuArchiCore` con `full_reconstruct`. Área: solución y documentación de `DocuArchiCore`. Origen: D-01, D-06. Verificación: build completo, pruebas focales, documentación y validación OpenSpec pasan.

@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-395`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | controller y DI del modulo | done | https://github.com/miguelurueta/DocuArchi.Api/pull/215 | pending | merged |
+| DocuArchi.Api | yes | implementation_required | controller y DI del modulo | done | https://github.com/miguelurueta/DocuArchi.Api/pull/216 | pending | merged |
 | DocuArchiCore | yes | implementation_required | integracion, pruebas, documentacion y full reconstruct | pending | pending | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | DTOs publicos de instrumentos | done | https://github.com/miguelurueta/MiApp.DTOs/pull/161 | pending | merged |
-| MiApp.Services | yes | implementation_required | query service y scope policy | done | https://github.com/miguelurueta/MiApp.Services/pull/276 | pending | merged |
-| MiApp.Repository | yes | implementation_required | repository DapperCrudEngine/QueryOptions | done | https://github.com/miguelurueta/MiApp.Repository/pull/171 | pending | merged |
+| MiApp.Services | yes | implementation_required | query service y scope policy | done | https://github.com/miguelurueta/MiApp.Services/pull/277 | pending | merged |
+| MiApp.Repository | yes | implementation_required | repository DapperCrudEngine/QueryOptions | done | https://github.com/miguelurueta/MiApp.Repository/pull/172 | pending | merged |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
