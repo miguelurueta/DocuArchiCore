@@ -102,7 +102,6 @@ public sealed class CicloArchivoDto
     public int IdInstrumento { get; set; }
     public int IdTipoInstrumento { get; set; }
     public string TipoInstrumento { get; set; } = string.Empty;
-    public bool Activo { get; set; }
 }
 ```
 
@@ -112,7 +111,7 @@ public sealed class CicloArchivoDto
 - Resolver tipo de instrumento desde backend.
 - Filtrar ciclos por tipo/instrumento segun legacy.
 - No inventar ciclos si no hay configuracion.
-- No retornar ciclos inactivos salvo requerimiento explicito.
+- No interpretar `estado_ciclo_archivo` como booleano: el esquema real lo usa como código de ciclo y el legacy lo compara con `id_tipo_instrumento`.
 
 ## Acceso A Datos
 
@@ -174,7 +173,7 @@ Endpoint de ciclos, DTO, service, repository, pruebas individualizadas y documen
 - **D-02 — Fuente del tipo.** El servicio valida `idInstrumento > 0`, resuelve la existencia y el tipo del instrumento en la conexión empresarial autenticada, y no confía en un tipo enviado por el cliente.
 - **D-03 — Semántica legacy.** `ClassGaExpediente.Lista_ciclo_archivo_instrumento(Integer, DropDownList, UpdatePanel)` consulta `ra_de_tipos_ciclos_archivo` mediante `estado_ciclo_archivo = id_tipo_instrumento`. El comportamiento verificable es un catálogo por tipo de instrumento, aunque el nombre de la columna sugiera estado.
 - **D-04 — Sin ciclos inventados.** Una consulta válida sin filas retorna `200` con colección vacía. No se agrega el elemento visual vacío que el legacy añadía al `DropDownList`.
-- **D-05 — Campo Activo pendiente de evidencia.** El legacy inspeccionado no devuelve un booleano de actividad separado. `CicloArchivoDto.Activo` solo podrá implementarse si el esquema o metadata actual aporta una fuente inequívoca; de lo contrario se ajustará el DTO antes de implementar y se registrará la decisión.
+- **D-05 — Sin campo Activo.** El esquema real solo contiene `Id_tipos_ciclo_archivo:int unsigned`, `Nombre_Tipo_ciclo_archivo:varchar(60)` y `estado_ciclo_archivo:int`; no existe una fuente booleana de actividad. `CicloArchivoDto` no incluirá `Activo` y ninguna capa fabricará ese valor.
 - **D-06 — Errores.** ID inválido produce `400`, ausencia de autenticación `401`, instrumento inexistente en el contexto empresarial `404` y fallo inesperado `500` sanitizado. Los errores conservan `requestId`, `Code`, `UserMessage` y `metaStatus`.
 - **D-07 — Capas.** Controller → service → repository → `DapperCrudEngine`; no habrá SQL en controller/service, alias desde frontend, Session ni consumo del ASMX/VB legacy.
 - **D-08 — Datos.** Las consultas usan `QueryOptions` y parámetros. El repository proyecta filas internas y el servicio construye el DTO público.

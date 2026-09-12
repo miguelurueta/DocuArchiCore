@@ -175,7 +175,7 @@ public sealed class InstrumentoArchivisticoQueryTests
         service.Setup(x => x.GetByIdAsync(0, "DA", It.IsAny<string>())).ReturnsAsync(response);
         var current = new Mock<ICurrentUserService>();
         current.Setup(x => x.ResolveAliasOrThrow()).Returns("DA");
-        var controller = new InstrumentosArchivisticosController(service.Object, current.Object, Mock.Of<ILogger<InstrumentosArchivisticosController>>())
+        var controller = new InstrumentosArchivisticosController(service.Object, Mock.Of<IInstrumentoArchivisticoCicloService>(), current.Object, Mock.Of<ILogger<InstrumentosArchivisticosController>>())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
         };
@@ -387,7 +387,7 @@ public sealed class InstrumentoArchivisticoQueryTests
         current.Setup(x => x.ResolveAliasOrThrow()).Returns("DA");
         current.Setup(x => x.ResolveUsuarioIdOrThrow()).Returns(136);
         var logger = new Mock<ILogger<InstrumentosArchivisticosController>>();
-        var controller = new InstrumentosArchivisticosController(service.Object, current.Object, logger.Object)
+        var controller = new InstrumentosArchivisticosController(service.Object, Mock.Of<IInstrumentoArchivisticoCicloService>(), current.Object, logger.Object)
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { TraceIdentifier = "req-observe" } }
         };

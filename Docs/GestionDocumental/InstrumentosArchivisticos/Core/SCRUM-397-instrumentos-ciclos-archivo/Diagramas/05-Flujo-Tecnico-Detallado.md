@@ -2,14 +2,24 @@
 
 ## Estado y convención
 
-Diseño base aprobado antes de la implementación. Este archivo **no es todavía evidencia del código final**.
+Diagrama actualizado contra la implementación compilada.
 
 - `[CODE]`: símbolo ya existente y verificado en el repositorio.
-- `[PLAN]`: símbolo propuesto que debe confirmarse contra la implementación compilada.
 - `[EXT]`: actor o sistema externo; no se resuelve contra ensamblados.
 - `[CONCEPT]`: decisión o resultado conceptual; no se resuelve contra ensamblados.
 
-La tarea 8.6 exige actualizar el diagrama al finalizar y la tarea 8.7 exige validar sus referencias mediante metadatos compilados.
+Las referencias finales se validan mediante metadatos compilados.
+
+```mermaid
+flowchart LR
+  U["EXT: Cliente autenticado"] --> C["CODE: InstrumentosArchivisticosController"]
+  C --> S["CODE: InstrumentoArchivisticoCicloService"]
+  S --> R["CODE: InstrumentoArchivisticoCicloRepository"]
+  R --> Q["CODE: IDapperCrudEngine"]
+  Q --> DB["EXT: MySQL empresarial"]
+  DB --> DTO["CODE: CicloArchivoDto"]
+  DTO --> RESP["CONCEPT: AppResponses 200/400/401/404/500"]
+```
 
 ## Flujo aprobado
 
@@ -23,8 +33,8 @@ La tarea 8.6 exige actualizar el diagrama al finalizar y la tarea 8.7 exige vali
                                     ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ [CODE] InstrumentosArchivisticosController                                  │
-│ [PLAN] ListCycles(int idInstrumento)                                         │
-│ [PLAN] Task<ActionResult<AppResponses<List<CicloArchivoDto>>>>               │
+│ [CODE] ListCycles(int idInstrumento)                                         │
+│ [CODE] Task<ActionResult<AppResponses<List<CicloArchivoDto>>>>               │
 │                                                                              │
 │ [Authorize]; obtiene alias y requestId del contexto autenticado.             │
 │ No contiene SQL ni accede directamente al repository.                       │
@@ -36,10 +46,10 @@ La tarea 8.6 exige actualizar el diagrama al finalizar y la tarea 8.7 exige vali
                               SÍ    │    NO ───────────────► 401 Unauthorized
                                     ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ [PLAN] IInstrumentoArchivisticoCicloService                                 │
-│ [PLAN] InstrumentoArchivisticoCicloService                                  │
-│ [PLAN] ListCyclesAsync(int idInstrumento, string alias, string requestId)    │
-│ [PLAN] Task<AppResponses<List<CicloArchivoDto>>>                             │
+│ [CODE] IInstrumentoArchivisticoCicloService                                 │
+│ [CODE] InstrumentoArchivisticoCicloService                                  │
+│ [CODE] ListCyclesAsync(int idInstrumento, string alias, string requestId)    │
+│ [CODE] Task<AppResponses<List<CicloArchivoDto>>>                             │
 │                                                                              │
 │ Valida ID, orquesta instrumento/tipo, mapea DTO y sanitiza errores.          │
 └───────────────────────────────────┬──────────────────────────────────────────┘
@@ -50,11 +60,11 @@ La tarea 8.6 exige actualizar el diagrama al finalizar y la tarea 8.7 exige vali
                               SÍ    │    NO ───────────────► 400 Bad Request
                                     ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ [PLAN] IInstrumentoArchivisticoCicloRepository                              │
-│ [PLAN] InstrumentoArchivisticoCicloRepository                               │
+│ [CODE] IInstrumentoArchivisticoCicloRepository                              │
+│ [CODE] InstrumentoArchivisticoCicloRepository                               │
 │                                                                              │
-│ Operación 1, firma por confirmar:                                            │
-│ resolver instrumento y tipo usando idInstrumento:int y defaultAlias:string. │
+│ GetInstrumentAsync(int idInstrumento, string defaultAlias)                  │
+│ Task<InstrumentoArchivisticoCicloContextRow?>                                │
 │                                                                              │
 │ [CODE] DapperCrudEngine + QueryOptions + parámetros.                         │
 └───────────────────────────────────┬──────────────────────────────────────────┘
@@ -70,13 +80,14 @@ La tarea 8.6 exige actualizar el diagrama al finalizar y la tarea 8.7 exige vali
 └───────────────────────────────────┬──────────────────────────────────────────┘
                                     ▼
                      ┌──────────────────────────────┐
-                     │ ¿Tipo resuelto?             │
+                     │ ¿Instrumento resuelto?      │
                      └──────────────┬───────────────┘
-                              SÍ    │    NO ───────► Error funcional por       │
-                                    │              confirmar contra catálogo
+                              SÍ    │    NO ───────────────► 404 Not Found
                                     ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ [PLAN] InstrumentoArchivisticoCicloRepository — listar ciclos               │
+│ [CODE] InstrumentoArchivisticoCicloRepository — listar ciclos               │
+│ ListCyclesAsync(int idTipoInstrumento, string defaultAlias)                 │
+│ Task<IReadOnlyList<InstrumentoArchivisticoCicloRow>>                        │
 │                                                                              │
 │ Regla legacy verificada:                                                     │
 │ SELECT Id_tipos_ciclo_archivo, Nombre_Tipo_ciclo_archivo                    │
@@ -111,25 +122,32 @@ La tarea 8.6 exige actualizar el diagrama al finalizar y la tarea 8.7 exige vali
                   │
                   ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ [PLAN] CicloArchivoDto                                                       │
+│ [CODE] CicloArchivoDto                                                       │
 │ IdCiclo, NombreCiclo, IdInstrumento, IdTipoInstrumento, TipoInstrumento      │
-│ Activo: pendiente de una fuente inequívoca; prohibido inventar constante.    │
+│ Sin propiedad Activo: el esquema real no contiene una fuente booleana.       │
 └───────────────────────────────────┬──────────────────────────────────────────┘
                                     ▼
                          200 OK + ciclos reales
 ```
 
-## Decisión pendiente: `Activo`
+## Decisión resuelta: `Activo`
 
-El legacy verificado no devuelve un booleano independiente. Usa `estado_ciclo_archivo` como discriminador del tipo del instrumento. Antes de cerrar el DTO se debe inspeccionar el esquema/metadata actual:
+El legacy no devuelve un booleano independiente y el esquema real confirma únicamente tres columnas. `estado_ciclo_archivo` es un entero que contiene actualmente 1, 2 y 3, y el legacy lo compara con `id_tipo_instrumento`. Por tanto el DTO no incluye `Activo`:
 
 ```text
-¿Existe una fuente inequívoca de actividad?
-    ├── Sí → mapearla y probarla.
-    └── No → ajustar el DTO antes de implementar; no fabricar `Activo`.
+Esquema sin fuente booleana
+    └── Excluir `Activo`; no fabricar constantes ni reinterpretar el entero.
 ```
 
-## Salidas contractuales de diseño
+## Salidas contractuales implementadas
+
+CODE-REF: DocuArchi.Api.Controllers.GestorDocumental.InstrumentosArchivisticos.InstrumentosArchivisticosController.ListCycles(System.Int32) : System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.DTOs.DTOs.GestorDocumental.InstrumentosArchivisticos.CicloArchivoDto>>>>
+
+CODE-REF: MiApp.Services.Service.GestorDocumental.InstrumentosArchivisticos.InstrumentoArchivisticoCicloService.ListCyclesAsync(System.Int32,System.String,System.String) : System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.DTOs.DTOs.GestorDocumental.InstrumentosArchivisticos.CicloArchivoDto>>>
+
+CODE-REF: MiApp.Repository.Repositorio.GestorDocumental.InstrumentosArchivisticos.InstrumentoArchivisticoCicloRepository.GetInstrumentAsync(System.Int32,System.String) : System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.InstrumentosArchivisticos.InstrumentoArchivisticoCicloContextRow?>
+
+CODE-REF: MiApp.Repository.Repositorio.GestorDocumental.InstrumentosArchivisticos.InstrumentoArchivisticoCicloRepository.ListCyclesAsync(System.Int32,System.String) : System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<MiApp.Repository.Repositorio.GestorDocumental.InstrumentosArchivisticos.InstrumentoArchivisticoCicloRow>>
 
 | Condición | Resultado previsto |
 |---|---|

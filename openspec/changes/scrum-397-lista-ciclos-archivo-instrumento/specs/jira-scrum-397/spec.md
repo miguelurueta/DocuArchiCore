@@ -52,11 +52,11 @@ El sistema MUST NOT inventar ciclos ni reproducir el elemento visual vacío del 
 - **THEN** responde `200` con una colección vacía
 
 ### Requirement: RQ-06 — Contrato tipado verificable
-El endpoint MUST retornar `AppResponses<List<CicloArchivoDto>>`. Los campos sin fuente inequívoca en código o esquema, incluido `Activo`, MUST ser verificados antes de implementarse y no podrán fabricarse mediante constantes.
+El endpoint MUST retornar `AppResponses<List<CicloArchivoDto>>` con `IdCiclo:int`, `NombreCiclo:string`, `IdInstrumento:int`, `IdTipoInstrumento:int` y `TipoInstrumento:string`. El DTO MUST NOT incluir `Activo` porque el esquema verificado no contiene una fuente booleana de actividad.
 
 #### Scenario: Fuente de cada propiedad
-- **WHEN** se aprueba el contrato DTO definitivo
-- **THEN** cada propiedad está trazada a una columna o cálculo implementado y probado
+- **WHEN** se valida el contrato DTO definitivo
+- **THEN** cada una de sus cinco propiedades está trazada a columna o contexto implementado y probado, sin constantes de actividad inventadas
 
 ### Requirement: RQ-07 — Arquitectura y seguridad
 La implementación MUST usar Controller, Service, Repository, DTO, DI modular, `DapperCrudEngine`, `QueryOptions` y parámetros; MUST NOT usar SQL concatenado, Session, ASMX legacy ni alias del frontend.
