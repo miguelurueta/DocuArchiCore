@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-397`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint y composición DI | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | endpoint y composición DI | done | fast-forward `d736bf2` | pending | merged |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/163 | pending | in_review |
-| MiApp.Services | yes | implementation_required | caso de uso y errores | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | consulta parametrizada del catálogo | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/163 | pending | merged |
+| MiApp.Services | yes | implementation_required | caso de uso y errores | done | https://github.com/miguelurueta/MiApp.Services/pull/279 | pending | merged |
+| MiApp.Repository | yes | implementation_required | consulta parametrizada del catálogo | done | https://github.com/miguelurueta/MiApp.Repository/pull/174 | pending | merged |
 | MiApp.Models | no | no_code_change | no requiere entidad persistente nueva | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
