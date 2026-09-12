@@ -1,4 +1,4 @@
-## ADDED Requirements
+## MODIFIED Requirements
 
 ### Requirement: RQ-01 — Trazabilidad
 Artefactos, documentación y reportes MUST identificar SCRUM-396.
