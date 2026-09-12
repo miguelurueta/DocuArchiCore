@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-09-09 18:00:53 -05:00
+- Generated: 2026-09-12 09:47:59 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-394-consulta-expediente-seleccion
-- Last commit: fc89a52 | 2026-09-08
+- Branch: scrum-395-instrumentos-api
+- Last commit: 35900a7 | 2026-09-11
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -40,8 +40,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-404-correccion-campo-radicado
-- Last commit: 99d6ced0 | 2026-09-09
+- Branch: scrum-396-lista-series
+- Last commit: 2218500e | 2026-09-12
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -121,8 +121,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-394-consulta-expediente-seleccion
-- Last commit: d2842f0 | 2026-09-09
+- Branch: scrum-395-lista-instrumentos-archivisticos
+- Last commit: e062d90 | 2026-09-10
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -134,8 +134,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-392-lista-contexto-global-radicado
-- Last commit: 5dfc861 | 2026-09-06
+- Branch: scrum-404-correccion-campo-radicado
+- Last commit: 99fd09b | 2026-09-10
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -147,8 +147,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-394-consulta-expediente-seleccion
-- Last commit: 6b06d4a | 2026-09-08
+- Branch: scrum-395-instrumentos-repository
+- Last commit: 69170e1 | 2026-09-11
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -160,8 +160,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-394-consulta-expediente-seleccion
-- Last commit: 301eba1 | 2026-09-08
+- Branch: scrum-395-instrumentos-services
+- Last commit: a2a45d0 | 2026-09-11
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

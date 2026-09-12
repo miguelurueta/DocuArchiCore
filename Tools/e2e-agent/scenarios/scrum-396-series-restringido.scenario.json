@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "scrum-396-series-restringido",
+  "ticket": "SCRUM-396",
+  "objective": "Validar contra la API y base reales que el backend limita las series del usuario restringido a sus áreas autorizadas.",
+  "tags": ["gestion-documental", "instrumentos-archivisticos", "series", "organigrama", "real-data"],
+  "authProfile": "instrumentosOrganigrama",
+  "claims": { "forbidden": ["gd.manager.gestion"] },
+  "steps": [
+    {
+      "id": "instrumento-real-restringido",
+      "method": "GET",
+      "path": "/api/instrumentos-archivisticos",
+      "query": { "soloActivos": true },
+      "operation": { "classification": "read", "safe": true, "reason": "Descubre un instrumento real del organigrama resuelto por backend." },
+      "expect": { "statuses": [200], "appResponseSuccess": true, "contract": true, "fields": [{ "path": "data.0.idInstrumento", "exists": true }] },
+      "save": { "idInstrumento": "data.0.idInstrumento" }
+    },
+    {
+      "id": "series-reales-restringidas",
+      "method": "GET",
+      "path": "/api/instrumentos-archivisticos/{{idInstrumento}}/series",
+      "operation": { "classification": "read", "safe": true, "reason": "El backend deriva las áreas principal y adicionales; el cliente no envía areaId." },
+      "expect": { "statuses": [200], "appResponseSuccess": true, "contract": true }
+    }
+  ]
+}

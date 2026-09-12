@@ -15,21 +15,21 @@ public sealed class InstrumentosArchivisticosDocumentationContractTests
     [Fact]
     public void Required_mermaid_diagrams_are_present_and_structurally_valid()
     {
-        var contract = LoadContract();
-        Assert.NotEmpty(contract.RequiredDiagrams);
-
-        foreach (var relativePath in contract.RequiredDiagrams)
+        foreach (var (contractRoot, contract) in LoadContracts())
         {
-            var path = Path.Combine(DocsRoot, relativePath);
-            Assert.True(File.Exists(path), $"Diagrama ausente: {relativePath}");
-            ValidateMermaid(relativePath, File.ReadAllText(path));
+            Assert.NotEmpty(contract.RequiredDiagrams);
+            foreach (var relativePath in contract.RequiredDiagrams)
+            {
+                var path = Path.Combine(contractRoot, relativePath);
+                Assert.True(File.Exists(path), $"{contractRoot}: diagrama ausente: {relativePath}");
+                ValidateMermaid(relativePath, File.ReadAllText(path));
+            }
         }
     }
 
     [Fact]
     public void Code_references_resolve_to_compiled_types_members_and_exact_signatures()
     {
-        var contract = LoadContract();
         var assemblies = new Dictionary<string, Assembly>(StringComparer.Ordinal)
         {
             ["DocuArchi.Api"] = typeof(InstrumentosArchivisticosController).Assembly,
@@ -38,6 +38,7 @@ public sealed class InstrumentosArchivisticosDocumentationContractTests
             ["MiApp.DTOs"] = typeof(InstrumentoArchivisticoDto).Assembly
         };
 
+        foreach (var (_, contract) in LoadContracts())
         foreach (var symbol in contract.CodeSymbols)
         {
             Assert.True(contract.RequiredDiagrams.Contains(symbol.Diagram, StringComparer.Ordinal),
@@ -62,19 +63,16 @@ public sealed class InstrumentosArchivisticosDocumentationContractTests
     [Fact]
     public void Every_code_label_in_diagrams_is_declared_in_contract()
     {
-        var contract = LoadContract();
-        var declaredNames = contract.CodeSymbols
-            .Select(x => x.Type.Split('.').Last())
-            .ToHashSet(StringComparer.Ordinal);
-
-        foreach (var diagram in contract.RequiredDiagrams)
+        foreach (var (contractRoot, contract) in LoadContracts())
         {
-            var text = File.ReadAllText(Path.Combine(DocsRoot, diagram));
-            var labels = Regex.Matches(text, @"CODE:\s*([A-Za-z_][A-Za-z0-9_]*)")
-                .Select(x => x.Groups[1].Value)
-                .Distinct(StringComparer.Ordinal);
-            foreach (var label in labels)
-                Assert.Contains(label, declaredNames);
+            var declaredNames = contract.CodeSymbols.Select(x => x.Type.Split('.').Last()).ToHashSet(StringComparer.Ordinal);
+            foreach (var diagram in contract.RequiredDiagrams)
+            {
+                var text = File.ReadAllText(Path.Combine(contractRoot, diagram));
+                var labels = Regex.Matches(text, @"CODE:\s*([A-Za-z_][A-Za-z0-9_]*)")
+                    .Select(x => x.Groups[1].Value).Distinct(StringComparer.Ordinal);
+                foreach (var label in labels) Assert.Contains(label, declaredNames);
+            }
         }
     }
 
@@ -155,25 +153,45 @@ public sealed class InstrumentosArchivisticosDocumentationContractTests
         return $"{name}<{string.Join(",", arguments.Select((argument, index) => Display(argument, index < infos.Length ? infos[index] : null)))}>" + suffix;
     }
 
-    private static DiagramContract LoadContract() => JsonSerializer.Deserialize<DiagramContract>(
-        File.ReadAllText(Path.Combine(DocsRoot, "diagram-contract.json")),
-        new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? throw new InvalidOperationException("Contrato de diagramas vacío");
+    private static IReadOnlyList<(string Root, DiagramContract Contract)> LoadContracts()
+    {
+        var files = Directory.GetFiles(DocsRoot, "diagram-contract.json", SearchOption.AllDirectories);
+        Assert.NotEmpty(files);
+        return files.Select(file => (Path.GetDirectoryName(file)!, JsonSerializer.Deserialize<DiagramContract>(
+            File.ReadAllText(file), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+            ?? throw new InvalidOperationException($"Contrato de diagramas vacío: {file}"))).ToList();
+    }
+
+    [Fact]
+    public void Every_referenced_method_has_an_exact_machine_readable_signature_in_its_diagram()
+    {
+        foreach (var (contractRoot, contract) in LoadContracts().Where(x => x.Contract.SchemaVersion >= 2))
+        foreach (var group in contract.CodeSymbols.Where(x => !string.IsNullOrWhiteSpace(x.Method)).GroupBy(x => x.Diagram))
+        {
+            var text = File.ReadAllText(Path.Combine(contractRoot, group.Key));
+            foreach (var symbol in group)
+            {
+                var marker = $"CODE-REF: {symbol.Type}.{symbol.Method}({string.Join(",", symbol.Parameters ?? [])}) : {symbol.Return}";
+                Assert.Contains(marker, text, StringComparison.Ordinal);
+            }
+        }
+    }
 
     private static string FindDocsRoot()
     {
         var current = new DirectoryInfo(AppContext.BaseDirectory);
         while (current is not null)
         {
-            var candidate = Path.Combine(current.FullName, "Docs", "GestionDocumental", "InstrumentosArchivisticos", "Core",
-                "SCRUM-395-instrumentos-archivisticos-listado-detalle", "Diagramas");
+            var candidate = Path.Combine(current.FullName, "Docs", "GestionDocumental", "InstrumentosArchivisticos", "Core");
             if (Directory.Exists(candidate)) return candidate;
             current = current.Parent;
         }
-        throw new DirectoryNotFoundException("No se encontró la carpeta canónica de diagramas SCRUM-395");
+        throw new DirectoryNotFoundException("No se encontró la carpeta canónica de InstrumentosArchivisticos/Core");
     }
 
     private sealed class DiagramContract
     {
+        public int SchemaVersion { get; init; } = 1;
         public string[] RequiredDiagrams { get; init; } = [];
         public CodeSymbol[] CodeSymbols { get; init; } = [];
     }
