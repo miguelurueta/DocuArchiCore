@@ -168,6 +168,19 @@ Debe contener `01-Resumen.md`, `02-Cambios-Tecnicos.md`, `04-Funciones.md`, `05-
 
 Endpoint de ciclos, DTO, service, repository, pruebas individualizadas y documentacion.
 
+## Decisiones De Diseño Verificadas
+
+- **D-01 — Contrato HTTP.** Se agregará `GET /api/instrumentos-archivisticos/{idInstrumento:int}/ciclos`; el cliente solo aporta el identificador del instrumento. El alias empresarial y el contexto de usuario se obtienen en backend.
+- **D-02 — Fuente del tipo.** El servicio valida `idInstrumento > 0`, resuelve la existencia y el tipo del instrumento en la conexión empresarial autenticada, y no confía en un tipo enviado por el cliente.
+- **D-03 — Semántica legacy.** `ClassGaExpediente.Lista_ciclo_archivo_instrumento(Integer, DropDownList, UpdatePanel)` consulta `ra_de_tipos_ciclos_archivo` mediante `estado_ciclo_archivo = id_tipo_instrumento`. El comportamiento verificable es un catálogo por tipo de instrumento, aunque el nombre de la columna sugiera estado.
+- **D-04 — Sin ciclos inventados.** Una consulta válida sin filas retorna `200` con colección vacía. No se agrega el elemento visual vacío que el legacy añadía al `DropDownList`.
+- **D-05 — Campo Activo pendiente de evidencia.** El legacy inspeccionado no devuelve un booleano de actividad separado. `CicloArchivoDto.Activo` solo podrá implementarse si el esquema o metadata actual aporta una fuente inequívoca; de lo contrario se ajustará el DTO antes de implementar y se registrará la decisión.
+- **D-06 — Errores.** ID inválido produce `400`, ausencia de autenticación `401`, instrumento inexistente en el contexto empresarial `404` y fallo inesperado `500` sanitizado. Los errores conservan `requestId`, `Code`, `UserMessage` y `metaStatus`.
+- **D-07 — Capas.** Controller → service → repository → `DapperCrudEngine`; no habrá SQL en controller/service, alias desde frontend, Session ni consumo del ASMX/VB legacy.
+- **D-08 — Datos.** Las consultas usan `QueryOptions` y parámetros. El repository proyecta filas internas y el servicio construye el DTO público.
+- **D-09 — Pruebas focales.** Habrá tests unitarios, repository, contrato HTTP/JSON, arquitectura, DI y sanitización con filtro `InstrumentoArchivisticoCiclo`.
+- **D-10 — E2E real obligatoria.** El runner levanta una API integrada aislada, autentica un usuario real, descubre instrumentos reales TRD y TVD, obtiene el tipo desde MySQL, compara respuesta completa con `ra_de_tipos_ciclos_archivo`, valida vacío y 400/401/404, y emite un contrato JSON sin secretos. Si falta TRD, TVD o cualquier precondición declarada obligatoria, la prueba falla o queda bloqueada; nunca aprueba por omisión.
+
 ## Approach
 
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
@@ -178,9 +191,9 @@ Endpoint de ciclos, DTO, service, repository, pruebas individualizadas y documen
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -193,12 +206,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: required in `DocuArchiCore` after satellite PRs merge.
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO y contract tests aprobados |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | repository tests y consulta parametrizada aprobados |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | pruebas de servicio y errores aprobadas |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Repository, MiApp.Services | contrato, DI y Swagger aprobados |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | todos los anteriores | suite focal, E2E real, documentación y reconstrucción completa aprobadas |
