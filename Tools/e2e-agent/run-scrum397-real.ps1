@@ -22,6 +22,10 @@ $env:E2E_USER = $managerUser
 $env:E2E_PASSWORD = $managerPassword
 $env:E2E_INSTRUMENTOS_MANAGER_USER = $managerUser
 $env:E2E_INSTRUMENTOS_MANAGER_PASSWORD = $managerPassword
+# config.local.json se resuelve completo antes de seleccionar el perfil manager.
+# Estos placeholders satisfacen el perfil no usado sin solicitar otra credencial.
+$env:E2E_INSTRUMENTOS_ORGANIGRAMA_USER = $managerUser
+$env:E2E_INSTRUMENTOS_ORGANIGRAMA_PASSWORD = $managerPassword
 $env:E2E_BASE_URL = "http://localhost:$Port"
 $env:RUN_SCRUM397_LIVE_E2E = '1'
 $env:SCRUM397_API_ROOT = $ApiRoot
@@ -58,7 +62,7 @@ catch { Write-Host "`nResultado SCRUM-397: NO APROBADO" -ForegroundColor Red; Wr
 finally {
     if ($apiProcess -and -not $apiProcess.HasExited) { Stop-Process -Id $apiProcess.Id -Force }
     $managerPassword = $null
-    Remove-Item Env:E2E_PASSWORD, Env:E2E_INSTRUMENTOS_MANAGER_PASSWORD, Env:RUN_SCRUM397_LIVE_E2E, Env:SCRUM397_API_ROOT -ErrorAction SilentlyContinue
+    Remove-Item Env:E2E_USER, Env:E2E_PASSWORD, Env:E2E_INSTRUMENTOS_MANAGER_USER, Env:E2E_INSTRUMENTOS_MANAGER_PASSWORD, Env:E2E_INSTRUMENTOS_ORGANIGRAMA_PASSWORD, Env:E2E_INSTRUMENTOS_ORGANIGRAMA_USER, Env:E2E_BASE_URL, Env:RUN_SCRUM397_LIVE_E2E, Env:SCRUM397_API_ROOT -ErrorAction SilentlyContinue
     Write-Host 'API aislada detenida y credenciales retiradas del proceso.'
     Read-Host 'Presiona Enter para cerrar'
 }
