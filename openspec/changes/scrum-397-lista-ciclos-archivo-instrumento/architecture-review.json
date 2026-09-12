@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-397-lista-ciclos-archivo-instrumento",
+  "issueKey": "SCRUM-397",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-12T21:15:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "8c5bc4a860d2124d280748d9005932982c1bbfe4",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-397-ciclos-live/summary.json: passed; TRD instrumento 3/ciclo 4, TVD instrumento 5/ciclo 5, vacío 200, 400/401/404 y fixture restaurado.",
+  "summary": {
+    "architecture": "Controller autorizado delega en servicio; servicio valida y resuelve el tipo en backend; repository usa DapperCrudEngine y QueryOptions parametrizados; DTO expone únicamente campos respaldados.",
+    "scope": "Cambios funcionales en DocuArchi.Api, MiApp.Services, MiApp.Repository y MiApp.DTOs; documentación, pruebas y E2E en DocuArchiCore; sin cambio en lógica de MiApp.Models.",
+    "security": "El cliente no controla alias ni tipo. Los errores públicos están catalogados y no contienen SQL, credenciales, rutas ni excepciones crudas.",
+    "validation": "Build aislado sin errores; 16/16 pruebas focales/documentales y E2E real 1/1 aprobadas."
+  },
+  "checks": [
+    { "name": "layering", "status": "passed", "evidence": "Controller -> IInstrumentoArchivisticoCicloService -> IInstrumentoArchivisticoCicloRepository -> IDapperCrudEngine." },
+    { "name": "database_access", "status": "passed", "evidence": "QueryOptions filtra id_instrumento y estado_ciclo_archivo mediante parámetros; no hay SQL concatenado." },
+    { "name": "contract_source", "status": "passed", "evidence": "El esquema confirmó que estado_ciclo_archivo representa tipo; Activo fue excluido del DTO." },
+    { "name": "automated_tests", "status": "passed", "evidence": "16/16 pruebas unitarias/documentales aisladas y 12/12 focales sobre la composición integrada." },
+    { "name": "full_solution_build", "status": "passed", "evidence": "dotnet build DocuArchiCore.sln --no-restore: 0 errores; checkouts satélite restaurados a su rama previa." },
+    { "name": "live_e2e", "status": "passed", "evidence": "93.9 s; comparación exacta HTTP/MySQL TRD/TVD, vacío y errores; restored=true." }
+  ],
+  "findings": [],
+  "residualRisk": [
+    "Microsoft.OpenApi 2.3.0 mantiene una vulnerabilidad NU1903 preexistente y fuera del alcance de SCRUM-397.",
+    "La prueba documental acredita correspondencia estructural, no fidelidad conductual completa por sí sola."
+  ]
+}
