@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "scrum-396-series-manager",
+  "ticket": "SCRUM-396",
+  "objective": "Validar contra la API y base reales que manager obtiene las series del instrumento sin filtro de área del cliente.",
+  "tags": ["gestion-documental", "instrumentos-archivisticos", "series", "manager", "real-data"],
+  "authProfile": "instrumentosManager",
+  "claims": { "required": ["gd.manager.gestion"] },
+  "steps": [
+    {
+      "id": "instrumento-real-manager",
+      "method": "GET",
+      "path": "/api/instrumentos-archivisticos",
+      "query": { "soloActivos": true },
+      "operation": { "classification": "read", "safe": true, "reason": "Descubre un instrumento real visible para el manager." },
+      "expect": { "statuses": [200], "appResponseSuccess": true, "contract": true, "fields": [{ "path": "data.0.idInstrumento", "exists": true }] },
+      "save": { "idInstrumento": "data.0.idInstrumento" }
+    },
+    {
+      "id": "series-reales-manager",
+      "method": "GET",
+      "path": "/api/instrumentos-archivisticos/{{idInstrumento}}/series",
+      "operation": { "classification": "read", "safe": true, "reason": "Consulta las series reales; el endpoint no recibe areaId." },
+      "expect": { "statuses": [200], "appResponseSuccess": true, "contract": true, "fields": [{ "path": "data.0.idSerie", "exists": true }, { "path": "data.0.codigoSerie", "exists": true }, { "path": "data.0.nombreSerie", "exists": true }, { "path": "data.0.idInstrumento", "exists": true }, { "path": "data.0.seleccionable", "exists": true }] }
+    }
+  ]
+}

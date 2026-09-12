@@ -1,6 +1,9 @@
 using DocuArchi.Api.Controllers.GestorDocumental.InstrumentosArchivisticos;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.GestorDocumental.InstrumentosArchivisticos;
 using MiApp.DTOs.DTOs.Utilidades;
@@ -37,14 +40,17 @@ public sealed class InstrumentoArchivisticoScopeTests
         var current = new Mock<ICurrentUserService>();
         current.Setup(x => x.HasPermission(DocuArchiPermissionsGD.GA_MANAGER_GESTION)).Returns(false);
         current.Setup(x => x.GetClaimValue("scope")).Returns("GLOBAL");
+        current.Setup(x => x.ResolveUsuarioIdOrThrow()).Returns(22);
         var repository = new Mock<IInstrumentoArchivisticoRepository>();
         repository.Setup(x => x.GetActiveOrganigramaAsync("DA")).ReturnsAsync(7);
+        repository.Setup(x => x.GetAuthorizedAreaIdsAsync(22, 7, "DA")).ReturnsAsync([10, 11]);
 
         var result = await new InstrumentoArchivisticoScopePolicy(current.Object, repository.Object).ResolveAsync("DA");
 
         Assert.False(result.EsGlobal);
         Assert.Equal(7, result.IdOrganigrama);
-        Assert.Equal("ORGANIGRAMA", result.ScopeEfectivo);
+        Assert.Equal("AREAS_AUTORIZADAS", result.ScopeEfectivo);
+        Assert.Equal([10, 11], result.AuthorizedAreaIds);
         repository.Verify(x => x.GetActiveOrganigramaAsync("DA"), Times.Once);
     }
 
@@ -169,7 +175,7 @@ public sealed class InstrumentoArchivisticoQueryTests
         service.Setup(x => x.GetByIdAsync(0, "DA", It.IsAny<string>())).ReturnsAsync(response);
         var current = new Mock<ICurrentUserService>();
         current.Setup(x => x.ResolveAliasOrThrow()).Returns("DA");
-        var controller = new InstrumentosArchivisticosController(service.Object, current.Object)
+        var controller = new InstrumentosArchivisticosController(service.Object, current.Object, Mock.Of<ILogger<InstrumentosArchivisticosController>>())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
         };
@@ -178,6 +184,228 @@ public sealed class InstrumentoArchivisticoQueryTests
 
         var objectResult = Assert.IsType<ObjectResult>(result.Result);
         Assert.Equal(StatusCodes.Status400BadRequest, objectResult.StatusCode);
+    }
+
+    [Fact]
+    public async Task ListSeriesAsync_Manager_RetornaTodasLasAreas_YMapeaContrato()
+    {
+        var repository = new Mock<IInstrumentoArchivisticoRepository>();
+        repository.Setup(x => x.GetByIdAsync(5, "DA")).ReturnsAsync(Row(5, 1, 7, 1));
+        repository.Setup(x => x.ListSeriesAsync(5, null, "DA")).ReturnsAsync(
+        [
+            SeriesRow(1, 10, 5, 100, 1),
+            SeriesRow(2, 20, 5, 200, 0)
+        ]);
+        var policy = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        policy.Setup(x => x.ResolveAsync("DA")).ReturnsAsync(new InstrumentoArchivisticoScope(true, null, "GLOBAL"));
+
+        var response = await new InstrumentoArchivisticoQueryService(repository.Object, policy.Object)
+            .ListSeriesAsync(5, "DA", "req-series-manager");
+
+        Assert.True(response.success);
+        Assert.Equal([100, 200], response.data.Select(x => x.IdArea));
+        Assert.Equal(["10", "20"], response.data.Select(x => x.CodigoSerie));
+        Assert.Equal([true, false], response.data.Select(x => x.Seleccionable));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public async Task ListSeriesAsync_Restringido_AplicaMismasAreasATrdYTvd(int tipoInstrumento)
+    {
+        var areas = new[] { 10, 11 };
+        var repository = new Mock<IInstrumentoArchivisticoRepository>();
+        repository.Setup(x => x.GetByIdAsync(5, "DA")).ReturnsAsync(Row(5, tipoInstrumento, 7, 1));
+        repository.Setup(x => x.ListSeriesAsync(5, areas, "DA")).ReturnsAsync([SeriesRow(1, 7, 5, 10, 1)]);
+        var policy = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        policy.Setup(x => x.ResolveAsync("DA")).ReturnsAsync(new InstrumentoArchivisticoScope(false, 7, "AREAS_AUTORIZADAS", areas));
+
+        var response = await new InstrumentoArchivisticoQueryService(repository.Object, policy.Object)
+            .ListSeriesAsync(5, "DA", $"req-{tipoInstrumento}");
+
+        Assert.True(response.success);
+        Assert.Single(response.data);
+        repository.Verify(x => x.ListSeriesAsync(5, areas, "DA"), Times.Once);
+    }
+
+    [Fact]
+    public async Task Repository_ListSeries_UsaInstrumentoYAreasComoParametros()
+    {
+        QueryOptions? captured = null;
+        var engine = new Mock<IDapperCrudEngine>();
+        engine.Setup(x => x.GetAllAsync<InstrumentoArchivisticoSerieRow>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(value => captured = value)
+            .ReturnsAsync(new QueryResult<InstrumentoArchivisticoSerieRow> { Success = true, Data = [] });
+
+        await new InstrumentoArchivisticoRepository(engine.Object).ListSeriesAsync(5, [10, 11], "DA");
+
+        Assert.NotNull(captured);
+        Assert.Equal(5, captured.Filters["Ra_registro_instrumento_archivistico_id_instrumento"]);
+        Assert.Equal([10, 11], Assert.IsType<int[]>(captured.RawParameters["AuthorizedAreaIds"]));
+        Assert.Contains("IN @AuthorizedAreaIds", Assert.Single(captured.RawConditions));
+    }
+
+    [Fact]
+    public void ListSeries_ContratoNoAceptaAreaId()
+    {
+        var method = typeof(InstrumentosArchivisticosController).GetMethod(nameof(InstrumentosArchivisticosController.ListSeries));
+        Assert.NotNull(method);
+        var parameter = Assert.Single(method!.GetParameters());
+        Assert.Equal("idInstrumento", parameter.Name);
+        Assert.Equal(typeof(int), parameter.ParameterType);
+        var serviceMethod = typeof(IInstrumentoArchivisticoQueryService).GetMethod(nameof(IInstrumentoArchivisticoQueryService.ListSeriesAsync));
+        Assert.NotNull(serviceMethod);
+        Assert.DoesNotContain(serviceMethod!.GetParameters(), x => string.Equals(x.Name, "areaId", StringComparison.OrdinalIgnoreCase));
+
+        var dtoProperties = typeof(InstrumentoArchivisticoSerieDto).GetProperties().ToDictionary(x => x.Name, x => x.PropertyType);
+        Assert.Equal(typeof(int), dtoProperties[nameof(InstrumentoArchivisticoSerieDto.IdSerie)]);
+        Assert.Equal(typeof(string), dtoProperties[nameof(InstrumentoArchivisticoSerieDto.CodigoSerie)]);
+        Assert.Equal(typeof(string), dtoProperties[nameof(InstrumentoArchivisticoSerieDto.NombreSerie)]);
+        Assert.Equal(typeof(int), dtoProperties[nameof(InstrumentoArchivisticoSerieDto.IdInstrumento)]);
+        Assert.Equal(typeof(int?), dtoProperties[nameof(InstrumentoArchivisticoSerieDto.IdArea)]);
+        Assert.Equal(typeof(bool), dtoProperties[nameof(InstrumentoArchivisticoSerieDto.Seleccionable)]);
+    }
+
+    [Fact]
+    public async Task Repository_AreasAutorizadas_UnePrincipalYAdicionales_DeduplicaYLimitaOrganigrama()
+    {
+        var engine = new Mock<IDapperCrudEngine>();
+        engine.SetupSequence(x => x.GetAllAsync<UserAreaRow>(It.IsAny<QueryOptions>()))
+            .ReturnsAsync(new QueryResult<UserAreaRow> { Success = true, Data = [new() { IdArea = 10 }] })
+            .ReturnsAsync(new QueryResult<UserAreaRow> { Success = true, Data = [new() { IdArea = 10 }, new() { IdArea = 11 }, new() { IdArea = 99 }] })
+            .ReturnsAsync(new QueryResult<UserAreaRow> { Success = true, Data = [new() { IdArea = 10 }, new() { IdArea = 11 }] });
+
+        var result = await new InstrumentoArchivisticoRepository(engine.Object)
+            .GetAuthorizedAreaIdsAsync(22, 7, "DA");
+
+        Assert.Equal([10, 11], result);
+    }
+
+    [Fact]
+    public async Task Repository_ListSeries_Manager_NoAgregaFiltroDeArea()
+    {
+        QueryOptions? captured = null;
+        var engine = new Mock<IDapperCrudEngine>();
+        engine.Setup(x => x.GetAllAsync<InstrumentoArchivisticoSerieRow>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(x => captured = x)
+            .ReturnsAsync(new QueryResult<InstrumentoArchivisticoSerieRow> { Success = true, Data = [] });
+
+        await new InstrumentoArchivisticoRepository(engine.Object).ListSeriesAsync(5, null, "DA");
+
+        Assert.NotNull(captured);
+        Assert.Empty(captured.RawConditions);
+        Assert.Empty(captured.RawParameters);
+    }
+
+    [Fact]
+    public async Task ListSeriesAsync_IdInvalido_NoConsultaDependencias()
+    {
+        var repository = new Mock<IInstrumentoArchivisticoRepository>(MockBehavior.Strict);
+        var policy = new Mock<IInstrumentoArchivisticoScopePolicy>(MockBehavior.Strict);
+
+        var response = await new InstrumentoArchivisticoQueryService(repository.Object, policy.Object)
+            .ListSeriesAsync(0, "DA", "req-invalid-series");
+
+        Assert.False(response.success);
+        Assert.Equal(InstrumentoArchivisticoErrorCatalog.IdInvalid, Assert.IsType<AppError>(Assert.Single(response.errors!)).Code);
+        repository.VerifyNoOtherCalls();
+        policy.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task ListSeriesAsync_InstrumentoFueraDelOrganigrama_Retorna404()
+    {
+        var repository = new Mock<IInstrumentoArchivisticoRepository>();
+        repository.Setup(x => x.GetByIdAsync(5, "DA")).ReturnsAsync(Row(5, 1, 8, 1));
+        var policy = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        policy.Setup(x => x.ResolveAsync("DA")).ReturnsAsync(new InstrumentoArchivisticoScope(false, 7, "AREAS_AUTORIZADAS", [10]));
+
+        var response = await new InstrumentoArchivisticoQueryService(repository.Object, policy.Object)
+            .ListSeriesAsync(5, "DA", "req-outside");
+
+        Assert.False(response.success);
+        Assert.Equal(InstrumentoArchivisticoErrorCatalog.NotFound, Assert.IsType<AppError>(Assert.Single(response.errors!)).Code);
+        repository.Verify(x => x.ListSeriesAsync(It.IsAny<int>(), It.IsAny<IReadOnlyCollection<int>?>(), It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ListSeriesAsync_AutorizadoSinCoincidencias_RetornaListaVacia()
+    {
+        var repository = new Mock<IInstrumentoArchivisticoRepository>();
+        repository.Setup(x => x.GetByIdAsync(5, "DA")).ReturnsAsync(Row(5, 2, 7, 1));
+        repository.Setup(x => x.ListSeriesAsync(5, It.IsAny<IReadOnlyCollection<int>>(), "DA")).ReturnsAsync([]);
+        var policy = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        policy.Setup(x => x.ResolveAsync("DA")).ReturnsAsync(new InstrumentoArchivisticoScope(false, 7, "AREAS_AUTORIZADAS", [10]));
+
+        var response = await new InstrumentoArchivisticoQueryService(repository.Object, policy.Object)
+            .ListSeriesAsync(5, "DA", "req-empty");
+
+        Assert.True(response.success);
+        Assert.Empty(response.data);
+    }
+
+    [Fact]
+    public async Task ListSeriesAsync_ErrorRepository_NoExponeDetalleTecnico()
+    {
+        var repository = new Mock<IInstrumentoArchivisticoRepository>();
+        repository.Setup(x => x.GetByIdAsync(5, "DA")).ReturnsAsync(Row(5, 1, 7, 1));
+        repository.Setup(x => x.ListSeriesAsync(5, null, "DA"))
+            .ThrowsAsync(new InvalidOperationException("SELECT password=secret C:\\private\\series.sql at Demo.Run()"));
+        var policy = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        policy.Setup(x => x.ResolveAsync("DA")).ReturnsAsync(new InstrumentoArchivisticoScope(true, null, "GLOBAL"));
+
+        var response = await new InstrumentoArchivisticoQueryService(repository.Object, policy.Object)
+            .ListSeriesAsync(5, "DA", "req-safe-series");
+        var json = System.Text.Json.JsonSerializer.Serialize(response);
+
+        Assert.False(response.success);
+        Assert.Contains(InstrumentoArchivisticoErrorCatalog.SeriesListFailed, json);
+        Assert.DoesNotContain("secret", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("SELECT", json, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void DependencyInjection_RegistraGrafoDeInstrumentos()
+    {
+        var services = new ServiceCollection();
+        services.AddInstrumentosArchivisticos(new ConfigurationBuilder().Build());
+
+        Assert.Contains(services, x => x.ServiceType == typeof(IInstrumentoArchivisticoRepository) && x.ImplementationType == typeof(InstrumentoArchivisticoRepository));
+        Assert.Contains(services, x => x.ServiceType == typeof(IInstrumentoArchivisticoScopePolicy) && x.ImplementationType == typeof(InstrumentoArchivisticoScopePolicy));
+        Assert.Contains(services, x => x.ServiceType == typeof(IInstrumentoArchivisticoQueryService) && x.ImplementationType == typeof(InstrumentoArchivisticoQueryService));
+    }
+
+    [Fact]
+    public async Task ListSeries_ObservabilidadIncluyeCamposPermitidosSinSecretos()
+    {
+        var service = new Mock<IInstrumentoArchivisticoQueryService>();
+        service.Setup(x => x.ListSeriesAsync(9, "DA", "req-observe")).ReturnsAsync(new AppResponses<IReadOnlyList<InstrumentoArchivisticoSerieDto>>
+        {
+            success = true, message = "OK", data = [], errors = [], meta = new AppMeta { Status = "success", RequestId = "req-observe" }
+        });
+        var current = new Mock<ICurrentUserService>();
+        current.Setup(x => x.ResolveAliasOrThrow()).Returns("DA");
+        current.Setup(x => x.ResolveUsuarioIdOrThrow()).Returns(136);
+        var logger = new Mock<ILogger<InstrumentosArchivisticosController>>();
+        var controller = new InstrumentosArchivisticosController(service.Object, current.Object, logger.Object)
+        {
+            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { TraceIdentifier = "req-observe" } }
+        };
+
+        await controller.ListSeries(9);
+
+        logger.Verify(x => x.Log(
+            LogLevel.Information,
+            It.IsAny<EventId>(),
+            It.Is<It.IsAnyType>((state, _) =>
+                state.ToString()!.Contains("req-observe") &&
+                state.ToString()!.Contains("136") &&
+                state.ToString()!.Contains("completed") &&
+                state.ToString()!.Contains("NONE") &&
+                !state.ToString()!.Contains("DA") &&
+                !state.ToString()!.Contains("password", StringComparison.OrdinalIgnoreCase)),
+            It.IsAny<Exception?>(),
+            It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
     }
 
     private static InstrumentoArchivisticoQueryService BuildService()
@@ -195,5 +423,15 @@ public sealed class InstrumentoArchivisticoQueryTests
         IdOrganigrama = organigrama,
         EstadoInstrumento = active,
         Descripcion = "Descripción"
+    };
+
+    private static InstrumentoArchivisticoSerieRow SeriesRow(int id, int code, int instrument, int area, int active) => new()
+    {
+        IdSerie = id,
+        ConsecutivoSerie = code,
+        NombreSerie = $"Serie {id}",
+        IdInstrumento = instrument,
+        IdArea = area,
+        EstadoPublicoSerie = active
     };
 }
