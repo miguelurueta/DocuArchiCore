@@ -12,7 +12,7 @@ Use this template at the start of each Jira ticket (`SCRUM-397`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint y composición DI | done | fast-forward `d736bf2` | pending | merged |
+| DocuArchi.Api | yes | implementation_required | endpoint y composición DI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/218 | pending | merged |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/598 | pending | merged |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
