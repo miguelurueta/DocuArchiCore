@@ -180,6 +180,7 @@ Endpoint de ciclos, DTO, service, repository, pruebas individualizadas y documen
 - **D-08 — Datos.** Las consultas usan `QueryOptions` y parámetros. El repository proyecta filas internas y el servicio construye el DTO público.
 - **D-09 — Pruebas focales.** Habrá tests unitarios, repository, contrato HTTP/JSON, arquitectura, DI y sanitización con filtro `InstrumentoArchivisticoCiclo`.
 - **D-10 — E2E real obligatoria.** El runner levanta una API integrada aislada, autentica un usuario real, descubre instrumentos reales TRD y TVD, obtiene el tipo desde MySQL, compara respuesta completa con `ra_de_tipos_ciclos_archivo`, valida vacío y 400/401/404, y emite un contrato JSON sin secretos. Si falta TRD, TVD o cualquier precondición declarada obligatoria, la prueba falla o queda bloqueada; nunca aprueba por omisión.
+- **D-11 — Diagrama técnico como entregable ejecutable.** La documentación incluirá un esquema de texto con cajas, flechas y decisiones para el recorrido Cliente → Controller → Service → Repository → Respuesta. La versión final identificará únicamente clases, interfaces, métodos, parámetros, retornos, validaciones, seguridad, filtros, bifurcaciones y códigos HTTP presentes en el código terminado. Cada símbolo tendrá trazabilidad a archivo y firma, y la prueba documental estructural impedirá aprobar referencias inexistentes o desactualizadas.
 
 ## Approach
 

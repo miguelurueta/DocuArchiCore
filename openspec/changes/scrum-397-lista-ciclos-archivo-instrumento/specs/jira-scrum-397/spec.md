@@ -97,3 +97,18 @@ El cambio MUST ejecutar una prueba E2E contra una API integrada y una base MySQL
 #### Scenario: Evidencia segura
 - **WHEN** termina la E2E
 - **THEN** genera un contrato JSON con fixture, consultas y resultados reales, sin credenciales ni cadenas de conexión
+
+### Requirement: RQ-11 — Esquema técnico trazable al código
+El cambio MUST entregar un esquema técnico legible con cajas, flechas y decisiones que represente Cliente → Controller → Service → Repository → Respuesta y MUST actualizarlo después de terminar la implementación.
+
+#### Scenario: Contenido del flujo
+- **WHEN** se revisa el esquema final
+- **THEN** cada bloque indica clases e interfaces implementadas, métodos exactos, parámetros y tipos, retornos, validaciones, reglas, seguridad, filtros y resultados
+
+#### Scenario: Alternativas y errores
+- **WHEN** el código contiene decisiones por rol, tipo, existencia, datos o error
+- **THEN** el esquema representa cada rama implementada y su código HTTP sin agregar ramas conceptuales
+
+#### Scenario: Correspondencia estructural
+- **WHEN** se ejecuta la prueba automática de documentación
+- **THEN** falla si falta el diagrama o si una clase, interfaz, método, pertenencia, parámetro o retorno no coincide con los metadatos compilados
