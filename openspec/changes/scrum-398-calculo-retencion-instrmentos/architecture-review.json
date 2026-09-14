@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-398-calculo-retencion-instrmentos",
+  "issueKey": "SCRUM-398",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-14T17:25:33Z",
+  "reviewedBy": "Codex",
+  "commitSha": "2e2ba55c196eb00a44b4c4c467eb3754fadb960a",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-398-instrumentos-calculo-retencion/Evidencias/e2e-real-payload.json: passed; TRD, TVD con subserie, configuración ausente y errores 400/401/404 validados contra API y MySQL reales.",
+  "summary": {
+    "architecture": "Controller autorizado delega en IInstrumentoArchivisticoRetencionService; el servicio reutilizable calcula desde la fecha base normalizada y configuración persistida; repository usa IDapperCrudEngine con QueryOptions parametrizados.",
+    "scope": "Cambios funcionales en DocuArchi.Api, MiApp.Services, MiApp.Repository y MiApp.DTOs; documentación, pruebas documentales y E2E en DocuArchiCore; sin cambios de lógica en MiApp.Models.",
+    "security": "No se exige GA_MANAGER_GESTION. El alias y la identidad se resuelven en backend, la API requiere JWT y los errores públicos se sanitizan mediante el catálogo y la fábrica existentes.",
+    "validation": "Build completo sin errores; 14/14 pruebas focales y documentales aprobadas; E2E real 1/1 aprobado con datos descubiertos en la base de datos.",
+    "documentation": "Los diagramas, casos de uso, inventario y contratos se contrastaron con el código. Una prueba por reflexión valida existencia, pertenencia y firmas exactas de los símbolos documentados."
+  },
+  "checks": [
+    { "name": "layering", "status": "passed", "evidence": "InstrumentosArchivisticosController.GetRetention -> IInstrumentoArchivisticoRetencionService.CalculateAsync -> IInstrumentoArchivisticoRetencionRepository." },
+    { "name": "database_access", "status": "passed", "evidence": "El repositorio usa DapperCrudEngine y QueryOptions con valores parametrizados; no concatena SQL ni recibe alias del cliente." },
+    { "name": "security", "status": "passed", "evidence": "Endpoint protegido con Authorize; no depende de GA_MANAGER_GESTION; el servicio conserva una entrada reutilizable independiente del transporte HTTP." },
+    { "name": "error_contract", "status": "passed", "evidence": "Validaciones y errores 400, 401, 404, 422 y 500 están catalogados, sanitizados y documentados conforme a la implementación." },
+    { "name": "dependency_injection", "status": "passed", "evidence": "La composición de AddInstrumentosArchivisticos registra controller collaborators, servicio y repositorio; existe prueba focal de resolución DI." },
+    { "name": "documentation_contract", "status": "passed", "evidence": "4/4 pruebas documentales validan inventario requerido, sintaxis Mermaid y símbolos/firmas mediante metadatos de reflexión." },
+    { "name": "automated_tests", "status": "passed", "evidence": "14/14 pruebas focales y documentales, 0 fallidas y 0 omitidas." },
+    { "name": "full_solution_build", "status": "passed", "evidence": "dotnet build DocuArchiCore.sln --no-restore: 0 errores y 9 advertencias." },
+    { "name": "live_e2e", "status": "passed", "evidence": "2026-09-14T16:06:59.848Z; 1/1 suite aprobada en 43.8 s contra API y MySQL reales con TRD instrumento 3 y TVD instrumento 5." }
+  ],
+  "findings": [],
+  "residualRisk": [
+    "La ruta histórica api/instrumentos-archivisticos conserva su clasificación transversal existente en Swagger por compatibilidad.",
+    "El consumidor interno desde creación de expediente no forma parte de SCRUM-398; queda disponible el servicio reutilizable, pero su integración debe implementarse en el caso de uso correspondiente.",
+    "La prueba automática de documentación acredita existencia y correspondencia estructural, pero no demuestra por sí sola fidelidad conductual completa ni cobertura absoluta de casos de uso.",
+    "El build conserva 9 advertencias no bloqueantes que no fueron introducidas ni corregidas dentro del alcance permitido."
+  ]
+}
