@@ -64,5 +64,5 @@ Trazabilidad de esta sección: `D-01` = enfoque end-to-end definido en `design.m
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. Publicación docs_only completada; satélites diferidos como traceability_only. <!-- opsxj:post-publish -->
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. Registrados en la documentación técnica final y architecture-review.json. <!-- opsxj:post-publish -->
