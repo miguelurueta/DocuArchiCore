@@ -156,7 +156,8 @@ PR Plan:
 |---|---|---|---|---|---|
 | 1 | MiApp.Services | compatible | focal_tests | none | Núcleo compartido y política operacional con regresión CONSULTA |
 | 2 | DocuArchi.Api | compatible | build_and_contract | MiApp.Services | Controller separado, DI modular y contrato HTTP |
-| 3 | DocuArchiCore.react | compatible | unit_and_e2e_ui | DocuArchi.Api | Datasource por intención y consumidores clasificados |
-| 4 | DocuArchiCore | integration | full_reconstruct_and_e2e | MiApp.Services, DocuArchi.Api, DocuArchiCore.react | API live y UI live, documentación y revisión arquitectónica |
+| 3 | DocuArchiCore | integration | full_reconstruct_and_e2e_api | MiApp.Services, DocuArchi.Api | API live, documentación y revisión arquitectónica |
 
 Repositorios reutilizados sin cambio previsto: `MiApp.Repository`, `MiApp.DTOs` y `MiApp.Models`. Si la implementación exige modificar alguno, el plan debe actualizarse antes de escribir código.
+
+`DocuArchiCore.react` queda expresamente fuera del alcance por decisión del usuario. No se crearán ramas, commits, PRs, archivos ni cambios de configuración en ese repositorio. La documentación backend conservará únicamente el contrato necesario para una integración frontend posterior.

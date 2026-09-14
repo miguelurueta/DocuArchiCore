@@ -1,22 +1,22 @@
 ## 1. Discovery
 
 - [x] 1.1 Revisar el issue Jira SCRUM-405 y confirmar alcance. API operacional separada, regresión CONSULTA, frontend y E2E real.
-- [x] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones. Impacto previsto: Services, API, React y Core; Repository/DTOs/Models se reutilizan.
+- [x] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones. Impacto previsto: Services, API y Core; React queda excluido por decisión del usuario; Repository/DTOs/Models se reutilizan.
 - [x] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo. No aplica inicialmente: no se crea tabla ni modelo persistente.
 
 ## 2. Validacion Arquitectonica Inicial
 
 - [x] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [x] 2.2 Confirmar repos impactados y responsabilidad por repo. Services: política/núcleo; API: frontera/DI; React: datasource/consumidores; Core: pruebas/E2E/docs.
+- [x] 2.2 Confirmar repos impactados y responsabilidad por repo. Services: política/núcleo; API: frontera/DI; Core: pruebas/E2E/docs. React no se modifica.
 - [x] 2.3 Confirmar rutas destino antes de crear archivos. Se usarán las rutas canónicas del módulo ListaDocumentosRadicados y la carpeta documental SCRUM-405.
 - [x] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end. API nueva y proceso end-to-end compatible.
 - [x] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/. Ruta confirmada: `Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/`.
 
 ## 3. Especificacion
 
-- [ ] 3.1 Completar specs/jira-scrum-405/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Completar specs/jira-scrum-405/spec.md con requisitos finales.
+- [x] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
+- [x] 3.3 Verificar escenarios testables por requisito.
 
 ## 4. Implementacion Por Repo
 
