@@ -16,9 +16,9 @@ Use this template at the start of each Jira ticket (`SCRUM-398`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato publico de retencion | pending | pending | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/164 | pending | in_review |
 | MiApp.Services | yes | implementation_required | caso de uso reutilizable, reglas y errores | pending | pending | pending | todo |
-| MiApp.Repository | yes | implementation_required | lectura parametrizada de configuracion TRD/TVD | pending | pending | pending | todo |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/175 | pending | in_review |
 | MiApp.Models | no | no_code_change | no requiere entidad persistente nueva | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
