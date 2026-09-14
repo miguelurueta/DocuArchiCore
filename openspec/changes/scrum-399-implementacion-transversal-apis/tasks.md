@@ -30,10 +30,18 @@
 
 ## 5. Documentacion Tecnica
 
+Trazabilidad adicional: `D-02` = la documentación se reconcilia después de implementar y toma el código final como única fuente técnica; `RQ-04` = requisito explícito de entregar un flujo completo Cliente → Controller → Service → Repository → Respuesta, con decisiones, seguridad y errores reales.
+
 - [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
 - [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
 - [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
 - [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [ ] 5.5 [S] Delimitar los repositorios y módulos implementados que respaldan el flujo técnico. Área/archivos: código final en `DocuArchi.Api/`, `MiApp.Services/`, `MiApp.Repository/`, `MiApp.DTOs/` y documentación SCRUM-399. Origen: D-02, RQ-04. Verificación: el documento enumera únicamente repositorios y rutas inspeccionados y marca expresamente cualquier elemento que no pueda verificarse.
+- [ ] 5.6 [M] Crear el diagrama textual detallado Cliente → Controller → Service → Repository → Respuesta con cajas, flechas y decisiones. Área/archivos: `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-399-instrumentos-calculo-retencion/03-Flujo-Tecnico-Detallado.md`. Origen: D-02, RQ-04. Verificación: cada bloque contiene nombres exactos de clases y métodos implementados, parámetros con tipos, retornos, validaciones, reglas de negocio, seguridad, filtros y resultados obtenidos directamente del código final.
+- [ ] 5.7 [M] Representar todos los caminos alternativos implementados en el diagrama. Área/archivos: `03-Flujo-Tecnico-Detallado.md`. Origen: D-02, RQ-04. Verificación: el flujo muestra bifurcaciones TRD/TVD, presencia o ausencia de subserie/configuración, autenticación/autorización efectiva y cada salida de error con su HTTP y código funcional real; no incluye decisiones propuestas o no implementadas.
+- [ ] 5.8 [S] Incorporar trazabilidad verificable entre cada bloque del diagrama y el código fuente. Área/archivos: `03-Flujo-Tecnico-Detallado.md`, inventario técnico SCRUM-399. Origen: D-02, RQ-04. Verificación: controller, servicios, repositorios, DTOs y métodos referencian repositorio y ruta relativa reales, y cada método pertenece a la clase o interfaz indicada.
+- [ ] 5.9 [S] Reconciliar el diagrama después de finalizar código, pruebas y composición DI. Área/archivos: documentación técnica SCRUM-399 y diff final multirrepositorio. Origen: D-02, RQ-04. Verificación: una revisión contra el commit funcional final elimina nombres provisionales, confirma firmas/retornos y registra inconsistencias o pendientes sin declarar cobertura no comprobada.
+- [ ] 5.10 [M] Validar automáticamente las referencias estructurales del diagrama reutilizando la infraestructura documental existente. Área/archivos: `Diagramas/`, contrato documental y `tests/TramiteDiasVencimiento.Tests/`. Origen: D-02, RQ-04. Verificación: la prueba falla ante diagrama requerido ausente, sintaxis inválida, clase/método/DTO inexistente, propietario incorrecto o firma discordante, y pasa contra el código compilado final.
 
 ## 6. Pruebas
 
