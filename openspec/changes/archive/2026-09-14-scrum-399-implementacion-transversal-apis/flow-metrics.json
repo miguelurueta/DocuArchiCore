@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "ea816afe41e1419ab6c5dfea91394f6e",
+    "issueKey":  "SCRUM-399",
+    "changeName":  "scrum-399-implementacion-transversal-apis",
+    "capturedAtUtc":  "2026-09-14T21:18:51.7091358Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-09-14T19:33:04.5590297Z",
+                                    "completedAtUtc":  "2026-09-14T21:18:51.7091358Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-09-14T19:33:04.5590297Z",
+                                       "completedAtUtc":  "2026-09-14T21:18:51.7091358Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-09-14T21:18:51.7091358Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-09-14T21:18:51.7091358Z",
+                                    "completedAtUtc":  "2026-09-14T21:18:51.7091358Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-09-14T21:18:08.3094315Z",
+                                   "completedAtUtc":  "2026-09-14T21:18:51.7091358Z",
+                                   "durationMs":  43400,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
