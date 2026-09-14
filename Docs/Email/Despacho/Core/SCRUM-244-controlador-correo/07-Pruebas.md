@@ -11,3 +11,5 @@
 
 ## Evidencia
 La evidencia de comandos se conserva en los logs de la ejecucion y el inventario E2E. Las pruebas focales usan interfaces simuladas; no prueban broker ni entrega de correo.
+
+Se levantó temporalmente DocuArchi.Api en http://localhost:5022 y se envió una solicitud sintética a POST /api/correo/enviar con X-Request-Id. Swagger expuso la ruta y el endpoint respondió 401 Unauthorized, confirmando en vivo el enrutamiento y el requisito de autenticación. No se validó el flujo autenticado hasta persistencia porque no hay credenciales ni dependencias autorizadas para un entorno E2E.
