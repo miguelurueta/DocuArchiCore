@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "validation:evidence", "archive", "orchestrate:archive", "jira-done", "doctor", "jira-pending", "prompt-review", "docs-review")]
+    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "validation:evidence", "archive", "orchestrate:archive", "jira-done", "jira-blocked", "jira-review", "doctor", "jira-pending", "prompt-review", "docs-review")]
     [string]$Command,
 
     [Parameter(Position = 1)]
@@ -225,6 +225,12 @@ function Write-CodexAgentHint {
         }
         "jira-done" {
             Write-Output "  - Recomendado: principal. Este comando es operacion de gobierno sobre Jira."
+        }
+        "jira-blocked" {
+            Write-Output "  - Recomendado: principal. Este comando mueve Jira a Bloqueado/Pendiente si la transicion esta disponible."
+        }
+        "jira-review" {
+            Write-Output "  - Recomendado: principal. Este comando mueve Jira a En revisión si la transicion esta disponible."
         }
         "prompt-review" {
             Write-Output "  - Recomendado: principal. Este comando valida texto local del prompt antes de llevarlo a Jira."
@@ -5029,13 +5035,45 @@ function Get-JiraDoneTransition {
     foreach ($t in $Transitions) {
         $toName = [string]$t.to.name
         if (-not $toName) { continue }
-        $normalized = $toName.Trim().ToLowerInvariant()
+        $normalized = ($toName.Trim().ToLowerInvariant().Normalize([Text.NormalizationForm]::FormD) -replace '\p{Mn}', '')
         if ($doneNames -contains $normalized) {
             return $t
         }
     }
 
     return $null
+}
+
+function Get-JiraBlockedTransition {
+    param([array]$Transitions)
+
+    $blockedNames = @("bloqueado", "bloqueada", "blocked", "pendiente", "pending", "por hacer", "to do")
+    foreach ($t in $Transitions) {
+        $toName = [string]$t.to.name
+        if ($toName -and $blockedNames -contains $toName.Trim().ToLowerInvariant()) { return $t }
+    }
+    return $null
+}
+
+function Set-JiraIssueToBlocked {
+    param([string]$IssueKey)
+
+    $ctx = Get-JiraAuthContext
+    $transitionsUri = "$($ctx.baseUrl)/rest/api/3/issue/$IssueKey/transitions"
+    try { $transitionsResponse = Invoke-JiraRestMethod -Method "Get" -Uri $transitionsUri -Headers $ctx.headers -Body "" }
+    catch { throw "Jira transitions query failed for '$IssueKey'. $($_.Exception.Message)" }
+
+    $transitions = @($transitionsResponse.transitions)
+    $blockedTransition = Get-JiraBlockedTransition -Transitions $transitions
+    if (-not $blockedTransition) {
+        $available = $transitions | ForEach-Object { [string]$_.to.name } | Where-Object { $_ } | Sort-Object -Unique
+        throw "No blocked/pending transition found for '$IssueKey'. Available states: $($available -join ', ')"
+    }
+
+    $payload = @{ transition = @{ id = [string]$blockedTransition.id } } | ConvertTo-Json -Depth 5
+    try { Invoke-JiraRestMethod -Method "Post" -Uri $transitionsUri -Headers $ctx.headers -Body $payload | Out-Null }
+    catch { throw "Jira transition to blocked/pending failed for '$IssueKey'. $($_.Exception.Message)" }
+    return [string]$blockedTransition.to.name
 }
 
 function Get-JiraReviewTransition {
@@ -5050,7 +5088,7 @@ function Get-JiraReviewTransition {
     foreach ($t in $Transitions) {
         $toName = [string]$t.to.name
         if (-not $toName) { continue }
-        $normalized = $toName.Trim().ToLowerInvariant()
+        $normalized = ($toName.Trim().ToLowerInvariant().Normalize([Text.NormalizationForm]::FormD) -replace '\p{Mn}', '')
         if ($reviewNames -contains $normalized) {
             return $t
         }
@@ -10107,6 +10145,16 @@ try {
     }
     elseif ($Command -eq "jira-done") {
         Invoke-JiraDone -IssueKey $IssueOrChange
+    }
+    elseif ($Command -eq "jira-blocked") {
+        if ([string]::IsNullOrWhiteSpace($IssueOrChange)) { throw "Issue key is required for jira-blocked." }
+        $newState = Set-JiraIssueToBlocked -IssueKey $IssueOrChange
+        Write-Output "Jira issue $IssueOrChange transitioned to $newState."
+    }
+    elseif ($Command -eq "jira-review") {
+        if ([string]::IsNullOrWhiteSpace($IssueOrChange)) { throw "Issue key is required for jira-review." }
+        $newState = Set-JiraIssueToReview -IssueKey $IssueOrChange
+        Write-Output "Jira issue $IssueOrChange transitioned to $newState."
     }
     elseif ($Command -eq "jira-pending") {
         Invoke-JiraPending -Scope $IssueOrChange
