@@ -1,0 +1,31 @@
+{
+  "executedAtUtc": "2026-09-14T15:54:46.536Z",
+  "status": "passed",
+  "summary": { "passed": 1, "failed": 0, "skipped": 0, "durationMs": 43951 },
+  "trd": {
+    "http": 200,
+    "input": { "idInstrumento": 3, "idSerie": 1, "idSubSerie": null, "fechaBase": "2024-02-29" },
+    "configuration": { "yearsManagement": 1, "yearsCentral": 10 },
+    "output": { "tipoInstrumento": "TRD", "fechaRetencionGestion": "2025-02-28", "fechaRetencionCentral": "2035-02-28", "warnings": [] },
+    "requestId": "scrum398-trd-1789401287233"
+  },
+  "tvd": {
+    "http": 200,
+    "input": { "idInstrumento": 5, "idSerie": 7, "idSubSerie": 12, "fechaBase": "2024-02-29" },
+    "configuration": { "yearsManagement": 0, "yearsCentral": 10 },
+    "output": { "tipoInstrumento": "TVD", "fechaRetencionGestion": null, "fechaRetencionCentral": "2034-02-28", "warnings": [] },
+    "requestId": "scrum398-tvd-1789401287298"
+  },
+  "missingConfiguration": {
+    "http": 200,
+    "input": { "idInstrumento": 3, "idSerie": 2, "fechaBase": "2024-02-29" },
+    "output": { "fechaRetencionGestion": null, "fechaRetencionCentral": null, "warnings": ["INSTRUMENTO_RETENCION_NOT_CONFIGURED"] },
+    "requestId": "scrum398-missing-1789401287310"
+  },
+  "errors": [
+    { "scenario": "invalid-date", "http": 400, "code": "INSTRUMENTO_FECHA_BASE_INVALID", "metaStatus": "invalid_request" },
+    { "scenario": "missing-series", "http": 404, "code": "INSTRUMENTO_SERIE_NOT_FOUND", "metaStatus": "not_found" },
+    { "scenario": "anonymous", "http": 401 }
+  ],
+  "sensitiveMarkers": 0
+}

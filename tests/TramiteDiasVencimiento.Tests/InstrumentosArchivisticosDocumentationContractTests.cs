@@ -22,7 +22,7 @@ public sealed class InstrumentosArchivisticosDocumentationContractTests
             {
                 var path = Path.Combine(contractRoot, relativePath);
                 Assert.True(File.Exists(path), $"{contractRoot}: diagrama ausente: {relativePath}");
-                ValidateMermaid(relativePath, File.ReadAllText(path));
+                ValidateMermaid(relativePath, File.ReadAllText(path), contract.SchemaVersion);
             }
         }
     }
@@ -90,7 +90,7 @@ public sealed class InstrumentosArchivisticosDocumentationContractTests
         Assert.Equal(symbol.Return, Display(matches[0].ReturnType, Nullability.Create(matches[0].ReturnParameter)));
     }
 
-    private static void ValidateMermaid(string file, string text)
+    private static void ValidateMermaid(string file, string text, int schemaVersion)
     {
         var blocks = Regex.Matches(text, "```mermaid\\s*\\r?\\n(?<body>[\\s\\S]*?)```", RegexOptions.IgnoreCase);
         Assert.True(blocks.Count > 0, $"{file}: no contiene bloque Mermaid cerrado");
@@ -103,7 +103,34 @@ public sealed class InstrumentosArchivisticosDocumentationContractTests
             Assert.Contains(lines[0], new[] { "flowchart LR", "sequenceDiagram", "stateDiagram-v2", "classDiagram" });
             if (lines[0] == "sequenceDiagram") ValidateSequence(file, lines.Skip(1));
             if (lines[0] == "classDiagram") ValidateClassDiagram(file, lines.Skip(1));
+            if (schemaVersion >= 2 && lines[0] == "flowchart LR") ValidateFlowchart(file, lines.Skip(1));
+            if (schemaVersion >= 2 && lines[0] == "stateDiagram-v2") ValidateStateDiagram(file, lines.Skip(1));
         }
+    }
+
+    private static void ValidateFlowchart(string file, IEnumerable<string> lines)
+    {
+        var nodes = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var line in lines)
+        {
+            var relation = Regex.Match(line, @"^(\w+)(?:\[[^\]]+\])?\s*-->\s*(\w+)(?:\[[^\]]+\])?$");
+            Assert.True(relation.Success, $"{file}: sintaxis flowchart no reconocida: {line}");
+            nodes.Add(relation.Groups[1].Value);
+            nodes.Add(relation.Groups[2].Value);
+        }
+        Assert.NotEmpty(nodes);
+    }
+
+    private static void ValidateStateDiagram(string file, IEnumerable<string> lines)
+    {
+        var count = 0;
+        foreach (var line in lines)
+        {
+            var transition = Regex.Match(line, @"^(?:\[\*\]|\w+)\s*-->\s*(?:\[\*\]|\w+)(?::\s*.+)?$");
+            Assert.True(transition.Success, $"{file}: transición de estado no reconocida: {line}");
+            count++;
+        }
+        Assert.True(count > 0, $"{file}: el diagrama de estados no contiene transiciones");
     }
 
     private static void ValidateSequence(string file, IEnumerable<string> lines)
