@@ -1,13 +1,13 @@
 {
   "skill": "backend-architecture-review",
   "reviewedAtUtc": "2026-09-14T20:00:00Z",
-  "commitSha": "446e6da2",
+  "commitSha": "59137121",
   "status": "blocked",
   "requiredE2E": true,
-  "e2eEvidence": "Inventario local SCRUM-244 ejecutado; no existe cobertura E2E HTTP especifica en Tools/e2e-agent.",
+  "e2eEvidence": "Prueba E2E HTTP opt-in agregada; prueba viva contra localhost confirmó Swagger y 401 en POST /api/correo/enviar. Falta ejecución autenticada hasta persistencia.",
   "validation": {
     "apiBuild": { "passed": true, "errors": 0, "warnings": 18 },
-    "focalTests": { "passed": 9, "failed": 0, "skipped": 0 },
+    "focalTests": { "passed": 10, "failed": 0, "skipped": 0 },
     "docsReview": { "passed": true, "blockers": 0, "majors": 0 }
   },
   "findings": [
@@ -17,9 +17,9 @@
       "message": "No existe un escenario E2E HTTP ejecutable para POST /api/correo/enviar; la cobertura actual es focal con mocks."
     },
     {
-      "severity": "MAJOR",
-      "code": "SATELLITE_PR_PENDING",
-      "message": "El commit del Controller esta local en DocuArchi.Api; falta publicar y validar la dependencia satelite antes de orchestrate:publish."
+      "severity": "INFO",
+      "code": "SATELLITE_PR_CREATED",
+      "message": "La rama satelite fue publicada y el PR https://github.com/miguelurueta/DocuArchi.Api/pull/220 fue creado; queda pendiente su validacion/merge."
     }
   ]
 }
