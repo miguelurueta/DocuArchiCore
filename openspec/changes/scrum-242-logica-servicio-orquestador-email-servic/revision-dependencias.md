@@ -19,7 +19,7 @@ Las rutas de codigo siguientes son relativas a C:/imagenesda/GestorDocumental/.
 | EMAIL-01 | MiApp.Models/Models/Email/ y MiApp.DTOs/DTOs/Email/ | Existen entidades, solicitud, respuesta y EmailQueueMessageV1. |
 | EMAIL-02 | MiApp.Repository/Repositorio/Email/RepositorioCorreo.Transactions.cs:11 | RegistrarEnvioAtomicoAsync solo inserta Outbox e Idempotencia. No inserta RaEmailEstado. |
 | Motor transaccional | MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Transactions.cs:12 | InsertRelatedAtomicAsync recibe padre/hijo y confirma dos registros; no incorpora el tercer registro requerido. |
-| EMAIL-05 | Confirmacion del usuario y prompt compartido en esta conversacion | Aun no se ha ejecutado. Se conoce el contrato previsto de publicacion, pero no hay implementacion ni mecanismo de recuperacion disponible. |
+| EMAIL-05 / SCRUM-245 | Prompt arquitectonico compartido para el ticket SCRUM-245 | Aun no se ha ejecutado. Se conoce el contrato previsto de publicacion, pero no hay implementacion ni mecanismo de recuperacion disponible. SCRUM-242 queda preparado para consumirlo, pero no puede cerrar su integracion sin ese ticket. |
 | Servicio previo | MiApp.Services/Service/Email/ServicioCorreo.cs | IServicioCorreo/ServicioCorreo registra envio e idempotencia. Preservar su contrato y consumidores. |
 | Composicion | DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs | Existe AddEmailDispatchEngine; extenderlo, sin duplicar registro ni renombrarlo arbitrariamente. |
 | Respuesta | MiApp.DTOs/DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | No declara PartialSuccess. Acordar representacion compatible en EMAIL-01 antes de modificar el contrato publico. |

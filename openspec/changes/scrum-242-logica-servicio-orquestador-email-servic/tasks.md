@@ -60,5 +60,5 @@ Ver revision-dependencias.md y Docs/Email/Despacho/Core/SCRUM-242-servicio-despa
 ## Integracion pendiente
 
 - [x] 6.6 Ejecutar MySQL real: rollback de las tres entidades y concurrencia persistente (43/43 pruebas aprobadas con MySQL 8.0.45 temporal).
-- [ ] 6.7 Integrar EMAIL-05 real, acordar recuperacion post-commit y ejecutar E2E de publicacion/recuperacion.
+- [ ] 6.7 Integrar EMAIL-05 real de SCRUM-245, acordar recuperacion post-commit y ejecutar E2E de publicacion/recuperacion.
 - [x] 7.4 Reconciliar impacto funcional y estrategia PR de Services/Repository/API con el estado de orquestacion antes de publicar.
