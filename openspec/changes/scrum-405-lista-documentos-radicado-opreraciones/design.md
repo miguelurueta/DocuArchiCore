@@ -120,6 +120,15 @@ Diagramas/04-Clases.md Los documentos 02/05 pueden ser índices hacia los canón
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-405-lista-documentos-radicado-opreraciones.
 
+## Documentación Del Flujo Final
+
+- Crear `Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/03-Flujo-Tecnico-Detallado.md` como parte del mismo cambio.
+- Construir el esquema después de contrastar la implementación final, usando cajas, flechas y decisiones para Cliente → Controller → Service → Repository → Respuesta.
+- Cada bloque debe identificar clases, interfaces y métodos exactos; parámetros y retornos; validaciones; seguridad; reglas de negocio; filtros de persistencia y resultados.
+- Representar caminos principales, bifurcaciones por contexto, permiso o condición, alternativas y errores con sus códigos HTTP realmente implementados.
+- Añadir trazabilidad a repositorio y ruta relativa por cada participante. Los elementos no verificados deben declararse como pendientes y no representarse como comportamiento existente.
+- Reconciliar el documento después de código, pruebas, DI y E2E para eliminar nombres provisionales y evitar divergencia entre documentación e implementación.
+
 ## PR Composition Strategy
 
 Strategy: pending

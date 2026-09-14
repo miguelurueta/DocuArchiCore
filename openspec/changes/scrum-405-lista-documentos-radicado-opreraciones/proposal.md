@@ -7,6 +7,7 @@ Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reduci
 - Crear artefactos base del cambio a partir del issue SCRUM-405.
 - Usar summary y description de Jira como contexto inicial de propuesta.
 - Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Entregar y mantener actualizado un esquema técnico detallado del flujo real Cliente → Controller → Service → Repository → Respuesta, con decisiones, seguridad, filtros y salidas HTTP trazables al código final.
 
 ## Capabilities
 

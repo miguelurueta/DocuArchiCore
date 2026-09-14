@@ -34,6 +34,10 @@
 - [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
 - [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
 - [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [ ] 5.5 Delimitar los repositorios, módulos y archivos finales que respaldan la operación y declarar explícitamente cualquier participante no verificable.
+- [ ] 5.6 Crear `Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/03-Flujo-Tecnico-Detallado.md` con el recorrido Cliente → Controller → Service → Repository → Respuesta mediante cajas, flechas y decisiones.
+- [ ] 5.7 Detallar dentro de cada bloque clases/interfaces y métodos exactos, parámetros y retornos tipados, validaciones, seguridad, reglas de negocio, filtros, resultados, bifurcaciones y errores HTTP implementados, incluyendo trazabilidad a las rutas de código.
+- [ ] 5.8 Reconciliar el esquema al finalizar código, DI y pruebas; eliminar símbolos provisionales y comprobar que no inventa comportamientos ni omite decisiones observables.
 
 ## 6. Pruebas
 
