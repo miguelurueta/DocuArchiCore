@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-244",
     "changeName":  "scrum-244-api-rest-controller-email-service",
@@ -6,13 +6,13 @@
     "flowRunId":  "972e17f2d27b4b58a0c827397505be84",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-09-14T18:28:36.1662215Z",
-    "updatedAtUtc":  "2026-09-14T18:28:36.1662215Z",
+    "updatedAtUtc":  "2026-09-14T20:15:38.8668306Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "ControladorCorreo.cs implementado localmente y pruebas focales aprobadas; requiere PR satélite",
                       "dependsOn":  [
 
                                     ],
@@ -20,7 +20,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -37,7 +37,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "DocuArchiCore",
