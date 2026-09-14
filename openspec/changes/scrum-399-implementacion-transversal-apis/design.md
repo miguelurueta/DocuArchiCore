@@ -180,15 +180,15 @@ Endpoint de retencion, DTO, service, rules, repository, pruebas individualizadas
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-399-implementacion-transversal-apis.
+- D-01: reutilizar la implementación y evidencia E2E publicadas por SCRUM-398 mientras el diff funcional permanezca vacío.
+- D-02: tratar el código compilado como fuente de verdad para diagramas, inventario y firmas.
+- Limitar SCRUM-399 a documentación, contrato documental, evidencia y configuración de CI estrictamente necesaria.
+- Aplicar las restricciones de OPSXJ_BACKEND_RULES y la revisión arquitectónica antes de publish.
+- Validar con `openspec validate scrum-399-implementacion-transversal-apis --strict`.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: docs_only
 
 Topology template: none
 
@@ -203,12 +203,12 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: docs_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | documentation | docs_only | none | OpenSpec válido y pruebas documentales aprobadas |
