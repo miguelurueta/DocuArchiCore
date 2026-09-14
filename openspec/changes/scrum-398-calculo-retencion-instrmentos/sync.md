@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-398`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint, correlacion y composicion DI | pending | pending | pending | todo |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | endpoint, correlacion y composicion DI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/219 | pending | merged |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/600 | pending | merged |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/165 | pending | in_review |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/280 | pending | in_review |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/176 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | contrato publico de retencion | done | https://github.com/miguelurueta/MiApp.DTOs/pull/164 | pending | merged |
+| MiApp.Services | yes | implementation_required | caso de uso reutilizable, reglas y errores | done | https://github.com/miguelurueta/MiApp.Services/pull/280 | pending | merged |
+| MiApp.Repository | yes | implementation_required | lectura parametrizada de configuracion TRD/TVD | done | https://github.com/miguelurueta/MiApp.Repository/pull/175 | pending | merged |
 | MiApp.Models | no | no_code_change | no requiere entidad persistente nueva | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
