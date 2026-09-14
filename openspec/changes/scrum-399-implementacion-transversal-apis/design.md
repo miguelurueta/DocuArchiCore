@@ -205,7 +205,7 @@ Allowed values:
 
 Final integration PR: DocuArchiCore
 
-Full reconstruct policy: docs_only
+Full reconstruct policy: not_required
 
 PR Plan:
 
