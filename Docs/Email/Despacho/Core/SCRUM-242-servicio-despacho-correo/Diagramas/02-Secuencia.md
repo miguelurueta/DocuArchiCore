@@ -1,5 +1,12 @@
 # Secuencia
 
+Convencion: `code:` identifica tipos y miembros del codigo compilado; `[externo]` identifica actores o sistemas externos; `<<concepto>>` identifica estados o conceptos sin clase fuente.
+
+<!-- code: repo=MiApp.Services type=MiApp.Services.Service.Email.ServicioDespachoCorreo member=SolicitarEnvioAsync -->
+<!-- code: repo=MiApp.Services type=MiApp.Services.Service.Email.ServicioDespachoCorreo member=ConsultarEstadosAsync -->
+<!-- code: repo=MiApp.Repository type=MiApp.Repository.Repositorio.Email.IRepositorioCorreo member=RegistrarDespachoAtomicoAsync -->
+<!-- code: repo=MiApp.Services type=MiApp.Services.Service.Email.Queue.IServicioColaCorreo member=PublicarAsync -->
+
 ```mermaid
 sequenceDiagram
     participant C as Consumidor

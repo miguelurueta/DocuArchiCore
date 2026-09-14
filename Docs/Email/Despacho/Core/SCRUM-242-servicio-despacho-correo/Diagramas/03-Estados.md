@@ -1,5 +1,10 @@
 # Estados de la solicitud
 
+Convencion: `code:` identifica simbolos del codigo; `<<concepto>>` identifica estados persistidos o resultados conceptuales.
+
+<!-- code: repo=MiApp.Services type=MiApp.Services.Service.Email.ServicioDespachoCorreo member=SolicitarEnvioAsync -->
+<!-- code: repo=MiApp.Repository type=MiApp.Repository.Repositorio.Email.IRepositorioCorreo member=RegistrarDespachoAtomicoAsync -->
+
 Estos estados describen el flujo de la operacion; no agregan valores al catalogo persistente.
 
 ```mermaid

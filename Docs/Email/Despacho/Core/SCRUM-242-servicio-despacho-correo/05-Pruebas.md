@@ -33,3 +33,15 @@ Resultado final: **43 aprobadas, 0 fallidas, 0 omitidas**. El lanzador creo una 
 El test real verifica rollback cuando falla el tercer INSERT, reintento correcto tras retirar el fallo y ocho escrituras concurrentes con una sola ganadora. Incluye regresion del servicio legado, restricciones de catalogos y unicidad persistente. Evidencia: [Evidencias/email-mysql.trx](Evidencias/email-mysql.trx). La omision por Docker registrada arriba describe la ejecucion anterior, ya superada mediante esta alternativa.
 
 Validacion OpenSpec estricta aprobada despues de concretar la secuencia de PR. La integracion real con broker/recuperacion continua pendiente de EMAIL-05.
+
+## Validacion automatica de documentacion
+
+Comando ejecutado:
+
+```powershell
+dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter FullyQualifiedName~DocumentationDiagramsContractTests --verbosity quiet
+```
+
+Resultado: 1 aprobada, 0 fallidas, 0 omitidas. La prueba exige los cuatro diagramas, verifica bloques Mermaid basicos y resuelve referencias `code:` contra metadatos compilados, incluyendo pertenencia del metodo y firma canonica.
+
+Esta prueba valida existencia y correspondencia estructural. No demuestra por si sola fidelidad completa del comportamiento ni cobertura total de casos de uso. Los componentes externos pendientes de EMAIL-05/SCRUM-245 no son afirmados como implementados.
