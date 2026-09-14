@@ -1,0 +1,24 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-09-14T20:00:00Z",
+  "status": "blocked",
+  "requiredE2E": true,
+  "e2eEvidence": "Inventario local SCRUM-244 ejecutado; no existe cobertura E2E HTTP especifica en Tools/e2e-agent.",
+  "validation": {
+    "apiBuild": { "passed": true, "errors": 0, "warnings": 18 },
+    "focalTests": { "passed": 9, "failed": 0, "skipped": 0 },
+    "docsReview": { "passed": true, "blockers": 0, "majors": 0 }
+  },
+  "findings": [
+    {
+      "severity": "BLOCKER",
+      "code": "E2E_HTTP_COVERAGE_PENDING",
+      "message": "No existe un escenario E2E HTTP ejecutable para POST /api/correo/enviar; la cobertura actual es focal con mocks."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "SATELLITE_PR_PENDING",
+      "message": "El commit del Controller esta local en DocuArchi.Api; falta publicar y validar la dependencia satelite antes de orchestrate:publish."
+    }
+  ]
+}
