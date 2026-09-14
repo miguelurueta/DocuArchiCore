@@ -131,7 +131,7 @@ Diagramas/04-Clases.md Los documentos 02/05 pueden ser índices hacia los canón
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -146,12 +146,17 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: required
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Services | compatible | focal_tests | none | Núcleo compartido y política operacional con regresión CONSULTA |
+| 2 | DocuArchi.Api | compatible | build_and_contract | MiApp.Services | Controller separado, DI modular y contrato HTTP |
+| 3 | DocuArchiCore.react | compatible | unit_and_e2e_ui | DocuArchi.Api | Datasource por intención y consumidores clasificados |
+| 4 | DocuArchiCore | integration | full_reconstruct_and_e2e | MiApp.Services, DocuArchi.Api, DocuArchiCore.react | API live y UI live, documentación y revisión arquitectónica |
+
+Repositorios reutilizados sin cambio previsto: `MiApp.Repository`, `MiApp.DTOs` y `MiApp.Models`. Si la implementación exige modificar alguno, el plan debe actualizarse antes de escribir código.
