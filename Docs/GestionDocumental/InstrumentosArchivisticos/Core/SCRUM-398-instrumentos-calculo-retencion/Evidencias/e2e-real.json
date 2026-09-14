@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "executedAtUtc": "2026-09-14T15:45:50.110Z",
+  "status": "passed",
+  "baseUrl": "http://localhost:5004",
+  "fechaBase": "2024-02-29",
+  "testSummary": { "passed": 1, "failed": 0, "skipped": 0, "durationMs": 45124 },
+  "scenarios": [
+    { "name": "TRD", "statusCode": 200, "requestId": "scrum398-trd-1789400752188", "durationMs": 66 },
+    { "name": "TVD", "statusCode": 200, "requestId": "scrum398-tvd-1789400752255", "durationMs": 12 },
+    { "name": "missing-configuration", "statusCode": 200, "requestId": "scrum398-missing-1789400752267", "durationMs": 11 },
+    { "name": "invalid-date", "statusCode": 400, "code": "INSTRUMENTO_FECHA_BASE_INVALID", "metaStatus": "invalid_request", "requestId": "scrum398-invalid-1789400752278", "durationMs": 5 },
+    { "name": "missing-series", "statusCode": 404, "code": "INSTRUMENTO_SERIE_NOT_FOUND", "metaStatus": "not_found", "requestId": "scrum398-absent-1789400752283", "durationMs": 5 },
+    { "name": "anonymous", "statusCode": 401, "requestId": null, "durationMs": 3 }
+  ],
+  "sensitiveMarkers": 0
+}

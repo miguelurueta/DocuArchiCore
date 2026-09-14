@@ -9,6 +9,7 @@
 - openspec/context/multi-repo-context.md
 - openspec/context/OPSXJ_BACKEND_RULES.md
 - Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- openspec/changes/scrum-398-calculo-retencion-instrmentos/implementation-guide.md
 
 ## Problem Statement
 
@@ -172,7 +173,7 @@ Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/
 Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-000-instrumentos-calculo-retencion/
 ```
 
-Debe contener `01-Resumen.md`, `02-Cambios-Tecnicos.md`, `04-Funciones.md`, `05-Pruebas.md`, `05-Contratos-Api.md`, `06-Documento-Tecnico-Frontend.md`, `Diagramas/01-Casos-De-Uso.md`, `Diagramas/02-Secuencia.md`, `Diagramas/03-Estados.md`, `Diagramas/04-Clases.md`. Documentar funciones, parametros, retorno y errores.
+Debe contener `01-Resumen.md`, `02-Cambios-Tecnicos.md`, `03-Flujo-Tecnico-Detallado.md`, `04-Funciones.md`, `05-Pruebas.md`, `05-Contratos-Api.md`, `06-Documento-Tecnico-Frontend.md`, `Diagramas/01-Casos-De-Uso.md`, `Diagramas/02-Secuencia.md`, `Diagramas/03-Estados.md`, `Diagramas/04-Clases.md`. `03-Flujo-Tecnico-Detallado.md` debe publicar como documentacion tecnica final el contenido aprobado en `implementation-guide.md`, actualizado con las firmas, filtros, tablas, reglas y codigos realmente implementados. Documentar funciones, parametros, retorno y errores.
 
 ## Entregable Final
 
@@ -186,11 +187,60 @@ Endpoint de retencion, DTO, service, rules, repository, pruebas individualizadas
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-398-calculo-retencion-instrmentos.
 
+## Decisions
+
+### D-01: E2E vivo obligatorio para el endpoint de retencion
+
+La aceptacion del cambio requiere un runner versionado
+`Tools/e2e-agent/test/scrum398RetencionInstrumentos.live.e2e.test.js` que se
+autentique mediante el mecanismo JWT real del ambiente autorizado y consuma
+`GET /api/instrumentos-archivisticos/{idInstrumento}/retencion` sobre una
+instancia viva de `DocuArchi.Api`. El inventario, el dry-run, las pruebas de
+controller en memoria y los mocks no sustituyen esta ejecucion.
+
+### D-02: Datos E2E descubiertos desde configuracion real
+
+El runner debe resolver casos existentes y no destructivos para TRD, TVD,
+ausencia de configuracion y serie inexistente. Los identificadores y las fechas
+esperadas no se hardcodean como reglas de negocio: deben provenir de fixtures
+locales no versionados o del descubrimiento controlado de la configuracion del
+ambiente. Si falta una precondicion, el runner debe fallar con diagnostico
+accionable; no puede aprobar mediante `skip`.
+
+### D-03: Evidencia E2E sanitizada y reproducible
+
+La ejecucion debe producir evidencia JSON/HTML sanitizada con escenario,
+requestId, estado HTTP, `Code`, `metaStatus`, duracion y aserciones, sin JWT,
+credenciales, connection strings ni SQL sensible. La evidencia y el comando
+ejecutado deben quedar referenciados en `05-Pruebas.md`.
+
+### D-04: Contexto de implementacion obligatorio
+
+La implementacion debe seguir `implementation-guide.md` como mapa tecnico de
+fronteras, firmas objetivo, validaciones, correlacion, consumo interno, seguridad,
+acceso a datos, bifurcaciones y errores. Cualquier desviacion debe actualizar
+primero el diseño y la especificacion para evitar divergencia documental.
+
+### D-05: Autenticacion sin permiso manager y servicio reutilizable
+
+La frontera HTTP exige `[Authorize]`, pero el calculo no depende de
+`GA_MANAGER_GESTION` ni bifurca por alcance global/areas. El caso de uso se
+expone mediante `IInstrumentoArchivisticoRetencionService` para consumo tanto
+desde el controller como desde servicios internos con contexto ya resuelto.
+
+### D-06: Correlacion resuelta transversalmente
+
+El requestId se obtiene de una abstraccion transversal que valida el correlation
+ID entrante, usa `Activity.TraceId` o genera un valor seguro y sincroniza header,
+logs, `HttpContext.TraceIdentifier` y `AppResponses.meta.RequestId`. El controller
+no adopta directamente un header sin validar ni usa `TraceIdentifier` como unica
+estrategia de correlacion.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -203,12 +253,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: required in `DocuArchiCore` after satellite PRs merge.
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO y contract tests aprobados |
+| 2 | MiApp.Repository | implementation | repo_build | none | repository tests y consultas parametrizadas aprobados |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | reglas TRD/TVD, errores y consumo interno aprobados |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Repository, MiApp.Services | contrato, autorizacion, correlacion, DI y Swagger aprobados |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | todos los anteriores | suite focal, E2E real, documentacion final y reconstruccion completa aprobadas |
