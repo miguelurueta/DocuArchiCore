@@ -154,6 +154,12 @@ jobs:
           # dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config
           dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
 
+      - name: Validate SCRUM-242 documentation references
+        if: contains(steps.plan.outputs.profiles, 'backend')
+        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
+        shell: pwsh
+        run: dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --configuration Release --no-restore --filter FullyQualifiedName~DocumentationDiagramsContractTests --verbosity minimal
+
       - name: Run OPSXJ profile
         if: contains(steps.plan.outputs.profiles, 'opsxj')
         working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore

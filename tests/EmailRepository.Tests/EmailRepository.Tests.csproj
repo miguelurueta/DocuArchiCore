@@ -21,5 +21,6 @@
     <None Update="Database/*.sql" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="../TramiteDiasVencimiento.Tests/EmailContractsTests.cs" Link="EmailContractsTests.cs" />
     <Compile Include="../../../DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs" Link="EmailServiceCollectionExtensions.cs" />
+    <Compile Include="../../../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs" Link="ControladorCorreo.cs" />
   </ItemGroup>
 </Project>

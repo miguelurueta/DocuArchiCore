@@ -62,5 +62,7 @@
     "opsxj:orchestrate:archive": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 orchestrate:archive",
     "opsxj:archive": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 archive",
     "opsxj:jira-done": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 jira-done"
+    ,"opsxj:jira-blocked": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 jira-blocked"
+    ,"opsxj:jira-review": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 jira-review"
   }
 }

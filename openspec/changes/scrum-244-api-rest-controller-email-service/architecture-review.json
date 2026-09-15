@@ -1,0 +1,32 @@
+﻿{
+    "skill":  "backend-architecture-review",
+    "reviewedAtUtc":  "2026-09-15T20:00:00Z",
+    "commitSha":  "994630d8",
+    "status":  "review",
+    "requiredE2E":  true,
+    "e2eEvidence":  "Prueba E2E HTTP autenticada ejecutada contra localhost y base de prueba con datos de remit_dest_interno; resultado pass 1, fail 0. Se validó login, POST /api/correo/enviar, persistencia y publicación en cola.",
+    "validation":  {
+                       "apiBuild":  {
+                                        "passed":  true,
+                                        "errors":  0,
+                                        "warnings":  18
+                                    },
+                       "focalTests":  {
+                                          "passed":  10,
+                                          "failed":  0,
+                                          "skipped":  0
+                                      },
+                       "docsReview":  {
+                                          "passed":  true,
+                                          "blockers":  0,
+                                          "majors":  0
+                                      }
+                   },
+    "findings":  [
+                     {
+                         "severity":  "INFO",
+                         "code":  "SATELLITE_PR_CREATED",
+                         "message":  "La rama satelite fue publicada y el PR https://github.com/miguelurueta/DocuArchi.Api/pull/220 fue creado; queda pendiente su validacion/merge."
+                     }
+                 ]
+}

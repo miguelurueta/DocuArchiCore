@@ -43,7 +43,31 @@ if ([string]::IsNullOrWhiteSpace($connectionString)) {
     $connectionString = "server=$env:SCRUM307_MYSQL_HOST;database=$env:SCRUM307_MYSQL_DATABASE;uid=$env:SCRUM307_MYSQL_USER;pwd=$env:SCRUM307_MYSQL_PASSWORD;SslMode=none;Allow User Variables=True;"
 }
 
-Add-Type -Path $dllPath
+try {
+    Add-Type -Path $dllPath -ErrorAction Stop
+}
+catch [System.Reflection.ReflectionTypeLoadException] {
+    # Windows PowerShell puede no cargar MySql.Data netstandard desde el SDK .NET.
+    # En ese caso reutiliza el cliente MySQL instalado, sin cambiar el contrato del runner.
+    $mysql = $env:MYSQL_CLI_PATH
+    if ([string]::IsNullOrWhiteSpace($mysql)) {
+        $mysqlCommand = Get-Command mysql.exe -ErrorAction SilentlyContinue
+        if ($mysqlCommand) { $mysql = $mysqlCommand.Source }
+    }
+    if ([string]::IsNullOrWhiteSpace($mysql)) {
+        throw "MySql.Data.dll no pudo cargarse y mysql.exe no esta disponible."
+    }
+    $oldMysqlPwd = $env:MYSQL_PWD
+    try {
+        $env:MYSQL_PWD = $env:SCRUM307_MYSQL_PASSWORD
+        & $mysql --batch --raw --skip-column-names --host=$env:SCRUM307_MYSQL_HOST --user=$env:SCRUM307_MYSQL_USER --database=$env:SCRUM307_MYSQL_DATABASE --execute=$Sql
+        if ($LASTEXITCODE -ne 0) { throw "mysql.exe devolvio codigo $LASTEXITCODE." }
+    }
+    finally {
+        $env:MYSQL_PWD = $oldMysqlPwd
+    }
+    exit 0
+}
 
 $connection = [MySql.Data.MySqlClient.MySqlConnection]::new($connectionString)
 $command = $connection.CreateCommand()
