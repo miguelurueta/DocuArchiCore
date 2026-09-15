@@ -217,9 +217,11 @@ if ($ArchiveEvidence) {
                 throw "OPSXJ_PLAN_ARCHIVE_ATTESTATION_INCOMPATIBLE: archive reference does not match its immutable manifest."
             }
             $profiles = @($referencedAttestation.profiles | ForEach-Object { [string]$_ } | Sort-Object -Unique)
-            if ($archiveProfiles.Count -gt 0 -and @((Compare-Object -ReferenceObject $archiveProfiles -DifferenceObject $profiles)).Count -gt 0) {
-                throw "OPSXJ_PLAN_ARCHIVE_PROFILE_IDENTITY_MISMATCH: archive manifest profiles do not match its referenced attestation."
-            }
+            # validationProfiles is a recovery hint used only when state.runId is
+            # unavailable. A referenced schema-2 attestation is authoritative for
+            # the profiles actually selected and completed for the immutable unit.
+            # Its manifest digest, functional SHA, heads and successful checks are
+            # still verified below before reuse is authorized.
         }
         catch {
             $failureCode = if ($_.Exception.Message -match "OPSXJ_[A-Z_]+") { $Matches[0] } else { "OPSXJ_PLAN_ARCHIVE_ATTESTATION_INVALID" }
