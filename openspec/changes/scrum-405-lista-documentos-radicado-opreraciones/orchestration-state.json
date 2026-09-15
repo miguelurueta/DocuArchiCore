@@ -6,21 +6,22 @@
     "flowRunId":  "b9810ce6433f4e8f9a88352362a83633",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-09-14T21:54:03.4863514Z",
-    "updatedAtUtc":  "2026-09-14T21:54:03.4863514Z",
+    "updatedAtUtc":  "2026-09-15T16:30:00.0000000Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "API operacional, claims y DI modular",
                       "dependsOn":  [
-
+                                      "MiApp.Repository",
+                                      "MiApp.Services"
                                     ],
-                      "branch":  "scrum-405-lista-documentos-radicado-opreraciones",
+                      "branch":  "scrum-405-lista-documentos-radicado-operacional",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/221",
+                                 "number":  221,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -37,7 +38,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -45,13 +46,15 @@
                       "impactType":  "implementation_required",
                       "reason":  "orquestador openspec central",
                       "dependsOn":  [
-
+                                      "MiApp.Repository",
+                                      "MiApp.Services",
+                                      "DocuArchi.Api"
                                     ],
                       "branch":  "scrum-405-lista-documentos-radicado-opreraciones",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/609",
+                                 "number":  609,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -66,9 +69,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -135,16 +138,16 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "servicio operacional, contexto y capacidades por fila",
                       "dependsOn":  [
-
+                                      "MiApp.Repository"
                                     ],
-                      "branch":  "scrum-405-lista-documentos-radicado-opreraciones",
+                      "branch":  "scrum-405-lista-documentos-radicado-operacional",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/281",
+                                 "number":  281,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -159,23 +162,23 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "autorización por propietario/asignación en resolvers",
                       "dependsOn":  [
 
                                     ],
-                      "branch":  "scrum-405-lista-documentos-radicado-opreraciones",
+                      "branch":  "scrum-405-lista-documentos-radicado-operacional",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/177",
+                                 "number":  177,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -190,9 +193,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Repository",
