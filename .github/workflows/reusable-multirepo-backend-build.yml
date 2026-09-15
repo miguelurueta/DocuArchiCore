@@ -57,6 +57,10 @@ jobs:
           ref: ${{ inputs.changed_ref }}
           path: DocuArchiCore
           token: ${{ secrets.MULTIREPO_READ_TOKEN || github.token }}
+          # The next step installs the same token globally for manifest
+          # reconstruction. Keeping checkout credentials would send two
+          # Authorization headers and GitHub rejects every subsequent clone.
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Setup .NET
