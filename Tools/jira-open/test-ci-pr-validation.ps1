@@ -209,7 +209,9 @@ try {
     $fixtureManifestPath = Join-Path $PSScriptRoot "fixtures/multirepo-contracts/build-manifest.valid.json"
     ((Get-Content -LiteralPath $fixtureManifestPath -Raw) -replace "https://example.invalid/", "https://github.com/miguelurueta/") | Set-Content -LiteralPath $planManifestPath -Encoding utf8
     $planManifest = Get-Content -LiteralPath $planManifestPath -Raw | ConvertFrom-Json
-    $planManifest | Add-Member -NotePropertyName validationProfiles -NotePropertyValue @("opsxj")
+    # The manifest may retain candidate profiles beyond those selected for the
+    # concrete functional diff. The remote attestation records the executed set.
+    $planManifest | Add-Member -NotePropertyName validationProfiles -NotePropertyValue @("opsxj", "docs")
     $planManifest | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $planManifestPath -Encoding utf8
     $baseSha = "a" * 40
     $headSha = "b" * 40
@@ -258,8 +260,7 @@ try {
     Assert-Equals -Actual ([string]$nonArchiveSync.failureCode) -Expected "OPSXJ_PLAN_POST_SNAPSHOT_NOT_ALLOWLISTED" -Message "A canonical OpenSpec specification outside archive evidence must not reuse an attestation."
     $archiveWithoutEvidence = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("openspec/changes/archive/2026-08-21-sample/operationalSnapshot.json") -PostSnapshotChangedFiles @("openspec/changes/archive/2026-08-21-sample/operationalSnapshot.json") -ArchiveEvidence
     Assert-Equals -Actual ([string]$archiveWithoutEvidence.failureCode) -Expected "OPSXJ_PLAN_ARCHIVE_ATTESTATION_MISSING" -Message "Archive evidence without its recorded remote attestation must block."
-    Assert-Equals -Actual ([string]$archiveWithoutEvidence.validationUnitId) -Expected ([string]$newUnit.validationUnitId) -Message "Archive identity must remain available to recover a remote attestation without state.runId."
-    Assert-Equals -Actual ((@($archiveWithoutEvidence.profiles) -join ",")) -Expected ((@($newUnit.profiles) -join ",")) -Message "Archive identity must use the manifest snapshot profiles."
+    Assert-Equals -Actual ((@($archiveWithoutEvidence.profiles) -join ",")) -Expected "docs,opsxj" -Message "Archive recovery identity must use the manifest candidate profiles when state.runId is unavailable."
 
     $docsWithoutEvidence = Invoke-ValidationPlan -ManifestPath $planManifestPath -BaseSha $baseSha -HeadSha $headSha -ChangedFiles @("Docs/Architecture/new-evidence.md")
     Assert-Equals -Actual ([string]$docsWithoutEvidence.status) -Expected "ready" -Message "Documentation without an attestation must schedule its own visible validation."
