@@ -1,0 +1,52 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const { login } = require('../src/auth');
+const { loadConfig } = require('../src/config');
+const { createHttpClient } = require('../src/httpClient');
+const { joinUrl } = require('../src/utils');
+
+test('SCRUM-244 POST /api/correo/enviar — E2E live', async (t) => {
+  if (process.env.RUN_SCRUM244_LIVE_E2E !== '1') {
+    t.skip('Defina RUN_SCRUM244_LIVE_E2E=1 para ejecutar contra API y DB reales.');
+    return;
+  }
+
+  const missing = ['E2E_USER', 'E2E_PASSWORD'].filter((name) => !process.env[name]);
+  assert.deepEqual(missing, [], `Faltan variables de entorno: ${missing.join(', ')}`);
+
+  const config = loadConfig(process.env.E2E_CONFIG);
+  config.baseUrl = process.env.E2E_BASE_URL || config.baseUrl;
+  config.auth.body = {
+    ...(config.auth.body || {}),
+    User: process.env.E2E_USER,
+    Password: process.env.E2E_PASSWORD
+  };
+
+  const httpClient = createHttpClient(config);
+  const auth = await login(config, httpClient);
+  const correlationId = `e2e-scrum-244-${Date.now()}`;
+  const response = await httpClient.request({
+    method: 'POST',
+    url: joinUrl(config.baseUrl, '/api/correo/enviar'),
+    headers: {
+      Authorization: `Bearer ${auth.token}`,
+      'Content-Type': 'application/json',
+      'X-Request-Id': correlationId
+    },
+    data: {
+      CodigoProceso: 'E2E-SCRUM-244',
+      EntidadNegocio: 'prueba',
+      IdEntidadNegocio: correlationId,
+      CorrelationId: correlationId,
+      IdempotencyKey: `${correlationId}-idempotency`,
+      FromEmail: 'sistema@test.local',
+      To: [{ Email: 'destino@test.local', Name: 'E2E' }],
+      Subject: 'Prueba E2E SCRUM-244',
+      TextBody: 'Mensaje sintético de prueba'
+    }
+  });
+
+  assert.equal(response.statusCode, 200, `HTTP ${response.statusCode}: ${JSON.stringify(response.data)}`);
+  assert.equal(response.data?.success, true);
+  assert.equal(response.data?.data?.CorrelationId ?? response.data?.data?.correlationId, correlationId);
+});
