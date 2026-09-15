@@ -77,7 +77,7 @@ public sealed class ContextoDocumentalRadicadoTests
     public async Task RadicacionResolver_UsaEnlaseAunqueElIndiceFuncionalSeaOtro()
     {
         var repository = new Mock<IContextoDocumentalRepository>();
-        repository.Setup(x => x.ResolveRadicacionAsync("R-1", "entrante", 7, "DA", It.IsAny<CancellationToken>()))
+        repository.Setup(x => x.ResolveRadicacionAsync("R-1", "entrante", "DA", It.IsAny<CancellationToken>(), 7))
             .ReturnsAsync(new ContextoDocumentalQueryResult(ContextoDocumentalQueryStatus.Ready,
             [new ContextoDocumentalCandidate
             {
@@ -101,7 +101,7 @@ public sealed class ContextoDocumentalRadicadoTests
             Radicado = "R-1", Tipo = "entrante", NombreGabinete = "CONTABIL", BusinessKey = "R-1"
         };
         var repository = new Mock<IContextoDocumentalRepository>();
-        repository.Setup(x => x.ResolveRadicacionAsync("R-1", "entrante", 7, "DA", It.IsAny<CancellationToken>()))
+        repository.Setup(x => x.ResolveRadicacionAsync("R-1", "entrante", "DA", It.IsAny<CancellationToken>(), 7))
             .ReturnsAsync(new ContextoDocumentalQueryResult(ContextoDocumentalQueryStatus.Ready, [duplicate, duplicate]));
         repository.Setup(x => x.HasDocumentRelationFieldAsync("CONTABIL", "DA", It.IsAny<CancellationToken>()))
             .ReturnsAsync(false);

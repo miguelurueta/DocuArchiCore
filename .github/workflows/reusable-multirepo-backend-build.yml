@@ -190,6 +190,12 @@ jobs:
         working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
         shell: pwsh
         run: |
+          # The documentation contract project is intentionally outside
+          # DocuArchiCore.sln, so the canonical solution restore does not
+          # materialize its project.assets.json file.
+          dotnet restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj `
+            --locked-mode `
+            --configfile NuGet.config
           dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj `
             --configuration Release `
             --no-restore `
