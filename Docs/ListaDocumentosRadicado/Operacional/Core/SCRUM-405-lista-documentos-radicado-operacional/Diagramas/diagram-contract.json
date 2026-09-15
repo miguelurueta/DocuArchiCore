@@ -1,0 +1,117 @@
+{
+  "requiredDiagrams": [
+    "Diagramas/01-Casos-De-Uso.md",
+    "Diagramas/02-Secuencia.md",
+    "Diagramas/03-Estados.md",
+    "Diagramas/04-Clases.md"
+  ],
+  "codeSymbols": [
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction.IStorageDeleteRestrictionPipeline"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "DocuArchi.Api",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadosOperacionalController",
+      "method": "Query",
+      "parameters": [
+        "MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto",
+        "System.Threading.CancellationToken"
+      ],
+      "return": "System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Object>>>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.IListaDocumentosRadicadosOperacionalService",
+      "method": "QueryAsync",
+      "parameters": [
+        "MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto",
+        "System.Int32",
+        "System.String",
+        "System.String?",
+        "System.String",
+        "System.Nullable<System.Int32>",
+        "System.String",
+        "System.String",
+        "System.Threading.CancellationToken"
+      ],
+      "return": "System.Threading.Tasks.Task<MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.OperationalDocumentListExecutionResult>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.GestorDocumental.ContextoDocumental.IContextoDocumentalRadicadoService",
+      "method": "ResolveAsync",
+      "parameters": [
+        "MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalRequest",
+        "System.Threading.CancellationToken"
+      ],
+      "return": "System.Threading.Tasks.Task<MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalServiceResult>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository",
+      "method": "ResolveRadicacionAsync",
+      "parameters": ["System.String", "System.String?", "System.Int32", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository",
+      "method": "ResolveWorkflowAsync",
+      "parameters": ["System.String", "System.Int32", "System.Int32", "System.String", "System.String", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados.IListaDocumentosRadicadosRepository",
+      "method": "SolicitaDocumentosRelacionadosAsync",
+      "parameters": ["MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto", "System.String"],
+      "return": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosQueryResultDto>>"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "type": "MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto",
+      "properties": {
+        "Radicado": "System.String",
+        "ResolutionSource": "System.String",
+        "Tipo": "System.String?",
+        "IdRutaWorkflow": "System.Nullable<System.Int32>",
+        "IdTareaWorkflow": "System.Nullable<System.Int32>",
+        "DocumentRelationScope": "System.String",
+        "SourceModule": "System.String",
+        "NombreGabinete": "System.String?",
+        "CampoRadicado": "System.String?",
+        "Page": "System.Int32",
+        "PageSize": "System.Int32",
+        "StructuredFilters": "System.Collections.Generic.List<MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia.WorkflowStructuredFilterDto>",
+        "IncludeConfig": "System.Boolean"
+      }
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.OperationalDocumentListExecutionResult",
+      "properties": {
+        "HttpStatus": "System.Int32",
+        "Response": "MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Object>"
+      }
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "type": "MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosQueryResultDto",
+      "properties": {
+        "Rows": "System.Collections.Generic.IReadOnlyList<MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosLegacyRowDto>",
+        "TotalRecords": "System.Int32"
+      }
+    }
+  ]
+}

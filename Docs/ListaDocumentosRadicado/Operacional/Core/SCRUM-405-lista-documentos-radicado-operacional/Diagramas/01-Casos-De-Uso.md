@@ -1,0 +1,51 @@
+# Casos de uso implementados
+
+Convención: `EXT:` representa actores externos y `CONCEPT:` casos de uso; por ello no se resuelven contra ensamblados. Los símbolos compilados se escriben entre backticks en las tablas y se trazan a su archivo.
+
+```mermaid
+flowchart LR
+  Cliente[EXT:Cliente autenticado] -->|ResolutionSource RADICACION| Radicacion[CONCEPT:UC1 listar contexto RADICACION]
+  Cliente -->|ResolutionSource WORKFLOW| Workflow[CONCEPT:UC2 listar contexto WORKFLOW]
+  Cliente -->|endpoint CONSULTA| Consulta[CONCEPT:UC3 consulta fail closed]
+  Radicacion --> Operacional[CONCEPT:POST operacional query]
+  Workflow --> Operacional
+  Consulta --> ConsultaApi[CONCEPT:POST consulta query]
+```
+
+## UC1 — Listar documentos de un radicado autorizado
+
+| Elemento | Implementación comprobada |
+|---|---|
+| Actor | Cliente con JWT válido. |
+| Precondiciones | Claims `defaulalias`, `usuarioid`, `login` e `IdUsuarioRadicador`; `Radicado`; `ResolutionSource=RADICACION`; sin ruta/tarea Workflow; `Tipo` nulo, `entrante` o `saliente`; scope `documentsOnly`. |
+| Endpoint | `POST /api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query`; `[Authorize]`; body `ListaDocumentosRadicadosTreeQueryRequestDto`; salida `AppResponses<object>`. |
+| Flujo principal | `ListaDocumentosRadicadosOperacionalController.Query` → `IListaDocumentosRadicadosOperacionalService.QueryAsync` → `IContextoDocumentalRadicadoService.ResolveAsync` → `IContextoDocumentalRepository.ResolveRadicacionAsync` → `IListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync` → evaluación por fila → HTTP 200. |
+| Regla de acceso | El repositorio filtra simultáneamente `r.consecutivo_radicado` e `r.id_usuario_radicado`; una segunda consulta distingue inexistente (404) de existente sin propiedad (403). No hay permiso manager. |
+| Alternativas | Tipo informado agrega filtro `t.tipo_tramite_entrante_saliente` (1 entrante, 2 saliente); cero documentos devuelve 200 con `Rows=[]`; `IncludeConfig=false` devuelve `DynamicUiRowsOnlyDto`. |
+| Errores | 400 solicitud/contexto inválido; 401 JWT; 403 claim o propiedad; 404 radicado; 409 ambigüedad/gabinete/campo/fuente; 422 scope; 500 datos/configuración/excepción. |
+| Resultado | Tabla Dynamic UI o filas; `CanDelete` calculado por documento; `agregar_item` no se anuncia; `eliminar_item` sólo aparece si alguna fila es eliminable. |
+
+## UC2 — Listar documentos de una tarea Workflow autorizada
+
+| Elemento | Implementación comprobada |
+|---|---|
+| Actor | Cliente con JWT válido y login relacionado con la tarea. |
+| Precondiciones | Claims generales y `defaulaliaswf`; `ResolutionSource=WORKFLOW`; `IdRutaWorkflow>0`; `IdTareaWorkflow>0`; `Tipo=null`; `SourceModule=WORKFLOW`; scope `documentsOnly`. |
+| Endpoint y participantes | Mismo endpoint/controller/servicio operacional; resolución mediante `WorkflowContextResolver.ResolveAsync` e `IContextoDocumentalRepository.ResolveWorkflowAsync`. |
+| Flujo principal | Resuelve nombre seguro en `rutas_workflow`; consulta `DAT_ADIC_TAR{RouteName}`; contrasta radicado y tarea; valida relación del login en `wf_gestion_tarea_usuario`/`usuario_workflow`; resuelve gabinete; confirma `ENLASE`; lista y evalúa capacidades. |
+| Alternativas/errores | Ruta/tarea/gabinete ausente: 404; más de una tarea/configuración ambigua: 409 o 500 según estado devuelto; radicado distinto: 409; login sin relación: 403; los demás códigos coinciden con UC1. |
+| Resultado | HTTP 200 con contrato operacional Dynamic UI y correlación. |
+
+## UC3 — Consulta documental fail closed
+
+| Elemento | Implementación comprobada |
+|---|---|
+| Actor | Consumidor de consulta autenticado. |
+| Endpoint | `POST /api/GestorDocumental/Documentos/ListaDocumentosRadicados/query`. |
+| Flujo | `ListaDocumentosRadicadoService.SolicitaListaDocumentosRadicadosTreeAsync` fuerza `SourceModule=CONSULTA` y `DocumentRelationScope=documentsOnly`, aunque el cliente envíe valores operacionales. |
+| Resultado | Listado/visualización sin capacidad de eliminación: `MapRows` recibe capacidades nulas y produce `CanDelete=false`. |
+| Límite | Este cambio no agrega UI React ni un segundo DELETE. |
+
+## Trazabilidad
+
+UC1/UC2 se respaldan en los archivos del controller operacional, servicio operacional, servicio de contexto y ambos repositorios listados en `../04-Inventario-Tecnico.md`. UC3 se respalda en MiApp.Services `Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs`.

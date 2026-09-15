@@ -58,6 +58,7 @@ public sealed class ContextoDocumentalRadicadoTests
 
     [Theory]
     [InlineData(ContextoDocumentalQueryStatus.NotFound, 404, ContextoDocumentalErrorCatalog.NotFound)]
+    [InlineData(ContextoDocumentalQueryStatus.Forbidden, 403, ContextoDocumentalErrorCatalog.Forbidden)]
     [InlineData(ContextoDocumentalQueryStatus.Ambiguous, 409, ContextoDocumentalErrorCatalog.Ambiguous)]
     [InlineData(ContextoDocumentalQueryStatus.WorkflowMismatch, 409, ContextoDocumentalErrorCatalog.WorkflowMismatch)]
     [InlineData(ContextoDocumentalQueryStatus.InvalidConfiguration, 500, ContextoDocumentalErrorCatalog.ConfigurationInvalid)]
@@ -76,7 +77,7 @@ public sealed class ContextoDocumentalRadicadoTests
     public async Task RadicacionResolver_UsaEnlaseAunqueElIndiceFuncionalSeaOtro()
     {
         var repository = new Mock<IContextoDocumentalRepository>();
-        repository.Setup(x => x.ResolveRadicacionAsync("R-1", "entrante", "DA", It.IsAny<CancellationToken>()))
+        repository.Setup(x => x.ResolveRadicacionAsync("R-1", "entrante", "DA", It.IsAny<CancellationToken>(), 7))
             .ReturnsAsync(new ContextoDocumentalQueryResult(ContextoDocumentalQueryStatus.Ready,
             [new ContextoDocumentalCandidate
             {
@@ -100,7 +101,7 @@ public sealed class ContextoDocumentalRadicadoTests
             Radicado = "R-1", Tipo = "entrante", NombreGabinete = "CONTABIL", BusinessKey = "R-1"
         };
         var repository = new Mock<IContextoDocumentalRepository>();
-        repository.Setup(x => x.ResolveRadicacionAsync("R-1", "entrante", "DA", It.IsAny<CancellationToken>()))
+        repository.Setup(x => x.ResolveRadicacionAsync("R-1", "entrante", "DA", It.IsAny<CancellationToken>(), 7))
             .ReturnsAsync(new ContextoDocumentalQueryResult(ContextoDocumentalQueryStatus.Ready, [duplicate, duplicate]));
         repository.Setup(x => x.HasDocumentRelationFieldAsync("CONTABIL", "DA", It.IsAny<CancellationToken>()))
             .ReturnsAsync(false);
@@ -184,7 +185,7 @@ public sealed class ContextoDocumentalRadicadoTests
     }
 
     private static ContextoDocumentalRequest Request(string source) =>
-        new("R-1", "CONSULTA", source, null, null, null, 7, "DA", null, "req-392");
+        new("R-1", "CONSULTA", source, null, null, null, 7, "DA", null, "req-392", "USER", 7);
 
     private static ContextoDocumentalCandidate Candidate() => new()
     {
@@ -197,6 +198,8 @@ public sealed class ContextoDocumentalRadicadoTests
         claims.Setup(x => x.ValidateClaim<string>("defaulalias"))
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
         claims.Setup(x => x.ValidateClaim<string>("usuarioid"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "7" });
+        claims.Setup(x => x.ValidateClaim<string>("IdUsuarioRadicador"))
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "7" });
         return claims;
     }
