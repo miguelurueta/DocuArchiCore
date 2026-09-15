@@ -98,6 +98,7 @@ jobs:
           "workspace_root=$integrationWorkspace" >> $env:GITHUB_OUTPUT
 
       - name: Configure private repository access
+        working-directory: DocuArchiCore
         shell: pwsh
         run: |
           $token = "${{ secrets.MULTIREPO_READ_TOKEN }}"
@@ -106,6 +107,13 @@ jobs:
           }
           $bytes = [Text.Encoding]::ASCII.GetBytes("x-access-token:$token")
           $encoded = [Convert]::ToBase64String($bytes)
+          # actions/checkout persists this header locally. Remove it before
+          # installing the multi-repo credential globally so Git sends one
+          # Authorization header during manifest reconstruction.
+          git config --local --unset-all http.https://github.com/.extraheader
+          if ($LASTEXITCODE -ne 0) {
+            throw "OPSXJ_CI_CHECKOUT_AUTH_CLEANUP_FAILED: checkout credential could not be removed."
+          }
           git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $encoded"
 
       - name: Reconstruct manifest workspace
