@@ -47,7 +47,7 @@
 
 - [x] 7.1 Ejecutar revision contra backend-architecture-review; resultado bloqueado por E2E HTTP y PR satelite pendientes.
 - [x] 7.2 Registrar evidencia de revision en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish. E2E autenticada aprobada; PRs satélite fusionados.
 
 ## 8. Publicacion
 
