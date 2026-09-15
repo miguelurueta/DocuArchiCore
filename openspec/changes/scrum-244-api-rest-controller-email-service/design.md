@@ -41,10 +41,11 @@ Allowed values:
 
 Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/601 (merged)
 
-Full reconstruct policy: required for coordinator validation after satellite merges.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.Services | implementation | repo_build | none | PR #282 merged |`r`n| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | PR #220 merged |`r`n| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api | PR #601 merged; E2E pass 1 |
+
