@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-08-12T16:50:14Z",
+    "generatedAtUtc":  "2026-09-15T14:54:43Z",
+    "updatedAtUtc":  "2026-09-15T14:54:43Z",
+    "issueKey":  "SCRUM-405",
+    "changeName":  "scrum-405-lista-documentos-radicado-opreraciones",
+    "commitSha":  "a453235c086c24c7a6416ebc2d8dbf7c2ff58798",
+    "source":  "manual",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "workspace_guard",
+                       "scope":  "changed_only",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-09-15T14:54:42Z",
+                       "commitSha":  "a453235c086c24c7a6416ebc2d8dbf7c2ff58798"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-09-15T14:54:43Z",
+                       "commitSha":  "a453235c086c24c7a6416ebc2d8dbf7c2ff58798"
+                   }
+               ]
+}
