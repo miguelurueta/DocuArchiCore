@@ -470,6 +470,10 @@ try {
         )
         $manifestStep = Invoke-ToolScript -Name "manifest" -ScriptName "multirepo-manifest.ps1" -Arguments $manifestArgs
         if ($manifestStep.status -ne "PASS") {
+            $manifestFailureDetail = [string]$manifestStep.report
+            if (-not [string]::IsNullOrWhiteSpace($manifestFailureDetail)) {
+                Write-Warning "Manifest materialization detail: $manifestFailureDetail"
+            }
             $manifestStep.report = $null
             $manifestStep.message = "Manifest $manifestCommand failed."
             $errors.Add((New-Finding "error" "manifest_materialization_failed" "The multi-repo build manifest could not be validated and materialized. Restore a valid manifest before build." $manifestFullPath)) | Out-Null
