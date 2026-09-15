@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "e6529417826262f405449fc5a278bfa2805f56b4",
+    "snapshotKind": "functional_commit",
+    "source": { "selection": "approved_integration_branch", "branch": "scrum-405-lista-documentos-radicado-opreraciones" }
+  },
+  "validationProfiles": ["backend", "docs", "e2e-node", "opsxj"],
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "bcbb756ce3803e2419ffbc5797ddce18076f99c8",
+      "source": { "selection": "approved_integration_branch", "branch": "scrum-405-lista-documentos-radicado-operacional" }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": { "selection": "merged_base", "branch": "main" }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "802d0248cde30b08031683b73d27137dfedf2ce1",
+      "source": { "selection": "merged_base", "branch": "main" }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "b65d67c551100c9de6e3bb8dc2cc95737361be5e",
+      "source": { "selection": "merged_base", "branch": "main" }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "d89d0ae77313041183b7b6cc17e48a555def19d3",
+      "source": { "selection": "approved_integration_branch", "branch": "scrum-405-lista-documentos-radicado-operacional" }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "9f5dbe71318280213da2c794c9683b6f3fb2e39d",
+      "source": { "selection": "approved_integration_branch", "branch": "scrum-405-lista-documentos-radicado-operacional" }
+    }
+  ]
+}

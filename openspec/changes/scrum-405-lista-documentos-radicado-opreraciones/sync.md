@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-405`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | API operacional, claims y DI modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/221 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central, pruebas E2E y documentación | done | https://github.com/miguelurueta/DocuArchiCore/pull/609 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | servicio operacional, contexto y capacidades por fila | done | https://github.com/miguelurueta/MiApp.Services/pull/281 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | autorización por propietario/asignación en resolvers | done | https://github.com/miguelurueta/MiApp.Repository/pull/177 | pending | in_review |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
