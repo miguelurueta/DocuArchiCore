@@ -7,7 +7,7 @@ const { loadConfig } = require('../src/config');
 const { createHttpClient } = require('../src/httpClient');
 const { joinUrl } = require('../src/utils');
 
-test('SCRUM-244 POST /api/correo/enviar — E2E live', async (t) => {
+test('SCRUM-244 POST /api/correo/enviar â€” E2E live', async (t) => {
   if (process.env.RUN_SCRUM244_LIVE_E2E !== '1') {
     t.skip('Defina RUN_SCRUM244_LIVE_E2E=1 para ejecutar contra API y DB reales.');
     return;
@@ -53,15 +53,15 @@ test('SCRUM-244 POST /api/correo/enviar — E2E live', async (t) => {
       'X-Request-Id': correlationId
     },
     data: {
-      CodigoProceso: 'LOGIN_OTP',
-      EntidadNegocio: 'usuarios',
-      IdEntidadNegocio: correlationId,
+      CodigoProceso: process.env.E2E_CODIGO_PROCESO || 'LOGIN_OTP',
+      EntidadNegocio: process.env.E2E_ENTIDAD_NEGOCIO || 'usuarios',
+      IdEntidadNegocio: process.env.E2E_ID_ENTIDAD_NEGOCIO || correlationId,
       CorrelationId: correlationId,
       IdempotencyKey: `${correlationId}-idempotency`,
-      FromEmail: 'sistema@test.local',
-      To: [{ Email: 'destino@test.local', Name: 'E2E' }],
-      Subject: 'Prueba E2E SCRUM-244',
-      TextBody: 'Mensaje sintético de prueba'
+      FromEmail: process.env.E2E_FROM_EMAIL || 'sistema@test.local',
+      To: String(process.env.E2E_TO_EMAILS || 'destino@test.local').split(',').map((email) => ({ Email: email.trim(), Name: 'E2E' })),
+      Subject: process.env.E2E_SUBJECT || 'Prueba E2E SCRUM-244',
+      TextBody: 'Mensaje sintÃ©tico de prueba'
     }
   });
 
