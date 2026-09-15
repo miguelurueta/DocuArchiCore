@@ -29,7 +29,18 @@ test('SCRUM-244 POST /api/correo/enviar — E2E live', async (t) => {
   };
 
   const httpClient = createHttpClient(config);
-  const auth = await login(config, httpClient);
+  let auth;
+  try {
+    auth = await login(config, httpClient);
+  } catch (error) {
+    const response = error?.details?.response;
+    const serverMessage = response?.data?.message || response?.data?.Message;
+    const serverErrors = response?.data?.errors || response?.data?.Errors;
+    const detail = [serverMessage, Array.isArray(serverErrors) ? JSON.stringify(serverErrors) : '']
+      .filter(Boolean)
+      .join(' | ');
+    throw new Error(detail ? `${error.message}: ${detail}` : error.message, { cause: error });
+  }
   const correlationId = `e2e-scrum-244-${Date.now()}`;
   const response = await httpClient.request({
     method: 'POST',
