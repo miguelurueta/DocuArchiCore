@@ -148,16 +148,17 @@ Allowed values:
 
 Final integration PR: DocuArchiCore
 
-Full reconstruct policy: required
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Services | compatible | focal_tests | none | Núcleo compartido y política operacional con regresión CONSULTA |
-| 2 | DocuArchi.Api | compatible | build_and_contract | MiApp.Services | Controller separado, DI modular y contrato HTTP |
-| 3 | DocuArchiCore | integration | full_reconstruct_and_e2e_api | MiApp.Services, DocuArchi.Api | API live, documentación y revisión arquitectónica |
+| 1 | MiApp.Repository | implementation | repo_build | none | Resolución canónica con autorización por propietario/asignación y consultas parametrizadas |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | Núcleo compartido y política operacional con regresión CONSULTA |
+| 3 | DocuArchi.Api | implementation | architecture_guard | MiApp.Repository, MiApp.Services | Controller separado, DI modular y contrato HTTP |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository, MiApp.Services, DocuArchi.Api | API live, documentación y revisión arquitectónica |
 
-Repositorios reutilizados sin cambio previsto: `MiApp.Repository`, `MiApp.DTOs` y `MiApp.Models`. Si la implementación exige modificar alguno, el plan debe actualizarse antes de escribir código.
+Repositorios reutilizados sin cambio: `MiApp.DTOs` y `MiApp.Models`. `MiApp.Repository` se modifica porque la inspección del código comprobó que los resolvers existentes no aplicaban autorización por recurso; la API operacional no puede resolver esa brecha únicamente desde Services.
 
 `DocuArchiCore.react` queda expresamente fuera del alcance por decisión del usuario. No se crearán ramas, commits, PRs, archivos ni cambios de configuración en ese repositorio. La documentación backend conservará únicamente el contrato necesario para una integración frontend posterior.

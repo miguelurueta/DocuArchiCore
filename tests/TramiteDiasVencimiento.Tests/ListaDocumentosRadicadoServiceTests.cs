@@ -108,9 +108,20 @@ public sealed class ListaDocumentosRadicadoServiceTests
     }
 
     [Fact]
-    public async Task Query_DocumentRelationScopeInvalido_RetornaValidationYSinConsultarRepository()
+    public async Task Query_DocumentRelationScopeManipulado_ImponeDocumentsOnlyAntesDelRepository()
     {
         var repository = new Mock<IListaDocumentosRadicadosRepository>();
+        ListaDocumentosRadicadosTreeQueryRequestDto? captured = null;
+        repository.Setup(repo => repo.SolicitaDocumentosRelacionadosAsync(
+                It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), "DA"))
+            .Callback<ListaDocumentosRadicadosTreeQueryRequestDto, string>((request, _) => captured = request)
+            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<ListaDocumentosRadicadosQueryResultDto>
+            {
+                success = true,
+                message = "OK",
+                data = new ListaDocumentosRadicadosQueryResultDto { Rows = [], TotalRecords = 0 },
+                errors = []
+            });
         var service = new ListaDocumentosRadicadoService(repository.Object, Mock.Of<ILogger<ListaDocumentosRadicadoService>>(), CreateContextRepository().Object);
 
         var result = await service.SolicitaListaDocumentosRadicadosTreeAsync(
@@ -125,12 +136,9 @@ public sealed class ListaDocumentosRadicadoServiceTests
             141,
             "DA");
 
-        Assert.False(result.success);
-        Assert.Equal("validation", result.meta?.Status);
-        Assert.Equal("DocumentRelationScope invalido", result.message);
-        repository.Verify(
-            repo => repo.SolicitaDocumentosRelacionadosAsync(It.IsAny<ListaDocumentosRadicadosTreeQueryRequestDto>(), It.IsAny<string>()),
-            Times.Never);
+        Assert.True(result.success);
+        Assert.Equal(ContextoDocumentalPolicyCatalog.DocumentsOnlyScope, captured?.DocumentRelationScope);
+        Assert.Equal(ContextoDocumentalPolicyCatalog.ConsultaSourceModule, captured?.SourceModule);
     }
 
     [Fact]
