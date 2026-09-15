@@ -28,8 +28,8 @@ public sealed class Scrum244ApiE2eTests
 
         var request = new SolicitudEnvioCorreoDto
         {
-            CodigoProceso = "E2E-SCRUM-244",
-            EntidadNegocio = "Prueba",
+            CodigoProceso = "LOGIN_OTP",
+            EntidadNegocio = "usuarios",
             IdEntidadNegocio = "E2E-001",
             CorrelationId = correlationId,
             IdempotencyKey = "e2e-scrum-244-idempotency",

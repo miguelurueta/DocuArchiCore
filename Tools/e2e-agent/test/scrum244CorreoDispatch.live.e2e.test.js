@@ -34,8 +34,8 @@ test('SCRUM-244 POST /api/correo/enviar — E2E live', async (t) => {
       'X-Request-Id': correlationId
     },
     data: {
-      CodigoProceso: 'E2E-SCRUM-244',
-      EntidadNegocio: 'prueba',
+      CodigoProceso: 'LOGIN_OTP',
+      EntidadNegocio: 'usuarios',
       IdEntidadNegocio: correlationId,
       CorrelationId: correlationId,
       IdempotencyKey: `${correlationId}-idempotency`,
