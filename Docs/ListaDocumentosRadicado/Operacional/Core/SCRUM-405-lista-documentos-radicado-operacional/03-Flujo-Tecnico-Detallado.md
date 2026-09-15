@@ -124,7 +124,7 @@
 │ CAPACIDAD POR FILA                                                        │
 │ IStorageDeleteRestrictionPipeline.EvaluateAsync(                          │
 │   StorageDeleteRestrictionContext, CancellationToken)                    │
-│ Para cada ID real evalúa identidad, gabinete, fuente y restricciones.     │
+│ Para cada ID real evalúa runtime y todas las reglas ordenadas de DELETE.  │
 │ Resultado no demostrable o regla denegada: CanDelete=false (fail closed). │
 │ El listado no ejecuta DELETE, auditoría de borrado ni compensación.        │
 └─────────────────────────────────┬──────────────────────────────────────────┘
@@ -138,6 +138,124 @@
 │ Excepción inesperada: HTTP 500 GD_OPERATIONAL_DOCUMENT_LIST_UNEXPECTED.   │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
+
+## Decisiones ejecutables, sin bifurcación implícita por rol
+
+La operación no contiene una comprobación directa de nombres de rol. La seguridad efectiva se decide con autenticación JWT, claims de identidad, pertenencia al recurso resuelto y las reglas existentes del pipeline de eliminación. Por tanto, no se representa una rama ficticia de “administrador/usuario”: cualquier privilegio especial sólo influye donde las reglas reales consultan permisos u override.
+
+```text
+┌─ [Authorize] ─────────────────────────────────────────────────────────────┐
+│ JWT ausente/no válido ─────────────────────────────────────────▶ HTTP 401 │
+└──────────────────────────────────┬─────────────────────────────────────────┘
+                                   ▼
+┌─ Claims comunes ──────────────────────────────────────────────────────────┐
+│ defaulalias no vacío + usuarioid entero > 0 + login no vacío             │
+│ condición incumplida ─────────▶ HTTP 403 / ...LIST_FORBIDDEN              │
+└──────────────────────────────────┬─────────────────────────────────────────┘
+                                   ▼
+                 {request.ResolutionSource normalizado}
+                 ├─ RADICACION
+                 │    └─ IdUsuarioRadicador entero > 0
+                 │       ├─ no ─────▶ HTTP 403 / ...LIST_FORBIDDEN
+                 │       └─ sí ─────▶ RadicacionContextResolver
+                 ├─ WORKFLOW
+                 │    └─ lee defaulaliaswf cuando el claim es válido
+                 │       └─ alias ausente/vacío: el servicio de contexto
+                 │          lo rechaza y la fachada lo expone como HTTP 400
+                 │          / ...LIST_INVALID_REQUEST
+                 └─ otro/vacío ────▶ HTTP 400 / ...LIST_INVALID_REQUEST
+```
+
+## Repository: consultas y filtros exactos
+
+```text
+┌─ ContextoDocumentalRepository.ResolveRadicacionAsync(...) ────────────────┐
+│ Tabla: ra_rad_estados_modulo_radicacion r                                │
+│ JOIN: tipo_doc_entrante t por id_Tipo_Doc_Entrante                       │
+│ Filtros parametrizados obligatorios:                                     │
+│   r.consecutivo_radicado = radicado.Trim()                               │
+│   r.id_usuario_radicado = usuarioId                                      │
+│ Filtro opcional por tipo: t.tipo_tramite_entrante_saliente = 1|2         │
+│ 0 filas: segunda consulta por consecutivo, Limit=1                       │
+│   ├─ existe ─▶ Forbidden   ─▶ HTTP 403                                   │
+│   └─ no existe ─▶ NotFound ─▶ HTTP 404                                   │
+│ >1 candidato distinto ─▶ Ambiguous ─▶ HTTP 409                           │
+│ candidato único ─▶ HasDocumentRelationFieldAsync(...)                    │
+└──────────────────────────────────┬─────────────────────────────────────────┘
+                                   ▼
+┌─ ContextoDocumentalRepository.HasDocumentRelationFieldAsync(...) ─────────┐
+│ Tabla: detalle_gabienete; filtros GABINETE=<canónico>, CAMPO=ENLASE;      │
+│ Limit=2. Sin fila: InvalidConfiguration; más de un valor distinto o      │
+│ valor no canónico: excepción. Ambos caminos terminan en HTTP 500         │
+│ sanitizado por la fachada operacional.                                   │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ContextoDocumentalRepository.ResolveWorkflowAsync(...) ──────────────────┐
+│ 1. rutas_workflow: id_Ruta=idRutaWorkflow, Limit=2.                       │
+│    Nombre_Ruta debe ser identificador seguro ^[A-Za-z_][A-Za-z0-9_]*$.    │
+│ 2. DAT_ADIC_TAR{Nombre_Ruta}:                                             │
+│    INICIO_TAREAS_WORKFLOW_ID_TAREA=idTareaWorkflow, Limit=2.              │
+│    0 filas=404; >1=409; RADICADO distinto=409.                            │
+│ 3. wf_gestion_tarea_usuario g JOIN usuario_workflow u:                    │
+│    tarea=idTareaWorkflow AND u.login_Usuario=usuarioLogin, Limit=1.       │
+│    Sin fila=Forbidden ─▶ HTTP 403.                                        │
+│ 4. configuracion_gabinete: id_Gabinete=<tarea>, Limit=2;                  │
+│    exige un único Nombre_Gabinete no vacío y confirma ENLASE.             │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync ─┐
+│ Tabla dinámica: NombreGabinete canónico; regex ^[a-zA-Z0-9_]+$.           │
+│ Columnas: ID, DBT, PAG, TIPODOCUMENTO, ESTADO_FIRMA_DIGITAL, ENLASE.      │
+│ Filtro base parametrizado: ENLASE = Radicado.                             │
+│ StructuredFilters aceptados: ID, DBT, PAG, TIPODOCUMENTO,                 │
+│ ESTADO_FIRMA_DIGITAL, ENLASE, RADICADO; sólo =|eq|equals.                 │
+│ Filtros/campos no permitidos se ignoran.                                  │
+│ SortField permitido: ID, DBT, PAG, TIPODOCUMENTO,                         │
+│ ESTADO_FIRMA_DIGITAL, ENLASE; otro valor cae a ID.                        │
+│ SortDir: DESC sólo si coincide; en otro caso ASC.                         │
+│ PageSize efectivo=min(PageSize,5000); paginación: Limit/Offset.           │
+│ scope efectivo documentsOnly agrega NOT EXISTS contra                    │
+│ ra_anexos_respuesta por gabinete e ID. Si pagina, repite sin límite para  │
+│ TotalRecords. Error/exception del repositorio ─▶ HTTP 500 sanitizado.     │
+└────────────────────────────────────────────────────────────────────────────┘
+```
+
+## Capacidad y forma final de cada fila
+
+`StorageDeleteRestrictionPipeline.EvaluateAsync(...)` valida `IdAlmacen > 0`, `UsuarioId > 0`, gabinete, `SourceModule`, `DefaultDbAlias` y `RequestId`. Luego ejecuta todas las reglas registradas por `Order`: documento existente (10), ya eliminado (20), compartido (25), radicado activo de producción (27), propiedad (30), permiso de gabinete DocuArchi (35), estado Workflow (40), inventario/radicado (45), expediente (50), documento firmado (55), versiones firmadas (56) y consistencia del snapshot (60). Una validación inválida, una denegación o una excepción de regla agrega error y deja `CanDelete=false`; la consulta de lista continúa en HTTP 200.
+
+`ListaDocumentosRadicadoService.MapRows(...)` produce `Id="doc-{ID}"`, valores `ID/DBT/PAG/TIPODOCUMENTO/ESTADO_FIRMA_DIGITAL/ENLASE` y metadata `NodeType=documento`, `ParentId=null` en `flatDocuments` o `root` en `hierarchical`, `HasChildren=false`, `CanAddChild=false`, `CanDelete`, `DocumentId=ID`, `IdAlmacen=ID`, gabinete canónico y `SourceModule` únicamente cuando `CanDelete=true`.
+
+```text
+                         {request.IncludeConfig}
+                  ┌──────────────┴──────────────┐
+                true                          false
+                  ▼                              ▼
+ DynamicUiTableDto mediante              DynamicUiRowsOnlyDto
+ BuildTable(...): vista flat o           TableId + Rows + Pagination
+ hierarchical; acción delete sólo        (null si EnablePagination=false)
+ si alguna fila es eliminable;
+ addActionsAvailable=false
+                  └──────────────┬──────────────┘
+                                 ▼
+       HTTP 200 AppResponses<object>: success=true; message=OK o
+       "Sin resultados"; data=<payload>; errors=[]; meta.Status=success,
+       RequestId, ResponseVersion=1.0, Total, Page y PageSize.
+```
+
+## Matriz completa de salidas HTTP de la ruta operacional
+
+| Condición observada | HTTP | Código estable |
+|---|---:|---|
+| JWT ausente o inválido, antes del controller | 401 | Respuesta del middleware; este código no lo fabrica la operación |
+| Claims comunes inválidos o `IdUsuarioRadicador` inválido para RADICACION | 403 | `GD_OPERATIONAL_DOCUMENT_LIST_FORBIDDEN` |
+| Request/identidad de servicio inválidos, fuente de resolución inválida, `SourceModule` no normalizable o validación de contexto 400 | 400 | `GD_OPERATIONAL_DOCUMENT_LIST_INVALID_REQUEST` |
+| Alcance distinto de `documentsOnly` | 422 | `GD_OPERATIONAL_DOCUMENT_SCOPE_UNSUPPORTED` |
+| Fuente/módulo incompatibles, gabinete/campo discrepante, contexto ambiguo o mismatch Workflow | 409 | `GD_OPERATIONAL_DOCUMENT_CONTEXT_CONFLICT` |
+| Contexto inexistente | 404 | `GD_OPERATIONAL_DOCUMENT_CONTEXT_NOT_FOUND` |
+| Contexto existente sin pertenencia/acceso | 403 | `GD_OPERATIONAL_DOCUMENT_LIST_FORBIDDEN` |
+| Configuración inválida, fallo de persistencia/listado o excepción inesperada | 500 | `GD_OPERATIONAL_DOCUMENT_LIST_UNEXPECTED` |
+| Consulta válida, incluso sin filas o con todas las filas `CanDelete=false` | 200 | Sin código de error |
 
 ## Flujo CONSULTA conservado
 
@@ -153,4 +271,4 @@
 | MiApp.Services | `Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs` |
 | MiApp.Services | `Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs` |
 | MiApp.Repository | `Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs` |
-| MiApp.Repository | `Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosRepository.cs` |
+| MiApp.Repository | `Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs` |
