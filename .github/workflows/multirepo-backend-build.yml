@@ -137,7 +137,8 @@ jobs:
             archive_state_path="$(dirname "$MANIFEST_PATH")/orchestration-state.json"
             archive_run_id="$(jq -r '.repos[]? | select(.name == "DocuArchiCore") | .validation.runId // empty' "$archive_state_path" 2>/dev/null | head -n 1 || true)"
             if [[ -n "$archive_run_id" ]]; then
-              archive_artifact_json="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${archive_run_id}/artifacts?per_page=100" --jq '.artifacts | map(select(.expired == false and (.name | startswith("validation-attestation-"))) | first // empty' 2>/dev/null || true)"
+              archive_artifacts_response="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${archive_run_id}/artifacts?per_page=100")"
+              archive_artifact_json="$(jq -c '.artifacts | map(select(.expired == false and (.name | startswith("validation-attestation-")))) | first // empty' <<< "$archive_artifacts_response")"
               artifact_id="$(jq -r '.id // empty' <<< "$archive_artifact_json")"
               artifact_name="$(jq -r '.name // empty' <<< "$archive_artifact_json")"
               attestation_run_id="$archive_run_id"
