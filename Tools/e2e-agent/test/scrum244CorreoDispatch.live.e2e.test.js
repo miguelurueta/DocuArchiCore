@@ -24,6 +24,8 @@ test('SCRUM-244 POST /api/correo/enviar — E2E live', async (t) => {
   config.baseUrl = process.env.E2E_BASE_URL || config.baseUrl;
   config.auth.body = {
     ...(config.auth.body || {}),
+    IdEmpresa: Number(process.env.E2E_ID_EMPRESA || 2),
+    IdModulo: Number(process.env.E2E_ID_MODULO || 12),
     User: process.env.E2E_USER,
     Password: process.env.E2E_PASSWORD
   };
