@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const test = require('node:test');
 const { login } = require('../src/auth');
 const { loadConfig } = require('../src/config');
@@ -14,7 +16,11 @@ test('SCRUM-244 POST /api/correo/enviar — E2E live', async (t) => {
   const missing = ['E2E_USER', 'E2E_PASSWORD'].filter((name) => !process.env[name]);
   assert.deepEqual(missing, [], `Faltan variables de entorno: ${missing.join(', ')}`);
 
-  const config = loadConfig(process.env.E2E_CONFIG);
+  const configuredPath = process.env.E2E_CONFIG;
+  const defaultPath = path.resolve(__dirname, '..', 'config.local.json');
+  const examplePath = path.resolve(__dirname, '..', 'config.local.example.json');
+  const configPath = configuredPath || (fs.existsSync(defaultPath) ? defaultPath : examplePath);
+  const config = loadConfig(configPath);
   config.baseUrl = process.env.E2E_BASE_URL || config.baseUrl;
   config.auth.body = {
     ...(config.auth.body || {}),
