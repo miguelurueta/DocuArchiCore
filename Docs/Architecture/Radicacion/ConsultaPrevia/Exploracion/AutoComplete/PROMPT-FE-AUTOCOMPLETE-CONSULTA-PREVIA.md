@@ -45,6 +45,32 @@ src/modules/radicacion/hooks/useAutocompleteCamposPlantilla.ts
 src/modules/radicacion/components/CamposPlantillaAutoCompleteRenderer.spec.test.tsx
 ```
 
+## Límite arquitectónico y protección contra regresión
+
+La implementación pertenece exclusivamente a:
+
+```text
+src/modules/radicacion/consulta
+```
+
+No agregues responsabilidades de autocomplete de Consulta Previa en:
+
+```text
+src/modules/documentalWorkbench
+```
+
+`documentalWorkbench` conserva únicamente sus responsabilidades documentales y no debe conocer filtros de Consulta Previa, proveedores de autocomplete, metadata de campos ni detalles de persistencia.
+
+El autocomplete general de Radicación continúa siendo un flujo independiente. No modifiques sus contratos ni elimines propiedades que aún utiliza:
+
+```text
+src/modules/radicacion/models/CampoPlantillaDTO.ts
+src/modules/radicacion/hooks/useAutocompleteCamposPlantilla.ts
+src/modules/radicacion/components/CamposPlantillaAutoCompleteRenderer.tsx
+```
+
+En particular, `name_campo`, `tbl_control` e `idScript` siguen siendo utilizados por Radicación general. Solo pueden retirarse del tipo específico `ConsultaPreviaCampo` después de una prueba de caracterización que demuestre que no tiene consumidores dentro de Consulta Previa. No realices una limpieza transversal.
+
 ## Objetivo
 
 Agregar `autocomplete` como quinto control sin romper:
@@ -102,6 +128,29 @@ Guarda `item.value`, no el objeto ni un ID diferente. El query debe terminar env
 
 Si backend cambia justificadamente el contrato, sincroniza tipos, pruebas y as-built. No agregues compatibilidad silenciosa con múltiples shapes.
 
+### Contrato de estructura y adaptador obligatorio
+
+No tipar ni consumir directamente la respuesta de estructura como `ApiResponse<ConsultaPreviaCampo[]>` si el OpenAPI/backend final conserva el contenedor `ConsultaPreviaRadicadoEstructuraDto` con `data.campos`.
+
+Modela el DTO HTTP real y crea un adaptador estricto, siguiendo las convenciones del módulo:
+
+```text
+Respuesta HTTP de estructura
+  -> ConsultaPreviaRadicadoEstructuraDto
+  -> mapConsultaPreviaEstructura(...)
+  -> ConsultaPreviaCampo[]
+```
+
+El adaptador debe mapear explícitamente, según el casing publicado finalmente:
+
+```text
+nombreCanonico -> id
+nombreCampo    -> nombre
+tipoDato/control -> tipo
+```
+
+También debe conservar etiqueta, orden, requerido, opciones y configuración de autocomplete. No ocultes contratos inconsistentes con búsquedas recursivas, aliases ilimitados ni normalizadores permisivos. Un shape inesperado debe producir un resultado controlado y observable conforme al patrón actual, no campos parcialmente inventados.
+
 ## Implementación requerida
 
 ### Tipos
@@ -122,6 +171,8 @@ type ConsultaPreviaAutocompleteItem = {
 ```
 
 Conserva `ConsultaPreviaFilterValue` escalar. No hagas limpieza colateral de propiedades heredadas; solo elimínalas si demuestras que no tienen consumidores y el alcance lo autoriza.
+
+La limpieza autorizada, si la caracterización la soporta, se limita a `ConsultaPreviaCampo`. No modificar `CampoPlantillaDTO` ni los tipos usados por el formulario general de Radicación.
 
 ### Servicio
 
@@ -155,6 +206,8 @@ Debe:
 - jamás llamar `fetchConsultaPreviaRadicados` ni `onApply`.
 
 No reutilices directamente `useAutocompleteCamposPlantilla`: selecciona endpoints especiales y envía metadata física. Reutiliza solo patrones o utilidades genuinamente genéricos.
+
+En la primera versión, `contexto` es cerrado: el hook y el servicio deben enviar exactamente `contexto: {}`. No construyas contexto desde metadata arbitraria, query string, DOM, estado global ni propiedades legacy. Solo podrá ampliarse cuando el backend publique claves funcionales explícitas y tipadas.
 
 ### Componente
 
@@ -221,6 +274,8 @@ presionar Consultar
 - `CONSULTA_PREVIA_FALLBACK_FIELDS` mantiene tipos actuales.
 - `resolveConsultaPreviaFields` conserva canonicalización y orden.
 - `select` y `opciones` no se convierten en autocomplete.
+- Una respuesta de estructura ausente o inválida conserva el fallback actual sin inferir autocomplete.
+- El fallback no debe esconder una incompatibilidad contractual: registra o expone el error según el patrón existente y cubre la bifurcación con pruebas.
 
 ## Estados de UI
 
@@ -242,9 +297,12 @@ No documentes HTTP que backend no emita.
 
 ### Tipos, mapper y servicio
 
+- respuesta de estructura real se transforma mediante un adaptador explícito a `ConsultaPreviaCampo[]`;
+- un shape de estructura inesperado no se normaliza silenciosamente ni habilita autocomplete;
 - metadata se interpreta como autocomplete;
 - endpoint codifica plantilla/campo;
-- request no contiene metadata física;
+- request exacto contiene únicamente `tipo`, `texto`, `limite` y `contexto: {}`;
+- request no contiene metadata física, tenant, alias, tabla, columna, proveedor ni `idScript`;
 - response conserva `value/label`;
 - selección llega a `Filtros[].Valor`.
 
@@ -270,6 +328,15 @@ No documentes HTTP que backend no emita.
 - rango inválido sigue bloqueando **Consultar**;
 - escribir/seleccionar no llama `onApply`;
 - **Consultar** usa el valor elegido.
+
+### Caracterización y no regresión transversal
+
+- `ConsultaPreviaCampo` no tiene consumidores que dependan de `autocompleteName`, `name_campo`, `tbl_control` o `idScript` antes de retirarlas;
+- `CampoPlantillaDTO` conserva sus propiedades y comportamiento actuales;
+- `useAutocompleteCamposPlantilla` conserva endpoints, payloads y pruebas existentes;
+- `CamposPlantillaAutoCompleteRenderer` conserva el comportamiento del formulario general de Radicación;
+- no hay imports ni dependencias nuevas desde `documentalWorkbench` hacia Consulta Previa o autocomplete;
+- las suites focales existentes de autocomplete de Radicación general permanecen verdes.
 
 ### E2E real
 
@@ -300,6 +367,10 @@ Conserva evidencia sanitizada. Si el ambiente bloquea E2E, deja prueba preparada
 - No habilitar todos los campos de texto.
 - No ocultar inconsistencias backend con normalizadores permisivos.
 - No eliminar comportamiento sin prueba de regresión.
+- No modificar `CampoPlantillaDTO`, `useAutocompleteCamposPlantilla` ni `CamposPlantillaAutoCompleteRenderer` para implementar Consulta Previa.
+- No integrar autocomplete de Consulta Previa dentro de `documentalWorkbench`.
+- No consumir la estructura como un arreglo directo si el backend publica un DTO contenedor con `campos`.
+- No enviar claves dentro de `contexto` durante la primera versión; el valor debe ser exactamente `{}`.
 
 ## As-built compartido
 
@@ -325,6 +396,10 @@ Entrega archivos, contrato consumido, flujo UX, comandos/resultados, evidencia E
 - No ejecuta query antes de **Consultar**.
 - No usa contrato legacy inseguro.
 - Metadata, servicio, hook y componente están tipados.
+- La estructura backend real se adapta explícitamente a `ConsultaPreviaCampo[]` sin compatibilidad silenciosa entre shapes.
+- El request contiene solo datos funcionales y usa `contexto: {}` en la primera versión.
+- Radicación general conserva intactos `CampoPlantillaDTO`, su hook y su renderer legacy.
+- `documentalWorkbench` no incorpora dependencias ni responsabilidades de autocomplete.
 - Limpieza, accesibilidad, popup y embedded funcionan.
 - No hay regresión de controles existentes.
 - Pruebas y E2E real cubren el recorrido.

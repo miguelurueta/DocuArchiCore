@@ -8,6 +8,7 @@ using MiApp.Models.Models.GestorDocumental.usuario;
 using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones;
+using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Autocomplete;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Estructura;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones;
@@ -15,6 +16,7 @@ using MiApp.Services.Service.Radicacion.ConsultaPrevia.Core;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Detalle;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Estructura;
+using MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields;
 using MiApp.Services.Service.Radicacion.ConsultaPrevia.Query;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using MiApp.Services.Service.Usuario;
@@ -816,7 +818,9 @@ public sealed class ConsultaPreviaRadicadoServiceTests
                             Etiqueta = "Placa",
                             TipoDato = "text",
                             Orden = 2,
-                            Visible = true
+                            Visible = true,
+                            CampoSistema = 0,
+                            ComportamientoCampo = "DIGITACION"
                         }
                     ]
                 },
@@ -858,7 +862,8 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var service = new ConsultaPreviaRadicadoQueryService(
             estructura.Object,
             repository.Object,
-            new ConsultaPreviaRadicadoErrorResponseFactory());
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            new ConsultaPreviaRadicadoFieldResolver());
 
         var result = await service.QueryAsync(
             new ConsultaPreviaRadicadoQueryRequestDto
@@ -932,7 +937,8 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var service = new ConsultaPreviaRadicadoQueryService(
             estructura.Object,
             Mock.Of<IConsultaPreviaRadicadoRepository>(),
-            new ConsultaPreviaRadicadoErrorResponseFactory());
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            new ConsultaPreviaRadicadoFieldResolver());
 
         var result = await service.QueryAsync(
             new ConsultaPreviaRadicadoQueryRequestDto
@@ -1056,7 +1062,8 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var service = new ConsultaPreviaRadicadoQueryService(
             estructura.Object,
             repository.Object,
-            new ConsultaPreviaRadicadoErrorResponseFactory());
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            new ConsultaPreviaRadicadoFieldResolver());
 
         var result = await service.QueryAsync(
             new ConsultaPreviaRadicadoQueryRequestDto
@@ -1365,6 +1372,122 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.Equal("COUNT(1) AS Total", countQuery.RawSelect);
         Assert.Equal(dataQuery.SubQuery, countQuery.SubQuery);
         Assert.Equal(dataQuery.RawParameters["search"], countQuery.RawParameters["search"]);
+    }
+
+    [Fact]
+    public async Task EstructuraRepository_ProyectaCampoSistemaComoMetadataNullable()
+    {
+        var dapper = new CapturingDapperCrudEngine();
+        var repository = new ConsultaPreviaRadicadoEstructuraRepository(dapper);
+
+        await repository.GetCamposEstructuraAsync(
+            new ConsultaPreviaRadicadoEstructuraQuery { IdPlantilla = 10 },
+            "DA",
+            "req-406",
+            CancellationToken.None);
+
+        var query = Assert.Single(dapper.Captured);
+        Assert.Contains(
+            "CASE WHEN Campo_Plantilla IN ('CITARADICADO', 'FECHALIMITERESPUESTA') THEN 1 ELSE 0 END AS CampoSistema",
+            query.RawSelect);
+        Assert.Null(new ConsultaPreviaRadicadoCampoMetadata().CampoSistema);
+        Assert.Equal(0, new ConsultaPreviaRadicadoCampoMetadata { CampoSistema = 0 }.CampoSistema);
+        Assert.Equal(1, new ConsultaPreviaRadicadoCampoMetadata { CampoSistema = 1 }.CampoSistema);
+    }
+
+    [Fact]
+    public void FieldResolver_MapeaCamposFijosYRechazaDinamicosNoAutorizados()
+    {
+        var resolver = new ConsultaPreviaRadicadoFieldResolver();
+        var fixedNames = new[]
+        {
+            "radicado", "codigoBarras", "fechaRadicacion", "remitente", "destinatario",
+            "cargoDestinatario", "areaDestinatario", "asunto", "expedienteRelacionado",
+            "descripcionTramite"
+        };
+        var fields = fixedNames
+            .Select((name, index) => Campo(name, name, name, "text", index, visible: true, fijo: true))
+            .Concat(
+            [
+                Campo("CAMPO_VALIDO", "campoValido", "Valido", "text", 20, visible: true),
+                Campo("CAMPO_SISTEMA", "campoSistema", "Sistema", "text", 21, visible: true),
+                Campo("CAMPO_NULO", "campoNulo", "Nulo", "text", 22, visible: true),
+                Campo("CAMPO_NO_DIGITACION", "campoNoDigitacion", "No digitacion", "text", 23, visible: true),
+                Campo("CAMPO;DROP", "campoInseguro", "Inseguro", "text", 24, visible: true)
+            ])
+            .ToArray();
+        fields.Single(field => field.NombreCanonico == "campoValido").CampoSistema = 0;
+        fields.Single(field => field.NombreCanonico == "campoValido").ComportamientoCampo = "DIGITACION";
+        fields.Single(field => field.NombreCanonico == "campoSistema").CampoSistema = 1;
+        fields.Single(field => field.NombreCanonico == "campoSistema").ComportamientoCampo = "DIGITACION";
+        fields.Single(field => field.NombreCanonico == "campoNulo").CampoSistema = null;
+        fields.Single(field => field.NombreCanonico == "campoNulo").ComportamientoCampo = "DIGITACION";
+        fields.Single(field => field.NombreCanonico == "campoNoDigitacion").CampoSistema = 0;
+        fields.Single(field => field.NombreCanonico == "campoNoDigitacion").ComportamientoCampo = "LISTA";
+        fields.Single(field => field.NombreCanonico == "campoInseguro").CampoSistema = 0;
+        fields.Single(field => field.NombreCanonico == "campoInseguro").ComportamientoCampo = "DIGITACION";
+
+        var result = resolver.ResolveAllowedFields(fields);
+
+        Assert.All(fixedNames, name => Assert.Contains(result, field => field.NombreCanonico == name));
+        Assert.Contains(result, field => field.NombreCanonico == "campoValido" && field.Columna == "r.CAMPO_VALIDO");
+        Assert.DoesNotContain(result, field => field.NombreCanonico is "campoSistema" or "campoNulo" or "campoNoDigitacion" or "campoInseguro");
+    }
+
+    [Fact]
+    public async Task AutocompleteRepository_UsaDistinctParametrosYLimitMasUno()
+    {
+        var dapper = new CapturingDapperCrudEngine
+        {
+            AutocompleteValues = ["ANA", "ana", "ANDREA", "ANTONIO"]
+        };
+        var repository = new ConsultaPreviaRadicadoAutocompleteRepository(dapper);
+
+        var result = await repository.GetDistinctValuesAsync(
+            new ConsultaPreviaRadicadoAutocompleteQuery
+            {
+                IdPlantilla = 67,
+                Tipo = "entrante",
+                Texto = "AN'; DROP TABLE rad_gestion--",
+                Limite = 2,
+                Campo = CampoPermitido("asunto", "r.Asunto")
+            },
+            "DA",
+            "req-406",
+            CancellationToken.None);
+
+        var query = Assert.Single(dapper.Captured);
+        Assert.Equal("rad_gestion AS r", query.TableName);
+        Assert.Equal("DISTINCT CAST(r.Asunto AS CHAR) AS Value", query.RawSelect);
+        Assert.Equal(3, query.Limit);
+        Assert.Equal("Value", query.OrderByFields.Single().Column);
+        Assert.Contains("r.System_Plantilla_Radicado_id_Plantilla = @idPlantilla", query.SubQuery);
+        Assert.Contains("r.Tipo_radicado_plantilla = @tipoCodigo", query.SubQuery);
+        Assert.Contains("CAST(r.Asunto AS CHAR) LIKE @texto", query.SubQuery);
+        Assert.Equal(67L, query.RawParameters["idPlantilla"]);
+        Assert.Equal(1, query.RawParameters["tipoCodigo"]);
+        Assert.Equal("%AN'; DROP TABLE rad_gestion--%", query.RawParameters["texto"]);
+        Assert.DoesNotContain("DROP TABLE", query.SubQuery, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(["ANA", "ANDREA"], result.Values);
+        Assert.True(result.HasMore);
+    }
+
+    [Fact]
+    public async Task AutocompleteRepository_RechazaColumnaNoResueltaAntesDeConsultar()
+    {
+        var dapper = new CapturingDapperCrudEngine();
+        var repository = new ConsultaPreviaRadicadoAutocompleteRepository(dapper);
+        var query = new ConsultaPreviaRadicadoAutocompleteQuery
+        {
+            IdPlantilla = 67,
+            Tipo = "entrante",
+            Limite = 20,
+            Campo = CampoPermitido("asunto", "otra_tabla.secreto")
+        };
+
+        await Assert.ThrowsAsync<ArgumentException>(() => repository.GetDistinctValuesAsync(
+            query, "DA", "req-406", CancellationToken.None));
+        Assert.Empty(dapper.Captured);
     }
 
     [Fact]
@@ -1726,7 +1849,8 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         return new ConsultaPreviaRadicadoQueryService(
             estructuraService,
             repository,
-            new ConsultaPreviaRadicadoErrorResponseFactory());
+            new ConsultaPreviaRadicadoErrorResponseFactory(),
+            new ConsultaPreviaRadicadoFieldResolver());
     }
 
     private static IConsultaPreviaRadicadoEstructuraService BuildDefaultEstructuraService()
@@ -1777,7 +1901,9 @@ public sealed class ConsultaPreviaRadicadoServiceTests
             TipoDato = tipoDato,
             Orden = orden,
             Visible = visible,
-            EsFijo = fijo
+            EsFijo = fijo,
+            CampoSistema = fijo ? 1 : 0,
+            ComportamientoCampo = fijo ? string.Empty : "DIGITACION"
         };
     }
 
@@ -1804,6 +1930,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
     private sealed class CapturingDapperCrudEngine : IDapperCrudEngine
     {
         public List<QueryOptions> Captured { get; } = [];
+        public IReadOnlyList<string> AutocompleteValues { get; init; } = [];
 
         public Task<QueryResult<T>> GetAllAsync<T>(QueryOptions option) where T : class
         {
@@ -1812,6 +1939,15 @@ public sealed class ConsultaPreviaRadicadoServiceTests
             if (typeof(T).Name == "ConsultaPreviaRadicadoReferenciaExisteRow")
             {
                 return Task.FromResult(new QueryResult<T> { Success = true, Data = [] });
+            }
+
+            if (typeof(T) == typeof(ConsultaPreviaRadicadoAutocompleteRow))
+            {
+                var rows = AutocompleteValues
+                    .Select(value => new ConsultaPreviaRadicadoAutocompleteRow { Value = value })
+                    .Cast<T>()
+                    .ToArray();
+                return Task.FromResult(new QueryResult<T> { Success = true, Data = rows });
             }
 
             if (typeof(T) == typeof(object))
