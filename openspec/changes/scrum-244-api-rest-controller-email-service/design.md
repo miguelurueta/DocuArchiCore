@@ -47,5 +47,8 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Services | implementation | repo_build | none | PR #282 merged |`r`n| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | PR #220 merged |`r`n| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api | PR #601 merged; E2E pass 1 |
+| 1 | MiApp.Services | implementation | repo_build | none | PR #282 merged |
+| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | PR #220 merged |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api | PR #601 merged; E2E pass 1 |
+
 
