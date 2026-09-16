@@ -71,17 +71,46 @@ decisiones de proveedor/fuente Si la estructura documental vigente exige nombres
 
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-406-api-autocomplete-consulta-previa.
+- **D-01 Catálogo híbrido:** metadata real de `detalle_plantilla_radicado` prueba pertenencia/estado/comportamiento; un catálogo interno versionado autoriza estrategia y columna. Ninguna fuente habilita autocomplete por sí sola.
+- **D-02 Campos dinámicos:** solo son candidatos los campos activos/visibles, `campo_sistema != 1`, `Comportamiento_Campo = DIGITACION` y autorizados. `campo_sistema = null` no habilita.
+- **D-03 Campos fijos:** todos permanecen en alcance. `fechaRadicacion` conserva rango sin autocomplete; `remitente`, `destinatario` y `radicado` usan proveedores especializados; los restantes usan la estrategia autorizada individualmente.
+- **D-04 Fuente física:** la fuente histórica es `rad_gestion AS r`; `tipo` se traduce a `Tipo_radicado_plantilla = 1|2` y siempre se filtra `idPlantilla`. Query y Autocomplete compartirán un resolvedor.
+- **D-05 Frontera pública:** el navegador solo envía plantilla/campo canónico en ruta y `tipo`, `texto`, `limite`, `contexto` en body. En v1 `contexto` debe ser `{}`. Claims, proveedor, tabla y columna son internos.
+- **D-06 Seguridad:** `[Authorize]`; `IClaimValidationService` obtiene `defaulalias` y `usuarioid`. JWT inválido produce `401`; claim ausente/inválido conserva el patrón actual `400`. No se inventan políticas o roles.
+- **D-07 Resultados y datos:** `{value,label}`, donde `value` es filtrable por Query; límite default 20, máximo 50, fuera de rango `400`; `hasMore` usa `limit + 1`; `distinct_values` usa `IDapperCrudEngine`, `QueryOptions` y `RawParameters`.
+- **D-08 Cierre:** el AS-BUILT se actualiza desde el commit final después de pruebas; no se publica con marcadores o contradicciones.
+
+### Componentes
+
+```text
+Cliente autenticado
+  -> ConsultaPreviaRadicadoController
+  -> IConsultaPreviaRadicadoService (fachada)
+  -> IConsultaPreviaRadicadoAutocompleteService
+  -> resolvedor/catálogo de campos y proveedores
+  -> DistinctValuesRepository o adaptador especializado
+  -> AppResponses<ConsultaPreviaAutocompleteResponseDto>
+```
+
+Los DTO públicos residen en `MiApp.DTOs`. Los tipos internos se ubican en la capa propietaria; `MiApp.Models` cambia únicamente para metadata/modelos de repository demostrados. La DI se amplía en `ConsultaPreviaRadicadoServiceCollectionExtensions`, nunca directamente en `Program.cs`.
+
+### Compatibilidad y frontend
+
+El backend no cambia el endpoint legacy ni sus consumidores. La integración frontend posterior pertenece únicamente a `src/modules/radicacion/consulta`, con adaptador estricto de estructura; no modifica `CampoPlantillaDTO`, `useAutocompleteCamposPlantilla`, su renderer ni `documentalWorkbench`.
+
+### Riesgos y mitigación
+
+- Semántica `value/label` de tercero/destinatario: no se reutilizan los servicios legacy que retornan IDs técnicos o requieren contexto ajeno al contrato. Providers especializados validan las columnas cerradas `r.Remitente_Cor` y `r.Destinatario_Cor` y devuelven el texto histórico que Query filtra directamente.
+- Columnas dinámicas: doble validación en Service y Repository.
+- `IDapperCrudEngine.GetAllAsync` no acepta `CancellationToken`: comprobar antes/después y no documentar cancelación SQL activa.
+- Rendimiento de descripciones largas: habilitación individual, mínimo de búsqueda y límites estrictos.
+- E2E dependiente de ambiente/datos: inventario previo y bloqueo formal si no existe escenario real.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -94,12 +123,17 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: required in `DocuArchiCore` after satellite PRs merge.
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO contract/tests and backward-compatible structure metadata pass |
+| 2 | MiApp.Models | implementation | repo_build | MiApp.DTOs merged | metadata model build/tests pass |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.DTOs + MiApp.Models merged | allowlist, QueryOptions and repository focal tests pass |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs + MiApp.Models + MiApp.Repository merged | resolver/providers/facade/error tests pass |
+| 5 | DocuArchi.Api | implementation | repo_build | functional satellites merged | controller, claims, OpenAPI and DI tests pass |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | functional satellites merged | strict OpenSpec, focal/integration tests, E2E evidence, AS-BUILT and architecture review pass |

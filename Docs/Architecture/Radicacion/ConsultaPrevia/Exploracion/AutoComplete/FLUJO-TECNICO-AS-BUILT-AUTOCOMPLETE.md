@@ -1,320 +1,218 @@
-# Flujo técnico detallado — Autocomplete de Consulta Previa
+# AS-BUILT — Autocomplete de Consulta Previa
 
-**Estado:** preimplementación; contrato de documentación as-built obligatorio  
-**Fecha de verificación:** 2026-09-15  
-**Regla de fidelidad:** todo elemento marcado `[POR IMPLEMENTAR]` deberá sustituirse por el nombre y comportamiento real existente en el commit final. No podrá declararse terminado el cambio mientras permanezca algún marcador.
+## Alcance y convención
 
-## 1. Advertencia de estado
+Estado revisado: 15 de septiembre de 2026. Repositorios revisados: `DocuArchiCore`, `DocuArchi.Api`, `MiApp.DTOs`, `MiApp.Models`, `MiApp.Repository` y `MiApp.Services`.
 
-En la revisión actual **no existe una operación de autocomplete dentro de `ConsultaPreviaRadicadoController`**, ni un servicio o repositorio de autocomplete en el dominio `Radicacion/ConsultaPrevia`. Por esa razón no es técnicamente correcto presentar todavía un recorrido implementado `Controller → Service → Repository → Respuesta` para dicha operación.
+- `[CÓDIGO]`: símbolo resoluble en los repositorios revisados.
+- `[EXTERNO]`: navegador, middleware, base de datos o usuario.
+- `[CONCEPTO]`: decisión del flujo, no un símbolo de código.
 
-Este documento contiene:
+El diagrama visual ampliado se conserva en `Docs/Radicacion/ConsultaPrevia/Core/SCRUM-406-api-autocomplete-consulta-previa/FLUJO-TECNICO-AUTOCOMPLETE.md`.
 
-1. el recorrido real y verificable que hoy decide cómo se renderizan los campos;
-2. el punto exacto donde el flujo de autocomplete está ausente;
-3. el esquema que deberá actualizarse con evidencia del código al finalizar la implementación;
-4. los criterios que impiden documentar comportamientos inventados.
-
-## 2. Flujo vigente verificable
+## Flujo end-to-end
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ CLIENTE REACT                                                               │
-│ ConsultaPreviaRadicadoFilters                                               │
-│                                                                              │
-│ Entrada: fields, value, loading, onFieldChange, onApply, onClear, onClose   │
-│ Método interno: renderField(field)                                          │
-│ Estado: value[field.id]                                                     │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    │
-                                    ▼
-                         ┌──────────────────────┐
-                         │ ¿field.tipo?        │
-                         └───┬────┬────┬───────┘
-                             │    │    │
-              ┌──────────────┘    │    └────────────────┐
-              ▼                   ▼                     ▼
-     ┌────────────────┐  ┌────────────────┐   ┌────────────────────┐
-     │ date           │  │ select         │   │ text / number      │
-     │ 2 input date   │  │ HTML select    │   │ HTML input         │
-     │ Desde / Hasta  │  │ opciones[]     │   │ controlado         │
-     └───────┬────────┘  └───────┬────────┘   └─────────┬──────────┘
-             │                   │                      │
-             └───────────────────┴──────────────────────┘
-                                 │ onFieldChange(field.id, scalar)
-                                 ▼
-                       ┌──────────────────────┐
-                       │ ¿tipo autocomplete? │
-                       └──────────┬───────────┘
-                                  │ NO EXISTE en la unión actual
-                                  ▼
-                    ┌──────────────────────────────────┐
-                    │ No hay llamada HTTP de sugerencia│
-                    │ No hay Controller/Service/Repo   │
-                    └──────────────────────────────────┘
-```
-
-Clases y funciones verificadas en el cliente:
-
-| Elemento real | Comportamiento real |
-|---|---|
-| `ConsultaPreviaCampoTipo` | Solo admite `text`, `date`, `number`, `select`. |
-| `ConsultaPreviaRadicadoFilters` | Renderiza controles y mantiene el valor externamente controlado. |
-| `getValue(value, fieldId)` | Convierte valores significativos a `string`; vacío en otro caso. |
-| `hasInvalidDateRange(fields, value)` | Impide consultar cuando fecha desde es mayor que fecha hasta. |
-| `onFieldChange(field.id, value)` | Actualiza el filtro; no ejecuta por sí mismo la consulta principal. |
-| `onApply()` | Ejecuta la consulta solo por acción explícita del usuario. |
-| `mapConsultaPreviaQueryRequest(...)` | Convierte valores a `Filtros[]`, usando `NombreCanonico`, operador `contains` y `Valor`. |
-
-## 3. Flujo real de estructura que antecede al autocomplete
-
-```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ CLIENTE                                                                     │
-│ fetchConsultaPreviaEstructura(idPlantilla, tipo)                            │
-│ GET /api/radicacion/consulta-previa/plantillas/{idPlantilla}/estructura     │
-│     ?tipo={entrante|saliente}                                               │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ CONTROLLER                                                                  │
-│ ConsultaPreviaRadicadoController.GetEstructuraAsync(                        │
-│   long idPlantilla, string tipo, CancellationToken cancellationToken)       │
-│                                                                              │
-│ Seguridad: [Authorize]                                                      │
-│ requestId: HttpContext.TraceIdentifier o GUID                               │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    ▼
-                    ┌────────────────────────────────┐
-                    │ ¿claim "defaulalias" válido? │
-                    └──────────────┬─────────────────┘
-                         NO        │            SÍ
-                         ▼         │            ▼
-       ┌────────────────────────┐   │  ┌──────────────────────────────┐
-       │ HTTP 400               │   │  │ ¿claim "usuarioid" válido, │
-       │ ...CLAIM_REQUIRED      │   │  │ no vacío y convertible long?│
-       │ field=defaulalias      │   │  └─────────────┬────────────────┘
-       └────────────────────────┘   │       NO        │ SÍ
-                                    │       ▼         ▼
-                                    │ ┌───────────┐  llamada Service
-                                    │ │ HTTP 400  │
-                                    │ │ CLAIM...  │
-                                    │ │ usuarioid │
-                                    │ └───────────┘
-                                    ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ FACHADA DE SERVICIO                                                         │
-│ ConsultaPreviaRadicadoService.GetEstructuraAsync(                           │
-│   idPlantilla, tipo, defaultDbAlias, usuarioId, requestId, token)            │
-│                                                                              │
-│ Delega sin transformación a IConsultaPreviaRadicadoEstructuraService.       │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SERVICIO DE ESTRUCTURA                                                      │
-│ ConsultaPreviaRadicadoEstructuraService.GetEstructuraAsync(...)             │
-│                                                                              │
-│ NormalizeTipo: Trim + ToLowerInvariant                                      │
-│ ValidateEstructuraRequest:                                                  │
-│ - idPlantilla > 0                                                           │
-│ - tipo es "entrante" o "saliente"                                         │
-│ - defaultDbAlias no vacío                                                   │
-│ - usuarioId > 0                                                             │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    ▼
-                         ┌──────────────────────┐
-                         │ ¿validación exitosa?│
-                         └──────┬───────────────┘
-                   NO           │ SÍ
-                   ▼            ▼
-        ┌──────────────────┐  llamada Repository
-        │ AppResponses fail│
-        │ HTTP final 400   │
-        └──────────────────┘
-                                    │
-                                    ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ REPOSITORY                                                                  │
-│ ConsultaPreviaRadicadoEstructuraRepository.GetCamposEstructuraAsync(        │
-│   ConsultaPreviaRadicadoEstructuraQuery query, defaultDbAlias,              │
-│   requestId, cancellationToken)                                             │
-│                                                                              │
-│ QueryOptions:                                                               │
-│ - TableName: detalle_plantilla_radicado                                     │
-│ - Filter: System_Plantilla_Radicado_id_Plantilla = query.IdPlantilla        │
-│ - Order: Orden_Campo ASC, id_detalle_plantilla_radicado ASC                 │
-│ - Limit: 100                                                                │
-│ - DefaultAlias: defaultDbAlias                                               │
-│ - Columnas: plantilla, campo, alias, tipo, comportamiento, orden, estado,   │
-│   obligatorio y longitud máxima                                             │
-│ Ejecución: IDapperCrudEngine.GetAllAsync<CampoMetadata>(options)            │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    ▼
-                    ┌────────────────────────────────┐
-                    │ ¿resultado null o Success=false│
-                    └──────────────┬─────────────────┘
-                         SÍ        │             NO
-                         ▼         │             ▼
-            InvalidOperationException         Data o []
-                         │                       │
-                         ▼                       ▼
-              Service captura y crea     ┌─────────────────┐
-              REPOSITORY_ERROR/500        │ ¿campos.Count=0?│
-                                         └───────┬─────────┘
-                                           SÍ    │     NO
-                                           ▼     │     ▼
-                                  NO_CONFIGURADA │ normalización
-                                      HTTP 400   │
-                                                 ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ NORMALIZACIÓN Y RESPUESTA                                                   │
-│ - concatena CamposFijos + configurados visibles                            │
-│ - elimina duplicados por NombreCanonico conservando el primero             │
-│ - ordena por Orden                                                         │
-│ - Take(100)                                                                │
-│ - TipoCampo solo se normaliza a date, number o text                        │
-│ - Opciones = []                                                            │
-│                                                                              │
-│ Resultado exitoso: HTTP 200, AppResponses<EstructuraDto>, meta RequestId    │
-│ Resultado inesperado: ...UNEXPECTED, HTTP 500                              │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-Decisión relevante: aunque el repositorio lee `Comportamiento_Campo`, `NormalizeCampoLegacy` y `MapToDto` no lo convierten hoy en un control autocomplete. Por tanto, el cliente nunca recibe una instrucción efectiva para abrir el flujo de sugerencias.
-
-## 4. Esquema as-built obligatorio para la implementación
-
-El siguiente flujo define la forma documental exigida, no nombres anticipados. Los marcadores se reemplazarán después de compilar y probar el código final.
-
-```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ CLIENTE — [POR IMPLEMENTAR: componente y método/hook reales]                │
-│ Parámetros reales: [POR IMPLEMENTAR]                                        │
-│ Validaciones cliente: [POR IMPLEMENTAR]                                     │
-│ Evento que consulta sugerencias: [POR IMPLEMENTAR]                          │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    ▼
-                    ┌────────────────────────────────┐
-                    │ ¿condición enabled real?       │
-                    └──────────────┬─────────────────┘
-                         NO        │             SÍ
-                         ▼         │             ▼
-                sin llamada HTTP   │    request real documentado
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [EXTERNO] Cliente                                                        │
+│ POST /api/radicacion/consulta-previa/                                    │
+│ plantillas/{idPlantilla}/campos/{nombreCanonico}/autocomplete            │
+│ Body: { tipo, texto, limite?, contexto:{} }                              │
+└──────────────────────────────────┬───────────────────────────────────────┘
                                    ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ CONTROLLER — [POR IMPLEMENTAR: clase.método y firma reales]                 │
-│ Ruta/verbo reales: [POR IMPLEMENTAR]                                        │
-│ Auth/claims/policies reales: [POR IMPLEMENTAR]                              │
-│ Validaciones ModelState/manuales reales: [POR IMPLEMENTAR]                  │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    ▼
-                 ┌─────────────────────────────────────┐
-                 │ ¿autenticación/autorización válida?│
-                 └───────┬──────────────────────┬──────┘
-                         │ NO                   │ SÍ
-                         ▼                      ▼
-              HTTP/código real           llamada Service
-              [POR IMPLEMENTAR]                 │
-                                                ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SERVICE — [POR IMPLEMENTAR: interfaz, clase, método y firma reales]         │
-│ Normalización: [POR IMPLEMENTAR]                                            │
-│ Reglas de negocio: [POR IMPLEMENTAR]                                        │
-│ Resolución por rol/permisos/proveedor: [POR IMPLEMENTAR]                    │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    ▼
-                 ┌─────────────────────────────────────┐
-                 │ ¿plantilla/campo permitido y activo?│
-                 └───────┬──────────────────────┬──────┘
-                         │ NO                   │ SÍ
-                         ▼                      ▼
-              HTTP/código real        ┌───────────────────────┐
-              [POR IMPLEMENTAR]        │ ¿proveedor resuelto?  │
-                                       └───────┬─────────┬─────┘
-                                               │ NO      │ SÍ
-                                               ▼         ▼
-                                      error real      Repository/adaptador
-                                                       │
-                                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ REPOSITORY — [POR IMPLEMENTAR: interfaz, clase, método y firma reales]      │
-│ Fuente física resuelta por servidor: [POR IMPLEMENTAR]                      │
-│ Columnas/filtros/order/limit reales: [POR IMPLEMENTAR]                      │
-│ Parametrización, tenant y timeout reales: [POR IMPLEMENTAR]                 │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    ▼
-                    ┌────────────────────────────┐
-                    │ ¿consulta exitosa?        │
-                    └───────┬─────────────┬──────┘
-                            │ NO          │ SÍ
-                            ▼             ▼
-                   error técnico     mapeo real de items
-                   y HTTP real            │
-                                          ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ RESPUESTA — [POR IMPLEMENTAR: DTO real]                                     │
-│ HTTP éxito real: [POR IMPLEMENTAR]                                          │
-│ Shape y semántica value/label reales: [POR IMPLEMENTAR]                     │
-│ Códigos de validación, seguridad, negocio y técnicos: [POR IMPLEMENTAR]     │
-└──────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [EXTERNO] Middleware [Authorize]                                         │
+│ JWT inválido → 401; el endpoint no se ejecuta.                           │
+└──────────────────────────────────┬───────────────────────────────────────┘
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [CÓDIGO] ConsultaPreviaRadicadoController.GetAutocompleteAsync(          │
+│ long idPlantilla, string nombreCanonico,                                 │
+│ ConsultaPreviaRadicadoAutocompleteRequestDto request,                    │
+│ CancellationToken cancellationToken)                                     │
+│                                                                          │
+│ Valida request y claims defaulalias/usuarioid con IClaimValidationService│
+│ request/claim inválido → 400.                                            │
+└──────────────────────────────────┬───────────────────────────────────────┘
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [CÓDIGO] ConsultaPreviaRadicadoService.GetAutocompleteAsync(...)         │
+│ Delega en IConsultaPreviaRadicadoAutocompleteService.                    │
+└──────────────────────────────────┬───────────────────────────────────────┘
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [CÓDIGO] ConsultaPreviaRadicadoAutocompleteService.GetAutocompleteAsync( │
+│ long idPlantilla, string nombreCanonico, request, string defaultDbAlias, │
+│ long usuarioId, string requestId, CancellationToken cancellationToken)   │
+│                                                                          │
+│ idPlantilla>0; nombre requerido; tipo entrante|saliente; contexto vacío; │
+│ limite 1..50 (default 20); alias requerido; usuarioId>0.                 │
+└──────────────────────────────────┬───────────────────────────────────────┘
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [CÓDIGO] ConsultaPreviaRadicadoEstructuraService.GetEstructuraAsync(...) │
+│ [CÓDIGO] ConsultaPreviaRadicadoEstructuraRepository                      │
+│          .GetCamposEstructuraAsync(...)                                  │
+│                                                                          │
+│ detalle_plantilla_radicado filtrada por idPlantilla; lee visibilidad y   │
+│ comportamiento. CampoSistema se deriva con CASE cerrado conforme legacy. │
+└──────────────────────────────────┬───────────────────────────────────────┘
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [CÓDIGO] ConsultaPreviaRadicadoAutocompleteCatalog.Resolve(...)          │
+│ [CÓDIGO] ConsultaPreviaRadicadoFieldResolver.ResolveAllowedFields(...)   │
+│ Metadata + catálogo v1 + allowlist. Dinámico: visible, campo_sistema=0,  │
+│ DIGITACION y nombre físico seguro. null no autoriza.                     │
+└──────────────────────────────────┬───────────────────────────────────────┘
+                                   ▼
+                         ┌───────────────────┐
+                         │ [CONCEPTO] ¿Hay  │
+                         │ policy/provider? │
+                         └─────────┬─────────┘
+                              SÍ  │  NO → 400 AUTOCOMPLETE_NO_HABILITADO
+                                  ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [CÓDIGO] IConsultaPreviaRadicadoAutocompleteProvider.GetValuesAsync(...) │
+│ distinct_values → ConsultaPreviaRadicadoDistinctValuesProvider           │
+│ radicado → ConsultaPreviaRadicadoNumberProvider                          │
+│ remitente → ConsultaPreviaRadicadoRemitenteProvider / r.Remitente_Cor    │
+│ destinatario → ConsultaPreviaRadicadoDestinatarioProvider /              │
+│                r.Destinatario_Cor; ambos sin IDs técnicos legacy.        │
+└──────────────────────────────────┬───────────────────────────────────────┘
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [CÓDIGO] ConsultaPreviaRadicadoAutocompleteRepository                    │
+│          .GetDistinctValuesAsync(query, alias, requestId, token)          │
+│                                                                          │
+│ rad_gestion AS r; plantilla; tipo 1|2; no nulos/vacíos; LIKE @texto;     │
+│ DISTINCT; Value ASC; limit+1; RawParameters; sin COUNT.                   │
+└──────────────────────────────────┬───────────────────────────────────────┘
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ [CÓDIGO] ConsultaPreviaRadicadoAutocompleteResponseDto                   │
+│ 200 con items [{value,label}] o items []; hasMore real.                  │
+│ 400 para contrato/claims/campo/estrategia.                               │
+│ 500 repository/unexpected sanitizado.                                    │
+└──────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 5. Bifurcaciones que deben documentarse desde el código final
+## Decisiones y caminos alternativos
 
-Solo se incluirá una bifurcación si aparece en código productivo o middleware configurado y está cubierta por una prueba:
+| Decisión | Verdadero | Falso |
+|---|---|---|
+| JWT válido | Controller | 401 middleware |
+| Claims válidos | Servicio | 400 `AutocompleteClaimRequired` |
+| Request válido | Estructura | 400 `AutocompleteRequestInvalido` |
+| Campo en estructura | Catálogo | 400 `AutocompleteCampoNoPermitido` |
+| Metadata y policy autorizan | Provider | 400 `AutocompleteNoHabilitado` |
+| Texto tiene al menos 2 caracteres | Provider | 400 `AutocompleteRequestInvalido` |
+| Provider registrado | Repository | 400 `AutocompleteNoHabilitado` |
+| Hay datos | 200 `ok` | 200 `empty`, `items=[]` |
+| Acceso a datos correcto | Respuesta | 500 `AutocompleteRepositoryError` |
 
-- token ausente/inválido y efecto real de `[Authorize]`;
-- claim de tenant ausente o inválido;
-- claim de usuario ausente o inválido;
-- rol, permiso o policy, si finalmente existe una decisión por rol;
-- plantilla inexistente/no accesible/no configurada;
-- campo inexistente, invisible o sin autocomplete habilitado;
-- tipo `entrante`/`saliente` y fuente resultante;
-- longitud mínima y límite máximo reales;
-- proveedor genérico o especializado realmente seleccionado;
-- cero coincidencias frente a fallo del repositorio;
-- cancelación de request;
-- excepción conocida frente a excepción inesperada;
-- rate limit, únicamente si queda configurado realmente.
+No existe bifurcación por rol, policy funcional, 403 o 404 en esta operación.
 
-No se documentará `403`, `404`, `422` o `429` solo porque parezca deseable. Cada código deberá estar respaldado por atributos, middleware, catálogo de errores, fábrica de respuesta y prueba observable.
+## Fuente física y filtros
 
-## 6. Matriz de trazabilidad as-built obligatoria
+`ConsultaPreviaRadicadoAutocompleteRepository.GetDistinctValuesAsync` usa:
 
-Al finalizar la implementación debe agregarse una fila por cada salida real:
+- `TableName = "rad_gestion AS r"`;
+- `RawSelect = "DISTINCT CAST({columna autorizada} AS CHAR) AS Value"`;
+- plantilla mediante `@idPlantilla`;
+- tipo mediante `@tipoCodigo`: 1 entrante, 2 saliente;
+- valor no nulo y no vacío;
+- `LIKE @texto` cuando existe texto;
+- `Value ASC`, `Limit=query.Limite+1`, alias obtenido del claim;
+- `RawParameters` para los valores del cliente y ningún `COUNT`.
 
-| Paso | Archivo y línea | Clase.método | Entrada | Decisión/regla | Salida | HTTP | Prueba |
-|---|---|---|---|---|---|---:|---|
-| Cliente | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | N/A | `[POR IMPLEMENTAR]` |
-| Controller | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` |
-| Service | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | N/A | `[POR IMPLEMENTAR]` |
-| Repository | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` | N/A | `[POR IMPLEMENTAR]` |
-| Response | `[POR IMPLEMENTAR]` | DTO real | N/A | mapeo real | payload real | `[POR IMPLEMENTAR]` | `[POR IMPLEMENTAR]` |
+La columna proviene de `ConsultaPreviaRadicadoFieldResolver`, nunca del request. `IDapperCrudEngine.GetAllAsync` no recibe `CancellationToken`: el token se comprueba antes de la llamada, pero no existe cancelación SQL activa demostrada.
 
-## 7. Definición de terminado documental
+## Campos y providers
 
-La tarea de autocomplete no estará terminada hasta que este documento:
+| Campo | Estrategia/estado |
+|---|---|
+| `radicado` | Provider especializado; `r.Consecutivo_Rad` |
+| `codigoBarras` | `distinct_values` |
+| `fechaRadicacion` | Sin autocomplete; control `date` |
+| `remitente` | Provider especializado; `r.Remitente_Cor` |
+| `destinatario` | Provider especializado; `r.Destinatario_Cor` |
+| `cargoDestinatario`, `areaDestinatario`, `asunto` | `distinct_values` |
+| `expedienteRelacionado`, `descripcionTramite` | `distinct_values` |
+| Dinámico autorizado | `distinct_values` |
 
-1. se actualice dentro del mismo cambio/PR que la implementación;
-2. no contenga `[POR IMPLEMENTAR]`;
-3. nombre clases, interfaces, métodos y parámetros exactamente como existen;
-4. detalle `QueryOptions`, SQL parametrizado o mecanismo de acceso realmente usado;
-5. enumere solo filtros y reglas ejecutadas por el código;
-6. muestre todas las decisiones y retornos tempranos observables;
-7. relacione cada HTTP con el código estable de error real;
-8. incluya rutas y líneas correspondientes al commit final;
-9. enlace pruebas unitarias, integración y E2E que recorran los caminos descritos;
-10. sea contrastado contra el diff final después de implementar, no antes.
+## Casos de uso
 
-## 8. Evidencia revisada
+### CU-01 Obtener metadata
 
-- `DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs`
-- `MiApp.Services/Service/Radicacion/ConsultaPrevia/Core/ConsultaPreviaRadicadoService.cs`
-- `MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs`
-- `MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorCatalog.cs`
-- `MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraRepository.cs`
-- `src/modules/radicacion/consulta/components/ConsultaPreviaRadicadoFilters.tsx`
-- `src/modules/radicacion/consulta/types/consultaPreviaRadicado.types.ts`
-- `src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.ts`
-- `src/modules/radicacion/consulta/services/consultaPreviaRadicado.service.ts`
+`ConsultaPreviaRadicadoEstructuraService.GetEstructuraAsync` publica `control=autocomplete` solo si campo, policy y provider coinciden. Fecha conserva `date`; remitente y destinatario publican autocomplete mediante sus providers especializados.
 
+### CU-02 Buscar sugerencias
+
+Cliente autenticado → controller → fachada → servicio → catálogo/resolvedor → provider → repository → `{value,label}`.
+
+### CU-03 Cero resultados
+
+Retorna 200, `items=[]`, `hasMore=false`, `meta.status=empty`.
+
+### CU-04 Rechazar campo
+
+Campo inexistente, invisible, sistema nulo/no dinámico, comportamiento distinto, nombre inseguro o provider ausente retorna 400 sin consultar valores.
+
+### CU-05 Aplicar sugerencia
+
+El cliente usa `item.value` como `Filtros[].Valor` con el mismo `nombreCanonico`. El E2E real verificó este recorrido con plantilla 67, tipo entrante y `radicado`.
+
+## Inventario de símbolos
+
+| Tipo | Repositorio / archivo | Símbolo | Firma o responsabilidad |
+|---|---|---|---|
+| Endpoint | DocuArchi.Api / `ConsultaPreviaRadicadoController.cs` | `GetAutocompleteAsync` | `(long,string,request,CancellationToken)` |
+| DTO | MiApp.DTOs / `ConsultaPreviaRadicadoDtos.cs` | `ConsultaPreviaRadicadoAutocompleteRequestDto` | `Tipo`, `Texto`, `Limite`, `Contexto` |
+| DTO | MiApp.DTOs / misma ruta | `ConsultaPreviaRadicadoAutocompleteResponseDto` | `NombreCanonico`, `Items`, `HasMore` |
+| Interfaz | MiApp.Services / `IConsultaPreviaRadicadoAutocompleteService.cs` | `IConsultaPreviaRadicadoAutocompleteService` | Contrato de aplicación |
+| Servicio | MiApp.Services / `ConsultaPreviaRadicadoAutocompleteService.cs` | `GetAutocompleteAsync` | Validación y orquestación |
+| Catálogo | MiApp.Services / `ConsultaPreviaRadicadoAutocompleteCatalog.cs` | `Resolve` | Política híbrida v1 |
+| Resolvedor | MiApp.Services / `ConsultaPreviaRadicadoFieldResolver.cs` | `ResolveAllowedFields` | Allowlist compartida |
+| Provider | MiApp.Services / `ConsultaPreviaRadicadoAutocompleteProviders.cs` | `ConsultaPreviaRadicadoDistinctValuesProvider` | Históricos distintos |
+| Provider | MiApp.Services / misma ruta | `ConsultaPreviaRadicadoNumberProvider` | Radicado especializado |
+| Provider | MiApp.Services / misma ruta | `ConsultaPreviaRadicadoRemitenteProvider` | Valida `remitente` / `r.Remitente_Cor` |
+| Provider | MiApp.Services / misma ruta | `ConsultaPreviaRadicadoDestinatarioProvider` | Valida `destinatario` / `r.Destinatario_Cor` |
+| Repository | MiApp.Repository / `ConsultaPreviaRadicadoAutocompleteRepository.cs` | `GetDistinctValuesAsync` | QueryOptions y Dapper |
+| Repository | MiApp.Repository / `ConsultaPreviaRadicadoEstructuraRepository.cs` | `GetCamposEstructuraAsync` | Metadata de plantilla |
+| DI | DocuArchi.Api / `ConsultaPreviaRadicadoServiceCollectionExtensions.cs` | `AddConsultaPreviaRadicado` | Grafo completo |
+
+## HTTP reales
+
+| HTTP | Código/resultado |
+|---|---|
+| 200 | `ok` o `empty` |
+| 400 | `CONSULTA_PREVIA_AUTOCOMPLETE_REQUEST_INVALIDO` |
+| 400 | `CONSULTA_PREVIA_AUTOCOMPLETE_CLAIM_REQUIRED` |
+| 400 | `CONSULTA_PREVIA_AUTOCOMPLETE_CAMPO_NO_PERMITIDO` |
+| 400 | `CONSULTA_PREVIA_AUTOCOMPLETE_NO_HABILITADO` |
+| 401 | Middleware `[Authorize]` |
+| 500 | `CONSULTA_PREVIA_AUTOCOMPLETE_REPOSITORY_ERROR` |
+| 500 | `CONSULTA_PREVIA_AUTOCOMPLETE_UNEXPECTED` |
+
+## Anclas revisadas
+
+Las líneas corresponden al árbol de trabajo revisado y sirven como evidencia puntual; la prueba estructural debe resolver los símbolos sin depender de números de línea.
+
+- `DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs:182`: endpoint.
+- `MiApp.DTOs/DTOs/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoDtos.cs:50`: request; línea 59: response.
+- `MiApp.Services/Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs:9`: servicio.
+- `MiApp.Services/Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteCatalog.cs:28`: catálogo.
+- `MiApp.Services/Service/Radicacion/ConsultaPrevia/Fields/ConsultaPreviaRadicadoFieldResolver.cs:13`: resolvedor.
+- `MiApp.Services/Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteProviders.cs:6`: distinct; línea 29: radicado.
+- `MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs:29`: repository.
+
+## Verificación y límites
+
+- Suite focal `FullyQualifiedName~Autocomplete`: 67 aprobadas, 0 fallidas.
+- Builds DTOs, Models, Repository, Services y API: 0 errores.
+- E2E matricial real: 1 aprobada, 0 fallidas, 0 omitidas. Nueve campos recorrieron estructura → autocomplete → query con HTTP 200; `remitente` usó semilla EMS. Fecha conservó `date` y HTTP 400 de autocomplete esperado. Evidencia en `Tools/e2e-agent/reports/scrum-406-todos-campos-fijos/summary.json`.
+- La futura prueba estructural documental valida existencia y correspondencia de símbolos; por sí sola no demuestra fidelidad conductual completa ni cobertura total.
+
+## Frontera frontend
+
+El frontend solo envía `idPlantilla`, `nombreCanonico`, `tipo`, `texto`, `limite` y `contexto:{}`. La integración prevista se aísla en `src/modules/radicacion/consulta`; `documentalWorkbench`, `CampoPlantillaDTO` y el renderer/hook legacy quedan fuera de esa implementación.
