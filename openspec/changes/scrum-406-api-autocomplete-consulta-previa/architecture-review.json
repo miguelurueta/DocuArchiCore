@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-406-api-autocomplete-consulta-previa",
+  "issueKey": "SCRUM-406",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-16T11:12:11Z",
+  "reviewedBy": "Codex",
+  "commitSha": "4dc0a2ccd8bd553a474f1b7b83d49eb13994899e",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "warning",
+      "blocking": false,
+      "scope": "external-upstream",
+      "message": "La reconstrucción global encuentra una incompatibilidad preexistente entre MiApp.Services/main y MiApp.Repository/main en IRepositorioCorreo. No pertenece a SCRUM-406, no modifica sus archivos y no fue corregida dentro de este cambio."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-406-todos-campos-fijos/summary.json"
+}
