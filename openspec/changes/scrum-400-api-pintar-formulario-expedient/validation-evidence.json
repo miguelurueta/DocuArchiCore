@@ -1,0 +1,45 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-08-12T16:50:14Z",
+    "generatedAtUtc":  "2026-09-17T14:50:55Z",
+    "updatedAtUtc":  "2026-09-17T14:50:55Z",
+    "issueKey":  "SCRUM-400",
+    "changeName":  "scrum-400-api-pintar-formulario-expedient",
+    "commitSha":  "9ed4c066162231e5193f03d561eddd5475ca4754",
+    "source":  "manual",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "workspace_guard",
+                       "scope":  "changed_only",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-09-17T14:50:51Z",
+                       "commitSha":  "9ed4c066162231e5193f03d561eddd5475ca4754"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-09-17T14:50:52Z",
+                       "commitSha":  "9ed4c066162231e5193f03d561eddd5475ca4754"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-09-17T14:50:53Z",
+                       "commitSha":  "9ed4c066162231e5193f03d561eddd5475ca4754"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-09-17T14:50:55Z",
+                       "commitSha":  "9ed4c066162231e5193f03d561eddd5475ca4754"
+                   }
+               ]
+}
