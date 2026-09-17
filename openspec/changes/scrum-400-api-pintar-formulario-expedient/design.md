@@ -105,11 +105,66 @@ Docs/GestionDocumental/Expedientes/Core/SCRUM-000-catalogos-expediente/ Debe con
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-400-api-pintar-formulario-expedient.
 
+## Decisiones de pruebas E2E reales
+
+### D-01 Reutilizar el agente E2E existente
+
+La prueba viva de SCRUM-400 debe extender `Tools/e2e-agent` y reutilizar el patrón probado por
+`test/scrum394ExpedientesSeleccion.live.e2e.test.js`, `run-scrum396-real.ps1` y la evidencia de
+`test/scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js`. No se crea un framework,
+cliente HTTP, mecanismo de autenticación ni ejecutor de consultas paralelo.
+
+La implementación reutiliza obligatoriamente:
+
+- `src/auth` para obtener un JWT real.
+- `src/config` y `config.local.json` para resolver configuración sin versionar secretos.
+- `src/httpClient` y `src/utils.joinUrl` para consumir la API real.
+- `src/mysqlQuery.ps1` para descubrir y contrastar fixtures reales mediante una conexión resuelta
+  por alias; las credenciales o cadenas no se escriben en reportes.
+- `node:test` y `node:assert/strict` para las aserciones.
+- compilación aislada, `Start-Process` oculto, espera de Swagger, timeout, cierre de la API y retiro
+  de variables sensibles siguiendo `run-scrum396-real.ps1`.
+- evidencia sanitizada `summary.json` y `report.html` siguiendo el esquema operativo de SCRUM-405.
+
+### D-02 La E2E viva es un gate y no una prueba opcional
+
+El runner de SCRUM-400 debe fallar cuando falten credenciales, conexión o fixtures obligatorios;
+cuando la prueba quede `skip`; cuando la API no inicie; cuando falle un escenario; o cuando no se
+genere evidencia con estado `passed`. El inventario `e2e:inventory` es una prevalidación y no
+sustituye esta ejecución.
+
+### D-03 Alcance del recorrido real
+
+La prueba debe autenticar contra la API local integrada y recorrer `create-model` y los catálogos
+por dominio implementados por SCRUM-400. Debe contrastar con datos reales los filtros que puedan
+verificarse de forma determinista, validar autorización y límites defensivos, y comprobar que el
+modelo inicial no incluya responsables ni series/subseries masivas. El endpoint de escritura de
+expedientes permanece fuera de alcance.
+
+### D-04 Diagrama técnico AS-BUILT en texto
+
+Al finalizar la implementación se debe incorporar, dentro de la documentación técnica de
+SCRUM-400, un esquema monoespaciado de texto plano con cajas, flechas y decisiones. No se acepta
+Mermaid, una imagen ni un flujo prospectivo. El esquema se construye después de inspeccionar el
+código final y representa el recorrido completo `Cliente -> Controller -> Service -> Repository ->
+Respuesta` para cada operación implementada.
+
+Cada bloque debe identificar rutas HTTP, atributos de autorización, clases/interfaces, nombres
+exactos de métodos, parámetros y tipos, retornos, validaciones, claims, reglas de negocio, filtros,
+consultas delegadas y resultados. Las bifurcaciones deben mostrar condiciones reales, caminos por
+rol o alcance cuando existan, alternativas, colecciones vacías y errores con sus códigos HTTP y
+códigos funcionales. Si una capa no participa en una operación, el esquema debe declararlo en vez
+de inventar un componente.
+
+La fuente de cada símbolo será una ruta relativa y verificable del repositorio correspondiente. El
+diagrama deberá actualizarse después del último cambio de implementación y revisarse contra las
+firmas compiladas y las pruebas finales para evitar documentación desactualizada.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -122,12 +177,60 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinador
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTOs públicos compilados |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | consultas parametrizadas verificadas |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | reglas, scope y errores verificados |
+| 4 | DocuArchi.Api | consumer | architecture_guard | MiApp.DTOs, MiApp.Repository, MiApp.Services | Swagger y composición verificados |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | evidencia viva, documentación, UML y AS-BUILT actualizados |
+
+## Arquitectura confirmada por inspección
+
+### Alcance y repositorios
+
+- `MiApp.DTOs`: contratos públicos del modelo inicial y catálogos.
+- `MiApp.Repository`: repositorios de lectura por dominio mediante `IDapperCrudEngine` y
+  `QueryOptions`.
+- `MiApp.Services`: servicios propietarios y `IExpedienteCreateModelService` como orquestador.
+- `DocuArchi.Api`: controllers delgados y extensión DI `AddGestionExpedientes`.
+- `DocuArchiCore`: OpenSpec, pruebas focales/E2E y documentación técnica.
+- `MiApp.Models`: no participa; no hay entidad persistente nueva.
+
+### Fuentes de datos verificadas
+
+Las consultas se resuelven exclusivamente con el alias autenticado `defaulalias`:
+
+- tipos de expediente: `ra_tipo_expediente`, activos por `ESTADO_TIPO = 1`.
+- tipos de unidad documental: `tipos_unidad_documental`.
+- unidades de conservación disponibles para expediente: `tipo_unidad_conservacion`, filtradas por
+  `ACTIVO_PARA_EXPEDIENTE = 1` (no instancias físicas de `unidad_conservacion`).
+- fondos: `ra_de_fondo_documental`, activos por `estado_ciclo_archivo = 1`.
+- ciclos: `ra_de_tipos_ciclos_archivo`, activos por `estado_ciclo_archivo = 1`.
+- organigramas: `registro_organigrama`, activos por `ESTADO_ORGANIGRAMA = 1`.
+- áreas: `areas_depart_radicacion`, pertenecientes al organigrama solicitado y activas según los
+  estados públicos existentes; para usuario no manager se intersectan con
+  `ra_area_departamento_permitida_usuario_gestion`.
+- responsables: `remit_dest_interno`, activos, con búsqueda mínima y límite defensivo; solo se
+  proyectan identificador, nombre, identificación, cargo y área.
+
+### Seguridad confirmada
+
+`create-model` exige el permiso existente
+`DocuArchiPermissionsGD.GA_REGISTRA_EXPEDIENTES` (`gd.exp.registrar`). Claims y alcance se resuelven
+mediante `ICurrentUserService`; el cliente no envía alias, usuario ni permisos. El manager usa
+`DocuArchiPermissionsGD.GA_MANAGER_GESTION`. Los instrumentos iniciales se obtienen reutilizando
+`IInstrumentoArchivisticoQueryService`, que ya aplica `IInstrumentoArchivisticoScopePolicy`.
+
+### Contratos y no-alcance
+
+Se implementan las rutas propuestas por dominio y `GET /api/gestion-expedientes/create-model`.
+No se crea `POST /api/gestion-expedientes`, no se crean rutas
+`/api/gestion-expedientes/catalogos/*`, no se cargan responsables ni series/subseries en el modelo
+inicial y no se introduce persistencia nueva.

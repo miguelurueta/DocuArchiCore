@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-400`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | Controllers, DI y exposición Swagger implementados | pending | pending | pending | todo |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | Contratos públicos de create-model y catálogos | pending | pending | pending | todo |
+| MiApp.Services | yes | implementation_required | Servicios de composición, seguridad y catálogos | pending | pending | pending | todo |
+| MiApp.Repository | yes | implementation_required | Repositorios de lectura mediante DapperCrudEngine | pending | pending | pending | todo |
+| MiApp.Models | no | no_code_change | No se crea ni modifica entidad persistente | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
