@@ -1,0 +1,285 @@
+﻿{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-400",
+    "changeName":  "scrum-400-api-pintar-formulario-expedient",
+    "phase":  "publishing",
+    "flowRunId":  "0f3a11962a3846f58f28fbcf9772a373",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-09-16T18:59:27.1074968Z",
+    "updatedAtUtc":  "2026-09-17T16:32:43Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Controllers, DI y exposición Swagger implementados",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-400-api-pintar-formulario-expedient",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/223",
+                                 "number":  223,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "architecture_guard",
+                                         "runId":  "35245167821",
+                                         "conclusion":  "failure",
+                                         "dependencySha":  "MiApp.DTOs=d9f31680ce136dce08d960b36c7cead15412f84d;MiApp.Repository=0880f090bee65f9a97b46789d7351eecd343181c;MiApp.Services=ceebb818a96766cba1d5864e691de46423a7a609",
+                                         "lastCheckedAtUtc":  "2026-09-17T16:14:04Z",
+                                         "errorCode":  "OPSXJ_LEGACY_WORKFLOW_GIT_CREDENTIAL_LOST",
+                                         "nextAction":  "Validate the immutable full reconstruction in coordinator PR #620."
+                                     },
+                      "merge":  {
+                                    "sha":  "51237de0f2e3c3a3060c671dde502eb68e711168",
+                                    "mergedAtUtc":  "2026-09-17T16:32:43Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador OpenSpec, pruebas, documentación y compuerta integral",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-400-api-pintar-formulario-expedient",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/620",
+                                 "number":  620,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "DocuArchi.Api=51237de0f2e3c3a3060c671dde502eb68e711168;MiApp.DTOs=d9f31680ce136dce08d960b36c7cead15412f84d;MiApp.Repository=0880f090bee65f9a97b46789d7351eecd343181c;MiApp.Services=ceebb818a96766cba1d5864e691de46423a7a609",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for immutable full-reconstruct validation of PR #620."
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_review"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-400-api-pintar-formulario-expedient",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "fuera del alcance; frontend vive en repositorio separado",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-400-api-pintar-formulario-expedient",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Contratos públicos de create-model y catálogos",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-400-api-pintar-formulario-expedient",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/167",
+                                 "number":  167,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "failure",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-09-17T15:31:12Z",
+                                         "errorCode":  "OPSXJ_LEGACY_WORKFLOW_GIT_CREDENTIAL_LOST",
+                                         "nextAction":  "Covered by coordinator full reconstruction."
+                                     },
+                      "merge":  {
+                                    "sha":  "d9f31680ce136dce08d960b36c7cead15412f84d",
+                                    "mergedAtUtc":  "2026-09-17T15:31:12Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Servicios de composición, seguridad y catálogos",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-400-api-pintar-formulario-expedient",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/284",
+                                 "number":  284,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "35242845800",
+                                         "conclusion":  "failure",
+                                         "dependencySha":  "MiApp.DTOs=d9f31680ce136dce08d960b36c7cead15412f84d;MiApp.Repository=0880f090bee65f9a97b46789d7351eecd343181c",
+                                         "lastCheckedAtUtc":  "2026-09-17T15:51:40Z",
+                                         "errorCode":  "OPSXJ_LEGACY_WORKFLOW_GIT_CREDENTIAL_LOST",
+                                         "nextAction":  "Covered by coordinator full reconstruction."
+                                     },
+                      "merge":  {
+                                    "sha":  "ceebb818a96766cba1d5864e691de46423a7a609",
+                                    "mergedAtUtc":  "2026-09-17T16:12:28Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Repositorios de lectura mediante DapperCrudEngine",
+                      "dependsOn":  [
+                                        "MiApp.DTOs"
+                                    ],
+                      "branch":  "scrum-400-api-pintar-formulario-expedient",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/180",
+                                 "number":  180,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "35242511805",
+                                         "conclusion":  "failure",
+                                         "dependencySha":  "MiApp.DTOs=d9f31680ce136dce08d960b36c7cead15412f84d",
+                                         "lastCheckedAtUtc":  "2026-09-17T15:48:38Z",
+                                         "errorCode":  "OPSXJ_LEGACY_WORKFLOW_GIT_CREDENTIAL_LOST",
+                                         "nextAction":  "Covered by coordinator full reconstruction."
+                                     },
+                      "merge":  {
+                                    "sha":  "0880f090bee65f9a97b46789d7351eecd343181c",
+                                    "mergedAtUtc":  "2026-09-17T15:50:15Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "No se crea ni modifica entidad persistente",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-400-api-pintar-formulario-expedient",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-09-17T16:32:43Z",
+                                 "source":  "opsxj:orchestrate:publish-recovery",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "archive":  {
+                    "branch":  "archive/scrum-400-api-pintar-formulario-expedient",
+                    "archiveCommitSha":  "",
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-400",
+                    "preparedAtUtc":  "2026-09-17T20:10:41.2020658Z"
+                }
+}

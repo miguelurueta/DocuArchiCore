@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-400`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Controllers, DI y exposición Swagger implementados | done | https://github.com/miguelurueta/DocuArchi.Api/pull/223 | pending | merged |
-| DocuArchiCore | yes | implementation_required | orquestador OpenSpec, pruebas, documentación y compuerta integral | done | https://github.com/miguelurueta/DocuArchiCore/pull/620 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | Controllers, DI y exposición Swagger implementados | done | https://github.com/miguelurueta/DocuArchi.Api/pull/223 | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador OpenSpec, pruebas, documentación y compuerta integral | done | https://github.com/miguelurueta/DocuArchiCore/pull/620 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/167 | pending | merged |
-| MiApp.Services | yes | implementation_required | Servicios de composición, seguridad y catálogos | done | https://github.com/miguelurueta/MiApp.Services/pull/284 | pending | merged |
-| MiApp.Repository | yes | implementation_required | Repositorios de lectura mediante DapperCrudEngine | done | https://github.com/miguelurueta/MiApp.Repository/pull/180 | pending | merged |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/167 | done | archived |
+| MiApp.Services | yes | implementation_required | Servicios de composición, seguridad y catálogos | done | https://github.com/miguelurueta/MiApp.Services/pull/284 | done | archived |
+| MiApp.Repository | yes | implementation_required | Repositorios de lectura mediante DapperCrudEngine | done | https://github.com/miguelurueta/MiApp.Repository/pull/180 | done | archived |
 | MiApp.Models | no | no_code_change | No se crea ni modifica entidad persistente | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
