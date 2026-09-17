@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-400-api-pintar-formulario-expedient",
+  "issueKey": "SCRUM-400",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-17T17:00:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "979a6ca0bade7ae9bef00eb44df2fef076de9125",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-400-expediente-create-model-live/summary.json",
+  "summary": {
+    "verdict": "Aprobado para publicación con riesgos residuales explícitos",
+    "scope": "API de preparación del formulario de expediente, catálogos, autorización, alcance, repositorios Dapper, contratos, pruebas E2E y documentación AS-BUILT/UML",
+    "functionalCodeChanged": true
+  },
+  "repositories": [
+    { "name": "MiApp.DTOs", "commitSha": "cc04d1af0b539c7bb389d7b21cd72e96c6c1e377" },
+    { "name": "MiApp.Repository", "commitSha": "265deb0a993f8be6a4d5768d3fd006006f4e8739" },
+    { "name": "MiApp.Services", "commitSha": "93fdbc8ebb41c29c5624f57ab94cbbfa58317de6" },
+    { "name": "DocuArchi.Api", "commitSha": "fcafe198baf622c5d7fe2e65cefddd8becf53033" },
+    { "name": "DocuArchiCore", "commitSha": "979a6ca0bade7ae9bef00eb44df2fef076de9125" }
+  ],
+  "checks": [
+    {
+      "name": "layer-boundaries",
+      "status": "passed",
+      "result": "Controllers limitan la frontera HTTP; Services concentran orquestación y reglas; Repository usa DapperCrudEngine; DTOs contienen contratos; Core contiene pruebas, OpenSpec y documentación."
+    },
+    {
+      "name": "authorization-and-scope",
+      "status": "passed",
+      "result": "Todos los endpoints usan Authorize; tenant y usuario provienen de claims/ICurrentUserService; gd.exp.registrar protege create-model; organigrama solicitado no concede autoridad."
+    },
+    {
+      "name": "persistence",
+      "status": "passed",
+      "result": "Consultas de solo lectura mediante IDapperCrudEngine y QueryOptions; tablas, columnas y filtros se resuelven en backend; parámetros de búsqueda e identificadores permanecen parametrizados."
+    },
+    {
+      "name": "http-contract",
+      "status": "passed",
+      "result": "AppResponses<T>, códigos funcionales, requestId, nulabilidad y estados HTTP 200/400/401/403/500 están documentados y cubiertos."
+    },
+    {
+      "name": "dependency-injection",
+      "status": "passed",
+      "result": "Los registros se agregan en GestionExpedientesServiceCollectionExtensions; Program.cs conserva únicamente la composición de alto nivel y el dominio Swagger."
+    },
+    {
+      "name": "automated-tests",
+      "status": "passed",
+      "result": "ExpedienteCreateModelTests: 7 aprobadas; Scrum400DocumentationContractTests: 5 aprobadas; compilación Release correcta."
+    },
+    {
+      "name": "live-api-e2e",
+      "status": "passed",
+      "result": "E2E real: 1 aprobada, 0 fallidas; autentica usuarios reales, consume nueve endpoints y compara catálogos fila por fila contra MySQL; cubre 400, 401 y 403."
+    },
+    {
+      "name": "documentation",
+      "status": "passed",
+      "result": "Contratos frontend, inventario, casos de uso, flujo de cajas y secuencia UML Mermaid reflejan la implementación final y tienen validación automática."
+    }
+  ],
+  "findings": [],
+  "residualRisk": [
+    "Microsoft.OpenApi 2.3.0 conserva la advertencia NU1903 preexistente y debe actualizarse en un cambio independiente.",
+    "La integración visual React no forma parte de SCRUM-400; la E2E certifica API y datos reales, no comportamiento de componentes frontend.",
+    "CicloArchivoDto es reutilizado y serializa campos de instrumento con valores predeterminados; el frontend debe consumir únicamente idCiclo y nombreCiclo para este catálogo.",
+    "La ventana temporal pública durante publish debe cerrarse y verificarse explícitamente al finalizar, incluso ante fallo de CI o merge."
+  ]
+}
