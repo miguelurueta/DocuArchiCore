@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": { "repo": "DocuArchiCore", "remote": "https://github.com/miguelurueta/DocuArchiCore.git", "sha": "17fe436a92c8fdf6fc7535df462f5b3a32df3f5d", "snapshotKind": "functional_commit", "source": { "selection": "approved_integration_branch", "branch": "scrum-400-api-pintar-formulario-expedient" } },
+  "validationProfiles": ["backend", "docs", "e2e-node", "opsxj"],
+  "repositories": [
+    { "repo": "DocuArchi.Api", "remote": "https://github.com/miguelurueta/DocuArchi.Api.git", "sha": "51237de0f2e3c3a3060c671dde502eb68e711168", "source": { "selection": "merged_base", "branch": "main" } },
+    { "repo": "DocuArchiCore.Abstractions", "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git", "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65", "source": { "selection": "merged_base", "branch": "main" } },
+    { "repo": "MiApp.DTOs", "remote": "https://github.com/miguelurueta/MiApp.DTOs.git", "sha": "d9f31680ce136dce08d960b36c7cead15412f84d", "source": { "selection": "merged_base", "branch": "main" } },
+    { "repo": "MiApp.Models", "remote": "https://github.com/miguelurueta/MiApp.Models.git", "sha": "9ca5bcfe3170f1346da4f83b2f0988ea688334fb", "source": { "selection": "merged_base", "branch": "main" } },
+    { "repo": "MiApp.Repository", "remote": "https://github.com/miguelurueta/MiApp.Repository.git", "sha": "0880f090bee65f9a97b46789d7351eecd343181c", "source": { "selection": "merged_base", "branch": "main" } },
+    { "repo": "MiApp.Services", "remote": "https://github.com/miguelurueta/MiApp.Services.git", "sha": "ceebb818a96766cba1d5864e691de46423a7a609", "source": { "selection": "merged_base", "branch": "main" } }
+  ]
+}
