@@ -16,7 +16,7 @@ Use this template at the start of each Jira ticket (`SCRUM-400`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | Contratos públicos de create-model y catálogos | pending | pending | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/167 | pending | in_review |
 | MiApp.Services | yes | implementation_required | Servicios de composición, seguridad y catálogos | pending | pending | pending | todo |
 | MiApp.Repository | yes | implementation_required | Repositorios de lectura mediante DapperCrudEngine | pending | pending | pending | todo |
 | MiApp.Models | no | no_code_change | No se crea ni modifica entidad persistente | n/a | n/a | n/a | n_a |
