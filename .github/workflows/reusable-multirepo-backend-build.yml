@@ -158,7 +158,7 @@ jobs:
         if: contains(steps.plan.outputs.profiles, 'backend')
         working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
         shell: pwsh
-        run: dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --configuration Release --no-restore --filter FullyQualifiedName~DocumentationDiagramsContractTests --verbosity minimal
+        run: dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --configuration Release --filter FullyQualifiedName~DocumentationDiagramsContractTests --verbosity minimal
 
       - name: Run OPSXJ profile
         if: contains(steps.plan.outputs.profiles, 'opsxj')
