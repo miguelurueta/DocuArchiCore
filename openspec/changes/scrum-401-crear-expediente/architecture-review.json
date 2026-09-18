@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-401-crear-expediente",
+  "issueKey": "SCRUM-401",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-18T16:00:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "75422918bba7e57aa69e7f854942df19f1946b4f",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "warning",
+      "blocking": false,
+      "code": "BASELINE_DEPENDENCY_NU1903",
+      "message": "Microsoft.OpenApi 2.3.0 reports a known high-severity advisory; dependency remediation is outside SCRUM-401 and remains tracked as baseline debt."
+    },
+    {
+      "severity": "warning",
+      "blocking": false,
+      "code": "FILESYSTEM_COMPENSATION_BOUNDARY",
+      "message": "Database and XML filesystem operations are coordinated through rollback and compensation, not a distributed ACID transaction; the residual abrupt-process-failure window is documented."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-401-crear-expediente-live/summary.json"
+}
