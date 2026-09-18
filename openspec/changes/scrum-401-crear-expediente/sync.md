@@ -16,7 +16,7 @@ Use this template at the start of each Jira ticket (`SCRUM-401`) to decide exact
 | DocuArchiCore | yes | implementation_required | OpenSpec, documentación, pruebas y E2E | done | planned | pending | implemented |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/168 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/168 | success (run 35365281837) | merged |
 | MiApp.Services | yes | implementation_required | caso de uso, errores e inicializador XML | done | planned | pending | implemented |
 | MiApp.Repository | yes | implementation_required | validaciones y escritura transaccional | done | planned | pending | implemented |
 | MiApp.Models | no | no_code_change | no se requiere modelo persistente nuevo | n/a | n/a | n/a | n_a |
@@ -44,7 +44,7 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/168 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/168 | success (run 35365281837) | merged |
 | MiApp.Repository | persistencia | implementation_required | origin/main + branch SCRUM-401 | pending final SHA | planned | implemented | depende de MiApp.DTOs |
 | MiApp.Services | aplicación | implementation_required | origin/main + branch SCRUM-401 | pending final SHA | planned | implemented | depende de MiApp.DTOs y MiApp.Repository |
 | DocuArchi.Api | host HTTP | implementation_required | origin/main + branch SCRUM-401 | pending final SHA | planned | implemented | depende de DTOs, Repository y Services |
