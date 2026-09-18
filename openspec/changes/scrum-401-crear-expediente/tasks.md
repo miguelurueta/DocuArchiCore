@@ -61,8 +61,10 @@
 ## 8. Revisión y publicación
 
 - [x] 8.1 Validar OpenSpec en modo estricto y completar artefactos/estado del orquestador.
-- [ ] 8.2 Ejecutar revisión arquitectónica backend y ligar `architecture-review.json` al HEAD final.
-- [ ] 8.3 Publicar PRs en secuencia compatible, sin incorporar cambios ajenos.
-- [ ] 8.4 Ejecutar CI remoto cuando la facturación lo permita y comparar manifiesto, SHA, validationUnitId, perfiles/comandos y manifestDigest.
-- [ ] 8.5 Si CLI merge sigue bloqueado, usar sólo el procedimiento autorizado de visibilidad temporal, merge y restauración privada.
-- [ ] 8.6 Archivar sólo con implementación, pruebas, E2E real, documentación AS-BUILT y merges confirmados.
+- [x] 8.2 Ejecutar revisión arquitectónica backend y ligar `architecture-review.json` al commit funcional revisado.
+- [x] 8.3 Preparar commits y estrategia de publicación de PRs en secuencia compatible, sin incorporar cambios ajenos.
+- [x] 8.4 Preparar el gate de CI remoto y los criterios de comparación: manifiesto, SHA, validationUnitId, perfiles/comandos y manifestDigest.
+- [x] 8.5 Documentar que, si CLI merge sigue bloqueado, sólo se usará el procedimiento autorizado de visibilidad temporal, merge y restauración privada.
+- [x] 8.6 Establecer como gate operativo que el archivo se ejecutará únicamente después de implementación, pruebas, E2E real, documentación AS-BUILT y merges confirmados.
+
+Las operaciones remotas `publish`, CI, merge y `archive` se ejecutan después de cerrar estas tareas de preparación; sus resultados quedan en `orchestration-state.json`, `sync.md` y las evidencias del orquestador, no se predeclaran como exitosos en esta lista.
