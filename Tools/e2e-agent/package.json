@@ -23,7 +23,8 @@
     "input:add": "node src/cli.js input:add",
     "input:import-csv": "node src/cli.js input:import-csv",
     "input:import-excel": "node src/cli.js input:import-excel",
-    "test": "node --test"
+    "test": "node --test",
+    "e2e:scrum401": "node --test test/scrum401CrearExpediente.live.e2e.test.js"
   },
   "dependencies": {
     "axios": "^1.7.9",
