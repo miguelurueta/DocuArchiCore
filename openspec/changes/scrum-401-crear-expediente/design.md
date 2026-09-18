@@ -141,14 +141,14 @@ Allowed values:
 
 Final integration PR: DocuArchiCore
 
-Full reconstruct policy: reconstruir y validar desde SHA inmutables de cada PR satélite antes del merge final; no reutilizar binarios locales como evidencia remota.
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | compatible | build | none | contrato compilado y request sin autoridad backend |
-| 2 | MiApp.Repository | compatible | build + focal | MiApp.DTOs | lookup parametrizado y unidad transaccional verificados |
-| 3 | MiApp.Services | compatible | build + focal | MiApp.DTOs, MiApp.Repository | autorización, alcance, retención y XML verificados |
-| 4 | DocuArchi.Api | compatible | build + focal | DTOs, Repository, Services | endpoint/DI/OpenAPI verificados |
-| 5 | DocuArchiCore | integration | full reconstruct + docs + E2E | todos los anteriores | manifiesto/SHA consistentes, E2E real y contrato documental verde |
+| 1 | MiApp.DTOs | implementation | repo_build | none | contrato compilado y request sin autoridad backend |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | lookup parametrizado y unidad transaccional verificados |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | autorización, alcance, retención y XML verificados |
+| 4 | DocuArchi.Api | implementation | repo_build | DTOs, Repository, Services | endpoint/DI/OpenAPI verificados |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | todos los anteriores | manifiesto/SHA consistentes, E2E real y contrato documental verde |
