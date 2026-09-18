@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-401`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | endpoint POST y composición DI | done | planned | pending | implemented |
+| DocuArchiCore | yes | implementation_required | OpenSpec, documentación, pruebas y E2E | done | planned | pending | implemented |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contratos request/response de creación | done | planned | pending | implemented |
+| MiApp.Services | yes | implementation_required | caso de uso, errores e inicializador XML | done | planned | pending | implemented |
+| MiApp.Repository | yes | implementation_required | validaciones y escritura transaccional | done | planned | pending | implemented |
+| MiApp.Models | no | no_code_change | no se requiere modelo persistente nuevo | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
@@ -44,4 +44,8 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+| MiApp.DTOs | contratos | implementation_required | origin/main + branch SCRUM-401 | pending final SHA | planned | implemented | base de Repository, Services y API |
+| MiApp.Repository | persistencia | implementation_required | origin/main + branch SCRUM-401 | pending final SHA | planned | implemented | depende de MiApp.DTOs |
+| MiApp.Services | aplicación | implementation_required | origin/main + branch SCRUM-401 | pending final SHA | planned | implemented | depende de MiApp.DTOs y MiApp.Repository |
+| DocuArchi.Api | host HTTP | implementation_required | origin/main + branch SCRUM-401 | pending final SHA | planned | implemented | depende de DTOs, Repository y Services |
+| DocuArchiCore | integración | implementation_required | origin/main + branch SCRUM-401 | pending final SHA | planned | implemented | valida el conjunto multi-repositorio |

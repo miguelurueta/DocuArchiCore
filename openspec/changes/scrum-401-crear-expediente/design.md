@@ -124,9 +124,9 @@ Docs/GestionDocumental/Expedientes/Core/SCRUM-000-crear-expediente/ Debe contene
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -139,12 +139,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: reconstruir y validar desde SHA inmutables de cada PR satélite antes del merge final; no reutilizar binarios locales como evidencia remota.
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | compatible | build | none | contrato compilado y request sin autoridad backend |
+| 2 | MiApp.Repository | compatible | build + focal | MiApp.DTOs | lookup parametrizado y unidad transaccional verificados |
+| 3 | MiApp.Services | compatible | build + focal | MiApp.DTOs, MiApp.Repository | autorización, alcance, retención y XML verificados |
+| 4 | DocuArchi.Api | compatible | build + focal | DTOs, Repository, Services | endpoint/DI/OpenAPI verificados |
+| 5 | DocuArchiCore | integration | full reconstruct + docs + E2E | todos los anteriores | manifiesto/SHA consistentes, E2E real y contrato documental verde |

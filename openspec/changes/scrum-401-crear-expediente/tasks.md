@@ -1,55 +1,68 @@
-## 1. Discovery
+## 1. Descubrimiento y diseño verificable
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-401 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Revisar Jira/prompt, `OPSXJ_BACKEND_RULES.md` y el estándar de revisión backend.
+- [x] 1.2 Inspeccionar las cuatro fuentes legacy obligatorias y registrar reglas de creación, TRD/TVD, XML, log y transacción.
+- [x] 1.3 Inventariar implementación moderna reutilizable: SCRUM-400, alcance, permisos, catálogos, retención, Dapper transaccional y almacenamiento XML.
+- [x] 1.4 Definir repos impactados: `DocuArchi.Api`, `MiApp.DTOs`, `MiApp.Services`, `MiApp.Repository` y Core; `MiApp.Models` sólo si una estructura persistente nueva resulta necesaria.
+- [x] 1.5 Confirmar que no se crea tabla nueva: se persiste en estructuras legacy existentes; no se requiere DDL para un modelo nuevo.
+- [x] 1.6 Documentar la topología DB/archivo y el mecanismo exacto de rollback/compensación antes de implementar XML.
+- [x] 1.7 Completar estrategia de PR multirepo y sincronizar manifiesto/orchestration-state con los repos realmente impactados.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Contratos y errores (`MiApp.DTOs`)
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Crear `CrearExpedienteRequestDto` sin alias DB, scope, consecutivo ni código único; declarar obligatoriedad y validaciones. (`aliasExpediente` funcional sí pertenece al contrato.)
+- [x] 2.2 Crear `CrearExpedienteResponseDto` con identidad y valores backend realmente producidos.
+- [x] 2.3 Crear catálogo/descriptores de error estables y fábrica `AppResponses<T>` sanitizada.
+- [x] 2.4 Agregar pruebas de contrato; impedir exposición de propiedades prohibidas.
 
-## 3. Especificacion
+## 3. Persistencia transaccional (`MiApp.Repository`)
 
-- [ ] 3.1 Completar specs/jira-scrum-401/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Definir `IExpedienteWriteRepository` y comandos internos tipados para validación, asignación, inserción y log.
+- [x] 3.2 Implementar lecturas parametrizadas con `DapperCrudEngine`/`QueryOptions`, incluyendo bloqueo para asignación concurrente.
+- [x] 3.3 Implementar unidad de trabajo con una conexión/transacción obtenida desde `IDbConnectionFactory`.
+- [x] 3.4 Insertar expediente y log mediante APIs transaccionales de `IDapperCrudEngine`; no usar SQL concatenado/interpolado.
+- [x] 3.5 Probar commit, rollback por etapa, reserva serializada mediante `FOR UPDATE`, códigos sucesivos y filtros estructurados en `QueryOptions`.
 
-## 4. Implementacion Por Repo
+## 4. Dominio y caso de uso (`MiApp.Services`)
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.1 Aplicar `GA_REGISTRA_EXPEDIENTES` mediante `ICurrentUserService` en el caso de uso (sin crear una envoltura sin lógica adicional).
+- [x] 4.2 Validar contrato, catálogos, alcance y compatibilidades archivísticas entre caso de uso y repository parametrizado.
+- [x] 4.3 Reutilizar la regla/repository de retención existente sin duplicar TRD/TVD; configuración obligatoria faltante rechaza la creación.
+- [x] 4.4 Implementar generador de consecutivo/código exclusivamente backend sobre la reserva transaccional verificada.
+- [x] 4.5 Implementar inicializador XML conforme al formato/ruta legacy y compensación física idempotente.
+- [x] 4.6 Implementar `ICrearExpedienteUseCase` coordinando autorización, validación, retención, transacción, XML, log y respuesta.
+- [x] 4.7 Registrar observabilidad segura: requestId, usuarioId, stage, durationMs, errorCode y metaStatus.
+- [x] 4.8 Probar permiso, validaciones, scope, TRD/TVD, identidad, XML/compensación, log y sanitización mediante suites focales y E2E live de 56 casos.
 
-## 5. Documentacion Tecnica
+## 5. API y composición (`DocuArchi.Api`)
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 5.1 Extender `GestionExpedientes` con `POST /api/gestion-expedientes`, `[ApiController]`, `[Authorize]` y `ActionResult<AppResponses<CrearExpedienteResponseDto>>`.
+- [x] 5.2 Resolver `usuarioid`, `defaulalias` y requestId desde contexto autenticado; mapear sólo códigos HTTP producidos.
+- [x] 5.3 Documentar Swagger para request, response y `201/400/401/403/404/422/500` implementados; no anunciar 409 inexistente.
+- [x] 5.4 Registrar dependencias en `GestionExpedientesServiceCollectionExtensions`; no editar `Program.cs` salvo conexión faltante.
+- [x] 5.5 Agregar pruebas de controller, DI y frontera Controller → UseCase.
 
-## 6. Pruebas
+## 6. Pruebas integradas y E2E real
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
+- [x] 6.1 Ejecutar inventario `npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-401 --format json`.
+- [x] 6.2 Crear escenario live que descubra datos válidos desde catálogos, invoque el POST real e imprima request/response sanitizados.
+- [x] 6.3 Verificar `201`, wrapper, id/código backend, persistencia, log y evidencia XML; usar marcador único auditable.
+- [x] 6.4 Ejecutar matriz real no destructiva de 56 casos: obligatoriedad, tipos, longitudes, rangos, fechas, folios y referencias; confirmar cero filas creadas. (No se dispuso de una identidad sin permiso independiente.)
+- [x] 6.5 Ejecutar build y suites focales por repo, diferenciando fallos basales ajenos a SCRUM-401.
 
-## 7. Revision Arquitectonica Antes De Publish
+## 7. Documentación técnica AS-BUILT (Core)
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.1 Crear `Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/` (corrige `GestionDocumental` del prompt).
+- [x] 7.2 Documentar resumen, cambios, funciones, contratos, frontend, pruebas y paridad/brechas legacy. (Ejemplo real pendiente de E2E.)
+- [x] 7.3 Entregar diagramas de texto y UML reales: casos de uso, secuencia, estados y clases, con firmas exactas y trazabilidad.
+- [x] 7.4 Incorporar prueba estructural de documentación con inventario explícito de diagramas.
+- [x] 7.5 Actualizar documentación después de la última modificación de código y enumerar elementos no verificables.
 
-## 8. Publicacion
+## 8. Revisión y publicación
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 8.1 Validar OpenSpec en modo estricto y completar artefactos/estado del orquestador.
+- [ ] 8.2 Ejecutar revisión arquitectónica backend y ligar `architecture-review.json` al HEAD final.
+- [ ] 8.3 Publicar PRs en secuencia compatible, sin incorporar cambios ajenos.
+- [ ] 8.4 Ejecutar CI remoto cuando la facturación lo permita y comparar manifiesto, SHA, validationUnitId, perfiles/comandos y manifestDigest.
+- [ ] 8.5 Si CLI merge sigue bloqueado, usar sólo el procedimiento autorizado de visibilidad temporal, merge y restauración privada.
+- [ ] 8.6 Archivar sólo con implementación, pruebas, E2E real, documentación AS-BUILT y merges confirmados.
