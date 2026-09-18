@@ -150,5 +150,5 @@ PR Plan:
 | 1 | MiApp.DTOs | implementation | repo_build | none | contrato compilado y request sin autoridad backend |
 | 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | lookup parametrizado y unidad transaccional verificados |
 | 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | autorización, alcance, retención y XML verificados |
-| 4 | DocuArchi.Api | implementation | repo_build | DTOs, Repository, Services | endpoint/DI/OpenAPI verificados |
-| 5 | DocuArchiCore | final_integration | full_reconstruct | todos los anteriores | manifiesto/SHA consistentes, E2E real y contrato documental verde |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Repository, MiApp.Services | endpoint/DI/OpenAPI verificados |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | manifiesto/SHA consistentes, E2E real y contrato documental verde |
