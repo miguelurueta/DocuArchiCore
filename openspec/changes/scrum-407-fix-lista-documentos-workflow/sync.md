@@ -16,9 +16,9 @@ Use this template at the start of each Jira ticket (`SCRUM-407`) to decide exact
 | DocuArchiCore | yes | implementation_required | OpenSpec, pruebas, E2E, documentación y orquestación central | rama local creada | #625 abierto; requiere actualización final | no elegible | implementación local |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | agregar `WorkflowAccessMode` al contrato público | rama local creada | no creado; cambios sin commit | no elegible | implementación local |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/169 | pending | in_review |
 | MiApp.Services | yes | implementation_required | identidad canónica, políticas por modo y observabilidad | rama local creada | no creado; cambios sin commit | no elegible | implementación local |
-| MiApp.Repository | yes | implementation_required | consultar tarea vigente desde `estados_tarea_workflow` y `DAT_ADIC_TAR{ruta}` | rama local creada | no creado; cambios sin commit | no elegible | implementación local |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/182 | pending | in_review |
 | MiApp.Models | no | no_code_change | no se requiere modificar modelos persistentes | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
@@ -44,8 +44,8 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.DTOs | contrato | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `c33b65647d87f0805dc48b23c87874f4be3f6785`; cambio sin commit | no creado | local_uncommitted | Base compatible para Services y API |
-| MiApp.Repository | persistencia | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `a35d0f550126784189593d151f3a341d2eb21e51`; cambio sin commit | no creado | local_uncommitted | Independiente de DTOs |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/169 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/182 | pending | in_review |
 | MiApp.Services | aplicación | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `0837ec06acd2fb8d8d85e375c168fb51eb84d439`; cambio sin commit | no creado | local_uncommitted | Depende de DTOs y Repository |
 | DocuArchi.Api | composición | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `93d0a9a033095e9fb0c55dcfb710f76322729f32`; cambio sin commit | no creado | local_uncommitted | Depende de Services y DTOs |
 | DocuArchiCore | integración | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `0acec0c399c3a8a2c6a03711fec4c452e0388b56`; cambio sin commit | 625 | open_requires_refresh | Full reconstruct final después de publicar satélites |
