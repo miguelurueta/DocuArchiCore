@@ -14,7 +14,8 @@
                       "impactType":  "implementation_required",
                       "reason":  "registro DI modular y documentación OpenAPI del contrato operacional",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-407-fix-lista-documentos-workflow",
                       "pr":  {
@@ -45,7 +46,8 @@
                       "impactType":  "implementation_required",
                       "reason":  "orquestador openspec central",
                       "dependsOn":  [
-
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
                                     ],
                       "branch":  "scrum-407-fix-lista-documentos-workflow",
                       "pr":  {
@@ -142,26 +144,26 @@
                                     ],
                       "branch":  "scrum-407-fix-lista-documentos-workflow",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/169",
+                                  "number":  169,
+                                  "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "not_required",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                            "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
+                                    "sha":  "c4c7c0ffe855ff67671494e5968c65ef2c289a53",
+                                    "mergedAtUtc":  "2026-09-20T20:56:03Z"
+                                 },
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -169,7 +171,8 @@
                       "impactType":  "implementation_required",
                       "reason":  "identidad canónica, políticas por modo y observabilidad",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-407-fix-lista-documentos-workflow",
                       "pr":  {
@@ -204,26 +207,26 @@
                                     ],
                       "branch":  "scrum-407-fix-lista-documentos-workflow",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/182",
+                                  "number":  182,
+                                  "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "not_required",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                            "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
+                                    "sha":  "aa98f504ff2c8bdc24274ef97557bc0a9d5bb74a",
+                                    "mergedAtUtc":  "2026-09-20T21:19:09Z"
+                                 },
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Models",

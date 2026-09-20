@@ -84,6 +84,16 @@ eliminación reciben la política efectiva normalizada. La traducción se centra
 `DeleteSourceModuleCatalog` para que propiedad, inventario, estado y override no
 interpreten accidentalmente `RADICACION` como una política nueva o permisiva.
 
+### D-13 — Compatibilidad aditiva durante la secuencia multi-repo
+
+`MiApp.Repository` conserva temporalmente `ResolveWorkflowAsync(...)`, marcado
+`Obsolete`, para que el build aislado contra `MiApp.Services/main` siga compilando
+mientras se publica la nueva separación `ResolveWorkflowTaskAsync(...)` +
+`ResolveWorkflowCabinetAsync(...)`. La lógica funcional nueva no consume el puente.
+Después del merge de `MiApp.Services`, el puente debe retirarse en una limpieza
+coordinada que vuelva a ejecutar el full reconstruct; no se elimina antes porque
+rompería el orden compatible del CI.
+
 ## Technical Flow
 
 `Controller.Query -> OperationalService.QueryAsync -> ContextoDocumentalService.ResolveAsync -> WorkflowInboxContextResolverService -> repositorio canónico -> política -> gabinete/ENLASE -> repositorio documental -> restricciones por fila -> Dynamic UI`.
@@ -117,7 +127,7 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.DTOs | implementation | repo_build | none | contract tests |
-| 2 | MiApp.Repository | implementation | repo_build | none | repository tests |
+| 2 | MiApp.Repository | implementation | repo_build | none | repository tests y compilación de Services/main mediante puente aditivo temporal |
 | 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | service tests |
 | 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | controller and DI tests |
 | 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | build, suites, docs and E2E evidence |
