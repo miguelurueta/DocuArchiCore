@@ -110,17 +110,17 @@ Allowed values:
 
 Final integration PR: DocuArchiCore
 
-Full reconstruct policy: required_after_all_satellite_prs
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | compatible | focused | none | contract tests |
-| 2 | MiApp.Repository | compatible | focused | none | repository tests |
-| 3 | MiApp.Services | compatible | focused | MiApp.DTOs, MiApp.Repository | service tests |
-| 4 | DocuArchi.Api | compatible | focused | MiApp.DTOs, MiApp.Services | controller and DI tests |
-| 5 | DocuArchiCore | integration | full_reconstruct | all previous | build, suites, docs and E2E evidence |
+| 1 | MiApp.DTOs | implementation | repo_build | none | contract tests |
+| 2 | MiApp.Repository | implementation | repo_build | none | repository tests |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | service tests |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | controller and DI tests |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | build, suites, docs and E2E evidence |
 
 ## Risks and Mitigations
 
