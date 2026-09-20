@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-407`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | registro DI y composición modular | rama local creada | no creado; cambios sin commit | no elegible | implementación local |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/226 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | OpenSpec, pruebas, E2E, documentación y orquestación central | rama local creada | #625 abierto; requiere actualización final | no elegible | implementación local |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato público WorkflowAccessMode | done | https://github.com/miguelurueta/MiApp.DTOs/pull/169 | pending | merged (`c4c7c0ffe855ff67671494e5968c65ef2c289a53`) |
-| MiApp.Services | yes | implementation_required | identidad canónica, políticas por modo y observabilidad | done | https://github.com/miguelurueta/MiApp.Services/pull/286 | pending | merged (`463bfea39c64006ce6ce386f2cdadaeff8e2a5ad`) |
-| MiApp.Repository | yes | implementation_required | consulta canónica y puente aditivo temporal | done | https://github.com/miguelurueta/MiApp.Repository/pull/182 | pending | merged (`aa98f504ff2c8bdc24274ef97557bc0a9d5bb74a`) |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/172 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/287 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/184 | pending | in_review |
 | MiApp.Models | no | no_code_change | no se requiere modificar modelos persistentes | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
@@ -44,10 +44,10 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.DTOs | contrato | PR `#169` | origin | `c4c7c0ffe855ff67671494e5968c65ef2c289a53` | https://github.com/miguelurueta/MiApp.DTOs/pull/169 | merged | Contrato base disponible en `main` |
-| MiApp.Repository | persistencia | PR `#182` | origin | `aa98f504ff2c8bdc24274ef97557bc0a9d5bb74a` | https://github.com/miguelurueta/MiApp.Repository/pull/182 | merged | Contrato canónico y puente aditivo disponibles en `main` |
-| MiApp.Services | aplicación | PR `#286` | origin | `463bfea39c64006ce6ce386f2cdadaeff8e2a5ad` | https://github.com/miguelurueta/MiApp.Services/pull/286 | merged | Política canónica disponible en `main`; CI `35540027256` PASS |
-| DocuArchi.Api | composición | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `93d0a9a033095e9fb0c55dcfb710f76322729f32`; cambio sin commit | no creado | local_uncommitted | Depende de Services y DTOs |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/172 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/184 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/287 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/226 | pending | in_review |
 | DocuArchiCore | integración | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `0acec0c399c3a8a2c6a03711fec4c452e0388b56`; cambio sin commit | 625 | open_requires_refresh | Full reconstruct final después de publicar satélites |
 
 ## Secuencia de publicación y reconstrucción
