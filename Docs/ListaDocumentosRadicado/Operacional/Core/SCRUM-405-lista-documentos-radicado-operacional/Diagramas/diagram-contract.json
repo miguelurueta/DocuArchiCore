@@ -2,10 +2,113 @@
   "requiredDiagrams": [
     "Diagramas/01-Casos-De-Uso.md",
     "Diagramas/02-Secuencia.md",
+    "Diagramas/02a-Secuencia-Radicacion.md",
+    "Diagramas/02b-Secuencia-Workflow.md",
     "Diagramas/03-Estados.md",
     "Diagramas/04-Clases.md"
   ],
+  "requiredDocuments": [
+    "01-Resumen.md",
+    "02-Modelo-De-Requerimientos.md",
+    "03-Cambios-Tecnicos.md",
+    "03-Flujo-Tecnico-Detallado.md",
+    "04-Funciones.md",
+    "04-Inventario-Tecnico.md",
+    "05-Contratos-Api.md",
+    "06-Documento-Tecnico-Frontend.md",
+    "06-Seguridad.md",
+    "07-Pruebas.md",
+    "08-Observabilidad.md",
+    "09-Riesgos-Y-Compatibilidad.md",
+    "10-SQL-Y-Rollback.md"
+  ],
+  "sourceFiles": [
+    { "repository": "DocuArchi.Api", "path": "Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacionalController.cs" },
+    { "repository": "DocuArchi.Api", "path": "Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs" },
+    { "repository": "DocuArchi.Api", "path": "Infrastructure/Swagger/ListaDocumentosRadicadosOperacionalOperationFilter.cs" },
+    { "repository": "MiApp.Services", "path": "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs" },
+    { "repository": "MiApp.Services", "path": "Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs" },
+    { "repository": "MiApp.Services", "path": "Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs" },
+    { "repository": "MiApp.DTOs", "path": "DTOs/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosDtos.cs" },
+    { "repository": "MiApp.DTOs", "path": "DTOs/Utilidades/AppResponses.cs" },
+    { "repository": "MiApp.Models", "path": "Models/GestorDocumental/ContextoDocumental/ContextoDocumentalModels.cs" },
+    { "repository": "MiApp.Models", "path": "Models/GestorDocumental/EliminarDocumento/StorageDeleteRestrictionContext.cs" }
+  ],
   "codeSymbols": [
+    {
+      "diagram": "Diagramas/02a-Secuencia-Radicacion.md",
+      "assembly": "DocuArchi.Api",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadosOperacionalController",
+      "method": "Query",
+      "parameters": ["MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Object>>>"
+    },
+    {
+      "diagram": "Diagramas/02a-Secuencia-Radicacion.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.IListaDocumentosRadicadosOperacionalService",
+      "method": "QueryAsync",
+      "parameters": ["MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto", "System.Int32", "System.String", "System.String?", "System.String", "System.Nullable<System.Int32>", "System.String", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.OperationalDocumentListExecutionResult>"
+    },
+    {
+      "diagram": "Diagramas/02a-Secuencia-Radicacion.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository",
+      "method": "ResolveRadicacionAsync",
+      "parameters": ["System.String", "System.String?", "System.String", "System.Threading.CancellationToken", "System.Nullable<System.Int32>"],
+      "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult>"
+    },
+    {
+      "diagram": "Diagramas/02b-Secuencia-Workflow.md",
+      "assembly": "DocuArchi.Api",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadosOperacionalController",
+      "method": "Query",
+      "parameters": ["MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Object>>>"
+    },
+    {
+      "diagram": "Diagramas/02b-Secuencia-Workflow.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.IListaDocumentosRadicadosOperacionalService",
+      "method": "QueryAsync",
+      "parameters": ["MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto", "System.Int32", "System.String", "System.String?", "System.String", "System.Nullable<System.Int32>", "System.String", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.OperationalDocumentListExecutionResult>"
+    },
+    {
+      "diagram": "Diagramas/02b-Secuencia-Workflow.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository",
+      "method": "ResolveWorkflowTaskAsync",
+      "parameters": ["System.String", "System.Int32", "System.Int32", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.WorkflowTaskContextQueryResult>"
+    },
+    {
+      "diagram": "Diagramas/02b-Secuencia-Workflow.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository",
+      "method": "ResolveWorkflowCabinetAsync",
+      "parameters": ["MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.WorkflowTaskContext", "System.String", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction.DeleteSourceModuleCatalog",
+      "method": "TryNormalizePublicSource",
+      "parameters": ["System.String?", "System.String&"],
+      "return": "System.Boolean"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction.DeleteSourceModuleCatalog",
+      "method": "TryNormalize",
+      "parameters": ["System.String?", "System.String&"],
+      "return": "System.Boolean"
+    },
     {
       "diagram": "Diagramas/02-Secuencia.md",
       "assembly": "MiApp.Services",
@@ -56,15 +159,23 @@
       "assembly": "MiApp.Repository",
       "type": "MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository",
       "method": "ResolveRadicacionAsync",
-      "parameters": ["System.String", "System.String?", "System.Int32", "System.String", "System.Threading.CancellationToken"],
+      "parameters": ["System.String", "System.String?", "System.String", "System.Threading.CancellationToken", "System.Nullable<System.Int32>"],
       "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult>"
     },
     {
       "diagram": "Diagramas/02-Secuencia.md",
       "assembly": "MiApp.Repository",
       "type": "MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository",
-      "method": "ResolveWorkflowAsync",
-      "parameters": ["System.String", "System.Int32", "System.Int32", "System.String", "System.String", "System.String", "System.Threading.CancellationToken"],
+      "method": "ResolveWorkflowTaskAsync",
+      "parameters": ["System.String", "System.Int32", "System.Int32", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.WorkflowTaskContextQueryResult>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository",
+      "method": "ResolveWorkflowCabinetAsync",
+      "parameters": ["MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.WorkflowTaskContext", "System.String", "System.String", "System.Threading.CancellationToken"],
       "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult>"
     },
     {
@@ -85,6 +196,7 @@
         "Tipo": "System.String?",
         "IdRutaWorkflow": "System.Nullable<System.Int32>",
         "IdTareaWorkflow": "System.Nullable<System.Int32>",
+        "WorkflowAccessMode": "System.String?",
         "DocumentRelationScope": "System.String",
         "SourceModule": "System.String",
         "NombreGabinete": "System.String?",

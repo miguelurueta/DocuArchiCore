@@ -31,8 +31,8 @@ flowchart LR
 |---|---|
 | Actor | Cliente con JWT válido y login relacionado con la tarea. |
 | Precondiciones | Claims generales y `defaulaliaswf`; `ResolutionSource=WORKFLOW`; `IdRutaWorkflow>0`; `IdTareaWorkflow>0`; `Tipo=null`; `SourceModule=WORKFLOW`; scope `documentsOnly`. |
-| Endpoint y participantes | Mismo endpoint/controller/servicio operacional; resolución mediante `WorkflowContextResolver.ResolveAsync` e `IContextoDocumentalRepository.ResolveWorkflowAsync`. |
-| Flujo principal | Resuelve nombre seguro en `rutas_workflow`; consulta `DAT_ADIC_TAR{RouteName}`; contrasta radicado y tarea; valida relación del login en `wf_gestion_tarea_usuario`/`usuario_workflow`; resuelve gabinete; confirma `ENLASE`; lista y evalúa capacidades. |
+| Endpoint y participantes | Mismo endpoint/controller/servicio operacional; resolución mediante `WorkflowContextResolver.ResolveAsync`, `IContextoDocumentalRepository.ResolveWorkflowTaskAsync` y `ResolveWorkflowCabinetAsync`. |
+| Flujo principal | Resuelve identidad Workflow desde `usuarioid`; resuelve nombre seguro en `rutas_workflow`; consulta la tarea vigente en `estados_tarea_workflow` unida a `DAT_ADIC_TAR{RouteName}`; contrasta radicado, ruta, actividad, estados y asignación según `WorkflowAccessMode`; resuelve gabinete; confirma `ENLASE`; lista y evalúa capacidades. |
 | Alternativas/errores | Ruta/tarea/gabinete ausente: 404; más de una tarea/configuración ambigua: 409 o 500 según estado devuelto; radicado distinto: 409; login sin relación: 403; los demás códigos coinciden con UC1. |
 | Resultado | HTTP 200 con contrato operacional Dynamic UI y correlación. |
 

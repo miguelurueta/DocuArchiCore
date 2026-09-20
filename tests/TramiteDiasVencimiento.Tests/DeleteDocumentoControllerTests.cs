@@ -186,6 +186,8 @@ namespace TramiteDiasVencimiento.Tests
         [InlineData("Workflow", "WORKFLOW")]
         [InlineData("WORKFLOW DOCUMENTAL", "WORKFLOW")]
         [InlineData("WF", "WORKFLOW")]
+        [InlineData("RADICACION", "PRODUCCION")]
+        [InlineData("RADICACIÓN", "PRODUCCION")]
         public async Task ShouldNormalizeValidSourceModuleAliases(string sourceModule, string expected)
         {
             var claimValidation = BuildValidClaimValidation();
@@ -210,10 +212,10 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Fact]
-        public async Task ShouldRejectRadicacion_WhenSourceModuleIsDelete()
+        public async Task ShouldRejectUnknownSourceModule_WhenSourceModuleIsDelete()
         {
             var controller = BuildController(BuildValidClaimValidation().Object);
-            var result = await controller.EliminarDocumento(123, "GAB1", "RADICACION");
+            var result = await controller.EliminarDocumento(123, "GAB1", "DESCONOCIDO");
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result.Result);
             var body = Assert.IsType<AppResponses<StorageDeleteResult?>>(badRequest.Value);

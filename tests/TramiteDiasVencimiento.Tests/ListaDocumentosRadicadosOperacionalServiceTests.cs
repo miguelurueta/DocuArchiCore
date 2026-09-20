@@ -195,6 +195,89 @@ public sealed class ListaDocumentosRadicadosOperacionalServiceTests
             Assert.IsType<MiApp.DTOs.DTOs.Errors.AppError>(result.Response.errors![0]).Code);
     }
 
+    [Theory]
+    [InlineData("RADICACION")]
+    [InlineData("PRODUCCION")]
+    public async Task QueryAsync_Radicacion_PublicaRadicacionYEvaluaPoliticaProduccion(string inputSourceModule)
+    {
+        var repository = RepositoryWithRows(new ListaDocumentosRadicadosLegacyRowDto
+        {
+            ID = 9907, TIPODOCUMENTO = "Radicado", ENLASE = "R-1"
+        });
+        var pipeline = new Mock<IStorageDeleteRestrictionPipeline>();
+        pipeline.Setup(x => x.EvaluateAsync(
+                It.Is<StorageDeleteRestrictionContext>(context =>
+                    context.SourceModule == DeleteSourceModuleCatalog.Produccion),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(StorageDeleteRestrictionResult.Allow());
+        var service = Service(repository.Object, ReadyContext().Object, pipeline.Object);
+        var request = Request();
+        request.ResolutionSource = "RADICACION";
+        request.SourceModule = inputSourceModule;
+        request.Tipo = "entrante";
+        request.IdRutaWorkflow = null;
+        request.IdTareaWorkflow = null;
+        request.WorkflowAccessMode = null;
+
+        var result = await service.QueryAsync(
+            request, 7, "DA", "WFR", "USER", 7, "req-radicacion", "127.0.0.1");
+
+        Assert.Equal(200, result.HttpStatus);
+        Assert.Equal(DeleteSourceModuleCatalog.Radicacion, request.SourceModule);
+        var table = Assert.IsType<DynamicUiTableDto>(result.Response.data);
+        var row = Assert.Single(table.Rows);
+        Assert.Equal(DeleteSourceModuleCatalog.Radicacion, row.Meta!["SourceModule"]);
+        repository.Verify(x => x.SolicitaDocumentosRelacionadosAsync(
+            It.Is<ListaDocumentosRadicadosTreeQueryRequestDto>(r =>
+                r.SourceModule == DeleteSourceModuleCatalog.Radicacion), "DA"), Times.Once);
+        pipeline.VerifyAll();
+    }
+
+    [Fact]
+    public async Task QueryAsync_WorkflowSinModo_AplicaGestionRespuesta()
+    {
+        var context = ReadyContext();
+        var service = Service(RepositoryWithRows().Object, context.Object,
+            Mock.Of<IStorageDeleteRestrictionPipeline>());
+        var request = Request();
+
+        await service.QueryAsync(request, 7, "DA", "WFR", "USER", null, "req-405", "");
+
+        Assert.Equal(WorkflowDocumentAccessModeCatalog.GestionRespuesta, request.WorkflowAccessMode);
+        context.Verify(x => x.ResolveAsync(
+            It.Is<ContextoDocumentalRequest>(r =>
+                r.WorkflowAccessMode == WorkflowDocumentAccessModeCatalog.GestionRespuesta),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Theory]
+    [InlineData("DESCONOCIDO", "WORKFLOW")]
+    [InlineData("WORKFLOW_INBOX", "RADICACION")]
+    public async Task QueryAsync_CombinacionModoInvalida_Retorna400(string mode, string source)
+    {
+        var context = ReadyContext();
+        var service = Service(Mock.Of<IListaDocumentosRadicadosRepository>(), context.Object,
+            Mock.Of<IStorageDeleteRestrictionPipeline>());
+        var request = Request();
+        request.WorkflowAccessMode = mode;
+        request.ResolutionSource = source;
+        if (source == "RADICACION")
+        {
+            request.SourceModule = "PRODUCCION";
+            request.Tipo = "entrante";
+            request.IdRutaWorkflow = null;
+            request.IdTareaWorkflow = null;
+        }
+
+        var result = await service.QueryAsync(
+            request, 7, "DA", "WFR", "USER", source == "RADICACION" ? 7 : null, "req-405", "");
+
+        Assert.Equal(400, result.HttpStatus);
+        Assert.Equal(OperationalDocumentListErrorCatalog.InvalidRequest,
+            Assert.IsType<MiApp.DTOs.DTOs.Errors.AppError>(result.Response.errors![0]).Code);
+        context.VerifyNoOtherCalls();
+    }
+
     private static ListaDocumentosRadicadosOperacionalService Service(
         IListaDocumentosRadicadosRepository repository,
         IContextoDocumentalRadicadoService context,

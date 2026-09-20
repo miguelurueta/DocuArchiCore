@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-407`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | registro DI y composición modular | rama local creada | no creado; cambios sin commit | no elegible | implementación local |
+| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas, E2E, documentación y orquestación central | rama local creada | #625 abierto; requiere actualización final | no elegible | implementación local |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | agregar `WorkflowAccessMode` al contrato público | rama local creada | no creado; cambios sin commit | no elegible | implementación local |
+| MiApp.Services | yes | implementation_required | identidad canónica, políticas por modo y observabilidad | rama local creada | no creado; cambios sin commit | no elegible | implementación local |
+| MiApp.Repository | yes | implementation_required | consultar tarea vigente desde `estados_tarea_workflow` y `DAT_ADIC_TAR{ruta}` | rama local creada | no creado; cambios sin commit | no elegible | implementación local |
+| MiApp.Models | no | no_code_change | no se requiere modificar modelos persistentes | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
@@ -44,4 +44,19 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+| MiApp.DTOs | contrato | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `c33b65647d87f0805dc48b23c87874f4be3f6785`; cambio sin commit | no creado | local_uncommitted | Base compatible para Services y API |
+| MiApp.Repository | persistencia | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `a35d0f550126784189593d151f3a341d2eb21e51`; cambio sin commit | no creado | local_uncommitted | Independiente de DTOs |
+| MiApp.Services | aplicación | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `0837ec06acd2fb8d8d85e375c168fb51eb84d439`; cambio sin commit | no creado | local_uncommitted | Depende de DTOs y Repository |
+| DocuArchi.Api | composición | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `93d0a9a033095e9fb0c55dcfb710f76322729f32`; cambio sin commit | no creado | local_uncommitted | Depende de Services y DTOs |
+| DocuArchiCore | integración | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `0acec0c399c3a8a2c6a03711fec4c452e0388b56`; cambio sin commit | 625 | open_requires_refresh | Full reconstruct final después de publicar satélites |
+
+## Secuencia de publicación y reconstrucción
+
+1. Validar y confirmar los cambios locales de MiApp.DTOs y MiApp.Repository.
+2. Validar y confirmar MiApp.Services contra esos dos contratos.
+3. Validar y confirmar DocuArchi.Api contra DTOs y Services.
+4. Crear los cuatro PR satélite y registrar sus SHA inmutables.
+5. Actualizar el PR de integración DocuArchiCore #625 con documentación, pruebas y manifiesto.
+6. Ejecutar `full_reconstruct` únicamente cuando los SHA satélite estén publicados.
+7. Comparar `build-manifest.json`, SHA, `validationUnitId`, perfiles, comandos y `manifestDigest` entre evidencia local y CI.
+8. No archivar mientras falten merges o el CI remoto no tenga evidencia aprobada. La única excepción E2E aceptada es `gestion-historial-no-concede-403`, conservada como `blocked/not-run` por decisión explícita del solicitante el 2026-09-20; no equivale a PASS.

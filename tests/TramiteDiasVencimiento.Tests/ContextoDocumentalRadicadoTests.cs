@@ -3,15 +3,19 @@ using System.Text.Json;
 using DocuArchi.Api.Controllers.GestorDocumental.ContextoDocumental;
 using DocuArchi.Api.Infrastructure.DependencyInjection;
 using MiApp.DTOs.DTOs.GestorDocumental.ContextoDocumental;
+using MiApp.DTOs.DTOs.Utilidades;
+using MiApp.DTOs.DTOs.Workflow.BandejaCorrespondencia;
 using MiApp.Models.Models.GestorDocumental.ContextoDocumental;
 using MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental;
 using MiApp.Services.Service.GestorDocumental.ContextoDocumental;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
+using MiApp.Services.Service.Workflow.BandejaCorrespondencia;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Xunit;
@@ -113,6 +117,118 @@ public sealed class ContextoDocumentalRadicadoTests
         repository.Verify(x => x.HasDocumentRelationFieldAsync("CONTABIL", "DA", It.IsAny<CancellationToken>()), Times.Once);
     }
 
+    [Theory]
+    [InlineData(WorkflowDocumentAccessModeCatalog.GestionRespuesta, 41, 1, "NORMAL", true)]
+    [InlineData(WorkflowDocumentAccessModeCatalog.GestionRespuesta, null, 1, "NORMAL", false)]
+    [InlineData(WorkflowDocumentAccessModeCatalog.GestionRespuesta, 99, 1, "NORMAL", false)]
+    [InlineData(WorkflowDocumentAccessModeCatalog.WorkflowInbox, 41, 0, "NORMAL", true)]
+    [InlineData(WorkflowDocumentAccessModeCatalog.WorkflowInbox, null, 0, "NORMAL", false)]
+    [InlineData(WorkflowDocumentAccessModeCatalog.WorkflowInbox, 99, 0, "NORMAL", false)]
+    [InlineData(WorkflowDocumentAccessModeCatalog.WorkflowInbox, 41, 1, "NORMAL", false)]
+    [InlineData(WorkflowDocumentAccessModeCatalog.WorkflowInbox, 41, 1, "ENLASE", true)]
+    public async Task WorkflowResolver_AplicaPoliticaPorModo(
+        string mode, int? assignedUser, int moduleState, string activityType, bool expectedAllowed)
+    {
+        var repository = new Mock<IContextoDocumentalRepository>();
+        var task = new WorkflowTaskContext(933, "R-1", 8, 17, assignedUser,
+            null, null, 0, moduleState, 0, activityType);
+        repository.Setup(x => x.ResolveWorkflowTaskAsync(
+                "R-1", 9, 933, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTaskContextQueryResult(
+                ContextoDocumentalQueryStatus.Ready, "CORRESP", [task]));
+        repository.Setup(x => x.ResolveWorkflowCabinetAsync(
+                task, "WF", "DA", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ContextoDocumentalQueryResult(
+                ContextoDocumentalQueryStatus.Ready, [Candidate()]));
+        var identity = WorkflowIdentity();
+        var resolver = new WorkflowContextResolver(repository.Object, identity.Object,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<WorkflowContextResolver>.Instance);
+
+        var result = await resolver.ResolveAsync(Request("WORKFLOW") with
+        {
+            IdRutaWorkflow = 9,
+            IdTareaWorkflow = 933,
+            DefaultWorkflowAlias = "WF",
+            WorkflowAccessMode = mode
+        }, CancellationToken.None);
+
+        Assert.Equal(expectedAllowed ? ContextoDocumentalQueryStatus.Ready : ContextoDocumentalQueryStatus.Forbidden,
+            result.Status);
+        repository.Verify(x => x.ResolveWorkflowCabinetAsync(
+            It.IsAny<WorkflowTaskContext>(), It.IsAny<string>(), It.IsAny<string>(),
+            It.IsAny<CancellationToken>()), expectedAllowed ? Times.Once : Times.Never);
+    }
+
+    [Theory]
+    [InlineData(1, 0, 1, 0)]
+    [InlineData(0, 1, 1, 0)]
+    [InlineData(0, 0, 2, 0)]
+    [InlineData(0, 0, 1, 1)]
+    public async Task WorkflowResolver_DeniegaTareaNoOperativa(
+        int selected, int finished, int moduleState, int activityModuleState)
+    {
+        var repository = new Mock<IContextoDocumentalRepository>();
+        var task = new WorkflowTaskContext(933, "R-1", 8, 17, 41,
+            selected == 1 ? DateTime.UtcNow : null,
+            finished == 1 ? DateTime.UtcNow : null,
+            0, moduleState, activityModuleState, "NORMAL");
+        repository.Setup(x => x.ResolveWorkflowTaskAsync(
+                It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTaskContextQueryResult(
+                ContextoDocumentalQueryStatus.Ready, "CORRESP", [task]));
+        var resolver = new WorkflowContextResolver(repository.Object, WorkflowIdentity().Object,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<WorkflowContextResolver>.Instance);
+
+        var result = await resolver.ResolveAsync(Request("WORKFLOW") with
+        {
+            IdRutaWorkflow = 9, IdTareaWorkflow = 933, DefaultWorkflowAlias = "WF",
+            WorkflowAccessMode = WorkflowDocumentAccessModeCatalog.WorkflowInbox
+        }, CancellationToken.None);
+
+        Assert.Equal(ContextoDocumentalQueryStatus.Forbidden, result.Status);
+    }
+
+    [Fact]
+    public async Task WorkflowResolver_DenialLog_RegistraReglaDecisionYRazon_SinDatosSensibles()
+    {
+        var repository = new Mock<IContextoDocumentalRepository>();
+        var task = new WorkflowTaskContext(933, "RADICADO-SECRETO", 8, 17, 99,
+            null, null, 0, 1, 0, "NORMAL");
+        repository.Setup(x => x.ResolveWorkflowTaskAsync(
+                "RADICADO-SECRETO", 9, 933, "ALIAS-WF-SECRETO", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTaskContextQueryResult(
+                ContextoDocumentalQueryStatus.Ready, "CORRESP", [task]));
+        var logger = new Mock<ILogger<WorkflowContextResolver>>();
+        var resolver = new WorkflowContextResolver(repository.Object, WorkflowIdentity().Object, logger.Object);
+
+        var result = await resolver.ResolveAsync(Request("WORKFLOW") with
+        {
+            Radicado = "RADICADO-SECRETO",
+            DefaultAlias = "ALIAS-DOCUMENTAL-SECRETO",
+            DefaultWorkflowAlias = "ALIAS-WF-SECRETO",
+            IdRutaWorkflow = 9,
+            IdTareaWorkflow = 933,
+            WorkflowAccessMode = WorkflowDocumentAccessModeCatalog.GestionRespuesta
+        }, CancellationToken.None);
+
+        Assert.Equal(ContextoDocumentalQueryStatus.Forbidden, result.Status);
+        logger.Verify(x => x.Log(
+            LogLevel.Warning,
+            It.IsAny<EventId>(),
+            It.Is<It.IsAnyType>((state, _) =>
+                state.ToString()!.Contains("denied", StringComparison.OrdinalIgnoreCase) &&
+                state.ToString()!.Contains("denialReason=task_assigned_to_another_user", StringComparison.Ordinal) &&
+                state.ToString()!.Contains("accessMode=GESTION_RESPUESTA", StringComparison.Ordinal) &&
+                !state.ToString()!.Contains("RADICADO-SECRETO", StringComparison.Ordinal) &&
+                !state.ToString()!.Contains("ALIAS-WF-SECRETO", StringComparison.Ordinal) &&
+                !state.ToString()!.Contains("ALIAS-DOCUMENTAL-SECRETO", StringComparison.Ordinal) &&
+                !state.ToString()!.Contains("SELECT ", StringComparison.OrdinalIgnoreCase) &&
+                !state.ToString()!.Contains("Bearer ", StringComparison.OrdinalIgnoreCase)),
+            It.IsAny<Exception?>(),
+            It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
+    }
+
     [Fact]
     public void ContratoDto_SerializaCamelCaseExplicito()
     {
@@ -202,5 +318,26 @@ public sealed class ContextoDocumentalRadicadoTests
         claims.Setup(x => x.ValidateClaim<string>("IdUsuarioRadicador"))
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "7" });
         return claims;
+    }
+
+    private static Mock<IWorkflowInboxContextResolverService> WorkflowIdentity()
+    {
+        var identity = new Mock<IWorkflowInboxContextResolverService>();
+        identity.Setup(x => x.ResolveAsync(7)).ReturnsAsync(
+            new AppResponses<WorkflowInboxResolvedContextDto>
+            {
+                success = true,
+                message = "OK",
+                data = new WorkflowInboxResolvedContextDto
+                {
+                    IdUsuarioWorkflow = 41,
+                    IdGrupoWorkflow = 5,
+                    IdRutaWorkflow = 9,
+                    NombreRuta = "CORRESP",
+                    IdActividad = 17
+                },
+                errors = []
+            });
+        return identity;
     }
 }

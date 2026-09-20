@@ -7,6 +7,7 @@ sequenceDiagram
   actor Cliente as EXT:Cliente HTTP
   participant C as CODE:ListaDocumentosRadicadosOperacionalController
   participant S as CODE:IListaDocumentosRadicadosOperacionalService
+  participant M as CODE:DeleteSourceModuleCatalog
   participant X as CODE:IContextoDocumentalRadicadoService
   participant R as CODE:IContextoDocumentalRepository
   participant L as CODE:IListaDocumentosRadicadosRepository
@@ -25,11 +26,18 @@ sequenceDiagram
     else fuente y resolver incompatibles
       S-->>C: 409 GD_OPERATIONAL_DOCUMENT_CONTEXT_CONFLICT
     else solicitud normalizada
+      S->>M: TryNormalizePublicSource(sourceModule, out publicSource)
+      M-->>S: fuente pública normalizada
+      S->>M: TryNormalize(publicSource, out effectivePolicySource)
+      M-->>S: RADICACION se evalúa como PRODUCCION
       S->>X: ResolveAsync(ContextoDocumentalRequest, cancellationToken)
       alt RADICACION
-        X->>R: ResolveRadicacionAsync(radicado, tipo, usuarioId, defaultAlias, cancellationToken)
+        X->>R: ResolveRadicacionAsync(radicado, tipo, defaultAlias, cancellationToken, usuarioId)
       else WORKFLOW
-        X->>R: ResolveWorkflowAsync(radicado, idRutaWorkflow, idTareaWorkflow, workflowAlias, documentAlias, usuarioLogin, cancellationToken)
+        X->>R: ResolveWorkflowTaskAsync(radicado, idRutaWorkflow, idTareaWorkflow, workflowAlias, cancellationToken)
+        R-->>X: WorkflowTaskContextQueryResult
+        X->>X: validar identidad, estados, actividad y WorkflowAccessMode
+        X->>R: ResolveWorkflowCabinetAsync(task, workflowAlias, documentAlias, cancellationToken)
       end
       R-->>X: ContextoDocumentalQueryResult
       X-->>S: ContextoDocumentalServiceResult
@@ -52,10 +60,13 @@ sequenceDiagram
 ```
 
 <!-- CODE-REF: DocuArchi.Api.Controllers.GestorDocumental.Documentos.ListaDocumentosRadicadosOperacionalController.Query(MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto,System.Threading.CancellationToken) : System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Object>>> -->
+<!-- CODE-REF: MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction.DeleteSourceModuleCatalog.TryNormalizePublicSource(System.String?,System.String&) : System.Boolean -->
+<!-- CODE-REF: MiApp.Services.Service.GestorDocumental.EliminarDocumento.Restriction.DeleteSourceModuleCatalog.TryNormalize(System.String?,System.String&) : System.Boolean -->
 <!-- CODE-REF: MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.IListaDocumentosRadicadosOperacionalService.QueryAsync(MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto,System.Int32,System.String,System.String?,System.String,System.Nullable<System.Int32>,System.String,System.String,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Services.Service.GestorDocumental.Documentos.ListaDocumentosRadicados.OperationalDocumentListExecutionResult> -->
 <!-- CODE-REF: MiApp.Services.Service.GestorDocumental.ContextoDocumental.IContextoDocumentalRadicadoService.ResolveAsync(MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalRequest,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Services.Service.GestorDocumental.ContextoDocumental.ContextoDocumentalServiceResult> -->
-<!-- CODE-REF: MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository.ResolveRadicacionAsync(System.String,System.String?,System.Int32,System.String,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult> -->
-<!-- CODE-REF: MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository.ResolveWorkflowAsync(System.String,System.Int32,System.Int32,System.String,System.String,System.String,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult> -->
+<!-- CODE-REF: MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository.ResolveRadicacionAsync(System.String,System.String?,System.String,System.Threading.CancellationToken,System.Nullable<System.Int32>) : System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult> -->
+<!-- CODE-REF: MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository.ResolveWorkflowTaskAsync(System.String,System.Int32,System.Int32,System.String,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.WorkflowTaskContextQueryResult> -->
+<!-- CODE-REF: MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.IContextoDocumentalRepository.ResolveWorkflowCabinetAsync(MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.WorkflowTaskContext,System.String,System.String,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.ContextoDocumental.ContextoDocumentalQueryResult> -->
 <!-- CODE-REF: MiApp.Repository.Repositorio.GestorDocumental.Documentos.ListaDocumentosRadicados.IListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosTreeQueryRequestDto,System.String) : System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Documentos.ListaDocumentosRadicados.ListaDocumentosRadicadosQueryResultDto>> -->
 
 ## Trazabilidad
@@ -64,6 +75,7 @@ sequenceDiagram
 |---|---|
 | `CODE:ListaDocumentosRadicadosOperacionalController` | DocuArchi.Api — `Controllers/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacionalController.cs` |
 | `CODE:IListaDocumentosRadicadosOperacionalService` | MiApp.Services — `Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosOperacionalService.cs` |
+| `CODE:DeleteSourceModuleCatalog` | MiApp.Services — `Service/GestorDocumental/EliminarDocumento/Restriction/DeleteSourceModuleCatalog.cs` |
 | `CODE:IContextoDocumentalRadicadoService` | MiApp.Services — `Service/GestorDocumental/ContextoDocumental/ContextoDocumentalService.cs` |
 | `CODE:IContextoDocumentalRepository` | MiApp.Repository — `Repositorio/GestorDocumental/ContextoDocumental/IContextoDocumentalRepository.cs` |
 | `CODE:IListaDocumentosRadicadosRepository` | MiApp.Repository — `Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/IListaDocumentosRadicadosRepository.cs` |

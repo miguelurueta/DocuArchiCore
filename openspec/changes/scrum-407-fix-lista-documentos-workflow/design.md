@@ -5,10 +5,15 @@
 - Incidente: una tarea Workflow activa y propia puede responder 403 porque `wf_gestion_tarea_usuario` se usa incorrectamente como autoridad de asignación.
 - Este cambio corrige la implementación y documentación existente de SCRUM-405; no crea una API paralela.
 
+## Context Reference
+
+- Topología y estado de repositorios: `openspec/context/multi-repo-context.md`.
+- Reglas backend: `openspec/context/OPSXJ_BACKEND_RULES.md`.
+
 ## Goals
 
 - Autorizar `WORKFLOW` desde identidad y estado canónicos del Workflow.
-- Mantener intacto el flujo `RADICACION`.
+- Corregir el contrato público de `RADICACION` sin debilitar su política efectiva de eliminación.
 - Soportar las políticas `GESTION_RESPUESTA` y `WORKFLOW_INBOX`.
 - Probar contra autenticación, API y MySQL reales sin escrituras de negocio.
 - Actualizar transversalmente la documentación AS-BUILT de SCRUM-405.
@@ -41,7 +46,7 @@ Cero filas produce 404, una fila se evalúa y más de una produce 409. No se usa
 
 ### D-05 — Política pura por modo
 
-`GESTION_RESPUESTA` exige asignación directa, misma actividad, tarea activa y contexto operativo. `WORKFLOW_INBOX` permite asignación directa o tarea sin usuario de la actividad/grupo efectivo. Una tarea asignada a otro usuario siempre se deniega.
+Ambos modos exigen asignación directa para acceder a documentos. `GESTION_RESPUESTA` exige `DAT.estado_modulo_radicado = 1`. `WORKFLOW_INBOX` exige `DAT.estado_modulo_radicado = 0` para actividades ordinarias y omite ese filtro para actividades `ENLASE`, como el legacy. Una tarea grupal puede aparecer en la bandeja, pero debe asignarse antes del acceso documental.
 
 ### D-06 — FechaSeleccion requiere evidencia
 
@@ -59,6 +64,8 @@ Se registran requestId/correlationId, identidad técnica, ruta, tarea, modo, reg
 
 La prueba usa login/JWT reales, API ASP.NET Core real, claims reales y ambas bases MySQL reales. Descubre fixtures desde la fuente canónica. Cada escenario se ejecuta independientemente; la ausencia de fixture produce `blocked/not-run`, nunca PASS.
 
+Excepción aceptada el 2026-09-20: `gestion-historial-no-concede-403` se omite del criterio de cierre por ausencia de contexto y fixture real. Su evidencia continúa como `blocked/not-run`; la excepción no demuestra el escenario ni cambia la política implementada que impide que el historial conceda autoridad.
+
 ### D-10 — Evidencia E2E reproducible
 
 JSON y HTML acumulan fixture sanitizado, modo, precondición, HTTP esperado/obtenido, código, requestId, duración y estado. La regresión principal demuestra tarea propia, ausencia de historial y HTTP 200.
@@ -67,15 +74,26 @@ JSON y HTML acumulan fixture sanitizado, modo, precondición, HTTP esperado/obte
 
 Se actualiza `Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/` con “Corrección SCRUM-407 — Autorización canónica del contexto Workflow”. No se crea una carpeta técnica paralela.
 
+### D-12 — Fuente pública y política efectiva son conceptos distintos
+
+Para `ResolutionSource=RADICACION`, el request y la respuesta usan
+`SourceModule=RADICACION`. El backend conserva dos valores: fuente pública solicitada
+`RADICACION` y política efectiva `PRODUCCION`. El repositorio documental y la Dynamic
+UI reciben la fuente pública; `StorageDeleteRestrictionPipeline` y el endpoint de
+eliminación reciben la política efectiva normalizada. La traducción se centraliza en
+`DeleteSourceModuleCatalog` para que propiedad, inventario, estado y override no
+interpreten accidentalmente `RADICACION` como una política nueva o permisiva.
+
 ## Technical Flow
 
 `Controller.Query -> OperationalService.QueryAsync -> ContextoDocumentalService.ResolveAsync -> WorkflowInboxContextResolverService -> repositorio canónico -> política -> gabinete/ENLASE -> repositorio documental -> restricciones por fila -> Dynamic UI`.
 
-`RADICACION` conserva su resolvedor actual. Solo `WORKFLOW` adopta D-01 a D-10.
+`RADICACION` conserva su resolvedor actual y adopta únicamente D-12. Las decisiones
+de identidad y asignación D-02 a D-06 continúan siendo exclusivas de `WORKFLOW`.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: dto-service-api-core
 
@@ -90,16 +108,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: required_after_all_satellite_prs
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.DTOs | compatible | focused | none | contract tests |
-| 2 | MiApp.Repository | compatible | focused | MiApp.DTOs | repository tests |
+| 2 | MiApp.Repository | compatible | focused | none | repository tests |
 | 3 | MiApp.Services | compatible | focused | MiApp.DTOs, MiApp.Repository | service tests |
 | 4 | DocuArchi.Api | compatible | focused | MiApp.DTOs, MiApp.Services | controller and DI tests |
 | 5 | DocuArchiCore | integration | full_reconstruct | all previous | build, suites, docs and E2E evidence |
@@ -110,6 +128,8 @@ PR Plan:
 - Tabla dinámica: aceptar solo identificador derivado de configuración backend.
 - Fixtures ausentes: reportar bloqueo, sin fabricar datos.
 - Regresión RADICACION: ejecutar su escenario real independientemente.
+- Omisión accidental de controles al introducir RADICACION: traducir a PRODUCCION
+  antes del pipeline y probar inventario, propiedad, override y eliminación real/focal.
 - Fuga de datos: contrato público genérico y denialReason interno.
 
 ## Rollback

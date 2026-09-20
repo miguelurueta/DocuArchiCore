@@ -10,7 +10,8 @@
 | MiApp.Services | `ListaDocumentosRadicadoService` | `MapRows` | filas, viewMode, gabinete, source, capacidades opcionales | `List<UiRowDto>` | DTOs existentes |
 | MiApp.Services | `ListaDocumentosRadicadoService` | `BuildTable` | request, filas, total, flags delete/add | `DynamicUiTableDto` | constructores Dynamic UI |
 | MiApp.Repository | `IContextoDocumentalRepository` | `ResolveRadicacionAsync` | radicado, tipo, usuarioRadicadorId, alias, CT | `Task<ContextoDocumentalQueryResult>` | Dapper/QueryOptions |
-| MiApp.Repository | `IContextoDocumentalRepository` | `ResolveWorkflowAsync` | radicado, ruta, tarea, aliases, login, CT | `Task<ContextoDocumentalQueryResult>` | Dapper/QueryOptions |
+| MiApp.Repository | `IContextoDocumentalRepository` | `ResolveWorkflowTaskAsync` | `string radicado`, `int idRutaWorkflow`, `int idTareaWorkflow`, `string workflowAlias`, `CancellationToken` | `Task<WorkflowTaskContextQueryResult>` | Dapper/QueryOptions; tarea y estados canónicos |
+| MiApp.Repository | `IContextoDocumentalRepository` | `ResolveWorkflowCabinetAsync` | `WorkflowTaskContext task`, `string workflowAlias`, `string documentAlias`, `CancellationToken` | `Task<ContextoDocumentalQueryResult>` | gabinete y campo `ENLASE` |
 | MiApp.Repository | `IContextoDocumentalRepository` | `HasDocumentRelationFieldAsync` | gabinete, alias, CT | `Task<bool>` | `detalle_gabienete` |
 
 Las funciones arrojan `OperationCanceledException` al cancelar. Las demás excepciones de persistencia son capturadas por los servicios y convertidas a error sanitizado; ningún detalle técnico se devuelve al cliente.
@@ -27,7 +28,7 @@ La evaluación de una fila no transfiere autorización entre filas. Una restricc
 
 ## Resolución y persistencia
 
-`ResolveRadicacionAsync` busca candidatos por radicado y propietario, aplica tipo opcional y distingue recurso inexistente de recurso existente sin acceso. `ResolveWorkflowAsync` valida la ruta y su identificador dinámico, busca la tarea, contrasta el radicado y verifica la relación del login antes de resolver el gabinete. `HasDocumentRelationFieldAsync` confirma la metadata `ENLASE`.
+`ResolveRadicacionAsync` busca candidatos por radicado y propietario, aplica tipo opcional y distingue recurso inexistente de recurso existente sin acceso. `ResolveWorkflowTaskAsync` valida la ruta y su identificador dinámico, consulta `estados_tarea_workflow` unida a `DAT_ADIC_TAR{ruta}`, preserva cardinalidad y contrasta el radicado. `WorkflowContextResolver` valida identidad, estados y asignación según el modo. `ResolveWorkflowCabinetAsync` y `HasDocumentRelationFieldAsync` resuelven el gabinete y confirman la metadata `ENLASE`.
 
 `SolicitaDocumentosRelacionadosAsync` reutiliza el query del listado: valida gabinete/campo/scope, aplica whitelist de filtros y orden, pagina filas y calcula el total. Un resultado vacío conserva éxito y `TotalRecords=0`.
 

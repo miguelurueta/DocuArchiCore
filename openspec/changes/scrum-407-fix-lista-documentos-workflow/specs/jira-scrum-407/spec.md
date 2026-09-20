@@ -54,19 +54,40 @@ El sistema MUST autorizar solamente tarea activa asignada directamente al usuari
 
 ### Requirement: RQ-06 Política WORKFLOW_INBOX
 
-El sistema MUST autorizar asignación directa válida o tarea sin usuario disponible para actividad/grupo efectivo. Una tarea ajena MUST responder 403 aunque comparta actividad.
+El sistema MUST autorizar el acceso documental solamente cuando la tarea ya está asignada directamente al usuario de la actividad efectiva. La bandeja legacy puede descubrir tareas grupales sin usuario, pero debe asignarlas antes de consultar sus documentos. Una tarea sin asignar o ajena MUST responder 403.
 
-#### Scenario: Tarea grupal disponible
-- **WHEN** no tiene usuario y pertenece a la actividad/grupo efectivo
-- **THEN** continúa sin asignar ni modificar la tarea
+#### Scenario: Tarea grupal todavía no asignada
+- **WHEN** no tiene usuario aunque pertenezca a la actividad/grupo efectivo
+- **THEN** responde 403 sin asignar ni modificar la tarea
 
-### Requirement: RQ-07 Compatibilidad RADICACION y Dynamic UI
+#### Scenario: Estado de módulo por contexto
+- **WHEN** el modo es GESTION_RESPUESTA
+- **THEN** exige `DAT.estado_modulo_radicado = 1`
+- **WHEN** el modo es WORKFLOW_INBOX y la actividad no es ENLASE
+- **THEN** exige `DAT.estado_modulo_radicado = 0`
+- **WHEN** el modo es WORKFLOW_INBOX y la actividad es ENLASE
+- **THEN** no usa `DAT.estado_modulo_radicado` como condición de autorización
 
-El flujo, contrato y Dynamic UI de RADICACION MUST permanecer sin cambios; `CanDelete` MUST conservar revalidación independiente.
+### Requirement: RQ-07 Contrato público RADICACION y política efectiva compatible
+
+El flujo RADICACION MUST aceptar y conservar públicamente `SourceModule=RADICACION`.
+El backend MUST traducir esa fuente a la política efectiva `PRODUCCION` antes de
+evaluar `CanDelete` o eliminar, sin confiar en una política elegida por el cliente.
+La respuesta Dynamic UI MUST publicar `SourceModule=RADICACION`, mientras las
+reglas de propiedad, inventario, estado y override MUST ejecutarse con la política
+efectiva `PRODUCCION`.
 
 #### Scenario: Regresión RADICACION
 - **WHEN** se consulta un fixture RADICACION válido
-- **THEN** responde 200 con el contrato previo
+- **THEN** responde 200, publica `SourceModule=RADICACION` y calcula `CanDelete` con la política efectiva `PRODUCCION`
+
+#### Scenario: Eliminación desde RADICACION
+- **WHEN** el cliente solicita eliminar con `SourceModule=RADICACION`
+- **THEN** el backend revalida todas las restricciones usando la política efectiva `PRODUCCION`
+
+#### Scenario: Fuente incompatible
+- **WHEN** RADICACION informa `SourceModule=WORKFLOW` o una fuente desconocida
+- **THEN** responde 409 o 400 respectivamente sin consultar documentos ni eliminar
 
 ### Requirement: RQ-08 Seguridad, errores y observabilidad
 
@@ -86,11 +107,15 @@ La validación MUST ejecutar autenticación real, JWT real, API ASP.NET Core rea
 
 ### Requirement: RQ-10 Matriz E2E obligatoria e independiente
 
-La E2E MUST cubrir: directa GESTION_RESPUESTA 200; propia sin historial 200; historial sobre ajena 403; ajena 403; grupal en GESTION_RESPUESTA 403; directa WORKFLOW_INBOX 200; grupal WORKFLOW_INBOX 200; otra actividad 403; asignada a otro 403; radicado alterado 409; sin JWT 401; RADICACION 200.
+La E2E MUST cubrir: directa GESTION_RESPUESTA 200; propia sin historial 200; ajena 403; grupal en GESTION_RESPUESTA 403; directa WORKFLOW_INBOX 200 con estado de módulo propio de Workflow; grupal WORKFLOW_INBOX 403; otra actividad 403; asignada a otro 403; radicado alterado 409; sin JWT 401; RADICACION 200. El caso `historial sobre ajena 403` permanece en el inventario, pero se acepta como excepción explícita `blocked/not-run` por ausencia de contexto y fixture real; no se interpreta como PASS ni como evidencia de ese comportamiento.
 
 #### Scenario: Fallo aislado
 - **WHEN** un escenario falla o no puede ejecutarse
 - **THEN** los demás se ejecutan y conservan evidencia; nunca termina con `scenarios: []`
+
+#### Scenario: Excepción histórica sin fixture
+- **WHEN** no existe un fixture real verificable para `historial sobre ajena 403` y el solicitante autoriza omitirlo
+- **THEN** la evidencia conserva `blocked/not-run`, la documentación declara la brecha y el escenario no bloquea el cierre de los demás criterios
 
 ### Requirement: RQ-11 Evidencia E2E real
 

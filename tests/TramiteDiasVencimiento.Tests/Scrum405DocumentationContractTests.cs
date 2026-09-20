@@ -18,12 +18,39 @@ public sealed class Scrum405DocumentationContractTests
     public void Required_diagrams_exist_and_use_the_supported_mermaid_grammar()
     {
         var contract = LoadContract();
-        Assert.Equal(4, contract.RequiredDiagrams.Length);
+        Assert.Equal(6, contract.RequiredDiagrams.Length);
         foreach (var relativePath in contract.RequiredDiagrams)
         {
             var path = Path.Combine(DocumentationRoot, relativePath);
             Assert.True(File.Exists(path), $"{relativePath}: diagrama requerido ausente");
             ValidateMermaid(relativePath, File.ReadAllText(path));
+        }
+    }
+
+    [Fact]
+    public void Required_documents_and_traced_source_files_exist()
+    {
+        var contract = LoadContract();
+        Assert.NotEmpty(contract.RequiredDocuments);
+        Assert.NotEmpty(contract.SourceFiles);
+
+        foreach (var relativePath in contract.RequiredDocuments)
+            Assert.True(File.Exists(Path.Combine(DocumentationRoot, relativePath)),
+                $"{relativePath}: documento requerido ausente");
+
+        var coordinatorRoot = FindCoordinatorRoot();
+        var workspaceRoot = Directory.GetParent(coordinatorRoot)?.FullName
+            ?? throw new DirectoryNotFoundException("No se encontró la raíz multi-repositorio");
+        foreach (var source in contract.SourceFiles)
+        {
+            var repositoryRoot = source.Repository == "DocuArchiCore"
+                ? coordinatorRoot
+                : Path.Combine(workspaceRoot, source.Repository);
+            var path = Path.GetFullPath(Path.Combine(repositoryRoot, source.Path));
+            Assert.True(path.StartsWith(Path.GetFullPath(repositoryRoot), StringComparison.OrdinalIgnoreCase),
+                $"{source.Repository}/{source.Path}: ruta fuera del repositorio");
+            Assert.True(File.Exists(path),
+                $"{source.Repository}/{source.Path}: archivo fuente trazado ausente");
         }
     }
 
@@ -184,10 +211,31 @@ public sealed class Scrum405DocumentationContractTests
         throw new DirectoryNotFoundException("No se encontró la documentación canónica de SCRUM-405");
     }
 
+    private static string FindCoordinatorRoot()
+    {
+        var current = new DirectoryInfo(DocumentationRoot);
+        while (current is not null)
+        {
+            if (Directory.Exists(Path.Combine(current.FullName, "tests")) &&
+                Directory.Exists(Path.Combine(current.FullName, "Docs")))
+                return current.FullName;
+            current = current.Parent;
+        }
+        throw new DirectoryNotFoundException("No se encontró la raíz del coordinador DocuArchiCore");
+    }
+
     private sealed class DiagramContract
     {
         public string[] RequiredDiagrams { get; init; } = [];
+        public string[] RequiredDocuments { get; init; } = [];
+        public SourceFile[] SourceFiles { get; init; } = [];
         public CodeSymbol[] CodeSymbols { get; init; } = [];
+    }
+
+    private sealed class SourceFile
+    {
+        public string Repository { get; init; } = "";
+        public string Path { get; init; } = "";
     }
 
     private sealed class CodeSymbol
