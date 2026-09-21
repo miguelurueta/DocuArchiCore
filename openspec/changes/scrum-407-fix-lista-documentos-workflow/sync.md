@@ -48,7 +48,7 @@ Source: opsxj:orchestrate:new
 | MiApp.Repository | persistencia canónica | merged | origin | `8b86446f15f7f87a2f8bba238169055c55107c5c` | 182 + 186 | merged | implementación y limpieza validadas; CI `35545856628` |
 | MiApp.Services | política de aplicación | merged | origin | `463bfea39c64006ce6ce386f2cdadaeff8e2a5ad` | 286 | merged | CI `35540027256` |
 | DocuArchi.Api | composición/DI | merged | origin | `726a0c88f574a0e7e36de89fd7eccab6699d9000` | 226 | merged | CI `35541666405` |
-| DocuArchiCore | integración | branch `scrum-407-fix-lista-documentos-workflow` | origin | base local `0acec0c399c3a8a2c6a03711fec4c452e0388b56`; cambio sin commit | 625 | open_requires_refresh | Full reconstruct final después de publicar satélites |
+| DocuArchiCore | integración | branch `scrum-407-fix-lista-documentos-workflow` | origin | snapshot funcional `f4794f59a12a1ad56e21b62dc9abfbd4ddaf72ca` | 625 | ci_pass | Full reconstruct `35547862827`: plan, unidad inmutable, gate y resumen PASS |
 
 ## Secuencia de publicación y reconstrucción
 
