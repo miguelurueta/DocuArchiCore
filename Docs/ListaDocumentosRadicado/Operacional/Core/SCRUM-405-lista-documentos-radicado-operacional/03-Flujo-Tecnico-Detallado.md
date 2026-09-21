@@ -15,8 +15,9 @@
 │ Authorization: Bearer <JWT>                                               │
 │ Body: ListaDocumentosRadicadosTreeQueryRequestDto                         │
 │   Radicado:string; ResolutionSource:string; Tipo:string?                  │
-│   IdRutaWorkflow:int?; IdTareaWorkflow:int?; SourceModule:string          │
-│   NombreGabinete:string; CampoRadicado:string;                            │
+│   IdRutaWorkflow:int?; IdTareaWorkflow:int?;                              │
+│   WorkflowAccessMode:string?; SourceModule:string                         │
+│   NombreGabinete:string?; CampoRadicado:string?;                          │
 │   DocumentRelationScope:string; Page:int; PageSize:int;                   │
 │   StructuredFilters:list; IncludeConfig:bool                              │
 └─────────────────────────────────┬──────────────────────────────────────────┘
@@ -61,8 +62,12 @@
 │                                           UNSUPPORTED                     │
 │ Request inválido ────────────────────────────────────────────▶ HTTP 400   │
 │                                 GD_OPERATIONAL_DOCUMENT_LIST_INVALID_REQUEST│
-│ DeleteSourceModuleCatalog.TryNormalize(SourceModule):                    │
-│ sólo fuentes operacionales reconocidas; el valor declara intención.      │
+│ DeleteSourceModuleCatalog.TryNormalizePublicSource(SourceModule):        │
+│ valida la fuente pública: RADICACION|WORKFLOW|PRODUCCION|DOCUARCHI.       │
+│ Para ResolutionSource=RADICACION:                                        │
+│   entrada RADICACION o PRODUCCION legado → fuente pública RADICACION.     │
+│ DeleteSourceModuleCatalog.TryNormalize(fuente pública):                   │
+│   RADICACION → política efectiva PRODUCCION.                              │
 └─────────────────────────────────┬──────────────────────────────────────────┘
                                   ▼
                {¿ResolutionSource corresponde a SourceModule?}
@@ -83,12 +88,12 @@
 │ RadicacionContextResolver.ResolveAsync│  │ WorkflowContextResolver.ResolveAsync│
 │ Exige UsuarioRadicadorId.            │  │ Exige ruta/tarea >0, alias WF y │
 │ IContextoDocumentalRepository.       │  │ login. IContextoDocumentalRepo. │
-│ ResolveRadicacionAsync(radicado,     │  │ ResolveWorkflowAsync(radicado,  │
+│ ResolveRadicacionAsync(radicado,     │  │ ResolveWorkflowTaskAsync(       │
 │ tipo, usuarioRadicadorId, alias, ct) │  │ ruta, tarea, wfAlias, docAlias, │
 │ Filtra consecutivo_radicado +        │  │ usuarioLogin, ct).               │
 │ id_usuario_radicado (+ tipo opcional)│  │ Verifica relación tarea/ruta,    │
 │ y confirma campo ENLASE del gabinete.│  │ radicado/gabinete y asignación   │
-│                                      │  │ mediante login_Usuario.          │
+│                                      │  │ según identidad y modo efectivo.│
 └──────────────────┬───────────────────┘  └─────────────────┬────────────────┘
                    └────────────────────┬────────────────────┘
                                         ▼
@@ -109,7 +114,7 @@
 ┌────────────────────────────────────────────────────────────────────────────┐
 │ CONTEXTO EFECTIVO                                                         │
 │ NombreGabinete = candidato canónico; CampoRadicado = ENLASE;              │
-│ SourceModule = módulo normalizado; scope = documentsOnly.                 │
+│ SourceModule = fuente pública normalizada; scope = documentsOnly.         │
 │ IListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(  │
 │   ListaDocumentosRadicadosTreeQueryRequestDto request, string alias)      │
 │   : Task<AppResponses<ListaDocumentosRadicadosQueryResultDto>>            │
@@ -190,17 +195,52 @@ La operación no contiene una comprobación directa de nombres de rol. La seguri
 │ sanitizado por la fachada operacional.                                   │
 └────────────────────────────────────────────────────────────────────────────┘
 
-┌─ ContextoDocumentalRepository.ResolveWorkflowAsync(...) ──────────────────┐
+┌─ ContextoDocumentalRepository.ResolveWorkflowTaskAsync(...) ──────────────┐
 │ 1. rutas_workflow: id_Ruta=idRutaWorkflow, Limit=2.                       │
 │    Nombre_Ruta debe ser identificador seguro ^[A-Za-z_][A-Za-z0-9_]*$.    │
-│ 2. DAT_ADIC_TAR{Nombre_Ruta}:                                             │
-│    INICIO_TAREAS_WORKFLOW_ID_TAREA=idTareaWorkflow, Limit=2.              │
+│ 2. estados_tarea_workflow etw JOIN DAT_ADIC_TAR{Nombre_Ruta} DAT:         │
+│    DAT.INICIO_TAREAS_WORKFLOW_ID_TAREA = etw.Inicio_Tareas...             │
+│    filtro parametrizado por tarea; sin Limit para detectar duplicados.    │
+│    Lee radicado/gabinete desde DAT y actividad, tipo de actividad,        │
+│    usuario, selección, fin,                                               │
+│    estado_tarea y ESTADO_ACTIVIDA_MODULO_RAD desde etw;                   │
+│    estado_modulo_radicado se lee desde DAT.                               │
 │    0 filas=404; >1=409; RADICADO distinto=409.                            │
-│ 3. wf_gestion_tarea_usuario g JOIN usuario_workflow u:                    │
-│    tarea=idTareaWorkflow AND u.login_Usuario=usuarioLogin, Limit=1.       │
-│    Sin fila=Forbidden ─▶ HTTP 403.                                        │
-│ 4. configuracion_gabinete: id_Gabinete=<tarea>, Limit=2;                  │
-│    exige un único Nombre_Gabinete no vacío y confirma ENLASE.             │
+└──────────────────────────────────┬─────────────────────────────────────────┘
+                                   ▼
+┌─ WorkflowContextResolver: autorización canónica ──────────────────────────┐
+│ Identidad efectiva: IWorkflowInboxContextResolverService.ResolveAsync     │
+│ (usuarioId autenticado). Exige ruta, nombre de ruta y actividad iguales.  │
+│ Estado común: Fecha_Seleccion/Fecha_Fin null, estado_tarea=0 y            │
+│ ESTADO_ACTIVIDA_MODULO_RAD=0.                                             │
+│ GESTION_RESPUESTA: Id_Usuario=usuario autenticado y estado DAT=1.         │
+│ WORKFLOW_INBOX: Id_Usuario debe ser el usuario autenticado.                │
+│ Una tarea grupal debe asignarse antes del acceso documental.              │
+│ Modo omitido en WORKFLOW: GESTION_RESPUESTA. Modo desconocido: HTTP 400. │
+│ wf_gestion_tarea_usuario NO concede acceso; es historial, no autoridad.   │
+└──────────────────────────────────┬─────────────────────────────────────────┘
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │ ¿Modo = WORKFLOW_INBOX?      │
+                    └──────────────┬───────────────┘
+                              SÍ   │   NO: continúa GESTION_RESPUESTA
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │ ¿TipoActividad = "ENLASE"?  │
+                    └──────────────┬───────────────┘
+                           SÍ      │      NO
+                    ┌──────────────┴──────────────┐
+                    ▼                             ▼
+     ┌────────────────────────────┐ ┌──────────────────────────────┐
+     │ EstadoModuloRadicado no   │ │ Exige EstadoModuloRadicado  │
+     │ decide la autorización.   │ │ == 0.                       │
+     │ Compatibilidad legacy.    │ │ Otro valor: HTTP 403.       │
+     └──────────────┬─────────────┘ └──────────────┬───────────────┘
+                    └───────────────┬───────────────┘
+                                    ▼
+┌─ ContextoDocumentalRepository.ResolveWorkflowCabinetAsync(...) ───────────┐
+│ configuracion_gabinete: id_Gabinete=<tarea>, Limit=2; exige un único      │
+│ Nombre_Gabinete no vacío y confirma ENLASE en detalle_gabienete.          │
 └────────────────────────────────────────────────────────────────────────────┘
 
 ┌─ ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync ─┐
@@ -222,9 +262,9 @@ La operación no contiene una comprobación directa de nombres de rol. La seguri
 
 ## Capacidad y forma final de cada fila
 
-`StorageDeleteRestrictionPipeline.EvaluateAsync(...)` valida `IdAlmacen > 0`, `UsuarioId > 0`, gabinete, `SourceModule`, `DefaultDbAlias` y `RequestId`. Luego ejecuta todas las reglas registradas por `Order`: documento existente (10), ya eliminado (20), compartido (25), radicado activo de producción (27), propiedad (30), permiso de gabinete DocuArchi (35), estado Workflow (40), inventario/radicado (45), expediente (50), documento firmado (55), versiones firmadas (56) y consistencia del snapshot (60). Una validación inválida, una denegación o una excepción de regla agrega error y deja `CanDelete=false`; la consulta de lista continúa en HTTP 200.
+`StorageDeleteRestrictionPipeline.EvaluateAsync(...)` valida `IdAlmacen > 0`, `UsuarioId > 0`, gabinete, `SourceModule`, `DefaultDbAlias` y `RequestId`. Para un contrato público RADICACION recibe internamente `SourceModule=PRODUCCION`; por ello no se omiten las reglas históricas de producción. Luego ejecuta todas las reglas registradas por `Order`: documento existente (10), ya eliminado (20), compartido (25), radicado activo de producción (27), propiedad (30), permiso de gabinete DocuArchi (35), estado Workflow (40), inventario/radicado (45), expediente (50), documento firmado (55), versiones firmadas (56) y consistencia del snapshot (60). Una validación inválida, una denegación o una excepción de regla agrega error y deja `CanDelete=false`; la consulta de lista continúa en HTTP 200.
 
-`ListaDocumentosRadicadoService.MapRows(...)` produce `Id="doc-{ID}"`, valores `ID/DBT/PAG/TIPODOCUMENTO/ESTADO_FIRMA_DIGITAL/ENLASE` y metadata `NodeType=documento`, `ParentId=null` en `flatDocuments` o `root` en `hierarchical`, `HasChildren=false`, `CanAddChild=false`, `CanDelete`, `DocumentId=ID`, `IdAlmacen=ID`, gabinete canónico y `SourceModule` únicamente cuando `CanDelete=true`.
+`ListaDocumentosRadicadoService.MapRows(...)` produce `Id="doc-{ID}"`, valores `ID/DBT/PAG/TIPODOCUMENTO/ESTADO_FIRMA_DIGITAL/ENLASE` y metadata `NodeType=documento`, `ParentId=null` en `flatDocuments` o `root` en `hierarchical`, `HasChildren=false`, `CanAddChild=false`, `CanDelete`, `DocumentId=ID`, `IdAlmacen=ID` y gabinete canónico. En RADICACION publica `SourceModule=RADICACION` incluso cuando `CanDelete=false`, para conservar la procedencia sin convertirla en autorización. La política efectiva `PRODUCCION` no se expone en el contrato.
 
 ```text
                          {request.IncludeConfig}

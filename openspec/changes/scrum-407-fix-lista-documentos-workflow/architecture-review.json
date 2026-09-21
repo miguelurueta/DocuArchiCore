@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-407-fix-lista-documentos-workflow",
+  "issueKey": "SCRUM-407",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-21T00:05:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "f4794f59",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "DEPENDENCY_NU1903",
+      "message": "Microsoft.OpenApi 2.3.0 reporta una vulnerabilidad conocida de gravedad alta; su actualización queda fuera del alcance funcional de SCRUM-407."
+    },
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "E2E_FIXTURE_WAIVER",
+      "message": "gestion-historial-no-concede-403 permanece blocked/not-run por ausencia de fixture real y fue omitido por decisión explícita; no se considera PASS."
+    },
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "MULTIREPO_COMPATIBILITY_BRIDGE_REMOVED",
+      "message": "El puente temporal ResolveWorkflowAsync fue retirado después del merge de MiApp.Services mediante MiApp.Repository PR #186; el full reconstruct del run 35545856628 compiló exitosamente el workspace sin el símbolo legado."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-407-lista-documentos-workflow-live/summary.json",
+  "satelliteCommits": {
+    "MiApp.DTOs": "c4c7c0ffe855ff67671494e5968c65ef2c289a53",
+    "MiApp.Repository": "8b86446f15f7f87a2f8bba238169055c55107c5c",
+    "MiApp.Services": "463bfea39c64006ce6ce386f2cdadaeff8e2a5ad",
+    "DocuArchi.Api": "726a0c88f574a0e7e36de89fd7eccab6699d9000"
+  }
+}

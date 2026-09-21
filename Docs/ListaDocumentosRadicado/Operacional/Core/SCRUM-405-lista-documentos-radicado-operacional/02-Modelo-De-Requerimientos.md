@@ -26,7 +26,7 @@ Permitir que Radicación y Workflow consulten documentos asociados a un radicado
 | RQ-01 | API operacional separada y autenticada | `ListaDocumentosRadicadosOperacionalController.Query` |
 | RQ-02 | CONSULTA impone `CONSULTA/documentsOnly` | `ListaDocumentosRadicadoService.SolicitaListaDocumentosRadicadosTreeAsync` |
 | RQ-03 | RADICACION autoriza por `IdUsuarioRadicador` | `ContextoDocumentalRepository.ResolveRadicacionAsync` |
-| RQ-04 | WORKFLOW autoriza por tarea y `login_Usuario` | `ContextoDocumentalRepository.ResolveWorkflowAsync` |
+| RQ-04 / SCRUM-407 | WORKFLOW autoriza por identidad derivada de `usuarioid`, tarea vigente y `WorkflowAccessMode`; el historial no concede acceso | `WorkflowContextResolver.ResolveAsync`, `ContextoDocumentalRepository.ResolveWorkflowTaskAsync` y `ResolveWorkflowCabinetAsync` |
 | RQ-05 | Gabinete y `ENLASE` se resuelven en backend | resolvers de `ContextoDocumentalService.cs` |
 | RQ-06 | `CanDelete` se calcula por fila y falla cerrado | `IStorageDeleteRestrictionPipeline.EvaluateAsync` |
 | RQ-07 | Sólo `documentsOnly` está soportado en v1 | HTTP 422 `GD_OPERATIONAL_DOCUMENT_SCOPE_UNSUPPORTED` |

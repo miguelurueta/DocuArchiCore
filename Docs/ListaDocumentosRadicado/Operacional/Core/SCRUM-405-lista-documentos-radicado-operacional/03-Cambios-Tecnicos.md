@@ -11,6 +11,6 @@
 | MiApp.Repository | `Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadosRepository.cs` | Repository existente | Lista documentos por gabinete/ENLASE | request + alias | filas/total | Reutilizado |
 | DocuArchiCore | `Tools/e2e-agent/test/scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js` | E2E | Certificación API/MySQL real | configuración local | evidencia sanitizada | Sin DELETE |
 
-Persistencia usa `IDapperCrudEngine` y `QueryOptions`. Radicación filtra `consecutivo_radicado`, `id_usuario_radicado` y tipo opcional. Workflow valida ruta, tabla de tarea autorizada por identificador seguro, tarea/radicado, gabinete y asignación por `login_Usuario`. No se agregó tabla, DTO o Model.
+Persistencia usa `IDapperCrudEngine` y `QueryOptions`. Radicación filtra `consecutivo_radicado`, `id_usuario_radicado` y tipo opcional. Desde SCRUM-407, Workflow deriva la identidad desde `usuarioid`, valida ruta y tabla dinámica segura, lee tarea/radicado/estados desde `estados_tarea_workflow` + `DAT_ADIC_TAR{ruta}` y aplica `GESTION_RESPUESTA` o `WORKFLOW_INBOX`. `wf_gestion_tarea_usuario` no autoriza. Se agregó `WorkflowAccessMode` al DTO; no se agregaron tablas ni Models.
 
 El diagrama exhaustivo está en [03-Flujo-Tecnico-Detallado.md](03-Flujo-Tecnico-Detallado.md).

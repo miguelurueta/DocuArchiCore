@@ -1,0 +1,282 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-407",
+    "changeName":  "scrum-407-fix-lista-documentos-workflow",
+    "phase":  "published",
+    "flowRunId":  "cceb273be56c4a69b08142b35f304b23",
+    "topologyTemplate":  "dto-service-api-core",
+    "createdAtUtc":  "2026-09-18T21:32:19.2976115Z",
+    "updatedAtUtc":  "2026-09-21T00:03:55Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "registro DI modular y documentación OpenAPI del contrato operacional",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-407-fix-lista-documentos-workflow",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/226",
+                                 "number":  226,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "35541666405",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "726a0c88f574a0e7e36de89fd7eccab6699d9000",
+                                    "mergedAtUtc":  "2026-09-20T22:30:10Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-407-fix-lista-documentos-workflow",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/625",
+                                 "number":  625,
+                                 "state":  "open"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "35547862827",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "674024657e2ebac327b4b0480165a0b20d0e6b8b",
+                                         "lastCheckedAtUtc":  "2026-09-21T00:34:02Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_review"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-407-fix-lista-documentos-workflow",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-407-fix-lista-documentos-workflow",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "contrato público WorkflowAccessMode",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-407-fix-lista-documentos-workflow",
+                      "pr":  {
+                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/169",
+                                  "number":  169,
+                                  "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                            "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "c4c7c0ffe855ff67671494e5968c65ef2c289a53",
+                                    "mergedAtUtc":  "2026-09-20T20:56:03Z"
+                                 },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "identidad canónica, políticas por modo y observabilidad",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-407-fix-lista-documentos-workflow",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/286",
+                                 "number":  286,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                        "runId":  "35540027256",
+                                        "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                   "sha":  "463bfea39c64006ce6ce386f2cdadaeff8e2a5ad",
+                                   "mergedAtUtc":  "2026-09-20T22:08:12Z"
+                               },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "consulta canónica de tarea vigente y contexto documental",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-407-fix-lista-documentos-workflow",
+                      "pr":  {
+                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/186",
+                                  "number":  186,
+                                  "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "35545856628",
+                                            "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "8b86446f15f7f87a2f8bba238169055c55107c5c",
+                                    "mergedAtUtc":  "2026-09-21T00:03:55Z"
+                                 },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "no se requiere modificar modelos persistentes",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-407-fix-lista-documentos-workflow",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-09-18T21:32:19.1762001Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

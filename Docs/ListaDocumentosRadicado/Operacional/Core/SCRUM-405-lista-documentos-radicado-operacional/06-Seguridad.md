@@ -8,7 +8,7 @@
 | Radicado, ruta, tarea y tipo | request no confiable | normalizar y contrastar en Repository |
 | Gabinete y campo | contexto canónico del backend | valores del browser no autorizan; conflicto produce 409 |
 | Acceso RADICACION | `IdUsuarioRadicador` y propiedad persistida | 403 si el radicado existe pero no pertenece al usuario |
-| Acceso WORKFLOW | login y relación persistida con la tarea | 403 si no existe asignación autorizada |
+| Acceso WORKFLOW | `usuarioid` autenticado → identidad Workflow; asignación y estados vigentes de la tarea | 403 si ruta, actividad, estados o asignación no cumplen el modo |
 | `CanDelete` | pipeline de restricciones por fila | fail-closed; no sustituye la validación DELETE |
 
 El controller está protegido con `[Authorize]`. Un token ausente o inválido termina en 401; claims obligatorios ausentes o inválidos producen 403. La diferenciación 403/404 ocurre sin devolver SQL, tablas, aliases, claims o datos sensibles.
@@ -20,6 +20,7 @@ Las consultas usan `IDapperCrudEngine` y `QueryOptions`; los valores se parametr
 ## Controles negativos
 
 - No hay fallback silencioso entre RADICACION y WORKFLOW.
+- `wf_gestion_tarea_usuario` no autoriza: un historial propio sobre una tarea actualmente ajena continúa denegado.
 - CONSULTA no acepta módulos operacionales ni anuncia eliminación.
 - Una fila incompleta, una evaluación fallida o una política desconocida produce `CanDelete=false`.
 - El listado no ejecuta borrado y no existe un segundo endpoint DELETE.
