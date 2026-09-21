@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-407`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | DI y contrato operacional | done | https://github.com/miguelurueta/DocuArchi.Api/pull/226 | pending | merged `726a0c88f574a0e7e36de89fd7eccab6699d9000` |
-| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas, E2E, documentación y orquestación central | rama local creada | #625 abierto; requiere actualización final | no elegible | implementación local |
+| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas, E2E, documentación y orquestación central | done | https://github.com/miguelurueta/DocuArchiCore/pull/625 | pending | merged `e3cad4434415897fb21dc4cf0029e8896f649fac` |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | contrato público WorkflowAccessMode | done | https://github.com/miguelurueta/MiApp.DTOs/pull/169 | pending | merged `c4c7c0ffe855ff67671494e5968c65ef2c289a53` |
