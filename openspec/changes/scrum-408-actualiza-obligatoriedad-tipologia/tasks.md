@@ -26,10 +26,10 @@
 ## 4. Pruebas automatizadas
 
 - [x] 4.1 [M] Agregar unitarias de seleccion, desconocido y registro duplicado del coordinador. Área/archivos: `tests/TramiteDiasVencimiento.Tests/`. Origen: D-07; RQ-02, RQ-06. Verificación: filtro focal del coordinador pasa.
-- [ ] 4.2 [M] Agregar unitarias de Radicacion V2 entrante, saliente, sin direccion, direccion invalida y con IDs Workflow coexistentes. Área/archivos: tests de servicio/estrategia Tipologias. Origen: D-02, D-04; RQ-02, RQ-03. Verificación: los cinco escenarios pasan y no invocan resolver Workflow en Radicacion.
+- [x] 4.2 [M] Agregar unitarias de Radicacion V2 entrante, saliente, sin direccion, direccion invalida y con IDs Workflow coexistentes. Área/archivos: tests de servicio/estrategia Tipologias. Origen: D-02, D-04; RQ-02, RQ-03. Verificación: los cinco escenarios pasan y no invocan resolver Workflow en Radicacion.
 - [x] 4.3 [M] Mantener y ampliar unitarias Workflow para ruta omitida, valida, inconsistente y no resoluble. Área/archivos: `ContextoTipologiaResolverServiceTests.cs` o reemplazo por estrategia. Origen: D-05; RQ-04. Verificación: todos los escenarios SCRUM-304/309 pasan.
-- [ ] 4.4 [M] Agregar unitarias de Gestion Respuesta valida, sin tarea y con ruta inconsistente. Área/archivos: tests de estrategia Gestion Respuesta. Origen: D-06; RQ-05. Verificación: contexto final propio, reutilizacion del provider y errores esperados.
-- [ ] 4.5 [M] Agregar regresion de Produccion, TRD Serie/Subserie y Migracion. Área/archivos: tests de estrategias/servicio Tipologias. Origen: D-01, D-07; RQ-01, RQ-08. Verificación: listados, flags y fuente coinciden con SCRUM-393.
+- [x] 4.4 [M] Agregar unitarias de Gestion Respuesta valida, sin tarea y con ruta inconsistente. Área/archivos: tests de estrategia Gestion Respuesta. Origen: D-06; RQ-05. Verificación: contexto final propio, reutilizacion del provider y errores esperados.
+- [x] 4.5 [M] Agregar regresion de Produccion, TRD Serie/Subserie y Migracion. Área/archivos: tests de estrategias/servicio Tipologias. Origen: D-01, D-07; RQ-01, RQ-08. Verificación: listados, flags y fuente coinciden con SCRUM-393.
 - [x] 4.6 [M] Ampliar contract/controller tests para V1/V2, 400 funcional, 500 sanitizado y claims. Área/archivos: `SolicitaListaTipologiasDocumentalesControllerTests.cs` y tests de errores. Origen: D-03, D-10, D-12; RQ-01, RQ-09, RQ-10. Verificación: serializacion y status HTTP pasan sin `ex.Message` publico.
 - [x] 4.7 [S] Ejecutar y registrar build y suite focal multi-repo. Área/archivos: `DocuArchiCore.sln` y proyectos afectados. Origen: D-01, D-10; RQ-01, RQ-10. Verificación: `dotnet build` y tests focales finalizan con exit code 0.
 
