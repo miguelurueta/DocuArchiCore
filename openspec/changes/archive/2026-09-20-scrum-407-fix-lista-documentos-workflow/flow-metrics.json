@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "cceb273be56c4a69b08142b35f304b23",
+    "issueKey":  "SCRUM-407",
+    "changeName":  "scrum-407-fix-lista-documentos-workflow",
+    "capturedAtUtc":  "2026-09-21T01:40:26.9691996Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-09-18T21:32:19.2976115Z",
+                                    "completedAtUtc":  "2026-09-21T01:40:26.9691996Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-09-18T21:32:19.2976115Z",
+                                       "completedAtUtc":  "2026-09-21T01:40:26.9691996Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-09-21T01:40:26.9691996Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-09-21T01:40:26.9691996Z",
+                                    "completedAtUtc":  "2026-09-21T01:40:26.9691996Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-09-21T01:39:27.8392693Z",
+                                   "completedAtUtc":  "2026-09-21T01:40:26.9691996Z",
+                                   "durationMs":  59130,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
