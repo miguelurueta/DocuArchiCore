@@ -20,6 +20,8 @@ public sealed class SolicitaListaTipologiasDocumentalesArchitectureTests
         var repositoryDescriptor = services.Single(s => s.ServiceType == typeof(ISolicitaListaTipologiasDocumentalesRepository));
         var resolverDescriptor = services.Single(s => s.ServiceType == typeof(IContextoTipologiaResolverService));
         var resolverRepositoryDescriptor = services.Single(s => s.ServiceType == typeof(IContextoTipologiaResolverRepository));
+        var coordinatorDescriptor = services.Single(s => s.ServiceType == typeof(ITipologiasDocumentalesContextCoordinator));
+        var strategyDescriptors = services.Where(s => s.ServiceType == typeof(ITipologiasDocumentalesContextStrategy)).ToArray();
 
         Assert.Equal(ServiceLifetime.Scoped, serviceDescriptor.Lifetime);
         Assert.Equal(typeof(ServiceSolicitaListaTipologiasDocumentales), serviceDescriptor.ImplementationType);
@@ -29,6 +31,10 @@ public sealed class SolicitaListaTipologiasDocumentalesArchitectureTests
         Assert.Equal(typeof(ContextoTipologiaResolverService), resolverDescriptor.ImplementationType);
         Assert.Equal(ServiceLifetime.Scoped, resolverRepositoryDescriptor.Lifetime);
         Assert.Equal(typeof(SolicitaListaTipologiasDocumentalesRepository), resolverRepositoryDescriptor.ImplementationType);
+        Assert.Equal(ServiceLifetime.Scoped, coordinatorDescriptor.Lifetime);
+        Assert.Equal(typeof(TipologiasDocumentalesContextCoordinator), coordinatorDescriptor.ImplementationType);
+        Assert.Equal(7, strategyDescriptors.Length);
+        Assert.All(strategyDescriptors, descriptor => Assert.Equal(ServiceLifetime.Scoped, descriptor.Lifetime));
     }
 
     [Fact]

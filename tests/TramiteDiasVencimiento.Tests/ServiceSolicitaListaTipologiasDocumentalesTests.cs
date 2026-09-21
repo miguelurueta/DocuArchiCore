@@ -44,7 +44,7 @@ public sealed class ServiceSolicitaListaTipologiasDocumentalesTests
         var service = BuildService(Mock.Of<ISolicitaListaTipologiasDocumentalesRepository>(), resolver.Object);
 
         var result = await service.SolicitaListaTipologiasDocumentalesAsync(
-            new SolicitaListaTipologiasDocumentalesRequest { Contexto = "RADICACION" },
+            new SolicitaListaTipologiasDocumentalesRequest { Contexto = "RADICACION", IdTipoTramite = 1 },
             "DA",
             "req-1");
 
@@ -248,15 +248,131 @@ public sealed class ServiceSolicitaListaTipologiasDocumentalesTests
         repository.Verify(r => r.SolicitaPoliticaGlobalAsync(It.IsAny<long>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
     }
 
+    [Fact]
+    public async Task SolicitaListaTipologiasDocumentalesV2Async_RadicacionSinDireccion_RetornaParametroInvalido()
+    {
+        var repository = new Mock<ISolicitaListaTipologiasDocumentalesRepository>();
+        var service = BuildService(repository.Object);
+
+        var result = await service.SolicitaListaTipologiasDocumentalesV2Async(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "RADICACION",
+                IdTipoTramite = 4,
+                VersionContrato = 2
+            },
+            "DA",
+            "req-1");
+
+        Assert.False(result.success);
+        Assert.Contains(result.errors!.OfType<MiApp.DTOs.DTOs.Errors.AppError>(), e => e.Field == "tipoPlantillaTramite");
+        repository.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task SolicitaListaTipologiasDocumentalesV2Async_RadicacionConIdsWorkflow_ConservaContexto()
+    {
+        var repository = new Mock<ISolicitaListaTipologiasDocumentalesRepository>();
+        repository.Setup(r => r.SolicitaDetallePorTramiteAsync(4, false, "DA", "req-1")).ReturnsAsync([]);
+        repository.Setup(r => r.SolicitaPoliticaGlobalAsync(4, false, "DA", "req-1")).ReturnsAsync(false);
+        var service = BuildService(repository.Object);
+
+        var result = await service.SolicitaListaTipologiasDocumentalesV2Async(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "RADICACION",
+                IdTipoTramite = 4,
+                TipoPlantillaTramite = "RADICACION SALIENTE",
+                IdTareaWf = 123,
+                IdRutaWf = 7,
+                VersionContrato = 2
+            },
+            "DA",
+            "req-1");
+
+        Assert.True(result.success);
+        Assert.Equal("RADICACION", result.data.ContextoSolicitado);
+        Assert.Equal("RADICACION", result.data.ContextoResuelto);
+        repository.Verify(r => r.SolicitaDetallePorTramiteAsync(4, false, "DA", "req-1"), Times.Once);
+    }
+
+    [Fact]
+    public async Task SolicitaListaTipologiasDocumentalesV2Async_GestionRespuesta_ConservaIdentidadFuncional()
+    {
+        var repository = new Mock<ISolicitaListaTipologiasDocumentalesRepository>();
+        repository.Setup(r => r.SolicitaDetallePorTramiteAsync(4, true, "DA", "req-1")).ReturnsAsync([]);
+        repository.Setup(r => r.SolicitaPoliticaGlobalAsync(4, true, "DA", "req-1")).ReturnsAsync(true);
+        var resolver = new Mock<IContextoTipologiaResolverService>();
+        resolver.Setup(r => r.ResolverAsync(
+                It.IsAny<SolicitaListaTipologiasDocumentalesRequest>(),
+                "GESTION_RESPUESTA",
+                "DA",
+                "DA",
+                "req-1",
+                null))
+            .ReturnsAsync(new ContextoTipologiaResuelto
+            {
+                Resuelto = true,
+                ContextoSolicitado = "GESTION_RESPUESTA",
+                ContextoFinal = "GESTION_RESPUESTA",
+                IdTipoTramite = 4,
+                IdRutaWf = 7,
+                FuenteResolucion = "workflow-task"
+            });
+        var service = BuildService(repository.Object, resolver.Object);
+
+        var result = await service.SolicitaListaTipologiasDocumentalesV2Async(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "GESTION_RESPUESTA",
+                IdTareaWf = 123,
+                VersionContrato = 2
+            },
+            "DA",
+            "req-1");
+
+        Assert.True(result.success);
+        Assert.True(result.data.RequiereTipologia);
+        Assert.Equal("GESTION_RESPUESTA", result.data.ContextoSolicitado);
+        Assert.Equal("GESTION_RESPUESTA", result.data.ContextoResuelto);
+    }
+
+    [Fact]
+    public void ContextCoordinator_ContextoDuplicado_FallaDeterministicamente()
+    {
+        var resolver = BuildPassthroughResolver();
+        var strategies = new ITipologiasDocumentalesContextStrategy[]
+        {
+            new WorkflowTipologiasContextStrategy(resolver, Mock.Of<ISolicitaListaTipologiasDocumentalesRepository>()),
+            new WorkflowTipologiasContextStrategy(resolver, Mock.Of<ISolicitaListaTipologiasDocumentalesRepository>())
+        };
+
+        var exception = Assert.Throws<InvalidOperationException>(() =>
+            new TipologiasDocumentalesContextCoordinator(strategies));
+
+        Assert.Contains("WORKFLOW", exception.Message, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static ServiceSolicitaListaTipologiasDocumentales BuildService(
         ISolicitaListaTipologiasDocumentalesRepository repository,
         IContextoTipologiaResolverService? resolver = null)
     {
         resolver ??= BuildPassthroughResolver();
 
+        var coordinator = new TipologiasDocumentalesContextCoordinator(
+            new ITipologiasDocumentalesContextStrategy[]
+            {
+                new RadicacionTipologiasContextStrategy(resolver, repository),
+                new WorkflowTipologiasContextStrategy(resolver, repository),
+                new GestionRespuestaTipologiasContextStrategy(resolver, repository),
+                new ProduccionTipologiasContextStrategy(resolver, repository),
+                new TrdSerieTipologiasContextStrategy(resolver, repository),
+                new TrdSubSerieTipologiasContextStrategy(resolver, repository),
+                new MigracionTipologiasContextStrategy(resolver, repository)
+            });
+
         return new ServiceSolicitaListaTipologiasDocumentales(
-            repository,
-            resolver,
+            coordinator,
             Mock.Of<ILogger<ServiceSolicitaListaTipologiasDocumentales>>());
     }
 
