@@ -1,0 +1,33 @@
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-09-21T20:00:00Z",
+  "commitSha": "cf39c54a",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/GestorDocumental/TipologiasDocumentales/Core/SCRUM-408-contextos-explicitos-extensibles/Evidencias/e2e-real.json",
+  "scope": {
+    "issueKey": "SCRUM-408",
+    "repositories": [
+      "MiApp.Services",
+      "DocuArchi.Api",
+      "DocuArchiCore"
+    ],
+    "publicContractChanged": false,
+    "databaseSchemaChanged": false
+  },
+  "verdict": "approved",
+  "findings": [],
+  "checks": {
+    "layering": "passed: reglas en Services, frontera HTTP y DI en API, pruebas/documentacion en Core",
+    "contracts": "passed: formas V1/V2 y DTO publicos preservados",
+    "persistence": "passed: providers parametrizados existentes reutilizados, sin SQL nuevo",
+    "dependencyInjection": "passed: coordinador y siete estrategias scoped en extension modular",
+    "security": "passed: errores sanitizados, JWT/claims conservados y evidencia sin secretos",
+    "observability": "passed: requestId, contexto, fuente, fase, duracion y resultado estructurados",
+    "tests": "passed: 56 unitarias focales, build integral y E2E real contra API/JWT/MySQL",
+    "scopeBoundaries": "passed: sin cambios en almacenamiento, terminacion Workflow, modelos o tablas"
+  },
+  "residualRisks": [
+    "Microsoft.OpenApi 2.3.0 mantiene una advertencia NU1903 preexistente y fuera del alcance funcional de SCRUM-408."
+  ]
+}
