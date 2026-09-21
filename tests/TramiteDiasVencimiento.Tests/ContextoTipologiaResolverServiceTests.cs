@@ -285,6 +285,54 @@ public sealed class ContextoTipologiaResolverServiceTests
         Assert.Equal("sii-cache-expediente", result.FuenteResolucion);
     }
 
+    [Fact]
+    public async Task ResolverAsync_RadicacionConTarea_NoInfiereWorkflow()
+    {
+        var repository = new Mock<IContextoTipologiaResolverRepository>();
+        var service = BuildService(repository.Object);
+
+        var result = await service.ResolverAsync(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "RADICACION",
+                IdTareaWf = 123,
+                IdRutaWf = 7
+            },
+            "RADICACION",
+            "DA",
+            "WF",
+            "req-1");
+
+        Assert.False(result.Resuelto);
+        Assert.Equal("RADICACION", result.ContextoSolicitado);
+        repository.Verify(r => r.SolicitaIdRutaWorkflowPorTareaAsync(
+            It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ResolverAsync_GestionRespuestaConTramite_ConservaContextoFuncional()
+    {
+        var repository = new Mock<IContextoTipologiaResolverRepository>();
+        var service = BuildService(repository.Object);
+
+        var result = await service.ResolverAsync(
+            new SolicitaListaTipologiasDocumentalesRequest
+            {
+                Contexto = "GESTION_RESPUESTA",
+                IdTipoTramite = 55,
+                IdTareaWf = 123
+            },
+            "GESTION_RESPUESTA",
+            "DA",
+            "WF",
+            "req-1");
+
+        Assert.True(result.Resuelto);
+        Assert.Equal("GESTION_RESPUESTA", result.ContextoSolicitado);
+        Assert.Equal("GESTION_RESPUESTA", result.ContextoFinal);
+        Assert.Equal(55, result.IdTipoTramite);
+    }
+
     [Theory]
     [InlineData("Ruta 1")]
     [InlineData("Ruta;DROP")]

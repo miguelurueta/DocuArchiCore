@@ -1,0 +1,47 @@
+{
+  "issueKey": "SCRUM-408",
+  "executedAt": "2026-09-21",
+  "status": "passed",
+  "environment": {
+    "api": "http://localhost:5022",
+    "authentication": "JWT real",
+    "persistence": "MySQL real configurado por la API"
+  },
+  "command": "$env:RUN_SCRUM393_LIVE_E2E='1'; $env:E2E_BASE_URL='http://localhost:5022'; node --test Tools/e2e-agent/test/scrum393TipologiasObligatorias.live.e2e.test.js",
+  "result": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "durationMs": 1054
+  },
+  "dataEvidence": {
+    "idTipoTramite": 1,
+    "legacy": { "statusCode": 200, "rows": 2 },
+    "v2": {
+      "statusCode": 200,
+      "rows": 2,
+      "requiereTipologia": true,
+      "fuenteConfiguracion": "RA_DIG_CONFIG_DIGITALIZACION",
+      "tipologias": [
+        { "id": 85, "descripcion": "Derecho De Peticion", "obligatorio": true, "unico": true },
+        { "id": 86, "descripcion": "Respuesta", "obligatorio": false, "unico": false }
+      ]
+    },
+    "scrum408": {
+      "radicacionSinDireccion": { "statusCode": 400 },
+      "radicacionSaliente": { "statusCode": 200, "rows": 0 },
+      "radicacionConIdsWorkflow": { "statusCode": 200, "contextoResuelto": "RADICACION" },
+      "workflow": { "idTareaWf": 156, "statusCode": 200, "rows": 2, "requiereTipologia": true },
+      "gestionRespuesta": { "idTareaWf": 156, "statusCode": 200, "rows": 2, "contextoResuelto": "GESTION_RESPUESTA" },
+      "produccion": { "idExpediente": 2, "statusCode": 200, "rows": 9 },
+      "trdSerie": { "idSerie": 5, "statusCode": 200, "rows": 1 },
+      "trdSubserie": { "idSubSerie": 1, "statusCode": 200, "rows": 1 },
+      "migracion": { "idSubSerie": 1, "statusCode": 200, "rows": 1 }
+    }
+  },
+  "sanitization": {
+    "credentialsPersisted": false,
+    "jwtPersisted": false,
+    "headersPersisted": false
+  }
+}

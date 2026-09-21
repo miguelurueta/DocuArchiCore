@@ -1,5 +1,7 @@
 # Contrato API
 
+> Actualizacion SCRUM-408: las formas publicas V1/V2 permanecen iguales. Para V2 con `contexto=RADICACION`, `tipoPlantillaTramite` es obligatorio y solo acepta `RADICACION ENTRANTE` o `RADICACION SALIENTE`. `GESTION_RESPUESTA` es un contexto explicito que exige `idTareaWf`; `idRutaWf` sigue siendo opcional y verificable.
+
 `GET /api/gestor-documental/tipologias-documentales`, Bearer obligatorio, claim `defaulalias` obligatorio. Query común: `contexto` y parámetros del contexto; `versionContrato=2` opta por V2.
 
 ## Autenticación y autorización
