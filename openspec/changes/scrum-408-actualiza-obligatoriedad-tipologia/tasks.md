@@ -1,55 +1,48 @@
-## 1. Discovery
+## 1. Preparacion multi-repo
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-408 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [ ] 1.1 [S] Reclasificar el impacto de SCRUM-408 y materializar ramas limpias solo en repos con implementacion real. Área/archivos: `sync.md`, `orchestration-state.json`, repos satelite. Origen: D-01, D-09, D-10; RQ-07, RQ-10. Verificación: `opsxj:orchestrate:status` muestra ramas SCRUM-408 sin cambios heredados de SCRUM-407.
+- [ ] 1.2 [S] Inventariar consumidores V2 del endpoint y registrar cuales envian contexto, direccion y IDs Workflow. Área/archivos: consumidores backend/frontend/E2E y documentacion SCRUM-393. Origen: D-04, D-11; RQ-02, RQ-03. Verificación: matriz de consumidores con request actual, riesgo y migracion en la documentacion de SCRUM-408.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Servicios y estrategias
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [ ] 2.1 [M] Definir el contrato interno comun de estrategia y resultado de contexto sin modificar DTOs publicos. Área/archivos: `MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/`. Origen: D-07, D-08; RQ-06. Verificación: el proyecto Services compila y el contrato representa contexto, clave efectiva, direccion, fuente y error.
+- [ ] 2.2 [M] Implementar el coordinador que indexa estrategias por contexto y rechaza literales desconocidos o registros duplicados. Área/archivos: `MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/`. Origen: D-02, D-07; RQ-02, RQ-06. Verificación: unitarias prueban seleccion unica, desconocido y duplicado.
+- [ ] 2.3 [M] Extraer la validacion/resolucion de `RADICACION` a una estrategia que preserve el contexto aunque existan IDs Workflow. Área/archivos: `MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/`. Origen: D-02, D-04, D-07; RQ-02, RQ-03. Verificación: unitarias prueban entrada, salida y coexistencia de tarea/ruta.
+- [ ] 2.4 [S] Hacer obligatoria y canonica la direccion solo para `RADICACION` V2, eliminando el fallback nulo a entrada en ese flujo. Área/archivos: estrategia Radicacion y servicio V2 de Tipologias. Origen: D-03, D-04; RQ-01, RQ-03. Verificación: V2 sin direccion/invalida retorna error y V1 mantiene su comportamiento probado.
+- [ ] 2.5 [M] Extraer `WORKFLOW` a una estrategia que reutilice la resolucion actual de tarea/ruta/tramite. Área/archivos: `MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/`. Origen: D-05, D-07, D-09; RQ-04, RQ-07. Verificación: pasan los casos existentes de ruta omitida, valida, inconsistente y tramite resuelto.
+- [ ] 2.6 [M] Implementar `GESTION_RESPUESTA` como estrategia propia sobre el resolver interno tarea/ruta/tramite. Área/archivos: `MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/`. Origen: D-06, D-07, D-09; RQ-05, RQ-07. Verificación: tarea valida produce contexto solicitado/resuelto Gestion Respuesta y no exige ID de respuesta.
+- [ ] 2.7 [M] Extraer las reglas vigentes de `PRODUCCION`, `TRD_SERIE`, `TRD_SUBSERIE` y `MIGRACION` sin alterar resultados. Área/archivos: estrategias de `MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/`. Origen: D-01, D-07; RQ-01, RQ-08. Verificación: regresion compara resultados antes/despues para los cuatro contextos.
+- [ ] 2.8 [M] Simplificar el servicio V1/V2 para delegar seleccion/resolucion al coordinador y conservar respuesta, politica y deduplicacion de SCRUM-393. Área/archivos: `ServiceSolicitaListaTipologiasDocumentales.cs`. Origen: D-01, D-03, D-08; RQ-01, RQ-06, RQ-08. Verificación: contract tests confirman arreglo V1 y objeto V2 sin cambios de propiedades.
+- [ ] 2.9 [S] Mantener los errores funcionales en el catalogo existente y agregar codigos solo donde no exista equivalencia semantica. Área/archivos: `TipologiasDocumentalesErrorCatalog.cs` y estrategias. Origen: D-12; RQ-02, RQ-03, RQ-05, RQ-09. Verificación: todos los errores 400/500 contienen Code, UserMessage y requestId sin detalle tecnico.
+- [ ] 2.10 [S] Incorporar logs estructurados de estrategia y resultado sin registrar datos sensibles. Área/archivos: coordinador y estrategias de Services. Origen: D-12; RQ-09. Verificación: pruebas/log review observan contexto solicitado/resuelto, estrategia, fase, duracion, codigo y metaStatus.
 
-## 3. Especificacion
+## 3. Persistencia y composicion
 
-- [ ] 3.1 Completar specs/jira-scrum-408/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [ ] 3.1 [S] Demostrar mediante pruebas que Radicacion, Workflow y Gestion Respuesta reutilizan los providers actuales. Área/archivos: `MiApp.Repository/Repositorio/GestorDocumental/TipologiasDocumentales/` y tests. Origen: D-06, D-09; RQ-05, RQ-07. Verificación: mocks/spy confirman operaciones existentes y ausencia de SQL/provider duplicado.
+- [ ] 3.2 [M] Corregir Repository solo si 3.1 demuestra una brecha, manteniendo `DapperCrudEngine`, `QueryOptions` y parametros. Área/archivos: `SolicitaListaTipologiasDocumentalesRepository.cs`. Origen: D-09; RQ-07. Verificación: repository tests inspeccionan tabla, filtros parametrizados, direccion e ID canonico; si no aplica, registrar evidencia y cerrar sin diff.
+- [ ] 3.3 [S] Registrar coordinador y estrategias en la extension DI de Gestor Documental. Área/archivos: `DocuArchi.Api/Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs`. Origen: D-07, D-10; RQ-06, RQ-10. Verificación: DI test resuelve una estrategia por contexto y `Program.cs` no contiene registros concretos nuevos.
+- [ ] 3.4 [S] Actualizar OpenAPI del GET con contextos y parametros condicionales sin mover reglas al controller. Área/archivos: controller/Swagger de Tipologias en `DocuArchi.Api`. Origen: D-03, D-10; RQ-01, RQ-03, RQ-05, RQ-10. Verificación: documento OpenAPI conserva respuestas V1/V2 y describe Radicacion, Workflow y Gestion Respuesta.
 
-## 4. Implementacion Por Repo
+## 4. Pruebas automatizadas
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [ ] 4.1 [M] Agregar unitarias de seleccion, desconocido y registro duplicado del coordinador. Área/archivos: `tests/TramiteDiasVencimiento.Tests/`. Origen: D-07; RQ-02, RQ-06. Verificación: filtro focal del coordinador pasa.
+- [ ] 4.2 [M] Agregar unitarias de Radicacion V2 entrante, saliente, sin direccion, direccion invalida y con IDs Workflow coexistentes. Área/archivos: tests de servicio/estrategia Tipologias. Origen: D-02, D-04; RQ-02, RQ-03. Verificación: los cinco escenarios pasan y no invocan resolver Workflow en Radicacion.
+- [ ] 4.3 [M] Mantener y ampliar unitarias Workflow para ruta omitida, valida, inconsistente y no resoluble. Área/archivos: `ContextoTipologiaResolverServiceTests.cs` o reemplazo por estrategia. Origen: D-05; RQ-04. Verificación: todos los escenarios SCRUM-304/309 pasan.
+- [ ] 4.4 [M] Agregar unitarias de Gestion Respuesta valida, sin tarea y con ruta inconsistente. Área/archivos: tests de estrategia Gestion Respuesta. Origen: D-06; RQ-05. Verificación: contexto final propio, reutilizacion del provider y errores esperados.
+- [ ] 4.5 [M] Agregar regresion de Produccion, TRD Serie/Subserie y Migracion. Área/archivos: tests de estrategias/servicio Tipologias. Origen: D-01, D-07; RQ-01, RQ-08. Verificación: listados, flags y fuente coinciden con SCRUM-393.
+- [ ] 4.6 [M] Ampliar contract/controller tests para V1/V2, 400 funcional, 500 sanitizado y claims. Área/archivos: `SolicitaListaTipologiasDocumentalesControllerTests.cs` y tests de errores. Origen: D-03, D-10, D-12; RQ-01, RQ-09, RQ-10. Verificación: serializacion y status HTTP pasan sin `ex.Message` publico.
+- [ ] 4.7 [S] Ejecutar y registrar build y suite focal multi-repo. Área/archivos: `DocuArchiCore.sln` y proyectos afectados. Origen: D-01, D-10; RQ-01, RQ-10. Verificación: `dotnet build` y tests focales finalizan con exit code 0.
 
-## 5. Documentacion Tecnica
+## 5. E2E live
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [ ] 5.1 [S] Ejecutar el inventario E2E para Tipologias y seleccionar extension del runner existente de SCRUM-393. Área/archivos: `Tools/e2e-agent/`. Origen: D-11; RQ-11. Verificación: `npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope tipologias-documentales --format json` produce evidencia conservada.
+- [ ] 5.2 [M] Extender el E2E live con Radicacion entrante/saliente/sin direccion/con IDs Workflow, Workflow y Gestion Respuesta. Área/archivos: runner live de Tipologias y fixtures/precondiciones. Origen: D-02, D-04, D-05, D-06; RQ-02, RQ-03, RQ-04, RQ-05, RQ-11. Verificación: HTTP real contra API/JWT/MySQL produce la matriz de status y contratos esperados.
+- [ ] 5.3 [S] Sanitizar y conservar evidencia E2E actual sin secretos ni respuestas fabricadas. Área/archivos: `Docs/GestorDocumental/TipologiasDocumentales/Core/SCRUM-408-contextos-explicitos-extensibles/Evidencias/e2e-real.json`. Origen: D-12; RQ-09, RQ-11. Verificación: evidencia identifica precondiciones, request sanitizado, status, codigo y resultado.
 
-## 6. Pruebas
+## 6. Documentacion y cierre tecnico
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-
-## 7. Revision Arquitectonica Antes De Publish
-
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-
-## 8. Publicacion
-
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 6.1 [M] Actualizar la verdad vigente de SCRUM-393 con contexto autoritativo, direccion V2 y enlace a SCRUM-408. Área/archivos: `Docs/GestorDocumental/TipologiasDocumentales/Core/SCRUM-393-obligatoriedad-tipologias-documentales/`. Origen: D-01, D-03, D-04, D-06; RQ-01, RQ-03, RQ-05. Verificación: la documentacion canonica ya no describe el fallback ni la resolucion central anterior como vigentes.
+- [ ] 6.2 [M] Crear la documentacion tecnica completa de SCRUM-408 y sus cuatro diagramas Mermaid. Área/archivos: `Docs/GestorDocumental/TipologiasDocumentales/Core/SCRUM-408-contextos-explicitos-extensibles/`. Origen: D-01 a D-12; RQ-01 a RQ-12. Verificación: existen resumen, requerimientos, cambios, funciones, contrato, frontend, pruebas, observabilidad, riesgos y diagramas renderizables.
+- [ ] 6.3 [S] Documentar funciones, parametros, retornos, errores, providers, compatibilidad y migracion de consumidores. Área/archivos: documentacion SCRUM-408. Origen: D-08, D-09, D-11, D-12; RQ-07, RQ-09, RQ-11. Verificación: cada funcion publica modificada tiene ficha y evidencia de prueba asociada.
+- [ ] 6.4 [S] Ejecutar revision arquitectonica y registrar evidencia ligada al HEAD coordinado. Área/archivos: `architecture-review.json` y diffs multi-repo. Origen: D-01, D-07, D-09, D-10, D-12; RQ-06, RQ-07, RQ-09, RQ-10, RQ-12. Verificación: revision aprobada sin hallazgos bloqueantes y SHA vigente.
+- [ ] 6.5 [S] Validar OpenSpec y preparar publicacion solo despues de pruebas y revision aprobadas. Área/archivos: cambio OpenSpec y estado OPSXJ. Origen: D-01 a D-12; RQ-01 a RQ-12. Verificación: `openspec.cmd validate scrum-408-actualiza-obligatoriedad-tipologia --strict` pasa y `opsxj:orchestrate:status` no muestra gates pendientes.

@@ -4,26 +4,26 @@
     "changeName":  "scrum-408-actualiza-obligatoriedad-tipologia",
     "phase":  "planning",
     "flowRunId":  "d267460070904a0c960fad1aa8c002ea",
-    "topologyTemplate":  "none",
+    "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-09-21T13:54:56.3475612Z",
     "updatedAtUtc":  "2026-09-21T13:54:56.3475612Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "DI modular y OpenAPI de estrategias de Tipologias Documentales",
                       "dependsOn":  [
-
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-408-actualiza-obligatoriedad-tipologia",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -37,7 +37,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -45,7 +45,8 @@
                       "impactType":  "implementation_required",
                       "reason":  "orquestador openspec central",
                       "dependsOn":  [
-
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
                                     ],
                       "branch":  "scrum-408-actualiza-obligatoriedad-tipologia",
                       "pr":  {
@@ -54,7 +55,7 @@
                                  "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -134,9 +135,9 @@
                   },
                   {
                       "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "contrato publico V1/V2 se conserva sin nuevos campos",
                       "dependsOn":  [
 
                                     ],
@@ -159,15 +160,15 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "estrategias de contexto y coordinador extensible",
                       "dependsOn":  [
 
                                     ],
@@ -175,10 +176,10 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -192,13 +193,13 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Repository",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "se reutilizan providers parametrizados existentes",
                       "dependsOn":  [
 
                                     ],
@@ -221,15 +222,15 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
                   },
                   {
                       "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "no se requieren modelos persistentes nuevos",
                       "dependsOn":  [
 
                                     ],
@@ -252,9 +253,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
                   }
               ],
     "dependencyResolution":  {
