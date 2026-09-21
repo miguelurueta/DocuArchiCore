@@ -69,6 +69,6 @@
 
 - [x] 9.1 [S] Validar OpenSpec estricto y registrar aprobación. Área/archivos: cambio SCRUM-407. Origen: RQ-12. Verificación: `openspec.cmd validate scrum-407-fix-lista-documentos-workflow --strict` PASS.
 - [x] 9.2 [M] Ejecutar revisión arquitectónica ligada al commit funcional. Área/archivos: `architecture-review.json`. Origen: D-01 a D-11, RQ-01 a RQ-12. Verificación: revisión vigente sin bloqueantes; evidencia ligada al commit funcional y observación no bloqueante `NU1903` registrada.
-- [ ] 9.3 [M] Publicar PRs y manifiesto con SHA reales. Área/archivos: `sync.md`, `orchestration-state.json`, `build-manifest.json`. Origen: D-11, RQ-12. Verificación: manifiesto remoto PASS. <!-- opsxj:post-publish -->
+- [x] 9.3 [M] Publicar PRs y manifiesto con SHA reales. Área/archivos: `sync.md`, `orchestration-state.json`, `build-manifest.json`. Origen: D-11, RQ-12. Verificación: manifiesto remoto PASS. <!-- opsxj:post-publish -->
 - [ ] 9.4 [M] Ejecutar CI full reconstruct y comparar unidad inmutable. Área/archivos: CI multirrepositorio. Origen: RQ-01 a RQ-12. Verificación: manifiesto, SHA, validationUnitId, perfiles, comandos y digest coinciden. <!-- opsxj:post-publish -->
 - [ ] 9.5 [S] Archivar solo después de merges, E2E real, AS-BUILT y CI aprobados. Área/archivos: OpenSpec/Jira. Origen: D-09 a D-11, RQ-09 a RQ-12. Verificación: Jira finalizado y archivo remoto confirmado. <!-- opsxj:post-publish -->

@@ -90,9 +90,11 @@ interpreten accidentalmente `RADICACION` como una política nueva o permisiva.
 `Obsolete`, para que el build aislado contra `MiApp.Services/main` siga compilando
 mientras se publica la nueva separación `ResolveWorkflowTaskAsync(...)` +
 `ResolveWorkflowCabinetAsync(...)`. La lógica funcional nueva no consume el puente.
-Después del merge de `MiApp.Services`, el puente debe retirarse en una limpieza
-coordinada que vuelva a ejecutar el full reconstruct; no se elimina antes porque
-rompería el orden compatible del CI.
+Después del merge de `MiApp.Services`, el puente fue retirado mediante
+`MiApp.Repository` PR #186 (merge `8b86446f15f7f87a2f8bba238169055c55107c5c`).
+El run `35545856628` reconstruyó y compiló el workspace completo sin el símbolo
+legado. La secuencia conservó compatibilidad durante la publicación y dejó el
+contrato final sin deuda temporal.
 
 ## Technical Flow
 
