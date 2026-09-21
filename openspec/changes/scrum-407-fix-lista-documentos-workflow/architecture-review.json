@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-407",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-09-20T21:46:00Z",
+  "reviewedAtUtc": "2026-09-21T00:05:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "c0d27877",
+  "commitSha": "f4794f59",
   "status": "passed",
   "findings": [
     {
@@ -24,16 +24,16 @@
     {
       "severity": "info",
       "blocking": false,
-      "code": "MULTIREPO_COMPATIBILITY_BRIDGE",
-      "message": "MiApp.Repository conserva temporalmente ResolveWorkflowAsync marcado Obsolete para compilar contra MiApp.Services/main; la implementación SCRUM-407 usa los métodos canónicos separados y el puente se retirará después del merge coordinado de Services."
+      "code": "MULTIREPO_COMPATIBILITY_BRIDGE_REMOVED",
+      "message": "El puente temporal ResolveWorkflowAsync fue retirado después del merge de MiApp.Services mediante MiApp.Repository PR #186; el full reconstruct del run 35545856628 compiló exitosamente el workspace sin el símbolo legado."
     }
   ],
   "requiredE2E": true,
   "e2eEvidence": "Tools/e2e-agent/reports/scrum-407-lista-documentos-workflow-live/summary.json",
   "satelliteCommits": {
-    "MiApp.DTOs": "812fa18",
-    "MiApp.Repository": "dd7bf2e",
-    "MiApp.Services": "cc4dce0",
-    "DocuArchi.Api": "ba87efa"
+    "MiApp.DTOs": "c4c7c0ffe855ff67671494e5968c65ef2c289a53",
+    "MiApp.Repository": "8b86446f15f7f87a2f8bba238169055c55107c5c",
+    "MiApp.Services": "463bfea39c64006ce6ce386f2cdadaeff8e2a5ad",
+    "DocuArchi.Api": "726a0c88f574a0e7e36de89fd7eccab6699d9000"
   }
 }
