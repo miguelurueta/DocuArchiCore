@@ -36,7 +36,7 @@
 ## 5. E2E live
 
 - [x] 5.1 [S] Ejecutar el inventario E2E para Tipologias y seleccionar extension del runner existente de SCRUM-393. Área/archivos: `Tools/e2e-agent/`. Origen: D-11; RQ-11. Verificación: `npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope tipologias-documentales --format json` produce evidencia conservada.
-- [ ] 5.2 [M] Extender el E2E live con Radicacion entrante/saliente/sin direccion/con IDs Workflow, Workflow y Gestion Respuesta. Área/archivos: runner live de Tipologias y fixtures/precondiciones. Origen: D-02, D-04, D-05, D-06; RQ-02, RQ-03, RQ-04, RQ-05, RQ-11. Verificación: HTTP real contra API/JWT/MySQL produce la matriz de status y contratos esperados.
+- [x] 5.2 [M] Extender el E2E live con Radicacion entrante/saliente/sin direccion/con IDs Workflow, Workflow y Gestion Respuesta. Área/archivos: runner live de Tipologias y fixtures/precondiciones. Origen: D-02, D-04, D-05, D-06; RQ-02, RQ-03, RQ-04, RQ-05, RQ-11. Verificación: HTTP real contra API/JWT/MySQL produce la matriz de status y contratos esperados.
 - [x] 5.3 [S] Sanitizar y conservar evidencia E2E actual sin secretos ni respuestas fabricadas. Área/archivos: `Docs/GestorDocumental/TipologiasDocumentales/Core/SCRUM-408-contextos-explicitos-extensibles/Evidencias/e2e-real.json`. Origen: D-12; RQ-09, RQ-11. Verificación: evidencia identifica precondiciones, request sanitizado, status, codigo y resultado.
 
 ## 6. Documentacion y cierre tecnico

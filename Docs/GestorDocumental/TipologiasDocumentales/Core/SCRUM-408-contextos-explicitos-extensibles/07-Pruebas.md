@@ -8,4 +8,4 @@ dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.cspr
 
 Resultado: 50 superadas, 0 fallidas, 0 omitidas. Existen advertencias preexistentes, incluida `NU1903` para `Microsoft.OpenApi 2.3.0`.
 
-El runner live fue extendido con los escenarios SCRUM-408. La ejecucion real se intento y quedo bloqueada antes del login por una variable de credenciales ausente; la evidencia sanitizada esta en `Evidencias/e2e-real.json`.
+El runner live fue ejecutado contra la API local real, autenticacion JWT real y MySQL real. Resultado: 1 prueba superada, 0 fallidas; valido Radicacion entrante/saliente/sin direccion/con IDs Workflow, Workflow, Gestion Respuesta, Produccion, TRD y Migracion. La evidencia sanitizada esta en `Evidencias/e2e-real.json`.
