@@ -108,6 +108,31 @@ test('SCRUM-393 E2E real conserva legado y retorna reglas V2', { skip: RUN_LIVE 
   assert.ok(Array.isArray(legacyData), 'contrato sin versionContrato debe permanecer como arreglo');
   assertV2(match.v2.data);
   const workflow = await findFirstV2(client, cfg.baseUrl, auth.token, 'WORKFLOW', 'idTareaWf', MAX_TAREA_WF);
+  const withoutDirection = await get(client, cfg.baseUrl, auth.token, {
+    contexto: 'RADICACION', idTipoTramite: match.idTipoTramite, versionContrato: 2
+  });
+  assert.equal(withoutDirection.statusCode, 400, 'Radicacion V2 debe exigir direccion explicita');
+
+  const outgoing = await get(client, cfg.baseUrl, auth.token, {
+    contexto: 'RADICACION', idTipoTramite: match.idTipoTramite,
+    tipoPlantillaTramite: 'RADICACION SALIENTE', versionContrato: 2
+  });
+  assert.equal(outgoing.statusCode, 200);
+  assertV2(outgoing.data);
+
+  const radicacionWithWorkflowIds = await get(client, cfg.baseUrl, auth.token, {
+    contexto: 'RADICACION', idTipoTramite: match.idTipoTramite,
+    idTareaWf: workflow.value, tipoPlantillaTramite: 'RADICACION ENTRANTE', versionContrato: 2
+  });
+  assert.equal(radicacionWithWorkflowIds.statusCode, 200);
+  assert.equal(v2Data(radicacionWithWorkflowIds.data).contextoResuelto ?? v2Data(radicacionWithWorkflowIds.data).ContextoResuelto, 'RADICACION');
+
+  const gestionRespuesta = await get(client, cfg.baseUrl, auth.token, {
+    contexto: 'GESTION_RESPUESTA', idTareaWf: workflow.value, versionContrato: 2
+  });
+  assert.equal(gestionRespuesta.statusCode, 200);
+  assertV2(gestionRespuesta.data);
+  assert.equal(v2Data(gestionRespuesta.data).contextoResuelto ?? v2Data(gestionRespuesta.data).ContextoResuelto, 'GESTION_RESPUESTA');
   const produccion = await findFirstV2(client, cfg.baseUrl, auth.token, 'PRODUCCION', 'idExpediente', MAX_EXPEDIENTE);
   const serie = await findFirstV2(client, cfg.baseUrl, auth.token, 'TRD_SERIE', 'idSerie', MAX_SERIE);
   const subserie = await findFirstV2(client, cfg.baseUrl, auth.token, 'TRD_SUBSERIE', 'idSubSerie', MAX_SUBSERIE);
@@ -124,6 +149,12 @@ test('SCRUM-393 E2E real conserva legado y retorna reglas V2', { skip: RUN_LIVE 
     status: 'passed', baseUrl: cfg.baseUrl, idTipoTramite: match.idTipoTramite,
     legacy: { statusCode: match.legacy.statusCode, rows: legacyData.length },
     v2: { statusCode: match.v2.statusCode, requiereTipologia: v2Data.requiereTipologia ?? v2Data.RequiereTipologia, fuenteConfiguracion: v2Data.fuenteConfiguracion ?? v2Data.FuenteConfiguracion, rows: tipologias.length, tipologias },
+    scrum408: {
+      radicacionSinDireccion: { statusCode: withoutDirection.statusCode },
+      radicacionSaliente: { statusCode: outgoing.statusCode, rows: v2Rows(outgoing.data).length },
+      radicacionConIdsWorkflow: { statusCode: radicacionWithWorkflowIds.statusCode, contextoResuelto: 'RADICACION' },
+      gestionRespuesta: { statusCode: gestionRespuesta.statusCode, rows: v2Rows(gestionRespuesta.data).length, contextoResuelto: 'GESTION_RESPUESTA' }
+    },
     contextos: [evidenceOf(workflow), evidenceOf(produccion), evidenceOf(serie), evidenceOf(subserie), evidenceOf(migracion)]
   };
   const dir = path.resolve(__dirname, '..', 'reports', 'scrum-393-tipologias-obligatorias-live');

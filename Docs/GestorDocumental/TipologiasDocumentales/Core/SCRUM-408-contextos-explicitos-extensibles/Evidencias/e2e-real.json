@@ -1,0 +1,24 @@
+{
+  "issueKey": "SCRUM-408",
+  "executedAt": "2026-09-21",
+  "status": "blocked_precondition",
+  "runner": "Tools/e2e-agent/test/scrum393TipologiasObligatorias.live.e2e.test.js",
+  "scenarios": [
+    "RADICACION_ENTRANTE",
+    "RADICACION_SALIENTE",
+    "RADICACION_SIN_DIRECCION",
+    "RADICACION_CON_IDS_WORKFLOW",
+    "WORKFLOW",
+    "GESTION_RESPUESTA"
+  ],
+  "preconditions": {
+    "api": "not_started",
+    "jwt": "not_obtained",
+    "mysqlFixtures": "not_evaluated"
+  },
+  "result": {
+    "statusCode": null,
+    "errorCode": "E2E_CONFIG_REQUIRED",
+    "detail": "Falta una variable de credenciales requerida por la configuracion local. No se conservaron nombres de usuario, tokens ni secretos."
+  }
+}
