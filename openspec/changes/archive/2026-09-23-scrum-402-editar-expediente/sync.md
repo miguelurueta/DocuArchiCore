@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-402`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoints edit-model/update y DI modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/229 | pending | merged |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | endpoints edit-model/update y DI modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/229 | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contratos DTO de edicion de expediente | done | https://github.com/miguelurueta/MiApp.DTOs/pull/173 | pending | merged |
-| MiApp.Services | yes | implementation_required | use case, policies, validacion, retencion y errores sanitizados | done | https://github.com/miguelurueta/MiApp.Services/pull/292 | pending | merged |
-| MiApp.Repository | yes | implementation_required | lectura para edicion, update transaccional y log funcional | done | https://github.com/miguelurueta/MiApp.Repository/pull/187 | pending | merged |
+| MiApp.DTOs | yes | implementation_required | contratos DTO de edicion de expediente | done | https://github.com/miguelurueta/MiApp.DTOs/pull/173 | done | archived |
+| MiApp.Services | yes | implementation_required | use case, policies, validacion, retencion y errores sanitizados | done | https://github.com/miguelurueta/MiApp.Services/pull/292 | done | archived |
+| MiApp.Repository | yes | implementation_required | lectura para edicion, update transaccional y log funcional | done | https://github.com/miguelurueta/MiApp.Repository/pull/187 | done | archived |
 | MiApp.Models | no | no_code_change | sin cambios de modelos en SCRUM-402 | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
