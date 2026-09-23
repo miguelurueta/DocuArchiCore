@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "change": "scrum-402-editar-expediente",
+  "reviewedBy": "Codex",
+  "verdict": "approved_with_observations",
+  "head": {
+    "DocuArchiCore": "315f6c59022d4009c9ba9d390651c3225ae476bb",
+    "DocuArchi.Api": "049e467a0d2fc0d6f82bc03599ae2158466e0af6",
+    "MiApp.DTOs": "812fa18892ed26931f417e1905fac24f20d83f5e",
+    "MiApp.Services": "dac1b8e3c71b5a01b409a1dd718cda213974784e",
+    "MiApp.Repository": "dd8981cbf5031816762efe5d43ef2b5fd93fa5d3"
+  },
+  "checks": [
+    {
+      "name": "controller-boundary",
+      "status": "pass",
+      "evidence": "GestionExpedientesCreateModelController exposes API only, uses [ApiController], [Authorize], ActionResult<AppResponses<T>>, and delegates to services/use cases."
+    },
+    {
+      "name": "di-location",
+      "status": "pass",
+      "evidence": "New registrations are in AddGestionExpedientes extension method, not Program.cs."
+    },
+    {
+      "name": "dto-location",
+      "status": "pass",
+      "evidence": "Edit contracts are in MiApp.DTOs/DTOs/GestorDocumental/Expedientes."
+    },
+    {
+      "name": "service-boundary",
+      "status": "pass",
+      "evidence": "Use case, policies, validator, edit model and retention orchestration are in MiApp.Services."
+    },
+    {
+      "name": "repository-boundary",
+      "status": "pass",
+      "evidence": "Persistence is in MiApp.Repository and uses DapperCrudEngine/IDapperCrudTransactionalEngine with QueryOptions."
+    },
+    {
+      "name": "error-contract",
+      "status": "pass",
+      "evidence": "EditarExpedienteErrorCatalog and EditarExpedienteErrorResponseFactory return Code, UserMessage and RequestId without exposing raw exception messages."
+    },
+    {
+      "name": "documentation",
+      "status": "pass",
+      "evidence": "Docs/GestionDocumental/Expedientes/Core/SCRUM-402-editar-expediente includes requirements, technical changes, functions, contracts, frontend document, tests, observability, risks and diagrams."
+    },
+    {
+      "name": "openspec",
+      "status": "pass",
+      "evidence": "openspec.cmd validate scrum-402-editar-expediente --strict passed."
+    },
+    {
+      "name": "build",
+      "status": "pass",
+      "evidence": "dotnet build DocuArchiCore.sln --configuration Release --no-restore passed with 0 errors."
+    },
+    {
+      "name": "tests",
+      "status": "pass",
+      "evidence": "dotnet test returned exit code 0; focused live E2E Tools/e2e-agent/test/scrum402EditarExpediente.live.e2e.test.js passed with 10 QA scenarios including create fixture, edit-model, PUT update, persistence verification, concurrency, invalid instrument, invalid dates, no JWT and restricted user."
+    },
+    {
+      "name": "e2e-inventory",
+      "status": "pass",
+      "evidence": "E2E inventory initially found no scenario; SCRUM-402 focused live E2E was added and executed. Evidence: Tools/e2e-agent/reports/scrum-402-editar-expediente-live/summary.json."
+    }
+  ],
+  "blockingFindings": [],
+  "observations": [
+    "Validate column names against a real MySQL fixture or controlled environment before merging if this endpoint is exercised against heterogeneous legacy schemas."
+  ]
+}
