@@ -121,9 +121,9 @@ Docs/GestionDocumental/Expedientes/Core/SCRUM-000-editar-expediente/ Debe conten
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -136,12 +136,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO contracts compile and remain backward-compatible |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | Repository uses DapperCrudEngine/QueryOptions, parameterized lookups and transaction/log |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | Use case validates permission/state/ownership/auto-registro/concurrency/retention |
+| 4 | DocuArchi.Api | implementation | architecture_guard | MiApp.DTOs, MiApp.Services, MiApp.Repository | Controller boundary, AppResponses<T>, [ApiController], [Authorize] and modular DI |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | OpenSpec, docs, focused E2E QA, architecture review and full reconstruct evidence |
