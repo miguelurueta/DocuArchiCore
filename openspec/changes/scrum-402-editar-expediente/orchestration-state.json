@@ -11,19 +11,19 @@
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "endpoints edit-model/update y DI modular",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-402-editar-expediente",
                       "pr":  {
-                                 "url":  "n/a",
+                                 "url":  "",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "architecture_guard",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -37,7 +37,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -54,7 +54,7 @@
                                  "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -135,19 +135,19 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "contratos DTO de edicion de expediente",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-402-editar-expediente",
                       "pr":  {
-                                 "url":  "n/a",
+                                 "url":  "",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -161,24 +161,24 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "use case, policies, validacion, retencion y errores sanitizados",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-402-editar-expediente",
                       "pr":  {
-                                 "url":  "n/a",
+                                 "url":  "",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -192,24 +192,24 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "lectura para edicion, update transaccional y log funcional",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-402-editar-expediente",
                       "pr":  {
-                                 "url":  "n/a",
+                                 "url":  "",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -223,13 +223,13 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "sin cambios de modelos en SCRUM-402",
                       "dependsOn":  [
 
                                     ],
@@ -252,9 +252,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
                   }
               ],
     "dependencyResolution":  {

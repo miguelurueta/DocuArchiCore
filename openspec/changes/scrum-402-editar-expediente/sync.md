@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-402`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | endpoints edit-model/update y DI modular | pending | pending | pending | todo |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contratos DTO de edicion de expediente | pending | pending | pending | todo |
+| MiApp.Services | yes | implementation_required | use case, policies, validacion, retencion y errores sanitizados | pending | pending | pending | todo |
+| MiApp.Repository | yes | implementation_required | lectura para edicion, update transaccional y log funcional | pending | pending | pending | todo |
+| MiApp.Models | no | no_code_change | sin cambios de modelos en SCRUM-402 | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
