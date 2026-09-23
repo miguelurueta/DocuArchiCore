@@ -1,0 +1,47 @@
+# Repo Impact Plan Template
+
+Use this template at the start of each Jira ticket (`SCRUM-402`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+
+## Ticket
+
+- Jira key: `SCRUM-402`
+- Summary: `EDITAR-EXPEDIENTE`
+- Coordinator change: `openspec/changes/scrum-402-editar-expediente/`
+
+## Impact Matrix
+
+| Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
+|---|---|---|---|---|---|---|---|
+| DocuArchi.Api | yes | implementation_required | endpoints edit-model/update y DI modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/229 | pending | merged |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | yes | implementation_required | contratos DTO de edicion de expediente | done | https://github.com/miguelurueta/MiApp.DTOs/pull/173 | pending | merged |
+| MiApp.Services | yes | implementation_required | use case, policies, validacion, retencion y errores sanitizados | done | https://github.com/miguelurueta/MiApp.Services/pull/292 | pending | merged |
+| MiApp.Repository | yes | implementation_required | lectura para edicion, update transaccional y log funcional | done | https://github.com/miguelurueta/MiApp.Repository/pull/187 | pending | merged |
+| MiApp.Models | no | no_code_change | sin cambios de modelos en SCRUM-402 | n/a | n/a | n/a | n_a |
+
+## Operating Rule
+
+Run `opsxj:new SCRUM-402` only in rows with `Impacta? = yes`.
+Only repos marked `implementation_required` should open branch/commit/PR.
+Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
+Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+
+## Typical API Change Pattern
+
+- `DocuArchi.Api`: usually yes
+- `MiApp.Services`: usually yes
+- `MiApp.Repository`: usually yes
+- `MiApp.DTOs`: usually yes
+- `MiApp.Models`: optional (only if model changes)
+- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+
+## Dependency Resolution
+
+Schema version: 1.0
+Source: opsxj:orchestrate:new
+
+| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |

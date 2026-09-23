@@ -112,7 +112,11 @@ public sealed class CrearExpedienteTests
                 meta = new AppMeta { Status = "success", RequestId = "req-controller" }, errors = []
             });
         var controller = new GestionExpedientesCreateModelController(
-            Mock.Of<IExpedienteCreateModelService>(), Mock.Of<IExpedienteCatalogService>(), useCase.Object)
+            Mock.Of<IExpedienteCreateModelService>(),
+            Mock.Of<IExpedienteCatalogService>(),
+            useCase.Object,
+            Mock.Of<IExpedienteEditModelService>(),
+            Mock.Of<IEditarExpedienteUseCase>())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext
             {
@@ -134,7 +138,11 @@ public sealed class CrearExpedienteTests
         useCase.Setup(x => x.ExecuteAsync(It.IsAny<CrearExpedienteRequestDto>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(CrearExpedienteErrorResponseFactory.Build("EXPEDIENTE_REFERENCE_INVALID", "req-422"));
         var controller = new GestionExpedientesCreateModelController(
-            Mock.Of<IExpedienteCreateModelService>(), Mock.Of<IExpedienteCatalogService>(), useCase.Object)
+            Mock.Of<IExpedienteCreateModelService>(),
+            Mock.Of<IExpedienteCatalogService>(),
+            useCase.Object,
+            Mock.Of<IExpedienteEditModelService>(),
+            Mock.Of<IEditarExpedienteUseCase>())
         { ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() } };
 
         var action = await controller.Create(new CrearExpedienteRequestDto(), CancellationToken.None);

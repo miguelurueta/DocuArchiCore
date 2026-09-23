@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-402-editar-expediente",
+  "issueKey": "SCRUM-402",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-23T13:30:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "a566330254e7c1e06b0dd7d7a8d4b542a0e3a235",
+  "workingTreeStatus": "clean-after-evidence-commit",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-402-editar-expediente-live/summary.json",
+  "scope": {
+    "publicApi": true,
+    "controllerCreated": false,
+    "dtoPublicCreated": true,
+    "modelDdlChanged": false,
+    "reposTouched": [
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Services",
+      "MiApp.Repository",
+      "DocuArchiCore"
+    ],
+    "documentationFolder": "Docs/GestionDocumental/Expedientes/Core/SCRUM-402-editar-expediente/"
+  },
+  "evidence": [
+    {
+      "type": "controller",
+      "path": "DocuArchi.Api/Controllers/GestorDocumental/Expedientes/GestionExpedientesCreateModelController.cs",
+      "result": "GET /api/gestion-expedientes/{idExpediente}/edit-model and PUT /api/gestion-expedientes/{idExpediente} expose ActionResult<AppResponses<T>>, keep [ApiController]/[Authorize], and delegate to services/use cases."
+    },
+    {
+      "type": "di",
+      "path": "DocuArchi.Api/Infrastructure/DependencyInjection/GestionExpedientesServiceCollectionExtensions.cs",
+      "result": "New SCRUM-402 services, policies, validator, use case and repository are registered in the module extension method, not Program.cs."
+    },
+    {
+      "type": "dto",
+      "path": "MiApp.DTOs/DTOs/GestorDocumental/Expedientes/",
+      "result": "Edit model, capabilities, update request and update response contracts are public DTOs under the expediente domain."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/GestorDocumental/Expedientes/EditarExpedienteUseCase.cs",
+      "result": "Use case enforces permission, state, ownership, auto-registration, scope, validation, retention, concurrency and sanitized AppResponses errors."
+    },
+    {
+      "type": "repository",
+      "path": "MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteRepository.cs",
+      "result": "Persistence uses DapperCrudEngine/IDapperCrudTransactionalEngine with QueryOptions, parameterized lookups, transaction and functional log in ra_log_expediente."
+    },
+    {
+      "type": "errors",
+      "path": "MiApp.Services/Service/GestorDocumental/Expedientes/EditarExpedienteErrors.cs",
+      "result": "Error catalog returns Code, UserMessage and RequestId without raw exception, SQL, stack trace, file path, token or password exposure."
+    },
+    {
+      "type": "documentation",
+      "path": "Docs/GestionDocumental/Expedientes/Core/SCRUM-402-editar-expediente/",
+      "result": "Technical documentation includes requirements model, technical changes, functions, API contracts, frontend guidance, tests, observability, risks and text diagrams."
+    },
+    {
+      "type": "e2e",
+      "path": "Tools/e2e-agent/test/scrum402EditarExpediente.live.e2e.test.js",
+      "result": "Focused live E2E passed with 10 QA scenarios: fixture creation, edit-model, PUT update, persistence verification, preserved CodigoUnico, rowVersion/concurrency, invalid instrument, invalid dates, no JWT, restricted user and EDITA UNIDAD log."
+    }
+  ],
+  "commands": [
+    {
+      "command": "dotnet build DocuArchiCore.sln --configuration Release --no-restore",
+      "result": "passed",
+      "notes": "0 errors; pre-existing warnings only."
+    },
+    {
+      "command": "dotnet test DocuArchiCore.sln --configuration Release --no-restore",
+      "result": "passed",
+      "notes": "Exit code 0."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent run e2e:scrum402",
+      "result": "passed",
+      "notes": "1 test, 10 live QA scenarios, 0 failures; evidence in Tools/e2e-agent/reports/scrum-402-editar-expediente-live/summary.json."
+    },
+    {
+      "command": "openspec.cmd validate scrum-402-editar-expediente --strict",
+      "result": "passed",
+      "notes": "OpenSpec artifacts valid."
+    }
+  ],
+  "findings": [],
+  "residualRisks": [
+    "Repository column compatibility should remain monitored across heterogeneous legacy schemas.",
+    "The generic flow:auto still groups unrelated GestorDocumental endpoints; SCRUM-402 closure relies on the focused live E2E added for this change."
+  ],
+  "verdict": "approved_for_publish"
+}
