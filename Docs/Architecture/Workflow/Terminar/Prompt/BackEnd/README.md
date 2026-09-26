@@ -35,7 +35,8 @@ La ausencia de un gate no bloquea la implementación de lectura, contratos o pru
 8. [06 — Notificaciones y outbox](06-notificaciones-y-outbox.md)
 9. [08 — Reasignación Workflow/Radicación](08-reasignacion-workflow-radicacion.md), sólo tras G-06.
 10. [09 — Cierre de Radicación](09-cierre-radicacion.md), sólo tras G-07.
-11. [07 — Pruebas, rollout y observabilidad](07-pruebas-rollout-y-observabilidad.md), que debe incorporar evidencia de cada capacidad que se habilite.
+11. [11 — Flujo de trabajo con Usuario Responsable/Radicador](11-flujo-usuario-responsable.md), sólo tras validar fixture real y alcance separado.
+12. [07 — Pruebas, rollout y observabilidad](07-pruebas-rollout-y-observabilidad.md), que debe incorporar evidencia de cada capacidad que se habilite.
 
 ## Reglas transversales para todos los prompts
 
@@ -71,6 +72,7 @@ La serie construye el motor de terminación por cortes verticales y dependientes
 | [06](06-notificaciones-y-outbox.md) | Notificaciones desacopladas | Integrar el nuevo servicio de notificaciones | Intenciones por outbox e `INotificationGateway`; sin correo legacy. |
 | [08](08-reasignacion-workflow-radicacion.md) | Reasignación como caso separado | Cambiar responsable sin tratarlo como conector | Candidato opaco, permisos, WF/DA, balanceo, auditoría e idempotencia. |
 | [09](09-cierre-radicacion.md) | Cierre de Radicación | Cerrar el registro sin invocar Workflow | Comando DA propio, concurrencia, auditoría e idempotencia. |
+| [11](11-flujo-usuario-responsable.md) | Flujo con Usuario Responsable/Radicador | Habilitar `ID_FLUJO_TRABAJO > 0` con destino `USUARIORESPONSABLE` o `USUARIORESPONSABLERADICADOR` | Usuario efectivo de flujo, responsable DA/WF, responsable radicador, sucesor con contexto de flujo e idempotencia. |
 | [07](07-pruebas-rollout-y-observabilidad.md) | Calidad y despliegue seguro | Habilitar el motor de forma controlada | Regresión, métricas, flags, dry-run, reversa y retiro por ruta. |
 
 ### 00 — Política de terminación de Radicación

@@ -15,6 +15,7 @@ public sealed class WorkflowTerminationErrorResponseFactoryTests
     [InlineData(CompleteWorkflowTaskServiceStatus.ConnectorUnavailable, "WORKFLOW_CONNECTOR_NOT_AVAILABLE", 409)]
     [InlineData(CompleteWorkflowTaskServiceStatus.RuleValidationFailed, "WORKFLOW_RULE_VALIDATION_FAILED", 422)]
     [InlineData(CompleteWorkflowTaskServiceStatus.PreparationUnavailable, "WORKFLOW_TERMINATION_PREPARATION_UNAVAILABLE", 503)]
+    [InlineData(CompleteWorkflowTaskServiceStatus.EventConfigurationInvalid, "WORKFLOW_EVENT_CONFIGURATION_INVALID", 422)]
     [InlineData(CompleteWorkflowTaskServiceStatus.UnexpectedFailure, "WORKFLOW_TRANSACTION_UNEXPECTED_ERROR", 500)]
     public void Create_UsesStableSanitizedDescriptors(
         CompleteWorkflowTaskServiceStatus status,

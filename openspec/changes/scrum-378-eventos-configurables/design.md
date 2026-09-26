@@ -24,9 +24,9 @@ Prompt 04 — Eventos configurables y extensibilidad segura CONTEXTO El legado p
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -39,12 +39,61 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore PR #632 coordinates OpenSpec, documentation, architecture evidence and publish.
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | Event/outbox contracts compile |
+| 2 | MiApp.DTOs | implementation | repo_build | MiApp.Models | Client cannot send handler/type/assembly/payload |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | Parameterized persistence; no business logic |
+| 4 | MiApp.Services | implementation | repo_build | Models + Repository | Before is pure; After is outbox-only |
+| 5 | DocuArchi.Api | implementation | repo_build | DTOs + Services | AppResponses and modular DI |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | all previous | OpenSpec, documentation, architecture review and E2E evidence approved |
+
+## Confirmed Decisions
+
+- D-02: Semantic resolution of connectors/rules is provided by Prompt 02 and is not redefined by SCRUM-378.
+- D-04: Exceptional plugins remain disabled in this change; no API-side dynamic code, reflection-selected code or untrusted assembly execution is allowed.
+- D-07: Notifications are represented only as outbox intentions. Workflow does not send mail or depend on legacy SMTP/provider repositories.
+
+## Confirmed Scope
+
+- Change type: backend end-to-end infrastructure update for `Workflow/Terminar`.
+- Primary goal: replace legacy event scripts with safe typed catalog, pure before-transition validation and posterior outbox dispatch.
+- Existing canonical paths:
+  - `DocuArchi.Api/Controllers/Workflow/Terminar/`
+  - `DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs`
+  - `MiApp.DTOs/DTOs/Workflow/Terminar/`
+  - `MiApp.Models/Models/Workflow/Terminar/`
+  - `MiApp.Services/Service/Workflow/Terminar/`
+  - `MiApp.Repository/Repositorio/Workflow/Terminar/`
+  - `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/`
+- Documentation target: `Docs/Workflow/Terminar/Core/SCRUM-378-eventos-configurables/`.
+- Existing documentation to reference instead of duplicating:
+  - `Docs/Workflow/Terminar/Core/SCRUM-376-conectores-regla-terminar-tarea/`
+  - `Docs/Workflow/Terminar/Core/SCRUM-377-motor-transaccion-atomica-terminar-tarea/`
+  - `Docs/Architecture/Workflow/Terminar/Prompt/BackEnd/04-eventos-y-extensibilidad.md`
+
+## Logical Persistence Model
+
+Catalog entries must expose at least:
+
+- eventName, version, phase, approvalState, owner, handlerKey, capabilities, featureFlag, plugin metadata when applicable and timestamps.
+
+Outbox entries must expose at least:
+
+- immutable outboxId, eventName, version, phase, transition/task/connector identifiers, logical user, minimal payload, idempotencyKey, correlation/requestId, state, attempt count, next attempt, lease owner/expiration, sanitized result and timestamps.
+
+Uniqueness must prevent duplicate confirmed intentions for the same event, version, transition and idempotency key. Claiming must use a persisted lease/compare-and-swap pattern so two workers cannot execute the same message.
+
+## Non-goals
+
+- No VBCodeProvider, CodeDom, WebForms, Session or HttpContext.Current migration.
+- No arbitrary script execution, dynamic code, reflection-based handler invocation from configuration or client-provided assemblies.
+- No direct integrations from controller or inside the transition transaction.
+- No direct SMTP or legacy notification repository usage.
+- No finalization events until the finalization policy/prompt is approved.

@@ -67,6 +67,28 @@ public sealed class TransitionConnectorResolutionServiceTests
     }
 
     [Fact]
+    public async Task ResolveAsync_EstadoEnviaCorreoNoBloqueaComoResponse()
+    {
+        var repository = new Mock<ITransitionConnectorRepository>(MockBehavior.Strict);
+        repository.Setup(r => r.GetRouteConnectorsAsync(7, 10, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new RouteTransitionConnectorRecord
+            {
+                id_actividades_disponibles_envio = 2,
+                Listado_Actividades_Workflow_Id_Actividad = 10,
+                Id_Actividad_Siguiente = 11,
+                Prioridad_Actividad = 2,
+                Estado_evia_correo = 1
+            }]);
+
+        var connector = Assert.Single(await new TransitionConnectorResolver(repository.Object).ResolveAsync(
+            new TransitionResolutionContext(100, 99, 7, 10, null, null, null, "WF"), CancellationToken.None));
+
+        Assert.False(connector.Rules.RequiresResponse);
+        Assert.False(connector.Rules.CopiesCompleteStructure);
+        Assert.Equal("true", connector.Rules.Traceability["emailNotification"]);
+    }
+
+    [Fact]
     public async Task ValidateAsync_BloqueaRequisitoPendiente()
     {
         var connector = new ResolvedTransitionConnector(1, 10, 11, null, null, null, null, 1, ConnectorSource.Ruta, true,

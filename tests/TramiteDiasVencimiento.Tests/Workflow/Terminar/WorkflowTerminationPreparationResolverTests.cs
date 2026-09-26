@@ -156,7 +156,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
     }
 
     private static WorkflowTerminationPreparationTask CreateTask() => new(
-        9, 100, 22, 33, 71, 0, 0, 0, 0, 0, 5);
+        9, 100, 22, 33, 71, 0, 0, 0, 0, 0, 0, 5);
 
     private static CompleteWorkflowTaskCommand CreateCommand() => new(
         100, 71, 9, 7, null, null,

@@ -59,6 +59,18 @@ public sealed class WorkflowTerminarDependencyInjectionTests
             && descriptor.ImplementationType == typeof(MySqlWorkflowTransitionUnitOfWork));
         Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(ICompleteWorkflowTaskService)
             && descriptor.ImplementationType == typeof(CompleteWorkflowTaskService));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowEventCatalogRepository)
+            && descriptor.ImplementationType == typeof(DisabledWorkflowEventCatalogRepository)
+            && descriptor.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowOutboxRepository)
+            && descriptor.ImplementationType == typeof(DisabledWorkflowOutboxRepository)
+            && descriptor.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowEventCatalog)
+            && descriptor.ImplementationType == typeof(WorkflowEventCatalog));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowBeforeTransitionPipeline)
+            && descriptor.ImplementationType == typeof(WorkflowBeforeTransitionPipeline));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowOutboxDispatcher)
+            && descriptor.ImplementationType == typeof(WorkflowOutboxDispatcher));
 
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions
         {
@@ -79,6 +91,11 @@ public sealed class WorkflowTerminarDependencyInjectionTests
         Assert.IsType<WorkflowRadicacionPreparationRepository>(scope.ServiceProvider.GetRequiredService<IWorkflowRadicacionPreparationRepository>());
         Assert.IsType<WorkflowTerminationPreparationResolver>(scope.ServiceProvider.GetRequiredService<IWorkflowTerminationPreparationResolver>());
         Assert.IsType<MySqlWorkflowDatabaseDialect>(scope.ServiceProvider.GetRequiredService<IWorkflowDatabaseDialect>());
+        Assert.IsType<WorkflowEventCatalog>(scope.ServiceProvider.GetRequiredService<IWorkflowEventCatalog>());
+        Assert.IsType<DisabledWorkflowEventCatalogRepository>(scope.ServiceProvider.GetRequiredService<IWorkflowEventCatalogRepository>());
+        Assert.IsType<DisabledWorkflowOutboxRepository>(scope.ServiceProvider.GetRequiredService<IWorkflowOutboxRepository>());
+        Assert.IsType<WorkflowBeforeTransitionPipeline>(scope.ServiceProvider.GetRequiredService<IWorkflowBeforeTransitionPipeline>());
+        Assert.IsType<WorkflowOutboxDispatcher>(scope.ServiceProvider.GetRequiredService<IWorkflowOutboxDispatcher>());
     }
 
     [Theory]
