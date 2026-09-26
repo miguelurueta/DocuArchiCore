@@ -234,6 +234,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                 }
 
                 var successorTaskId = await successors.CreateAsync(
+                    OriginalTaskId,
                     new TrustedWorkflowSuccessorInstruction(
                         RouteId: 41,
                         ActivityId: 51,
@@ -243,6 +244,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                         FlowWorkflowUserId: 0,
                         RecoveryState: 0,
                         RadicacionActivityState: 0,
+                        StatePriority: 0,
                         DataExtensionId: 0),
                     scope,
                     cancellationToken);

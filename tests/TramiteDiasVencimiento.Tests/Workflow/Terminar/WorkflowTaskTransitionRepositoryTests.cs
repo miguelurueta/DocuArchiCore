@@ -110,7 +110,10 @@ public sealed class WorkflowTaskTransitionRepositoryTests
         WorkflowUserId: 71,
         FlowId: 0,
         FlowActivityId: 0,
-        FlowWorkflowUserId: 0);
+        FlowWorkflowUserId: 0,
+        StartedAt: DateTime.UtcNow.AddMinutes(-10),
+        SelectedAt: DateTime.UtcNow.AddMinutes(-5),
+        Priority: 0);
 
     private static WorkflowTransitionScope CreateScope()
     {

@@ -108,8 +108,8 @@ public sealed class WorkflowTerminationSqlServerIntegrationTests : IAsyncLifetim
             if (await tasks.CloseAsync(locked, scope, cancellationToken) != WorkflowTaskCloseResolution.Closed)
                 throw new InvalidOperationException("Task close failed.");
 
-            var successorId = await successors.CreateAsync(new TrustedWorkflowSuccessorInstruction(
-                41, 51, 61, 0, 0, 0, 0, 0, checked((int)taskId)), scope, cancellationToken);
+            var successorId = await successors.CreateAsync(taskId, new TrustedWorkflowSuccessorInstruction(
+                41, 51, 61, 0, 0, 0, 0, 0, 0, checked((int)taskId)), scope, cancellationToken);
             var radicacionResult = await radicacion.UpdateIfRequiredAsync(topology,
                 new TrustedRadicacionStateTransition(radicacionStateId, taskId,
                     OriginalRadicacionState, TargetRadicacionState), scope, cancellationToken);

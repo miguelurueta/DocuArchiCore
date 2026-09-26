@@ -12,24 +12,19 @@ public sealed class WorkflowSuccessorTaskRepositoryTests
     public async Task CreateAsync_CreatesOneServerResolvedSuccessorWithoutOwningACommit()
     {
         var store = new Mock<IWorkflowSuccessorTaskStore>(MockBehavior.Strict);
-        store.Setup(value => value.InsertStartAsync(
+        store.Setup(value => value.InsertActiveStateAsync(
+                501L,
                 It.Is<TrustedWorkflowSuccessorInstruction>(value => value.RouteId == 22 && value.ActivityId == 33),
                 It.IsAny<WorkflowTransitionScope>(),
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(777L);
-        store.Setup(value => value.InsertActiveStateAsync(
-                777L,
-                It.IsAny<TrustedWorkflowSuccessorInstruction>(),
-                It.IsAny<WorkflowTransitionScope>(),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(1);
         var repository = new WorkflowSuccessorTaskRepository(store.Object);
 
-        var successorTaskId = await repository.CreateAsync(CreateInstruction(), CreateScope(), CancellationToken.None);
+        var successorTaskId = await repository.CreateAsync(501, CreateInstruction(), CreateScope(), CancellationToken.None);
 
         Assert.Equal(777L, successorTaskId);
         store.Verify(value => value.InsertActiveStateAsync(
-            777L,
+            501L,
             It.IsAny<TrustedWorkflowSuccessorInstruction>(),
             It.IsAny<WorkflowTransitionScope>(),
             It.IsAny<CancellationToken>()), Times.Once);
@@ -39,21 +34,16 @@ public sealed class WorkflowSuccessorTaskRepositoryTests
     public async Task CreateAsync_RejectsAStateInsertThatDoesNotAffectExactlyOneRow()
     {
         var store = new Mock<IWorkflowSuccessorTaskStore>(MockBehavior.Strict);
-        store.Setup(value => value.InsertStartAsync(
-                It.IsAny<TrustedWorkflowSuccessorInstruction>(),
-                It.IsAny<WorkflowTransitionScope>(),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(777L);
         store.Setup(value => value.InsertActiveStateAsync(
                 It.IsAny<long>(),
                 It.IsAny<TrustedWorkflowSuccessorInstruction>(),
                 It.IsAny<WorkflowTransitionScope>(),
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync(0);
+            .ReturnsAsync(0L);
         var repository = new WorkflowSuccessorTaskRepository(store.Object);
 
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            repository.CreateAsync(CreateInstruction(), CreateScope(), CancellationToken.None));
+            repository.CreateAsync(501, CreateInstruction(), CreateScope(), CancellationToken.None));
     }
 
     [Fact]
@@ -61,21 +51,16 @@ public sealed class WorkflowSuccessorTaskRepositoryTests
     {
         var instruction = CreateInstruction() with { WorkflowUserId = null, WorkflowGroupId = 18 };
         var store = new Mock<IWorkflowSuccessorTaskStore>(MockBehavior.Strict);
-        store.Setup(value => value.InsertStartAsync(
-                instruction,
-                It.IsAny<WorkflowTransitionScope>(),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(778L);
         store.Setup(value => value.InsertActiveStateAsync(
-                778L,
+                501L,
                 It.Is<TrustedWorkflowSuccessorInstruction>(value =>
                     value.WorkflowUserId == null && value.WorkflowGroupId == 18),
                 It.IsAny<WorkflowTransitionScope>(),
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync(1);
+            .ReturnsAsync(778L);
         var repository = new WorkflowSuccessorTaskRepository(store.Object);
 
-        var successorTaskId = await repository.CreateAsync(instruction, CreateScope(), CancellationToken.None);
+        var successorTaskId = await repository.CreateAsync(501, instruction, CreateScope(), CancellationToken.None);
 
         Assert.Equal(778L, successorTaskId);
     }
@@ -94,7 +79,7 @@ public sealed class WorkflowSuccessorTaskRepositoryTests
         };
 
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() =>
-            repository.CreateAsync(instruction, CreateScope(), CancellationToken.None));
+            repository.CreateAsync(501, instruction, CreateScope(), CancellationToken.None));
     }
 
     private static TrustedWorkflowSuccessorInstruction CreateInstruction() => new(
@@ -106,6 +91,7 @@ public sealed class WorkflowSuccessorTaskRepositoryTests
         FlowWorkflowUserId: 0,
         RecoveryState: 0,
         RadicacionActivityState: 0,
+        StatePriority: 0,
         DataExtensionId: 0);
 
     private static WorkflowTransitionScope CreateScope()

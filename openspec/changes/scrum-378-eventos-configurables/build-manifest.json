@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "validationProfiles": ["backend", "docs", "e2e-node", "opsxj"],
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "488fe5e08ab3df0ebdf25acb82ede82112de84fc",
+    "snapshotKind": "functional_commit",
+    "source": {
+      "selection": "approved_integration_branch",
+      "branch": "scrum-378-eventos-configurables"
+    }
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "95e07e77462dc1a9aa882a4efc478cfbb1e4cc3f",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-378-eventos-configurables"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "2e9a1a980af6c2d055792062cd3e682a6b66f3fd",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "ba868b198944a80da60c871ac3ebec8242c9fd57",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-378-eventos-configurables"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "1ab1596aadae17d8ffaf79e1094dd7f4937f5d56",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-378-eventos-configurables"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "ec1ca04e9991101c3dd9b9a2d6941227ccda3d8d",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-378-eventos-configurables"
+      }
+    }
+  ]
+}

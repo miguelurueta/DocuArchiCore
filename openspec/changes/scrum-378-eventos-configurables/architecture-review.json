@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-378-eventos-configurables",
+  "issueKey": "SCRUM-378",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-26T21:31:31Z",
+  "reviewedBy": "Codex",
+  "commitSha": "075561a6018fc2e6b41cc93d4f5a173868d33c22",
+  "workingTreeStatus": "clean-after-functional-commit-with-evidence-commit",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-378-eventos-configurables-workflow-live/summary.json",
+  "scope": {
+    "publicApi": false,
+    "controllerCreated": false,
+    "dtoPublicCreated": false,
+    "databaseSchemaChanged": true,
+    "reposTouched": [
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Models",
+      "MiApp.Services",
+      "MiApp.Repository",
+      "DocuArchiCore"
+    ],
+    "documentationFolder": "Docs/Workflow/Terminar/Core/SCRUM-378-eventos-configurables/"
+  },
+  "evidence": [
+    {
+      "type": "controller",
+      "path": "DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs",
+      "result": "Existing endpoint contract remains server-owned; clients cannot submit event handler names, assemblies, phases or arbitrary event payloads."
+    },
+    {
+      "type": "service",
+      "path": "MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "result": "BeforeTransition runs before durable mutation and may veto without writing workflow state, idempotency or outbox. AfterTransition is persisted as outbox intent after transition preparation and inside the workflow transaction."
+    },
+    {
+      "type": "repository",
+      "path": "MiApp.Repository/Repositorio/Workflow/Terminar/",
+      "result": "Transition persistence preserves legacy parity: closes the active estados_tarea_workflow row and creates the successor active row under the same task instead of creating a new inicio_tareas_workflow row."
+    },
+    {
+      "type": "outbox",
+      "path": "MiApp.Repository/Repositorio/Workflow/Terminar/DapperWorkflowOutboxRepository.cs",
+      "result": "Outbox SQL is parameterized and specialized for lease, compare-and-swap, deduplication and retry/dead-letter semantics."
+    },
+    {
+      "type": "di",
+      "path": "DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+      "result": "Registrations are kept in the module extension method; Program.cs is not used for feature-specific service registration."
+    },
+    {
+      "type": "documentation",
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-378-eventos-configurables/",
+      "result": "Technical documentation covers requirements, technical changes, functions, API contract, tests, observability, risks and diagrams."
+    },
+    {
+      "type": "future-scope",
+      "path": "Docs/Architecture/Workflow/Terminar/Prompt/BackEnd/11-flujo-usuario-responsable.md",
+      "result": "Flow destinations USUARIORESPONSABLE and USUARIORESPONSABLERADICADOR were surgically reviewed and documented as a follow-up implementation prompt; they are intentionally not completed inside SCRUM-378."
+    }
+  ],
+  "commands": [
+    {
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~TransitionConnectorResolutionServiceTests|FullyQualifiedName~CompleteWorkflowTaskServiceTests|FullyQualifiedName~WorkflowEvent\" --disable-build-servers",
+      "result": "passed",
+      "notes": "Focused workflow termination and event tests passed during SCRUM-378 validation."
+    },
+    {
+      "command": "Tools/e2e-agent/run-scrum378-real.ps1 -TaskId 630 -User yalile.mojica -PromptPassword",
+      "result": "passed",
+      "notes": "Mutating E2E for normal route completion passed; validated active state closure, successor active state creation, audit/idempotency and outbox behavior."
+    },
+    {
+      "command": "Tools/e2e-agent/run-scrum378-real.ps1 -TaskId 708 -User yalile.mojica -PromptPassword -FlujoTrabajo",
+      "result": "passed",
+      "notes": "Mutating E2E for common workflow-flow completion passed; validated successor flow context on the same task."
+    },
+    {
+      "command": "Tools/e2e-agent/run-scrum378-real.ps1 -TaskId 677 -User melbaa -PromptPassword -UsuarioResponsableFlujo",
+      "result": "passed",
+      "notes": "Diagnostic E2E confirmed current guarded behavior: flow managed destination USUARIORESPONSABLE returns 409 WORKFLOW_MANAGED_DESTINATION_UNAVAILABLE with zero mutation."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-prompt-review -- D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Workflow\\Terminar\\Prompt\\BackEnd\\11-flujo-usuario-responsable.md",
+      "result": "passed",
+      "notes": "Follow-up implementation prompt for flow user responsible/radicador passed prompt review."
+    },
+    {
+      "command": "openspec.cmd validate scrum-378-eventos-configurables --strict",
+      "result": "passed",
+      "notes": "OpenSpec change is valid."
+    }
+  ],
+  "findings": [],
+  "residualRisks": [
+    "The current live evidence file points to the latest diagnostic E2E run; earlier mutating E2E results were reported in-session and should be preserved in Jira/PR notes if the report file is regenerated.",
+    "Flow destinations USUARIORESPONSABLE and USUARIORESPONSABLERADICADOR remain intentionally unsupported for successful mutation in SCRUM-378 and require the follow-up implementation described in Prompt 11.",
+    "Database rollout requires the approved idempotency/outbox tables to exist in the target environment before enabling durable event dispatch."
+  ],
+  "verdict": "approved_for_publish"
+}
