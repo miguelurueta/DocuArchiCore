@@ -6,21 +6,21 @@
     "flowRunId":  "db576780b94c402ea53ced6d4cb97116",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-09-23T20:08:16.7498153Z",
-    "updatedAtUtc":  "2026-09-26T21:05:00.0000000Z",
+    "updatedAtUtc":  "2026-09-26T21:45:00.0000000Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "wiring API y DI de Workflow/Terminar",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-378-eventos-configurables",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/230",
+                                 "number":  230,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -35,9 +35,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -135,16 +135,16 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "servicios de catálogo, pipeline Before, outbox y dispatcher",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-378-eventos-configurables",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/293",
+                                 "number":  293,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -159,23 +159,23 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "persistencia de transición, catálogo y outbox",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-378-eventos-configurables",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/188",
+                                 "number":  188,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -190,23 +190,23 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "modelos tipados de eventos y outbox",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-378-eventos-configurables",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/124",
+                                 "number":  124,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -221,9 +221,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Models",
