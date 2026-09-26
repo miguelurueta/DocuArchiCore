@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "createdAtUtc": "2026-09-26T21:04:20Z",
-  "generatedAtUtc": "2026-09-26T21:04:20Z",
-  "updatedAtUtc": "2026-09-26T21:04:20Z",
+  "createdAtUtc": "2026-09-26T21:25:09Z",
+  "generatedAtUtc": "2026-09-26T21:25:09Z",
+  "updatedAtUtc": "2026-09-26T21:25:09Z",
   "issueKey": "SCRUM-378",
   "changeName": "scrum-378-eventos-configurables",
-  "commitSha": "df6768ce8f386027684f2bdb1dab4d769674e7cb",
+  "commitSha": "730a1d9ac3ef6d2193a8e1a8bfd7bfce9e70dd74",
   "source": "manual",
   "result": "PASS",
   "checks": [
@@ -14,8 +14,8 @@
       "scope": "repo_build",
       "status": "PASS",
       "source": "manual",
-      "generatedAtUtc": "2026-09-26T21:04:20Z",
-      "commitSha": "df6768ce8f386027684f2bdb1dab4d769674e7cb",
+      "generatedAtUtc": "2026-09-26T21:25:09Z",
+      "commitSha": "730a1d9ac3ef6d2193a8e1a8bfd7bfce9e70dd74",
       "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests\" --disable-build-servers -p:OutDir=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum378-doc-tests\\\"",
       "notes": "Build and focal documentation-reference test passed; 1 test passed, 0 failed. Existing warnings include NU1903 and nullable/analyzer warnings."
     },
@@ -24,18 +24,18 @@
       "scope": "full_reconstruct",
       "status": "PASS",
       "source": "manual",
-      "generatedAtUtc": "2026-09-26T21:04:20Z",
-      "commitSha": "df6768ce8f386027684f2bdb1dab4d769674e7cb",
+      "generatedAtUtc": "2026-09-26T21:25:09Z",
+      "commitSha": "730a1d9ac3ef6d2193a8e1a8bfd7bfce9e70dd74",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/multirepo-manifest.ps1 -Command validate -ManifestPath openspec/changes/scrum-378-eventos-configurables/build-manifest.json",
-      "notes": "Immutable multi-repo build manifest validated with 7 repositories; manifestDigest sha256:ecd9d41c1af72114096256767e773963af9ef64e37d433433d5c7626ed8458ea. Remote CI remains authoritative for the clean full reconstruct attestation."
+      "notes": "Immutable multi-repo build manifest validated with 7 repositories; manifestDigest sha256:ad80fbe5910745851a4c46755a90ca8d17dae20be85580eb6114b94ce7a03eff. Remote CI remains authoritative for the clean full reconstruct attestation."
     },
     {
       "type": "api_run",
       "scope": "swagger_validate",
       "status": "PASS",
       "source": "manual",
-      "generatedAtUtc": "2026-09-26T21:04:20Z",
-      "commitSha": "df6768ce8f386027684f2bdb1dab4d769674e7cb",
+      "generatedAtUtc": "2026-09-26T21:25:09Z",
+      "commitSha": "730a1d9ac3ef6d2193a8e1a8bfd7bfce9e70dd74",
       "command": "Tools/e2e-agent/run-scrum378-real.ps1 -TaskId 630 -User yalile.mojica -PromptPassword; Tools/e2e-agent/run-scrum378-real.ps1 -TaskId 708 -User yalile.mojica -PromptPassword -FlujoTrabajo; Tools/e2e-agent/run-scrum378-real.ps1 -TaskId 677 -User melbaa -PromptPassword -UsuarioResponsableFlujo",
       "notes": "SCRUM-378 live E2E evidence passed in-session for normal mutation, common workflow flow and guarded responsible-user diagnostic; credentials are not stored in this evidence."
     },
@@ -44,8 +44,8 @@
       "scope": "strict",
       "status": "PASS",
       "source": "manual",
-      "generatedAtUtc": "2026-09-26T21:04:20Z",
-      "commitSha": "df6768ce8f386027684f2bdb1dab4d769674e7cb",
+      "generatedAtUtc": "2026-09-26T21:25:09Z",
+      "commitSha": "730a1d9ac3ef6d2193a8e1a8bfd7bfce9e70dd74",
       "command": "openspec.cmd validate scrum-378-eventos-configurables --strict",
       "notes": "Change 'scrum-378-eventos-configurables' is valid."
     }
