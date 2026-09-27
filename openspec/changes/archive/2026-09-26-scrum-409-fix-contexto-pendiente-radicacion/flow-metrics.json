@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "9e5e98c97f984207abb199a4130a521d",
+    "issueKey":  "SCRUM-409",
+    "changeName":  "scrum-409-fix-contexto-pendiente-radicacion",
+    "capturedAtUtc":  "2026-09-27T01:06:33.7736571Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-09-26T23:38:18.9970907Z",
+                                    "completedAtUtc":  "2026-09-27T01:06:33.7736571Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-09-26T23:38:18.9970907Z",
+                                       "completedAtUtc":  "2026-09-27T01:06:33.7736571Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-09-27T01:06:33.7736571Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-09-27T01:06:33.7736571Z",
+                                    "completedAtUtc":  "2026-09-27T01:06:33.7736571Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-09-27T01:05:31.0511048Z",
+                                   "completedAtUtc":  "2026-09-27T01:06:33.7736571Z",
+                                   "durationMs":  62723,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}

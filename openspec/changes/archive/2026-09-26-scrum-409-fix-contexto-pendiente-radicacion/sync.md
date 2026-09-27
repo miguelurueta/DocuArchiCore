@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-409`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central, pruebas E2E/documentacion/tests focales | pending | https://github.com/miguelurueta/DocuArchiCore/pull/635 | pending | in_review |
+| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central, pruebas E2E/documentacion/tests focales | pending | https://github.com/miguelurueta/DocuArchiCore/pull/635 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato DTO agrega campo aditivo TipoPlantillaTramite | done | https://github.com/miguelurueta/MiApp.DTOs/pull/176 | pending | merged |
-| MiApp.Services | yes | implementation_required | mapeo canonico desde tipo_plantilla_radicado | done | https://github.com/miguelurueta/MiApp.Services/pull/295 | pending | merged |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contrato DTO agrega campo aditivo TipoPlantillaTramite | done | https://github.com/miguelurueta/MiApp.DTOs/pull/176 | done | archived |
+| MiApp.Services | yes | implementation_required | mapeo canonico desde tipo_plantilla_radicado | done | https://github.com/miguelurueta/MiApp.Services/pull/295 | done | archived |
+| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | done | archived |
+| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | done | archived |
 
 ## Operating Rule
 
