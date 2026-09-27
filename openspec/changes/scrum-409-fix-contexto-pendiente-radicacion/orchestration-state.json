@@ -52,7 +52,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -61,7 +61,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: blocked"
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -145,7 +145,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/176",
                                  "number":  176,
-                                 "state":  "blocked"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -153,8 +153,8 @@
                                          "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "2026-09-27T00:35:44.1056538Z",
-                                         "errorCode":  "OPSXJ_GITHUB_REMOTE_FAILURE",
-                                         "nextAction":  "Retry -Resume after GitHub is available; do not recreate the PR."
+                                         "errorCode":  "",
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "8f4ed35dc5831e814bafdb3de80ac9e9b2ce40e6",
@@ -162,7 +162,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Services",
