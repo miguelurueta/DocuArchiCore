@@ -6,7 +6,7 @@
     "flowRunId":  "bb47528fb5254c96a049b7e5c964872a",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-09-27T17:44:16.2020284Z",
-    "updatedAtUtc":  "2026-09-27T17:44:16.2020284Z",
+    "updatedAtUtc":  "2026-09-27T18:53:00Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -49,9 +49,9 @@
                                     ],
                       "branch":  "scrum-410-terminar-tarea-reponsable-radicador",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/638",
+                                 "number":  638,
+                                 "state":  "open"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -166,19 +166,19 @@
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "implementa usuario efectivo de flujo y habilita destinos USUARIORESPONSABLE/USUARIORESPONSABLERADICADOR para flujo",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-410-terminar-tarea-reponsable-radicador",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/297",
+                                 "number":  297,
+                                 "state":  "open"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -192,7 +192,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "pr_open"
                   },
                   {
                       "name":  "MiApp.Repository",
