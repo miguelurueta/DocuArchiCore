@@ -13,11 +13,11 @@ Use this template at the start of each Jira ticket (`SCRUM-410`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/638 | pending | pr_open |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | implementa usuario efectivo de flujo y habilita destinos USUARIORESPONSABLE/USUARIORESPONSABLERADICADOR para flujo | pending | pending | pending | todo |
+| MiApp.Services | yes | implementation_required | implementa usuario efectivo de flujo y habilita destinos USUARIORESPONSABLE/USUARIORESPONSABLERADICADOR para flujo | done | https://github.com/miguelurueta/MiApp.Services/pull/297 | pending | pr_open |
 | MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
