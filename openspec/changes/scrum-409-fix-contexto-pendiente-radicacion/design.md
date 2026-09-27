@@ -98,9 +98,9 @@ r.tipo_plantilla_radicado = 2 -> RADICACION SALIENTE Comandos esperados dotnet t
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -113,12 +113,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO contract remains additive and compiles |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.DTOs | Service maps canonical direction and preserves IdTipoTramite source |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Services | OpenSpec review, architecture review, focused tests, build, docs and E2E runner validation |

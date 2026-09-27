@@ -1,0 +1,77 @@
+{
+  "change": "scrum-409-fix-contexto-pendiente-radicacion",
+  "issueKey": "SCRUM-409",
+  "status": "passed",
+  "commitSha": "f92ccbec",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-09-27T00:02:26Z",
+  "reviewedAt": "2026-09-26T19:02:19-05:00",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "verdict": "approved_with_observation",
+  "blockingFindings": [],
+  "observations": [
+    {
+      "severity": "info",
+      "area": "contract",
+      "message": "Cambio aditivo: agrega ContextoDocumental.TipoPlantillaTramite sin modificar endpoint, metodo HTTP ni campos existentes."
+    },
+    {
+      "severity": "info",
+      "area": "source-of-truth",
+      "message": "TipoPlantillaTramite se deriva solo de ra_rad_estados_modulo_radicacion.tipo_plantilla_radicado; IdTipoTramite conserva tipo_doc_entrante.tipo_tramite."
+    },
+    {
+      "severity": "info",
+      "area": "repository",
+      "message": "No se introduce SQL nuevo ni concatenacion; repository existente conserva DapperCrudEngine + QueryOptions y proyecciones requeridas."
+    },
+    {
+      "severity": "info",
+      "area": "e2e",
+      "message": "El runner vivo read-only SCRUM-319 fue extendido para certificar SCRUM-409 contra BD cuando RUN_SCRUM319_ESTADO_ACTIVO_LIVE_E2E=1; no se ejecuto live en esta pasada."
+    }
+  ],
+  "repos": [
+    "MiApp.DTOs",
+    "MiApp.Services",
+    "DocuArchiCore"
+  ],
+  "contracts": {
+    "get": "GET /api/radicacion/pendientes/estado-activo",
+    "response": "AppResponses<RadicacionPendienteEstadoActivoDto>",
+    "newField": "data.ContextoDocumental.TipoPlantillaTramite",
+    "source": "ra_rad_estados_modulo_radicacion.tipo_plantilla_radicado"
+  },
+  "validations": [
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~RadicacionPendientesController\" --no-restore",
+      "status": "passed",
+      "result": "29 passed, 0 failed"
+    },
+    {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug --no-restore",
+      "status": "passed",
+      "result": "Build succeeded, 10 warnings, 0 errors"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- test/scrum319EstadoActivoRadicacion.live.e2e.test.js",
+      "status": "passed_skipped_live",
+      "result": "1 skipped because RUN_SCRUM319_ESTADO_ACTIVO_LIVE_E2E was not enabled"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-409 --format json",
+      "status": "passed",
+      "result": "15 documentation findings; specificCoverageFound=false"
+    },
+    {
+      "command": "openspec.cmd validate scrum-409-fix-contexto-pendiente-radicacion --strict",
+      "status": "passed",
+      "result": "Change is valid"
+    }
+  ],
+  "residualRisks": [
+    "E2E live real contra API/BD queda pendiente de ejecucion con bandera y credenciales autorizadas.",
+    "Registros historicos con tipo_plantilla_radicado no canonico retornaran TipoPlantillaTramite null por diseno."
+  ]
+}

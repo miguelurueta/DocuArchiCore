@@ -4,9 +4,9 @@
     "changeName":  "scrum-409-fix-contexto-pendiente-radicacion",
     "phase":  "planning",
     "flowRunId":  "9e5e98c97f984207abb199a4130a521d",
-    "topologyTemplate":  "none",
+    "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-09-26T23:38:18.9970907Z",
-    "updatedAtUtc":  "2026-09-26T23:38:18.9970907Z",
+    "updatedAtUtc":  "2026-09-27T00:15:00Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -43,9 +43,10 @@
                       "name":  "DocuArchiCore",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "orquestador openspec central, pruebas E2E/documentacion/tests focales",
                       "dependsOn":  [
-
+                                       "MiApp.DTOs",
+                                       "MiApp.Services"
                                     ],
                       "branch":  "scrum-409-fix-contexto-pendiente-radicacion",
                       "pr":  {
@@ -135,8 +136,8 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "contrato DTO agrega campo aditivo TipoPlantillaTramite",
                       "dependsOn":  [
 
                                     ],
@@ -144,10 +145,10 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -161,24 +162,24 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "mapeo canonico desde tipo_plantilla_radicado",
                       "dependsOn":  [
-
+                                       "MiApp.DTOs"
                                     ],
                       "branch":  "scrum-409-fix-contexto-pendiente-radicacion",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -192,7 +193,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Repository",

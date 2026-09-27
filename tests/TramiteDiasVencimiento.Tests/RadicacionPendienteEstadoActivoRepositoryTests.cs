@@ -46,6 +46,8 @@ public sealed class RadicacionPendienteEstadoActivoRepositoryTests
         Assert.Equal(55, capturedOptions.RawParameters["idUsuarioRadicacion"]);
         Assert.Equal(100, capturedOptions.RawParameters["idPlantilla"]);
         Assert.Contains("0 AS total_activos", capturedOptions.RawSelect);
+        Assert.Contains("ra_rad_estados_modulo_radicacion.tipo_plantilla_radicado AS tipo_plantilla_radicado", capturedOptions.RawSelect);
+        Assert.Contains("tde.tipo_tramite AS id_tipo_tramite", capturedOptions.RawSelect);
         Assert.Contains("tipo_doc_entrante", capturedOptions.Joins[0]);
         Assert.Equal(2, capturedOptions.Limit);
     }

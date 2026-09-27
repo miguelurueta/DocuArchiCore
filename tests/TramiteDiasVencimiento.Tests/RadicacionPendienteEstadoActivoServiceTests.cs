@@ -65,11 +65,55 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         Assert.True(result.data.TieneTramiteDocumentalActivoEstado0);
         Assert.NotNull(result.data.ContextoDocumental);
         Assert.Equal(88, result.data.ContextoDocumental!.IdGabinete);
+        Assert.Equal(77, result.data.ContextoDocumental.IdTipoTramite);
+        Assert.Equal("RADICACION ENTRANTE", result.data.ContextoDocumental.TipoPlantillaTramite);
         // Compatibilidad transitoria: los consumidores nuevos usan la raíz.
         Assert.Equal(34, result.data.ContextoDocumental.IdRutaWorkflow);
         Assert.Equal(12, result.data.ContextoDocumental.IdRutaWorkflowConfigurada);
         Assert.Equal("ok", result.meta!.Status);
         workflowRouteService.Verify(s => s.ResolveByTaskAsync(789, "WF", "req-1"), Times.Once);
+    }
+
+    [Theory]
+    [InlineData(1, "RADICACION ENTRANTE")]
+    [InlineData(2, "RADICACION SALIENTE")]
+    [InlineData(null, null)]
+    [InlineData(0, null)]
+    [InlineData(99, null)]
+    public async Task SolicitaEstadoActivo_MapeaTipoPlantillaTramiteDesdeEstadoPersistido(
+        int? tipoPlantillaRadicado,
+        string? expectedTipoPlantillaTramite)
+    {
+        var service = BuildService(out _, out _, out var estadoRepo, out var workflowRouteService);
+        estadoRepo
+            .Setup(r => r.SolicitaEstadoActivo(100, 55, "DA"))
+            .ReturnsAsync(new AppResponses<List<RadicacionPendienteEstadoActivoRow>>
+            {
+                success = true,
+                message = "OK",
+                data =
+                [
+                    new RadicacionPendienteEstadoActivoRow
+                    {
+                        id_estado_radicado = 123,
+                        id_tarea_workflow = 0,
+                        estado = 0,
+                        system_plantilla_radicado_id_Plantilla = 100,
+                        tipo_plantilla_radicado = tipoPlantillaRadicado,
+                        id_tipo_tramite = 77
+                    }
+                ],
+                errors = []
+            });
+
+        var result = await service.SolicitaEstadoActivo(10, "DA", "req-tipo-plantilla", "WF");
+
+        Assert.True(result.success);
+        Assert.Equal(77, result.data.ContextoDocumental!.IdTipoTramite);
+        Assert.Equal(expectedTipoPlantillaTramite, result.data.ContextoDocumental.TipoPlantillaTramite);
+        workflowRouteService.Verify(
+            s => s.ResolveByTaskAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()),
+            Times.Never);
     }
 
     [Fact]
