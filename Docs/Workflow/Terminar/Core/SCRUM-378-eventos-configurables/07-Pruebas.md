@@ -122,7 +122,7 @@ Ejecuciones reales posteriores:
 - Flujo de trabajo ordinario con tarea `708` y usuario `yalile.mojica`: aprobada; conservó contexto de flujo en el sucesor.
 - Diagnóstico de flujo con usuario responsable con tarea `677` y usuario `melbaa`: aprobado como comportamiento actual protegido; retornó `409 WORKFLOW_MANAGED_DESTINATION_UNAVAILABLE` sin mutación.
 
-Estado QA: E2E real de contrato seguro aprobado sin mutación, mutación normal aprobada y flujo ordinario aprobado. Durante la revisión del fixture se aclaró que `Estado_evia_correo=1` representa notificación por correo, no requisito de respuesta; por tanto no debe bloquear la terminación como regla `response`. Los destinos virtuales de flujo `USUARIORESPONSABLE` y `USUARIORESPONSABLERADICADOR` quedan documentados como alcance pendiente en Prompt 11, no como funcionalidad completada en SCRUM-378.
+Estado QA: E2E real de contrato seguro aprobado sin mutación, mutación normal aprobada y flujo ordinario aprobado. Durante la revisión del fixture se aclaró que `Estado_evia_correo=1` representa notificación por correo, no requisito de respuesta; por tanto no debe bloquear la terminación como regla `response`. Los destinos virtuales de flujo `USUARIORESPONSABLE` y `USUARIORESPONSABLERADICADOR` quedaron fuera de SCRUM-378 y se atienden en SCRUM-410.
 
 ## OpenSpec
 

@@ -129,7 +129,7 @@ metaStatus No registrar contraseña, token, connection string, SQL completo ni c
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -144,12 +144,13 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore coordinator PR for `scrum-410-terminar-tarea-reponsable-radicador`, after the MiApp.Services implementation PR is available.
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Services | implementation | repo_build | none | Service build PASS, Workflow/Terminar focal tests PASS |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services | OpenSpec valid, architecture review confirmed, build PASS, API validation PASS, required E2E evidence recorded |

@@ -1,0 +1,37 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-08-12T16:50:14Z",
+    "generatedAtUtc":  "2026-09-27T18:38:04Z",
+    "updatedAtUtc":  "2026-09-27T18:38:04Z",
+    "issueKey":  "SCRUM-410",
+    "changeName":  "scrum-410-terminar-tarea-reponsable-radicador",
+    "commitSha":  "9ef8bc166a67fa7a94c4058f9704aba2e81ea225",
+    "source":  "focal-tests",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "workspace-reconstruct",
+                       "generatedAtUtc":  "2026-09-27T18:38:03Z",
+                       "commitSha":  "9ef8bc166a67fa7a94c4058f9704aba2e81ea225"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "workspace-reconstruct",
+                       "generatedAtUtc":  "2026-09-27T18:38:03Z",
+                       "commitSha":  "9ef8bc166a67fa7a94c4058f9704aba2e81ea225"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "focal-tests",
+                       "generatedAtUtc":  "2026-09-27T18:38:04Z",
+                       "commitSha":  "9ef8bc166a67fa7a94c4058f9704aba2e81ea225"
+                   }
+               ]
+}
