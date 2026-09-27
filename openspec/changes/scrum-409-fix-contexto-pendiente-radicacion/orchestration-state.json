@@ -6,7 +6,7 @@
     "flowRunId":  "9e5e98c97f984207abb199a4130a521d",
     "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-09-26T23:38:18.9970907Z",
-    "updatedAtUtc":  "2026-09-27T00:33:09.1131151Z",
+    "updatedAtUtc":  "2026-09-27T00:35:44.5970414Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -61,7 +61,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.DTOs: ci_failed; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -145,16 +145,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/176",
                                  "number":  176,
-                                 "state":  "pr_created"
+                                 "state":  "ci_failed"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "36282740008",
+                                         "conclusion":  "failed",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-09-27T00:35:44.1056538Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -162,7 +162,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_failed"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -185,7 +185,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created"
+                                         "nextAction":  "Wait for: MiApp.DTOs: ci_failed"
                                      },
                       "merge":  {
                                     "sha":  "",
