@@ -6,7 +6,7 @@
     "flowRunId":  "9e5e98c97f984207abb199a4130a521d",
     "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-09-26T23:38:18.9970907Z",
-    "updatedAtUtc":  "2026-09-27T00:35:44.5970414Z",
+    "updatedAtUtc":  "2026-09-27T00:36:36.9368006Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -61,7 +61,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: ci_failed; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -145,24 +145,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/176",
                                  "number":  176,
-                                 "state":  "ci_failed"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "36282740008",
-                                         "conclusion":  "failed",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "2026-09-27T00:35:44.1056538Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "8f4ed35dc5831e814bafdb3de80ac9e9b2ce40e6",
+                                    "mergedAtUtc":  "2026-09-27T00:36:08Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_failed"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -174,9 +174,9 @@
                                     ],
                       "branch":  "scrum-409-fix-contexto-pendiente-radicacion",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/295",
+                                 "number":  295,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -191,9 +191,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Repository",
