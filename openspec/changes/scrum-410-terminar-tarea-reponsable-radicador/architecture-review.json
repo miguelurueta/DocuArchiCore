@@ -1,0 +1,78 @@
+{
+  "change": "scrum-410-terminar-tarea-reponsable-radicador",
+  "issueKey": "SCRUM-410",
+  "status": "passed",
+  "commitSha": "4acdcb7886d0d99d3cda285016f2d77cffe894aa",
+  "satelliteCommits": {
+    "MiApp.Services": "d70417ae540ae5a23a6a91c01ec57a05dfb68c55"
+  },
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-09-27T18:05:00Z",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "verdict": "approved_with_observations",
+  "blockingFindings": [],
+  "observations": [
+    {
+      "severity": "info",
+      "area": "scope",
+      "message": "Cambio acotado a MiApp.Services y DocuArchiCore: no modifica controller, DTOs, repositories, DI ni esquema de base de datos."
+    },
+    {
+      "severity": "info",
+      "area": "workflow",
+      "message": "La autorizacion de flujo usa ID_USUARIO_WORKFLOW_FLUJO_TRABAJO como usuario efectivo y rechaza contradiccion con Id_Usuario antes de mutacion durable."
+    },
+    {
+      "severity": "info",
+      "area": "transaction",
+      "message": "La misma regla de usuario efectivo se revalida sobre WorkflowLockedActiveTask despues del lock transaccional."
+    },
+    {
+      "severity": "warning",
+      "area": "e2e",
+      "message": "No existe cobertura E2E especifica para SCRUM-410; el inventario E2E reporta specificCoverageFound=false. Se requiere fixture real antes de cierre funcional completo."
+    },
+    {
+      "severity": "warning",
+      "area": "observability",
+      "message": "No se agregaron logs por fase solicitados en el prompt; la observabilidad queda limitada a logs existentes y documentada como riesgo residual."
+    }
+  ],
+  "repos": [
+    "MiApp.Services",
+    "DocuArchiCore"
+  ],
+  "validations": [
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~WorkflowTerminationPreparationResolverTests|FullyQualifiedName~CompleteWorkflowTaskServiceTests\" --no-restore",
+      "status": "passed",
+      "result": "20 passed, 0 failed"
+    },
+    {
+      "command": "openspec.cmd validate scrum-410-terminar-tarea-reponsable-radicador --strict",
+      "status": "passed",
+      "result": "Change is valid"
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests\" --no-restore",
+      "status": "passed",
+      "result": "1 passed, 0 failed"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-410 --format json",
+      "status": "passed",
+      "result": "17 documentation findings; specificCoverageFound=false"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive",
+      "status": "passed_with_warnings",
+      "result": "Build PASS, ApiValidation PASS, Hygiene/Bootstrap/Guard/Doctor WARN"
+    }
+  ],
+  "residualRisks": [
+    "E2E viva mutante para USUARIORESPONSABLE queda pendiente con fixture real.",
+    "E2E viva para USUARIORESPONSABLERADICADOR queda pendiente si existe fixture.",
+    "Observabilidad por fase no fue agregada en este corte."
+  ]
+}
