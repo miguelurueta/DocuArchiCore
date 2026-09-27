@@ -1,0 +1,58 @@
+{
+  "issueKey": "SCRUM-409",
+  "runnerIssueKey": "SCRUM-319",
+  "baseUrl": "http://localhost:5022",
+  "generatedAtUtc": "2026-09-27T01:23:09.739Z",
+  "status": "passed",
+  "login": {
+    "statusCode": 200,
+    "durationMs": 2530
+  },
+  "checks": [
+    {
+      "name": "GET-estado-activo-radicacion-tipo-plantilla-tramite",
+      "status": "passed",
+      "httpStatus": 200,
+      "success": true,
+      "requestId": "0HNOS6NDULLR5:00000002",
+      "metaStatus": "ok",
+      "tieneActivoEstado0": true,
+      "idEstadoRadicado": 224,
+      "idRadicado": 957,
+      "consecutivoRadicado": "2600466700065",
+      "idTareaWorkflow": 969,
+      "estadoActual": 0,
+      "tramite": "DERECHOS DE PETECION",
+      "remitente": "EMSA",
+      "plantillaId": 67,
+      "tipoPlantillaId": 1,
+      "requiereGestionDocumental": true,
+      "tieneTramiteDocumentalActivoEstado0": true,
+      "destinoPostRegistro": "documentos",
+      "contextoDocumental": {
+        "IdGabinete": 0,
+        "NombreGabinete": "CORRESPO",
+        "IdTipoTramite": 1,
+        "TipoPlantillaTramite": "RADICACION ENTRANTE",
+        "NombreTramite": "DERECHOS DE PETECION",
+        "UtilEstadoPendienteRad": true,
+        "IdRutaWorkflow": 9,
+        "IdRutaWorkflowConfigurada": 9
+      },
+      "idTipoTramite": 1,
+      "tipoPlantillaTramite": "RADICACION ENTRANTE",
+      "errorCode": null,
+      "errorMessage": null
+    }
+  ],
+  "dbCertification": {
+    "idEstadoRadicado": 224,
+    "tipoPlantillaRadicado": 1,
+    "tipoPlantillaTramite": "RADICACION ENTRANTE",
+    "idTipoTramite": 1,
+    "assertions": [
+      "ContextoDocumental.TipoPlantillaTramite corresponde a ra_rad_estados_modulo_radicacion.tipo_plantilla_radicado",
+      "ContextoDocumental.IdTipoTramite corresponde a tipo_doc_entrante.tipo_tramite"
+    ]
+  }
+}
