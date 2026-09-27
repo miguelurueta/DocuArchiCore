@@ -39,3 +39,18 @@ La consulta usa `DapperCrudEngine.GetAllAsync<T>` con `QueryOptions.RawParameter
 
 El detalle vigente está en
 [`SCRUM-365-correccion-estado-activo-ruta-workflow`](../SCRUM-365-correccion-estado-activo-ruta-workflow/03-Cambios-Tecnicos.md).
+
+## Continuidad SCRUM-409
+
+| Repo | Pieza extendida | Cambio de contrato / responsabilidad |
+|---|---|---|
+| MiApp.DTOs | `RadicacionPendienteContextoDocumentalDto` | Agrega `TipoPlantillaTramite` nullable como campo aditivo dentro de `ContextoDocumental`. |
+| MiApp.Services | `RadicacionPendienteEstadoActivoService.MapTipoPlantillaTramite(int?)` | Mapea `1` a `RADICACION ENTRANTE`, `2` a `RADICACION SALIENTE` y valores no canonicos a `null`. |
+| MiApp.Repository | `RadicacionPendienteEstadoActivoRepository.BuildQueryOptions` | Conserva la proyeccion `ra_rad_estados_modulo_radicacion.tipo_plantilla_radicado AS tipo_plantilla_radicado` y `tde.tipo_tramite AS id_tipo_tramite`. |
+| DocuArchiCore | tests y E2E SCRUM-409 | Verifica serializacion, mapeo canonico/no canonico, fuentes SQL y certificacion read-only contra BD real cuando el E2E vivo esta habilitado. |
+
+Fuente canonica:
+
+- `ContextoDocumental.IdTipoTramite` sale de `tipo_doc_entrante.tipo_tramite`.
+- `ContextoDocumental.TipoPlantillaTramite` sale de `ra_rad_estados_modulo_radicacion.tipo_plantilla_radicado`.
+- `system_plantilla_radicado.Tipo_Plantilla` no gobierna este contrato.

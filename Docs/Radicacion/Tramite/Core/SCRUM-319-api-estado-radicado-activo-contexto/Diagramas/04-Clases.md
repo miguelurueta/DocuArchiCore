@@ -18,10 +18,15 @@ classDiagram
     +int? IdRutaWorkflow
   }
   class RadicacionPendienteContextoDocumentalDto {
+    +long? IdTipoTramite
+    +string? TipoPlantillaTramite
     +int? IdRutaWorkflow
     +int? IdRutaWorkflowConfigurada
   }
-  class RadicacionPendienteEstadoActivoRow
+  class RadicacionPendienteEstadoActivoRow {
+    +int? tipo_plantilla_radicado
+    +long? id_tipo_tramite
+  }
   class IWorkflowRouteLookupService {
     +ResolveByTaskAsync(idTareaWorkflow, workflowAlias, requestId)
   }

@@ -49,6 +49,7 @@ type RadicacionPendienteEstadoActivoDto = {
     idGabinete?: number | null;
     nombreGabinete?: string | null;
     idTipoTramite?: number | null;
+    tipoPlantillaTramite?: 'RADICACION ENTRANTE' | 'RADICACION SALIENTE' | null;
     nombreTramite?: string | null;
     utilEstadoPendienteRad: boolean;
   } | null;
@@ -81,6 +82,8 @@ ruta efectiva a partir de la configurada cuando `idRutaWorkflow` sea `null`.
 | idTareaWorkflow | number | workflow | Contexto operativo |
 | idRutaWorkflow | number | tarea Workflow activa | Ruta efectiva canónica; puede ser `null`. |
 | contextoDocumental.idRutaWorkflowConfigurada | number | tipo documental | Solo metadato; no es fallback. |
+| contextoDocumental.idTipoTramite | number | `tipo_doc_entrante.tipo_tramite` | Parametro canonico para Tipologias V2. |
+| contextoDocumental.tipoPlantillaTramite | string | `ra_rad_estados_modulo_radicacion.tipo_plantilla_radicado` | Direccion canonica para Tipologias V2; `1=RADICACION ENTRANTE`, `2=RADICACION SALIENTE`, otro valor=`null`. |
 | destinoPostRegistro | string | backend | Navegacion |
 | tieneTramiteDocumentalActivoEstado0 | boolean | backend | Habilitar Documentos |
 | contextoDocumental | object | joins documental | Gabinete/tramite |
@@ -93,6 +96,11 @@ El response de este endpoint se consume antes del listado de pendientes. Si hay 
 
 `idEstadoRadicado`, `idRadicado`, `consecutivoRadicado`, `idTareaWorkflow`, `idRutaWorkflow`,
 `plantillaId`, `tipoPlantillaId`, `contextoDocumental`.
+
+Para consumir Tipologias V2 en contexto radicacion, frontend debe tomar
+`contextoDocumental.idTipoTramite` y `contextoDocumental.tipoPlantillaTramite` desde este
+response. No deducir `tipoPlantillaTramite` desde la plantilla default ni desde valores
+actuales de UI.
 
 ## 9. Reglas De Validacion Y Negocio
 

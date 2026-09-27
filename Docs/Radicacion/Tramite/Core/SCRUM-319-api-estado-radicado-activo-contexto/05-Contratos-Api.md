@@ -35,6 +35,7 @@ Los ejemplos se expresan en camelCase para consumo frontend. En la ejecucion E2E
       "idGabinete": 0,
       "nombreGabinete": "CORRESPO",
       "idTipoTramite": 1,
+      "tipoPlantillaTramite": "RADICACION ENTRANTE",
       "nombreTramite": "DERECHOS DE PETECION",
       "utilEstadoPendienteRad": true
     }
@@ -91,10 +92,18 @@ mergeada:
 | `data.IdRutaWorkflow` | Ruta efectiva de `INICIO_TAREAS_WORKFLOW` para la tarea activa. | Nullable; nunca usa la configurada como fallback. |
 | `data.ContextoDocumental.IdRutaWorkflowConfigurada` | Ruta configurada en `tipo_doc_entrante.id_ruta`. | Metadato documental independiente. |
 | `data.ContextoDocumental.IdRutaWorkflow` | Alias legado de la ruta efectiva. | Temporalmente igual a la raíz; deprecado para consumidores nuevos. |
+| `data.ContextoDocumental.IdTipoTramite` | Tipo de tramite documental. | Sale de `tipo_doc_entrante.tipo_tramite`. |
+| `data.ContextoDocumental.TipoPlantillaTramite` | Direccion canonica de la radicacion activa. | Sale de `ra_rad_estados_modulo_radicacion.tipo_plantilla_radicado`: `1=RADICACION ENTRANTE`, `2=RADICACION SALIENTE`; otros valores retornan `null`. |
 
 La resolución de la ruta efectiva usa el claim servidor `defaulaliaswf`, sin exponerlo ni
 aceptarlo por request. El detalle de compatibilidad está en
 [el contrato SCRUM-365](../SCRUM-365-correccion-estado-activo-ruta-workflow/05-Contratos-Api.md).
+
+La extension SCRUM-409 agrega `ContextoDocumental.TipoPlantillaTramite` sin cambiar URL,
+metodo ni parametros. El backend no consulta Tipologias V2 desde este endpoint; solo
+entrega la direccion persistida para que frontend pueda consumir Tipologias V2 con
+`contexto=RADICACION` y `versionContrato=2`. `system_plantilla_radicado.Tipo_Plantilla`
+no es fuente canonica de este campo.
 
 La disponibilidad por ambiente depende del artefacto ya mergeado y desplegado; verificar
 PRs, CI y la versión liberada antes de consumir esta extensión.
