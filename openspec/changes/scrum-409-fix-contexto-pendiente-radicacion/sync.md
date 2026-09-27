@@ -16,8 +16,8 @@ Use this template at the start of each Jira ticket (`SCRUM-409`) to decide exact
 | DocuArchiCore | yes | implementation_required | orquestador openspec central, pruebas E2E/documentacion/tests focales | pending | pending | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/175 | pending | in_review |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/294 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/176 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/295 | pending | in_review |
 | MiApp.Repository | yes | traceability_only | proyecciones requeridas ya existian y solo se validan con tests | pending | n/a | pending | tracked |
 | MiApp.Models | yes | traceability_only | row existente ya contiene `tipo_plantilla_radicado` e `id_tipo_tramite` | pending | n/a | pending | tracked |
 
