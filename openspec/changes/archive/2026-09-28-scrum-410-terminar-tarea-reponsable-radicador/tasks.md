@@ -51,5 +51,7 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
+  - Publicacion completada mediante PRs follow-up porque los PRs originales de SCRUM-410 ya estaban mergeados: MiApp.Repository#189 y DocuArchiCore#639.
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+  - Evidencia final registrada en validation-evidence.json; repos restaurados a PRIVATE.
