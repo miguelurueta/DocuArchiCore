@@ -2,16 +2,33 @@
   "schemaVersion": 1,
   "createdAtUtc": "2026-08-12T16:50:14Z",
   "generatedAtUtc": "2026-09-27T18:39:32Z",
-  "updatedAtUtc": "2026-09-28T20:40:00Z",
+  "updatedAtUtc": "2026-09-28T20:55:00Z",
   "issueKey": "SCRUM-410",
   "changeName": "scrum-410-terminar-tarea-reponsable-radicador",
-  "commitSha": "844fcf29178ee4576ea605f9409efe7622c5384b",
+  "commitSha": "e88349079dd7c506692c0dda8e648ab51fee6ebd",
   "satelliteCommits": {
-    "MiApp.Repository": "0da160b7752eef6578b7fef007841430b136eb01"
+    "MiApp.Repository": "57e37d6cdfa2b6addce52df62609504abb1bc78a"
   },
   "source": "focal-tests-and-live-e2e-db-certification",
   "result": "PASS_WITH_LIVE_E2E_DB_CERTIFIED",
   "checks": [
+    {
+      "type": "dotnet_build",
+      "scope": "full_reconstruct",
+      "status": "PASS",
+      "source": "workspace-reconstruct",
+      "commitSha": "9a5b17d79f18b5cbfe8ea012edd389368b49e92f",
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive",
+      "result": "Build PASS, ApiValidation PASS, advisory WARN in hygiene/guard/doctor"
+    },
+    {
+      "type": "dotnet_build",
+      "scope": "repo_build",
+      "status": "PASS",
+      "source": "focal-tests",
+      "commitSha": "9a5b17d79f18b5cbfe8ea012edd389368b49e92f",
+      "result": "13 passed, 0 failed in focal test run"
+    },
     {
       "type": "dotnet_test",
       "scope": "WorkflowVirtualDestinationRepositoryTests|WorkflowTerminationPreparationResolverTests",
@@ -54,6 +71,26 @@
       "scope": "USUARIORESPONSABLE melbaa workflowUserId 63",
       "status": "NO_ADDITIONAL_CANDIDATE",
       "notes": "Despues de consumir task 677 no quedo otra tarea activa equivalente para repetir un runner mutante exitoso sin preparar un nuevo fixture."
+    },
+    {
+      "type": "publication",
+      "scope": "follow-up pull requests",
+      "status": "MERGED",
+      "pullRequests": [
+        {
+          "repo": "MiApp.Repository",
+          "url": "https://github.com/miguelurueta/MiApp.Repository/pull/189",
+          "mergeCommit": "57e37d6cdfa2b6addce52df62609504abb1bc78a",
+          "mergedAtUtc": "2026-09-28T20:30:13Z"
+        },
+        {
+          "repo": "DocuArchiCore",
+          "url": "https://github.com/miguelurueta/DocuArchiCore/pull/639",
+          "mergeCommit": "e88349079dd7c506692c0dda8e648ab51fee6ebd",
+          "mergedAtUtc": "2026-09-28T20:33:37Z"
+        }
+      ],
+      "repositoryVisibility": "DocuArchiCore and MiApp.Repository restored to PRIVATE"
     }
   ],
   "residualRisks": [
