@@ -36,6 +36,29 @@ public sealed class WorkflowVirtualDestinationRepositoryTests
     }
 
     [Fact]
+    public async Task ResolveAsync_ResponsibleUser_AcceptsUnsignedIntegralRowsFromMysql()
+    {
+        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
+        var captured = new List<QueryOptions>();
+        Setup(engine, captured, new WorkflowVirtualRouteConfiguration("TARCONTABILIDADCCV", "RADICADO"));
+        Setup(engine, captured, new WorkflowVirtualRadicadoRow("2000466703321"));
+        Setup(engine, captured, new WorkflowVirtualRadicacionRegistryRow("RAD_GESTION"));
+        Setup(engine, captured, new WorkflowVirtualManagementUserRow(Convert.ToUInt64(161)));
+        Setup(engine, captured, new WorkflowVirtualUserRelationRow(Convert.ToUInt64(153)));
+        Setup(engine, captured, new WorkflowVirtualUserGroupRow(Convert.ToUInt64(65)));
+        Setup(engine, captured, new WorkflowVirtualGroupActivityRow(Convert.ToUInt64(130)));
+        var repository = new WorkflowVirtualDestinationRepository(
+            engine.Object, new MySqlWorkflowDatabaseDialect());
+
+        var result = await repository.ResolveAsync(
+            WorkflowVirtualDestinationKind.ResponsibleUser,
+            677, 9, "WF", "DA", CancellationToken.None);
+
+        Assert.True(result.IsReady);
+        Assert.Equal((153, 65, 130), (result.WorkflowUserId, result.WorkflowGroupId, result.ActivityId));
+    }
+
+    [Fact]
     public async Task ResolveAsync_FilingResponsible_RequiresRadicadorManagementRelationInDa()
     {
         var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);

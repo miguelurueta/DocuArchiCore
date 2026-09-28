@@ -1,37 +1,64 @@
 {
-    "schemaVersion":  1,
-    "createdAtUtc":  "2026-08-12T16:50:14Z",
-    "generatedAtUtc":  "2026-09-27T18:39:32Z",
-    "updatedAtUtc":  "2026-09-27T18:39:32Z",
-    "issueKey":  "SCRUM-410",
-    "changeName":  "scrum-410-terminar-tarea-reponsable-radicador",
-    "commitSha":  "4acdcb7886d0d99d3cda285016f2d77cffe894aa",
-    "source":  "focal-tests",
-    "result":  "PASS",
-    "checks":  [
-                   {
-                       "type":  "dotnet_build",
-                       "scope":  "full_reconstruct",
-                       "status":  "PASS",
-                       "source":  "workspace-reconstruct",
-                       "generatedAtUtc":  "2026-09-27T18:39:30Z",
-                       "commitSha":  "4acdcb7886d0d99d3cda285016f2d77cffe894aa"
-                   },
-                   {
-                       "type":  "api_run",
-                       "scope":  "swagger_validate",
-                       "status":  "PASS",
-                       "source":  "workspace-reconstruct",
-                       "generatedAtUtc":  "2026-09-27T18:39:31Z",
-                       "commitSha":  "4acdcb7886d0d99d3cda285016f2d77cffe894aa"
-                   },
-                   {
-                       "type":  "dotnet_build",
-                       "scope":  "repo_build",
-                       "status":  "PASS",
-                       "source":  "focal-tests",
-                       "generatedAtUtc":  "2026-09-27T18:39:32Z",
-                       "commitSha":  "4acdcb7886d0d99d3cda285016f2d77cffe894aa"
-                   }
-               ]
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-08-12T16:50:14Z",
+  "generatedAtUtc": "2026-09-27T18:39:32Z",
+  "updatedAtUtc": "2026-09-28T20:40:00Z",
+  "issueKey": "SCRUM-410",
+  "changeName": "scrum-410-terminar-tarea-reponsable-radicador",
+  "commitSha": "6a3d78b182f7509718eb4640e41a9fa46056c302",
+  "satelliteCommits": {
+    "MiApp.Repository": "1ab1596aadae17d8ffaf79e1094dd7f4937f5d56"
+  },
+  "source": "focal-tests-and-live-e2e-db-certification",
+  "result": "PASS_WITH_LIVE_E2E_DB_CERTIFIED",
+  "checks": [
+    {
+      "type": "dotnet_test",
+      "scope": "WorkflowVirtualDestinationRepositoryTests|WorkflowTerminationPreparationResolverTests",
+      "status": "PASS",
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~WorkflowVirtualDestinationRepositoryTests|FullyQualifiedName~WorkflowTerminationPreparationResolverTests\" --no-restore",
+      "result": "13 passed, 0 failed",
+      "notes": "Incluye cobertura para filas numericas materializadas por MySQL como UInt64."
+    },
+    {
+      "type": "node_syntax_check",
+      "scope": "Tools/e2e-agent/test/scrum378EventosConfigurablesWorkflow.live.e2e.test.js",
+      "status": "PASS",
+      "command": "node --check Tools\\e2e-agent\\test\\scrum378EventosConfigurablesWorkflow.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e_mutating",
+      "scope": "SCRUM-410 USUARIORESPONSABLE task 677 user melbaa",
+      "status": "DB_CERTIFIED_HARNESS_FALSE_NEGATIVE",
+      "command": "Tools\\e2e-agent\\run-scrum378-real.ps1 -TaskId 677 -User melbaa -PromptPassword -UsuarioResponsableFlujo",
+      "report": "Tools\\e2e-agent\\reports\\scrum-378-eventos-configurables-workflow-live\\summary.json",
+      "actualRunnerStatus": "failed",
+      "runnerFailureCause": "El harness comparaba campos numericos devueltos por MySQL como bytes ASCII usando Number(); se corrigio a dbNumber().",
+      "databaseCertification": {
+        "closedStateId": 2530,
+        "successorStateId": 2592,
+        "taskId": 677,
+        "successorActivityId": 130,
+        "successorWorkflowUserId": 153,
+        "successorFlowId": 20,
+        "successorFlowActivityId": 177,
+        "successorFlowWorkflowUserId": 153,
+        "idempotencyEstado": "COMPLETED",
+        "idempotencySuccessorTask": 2592,
+        "idempotencyLogWorkflow": 151,
+        "idempotencyResultCode": "WORKFLOW_TERMINATION_COMPLETED"
+      }
+    },
+    {
+      "type": "fixture_discovery",
+      "scope": "USUARIORESPONSABLE melbaa workflowUserId 63",
+      "status": "NO_ADDITIONAL_CANDIDATE",
+      "notes": "Despues de consumir task 677 no quedo otra tarea activa equivalente para repetir un runner mutante exitoso sin preparar un nuevo fixture."
+    }
+  ],
+  "residualRisks": [
+    "No se repitio el runner mutante con estado final passed porque task 677 ya fue consumida por la mutacion real y no existe otra candidata activa equivalente para melbaa.",
+    "La E2E viva para USUARIORESPONSABLERADICADOR sigue condicionada a ubicar o preparar fixture real.",
+    "Persisten advertencias preexistentes de compilacion del multirepo."
+  ]
 }

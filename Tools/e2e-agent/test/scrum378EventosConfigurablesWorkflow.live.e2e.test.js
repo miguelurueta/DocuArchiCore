@@ -733,38 +733,6 @@ test('SCRUM-378 E2E live: eventos configurables protegidos y transición Workflo
         assert.equal(evidence.status, 'passed', 'E2E balanceo SCRUM-378 debe pasar como operación diferida sin mutación');
         return;
       }
-      if (RUN_WORKFLOW_RESPONSIBLE) {
-        const afterManagedDestination = taskSnapshot(workflowConnection, fixture.taskId);
-        assert.equal(firstResponse.statusCode, 409, JSON.stringify(firstResponse.data));
-        assert.deepEqual(afterManagedDestination, beforeMutation, 'flujo con usuario responsable no soportado no debe mutar la tarea');
-        assert.ok(errorCodes(firstResponse).includes('WORKFLOW_MANAGED_DESTINATION_UNAVAILABLE'), JSON.stringify(firstResponse.data));
-        assert.equal(idempotencyRows(workflowConnection, fixture, workflowUserId, mutationKey).length, 0,
-          'flujo responsable no soportado no debe reservar idempotencia');
-        evidence.scenarios.push({
-          name: 'terminacion-flujo-usuario-responsable-no-implementada-sin-mutacion',
-          status: 'passed',
-          expected: 'HTTP 409 WORKFLOW_MANAGED_DESTINATION_UNAVAILABLE y cero mutación',
-          actualHttp: firstResponse.statusCode,
-          errorCodes: errorCodes(firstResponse),
-          requestId: requestId(firstResponse),
-          stateUnchanged: true,
-          fixture: {
-            connectorId: fixture.connectorId,
-            destinationActivityId: fixture.destinationActivityId,
-            destinationActivityType: fixture.destinationActivityType,
-            flowId: fixture.flowId,
-            flowActivityId: fixture.flowActivityId,
-            destinationFlowActivityId: fixture.destinationFlowActivityId
-          }
-        });
-        evidence.status = evidence.scenarios.some((scenario) => scenario.status === 'failed') ? 'failed'
-          : evidence.scenarios.some((scenario) => scenario.status === 'blocked') ? 'blocked'
-            : 'passed';
-        writeEvidence(evidence);
-        console.log('SCRUM-378 E2E LIVE\n' + JSON.stringify(evidence, null, 2));
-        assert.equal(evidence.status, 'passed', 'E2E flujo usuario responsable SCRUM-378 debe pasar como bloqueo controlado sin mutación');
-        return;
-      }
       assert.equal(firstResponse.statusCode, 200, JSON.stringify(firstResponse.data));
       assert.equal(first(firstResponse.data, ['success', 'Success']), true, JSON.stringify(firstResponse.data));
       assert.equal(metaStatus(firstResponse), 'completed');
@@ -781,11 +749,29 @@ test('SCRUM-378 E2E live: eventos configurables protegidos y transición Workflo
         'la fila cerrada debe registrar FECHA_FIN');
       assert.ok(afterMutation.some((row) => Number(row[0]) === successorStateId && Number(row[1]) === fixture.taskId && !row[4]),
         'el sucesor debe ser un nuevo estado activo bajo la misma Inicio_Tareas_Workflow_id_Tarea');
+      const successorState = afterMutation.find((row) => Number(row[0]) === successorStateId);
+      assert.ok(successorState, 'debe existir la fila sucesora en estados_tarea_workflow');
+      if (RUN_WORKFLOW_FLOW) {
+        assert.ok(successorState
+          && dbNumber(successorState[9]) === fixture.flowId
+          && dbNumber(successorState[10]) === fixture.destinationFlowActivityId,
+        'el sucesor de flujo debe conservar ID_FLUJO_TRABAJO y avanzar a la actividad de flujo destino');
+      }
+      if (RUN_WORKFLOW_RESPONSIBLE) {
+        assert.ok(successorState
+          && dbNumber(successorState[6]) === fixture.destinationActivityId
+          && dbNumber(successorState[9]) === fixture.flowId
+          && dbNumber(successorState[10]) === fixture.destinationFlowActivityId
+          && dbNumber(successorState[2]) > 0
+          && dbNumber(successorState[11]) === dbNumber(successorState[2]),
+        'el sucesor responsable debe usar la actividad destino del conector y el usuario workflow responsable resuelto');
+      }
+
       if (RUN_WORKFLOW_FLOW) {
         assert.ok(afterMutation.some((row) =>
           Number(row[0]) === successorStateId
-          && Number(row[9]) === fixture.flowId
-          && Number(row[10]) === fixture.destinationFlowActivityId),
+          && dbNumber(row[9]) === fixture.flowId
+          && dbNumber(row[10]) === fixture.destinationFlowActivityId),
         'el sucesor de flujo debe conservar ID_FLUJO_TRABAJO y avanzar a la actividad de flujo destino');
       }
 
@@ -801,15 +787,30 @@ test('SCRUM-378 E2E live: eventos configurables protegidos y transición Workflo
 
       const outbox = outboxRows(workflowConnection, mutationKey);
       evidence.scenarios.push({
-        name: 'terminacion-real-idempotencia-y-outbox',
+        name: RUN_WORKFLOW_RESPONSIBLE
+          ? 'terminacion-flujo-usuario-responsable-idempotencia-y-outbox'
+          : 'terminacion-real-idempotencia-y-outbox',
         status: 'passed',
-        expected: 'HTTP 200 completed, replay 200, idempotencia COMPLETED',
+        expected: RUN_WORKFLOW_RESPONSIBLE
+          ? 'HTTP 200 completed, sucesor responsable activo, replay 200, idempotencia COMPLETED'
+          : 'HTTP 200 completed, replay 200, idempotencia COMPLETED',
         actualHttp: firstResponse.statusCode,
         replayHttp: replay.statusCode,
         requestId: requestId(firstResponse),
         replayRequestId: requestId(replay),
         idempotencyRows: persisted,
-        outbox
+        outbox,
+        successorState: successorState
+          ? {
+            stateId: dbNumber(successorState[0]),
+            taskId: dbNumber(successorState[1]),
+            workflowUserId: dbNumber(successorState[2]),
+            activityId: dbNumber(successorState[6]),
+            flowId: dbNumber(successorState[9]),
+            flowActivityId: dbNumber(successorState[10]),
+            flowWorkflowUserId: dbNumber(successorState[11])
+          }
+          : null
       });
     } catch (error) {
       evidence.scenarios.push({
