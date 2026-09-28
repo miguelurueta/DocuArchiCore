@@ -59,7 +59,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
         Assert.Equal(WorkflowTerminationPreparationStatus.Ready, result.Status);
         Assert.True(result.UsesVirtualDestinationPolicy);
         Assert.Equal(91, result.Successor!.WorkflowUserId);
-        Assert.Equal(19, result.Successor.WorkflowGroupId);
+        Assert.Null(result.Successor.WorkflowGroupId);
         Assert.Equal(55, result.Successor.ActivityId);
         harness.VirtualDestination.Verify(value => value.ResolveAsync(
             kind, 100, 22, "WF", "DA", It.IsAny<CancellationToken>()), Times.Once);
@@ -81,24 +81,50 @@ public sealed class WorkflowTerminationPreparationResolverTests
     }
 
     [Fact]
-    public async Task ResolveAsync_RejectsVirtualDestinationForExternalFlowBeforeDaRead()
+    public async Task ResolveAsync_FlowVirtualDestinationCreatesSuccessorWithResponsibleFlowContext()
     {
+        var connector = CreateFlowConnector();
         var harness = CreateHarness(
-            CreateTask() with { FlowId = 8, FlowActivityId = 3 },
-            virtualPolicy: WorkflowNormalDestinationPolicy.FilingResponsibleUser);
+            CreateTask() with { FlowId = 20, FlowActivityId = 39, FlowWorkflowUserId = 71 },
+            virtualPolicy: WorkflowNormalDestinationPolicy.FilingResponsibleUser,
+            connector: connector);
 
         var result = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
 
-        Assert.Equal(WorkflowTerminationPreparationStatus.ManagedDestinationUnavailable, result.Status);
-        harness.VirtualDestination.VerifyNoOtherCalls();
+        Assert.Equal(WorkflowTerminationPreparationStatus.Ready, result.Status);
+        Assert.True(result.UsesVirtualDestinationPolicy);
+        Assert.Equal(130, result.Successor!.ActivityId);
+        Assert.Equal(20, result.Successor.FlowId);
+        Assert.Equal(177, result.Successor.FlowActivityId);
+        Assert.Equal(91, result.Successor.FlowWorkflowUserId);
+        Assert.Equal(91, result.Successor.WorkflowUserId);
+        Assert.Null(result.Successor.WorkflowGroupId);
+        harness.VirtualDestination.Verify(value => value.ResolveAsync(
+            WorkflowVirtualDestinationKind.FilingResponsibleUser,
+            100, 22, "WF", "DA", It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ResolveAsync_RejectsFlowWhenPersistedUsersContradict()
+    {
+        var harness = CreateHarness(
+            CreateTask() with { WorkflowUserId = 72, FlowId = 20, FlowActivityId = 39, FlowWorkflowUserId = 71 },
+            setupDownstream: false);
+
+        var result = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(WorkflowTerminationPreparationStatus.AccessDenied, result.Status);
+        harness.Connectors.VerifyNoOtherCalls();
     }
 
     private static Harness CreateHarness(
         WorkflowTerminationPreparationTask task,
         bool setupDownstream = true,
         WorkflowNormalDestinationPolicy virtualPolicy = WorkflowNormalDestinationPolicy.Ordinary,
-        WorkflowVirtualDestinationResult? virtualResult = null)
+        WorkflowVirtualDestinationResult? virtualResult = null,
+        ResolvedTransitionConnector? connector = null)
     {
+        connector ??= CreateConnector();
         var currentUser = new Mock<ICurrentUserService>(MockBehavior.Strict);
         currentUser.Setup(value => value.GetClaimValue("defaulaliaswf")).Returns("WF");
         if (virtualPolicy != WorkflowNormalDestinationPolicy.Ordinary)
@@ -114,10 +140,10 @@ public sealed class WorkflowTerminationPreparationResolverTests
         if (setupDownstream)
         {
             connectors.Setup(value => value.ResolveAsync(It.IsAny<TransitionResolutionContext>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync([CreateConnector()]);
-            activityPolicy.Setup(value => value.ResolveAsync(44, "WF", It.IsAny<CancellationToken>()))
+                .ReturnsAsync([connector]);
+            activityPolicy.Setup(value => value.ResolveAsync(connector.DestinationActivityId, "WF", It.IsAny<CancellationToken>()))
                 .ReturnsAsync(new ResolvedWorkflowActivityPolicy(
-                    new WorkflowActivityMetadata(44, 2, "NORMAL", virtualPolicy.ToString(), 0, false),
+                    new WorkflowActivityMetadata(connector.DestinationActivityId, 2, "NORMAL", virtualPolicy.ToString(), 0, false),
                     virtualPolicy));
             if (virtualPolicy == WorkflowNormalDestinationPolicy.Ordinary)
             {
@@ -126,7 +152,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
                     .ReturnsAsync(new WorkflowSuccessorDestinationResult(
                         WorkflowSuccessorDestinationStatus.Ready, null, 18));
             }
-            else if (task.FlowId == 0)
+            else
             {
                 virtualDestination.Setup(value => value.ResolveAsync(
                         It.IsAny<WorkflowVirtualDestinationKind>(), 100, 22, "WF", "DA", It.IsAny<CancellationToken>()))
@@ -134,7 +160,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
                         WorkflowVirtualDestinationStatus.Ready, 91, 19, 55));
             }
             if (virtualPolicy == WorkflowNormalDestinationPolicy.Ordinary
-                || (task.FlowId == 0 && (virtualResult?.IsReady ?? true)))
+                || (virtualResult?.IsReady ?? true))
             {
                 requirements.Setup(value => value.EvaluateAsync(
                         It.IsAny<ResolvedTransitionConnector>(),
@@ -165,6 +191,11 @@ public sealed class WorkflowTerminationPreparationResolverTests
 
     private static ResolvedTransitionConnector CreateConnector() => new(
         7, 33, 44, null, null, null, null, 0, ConnectorSource.Ruta, true,
+        new ConnectorRuleSet(false, false, false, false, false, false, false, false,
+            new HashSet<string>(), new Dictionary<string, string>()));
+
+    private static ResolvedTransitionConnector CreateFlowConnector() => new(
+        7, 92, 130, 39, 177, null, null, 0, ConnectorSource.Flujo, true,
         new ConnectorRuleSet(false, false, false, false, false, false, false, false,
             new HashSet<string>(), new Dictionary<string, string>()));
 

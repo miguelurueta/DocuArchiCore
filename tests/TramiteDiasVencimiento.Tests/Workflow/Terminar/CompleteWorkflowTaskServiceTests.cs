@@ -45,6 +45,62 @@ public sealed class CompleteWorkflowTaskServiceTests
     }
 
     [Fact]
+    public async Task CompleteAsync_UsesFlowWorkflowUserAsEffectiveLockedOwner()
+    {
+        var harness = CreateReadyHarness(
+            connectors: [CreateFlowConnector()],
+            preparationOverride: CreateFlowPreparation());
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReserveAsync(
+                It.IsAny<WorkflowIdempotencyKey>(), It.IsAny<WorkflowPayloadHash>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Proceed, 41, null));
+        harness.Tasks.Setup(value => value.LockActiveAsync(501, 901, It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTaskLockResult(
+                WorkflowTaskLockResolution.Acquired,
+                CreateActiveTask() with { ActivityId = 92, WorkflowUserId = 0, FlowId = 20, FlowActivityId = 39, FlowWorkflowUserId = 71 }));
+        harness.Tasks.Setup(value => value.CloseAsync(It.IsAny<WorkflowTaskLockResult>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(WorkflowTaskCloseResolution.Closed);
+        harness.Successor.Setup(value => value.CreateAsync(It.IsAny<long>(), It.IsAny<TrustedWorkflowSuccessorInstruction>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(778);
+        harness.Radicacion.Setup(value => value.UpdateIfRequiredAsync(It.IsAny<WorkflowAtomicTopology>(), It.IsAny<TrustedRadicacionStateTransition>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(WorkflowRadicacionUpdateResolution.NotRequired);
+        harness.Audit.Setup(value => value.CreateAsync(It.IsAny<TrustedWorkflowTerminationAudit>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(112);
+        harness.Idempotency.Setup(value => value.CompleteAsync(
+                It.IsAny<WorkflowIdempotencyReservation>(), It.IsAny<WorkflowPayloadHash>(), 901,
+                It.Is<CompleteWorkflowTaskResult>(result => result.SuccessorTaskId == 778),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+
+        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task CompleteAsync_RejectsLockedFlowWhenPersistedUsersContradict()
+    {
+        var harness = CreateReadyHarness(
+            connectors: [CreateFlowConnector()],
+            preparationOverride: CreateFlowPreparation());
+        harness.Idempotency.Setup(value => value.ReserveAsync(
+                It.IsAny<WorkflowIdempotencyKey>(), It.IsAny<WorkflowPayloadHash>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Proceed, 41, null));
+        harness.Tasks.Setup(value => value.LockActiveAsync(501, 901, It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTaskLockResult(
+                WorkflowTaskLockResolution.Acquired,
+                CreateActiveTask() with { ActivityId = 92, WorkflowUserId = 72, FlowId = 20, FlowActivityId = 39, FlowWorkflowUserId = 71 }));
+        harness.Session.Setup(value => value.RollbackAsync(CancellationToken.None)).Returns(Task.CompletedTask);
+
+        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.AccessDenied, result.Status);
+        harness.Successor.VerifyNoOtherCalls();
+        harness.Session.Verify(value => value.RollbackAsync(CancellationToken.None), Times.Once);
+    }
+
+    [Fact]
     public async Task CompleteAsync_RollsBackWhenTheTaskIsNoLongerActive()
     {
         var harness = CreateReadyHarness();
@@ -206,11 +262,12 @@ public sealed class CompleteWorkflowTaskServiceTests
         BeforeTransitionResult? beforeResult = null,
         IReadOnlyList<WorkflowEventCatalogEntry>? afterEvents = null,
         IReadOnlyList<WorkflowEventCatalogEntry>? compensableEvents = null,
-        IReadOnlyList<WorkflowOutboxIntent>? posteriorIntents = null)
+        IReadOnlyList<WorkflowOutboxIntent>? posteriorIntents = null,
+        TrustedWorkflowTerminationPreparation? preparationOverride = null)
     {
         var preparation = new Mock<IWorkflowTerminationPreparationResolver>(MockBehavior.Strict);
         preparation.Setup(value => value.ResolveAsync(It.IsAny<CompleteWorkflowTaskCommand>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(CreatePreparation(status));
+            .ReturnsAsync(preparationOverride ?? CreatePreparation(status));
         var connectorResolver = new Mock<ITransitionConnectorResolver>(MockBehavior.Strict);
         if (status == WorkflowTerminationPreparationStatus.Ready)
         {
@@ -328,8 +385,25 @@ public sealed class CompleteWorkflowTaskServiceTests
         null,
         new HashSet<string>(StringComparer.Ordinal));
 
+    private static TrustedWorkflowTerminationPreparation CreateFlowPreparation() => new(
+        WorkflowTerminationPreparationStatus.Ready,
+        "WF",
+        null,
+        false,
+        new TransitionResolutionContext(501, 71, 22, 92, 39, 20, null, "WF"),
+        0,
+        false,
+        new TrustedWorkflowSuccessorInstruction(22, 130, 91, 20, 177, 91, 0, 0, 0, 0),
+        null,
+        new HashSet<string>(StringComparer.Ordinal));
+
     private static ResolvedTransitionConnector CreateConnector() => new(
         44, 33, 44, 0, 0, null, null, 1, ConnectorSource.Ruta, true,
+        new ConnectorRuleSet(false, false, false, false, false, false, false, false,
+            new HashSet<string>(StringComparer.Ordinal), new Dictionary<string, string>()));
+
+    private static ResolvedTransitionConnector CreateFlowConnector() => new(
+        44, 92, 130, 39, 177, null, null, 1, ConnectorSource.Flujo, true,
         new ConnectorRuleSet(false, false, false, false, false, false, false, false,
             new HashSet<string>(StringComparer.Ordinal), new Dictionary<string, string>()));
 
