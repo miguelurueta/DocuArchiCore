@@ -2,12 +2,13 @@
   "change": "scrum-410-terminar-tarea-reponsable-radicador",
   "issueKey": "SCRUM-410",
   "status": "passed",
-  "commitSha": "91f86e7485beafc1ca0f23b8b9baf1e420d35b0a",
+  "commitSha": "c2e90449c0bf954ba043ce6170ff48e227ba12f4",
   "satelliteCommits": {
-    "MiApp.Services": "d70417ae540ae5a23a6a91c01ec57a05dfb68c55"
+    "MiApp.Services": "d70417ae540ae5a23a6a91c01ec57a05dfb68c55",
+    "MiApp.Repository": "0da160b7752eef6578b7fef007841430b136eb01"
   },
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-09-27T19:55:00Z",
+  "reviewedAtUtc": "2026-09-28T20:40:00Z",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
   "verdict": "approved_with_observations",
@@ -29,9 +30,9 @@
       "message": "La misma regla de usuario efectivo se revalida sobre WorkflowLockedActiveTask despues del lock transaccional."
     },
     {
-      "severity": "warning",
+      "severity": "info",
       "area": "e2e",
-      "message": "No existe cobertura E2E especifica para SCRUM-410; el inventario E2E reporta specificCoverageFound=false. Se requiere fixture real antes de cierre funcional completo."
+      "message": "Se ejecuto E2E viva mutante con task 677/melbaa para USUARIORESPONSABLE. La operacion backend completo la transicion y BD certifica sucesor activo 2592 con actividad 130, usuario workflow 153, flujo 20 y actividad de flujo 177. El runner reporto failed por falso negativo de conversion numerica ASCII/Number, corregido en el harness con dbNumber."
     },
     {
       "severity": "warning",
@@ -68,10 +69,25 @@
       "command": "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive",
       "status": "passed_with_warnings",
       "result": "Build PASS, ApiValidation PASS, Hygiene/Bootstrap/Guard/Doctor WARN"
+    },
+    {
+      "command": "dotnet test tests\\TramiteDiasVencimiento.Tests\\TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~WorkflowVirtualDestinationRepositoryTests|FullyQualifiedName~WorkflowTerminationPreparationResolverTests\" --no-restore",
+      "status": "passed",
+      "result": "13 passed, 0 failed"
+    },
+    {
+      "command": "Tools\\e2e-agent\\run-scrum378-real.ps1 -TaskId 677 -User melbaa -PromptPassword -UsuarioResponsableFlujo",
+      "status": "db_certified_harness_false_negative",
+      "result": "BD: estado 2530 cerrado; sucesor 2592 activo con actividad 130, usuario 153, flujo 20, actividad flujo 177; idempotencia COMPLETED."
+    },
+    {
+      "command": "node --check Tools\\e2e-agent\\test\\scrum378EventosConfigurablesWorkflow.live.e2e.test.js",
+      "status": "passed",
+      "result": "syntax ok"
     }
   ],
   "residualRisks": [
-    "E2E viva mutante para USUARIORESPONSABLE queda pendiente con fixture real.",
+    "No se repitio el runner mutante con status final passed porque task 677 ya fue consumida por la mutacion real y no existe otra candidata activa equivalente para melbaa.",
     "E2E viva para USUARIORESPONSABLERADICADOR queda pendiente si existe fixture.",
     "Observabilidad por fase no fue agregada en este corte."
   ]
