@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-379`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | extiende endpoint, contrato HTTP y composicion DI de Workflow/Terminar | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/231 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | corrige semantica publica de estado creado y resultado Final | pending | n/a | pending | todo |
-| MiApp.Services | yes | implementation_required | resuelve Final y coordina invariantes atomicas e idempotentes | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/178 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/298 | pending | in_review |
 | MiApp.Repository | yes | implementation_required | resuelve actividad final por ruta y persiste estado/auditoria/idempotencia/outbox | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | extiende TransitionOperation y elimina semantica interna de tarea sucesora | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/125 | pending | in_review |
 
 ## Operating Rule
 
