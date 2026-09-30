@@ -1,4 +1,5 @@
 using System.Data;
+using System.Diagnostics;
 using System.IO.Pipes;
 using Dapper;
 using Microsoft.Extensions.Configuration;
@@ -20,11 +21,14 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 [AttributeUsage(AttributeTargets.Method)]
 public sealed class DockerRequiredFactAttribute : FactAttribute
 {
+    private static readonly Lazy<bool> DockerAvailable = new(IsDockerDesktopLinuxDaemonAvailable);
+
     public DockerRequiredFactAttribute()
     {
-        if (!IsDockerDesktopLinuxDaemonAvailable())
+        if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SCRUM379_MYSQL_ADMIN_CONNECTION_STRING"))
+            && !DockerAvailable.Value)
         {
-            Skip = "Requiere MySQL Testcontainers/Docker: el daemon dockerDesktopLinuxEngine no está disponible en esta estación.";
+            Skip = "Requiere Testcontainers/Docker: el daemon dockerDesktopLinuxEngine no está disponible o no responde saludablemente.";
         }
     }
 
@@ -38,9 +42,32 @@ public sealed class DockerRequiredFactAttribute : FactAttribute
                 PipeDirection.InOut,
                 PipeOptions.Asynchronous);
             pipe.Connect(100);
-            return pipe.IsConnected;
+            if (!pipe.IsConnected)
+            {
+                return false;
+            }
+
+            using var process = Process.Start(new ProcessStartInfo
+            {
+                FileName = "docker",
+                Arguments = "version --format {{.Server.Version}}",
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            });
+            if (process is null || !process.WaitForExit(3000))
+            {
+                try { process?.Kill(entireProcessTree: true); } catch (InvalidOperationException) { }
+                return false;
+            }
+
+            return process.ExitCode == 0 && !string.IsNullOrWhiteSpace(process.StandardOutput.ReadToEnd());
         }
-        catch (IOException)
+        catch (Exception exception) when (exception is IOException
+            or UnauthorizedAccessException
+            or System.Security.SecurityException
+            or System.ComponentModel.Win32Exception)
         {
             return false;
         }
@@ -53,13 +80,11 @@ public sealed class DockerRequiredFactAttribute : FactAttribute
 
 /// <summary>
 /// Physical MySQL evidence for the transition stores. Every test gets an isolated
-/// Testcontainers instance with separate WF and DA schemas. This fixture never
-/// reads a configured application alias or a business database.
+/// Testcontainers instance or explicitly supplied admin connection, always with
+/// disposable WF and DA schemas. It never writes a business database.
 /// </summary>
 public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
 {
-    private const string WorkflowSchema = "scrum377_wf";
-    private const string RadicacionSchema = "scrum377_da";
     private const long OriginalTaskId = 9001;
     private const long OriginalStateId = 9101;
     private const long RadicacionStateId = 9201;
@@ -67,33 +92,45 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
     private const int TargetRadicacionState = 8;
 
     private MySqlContainer? _container;
+    private readonly string _workflowSchema = $"scrum379_wf_{Guid.NewGuid():N}";
+    private readonly string _radicacionSchema = $"scrum379_da_{Guid.NewGuid():N}";
+    private string? _adminConnectionString;
     private string _workflowConnectionString = string.Empty;
     private string _radicacionConnectionString = string.Empty;
 
     public async Task InitializeAsync()
     {
-        _container = new MySqlBuilder()
-            .WithImage("mysql:8.0")
-            .WithDatabase("scrum377_bootstrap")
-            .WithUsername("root")
-            .WithPassword("root")
-            .Build();
+        var suppliedAdmin = Environment.GetEnvironmentVariable("SCRUM379_MYSQL_ADMIN_CONNECTION_STRING");
+        MySqlConnectionStringBuilder bootstrap;
+        if (string.IsNullOrWhiteSpace(suppliedAdmin))
+        {
+            _container = new MySqlBuilder()
+                .WithImage("mysql:8.0")
+                .WithDatabase("scrum379_bootstrap")
+                .WithUsername("root")
+                .WithPassword("root")
+                .Build();
+            await _container.StartAsync();
+            bootstrap = new MySqlConnectionStringBuilder(_container.GetConnectionString());
+        }
+        else
+        {
+            bootstrap = new MySqlConnectionStringBuilder(suppliedAdmin) { Database = string.Empty };
+            _adminConnectionString = bootstrap.ConnectionString;
+        }
 
-        await _container.StartAsync();
-
-        var bootstrap = new MySqlConnectionStringBuilder(_container.GetConnectionString());
         await using (var connection = new MySqlConnection(bootstrap.ConnectionString))
         {
             await connection.OpenAsync();
-            await connection.ExecuteAsync($"CREATE DATABASE `{WorkflowSchema}`;");
-            await connection.ExecuteAsync($"CREATE DATABASE `{RadicacionSchema}`;");
+            await connection.ExecuteAsync($"CREATE DATABASE `{_workflowSchema}`;");
+            await connection.ExecuteAsync($"CREATE DATABASE `{_radicacionSchema}`;");
         }
 
         // Ambos aliases deben representar el mismo servidor/sesión física para
         // que el gate habilite la transacción atómica de una sola conexión;
         // las tablas siguen aisladas por los nombres de esquema cualificados.
-        _workflowConnectionString = WithDatabase(bootstrap, WorkflowSchema);
-        _radicacionConnectionString = WithDatabase(bootstrap, RadicacionSchema);
+        _workflowConnectionString = WithDatabase(bootstrap, _workflowSchema);
+        _radicacionConnectionString = WithDatabase(bootstrap, _radicacionSchema);
 
         await CreateWorkflowSchemaAsync();
         await CreateRadicacionSchemaAsync();
@@ -105,6 +142,15 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
         if (_container is not null)
         {
             await _container.DisposeAsync();
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(_adminConnectionString))
+        {
+            await using var connection = new MySqlConnection(_adminConnectionString);
+            await connection.OpenAsync();
+            await connection.ExecuteAsync($"DROP DATABASE IF EXISTS `{_workflowSchema}`;");
+            await connection.ExecuteAsync($"DROP DATABASE IF EXISTS `{_radicacionSchema}`;");
         }
     }
 
@@ -129,6 +175,24 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
     }
 
     [DockerRequiredFact]
+    public async Task ExecuteAsync_CommitAndReplay_PersistsOneFinalStateOnTheSameTask()
+    {
+        var result = await ExecuteFinalTransitionAsync("final-commit-replay-key");
+
+        Assert.Equal(OriginalTaskId, result.ClosedTaskId);
+        Assert.Equal(WorkflowTransitionOperation.Final, result.Operation);
+        Assert.Null(result.SuccessorTaskId);
+        Assert.NotNull(result.CreatedStateId);
+
+        var replay = await ReadReplayAsync(
+            "final-commit-replay-key", WorkflowTransitionOperation.Final);
+
+        Assert.Equal(WorkflowIdempotencyResolution.Replay, replay.Resolution);
+        Assert.Equal(result, replay.CanonicalResult);
+        await AssertCommittedTransitionAsync(result, finalActivityId: 99);
+    }
+
+    [DockerRequiredFact]
     public async Task ExecuteAsync_FailureAfterRadicacionUpdate_RollsBackWorkflowRadicacionAuditAndIdempotency()
     {
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
@@ -142,8 +206,11 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
         Assert.Equal(0, await workflowConnection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM estados_tarea_workflow WHERE id_Estado = @StateId AND FECHA_FIN IS NOT NULL;",
             new { StateId = OriginalStateId }));
-        Assert.Equal(0, await workflowConnection.ExecuteScalarAsync<int>(
-            "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea <> @TaskId;",
+        Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea = @TaskId;",
+            new { TaskId = OriginalTaskId }));
+        Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM estados_tarea_workflow WHERE Inicio_Tareas_Workflow_id_Tarea = @TaskId;",
             new { TaskId = OriginalTaskId }));
         Assert.Equal(0, await workflowConnection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM wf_log_workflow;"));
@@ -151,6 +218,38 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
             "SELECT COUNT(*) FROM workflow_terminaciones_idempotencia;"));
         Assert.Equal(OriginalRadicacionState, await radicacionConnection.ExecuteScalarAsync<int>(
             "SELECT estado FROM ra_rad_estados_modulo_radicacion WHERE id_estado_radicado = @StateId;",
+            new { StateId = RadicacionStateId }));
+    }
+
+    [DockerRequiredFact]
+    public async Task ExecuteAsync_FinalFailureAfterRadicacionUpdate_RollsBackStateAndKeepsTheSameTask()
+    {
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            ExecuteFinalTransitionAsync("final-rollback-key", failAfterRadicacionUpdate: true));
+
+        await using var workflowConnection = new MySqlConnection(_workflowConnectionString);
+        await workflowConnection.OpenAsync();
+        await using var radicacionConnection = new MySqlConnection(_radicacionConnectionString);
+        await radicacionConnection.OpenAsync();
+
+        Assert.Equal(0, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM estados_tarea_workflow WHERE id_Estado=@StateId AND FECHA_FIN IS NOT NULL;",
+            new { StateId = OriginalStateId }));
+        Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea=@TaskId;",
+            new { TaskId = OriginalTaskId }));
+        Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM estados_tarea_workflow WHERE Inicio_Tareas_Workflow_id_Tarea=@TaskId;",
+            new { TaskId = OriginalTaskId }));
+        Assert.Equal(0, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM estados_tarea_workflow WHERE Inicio_Tareas_Workflow_id_Tarea=@TaskId AND Id_Actividad=99;",
+            new { TaskId = OriginalTaskId }));
+        Assert.Equal(0, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM wf_log_workflow;"));
+        Assert.Equal(0, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM workflow_terminaciones_idempotencia;"));
+        Assert.Equal(OriginalRadicacionState, await radicacionConnection.ExecuteScalarAsync<int>(
+            "SELECT estado FROM ra_rad_estados_modulo_radicacion WHERE id_estado_radicado=@StateId;",
             new { StateId = RadicacionStateId }));
     }
 
@@ -167,13 +266,16 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
         var second = ExecuteNormalTransitionAsync("parallel-second-key");
 
         var firstResult = await first;
-        await Assert.ThrowsAsync<InvalidOperationException>(() => second);
+        await Assert.ThrowsAsync<WorkflowTransitionConcurrencyException>(() => second);
 
         await using var workflowConnection = new MySqlConnection(_workflowConnectionString);
         await workflowConnection.OpenAsync();
 
         Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
-            "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea <> @TaskId;",
+            "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea = @TaskId;",
+            new { TaskId = OriginalTaskId }));
+        Assert.Equal(2, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM estados_tarea_workflow WHERE Inicio_Tareas_Workflow_id_Tarea = @TaskId;",
             new { TaskId = OriginalTaskId }));
         Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM workflow_terminaciones_idempotencia WHERE estado = 'COMPLETED';"));
@@ -181,11 +283,49 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
             "SELECT id_tarea_sucesora FROM workflow_terminaciones_idempotencia WHERE estado = 'COMPLETED';"));
     }
 
+    [DockerRequiredFact]
+    public async Task ExecuteAsync_ParallelFinalDistinctKeys_LeavesOneFinalState()
+    {
+        var firstLockAcquired = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var first = ExecuteFinalTransitionAsync(
+            "final-parallel-first", firstLockAcquired, TimeSpan.FromMilliseconds(250));
+
+        await firstLockAcquired.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        var second = ExecuteFinalTransitionAsync("final-parallel-second");
+
+        var winner = await first;
+        await Assert.ThrowsAsync<WorkflowTransitionConcurrencyException>(() => second);
+
+        await using var connection = new MySqlConnection(_workflowConnectionString);
+        await connection.OpenAsync();
+        Assert.Equal(1, await connection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea=@TaskId;",
+            new { TaskId = OriginalTaskId }));
+        Assert.Equal(1, await connection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM estados_tarea_workflow WHERE Inicio_Tareas_Workflow_id_Tarea=@TaskId AND Id_Actividad=99;",
+            new { TaskId = OriginalTaskId }));
+        Assert.Equal(winner.CreatedStateId, await connection.ExecuteScalarAsync<long>(
+            "SELECT id_tarea_sucesora FROM workflow_terminaciones_idempotencia WHERE estado='COMPLETED';"));
+    }
+
+    private Task<CompleteWorkflowTaskResult> ExecuteFinalTransitionAsync(
+        string clientRequestId,
+        TaskCompletionSource? firstLockAcquired = null,
+        TimeSpan? delayAfterLock = null,
+        bool failAfterRadicacionUpdate = false) =>
+        ExecuteNormalTransitionAsync(
+            clientRequestId,
+            firstLockAcquired,
+            delayAfterLock,
+            failAfterRadicacionUpdate,
+            WorkflowTransitionOperation.Final);
+
     private async Task<CompleteWorkflowTaskResult> ExecuteNormalTransitionAsync(
         string clientRequestId,
         TaskCompletionSource? firstLockAcquired = null,
         TimeSpan? delayAfterLock = null,
-        bool failAfterRadicacionUpdate = false)
+        bool failAfterRadicacionUpdate = false,
+        WorkflowTransitionOperation operation = WorkflowTransitionOperation.Normal)
     {
         var topology = await ResolveTopologyAsync();
         var dialect = new MySqlWorkflowDatabaseDialect();
@@ -197,7 +337,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
         var successors = new WorkflowSuccessorTaskRepository(new DapperCrudWorkflowSuccessorTaskStore(crud, dialect));
         var radicacion = new WorkflowRadicacionTransitionRepository(new DapperCrudWorkflowRadicacionTransitionStore(crud, dialect));
         var audit = new WorkflowTerminationAuditRepository(new DapperCrudWorkflowTerminationAuditStore(crud, dialect));
-        var key = CreateIdempotencyKey(clientRequestId);
+        var key = CreateIdempotencyKey(clientRequestId, operation);
         var payloadHash = CreatePayloadHash();
 
         return await CreateUnitOfWork().ExecuteAsync(
@@ -233,21 +373,21 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                     throw new InvalidOperationException("The active task did not close exactly once.");
                 }
 
-                var successorTaskId = await successors.CreateAsync(
-                    OriginalTaskId,
-                    new TrustedWorkflowSuccessorInstruction(
-                        RouteId: 41,
-                        ActivityId: 51,
-                        WorkflowUserId: 61,
-                        FlowId: 0,
-                        FlowActivityId: 0,
-                        FlowWorkflowUserId: 0,
-                        RecoveryState: 0,
-                        RadicacionActivityState: 0,
-                        StatePriority: 0,
-                        DataExtensionId: 0),
-                    scope,
-                    cancellationToken);
+                var createdStateId = operation == WorkflowTransitionOperation.Final
+                    ? await successors.CreateStateAsync(
+                        OriginalTaskId,
+                        new TrustedWorkflowStateInstruction(41, 99, null, 0, 0, 0, 0, 0, 0, 0)
+                        {
+                            Operation = WorkflowTransitionOperation.Final
+                        },
+                        scope,
+                        cancellationToken)
+                    : await successors.CreateAsync(
+                        OriginalTaskId,
+                        new TrustedWorkflowSuccessorInstruction(
+                            41, 51, 61, 0, 0, 0, 0, 0, 0, 0),
+                        scope,
+                        cancellationToken);
 
                 var radicacionResolution = await radicacion.UpdateIfRequiredAsync(
                     topology,
@@ -270,17 +410,22 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                         WorkflowUserId: 61,
                         WorkflowTaskId: OriginalTaskId,
                         ClosedStateId: lockedTask.Task.StateId,
-                        SuccessorTaskId: successorTaskId,
-                        RadicacionUpdated: radicacionResolution == WorkflowRadicacionUpdateResolution.Updated),
+                        SuccessorTaskId: operation == WorkflowTransitionOperation.Normal ? createdStateId : null,
+                        RadicacionUpdated: radicacionResolution == WorkflowRadicacionUpdateResolution.Updated,
+                        CreatedStateId: createdStateId,
+                        Operation: operation),
                     scope,
                     cancellationToken);
 
-                var result = new CompleteWorkflowTaskResult(
-                    OriginalTaskId,
-                    successorTaskId,
-                    RadicacionUpdated: radicacionResolution == WorkflowRadicacionUpdateResolution.Updated,
-                    WorkflowTransitionConsistencyMode.AtomicRequired,
-                    auditLogId);
+                var result = operation == WorkflowTransitionOperation.Final
+                    ? CompleteWorkflowTaskResult.Final(
+                        OriginalTaskId, createdStateId,
+                        radicacionResolution == WorkflowRadicacionUpdateResolution.Updated,
+                        WorkflowTransitionConsistencyMode.AtomicRequired, auditLogId)
+                    : new CompleteWorkflowTaskResult(
+                        OriginalTaskId, createdStateId,
+                        radicacionResolution == WorkflowRadicacionUpdateResolution.Updated,
+                        WorkflowTransitionConsistencyMode.AtomicRequired, auditLogId);
 
                 await idempotency.CompleteAsync(
                     reservation,
@@ -295,7 +440,9 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
             CancellationToken.None);
     }
 
-    private async Task<WorkflowIdempotencyReservation> ReadReplayAsync(string clientRequestId)
+    private async Task<WorkflowIdempotencyReservation> ReadReplayAsync(
+        string clientRequestId,
+        WorkflowTransitionOperation operation = WorkflowTransitionOperation.Normal)
     {
         var topology = await ResolveTopologyAsync();
         var dialect = new MySqlWorkflowDatabaseDialect();
@@ -306,7 +453,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
         return await CreateUnitOfWork().ExecuteAsync(
             topology,
             (scope, cancellationToken) => repository.ReserveAsync(
-                CreateIdempotencyKey(clientRequestId),
+                CreateIdempotencyKey(clientRequestId, operation),
                 CreatePayloadHash(),
                 scope,
                 cancellationToken),
@@ -342,7 +489,9 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
             new MySqlWorkflowTransactionSessionFactory(
                 new DisposableMySqlConnectionFactory(_workflowConnectionString)));
 
-    private async Task AssertCommittedTransitionAsync(CompleteWorkflowTaskResult result)
+    private async Task AssertCommittedTransitionAsync(
+        CompleteWorkflowTaskResult result,
+        int finalActivityId = 0)
     {
         await using var workflowConnection = new MySqlConnection(_workflowConnectionString);
         await workflowConnection.OpenAsync();
@@ -353,8 +502,17 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
             "SELECT COUNT(*) FROM estados_tarea_workflow WHERE id_Estado = @StateId AND FECHA_FIN IS NOT NULL;",
             new { StateId = OriginalStateId }));
         Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
-            "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea <> @TaskId;",
+            "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea = @TaskId;",
             new { TaskId = OriginalTaskId }));
+        Assert.Equal(2, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM estados_tarea_workflow WHERE Inicio_Tareas_Workflow_id_Tarea = @TaskId;",
+            new { TaskId = OriginalTaskId }));
+        if (finalActivityId > 0)
+        {
+            Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
+                "SELECT COUNT(*) FROM estados_tarea_workflow WHERE Inicio_Tareas_Workflow_id_Tarea=@TaskId AND Id_Actividad=@ActivityId AND Id_Usuario IS NULL;",
+                new { TaskId = OriginalTaskId, ActivityId = finalActivityId }));
+        }
         Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM wf_log_workflow;"));
         Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
@@ -362,7 +520,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
         Assert.Equal(TargetRadicacionState, await radicacionConnection.ExecuteScalarAsync<int>(
             "SELECT estado FROM ra_rad_estados_modulo_radicacion WHERE id_estado_radicado = @StateId;",
             new { StateId = RadicacionStateId }));
-        Assert.Equal(result.SuccessorTaskId, await workflowConnection.ExecuteScalarAsync<long>(
+        Assert.Equal(result.CreatedStateId, await workflowConnection.ExecuteScalarAsync<long>(
             "SELECT id_tarea_sucesora FROM workflow_terminaciones_idempotencia WHERE estado = 'COMPLETED';"));
     }
 
@@ -385,7 +543,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                 Inicio_Tareas_Workflow_id_Tarea BIGINT NOT NULL,
                 Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta INT NOT NULL,
                 Id_Actividad INT NOT NULL,
-                Id_Usuario INT NOT NULL,
+                Id_Usuario INT NULL,
                 ID_FLUJO_TRABAJO INT NOT NULL,
                 ID_ACTIVIDAD_FLUJO_TRABAJO INT NOT NULL,
                 ID_USUARIO_WORKFLOW_FLUJO_TRABAJO INT NOT NULL,
@@ -394,6 +552,8 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                 FECHA_INICIO DATETIME NOT NULL,
                 FECHA_SELECCION DATETIME NULL,
                 FECHA_FIN DATETIME NULL,
+                Duracion_Seleccion_Fin BIGINT NULL,
+                TOTAL_DURACION_ACTIVIDAD BIGINT NULL,
                 ESTADO_PRIORIDAD INT NOT NULL,
                 ESTADO_TAREA INT NOT NULL,
                 PRIMARY KEY (id_Estado),
@@ -429,7 +589,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                 id_log_workflow BIGINT NULL,
                 radicacion_actualizada TINYINT NULL,
                 codigo_resultado VARCHAR(128) NULL,
-                resultado_canonico JSON NULL,
+                resultado_canonico LONGTEXT NULL,
                 fecha_creacion DATETIME NOT NULL,
                 fecha_actualizacion DATETIME NOT NULL,
                 fecha_expiracion DATETIME NOT NULL,
@@ -503,8 +663,10 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
         return builder.ConnectionString;
     }
 
-    private static WorkflowIdempotencyKey CreateIdempotencyKey(string clientRequestId) =>
-        new(OriginalTaskId, 61, WorkflowTransitionOperation.Normal, clientRequestId);
+    private static WorkflowIdempotencyKey CreateIdempotencyKey(
+        string clientRequestId,
+        WorkflowTransitionOperation operation = WorkflowTransitionOperation.Normal) =>
+        new(OriginalTaskId, 61, operation, clientRequestId);
 
     private static WorkflowPayloadHash CreatePayloadHash() =>
         new("3C2D1E0F4A5B6C7D8E9F00112233445566778899AABBCCDDEEFF001122334455");

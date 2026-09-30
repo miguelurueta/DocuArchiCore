@@ -16,6 +16,8 @@ public sealed class WorkflowTerminationErrorResponseFactoryTests
     [InlineData(CompleteWorkflowTaskServiceStatus.RuleValidationFailed, "WORKFLOW_RULE_VALIDATION_FAILED", 422)]
     [InlineData(CompleteWorkflowTaskServiceStatus.PreparationUnavailable, "WORKFLOW_TERMINATION_PREPARATION_UNAVAILABLE", 503)]
     [InlineData(CompleteWorkflowTaskServiceStatus.EventConfigurationInvalid, "WORKFLOW_EVENT_CONFIGURATION_INVALID", 422)]
+    [InlineData(CompleteWorkflowTaskServiceStatus.FinalActivityMissing, "WORKFLOW_FINAL_ACTIVITY_MISSING", 422)]
+    [InlineData(CompleteWorkflowTaskServiceStatus.FinalActivityAmbiguous, "WORKFLOW_FINAL_ACTIVITY_AMBIGUOUS", 422)]
     [InlineData(CompleteWorkflowTaskServiceStatus.UnexpectedFailure, "WORKFLOW_TRANSACTION_UNEXPECTED_ERROR", 500)]
     public void Create_UsesStableSanitizedDescriptors(
         CompleteWorkflowTaskServiceStatus status,

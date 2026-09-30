@@ -19,6 +19,7 @@ public sealed class WorkflowTerminationAuditRepositoryTests
                     && audit.WorkflowTaskId == 501
                     && audit.ClosedStateId == 901
                     && audit.SuccessorTaskId == 777
+                    && audit.EffectiveCreatedStateId == 777
                     && audit.RadicacionUpdated),
                 It.IsAny<WorkflowTransitionScope>(),
                 It.IsAny<CancellationToken>()))
@@ -80,6 +81,35 @@ public sealed class WorkflowTerminationAuditRepositoryTests
 
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
             repository.CreateAsync(CreateAudit(), CreateCommittedScope(), CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task CreateAsync_AcceptsFinalStateWithoutSuccessorTask()
+    {
+        var store = new Mock<IWorkflowTerminationAuditStore>(MockBehavior.Strict);
+        store.Setup(value => value.InsertAsync(
+                It.Is<TrustedWorkflowTerminationAudit>(audit =>
+                    audit.Operation == WorkflowTransitionOperation.Final
+                    && audit.SuccessorTaskId == null
+                    && audit.EffectiveCreatedStateId == 779),
+                It.IsAny<WorkflowTransitionScope>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(112L);
+        var repository = new WorkflowTerminationAuditRepository(store.Object);
+
+        var auditLogId = await repository.CreateAsync(
+            new TrustedWorkflowTerminationAudit(
+                WorkflowUserId: 71,
+                WorkflowTaskId: 501,
+                ClosedStateId: 901,
+                SuccessorTaskId: null,
+                RadicacionUpdated: true,
+                CreatedStateId: 779,
+                Operation: WorkflowTransitionOperation.Final),
+            CreateCommittedScope(),
+            CancellationToken.None);
+
+        Assert.Equal(112, auditLogId);
     }
 
     private static TrustedWorkflowTerminationAudit CreateAudit() => new(

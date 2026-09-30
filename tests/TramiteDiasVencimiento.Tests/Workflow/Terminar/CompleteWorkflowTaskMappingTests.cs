@@ -39,9 +39,33 @@ public sealed class CompleteWorkflowTaskMappingTests
         Assert.Equal(hash, command.PayloadHash);
         Assert.Equal(501, response.IdTareaCerrada);
         Assert.Equal(777, response.IdTareaSucesora);
+        Assert.Equal(777, response.IdEstadoCreado);
         Assert.True(response.RadicacionActualizada);
         Assert.Equal(WorkflowTransitionConsistencyDto.AtomicRequired, response.ModoConsistencia);
         Assert.Equal(111, response.IdAuditoria);
+        Assert.Equal("Normal", response.Tipo);
+    }
+
+    [Fact]
+    public void Profile_MapsFinalStateWithoutSuccessorTaskAlias()
+    {
+        var mapper = new MapperConfiguration(
+            options => options.AddProfile<AutoMapperProfile>(),
+            NullLoggerFactory.Instance).CreateMapper();
+        var result = CompleteWorkflowTaskResult.Final(
+            closedTaskId: 501,
+            finalStateId: 778,
+            radicacionUpdated: true,
+            consistencyMode: WorkflowTransitionConsistencyMode.AtomicRequired,
+            auditLogId: 112);
+
+        var response = mapper.Map<CompleteWorkflowTaskResponseDto>(result);
+
+        Assert.Equal(501, response.IdTareaCerrada);
+        Assert.Equal(778, response.IdEstadoCreado);
+        Assert.Null(response.IdTareaSucesora);
+        Assert.Equal(112, response.IdAuditoria);
+        Assert.Equal("Final", response.Tipo);
     }
 
     [Fact]

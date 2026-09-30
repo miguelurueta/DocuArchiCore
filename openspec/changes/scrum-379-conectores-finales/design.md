@@ -32,11 +32,92 @@ Prompt 05 — Conectores finales, idempotencia y auditoría CONTEXTO Los dos mot
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-379-conectores-finales.
 
+## Approved Decisions
+
+### D-01 — Final es un resultado explicito de la transicion
+
+`WorkflowTransitionOperation.Final` es un resultado ejecutable distinto de
+`Normal`. No se infiere por ausencia de destino, por nombre de actividad, por
+un script `FINALIZAR` ni por falta de conectores salientes.
+
+### D-02 — La marca final pertenece a la actividad de la ruta
+
+La fuente canonica es `listado_actividades_workflow.actividad_final = 1`,
+restringida por la ruta persistida de la tarea. Debe existir exactamente una
+actividad final para esa ruta. Cero coincidencias o mas de una coincidencia son
+errores de configuracion controlados y no producen mutaciones.
+
+El campo `wf_registro_actividaes_flujos_trabajo.ACTIVIDAD_FINAL` observado en
+el legado no participa en la resolucion operativa: el codigo viejo lo carga y
+lo copia, pero no consulta `ACTIVIDAD_FINAL = 1`. No se adopta como segunda
+fuente implicita en este cambio.
+
+### D-03 — Final conserva la identidad de la tarea
+
+Una transicion Final cierra exactamente el estado activo actual de
+`ESTADOS_TAREA_WORKFLOW` e inserta el estado final usando el mismo
+`INICIO_TAREAS_WORKFLOW_ID_TAREA`. No inserta una nueva fila de tarea y no
+existe una "tarea sucesora".
+
+El identificador generado por la insercion es un identificador de estado. En
+el dominio se denominara `CreatedStateId` o `FinalStateId`, segun el contexto;
+no se modelara internamente como `SuccessorTaskId`. La politica de
+compatibilidad del nombre JSON historico se resolvera explicitamente antes de
+modificar el contrato publico.
+
+### D-04 — El conector final debe apuntar a la actividad final resuelta
+
+El servidor vuelve a resolver la ruta, la actividad final y el conector desde
+datos persistidos. Un conector se ejecuta como Final solamente cuando su
+actividad destino coincide con la unica actividad final de la ruta. El cliente
+no declara el tipo Final ni envia la actividad terminal.
+
+### D-05 — Consistencia, idempotencia y evidencia forman una unidad
+
+El cierre del estado actual, la insercion del estado final de la misma tarea,
+la actualizacion DA configurada, la auditoria append-only, el resultado
+idempotente y el intent de outbox se confirman o revierten en la misma unidad
+de trabajo elegible. Un reintento confirmado recupera el mismo resultado y la
+concurrencia no puede crear un segundo estado final logico.
+
+### D-06 — Reapertura y marcadores alternativos quedan fuera de alcance
+
+La reapertura es una operacion administrativa independiente. Este cambio no
+interpreta `ACTIVIDAD_FINAL` del registro interno de flujo, nombres de
+actividad, scripts legacy ni ausencia de conectores como marcadores
+alternativos de finalizacion.
+
+### D-07 — Compatibilidad aditiva sin regresion contractual
+
+El request y la ruta HTTP existentes no cambian. El response agrega
+`idEstadoCreado` como nombre canonico y conserva `idTareaSucesora` como alias
+de compatibilidad: para `Normal` mantiene el valor historico y para `Final` es
+`null`. Los modelos internos usan `CreatedStateId`; no se elimina de forma
+abrupta ningun miembro publico consumido entre assemblies.
+
+Las columnas fisicas heredadas como `id_tarea_sucesora` se conservan en este
+cambio para no exigir una migracion destructiva; el adaptador de persistencia
+documenta que almacenan un identificador de estado. Los payloads de eventos
+mantienen `successorTaskId` para consumidores existentes y pueden agregar
+`createdStateId` de forma aditiva. Contract tests deben fijar ambas reglas.
+
+## Legacy Evidence
+
+- `Class_Listado_Actividades_workflow.Solicita_actividad_workflow_final`
+  consulta `listado_actividades_workflow.actividad_final = 1`, aunque el legado
+  omite el filtro de ruta y toma la primera fila.
+- `ClassWorkflow.Terminar_Tarea_Workflow_Bacth` cierra el estado vigente e
+  inserta otro `ESTADOS_TAREA_WORKFLOW` con el mismo id de tarea.
+- `ClassWorkflow.EnviaTareaFInalWorflowArchivaRespuesta` conserva la misma
+  identidad de tarea al ubicarla en la actividad final.
+- La implementacion nueva conserva esa identidad, corrige la ambiguedad por
+  ruta y hace atomica la evidencia que el legado confirmaba por separado.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -49,12 +130,23 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore, despues de que los PR de Models, DTOs,
+Repository, Services y API esten disponibles y validados.
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | Contratos de operacion y estado creado compilan |
+| 2 | MiApp.DTOs | implementation | repo_build | none | Contrato JSON y compatibilidad aprobada compilan |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | Resolucion por ruta y persistencia parametrizada pasan pruebas focales |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Models + MiApp.Repository | Invariantes Normal/Final, idempotencia y eventos pasan pruebas focales |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs + MiApp.Models + MiApp.Repository + MiApp.Services | Endpoint, errores y DI pasan pruebas contractuales |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | all previous | OpenSpec estricto, documentacion, pruebas focales, reconstruccion completa y revision arquitectonica aprobadas |
+
+`DocuArchiCore.Abstractions` y `DocuArchiCore.Web` permanecen como
+`no_code_change`. La secuencia es compatible: cada contrato se publica antes
+de sus consumidores y `DocuArchiCore` conserva la reconstruccion integral como
+gate final.

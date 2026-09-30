@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MiApp.Models.Models.Workflow.Terminar;
 using Xunit;
 
@@ -34,7 +35,6 @@ public sealed class WorkflowEventModelsTests
     [InlineData(WorkflowEventApprovalState.Disabled, true, false, WorkflowEventPhase.AfterTransition)]
     [InlineData(WorkflowEventApprovalState.Approved, false, false, WorkflowEventPhase.AfterTransition)]
     [InlineData(WorkflowEventApprovalState.Approved, true, true, WorkflowEventPhase.AfterTransition)]
-    [InlineData(WorkflowEventApprovalState.Approved, true, false, WorkflowEventPhase.BeforeFinalization)]
     public void CatalogEntry_BlocksUnsafeOrNotApprovedEntries(
         WorkflowEventApprovalState approvalState,
         bool featureFlagEnabled,
@@ -104,4 +104,58 @@ public sealed class WorkflowEventModelsTests
         Assert.DoesNotContain("password", intent.PayloadJson, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("connection", intent.PayloadJson, StringComparison.OrdinalIgnoreCase);
     }
+
+    [Fact]
+    public void CatalogEntry_AllowsApprovedFinalizationPhase()
+    {
+        var entry = new WorkflowEventCatalogEntry(
+            "BeforeFinalization", 1, WorkflowEventPhase.BeforeFinalization,
+            WorkflowEventApprovalState.Approved, "handler", "workflow",
+            new HashSet<WorkflowEventCapability> { WorkflowEventCapability.Validation },
+            true, false, null);
+
+        Assert.True(entry.IsApprovedExecutable);
+        Assert.True(entry.Allows(WorkflowEventCapability.Validation));
+    }
+
+    [Fact]
+    public void EventContext_SerializesCreatedStateAdditivelyForNormalAndFinal()
+    {
+        var normal = CreateContext(
+            WorkflowTransitionOperation.Normal,
+            successorTaskId: 102,
+            createdStateId: 102);
+        var final = CreateContext(
+            WorkflowTransitionOperation.Final,
+            successorTaskId: null,
+            createdStateId: 205);
+        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+
+        using var normalJson = JsonDocument.Parse(JsonSerializer.Serialize(normal, options));
+        using var finalJson = JsonDocument.Parse(JsonSerializer.Serialize(final, options));
+
+        Assert.Equal(102, normalJson.RootElement.GetProperty("successorTaskId").GetInt64());
+        Assert.Equal(102, normalJson.RootElement.GetProperty("createdStateId").GetInt64());
+        Assert.Equal(JsonValueKind.Null, finalJson.RootElement.GetProperty("successorTaskId").ValueKind);
+        Assert.Equal(205, finalJson.RootElement.GetProperty("createdStateId").GetInt64());
+    }
+
+    private static WorkflowEventContext CreateContext(
+        WorkflowTransitionOperation operation,
+        long? successorTaskId,
+        long createdStateId) =>
+        new(
+            TransitionId: 9001,
+            TaskId: 101,
+            SuccessorTaskId: successorTaskId,
+            ConnectorId: 19,
+            WorkflowUserId: 27,
+            WorkflowAlias: "WF",
+            RadicacionAlias: "DA",
+            IdempotencyKey: new WorkflowIdempotencyKey(101, 27, operation, "req-123"),
+            RequestId: "req-123",
+            ContractVersion: 1)
+        {
+            CreatedStateId = createdStateId
+        };
 }

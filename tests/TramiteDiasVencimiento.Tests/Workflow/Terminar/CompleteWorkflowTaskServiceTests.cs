@@ -45,6 +45,272 @@ public sealed class CompleteWorkflowTaskServiceTests
     }
 
     [Fact]
+    public async Task CompleteAsync_CommitsFinalStateOnTheSameTaskWithoutSuccessorTask()
+    {
+        var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReserveAsync(
+                It.Is<WorkflowIdempotencyKey>(key => key.Operation == WorkflowTransitionOperation.Final),
+                It.IsAny<WorkflowPayloadHash>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Proceed, 42, null));
+        harness.Tasks.Setup(value => value.LockActiveAsync(501, 901, It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTaskLockResult(WorkflowTaskLockResolution.Acquired, CreateActiveTask()));
+        harness.Tasks.Setup(value => value.CloseAsync(It.IsAny<WorkflowTaskLockResult>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(WorkflowTaskCloseResolution.Closed);
+        harness.Successor.Setup(value => value.CreateStateAsync(
+                501,
+                It.Is<TrustedWorkflowStateInstruction>(instruction =>
+                    instruction.Operation == WorkflowTransitionOperation.Final
+                    && instruction.RouteId == 22
+                    && instruction.ActivityId == 44),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(779);
+        harness.Radicacion.Setup(value => value.UpdateIfRequiredAsync(It.IsAny<WorkflowAtomicTopology>(), It.IsAny<TrustedRadicacionStateTransition>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(WorkflowRadicacionUpdateResolution.NotRequired);
+        harness.Audit.Setup(value => value.CreateAsync(
+                It.Is<TrustedWorkflowTerminationAudit>(audit =>
+                    audit.Operation == WorkflowTransitionOperation.Final
+                    && audit.WorkflowTaskId == 501
+                    && audit.SuccessorTaskId == null
+                    && audit.CreatedStateId == 779),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(113);
+        harness.Idempotency.Setup(value => value.CompleteAsync(
+                It.IsAny<WorkflowIdempotencyReservation>(), It.IsAny<WorkflowPayloadHash>(), 901,
+                It.Is<CompleteWorkflowTaskResult>(result =>
+                    result.Operation == WorkflowTransitionOperation.Final
+                    && result.ClosedTaskId == 501
+                    && result.SuccessorTaskId == null
+                    && result.CreatedStateId == 779
+                    && result.AuditLogId == 113),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+
+        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
+        Assert.Equal(WorkflowTransitionOperation.Final, result.Result!.Operation);
+        Assert.Equal(501, result.Result.ClosedTaskId);
+        Assert.Null(result.Result.SuccessorTaskId);
+        Assert.Equal(779, result.Result.CreatedStateId);
+        harness.Successor.Verify(value => value.CreateAsync(
+            It.IsAny<long>(), It.IsAny<TrustedWorkflowSuccessorInstruction>(),
+            It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()), Times.Never);
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task CompleteAsync_ReplaysCommittedFinalWhenTaskIsNoLongerActive()
+    {
+        var canonical = CompleteWorkflowTaskResult.Final(
+            501, 779, false, WorkflowTransitionConsistencyMode.AtomicRequired, 113);
+        var harness = CreateReadyHarness(status: WorkflowTerminationPreparationStatus.TaskNotFoundOrInactive);
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReplayAsync(
+                It.Is<WorkflowIdempotencyKey>(key => key.Operation == WorkflowTransitionOperation.Normal),
+                It.IsAny<WorkflowPayloadHash>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Proceed, null, null));
+        harness.Idempotency.Setup(value => value.ReplayAsync(
+                It.Is<WorkflowIdempotencyKey>(key => key.Operation == WorkflowTransitionOperation.Final),
+                It.IsAny<WorkflowPayloadHash>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Replay, 42, canonical));
+
+        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Replayed, result.Status);
+        Assert.Equal(WorkflowTransitionOperation.Final, result.Result!.Operation);
+        Assert.Null(result.Result.SuccessorTaskId);
+        Assert.Equal(779, result.Result.CreatedStateId);
+        harness.Tasks.VerifyNoOtherCalls();
+        harness.Successor.VerifyNoOtherCalls();
+        harness.Audit.VerifyNoOtherCalls();
+        harness.Outbox.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task CompleteAsync_FinalIdempotencyConflict_DoesNotTouchTaskOrCreateState()
+    {
+        var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReserveAsync(
+                It.Is<WorkflowIdempotencyKey>(key => key.Operation == WorkflowTransitionOperation.Final),
+                It.IsAny<WorkflowPayloadHash>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Conflict, 42, null));
+
+        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.IdempotencyConflict, result.Status);
+        harness.Tasks.VerifyNoOtherCalls();
+        harness.Successor.VerifyNoOtherCalls();
+        harness.Radicacion.VerifyNoOtherCalls();
+        harness.Audit.VerifyNoOtherCalls();
+        harness.Outbox.VerifyNoOtherCalls();
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task CompleteAsync_RollsBackFinalWhenAuditFailsAfterStateCreation()
+    {
+        var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
+        harness.Session.Setup(value => value.RollbackAsync(CancellationToken.None)).Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReserveAsync(
+                It.IsAny<WorkflowIdempotencyKey>(), It.IsAny<WorkflowPayloadHash>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Proceed, 42, null));
+        harness.Tasks.Setup(value => value.LockActiveAsync(501, 901, It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTaskLockResult(WorkflowTaskLockResolution.Acquired, CreateActiveTask()));
+        harness.Tasks.Setup(value => value.CloseAsync(It.IsAny<WorkflowTaskLockResult>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(WorkflowTaskCloseResolution.Closed);
+        harness.Successor.Setup(value => value.CreateStateAsync(
+                501, It.IsAny<TrustedWorkflowStateInstruction>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(779);
+        harness.Radicacion.Setup(value => value.UpdateIfRequiredAsync(
+                It.IsAny<WorkflowAtomicTopology>(), It.IsAny<TrustedRadicacionStateTransition>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(WorkflowRadicacionUpdateResolution.NotRequired);
+        harness.Audit.Setup(value => value.CreateAsync(
+                It.IsAny<TrustedWorkflowTerminationAudit>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new InvalidOperationException("induced audit failure"));
+
+        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.UnexpectedFailure, result.Status);
+        harness.Session.Verify(value => value.RollbackAsync(CancellationToken.None), Times.Once);
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
+        harness.Outbox.VerifyNoOtherCalls();
+        harness.Idempotency.Verify(value => value.CompleteAsync(
+            It.IsAny<WorkflowIdempotencyReservation>(), It.IsAny<WorkflowPayloadHash>(), It.IsAny<long>(),
+            It.IsAny<CompleteWorkflowTaskResult>(), It.IsAny<WorkflowTransitionScope>(),
+            It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CompleteAsync_ProviderConcurrencyFailure_ReturnsControlledConflictAndRollsBack()
+    {
+        var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
+        harness.Session.Setup(value => value.RollbackAsync(CancellationToken.None)).Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReserveAsync(
+                It.IsAny<WorkflowIdempotencyKey>(), It.IsAny<WorkflowPayloadHash>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Proceed, 42, null));
+        harness.Tasks.Setup(value => value.LockActiveAsync(
+                501, 901, It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new WorkflowTransitionConcurrencyException(
+                new InvalidOperationException("provider detail")));
+
+        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.ConcurrencyConflict, result.Status);
+        harness.Session.Verify(value => value.RollbackAsync(CancellationToken.None), Times.Once);
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
+        harness.Successor.VerifyNoOtherCalls();
+        harness.Audit.VerifyNoOtherCalls();
+        harness.Outbox.VerifyNoOtherCalls();
+    }
+
+    [Theory]
+    [InlineData(FinalFailureStage.IdempotencyReserve)]
+    [InlineData(FinalFailureStage.TaskLock)]
+    [InlineData(FinalFailureStage.TaskClose)]
+    [InlineData(FinalFailureStage.StateCreate)]
+    [InlineData(FinalFailureStage.Radicacion)]
+    [InlineData(FinalFailureStage.Audit)]
+    [InlineData(FinalFailureStage.Outbox)]
+    [InlineData(FinalFailureStage.IdempotencyComplete)]
+    public async Task CompleteAsync_FinalFailureAtEachAtomicStage_RollsBackWithoutCommit(
+        FinalFailureStage failureStage)
+    {
+        var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
+        harness.Session.Setup(value => value.RollbackAsync(CancellationToken.None)).Returns(Task.CompletedTask);
+        ConfigureSuccessfulFinalTransaction(harness);
+
+        switch (failureStage)
+        {
+            case FinalFailureStage.IdempotencyReserve:
+                harness.Idempotency.Setup(value => value.ReserveAsync(
+                        It.IsAny<WorkflowIdempotencyKey>(), It.IsAny<WorkflowPayloadHash>(),
+                        It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+                    .ThrowsAsync(new InvalidOperationException("induced reserve failure"));
+                break;
+            case FinalFailureStage.TaskLock:
+                harness.Tasks.Setup(value => value.LockActiveAsync(
+                        501, 901, It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+                    .ReturnsAsync(new WorkflowTaskLockResult(WorkflowTaskLockResolution.TokenConflict, null));
+                break;
+            case FinalFailureStage.TaskClose:
+                harness.Tasks.Setup(value => value.CloseAsync(
+                        It.IsAny<WorkflowTaskLockResult>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+                    .ReturnsAsync(WorkflowTaskCloseResolution.ConcurrencyConflict);
+                break;
+            case FinalFailureStage.StateCreate:
+                harness.Successor.Setup(value => value.CreateStateAsync(
+                        501, It.IsAny<TrustedWorkflowStateInstruction>(),
+                        It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+                    .ThrowsAsync(new InvalidOperationException("induced state failure"));
+                break;
+            case FinalFailureStage.Radicacion:
+                harness.Radicacion.Setup(value => value.UpdateIfRequiredAsync(
+                        It.IsAny<WorkflowAtomicTopology>(), It.IsAny<TrustedRadicacionStateTransition>(),
+                        It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+                    .ThrowsAsync(new InvalidOperationException("induced DA failure"));
+                break;
+            case FinalFailureStage.Audit:
+                harness.Audit.Setup(value => value.CreateAsync(
+                        It.IsAny<TrustedWorkflowTerminationAudit>(),
+                        It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+                    .ThrowsAsync(new InvalidOperationException("induced audit failure"));
+                break;
+            case FinalFailureStage.Outbox:
+                harness.Outbox.Setup(value => value.PersistAsync(
+                        It.IsAny<IReadOnlyList<WorkflowOutboxIntent>>(),
+                        It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+                    .ThrowsAsync(new InvalidOperationException("induced outbox failure"));
+                break;
+            case FinalFailureStage.IdempotencyComplete:
+                harness.Idempotency.Setup(value => value.CompleteAsync(
+                        It.IsAny<WorkflowIdempotencyReservation>(), It.IsAny<WorkflowPayloadHash>(),
+                        It.IsAny<long>(), It.IsAny<CompleteWorkflowTaskResult>(),
+                        It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+                    .ThrowsAsync(new InvalidOperationException("induced completion failure"));
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(failureStage));
+        }
+
+        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Contains(result.Status,
+            new[] { CompleteWorkflowTaskServiceStatus.UnexpectedFailure, CompleteWorkflowTaskServiceStatus.ConcurrencyConflict });
+        harness.Session.Verify(value => value.RollbackAsync(CancellationToken.None), Times.Once);
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CompleteAsync_FinalVetoOccursBeforeOpeningTransaction()
+    {
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateFinalPreparation(),
+            beforeResult: BeforeTransitionResult.Veto(new WorkflowEventViolation(
+                "WORKFLOW_BEFORE_FINALIZATION_VETOED",
+                "La finalización fue rechazada por una regla configurada.")));
+
+        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.RuleValidationFailed, result.Status);
+        Assert.Contains(result.RuleViolations,
+            violation => violation.Code == "WORKFLOW_BEFORE_FINALIZATION_VETOED");
+        harness.SessionFactory.Verify(value => value.OpenAsync(
+            It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+        harness.Idempotency.VerifyNoOtherCalls();
+        harness.Tasks.VerifyNoOtherCalls();
+        harness.Successor.VerifyNoOtherCalls();
+        harness.Audit.VerifyNoOtherCalls();
+        harness.Outbox.VerifyNoOtherCalls();
+    }
+
+    [Fact]
     public async Task CompleteAsync_UsesFlowWorkflowUserAsEffectiveLockedOwner()
     {
         var harness = CreateReadyHarness(
@@ -265,9 +531,10 @@ public sealed class CompleteWorkflowTaskServiceTests
         IReadOnlyList<WorkflowOutboxIntent>? posteriorIntents = null,
         TrustedWorkflowTerminationPreparation? preparationOverride = null)
     {
+        var effectivePreparation = preparationOverride ?? CreatePreparation(status);
         var preparation = new Mock<IWorkflowTerminationPreparationResolver>(MockBehavior.Strict);
         preparation.Setup(value => value.ResolveAsync(It.IsAny<CompleteWorkflowTaskCommand>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(preparationOverride ?? CreatePreparation(status));
+            .ReturnsAsync(effectivePreparation);
         var connectorResolver = new Mock<ITransitionConnectorResolver>(MockBehavior.Strict);
         if (status == WorkflowTerminationPreparationStatus.Ready)
         {
@@ -275,14 +542,17 @@ public sealed class CompleteWorkflowTaskServiceTests
                 .ReturnsAsync(connectors ?? [CreateConnector()]);
         }
         var rules = new Mock<ITransitionRuleValidator>(MockBehavior.Strict);
-        if (status == WorkflowTerminationPreparationStatus.Ready && (connectors ?? [CreateConnector()]).Count > 0)
+        if (status == WorkflowTerminationPreparationStatus.Ready
+            && (connectors ?? [CreateConnector()]).Count > 0)
         {
             rules.Setup(value => value.ValidateAsync(
                     It.IsAny<ResolvedTransitionConnector>(), It.IsAny<IReadOnlySet<string>>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(new ConnectorRuleValidationResult(CreateConnector(), true, [], [], []));
         }
         var topology = new Mock<IWorkflowAtomicTopologyGate>(MockBehavior.Strict);
-        if (status == WorkflowTerminationPreparationStatus.Ready && (connectors ?? [CreateConnector()]).Count > 0)
+        if ((status == WorkflowTerminationPreparationStatus.Ready
+                || status == WorkflowTerminationPreparationStatus.TaskNotFoundOrInactive)
+            && (connectors ?? [CreateConnector()]).Count > 0)
         {
             topology.Setup(value => value.ResolveAsync(It.IsAny<TrustedWorkflowTopologyRequest>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(topologyResult ?? new WorkflowTopologyGateResult(true, WorkflowTopologyFailure.None, CreateTopology()));
@@ -302,9 +572,15 @@ public sealed class CompleteWorkflowTaskServiceTests
             && effectiveConnectors.Count > 0
             && effectiveTopology.IsEligible)
         {
+            var beforePhase = effectivePreparation.Operation == WorkflowTransitionOperation.Final
+                ? WorkflowEventPhase.BeforeFinalization
+                : WorkflowEventPhase.BeforeTransition;
+            var afterPhase = effectivePreparation.Operation == WorkflowTransitionOperation.Final
+                ? WorkflowEventPhase.AfterFinalization
+                : WorkflowEventPhase.AfterTransition;
             eventCatalog.Setup(value => value.ResolveAsync(
                     It.IsAny<WorkflowEventContext>(),
-                    WorkflowEventPhase.BeforeTransition,
+                    beforePhase,
                     WorkflowEventCapability.Validation,
                     It.IsAny<CancellationToken>()))
                 .ReturnsAsync(WorkflowEventCatalogResolution.Success([]));
@@ -315,7 +591,7 @@ public sealed class CompleteWorkflowTaskServiceTests
                 .ReturnsAsync(beforeResult ?? BeforeTransitionResult.Allow());
             eventCatalog.Setup(value => value.ResolveAsync(
                     It.IsAny<WorkflowEventContext>(),
-                    WorkflowEventPhase.AfterTransition,
+                    afterPhase,
                     WorkflowEventCapability.Integration,
                     It.IsAny<CancellationToken>()))
                 .ReturnsAsync(WorkflowEventCatalogResolution.Success(afterEvents ?? []));
@@ -373,6 +649,49 @@ public sealed class CompleteWorkflowTaskServiceTests
             new WorkflowPayloadHash(new string('a', 64)));
     }
 
+    private static void ConfigureSuccessfulFinalTransaction(Harness harness)
+    {
+        harness.Idempotency.Setup(value => value.ReserveAsync(
+                It.IsAny<WorkflowIdempotencyKey>(), It.IsAny<WorkflowPayloadHash>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Proceed, 42, null));
+        harness.Tasks.Setup(value => value.LockActiveAsync(
+                501, 901, It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTaskLockResult(WorkflowTaskLockResolution.Acquired, CreateActiveTask()));
+        harness.Tasks.Setup(value => value.CloseAsync(
+                It.IsAny<WorkflowTaskLockResult>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(WorkflowTaskCloseResolution.Closed);
+        harness.Successor.Setup(value => value.CreateStateAsync(
+                501, It.IsAny<TrustedWorkflowStateInstruction>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(779);
+        harness.Radicacion.Setup(value => value.UpdateIfRequiredAsync(
+                It.IsAny<WorkflowAtomicTopology>(), It.IsAny<TrustedRadicacionStateTransition>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(WorkflowRadicacionUpdateResolution.NotRequired);
+        harness.Audit.Setup(value => value.CreateAsync(
+                It.IsAny<TrustedWorkflowTerminationAudit>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(113);
+        harness.Idempotency.Setup(value => value.CompleteAsync(
+                It.IsAny<WorkflowIdempotencyReservation>(), It.IsAny<WorkflowPayloadHash>(),
+                901, It.IsAny<CompleteWorkflowTaskResult>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+    }
+
+    public enum FinalFailureStage
+    {
+        IdempotencyReserve,
+        TaskLock,
+        TaskClose,
+        StateCreate,
+        Radicacion,
+        Audit,
+        Outbox,
+        IdempotencyComplete
+    }
+
     private static TrustedWorkflowTerminationPreparation CreatePreparation(WorkflowTerminationPreparationStatus status) => new(
         status,
         "WF",
@@ -396,6 +715,26 @@ public sealed class CompleteWorkflowTaskServiceTests
         new TrustedWorkflowSuccessorInstruction(22, 130, 91, 20, 177, 91, 0, 0, 0, 0),
         null,
         new HashSet<string>(StringComparer.Ordinal));
+
+    private static TrustedWorkflowTerminationPreparation CreateFinalPreparation() => new(
+        WorkflowTerminationPreparationStatus.Ready,
+        "WF",
+        null,
+        false,
+        new TransitionResolutionContext(501, 71, 22, 33, 0, 0, null, "WF"),
+        0,
+        false,
+        null,
+        null,
+        new HashSet<string>(StringComparer.Ordinal))
+    {
+        Operation = WorkflowTransitionOperation.Final,
+        StateInstruction = new TrustedWorkflowStateInstruction(
+            22, 44, null, 0, 0, 0, 0, 0, 0, 0)
+        {
+            Operation = WorkflowTransitionOperation.Final
+        }
+    };
 
     private static ResolvedTransitionConnector CreateConnector() => new(
         44, 33, 44, 0, 0, null, null, 1, ConnectorSource.Ruta, true,

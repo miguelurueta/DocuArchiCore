@@ -14,7 +14,7 @@ public sealed class WorkflowSuccessorTaskRepositoryTests
         var store = new Mock<IWorkflowSuccessorTaskStore>(MockBehavior.Strict);
         store.Setup(value => value.InsertActiveStateAsync(
                 501L,
-                It.Is<TrustedWorkflowSuccessorInstruction>(value => value.RouteId == 22 && value.ActivityId == 33),
+                It.Is<TrustedWorkflowStateInstruction>(value => value.RouteId == 22 && value.ActivityId == 33),
                 It.IsAny<WorkflowTransitionScope>(),
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(777L);
@@ -25,7 +25,7 @@ public sealed class WorkflowSuccessorTaskRepositoryTests
         Assert.Equal(777L, successorTaskId);
         store.Verify(value => value.InsertActiveStateAsync(
             501L,
-            It.IsAny<TrustedWorkflowSuccessorInstruction>(),
+            It.IsAny<TrustedWorkflowStateInstruction>(),
             It.IsAny<WorkflowTransitionScope>(),
             It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -36,7 +36,7 @@ public sealed class WorkflowSuccessorTaskRepositoryTests
         var store = new Mock<IWorkflowSuccessorTaskStore>(MockBehavior.Strict);
         store.Setup(value => value.InsertActiveStateAsync(
                 It.IsAny<long>(),
-                It.IsAny<TrustedWorkflowSuccessorInstruction>(),
+                It.IsAny<TrustedWorkflowStateInstruction>(),
                 It.IsAny<WorkflowTransitionScope>(),
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(0L);
@@ -53,7 +53,7 @@ public sealed class WorkflowSuccessorTaskRepositoryTests
         var store = new Mock<IWorkflowSuccessorTaskStore>(MockBehavior.Strict);
         store.Setup(value => value.InsertActiveStateAsync(
                 501L,
-                It.Is<TrustedWorkflowSuccessorInstruction>(value =>
+                It.Is<TrustedWorkflowStateInstruction>(value =>
                     value.WorkflowUserId == null && value.WorkflowGroupId == 18),
                 It.IsAny<WorkflowTransitionScope>(),
                 It.IsAny<CancellationToken>()))
@@ -63,6 +63,56 @@ public sealed class WorkflowSuccessorTaskRepositoryTests
         var successorTaskId = await repository.CreateAsync(501, instruction, CreateScope(), CancellationToken.None);
 
         Assert.Equal(778L, successorTaskId);
+    }
+
+    [Fact]
+    public async Task CreateStateAsync_ReturnsCreatedStateForTheSameWorkflowTask()
+    {
+        var store = new Mock<IWorkflowSuccessorTaskStore>(MockBehavior.Strict);
+        store.Setup(value => value.InsertActiveStateAsync(
+                501L,
+                It.Is<TrustedWorkflowStateInstruction>(instruction =>
+                    instruction.RouteId == 22 && instruction.ActivityId == 33),
+                It.IsAny<WorkflowTransitionScope>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(779L);
+        IWorkflowStateRepository repository = new WorkflowSuccessorTaskRepository(store.Object);
+
+        var createdStateId = await repository.CreateStateAsync(
+            501,
+            CreateInstruction().ToStateInstruction(),
+            CreateScope(),
+            CancellationToken.None);
+
+        Assert.Equal(779L, createdStateId);
+    }
+
+    [Fact]
+    public async Task CreateStateAsync_AllowsUnassignedFinalStateForTheSameWorkflowTask()
+    {
+        var store = new Mock<IWorkflowSuccessorTaskStore>(MockBehavior.Strict);
+        store.Setup(value => value.InsertActiveStateAsync(
+                501L,
+                It.Is<TrustedWorkflowStateInstruction>(instruction =>
+                    instruction.Operation == WorkflowTransitionOperation.Final
+                    && instruction.RouteId == 22
+                    && instruction.ActivityId == 44
+                    && instruction.WorkflowUserId == null
+                    && instruction.WorkflowGroupId == null),
+                It.IsAny<WorkflowTransitionScope>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(780L);
+        IWorkflowStateRepository repository = new WorkflowSuccessorTaskRepository(store.Object);
+        var instruction = new TrustedWorkflowStateInstruction(
+            22, 44, null, 0, 0, 0, 0, 0, 0, 0)
+        {
+            Operation = WorkflowTransitionOperation.Final
+        };
+
+        var createdStateId = await repository.CreateStateAsync(
+            501, instruction, CreateScope(), CancellationToken.None);
+
+        Assert.Equal(780L, createdStateId);
     }
 
     [Theory]
