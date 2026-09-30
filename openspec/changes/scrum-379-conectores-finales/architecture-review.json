@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-379-conectores-finales",
+  "issueKey": "SCRUM-379",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-09-30T16:03:19.8991507Z",
+  "reviewedBy": "Codex",
+  "commitSha": "2183fdf4ad43d3aa20083192b1f6beffd7778e76",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "command": "npm.cmd --prefix Tools/e2e-agent run e2e:scrum379",
+    "result": "passed; HTTP 200; tipo Final; idTareaSucesora null; one task row before and after; states 1 to 2 on the same task; replay stable; exact fixture cleanup verified",
+    "fixture": "isolated technical task cloned from compatible trusted metadata; original business task was not modified"
+  },
+  "scope": {
+    "endpoint": "POST /api/workflow/tareas/{idTarea}/terminaciones",
+    "repositories": [
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchiCore"
+    ],
+    "satelliteHeads": {
+      "DocuArchi.Api": "7db674a5aceea56128dc3732e050f509a329aeb3",
+      "MiApp.DTOs": "c2346dfd70a02940ea4eb8aa41ddef69721aaadc",
+      "MiApp.Models": "5509333ea6ffa856f60d5fab71427d6028c331fc",
+      "MiApp.Repository": "5ab260446d1ba8a770862b6d9d54ba29d3438a21",
+      "MiApp.Services": "9c91ad3ae481132ca436387ea28dc7fe0469f336"
+    },
+    "integration": {
+      "coordinatorImplementationHead": "2183fdf4ad43d3aa20083192b1f6beffd7778e76",
+      "state": "reviewed",
+      "reason": "The implementation, tests, live E2E and documentation were reviewed before the evidence-only commit."
+    }
+  },
+  "evidence": [
+    {
+      "check": "openspec.cmd validate scrum-379-conectores-finales --strict",
+      "result": "passed"
+    },
+    {
+      "check": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- SCRUM-379",
+      "result": "passed"
+    },
+    {
+      "check": "git diff --check in all six impacted repositories",
+      "result": "passed; no whitespace errors"
+    },
+    {
+      "check": "dotnet test Workflow.Terminar",
+      "result": "passed; 195 passed, 0 failed, 8 environment skips, 203 total"
+    },
+    {
+      "check": "physical MySQL integration suite",
+      "result": "passed; 6 passed, 0 failed; Normal and Final commit, replay, rollback and distinct-key concurrency"
+    },
+    {
+      "check": "CompleteWorkflowTaskServiceTests",
+      "result": "passed; 26 passed, including provider concurrency translation to a sanitized conflict"
+    },
+    {
+      "check": "multi-repository builds and final solution build",
+      "result": "passed; zero compilation errors"
+    },
+    {
+      "check": "static layer, persistence and security review",
+      "result": "passed; canonical component paths, modular DI, parameterized persistence, no SQL in API/services, no raw exception message in the HTTP response, and no successor task creation for Final"
+    }
+  ],
+  "findings": [],
+  "advisories": [
+    {
+      "code": "SQLSERVER_ENVIRONMENT_SKIP",
+      "message": "The SQL Server physical suite remains reproducibly skipped because a healthy accessible Docker daemon is unavailable; its parity fixture compiles and is guarded by an environment-aware attribute."
+    },
+    {
+      "code": "DEPENDENCY_AND_NULLABILITY_WARNINGS",
+      "message": "Existing repository nullability warnings and the existing Microsoft.OpenApi 2.3.0 vulnerability advisory remain outside SCRUM-379 scope; no warning was suppressed."
+    }
+  ]
+}
