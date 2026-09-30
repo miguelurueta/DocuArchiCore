@@ -6,7 +6,7 @@
     "flowRunId":  "c099ca1cf8a24f34854080413ea74ff1",
     "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-09-29T13:15:55.7546840Z",
-    "updatedAtUtc":  "2026-09-30T21:54:54Z",
+    "updatedAtUtc":  "2026-09-30T22:13:05Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -23,16 +23,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/231",
                                  "number":  231,
-                                 "state":  "pr_created"
+                                 "state":  "ready_to_merge"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "36742204479",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-09-30T22:13:05Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -40,7 +40,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ready_to_merge"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -183,7 +183,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/298",
                                  "number":  298,
-                                 "state":  "ready_to_merge"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -195,12 +195,12 @@
                                          "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "6d98f7f4a7cb87ff224ead37f1bd06c9cb86de6f",
+                                    "mergedAtUtc":  "2026-09-30T22:08:41Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ready_to_merge"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Repository",
