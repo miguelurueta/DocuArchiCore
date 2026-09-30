@@ -6,7 +6,7 @@
     "flowRunId":  "c099ca1cf8a24f34854080413ea74ff1",
     "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-09-29T13:15:55.7546840Z",
-    "updatedAtUtc":  "2026-09-30T22:26:30Z",
+    "updatedAtUtc":  "2026-09-30T22:54:41Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -56,26 +56,26 @@
                                     ],
                       "branch":  "scrum-379-conectores-finales",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/641",
+                                 "number":  641,
+                                 "state":  "ready_to_merge"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "36787692466",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-09-30T22:54:41Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "ready_to_merge"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
