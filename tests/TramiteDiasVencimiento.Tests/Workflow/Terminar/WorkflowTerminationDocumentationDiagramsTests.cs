@@ -1,223 +1,239 @@
 using System.Reflection;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using DocuArchi.Api.Controllers.Workflow.Terminar;
-using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.DTOs.DTOs.Workflow.Terminar;
 using MiApp.Models.Models.Workflow.Terminar;
 using MiApp.Repository.Repositorio.Workflow.Terminar;
 using MiApp.Services.Service.Workflow.Terminar;
-using Microsoft.AspNetCore.Mvc;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
 public sealed class WorkflowTerminationDocumentationDiagramsTests
 {
-    private static readonly string[] RequiredDiagrams =
-    [
-        "01-Casos-De-Uso.md",
-        "02-Secuencia.md",
-        "03-Estados.md",
-        "04-Clases.md"
-    ];
+    private static readonly string DocumentationRoot = FindDocumentationRoot();
+    private static readonly NullabilityInfoContext Nullability = new();
 
     [Fact]
-    public void Scrum378_Diagrams_Exist_HavePlantUmlBlocks_AndReferenceRealCode()
+    public void Required_diagrams_exist_and_have_valid_supported_mermaid_syntax()
     {
-        ForceLoadReferencedAssemblies();
-
-        var root = FindRepositoryRoot();
-        var diagramDirectory = Path.Combine(
-            root,
-            "Docs",
-            "Workflow",
-            "Terminar",
-            "Core",
-            "SCRUM-378-eventos-configurables",
-            "Diagramas");
-
-        var failures = new List<string>();
-        foreach (var fileName in RequiredDiagrams)
+        var contract = LoadContract();
+        Assert.Equal(6, contract.RequiredDiagrams.Length);
+        foreach (var relativePath in contract.RequiredDiagrams)
         {
-            var path = Path.Combine(diagramDirectory, fileName);
-            if (!File.Exists(path))
-            {
-                failures.Add($"{fileName}: required diagram file is missing.");
-                continue;
-            }
-
-            var text = File.ReadAllText(path);
-            ValidatePlantUmlBlocks(fileName, text, failures);
-            ValidateCodeReferences(fileName, text, failures);
+            var path = Path.Combine(DocumentationRoot, relativePath);
+            Assert.True(File.Exists(path), $"{relativePath}: diagrama requerido ausente");
+            ValidateMermaid(relativePath, File.ReadAllText(path));
         }
-
-        Assert.True(failures.Count == 0, string.Join(Environment.NewLine, failures));
     }
 
-    private static void ValidatePlantUmlBlocks(string fileName, string text, List<string> failures)
+    [Fact]
+    public void Required_documents_and_traced_source_files_exist()
     {
-        var blocks = Regex.Matches(
-            text,
-            "```plantuml\\s*(?<body>.*?)```",
-            RegexOptions.Singleline | RegexOptions.CultureInvariant);
+        var contract = LoadContract();
+        Assert.NotEmpty(contract.RequiredDocuments);
+        Assert.NotEmpty(contract.SourceFiles);
+        foreach (var relativePath in contract.RequiredDocuments)
+            Assert.True(File.Exists(Path.Combine(DocumentationRoot, relativePath)), $"{relativePath}: documento requerido ausente");
 
-        if (blocks.Count == 0)
+        var coordinatorRoot = FindCoordinatorRoot();
+        var workspaceRoot = Directory.GetParent(coordinatorRoot)?.FullName
+            ?? throw new DirectoryNotFoundException("No se encontró la raíz multi-repositorio");
+        foreach (var source in contract.SourceFiles)
         {
-            failures.Add($"{fileName}: no plantuml block found.");
-            return;
+            var repositoryRoot = source.Repository == "DocuArchiCore" ? coordinatorRoot : Path.Combine(workspaceRoot, source.Repository);
+            var fullRepositoryRoot = Path.GetFullPath(repositoryRoot) + Path.DirectorySeparatorChar;
+            var path = Path.GetFullPath(Path.Combine(repositoryRoot, source.Path));
+            Assert.True(path.StartsWith(fullRepositoryRoot, StringComparison.OrdinalIgnoreCase), $"{source.Repository}/{source.Path}: ruta fuera del repositorio");
+            Assert.True(File.Exists(path), $"{source.Repository}/{source.Path}: archivo fuente trazado ausente");
         }
+    }
 
-        for (var index = 0; index < blocks.Count; index++)
+    [Fact]
+    public void Code_references_resolve_to_compiled_types_members_and_exact_overloads()
+    {
+        var assemblies = new Dictionary<string, Assembly>(StringComparer.Ordinal)
         {
-            var body = blocks[index].Groups["body"].Value;
-            if (!Regex.IsMatch(body, "^\\s*@startuml\\s*$", RegexOptions.Multiline))
+            ["DocuArchi.Api"] = typeof(WorkflowTaskTerminationsController).Assembly,
+            ["MiApp.Services"] = typeof(CompleteWorkflowTaskService).Assembly,
+            ["MiApp.Repository"] = typeof(WorkflowSuccessorTaskRepository).Assembly,
+            ["MiApp.Models"] = typeof(CompleteWorkflowTaskCommand).Assembly,
+            ["MiApp.DTOs"] = typeof(CompleteWorkflowTaskRequestDto).Assembly
+        };
+        var contract = LoadContract();
+        foreach (var symbol in contract.CodeSymbols)
+        {
+            Assert.Contains(symbol.Diagram, contract.RequiredDiagrams);
+            Assert.True(assemblies.TryGetValue(symbol.Assembly, out var assembly), $"{symbol.Diagram}: ensamblado no permitido: {symbol.Assembly}");
+            var owner = assembly!.GetType(symbol.Type, throwOnError: false);
+            Assert.True(owner is not null, $"{symbol.Diagram}: tipo inexistente: {symbol.Type}");
+            if (!string.IsNullOrWhiteSpace(symbol.Method)) ValidateMethod(symbol, owner!);
+            foreach (var property in symbol.Properties ?? [])
             {
-                failures.Add($"{fileName}: plantuml block {index + 1} is missing @startuml.");
-            }
-
-            if (!Regex.IsMatch(body, "^\\s*@enduml\\s*$", RegexOptions.Multiline))
-            {
-                failures.Add($"{fileName}: plantuml block {index + 1} is missing @enduml.");
-            }
-
-            var altCount = Regex.Matches(body, "^\\s*alt\\b", RegexOptions.Multiline).Count;
-            var endCount = Regex.Matches(body, "^\\s*end\\s*$", RegexOptions.Multiline).Count;
-            if (endCount < altCount)
-            {
-                failures.Add($"{fileName}: plantuml block {index + 1} has {altCount} alt blocks but only {endCount} end statements.");
+                var reflected = owner!.GetProperty(property.Key, BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static);
+                Assert.True(reflected is not null, $"{symbol.Diagram}: propiedad inexistente: {symbol.Type}.{property.Key}");
+                Assert.Equal(property.Value, Display(reflected!.PropertyType, Nullability.Create(reflected)));
             }
         }
     }
 
-    private static void ValidateCodeReferences(string fileName, string text, List<string> failures)
+    [Fact]
+    public void Every_code_label_and_signature_marker_is_declared_in_the_contract()
     {
-        var rows = text
-            .Split(["\r\n", "\n"], StringSplitOptions.None)
-            .Where(line => line.TrimStart().StartsWith("| CODE |", StringComparison.Ordinal))
-            .ToArray();
-
-        if (rows.Length == 0)
+        var contract = LoadContract();
+        var names = contract.CodeSymbols.Select(symbol => symbol.Type.Split('.').Last()).ToHashSet(StringComparer.Ordinal);
+        foreach (var diagram in contract.RequiredDiagrams)
         {
-            failures.Add($"{fileName}: no CODE reference rows found.");
-            return;
+            var text = File.ReadAllText(Path.Combine(DocumentationRoot, diagram));
+            foreach (Match match in Regex.Matches(text, @"CODE:\s*([A-Za-z_][A-Za-z0-9_]*)"))
+                Assert.Contains(match.Groups[1].Value, names);
         }
-
-        foreach (var row in rows)
+        foreach (var symbol in contract.CodeSymbols.Where(symbol => !string.IsNullOrWhiteSpace(symbol.Method)))
         {
-            var columns = row.Split('|').Select(value => value.Trim()).ToArray();
-            if (columns.Length < 7)
-            {
-                failures.Add($"{fileName}: invalid CODE row shape: {row}");
-                continue;
-            }
-
-            var typeName = columns[3];
-            var methodName = columns[4];
-            var parameters = columns[5];
-            var returnType = columns[6];
-            var type = ResolveType(typeName);
-            if (type is null)
-            {
-                failures.Add($"{fileName}: type not found: {typeName}");
-                continue;
-            }
-
-            if (methodName.Equals("No aplica", StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-
-            var expectedParameters = SplitParameters(parameters);
-            var matches = type
-                .GetMethods(BindingFlags.Instance | BindingFlags.Public)
-                .Where(method => method.Name == methodName)
-                .Select(method => new
-                {
-                    Method = method,
-                    Parameters = method.GetParameters().Select(parameter => FormatType(parameter.ParameterType)).ToArray(),
-                    ReturnType = FormatType(method.ReturnType)
-                })
-                .Where(candidate => candidate.Parameters.SequenceEqual(expectedParameters)
-                    && candidate.ReturnType == returnType)
-                .ToArray();
-
-            if (matches.Length != 1)
-            {
-                var available = string.Join(
-                    "; ",
-                    type.GetMethods(BindingFlags.Instance | BindingFlags.Public)
-                        .Where(method => method.Name == methodName)
-                        .Select(method => $"{method.Name}({string.Join(";", method.GetParameters().Select(parameter => FormatType(parameter.ParameterType)))}) : {FormatType(method.ReturnType)}"));
-
-                failures.Add(
-                    $"{fileName}: method signature not found or ambiguous: {typeName}.{methodName}({parameters}) : {returnType}. Available: {available}");
-            }
+            var text = File.ReadAllText(Path.Combine(DocumentationRoot, symbol.Diagram));
+            var marker = $"CODE-REF: {symbol.Type}.{symbol.Method}({string.Join(",", symbol.Parameters ?? [])}) : {symbol.Return}";
+            Assert.Contains(marker, text, StringComparison.Ordinal);
         }
     }
 
-    private static string[] SplitParameters(string parameters) =>
-        parameters.Equals("No aplica", StringComparison.OrdinalIgnoreCase)
-            ? []
-            : parameters.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-
-    private static Type? ResolveType(string fullName) =>
-        AppDomain.CurrentDomain
-            .GetAssemblies()
-            .Select(assembly => assembly.GetType(fullName, throwOnError: false, ignoreCase: false))
-            .FirstOrDefault(type => type is not null);
-
-    private static string FormatType(Type type)
+    private static void ValidateMethod(CodeSymbol symbol, Type owner)
     {
-        if (type.IsGenericParameter)
-        {
-            return type.Name;
-        }
-
-        if (type.IsArray)
-        {
-            return $"{FormatType(type.GetElementType()!)}[]";
-        }
-
-        if (!type.IsGenericType)
-        {
-            return type.FullName ?? type.Name;
-        }
-
-        var name = type.GetGenericTypeDefinition().FullName ?? type.Name;
-        var tickIndex = name.IndexOf('`', StringComparison.Ordinal);
-        if (tickIndex >= 0)
-        {
-            name = name[..tickIndex];
-        }
-
-        return $"{name}<{string.Join(",", type.GetGenericArguments().Select(FormatType))}>";
+        var candidates = owner.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static)
+            .Where(method => method.Name == symbol.Method).ToArray();
+        var matches = candidates.Where(method => method.GetParameters()
+            .Select(parameter => Display(parameter.ParameterType, Nullability.Create(parameter)))
+            .SequenceEqual(symbol.Parameters ?? [], StringComparer.Ordinal)).ToArray();
+        Assert.True(matches.Length == 1,
+            $"{symbol.Diagram}: firma inexistente o ambigua: {symbol.Type}.{symbol.Method}({string.Join(", ", symbol.Parameters ?? [])}); candidatas: {string.Join(" | ", candidates.Select(Signature))}");
+        Assert.Equal(symbol.Return, Display(matches[0].ReturnType, Nullability.Create(matches[0].ReturnParameter)));
     }
 
-    private static string FindRepositoryRoot()
+    private static void ValidateMermaid(string file, string text)
     {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (directory is not null)
+        Assert.Equal(0, Regex.Matches(text, "```").Count % 2);
+        var blocks = Regex.Matches(text, "```mermaid\\s*\\r?\\n(?<body>[\\s\\S]*?)```", RegexOptions.IgnoreCase);
+        Assert.True(blocks.Count > 0, $"{file}: no contiene un bloque Mermaid cerrado");
+        foreach (Match block in blocks)
         {
-            if (Directory.Exists(Path.Combine(directory.FullName, "Docs"))
-                && File.Exists(Path.Combine(directory.FullName, "tests", "TramiteDiasVencimiento.Tests", "TramiteDiasVencimiento.Tests.csproj")))
-            {
-                return directory.FullName;
-            }
-
-            directory = directory.Parent;
+            var lines = block.Groups["body"].Value.Split('\n').Select(line => line.Trim())
+                .Where(line => line.Length > 0 && !line.StartsWith("%%", StringComparison.Ordinal)).ToArray();
+            Assert.NotEmpty(lines);
+            Assert.Contains(lines[0], new[] { "flowchart LR", "flowchart TD", "sequenceDiagram", "stateDiagram-v2", "classDiagram" });
+            if (lines[0] == "sequenceDiagram") ValidateSequence(file, lines.Skip(1));
+            if (lines[0] == "classDiagram") ValidateClasses(file, lines.Skip(1));
+            if (lines[0].StartsWith("flowchart ", StringComparison.Ordinal)) ValidateFlow(file, lines.Skip(1));
+            if (lines[0] == "stateDiagram-v2") ValidateStates(file, lines.Skip(1));
         }
-
-        throw new DirectoryNotFoundException("Could not locate DocuArchiCore repository root.");
     }
 
-    private static void ForceLoadReferencedAssemblies()
+    private static void ValidateSequence(string file, IEnumerable<string> lines)
     {
-        _ = typeof(WorkflowTaskTerminationsController).Assembly;
-        _ = typeof(CompleteWorkflowTaskRequestDto).Assembly;
-        _ = typeof(AppResponses<>).Assembly;
-        _ = typeof(CompleteWorkflowTaskCommand).Assembly;
-        _ = typeof(IWorkflowTaskTransitionRepository).Assembly;
-        _ = typeof(ICompleteWorkflowTaskService).Assembly;
-        _ = typeof(ActionResult<>).Assembly;
+        var participants = new HashSet<string>(StringComparer.Ordinal);
+        var depth = 0;
+        foreach (var line in lines)
+        {
+            var declaration = Regex.Match(line, @"^(?:actor|participant)\s+(\w+)(?:\s+as\s+.+)?$");
+            if (declaration.Success) { Assert.True(participants.Add(declaration.Groups[1].Value), $"{file}: participante duplicado"); continue; }
+            if (line.StartsWith("alt ") || line.StartsWith("opt ") || line.StartsWith("loop ")) { depth++; continue; }
+            if (line.StartsWith("else ")) { Assert.True(depth > 0, $"{file}: else sin bloque"); continue; }
+            if (line == "end") { Assert.True(--depth >= 0, $"{file}: end sin bloque"); continue; }
+            if (line.StartsWith("Note ", StringComparison.Ordinal)) continue;
+            var message = Regex.Match(line, @"^(\w+)(?:--?>>|--?x)(\w+):\s*.+$");
+            Assert.True(message.Success, $"{file}: sintaxis de secuencia no reconocida: {line}");
+            Assert.Contains(message.Groups[1].Value, participants);
+            Assert.Contains(message.Groups[2].Value, participants);
+        }
+        Assert.Equal(0, depth);
+    }
+
+    private static void ValidateClasses(string file, IEnumerable<string> lines)
+    {
+        var content = lines.ToArray();
+        var declarations = content.Select(line => Regex.Match(line, @"^class\s+(\w+)$")).Where(match => match.Success)
+            .Select(match => match.Groups[1].Value).ToHashSet(StringComparer.Ordinal);
+        Assert.NotEmpty(declarations);
+        foreach (var line in content.Where(line => !line.StartsWith("class ", StringComparison.Ordinal)))
+        {
+            var relation = Regex.Match(line, @"^(\w+)\s+(?:-->|\.\.\|>|--\|>)\s+(\w+)$");
+            Assert.True(relation.Success, $"{file}: relación no reconocida: {line}");
+            Assert.Contains(relation.Groups[1].Value, declarations);
+            Assert.Contains(relation.Groups[2].Value, declarations);
+        }
+    }
+
+    private static void ValidateFlow(string file, IEnumerable<string> lines)
+    {
+        foreach (var line in lines)
+            Assert.Matches(@"^\w+(?:\[[^\]]+\]|\{[^}]+\})?\s*(?:(?:-->|-\.->)(?:\|[^|]+\|)?\s*\w+(?:\[[^\]]+\]|\{[^}]+\})?)?$", line);
+    }
+
+    private static void ValidateStates(string file, IEnumerable<string> lines)
+    {
+        foreach (var line in lines)
+            Assert.Matches(@"^(?:\[\*\]|\w+)\s*-->\s*(?:\[\*\]|\w+)(?::\s*.+)?$", line);
+    }
+
+    private static string Signature(MethodInfo method) =>
+        $"{method.Name}({string.Join(", ", method.GetParameters().Select(parameter => Display(parameter.ParameterType, Nullability.Create(parameter))))}) : {Display(method.ReturnType, Nullability.Create(method.ReturnParameter))}";
+
+    private static string Display(Type type, NullabilityInfo? nullability = null)
+    {
+        if (type.IsGenericParameter) return type.Name;
+        var nullableValueType = Nullable.GetUnderlyingType(type);
+        if (nullableValueType is not null) return Display(nullableValueType) + "?";
+        var suffix = !type.IsValueType && nullability?.ReadState == NullabilityState.Nullable ? "?" : "";
+        if (!type.IsGenericType) return (type.FullName ?? type.Name) + suffix;
+        var name = (type.GetGenericTypeDefinition().FullName ?? type.Name).Split('`')[0];
+        var arguments = type.GetGenericArguments();
+        var infos = nullability?.GenericTypeArguments ?? [];
+        return $"{name}<{string.Join(",", arguments.Select((argument, index) => Display(argument, index < infos.Length ? infos[index] : null)))}>" + suffix;
+    }
+
+    private static DiagramContract LoadContract() => JsonSerializer.Deserialize<DiagramContract>(
+        File.ReadAllText(Path.Combine(DocumentationRoot, "Diagramas", "diagram-contract.json")),
+        new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+        ?? throw new InvalidOperationException("Contrato documental SCRUM-379 vacío");
+
+    private static string FindDocumentationRoot()
+    {
+        var current = new DirectoryInfo(AppContext.BaseDirectory);
+        while (current is not null)
+        {
+            var candidate = Path.Combine(current.FullName, "Docs", "Workflow", "Terminar", "Core", "SCRUM-379-conectores-finales");
+            if (Directory.Exists(candidate)) return candidate;
+            current = current.Parent;
+        }
+        throw new DirectoryNotFoundException("No se encontró la documentación canónica de SCRUM-379");
+    }
+
+    private static string FindCoordinatorRoot()
+    {
+        var current = new DirectoryInfo(DocumentationRoot);
+        while (current is not null)
+        {
+            if (Directory.Exists(Path.Combine(current.FullName, "tests")) && Directory.Exists(Path.Combine(current.FullName, "Docs"))) return current.FullName;
+            current = current.Parent;
+        }
+        throw new DirectoryNotFoundException("No se encontró la raíz del coordinador DocuArchiCore");
+    }
+
+    private sealed class DiagramContract
+    {
+        public string[] RequiredDiagrams { get; init; } = [];
+        public string[] RequiredDocuments { get; init; } = [];
+        public SourceFile[] SourceFiles { get; init; } = [];
+        public CodeSymbol[] CodeSymbols { get; init; } = [];
+    }
+    private sealed class SourceFile { public string Repository { get; init; } = ""; public string Path { get; init; } = ""; }
+    private sealed class CodeSymbol
+    {
+        public string Diagram { get; init; } = "";
+        public string Assembly { get; init; } = "";
+        public string Type { get; init; } = "";
+        public string? Method { get; init; }
+        public string[]? Parameters { get; init; }
+        public string? Return { get; init; }
+        public Dictionary<string, string>? Properties { get; init; }
     }
 }

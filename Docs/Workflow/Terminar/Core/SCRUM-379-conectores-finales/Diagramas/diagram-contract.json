@@ -1,0 +1,144 @@
+{
+  "requiredDiagrams": [
+    "Diagramas/01-Casos-De-Uso.md",
+    "Diagramas/02-Secuencia.md",
+    "Diagramas/03-Estados.md",
+    "Diagramas/04-Clases.md",
+    "Diagramas/Estados-Normal-Final.md",
+    "Diagramas/Secuencia-Atomica.md"
+  ],
+  "requiredDocuments": [
+    "01-Resumen.md",
+    "02-Modelo-De-Requerimientos.md",
+    "03-Cambios-Tecnicos.md",
+    "04-Funciones.md",
+    "05-Contratos-Api.md",
+    "06-Documento-Tecnico-Frontend.md",
+    "06-Inventario-Tecnico.md",
+    "07-Pruebas.md",
+    "08-Observabilidad.md",
+    "09-Riesgos-Y-Compatibilidad.md",
+    "Diagramas/README.md"
+  ],
+  "sourceFiles": [
+    { "repository": "DocuArchi.Api", "path": "Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs" },
+    { "repository": "DocuArchi.Api", "path": "Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Mapping/Workflow/Terminar/CompleteWorkflowTaskMapping.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Workflow/Terminar/CompleteWorkflowTaskService.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Workflow/Terminar/Errors/WorkflowTerminationErrors.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Workflow/Terminar/WorkflowEventServices.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Workflow/Terminar/SqlServerWorkflowTransitionUnitOfWork.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Workflow/Terminar/WorkflowActivityMetadataRepository.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Workflow/Terminar/WorkflowEventRepositories.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Workflow/Terminar/WorkflowSuccessorTaskRepository.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Workflow/Terminar/WorkflowTerminationAuditRepository.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs" },
+    { "repository": "MiApp.Models", "path": "Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs" },
+    { "repository": "MiApp.Models", "path": "Models/Workflow/Terminar/WorkflowEventModels.cs" },
+    { "repository": "MiApp.DTOs", "path": "DTOs/Workflow/Terminar/CompleteWorkflowTaskDtos.cs" },
+    { "repository": "DocuArchiCore", "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationDocumentationDiagramsTests.cs" }
+  ],
+  "codeSymbols": [
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "DocuArchi.Api",
+      "type": "DocuArchi.Api.Controllers.Workflow.Terminar.WorkflowTaskTerminationsController",
+      "method": "CompleteAsync",
+      "parameters": ["System.Int64", "MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskRequestDto", "System.String?", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskResponseDto>>>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.Workflow.Terminar.WorkflowTerminationPreparationResolver",
+      "method": "ResolveAsync",
+      "parameters": ["MiApp.Models.Models.Workflow.Terminar.CompleteWorkflowTaskCommand", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Services.Service.Workflow.Terminar.TrustedWorkflowTerminationPreparation>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowActivityMetadataRepository",
+      "method": "ResolveFinalByRouteAsync",
+      "parameters": ["System.Int32", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowFinalActivityResolution>"
+    },
+    {
+      "diagram": "Diagramas/Secuencia-Atomica.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskService",
+      "method": "CompleteAsync",
+      "parameters": ["MiApp.Models.Models.Workflow.Terminar.CompleteWorkflowTaskCommand", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskServiceResult>"
+    },
+    {
+      "diagram": "Diagramas/Secuencia-Atomica.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowStateRepository",
+      "method": "CreateStateAsync",
+      "parameters": ["System.Int64", "MiApp.Repository.Repositorio.Workflow.Terminar.TrustedWorkflowStateInstruction", "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTransitionScope", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<System.Int64>"
+    },
+    {
+      "diagram": "Diagramas/Secuencia-Atomica.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.Workflow.Terminar.WorkflowOutboxIntentFactory",
+      "method": "CreatePosteriorIntents",
+      "parameters": ["MiApp.Models.Models.Workflow.Terminar.WorkflowEventContext", "System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Workflow.Terminar.WorkflowEventCatalogEntry>", "System.DateTimeOffset"],
+      "return": "System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Workflow.Terminar.WorkflowOutboxIntent>"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowSuccessorTaskRepository",
+      "method": "CreateAsync",
+      "parameters": ["System.Int64", "MiApp.Repository.Repositorio.Workflow.Terminar.TrustedWorkflowSuccessorInstruction", "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTransitionScope", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<System.Int64>"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "type": "MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskRequestDto",
+      "properties": {
+        "TokenVersion": "System.Int64",
+        "IdConector": "System.Int64?",
+        "PolicyVersion": "System.String?",
+        "ManagedDestinationPreviewToken": "System.String?"
+      }
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "type": "MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskResponseDto",
+      "properties": {
+        "IdTareaCerrada": "System.Int64",
+        "IdTareaSucesora": "System.Int64?",
+        "RadicacionActualizada": "System.Boolean",
+        "ModoConsistencia": "MiApp.DTOs.DTOs.Workflow.Terminar.WorkflowTransitionConsistencyDto",
+        "IdAuditoria": "System.Int64?",
+        "IdEstadoCreado": "System.Int64?",
+        "Tipo": "System.String"
+      }
+    },
+    {
+      "diagram": "Diagramas/Estados-Normal-Final.md",
+      "assembly": "MiApp.Models",
+      "type": "MiApp.Models.Models.Workflow.Terminar.CompleteWorkflowTaskResult",
+      "method": "Final",
+      "parameters": ["System.Int64", "System.Int64", "System.Boolean", "MiApp.Models.Models.Workflow.Terminar.WorkflowTransitionConsistencyMode", "System.Int64?"],
+      "return": "MiApp.Models.Models.Workflow.Terminar.CompleteWorkflowTaskResult"
+    },
+    {
+      "diagram": "Diagramas/03-Estados.md",
+      "assembly": "MiApp.Models",
+      "type": "MiApp.Models.Models.Workflow.Terminar.CompleteWorkflowTaskResult",
+      "properties": {
+        "SuccessorTaskId": "System.Int64?",
+        "CreatedStateId": "System.Int64?",
+        "Operation": "MiApp.Models.Models.Workflow.Terminar.WorkflowTransitionOperation"
+      }
+    }
+  ]
+}

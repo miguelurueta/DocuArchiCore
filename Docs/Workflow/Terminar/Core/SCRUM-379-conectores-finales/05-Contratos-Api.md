@@ -1,42 +1,48 @@
-# Contrato API
+# Contrato API verificado
 
-`POST /api/workflow/tareas/{idTarea}/terminaciones`
+| Verbo | Ruta completa | Autorización | Entrada | Salida |
+|---|---|---|---|---|
+| `POST` | `/api/workflow/tareas/{idTarea:long}/terminaciones` | `[Authorize]` (Bearer configurado por la API), claim `IdUsuarioWorkflow`; el resolver usa `defaulaliaswf` | `CompleteWorkflowTaskRequestDto`, header `Idempotency-Key` | `AppResponses<CompleteWorkflowTaskResponseDto>` |
 
-## Autenticación y claims
-
-Requiere Bearer JWT. El servidor valida `IdUsuarioWorkflow` y usa `defaulaliaswf`; el cliente no envía alias ni usuario efectivo.
+No hay política o rol nombrado en el método/controller.
 
 ## Request
 
-Request sin cambios:
-
 ```json
-{ "tokenVersion": 2595, "idConector": 9 }
+{
+  "tokenVersion": 2595,
+  "idConector": 9
+}
 ```
 
-Respuesta Final aditiva:
+`tokenVersion > 0`; exactamente una forma de selección: manual (`idConector > 0` y campos gestionados vacíos) o formalmente gestionada (`idConector` nulo y ambos strings no vacíos). Campos JSON desconocidos se rechazan. La selección gestionada pasa el controller, pero el resolver concreto actual responde preparación no disponible.
 
-## Response
+## Response Final
 
 ```json
 {
   "idTareaCerrada": 977,
   "idTareaSucesora": null,
+  "radicacionActualizada": false,
+  "modoConsistencia": 1,
+  "idAuditoria": 381,
   "idEstadoCreado": 2596,
   "tipo": "Final"
 }
 ```
 
-Normal conserva `idTareaSucesora` y además expone el alias neutral `idEstadoCreado`. El request rechaza campos como `tipo`, `operacion` o `reapertura`; la clasificación no es controlable por el cliente.
+## Estados y códigos
 
-## Codigos HTTP
+| HTTP | Códigos funcionales posibles |
+|---|---|
+| 200 | `completed` o `replayed` en `meta.status` |
+| 400 | `WORKFLOW_REQUEST_INVALID` |
+| 401 | Producido por autenticación antes del método |
+| 403 | `WORKFLOW_TASK_ACCESS_DENIED` |
+| 404 | `WORKFLOW_TASK_NOT_FOUND_OR_INACTIVE` |
+| 409 | conector, destino gestionado, concurrencia o idempotencia |
+| 422 | reglas, tipo no soportado, configuración de evento, final ausente o ambigua |
+| 500 | `WORKFLOW_TRANSACTION_UNEXPECTED_ERROR` |
+| 503 | atomicidad o preparación no disponible |
 
-`200` completed/replayed; `400` request inválido; `401/403` autenticación/autorización; `404` tarea; `409` concurrencia/idempotencia/conector; `422` regla o configuración; `500/503` fallo inesperado/topología.
-
-## Codigos Funcionales
-
-Errores nuevos: `WORKFLOW_FINAL_ACTIVITY_MISSING` y `WORKFLOW_FINAL_ACTIVITY_AMBIGUOUS`, ambos sanitizados y con `requestId`.
-
-## Compatibilidad y Sanitizacion
-
-La ruta, request y estados HTTP previos se conservan. Los errores usan `Code`, `UserMessage` y `requestId`; no exponen SQL, conexiones, stack trace ni `ex.Message`.
+La fábrica de errores entrega mensaje sanitizado, `errors[]`, `meta.status`, `requestId` y versión `1.0`.

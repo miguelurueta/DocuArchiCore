@@ -1,47 +1,14 @@
-# Documento técnico frontend
+# Consumo frontend
 
-## Objetivo
+SCRUM-379 no introduce una pantalla. El cliente conserva Bearer JWT, envía `Idempotency-Key` estable en reintentos de la misma acción y no envía `tipo`, actividad final, usuario, grupo, alias, operación ni reapertura.
 
-Documentar el consumo compatible del endpoint; SCRUM-379 no requiere cambios visuales obligatorios.
+| Situación | Tratamiento |
+|---|---|
+| Envío manual | body con `tokenVersion` e `idConector`; bloquear doble envío |
+| Final completado | retirar tarea; usar `idEstadoCreado`; esperar `idTareaSucesora=null` |
+| Normal completado | `idTareaSucesora` e `idEstadoCreado` apuntan al estado creado |
+| Replay | tratar HTTP 200 y `meta.status=replayed` como éxito |
+| Error | mostrar `UserMessage`, conservar `requestId`, decidir reintento por `Code` |
 
-## Seguridad
-
-Frontend conserva Bearer JWT e `Idempotency-Key`. No debe enviar `tipo`, actividad final, usuario, grupo, alias, operación ni reapertura.
-
-## Tabla de flujo
-
-| Paso | Request | Response | Estado UI |
-|---|---|---|---|
-| Confirmar terminación | `tokenVersion`, `idConector` | `completed` | bloquear doble envío |
-| Final completado | mismo contrato | `tipo=Final`, `idTareaSucesora=null`, `idEstadoCreado` | retirar tarea de bandeja |
-| Replay | misma clave y payload | `replayed`, mismo data | tratar como éxito |
-| Error | contrato de error | `Code`, `UserMessage`, `requestId` | mensaje seguro y reintento según código |
-
-## Request
-
-El body existente no cambia. La clave idempotente debe mantenerse durante reintentos de la misma acción.
-
-## Response
-
-Usar `idEstadoCreado` como identidad neutral. `idTareaSucesora` solo debe interpretarse en Normal y será nulo en Final.
-
-## Estados UI
-
-`loading`, `completed`, `replayed`, `configuration-error`, `conflict` y `unexpected-error`. No inferir Final antes de recibir respuesta.
-
-## Manejo de errores
-
-Mostrar `UserMessage`, conservar `requestId` para soporte y ramificar por `Code`; nunca presentar detalles técnicos.
-
-## Valores que frontend debe conservar
-
-`idTarea`, `tokenVersion`, `idConector`, `Idempotency-Key`, `requestId`, `tipo` e `idEstadoCreado`.
-
-## Checklist
-
-- [x] Request sin campos terminales.
-- [x] `idTareaSucesora` nullable.
-- [x] Replay tratado como éxito.
-- [x] Errores sanitizados.
-- [x] Sin cambio visual obligatorio.
+Aunque el DTO incluye los campos de selección gestionada, el backend concreto revisado no la ejecuta. Un cliente no debe asumirla disponible sin una implementación posterior verificable.
 

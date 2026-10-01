@@ -58,6 +58,7 @@ jobs:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_HEAD_SHA: ${{ github.sha }}
+          SOURCE_REF_NAME: ${{ github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
           base_sha=""
@@ -87,6 +88,19 @@ jobs:
             exit 1
           fi
           manifest_path="$changed_manifests"
+          if [[ -z "$manifest_path" ]]; then
+            ticket="$(printf '%s' "$SOURCE_REF_NAME" | grep -Eio 'scrum-[0-9]+' | head -n 1 | tr '[:upper:]' '[:lower:]' || true)"
+            if [[ -n "$ticket" ]]; then
+              matching_manifests="$(find openspec/changes -path '*/build-manifest.json' -ipath "*${ticket}*" -print | sort || true)"
+              if [[ "$(printf '%s\n' "$matching_manifests" | grep -c . || true)" -gt 1 ]]; then
+                active_match="$(printf '%s\n' "$matching_manifests" | grep -v '/archive/' | head -n 1 || true)"
+                archive_match="$(printf '%s\n' "$matching_manifests" | grep '/archive/' | tail -n 1 || true)"
+                manifest_path="${active_match:-$archive_match}"
+              else
+                manifest_path="$matching_manifests"
+              fi
+            fi
+          fi
           if [[ -z "$manifest_path" ]]; then
             manifest_path="$(find openspec/changes -path '*/build-manifest.json' -not -path '*/archive/*' -print | head -n 1 || true)"
           fi
