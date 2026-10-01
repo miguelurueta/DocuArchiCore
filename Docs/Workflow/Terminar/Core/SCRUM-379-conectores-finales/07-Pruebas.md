@@ -1,5 +1,25 @@
 # Pruebas y evidencia
 
+## Contrato documental automático
+
+`WorkflowTerminationDocumentationDiagramsTests` usa el inventario explícito `Diagramas/diagram-contract.json`. Falla si falta uno de los seis diagramas o un documento requerido, si el subconjunto Mermaid no es válido, si falta un archivo fuente trazado, si un `CODE:` no está contratado, o si un tipo, propiedad o firma exacta (incluidas sobrecargas y nulabilidad) no coincide con los ensamblados compilados.
+
+Comando focal:
+
+```powershell
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug --no-restore --filter FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests
+```
+
+Resultado de esta revisión (2026-10-01): **4 aprobadas, 0 fallidas, 0 omitidas**. La compilación emitió advertencias preexistentes de nulabilidad/analyzers y NU1903 para `Microsoft.OpenApi 2.3.0`; no impidieron el gate.
+
+También se ejecutó localmente el filtro agregado exacto de contratos documentales configurado en CI: **24 aprobadas, 0 fallidas, 0 omitidas**.
+
+La workflow `.github/workflows/reusable-multirepo-backend-build.yml` incluye esta clase en el gate `Validate documentation diagrams against compiled code` del perfil `docs`.
+
+Esta prueba valida existencia, sintaxis soportada y correspondencia estructural. No demuestra por sí sola la fidelidad completa del comportamiento ni cobertura de todos los casos de uso del producto.
+
+## Evidencia funcional histórica de SCRUM-379
+
 Regresión focal ejecutada el 2026-09-30: 195 aprobadas, 0 fallos y 8 omitidas por ausencia/inaccesibilidad de Docker, total 203.
 
 ```text
@@ -28,4 +48,4 @@ E2E real aprobado contra API local y MySQL configurado:
 - idempotencia `COMPLETED`; cero intents porque no había eventos posteriores configurados.
 - cleanup verificado: 0 cabeceras, estados, idempotencias y auditorías del fixture en la base usada.
 
-Evidencia local: `Tools/e2e-agent/reports/scrum-379-conectores-finales-live/summary.json` (directorio ignorado por Git).
+Evidencia local de aquella ejecución: `Tools/e2e-agent/reports/scrum-379-conectores-finales-live/summary.json` (directorio ignorado por Git). Estas cifras son antecedentes de implementación, no el resultado de la prueba documental añadida en esta revisión.

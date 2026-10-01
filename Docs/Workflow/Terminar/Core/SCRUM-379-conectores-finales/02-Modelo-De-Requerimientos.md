@@ -1,44 +1,36 @@
-# Modelo de requerimientos
+# Casos de uso implementados
 
-## Objetivo
+Actor primario: usuario Workflow autenticado. Sistemas participantes: API, base Workflow y, solo si la preparación Normal lo requiere, base DA en una topología atómica admitida.
 
-Terminar una tarea mediante un conector final confiable, sin crear otra tarea y sin permitir decisiones terminales desde el cliente.
+## UC-01 — Terminar mediante conector final
 
-## Actores
+- Precondiciones: JWT autorizado; claim `IdUsuarioWorkflow` entero positivo; `idTarea`, `tokenVersion`, `idConector` e `Idempotency-Key` válidos; un estado activo seleccionado por el usuario; un conector autorizado; exactamente una actividad final por ruta; requisitos documentales aprobados; `RadicacionActivityState == 0`; topología admitida.
+- Flujo principal: `WorkflowTaskTerminationsController.CompleteAsync` valida y mapea; `WorkflowTerminationPreparationResolver.ResolveAsync` obtiene tarea/conector, resuelve la final única y clasifica Final; `CompleteWorkflowTaskService.CompleteAsync` valida eventos previos y abre UoW; reserva idempotencia, bloquea y cierra por CAS, inserta el estado final con la misma tarea, audita, crea/persiste intents posteriores, completa idempotencia y confirma.
+- Resultado: HTTP 200, `tipo=Final`, `idTareaSucesora=null`, `idEstadoCreado` no nulo; el estado final carece de usuario y grupo y tiene contexto de flujo en cero.
+- Alternativas/errores: final ausente o ambigua → 422; requisitos no satisfechos/preparación no disponible → 503 según la traducción actual; acceso → 403; tarea inactiva → 404; conector/concurrencia/idempotencia → 409; evento inválido → 422; topología → 503; fallo inesperado → 500 y rollback.
 
-- Usuario Workflow autenticado y dueño efectivo del estado seleccionado.
-- API y servicio de terminación.
-- Base Workflow y, cuando corresponda, base DA en la misma topología atómica.
+## UC-02 — Terminar mediante conector Normal
 
-## Precondiciones
+- Precondiciones: iguales a UC-01, salvo que el destino no coincide con la actividad final y se resuelve un destino ordinario/virtual válido.
+- Flujo: comparte controller, preparación y transacción; crea el estado destino mediante el adaptador histórico y actualiza DA si el plan confiable lo requiere.
+- Resultado: HTTP 200, `tipo=Normal`, `idTareaSucesora` e `idEstadoCreado` identifican el estado creado.
+- Condición actual relevante: el resolver exige una actividad final única aun para continuar por Normal, porque `ResolveFinalByRouteAsync` se ejecuta antes de clasificar el conector.
 
-La tarea está activa y seleccionada, el token coincide, el conector pertenece al contexto actual y la ruta tiene exactamente una actividad final.
+## UC-03 — Reproducir una terminación idempotente
 
-## Postcondiciones
+- Precondición: misma clave compuesta servidor (`tarea`, usuario, operación resuelta y `Idempotency-Key`) y mismo hash del body normalizado.
+- Flujo: el servicio recupera el resultado canónico completado; si la tarea ya no está activa intenta replay para las operaciones Normal y Final.
+- Resultado: HTTP 200 con `meta.status=replayed`, sin crear otro estado.
+- Alternativa: misma clave con payload diferente → 409 `WORKFLOW_IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_PAYLOAD`.
 
-El estado anterior queda cerrado, existe un estado final no asignado sobre la misma tarea y la intención idempotente conserva el resultado canónico.
+## UC-04 — Rechazar solicitud no ejecutable
 
-## Reglas
+- Incluye request/claim inválido, tarea inexistente o inactiva, selección no autorizada, conector ausente, reglas incumplidas, final ausente/ambigua, veto/configuración de evento, topología no atómica y conflicto de concurrencia.
+- Resultado: `AppResponses<T>` sanitizado con código estable, `UserMessage` y `requestId`; no expone SQL, conexión, stack trace ni texto de excepción.
+- Atomicidad: si el fallo ocurre dentro de la UoW, se revierte el cierre, estado creado, DA, auditoría, outbox e idempotencia.
 
-- RQ-01: resolver exactamente una actividad final por ruta; ausencia o ambigüedad falla de forma controlada.
-- RQ-02: conservar `id_Tarea` y crear un estado final, no una tarea sucesora.
-- RQ-03: ejecutar cierre, estado final, DA aplicable, auditoría e idempotencia en una unidad atómica.
-- RQ-04: replay devuelve el resultado canónico y no duplica estados.
-- RQ-05: usar `BeforeFinalization` y `AfterFinalization` para eventos aprobados.
-- RQ-06: el cliente no decide tipo, actividad final, usuario, grupo ni reapertura.
-- RQ-07: mantener compatibilidad aditiva con Normal y con nombres físicos históricos.
-- RQ-08: verificar repositorios, contratos, motores, regresión y E2E real sin ocultar skips.
+## Limitación verificada
 
-## Flujo
+El DTO y el controller aceptan formalmente selección gestionada (`policyVersion` + `managedDestinationPreviewToken` sin `idConector`), pero el resolver concreto actual exige selección manual y devuelve `PreparationUnavailable` para la gestionada. No se documenta como capacidad operativa.
 
-Autenticar → preparar desde datos persistidos → clasificar el conector → ejecutar UoW → cerrar estado → crear estado final → auditar/completar idempotencia → commit → responder o reproducir.
-
-## Criterios de aceptación
-
-Final solo se activa por la marca canónica; `idTareaSucesora` es nulo; `idEstadoCreado` identifica el nuevo estado; replay no escribe y una falla atómica revierte.
-
-## Fuera de alcance
-
-Reapertura, selección automática de conectores, ejecución de scripts legados, cambios de frontend y migraciones destructivas de nombres físicos.
-
-Decisiones completas: [design.md](../../../../../openspec/changes/scrum-379-conectores-finales/design.md) y [spec.md](../../../../../openspec/changes/scrum-379-conectores-finales/specs/jira-scrum-379/spec.md).
+Decisiones archivadas: [design.md](../../../../../openspec/changes/archive/2026-10-01-scrum-379-conectores-finales/design.md), [delta spec](../../../../../openspec/changes/archive/2026-10-01-scrum-379-conectores-finales/specs/jira-scrum-379/spec.md) y [spec canónica](../../../../../openspec/specs/jira-scrum-379/spec.md).

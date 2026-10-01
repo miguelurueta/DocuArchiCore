@@ -1,18 +1,18 @@
-# Cambios técnicos
+# Arquitectura y cambios técnicos verificados
 
-| Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
-|---|---|---|---|---|---|---|
-| MiApp.Models | Models/Workflow/Terminar | Domain | Modelar Final y estado neutral | operación y estado | resultado tipado | aditivo |
-| MiApp.DTOs | DTOs/Workflow/Terminar | DTO | Exponer respuesta | resultado | JSON | aditivo |
-| MiApp.Repository | Repositorio/Workflow/Terminar | Repository | Resolver y persistir | ruta, tarea, UoW | estado/auditoría | multi-motor |
-| MiApp.Services | Service/Workflow/Terminar | Service | Preparar y ejecutar | comando confiable | resultado | atómico |
-| DocuArchi.Api | Controllers/Workflow/Terminar | Controller / DI | Validar HTTP y componer | request/JWT | AppResponses | endpoint existente |
-| DocuArchiCore | tests y Docs | Tests / Docs | Verificar y documentar | código integrado | evidencia | regresión/E2E |
+| Repositorio | Componente | Implementación observada | Dependencias principales |
+|---|---|---|---|
+| `DocuArchi.Api` | controller | Valida ruta/body/header/claim, calcula SHA-256, mapea y traduce resultados | claim service, AutoMapper, servicio |
+| `DocuArchi.Api` | composición | Selecciona dialecto/UoW por `DbEngine`; registra catálogo y outbox deshabilitados | DI, configuración |
+| `MiApp.Services` | preparation resolver | Autoriza estado seleccionado, resuelve conector y final única, construye plan confiable | repositorios y resolvers |
+| `MiApp.Services` | completion service | Coordina eventos, topología y mutaciones dentro de una UoW | repositorios, pipelines |
+| `MiApp.Repository` | metadata | Consulta final por ruta y limita a dos para distinguir única/ambigua | Dapper CRUD, dialecto |
+| `MiApp.Repository` | estado | Inserta en `estados_tarea_workflow` usando el mismo `workflowTaskId` | store transaccional |
+| `MiApp.Repository` | UoW | Ejecuta commit/rollback MySQL o SQL Server | sesión transaccional |
+| `MiApp.Models` / `MiApp.DTOs` | contratos | Agrega operación Final y alias neutral `CreatedStateId`/`idEstadoCreado` | No aplica |
 
-La implementación agrega `WorkflowTransitionOperation.Final` y `CreatedStateId`. `SuccessorTaskId` sigue disponible: contiene el estado creado para Normal y es nulo para Final.
+La clasificación no usa nombres, scripts, falta de grupo ni “ausencia de siguiente tarea”: compara el `DestinationActivityId` del conector autorizado con la única actividad marcada final. En Final, el plan fija usuario/grupo nulos, valores de flujo/recuperación/radicación/prioridad en cero, conserva ruta y `DataExtensionId`, y no requiere actualización DA.
 
-El repositorio de metadata busca la marca final por ruta con límite dos. El resolver compara el destino del conector con esa actividad; no infiere Final por nombres, scripts, ausencia de grupo o fin de flujo.
+La auditoría conserva nombres físicos históricos, pero registra `EffectiveCreatedStateId`. El servicio no despacha el outbox durante la llamada: solo construye y persiste intents. `WorkflowOutboxDispatcher.DispatchNextAsync` es un proceso separado.
 
-El contrato neutral `CreateStateAsync` inserta el nuevo estado bajo la tarea existente. Auditoría, idempotencia y outbox usan `CreatedStateId`, aunque las columnas físicas históricas con nombre `*_sucesora` se conservan para evitar migraciones destructivas.
-
-El servicio selecciona las fases de eventos según la operación y compone la intención idempotente Final en servidor después de preparar la transición confiable.
+Configuración efectiva: DI registra `DisabledWorkflowEventCatalogRepository` y `DisabledWorkflowOutboxRepository`. El catálogo devuelve cero eventos; el outbox deshabilitado acepta una lista vacía y rechaza intents no vacíos. Existe `DapperWorkflowOutboxRepository`, pero no es la implementación registrada por este composition root.

@@ -1,34 +1,18 @@
-# Funciones y responsabilidades
+# Funciones y responsabilidades verificadas
 
-| Componente | Responsabilidad |
-|---|---|
-| `WorkflowActivityMetadataRepository.ResolveFinalByRouteAsync` | Resolver final única, ausente o ambigua por ruta. |
-| `WorkflowTerminationPreparationResolver.ResolveAsync` | Autorizar la tarea, resolver el conector y clasificar Normal/Final. |
-| `WorkflowSuccessorTaskRepository.CreateStateAsync` | Crear un estado bajo la misma tarea; el adaptador Normal se conserva. |
-| `CompleteWorkflowTaskService.CompleteAsync` | Coordinar idempotencia, CAS, estado, DA, auditoría, outbox y commit/rollback. |
-| `WorkflowOutboxIntentFactory.CreatePosteriorIntents` | Crear intents `AfterFinalization` con `CreatedStateId`. |
-| `WorkflowTaskTerminationsController.CompleteAsync` | Mantener la ruta y request existentes y exponer respuesta aditiva. |
+| Método exacto | Parámetros | Retorno | Responsabilidad y condiciones |
+|---|---|---|---|
+| `WorkflowTaskTerminationsController.CompleteAsync` | `long idTarea`, `CompleteWorkflowTaskRequestDto request`, `string? idempotencyKey`, `CancellationToken` | `Task<ActionResult<AppResponses<CompleteWorkflowTaskResponseDto>>>` | Validar HTTP/claim, hash, mapping, ejecución y respuesta sanitizada. |
+| `WorkflowTerminationPreparationResolver.ResolveAsync` | `CompleteWorkflowTaskCommand`, `CancellationToken` | `Task<TrustedWorkflowTerminationPreparation>` | Resolver datos confiables; rechaza selección gestionada; exige final única y clasifica operación. |
+| `IWorkflowActivityMetadataRepository.ResolveFinalByRouteAsync` | `int routeId`, `string workflowAlias`, `CancellationToken` | `Task<WorkflowFinalActivityResolution>` | Retornar `Found`, `Missing` o `Ambiguous`; nunca escoge arbitrariamente. |
+| `CompleteWorkflowTaskService.CompleteAsync` | `CompleteWorkflowTaskCommand`, `CancellationToken` | `Task<CompleteWorkflowTaskServiceResult>` | Orquestar preparación, replay, reglas/eventos, topología y UoW. |
+| `IWorkflowTaskTransitionRepository.LockActiveAsync` | `long taskId`, `long expectedTokenVersion`, `WorkflowTransitionScope`, `CancellationToken` | `Task<WorkflowTaskLockResult>` | Bloquear y comprobar exactamente un estado activo y el token. |
+| `IWorkflowTaskTransitionRepository.CloseAsync` | `WorkflowTaskLockResult`, `WorkflowTransitionScope`, `CancellationToken` | `Task<WorkflowTaskCloseResolution>` | Cerrar por actualización condicional/CAS. |
+| `IWorkflowStateRepository.CreateStateAsync` | `long workflowTaskId`, `TrustedWorkflowStateInstruction`, `WorkflowTransitionScope`, `CancellationToken` | `Task<long>` | Crear estado Normal/Final bajo la tarea existente. |
+| `IWorkflowSuccessorTaskRepository.CreateAsync` | `long workflowTaskId`, `TrustedWorkflowSuccessorInstruction`, `WorkflowTransitionScope`, `CancellationToken` | `Task<long>` | Adaptador compatible para el camino Normal. |
+| `IWorkflowIdempotencyRepository.ReserveAsync` | `WorkflowIdempotencyKey`, `WorkflowPayloadHash`, `WorkflowTransitionScope`, `CancellationToken` | `Task<WorkflowIdempotencyReservation>` | Reservar o detectar replay/conflicto. |
+| `IWorkflowTerminationAuditRepository.CreateAsync` | `TrustedWorkflowTerminationAudit`, `WorkflowTransitionScope`, `CancellationToken` | `Task<long>` | Persistir auditoría de terminación. |
+| `WorkflowOutboxIntentFactory.CreatePosteriorIntents` | `WorkflowEventContext`, `IReadOnlyList<WorkflowEventCatalogEntry>`, `DateTimeOffset` | `IReadOnlyList<WorkflowOutboxIntent>` | Crear intents posteriores para la fase correspondiente. |
+| `CompleteWorkflowTaskResult.Final` | `long closedTaskId`, `long finalStateId`, `bool radicacionUpdated`, `WorkflowTransitionConsistencyMode`, `long? auditLogId` | `CompleteWorkflowTaskResult` | Construir resultado Final con sucesora nula y estado creado. |
 
-El cliente solo aporta `tokenVersion`, `idConector` e `Idempotency-Key`. Todos los datos terminales son resueltos en servidor.
-
-## Detalle de funciones relevantes
-
-### `ResolveFinalByRouteAsync`
-
-- Firma: `Task<WorkflowFinalActivityResolution> ResolveFinalByRouteAsync(int routeId, string workflowAlias, CancellationToken)`.
-- Parametros: ruta y alias confiables; cancelación cooperativa.
-- Retorno: `Found`, `Missing` o `Ambiguous`, con metadata solo cuando existe una coincidencia.
-- Errores: argumentos inválidos o consulta persistente fallida; nunca selecciona arbitrariamente.
-- Dependencias: `IDapperCrudEngine` y dialecto Workflow.
-- Observabilidad: el servicio transforma ausencia/ambigüedad en códigos sanitizados.
-- Pruebas: única, ausente, ambigua y fuera de ruta.
-
-### `CompleteAsync`
-
-- Firma: `Task<CompleteWorkflowTaskServiceResult> CompleteAsync(CompleteWorkflowTaskCommand, CancellationToken)`.
-- Parametros: comando construido por servidor con identidad, token, conector e intención idempotente.
-- Retorno: completed, replayed o fallo funcional tipado.
-- Errores: conflicto, acceso, configuración, reglas, topología o fallo inesperado sanitizado.
-- Dependencias: preparación, UoW, repositorios de tarea/estado/DA/auditoría/idempotencia/eventos.
-- Observabilidad: etapa, requestId, tarea, usuario y código funcional sin excepción cruda.
-- Pruebas: happy path Normal/Final, replay, conflicto, veto y matriz de rollback por etapa.
+El detalle completo de interfaces/implementaciones está en `06-Inventario-Tecnico.md`; las firmas expuestas en diagramas se verifican por reflexión.
