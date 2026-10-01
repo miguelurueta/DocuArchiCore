@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-379",
+  "changeName": "scrum-379-validacion-documentacion",
+  "phase": "archived",
+  "flowRunId": "scrum-379-documentation-validation-follow-up",
+  "topologyTemplate": "coordinator-only",
+  "createdAtUtc": "2026-10-01T16:35:02Z",
+  "updatedAtUtc": "2026-10-01T16:57:07Z",
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "documentación, prueba estructural y configuración CI",
+      "dependsOn": [],
+      "branch": "docs/scrum-379-architecture-validation",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/644",
+        "number": 644,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "36895190918",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-10-01T16:57:07Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "5fdf4cc3033c86ae0dad5f333fdf80a5d979c96b",
+        "mergedAtUtc": "2026-10-01T16:58:00Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "done",
+      "status": "merged"
+    }
+  ],
+  "archive": {
+    "state": "not_started",
+    "prUrl": "",
+    "commitSha": ""
+  },
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-10-01T16:50:53Z",
+    "source": "coordinator_only_follow_up",
+    "entries": []
+  }
+}

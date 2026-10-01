@@ -15,5 +15,5 @@
 - [x] 3.1 Ejecutar la prueba focal: 4 aprobadas, 0 fallidas, 0 omitidas.
 - [x] 3.2 Ejecutar el gate documental agregado: 24 aprobadas, 0 fallidas, 0 omitidas.
 - [x] 3.3 Corregir la selección de manifiesto de CI para preferir el ticket de la rama.
-- [ ] 3.4 Generar manifiesto/evidencia inmutable del seguimiento y obtener CI remoto aprobado.
-- [ ] 3.5 Actualizar el PR y registrar el resultado final en el flujo SCRUM-379.
+- [x] 3.4 Generar manifiesto/evidencia inmutable del seguimiento y obtener CI remoto aprobado.
+- [x] 3.5 Actualizar el PR y registrar el resultado final en el flujo SCRUM-379.
