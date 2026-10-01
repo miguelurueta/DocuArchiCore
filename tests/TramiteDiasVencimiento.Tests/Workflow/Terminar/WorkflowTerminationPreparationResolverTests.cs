@@ -22,6 +22,8 @@ public sealed class WorkflowTerminationPreparationResolverTests
         Assert.Equal(44, result.Successor!.ActivityId);
         Assert.Equal(18, result.Successor.WorkflowGroupId);
         Assert.Null(result.Successor.WorkflowUserId);
+        Assert.Equal(WorkflowTransitionOperation.Normal, result.Operation);
+        Assert.Equal(44, result.StateInstruction!.ActivityId);
     }
 
     [Fact]
@@ -117,12 +119,52 @@ public sealed class WorkflowTerminationPreparationResolverTests
         harness.Connectors.VerifyNoOtherCalls();
     }
 
+    [Fact]
+    public async Task ResolveAsync_ClassifiesFinalOnlyWhenConnectorTargetsUniqueRouteFinalActivity()
+    {
+        var harness = CreateHarness(CreateTask(), finalActivityId: 44);
+
+        var result = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(WorkflowTerminationPreparationStatus.Ready, result.Status);
+        Assert.Equal(WorkflowTransitionOperation.Final, result.Operation);
+        Assert.Null(result.Successor);
+        Assert.NotNull(result.StateInstruction);
+        Assert.Equal(100, result.ConnectorContext.TaskId);
+        Assert.Equal(22, result.StateInstruction!.RouteId);
+        Assert.Equal(44, result.StateInstruction.ActivityId);
+        Assert.Null(result.StateInstruction.WorkflowUserId);
+        Assert.Null(result.StateInstruction.WorkflowGroupId);
+        Assert.Equal(WorkflowTransitionOperation.Final, result.StateInstruction.Operation);
+        harness.Destination.VerifyNoOtherCalls();
+        harness.VirtualDestination.VerifyNoOtherCalls();
+    }
+
+    [Theory]
+    [InlineData(WorkflowFinalActivityResolutionStatus.Missing, WorkflowTerminationPreparationStatus.FinalActivityMissing)]
+    [InlineData(WorkflowFinalActivityResolutionStatus.Ambiguous, WorkflowTerminationPreparationStatus.FinalActivityAmbiguous)]
+    public async Task ResolveAsync_RejectsMissingOrAmbiguousFinalActivityBeforeDestinationResolution(
+        WorkflowFinalActivityResolutionStatus resolutionStatus,
+        WorkflowTerminationPreparationStatus expectedStatus)
+    {
+        var harness = CreateHarness(CreateTask(), finalResolutionStatus: resolutionStatus);
+
+        var result = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
+
+        Assert.Equal(expectedStatus, result.Status);
+        harness.Destination.VerifyNoOtherCalls();
+        harness.VirtualDestination.VerifyNoOtherCalls();
+        harness.Requirements.VerifyNoOtherCalls();
+    }
+
     private static Harness CreateHarness(
         WorkflowTerminationPreparationTask task,
         bool setupDownstream = true,
         WorkflowNormalDestinationPolicy virtualPolicy = WorkflowNormalDestinationPolicy.Ordinary,
         WorkflowVirtualDestinationResult? virtualResult = null,
-        ResolvedTransitionConnector? connector = null)
+        ResolvedTransitionConnector? connector = null,
+        int finalActivityId = 99,
+        WorkflowFinalActivityResolutionStatus finalResolutionStatus = WorkflowFinalActivityResolutionStatus.Found)
     {
         connector ??= CreateConnector();
         var currentUser = new Mock<ICurrentUserService>(MockBehavior.Strict);
@@ -133,6 +175,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
         tasks.Setup(value => value.FindSelectedActiveAsync(100, "WF", It.IsAny<CancellationToken>()))
             .ReturnsAsync([task]);
         var connectors = new Mock<ITransitionConnectorResolver>(MockBehavior.Strict);
+        var activityMetadata = new Mock<IWorkflowActivityMetadataRepository>(MockBehavior.Strict);
         var activityPolicy = new Mock<IWorkflowActivityDestinationPolicyResolver>(MockBehavior.Strict);
         var destination = new Mock<IWorkflowSuccessorDestinationResolver>(MockBehavior.Strict);
         var virtualDestination = new Mock<IWorkflowVirtualDestinationRepository>(MockBehavior.Strict);
@@ -141,6 +184,28 @@ public sealed class WorkflowTerminationPreparationResolverTests
         {
             connectors.Setup(value => value.ResolveAsync(It.IsAny<TransitionResolutionContext>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync([connector]);
+            WorkflowFinalActivityResolution finalResolution = finalResolutionStatus switch
+            {
+                WorkflowFinalActivityResolutionStatus.Found => new(
+                    finalResolutionStatus,
+                    new WorkflowActivityMetadata(finalActivityId, 9, "FINAL", "Final", 0, true),
+                    1),
+                WorkflowFinalActivityResolutionStatus.Missing => new(finalResolutionStatus, null, 0),
+                _ => new(finalResolutionStatus, null, 2)
+            };
+            activityMetadata.Setup(value => value.ResolveFinalByRouteAsync(22, "WF", It.IsAny<CancellationToken>()))
+                .ReturnsAsync(finalResolution);
+            if (finalResolutionStatus != WorkflowFinalActivityResolutionStatus.Found)
+            {
+                return new Harness(
+                    new WorkflowTerminationPreparationResolver(
+                        currentUser.Object, tasks.Object, connectors.Object, activityMetadata.Object,
+                        activityPolicy.Object, destination.Object, virtualDestination.Object, requirements.Object),
+                    connectors,
+                    virtualDestination,
+                    destination,
+                    requirements);
+            }
             activityPolicy.Setup(value => value.ResolveAsync(connector.DestinationActivityId, "WF", It.IsAny<CancellationToken>()))
                 .ReturnsAsync(new ResolvedWorkflowActivityPolicy(
                     new WorkflowActivityMetadata(connector.DestinationActivityId, 2, "NORMAL", virtualPolicy.ToString(), 0, false),
@@ -173,7 +238,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
 
         return new Harness(
             new WorkflowTerminationPreparationResolver(
-                currentUser.Object, tasks.Object, connectors.Object, activityPolicy.Object,
+                currentUser.Object, tasks.Object, connectors.Object, activityMetadata.Object, activityPolicy.Object,
                 destination.Object, virtualDestination.Object, requirements.Object),
             connectors,
             virtualDestination,

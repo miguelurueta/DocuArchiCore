@@ -7,7 +7,7 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
 public sealed class WorkflowTerminationSqlServerSmokeTests
 {
-    [Fact]
+    [DockerRequiredFact]
     public async Task SqlServer2022ContainerAcceptsConnection()
     {
         await using var container = new MsSqlBuilder()

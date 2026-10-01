@@ -38,6 +38,36 @@ public sealed class CompleteWorkflowTaskModelsTests
         Assert.Equal(WorkflowIdempotencyResolution.Replay, record.Resolve(hash));
         Assert.Equal(result, record.CanonicalResult);
         Assert.Equal(102, record.CanonicalResult!.SuccessorTaskId);
+        Assert.Equal(102, record.CanonicalResult.CreatedStateId);
+        Assert.Equal(WorkflowTransitionOperation.Normal, record.CanonicalResult.Operation);
+    }
+
+    [Fact]
+    public void FinalResult_PreservesTaskIdentityAndIdentifiesCreatedState()
+    {
+        var result = CompleteWorkflowTaskResult.Final(
+            closedTaskId: 101,
+            finalStateId: 205,
+            radicacionUpdated: true,
+            consistencyMode: WorkflowTransitionConsistencyMode.AtomicRequired,
+            auditLogId: 103);
+
+        Assert.Equal(101, result.ClosedTaskId);
+        Assert.Equal(205, result.CreatedStateId);
+        Assert.Null(result.SuccessorTaskId);
+        Assert.Equal(WorkflowTransitionOperation.Final, result.Operation);
+    }
+
+    [Fact]
+    public void FinalResult_RejectsInvalidCreatedStateIdentifier()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            CompleteWorkflowTaskResult.Final(
+                closedTaskId: 101,
+                finalStateId: 0,
+                radicacionUpdated: false,
+                consistencyMode: WorkflowTransitionConsistencyMode.AtomicRequired,
+                auditLogId: null));
     }
 
     [Fact]

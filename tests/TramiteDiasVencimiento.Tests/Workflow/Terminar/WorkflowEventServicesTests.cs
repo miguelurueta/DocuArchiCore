@@ -126,6 +126,30 @@ public sealed class WorkflowEventServicesTests
     }
 
     [Fact]
+    public void OutboxIntentFactory_CreatesAfterFinalizationWithNeutralStateIdentity()
+    {
+        var factory = new WorkflowOutboxIntentFactory();
+        var context = CreateContext() with
+        {
+            SuccessorTaskId = null,
+            IdempotencyKey = new WorkflowIdempotencyKey(101, 27, WorkflowTransitionOperation.Final, "req-1"),
+            CreatedStateId = 205
+        };
+
+        var intent = Assert.Single(factory.CreatePosteriorIntents(
+            context,
+            [CatalogEntry(
+                eventName: "FinalizationCompleted",
+                phase: WorkflowEventPhase.AfterFinalization,
+                capabilities: new HashSet<WorkflowEventCapability> { WorkflowEventCapability.Integration })],
+            DateTimeOffset.UtcNow));
+
+        Assert.Equal(WorkflowEventPhase.AfterFinalization, intent.Phase);
+        Assert.Contains("\"successorTaskId\":null", intent.PayloadJson, StringComparison.Ordinal);
+        Assert.Contains("\"createdStateId\":205", intent.PayloadJson, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Dispatcher_MarksSucceededWhenHandlerSucceeds()
     {
         var repository = new StubOutboxRepository(CreateMessage());

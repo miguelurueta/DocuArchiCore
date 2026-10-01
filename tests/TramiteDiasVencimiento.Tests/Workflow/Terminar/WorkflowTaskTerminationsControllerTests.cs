@@ -100,6 +100,8 @@ public sealed class WorkflowTaskTerminationsControllerTests
     [InlineData(CompleteWorkflowTaskServiceStatus.UnexpectedFailure, StatusCodes.Status500InternalServerError, WorkflowTerminationErrorCatalog.Unexpected)]
     [InlineData(CompleteWorkflowTaskServiceStatus.AtomicityUnavailable, StatusCodes.Status503ServiceUnavailable, WorkflowTerminationErrorCatalog.AtomicityUnavailable)]
     [InlineData(CompleteWorkflowTaskServiceStatus.PreparationUnavailable, StatusCodes.Status503ServiceUnavailable, WorkflowTerminationErrorCatalog.PreparationUnavailable)]
+    [InlineData(CompleteWorkflowTaskServiceStatus.FinalActivityMissing, StatusCodes.Status422UnprocessableEntity, WorkflowTerminationErrorCatalog.FinalActivityMissing)]
+    [InlineData(CompleteWorkflowTaskServiceStatus.FinalActivityAmbiguous, StatusCodes.Status422UnprocessableEntity, WorkflowTerminationErrorCatalog.FinalActivityAmbiguous)]
     public async Task CompleteAsync_ServiceFailure_ReturnsSanitizedContract(
         CompleteWorkflowTaskServiceStatus status,
         int expectedHttpStatus,

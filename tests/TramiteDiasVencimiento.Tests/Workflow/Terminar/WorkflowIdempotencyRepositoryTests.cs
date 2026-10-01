@@ -1,4 +1,5 @@
 using System.Data;
+using System.Text.Json;
 using MiApp.Models.Models.Workflow.Terminar;
 using MiApp.Repository.Repositorio.Workflow.Terminar;
 using Moq;
@@ -149,6 +150,32 @@ public sealed class WorkflowIdempotencyRepositoryTests
             result,
             It.IsAny<WorkflowTransitionScope>(),
             It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public void CanonicalResult_DeserializesLegacyNormalAndNewFinalRecords()
+    {
+        const string legacyNormalJson = """
+            {"ClosedTaskId":501,"SuccessorTaskId":777,"RadicacionUpdated":true,"ConsistencyMode":1,"AuditLogId":888}
+            """;
+        var legacyNormal = JsonSerializer.Deserialize<CompleteWorkflowTaskResult>(legacyNormalJson);
+        var final = CompleteWorkflowTaskResult.Final(
+            closedTaskId: 501,
+            finalStateId: 779,
+            radicacionUpdated: true,
+            consistencyMode: WorkflowTransitionConsistencyMode.AtomicRequired,
+            auditLogId: 889);
+        var replayedFinal = JsonSerializer.Deserialize<CompleteWorkflowTaskResult>(
+            JsonSerializer.Serialize(final));
+
+        Assert.NotNull(legacyNormal);
+        Assert.Equal(777, legacyNormal!.SuccessorTaskId);
+        Assert.Equal(777, legacyNormal.CreatedStateId);
+        Assert.Equal(WorkflowTransitionOperation.Normal, legacyNormal.Operation);
+        Assert.Equal(final, replayedFinal);
+        Assert.Equal(779, replayedFinal!.CreatedStateId);
+        Assert.Null(replayedFinal.SuccessorTaskId);
+        Assert.Equal(WorkflowTransitionOperation.Final, replayedFinal.Operation);
     }
 
     private static Mock<IWorkflowIdempotencyStore> CreateStore() =>

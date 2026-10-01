@@ -85,6 +85,12 @@ public sealed class WorkflowTerminarDependencyInjectionTests
         Assert.IsType<DapperCrudWorkflowIdempotencyStore>(scope.ServiceProvider.GetRequiredService<IWorkflowIdempotencyStore>());
         Assert.IsType<DapperCrudWorkflowTaskTransitionStore>(scope.ServiceProvider.GetRequiredService<IWorkflowTaskTransitionStore>());
         Assert.IsType<DapperCrudWorkflowSuccessorTaskStore>(scope.ServiceProvider.GetRequiredService<IWorkflowSuccessorTaskStore>());
+        Assert.Same(
+            scope.ServiceProvider.GetRequiredService<IWorkflowSuccessorTaskStore>(),
+            scope.ServiceProvider.GetRequiredService<IWorkflowStateStore>());
+        Assert.Same(
+            scope.ServiceProvider.GetRequiredService<IWorkflowSuccessorTaskRepository>(),
+            scope.ServiceProvider.GetRequiredService<IWorkflowStateRepository>());
         Assert.IsType<DapperCrudWorkflowRadicacionTransitionStore>(scope.ServiceProvider.GetRequiredService<IWorkflowRadicacionTransitionStore>());
         Assert.IsType<DapperCrudWorkflowTerminationAuditStore>(scope.ServiceProvider.GetRequiredService<IWorkflowTerminationAuditStore>());
         Assert.IsType<WorkflowDocumentRequirementEvaluator>(scope.ServiceProvider.GetRequiredService<IWorkflowDocumentRequirementEvaluator>());

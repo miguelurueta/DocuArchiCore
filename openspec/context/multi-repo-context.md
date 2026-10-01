@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-09-20 14:40:00 -05:00
+- Generated: 2026-09-29 17:05:35 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-407-fix-lista-documentos-workflow
-- Last commit: 93d0a9a | 2026-09-18
+- Branch: main
+- Last commit: e4c9a65 | 2026-09-26
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -40,8 +40,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-407-fix-lista-documentos-workflow
-- Last commit: 0acec0c3 | 2026-09-18
+- Branch: scrum-379-conectores-finales
+- Last commit: 672f9e18 | 2026-09-29
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -121,8 +121,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-407-fix-lista-documentos-workflow
-- Last commit: c33b656 | 2026-09-18
+- Branch: main
+- Last commit: 8f4ed35 | 2026-09-26
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -135,7 +135,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
 - Branch: main
-- Last commit: 9ca5bcf | 2026-09-16
+- Last commit: b319813 | 2026-09-26
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -147,8 +147,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-407-fix-lista-documentos-workflow
-- Last commit: a35d0f5 | 2026-09-18
+- Branch: main
+- Last commit: 57e37d6 | 2026-09-28
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -160,8 +160,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-407-fix-lista-documentos-workflow
-- Last commit: 0837ec0 | 2026-09-18
+- Branch: main
+- Last commit: bbb1212 | 2026-09-27
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
