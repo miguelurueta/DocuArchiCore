@@ -55,4 +55,4 @@
 ## 8. Publicacion y entrega
 
 - [x] 8.1 [M] Publicar PR compatibles en el orden Models, DTOs, Repository, Services, API y Core. Área/archivos: `design.md#PR-Composition-Strategy`, `sync.md`, `orchestration-state.json`. Origen: D-07, RQ-08. Verificación: cada dependencia esta disponible antes de su consumidor y Core registra `full_reconstruct`. <!-- opsxj:post-publish -->
-- [ ] 8.2 [S] Entregar archivos, pruebas, documentacion y riesgos residuales sin afirmar validaciones no ejecutadas. Área/archivos: evidencia final SCRUM-379. Origen: RQ-08. Verificación: `orchestrate:status` no reporta tareas, revision o evidencia pendientes. <!-- opsxj:post-publish -->
+- [x] 8.2 [S] Entregar archivos, pruebas, documentacion y riesgos residuales sin afirmar validaciones no ejecutadas. Área/archivos: evidencia final SCRUM-379. Origen: RQ-08. Verificación: `orchestrate:status` no reporta tareas, revision o evidencia pendientes. <!-- opsxj:post-publish -->
