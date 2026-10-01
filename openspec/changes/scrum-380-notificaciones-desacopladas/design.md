@@ -6,86 +6,180 @@
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
-- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- `openspec/context/multi-repo-context.md`
+- `openspec/context/OPSXJ_BACKEND_RULES.md`
+- `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md`
+- Código moderno: `CompleteWorkflowTaskService`, `WorkflowTerminationPreparationResolver`, `IServiceDespachoCorreo` y sus contratos.
+- Evidencia legacy: `workflow/ClassWorkflow.vb` y `radicador/ClassCorreo.vb` del repositorio `DocuArchiNet`.
 
 ## Problem Statement
 
-# Prompt 06 — Notificaciones desacopladas y outbox
+`CompleteWorkflowTaskService` ya persiste la transición Workflow, auditoría e idempotencia dentro de `IWorkflowTransitionUnitOfWork`. SCRUM-380 debe añadir una notificación de correo como efecto posterior al commit sin degradar esa atomicidad y sin introducir SMTP, secretos, repositorios legacy ni un segundo worker de correo dentro de Workflow.
 
-Actúa como arquitecto de integración .NET 10. Implementa notificaciones solo después de D-08 y sobre una transición que ya persista auditoría e idempotencia.
+La actividad final es un estado real marcado como final. Se cierra el estado vigente y se crea ese estado final; no existe una tarea sucesora. La notificación debe relacionarse con la tarea cerrada y el nuevo estado.
 
-## Decisión innegociable
+## Confirmed Decisions
 
-Workflow no usa repositorios, clases, tablas, SMTP, proveedores ni secretos del sistema legacy de correo. La única dependencia permitida es un puerto contractual:
+### D-01 — Única integración de correo
+
+Workflow consumirá directamente `IServiceDespachoCorreo`. No se creará un `INotificationGateway` paralelo, hosted service, dispatcher ni outbox de correo adicional en Workflow.
+
+La infraestructura genérica `IWorkflowOutboxRepository`/`IWorkflowOutboxDispatcher` ya existente pertenece al motor de eventos y no se elimina. SCRUM-380 no la usará para duplicar las responsabilidades del servicio de correo.
+
+### D-02 — Frontera poscommit
+
+La llamada a `IServiceDespachoCorreo.SolicitarEnvioAsync` solo se realizará cuando `IWorkflowTransitionUnitOfWork.ExecuteAsync` haya retornado una terminación confirmada. El `await` espera la aceptación durable en el outbox del servicio de correo; no espera al proveedor ni la entrega física.
 
 ```text
-INotificationGateway
-  -> nuevo Servicio de Notificaciones
+Cliente
+  -> WorkflowTaskTerminationsController
+    -> CompleteWorkflowTaskService
+      -> IWorkflowTransitionUnitOfWork
+         [cerrar estado + crear estado destino/final + auditoría + idempotencia]
+      <- COMMIT confirmado con IdTarea e IdEstadoNuevo
+      -> resolver contexto y destinatarios confiables
+      -> IServiceDespachoCorreo.SolicitarEnvioAsync
+         -> validar catálogos y remitente empresarial
+         -> guardar ra_email_outbox + idempotencia + estado
+         -> publicar a la cola del servicio de correo
+      <- aceptación, replay o fallo controlado
+    <- terminación exitosa con resultado/alarma de notificación
 ```
 
-## Flujo requerido
+### D-03 — Fallo no bloqueante
 
-```text
-COMMIT transición WF/DA
-  + INSERT outbox de notificación en la misma transacción
-    -> dispatcher/worker
-      -> INotificationGateway
-        -> Servicio de Notificaciones
-```
+Un fallo del correo posterior al commit nunca convierte la terminación en error ni intenta revertirla. El resultado conserva `success=true` para la tarea e incluye una advertencia sanitizada.
 
-## Comando mínimo
+Se distinguen:
 
-Publicar una intención tipada con `transitionId`, `idTarea`, `idConector`, evento (`TransitionCompleted` o `FinalizationCompleted`), usuario origen, destino lógico, `templateKey`, datos permitidos, prioridad y `idempotencyKey`.
+1. aceptación completa;
+2. aceptación parcial por descarte permitido de destinatarios;
+3. outbox persistido con publicación incierta (`persisted=true`);
+4. solicitud no persistida.
 
-## Propiedad de responsabilidades
+Los casos 2 a 4 producen alarma. El caso 3 conserva los identificadores devueltos para recuperación por el servicio de correo.
 
-| Workflow | Servicio de Notificaciones |
+### D-04 — Destinatarios
+
+- Destino individual: correo válido del usuario destino activo.
+- Destino grupal: correos válidos, deduplicados, de todos los integrantes activos del grupo destino.
+- El cliente no suministra ni sustituye destinatarios.
+- Si no queda ningún destinatario válido, la tarea permanece terminada y la notificación queda en alarma.
+
+### D-05 — Contenido
+
+Se conserva la información funcional verificada en el legado:
+
+- radicado;
+- trámite;
+- beneficiario/remitente;
+- nombre de flujo cuando aplique;
+- usuario o grupo destino;
+- nota de asignación grupal;
+- orientación para revisar la tarea.
+
+El nuevo código genera un `HtmlBody` con valores codificados y un `TextBody` real. No reutiliza el HTML inválido ni la concatenación sin escape de `ClassCorreo`.
+
+### D-06 — Trazabilidad e idempotencia
+
+La solicitud utilizará:
+
+| Campo | Valor funcional |
 |---|---|
-| Decide si el conector solicita notificación y publica intención. | Resuelve proveedor, secretos, plantilla física, variables permitidas y destinatarios finales. |
-| Mantiene outbox, correlación y estado de publicación. | Entrega correo, reintenta, administra cola de errores y estado de entrega. |
-| No contiene SMTP ni repositorios legacy. | No modifica el estado de Workflow. |
+| `CodigoProceso` | `NOTIFICACION_TAREA_WORKFLOW` |
+| `EntidadNegocio` | `workflow_tarea` |
+| `IdEntidadNegocio` | `IdTarea` |
+| `NumeroRadicado` | radicado de la tarea, cuando exista |
+| `ReferenciaFuncional` | referencia a `IdTarea` e `IdEstadoNuevo` |
+| `CorrelationId` | correlación determinística de tarea/estado |
+| `IdempotencyKey` | clave determinística de tarea/estado/tipo de notificación |
 
-## Política de fallo
+La respuesta disponible conserva `IdEmailOutbox`, `MessageId`, `CorrelationId`, proveedor, tipo, estado y `FueIdempotente`. Un replay de la terminación reutiliza la misma identidad funcional y no produce un correo duplicado.
 
-El fallo del correo ordinario no revierte una transición confirmada. Se reintenta idempotentemente. Una notificación bloqueante solo se permite con decisión funcional documentada y no es el comportamiento predeterminado.
+### D-07 — Remitente empresarial
 
-## Pruebas
+La empresa se obtiene del claim autenticado `emp`; no se acepta desde el body. Workflow pasa el contexto contractual y no consulta `ra_email_configuracion_empresa`.
 
-Verificar una sola intención por transición, reintento sin correo duplicado, indisponibilidad del servicio sin rollback de WF/DA, payload sin secretos y ausencia de referencias al repositorio legacy.
+El servicio de correo resuelve `FromEmail`/`FromName` mediante `ObtenerRemitentesEmpresaAsync`:
 
-## Approach
+- un remitente activo sin selector: selección automática;
+- varios activos sin selector: rechazo controlado;
+- cero activos: rechazo controlado;
+- selector informado: debe corresponder al remitente activo de la empresa.
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-380-notificaciones-desacopladas.
+El remitente efectivo se guarda en `ra_email_outbox.from_email` y `from_name`.
+
+### D-08 — Configuración operativa
+
+Cada base objetivo debe comprobar, sin asumir ni insertar automáticamente:
+
+- proceso `NOTIFICACION_TAREA_WORKFLOW` existente y activo;
+- proveedor por defecto `AZURE_ACS` activo;
+- tipo `NORMAL` activo;
+- un remitente activo único por empresa o selector explícito.
+
+La definición documental del proceso no demuestra que el registro esté aplicado en todas las bases.
+
+### D-09 — Actividad final
+
+El servidor localiza la única actividad marcada como final. La operación final cierra el estado actual y crea el estado final mediante `CreateStateAsync`; el resultado expone `IdEstadoCreado` y mantiene `IdTareaSucesora=null`. El correo referencia `IdTarea` e `IdEstadoCreado`.
+
+### D-10 — Compatibilidad
+
+Se preservan:
+
+- contrato existente de terminación, agregando información opcional y retrocompatible;
+- auditoría e idempotencia canónicas;
+- selección server-side de operación Normal/Final;
+- infraestructura genérica de eventos Workflow;
+- `AppResponses<T>`, códigos seguros, `UserMessage` y `requestId`.
+
+## Component Responsibilities
+
+| Componente | Responsabilidad en SCRUM-380 |
+|---|---|
+| `WorkflowTaskTerminationsController` | Validar claims confiables, mapear comando y devolver éxito con posible alarma. |
+| `CompleteWorkflowTaskService` | Coordinar commit y solicitud poscommit; no enviar físicamente correo. |
+| Repositorio de contexto de notificación | Resolver bandera, datos funcionales y destinos desde servidor. |
+| Compositor/fábrica Workflow | Generar contenido seguro y `SolicitudEnvioCorreoDto`. |
+| `IServiceDespachoCorreo` | Resolver remitente, validar catálogos/destinatarios, persistir outbox y publicar. |
+| Worker del servicio de correo | Consumir cola, llamar proveedor y registrar estados de entrega. |
+
+## Error and Cancellation Semantics
+
+- Cancelación anterior al commit conserva la semántica transaccional existente.
+- No se solicita correo cuando el commit falla o hace rollback.
+- Después del commit, un fallo/cancelación del correo se traduce en alarma y nunca afirma que la tarea fue revertida.
+- No se exponen cuerpos, destinatarios completos, SQL, secretos, tokens ni `ex.Message` crudo.
+
+## Test Strategy
+
+- Unidad: contenido, DTO, claves, destinatarios, resultados del servicio de correo.
+- Repositorio: usuario individual, grupo activo, deduplicación y bandera efectiva.
+- Servicio: orden commit→correo, ausencia de llamada en rollback, final sin sucesora y replay.
+- API/contrato: claim `emp`, JSON retrocompatible y HTTP 200 con alarma.
+- DI: adaptadores resueltos sin hosted service nuevo.
+- Integración: outbox aceptado, parcial, publicación incierta y rechazo.
+- E2E real: usuario, grupo, final y configuración ausente; consultar estados por `MessageId`.
+- Operación: preflight por base sin declarar éxito cuando no haya acceso.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: DocuArchiCore, después de publicar y validar los PR de DTOs, Models, Repository, Services y API.
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO retrocompatible y pruebas contractuales |
+| 2 | MiApp.Models | implementation | repo_build | none | modelo serializable y compatible |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | destinos server-side verificados |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs + MiApp.Models + MiApp.Repository | orden poscommit y fallo no bloqueante |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs + MiApp.Models + MiApp.Repository + MiApp.Services | claim, alarma y DI seguros |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | all previous | OpenSpec, documentación, pruebas focales, E2E y reconstrucción completa |

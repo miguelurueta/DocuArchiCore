@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-09-29 17:05:35 -05:00
+- Generated: 2026-10-01 15:35:08 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: main
-- Last commit: e4c9a65 | 2026-09-26
+- Branch: scrum-379-conectores-finales
+- Last commit: 7db674a | 2026-09-30
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -40,8 +40,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-379-conectores-finales
-- Last commit: 672f9e18 | 2026-09-29
+- Branch: scrum-380-notificaciones-desacopladas
+- Last commit: f38a6dce | 2026-10-01
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -121,8 +121,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: main
-- Last commit: 8f4ed35 | 2026-09-26
+- Branch: scrum-379-conectores-finales
+- Last commit: c2346df | 2026-09-30
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -134,8 +134,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: main
-- Last commit: b319813 | 2026-09-26
+- Branch: scrum-379-conectores-finales
+- Last commit: 5509333 | 2026-09-30
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -147,8 +147,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: main
-- Last commit: 57e37d6 | 2026-09-28
+- Branch: scrum-379-conectores-finales
+- Last commit: 5ab2604 | 2026-09-30
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -160,8 +160,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: main
-- Last commit: bbb1212 | 2026-09-27
+- Branch: scrum-379-conectores-finales
+- Last commit: 9c91ad3 | 2026-09-30
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

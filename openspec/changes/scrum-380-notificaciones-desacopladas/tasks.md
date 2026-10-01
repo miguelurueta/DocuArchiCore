@@ -1,55 +1,74 @@
-## 1. Discovery
+## Decisiones y requisitos confirmados
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-380 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- `D-01`: Workflow consume directamente `IServiceDespachoCorreo`; no se crea un worker, dispatcher ni outbox de correo adicional en Workflow.
+- `D-02`: la solicitud de correo se ejecuta solamente después del commit exitoso de la transición y espera la aceptación durable del outbox del servicio de correo, no la entrega física.
+- `D-03`: un fallo de registro/publicación del correo no revierte ni convierte en fallida una tarea ya terminada; produce una alarma trazable.
+- `D-04`: el destinatario individual es el usuario destino; para destino grupal son los correos válidos de sus integrantes activos.
+- `D-05`: el asunto y los cuerpos HTML/texto conservan la información funcional comprobada en el legado —radicado, trámite, beneficiario/remitente, grupo o usuario y orientación para revisar la tarea— sin reutilizar SMTP ni HTML inseguro del legado.
+- `D-06`: `NOTIFICACION_TAREA_WORKFLOW`, `workflow_tarea`, `IdTarea`, `IdEstadoNuevo`, `CorrelationId`, `IdempotencyKey`, `IdEmailOutbox` y `MessageId` forman la trazabilidad del envío.
+- `D-07`: el servicio de correo resuelve `FromEmail`/`FromName` en `ra_email_configuracion_empresa` mediante la empresa autenticada del claim `emp`; Workflow no consulta esa tabla.
+- `D-08`: la configuración operativa requerida es proceso activo `NOTIFICACION_TAREA_WORKFLOW`, proveedor `AZURE_ACS`, tipo `NORMAL` y un remitente activo único por empresa o un selector explícito.
+- `D-09`: la actividad final se representa mediante el estado final persistido; no se crea una tarea sucesora inexistente.
+- `D-10`: la infraestructura genérica de eventos Workflow existente no se elimina; SCRUM-380 no debe usarla para montar otro worker de correo.
+- `RQ-01`: notificar únicamente cuando la configuración efectiva de la transición/actividad solicite correo, tanto en transición normal como en finalización.
+- `RQ-02`: construir destinatarios individuales y grupales desde datos activos del servidor, nunca desde datos confiados del cliente.
+- `RQ-03`: enviar `HtmlBody` codificado y `TextBody` real, con asunto válido y sin secretos ni datos de infraestructura.
+- `RQ-04`: garantizar una solicitud lógica por transición mediante una clave determinística y aceptar replay idempotente sin duplicar correo.
+- `RQ-05`: devolver éxito de terminación con resultado de notificación y advertencia cuando la solicitud sea parcial, falle o quede persistida con publicación incierta.
+- `RQ-06`: registrar la respuesta disponible del servicio de correo, incluyendo `IdEmailOutbox`, `MessageId`, estado, proveedor y resultado idempotente.
+- `RQ-07`: validar configuración operativa por base objetivo sin afirmar que existe cuando no se haya consultado.
+- `RQ-08`: conservar el contrato, atomicidad, auditoría e idempotencia existentes de terminar tarea y cubrir la integración con pruebas automáticas y E2E reales.
 
-## 2. Validacion Arquitectonica Inicial
+## 1. Reconciliación de artefactos
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 1.1 [S] Corregir `design.md` para reemplazar el outbox/dispatcher de correo dentro de Workflow por la llamada poscommit a `IServiceDespachoCorreo`, manteniendo intacta la infraestructura genérica de eventos ya existente. Área/archivos: `openspec/changes/scrum-380-notificaciones-desacopladas/design.md`. Origen: D-01, D-02, D-10, RQ-08. Verificación: revisión textual demuestra que ningún diagrama o decisión asigna a Workflow un worker de correo.
+- [x] 1.2 [M] Ampliar la especificación con escenarios de destinatario individual, grupo, actividad final, aceptación del outbox, fallo no bloqueante, replay y configuración ausente. Área/archivos: `openspec/changes/scrum-380-notificaciones-desacopladas/specs/jira-scrum-380/spec.md`. Origen: D-02, D-03, D-04, D-08, D-09, RQ-01, RQ-04, RQ-05, RQ-07. Verificación: cada `RQ-01` a `RQ-08` queda respaldado por al menos un escenario WHEN/THEN.
+- [x] 1.3 [S] Actualizar la matriz multirrepositorio con impacto funcional real y secuencia compatible de cambios. Área/archivos: `openspec/changes/scrum-380-notificaciones-desacopladas/sync.md`, `openspec/changes/scrum-380-notificaciones-desacopladas/design.md`. Origen: D-01, D-06, D-07, RQ-08. Verificación: `MiApp.DTOs`, `MiApp.Models`, `MiApp.Repository`, `MiApp.Services` y `DocuArchi.Api` quedan clasificados según sus cambios efectivos, sin PR vacíos.
+- [x] 1.4 [S] Reemplazar la propuesta genérica generada desde Jira por el alcance real de notificaciones desacopladas confirmado en la exploración. Área/archivos: `openspec/changes/scrum-380-notificaciones-desacopladas/proposal.md`. Origen: D-01, D-02, D-03, D-04, D-09, RQ-08. Verificación: `proposal.md` describe el problema, alcance, no-alcance y repositorios afectados de SCRUM-380 sin referencias a acelerar la creación de artefactos.
 
-## 3. Especificacion
+## 2. Contratos y contexto autenticado
 
-- [ ] 3.1 Completar specs/jira-scrum-380/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [ ] 2.1 [S] Confirmar en la rama autoritativa que `IServiceDespachoCorreo` admite empresa y remitente opcional y que la resolución usa `ObtenerRemitentesEmpresaAsync`; alinear únicamente las copias que estén desfasadas. Área/archivos: `MiApp.Services/Service/Email/IServiceDespachoCorreo.cs`, `MiApp.Services/Service/Email/ServicioDespachoCorreo.cs`, `MiApp.Repository/Repositorio/Email/RepositorioCorreo.Remitentes.cs`, `MiApp.DTOs/DTOs/Email/Core/SolicitudEnvioCorreoDto.cs`. Origen: D-07, D-08, RQ-07. Verificación: prueba contractual cubre cero, uno y múltiples remitentes activos para la empresa.
+- [ ] 2.2 [M] Propagar la empresa autenticada desde el claim `emp` hasta la invocación del servicio de correo sin admitir `idEmpresa` desde el body HTTP. Área/archivos: `DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs`, contexto/comando de `MiApp.Services/Service/Workflow/Terminar`. Origen: D-07, RQ-02. Verificación: prueba de Controller rechaza claim ausente/inválido y demuestra que un valor enviado por el cliente no puede sustituirlo.
+- [ ] 2.3 [M] Incorporar al resultado de terminación un estado de notificación retrocompatible con advertencias y los identificadores devueltos por correo. Área/archivos: `MiApp.Models/Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs`, `MiApp.DTOs/DTOs/Workflow/Terminar/CompleteWorkflowTaskDtos.cs`. Origen: D-03, D-06, RQ-05, RQ-06. Verificación: contract test serializa éxito sin advertencia, éxito con advertencia y respuesta con `IdEmailOutbox`/`MessageId` sin alterar los campos existentes.
+- [ ] 2.4 [S] Mapear el resultado de notificación al `AppResponses` exitoso y conservar códigos sanitizados en la alarma. Área/archivos: `MiApp.Services/Service/Mapping/Workflow/Terminar/CompleteWorkflowTaskMapping.cs`, `DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs`. Origen: D-03, RQ-05, RQ-06. Verificación: prueba de Controller devuelve HTTP 200 y `success=true` cuando la tarea terminó aunque el correo haya fallado.
 
-## 4. Implementacion Por Repo
+## 3. Resolución de destinatarios y contenido
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [ ] 3.1 [M] Definir una proyección server-side de notificación que contenga tarea, estado creado, radicado, trámite, beneficiario, tipo de destino, usuario/grupo y bandera efectiva de correo. Área/archivos: `MiApp.Models/Models/Workflow/Terminar`, `MiApp.Repository/Repositorio/Workflow/Terminar`. Origen: D-04, D-05, D-06, RQ-01, RQ-02. Verificación: prueba de modelo/repositorio demuestra que ningún dato de destino procede del request HTTP.
+- [ ] 3.2 [M] Resolver el correo del usuario destinatario de una tarea individual y descartar direcciones vacías o inactivas. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar`, componente de contexto de notificación. Origen: D-04, RQ-02. Verificación: prueba focal devuelve exactamente el usuario destino activo y produce resultado sin destinatario cuando no existe correo válido.
+- [ ] 3.3 [M] Resolver y deduplicar los correos válidos de todos los integrantes activos cuando el destino sea grupal. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar`, componente de contexto de notificación. Origen: D-04, RQ-02. Verificación: prueba focal excluye integrantes inactivos, omite correos inválidos y elimina duplicados sin perder destinatarios válidos.
+- [ ] 3.4 [M] Construir asunto, `HtmlBody` codificado y `TextBody` con las variantes usuario/grupo verificadas en el legado. Área/archivos: `MiApp.Services/Service/Workflow/Terminar` componente de composición de correo. Origen: D-05, RQ-03. Verificación: pruebas snapshot o de igualdad validan radicado, trámite, beneficiario, grupo/usuario, nota grupal y ausencia de HTML inyectado.
+- [ ] 3.5 [M] Construir `SolicitudEnvioCorreoDto` con `NOTIFICACION_TAREA_WORKFLOW`, `workflow_tarea`, referencias de tarea/estado y claves determinísticas dentro de sus límites contractuales. Área/archivos: `MiApp.Services/Service/Workflow/Terminar` fábrica/adaptador de despacho. Origen: D-06, D-07, D-08, RQ-03, RQ-04. Verificación: prueba unitaria compara todos los campos, longitudes, destinatarios y valores nulos permitidos de proveedor/tipo/remitente.
 
-## 5. Documentacion Tecnica
+## 4. Integración poscommit
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [ ] 4.1 [M] Evaluar la bandera efectiva de correo para transición normal y finalización sin alterar cómo se localiza la única actividad marcada como final. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs`, repositorios de metadatos/conectores. Origen: D-09, RQ-01. Verificación: pruebas cubren correo habilitado/deshabilitado en operación `Normal` y `Final`.
+- [ ] 4.2 [L] Refactorizar `CompleteWorkflowTaskService.CompleteAsync` para conservar el resultado confirmado por `IWorkflowTransitionUnitOfWork` y solicitar correo solamente después del commit exitoso. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`. Origen: D-01, D-02, D-03, D-09, RQ-01, RQ-08. Verificación: prueba con dobles ordenados demuestra `commit → SolicitarEnvioAsync` y que rollback/fallo transaccional nunca invoca correo.
+- [ ] 4.3 [M] Traducir éxito, éxito parcial, fallo sin persistencia y fallo con `persisted=true` del correo a un resultado no bloqueante de notificación. Área/archivos: `MiApp.Services/Service/Workflow/Terminar` adaptador/orquestador de notificación. Origen: D-03, D-06, RQ-05, RQ-06. Verificación: cuatro pruebas focales conservan `Completed` y generan la advertencia/identificadores correspondientes.
+- [ ] 4.4 [M] Aplicar la misma clave de correo al replay de una terminación para permitir recuperación sin duplicar la notificación. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`, fábrica de solicitud. Origen: D-06, RQ-04. Verificación: dos llamadas con la misma terminación producen una única identidad de despacho y la segunda se reporta idempotente.
+- [ ] 4.5 [S] Registrar el adaptador de correo y sus colaboradores en la extensión DI del módulo Workflow sin agregar hosted services. Área/archivos: `DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs`. Origen: D-01, D-10, RQ-08. Verificación: prueba DI resuelve `ICompleteWorkflowTaskService` y confirma que SCRUM-380 no registra un worker de correo de Workflow.
+- [ ] 4.6 [S] Añadir observabilidad sanitizada de solicitud aceptada, advertencia y fallo usando `requestId`, `IdTarea`, `IdEstadoNuevo`, `MessageId` y código, sin cuerpos, correos completos ni secretos. Área/archivos: `MiApp.Services/Service/Workflow/Terminar`, `DocuArchi.Api/Controllers/Workflow/Terminar`. Origen: D-03, D-06, RQ-05, RQ-06. Verificación: prueba de logging o revisión automatizada demuestra campos permitidos y ausencia de contenido sensible.
 
-## 6. Pruebas
+## 5. Pruebas automáticas
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
+- [ ] 5.1 [M] Cubrir la finalización real: cerrar estado actual, crear estado final y notificar con `IdEstadoNuevo` sin crear tarea sucesora. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/CompleteWorkflowTaskServiceTests.cs`. Origen: D-06, D-09, RQ-01, RQ-08. Verificación: el test afirma `IdTareaSucesora=null`, `IdEstadoCreado>0` y una solicitud de correo relacionada.
+- [ ] 5.2 [M] Cubrir destinatario individual y destinatarios grupales activos mediante pruebas de repositorio y servicio. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar`. Origen: D-04, RQ-02. Verificación: casos individual/grupo comparan la colección `To` exacta enviada al servicio.
+- [ ] 5.3 [M] Cubrir indisponibilidad y rechazo del servicio de correo sin rollback ni cambio del HTTP exitoso de terminación. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/CompleteWorkflowTaskServiceTests.cs`, `WorkflowTaskTerminationsControllerTests.cs`. Origen: D-03, RQ-05, RQ-08. Verificación: la transición permanece confirmada y la respuesta contiene alarma sanitizada.
+- [ ] 5.4 [M] Cubrir aceptación durable, publicación incierta persistida, éxito parcial y replay del outbox. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar`, `tests/EmailRepository.Tests`. Origen: D-02, D-03, D-06, RQ-04, RQ-05, RQ-06. Verificación: cada estado conserva correctamente `IdEmailOutbox`, `MessageId`, advertencia y `FueIdempotente`.
+- [ ] 5.5 [S] Ampliar pruebas contractuales de DTO, AutoMapper y DI para la salida de notificación y el claim empresarial. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/CompleteWorkflowTaskDtoContractTests.cs`, `CompleteWorkflowTaskMappingTests.cs`, `WorkflowTerminarDependencyInjectionTests.cs`, pruebas del Controller. Origen: D-07, RQ-05, RQ-08. Verificación: las cuatro suites focales pasan sin romper el JSON existente.
+- [ ] 5.6 [L] Ejecutar E2E real contra una base configurada y el servicio de correo operativo para transición individual, grupal, final y alarma por configuración ausente. Área/archivos: infraestructura E2E existente, evidencia en documentación de SCRUM-380. Origen: D-02, D-03, D-04, D-08, D-09, RQ-07, RQ-08. Verificación: evidencia registra request/response sanitizados, IDs persistidos y consulta posterior por `MessageId`; si el entorno no está disponible, se documenta el bloqueo sin declarar éxito.
 
-## 7. Revision Arquitectonica Antes De Publish
+## 6. Configuración operativa y documentación
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [ ] 6.1 [S] Preparar una consulta de preflight no destructiva para validar `NOTIFICACION_TAREA_WORKFLOW`, `AZURE_ACS`, `NORMAL` y remitentes activos por empresa. Área/archivos: documentación o scripts operativos de `Docs/Workflow/Terminar/Core/SCRUM-380-notificaciones-desacopladas/`. Origen: D-08, RQ-07. Verificación: la consulta reporta explícitamente faltante, inactivo, configuración divergente y cardinalidad de remitentes sin modificar datos.
+- [ ] 6.2 [M] Ejecutar el preflight en cada base objetivo autorizada y registrar resultados por ambiente sin secretos ni direcciones completas. Área/archivos: evidencia operativa de SCRUM-380. Origen: D-08, RQ-07. Verificación: existe una matriz por base con estado comprobado; bases no accesibles aparecen como pendientes, no como aprobadas.
+- [ ] 6.3 [M] Actualizar la documentación técnica con flujo poscommit, clases/métodos reales, contenido, destinatarios, alarma, trazabilidad y responsabilidad del worker de correo. Área/archivos: `Docs/Workflow/Terminar/Core/SCRUM-380-notificaciones-desacopladas/`. Origen: D-01, D-02, D-03, D-04, D-05, D-06, D-07, D-09, RQ-08. Verificación: la prueba automática de diagramas valida símbolos y firmas contra los ensamblados/repositorios incluidos.
+- [ ] 6.4 [S] Documentar despliegue, rollback y requisito de catálogo sin introducir inserciones automáticas no autorizadas en bases reales. Área/archivos: documentación operativa de SCRUM-380. Origen: D-08, RQ-07. Verificación: checklist distingue migración de código, preflight, habilitación por empresa y reversión de integración.
 
-## 8. Publicacion
+## 7. Validación y publicación
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 7.1 [S] Ejecutar `openspec.cmd validate scrum-380-notificaciones-desacopladas --strict` después de reconciliar diseño y especificación. Área/archivos: cambio OpenSpec completo. Origen: D-01, RQ-08. Verificación: comando finaliza con código 0 y sin advertencias de consistencia.
+- [ ] 7.2 [M] Ejecutar builds y suites focales de todos los repositorios modificados, incluyendo contratos de documentación. Área/archivos: soluciones/proyectos afectados según `sync.md`. Origen: D-10, RQ-08. Verificación: se registran comandos, conteos y resultados reales; cualquier suite no ejecutada queda declarada.
+- [ ] 7.3 [M] Ejecutar revisión `backend-architecture-review`, corregir bloqueantes y ligar `architecture-review.json` al commit HEAD. Área/archivos: artefactos de revisión arquitectónica de SCRUM-380. Origen: D-01, D-10, RQ-08. Verificación: revisión vigente y aprobada sin referencias a SMTP/secretos/repositorios legacy desde Workflow.
+- [ ] 7.4 [S] Publicar solamente después de validar código, E2E, configuración operativa y revisión arquitectónica. Área/archivos: `Tools/jira-open`, cambio OpenSpec y PRs definidos en `sync.md`. Origen: D-08, RQ-07, RQ-08. Verificación: `opsxj:orchestrate:publish` registra archivos, pruebas, bases verificadas y riesgos residuales. <!-- opsxj:post-publish -->
