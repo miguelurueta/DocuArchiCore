@@ -14,3 +14,35 @@
 | `MiApp.Repository` | `IRepositorioCorreo.ObtenerRemitentesEmpresaAsync` | `(int, string?, string, CancellationToken) -> Task<AppResponses<List<RaEmailConfiguracionEmpresa>>>` | Busca hasta dos remitentes activos para distinguir único/ambiguo |
 
 Los métodos privados de mapeo y logging se verificaron en código, pero no forman contrato público ni aparecen como participantes de los diagramas.
+
+## Ficha de la orquestación poscommit
+
+Nombre: `CompleteWorkflowTaskService.CompleteAsync`.
+
+Ruta: `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`.
+
+Parametros: `CompleteWorkflowTaskCommand command`; `CancellationToken cancellationToken`.
+
+Retorno: `Task<CompleteWorkflowTaskServiceResult>`.
+
+Dependencias: preparación, reglas, UoW, repositorios de transición y `IWorkflowTaskNotificationDispatcher` opcional.
+
+Observabilidad: logs estructurados con request, tarea, estado creado, `MessageId` y código; contenido sensible excluido.
+
+Pruebas: `CompleteWorkflowTaskServiceTests` cubre commit, rollback, Final, rechazo, excepción y replay.
+
+## Ficha del dispatcher
+
+Nombre: `WorkflowTaskNotificationDispatcher.DispatchAsync`.
+
+Ruta: `MiApp.Services/Service/Workflow/Terminar/WorkflowTaskNotificationDispatcher.cs`.
+
+Parametros: `TrustedWorkflowTaskNotificationReference reference`; `string workflowAlias`; `int companyId`; `CancellationToken cancellationToken`.
+
+Retorno: `Task<WorkflowTaskNotificationResult>`.
+
+Dependencias: repositorios de contexto/destinatarios, compositor, fábrica e `IServiceDespachoCorreo`.
+
+Observabilidad: devuelve códigos sanitizados; el servicio invocador registra el resultado.
+
+Pruebas: `WorkflowTaskNotificationDispatcherTests` cubre destinos y cuatro clases de respuesta de correo.

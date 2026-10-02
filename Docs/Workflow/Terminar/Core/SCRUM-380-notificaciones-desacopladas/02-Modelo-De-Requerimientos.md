@@ -1,11 +1,29 @@
 # Modelo de requerimientos y casos de uso
 
+## Objetivo funcional
+
+Relacionar cada solicitud de correo con la tarea terminada y el estado recién creado, usando destinatarios y empresa resueltos por el servidor, y conservar la terminación ante fallos poscommit.
+
 ## Actores
 
 - Usuario Workflow autenticado: solicita terminar una tarea.
 - API DocuArchi: valida ruta, body, header y claims.
 - Servicio de correo: registra el outbox y publica al broker.
 - Worker de correo externo a Workflow: procesa posteriormente el mensaje.
+
+## Postcondiciones
+
+- La transición confirmada conserva su resultado canónico Normal o Final.
+- Cuando aplica correo, el resultado expone aceptación durable o una alarma sanitizada.
+- En Final existe estado creado y no existe tarea sucesora.
+
+## Reglas de negocio
+
+- La notificación solo se solicita con la bandera efectiva habilitada.
+- El destinatario procede del estado confirmado: usuario individual o integrantes activos del grupo.
+- La empresa procede exclusivamente del claim `emp`.
+- Correo se solicita después del commit y nunca causa rollback posterior.
+- La clave de correo es determinística por tarea y estado.
 
 ## CU-01: terminar y notificar a un usuario
 
@@ -46,3 +64,19 @@ Resultado: no se duplica la transición ni la identidad lógica de correo.
 Precondición: transición válida, pero dispatcher/empresa/catálogo/remitente no disponible.
 
 Flujo: se confirma primero la transición; después se produce una alarma sanitizada. La API devuelve HTTP 200, `success=true` y `meta.status=completed_with_notification_warning`.
+
+## Criterios de aceptación
+
+- Pruebas demuestran orden commit→correo y cero invocaciones de correo en rollback.
+- Casos individual/grupo comparan el `To` exacto.
+- Final mantiene `IdTareaSucesora=null` y usa `IdEstadoCreado` en la referencia.
+- Aceptación, parcial, persistido incierto, rechazo y replay conservan los IDs disponibles.
+- Documentación y diagramas resuelven firmas contra metadatos compilados.
+
+## Dependencias
+
+Servicio de correo habilitado, publisher registrado, catálogos activos, remitente empresarial y persistencia Workflow compatible.
+
+## Fuera de alcance
+
+Entrega física síncrona, un worker de correo en Workflow, alta automática de catálogos, selección de remitente desde el cliente y modificación del mecanismo existente que ubica la actividad final.

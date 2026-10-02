@@ -8,3 +8,7 @@
 - La infraestructura genérica de eventos Workflow sigue existiendo, pero no es el worker de correo de SCRUM-380.
 
 Pendientes de revisión exhaustiva: frontend real, bases distintas a los tres aliases locales, despliegue productivo del broker/worker y todo componente histórico de Workflow no invocado por esta integración.
+
+## Rollback
+
+La reversión se documenta en `12-Despliegue-Y-Rollback.md`: deshabilitar la integración, preservar outbox/estados y revertir solo un conjunto multirrepositorio compatible. Nunca se revierten tareas ya confirmadas por un fallo de correo.

@@ -1,5 +1,9 @@
 # SCRUM-380: notificaciones desacopladas al terminar tarea
 
+## Objetivo
+
+Solicitar de forma durable el correo asociado a una terminación Workflow después de confirmar la transición, reutilizando `IServiceDespachoCorreo`, sin crear otro worker y sin convertir un fallo de correo en rollback de la tarea.
+
 ## Resultado implementado
 
 `WorkflowTaskTerminationsController.CompleteAsync` conserva el contrato de terminación existente. El servidor obtiene el usuario Workflow y la empresa de los claims `IdUsuarioWorkflow` y `emp`; el body no controla destinatarios, empresa, remitente ni tipo de transición.

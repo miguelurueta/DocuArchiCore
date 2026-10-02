@@ -1,5 +1,15 @@
 # Cambios técnicos
 
+| Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
+|---|---|---|---|---|---|---|
+| `DocuArchi.Api` | `Controllers/Workflow/Terminar` | Controller | Claims, HTTP y respuesta con alarma | ruta, DTO, header, JWT | `AppResponses<CompleteWorkflowTaskResponseDto>` | frontera HTTP |
+| `DocuArchi.Api` | `Infrastructure/DependencyInjection` | DI | Composición condicional de correo/Workflow | configuración | servicios registrados | composición |
+| `MiApp.DTOs` | `DTOs/Workflow/Terminar`, `DTOs/Email/Core` | DTO | Contratos de respuesta y despacho | propiedades JSON/C# | objetos tipados | contratos |
+| `MiApp.Models` | `Models/Workflow/Terminar` | Modelos | Referencia, proyección y resultado | datos confiables | modelos internos | dominio |
+| `MiApp.Repository` | `Repositorio/Workflow/Terminar`, `Repositorio/Email` | Repositories | Contexto, destinatarios y remitentes | IDs/alias/empresa | proyecciones/listas | persistencia parametrizada |
+| `MiApp.Services` | `Service/Workflow/Terminar`, `Service/Email` | Services | Poscommit, contenido, request y outbox | comando/proyección | resultado notificación | aplicación |
+| `DocuArchiCore` | `tests`, `Docs`, `openspec` | Pruebas/documentación | Contratos y evidencia | ensamblados/archivos | fallos accionables | gobierno |
+
 ## Flujo implementado
 
 ```text
