@@ -1,0 +1,21 @@
+# Estados de transición y notificación
+
+```mermaid
+stateDiagram-v2
+  [*] --> Validando
+  Validando --> Rechazada: precondición regla o topología inválida
+  Validando --> Transaccion: preparación válida
+  Transaccion --> Rechazada: rollback antes del commit
+  Transaccion --> Confirmada: commit exitoso
+  Confirmada --> NoSolicitada: correo deshabilitado
+  Confirmada --> Pendiente: correo habilitado
+  Pendiente --> Aceptada: outbox aceptado
+  Pendiente --> Alarma: rechazo parcial excepción o publicación incierta
+  Pendiente --> Aceptada: replay idempotente recupera identidad
+  NoSolicitada --> [*]
+  Aceptada --> [*]
+  Alarma --> [*]
+  Rechazada --> [*]
+```
+
+`Confirmada` no vuelve a `Rechazada` por un problema de correo. En operación final, el resultado confirmado tiene `SuccessorTaskId = null` y `CreatedStateId > 0`.

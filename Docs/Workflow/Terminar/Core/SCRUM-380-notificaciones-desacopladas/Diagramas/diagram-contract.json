@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "notation": {
+    "codePrefix": "CODE:",
+    "externalPrefix": "EXT:",
+    "conceptualPrefix": "CONCEPT:"
+  },
+  "requiredDiagrams": [
+    "Diagramas/01-Casos-De-Uso.md",
+    "Diagramas/02-Secuencia.md",
+    "Diagramas/03-Estados.md",
+    "Diagramas/04-Clases.md"
+  ],
+  "requiredDocuments": [
+    "01-Resumen.md",
+    "02-Modelo-De-Requerimientos.md",
+    "03-Cambios-Tecnicos.md",
+    "04-Funciones.md",
+    "05-Contratos-Api.md",
+    "06-Documento-Tecnico-Frontend.md",
+    "06-Inventario-Tecnico.md",
+    "07-Pruebas.md",
+    "08-Observabilidad.md",
+    "09-Riesgos-Y-Compatibilidad.md",
+    "10-Preflight-Operativo.sql",
+    "11-Preflight-Resultados.md",
+    "Diagramas/README.md"
+  ],
+  "sourceFiles": [
+    { "repository": "DocuArchi.Api", "path": "Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs" },
+    { "repository": "DocuArchi.Api", "path": "Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs" },
+    { "repository": "DocuArchi.Api", "path": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Workflow/Terminar/CompleteWorkflowTaskService.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Workflow/Terminar/IWorkflowTaskNotificationDispatcher.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Workflow/Terminar/WorkflowTaskNotificationDispatcher.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Workflow/Terminar/WorkflowTaskNotificationMessageComposer.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Workflow/Terminar/WorkflowTaskEmailDispatchRequestFactory.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Email/IServiceDespachoCorreo.cs" },
+    { "repository": "MiApp.Services", "path": "Service/Email/ServicioDespachoCorreo.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Workflow/Terminar/WorkflowTaskNotificationContextRepository.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Workflow/Terminar/WorkflowTaskNotificationRecipientRepository.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Email/IRepositorioCorreo.cs" },
+    { "repository": "MiApp.Repository", "path": "Repositorio/Email/RepositorioCorreo.Remitentes.cs" },
+    { "repository": "MiApp.Models", "path": "Models/Workflow/Terminar/WorkflowTaskNotificationContextModels.cs" },
+    { "repository": "MiApp.Models", "path": "Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs" },
+    { "repository": "MiApp.DTOs", "path": "DTOs/Workflow/Terminar/CompleteWorkflowTaskDtos.cs" },
+    { "repository": "MiApp.DTOs", "path": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs" },
+    { "repository": "MiApp.DTOs", "path": "DTOs/Email/Core/RespuestaEnvioCorreoDto.cs" },
+    { "repository": "DocuArchiCore", "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/Scrum380NotificationDocumentationTests.cs" }
+  ],
+  "codeSymbols": [
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "DocuArchi.Api",
+      "type": "DocuArchi.Api.Controllers.Workflow.Terminar.WorkflowTaskTerminationsController",
+      "method": "CompleteAsync",
+      "parameters": ["System.Int64", "MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskRequestDto", "System.String?", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskResponseDto>>>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskService",
+      "method": "CompleteAsync",
+      "parameters": ["MiApp.Models.Models.Workflow.Terminar.CompleteWorkflowTaskCommand", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskServiceResult>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.Workflow.Terminar.IWorkflowTaskNotificationDispatcher",
+      "method": "DispatchAsync",
+      "parameters": ["MiApp.Models.Models.Workflow.Terminar.TrustedWorkflowTaskNotificationReference", "System.String", "System.Int32", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationResult>"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.Workflow.Terminar.WorkflowTaskNotificationDispatcher"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskNotificationContextRepository",
+      "method": "ResolveAsync",
+      "parameters": ["MiApp.Models.Models.Workflow.Terminar.TrustedWorkflowTaskNotificationReference", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationProjectionResult>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskNotificationRecipientRepository",
+      "method": "ResolveIndividualAsync",
+      "parameters": ["System.Int32", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationRecipient>>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskNotificationRecipientRepository",
+      "method": "ResolveGroupAsync",
+      "parameters": ["System.Int32", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationRecipient>>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.Workflow.Terminar.IWorkflowTaskNotificationMessageComposer",
+      "method": "Compose",
+      "parameters": ["MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationProjection"],
+      "return": "MiApp.Services.Service.Workflow.Terminar.WorkflowTaskNotificationMessage"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.Workflow.Terminar.IWorkflowTaskEmailDispatchRequestFactory",
+      "method": "Create",
+      "parameters": ["MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationProjection", "System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationRecipient>", "MiApp.Services.Service.Workflow.Terminar.WorkflowTaskNotificationMessage"],
+      "return": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.Email.IServiceDespachoCorreo",
+      "method": "SolicitarEnvioAsync",
+      "parameters": ["MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto", "System.String", "System.Int32", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto>>"
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "type": "MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskNotificationDto",
+      "properties": {
+        "Estado": "System.String",
+        "CodigoAlarma": "System.String?",
+        "IdEmailOutbox": "System.Int64?",
+        "MessageId": "System.String?",
+        "CorrelationId": "System.String?",
+        "ProveedorEnvio": "System.String?",
+        "TipoEnvio": "System.String?",
+        "EstadoEnvio": "System.String?",
+        "FueIdempotente": "System.Boolean"
+      }
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "type": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto",
+      "properties": {
+        "CodigoProceso": "System.String",
+        "EntidadNegocio": "System.String",
+        "IdEntidadNegocio": "System.String",
+        "CorrelationId": "System.String",
+        "IdempotencyKey": "System.String",
+        "FromEmail": "System.String?",
+        "To": "System.Collections.Generic.IReadOnlyList<MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto>",
+        "Subject": "System.String",
+        "HtmlBody": "System.String?",
+        "TextBody": "System.String?"
+      }
+    },
+    {
+      "diagram": "Diagramas/04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "type": "MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto",
+      "properties": {
+        "IdEmailOutbox": "System.Int64",
+        "MessageId": "System.String",
+        "CorrelationId": "System.String",
+        "ProveedorEnvio": "System.String",
+        "TipoEnvio": "System.String",
+        "EstadoEnvio": "System.String",
+        "FueIdempotente": "System.Boolean"
+      }
+    }
+  ]
+}

@@ -38,3 +38,25 @@ La evidencia futura debe conservar únicamente request/response sanitizados, IDs
 ## Cobertura automática disponible
 
 Las pruebas unitarias y contractuales sí validan el orden `commit -> despacho`, resolución individual/grupal, finalización sin tarea sucesora, alarmas no bloqueantes, IDs de outbox y replay idempotente. Esa cobertura no sustituye el E2E real ni demuestra la entrega física del mensaje.
+
+### Contrato de documentación y diagramas
+
+Comando ejecutado:
+
+```powershell
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~Scrum380NotificationDocumentationTests" --no-restore --verbosity minimal
+```
+
+Resultado 2026-10-02: 4 aprobadas, 0 fallidas, 0 omitidas. Se observaron advertencias preexistentes de compilación y `NU1900` por indisponibilidad del índice de vulnerabilidades; no alteraron el resultado.
+
+El filtro documental completo usado por CI también se ejecutó localmente después de integrar SCRUM-380: 28 aprobadas, 0 fallidas y 0 omitidas.
+
+La misma clase se añadió al paso `Validate documentation diagrams against compiled code` de `.github/workflows/reusable-multirepo-backend-build.yml`. La ejecución local valida:
+
+- inventario explícito de cuatro diagramas requeridos y documentos obligatorios;
+- bloques Mermaid cerrados y gramática soportada;
+- archivos fuente trazados dentro del repositorio declarado;
+- tipos, interfaces, DTOs, propiedades, métodos, pertenencia, parámetros, retornos y sobrecarga exacta mediante reflexión sobre ensamblados compilados;
+- exclusión de resolución únicamente para etiquetas con convención `EXT:` y `CONCEPT:`.
+
+Esta prueba demuestra existencia y correspondencia estructural. No demuestra por sí sola fidelidad completa del comportamiento, entrega real de correo ni cobertura de todos los casos de uso.
