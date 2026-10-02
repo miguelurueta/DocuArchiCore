@@ -60,3 +60,20 @@ La misma clase se añadió al paso `Validate documentation diagrams against comp
 - exclusión de resolución únicamente para etiquetas con convención `EXT:` y `CONCEPT:`.
 
 Esta prueba demuestra existencia y correspondencia estructural. No demuestra por sí sola fidelidad completa del comportamiento, entrega real de correo ni cobertura de todos los casos de uso.
+
+## Validación final multirrepositorio
+
+Ejecución 2026-10-02:
+
+| Validación | Resultado |
+|---|---|
+| `dotnet build MiApp.DTOs.csproj --no-restore` | Aprobada; 0 errores, 0 advertencias |
+| `dotnet build MiApp.Models.csproj --no-restore` | Aprobada; 0 errores, 0 advertencias |
+| `dotnet build MiApp.Repository.csproj --no-restore` | Aprobada; 0 errores; `NU1900` por feed de vulnerabilidades |
+| `dotnet build MiApp.Services.csproj --no-restore` | Aprobada; 0 errores; `NU1900` por feed de vulnerabilidades |
+| `dotnet build DocuArchi.Api.csproj --no-restore` | Aprobada; 0 errores; `NU1900` por feed de vulnerabilidades |
+| Suites focales Workflow/DTO/mapping/DI/controller/documentación | 101 aprobadas, 0 fallidas, 0 omitidas |
+| `EmailRepository.Tests` completa | 53 aprobadas, 0 fallidas, 1 omitida (`IdempotenciaMySqlTests`, requiere fixture real) |
+| OpenSpec estricto | Aprobado con código 0 |
+
+Los cinco repos satélite no contienen proyectos `*Tests.csproj`; sus contratos se ejercitan desde los dos proyectos de prueba coordinadores. La advertencia `NU1510` de `EmailRepository.Tests` y las `NU1900` son preexistentes y no se ocultaron.
