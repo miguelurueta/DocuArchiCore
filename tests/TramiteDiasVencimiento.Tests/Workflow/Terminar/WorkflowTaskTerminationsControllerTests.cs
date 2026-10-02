@@ -57,6 +57,45 @@ public sealed class WorkflowTaskTerminationsControllerTests
     }
 
     [Fact]
+    public async Task CompleteAsync_CompletedTaskWithEmailFailure_ReturnsSuccessfulAlarm()
+    {
+        var claims = BuildWorkflowUserClaim(71);
+        var service = new Mock<ICompleteWorkflowTaskService>(MockBehavior.Strict);
+        service.Setup(candidate => candidate.CompleteAsync(
+                It.IsAny<CompleteWorkflowTaskCommand>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new CompleteWorkflowTaskServiceResult(
+                CompleteWorkflowTaskServiceStatus.Completed,
+                new CompleteWorkflowTaskResult(
+                    501, null, false, WorkflowTransitionConsistencyMode.AtomicRequired, 111)
+                {
+                    Notification = new WorkflowTaskNotificationResult(
+                        WorkflowTaskNotificationStatus.Warning,
+                        WarningCode: "EMAIL_SENDER_NOT_FOUND\r\ninternal-detail",
+                        CorrelationId: "workflow-task-501-state-778")
+                },
+                []));
+        var controller = CreateController(claims.Object, service.Object);
+
+        var result = await controller.CompleteAsync(
+            501,
+            new CompleteWorkflowTaskRequestDto(901, 44),
+            "retry-key",
+            CancellationToken.None);
+
+        var response = Assert.IsType<OkObjectResult>(result.Result);
+        var payload = Assert.IsType<AppResponses<CompleteWorkflowTaskResponseDto>>(response.Value);
+        Assert.Equal(StatusCodes.Status200OK, response.StatusCode);
+        Assert.True(payload.success);
+        Assert.Empty(payload.errors!);
+        Assert.Equal("completed_with_notification_warning", payload.meta?.Status);
+        Assert.Equal("Alarma", payload.data.Notificacion?.Estado);
+        Assert.Equal("EMAIL_NOTIFICATION_WARNING", payload.data.Notificacion?.CodigoAlarma);
+        Assert.DoesNotContain("internal-detail", payload.message, StringComparison.Ordinal);
+        service.VerifyAll();
+    }
+
+    [Fact]
     public async Task CompleteAsync_MissingIdempotencyHeader_Returns400WithoutInvokingService()
     {
         var claims = new Mock<IClaimValidationService>(MockBehavior.Strict);

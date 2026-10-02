@@ -46,6 +46,62 @@ public sealed class CompleteWorkflowTaskMappingTests
         Assert.Equal(WorkflowTransitionConsistencyDto.AtomicRequired, response.ModoConsistencia);
         Assert.Equal(111, response.IdAuditoria);
         Assert.Equal("Normal", response.Tipo);
+        Assert.Null(response.Notificacion);
+    }
+
+    [Fact]
+    public void Profile_MapsAcceptedNotificationTraceability()
+    {
+        var mapper = new MapperConfiguration(
+            options => options.AddProfile<AutoMapperProfile>(),
+            NullLoggerFactory.Instance).CreateMapper();
+        var result = new CompleteWorkflowTaskResult(
+            501, 777, true, WorkflowTransitionConsistencyMode.AtomicRequired, 111)
+        {
+            Notification = new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Accepted,
+                EmailOutboxId: 81,
+                MessageId: "message-81",
+                CorrelationId: "correlation-81",
+                Provider: "AZURE_ACS",
+                DispatchType: "NORMAL",
+                DispatchState: "EN_COLA",
+                WasIdempotent: true)
+        };
+
+        var response = mapper.Map<CompleteWorkflowTaskResponseDto>(result);
+
+        Assert.Equal("Aceptada", response.Notificacion?.Estado);
+        Assert.Equal(81, response.Notificacion?.IdEmailOutbox);
+        Assert.Equal("message-81", response.Notificacion?.MessageId);
+        Assert.True(response.Notificacion?.FueIdempotente);
+        Assert.Null(response.Notificacion?.CodigoAlarma);
+    }
+
+    [Theory]
+    [InlineData(" email_sender_not_found ", "EMAIL_SENDER_NOT_FOUND")]
+    [InlineData("EMAIL_SENDER_NOT_FOUND\r\nsecret", "EMAIL_NOTIFICATION_WARNING")]
+    [InlineData(null, "EMAIL_NOTIFICATION_WARNING")]
+    public void Profile_MapsOnlySanitizedNotificationWarningCodes(
+        string? warningCode,
+        string expectedCode)
+    {
+        var mapper = new MapperConfiguration(
+            options => options.AddProfile<AutoMapperProfile>(),
+            NullLoggerFactory.Instance).CreateMapper();
+        var result = new CompleteWorkflowTaskResult(
+            501, null, false, WorkflowTransitionConsistencyMode.AtomicRequired, 111)
+        {
+            Notification = new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Warning,
+                WarningCode: warningCode,
+                CorrelationId: "correlation-81")
+        };
+
+        var response = mapper.Map<CompleteWorkflowTaskResponseDto>(result);
+
+        Assert.Equal("Alarma", response.Notificacion?.Estado);
+        Assert.Equal(expectedCode, response.Notificacion?.CodigoAlarma);
     }
 
     [Fact]
