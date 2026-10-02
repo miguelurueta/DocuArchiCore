@@ -99,6 +99,8 @@ public sealed class ServicioDespachoCorreoTests
         var result = await Service().SolicitarEnvioAsync(Request(), "db", 7, default);
         Assert.False(result.success);
         Assert.Equal(81, result.data.IdEmailOutbox);
+        Assert.False(string.IsNullOrWhiteSpace(result.data.MessageId));
+        Assert.Equal("correlation", result.data.CorrelationId);
         Assert.Equal(true, result.meta!.Metadata!["recoveryRequired"]);
         Assert.Equal("EMAIL_QUEUE_PUBLISH_ERROR", Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
         Assert.DoesNotContain("secret", System.Text.Json.JsonSerializer.Serialize(result));
@@ -127,6 +129,7 @@ public sealed class ServicioDespachoCorreoTests
             .ReturnsAsync(new AppResponses<RaEmailOutbox?> { success = true, data = original });
         var replay = await service.SolicitarEnvioAsync(Request(correlation: "different"), "db", 7, default);
         Assert.True(replay.success); Assert.True(replay.data.FueIdempotente);
+        Assert.Equal(81, replay.data.IdEmailOutbox); Assert.Equal(original.MessageId, replay.data.MessageId);
         Assert.Equal("correlation", replay.data.CorrelationId); Assert.Equal("ENTREGADO", replay.data.EstadoEnvio);
         var conflict = await service.SolicitarEnvioAsync(Request(subject: "Other"), "db", 7, default);
         Assert.False(conflict.success);
@@ -163,7 +166,13 @@ public sealed class ServicioDespachoCorreoTests
         var request = Request(to: [new() { Email = "valid@example.com" }, new() { Email = "invalid" }]);
         var result = await Service(new() { EnablePartialSuccess = enabled }).SolicitarEnvioAsync(request, "db", 7, default);
         Assert.Equal(enabled, result.success);
-        if (enabled) Assert.Equal(true, result.meta!.Metadata!["PartialSuccess"]);
+        if (enabled)
+        {
+            Assert.Equal(true, result.meta!.Metadata!["PartialSuccess"]);
+            Assert.Equal(81, result.data.IdEmailOutbox);
+            Assert.False(string.IsNullOrWhiteSpace(result.data.MessageId));
+            Assert.False(result.data.FueIdempotente);
+        }
         else { _repo.VerifyNoOtherCalls(); _queue.VerifyNoOtherCalls(); }
     }
 

@@ -199,6 +199,8 @@ public sealed class CompleteWorkflowTaskServiceTests
 
         Assert.Equal(CompleteWorkflowTaskServiceStatus.Replayed, result.Status);
         Assert.Equal(WorkflowTaskNotificationStatus.Accepted, result.Result!.Notification.Status);
+        Assert.Equal(81, result.Result.Notification.EmailOutboxId);
+        Assert.Equal("message-81", result.Result.Notification.MessageId);
         Assert.Equal("workflow-task:501:state:779", result.Result.Notification.CorrelationId);
         Assert.True(result.Result.Notification.WasIdempotent);
         harness.NotificationDispatcher.VerifyAll();

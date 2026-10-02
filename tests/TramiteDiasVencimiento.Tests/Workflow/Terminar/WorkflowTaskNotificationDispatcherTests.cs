@@ -99,6 +99,7 @@ public sealed class WorkflowTaskNotificationDispatcherTests
         Assert.Equal("EMAIL_PARTIAL_SUCCESS", result.WarningCode);
         Assert.Equal(81, result.EmailOutboxId);
         Assert.Equal("message-81", result.MessageId);
+        Assert.False(result.WasIdempotent);
     }
 
     [Fact]
@@ -142,6 +143,7 @@ public sealed class WorkflowTaskNotificationDispatcherTests
         Assert.Equal(81, result.EmailOutboxId);
         Assert.Equal("message-81", result.MessageId);
         Assert.Equal("correlation-205", result.CorrelationId);
+        Assert.False(result.WasIdempotent);
     }
 
     private static async Task<WorkflowTaskNotificationResult> DispatchAsync(
