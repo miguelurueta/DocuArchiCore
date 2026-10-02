@@ -22,11 +22,11 @@ public sealed class DocumentationDiagramsContractTests
     private static readonly IReadOnlyDictionary<string, string> Signatures = new Dictionary<string, string>
     {
         ["MiApp.Services.Service.Email.IServiceDespachoCorreo|SolicitarEnvioAsync"] =
-            "Task<AppResponses<RespuestaEnvioCorreoDto>>(SolicitudEnvioCorreoDto,string,CancellationToken)",
+            "Task<AppResponses<RespuestaEnvioCorreoDto>>(SolicitudEnvioCorreoDto,string,int,CancellationToken)",
         ["MiApp.Services.Service.Email.IServiceDespachoCorreo|ConsultarEstadosAsync"] =
             "Task<AppResponses<IReadOnlyList<RaEmailEstado>>>(string,string,CancellationToken)",
         ["MiApp.Services.Service.Email.ServicioDespachoCorreo|SolicitarEnvioAsync"] =
-            "Task<AppResponses<RespuestaEnvioCorreoDto>>(SolicitudEnvioCorreoDto,string,CancellationToken)",
+            "Task<AppResponses<RespuestaEnvioCorreoDto>>(SolicitudEnvioCorreoDto,string,int,CancellationToken)",
         ["MiApp.Services.Service.Email.ServicioDespachoCorreo|ConsultarEstadosAsync"] =
             "Task<AppResponses<IReadOnlyList<RaEmailEstado>>>(string,string,CancellationToken)",
         ["MiApp.Repository.Repositorio.Email.IRepositorioCorreo|RegistrarDespachoAtomicoAsync"] =
