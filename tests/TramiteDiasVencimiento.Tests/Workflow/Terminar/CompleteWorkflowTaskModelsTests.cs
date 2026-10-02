@@ -71,6 +71,40 @@ public sealed class CompleteWorkflowTaskModelsTests
     }
 
     [Fact]
+    public void Result_PreservesAcceptedNotificationTraceability()
+    {
+        var result = new CompleteWorkflowTaskResult(
+            101, 102, true, WorkflowTransitionConsistencyMode.AtomicRequired, 103)
+        {
+            Notification = new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Accepted,
+                EmailOutboxId: 81,
+                MessageId: "message-81",
+                CorrelationId: "workflow-task-101-state-102",
+                Provider: "AZURE_ACS",
+                DispatchType: "NORMAL",
+                DispatchState: "EN_COLA",
+                WasIdempotent: true)
+        };
+
+        Assert.Equal(WorkflowTaskNotificationStatus.Accepted, result.Notification.Status);
+        Assert.Null(result.Notification.WarningCode);
+        Assert.Equal(81, result.Notification.EmailOutboxId);
+        Assert.Equal("message-81", result.Notification.MessageId);
+        Assert.True(result.Notification.WasIdempotent);
+    }
+
+    [Fact]
+    public void Result_DefaultsToNotificationNotRequested()
+    {
+        var result = new CompleteWorkflowTaskResult(
+            101, 102, false, WorkflowTransitionConsistencyMode.AtomicRequired, null);
+
+        Assert.Equal(WorkflowTaskNotificationStatus.NotRequested, result.Notification.Status);
+        Assert.Null(result.Notification.WarningCode);
+    }
+
+    [Fact]
     public void IdempotencyRecord_RejectsPayloadHashReuseWithDifferentPayload()
     {
         var record = new WorkflowIdempotencyRecord(
