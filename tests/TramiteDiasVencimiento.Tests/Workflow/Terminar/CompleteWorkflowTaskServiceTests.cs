@@ -2,6 +2,7 @@ using System.Data;
 using MiApp.Models.Models.Workflow.Terminar;
 using MiApp.Repository.Repositorio.Workflow.Terminar;
 using MiApp.Services.Service.Workflow.Terminar;
+using Microsoft.Extensions.Logging;
 using Moq;
 using Xunit;
 
@@ -279,6 +280,44 @@ public sealed class CompleteWorkflowTaskServiceTests
         Assert.Equal(WorkflowTaskNotificationStatus.Accepted, result.Result.Notification.Status);
         harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
         harness.NotificationDispatcher.VerifyAll();
+    }
+
+    [Fact]
+    public async Task CompleteAsync_NotificationException_LogsOnlySanitizedOperationalFields()
+    {
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateFinalPreparation(emailNotificationEnabled: true));
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        ConfigureSuccessfulFinalTransaction(harness);
+        harness.NotificationDispatcher.Setup(value => value.DispatchAsync(
+                It.IsAny<TrustedWorkflowTaskNotificationReference>(),
+                "WF",
+                10,
+                CancellationToken.None))
+            .ThrowsAsync(new InvalidOperationException(
+                "recipient@example.com <html>secret-body</html>"));
+
+        var result = await harness.Service.CompleteAsync(
+            CreateCommand() with { CompanyId = 10 },
+            CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
+        Assert.Equal(
+            "EMAIL_NOTIFICATION_ERROR",
+            result.Result!.Notification.WarningCode);
+        var logs = string.Join(
+            Environment.NewLine,
+            harness.Logger.Invocations
+                .Where(invocation => invocation.Method.Name == nameof(ILogger.Log))
+                .Select(invocation => invocation.Arguments[2]?.ToString()));
+        Assert.Contains("requestId=test-key", logs, StringComparison.Ordinal);
+        Assert.Contains("taskId=501", logs, StringComparison.Ordinal);
+        Assert.Contains("createdStateId=779", logs, StringComparison.Ordinal);
+        Assert.Contains("code=EMAIL_NOTIFICATION_ERROR", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("recipient@example.com", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("secret-body", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("<html>", logs, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -663,6 +702,7 @@ public sealed class CompleteWorkflowTaskServiceTests
         var outbox = new Mock<IWorkflowOutboxRepository>(MockBehavior.Strict);
         var notificationDispatcher =
             new Mock<IWorkflowTaskNotificationDispatcher>(MockBehavior.Strict);
+        var logger = new Mock<ILogger<CompleteWorkflowTaskService>>();
         var effectiveConnectors = connectors ?? [CreateConnector()];
         var effectiveTopology = topologyResult ?? new WorkflowTopologyGateResult(true, WorkflowTopologyFailure.None, CreateTopology());
         if (status == WorkflowTerminationPreparationStatus.Ready
@@ -734,11 +774,13 @@ public sealed class CompleteWorkflowTaskServiceTests
             beforePipeline.Object,
             outboxFactory.Object,
             outbox.Object,
+            logger.Object,
             notificationDispatcher: notificationDispatcher.Object);
 
         return new Harness(
             service, connectorResolver, rules, idempotency, tasks, successor,
-            radicacion, audit, outbox, session, factory, notificationDispatcher);
+            radicacion, audit, outbox, session, factory, notificationDispatcher,
+            logger);
     }
 
     private static CompleteWorkflowTaskCommand CreateCommand()
@@ -892,5 +934,6 @@ public sealed class CompleteWorkflowTaskServiceTests
         Mock<IWorkflowOutboxRepository> Outbox,
         Mock<IWorkflowMySqlTransactionSession> Session,
         Mock<IWorkflowMySqlTransactionSessionFactory> SessionFactory,
-        Mock<IWorkflowTaskNotificationDispatcher> NotificationDispatcher);
+        Mock<IWorkflowTaskNotificationDispatcher> NotificationDispatcher,
+        Mock<ILogger<CompleteWorkflowTaskService>> Logger);
 }
