@@ -68,7 +68,7 @@
 
 ## 7. Validación y publicación
 
-- [ ] 7.1 [S] Ejecutar `openspec.cmd validate scrum-380-notificaciones-desacopladas --strict` después de reconciliar diseño y especificación. Área/archivos: cambio OpenSpec completo. Origen: D-01, RQ-08. Verificación: comando finaliza con código 0 y sin advertencias de consistencia.
+- [x] 7.1 [S] Ejecutar `openspec.cmd validate scrum-380-notificaciones-desacopladas --strict` después de reconciliar diseño y especificación. Área/archivos: cambio OpenSpec completo. Origen: D-01, RQ-08. Verificación: ejecutado el 2026-10-02; código 0 y mensaje `Change 'scrum-380-notificaciones-desacopladas' is valid`.
 - [ ] 7.2 [M] Ejecutar builds y suites focales de todos los repositorios modificados, incluyendo contratos de documentación. Área/archivos: soluciones/proyectos afectados según `sync.md`. Origen: D-10, RQ-08. Verificación: se registran comandos, conteos y resultados reales; cualquier suite no ejecutada queda declarada.
 - [ ] 7.3 [M] Ejecutar revisión `backend-architecture-review`, corregir bloqueantes y ligar `architecture-review.json` al commit HEAD. Área/archivos: artefactos de revisión arquitectónica de SCRUM-380. Origen: D-01, D-10, RQ-08. Verificación: revisión vigente y aprobada sin referencias a SMTP/secretos/repositorios legacy desde Workflow.
 - [ ] 7.4 [S] Publicar solamente después de validar código, E2E, configuración operativa y revisión arquitectónica. Área/archivos: `Tools/jira-open`, cambio OpenSpec y PRs definidos en `sync.md`. Origen: D-08, RQ-07, RQ-08. Verificación: `opsxj:orchestrate:publish` registra archivos, pruebas, bases verificadas y riesgos residuales. <!-- opsxj:post-publish -->
