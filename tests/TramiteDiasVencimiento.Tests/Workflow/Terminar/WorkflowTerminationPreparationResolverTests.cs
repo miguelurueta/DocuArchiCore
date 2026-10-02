@@ -141,6 +141,32 @@ public sealed class WorkflowTerminationPreparationResolverTests
     }
 
     [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task ResolveAsync_PropagatesEffectiveEmailFlagForNormalAndFinal(
+        bool final,
+        bool emailEnabled)
+    {
+        var connector = CreateConnector(emailEnabled);
+        var harness = CreateHarness(
+            CreateTask(),
+            connector: connector,
+            finalActivityId: final ? connector.DestinationActivityId : 99);
+
+        var result = await harness.Resolver.ResolveAsync(
+            CreateCommand(),
+            CancellationToken.None);
+
+        Assert.Equal(WorkflowTerminationPreparationStatus.Ready, result.Status);
+        Assert.Equal(
+            final ? WorkflowTransitionOperation.Final : WorkflowTransitionOperation.Normal,
+            result.Operation);
+        Assert.Equal(emailEnabled, result.EmailNotificationEnabled);
+    }
+
+    [Theory]
     [InlineData(WorkflowFinalActivityResolutionStatus.Missing, WorkflowTerminationPreparationStatus.FinalActivityMissing)]
     [InlineData(WorkflowFinalActivityResolutionStatus.Ambiguous, WorkflowTerminationPreparationStatus.FinalActivityAmbiguous)]
     public async Task ResolveAsync_RejectsMissingOrAmbiguousFinalActivityBeforeDestinationResolution(
@@ -254,10 +280,14 @@ public sealed class WorkflowTerminationPreparationResolverTests
         new WorkflowIdempotencyKey(100, 71, WorkflowTransitionOperation.Normal, "key"),
         new WorkflowPayloadHash(new string('A', 64)));
 
-    private static ResolvedTransitionConnector CreateConnector() => new(
+    private static ResolvedTransitionConnector CreateConnector(
+        bool emailNotificationEnabled = false) => new(
         7, 33, 44, null, null, null, null, 0, ConnectorSource.Ruta, true,
         new ConnectorRuleSet(false, false, false, false, false, false, false, false,
-            new HashSet<string>(), new Dictionary<string, string>()));
+            new HashSet<string>(), new Dictionary<string, string>())
+        {
+            EmailNotificationEnabled = emailNotificationEnabled
+        });
 
     private static ResolvedTransitionConnector CreateFlowConnector() => new(
         7, 92, 130, 39, 177, null, null, 0, ConnectorSource.Flujo, true,
