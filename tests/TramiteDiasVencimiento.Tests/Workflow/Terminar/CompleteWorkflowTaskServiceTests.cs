@@ -338,6 +338,41 @@ public sealed class CompleteWorkflowTaskServiceTests
         Assert.DoesNotContain("recipient@example.com", logs, StringComparison.Ordinal);
         Assert.DoesNotContain("secret-body", logs, StringComparison.Ordinal);
         Assert.DoesNotContain("<html>", logs, StringComparison.Ordinal);
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+        harness.Session.Verify(value => value.RollbackAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CompleteAsync_NotificationRejected_PreservesCommittedTransitionAndWarning()
+    {
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateFinalPreparation(emailNotificationEnabled: true));
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        ConfigureSuccessfulFinalTransaction(harness);
+        harness.NotificationDispatcher.Setup(value => value.DispatchAsync(
+                It.Is<TrustedWorkflowTaskNotificationReference>(reference =>
+                    reference.TaskId == 501
+                    && reference.CreatedStateId == 779
+                    && reference.EmailEnabled),
+                "WF",
+                10,
+                CancellationToken.None))
+            .ReturnsAsync(new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Warning,
+                WarningCode: "EMAIL_SENDER_NOT_FOUND"));
+
+        var result = await harness.Service.CompleteAsync(
+            CreateCommand() with { CompanyId = 10 },
+            CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
+        Assert.Equal(779, result.Result!.CreatedStateId);
+        Assert.Equal(WorkflowTaskNotificationStatus.Warning, result.Result.Notification.Status);
+        Assert.Equal("EMAIL_SENDER_NOT_FOUND", result.Result.Notification.WarningCode);
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+        harness.Session.Verify(value => value.RollbackAsync(It.IsAny<CancellationToken>()), Times.Never);
+        harness.NotificationDispatcher.VerifyAll();
     }
 
     [Fact]
