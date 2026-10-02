@@ -107,4 +107,68 @@ public sealed class WorkflowTaskNotificationRecipientRepositoryTests
         Assert.Empty(ambiguous);
         engine.VerifyAll();
     }
+
+    [Fact]
+    public async Task ResolveGroupAsync_ReturnsValidActiveMembersAndDeduplicatesEmails()
+    {
+        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
+        QueryOptions? captured = null;
+        engine.Setup(value => value.GetAllAsync<WorkflowTaskNotificationRecipientRow>(
+                It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(options => captured = options)
+            .ReturnsAsync(new QueryResult<WorkflowTaskNotificationRecipientRow>
+            {
+                Success = true,
+                Data =
+                [
+                    new() { WorkflowUserId = 71, Email = "first@example.com", DisplayName = "First" },
+                    new() { WorkflowUserId = 72, Email = " FIRST@example.com ", DisplayName = "Duplicate" },
+                    new() { WorkflowUserId = 73, Email = "not-an-email", DisplayName = "Invalid" },
+                    new() { WorkflowUserId = 74, Email = null, DisplayName = "Empty" },
+                    new() { WorkflowUserId = 75, Email = "second@example.com", DisplayName = " Second " }
+                ]
+            });
+        var repository = new WorkflowTaskNotificationRecipientRepository(
+            engine.Object, new MySqlWorkflowDatabaseDialect());
+
+        var recipients = await repository.ResolveGroupAsync(
+            81, "WF", CancellationToken.None);
+
+        Assert.Equal(2, recipients.Count);
+        Assert.Equal(["first@example.com", "second@example.com"],
+            recipients.Select(value => value.Email).ToArray());
+        Assert.Equal([71, 75], recipients.Select(value => value.WorkflowUserId).ToArray());
+        Assert.Equal("Second", recipients[1].DisplayName);
+        Assert.Equal(81, captured!.Filters["gw.Id_Grupo"]);
+        Assert.Equal(1, captured.Filters["gw.Estado_Grupo"]);
+        Assert.Equal(1, captured.Filters["uw.ESTADO_USUARIO"]);
+        Assert.Contains("uw.Grupos_Workflow_Id_Grupo = gw.Id_Grupo", captured.Joins.Single(),
+            StringComparison.Ordinal);
+        engine.VerifyAll();
+    }
+
+    [Fact]
+    public async Task ResolveGroupAsync_NoValidActiveMember_ReturnsNoRecipient()
+    {
+        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
+        engine.Setup(value => value.GetAllAsync<WorkflowTaskNotificationRecipientRow>(
+                It.IsAny<QueryOptions>()))
+            .ReturnsAsync(new QueryResult<WorkflowTaskNotificationRecipientRow>
+            {
+                Success = true,
+                Data =
+                [
+                    new() { WorkflowUserId = 71, Email = string.Empty },
+                    new() { WorkflowUserId = 72, Email = "invalid" }
+                ]
+            });
+        var repository = new WorkflowTaskNotificationRecipientRepository(
+            engine.Object, new MySqlWorkflowDatabaseDialect());
+
+        var recipients = await repository.ResolveGroupAsync(
+            81, "WF", CancellationToken.None);
+
+        Assert.Empty(recipients);
+        engine.VerifyAll();
+    }
 }
