@@ -74,6 +74,17 @@ Validación incremental del modo apagado, ejecutada el 2026-10-02:
 | `openspec.cmd validate scrum-380-notificaciones-desacopladas --strict` | Aprobado; código 0 |
 | `opsxj:docs-review -- SCRUM-380` | Aprobado; revisión local sin Jira ni GitHub |
 
+## Revalidación desde los checkouts locales canónicos
+
+Después de retirar los worktrees temporales de preparación, los seis repositorios locales normales quedaron posicionados en `scrum-380-notificaciones-desacopladas`. Desde `DocuArchiCore` se reejecutó:
+
+| Comando/filtro | Resultado |
+|---|---|
+| `openspec.cmd validate scrum-380-notificaciones-desacopladas --strict` | Aprobado; código 0 |
+| `FullyQualifiedName~Scrum380NotificationDocumentationTests\|FullyQualifiedName~CompleteAsync_DryRunFromControllerToEmailBoundary` | 5 aprobadas, 0 fallidas, 0 omitidas |
+
+La recompilación emitió advertencias preexistentes de nulabilidad y `NU1903` para `Microsoft.OpenApi` 2.3.0; no produjo errores. Esta revalidación demuestra que documentación, diagramas y preparación del despacho se resuelven desde las rutas locales canónicas. No sustituye el E2E real con outbox, broker, worker y proveedor.
+
 ### Contrato de documentación y diagramas
 
 Comando ejecutado:

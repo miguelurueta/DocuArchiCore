@@ -6,7 +6,7 @@
     "flowRunId":  "23dfc37714a4407a9b0bf70675aefb1a",
     "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-10-01T20:22:36.3929877Z",
-    "updatedAtUtc":  "2026-10-02T00:00:00Z",
+    "updatedAtUtc":  "2026-10-02T23:09:19.8061779Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -274,6 +274,22 @@
 
                                              ]
                              },
+    "localMaterialization":  {
+                                  "state":  "implemented_local",
+                                  "branch":  "scrum-380-notificaciones-desacopladas",
+                                  "publicationAuthorized":  false,
+                                  "jiraWriteAuthorized":  false,
+                                  "realE2E":  "blocked_missing_operational_email_service_and_authorized_environment",
+                                  "validation":  "openspec_strict_and_five_focal_tests_passed_from_canonical_checkouts",
+                                  "repositories":  {
+                                                       "DocuArchiCore":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+                                                       "DocuArchi.Api":  "ee557a93bfd8a695d666eb3ec8cef6ce53289e97",
+                                                       "MiApp.DTOs":  "9fd45380a0f3907e2e494d9f8d1e5b488e45af41",
+                                                       "MiApp.Models":  "8328ba562da08ac93ab0dca58a0f419cc5f442b5",
+                                                       "MiApp.Repository":  "e19baf4b79858bdd301cb96b19cae560a13f4492",
+                                                       "MiApp.Services":  "6662c2c7254155a0bfd45f5458474bd15069d0ca"
+                                                   }
+                              },
     "archive":  {
                     "state":  "not_started",
                     "worktreePath":  "",
