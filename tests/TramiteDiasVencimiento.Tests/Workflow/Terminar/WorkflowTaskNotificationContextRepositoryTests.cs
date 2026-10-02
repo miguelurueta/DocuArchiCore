@@ -84,7 +84,11 @@ public sealed class WorkflowTaskNotificationContextRepositoryTests
             Radicado = "2026-100",
             Tramite = "Solicitud"
         });
-        Setup(engine, captured, new WorkflowSuccessorGroupRow(81, 22, 44));
+        Setup(engine, captured, new WorkflowTaskNotificationGroupRow
+        {
+            GroupId = 81,
+            GroupName = " Gestión documental "
+        });
         var repository = new WorkflowTaskNotificationContextRepository(
             engine.Object, new MySqlWorkflowDatabaseDialect());
 
@@ -97,6 +101,7 @@ public sealed class WorkflowTaskNotificationContextRepositoryTests
         Assert.Equal(WorkflowTaskNotificationDestinationType.Group,
             result.Projection!.DestinationType);
         Assert.Equal(81, result.Projection.WorkflowGroupId);
+        Assert.Equal("Gestión documental", result.Projection.DestinationName);
         Assert.Null(result.Projection.WorkflowUserId);
         Assert.False(result.Projection.EmailEnabled);
         var groupQuery = Assert.Single(captured, query => query.TableName == "grupos_workflow");
