@@ -87,7 +87,7 @@
     },
     {
       "code": "LIVE_E2E_BLOCKED",
-      "message": "El E2E obligatorio no pudo ejecutarse por falta de ambiente autorizado; la matriz y precondiciones están documentadas y no se declara éxito."
+      "message": "El E2E obligatorio no pudo ejecutarse por falta de ambiente autorizado; no se declara éxito y se conserva como gate operativo previo a habilitar el rollout, sin bloquear el cierre de la implementación local apagada."
     },
     {
       "code": "EMAIL_SCHEMA_NOT_AVAILABLE_LOCALLY",

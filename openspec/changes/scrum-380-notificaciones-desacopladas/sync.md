@@ -66,4 +66,4 @@ Los checkouts canónicos —no los worktrees temporales de preparación— queda
 | MiApp.Repository | `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository` | HEAD `e19baf4b` |
 | MiApp.Services | `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services` | HEAD `6662c2c7` |
 
-La implementación local está completa. El E2E real continúa bloqueado por falta del servicio/ambiente configurado; la publicación permanece pendiente y no autorizada.
+La implementación local está completa y lista para archive OpenSpec local. El E2E real fue trasladado al gate operativo obligatorio de `13-Gate-Operativo-Pendiente.md`; la publicación permanece futura y no autorizada. Ninguna de esas acciones habilita el rollout.

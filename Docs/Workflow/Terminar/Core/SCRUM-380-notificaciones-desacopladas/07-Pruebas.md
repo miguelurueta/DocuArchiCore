@@ -4,7 +4,7 @@
 
 Fecha de verificación: 2026-10-02.
 
-El E2E real de notificaciones desacopladas queda **pendiente, bloqueado y no ejecutado**. Su tarea OpenSpec permanece abierta; no se declara aprobada por haber documentado el bloqueo. La inspección no destructiva de la infraestructura local encontró:
+El E2E real de notificaciones desacopladas queda **no ejecutado y no aprobado** por ausencia de recursos operativos. La disposición de su tarea OpenSpec se completó trasladándolo al gate obligatorio de `13-Gate-Operativo-Pendiente.md`; documentar el diferimiento no equivale a aprobar la prueba. La inspección no destructiva de la infraestructura local encontró:
 
 - no existe `Tools/e2e-agent/test/scrum380NotificacionesDesacopladas.live.e2e.test.js`;
 - no existe `Tools/e2e-agent/config.local.json`;

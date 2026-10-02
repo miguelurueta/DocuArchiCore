@@ -4,6 +4,8 @@
 
 La capacidad se despliega con `EmailDispatch:EnableDispatchService=false` o sin definir. En ese modo `DisabledWorkflowTaskNotificationDispatcher` conserva la terminación y devuelve `NotRequested` sin consultar ni simular el servicio de correo. La habilitación es un paso operativo posterior, sujeto al preflight y E2E real.
 
+El desarrollo local puede cerrarse y archivarse sin esos recursos. Esto no autoriza habilitar la integración: el gate obligatorio y su evidencia futura se definen en `13-Gate-Operativo-Pendiente.md`.
+
 ## Orden de despliegue
 
 1. Desplegar versiones compatibles de `MiApp.DTOs`, `MiApp.Models`, `MiApp.Repository`, `MiApp.Services` y finalmente `DocuArchi.Api`.

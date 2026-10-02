@@ -14,6 +14,7 @@ La exploración del sistema legacy confirmó el contenido funcional de las notif
 - Validar operativamente por base el proceso `NOTIFICACION_TAREA_WORKFLOW`, `AZURE_ACS`, `NORMAL` y los remitentes activos de cada empresa.
 - Cubrir transición normal, actividad final, destinos individuales y grupales, replay, fallos y E2E reales.
 - Entregar la integración inicialmente como capacidad instalada y deshabilitada: el modo apagado no resuelve ni invoca el servicio de correo y conserva `NotRequested`.
+- Cerrar la implementación local con el E2E real trasladado a un gate operativo obligatorio de habilitación mientras no exista servicio de correo ni ambiente autorizado.
 
 ## Out of Scope
 
@@ -23,6 +24,7 @@ La exploración del sistema legacy confirmó el contenido funcional de las notif
 - Crear una tarea sucesora para representar una actividad final.
 - Insertar automáticamente catálogos en bases reales sin autorización operativa.
 - Declarar aprobada una E2E real mientras el servicio, el esquema y el ambiente autorizado no estén disponibles.
+- Habilitar `EmailDispatch:EnableDispatchService` antes de aprobar el gate operativo documentado.
 - Eliminar o reemplazar la infraestructura genérica de eventos Workflow existente.
 
 ## Capabilities

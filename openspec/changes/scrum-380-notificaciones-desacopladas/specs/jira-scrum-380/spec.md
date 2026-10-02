@@ -213,7 +213,15 @@ The change MUST preserve existing Workflow atomicity, audit, idempotency and eve
 - **WHEN** the required environment, credentials or catalog is unavailable
 - **THEN** the blocker and alternative coverage are documented
 - **AND** the E2E is not reported as passed
-- **AND** the real E2E task remains pending until the service and an authorized configured environment exist
+- **AND** the real E2E is transferred to a mandatory operational rollout gate
+- **AND** local implementation may close while `EmailDispatch:EnableDispatchService` remains disabled
+
+#### Scenario: Local-only implementation closure
+
+- **WHEN** implementation, structural documentation tests and the controlled dispatch preparation run pass but no operational email environment exists
+- **THEN** the change may be completed and archived locally without Jira, PRs or remote publication
+- **AND** operational readiness and physical delivery are not claimed
+- **AND** enabling the rollout remains prohibited until the deferred gate passes
 
 #### Scenario: Controlled dispatch preparation run
 

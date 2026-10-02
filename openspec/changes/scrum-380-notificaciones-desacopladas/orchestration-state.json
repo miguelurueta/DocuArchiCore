@@ -275,11 +275,11 @@
                                              ]
                              },
     "localMaterialization":  {
-                                  "state":  "implemented_local",
+                                  "state":  "ready_for_local_archive",
                                   "branch":  "scrum-380-notificaciones-desacopladas",
                                   "publicationAuthorized":  false,
                                   "jiraWriteAuthorized":  false,
-                                  "realE2E":  "blocked_missing_operational_email_service_and_authorized_environment",
+                                  "realE2E":  "deferred_mandatory_rollout_gate_missing_operational_email_service_and_authorized_environment",
                                   "validation":  "openspec_strict_and_five_focal_tests_passed_from_canonical_checkouts",
                                   "repositories":  {
                                                        "DocuArchiCore":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
