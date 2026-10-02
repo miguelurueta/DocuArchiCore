@@ -41,6 +41,27 @@ Las pruebas unitarias y contractuales sí validan el orden `commit -> despacho`,
 
 También se valida el modo de capacidad instalada: con `EmailDispatch:EnableDispatchService=false`, DI resuelve `DisabledWorkflowTaskNotificationDispatcher`, no registra `IServiceDespachoCorreo`, no agrega un worker Workflow y devuelve `NotRequested` sin I/O. Esto demuestra compatibilidad del modo apagado, no un envío de correo.
 
+## Corrida controlada terminada sin servicio de correo
+
+Se ejecutó una cadena única mediante `CompleteAsync_DryRunFromControllerToEmailBoundary_BuildsRequestAfterCommitWithoutSending`:
+
+```text
+WorkflowTaskTerminationsController.CompleteAsync
+  -> claims IdUsuarioWorkflow=71 y emp=10
+  -> AutoMapper / CompleteWorkflowTaskCommand
+  -> CompleteWorkflowTaskService.CompleteAsync
+  -> transición final y commit controlado
+  -> WorkflowTaskNotificationDispatcher.DispatchAsync
+  -> contexto individual y destinatario controlado
+  -> WorkflowTaskNotificationMessageComposer.Compose
+  -> WorkflowTaskEmailDispatchRequestFactory.Create
+  -> IServiceDespachoCorreo capturador de pruebas
+```
+
+La corrida afirmó que el capturador fue invocado después del commit; la tarea cerrada fue `501`, el estado final creado `779` y `IdTareaSucesora` permaneció nulo. También verificó `emp=10`, destinatario, asunto, cuerpos, codificación HTML, proceso, entidad, referencias, correlación, idempotencia y que remitente/proveedor/tipo quedaron nulos para resolución server-side.
+
+El capturador no persiste `ra_email_outbox`, no publica en broker y no llama proveedor. Por tanto, esta corrida completa la verificación interna de construcción y orquestación, pero no sustituye la E2E real de despacho/entrega ni permite consultar estados reales por `MessageId`.
+
 Validación incremental del modo apagado, ejecutada el 2026-10-02:
 
 | Comando/filtro | Resultado |
@@ -48,7 +69,8 @@ Validación incremental del modo apagado, ejecutada el 2026-10-02:
 | `dotnet build MiApp.Services.csproj --no-restore --verbosity quiet` | Aprobado; 0 errores; `NU1900` por feed de vulnerabilidades |
 | `dotnet build DocuArchi.Api.csproj --no-restore` | Aprobado; 0 errores; advertencias preexistentes |
 | `FullyQualifiedName~WorkflowTerminarDependencyInjectionTests\|FullyQualifiedName~Scrum380NotificationDocumentationTests` | 9 aprobadas, 0 fallidas, 0 omitidas |
-| `FullyQualifiedName~Workflow.Terminar` | 249 aprobadas, 0 fallidas, 8 omitidas por fixtures MySQL/SQL Server |
+| `FullyQualifiedName~CompleteAsync_DryRunFromControllerToEmailBoundary` | 1 aprobada, 0 fallidas, 0 omitidas; sin consumo del servicio de correo |
+| `FullyQualifiedName~Workflow.Terminar` | 250 aprobadas, 0 fallidas, 8 omitidas por fixtures MySQL/SQL Server |
 | `openspec.cmd validate scrum-380-notificaciones-desacopladas --strict` | Aprobado; código 0 |
 | `opsxj:docs-review -- SCRUM-380` | Aprobado; revisión local sin Jira ni GitHub |
 

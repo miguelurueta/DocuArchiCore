@@ -215,6 +215,14 @@ The change MUST preserve existing Workflow atomicity, audit, idempotency and eve
 - **AND** the E2E is not reported as passed
 - **AND** the real E2E task remains pending until the service and an authorized configured environment exist
 
+#### Scenario: Controlled dispatch preparation run
+
+- **WHEN** the operational email service is unavailable
+- **THEN** an automated in-process run exercises the real Controller, mapping, termination service, commit, notification dispatcher, composer and request factory
+- **AND** only `IServiceDespachoCorreo` is replaced by a capturing test boundary
+- **AND** the run asserts the complete `SolicitudEnvioCorreoDto` after commit without outbox, broker or provider I/O
+- **AND** this evidence is not reported as physical dispatch or delivery
+
 ### Requirement: Traceability to Jira issue
 
 The system MUST keep traceability between this OpenSpec change and Jira issue SCRUM-380.

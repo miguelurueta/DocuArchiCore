@@ -2,6 +2,7 @@
 
 - Configuración operativa no confirmada: los aliases locales carecen de las tablas de correo; consultar `11-Preflight-Resultados.md`.
 - E2E real pendiente: no existe ambiente/runner configurado; consultar `07-Pruebas.md`.
+- La corrida controlada llega hasta un capturador de `IServiceDespachoCorreo`; valida construcción y orden poscommit, pero no outbox, broker, worker, proveedor ni entrega.
 - La capacidad se entrega apagada por defecto. `NotRequested` en ese modo significa “integración no habilitada”, no “correo aceptado” ni “correo fallido”.
 - La prueba documental valida existencia, firmas, sobrecargas y una sintaxis Mermaid soportada; no demuestra por sí sola fidelidad conductual completa ni cobertura exhaustiva de casos de uso.
 - La notificación se solicita en proceso después del commit. Una caída entre commit y llamada se recupera mediante el marcador canónico pendiente y replay, pero requiere que el cliente reintente con la misma clave.
