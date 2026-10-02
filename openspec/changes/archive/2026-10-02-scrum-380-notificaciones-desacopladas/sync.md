@@ -66,4 +66,4 @@ Los checkouts canónicos —no los worktrees temporales de preparación— queda
 | MiApp.Repository | `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository` | HEAD `e19baf4b` |
 | MiApp.Services | `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services` | HEAD `6662c2c7` |
 
-La implementación local está completa y lista para archive OpenSpec local. El E2E real fue trasladado al gate operativo obligatorio de `13-Gate-Operativo-Pendiente.md`; la publicación permanece futura y no autorizada. Ninguna de esas acciones habilita el rollout.
+La implementación local está completa y OpenSpec fue archivado localmente en `openspec/changes/archive/2026-10-02-scrum-380-notificaciones-desacopladas/`. El E2E real fue trasladado al gate operativo obligatorio de `13-Gate-Operativo-Pendiente.md`; la publicación y el archive `opsxj` remoto permanecen no ejecutados y no autorizados. Ninguna de esas acciones habilita el rollout.
