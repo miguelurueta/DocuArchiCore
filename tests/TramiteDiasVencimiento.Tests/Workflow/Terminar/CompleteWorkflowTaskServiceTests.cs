@@ -128,6 +128,64 @@ public sealed class CompleteWorkflowTaskServiceTests
     }
 
     [Fact]
+    public async Task CompleteAsync_ReplayWithPendingEmail_UsesCommittedTaskAndStateIdentity()
+    {
+        var canonical = CompleteWorkflowTaskResult.Final(
+            501, 779, false, WorkflowTransitionConsistencyMode.AtomicRequired, 113) with
+        {
+            Notification = new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Warning,
+                "EMAIL_NOTIFICATION_PENDING")
+        };
+        var harness = CreateReadyHarness(
+            status: WorkflowTerminationPreparationStatus.TaskNotFoundOrInactive);
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReplayAsync(
+                It.Is<WorkflowIdempotencyKey>(key =>
+                    key.Operation == WorkflowTransitionOperation.Normal),
+                It.IsAny<WorkflowPayloadHash>(),
+                It.IsAny<WorkflowTransitionScope>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(
+                WorkflowIdempotencyResolution.Proceed, null, null));
+        harness.Idempotency.Setup(value => value.ReplayAsync(
+                It.Is<WorkflowIdempotencyKey>(key =>
+                    key.Operation == WorkflowTransitionOperation.Final),
+                It.IsAny<WorkflowPayloadHash>(),
+                It.IsAny<WorkflowTransitionScope>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(
+                WorkflowIdempotencyResolution.Replay, 42, canonical));
+        harness.NotificationDispatcher.Setup(value => value.DispatchAsync(
+                It.Is<TrustedWorkflowTaskNotificationReference>(reference =>
+                    reference.TaskId == 501
+                    && reference.CreatedStateId == 779
+                    && reference.EmailEnabled),
+                "WF",
+                10,
+                CancellationToken.None))
+            .ReturnsAsync(new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Accepted,
+                EmailOutboxId: 81,
+                MessageId: "message-81",
+                CorrelationId: "workflow-task:501:state:779",
+                WasIdempotent: true));
+
+        var result = await harness.Service.CompleteAsync(
+            CreateCommand() with { CompanyId = 10 },
+            CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Replayed, result.Status);
+        Assert.Equal(WorkflowTaskNotificationStatus.Accepted, result.Result!.Notification.Status);
+        Assert.Equal("workflow-task:501:state:779", result.Result.Notification.CorrelationId);
+        Assert.True(result.Result.Notification.WasIdempotent);
+        harness.NotificationDispatcher.VerifyAll();
+        harness.Tasks.VerifyNoOtherCalls();
+        harness.Successor.VerifyNoOtherCalls();
+    }
+
+    [Fact]
     public async Task CompleteAsync_FinalIdempotencyConflict_DoesNotTouchTaskOrCreateState()
     {
         var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
