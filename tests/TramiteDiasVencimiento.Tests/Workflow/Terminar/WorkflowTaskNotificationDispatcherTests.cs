@@ -13,6 +13,63 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 public sealed class WorkflowTaskNotificationDispatcherTests
 {
     [Fact]
+    public async Task DispatchAsync_GroupDestination_SendsTheExactActiveMemberCollection()
+    {
+        var projection = Projection() with
+        {
+            DestinationType = WorkflowTaskNotificationDestinationType.Group,
+            WorkflowUserId = null,
+            WorkflowGroupId = 81,
+            DestinationName = "Equipo de revisión"
+        };
+        var context = new Mock<IWorkflowTaskNotificationContextRepository>(MockBehavior.Strict);
+        context.Setup(value => value.ResolveAsync(
+                It.IsAny<TrustedWorkflowTaskNotificationReference>(),
+                "WF",
+                CancellationToken.None))
+            .ReturnsAsync(new WorkflowTaskNotificationProjectionResult(
+                WorkflowTaskNotificationProjectionStatus.Ready,
+                projection));
+        var recipients =
+            new Mock<IWorkflowTaskNotificationRecipientRepository>(MockBehavior.Strict);
+        recipients.Setup(value => value.ResolveGroupAsync(81, "WF", CancellationToken.None))
+            .ReturnsAsync(
+            [
+                new WorkflowTaskNotificationRecipient(72, "member.one@example.com", "Integrante Uno"),
+                new WorkflowTaskNotificationRecipient(73, "member.two@example.com", "Integrante Dos")
+            ]);
+        var email = new Mock<IServiceDespachoCorreo>(MockBehavior.Strict);
+        email.Setup(value => value.SolicitarEnvioAsync(
+                It.Is<SolicitudEnvioCorreoDto>(request =>
+                    request.To.Count == 2
+                    && request.To[0].Email == "member.one@example.com"
+                    && request.To[0].Name == "Integrante Uno"
+                    && request.To[1].Email == "member.two@example.com"
+                    && request.To[1].Name == "Integrante Dos"),
+                "WF",
+                10,
+                CancellationToken.None))
+            .ReturnsAsync(Response(success: true));
+        var dispatcher = new WorkflowTaskNotificationDispatcher(
+            context.Object,
+            recipients.Object,
+            new WorkflowTaskNotificationMessageComposer(),
+            new WorkflowTaskEmailDispatchRequestFactory(),
+            email.Object);
+
+        var result = await dispatcher.DispatchAsync(
+            new TrustedWorkflowTaskNotificationReference(100, 205, true),
+            "WF",
+            10,
+            CancellationToken.None);
+
+        Assert.Equal(WorkflowTaskNotificationStatus.Accepted, result.Status);
+        context.VerifyAll();
+        recipients.VerifyAll();
+        email.VerifyAll();
+    }
+
+    [Fact]
     public async Task DispatchAsync_Accepted_ReturnsDurableIdentifiers()
     {
         var response = Response(success: true);
@@ -114,7 +171,9 @@ public sealed class WorkflowTaskNotificationDispatcherTests
                     request.CodigoProceso == "NOTIFICACION_TAREA_WORKFLOW"
                     && request.IdEntidadNegocio == "100"
                     && request.ReferenciaFuncional == "workflow_tarea:100:estado:205"
-                    && request.To.Count == 1),
+                    && request.To.Count == 1
+                    && request.To[0].Email == "recipient@example.com"
+                    && request.To[0].Name == "Destinatario"),
                 "WF",
                 10,
                 CancellationToken.None))
