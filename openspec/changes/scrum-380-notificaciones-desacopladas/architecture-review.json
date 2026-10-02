@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-380",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-02T22:01:03.0581116Z",
+  "reviewedAtUtc": "2026-10-02T22:29:51.3127759Z",
   "reviewedBy": "Codex",
-  "commitSha": "2fa01525816b82422f98aa39e6a53b98f32ef5ac",
+  "commitSha": "b4d2f934d016e829ea8fdd833755902ee6c8a77d",
   "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": {
@@ -32,9 +32,9 @@
       "MiApp.Services": "6662c2c7254155a0bfd45f5458474bd15069d0ca"
     },
     "integration": {
-      "coordinatorImplementationHead": "2fa01525816b82422f98aa39e6a53b98f32ef5ac",
+      "coordinatorImplementationHead": "b4d2f934d016e829ea8fdd833755902ee6c8a77d",
       "state": "reviewed",
-      "reason": "Código, contratos, modo de rollout apagado, documentación y validación local se revisaron antes del commit exclusivo de evidencia."
+      "reason": "Código, contratos, rollout apagado y corrida controlada Controller→commit→frontera de correo se revisaron antes del commit exclusivo de evidencia."
     }
   },
   "evidence": [
@@ -56,7 +56,7 @@
     },
     {
       "check": "SCRUM-380 focal suites",
-      "result": "passed; baseline 101/101 plus incremental Workflow 249 passed, 0 failed, 8 environment-dependent integration tests skipped"
+      "result": "passed; baseline 101/101 plus incremental Workflow 250 passed, 0 failed, 8 environment-dependent integration tests skipped"
     },
     {
       "check": "EmailRepository.Tests",
@@ -69,6 +69,10 @@
     {
       "check": "static layers, security and worker ownership",
       "result": "passed; canonical paths, QueryOptions repositories, modular DI, disabled dispatcher performs no I/O, no SQL in Services, no Repository dependency in controller, no raw exception details, no SMTP or hosted worker in Workflow"
+    },
+    {
+      "check": "controlled email preparation run",
+      "result": "passed; real Controller, mapping, termination service, commit, dispatcher, composer and factory; IServiceDespachoCorreo captured without outbox, broker or provider I/O"
     }
   ],
   "findings": [],
@@ -76,6 +80,10 @@
     {
       "code": "EMAIL_ROLLOUT_DISABLED",
       "message": "La capacidad queda instalada y apagada; DI usa DisabledWorkflowTaskNotificationDispatcher y devuelve NotRequested hasta completar preflight y E2E real."
+    },
+    {
+      "code": "CONTROLLED_RUN_IS_NOT_PHYSICAL_DELIVERY",
+      "message": "La corrida interna fue aprobada hasta la frontera capturada de IServiceDespachoCorreo; no demuestra persistencia de outbox, publicación, consumo del worker ni entrega física."
     },
     {
       "code": "LIVE_E2E_BLOCKED",
