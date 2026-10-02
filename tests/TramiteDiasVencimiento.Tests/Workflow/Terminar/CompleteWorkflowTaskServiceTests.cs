@@ -48,7 +48,8 @@ public sealed class CompleteWorkflowTaskServiceTests
     [Fact]
     public async Task CompleteAsync_CommitsFinalStateOnTheSameTaskWithoutSuccessorTask()
     {
-        var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateFinalPreparation(emailNotificationEnabled: true));
         harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
         harness.Idempotency.Setup(value => value.ReserveAsync(
                 It.Is<WorkflowIdempotencyKey>(key => key.Operation == WorkflowTransitionOperation.Final),
@@ -86,18 +87,37 @@ public sealed class CompleteWorkflowTaskServiceTests
                     && result.AuditLogId == 113),
                 It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
             .Returns(Task.CompletedTask);
+        harness.NotificationDispatcher.Setup(value => value.DispatchAsync(
+                It.Is<TrustedWorkflowTaskNotificationReference>(reference =>
+                    reference.TaskId == 501
+                    && reference.CreatedStateId == 779
+                    && reference.EmailEnabled),
+                "WF",
+                10,
+                CancellationToken.None))
+            .ReturnsAsync(new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Accepted,
+                EmailOutboxId: 81,
+                MessageId: "message-81"));
 
-        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+        var result = await harness.Service.CompleteAsync(
+            CreateCommand() with { CompanyId = 10 },
+            CancellationToken.None);
 
         Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
         Assert.Equal(WorkflowTransitionOperation.Final, result.Result!.Operation);
         Assert.Equal(501, result.Result.ClosedTaskId);
         Assert.Null(result.Result.SuccessorTaskId);
         Assert.Equal(779, result.Result.CreatedStateId);
+        Assert.Equal(
+            WorkflowTaskNotificationStatus.Accepted,
+            result.Result.Notification.Status);
+        Assert.Equal(81, result.Result.Notification.EmailOutboxId);
         harness.Successor.Verify(value => value.CreateAsync(
             It.IsAny<long>(), It.IsAny<TrustedWorkflowSuccessorInstruction>(),
             It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()), Times.Never);
         harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+        harness.NotificationDispatcher.VerifyAll();
     }
 
     [Fact]
