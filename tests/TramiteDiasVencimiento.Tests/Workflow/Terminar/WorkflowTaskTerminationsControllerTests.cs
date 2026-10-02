@@ -28,6 +28,7 @@ public sealed class WorkflowTaskTerminationsControllerTests
                 It.Is<CompleteWorkflowTaskCommand>(command =>
                     command.TaskId == 501
                     && command.WorkflowUserId == 71
+                    && command.CompanyId == 7
                     && command.ConnectorId == 44
                     && command.IdempotencyKey.ClientRequestId == "retry-key"
                     && command.PayloadHash.Value.Length == 64),
@@ -79,6 +80,36 @@ public sealed class WorkflowTaskTerminationsControllerTests
         var claims = new Mock<IClaimValidationService>(MockBehavior.Strict);
         claims.Setup(candidate => candidate.ValidateClaim<string>("IdUsuarioWorkflow"))
             .Returns(new ClaimValidationResult<string> { Success = false });
+        var service = new Mock<ICompleteWorkflowTaskService>(MockBehavior.Strict);
+        var controller = CreateController(claims.Object, service.Object);
+
+        var result = await controller.CompleteAsync(
+            501,
+            new CompleteWorkflowTaskRequestDto(901, 44),
+            "retry-key",
+            CancellationToken.None);
+
+        AssertFailure(result, StatusCodes.Status403Forbidden, WorkflowTerminationErrorCatalog.AccessDenied);
+        claims.VerifyAll();
+        service.VerifyNoOtherCalls();
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("invalid")]
+    [InlineData("0")]
+    public async Task CompleteAsync_MissingOrInvalidCompanyClaim_Returns403WithoutInvokingService(string? companyClaim)
+    {
+        var claims = new Mock<IClaimValidationService>(MockBehavior.Strict);
+        claims.Setup(candidate => candidate.ValidateClaim<string>("IdUsuarioWorkflow"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "71" });
+        claims.Setup(candidate => candidate.ValidateClaim<string>("emp"))
+            .Returns(new ClaimValidationResult<string>
+            {
+                Success = !string.IsNullOrWhiteSpace(companyClaim),
+                ClaimValue = companyClaim
+            });
         var service = new Mock<ICompleteWorkflowTaskService>(MockBehavior.Strict);
         var controller = CreateController(claims.Object, service.Object);
 
@@ -189,7 +220,7 @@ public sealed class WorkflowTaskTerminationsControllerTests
         };
     }
 
-    private static Mock<IClaimValidationService> BuildWorkflowUserClaim(int workflowUserId)
+    private static Mock<IClaimValidationService> BuildWorkflowUserClaim(int workflowUserId, int companyId = 7)
     {
         var claims = new Mock<IClaimValidationService>();
         claims.Setup(candidate => candidate.ValidateClaim<string>("IdUsuarioWorkflow"))
@@ -197,6 +228,12 @@ public sealed class WorkflowTaskTerminationsControllerTests
             {
                 Success = true,
                 ClaimValue = workflowUserId.ToString()
+            });
+        claims.Setup(candidate => candidate.ValidateClaim<string>("emp"))
+            .Returns(new ClaimValidationResult<string>
+            {
+                Success = true,
+                ClaimValue = companyId.ToString()
             });
         return claims;
     }

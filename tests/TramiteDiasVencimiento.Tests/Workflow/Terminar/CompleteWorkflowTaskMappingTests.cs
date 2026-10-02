@@ -26,6 +26,7 @@ public sealed class CompleteWorkflowTaskMappingTests
             {
                 options.Items[WorkflowTerminationMappingContextKeys.TaskId] = 501L;
                 options.Items[WorkflowTerminationMappingContextKeys.WorkflowUserId] = 71;
+                options.Items[WorkflowTerminationMappingContextKeys.CompanyId] = 7;
                 options.Items[WorkflowTerminationMappingContextKeys.IdempotencyKey] = key;
                 options.Items[WorkflowTerminationMappingContextKeys.PayloadHash] = hash;
             });
@@ -34,6 +35,7 @@ public sealed class CompleteWorkflowTaskMappingTests
 
         Assert.Equal(501, command.TaskId);
         Assert.Equal(71, command.WorkflowUserId);
+        Assert.Equal(7, command.CompanyId);
         Assert.Equal(44, command.ConnectorId);
         Assert.Equal(key, command.IdempotencyKey);
         Assert.Equal(hash, command.PayloadHash);

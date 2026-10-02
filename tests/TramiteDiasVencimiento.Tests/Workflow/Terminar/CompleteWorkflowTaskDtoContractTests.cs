@@ -32,6 +32,8 @@ public sealed class CompleteWorkflowTaskDtoContractTests
     [InlineData("tipo")]
     [InlineData("operacion")]
     [InlineData("reapertura")]
+    [InlineData("idEmpresa")]
+    [InlineData("companyId")]
     public void Request_RejectsClientControlledOrHeaderOnlyFields(string disallowedProperty)
     {
         var json = $$"""{ "tokenVersion": 7, "{{disallowedProperty}}": "externo" }""";
