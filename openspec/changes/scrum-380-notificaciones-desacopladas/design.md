@@ -134,12 +134,19 @@ Se preservan:
 - infraestructura genérica de eventos Workflow;
 - `AppResponses<T>`, códigos seguros, `UserMessage` y `requestId`.
 
+### D-11 — Capacidad instalada y rollout apagado
+
+Mientras `EmailDispatch:EnableDispatchService` sea `false` o no esté definido, DI registra `DisabledWorkflowTaskNotificationDispatcher`. Este adaptador no consulta contexto, destinatarios, base, broker ni servicio de correo; devuelve `NotRequested` y conserva el comportamiento previo de terminar tarea.
+
+Cuando el rollout está habilitado, DI sustituye el adaptador inerte por `WorkflowTaskNotificationDispatcher`. A partir de ese punto, si la configuración efectiva de la transición solicita correo, un rechazo, indisponibilidad o configuración operativa faltante produce la alarma no bloqueante definida en D-03. Deshabilitar el rollout no se presenta como un intento fallido de envío.
+
 ## Component Responsibilities
 
 | Componente | Responsabilidad en SCRUM-380 |
 |---|---|
 | `WorkflowTaskTerminationsController` | Validar claims confiables, mapear comando y devolver éxito con posible alarma. |
 | `CompleteWorkflowTaskService` | Coordinar commit y solicitud poscommit; no enviar físicamente correo. |
+| `DisabledWorkflowTaskNotificationDispatcher` | Mantener el puerto resoluble con rollout apagado, sin I/O y con resultado `NotRequested`. |
 | Repositorio de contexto de notificación | Resolver bandera, datos funcionales y destinos desde servidor. |
 | Compositor/fábrica Workflow | Generar contenido seguro y `SolicitudEnvioCorreoDto`. |
 | `IServiceDespachoCorreo` | Resolver remitente, validar catálogos/destinatarios, persistir outbox y publicar. |
@@ -159,6 +166,7 @@ Se preservan:
 - Servicio: orden commit→correo, ausencia de llamada en rollback, final sin sucesora y replay.
 - API/contrato: claim `emp`, JSON retrocompatible y HTTP 200 con alarma.
 - DI: adaptadores resueltos sin hosted service nuevo.
+- Modo apagado: dispatcher inerte resoluble, sin dependencia de `IServiceDespachoCorreo` y sin alarma artificial.
 - Integración: outbox aceptado, parcial, publicación incierta y rechazo.
 - E2E real: usuario, grupo, final y configuración ausente; consultar estados por `MessageId`.
 - Operación: preflight por base sin declarar éxito cuando no haya acceso.

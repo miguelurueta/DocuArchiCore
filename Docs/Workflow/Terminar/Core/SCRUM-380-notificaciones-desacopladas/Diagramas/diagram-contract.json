@@ -81,6 +81,14 @@
     },
     {
       "diagram": "Diagramas/02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "type": "MiApp.Services.Service.Workflow.Terminar.DisabledWorkflowTaskNotificationDispatcher",
+      "method": "DispatchAsync",
+      "parameters": ["MiApp.Models.Models.Workflow.Terminar.TrustedWorkflowTaskNotificationReference", "System.String", "System.Int32", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationResult>"
+    },
+    {
+      "diagram": "Diagramas/02-Secuencia.md",
       "assembly": "MiApp.Repository",
       "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskNotificationContextRepository",
       "method": "ResolveAsync",

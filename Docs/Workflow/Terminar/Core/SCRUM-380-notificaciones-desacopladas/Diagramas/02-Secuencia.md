@@ -6,6 +6,7 @@ sequenceDiagram
   participant API as CODE:WorkflowTaskTerminationsController
   participant SVC as CODE:CompleteWorkflowTaskService
   participant TX as CONCEPT:Unidad de trabajo
+  participant OFF as CODE:DisabledWorkflowTaskNotificationDispatcher
   participant DSP as CODE:WorkflowTaskNotificationDispatcher
   participant CTX as CODE:IWorkflowTaskNotificationContextRepository
   participant REC as CODE:IWorkflowTaskNotificationRecipientRepository
@@ -23,7 +24,11 @@ sequenceDiagram
     TX-->>SVC: CompleteWorkflowTaskResult con CreatedStateId
     alt correo deshabilitado
       SVC-->>API: Completed con NotRequested
-    else correo habilitado
+    else correo habilitado funcionalmente
+      alt rollout EmailDispatch apagado
+        SVC->>OFF: DispatchAsync(TrustedWorkflowTaskNotificationReference, string, int, CancellationToken) : Task<WorkflowTaskNotificationResult>
+        OFF-->>SVC: NotRequested sin I/O
+      else rollout EmailDispatch habilitado
       SVC->>DSP: DispatchAsync(TrustedWorkflowTaskNotificationReference, string, int, CancellationToken) : Task<WorkflowTaskNotificationResult>
       DSP->>CTX: ResolveAsync(TrustedWorkflowTaskNotificationReference, string, CancellationToken) : Task<WorkflowTaskNotificationProjectionResult>
       alt contexto faltante ambiguo o inválido
@@ -46,6 +51,7 @@ sequenceDiagram
           DSP-->>SVC: Accepted o Warning sanitizado
         end
       end
+      end
       SVC-->>API: Completed o Replayed sin rollback
     end
   end
@@ -55,6 +61,7 @@ sequenceDiagram
 <!-- CODE-REF: DocuArchi.Api.Controllers.Workflow.Terminar.WorkflowTaskTerminationsController.CompleteAsync(System.Int64,MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskRequestDto,System.String?,System.Threading.CancellationToken) : System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskResponseDto>>> -->
 <!-- CODE-REF: MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskService.CompleteAsync(MiApp.Models.Models.Workflow.Terminar.CompleteWorkflowTaskCommand,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskServiceResult> -->
 <!-- CODE-REF: MiApp.Services.Service.Workflow.Terminar.IWorkflowTaskNotificationDispatcher.DispatchAsync(MiApp.Models.Models.Workflow.Terminar.TrustedWorkflowTaskNotificationReference,System.String,System.Int32,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationResult> -->
+<!-- CODE-REF: MiApp.Services.Service.Workflow.Terminar.DisabledWorkflowTaskNotificationDispatcher.DispatchAsync(MiApp.Models.Models.Workflow.Terminar.TrustedWorkflowTaskNotificationReference,System.String,System.Int32,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationResult> -->
 <!-- CODE-REF: MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskNotificationContextRepository.ResolveAsync(MiApp.Models.Models.Workflow.Terminar.TrustedWorkflowTaskNotificationReference,System.String,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationProjectionResult> -->
 <!-- CODE-REF: MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskNotificationRecipientRepository.ResolveIndividualAsync(System.Int32,System.String,System.Threading.CancellationToken) : System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationRecipient>> -->
 <!-- CODE-REF: MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskNotificationRecipientRepository.ResolveGroupAsync(System.Int32,System.String,System.Threading.CancellationToken) : System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationRecipient>> -->

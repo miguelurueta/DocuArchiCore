@@ -5,6 +5,7 @@ classDiagram
   class WorkflowTaskTerminationsController
   class CompleteWorkflowTaskService
   class IWorkflowTaskNotificationDispatcher
+  class DisabledWorkflowTaskNotificationDispatcher
   class WorkflowTaskNotificationDispatcher
   class IWorkflowTaskNotificationContextRepository
   class IWorkflowTaskNotificationRecipientRepository
@@ -16,6 +17,7 @@ classDiagram
   class RespuestaEnvioCorreoDto
   WorkflowTaskTerminationsController --> CompleteWorkflowTaskService
   CompleteWorkflowTaskService --> IWorkflowTaskNotificationDispatcher
+  DisabledWorkflowTaskNotificationDispatcher ..|> IWorkflowTaskNotificationDispatcher
   WorkflowTaskNotificationDispatcher ..|> IWorkflowTaskNotificationDispatcher
   WorkflowTaskNotificationDispatcher --> IWorkflowTaskNotificationContextRepository
   WorkflowTaskNotificationDispatcher --> IWorkflowTaskNotificationRecipientRepository

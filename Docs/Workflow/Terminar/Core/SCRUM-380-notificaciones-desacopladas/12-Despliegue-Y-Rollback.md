@@ -1,5 +1,9 @@
 # Despliegue y rollback
 
+## Estado inicial
+
+La capacidad se despliega con `EmailDispatch:EnableDispatchService=false` o sin definir. En ese modo `DisabledWorkflowTaskNotificationDispatcher` conserva la terminación y devuelve `NotRequested` sin consultar ni simular el servicio de correo. La habilitación es un paso operativo posterior, sujeto al preflight y E2E real.
+
 ## Orden de despliegue
 
 1. Desplegar versiones compatibles de `MiApp.DTOs`, `MiApp.Models`, `MiApp.Repository`, `MiApp.Services` y finalmente `DocuArchi.Api`.
@@ -22,7 +26,7 @@ No se incluyen `INSERT`, `UPDATE` ni migraciones automáticas de catálogo. La c
 ## Rollback
 
 1. Deshabilitar `EmailDispatch:EnableDispatchService` para impedir nuevas solicitudes desde Workflow.
-2. Mantener la terminación de tareas operativa: las transiciones con correo habilitado reportarán alarma `EMAIL_NOTIFICATION_NOT_CONFIGURED` después del commit.
+2. Mantener la terminación de tareas operativa: el dispatcher inerte devolverá `NotRequested` sin intentar correo ni generar una alarma artificial.
 3. Revertir binarios en orden inverso solo a un conjunto multirrepositorio compatible.
 4. No borrar filas de `ra_email_outbox`, idempotencia o estados; deben conservarse para auditoría/recuperación.
 5. No detener ni revertir el worker de correo por defecto, porque puede procesar mensajes de otros procesos.

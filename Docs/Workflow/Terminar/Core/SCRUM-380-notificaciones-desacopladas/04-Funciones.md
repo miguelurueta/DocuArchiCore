@@ -5,6 +5,7 @@
 | `DocuArchi.Api` | `WorkflowTaskTerminationsController.CompleteAsync` | `(long, CompleteWorkflowTaskRequestDto, string?, CancellationToken) -> Task<ActionResult<AppResponses<CompleteWorkflowTaskResponseDto>>>` | Valida HTTP/claims, compone comando y conserva HTTP 200 ante alarma de correo |
 | `MiApp.Services` | `CompleteWorkflowTaskService.CompleteAsync` | `(CompleteWorkflowTaskCommand, CancellationToken) -> Task<CompleteWorkflowTaskServiceResult>` | Ejecuta transición; solicita notificación solo después del commit; captura excepción poscommit |
 | `MiApp.Services` | `IWorkflowTaskNotificationDispatcher.DispatchAsync` | `(TrustedWorkflowTaskNotificationReference, string, int, CancellationToken) -> Task<WorkflowTaskNotificationResult>` | Orquesta contexto, destinatarios, contenido y servicio de correo |
+| `MiApp.Services` | `DisabledWorkflowTaskNotificationDispatcher.DispatchAsync` | `(TrustedWorkflowTaskNotificationReference, string, int, CancellationToken) -> Task<WorkflowTaskNotificationResult>` | Modo de rollout apagado; no realiza I/O y devuelve `NotRequested` |
 | `MiApp.Repository` | `IWorkflowTaskNotificationContextRepository.ResolveAsync` | `(TrustedWorkflowTaskNotificationReference, string, CancellationToken) -> Task<WorkflowTaskNotificationProjectionResult>` | Lee estado ya confirmado y datos funcionales confiables; rechaza faltantes, ambiguos e identificadores dinámicos inválidos |
 | `MiApp.Repository` | `IWorkflowTaskNotificationRecipientRepository.ResolveIndividualAsync` | `(int, string, CancellationToken) -> Task<IReadOnlyList<WorkflowTaskNotificationRecipient>>` | Devuelve el único usuario activo con correo válido |
 | `MiApp.Repository` | `IWorkflowTaskNotificationRecipientRepository.ResolveGroupAsync` | `(int, string, CancellationToken) -> Task<IReadOnlyList<WorkflowTaskNotificationRecipient>>` | Devuelve integrantes activos, valida y deduplica correo |
@@ -25,7 +26,7 @@ Parametros: `CompleteWorkflowTaskCommand command`; `CancellationToken cancellati
 
 Retorno: `Task<CompleteWorkflowTaskServiceResult>`.
 
-Dependencias: preparación, reglas, UoW, repositorios de transición y `IWorkflowTaskNotificationDispatcher` opcional.
+Dependencias: preparación, reglas, UoW, repositorios de transición y `IWorkflowTaskNotificationDispatcher`; DI siempre resuelve la implementación real o la inerte.
 
 Observabilidad: logs estructurados con request, tarea, estado creado, `MessageId` y código; contenido sensible excluido.
 

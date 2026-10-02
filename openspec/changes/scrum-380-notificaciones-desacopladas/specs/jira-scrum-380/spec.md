@@ -21,6 +21,13 @@ The system MUST request a Workflow email only when the effective connector or de
 - **THEN** the system does not call the email dispatch service
 - **AND** returns the original successful termination contract without a notification warning
 
+#### Scenario: Email integration rollout disabled
+
+- **WHEN** `EmailDispatch:EnableDispatchService` is false or absent
+- **THEN** dependency injection resolves the disabled notification dispatcher
+- **AND** no email service, broker or Workflow email worker is invoked
+- **AND** a committed termination reports `NotRequested` without an artificial failure warning
+
 ### Requirement RQ-02: Trusted recipients
 
 The system MUST resolve recipients from server-side Workflow data and MUST NOT trust recipients or company identity supplied in the HTTP body.
@@ -206,6 +213,7 @@ The change MUST preserve existing Workflow atomicity, audit, idempotency and eve
 - **WHEN** the required environment, credentials or catalog is unavailable
 - **THEN** the blocker and alternative coverage are documented
 - **AND** the E2E is not reported as passed
+- **AND** the real E2E task remains pending until the service and an authorized configured environment exist
 
 ### Requirement: Traceability to Jira issue
 

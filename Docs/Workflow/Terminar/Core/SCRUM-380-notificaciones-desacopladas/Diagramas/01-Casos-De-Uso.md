@@ -5,7 +5,9 @@ flowchart LR
   EXT_USUARIO[EXT:Usuario Workflow] --> CODE_API[CODE:WorkflowTaskTerminationsController]
   CODE_API --> CODE_COMPLETE[CODE:CompleteWorkflowTaskService]
   CODE_COMPLETE --> CONCEPT_TRANSACCION[CONCEPT:Transición atómica]
-  CONCEPT_TRANSACCION --> CODE_DISPATCHER[CODE:WorkflowTaskNotificationDispatcher]
+  CONCEPT_TRANSACCION --> CONCEPT_ROLLOUT{CONCEPT:Rollout habilitado}
+  CONCEPT_ROLLOUT --> CODE_DISABLED[CODE:DisabledWorkflowTaskNotificationDispatcher]
+  CONCEPT_ROLLOUT --> CODE_DISPATCHER[CODE:WorkflowTaskNotificationDispatcher]
   CODE_DISPATCHER --> CODE_CONTEXT[CODE:IWorkflowTaskNotificationContextRepository]
   CODE_DISPATCHER --> CODE_RECIPIENTS[CODE:IWorkflowTaskNotificationRecipientRepository]
   CODE_DISPATCHER --> CODE_EMAIL[CODE:IServiceDespachoCorreo]

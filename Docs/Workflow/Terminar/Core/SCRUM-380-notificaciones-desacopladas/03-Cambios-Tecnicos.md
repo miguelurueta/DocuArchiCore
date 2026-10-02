@@ -40,6 +40,10 @@
         |
        Sí
         v
+{¿rollout EmailDispatch habilitado?} -- No --> [DisabledWorkflowTaskNotificationDispatcher]
+        |                                      |
+       Sí                                      \--> [HTTP 200; NotRequested; sin I/O]
+        v
 [WorkflowTaskNotificationDispatcher.DispatchAsync]
         |
         +--> [ContextRepository.ResolveAsync]
@@ -59,6 +63,8 @@
 ```
 
 La aplicación no espera que el worker entregue el mensaje. `FromEmail`, proveedor y tipo se envían nulos para que el servicio de correo aplique el catálogo empresarial. La fábrica fija `NOTIFICACION_TAREA_WORKFLOW`, `workflow_tarea` y claves derivadas de tarea/estado.
+
+El flag de rollout y la bandera funcional no representan lo mismo. La bandera funcional indica si la transición solicita correo. El flag `EmailDispatch:EnableDispatchService` habilita la integración técnica. Apagado, conserva el comportamiento anterior mediante `NotRequested`; encendido, un fallo real o de configuración genera alarma.
 
 ## Finalización
 

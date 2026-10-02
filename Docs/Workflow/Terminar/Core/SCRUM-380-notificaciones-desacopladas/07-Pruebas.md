@@ -4,7 +4,7 @@
 
 Fecha de verificación: 2026-10-02.
 
-El E2E real de notificaciones desacopladas queda **bloqueado y no ejecutado**. No se declara aprobado. La inspección no destructiva de la infraestructura local encontró:
+El E2E real de notificaciones desacopladas queda **pendiente, bloqueado y no ejecutado**. Su tarea OpenSpec permanece abierta; no se declara aprobada por haber documentado el bloqueo. La inspección no destructiva de la infraestructura local encontró:
 
 - no existe `Tools/e2e-agent/test/scrum380NotificacionesDesacopladas.live.e2e.test.js`;
 - no existe `Tools/e2e-agent/config.local.json`;
@@ -38,6 +38,19 @@ La evidencia futura debe conservar únicamente request/response sanitizados, IDs
 ## Cobertura automática disponible
 
 Las pruebas unitarias y contractuales sí validan el orden `commit -> despacho`, resolución individual/grupal, finalización sin tarea sucesora, alarmas no bloqueantes, IDs de outbox y replay idempotente. Esa cobertura no sustituye el E2E real ni demuestra la entrega física del mensaje.
+
+También se valida el modo de capacidad instalada: con `EmailDispatch:EnableDispatchService=false`, DI resuelve `DisabledWorkflowTaskNotificationDispatcher`, no registra `IServiceDespachoCorreo`, no agrega un worker Workflow y devuelve `NotRequested` sin I/O. Esto demuestra compatibilidad del modo apagado, no un envío de correo.
+
+Validación incremental del modo apagado, ejecutada el 2026-10-02:
+
+| Comando/filtro | Resultado |
+|---|---|
+| `dotnet build MiApp.Services.csproj --no-restore --verbosity quiet` | Aprobado; 0 errores; `NU1900` por feed de vulnerabilidades |
+| `dotnet build DocuArchi.Api.csproj --no-restore` | Aprobado; 0 errores; advertencias preexistentes |
+| `FullyQualifiedName~WorkflowTerminarDependencyInjectionTests\|FullyQualifiedName~Scrum380NotificationDocumentationTests` | 9 aprobadas, 0 fallidas, 0 omitidas |
+| `FullyQualifiedName~Workflow.Terminar` | 249 aprobadas, 0 fallidas, 8 omitidas por fixtures MySQL/SQL Server |
+| `openspec.cmd validate scrum-380-notificaciones-desacopladas --strict` | Aprobado; código 0 |
+| `opsxj:docs-review -- SCRUM-380` | Aprobado; revisión local sin Jira ni GitHub |
 
 ### Contrato de documentación y diagramas
 

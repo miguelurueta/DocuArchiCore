@@ -8,7 +8,9 @@ stateDiagram-v2
   Transaccion --> Rechazada: rollback antes del commit
   Transaccion --> Confirmada: commit exitoso
   Confirmada --> NoSolicitada: correo deshabilitado
-  Confirmada --> Pendiente: correo habilitado
+  Confirmada --> EvaluandoRollout: correo habilitado funcionalmente
+  EvaluandoRollout --> NoSolicitada: rollout apagado sin I/O
+  EvaluandoRollout --> Pendiente: rollout habilitado
   Pendiente --> Aceptada: outbox aceptado
   Pendiente --> Alarma: rechazo parcial excepción o publicación incierta
   Pendiente --> Aceptada: replay idempotente recupera identidad
@@ -18,4 +20,4 @@ stateDiagram-v2
   Rechazada --> [*]
 ```
 
-`Confirmada` no vuelve a `Rechazada` por un problema de correo. En operación final, el resultado confirmado tiene `SuccessorTaskId = null` y `CreatedStateId > 0`.
+`Confirmada` no vuelve a `Rechazada` por un problema de correo. `NoSolicitada` por rollout apagado no representa un fallo. En operación final, el resultado confirmado tiene `SuccessorTaskId = null` y `CreatedStateId > 0`.

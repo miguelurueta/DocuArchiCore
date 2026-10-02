@@ -17,6 +17,54 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 public sealed class WorkflowTerminarDependencyInjectionTests
 {
     [Fact]
+    public async Task AddWorkflowTerminar_WhenEmailRolloutIsDisabled_ResolvesNoOpDispatcher()
+    {
+        var services = new ServiceCollection();
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["DbEngine"] = "mysql",
+                ["EmailDispatch:EnableDispatchService"] = "false"
+            })
+            .Build();
+
+        services.AddLogging();
+        services.AddSingleton<IConfiguration>(configuration);
+        services.AddScoped<IDbConnectionFactory>(_ => new Mock<IDbConnectionFactory>().Object);
+        services.AddScoped<IDapperCrudEngine>(_ => new Mock<IDapperCrudEngine>().Object);
+        services.AddScoped<IDapperCrudTransactionalEngine>(_ => new Mock<IDapperCrudTransactionalEngine>().Object);
+        services.AddScoped<ICurrentUserService>(_ => new Mock<ICurrentUserService>().Object);
+        services.AddWorkflowTerminar(configuration);
+
+        using var provider = services.BuildServiceProvider(new ServiceProviderOptions
+        {
+            ValidateScopes = true,
+            ValidateOnBuild = true
+        });
+        using var scope = provider.CreateScope();
+        var dispatcher = scope.ServiceProvider.GetRequiredService<IWorkflowTaskNotificationDispatcher>();
+
+        var result = await dispatcher.DispatchAsync(
+            new MiApp.Models.Models.Workflow.Terminar.TrustedWorkflowTaskNotificationReference(100, 205, true),
+            "WF",
+            10,
+            CancellationToken.None);
+
+        Assert.IsType<DisabledWorkflowTaskNotificationDispatcher>(dispatcher);
+        Assert.Equal(
+            MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationStatus.NotRequested,
+            result.Status);
+        Assert.Null(result.WarningCode);
+        Assert.DoesNotContain(services, descriptor =>
+            descriptor.ServiceType == typeof(IServiceDespachoCorreo));
+        Assert.DoesNotContain(services, descriptor =>
+            descriptor.ServiceType == typeof(IHostedService)
+            && descriptor.ImplementationType?.Namespace?.Contains(
+                ".Workflow.",
+                StringComparison.Ordinal) == true);
+    }
+
+    [Fact]
     public void AddWorkflowTerminar_RegistraContratosModulares()
     {
         var services = new ServiceCollection();

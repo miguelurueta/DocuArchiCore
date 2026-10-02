@@ -2,6 +2,7 @@
 
 - Configuración operativa no confirmada: los aliases locales carecen de las tablas de correo; consultar `11-Preflight-Resultados.md`.
 - E2E real pendiente: no existe ambiente/runner configurado; consultar `07-Pruebas.md`.
+- La capacidad se entrega apagada por defecto. `NotRequested` en ese modo significa “integración no habilitada”, no “correo aceptado” ni “correo fallido”.
 - La prueba documental valida existencia, firmas, sobrecargas y una sintaxis Mermaid soportada; no demuestra por sí sola fidelidad conductual completa ni cobertura exhaustiva de casos de uso.
 - La notificación se solicita en proceso después del commit. Una caída entre commit y llamada se recupera mediante el marcador canónico pendiente y replay, pero requiere que el cliente reintente con la misma clave.
 - La transición puede ser exitosa aunque el correo sea rechazado o su publicación quede incierta; el consumidor debe respetar la alarma.
@@ -11,4 +12,4 @@ Pendientes de revisión exhaustiva: frontend real, bases distintas a los tres al
 
 ## Rollback
 
-La reversión se documenta en `12-Despliegue-Y-Rollback.md`: deshabilitar la integración, preservar outbox/estados y revertir solo un conjunto multirrepositorio compatible. Nunca se revierten tareas ya confirmadas por un fallo de correo.
+La reversión se documenta en `12-Despliegue-Y-Rollback.md`: deshabilitar la integración, preservar outbox/estados y revertir solo un conjunto multirrepositorio compatible. En modo apagado se devuelve `NotRequested`; cuando el rollout está activo, un fallo de correo sí produce alarma. Nunca se revierten tareas ya confirmadas por un fallo de correo.
