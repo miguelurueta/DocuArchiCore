@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-380",
     "changeName":  "scrum-380-notificaciones-desacopladas",
@@ -275,32 +275,32 @@
                                              ]
                              },
     "localMaterialization":  {
-                                  "state":  "ready_for_remote_publish",
-                                  "branch":  "scrum-380-notificaciones-desacopladas",
-                                  "publicationAuthorized":  true,
-                                  "jiraWriteAuthorized":  true,
-                                  "authorizedAtUtc":  "2026-10-04T15:18:21.9228924Z",
-                                  "authorizationScope":  "publish_merge_archive_and_jira_transition",
-                                  "realE2E":  "deferred_mandatory_rollout_gate_missing_operational_email_service_and_authorized_environment",
-                                  "validation":  "openspec_strict_and_five_focal_tests_passed_from_canonical_checkouts",
-                                  "repositories":  {
-                                                       "DocuArchiCore":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
-                                                       "DocuArchi.Api":  "ee557a93bfd8a695d666eb3ec8cef6ce53289e97",
-                                                       "MiApp.DTOs":  "9fd45380a0f3907e2e494d9f8d1e5b488e45af41",
-                                                       "MiApp.Models":  "8328ba562da08ac93ab0dca58a0f419cc5f442b5",
-                                                       "MiApp.Repository":  "e19baf4b79858bdd301cb96b19cae560a13f4492",
+                                 "state":  "ready_for_remote_publish",
+                                 "branch":  "scrum-380-notificaciones-desacopladas",
+                                 "publicationAuthorized":  true,
+                                 "jiraWriteAuthorized":  true,
+                                 "authorizedAtUtc":  "2026-10-04T15:18:21.9228924Z",
+                                 "authorizationScope":  "publish_merge_archive_and_jira_transition",
+                                 "realE2E":  "deferred_mandatory_rollout_gate_missing_operational_email_service_and_authorized_environment",
+                                 "validation":  "openspec_strict_and_five_focal_tests_passed_from_canonical_checkouts",
+                                 "repositories":  {
+                                                      "DocuArchiCore":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+                                                      "DocuArchi.Api":  "ee557a93bfd8a695d666eb3ec8cef6ce53289e97",
+                                                      "MiApp.DTOs":  "9fd45380a0f3907e2e494d9f8d1e5b488e45af41",
+                                                      "MiApp.Models":  "8328ba562da08ac93ab0dca58a0f419cc5f442b5",
+                                                      "MiApp.Repository":  "e19baf4b79858bdd301cb96b19cae560a13f4492",
                                                       "MiApp.Services":  "f26cba08d8cee42eeda63a6180ff02884f771002"
-                                                   }
-                              },
+                                                  }
+                             },
     "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
+                    "branch":  "archive/scrum-380-notificaciones-desacopladas",
                     "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-380",
+                    "preparedAtUtc":  "2026-10-04T22:24:32.9356235Z"
                 }
 }

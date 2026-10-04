@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-380`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | claim `emp`, respuesta con alarma y DI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/232 | pending | merged |
-| DocuArchiCore | yes | implementation_required | coordinación OpenSpec, pruebas integradas, documentación y E2E | done | https://github.com/miguelurueta/DocuArchiCore/pull/646 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | claim emp, respuesta con alarma y DI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/232 | done | archived |
+| DocuArchiCore | yes | implementation_required | coordinación OpenSpec, pruebas integradas, documentación y E2E | done | https://github.com/miguelurueta/DocuArchiCore/pull/646 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/179 | pending | merged |
-| MiApp.Services | yes | implementation_required | composición, despacho poscommit y alarmas | done | https://github.com/miguelurueta/MiApp.Services/pull/299 | pending | merged |
-| MiApp.Repository | yes | implementation_required | contexto server-side y destinatarios individuales/grupales | done | https://github.com/miguelurueta/MiApp.Repository/pull/191 | pending | merged |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/126 | pending | merged |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/179 | done | archived |
+| MiApp.Services | yes | implementation_required | composición, despacho poscommit y alarmas | done | https://github.com/miguelurueta/MiApp.Services/pull/299 | done | archived |
+| MiApp.Repository | yes | implementation_required | contexto server-side y destinatarios individuales/grupales | done | https://github.com/miguelurueta/MiApp.Repository/pull/191 | done | archived |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/126 | done | archived |
 
 ## Operating Rule
 
@@ -47,11 +47,11 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.DTOs | contrato compartido | checkout local `scrum-380-notificaciones-desacopladas` | origin | `9fd45380a0f3907e2e494d9f8d1e5b488e45af41` | https://github.com/miguelurueta/MiApp.DTOs/pull/179 | merged | requerido por Services/API/tests |
-| MiApp.Models | modelo compartido | checkout local `scrum-380-notificaciones-desacopladas` | origin | `8328ba562da08ac93ab0dca58a0f419cc5f442b5` | https://github.com/miguelurueta/MiApp.Models/pull/126 | merged | requerido por Repository/Services/tests |
-| MiApp.Repository | resolución de destinatarios | checkout local `scrum-380-notificaciones-desacopladas` | origin | `e19baf4b79858bdd301cb96b19cae560a13f4492` | https://github.com/miguelurueta/MiApp.Repository/pull/191 | merged | depende de Models |
-| MiApp.Services | coordinación poscommit y correo | checkout local `scrum-380-notificaciones-desacopladas` | origin | `f26cba08d8cee42eeda63a6180ff02884f771002` | https://github.com/miguelurueta/MiApp.Services/pull/299 | merged | depende de DTOs/Models/Repository |
-| DocuArchi.Api | claim empresarial, mapping y DI | checkout local `scrum-380-notificaciones-desacopladas` | origin | `ee557a93bfd8a695d666eb3ec8cef6ce53289e97` | https://github.com/miguelurueta/DocuArchi.Api/pull/232 | merged | depende de Services y contratos compartidos |
+| MiApp.DTOs | yes | implementation_required | origin | 9fd45380a0f3907e2e494d9f8d1e5b488e45af41 | https://github.com/miguelurueta/MiApp.DTOs/pull/179 | done | archived |
+| MiApp.Models | yes | implementation_required | origin | 8328ba562da08ac93ab0dca58a0f419cc5f442b5 | https://github.com/miguelurueta/MiApp.Models/pull/126 | done | archived |
+| MiApp.Repository | yes | implementation_required | origin | e19baf4b79858bdd301cb96b19cae560a13f4492 | https://github.com/miguelurueta/MiApp.Repository/pull/191 | done | archived |
+| MiApp.Services | yes | implementation_required | origin | f26cba08d8cee42eeda63a6180ff02884f771002 | https://github.com/miguelurueta/MiApp.Services/pull/299 | done | archived |
+| DocuArchi.Api | yes | implementation_required | origin | ee557a93bfd8a695d666eb3ec8cef6ce53289e97 | https://github.com/miguelurueta/DocuArchi.Api/pull/232 | done | archived |
 
 ## Local Materialization
 
