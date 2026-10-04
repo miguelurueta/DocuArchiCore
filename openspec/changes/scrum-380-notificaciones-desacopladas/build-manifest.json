@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "18f003f32f458cf9e112de1cd6ccf887e17ef5d7",
+    "snapshotKind": "functional_commit",
+    "source": {
+      "selection": "approved_integration_branch",
+      "branch": "scrum-380-notificaciones-desacopladas"
+    }
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "cf8a8d36e4d9e9ee9e3b0347783862bb66bef4b1",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "1749e8614939f540abec5c62acd75d495f34b842",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "08ee9a3e8111c2f68c84205c2595defbbc3fb303",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "f9d326223fbc8a3097bcb8021ab0953737a0b0c1",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "0e139d1bafd5264b004821147525cac760a1a401",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    }
+  ]
+}

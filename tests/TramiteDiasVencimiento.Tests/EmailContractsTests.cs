@@ -21,7 +21,8 @@ public sealed class EmailContractsTests
         { typeof(RaEmailIdempotencia), "ra_email_idempotencia" },
         { typeof(RaEmailEstado), "ra_email_estado" },
         { typeof(RaEmailDlq), "ra_email_dlq" },
-        { typeof(RaEmailEvidenciaCertificada), "ra_email_evidencia_certificada" }
+        { typeof(RaEmailEvidenciaCertificada), "ra_email_evidencia_certificada" },
+        { typeof(RaEmailConfiguracionEmpresa), "ra_email_configuracion_empresa" }
     };
 
     [Fact]

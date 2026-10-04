@@ -1,0 +1,306 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-380",
+    "changeName":  "scrum-380-notificaciones-desacopladas",
+    "phase":  "publishing",
+    "flowRunId":  "23dfc37714a4407a9b0bf70675aefb1a",
+    "topologyTemplate":  "dto-service-api-core",
+    "createdAtUtc":  "2026-10-01T20:22:36.3929877Z",
+    "updatedAtUtc":  "2026-10-04T19:07:00.0000000Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "claim emp, respuesta exitosa con alarma y DI modular",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-380-notificaciones-desacopladas",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/232",
+                                 "number":  232,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "37214178873",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "0e139d1bafd5264b004821147525cac760a1a401",
+                                         "lastCheckedAtUtc":  "2026-10-04T18:11:16Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "cf8a8d36e4d9e9ee9e3b0347783862bb66bef4b1",
+                                    "mergedAtUtc":  "2026-10-04T18:11:16Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-380-notificaciones-desacopladas",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/646",
+                                 "number":  646,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "37238289618",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "sha256:6f9e84f1ea9521f60a45ac2305e89ba013ca8a7b8f9111cf70b82f837bd65f66",
+                                         "lastCheckedAtUtc":  "2026-10-04T19:07:00Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_review"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-380-notificaciones-desacopladas",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-380-notificaciones-desacopladas",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "resultado de notificacion retrocompatible y contrato de correo vigente",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-380-notificaciones-desacopladas",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/179",
+                                 "number":  179,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "1749e8614939f540abec5c62acd75d495f34b842",
+                                    "mergedAtUtc":  "2026-10-04T15:50:20Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "composicion del correo, llamada poscommit y traduccion de alarmas",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-380-notificaciones-desacopladas",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/299",
+                                 "number":  299,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "37221039538",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "f9d326223fbc8a3097bcb8021ab0953737a0b0c1",
+                                         "lastCheckedAtUtc":  "2026-10-04T17:39:56Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "0e139d1bafd5264b004821147525cac760a1a401",
+                                    "mergedAtUtc":  "2026-10-04T17:39:56Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "contexto server-side y destinatarios individuales y grupales",
+                      "dependsOn":  [
+                                        "MiApp.Models"
+                                    ],
+                      "branch":  "scrum-380-notificaciones-desacopladas",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/191",
+                                 "number":  191,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "f9d326223fbc8a3097bcb8021ab0953737a0b0c1",
+                                    "mergedAtUtc":  "2026-10-04T17:12:37Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "proyeccion de notificacion y resultado durable de terminacion",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-380-notificaciones-desacopladas",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/126",
+                                 "number":  126,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "08ee9a3e8111c2f68c84205c2595defbbc3fb303",
+                                    "mergedAtUtc":  "2026-10-04T15:50:44Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-10-01T20:22:36.3034720Z",
+                                 "source":  "local-openspec-reconciliation",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "localMaterialization":  {
+                                  "state":  "ready_for_remote_publish",
+                                  "branch":  "scrum-380-notificaciones-desacopladas",
+                                  "publicationAuthorized":  true,
+                                  "jiraWriteAuthorized":  true,
+                                  "authorizedAtUtc":  "2026-10-04T15:18:21.9228924Z",
+                                  "authorizationScope":  "publish_merge_archive_and_jira_transition",
+                                  "realE2E":  "deferred_mandatory_rollout_gate_missing_operational_email_service_and_authorized_environment",
+                                  "validation":  "openspec_strict_and_five_focal_tests_passed_from_canonical_checkouts",
+                                  "repositories":  {
+                                                       "DocuArchiCore":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+                                                       "DocuArchi.Api":  "ee557a93bfd8a695d666eb3ec8cef6ce53289e97",
+                                                       "MiApp.DTOs":  "9fd45380a0f3907e2e494d9f8d1e5b488e45af41",
+                                                       "MiApp.Models":  "8328ba562da08ac93ab0dca58a0f419cc5f442b5",
+                                                       "MiApp.Repository":  "e19baf4b79858bdd301cb96b19cae560a13f4492",
+                                                      "MiApp.Services":  "f26cba08d8cee42eeda63a6180ff02884f771002"
+                                                   }
+                              },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

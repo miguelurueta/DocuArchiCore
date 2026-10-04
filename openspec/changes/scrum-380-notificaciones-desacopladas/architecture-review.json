@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-380-notificaciones-desacopladas",
+  "issueKey": "SCRUM-380",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-04T15:23:41.1046168Z",
+  "reviewedBy": "Codex",
+  "commitSha": "b6f9bf1eae2a817966a3e5dc8c35430a668387dc",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "status": "blocked",
+    "result": "No ejecutado y no declarado exitoso: faltan runner SCRUM-380, configuración, credenciales, destinatarios y una base autorizada con esquema de correo.",
+    "documentation": "Docs/Workflow/Terminar/Core/SCRUM-380-notificaciones-desacopladas/07-Pruebas.md"
+  },
+  "scope": {
+    "endpoint": "POST /api/workflow/tareas/{idTarea:long}/terminaciones",
+    "repositories": [
+      "DocuArchi.Api",
+      "MiApp.DTOs",
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchiCore"
+    ],
+    "satelliteHeads": {
+      "DocuArchi.Api": "ee557a93bfd8a695d666eb3ec8cef6ce53289e97",
+      "MiApp.DTOs": "9fd45380a0f3907e2e494d9f8d1e5b488e45af41",
+      "MiApp.Models": "8328ba562da08ac93ab0dca58a0f419cc5f442b5",
+      "MiApp.Repository": "e19baf4b79858bdd301cb96b19cae560a13f4492",
+      "MiApp.Services": "6662c2c7254155a0bfd45f5458474bd15069d0ca"
+    },
+    "integration": {
+      "coordinatorImplementationHead": "b6f9bf1eae2a817966a3e5dc8c35430a668387dc",
+      "state": "reviewed",
+      "reason": "Código, contratos, rollout apagado, corrida controlada Controller→commit→frontera de correo y autorización de cierre remoto se revisaron antes del commit exclusivo de evidencia."
+    }
+  },
+  "evidence": [
+    {
+      "check": "openspec.cmd validate scrum-380-notificaciones-desacopladas --strict",
+      "result": "passed; exit code 0"
+    },
+    {
+      "check": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- SCRUM-380",
+      "result": "passed; no consulta Jira ni GitHub"
+    },
+    {
+      "check": "git diff --check in six impacted repositories",
+      "result": "passed; no whitespace errors"
+    },
+    {
+      "check": "five satellite dotnet builds",
+      "result": "passed; zero compilation errors"
+    },
+    {
+      "check": "SCRUM-380 focal suites",
+      "result": "passed; baseline 101/101 plus incremental Workflow 250 passed, 0 failed, 8 environment-dependent integration tests skipped"
+    },
+    {
+      "check": "EmailRepository.Tests",
+      "result": "passed; 53 passed, 0 failed, 1 environment-dependent MySQL test skipped"
+    },
+    {
+      "check": "documentation diagram contract",
+      "result": "passed; 4/4 focal; DI plus documentation 9/9; 28/28 combined documentation baseline"
+    },
+    {
+      "check": "static layers, security and worker ownership",
+      "result": "passed; canonical paths, QueryOptions repositories, modular DI, disabled dispatcher performs no I/O, no SQL in Services, no Repository dependency in controller, no raw exception details, no SMTP or hosted worker in Workflow"
+    },
+    {
+      "check": "controlled email preparation run",
+      "result": "passed; real Controller, mapping, termination service, commit, dispatcher, composer and factory; IServiceDespachoCorreo captured without outbox, broker or provider I/O"
+    }
+  ],
+  "findings": [],
+  "advisories": [
+    {
+      "code": "EMAIL_ROLLOUT_DISABLED",
+      "message": "La capacidad queda instalada y apagada; DI usa DisabledWorkflowTaskNotificationDispatcher y devuelve NotRequested hasta completar preflight y E2E real."
+    },
+    {
+      "code": "CONTROLLED_RUN_IS_NOT_PHYSICAL_DELIVERY",
+      "message": "La corrida interna fue aprobada hasta la frontera capturada de IServiceDespachoCorreo; no demuestra persistencia de outbox, publicación, consumo del worker ni entrega física."
+    },
+    {
+      "code": "LIVE_E2E_BLOCKED",
+      "message": "El E2E obligatorio no pudo ejecutarse por falta de ambiente autorizado; no se declara éxito y se conserva como gate operativo previo a habilitar el rollout, sin bloquear la publicación de la capacidad instalada y apagada."
+    },
+    {
+      "code": "EMAIL_SCHEMA_NOT_AVAILABLE_LOCALLY",
+      "message": "DA, WFR y WF fueron accesibles pero contienen 0/4 tablas de correo requeridas; ningún ambiente queda aprobado para habilitación."
+    },
+    {
+      "code": "DEPENDENCY_FEED_WARNINGS",
+      "message": "Persisten advertencias NU1900 y NU1510 preexistentes; no se suprimieron y no hubo errores de compilación o pruebas."
+    }
+  ]
+}

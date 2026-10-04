@@ -86,6 +86,7 @@ public sealed class TransitionConnectorResolutionServiceTests
         Assert.False(connector.Rules.RequiresResponse);
         Assert.False(connector.Rules.CopiesCompleteStructure);
         Assert.Equal("true", connector.Rules.Traceability["emailNotification"]);
+        Assert.True(connector.Rules.EmailNotificationEnabled);
     }
 
     [Fact]

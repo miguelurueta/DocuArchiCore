@@ -5,7 +5,10 @@ using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.Repository.Repositorio.Workflow.Terminar;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
+using MiApp.Services.Service.Email;
+using MiApp.Services.Service.Email.Queue;
 using MiApp.Services.Service.Workflow.Terminar;
+using Microsoft.Extensions.Hosting;
 using Moq;
 using Xunit;
 
@@ -14,17 +17,72 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 public sealed class WorkflowTerminarDependencyInjectionTests
 {
     [Fact]
-    public void AddWorkflowTerminar_RegistraContratosModulares()
+    public async Task AddWorkflowTerminar_WhenEmailRolloutIsDisabled_ResolvesNoOpDispatcher()
     {
         var services = new ServiceCollection();
         var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?> { ["DbEngine"] = "mysql" })
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["DbEngine"] = "mysql",
+                ["EmailDispatch:EnableDispatchService"] = "false"
+            })
             .Build();
+
+        services.AddLogging();
         services.AddSingleton<IConfiguration>(configuration);
         services.AddScoped<IDbConnectionFactory>(_ => new Mock<IDbConnectionFactory>().Object);
         services.AddScoped<IDapperCrudEngine>(_ => new Mock<IDapperCrudEngine>().Object);
         services.AddScoped<IDapperCrudTransactionalEngine>(_ => new Mock<IDapperCrudTransactionalEngine>().Object);
         services.AddScoped<ICurrentUserService>(_ => new Mock<ICurrentUserService>().Object);
+        services.AddWorkflowTerminar(configuration);
+
+        using var provider = services.BuildServiceProvider(new ServiceProviderOptions
+        {
+            ValidateScopes = true,
+            ValidateOnBuild = true
+        });
+        using var scope = provider.CreateScope();
+        var dispatcher = scope.ServiceProvider.GetRequiredService<IWorkflowTaskNotificationDispatcher>();
+
+        var result = await dispatcher.DispatchAsync(
+            new MiApp.Models.Models.Workflow.Terminar.TrustedWorkflowTaskNotificationReference(100, 205, true),
+            "WF",
+            10,
+            CancellationToken.None);
+
+        Assert.IsType<DisabledWorkflowTaskNotificationDispatcher>(dispatcher);
+        Assert.Equal(
+            MiApp.Models.Models.Workflow.Terminar.WorkflowTaskNotificationStatus.NotRequested,
+            result.Status);
+        Assert.Null(result.WarningCode);
+        Assert.DoesNotContain(services, descriptor =>
+            descriptor.ServiceType == typeof(IServiceDespachoCorreo));
+        Assert.DoesNotContain(services, descriptor =>
+            descriptor.ServiceType == typeof(IHostedService)
+            && descriptor.ImplementationType?.Namespace?.Contains(
+                ".Workflow.",
+                StringComparison.Ordinal) == true);
+    }
+
+    [Fact]
+    public void AddWorkflowTerminar_RegistraContratosModulares()
+    {
+        var services = new ServiceCollection();
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["DbEngine"] = "mysql",
+                ["EmailDispatch:EnableDispatchService"] = "true"
+            })
+            .Build();
+        services.AddLogging();
+        services.AddSingleton<IConfiguration>(configuration);
+        services.AddScoped<IDbConnectionFactory>(_ => new Mock<IDbConnectionFactory>().Object);
+        services.AddScoped<IDapperCrudEngine>(_ => new Mock<IDapperCrudEngine>().Object);
+        services.AddScoped<IDapperCrudTransactionalEngine>(_ => new Mock<IDapperCrudTransactionalEngine>().Object);
+        services.AddScoped<ICurrentUserService>(_ => new Mock<ICurrentUserService>().Object);
+        services.AddScoped<IServicioColaCorreo>(_ => new Mock<IServicioColaCorreo>().Object);
+        services.AddEmailDispatchEngine(configuration);
         services.AddWorkflowTerminar(configuration);
         Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(ITransitionConnectorRepository)
             && descriptor.ImplementationType == typeof(TransitionConnectorRepository)
@@ -71,6 +129,21 @@ public sealed class WorkflowTerminarDependencyInjectionTests
             && descriptor.ImplementationType == typeof(WorkflowBeforeTransitionPipeline));
         Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowOutboxDispatcher)
             && descriptor.ImplementationType == typeof(WorkflowOutboxDispatcher));
+        Assert.Contains(services, descriptor =>
+            descriptor.ServiceType == typeof(IWorkflowTaskNotificationDispatcher)
+            && descriptor.ImplementationType == typeof(WorkflowTaskNotificationDispatcher)
+            && descriptor.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, descriptor =>
+            descriptor.ServiceType == typeof(IWorkflowTaskNotificationContextRepository)
+            && descriptor.ImplementationType == typeof(WorkflowTaskNotificationContextRepository));
+        Assert.Contains(services, descriptor =>
+            descriptor.ServiceType == typeof(IWorkflowTaskNotificationRecipientRepository)
+            && descriptor.ImplementationType == typeof(WorkflowTaskNotificationRecipientRepository));
+        Assert.DoesNotContain(services, descriptor =>
+            descriptor.ServiceType == typeof(IHostedService)
+            && descriptor.ImplementationType?.Namespace?.Contains(
+                ".Workflow.",
+                StringComparison.Ordinal) == true);
 
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions
         {
@@ -102,6 +175,8 @@ public sealed class WorkflowTerminarDependencyInjectionTests
         Assert.IsType<DisabledWorkflowOutboxRepository>(scope.ServiceProvider.GetRequiredService<IWorkflowOutboxRepository>());
         Assert.IsType<WorkflowBeforeTransitionPipeline>(scope.ServiceProvider.GetRequiredService<IWorkflowBeforeTransitionPipeline>());
         Assert.IsType<WorkflowOutboxDispatcher>(scope.ServiceProvider.GetRequiredService<IWorkflowOutboxDispatcher>());
+        Assert.IsType<WorkflowTaskNotificationDispatcher>(
+            scope.ServiceProvider.GetRequiredService<IWorkflowTaskNotificationDispatcher>());
     }
 
     [Theory]

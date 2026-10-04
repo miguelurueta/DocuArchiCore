@@ -1,7 +1,19 @@
 using System.Data;
+using AutoMapper;
+using DocuArchi.Api.Controllers.Workflow.Terminar;
+using MiApp.DTOs.DTOs.Email.Core;
+using MiApp.DTOs.DTOs.Utilidades;
+using MiApp.DTOs.DTOs.Workflow.Terminar;
 using MiApp.Models.Models.Workflow.Terminar;
 using MiApp.Repository.Repositorio.Workflow.Terminar;
+using MiApp.Services.Service.Email;
+using MiApp.Services.Service.Mapping;
+using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using MiApp.Services.Service.Workflow.Terminar;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Xunit;
 
@@ -9,6 +21,154 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
 public sealed class CompleteWorkflowTaskServiceTests
 {
+    [Fact]
+    public async Task CompleteAsync_DryRunFromControllerToEmailBoundary_BuildsRequestAfterCommitWithoutSending()
+    {
+        var committed = false;
+        SolicitudEnvioCorreoDto? capturedRequest = null;
+        var context = new Mock<IWorkflowTaskNotificationContextRepository>(MockBehavior.Strict);
+        context.Setup(value => value.ResolveAsync(
+                It.Is<TrustedWorkflowTaskNotificationReference>(reference =>
+                    reference.TaskId == 501
+                    && reference.CreatedStateId == 779
+                    && reference.EmailEnabled),
+                "WF",
+                CancellationToken.None))
+            .ReturnsAsync(new WorkflowTaskNotificationProjectionResult(
+                WorkflowTaskNotificationProjectionStatus.Ready,
+                new WorkflowTaskNotificationProjection(
+                    501,
+                    779,
+                    22,
+                    44,
+                    "2026-000501",
+                    "Revisión documental",
+                    "Ciudadano de prueba",
+                    WorkflowTaskNotificationDestinationType.Individual,
+                    72,
+                    null,
+                    true)));
+        var recipients = new Mock<IWorkflowTaskNotificationRecipientRepository>(MockBehavior.Strict);
+        recipients.Setup(value => value.ResolveIndividualAsync(72, "WF", CancellationToken.None))
+            .ReturnsAsync([
+                new WorkflowTaskNotificationRecipient(
+                    72,
+                    "destinatario.controlado@example.test",
+                    "Destinatario controlado")
+            ]);
+        var email = new Mock<IServiceDespachoCorreo>(MockBehavior.Strict);
+        email.Setup(value => value.SolicitarEnvioAsync(
+                It.IsAny<SolicitudEnvioCorreoDto>(),
+                "WF",
+                10,
+                CancellationToken.None))
+            .Callback<SolicitudEnvioCorreoDto, string, int, CancellationToken>(
+                (request, _, _, _) =>
+                {
+                    Assert.True(committed, "La solicitud debe construirse después del commit Workflow.");
+                    capturedRequest = request;
+                })
+            .ReturnsAsync(new AppResponses<RespuestaEnvioCorreoDto>
+            {
+                success = true,
+                data = new RespuestaEnvioCorreoDto
+                {
+                    IdEmailOutbox = 0,
+                    MessageId = "dry-run-message-779",
+                    CorrelationId = "workflow-task:501:state:779",
+                    CodigoProceso = "NOTIFICACION_TAREA_WORKFLOW",
+                    EntidadNegocio = "workflow_tarea",
+                    IdEntidadNegocio = "501",
+                    NumeroRadicado = "2026-000501",
+                    ReferenciaFuncional = "workflow_tarea:501:estado:779",
+                    ProveedorEnvio = "DRY_RUN",
+                    TipoEnvio = "NORMAL",
+                    EstadoEnvio = "CAPTURED",
+                    FueIdempotente = false
+                }
+            });
+        var dispatcher = new WorkflowTaskNotificationDispatcher(
+            context.Object,
+            recipients.Object,
+            new WorkflowTaskNotificationMessageComposer(),
+            new WorkflowTaskEmailDispatchRequestFactory(),
+            email.Object);
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateFinalPreparation(emailNotificationEnabled: true),
+            notificationDispatcherOverride: dispatcher);
+        ConfigureSuccessfulFinalTransaction(harness);
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Callback(() => committed = true)
+            .Returns(Task.CompletedTask);
+
+        var claims = new Mock<IClaimValidationService>(MockBehavior.Strict);
+        claims.Setup(value => value.ValidateClaim<string>("IdUsuarioWorkflow"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "71" });
+        claims.Setup(value => value.ValidateClaim<string>("emp"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "10" });
+        var mapper = new MapperConfiguration(
+            options => options.AddProfile<AutoMapperProfile>(),
+            NullLoggerFactory.Instance).CreateMapper();
+        var controller = new WorkflowTaskTerminationsController(
+            claims.Object,
+            mapper,
+            harness.Service,
+            NullLogger<WorkflowTaskTerminationsController>.Instance)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext()
+            }
+        };
+
+        var action = await controller.CompleteAsync(
+            501,
+            new CompleteWorkflowTaskRequestDto(901, 44),
+            "scrum-380-dry-run",
+            CancellationToken.None);
+
+        var ok = Assert.IsType<OkObjectResult>(action.Result);
+        var response = Assert.IsType<AppResponses<CompleteWorkflowTaskResponseDto>>(ok.Value);
+        Assert.True(response.success);
+        Assert.Equal("completed", response.meta?.Status);
+        Assert.Equal(501, response.data.IdTareaCerrada);
+        Assert.Null(response.data.IdTareaSucesora);
+        Assert.Equal(779, response.data.IdEstadoCreado);
+        Assert.Equal("Final", response.data.Tipo);
+        Assert.Equal("Aceptada", response.data.Notificacion?.Estado);
+        Assert.Equal("dry-run-message-779", response.data.Notificacion?.MessageId);
+
+        var request = Assert.IsType<SolicitudEnvioCorreoDto>(capturedRequest);
+        Assert.Equal("NOTIFICACION_TAREA_WORKFLOW", request.CodigoProceso);
+        Assert.Equal("workflow_tarea", request.EntidadNegocio);
+        Assert.Equal("501", request.IdEntidadNegocio);
+        Assert.Equal("2026-000501", request.NumeroRadicado);
+        Assert.Equal("workflow_tarea:501:estado:779", request.ReferenciaFuncional);
+        Assert.Equal("workflow-task:501:state:779", request.CorrelationId);
+        Assert.Equal("workflow-task-email:v1:501:state:779", request.IdempotencyKey);
+        Assert.Null(request.FromEmail);
+        Assert.Null(request.FromName);
+        Assert.Null(request.ProveedorEnvio);
+        Assert.Null(request.TipoEnvio);
+        Assert.False(request.RequiereCertificado);
+        var recipient = Assert.Single(request.To);
+        Assert.Equal("destinatario.controlado@example.test", recipient.Email);
+        Assert.Equal("Destinatario controlado", recipient.Name);
+        Assert.Contains("2026-000501", request.Subject, StringComparison.Ordinal);
+        Assert.Contains(
+            "Revisión documental",
+            System.Net.WebUtility.HtmlDecode(request.HtmlBody),
+            StringComparison.Ordinal);
+        Assert.DoesNotContain("<script", request.HtmlBody, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Ciudadano de prueba", request.TextBody, StringComparison.Ordinal);
+
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+        context.VerifyAll();
+        recipients.VerifyAll();
+        email.VerifyAll();
+        claims.VerifyAll();
+    }
+
     [Fact]
     public async Task CompleteAsync_CommitsOneValidatedNormalTransition()
     {
@@ -47,7 +207,8 @@ public sealed class CompleteWorkflowTaskServiceTests
     [Fact]
     public async Task CompleteAsync_CommitsFinalStateOnTheSameTaskWithoutSuccessorTask()
     {
-        var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateFinalPreparation(emailNotificationEnabled: true));
         harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
         harness.Idempotency.Setup(value => value.ReserveAsync(
                 It.Is<WorkflowIdempotencyKey>(key => key.Operation == WorkflowTransitionOperation.Final),
@@ -85,18 +246,37 @@ public sealed class CompleteWorkflowTaskServiceTests
                     && result.AuditLogId == 113),
                 It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
             .Returns(Task.CompletedTask);
+        harness.NotificationDispatcher.Setup(value => value.DispatchAsync(
+                It.Is<TrustedWorkflowTaskNotificationReference>(reference =>
+                    reference.TaskId == 501
+                    && reference.CreatedStateId == 779
+                    && reference.EmailEnabled),
+                "WF",
+                10,
+                CancellationToken.None))
+            .ReturnsAsync(new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Accepted,
+                EmailOutboxId: 81,
+                MessageId: "message-81"));
 
-        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+        var result = await harness.Service.CompleteAsync(
+            CreateCommand() with { CompanyId = 10 },
+            CancellationToken.None);
 
         Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
         Assert.Equal(WorkflowTransitionOperation.Final, result.Result!.Operation);
         Assert.Equal(501, result.Result.ClosedTaskId);
         Assert.Null(result.Result.SuccessorTaskId);
         Assert.Equal(779, result.Result.CreatedStateId);
+        Assert.Equal(
+            WorkflowTaskNotificationStatus.Accepted,
+            result.Result.Notification.Status);
+        Assert.Equal(81, result.Result.Notification.EmailOutboxId);
         harness.Successor.Verify(value => value.CreateAsync(
             It.IsAny<long>(), It.IsAny<TrustedWorkflowSuccessorInstruction>(),
             It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()), Times.Never);
         harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+        harness.NotificationDispatcher.VerifyAll();
     }
 
     [Fact]
@@ -128,6 +308,66 @@ public sealed class CompleteWorkflowTaskServiceTests
     }
 
     [Fact]
+    public async Task CompleteAsync_ReplayWithPendingEmail_UsesCommittedTaskAndStateIdentity()
+    {
+        var canonical = CompleteWorkflowTaskResult.Final(
+            501, 779, false, WorkflowTransitionConsistencyMode.AtomicRequired, 113) with
+        {
+            Notification = new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Warning,
+                "EMAIL_NOTIFICATION_PENDING")
+        };
+        var harness = CreateReadyHarness(
+            status: WorkflowTerminationPreparationStatus.TaskNotFoundOrInactive);
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReplayAsync(
+                It.Is<WorkflowIdempotencyKey>(key =>
+                    key.Operation == WorkflowTransitionOperation.Normal),
+                It.IsAny<WorkflowPayloadHash>(),
+                It.IsAny<WorkflowTransitionScope>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(
+                WorkflowIdempotencyResolution.Proceed, null, null));
+        harness.Idempotency.Setup(value => value.ReplayAsync(
+                It.Is<WorkflowIdempotencyKey>(key =>
+                    key.Operation == WorkflowTransitionOperation.Final),
+                It.IsAny<WorkflowPayloadHash>(),
+                It.IsAny<WorkflowTransitionScope>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(
+                WorkflowIdempotencyResolution.Replay, 42, canonical));
+        harness.NotificationDispatcher.Setup(value => value.DispatchAsync(
+                It.Is<TrustedWorkflowTaskNotificationReference>(reference =>
+                    reference.TaskId == 501
+                    && reference.CreatedStateId == 779
+                    && reference.EmailEnabled),
+                "WF",
+                10,
+                CancellationToken.None))
+            .ReturnsAsync(new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Accepted,
+                EmailOutboxId: 81,
+                MessageId: "message-81",
+                CorrelationId: "workflow-task:501:state:779",
+                WasIdempotent: true));
+
+        var result = await harness.Service.CompleteAsync(
+            CreateCommand() with { CompanyId = 10 },
+            CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Replayed, result.Status);
+        Assert.Equal(WorkflowTaskNotificationStatus.Accepted, result.Result!.Notification.Status);
+        Assert.Equal(81, result.Result.Notification.EmailOutboxId);
+        Assert.Equal("message-81", result.Result.Notification.MessageId);
+        Assert.Equal("workflow-task:501:state:779", result.Result.Notification.CorrelationId);
+        Assert.True(result.Result.Notification.WasIdempotent);
+        harness.NotificationDispatcher.VerifyAll();
+        harness.Tasks.VerifyNoOtherCalls();
+        harness.Successor.VerifyNoOtherCalls();
+    }
+
+    [Fact]
     public async Task CompleteAsync_FinalIdempotencyConflict_DoesNotTouchTaskOrCreateState()
     {
         var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
@@ -151,7 +391,8 @@ public sealed class CompleteWorkflowTaskServiceTests
     [Fact]
     public async Task CompleteAsync_RollsBackFinalWhenAuditFailsAfterStateCreation()
     {
-        var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateFinalPreparation(emailNotificationEnabled: true));
         harness.Session.Setup(value => value.RollbackAsync(CancellationToken.None)).Returns(Task.CompletedTask);
         harness.Idempotency.Setup(value => value.ReserveAsync(
                 It.IsAny<WorkflowIdempotencyKey>(), It.IsAny<WorkflowPayloadHash>(),
@@ -184,6 +425,115 @@ public sealed class CompleteWorkflowTaskServiceTests
             It.IsAny<WorkflowIdempotencyReservation>(), It.IsAny<WorkflowPayloadHash>(), It.IsAny<long>(),
             It.IsAny<CompleteWorkflowTaskResult>(), It.IsAny<WorkflowTransitionScope>(),
             It.IsAny<CancellationToken>()), Times.Never);
+        harness.NotificationDispatcher.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task CompleteAsync_EmailEnabled_DispatchesOnlyAfterCommit()
+    {
+        var committed = false;
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateFinalPreparation(emailNotificationEnabled: true));
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Callback(() => committed = true)
+            .Returns(Task.CompletedTask);
+        ConfigureSuccessfulFinalTransaction(harness);
+        harness.NotificationDispatcher.Setup(value => value.DispatchAsync(
+                It.Is<TrustedWorkflowTaskNotificationReference>(reference =>
+                    reference.TaskId == 501
+                    && reference.CreatedStateId == 779
+                    && reference.EmailEnabled),
+                "WF",
+                10,
+                CancellationToken.None))
+            .Callback(() => Assert.True(committed))
+            .ReturnsAsync(new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Accepted,
+                EmailOutboxId: 81,
+                MessageId: "message-81"));
+
+        var result = await harness.Service.CompleteAsync(
+            CreateCommand() with { CompanyId = 10 },
+            CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
+        Assert.Equal(779, result.Result!.CreatedStateId);
+        Assert.Equal(WorkflowTaskNotificationStatus.Accepted, result.Result.Notification.Status);
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+        harness.NotificationDispatcher.VerifyAll();
+    }
+
+    [Fact]
+    public async Task CompleteAsync_NotificationException_LogsOnlySanitizedOperationalFields()
+    {
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateFinalPreparation(emailNotificationEnabled: true));
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        ConfigureSuccessfulFinalTransaction(harness);
+        harness.NotificationDispatcher.Setup(value => value.DispatchAsync(
+                It.IsAny<TrustedWorkflowTaskNotificationReference>(),
+                "WF",
+                10,
+                CancellationToken.None))
+            .ThrowsAsync(new InvalidOperationException(
+                "recipient@example.com <html>secret-body</html>"));
+
+        var result = await harness.Service.CompleteAsync(
+            CreateCommand() with { CompanyId = 10 },
+            CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
+        Assert.Equal(
+            "EMAIL_NOTIFICATION_ERROR",
+            result.Result!.Notification.WarningCode);
+        var logs = string.Join(
+            Environment.NewLine,
+            harness.Logger.Invocations
+                .Where(invocation => invocation.Method.Name == nameof(ILogger.Log))
+                .Select(invocation => invocation.Arguments[2]?.ToString()));
+        Assert.Contains("requestId=test-key", logs, StringComparison.Ordinal);
+        Assert.Contains("taskId=501", logs, StringComparison.Ordinal);
+        Assert.Contains("createdStateId=779", logs, StringComparison.Ordinal);
+        Assert.Contains("code=EMAIL_NOTIFICATION_ERROR", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("recipient@example.com", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("secret-body", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("<html>", logs, StringComparison.Ordinal);
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+        harness.Session.Verify(value => value.RollbackAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CompleteAsync_NotificationRejected_PreservesCommittedTransitionAndWarning()
+    {
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateFinalPreparation(emailNotificationEnabled: true));
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        ConfigureSuccessfulFinalTransaction(harness);
+        harness.NotificationDispatcher.Setup(value => value.DispatchAsync(
+                It.Is<TrustedWorkflowTaskNotificationReference>(reference =>
+                    reference.TaskId == 501
+                    && reference.CreatedStateId == 779
+                    && reference.EmailEnabled),
+                "WF",
+                10,
+                CancellationToken.None))
+            .ReturnsAsync(new WorkflowTaskNotificationResult(
+                WorkflowTaskNotificationStatus.Warning,
+                WarningCode: "EMAIL_SENDER_NOT_FOUND"));
+
+        var result = await harness.Service.CompleteAsync(
+            CreateCommand() with { CompanyId = 10 },
+            CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
+        Assert.Equal(779, result.Result!.CreatedStateId);
+        Assert.Equal(WorkflowTaskNotificationStatus.Warning, result.Result.Notification.Status);
+        Assert.Equal("EMAIL_SENDER_NOT_FOUND", result.Result.Notification.WarningCode);
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Once);
+        harness.Session.Verify(value => value.RollbackAsync(It.IsAny<CancellationToken>()), Times.Never);
+        harness.NotificationDispatcher.VerifyAll();
     }
 
     [Fact]
@@ -529,7 +879,8 @@ public sealed class CompleteWorkflowTaskServiceTests
         IReadOnlyList<WorkflowEventCatalogEntry>? afterEvents = null,
         IReadOnlyList<WorkflowEventCatalogEntry>? compensableEvents = null,
         IReadOnlyList<WorkflowOutboxIntent>? posteriorIntents = null,
-        TrustedWorkflowTerminationPreparation? preparationOverride = null)
+        TrustedWorkflowTerminationPreparation? preparationOverride = null,
+        IWorkflowTaskNotificationDispatcher? notificationDispatcherOverride = null)
     {
         var effectivePreparation = preparationOverride ?? CreatePreparation(status);
         var preparation = new Mock<IWorkflowTerminationPreparationResolver>(MockBehavior.Strict);
@@ -566,6 +917,9 @@ public sealed class CompleteWorkflowTaskServiceTests
         var beforePipeline = new Mock<IWorkflowBeforeTransitionPipeline>(MockBehavior.Strict);
         var outboxFactory = new Mock<IWorkflowOutboxIntentFactory>(MockBehavior.Strict);
         var outbox = new Mock<IWorkflowOutboxRepository>(MockBehavior.Strict);
+        var notificationDispatcher =
+            new Mock<IWorkflowTaskNotificationDispatcher>(MockBehavior.Strict);
+        var logger = new Mock<ILogger<CompleteWorkflowTaskService>>();
         var effectiveConnectors = connectors ?? [CreateConnector()];
         var effectiveTopology = topologyResult ?? new WorkflowTopologyGateResult(true, WorkflowTopologyFailure.None, CreateTopology());
         if (status == WorkflowTerminationPreparationStatus.Ready
@@ -636,9 +990,14 @@ public sealed class CompleteWorkflowTaskServiceTests
             eventCatalog.Object,
             beforePipeline.Object,
             outboxFactory.Object,
-            outbox.Object);
+            outbox.Object,
+            logger.Object,
+            notificationDispatcher: notificationDispatcherOverride ?? notificationDispatcher.Object);
 
-        return new Harness(service, connectorResolver, rules, idempotency, tasks, successor, radicacion, audit, outbox, session, factory);
+        return new Harness(
+            service, connectorResolver, rules, idempotency, tasks, successor,
+            radicacion, audit, outbox, session, factory, notificationDispatcher,
+            logger);
     }
 
     private static CompleteWorkflowTaskCommand CreateCommand()
@@ -716,7 +1075,8 @@ public sealed class CompleteWorkflowTaskServiceTests
         null,
         new HashSet<string>(StringComparer.Ordinal));
 
-    private static TrustedWorkflowTerminationPreparation CreateFinalPreparation() => new(
+    private static TrustedWorkflowTerminationPreparation CreateFinalPreparation(
+        bool emailNotificationEnabled = false) => new(
         WorkflowTerminationPreparationStatus.Ready,
         "WF",
         null,
@@ -728,6 +1088,7 @@ public sealed class CompleteWorkflowTaskServiceTests
         null,
         new HashSet<string>(StringComparer.Ordinal))
     {
+        EmailNotificationEnabled = emailNotificationEnabled,
         Operation = WorkflowTransitionOperation.Final,
         StateInstruction = new TrustedWorkflowStateInstruction(
             22, 44, null, 0, 0, 0, 0, 0, 0, 0)
@@ -789,5 +1150,7 @@ public sealed class CompleteWorkflowTaskServiceTests
         Mock<IWorkflowTerminationAuditRepository> Audit,
         Mock<IWorkflowOutboxRepository> Outbox,
         Mock<IWorkflowMySqlTransactionSession> Session,
-        Mock<IWorkflowMySqlTransactionSessionFactory> SessionFactory);
+        Mock<IWorkflowMySqlTransactionSessionFactory> SessionFactory,
+        Mock<IWorkflowTaskNotificationDispatcher> NotificationDispatcher,
+        Mock<ILogger<CompleteWorkflowTaskService>> Logger);
 }
