@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-380`) to decide exact
 | DocuArchiCore | yes | implementation_required | coordinación OpenSpec, pruebas integradas, documentación y E2E | done | pending | pending | ready_to_publish |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/179 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/179 | pending | merged |
 | MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/299 | pending | in_review |
-| MiApp.Repository | yes | implementation_required | contexto server-side y destinatarios individuales/grupales | done | pending | pending | ready_to_publish |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/126 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | contexto server-side y destinatarios individuales/grupales | done | https://github.com/miguelurueta/MiApp.Repository/pull/191 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/126 | pending | merged |
 
 ## Operating Rule
 
@@ -47,9 +47,9 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/179 | pending | in_review |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/126 | pending | in_review |
-| MiApp.Repository | resolución de destinatarios | checkout local `scrum-380-notificaciones-desacopladas` | origin | `e19baf4b79858bdd301cb96b19cae560a13f4492` | pending | ready_to_publish | depende de Models |
+| MiApp.DTOs | contrato compartido | checkout local `scrum-380-notificaciones-desacopladas` | origin | `9fd45380a0f3907e2e494d9f8d1e5b488e45af41` | https://github.com/miguelurueta/MiApp.DTOs/pull/179 | merged | requerido por Services/API/tests |
+| MiApp.Models | modelo compartido | checkout local `scrum-380-notificaciones-desacopladas` | origin | `8328ba562da08ac93ab0dca58a0f419cc5f442b5` | https://github.com/miguelurueta/MiApp.Models/pull/126 | merged | requerido por Repository/Services/tests |
+| MiApp.Repository | resolución de destinatarios | checkout local `scrum-380-notificaciones-desacopladas` | origin | `e19baf4b79858bdd301cb96b19cae560a13f4492` | https://github.com/miguelurueta/MiApp.Repository/pull/191 | in_review | depende de Models |
 | MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/299 | pending | in_review |
 | DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/232 | pending | in_review |
 
