@@ -6,7 +6,7 @@
     "flowRunId":  "23dfc37714a4407a9b0bf70675aefb1a",
     "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-10-01T20:22:36.3929877Z",
-    "updatedAtUtc":  "2026-10-04T16:05:00.0000000Z",
+    "updatedAtUtc":  "2026-10-04T18:11:16.0000000Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -23,24 +23,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/232",
                                  "number":  232,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "runId":  "37214178873",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "0e139d1bafd5264b004821147525cac760a1a401",
+                                         "lastCheckedAtUtc":  "2026-10-04T18:11:16Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "cf8a8d36e4d9e9ee9e3b0347783862bb66bef4b1",
+                                    "mergedAtUtc":  "2026-10-04T18:11:16Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -56,9 +56,9 @@
                                     ],
                       "branch":  "scrum-380-notificaciones-desacopladas",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/646",
+                                 "number":  646,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -73,9 +73,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -184,24 +184,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/299",
                                  "number":  299,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "runId":  "37221039538",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "f9d326223fbc8a3097bcb8021ab0953737a0b0c1",
+                                         "lastCheckedAtUtc":  "2026-10-04T17:39:56Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "0e139d1bafd5264b004821147525cac760a1a401",
+                                    "mergedAtUtc":  "2026-10-04T17:39:56Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -215,24 +215,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/191",
                                  "number":  191,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "f9d326223fbc8a3097bcb8021ab0953737a0b0c1",
+                                    "mergedAtUtc":  "2026-10-04T17:12:37Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -289,7 +289,7 @@
                                                        "MiApp.DTOs":  "9fd45380a0f3907e2e494d9f8d1e5b488e45af41",
                                                        "MiApp.Models":  "8328ba562da08ac93ab0dca58a0f419cc5f442b5",
                                                        "MiApp.Repository":  "e19baf4b79858bdd301cb96b19cae560a13f4492",
-                                                       "MiApp.Services":  "6662c2c7254155a0bfd45f5458474bd15069d0ca"
+                                                      "MiApp.Services":  "f26cba08d8cee42eeda63a6180ff02884f771002"
                                                    }
                               },
     "archive":  {
