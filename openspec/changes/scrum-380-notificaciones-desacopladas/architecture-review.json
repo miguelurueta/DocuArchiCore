@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-380",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-02T22:29:51.3127759Z",
+  "reviewedAtUtc": "2026-10-04T15:23:41.1046168Z",
   "reviewedBy": "Codex",
-  "commitSha": "b4d2f934d016e829ea8fdd833755902ee6c8a77d",
+  "commitSha": "b6f9bf1eae2a817966a3e5dc8c35430a668387dc",
   "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": {
@@ -32,9 +32,9 @@
       "MiApp.Services": "6662c2c7254155a0bfd45f5458474bd15069d0ca"
     },
     "integration": {
-      "coordinatorImplementationHead": "b4d2f934d016e829ea8fdd833755902ee6c8a77d",
+      "coordinatorImplementationHead": "b6f9bf1eae2a817966a3e5dc8c35430a668387dc",
       "state": "reviewed",
-      "reason": "Código, contratos, rollout apagado y corrida controlada Controller→commit→frontera de correo se revisaron antes del commit exclusivo de evidencia."
+      "reason": "Código, contratos, rollout apagado, corrida controlada Controller→commit→frontera de correo y autorización de cierre remoto se revisaron antes del commit exclusivo de evidencia."
     }
   },
   "evidence": [
@@ -87,7 +87,7 @@
     },
     {
       "code": "LIVE_E2E_BLOCKED",
-      "message": "El E2E obligatorio no pudo ejecutarse por falta de ambiente autorizado; no se declara éxito y se conserva como gate operativo previo a habilitar el rollout, sin bloquear el cierre de la implementación local apagada."
+      "message": "El E2E obligatorio no pudo ejecutarse por falta de ambiente autorizado; no se declara éxito y se conserva como gate operativo previo a habilitar el rollout, sin bloquear la publicación de la capacidad instalada y apagada."
     },
     {
       "code": "EMAIL_SCHEMA_NOT_AVAILABLE_LOCALLY",
