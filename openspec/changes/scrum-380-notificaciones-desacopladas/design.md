@@ -144,11 +144,11 @@ Cuando el rollout está habilitado, DI sustituye el adaptador inerte por `Workfl
 
 Mientras el servicio operativo no esté disponible, la integración se verifica con una corrida en proceso que usa Controller, mapping, servicio de terminación, commit, dispatcher, compositor y fábrica reales. `IServiceDespachoCorreo` se sustituye únicamente en pruebas por un capturador que no persiste outbox, no publica y no entrega correo. La prueba demuestra el orden poscommit y el contrato construido, pero no se presenta como evidencia de despacho real.
 
-### D-13 — Cierre local y gate operativo diferido
+### D-13 — Cierre orquestado y gate operativo diferido
 
 La ausencia del servicio de correo y de un ambiente autorizado no impide cerrar la implementación local porque el rollout se entrega apagado y la frontera contractual está cubierta automáticamente. El E2E real se conserva como gate obligatorio previo a habilitar `EmailDispatch:EnableDispatchService`; no se declara ejecutado, aprobado ni sustituido por la corrida controlada.
 
-El cierre local puede archivar OpenSpec sin publicar ramas, crear PRs ni escribir en Jira. La evidencia, precondiciones, casos y criterio de aprobación futuros quedan en `Docs/Workflow/Terminar/Core/SCRUM-380-notificaciones-desacopladas/13-Gate-Operativo-Pendiente.md`. Si el gate no pasa, la única configuración admitida sigue siendo rollout apagado.
+El cambio puede publicarse, mergearse, archivarse y transicionar Jira mediante el flujo orquestado cuando exista autorización explícita, sin que eso implique habilitar el correo. La evidencia, precondiciones, casos y criterio de aprobación futuros quedan en `Docs/Workflow/Terminar/Core/SCRUM-380-notificaciones-desacopladas/13-Gate-Operativo-Pendiente.md`. Si el gate no pasa, la única configuración admitida sigue siendo rollout apagado.
 
 ## Component Responsibilities
 

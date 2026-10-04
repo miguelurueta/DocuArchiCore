@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-380`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | claim `emp`, respuesta exitosa con alarma y DI modular | local branch | not authorized | blocked by E2E | implemented_local |
-| DocuArchiCore | yes | implementation_required | coordinación OpenSpec, pruebas integradas, documentación y E2E | done locally | not authorized | blocked by E2E | implemented_local |
+| DocuArchi.Api | yes | implementation_required | claim `emp`, respuesta exitosa con alarma y DI modular | done | pending | pending | ready_to_publish |
+| DocuArchiCore | yes | implementation_required | coordinación OpenSpec, pruebas integradas, documentación y E2E | done | pending | pending | ready_to_publish |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | resultado de notificación retrocompatible y contrato de correo vigente | local branch | not authorized | blocked by E2E | implemented_local |
-| MiApp.Services | yes | implementation_required | composición del correo, llamada poscommit y traducción de alarmas | local branch | not authorized | blocked by E2E | implemented_local |
-| MiApp.Repository | yes | implementation_required | contexto server-side y destinatarios individuales/grupales | local branch | not authorized | blocked by E2E | implemented_local |
-| MiApp.Models | yes | implementation_required | proyección de notificación y resultado durable de terminación | local branch | not authorized | blocked by E2E | implemented_local |
+| MiApp.DTOs | yes | implementation_required | resultado de notificación retrocompatible y contrato de correo vigente | done | pending | pending | ready_to_publish |
+| MiApp.Services | yes | implementation_required | composición del correo, llamada poscommit y traducción de alarmas | done | pending | pending | ready_to_publish |
+| MiApp.Repository | yes | implementation_required | contexto server-side y destinatarios individuales/grupales | done | pending | pending | ready_to_publish |
+| MiApp.Models | yes | implementation_required | proyección de notificación y resultado durable de terminación | done | pending | pending | ready_to_publish |
 
 ## Operating Rule
 
@@ -28,7 +28,7 @@ Only repos marked `implementation_required` should open branch/commit/PR.
 Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
 Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 
-La continuación autorizada es exclusivamente local. `PR`, publicación, Jira y archive remoto permanecen sin autorización; `implemented_local` significa que el checkout normal contiene los commits y pasó las verificaciones locales, no que exista un PR o despliegue.
+El 2026-10-04 se autorizó explícitamente publicar, mergear, archivar y transicionar Jira mediante el flujo orquestado. Esta autorización no habilita `EmailDispatch:EnableDispatchService`: el rollout continúa apagado y el E2E real documentado sigue siendo un gate operativo obligatorio previo a su activación.
 
 ## Integration Sequence
 
@@ -47,11 +47,11 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.DTOs | contrato compartido | checkout local `scrum-380-notificaciones-desacopladas` | local | `9fd45380a0f3907e2e494d9f8d1e5b488e45af41` | not authorized | implemented_local | requerido por Services/API/tests |
-| MiApp.Models | modelo compartido | checkout local `scrum-380-notificaciones-desacopladas` | local | `8328ba562da08ac93ab0dca58a0f419cc5f442b5` | not authorized | implemented_local | requerido por Repository/Services/tests |
-| MiApp.Repository | resolución de destinatarios | checkout local `scrum-380-notificaciones-desacopladas` | local | `e19baf4b79858bdd301cb96b19cae560a13f4492` | not authorized | implemented_local | depende de Models |
-| MiApp.Services | integración poscommit | checkout local `scrum-380-notificaciones-desacopladas` | local | `6662c2c7254155a0bfd45f5458474bd15069d0ca` | not authorized | implemented_local | depende de DTOs/Models/Repository |
-| DocuArchi.Api | claim, DI y respuesta | checkout local `scrum-380-notificaciones-desacopladas` | local | `ee557a93bfd8a695d666eb3ec8cef6ce53289e97` | not authorized | implemented_local | depende de DTOs/Services |
+| MiApp.DTOs | contrato compartido | checkout local `scrum-380-notificaciones-desacopladas` | origin | `9fd45380a0f3907e2e494d9f8d1e5b488e45af41` | pending | ready_to_publish | requerido por Services/API/tests |
+| MiApp.Models | modelo compartido | checkout local `scrum-380-notificaciones-desacopladas` | origin | `8328ba562da08ac93ab0dca58a0f419cc5f442b5` | pending | ready_to_publish | requerido por Repository/Services/tests |
+| MiApp.Repository | resolución de destinatarios | checkout local `scrum-380-notificaciones-desacopladas` | origin | `e19baf4b79858bdd301cb96b19cae560a13f4492` | pending | ready_to_publish | depende de Models |
+| MiApp.Services | integración poscommit | checkout local `scrum-380-notificaciones-desacopladas` | origin | `6662c2c7254155a0bfd45f5458474bd15069d0ca` | pending | ready_to_publish | depende de DTOs/Models/Repository |
+| DocuArchi.Api | claim, DI y respuesta | checkout local `scrum-380-notificaciones-desacopladas` | origin | `ee557a93bfd8a695d666eb3ec8cef6ce53289e97` | pending | ready_to_publish | depende de DTOs/Services |
 
 ## Local Materialization
 
@@ -66,4 +66,4 @@ Los checkouts canónicos —no los worktrees temporales de preparación— queda
 | MiApp.Repository | `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository` | HEAD `e19baf4b` |
 | MiApp.Services | `D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services` | HEAD `6662c2c7` |
 
-La implementación local está completa y lista para archive OpenSpec local. El E2E real fue trasladado al gate operativo obligatorio de `13-Gate-Operativo-Pendiente.md`; la publicación permanece futura y no autorizada. Ninguna de esas acciones habilita el rollout.
+La implementación local está completa y autorizada para publicación remota mediante el orquestador. El E2E real fue trasladado al gate operativo obligatorio de `13-Gate-Operativo-Pendiente.md`; publicar y mergear no habilita el rollout.

@@ -6,7 +6,7 @@
     "flowRunId":  "23dfc37714a4407a9b0bf70675aefb1a",
     "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-10-01T20:22:36.3929877Z",
-    "updatedAtUtc":  "2026-10-02T23:09:19.8061779Z",
+    "updatedAtUtc":  "2026-10-04T15:18:21.9228924Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -275,10 +275,12 @@
                                              ]
                              },
     "localMaterialization":  {
-                                  "state":  "ready_for_local_archive",
+                                  "state":  "ready_for_remote_publish",
                                   "branch":  "scrum-380-notificaciones-desacopladas",
-                                  "publicationAuthorized":  false,
-                                  "jiraWriteAuthorized":  false,
+                                  "publicationAuthorized":  true,
+                                  "jiraWriteAuthorized":  true,
+                                  "authorizedAtUtc":  "2026-10-04T15:18:21.9228924Z",
+                                  "authorizationScope":  "publish_merge_archive_and_jira_transition",
                                   "realE2E":  "deferred_mandatory_rollout_gate_missing_operational_email_service_and_authorized_environment",
                                   "validation":  "openspec_strict_and_five_focal_tests_passed_from_canonical_checkouts",
                                   "repositories":  {
