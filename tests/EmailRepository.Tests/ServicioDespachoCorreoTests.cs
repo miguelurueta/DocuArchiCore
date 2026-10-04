@@ -71,6 +71,19 @@ public sealed class ServicioDespachoCorreoTests
     }
 
     [Fact]
+    public async Task LegacyOverloadRejectsMissingCompanyWithoutSideEffects()
+    {
+#pragma warning disable CS0618
+        var result = await Service().SolicitarEnvioAsync(Request(), "db", default);
+#pragma warning restore CS0618
+
+        Assert.False(result.success);
+        Assert.Equal("EMAIL_COMPANY_REQUIRED", Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
+        _repo.VerifyNoOtherCalls();
+        _queue.VerifyNoOtherCalls();
+    }
+
+    [Fact]
     public async Task PublishesOnlyAfterAtomicPersistenceWithMatchingIdentity()
     {
         RaEmailOutbox? captured = null;

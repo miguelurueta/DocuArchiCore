@@ -8,6 +8,7 @@
 - La notificación se solicita en proceso después del commit. Una caída entre commit y llamada se recupera mediante el marcador canónico pendiente y replay, pero requiere que el cliente reintente con la misma clave.
 - La transición puede ser exitosa aunque el correo sea rechazado o su publicación quede incierta; el consumidor debe respetar la alarma.
 - La infraestructura genérica de eventos Workflow sigue existiendo, pero no es el worker de correo de SCRUM-380.
+- La publicación multirrepositorio conserva temporalmente una sobrecarga obsoleta de `IServiceDespachoCorreo` sin `idEmpresa`. Esa firma falla cerrado con `EMAIL_COMPANY_REQUIRED` antes de cualquier I/O; no infiere empresa y debe retirarse cuando no existan consumidores anteriores.
 
 Pendientes de revisión exhaustiva: frontend real, bases distintas a los tres aliases locales, despliegue productivo del broker/worker y todo componente histórico de Workflow no invocado por esta integración.
 

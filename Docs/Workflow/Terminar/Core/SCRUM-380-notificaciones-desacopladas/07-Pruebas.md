@@ -123,3 +123,15 @@ Ejecución 2026-10-02:
 | OpenSpec estricto | Aprobado con código 0 |
 
 Los cinco repos satélite no contienen proyectos `*Tests.csproj`; sus contratos se ejercitan desde los dos proyectos de prueba coordinadores. La advertencia `NU1510` de `EmailRepository.Tests` y las `NU1900` son preexistentes y no se ocultaron.
+
+## Compatibilidad durante publicación secuencial
+
+Revalidación 2026-10-04 después de detectar que el CI de `MiApp.Services` recompila temporalmente la API anterior:
+
+| Validación | Resultado |
+|---|---|
+| `dotnet build MiApp.Services.csproj --configuration Release --no-restore --verbosity quiet` | Aprobada; 0 errores, 0 advertencias en la ejecución incremental |
+| `FullyQualifiedName~ServicioDespachoCorreoTests` | 15 aprobadas, 0 fallidas, 0 omitidas |
+| `LegacyOverloadRejectsMissingCompanyWithoutSideEffects` | Aprobada; `EMAIL_COMPANY_REQUIRED`, cero llamadas a repositorio y cola |
+
+La sobrecarga obsoleta existe únicamente como puente para publicar los repositorios en orden. No se usa para el flujo nuevo, no sustituye el claim `emp` y no habilita envío sin empresa autenticada.

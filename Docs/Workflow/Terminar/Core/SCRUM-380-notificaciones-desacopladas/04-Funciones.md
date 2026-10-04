@@ -12,6 +12,7 @@
 | `MiApp.Services` | `IWorkflowTaskNotificationMessageComposer.Compose` | `(WorkflowTaskNotificationProjection) -> WorkflowTaskNotificationMessage` | Construye asunto, HTML codificado y texto; exige nombre para grupo |
 | `MiApp.Services` | `IWorkflowTaskEmailDispatchRequestFactory.Create` | `(WorkflowTaskNotificationProjection, IReadOnlyList<WorkflowTaskNotificationRecipient>, WorkflowTaskNotificationMessage) -> SolicitudEnvioCorreoDto` | Construye trazabilidad y request sin asumir remitente/proveedor/tipo |
 | `MiApp.Services` | `IServiceDespachoCorreo.SolicitarEnvioAsync` | `(SolicitudEnvioCorreoDto, string, int, CancellationToken) -> Task<AppResponses<RespuestaEnvioCorreoDto>>` | Valida, resuelve remitente empresarial, persiste outbox y publica |
+| `MiApp.Services` | `IServiceDespachoCorreo.SolicitarEnvioAsync` (sobrecarga obsoleta) | `(SolicitudEnvioCorreoDto, string, CancellationToken) -> Task<AppResponses<RespuestaEnvioCorreoDto>>` | Puente binario/fuente para consumidores anteriores durante la secuencia multirrepositorio; delega con empresa `0` y termina en `EMAIL_COMPANY_REQUIRED` antes de repositorio o cola. Workflow no la utiliza |
 | `MiApp.Repository` | `IRepositorioCorreo.ObtenerRemitentesEmpresaAsync` | `(int, string?, string, CancellationToken) -> Task<AppResponses<List<RaEmailConfiguracionEmpresa>>>` | Busca hasta dos remitentes activos para distinguir único/ambiguo |
 
 Los métodos privados de mapeo y logging se verificaron en código, pero no forman contrato público ni aparecen como participantes de los diagramas.

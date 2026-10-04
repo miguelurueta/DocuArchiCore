@@ -35,6 +35,8 @@ La notificación es un campo aditivo. `estado` puede ser `NoSolicitada`, `Acepta
 
 `IServiceDespachoCorreo.SolicitarEnvioAsync(SolicitudEnvioCorreoDto solicitud, string defaultDbAlias, int idEmpresa, CancellationToken cancellationToken)`.
 
+Existe temporalmente la sobrecarga obsoleta `SolicitarEnvioAsync(SolicitudEnvioCorreoDto solicitud, string defaultDbAlias, CancellationToken cancellationToken)` para permitir la publicación secuencial de consumidores anteriores. No resuelve ni infiere empresa: delega con `idEmpresa=0`, devuelve `EMAIL_COMPANY_REQUIRED` y no accede al repositorio ni a la cola. El flujo SCRUM-380 usa exclusivamente la firma con `idEmpresa` obtenida del claim `emp`.
+
 Workflow envía `FromEmail`, `FromName`, `ProveedorEnvio` y `TipoEnvio` nulos. El servicio resuelve el remitente activo por empresa y los valores de catálogo. El resultado disponible incluye `IdEmailOutbox`, `MessageId`, `CorrelationId`, proveedor, tipo, estado e indicador idempotente.
 
 No existe un endpoint nuevo de correo para SCRUM-380: la integración es servicio-a-servicio dentro de la aplicación.
