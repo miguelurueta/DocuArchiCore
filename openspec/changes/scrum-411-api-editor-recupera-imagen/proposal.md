@@ -1,24 +1,30 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+Las imágenes cargadas por el editor Tiptap se almacenan en `ra_editor_document_images`, pero el frontend no dispone de un contrato autenticado para recuperar sus bytes. El `imageUid` identifica el recurso y no es una URL; usar `publicUrl ?? imageUid` produce imágenes rotas y puede inducir una exposición pública incorrecta.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-411.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Agregar `GET /api/gestor-documental/editor/images/{imageUid}/content` con autenticación JWT y aislamiento por el claim `defaulalias`.
+- Consultar una única imagen activa por `ImageUid` mediante `DapperCrudEngine` y `QueryOptions`, detectando duplicados y fallos de infraestructura.
+- Devolver bytes originales con MIME seguro, headers de protección, ETag y soporte condicional `304`, sin Base64 ni envelope JSON en éxito.
+- Mantener los contratos actuales de upload, full-save y resolve, incluido `PublicUrl = null` para almacenamiento DB protegido.
+- Incorporar catálogo/factory de errores sanitizados, observabilidad sin datos sensibles, pruebas automatizadas y documentación de consumo con Blob/ObjectURL.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-411: Inicio de cambio OpenSpec originado en Jira issue SCRUM-411.
+
+- `editor-image-content`: lectura autenticada y multiempresa del contenido binario de imágenes activas del editor.
 
 ### Modified Capabilities
-- None.
+
+- `editor-image-upload`: se corrige únicamente la guía de consumo; el contrato de upload no cambia.
+- `editor-document-resolve`: se documenta que el HTML/metadata se resuelve por separado de los bytes protegidos.
 
 ## Impact
 
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-411
-- OpenSpec change path: openspec/changes/scrum-411-api-editor-recupera-imagen/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-411
+- Implementación: `DocuArchi.Api`, `MiApp.Services`, `MiApp.Repository`.
+- Sin cambio contractual: `MiApp.DTOs`, `MiApp.Models`, upload, full-save y resolve.
+- Pruebas, OpenSpec y documentación: `DocuArchiCore`.
+- Referencias obligatorias: `openspec/context/multi-repo-context.md`, `openspec/context/OPSXJ_BACKEND_RULES.md` y `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md`.

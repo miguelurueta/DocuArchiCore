@@ -2,7 +2,7 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-10-02 18:07:08 -05:00
+- Updated: 2026-10-05 10:46:34 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
 - Repositories found: 9
@@ -27,7 +27,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/..\DocuArchi.Api
 - DocuArchiCore
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-  - Branch: scrum-380-notificaciones-desacopladas
+  - Branch: scrum-411-api-editor-recupera-imagen
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.git
 - DocuArchiCore.Abstractions
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions

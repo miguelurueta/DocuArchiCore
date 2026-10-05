@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-02 18:06:40 -05:00
+- Generated: 2026-10-05 10:46:08 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -40,8 +40,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-380-notificaciones-desacopladas
-- Last commit: f0369283 | 2026-10-02
+- Branch: scrum-411-api-editor-recupera-imagen
+- Last commit: 76d85ce2 | 2026-10-05
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -161,7 +161,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
 - Branch: scrum-380-notificaciones-desacopladas
-- Last commit: 6662c2c | 2026-10-02
+- Last commit: f26cba0 | 2026-10-04
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
