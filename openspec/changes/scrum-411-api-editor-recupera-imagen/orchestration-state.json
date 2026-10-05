@@ -6,7 +6,7 @@
     "flowRunId":  "29f46e1c32d444fab85c39d691918196",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-05T14:51:57.0996495Z",
-    "updatedAtUtc":  "2026-10-05T21:49:09.5366063Z",
+    "updatedAtUtc":  "2026-10-05T22:12:30.5182418Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -175,7 +175,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/300",
                                  "number":  300,
-                                 "state":  "pr_created"
+                                 "state":  "blocked"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -183,8 +183,8 @@
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
+                                         "errorCode":  "OPSXJ_GITHUB_REMOTE_FAILURE",
+                                         "nextAction":  "Retry -Resume after GitHub is available; do not recreate the PR."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -192,7 +192,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "blocked"
                   },
                   {
                       "name":  "MiApp.Repository",
