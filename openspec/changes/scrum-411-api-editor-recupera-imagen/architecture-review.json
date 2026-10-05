@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-411",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-05T19:34:11Z",
+  "reviewedAtUtc": "2026-10-05T20:19:28Z",
   "reviewedBy": "Codex",
-  "commitSha": "816b2e6f0e0ed7a70a7f316bb7467d68a1c5e96a",
+  "commitSha": "99b2d4592f3c43067d4e49c63e05e6dfecc8c670",
   "status": "passed",
   "findings": [
     {
@@ -27,7 +27,7 @@
   "reviewedRepos": [
     {
       "name": "DocuArchiCore",
-      "commitSha": "816b2e6f0e0ed7a70a7f316bb7467d68a1c5e96a"
+      "commitSha": "99b2d4592f3c43067d4e49c63e05e6dfecc8c670"
     },
     {
       "name": "MiApp.Repository",
@@ -51,6 +51,7 @@
     "dependencyInjection": "passed",
     "observability": "passed",
     "documentation": "passed",
+    "documentationStructuralContract": "passed: 5/5 focal; 25/25 CI documentation filter",
     "workspaceGuard": "passed"
   }
 }
