@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-411`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | controller autenticado, contrato binario y composición DI | pending | pending | pending | todo |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/233 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | se reutilizan AppResponses y AppError sin cambiar contratos | n/a | n/a | n/a | n_a |
 | MiApp.Services | yes | implementation_required | caso de uso, validaciones, errores seguros y observabilidad | pending | pending | pending | todo |
-| MiApp.Repository | yes | implementation_required | lectura focal parametrizada con DapperCrudEngine y QueryOptions | pending | pending | pending | todo |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/192 | pending | in_review |
 | MiApp.Models | no | no_code_change | se reutiliza RaEditorDocumentImage sin modificar el modelo | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
