@@ -95,3 +95,14 @@ El cambio MUST incluir pruebas de controller/contrato, service, repository, erro
 #### Scenario: Validación del cambio
 - **WHEN** se ejecutan build, tests focales, suite completa, inventario E2E, prompt review y `git diff --check`
 - **THEN** la evidencia registra comandos, exit codes, conteos, fallos y cualquier impedimento real sin presentarlo como completado
+
+### Requirement: RQ-13 Trazabilidad estructural de documentación
+La documentación MUST declarar el alcance revisado, inventariar endpoints, clases, interfaces, métodos y DTOs implementados, y mantener un inventario explícito de los cuatro diagramas requeridos. Una prueba automática MUST comprobar archivos y sintaxis Mermaid soportada, rutas fuente, tipos compilados, propietarios, sobrecargas, parámetros, retornos y propiedades; sólo los símbolos marcados `[EXTERNAL]` o `[CONCEPT]` quedan excluidos de resolución contra código.
+
+#### Scenario: Diagrama o firma desactualizados
+- **WHEN** falta un diagrama requerido o una referencia deja de coincidir con el assembly compilado
+- **THEN** la prueba documental falla indicando archivo, símbolo y motivo
+
+#### Scenario: Alcance de la prueba
+- **WHEN** la prueba documental pasa
+- **THEN** demuestra existencia y correspondencia estructural, pero no afirma por sí sola fidelidad conductual completa ni cobertura total de casos de uso

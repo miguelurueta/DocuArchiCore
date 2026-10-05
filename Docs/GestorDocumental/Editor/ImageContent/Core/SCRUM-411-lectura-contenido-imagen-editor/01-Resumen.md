@@ -2,28 +2,43 @@
 
 ## Objetivo
 
-Exponer los bytes originales de una imagen activa almacenada en `ra_editor_document_images` mediante `GET /api/gestor-documental/editor/images/{imageUid}/content`.
+Mantener una descripción verificable del endpoint binario y de sus componentes reales, sin atribuir capacidades ausentes al código.
 
-## Repos
+## Resultado implementado
 
-Implementación en `MiApp.Repository`, `MiApp.Services` y `DocuArchi.Api`; pruebas, OpenSpec y documentación en `DocuArchiCore`. `MiApp.DTOs` y `MiApp.Models` no cambian.
+`GET /api/gestor-documental/editor/images/{imageUid}/content` recupera los bytes de una imagen activa almacenada en `ra_editor_document_images`. El endpoint requiere `[Authorize]`, obtiene `defaulalias` mediante `IClaimValidationService`, consulta sólo la base de esa empresa y devuelve PNG, JPEG o WebP como binario. El éxito no usa JSON ni Base64.
 
-## Endpoint
+## Alcance de esta revisión
 
-`GET /api/gestor-documental/editor/images/{imageUid}/content`, autenticado con Bearer.
+### Repos
 
-## Alcance
+| Repositorio | Área revisada | Papel |
+|---|---|---|
+| `DocuArchi.Api` | Controller y extensión DI de Gestor Documental | Frontera HTTP, claim, headers, ETag, logging y composición |
+| `MiApp.Services` | Service, resultados y errores de ImageContent; claim validation reutilizado | Normalización, reglas, catálogo/factory y sanitización |
+| `MiApp.Repository` | Repository ImageContent y contratos focales de DapperCrudEngine | QueryOptions, proyección, alias, activo y duplicados |
+| `MiApp.Models` | `RaEditorDocumentImage` | Modelo persistente reutilizado, sin modificación |
+| `MiApp.DTOs` | `AppResponses<T>`, `AppMeta`, `AppError` | Envelope de error reutilizado, sin modificación |
+| `DocuArchiCore` | OpenSpec, documentación, pruebas y workflow CI | Evidencia y validación documental |
 
-- JWT obligatorio y empresa obtenida exclusivamente del claim `defaulalias`.
-- Lectura por UID GUID, no por ID, nombre, ruta, URL ni documento.
-- Éxito binario PNG/JPEG/WebP; errores con `AppResponses<T>` seguro.
-- Inexistente y eliminada producen el mismo `404`.
-- Upload, full-save, resolve y `PublicUrl=null` no cambian.
+## Límites verificados
+
+- No se modificaron upload, full-save, resolve, limpieza, DTOs compartidos ni Models.
+- No existe autorización por vínculo/propietario en esta implementación; la frontera es empresa + UID opaco.
+- No existe soporte Range, filesystem, redirect ni URL pública.
+- `IDapperCrudEngine.GetAllAsync<T>` no acepta `CancellationToken`; repository y service sólo verifican cancelación antes y después.
+- El controller declara `403`, pero no agrega una política específica; sólo pudo verificarse `[Authorize]` y la configuración existente.
+- La prueba documental valida estructura y firmas compiladas, no demuestra por sí sola fidelidad conductual completa ni cobertura de todos los casos de uso.
 
 ## Flujo compatible
 
+### Endpoint
+
 `guardar-imagen → imageUid → Tiptap conserva metadata → full-save sincroniza UIDs → resolve recupera HTML/metadata → GET content recupera Blob autenticado`.
 
-## Riesgo residual
+## Documentos de referencia
 
-La frontera v1 autoriza por empresa y UID opaco, no por vínculo documental. Esto permite leer una imagen todavía no vinculada entre upload y full-save. Una política futura de propietario/estado temporal debe diseñarse sin romper ese intervalo.
+- Casos de uso y requisitos: `02-Modelo-De-Requerimientos.md`.
+- Inventario completo: `10-Inventario-Tecnico.md`.
+- Contrato de diagramas: `Diagramas/diagram-contract.json`.
+- Evidencia de pruebas: `07-Pruebas.md`.

@@ -59,7 +59,7 @@ La frontera v1 es JWT válido + claim `defaulalias` válido + base empresarial +
 
 ### D-09: Observabilidad mínima
 
-El controller registra una sola observación estructurada por desenlace con requestId, usuario confiable si está disponible, hash del UID, storage, MIME, tamaños, status, errorCode, stage y duración. Nunca registra bytes, UID completo, alias, JWT, HTML o secretos.
+El controller registra una observación estructurada de inicio y otra por desenlace con requestId, usuario confiable si está disponible, hash del UID, storage, MIME, tamaños, status, errorCode, stage, duración y metaStatus. Nunca registra bytes, UID completo, alias, JWT, HTML o secretos.
 
 ### D-10: DI modular
 
@@ -72,6 +72,10 @@ Las pruebas viven en `tests/TramiteDiasVencimiento.Tests` y cubren contrato/cont
 ### D-12: Documentación canónica
 
 Se actualiza `Docs/GestorDocumental/Editor/SCRUM-141-Integracion-Frontend.md` y se crea `Docs/GestorDocumental/Editor/ImageContent/Core/SCRUM-411-lectura-contenido-imagen-editor/` con resumen, cambios, funciones, contrato, pruebas, frontend, seguridad y cuatro diagramas Mermaid.
+
+### D-13: Contrato documental compilado
+
+`Diagramas/diagram-contract.json` es el inventario explícito de diagramas y referencias. `Scrum411DocumentationContractTests` reutiliza xUnit y los `ProjectReference` existentes para resolver tipos, métodos, sobrecargas, nulabilidad, retornos, propiedades e implementación de interfaces mediante reflexión sobre assemblies compilados. Un parser focal valida la estructura Mermaid usada por los cuatro diagramas. `[CODE]` se resuelve obligatoriamente; `[EXTERNAL]` y `[CONCEPT]` se validan como exclusiones declaradas. El filtro se incorpora al perfil CI `docs`; no se agrega dependencia de aplicación ni se modifica runtime.
 
 ## Risks / Trade-offs
 

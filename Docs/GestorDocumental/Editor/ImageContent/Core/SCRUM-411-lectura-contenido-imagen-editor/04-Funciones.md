@@ -1,49 +1,37 @@
-# SCRUM-411 — Funciones enterprise
+# SCRUM-411 — Funciones verificadas
+
+El inventario tabular completo está en `10-Inventario-Tecnico.md`. Esta sección describe el flujo ejecutable principal.
+
+Para cada función, el inventario documenta: **Ruta**, **Firma**, **Responsabilidad**, **Parametros**, **Retorno**, **Errores**, **Dependencias**, **Observabilidad** y **Pruebas**. Las secciones siguientes resumen las firmas centrales; los helpers privados están desglosados individualmente en la tabla canónica.
 
 ## `SolicitaEditorImageContentController.GetContent`
 
-- Ruta: `DocuArchi.Api/Controllers/GestorDocumental/Editor/SolicitaEditorImageContentController.cs`.
-- Firma: `Task<IActionResult> GetContent(string imageUid, CancellationToken cancellationToken)`.
-- Responsabilidad: autenticación empresarial, traducción HTTP, headers, ETag y log final.
-- Parametros: UID route y cancelación del request; alias sólo desde claim.
-- Retorno: `FileContentResult`, 304 o `AppResponses<object?>`.
-- Errores: 400/404/409/500 catalogados; 401/403 por middleware/política.
-- Dependencias: claim validation, service y logger.
-- Observabilidad: requestId, usuarioId, hash UID, status, etapa y duración.
-- Pruebas: contrato, claim, binario, headers, 304 y error.
+- Firma compilada: `Task<IActionResult> GetContent(string imageUid, CancellationToken cancellationToken)`.
+- Valida el claim `defaulalias`, invoca el service, aplica headers, compara ETag y traduce código funcional a HTTP.
+- Retorna `FileContentResult`, `StatusCodeResult(304)` u `ObjectResult` con `AppResponses<object?>`.
+- Helpers privados reales: `Error`, `LogOutcome` y `SetSecurityHeaders`.
 
-## `ServiceSolicitaEditorImageContent.GetAsync`
+## `IServiceSolicitaEditorImageContent.GetAsync` / implementación
 
-- Ruta: `MiApp.Services/Service/GestorDocumental/Editor/ServiceSolicitaEditorImageContent.cs`.
 - Firma: `Task<EditorImageContentResult> GetAsync(string? imageUid, string? defaultDbAlias, CancellationToken cancellationToken)`.
-- Responsabilidad: normalizar y validar UID, storage, bytes, MIME y tamaño.
-- Parametros: UID no confiable, alias confiable y cancelación.
-- Retorno: estado tipado y bytes sólo en Success.
-- Errores: validation/not-found/unsupported/integrity/infrastructure.
-- Dependencias: repository y logger.
-- Observabilidad: mismatch, duplicidad e infraestructura sanitizada.
-- Pruebas: MIME, estados, tamaño, alias, cancelación.
+- `TryNormalizeUid(string?, out string)` acepta cualquier representación que `Guid.TryParse` reconozca y produce formato `N` minúsculo.
+- `HashUid(string?)` produce los primeros 12 caracteres hexadecimales minúsculos de SHA-256 sólo para logs.
+- El helper privado `Error(EditorImageContentStatus, string)` crea resultados sin bytes.
 
-## `SolicitaEditorImageContentRepository.GetActiveByUidAsync`
+## `ISolicitaEditorImageContentRepository.GetActiveByUidAsync` / implementación
 
-- Ruta: `MiApp.Repository/Repositorio/GestorDocumental/Editor/SolicitaEditorImageContentRepository.cs`.
 - Firma: `Task<EditorImageContentRepositoryResult> GetActiveByUidAsync(string imageUid, string defaultDbAlias, CancellationToken cancellationToken)`.
-- Responsabilidad: lectura focal sin mutación y detección de duplicados.
-- Parametros: UID normalizado, alias empresarial y cancelación.
-- Retorno: Success/NotFound/Duplicate/InfrastructureError.
-- Errores: detalle técnico interno, nunca envelope HTTP.
-- Dependencias: `IDapperCrudEngine`.
-- Observabilidad: no registra payload; el service registra desenlace.
-- Pruebas: QueryOptions, cero/una/dos filas, fallo y cancelación.
+- Invoca `IDapperCrudEngine.GetAllAsync<RaEditorDocumentImage>(QueryOptions)` y clasifica cero, una o múltiples filas.
+- Propaga `OperationCanceledException`; convierte las demás excepciones a `InfrastructureError` con detalle técnico interno.
 
-## `EditorImageContentErrorResponseFactory.Build`
+## Errores
 
-- Ruta: `MiApp.Services/Service/GestorDocumental/Editor/EditorImageContentErrors.cs`.
-- Firma: `AppResponses<T> Build<T>(string code, string? requestId)`.
-- Responsabilidad: envelope público estable y seguro.
-- Parametros: código funcional y requestId.
-- Retorno: AppResponses sin datos.
-- Errores: código desconocido cae en READ_FAILED.
-- Dependencias: catálogo/descriptores.
-- Observabilidad: `Sanitize` protege el detalle antes de log.
-- Pruebas: unicidad, campos y patrones sensibles.
+- `EditorImageContentErrorDescriptors.Resolve(string?)` resuelve un descriptor o usa `ReadFailed` como fallback.
+- `EditorImageContentErrorResponseFactory.Build<T>(string, string?)` construye el envelope público.
+- `ResolveHttpStatus`, `EnsureRequestId` y `Sanitize` soportan el controller y el logging.
+- `SensitiveTechnicalDetail()` es generado por `GeneratedRegex` y no es API pública.
+
+## Composición
+
+- `AddGestorDocumental(IServiceCollection, IConfiguration)` invoca el helper privado `AddEditorImageContent(IServiceCollection)`.
+- Se registran scoped `ISolicitaEditorImageContentRepository → SolicitaEditorImageContentRepository` e `IServiceSolicitaEditorImageContent → ServiceSolicitaEditorImageContent`.

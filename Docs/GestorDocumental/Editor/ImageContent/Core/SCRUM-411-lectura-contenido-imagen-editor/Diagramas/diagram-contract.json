@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "notation": {
+    "code": "[CODE]",
+    "external": "[EXTERNAL]",
+    "concept": "[CONCEPT]"
+  },
+  "requiredDiagrams": [
+    { "file": "01-Casos-De-Uso.md", "kind": "flowchart" },
+    { "file": "02-Secuencia.md", "kind": "sequenceDiagram" },
+    { "file": "03-Estados.md", "kind": "stateDiagram-v2" },
+    { "file": "04-Clases.md", "kind": "classDiagram" }
+  ],
+  "externalSymbols": [
+    "UsuarioAutenticado",
+    "FrontendAxios",
+    "JwtBearerMiddleware",
+    "BaseEmpresa"
+  ],
+  "conceptualSymbols": [
+    "RespuestaBinaria",
+    "RespuestaErrorSegura",
+    "CacheCondicional"
+  ],
+  "codeSymbols": [
+    {
+      "diagram": "01-Casos-De-Uso.md",
+      "assembly": "DocuArchi.Api",
+      "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/GestorDocumental/Editor/SolicitaEditorImageContentController.cs",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Editor.SolicitaEditorImageContentController"
+    },
+    {
+      "diagram": "01-Casos-De-Uso.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceSolicitaEditorImageContent.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.ServiceSolicitaEditorImageContent"
+    },
+    {
+      "diagram": "01-Casos-De-Uso.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/SolicitaEditorImageContentRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.SolicitaEditorImageContentRepository"
+    },
+    {
+      "diagram": "03-Estados.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceSolicitaEditorImageContent.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.EditorImageContentStatus"
+    },
+    {
+      "diagram": "03-Estados.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/SolicitaEditorImageContentRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.EditorImageContentRepositoryStatus"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "DocuArchi.Api",
+      "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/GestorDocumental/Editor/SolicitaEditorImageContentController.cs",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Editor.SolicitaEditorImageContentController"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs",
+      "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.IClaimValidationService"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceSolicitaEditorImageContent.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.IServiceSolicitaEditorImageContent"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/SolicitaEditorImageContentRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.ISolicitaEditorImageContentRepository"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/DataAccess/DapperCrudEngine.cs",
+      "type": "MiApp.Repository.DataAccess.IDapperCrudEngine"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/DataAccess/DapperCrudEngine.cs",
+      "type": "MiApp.Repository.DataAccess.QueryOptions",
+      "properties": {
+        "TableName": "System.String",
+        "DefaultAlias": "System.String",
+        "MapColumnAttributes": "System.Boolean",
+        "Columns": "System.Collections.Generic.List<System.String>",
+        "Filters": "System.Collections.Generic.Dictionary<System.String,System.Object>",
+        "NullFilters": "System.Collections.Generic.List<System.String>",
+        "Limit": "System.Int32?"
+      }
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "DocuArchi.Api",
+      "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/GestorDocumental/Editor/SolicitaEditorImageContentController.cs",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Editor.SolicitaEditorImageContentController",
+      "method": "GetContent",
+      "parameters": ["System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs",
+      "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.IClaimValidationService",
+      "method": "ValidateClaim",
+      "genericArity": 1,
+      "parameters": ["System.String"],
+      "return": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationResult<T>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceSolicitaEditorImageContent.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.IServiceSolicitaEditorImageContent",
+      "method": "GetAsync",
+      "parameters": ["System.String?", "System.String?", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Services.Service.GestorDocumental.Editor.EditorImageContentResult>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/SolicitaEditorImageContentRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.ISolicitaEditorImageContentRepository",
+      "method": "GetActiveByUidAsync",
+      "parameters": ["System.String", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.Editor.EditorImageContentRepositoryResult>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/DataAccess/DapperCrudEngine.cs",
+      "type": "MiApp.Repository.DataAccess.IDapperCrudEngine",
+      "method": "GetAllAsync",
+      "genericArity": 1,
+      "parameters": ["MiApp.Repository.DataAccess.QueryOptions"],
+      "return": "System.Threading.Tasks.Task<MiApp.Repository.DataAccess.QueryResult<T>>"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "DocuArchi.Api",
+      "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs",
+      "type": "DocuArchi.Api.Infrastructure.DependencyInjection.GestorDocumentalServiceCollectionExtensions",
+      "method": "AddEditorImageContent",
+      "parameters": ["Microsoft.Extensions.DependencyInjection.IServiceCollection"],
+      "return": "Microsoft.Extensions.DependencyInjection.IServiceCollection"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceSolicitaEditorImageContent.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.ServiceSolicitaEditorImageContent",
+      "method": "GetAsync",
+      "parameters": ["System.String?", "System.String?", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Services.Service.GestorDocumental.Editor.EditorImageContentResult>",
+      "interfaces": ["MiApp.Services.Service.GestorDocumental.Editor.IServiceSolicitaEditorImageContent"]
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/SolicitaEditorImageContentRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.SolicitaEditorImageContentRepository",
+      "method": "GetActiveByUidAsync",
+      "parameters": ["System.String", "System.String", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.Editor.EditorImageContentRepositoryResult>",
+      "interfaces": ["MiApp.Repository.Repositorio.GestorDocumental.Editor.ISolicitaEditorImageContentRepository"]
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/EditorImageContentErrors.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.EditorImageContentErrorResponseFactory",
+      "method": "Build",
+      "genericArity": 1,
+      "parameters": ["System.String", "System.String?"],
+      "return": "MiApp.DTOs.DTOs.Utilidades.AppResponses<T>"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceSolicitaEditorImageContent.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.EditorImageContentResult",
+      "properties": {
+        "Status": "MiApp.Services.Service.GestorDocumental.Editor.EditorImageContentStatus",
+        "ErrorCode": "System.String?",
+        "ImageUid": "System.String?",
+        "ContentType": "System.String?",
+        "StorageTypeCode": "System.String?",
+        "PersistedFileSize": "System.Int64",
+        "Bytes": "System.Byte[]?",
+        "ContentLength": "System.Int64"
+      }
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/SolicitaEditorImageContentRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.EditorImageContentRepositoryResult",
+      "properties": {
+        "Status": "MiApp.Repository.Repositorio.GestorDocumental.Editor.EditorImageContentRepositoryStatus",
+        "Image": "MiApp.Models.Models.GestorDocumental.Editor.RaEditorDocumentImage?",
+        "TechnicalDetail": "System.String?"
+      }
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Models",
+      "sourceRepository": "MiApp.Models",
+      "sourcePath": "Models/GestorDocumental/Editor/RaEditorDocumentImage.cs",
+      "type": "MiApp.Models.Models.GestorDocumental.Editor.RaEditorDocumentImage",
+      "properties": {
+        "ImageUid": "System.String",
+        "ContentType": "System.String",
+        "FileSize": "System.Int64",
+        "StorageTypeCode": "System.String",
+        "ImageBytes": "System.Byte[]?",
+        "DeletedAt": "System.DateTime?"
+      }
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "sourceRepository": "MiApp.DTOs",
+      "sourcePath": "DTOs/Utilidades/AppResponses.cs",
+      "type": "MiApp.DTOs.DTOs.Utilidades.AppResponses`1",
+      "properties": {
+        "success": "System.Boolean",
+        "message": "System.String",
+        "data": "T",
+        "meta": "MiApp.DTOs.DTOs.Utilidades.AppMeta?",
+        "errors": "System.Object[]?"
+      }
+    }
+  ]
+}

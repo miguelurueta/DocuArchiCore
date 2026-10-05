@@ -1,5 +1,7 @@
 # SCRUM-411 — Funciones
 
+> Resumen conservado por compatibilidad. Las firmas y helpers completos están en `04-Funciones.md` y `10-Inventario-Tecnico.md`.
+
 ## `SolicitaEditorImageContentController.GetContent`
 
 - Ruta/namespace: `DocuArchi.Api.Controllers.GestorDocumental.Editor`.

@@ -2,29 +2,31 @@
 
 | Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
 |---|---|---|---|---|---|---|
-| MiApp.Repository | `Repositorio/GestorDocumental/Editor` | `SolicitaEditorImageContentRepository` | QueryOptions focal, activo y duplicados | UID + alias | resultado repository | nuevo |
-| MiApp.Services | `Service/GestorDocumental/Editor` | `ServiceSolicitaEditorImageContent` | reglas, MIME y resultado tipado | UID + alias + cancelación | resultado service | nuevo |
-| MiApp.Services | `Service/GestorDocumental/Editor` | `EditorImageContentErrors` | catálogo, factory y sanitización | code + requestId | AppResponses error | nuevo |
-| DocuArchi.Api | `Controllers/GestorDocumental/Editor` | `SolicitaEditorImageContentController` | GET binario, headers y ETag/304 | route + JWT | HTTP | nuevo |
-| DocuArchi.Api | `Infrastructure/DependencyInjection` | `GestorDocumentalServiceCollectionExtensions` | registros scoped únicos | IServiceCollection | IServiceCollection | ampliación focal |
-| DocuArchiCore | `tests` y `Docs` | SCRUM-411 | contrato, regresión y evidencia | implementación | validación | nuevo |
+| MiApp.Repository | `Repositorio/GestorDocumental/Editor/SolicitaEditorImageContentRepository.cs` | Interface, implementation, enum y result | Consulta focal activa, aislamiento por alias y detección de duplicados | UID, alias, cancelación | Resultado repository tipado | Nuevo |
+| MiApp.Services | `Service/GestorDocumental/Editor/ServiceSolicitaEditorImageContent.cs` | Interface, implementation, enum y result | Normalización y reglas de storage, bytes, MIME y tamaño | UID, alias, cancelación | Resultado service tipado | Nuevo |
+| MiApp.Services | `Service/GestorDocumental/Editor/EditorImageContentErrors.cs` | Catálogo, descriptor, resolver y factory | Error público seguro y sanitización de detalle para log | Code, requestId, detalle técnico | `AppResponses<T>`, status o texto sanitizado | Nuevo |
+| DocuArchi.Api | `Controllers/GestorDocumental/Editor/SolicitaEditorImageContentController.cs` | Controller | GET binario, claim, headers, ETag/304 y observabilidad | Route, JWT, headers, cancelación | `IActionResult` | Nuevo |
+| DocuArchi.Api | `Infrastructure/DependencyInjection/GestorDocumentalServiceCollectionExtensions.cs` | `AddEditorImageContent` | Registros scoped de interface a implementación | `IServiceCollection` | `IServiceCollection` | Ampliación focal |
+| MiApp.Models | `Models/GestorDocumental/Editor/RaEditorDocumentImage.cs` | Modelo persistente | Mapea campos proyectados | Fila DB | Objeto de persistencia | Reutilizado sin cambio |
+| MiApp.DTOs | `DTOs/Utilidades/AppResponses.cs`, `DTOs/Errors/AppError.cs` | Envelope de error | Contrato JSON de error | Descriptor seguro | JSON tipado | Reutilizado sin cambio |
+| DocuArchiCore | `tests/TramiteDiasVencimiento.Tests/Scrum411DocumentationContractTests.cs` | Prueba documental | Diagramas requeridos, Mermaid y símbolos compilados | JSON + Markdown + assemblies | Pass/fail con archivo/símbolo/motivo | Nuevo |
+| DocuArchiCore | `.github/workflows/reusable-multirepo-backend-build.yml` | Perfil CI docs | Ejecuta prueba documental en CI | Unidad inmutable reconstruida | Check remoto | Ampliación focal |
 
-## Controller
+## Decisiones confirmadas contra código
 
-Sólo frontera HTTP: claim, delegación, headers, resultado y log. Sin SQL ni reglas de persistencia.
+- La query usa `DapperCrudEngine + QueryOptions`; no contiene SQL manual en el repository focal.
+- `NullFilters = ["DeletedAt"]` excluye eliminadas y `Limit = 2` permite detectar duplicados.
+- La cancelación no llega al engine porque su firma focal carece del token.
+- El service devuelve el mismo arreglo `ImageBytes`; no crea Base64 ni copia funcional.
+- Los headers de seguridad se fijan antes de validar claim; ETag y `Content-Disposition` sólo se fijan tras éxito.
+- El controller registra un evento de inicio y otro de desenlace; el service añade logs de mismatch, duplicidad o infraestructura.
+- `Program.cs` no se modifica para esta capacidad; `AddGestorDocumental` invoca el registro privado.
 
-## Service
+## Inconsistencias documentales corregidas
 
-Normaliza GUID, valida storage/contenido/MIME/tamaño y traduce el resultado repository a estados de dominio.
-
-## Repository
-
-Usa `DapperCrudEngine + QueryOptions`, alias confiable, columnas explícitas, `NullFilters` y `Limit=2`.
-
-## DTO
-
-No se agrega DTO de éxito: el contrato es binario. Los errores reutilizan `AppResponses<object?>`; el modelo persistente existente ya contiene todos los campos.
-
-## DI
-
-Se registra una vez en la extensión modular existente. `Program.cs` conserva únicamente `AddGestorDocumental(builder.Configuration)` para este módulo.
+- Se reemplazaron participantes genéricos `Controller/Service/Repository` por tipos y métodos exactos.
+- Se corrigió la afirmación de “una sola observación por desenlace”: existe log de inicio más desenlace.
+- Se distinguió el `401` del middleware del `400` por claim producido por el controller.
+- Se documentó que `403` está declarado, pero no existe política focal nueva.
+- Se explicitó que la comprobación ETag es igualdad exacta, no un parser HTTP completo.
+- Se separó el DTO binario inexistente de los modelos/resultados internos y del envelope DTO de error reutilizado.

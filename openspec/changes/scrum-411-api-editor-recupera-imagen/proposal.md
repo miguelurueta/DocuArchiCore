@@ -9,6 +9,7 @@ Las imágenes cargadas por el editor Tiptap se almacenan en `ra_editor_document_
 - Devolver bytes originales con MIME seguro, headers de protección, ETag y soporte condicional `304`, sin Base64 ni envelope JSON en éxito.
 - Mantener los contratos actuales de upload, full-save y resolve, incluido `PublicUrl = null` para almacenamiento DB protegido.
 - Incorporar catálogo/factory de errores sanitizados, observabilidad sin datos sensibles, pruebas automatizadas y documentación de consumo con Blob/ObjectURL.
+- Mantener un inventario técnico y cuatro diagramas trazables a archivos y símbolos compilados mediante una prueba documental integrada al perfil CI `docs`.
 
 ## Capabilities
 
@@ -27,4 +28,5 @@ Las imágenes cargadas por el editor Tiptap se almacenan en `ra_editor_document_
 - Implementación: `DocuArchi.Api`, `MiApp.Services`, `MiApp.Repository`.
 - Sin cambio contractual: `MiApp.DTOs`, `MiApp.Models`, upload, full-save y resolve.
 - Pruebas, OpenSpec y documentación: `DocuArchiCore`.
+- Validación documental: `tests/TramiteDiasVencimiento.Tests/Scrum411DocumentationContractTests.cs`, contrato explícito `Diagramas/diagram-contract.json` y filtro del workflow reutilizable.
 - Referencias obligatorias: `openspec/context/multi-repo-context.md`, `openspec/context/OPSXJ_BACKEND_RULES.md` y `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md`.

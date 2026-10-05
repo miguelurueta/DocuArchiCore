@@ -205,7 +205,7 @@ jobs:
           dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj `
             --configuration Release `
             --no-restore `
-            --filter "FullyQualifiedName~InstrumentosArchivisticosDocumentationContractTests|FullyQualifiedName~Scrum380NotificationDocumentationTests|FullyQualifiedName~Scrum400DocumentationContractTests|FullyQualifiedName~Scrum401DocumentationContractTests|FullyQualifiedName~Scrum405DocumentationContractTests|FullyQualifiedName~Scrum406AutocompleteDocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests"
+            --filter "FullyQualifiedName~InstrumentosArchivisticosDocumentationContractTests|FullyQualifiedName~Scrum380NotificationDocumentationTests|FullyQualifiedName~Scrum400DocumentationContractTests|FullyQualifiedName~Scrum401DocumentationContractTests|FullyQualifiedName~Scrum405DocumentationContractTests|FullyQualifiedName~Scrum406AutocompleteDocumentationContractTests|FullyQualifiedName~Scrum411DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests"
 
       - name: Publish immutable remote attestation
         id: attestation

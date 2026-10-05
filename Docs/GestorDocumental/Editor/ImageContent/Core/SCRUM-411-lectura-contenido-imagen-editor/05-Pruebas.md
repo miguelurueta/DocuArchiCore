@@ -1,5 +1,7 @@
 # SCRUM-411 — Pruebas
 
+> Evidencia histórica conservada. La evidencia consolidada, incluida la prueba estructural de diagramas, está en `07-Pruebas.md`.
+
 ## Automatizadas
 
 ```powershell
@@ -38,6 +40,10 @@ Resultado: exit code `0`, 12 referencias documentales y `specificCoverageFound=f
 Las suites focales nuevas (`26/26`) y la regresión Editor (`42/42`) pasan. No se corrigieron fallos ajenos al alcance.
 
 Pendientes de registrar al cierre: prompt review, docs review, `git diff --check` y reconstrucción final.
+
+## Contrato documental estructural
+
+`Scrum411DocumentationContractTests`: 4 pruebas superadas localmente. Valida inventario explícito de diagramas, sintaxis Mermaid focal, archivos fuente y firmas/propiedades compiladas mediante reflexión. Está integrado en el perfil CI `docs`; la ejecución remota queda pendiente de publicación.
 
 ## E2E HTTP esperado
 

@@ -1,17 +1,35 @@
-# SCRUM-411 — Observabilidad
+# SCRUM-411 — Observabilidad implementada
 
-## requestId
+## Controller
 
-Se garantiza en `meta.requestId` y logs; se usa TraceIdentifier o GUID N.
+`GetContent` registra un evento `Information` de inicio y luego un evento de desenlace:
+
+- `Information` para `200` y `304` mediante `LogOutcome`.
+- `Warning` para HTTP menor de 500 mediante `Error`.
+- `Error` para HTTP 500 mediante `Error`.
+
+Campos del template: `RequestId`, `UserId`, `ImageUidHash`, `StorageTypeCode`, `ContentType`, `PersistedSize`, `ActualSize`, `HttpStatus`, `ErrorCode`, `Stage`, `DurationMs` y `MetaStatus`. En inicio y error varios campos son null porque todavía no existe resultado válido.
 
 ## fase
 
-Campos `stage`: claims, service, repository, integrity, conditional_get o success; se mide `durationMs`.
+Los valores observados en `Stage` son `start`, `claims`, `service`, `conditional_get`, `success`, `repository` e `integrity`, según la capa que emite el log.
 
-## error
+## Service
 
-Se registra `errorCode`, HTTP status y detalle ya sanitizado sólo para infraestructura. Duplicidad/integridad es Error; validación/404/storage es Warning.
+- Duplicidad: `Error`, stage `repository`, hash y código de integridad.
+- Fallo repository: `Error`, stage `repository`, hash, código y detalle pasado por `Sanitize`.
+- Diferencia de tamaño: `Warning`, stage `integrity`, storage, MIME y tamaños.
 
-## log
+## requestId y hash
 
-Permitido: requestId, usuarioId confiable, hash UID, storage, MIME, tamaños, status, errorCode, fase y duración. Prohibido: UID completo, alias, JWT/Authorization, bytes/Base64, HTML, SQL, rutas, secrets/passwords y connection strings.
+- `EnsureRequestId` usa `HttpContext.TraceIdentifier` recortado o crea GUID formato N.
+- `HashUid` usa SHA-256 y conserva 12 caracteres hexadecimales minúsculos.
+- El hash no es autorización ni ETag.
+
+## Datos excluidos
+
+No se registran `ImageBytes`, Base64, UID completo, alias, JWT/Authorization, HTML ni Blob URL. `Sanitize` redacta el detalle completo si detecta SQL, authorization/bearer/token, password/secret, connection string, `defaultalias`, stack trace o rutas Windows/Unix conocidas; si no detecta esos patrones, limita a 256 caracteres.
+
+## Elementos no verificados
+
+No se verificó un backend remoto de logs, alertas, métricas, Activity/OpenTelemetry ni dashboard específico porque esta implementación sólo contiene llamadas `ILogger`.
