@@ -106,7 +106,7 @@ PR Plan:
 |---|---|---|---|---|---|
 | 1 | MiApp.Repository | implementation | repo_build | none | consulta focal parametrizada y duplicados comprobados |
 | 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | validación, resultado tipado y errores seguros comprobados |
-| 3 | DocuArchi.Api | implementation | repo_build | MiApp.Repository + MiApp.Services | contrato binario, autorización, headers y DI comprobados |
+| 3 | DocuArchi.Api | implementation | repo_build | MiApp.Repository, MiApp.Services | contrato binario, autorización, headers y DI comprobados |
 | 4 | DocuArchiCore | final_integration | full_reconstruct | all previous | OpenSpec, documentación, pruebas, revisión y reconstrucción completa |
 
 ## Open Questions
