@@ -34,7 +34,7 @@ sequenceDiagram
             else UID válido
                 S->>R: GetActiveByUidAsync(string imageUid, string defaultDbAlias, CancellationToken cancellationToken)
                 R->>E: GetAllAsync<RaEditorDocumentImage>(QueryOptions options)
-                E->>DB: SELECT proyectado por alias, ImageUid y DeletedAt IS NULL, LIMIT 2
+                E->>DB: SELECT snake_case AS propiedades, image_uid parametrizado y deleted_at IS NULL, LIMIT 2
                 DB-->>E: QueryResult<RaEditorDocumentImage>
                 E-->>R: QueryResult<RaEditorDocumentImage>
                 alt cero filas

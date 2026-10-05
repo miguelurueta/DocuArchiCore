@@ -37,7 +37,7 @@ Describir los casos observables de lectura autenticada de imágenes y relacionar
 2. `GetContent(string, CancellationToken)` fija headers de seguridad, crea `requestId` y registra inicio.
 3. `ValidateClaim<string>("defaulalias")` obtiene el alias confiable.
 4. `GetAsync(string?, string?, CancellationToken)` normaliza el GUID a formato `N` minúsculo.
-5. `GetActiveByUidAsync(string, string, CancellationToken)` construye `QueryOptions` con tabla, alias, columnas, `ImageUid`, `DeletedAt IS NULL` y `Limit=2`.
+5. `GetActiveByUidAsync(string, string, CancellationToken)` construye `QueryOptions` con tabla, alias, `RawSelect` de columnas `snake_case` a propiedades C#, filtro parametrizado `image_uid`, `deleted_at IS NULL` y `Limit=2`.
 6. El service exige una fila, storage `db`, bytes y MIME permitido; `image/jpg` se normaliza a `image/jpeg`.
 7. El controller devuelve `FileContentResult` y usa la longitud real de `ImageBytes`.
 

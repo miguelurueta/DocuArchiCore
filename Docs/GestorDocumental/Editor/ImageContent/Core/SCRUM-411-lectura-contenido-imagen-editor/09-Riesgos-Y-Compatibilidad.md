@@ -19,7 +19,7 @@
 
 ## Pendientes o no verificables
 
-- Ejecución HTTP real con JWT, tenant y fixture reversible.
+- Ejecutar carga prolongada y multiusuario si se necesita dimensionamiento; el E2E concurrente actual es focal, con 20 solicitudes simultáneas.
 - Comportamiento 403 de una política específica; no se creó política focal.
 - Índice/unicidad física de `ImageUid` en todos los tenants.
 - Ejecución remota del nuevo check CI hasta que el commit sea publicado.

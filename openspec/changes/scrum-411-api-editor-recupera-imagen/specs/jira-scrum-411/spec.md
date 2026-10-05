@@ -69,7 +69,7 @@ Todo error público MUST usar `AppResponses<T>`, `meta.requestId`, `meta.status`
 - **THEN** el frontend recibe sólo el descriptor seguro y el detalle técnico queda limitado al log backend
 
 ### Requirement: RQ-09 Acceso a datos focal
-El repository MUST usar `DapperCrudEngine + QueryOptions`, proyección explícita, filtro parametrizado por `ImageUid`, `DeletedAt IS NULL`, límite suficiente para detectar duplicados y cero mutaciones.
+El repository MUST usar `DapperCrudEngine + QueryOptions`, proyección explícita de columnas reales a propiedades C#, filtro parametrizado por `image_uid`, `deleted_at IS NULL`, límite suficiente para detectar duplicados y cero mutaciones.
 
 #### Scenario: Dos filas activas
 - **WHEN** la consulta retorna dos coincidencias
@@ -106,3 +106,14 @@ La documentación MUST declarar el alcance revisado, inventariar endpoints, clas
 #### Scenario: Alcance de la prueba
 - **WHEN** la prueba documental pasa
 - **THEN** demuestra existencia y correspondencia estructural, pero no afirma por sí sola fidelidad conductual completa ni cobertura total de casos de uso
+
+### Requirement: RQ-14 E2E live y concurrencia
+El cambio MUST disponer de una prueba live que autentique contra la API real, resuelva la base empresarial desde el JWT, use una fixture real o reversible y valide `401`, `400`, `404`, contenido `200`, ETag `304` y lecturas concurrentes sin escrituras de negocio. La evidencia MUST registrar resultados fallidos y bloqueos reales sin convertirlos en éxito.
+
+#### Scenario: Lecturas concurrentes
+- **WHEN** se ejecutan entre 2 y 50 lecturas simultáneas de una imagen válida, alternando lectura normal y ETag vigente
+- **THEN** todas responden con bytes `200` o `304` según corresponda, sin corrupción, respuestas `500` ni modificación de la fila
+
+#### Scenario: Esquema desplegado incompatible
+- **WHEN** el repository genera columnas que no existen en la base empresarial real
+- **THEN** la prueba falla, conserva el status HTTP observado y registra la divergencia de nombres sin exponer credenciales, alias, UID completo ni bytes

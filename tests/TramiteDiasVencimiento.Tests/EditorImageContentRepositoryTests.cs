@@ -32,11 +32,16 @@ public sealed class EditorImageContentRepositoryTests
         Assert.NotNull(captured);
         Assert.Equal("ra_editor_document_images", captured!.TableName);
         Assert.Equal("company-db", captured.DefaultAlias);
-        Assert.Equal("a", captured.Filters["ImageUid"]);
-        Assert.Contains("DeletedAt", captured.NullFilters);
+        Assert.Equal("a", captured.Filters["image_uid"]);
+        var activeFilter = Assert.Single(captured.AdvancedFilters);
+        Assert.Equal("deleted_at", activeFilter.Column);
+        Assert.Equal("IS NULL", activeFilter.Operators);
         Assert.Equal(2, captured.Limit);
-        Assert.DoesNotContain("FileName", captured.Columns);
-        Assert.Contains("ImageBytes", captured.Columns);
+        Assert.False(captured.MapColumnAttributes);
+        Assert.Empty(captured.Columns);
+        Assert.Contains("image_uid AS ImageUid", captured.RawSelect);
+        Assert.Contains("image_bytes AS ImageBytes", captured.RawSelect);
+        Assert.DoesNotContain("file_name", captured.RawSelect);
     }
 
     [Fact]

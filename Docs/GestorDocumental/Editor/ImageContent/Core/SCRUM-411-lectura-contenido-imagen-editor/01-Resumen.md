@@ -28,6 +28,8 @@ Mantener una descripción verificable del endpoint binario y de sus componentes 
 - No existe soporte Range, filesystem, redirect ni URL pública.
 - `IDapperCrudEngine.GetAllAsync<T>` no acepta `CancellationToken`; repository y service sólo verifican cancelación antes y después.
 - El controller declara `403`, pero no agrega una política específica; sólo pudo verificarse `[Authorize]` y la configuración existente.
+- El E2E real encontró y permitió corregir que la base empresarial usa columnas `snake_case`: el repository focal ahora proyecta alias C# desde esos nombres reales.
+- La base probada no contenía una imagen activa reutilizable; el E2E crea una fila marcada reversible, verifica cero modificaciones durante las lecturas y confirma su eliminación.
 - La prueba documental valida estructura y firmas compiladas, no demuestra por sí sola fidelidad conductual completa ni cobertura de todos los casos de uso.
 
 ## Flujo compatible

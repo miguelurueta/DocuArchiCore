@@ -10,6 +10,7 @@ Las imágenes cargadas por el editor Tiptap se almacenan en `ra_editor_document_
 - Mantener los contratos actuales de upload, full-save y resolve, incluido `PublicUrl = null` para almacenamiento DB protegido.
 - Incorporar catálogo/factory de errores sanitizados, observabilidad sin datos sensibles, pruebas automatizadas y documentación de consumo con Blob/ObjectURL.
 - Mantener un inventario técnico y cuatro diagramas trazables a archivos y símbolos compilados mediante una prueba documental integrada al perfil CI `docs`.
+- Incorporar un E2E live reproducible con JWT, base empresarial y concurrencia; registrar como fallo cualquier divergencia real de esquema o contrato sin sustituirla por mocks.
 
 ## Capabilities
 

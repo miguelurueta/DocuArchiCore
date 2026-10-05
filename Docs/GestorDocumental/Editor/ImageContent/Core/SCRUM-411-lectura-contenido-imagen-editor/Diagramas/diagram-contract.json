@@ -102,10 +102,9 @@
       "properties": {
         "TableName": "System.String",
         "DefaultAlias": "System.String",
-        "MapColumnAttributes": "System.Boolean",
-        "Columns": "System.Collections.Generic.List<System.String>",
+        "RawSelect": "System.String",
         "Filters": "System.Collections.Generic.Dictionary<System.String,System.Object>",
-        "NullFilters": "System.Collections.Generic.List<System.String>",
+        "AdvancedFilters": "System.Collections.Generic.List<MiApp.Repository.DataAccess.AdvancedFilterCondition>",
         "Limit": "System.Int32?"
       }
     },

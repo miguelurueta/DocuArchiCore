@@ -20,7 +20,7 @@ El filtro combinado de regresión Editor terminó con exit code `0`: 42 superada
 npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-411 --format json
 ```
 
-Resultado: exit code `0`, 12 referencias documentales y `specificCoverageFound=false`. No existe un escenario declarativo específico ni un flow genérico que exprese upload→lectura autenticada→eliminada. La ejecución HTTP real queda impedida sin credenciales Bearer, tenant/base autorizada y fixture reversible; la cobertura alternativa son las 26 pruebas focales y las 42 pruebas de regresión Editor. No se declara E2E como ejecutado.
+Resultado histórico: exit code `0`, 12 referencias documentales y `specificCoverageFound=false`. Posteriormente se añadió y ejecutó `scrum411EditorImageContent.live.e2e.test.js`; consultar la evidencia vigente en `07-Pruebas.md`.
 
 ## Regresión y validación final
 
@@ -45,11 +45,8 @@ Pendientes de registrar al cierre: prompt review, docs review, `git diff --check
 
 `Scrum411DocumentationContractTests`: 4 pruebas superadas localmente. Valida inventario explícito de diagramas, sintaxis Mermaid focal, archivos fuente y firmas/propiedades compiladas mediante reflexión. Está integrado en el perfil CI `docs`; la ejecución remota queda pendiente de publicación.
 
-## E2E HTTP esperado
+## E2E HTTP implementado
 
-1. Subir PNG y capturar UID.
-2. Leer con Bearer y comparar bytes/MIME.
-3. Repetir sin token y comprobar 401.
-4. Marcar fixture eliminado, comprobar 404 y revertir fixture.
+El runner `Tools/e2e-agent/run-scrum411-real.ps1` levanta una API aislada y el test live autentica un usuario real, resuelve la base desde `defaulalias`, inspecciona el esquema, busca una fixture activa y ejecuta `401`, `400`, `404`, lectura binaria, ETag y concurrencia configurable entre 2 y 50 solicitudes.
 
-El ciclo requiere credenciales y una base de prueba autorizada; si no están disponibles, se documentará el impedimento sin simular éxito.
+La primera ejecución del 2026-10-05 detectó la proyección PascalCase incompatible. Después de corregirla, el E2E terminó con exit code `0`: validó `401`, `400`, `404`, `200`, `304`, 20 lecturas ausentes concurrentes y 20 lecturas positivas concurrentes. La fixture reversible fue eliminada y no quedaron escrituras de negocio.

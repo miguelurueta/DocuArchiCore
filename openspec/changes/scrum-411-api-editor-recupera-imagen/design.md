@@ -7,6 +7,11 @@
 - Código existente confirmado: upload persiste `ImageBytes`, genera UID formato N y mantiene `PublicUrl=null`; full-save sincroniza UIDs; resolve entrega HTML/metadata, no contenido binario.
 - `RaEditorDocumentImage` ya expone los campos requeridos. No se requiere contrato nuevo en DTOs ni cambio de Models.
 
+## Context Reference
+
+- Contexto multirrepositorio regenerado: `openspec/context/multi-repo-context.md`.
+- Gobierno backend aplicado: `openspec/context/OPSXJ_BACKEND_RULES.md`.
+
 ## Goals / Non-Goals
 
 ### Goals
@@ -39,7 +44,7 @@ El repository proyecta los campos necesarios a `RaEditorDocumentImage`. No se mo
 
 ### D-04: Consulta focal y detección de duplicados
 
-`SolicitaEditorImageContentRepository` usa `QueryOptions` con columnas explícitas, `ImageUid`, `NullFilters = ["DeletedAt"]`, `DefaultAlias` confiable y `Limit = 2`. Cero filas es `NotFound`; más de una es integridad; un fallo del engine es infraestructura.
+`SolicitaEditorImageContentRepository` usa `QueryOptions` con `RawSelect` constante que proyecta columnas `snake_case` a propiedades C#, filtro parametrizado `image_uid`, `AdvancedFilters` para `deleted_at IS NULL`, `DefaultAlias` confiable y `Limit = 2`. Cero filas es `NotFound`; más de una es integridad; un fallo del engine es infraestructura.
 
 ### D-05: Validación en Services
 
@@ -67,7 +72,7 @@ Las tres dependencias nuevas se registran una vez en `GestorDocumentalServiceCol
 
 ### D-11: Pruebas
 
-Las pruebas viven en `tests/TramiteDiasVencimiento.Tests` y cubren contrato/controller, servicio, repository mediante fake del engine, factory/sanitización, DI y regresión. El E2E real se intenta sólo después de inventariar `Tools/e2e-agent`; si requiere credenciales/datos no disponibles, se documenta el impedimento y la cobertura alternativa.
+Las pruebas viven en `tests/TramiteDiasVencimiento.Tests` y cubren contrato/controller, servicio, repository mediante fake del engine, factory/sanitización, DI y regresión. El E2E live usa `Tools/e2e-agent`, credenciales autorizadas y una API aislada; un impedimento o fallo se conserva como resultado fallido, no se reemplaza por cobertura simulada.
 
 ### D-12: Documentación canónica
 
@@ -76,6 +81,10 @@ Se actualiza `Docs/GestorDocumental/Editor/SCRUM-141-Integracion-Frontend.md` y 
 ### D-13: Contrato documental compilado
 
 `Diagramas/diagram-contract.json` es el inventario explícito de diagramas y referencias. `Scrum411DocumentationContractTests` reutiliza xUnit y los `ProjectReference` existentes para resolver tipos, métodos, sobrecargas, nulabilidad, retornos, propiedades e implementación de interfaces mediante reflexión sobre assemblies compilados. Un parser focal valida la estructura Mermaid usada por los cuatro diagramas. `[CODE]` se resuelve obligatoriamente; `[EXTERNAL]` y `[CONCEPT]` se validan como exclusiones declaradas. El filtro se incorpora al perfil CI `docs`; no se agrega dependencia de aplicación ni se modifica runtime.
+
+### D-14: E2E live y carga concurrente
+
+`scrum411EditorImageContent.live.e2e.test.js` autentica un usuario real, obtiene `defaulalias` sólo del JWT, inspecciona el esquema empresarial y compara longitud, MIME y huella de los bytes persistidos contra HTTP. Si no existe una imagen activa, crea una PNG reversible marcada `SCRUM411_E2E` y comprueba su eliminación en `finally`. El lote concurrente es configurable entre 2 y 50 solicitudes y alterna `200`/`304`. La primera ejecución detectó la proyección PascalCase incompatible; tras corregirla, la ejecución final validó 20 lecturas positivas concurrentes y 20 ausentes concurrentes, sin fallos ni escrituras de negocio residuales.
 
 ## Risks / Trade-offs
 

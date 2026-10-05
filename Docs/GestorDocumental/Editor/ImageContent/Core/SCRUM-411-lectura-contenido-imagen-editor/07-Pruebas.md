@@ -42,4 +42,30 @@ Los seis fallos completos registrados siguen fuera del alcance: un caso de sincr
 
 ## E2E
 
-`e2e:inventory -- --scope SCRUM-411 --format json` terminó con exit 0 y sin cobertura específica. No se ejecutó el ciclo HTTP por falta de Bearer, tenant/base y fixture reversible autorizados. No se declara E2E como superado.
+Prueba y runner:
+
+- `Tools/e2e-agent/test/scrum411EditorImageContent.live.e2e.test.js`.
+- `Tools/e2e-agent/run-scrum411-real.ps1`.
+- Script npm: `npm.cmd --prefix Tools/e2e-agent run e2e:scrum411`.
+
+Comando ejecutado:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum411-real.ps1 -Concurrency 20
+```
+
+Resultado final del 2026-10-05: exit code `0`. La API se compiló e inició de forma aislada, el login real fue exitoso y se resolvió la base empresarial desde el claim `defaulalias`.
+
+| Escenario | Esperado | Obtenido | Resultado |
+|---|---:|---:|---|
+| Sin JWT | 401 | 401 | Aprobado |
+| UID sintácticamente inválido | 400 | 400 | Aprobado |
+| UID válido inexistente | 404 | 404 | Aprobado |
+| 20 lecturas concurrentes del UID inexistente | 20 × 404 | 20 × 404 | Aprobado, 41 ms total |
+| Lectura binaria de fixture reversible | 200 | 200 | Aprobado; 68 bytes y huella coincidente |
+| ETag vigente | 304 sin cuerpo | 304 sin cuerpo | Aprobado |
+| 20 lecturas concurrentes de imagen válida | 10 × 200 y 10 × 304 | 10 × 200 y 10 × 304 | Aprobado; 22 ms total, p95 16 ms, 0 fallos |
+
+La primera ejecución observó `GetAllAsync Unknown column 'ImageId' in 'field list'`. Se corrigió el repository para proyectar las columnas reales `snake_case` a las propiedades C#. El test conserva evidencia sanitizada en `Tools/e2e-agent/reports/scrum-411-editor-image-content-live/summary.json` y no registra JWT, conexión, alias, bytes ni UID completo.
+
+La fila temporal se identificó con `CreatedBy=SCRUM411_E2E`, permaneció inalterada durante las lecturas y su eliminación física fue comprobada (`reversibleFixtureRemoved=true`). La prueba valida este entorno y esta carga focal; no constituye una prueba de capacidad o estrés sostenido.

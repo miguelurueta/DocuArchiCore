@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-05 10:46:08 -05:00
+- Generated: 2026-10-05 16:28:47 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-380-notificaciones-desacopladas
-- Last commit: ee557a9 | 2026-10-02
+- Branch: scrum-411-api-editor-recupera-imagen
+- Last commit: 1563787 | 2026-10-05
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -41,7 +41,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
 - Branch: scrum-411-api-editor-recupera-imagen
-- Last commit: 76d85ce2 | 2026-10-05
+- Last commit: 6b359aee | 2026-10-05
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -147,8 +147,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-380-notificaciones-desacopladas
-- Last commit: e19baf4 | 2026-10-02
+- Branch: scrum-411-api-editor-recupera-imagen
+- Last commit: 2a43bd3 | 2026-10-05
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -160,8 +160,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-380-notificaciones-desacopladas
-- Last commit: f26cba0 | 2026-10-04
+- Branch: scrum-411-api-editor-recupera-imagen
+- Last commit: 8ce763f | 2026-10-05
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
