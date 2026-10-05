@@ -70,11 +70,18 @@ const res = await axios.post(
 
 // res.data: AppResponses<GuardaEditorImageResponseDto | null>
 if (res.data?.success && res.data.data) {
-  const { imageUid, publicUrl } = res.data.data;
-  const src = publicUrl ?? imageUid; // si no hay publicUrl, el front debe decidir cómo resolver el UID
-  // Insertar <img src="..."> en el editor según la estrategia del proyecto
+  const { imageUid } = res.data.data;
+  const image = await axios.get<Blob>(
+    `/api/gestor-documental/editor/images/${encodeURIComponent(imageUid)}/content`,
+    { responseType: "blob" }
+  );
+  const objectUrl = URL.createObjectURL(image.data);
+  // Usar objectUrl en Tiptap sólo durante la sesión. No persistirlo.
+  // Ejecutar URL.revokeObjectURL(objectUrl) al reemplazar o desmontar la imagen.
 }
 ```
+
+`imageUid` es identidad/metadata, no una URL. `publicUrl` permanece `null` para storage DB protegido. No asigne la ruta protegida directamente a `<img src>` cuando la autenticación depende del interceptor Axios: la etiqueta no adjunta automáticamente el Bearer.
 
 ### 3) Respuesta exitosa (ejemplo)
 

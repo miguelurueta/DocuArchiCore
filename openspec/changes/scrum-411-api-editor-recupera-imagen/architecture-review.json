@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-411-api-editor-recupera-imagen",
+  "issueKey": "SCRUM-411",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-05T21:31:40Z",
+  "reviewedBy": "Codex",
+  "commitSha": "1931a24e9a2c1a45983975f4a24f5ea3fa0be61e",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "warning",
+      "blocking": false,
+      "code": "PREEXISTING_FULL_SUITE_FAILURES",
+      "message": "La suite completa conserva seis fallos ajenos al diff; las 26 pruebas focales y las 42 de regresion finalizaron sin fallos."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "run-scrum411-real.ps1 -Concurrency 20 exit 0; JWT y base empresariales reales; 401, 400, 404, 200 y 304 aprobados; 20 lecturas ausentes y 20 lecturas positivas concurrentes sin fallos; bytes/headers/ETag verificados; fixture reversible eliminada.",
+  "reviewedRepos": [
+    {
+      "name": "DocuArchiCore",
+      "commitSha": "1931a24e9a2c1a45983975f4a24f5ea3fa0be61e"
+    },
+    {
+      "name": "MiApp.Repository",
+      "commitSha": "2a43bd3c91f53737abf74311cf71a23d1dfefd81"
+    },
+    {
+      "name": "MiApp.Services",
+      "commitSha": "8ce763f74551a59db621bd424fa817c504f063d9"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "commitSha": "1563787a45ec7e0874fa4fc83357bd0db30ffb64"
+    }
+  ],
+  "checks": {
+    "layering": "passed",
+    "httpContract": "passed",
+    "securityAndTenantIsolation": "passed",
+    "safeErrors": "passed",
+    "dataAccess": "passed",
+    "dependencyInjection": "passed",
+    "observability": "passed",
+    "documentation": "passed",
+    "documentationStructuralContract": "passed: 5/5 focal; 25/25 CI documentation filter",
+    "liveE2E": "passed: 7 scenarios; reversible fixture removed",
+    "concurrency": "passed: 20 missing reads and 20 mixed 200/304 reads; zero failures",
+    "workspaceGuard": "passed"
+  }
+}
