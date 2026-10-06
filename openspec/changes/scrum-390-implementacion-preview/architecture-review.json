@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-390",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-06T14:37:29.9025212Z",
+  "reviewedAtUtc": "2026-10-06T21:44:33.5555840Z",
   "reviewedBy": "Codex",
-  "commitSha": "ff3ce2162527fbd1e451b4eb15855009291ccdc0",
+  "commitSha": "02787119c18ac52a964a6ec58195c5a2f2ac2c76",
   "status": "passed",
   "findings": [],
   "requiredE2E": true,
@@ -47,10 +47,22 @@
     {
       "command": "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Workflow/Terminar/Prompt/BackEnd/10-implementacion-preview-workflow.md -NonInteractive",
       "result": "passed"
+    },
+    {
+      "command": "RUN_SCRUM390_LIVE_E2E=1 SCRUM390_LOAD_USERS=20 SCRUM390_LOAD_ITERATIONS=5 npm.cmd --prefix Tools/e2e-agent run e2e:scrum390",
+      "result": "passed",
+      "requests": 100,
+      "passed": 100,
+      "failed": 0
+    },
+    {
+      "command": "GitHub Actions run 37535021794 immutable multi-repo validation",
+      "result": "passed"
     }
   ],
   "residualRisks": [
-    "E2E live Ruta/Flujo and MySQL concurrency were not executed because the Core host has no configured authentication scheme and no deployed authenticated endpoint/fixture was available.",
+    "The live E2E required composing the exact Core controller and DI into the authenticated DocuArchi.Api host because Core does not configure an authentication scheme by itself.",
+    "The live E2E uses two isolated technical task clones because the authenticated user's existing Ruta and Flujo tasks had no applicable connectors; cleanup restored the baseline table counts.",
     "IDapperCrudEngine does not accept CancellationToken; cancellation is checked before and after each read.",
     "The preview uses separate read queries without a snapshot transaction."
   ]
