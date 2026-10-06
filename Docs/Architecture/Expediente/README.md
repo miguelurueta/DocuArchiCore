@@ -24,6 +24,7 @@ No desplegar el modulo completo de Gestion Expediente dentro de Radicacion. No c
 8. `PROMPT-08-BE-CREAR-EXPEDIENTE.md`
 9. `PROMPT-09-BE-EDITAR-EXPEDIENTE.md`
 10. `PROMPT-10-BE-CONTRATOS-OBSERVABILIDAD-PRUEBAS.md`
+11. `PROMPT-11-BE-SUBSERIES-Y-CIERRE-CONTRATO-FRONTEND.md`
 
 ## Orden De Implementacion
 
@@ -35,6 +36,7 @@ La secuencia se separa para individualizar pruebas y evitar PRs monoliticos:
 - `PROMPT-05`: calculo de retencion.
 - `PROMPT-06`: pruebas transversales, contrato, seguridad y observabilidad.
 - `PROMPT-07` en adelante: catalogos y CRUD de expediente consumen las capacidades anteriores.
+- `PROMPT-11`: completa el listado dependiente de subseries y cierra las brechas del contrato frontend detectadas en creación y edición.
 
 ## Convenciones Obligatorias
 
