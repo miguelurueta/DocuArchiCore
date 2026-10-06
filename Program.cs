@@ -1,5 +1,6 @@
 using DocuArchiCore.Abstractions.Security;
 using DocuArchiCore.Infrastructure.Security;
+using DocuArchiCore.Infrastructure.DependencyInjection;
 using MiApp.DTOs.DTOs.Account;
 using MiApp.Repositorio.Account;
 using MiApp.Repository.DataAccess;
@@ -94,6 +95,7 @@ builder.Services.AddScoped<ISystemPlantillaRadicadoR, SystemPlantillaRadicadoR>(
 builder.Services.AddScoped<IPlantillaRadicacionL, PlantillaRadicacionL>();
 // 👇 REGISTRO DE AUTOMAPPER
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<AutoMapperProfile>());
+builder.Services.AddWorkflowTerminar(builder.Configuration);
 
 // tus otros servicios
 builder.Services.AddScoped<IInicioSesionL, InicioSesionL>();

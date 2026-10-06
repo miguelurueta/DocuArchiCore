@@ -24,6 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\DocuArchiCore.csproj" />
     <ProjectReference Include="..\..\..\DocuArchi.Api\DocuArchi.Api.csproj" />
     <ProjectReference Include="..\..\..\MiApp.Repository\MiApp.Repository.csproj" />
     <ProjectReference Include="..\..\..\MiApp.Services\MiApp.Services.csproj" />
@@ -37,6 +38,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="..\..\Docs\**\*.md">
+      <Link>Docs\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\Docs\**\*.sql">
+      <Link>Docs\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Database\schema.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

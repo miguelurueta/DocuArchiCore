@@ -57,6 +57,11 @@ Este prompt incorpora referencias de sólo lectura al legacy en
 `D:\imagenesda\DocuachiNet\DocuArchiNet\` y sustituye el uso del OpenSpec archivado
 como instrucción de implementación.
 
+La implementación ejecutable resultante está documentada en
+[`SCRUM-390-preview-transiciones-workflow`](../../../../../Workflow/Terminar/Core/SCRUM-390-preview-transiciones-workflow/01-Resumen.md).
+SCRUM-390 materializa el endpoint de solo lectura; SCRUM-375 permanece únicamente
+como antecedente documental.
+
 ## Vista arquitectónica de la serie
 
 La serie construye el motor de terminación por cortes verticales y dependientes: primero entiende y valida la transición; luego la ejecuta de forma atómica; finalmente agrega extensibilidad, finalización, notificaciones y operación controlada. Los prompts no autorizan copiar código legacy ni ejecutar ambos motores con escritura sobre una misma tarea productiva.
