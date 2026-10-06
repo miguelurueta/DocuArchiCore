@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-390`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | controller, DI, Program, tests, docs, E2E y orquestacion final | done | https://github.com/miguelurueta/DocuArchiCore/pull/651 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | controller, DI, Program, tests, docs, E2E y orquestacion final | done | https://github.com/miguelurueta/DocuArchiCore/pull/651 | pending | merged |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | contrato HTTP del preview | done | https://github.com/miguelurueta/MiApp.DTOs/pull/180 | pending | merged |

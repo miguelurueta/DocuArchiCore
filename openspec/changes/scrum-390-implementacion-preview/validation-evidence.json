@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-10-06T21:48:01Z",
+  "updatedAtUtc": "2026-10-06T21:48:01Z",
+  "issueKey": "SCRUM-390",
+  "changeName": "scrum-390-implementacion-preview",
+  "commitSha": "e3e40a5451873ae6b99ed6d3a0b0f210aa399f54",
+  "source": "immutable-ci-and-live-e2e",
+  "result": "PASS_WITH_LIVE_E2E",
+  "checks": [
+    {
+      "type": "dotnet_build",
+      "scope": "full_reconstruct",
+      "status": "PASS",
+      "source": "github-actions",
+      "commitSha": "e3e40a5451873ae6b99ed6d3a0b0f210aa399f54",
+      "runId": "37535021794",
+      "result": "Immutable multi-repo validation passed in 6m2s; metadata-only attestation reuse passed in run 37536230948."
+    },
+    {
+      "type": "node_e2e",
+      "scope": "Tools/e2e-agent",
+      "status": "PASS",
+      "commitSha": "e3e40a5451873ae6b99ed6d3a0b0f210aa399f54",
+      "result": "99 passed, 0 failed in immutable CI; SCRUM-390 live test is opt-in."
+    },
+    {
+      "type": "live_e2e_read_only",
+      "scope": "SCRUM-390 Ruta/Flujo and concurrency",
+      "status": "PASS",
+      "command": "RUN_SCRUM390_LIVE_E2E=1 SCRUM390_LOAD_USERS=20 SCRUM390_LOAD_ITERATIONS=5 npm.cmd --prefix Tools/e2e-agent run e2e:scrum390",
+      "report": "Docs/Workflow/Terminar/Core/SCRUM-390-preview-transiciones-workflow/Evidencias/e2e-live-summary.json",
+      "result": "6 functional scenarios passed; 100/100 concurrent HTTP 200; database baseline restored after fixture cleanup."
+    },
+    {
+      "type": "documentation_contract",
+      "scope": "diagram and documentation structural validation",
+      "status": "PASS",
+      "result": "36 passed, 0 failed in clean Release output."
+    },
+    {
+      "type": "publication",
+      "scope": "multi-repository pull requests",
+      "status": "MERGED",
+      "pullRequests": [
+        { "repo": "MiApp.Models", "url": "https://github.com/miguelurueta/MiApp.Models/pull/127", "mergeCommit": "bc2edf1898f4f605587bd29d4bc9ca26358aaf1b" },
+        { "repo": "MiApp.DTOs", "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/180", "mergeCommit": "625a6082a923365d165f4f38481319047bfd78e5" },
+        { "repo": "MiApp.Repository", "url": "https://github.com/miguelurueta/MiApp.Repository/pull/193", "mergeCommit": "b1d4b02a37c96bb5f0055a9e619714e6e4936574" },
+        { "repo": "MiApp.Services", "url": "https://github.com/miguelurueta/MiApp.Services/pull/301", "mergeCommit": "39871e51415e707bd502ef1c5608a8691492b520" },
+        { "repo": "DocuArchiCore", "url": "https://github.com/miguelurueta/DocuArchiCore/pull/651", "mergeCommit": "debc618300ab4d4b3afe9fb260aa2c39abe8b156" }
+      ]
+    }
+  ],
+  "residualRisks": [
+    "The live E2E composes the Core controller into the authenticated DocuArchi.Api host because Core does not configure authentication by itself.",
+    "The live E2E requires temporary isolated task clones when existing user tasks have no applicable connectors; exact cleanup is asserted.",
+    "Structural documentation tests do not prove complete behavioral fidelity or exhaustive use-case coverage."
+  ]
+}
