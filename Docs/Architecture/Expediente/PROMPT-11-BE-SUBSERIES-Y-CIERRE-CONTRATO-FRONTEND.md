@@ -24,6 +24,8 @@ Wrapper obligatorio:
 AppResponses<IReadOnlyList<InstrumentoArchivisticoSubSerieDto>>
 ```
 
+El contrato debe conservar el patrón genérico institucional `AppResponses<T>`.
+
 ## Rol Esperado
 
 Actúa como arquitecto backend senior .NET del ecosistema DocuArchiCore, especialista en gestión documental, TRD/TVD, seguridad por alcance, contratos REST, Dapper, migración controlada de legacy, observabilidad y pruebas enterprise.
@@ -198,14 +200,15 @@ Extender el controller existente:
 DocuArchi.Api/Controllers/GestionDocumental/InstrumentosArchivisticos/InstrumentosArchivisticosController.cs
 ```
 
+La ruta física sigue la plantilla canónica `DocuArchi.Api/Controllers/<Dominio>/<Componente>/`; para este módulo se materializa en `GestionDocumental/InstrumentosArchivisticos`.
+
 Requisitos:
 
 - `[ApiController]` y `[Authorize]` existentes.
 - `ActionResult<AppResponses<IReadOnlyList<InstrumentoArchivisticoSubSerieDto>>>`.
 - Swagger/OpenAPI con respuestas `200`, `400`, `401`, `403`, `404` y `500`.
 - Resolver `requestId` mediante el mecanismo estándar.
-- Controller sin SQL ni acceso directo a repositories.
-- Delegar validación, alcance y consulta al servicio.
+- No SQL, no acceso directo a repositories desde controller; delegar validación, alcance y consulta a service/use case.
 
 Ejemplo de éxito:
 
@@ -248,7 +251,7 @@ Códigos mínimos:
 | 404 | `INSTRUMENTO_SERIE_NOT_FOUND` | serie inexistente, ajena al instrumento o fuera del alcance |
 | 500 | `INSTRUMENTO_SUBSERIES_LIST_FAILED` | error técnico sanitizado |
 
-El error no debe revelar si una serie o instrumento fuera del alcance existe. Incluir `requestId`, `Code`, `Field`, `UserMessage` y `meta.Status`. No exponer SQL, rutas, stack traces, tokens, credenciales ni connection strings.
+El error no debe revelar si una serie o instrumento fuera del alcance existe. Incluir `requestId`, `Code`, `Field`, `UserMessage` y `meta.Status`. Aplicar `Sanitizacion` según el patrón institucional. No exponer SQL, rutas, stack traces, tokens, credenciales ni connection strings. No ex.Message crudo hacia frontend; usar exclusivamente `UserMessage` sanitizado.
 
 ## Repository Y Acceso A Datos
 
@@ -288,6 +291,8 @@ Reutilizar y extender:
 ```text
 DocuArchi.Api/Infrastructure/DependencyInjection/InstrumentosArchivisticosServiceCollectionExtensions.cs
 ```
+
+La ubicación corresponde a la plantilla canónica `DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs`. En `Program.cs` sólo se permite la llamada modular de alto nivel `builder.Services.Add<Modulo>(builder.Configuration)` materializada con el nombre real del módulo.
 
 Si se extienden interfaces y clases ya registradas, no crear registros ni servicios paralelos innecesarios. `Program.cs` debe conservar únicamente la llamada modular de alto nivel.
 
@@ -341,6 +346,8 @@ No agregar fechas de retención al request de creación o edición. No confiar e
 
 ### Contrato Y E2E Real
 
+Antes de crear o modificar el escenario, ejecutar `Tools/e2e-agent` con `e2e:inventory` y registrar la evidencia de exploración E2E y la decisión adoptada.
+
 Crear prueba E2E real que:
 
 - autentique manager y usuario restringido;
@@ -383,6 +390,10 @@ No registrar nombres de responsables, identificaciones, tokens, passwords, conne
 
 ## Documentación Técnica Obligatoria
 
+Ubicar documentación existente y actualizarla; si no se encuentra la ruta canónica aplicable, solicitarla al usuario antes de crear documentación paralela.
+
+La plantilla institucional es `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/` (o su variante con subcomponente); para este cambio se materializa como:
+
 Crear o actualizar:
 
 ```text
@@ -394,6 +405,7 @@ Contenido mínimo:
 ```text
 01-Resumen.md
 02-Modelo-De-Requerimientos.md
+02-Cambios-Tecnicos.md
 03-Cambios-Tecnicos.md
 04-Funciones.md
 05-Contratos-Api.md
@@ -406,6 +418,8 @@ Diagramas/02-Secuencia.md
 Diagramas/03-Estados.md
 Diagramas/04-Clases.md
 ```
+
+`04-Funciones.md` debe documentar cada función con sus parámetros, retorno y errores posibles.
 
 Actualizar también la documentación existente de:
 
