@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-390`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | host canonico consultado; SCRUM-390 ordena implementar en el host fisico DocuArchiCore | n/a | n/a | n/a | tracked |
-| DocuArchiCore | yes | implementation_required | controller, DI, Program, tests, docs, E2E y orquestacion final | done | #651 | pending | in_progress |
+| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchiCore | yes | implementation_required | controller, DI, Program, tests, docs, E2E y orquestacion final | pending | https://github.com/miguelurueta/DocuArchiCore/pull/651 | pending | blocked |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/180 | pending | merged |
-| MiApp.Services | yes | implementation_required | autorizacion, caso de uso, mapeo, errores y observabilidad | pending | pending | pending | in_progress |
-| MiApp.Repository | yes | implementation_required | identidad, tarea activa, procedencia y conectores de solo lectura | pending | pending | pending | in_progress |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/127 | pending | merged |
+| MiApp.DTOs | yes | implementation_required | contrato HTTP del preview | done | https://github.com/miguelurueta/MiApp.DTOs/pull/180 | pending | blocked |
+| MiApp.Services | yes | implementation_required | autorizacion, caso de uso, mapeo, errores y observabilidad | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | identidad, tarea activa, procedencia y conectores de solo lectura | pending | n/a | pending | waiting_dependencies |
+| MiApp.Models | yes | implementation_required | modelos internos y resultados tipados | done | https://github.com/miguelurueta/MiApp.Models/pull/127 | pending | blocked |
 
 ## Operating Rule
 
