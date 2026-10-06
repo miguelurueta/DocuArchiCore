@@ -6,7 +6,7 @@
     "flowRunId":  "28dd449d92b24e57b9a28b9160523c79",
     "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-10-06T12:55:12.8664846Z",
-    "updatedAtUtc":  "2026-10-06T16:43:39Z",
+    "updatedAtUtc":  "2026-10-06T21:54:00Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -54,24 +54,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/651",
                                  "number":  651,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "37495804961",
-                                         "conclusion":  "pending",
+                                         "runId":  "37535021794",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-06T21:42:00Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Re-run CI with the SCRUM-390 immutable build manifest."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "debc618300ab4d4b3afe9fb260aa2c39abe8b156",
+                                    "mergedAtUtc":  "2026-10-06T21:48:01Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
