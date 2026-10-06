@@ -4,7 +4,7 @@
     "changeName":  "scrum-390-implementacion-preview",
     "phase":  "planning",
     "flowRunId":  "28dd449d92b24e57b9a28b9160523c79",
-    "topologyTemplate":  "none",
+    "topologyTemplate":  "dto-service-api-core",
     "createdAtUtc":  "2026-10-06T12:55:12.8664846Z",
     "updatedAtUtc":  "2026-10-06T12:55:12.8664846Z",
     "repos":  [
@@ -43,15 +43,18 @@
                       "name":  "DocuArchiCore",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "controller, DI, Program, tests, docs, E2E y orquestacion final",
                       "dependsOn":  [
-
+                                        "MiApp.Models",
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-390-implementacion-preview",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/651",
+                                 "number":  651,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -135,8 +138,8 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "contrato HTTP del preview",
                       "dependsOn":  [
 
                                     ],
@@ -144,7 +147,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -161,21 +164,23 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "autorizacion, caso de uso, mapeo, errores y observabilidad",
                       "dependsOn":  [
-
+                                        "MiApp.Models",
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-390-implementacion-preview",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -192,21 +197,21 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "identidad, tarea activa, procedencia y conectores de solo lectura",
                       "dependsOn":  [
-
+                                        "MiApp.Models"
                                     ],
                       "branch":  "scrum-390-implementacion-preview",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -223,13 +228,13 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Models",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "modelos internos y resultados tipados",
                       "dependsOn":  [
 
                                     ],
@@ -237,7 +242,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
                                          "mode":  "not_required",
@@ -254,7 +259,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   }
               ],
     "dependencyResolution":  {

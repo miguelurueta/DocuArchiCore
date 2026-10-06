@@ -62,19 +62,76 @@ Diagramas/02-Secuencia.md
 Diagramas/03-Estados.md
 Diagramas/04-Clases.md Los diagramas usan Mermaid o una representación renderizable. 03-Funciones.md documenta funciones, parámetros, retorno y errores; 05-Contratos-Api.md documenta request, response, Swagger/OpenAPI, códigos HTTP y compatibilidad; 06-Observabilidad.md documenta fase/stage, logs, métricas, sanitización y correlación. CRITERIOS DE ACEPTACION El endpoint autenticado devuelve el preview de sólo lectura con tarea/ruta efectivas, ConnectorSource , destinos seguros y requisitos comprobados. La autorización, filtros de Ruta/Flujo, colección vacía, 400/403/404/409/500 y el token opaco están cubiertos por pruebas. No se infiere TransitionKind , prioridad o anexo; no se modifican datos ni se ejecutan efectos externos. Controller, DTOs, modelos, services, repositories, DI, Swagger/OpenAPI, documentos y diagramas quedan en las rutas canónicas o con mapeo físico documentado. dotnet build , pruebas unitarias/focales, revisión E2E aplicable y evidencia de sanitización/observabilidad se reportan con resultados reales. ENTREGABLE FINAL Entregar lista de archivos por repositorio, contrato HTTP y catálogo de errores, mapeo legacy → consultas/modelos nuevos, resultados de build/pruebas/E2E, enlaces a documentación y diagramas, y riesgos o limitaciones reproducibles. No incluir código de terminación, Reasignación, Final o Radicación en el resultado.
 
+## Decisions
+
+### D-01: Host y frontera HTTP
+
+El endpoint se implementa en el host fisico `DocuArchiCore`, bajo `Controllers/Workflow/Terminar/`, porque es el host nombrado expresamente por SCRUM-390. `DocuArchi.Api` queda como `traceability_only`; no se crea una segunda API. El endpoint depende del principal autenticado que entregue el entorno del host y no introduce un esquema de autenticacion paralelo.
+
+### D-02: Entrada y contexto de identidad
+
+La accion recibe unicamente `idTarea` y `CancellationToken`. `IWorkflowPreviewAuthorizationService` obtiene el identificador de gestion y los alias desde `ICurrentUserService`; `IWorkflowPreviewIdentityRepository` resuelve usuario y grupo Workflow desde `usuario_workflow`. Ningun dato tecnico se enlaza desde HTTP.
+
+### D-03: Estado activo y autorizacion
+
+`IWorkflowTaskPreviewRepository` obtiene como maximo dos estados con los tres predicados legacy de actividad. El caso de uso exige exactamente uno y compara su propietario Workflow efectivo con la identidad autenticada antes de consultar conectores.
+
+### D-04: Fuente tecnica del conector
+
+El repository resuelve el nombre de ruta desde configuracion persistida, valida el identificador con allowlist y lee `FLUJO_TRABAJO_WF` de `DAT_ADIC_TAR{Ruta}`. Cero selecciona Ruta; un valor positivo selecciona Flujo. Ausencia, duplicidad o contradiccion bloquea con configuracion incompleta.
+
+### D-05: Lecturas Ruta y Flujo
+
+Las consultas compuestas usan `DapperCrudEngine` con `QueryOptions`, valores parametrizados y nombres de tabla derivados solo de metadatos allowlisted. Ruta filtra grupo, actividad y ruta efectivos; Flujo filtra flujo, actividad fuente y restriccion de usuario fuente. No existe SQL en controller o service.
+
+### D-06: Contrato publico
+
+Los DTOs viven en `MiApp.DTOs/DTOs/Workflow/Terminar/`. El contrato no publica prioridad, `TransitionKind`, anexo inferido, alias, tablas ni identidades tecnicas de destino. Los requisitos se proyectan solo desde flags legacy comprobados y usan procedencia publica `ConfiguracionWorkflow`.
+
+### D-07: Token opaco
+
+El caso de uso calcula `tokenVersion` como huella SHA-256 de identificadores persistidos normalizados. El valor es estable para el mismo estado, no contiene alias y no equivale al `id_Estado` crudo. Este ticket no implementa su consumo por un comando de escritura.
+
+### D-08: Errores y observabilidad
+
+Un resultado tipado separa exito, validacion, acceso, ausencia, configuracion e infraestructura. `WorkflowPreviewErrorCatalog` y `WorkflowPreviewErrorResponseFactory` generan `AppResponses<T>` sanitizado. Los logs estructurados registran solo `stage`, `requestId`, `usuarioId`, `idTarea`, `durationMs`, `errorCode` y `metaStatus`.
+
+### D-09: Solo lectura
+
+El corte no reutiliza el caso de uso de terminacion ni repositorios de escritura. No abre UoW, no llama correo, eventos, auditoria, outbox, scripts, Radicacion ni WebForms. La ausencia de verbos de escritura se valida en pruebas estructurales.
+
+### D-10: Composicion
+
+Toda DI nueva se registra scoped en `Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs`; `Program.cs` recibe una sola llamada `AddWorkflowTerminar(builder.Configuration)`.
+
+### D-11: Pruebas
+
+Las pruebas viven en `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/` y cubren repositorios mediante el engine abstraido, servicio, factory, controller, contrato y DI. El inventario oficial `Tools/e2e-agent` decide el escenario live aplicable y su evidencia se registra sin convertir bloqueos en exito.
+
+### D-12: Documentacion
+
+Se actualiza la documentacion existente de `Docs/Architecture/Workflow/Terminar/` mediante enlaces y se crea la evidencia formal en `Docs/Workflow/Terminar/Core/SCRUM-390-preview-transiciones-workflow/`, con los nueve documentos y cuatro diagramas requeridos.
+
+### D-13: Secuencia multi-repo
+
+Models y DTOs se publican primero; Repository depende de Models; Services depende de Models, Repository y DTOs; Core integra todo y ejecuta `full_reconstruct`. Cada satelite conserva compatibilidad compilable durante la secuencia.
+
+### D-14: Riesgo de autenticacion del host
+
+SCRUM-390 no autoriza crear un proveedor JWT nuevo. `[Authorize]` y `ICurrentUserService` consumen el principal del host. La configuracion concreta que lo establece en despliegue se documenta como precondicion y riesgo verificable.
+
 ## Approach
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-390-implementacion-preview.
+- Reutilizar modelos y convenciones `Workflow/Terminar` existentes sin invocar el flujo de escritura.
+- Implementar de abajo hacia arriba: modelos/DTOs, persistencia parametrizada, autorizacion/caso de uso, controller/DI.
+- Probar cada frontera y documentar firmas y consultas reales antes de publicar.
+- Validar con OpenSpec estricto, revision arquitectonica, inventario E2E y reconstruccion final multi-repo.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -87,12 +144,16 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/651
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | build and focal model contract tests pass |
+| 2 | MiApp.DTOs | implementation | repo_build | none | build and JSON contract tests pass |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | build and repository tests pass |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository | build and service/error tests pass |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.DTOs, MiApp.Repository, MiApp.Services | immutable manifest, full reconstruction, tests, docs and E2E evidence pass |

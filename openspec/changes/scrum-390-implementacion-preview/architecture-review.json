@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-390-implementacion-preview",
+  "issueKey": "SCRUM-390",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-06T14:37:29.9025212Z",
+  "reviewedBy": "Codex",
+  "commitSha": "bdc5e9b746b0915e1327af7d1b5cc5c9364d3025",
+  "status": "passed",
+  "findings": [],
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/Workflow/Terminar/Core/SCRUM-390-preview-transiciones-workflow/07-Pruebas.md",
+  "scopeValidation": {
+    "apiChanged": true,
+    "publicDtosChanged": true,
+    "swaggerChanged": true,
+    "repositoriesChanged": true,
+    "programCsChanged": true,
+    "databaseWritesIntroduced": false,
+    "authenticationProviderIntroduced": false
+  },
+  "validations": [
+    {
+      "command": "dotnet build DocuArchiCore.csproj --no-restore --verbosity minimal -clp:ErrorsOnly",
+      "result": "passed",
+      "errors": 0,
+      "warnings": 187
+    },
+    {
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~WorkflowPreview|FullyQualifiedName~Scrum390DocumentationContractTests",
+      "result": "passed",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-390 workflow preview transiciones --format json",
+      "result": "passed_with_no_specific_coverage",
+      "specificCoverageFound": false
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- SCRUM-390 -NonInteractive",
+      "result": "passed"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Workflow/Terminar/Prompt/BackEnd/10-implementacion-preview-workflow.md -NonInteractive",
+      "result": "passed"
+    }
+  ],
+  "residualRisks": [
+    "E2E live Ruta/Flujo and MySQL concurrency were not executed because the Core host has no configured authentication scheme and no deployed authenticated endpoint/fixture was available.",
+    "IDapperCrudEngine does not accept CancellationToken; cancellation is checked before and after each read.",
+    "The preview uses separate read queries without a snapshot transaction."
+  ]
+}
