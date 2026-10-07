@@ -27,3 +27,6 @@ Manejo de errores:
 - Mostrar `errors[0].UserMessage`.
 - Registrar `meta.RequestId` en soporte.
 - No depender de `message` como texto visible; `message` es codigo funcional.
+# Actualización SCRUM-412
+
+Edit-model conserva la subserie y la unidad asignadas en expediente.idSubSerie y expediente.idUnidadConservacion, e incluye el catálogo unidadesConservacion. La opción se compara por idTipoUnidadConservacion == expediente.idUnidadConservacion. El catálogo de subseries sí se recarga por instrumento/serie. El responsable se resuelve por identificación activa única; una ambigüedad devuelve idResponsable=null.

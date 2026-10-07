@@ -365,6 +365,104 @@ public sealed class InstrumentoArchivisticoQueryTests
     }
 
     [Fact]
+    public void SubSeriesDto_ExponeContratoJsonExacto()
+    {
+        var dto = new InstrumentoArchivisticoSubSerieDto
+        {
+            IdSubSerie = 31,
+            CodigoSubSerie = "01.02",
+            NombreSubSerie = "Contratos",
+            IdSerie = 20,
+            IdInstrumento = 10,
+            Seleccionable = true
+        };
+
+        using var json = System.Text.Json.JsonDocument.Parse(System.Text.Json.JsonSerializer.Serialize(dto));
+        var properties = json.RootElement.EnumerateObject().Select(x => x.Name).Order().ToArray();
+
+        Assert.Equal([
+            "codigoSubSerie", "idInstrumento", "idSerie", "idSubSerie", "nombreSubSerie", "seleccionable"
+        ], properties);
+    }
+
+    [Fact]
+    public async Task ListSubSeriesAsync_MapeaCodigoFallbackEstadoYTotal()
+    {
+        var repository = new Mock<IInstrumentoArchivisticoRepository>();
+        repository.Setup(x => x.GetByIdAsync(10, "DA")).ReturnsAsync(Row(10, 1, 7, 1));
+        repository.Setup(x => x.GetSeriesAsync(10, 20, null, "DA"))
+            .ReturnsAsync(SeriesRow(20, 2, 10, 5, 1));
+        repository.Setup(x => x.ListSubSeriesAsync(10, 20, "DA")).ReturnsAsync([
+            new InstrumentoArchivisticoSubSerieRow { IdSubSerie = 31, ConsecutivoSubSerie = 3, CodigoArbitrario = " A-3 ", NombreSubSerie = "Activa", IdSerie = 20, IdInstrumento = 10, EstadoSubSerie = 1, EstadoPublicoSubSerie = 1 },
+            new InstrumentoArchivisticoSubSerieRow { IdSubSerie = 32, ConsecutivoSubSerie = 4, CodigoArbitrario = " ", NombreSubSerie = "No pública", IdSerie = 20, IdInstrumento = 10, EstadoSubSerie = 1, EstadoPublicoSubSerie = 0 }
+        ]);
+        var policy = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        policy.Setup(x => x.ResolveAsync("DA")).ReturnsAsync(new InstrumentoArchivisticoScope(true, null, "GLOBAL"));
+
+        var response = await new InstrumentoArchivisticoQueryService(repository.Object, policy.Object)
+            .ListSubSeriesAsync(10, 20, "DA", "req-subseries");
+
+        Assert.True(response.success);
+        Assert.Equal(["A-3", "4"], response.data.Select(x => x.CodigoSubSerie));
+        Assert.Equal([true, false], response.data.Select(x => x.Seleccionable));
+        Assert.Equal(2, response.meta?.Total);
+    }
+
+    [Fact]
+    public async Task ListSubSeriesAsync_SerieFueraDeAreas_Retorna404SinListar()
+    {
+        var areas = new[] { 11 };
+        var repository = new Mock<IInstrumentoArchivisticoRepository>();
+        repository.Setup(x => x.GetByIdAsync(10, "DA")).ReturnsAsync(Row(10, 2, 7, 1));
+        repository.Setup(x => x.GetSeriesAsync(10, 20, areas, "DA"))
+            .ReturnsAsync((InstrumentoArchivisticoSerieRow?)null);
+        var policy = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        policy.Setup(x => x.ResolveAsync("DA"))
+            .ReturnsAsync(new InstrumentoArchivisticoScope(false, 7, "AREAS_AUTORIZADAS", areas));
+
+        var response = await new InstrumentoArchivisticoQueryService(repository.Object, policy.Object)
+            .ListSubSeriesAsync(10, 20, "DA", "req-denied");
+
+        Assert.False(response.success);
+        Assert.Equal(InstrumentoArchivisticoErrorCatalog.SeriesNotFound,
+            Assert.IsType<AppError>(Assert.Single(response.errors!)).Code);
+        repository.Verify(x => x.ListSubSeriesAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Repository_SubSeries_UsaRelacionCompletaYOrdenEstable()
+    {
+        QueryOptions? captured = null;
+        var engine = new Mock<IDapperCrudEngine>();
+        engine.Setup(x => x.GetAllAsync<InstrumentoArchivisticoSubSerieRow>(It.IsAny<QueryOptions>()))
+            .Callback<QueryOptions>(x => captured = x)
+            .ReturnsAsync(new QueryResult<InstrumentoArchivisticoSubSerieRow> { Success = true, Data = [] });
+
+        await new InstrumentoArchivisticoRepository(engine.Object).ListSubSeriesAsync(10, 20, "DA");
+
+        Assert.Equal("subseries_documentales", captured!.TableName);
+        Assert.Equal("DA", captured.DefaultAlias);
+        Assert.Equal(10, captured.Filters["Ra_registro_instrumento_archivistico_id_instrumento"]);
+        Assert.Equal(20, captured.Filters["Series_Documentales_Id_Series"]);
+        Assert.Equal(["Consecutivo_Subserie", "Id_SubSeries"], captured.OrderByFields.Select(x => x.Column));
+    }
+
+    [Fact]
+    public void ListSubSeries_ContratoUsaRutaCanonicaYEstadosCompletos()
+    {
+        var method = typeof(InstrumentosArchivisticosController)
+            .GetMethod(nameof(InstrumentosArchivisticosController.ListSubSeries));
+
+        Assert.NotNull(method);
+        Assert.Equal(["idInstrumento", "idSerie"], method!.GetParameters().Select(x => x.Name));
+        var route = Assert.IsType<HttpGetAttribute>(method.GetCustomAttributes(typeof(HttpGetAttribute), false).Single());
+        Assert.Equal("{idInstrumento:int}/series/{idSerie:int}/subseries", route.Template);
+        var statuses = method.GetCustomAttributes(typeof(ProducesResponseTypeAttribute), false)
+            .Cast<ProducesResponseTypeAttribute>().Select(x => x.StatusCode).Order().ToArray();
+        Assert.Equal([200, 400, 401, 403, 404, 500], statuses);
+    }
+
+    [Fact]
     public void DependencyInjection_RegistraGrafoDeInstrumentos()
     {
         var services = new ServiceCollection();
