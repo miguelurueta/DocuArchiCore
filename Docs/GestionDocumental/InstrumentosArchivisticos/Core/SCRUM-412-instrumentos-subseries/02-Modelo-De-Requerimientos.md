@@ -1,29 +1,34 @@
-# Modelo de requerimientos
+# Casos de uso implementados
 
-## Objetivo y actores
+## UC-01 — Listar subseries de una serie visible
 
-El objetivo es permitir que un actor frontend autenticado descubra subseries válidas sin inferir relaciones ni autoridad.
+| Campo | Detalle |
+|---|---|
+| Actor | cliente autenticado con JWT |
+| Precondiciones | `idInstrumento > 0`, `idSerie > 0`; alias/usuario resolubles desde claims |
+| Endpoint | `GET /api/instrumentos-archivisticos/{idInstrumento:int}/series/{idSerie:int}/subseries` |
+| Participantes | `InstrumentosArchivisticosController.ListSubSeries` → `IInstrumentoArchivisticoQueryService.ListSubSeriesAsync` → `IInstrumentoArchivisticoScopePolicy.ResolveAsync` → `IInstrumentoArchivisticoRepository.GetByIdAsync/GetSeriesAsync/ListSubSeriesAsync` |
+| Flujo principal | valida IDs; resuelve scope; comprueba instrumento y serie; consulta subseries; mapea código, nombre y seleccionabilidad; devuelve `200` |
+| Alternativas | relación válida sin subseries: `200` con `data=[]`; código vacío: usa `ConsecutivoSubSerie`; inactiva/no pública: `seleccionable=false` |
+| Errores | `400` IDs inválidos; `403` scope no resuelto; `404` instrumento/serie no visible; `500` fallo interno sanitizado |
+| Resultado | lectura sin mutación, ordenada por nombre ascendente e ID como desempate estable |
 
-## Precondiciones y postcondiciones
+## UC-02 — Listar ciclos con visibilidad de instrumento
 
-Precondiciones: JWT válido, IDs positivos y contexto tenant resoluble. Postcondiciones: no se modifican datos y la respuesta contiene solo filas de una relación visible.
+Actor y precondiciones: cliente JWT, `idInstrumento > 0`. `GET /api/instrumentos-archivisticos/{idInstrumento:int}/ciclos` ejecuta `InstrumentosArchivisticosController.ListCycles` y `IInstrumentoArchivisticoCicloService.ListCyclesAsync`. El servicio resuelve scope y valida el instrumento antes de obtener su tipo y consultar ciclos. Un instrumento ausente/fuera de alcance produce `404`; scope no resuelto, `403`; otros fallos, `500`.
 
-## Reglas y flujo
+## UC-03 — Calcular retención con visibilidad de instrumento
 
-- RQ-01/RQ-02: exponer y validar GET /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries.
-- RQ-03/RQ-07: resolver alias, usuario, organigrama y áreas autorizadas en backend.
-- RQ-04: devolver seis campos estables, con seleccionable derivado del estado interno y público.
-- RQ-05: conservar el responsable de edición por identificación activa y única.
-- RQ-06: proteger ciclos y retención con visibilidad de instrumento.
-- RQ-08: mantener responsables como búsqueda tenant-wide bajo demanda.
-- RQ-09/RQ-10: documentar, probar y no confundir IDs semánticamente distintos.
+Actor y precondiciones: cliente JWT; instrumento/serie positivos; `fechaBase` ISO válida; `idSubSerie` opcional positivo. `GET /api/instrumentos-archivisticos/{idInstrumento:int}/retencion` ejecuta `GetRetention` y `IInstrumentoArchivisticoRetencionService.CalculateAsync`. Antes de leer configuración de serie/subserie, valida visibilidad del instrumento. Puede responder `400`, `403`, `404`, `422` o `500` según catálogo de errores; no persiste datos.
 
-Flujo: selección de instrumento, consulta de series, selección de serie y consulta de subseries.
+## UC-04 — Recuperar selección vigente al editar expediente
 
-## Criterios de aceptación
+Actor y precondiciones: usuario JWT con acceso al expediente. `GET /api/gestion-expedientes/{idExpediente:int}/edit-model` ejecuta `GetEditModel`, `IExpedienteEditModelService.GetAsync` e `IExpedienteWriteRepository.GetForEditAsync`. El repositorio lee `TIPO_UNIDAD_ID_TIPO` como `IdUnidadConservacion`; además busca hasta dos responsables activos por la identificación almacenada. Solo una ID positiva distinta produce `idResponsable`; cero o varias producen `null`. El servicio adjunta catálogos, capacidades y `rowVersion`.
 
-Contrato exacto, filtros parametrizados, alcance de área, errores sanitizados, build y pruebas focales exitosas.
+## UC-05 — Obtener tipos de unidad de conservación
 
-## Fuera de alcance
+Actor y precondiciones: cliente JWT y alias del tenant. Está implementado por tres accesos equivalentes al mismo catálogo: `data.unidadesConservacion` de create-model, `data.unidadesConservacion` de edit-model y `GET /api/archivo/unidades-conservacion`. Las opciones contienen `idTipoUnidadConservacion`, `nombre`, `descripcion` y `activoParaExpediente`. El selector de edición empareja `data.expediente.idUnidadConservacion` con el primer campo.
 
-Crear tablas, migrar datos, modificar MiApp.Models o entregar una UI.
+## Fuera de alcance y no verificado
+
+No se verificó una UI frontend ni su estado local; no existe código frontend en los repositorios revisados. Tampoco se verificaron datos de una base real ni el E2E live por falta de credenciales/conexión. No se crean tablas, migraciones ni funcionalidades de unidades físicas.

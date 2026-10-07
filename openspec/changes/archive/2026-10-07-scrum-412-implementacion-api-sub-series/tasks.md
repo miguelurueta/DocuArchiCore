@@ -34,3 +34,17 @@
 - [x] 6.2 [M] Ejecutar revisión arquitectónica y registrar evidencia ligada al HEAD.
 - [x] 6.3 [S] Publicar repos con diff real en orden multi-repo. <!-- opsxj:post-publish -->
 - [x] 6.4 [S] Entregar contrato, archivos, pruebas, E2E y riesgos. <!-- opsxj:post-publish -->
+
+## 7. Revisión documental verificable
+
+- [x] 7.1 [M] Auditar el código implementado y declarar repositorios, módulos y límites revisados.
+- [x] 7.2 [L] Actualizar casos de uso, inventario técnico, contratos y diagramas con trazabilidad a archivos reales.
+- [x] 7.3 [L] Incorporar una prueba estructural con inventario explícito de diagramas y validación de propietarios, sobrecargas, parámetros, retornos y DTOs.
+- [x] 7.4 [M] Integrar la prueba documental en CI, ejecutarla y registrar evidencia y limitaciones.
+- [x] 7.5 [S] Corregir el diagrama de secuencia al estándar UML con lifelines, activaciones, retornos y fragmentos alternativos verificables.
+- [x] 7.6 [S] Mantener la semántica UML de secuencia en Mermaid para asegurar renderizado homogéneo con los demás diagramas del repositorio.
+- [x] 7.7 [S] Eliminar entidades HTML incompatibles del diagrama Mermaid y cubrir la regresión de parseo.
+- [x] 7.8 [S] Incorporar el esquema técnico textual Cliente → Controller → Service → Repository → Respuesta con firmas reales.
+- [x] 7.9 [S] Ordenar la lista de subseries por `Nombre_Subserie ASC`, conservar desempate estable y alinear pruebas y documentación. Validación: `MiApp.Repository` compila con 0 errores; el bloqueo inicial del checkout DTO quedó resuelto en 7.10.
+- [x] 7.10 [M] Alinear el checkout activo de `MiApp.DTOs` con el commit SCRUM-412 y ejecutar la prueba focal de orden y los contratos documentales. Resultado: 6 correctas en el foco y 51 correctas en el conjunto `InstrumentoArchivistico`, 0 fallidas.
+- [x] 7.11 [M] Ejecutar E2E live contra API y base reales, validar `AppResponses` y conservar una salida HTTP sanitizada en el formato del contrato. Resultado: 200/400/404/401 reales, datos 200 comparados contra MySQL y evidencia sin secretos.
