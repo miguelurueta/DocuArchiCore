@@ -32,5 +32,5 @@
 
 - [x] 6.1 [M] Ejecutar build y pruebas focales. Resultado: build 0 errores; 54 pruebas focales superadas.
 - [x] 6.2 [M] Ejecutar revisión arquitectónica y registrar evidencia ligada al HEAD.
-- [ ] 6.3 [S] Publicar repos con diff real en orden multi-repo. <!-- opsxj:post-publish -->
-- [ ] 6.4 [S] Entregar contrato, archivos, pruebas, E2E y riesgos. <!-- opsxj:post-publish -->
+- [x] 6.3 [S] Publicar repos con diff real en orden multi-repo. <!-- opsxj:post-publish -->
+- [x] 6.4 [S] Entregar contrato, archivos, pruebas, E2E y riesgos. <!-- opsxj:post-publish -->
