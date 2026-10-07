@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-412`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint autenticado de subseries | pending | pending | pending | ready_to_publish |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/234 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato DTO de subseries | pending | pending | pending | ready_to_publish |
-| MiApp.Services | yes | implementation_required | alcance, mapeo y correcciones de edición | pending | pending | pending | ready_to_publish |
-| MiApp.Repository | yes | implementation_required | consultas de subseries y responsable | pending | pending | pending | ready_to_publish |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/181 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/302 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/194 | pending | in_review |
 | MiApp.Models | no | no_code_change | sin entidad o esquema nuevo | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
