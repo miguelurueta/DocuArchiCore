@@ -59,7 +59,7 @@ Full reconstruct policy: final_pr_only
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
-|---:|---|---|---|---|---|
+|---|---|---|---|---|---|
 | 1 | MiApp.DTOs | implementation | repo_build | none | serialization tests |
 | 2 | MiApp.Repository | implementation | repo_build | none | repository tests |
 | 3 | MiApp.Services | implementation | repo_build | none | service tests |
