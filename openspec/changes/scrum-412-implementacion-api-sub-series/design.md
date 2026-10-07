@@ -54,15 +54,17 @@ Topology template: `dto-service-api-core`
 
 Final integration PR: `DocuArchi.Api`
 
-Full reconstruct policy: required on final integration
+Full reconstruct policy: final_pr_only
+
+PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---:|---|---|---|---|---|
-| 1 | MiApp.DTOs | contract | repo_build | none | serialization tests |
-| 2 | MiApp.Repository | data-access | repo_build | contract | repository tests |
-| 3 | MiApp.Services | behavior | repo_build | DTOs, Repository | service tests |
-| 4 | DocuArchi.Api | final integration | full_reconstruct | satellites | build, contract, DI, Swagger, E2E evidence |
-| 5 | DocuArchiCore | coordinator/docs | architecture_guard | implementation PRs | OpenSpec/docs/review |
+| 1 | MiApp.DTOs | implementation | repo_build | none | serialization tests |
+| 2 | MiApp.Repository | implementation | repo_build | none | repository tests |
+| 3 | MiApp.Services | implementation | repo_build | none | service tests |
+| 4 | DocuArchi.Api | final_integration | full_reconstruct | none | build, contract, DI, Swagger, E2E evidence |
+| 5 | DocuArchiCore | coordinator | architecture_guard | none | OpenSpec, docs and review |
 
 ## Open Questions
 
