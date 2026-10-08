@@ -310,3 +310,6 @@ export function normalizeCrearExpedienteError(body: unknown) {
 ```
 
 Se toleran ambas capitalizaciones en `meta` y `errors[]` porque la evidencia live actual serializa esas propiedades CLR en PascalCase, mientras otros consumidores o configuraciones pueden normalizarlas. Esta tolerancia no autoriza al frontend a inferir códigos inexistentes.
+# Actualización SCRUM-412
+
+Antes de crear, frontend obtiene idSubSerie del endpoint dependiente de instrumento y serie. Para conservación toma idTipoUnidadConservacion de GET /api/archivo/unidades-conservacion y envía ese valor como idUnidadConservacion; el cambio de nombre es una particularidad del contrato actual.

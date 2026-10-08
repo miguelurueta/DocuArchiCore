@@ -46,3 +46,6 @@ Interpretar HTTP y `errors[].code`; no mostrar detalles técnicos ni inferir exi
 - [ ] Soportar lista vacía.
 - [ ] Respetar `seleccionable`.
 - [ ] Manejar 400/401/403/404/500.
+# Actualización SCRUM-412
+
+La serie seleccionada habilita la consulta separada GET /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries. La colección de subseries no forma parte de create-model ni edit-model.

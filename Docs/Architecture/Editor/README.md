@@ -6,6 +6,8 @@ Esta carpeta consolida únicamente los prompts/tickets del Editor Tiptap que fue
 
 - `DIAGRAMA-Flujo-Editor-Tiptap.md`
 - `MANUAL-Configuracion-Plantilla-Editor.md`
+- `PROMPT-BE-CORRECCION-CONTRATO-RESOLVE-FULL-SAVE-EDITOR.md`
+- `PROMPT-BE-LECTURA-CONTENIDO-IMAGEN-EDITOR.md`
 - `SCRUM-145-LimpiezaEditorImages.md`
 - `TICKET-GuardaEditorDocumentRepository-Base.md`
 - `TICKET-GuardaEditorDocumentContext-Catalog.md`

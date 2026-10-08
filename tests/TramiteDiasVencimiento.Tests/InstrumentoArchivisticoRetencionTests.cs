@@ -117,6 +117,28 @@ public sealed class InstrumentoArchivisticoRetencionTests
     }
 
     [Fact]
+    public async Task Service_InstrumentoFueraDelScope_Retorna404AntesDeConsultarRetencion()
+    {
+        var retention = new Mock<IInstrumentoArchivisticoRetencionRepository>(MockBehavior.Strict);
+        var instruments = new Mock<IInstrumentoArchivisticoRepository>();
+        instruments.Setup(x => x.GetByIdAsync(1, "DA"))
+            .ReturnsAsync(new InstrumentoArchivisticoRow { IdInstrumento = 1, IdOrganigrama = 9 });
+        var scope = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        scope.Setup(x => x.ResolveAsync("DA"))
+            .ReturnsAsync(new InstrumentoArchivisticoScope(false, 7, "AREAS_AUTORIZADAS", [10]));
+        var service = new InstrumentoArchivisticoRetencionService(
+            retention.Object, instruments.Object, scope.Object,
+            Mock.Of<ILogger<InstrumentoArchivisticoRetencionService>>());
+
+        var response = await service.CalculateAsync(1, 2, null, "2024-01-15", "DA", 7, "req-hidden");
+
+        Assert.False(response.success);
+        Assert.Equal(InstrumentoArchivisticoErrorCatalog.NotFound,
+            response.errors!.OfType<MiApp.DTOs.DTOs.Errors.AppError>().Single().Code);
+        retention.VerifyNoOtherCalls();
+    }
+
+    [Fact]
     public async Task Controller_PropagaContextoBackendSinValidarPermisoManager()
     {
         var retention = new Mock<IInstrumentoArchivisticoRetencionService>();
@@ -174,6 +196,23 @@ public sealed class InstrumentoArchivisticoRetencionTests
     }
 
     private static InstrumentoArchivisticoRetencionService CreateService(
-        IInstrumentoArchivisticoRetencionRepository repository) =>
-        new(repository, Mock.Of<ILogger<InstrumentoArchivisticoRetencionService>>());
+        IInstrumentoArchivisticoRetencionRepository repository)
+    {
+        var instruments = new Mock<IInstrumentoArchivisticoRepository>();
+        instruments.Setup(x => x.GetByIdAsync(It.IsAny<int>(), It.IsAny<string>()))
+            .ReturnsAsync((int id, string _) => new InstrumentoArchivisticoRow
+            {
+                IdInstrumento = id,
+                IdOrganigrama = 7,
+                EstadoInstrumento = 1
+            });
+        var scope = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        scope.Setup(x => x.ResolveAsync(It.IsAny<string>()))
+            .ReturnsAsync(new InstrumentoArchivisticoScope(true, null, "GLOBAL"));
+        return new InstrumentoArchivisticoRetencionService(
+            repository,
+            instruments.Object,
+            scope.Object,
+            Mock.Of<ILogger<InstrumentoArchivisticoRetencionService>>());
+    }
 }

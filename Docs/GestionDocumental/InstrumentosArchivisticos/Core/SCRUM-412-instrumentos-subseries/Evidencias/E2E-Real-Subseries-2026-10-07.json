@@ -1,0 +1,88 @@
+{
+  "success": {
+    "statusCode": 200,
+    "body": {
+      "success": true,
+      "message": "OK",
+      "data": [
+        {
+          "idSubSerie": 1,
+          "codigoSubSerie": "01",
+          "nombreSubSerie": "Actas Comite De Archivo",
+          "idSerie": 1,
+          "idInstrumento": 3,
+          "seleccionable": true
+        }
+      ],
+      "meta": {
+        "Total": 1,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "success",
+        "RequestId": "e7fb434712521781d6b79797e6d3bb0b",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  },
+  "invalidInstrument": {
+    "statusCode": 400,
+    "body": {
+      "success": false,
+      "message": "El identificador del instrumento no es válido.",
+      "data": null,
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "invalid_request",
+        "RequestId": "aaba855c7e778ebc4e53686384e35a97",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": [
+        {
+          "Type": "Validation",
+          "Code": "INSTRUMENTO_ID_INVALID",
+          "Message": "El identificador del instrumento no es válido.",
+          "UserMessage": "El identificador del instrumento no es válido.",
+          "Field": "idInstrumento"
+        }
+      ]
+    }
+  },
+  "unrelatedSeries": {
+    "statusCode": 404,
+    "body": {
+      "success": false,
+      "message": "La serie no existe o no pertenece al instrumento.",
+      "data": null,
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "not_found",
+        "RequestId": "87dd25053d3b37fbd11eae5d690822a6",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": [
+        {
+          "Type": "NotFound",
+          "Code": "INSTRUMENTO_SERIE_NOT_FOUND",
+          "Message": "La serie no existe o no pertenece al instrumento.",
+          "UserMessage": "La serie no existe o no pertenece al instrumento.",
+          "Field": "idSerie"
+        }
+      ]
+    }
+  },
+  "unauthenticated": {
+    "statusCode": 401,
+    "body": ""
+  }
+}

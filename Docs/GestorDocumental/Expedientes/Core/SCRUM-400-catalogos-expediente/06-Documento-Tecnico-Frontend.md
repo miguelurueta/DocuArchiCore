@@ -359,3 +359,6 @@ Se registraron 13 escenarios. La prueba usa datos reales, pero no persiste crede
 - [ ] No codificar datos del ambiente.
 
 Contrato y símbolos fueron contrastados con SCRUM-400. No se verificó una implementación React concreta porque el cambio no incorpora código frontend. La prueba documental valida correspondencia estructural y la E2E valida API/datos reales; ninguna demuestra por sí sola el comportamiento visual de un consumidor futuro.
+# Actualización SCRUM-412
+
+El valor idTipoUnidadConservacion del catálogo GET /api/archivo/unidades-conservacion se envía como idUnidadConservacion en create/edit. Ambos nombres apuntan hoy a tipo_unidad_conservacion.ID_TIPO_UNIDAD; no es un ID físico de unidad_conservacion. Las subseries se consultan mediante el endpoint jerárquico de instrumentos.

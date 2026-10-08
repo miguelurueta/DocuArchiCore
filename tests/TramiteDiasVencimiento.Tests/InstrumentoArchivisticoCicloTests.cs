@@ -84,7 +84,7 @@ public sealed class InstrumentoArchivisticoCicloTests
     {
         var repository = new Mock<IInstrumentoArchivisticoCicloRepository>(MockBehavior.Strict);
 
-        var response = await new InstrumentoArchivisticoCicloService(repository.Object)
+        var response = await CreateService(repository.Object)
             .ListCyclesAsync(0, "EMPRESA", "req-400");
 
         AssertError(response, InstrumentoArchivisticoErrorCatalog.IdInvalid, "invalid_request", "req-400", 400);
@@ -98,7 +98,7 @@ public sealed class InstrumentoArchivisticoCicloTests
         repository.Setup(x => x.GetInstrumentAsync(99, "EMPRESA"))
             .ReturnsAsync((InstrumentoArchivisticoCicloContextRow?)null);
 
-        var response = await new InstrumentoArchivisticoCicloService(repository.Object)
+        var response = await CreateService(repository.Object)
             .ListCyclesAsync(99, "EMPRESA", "req-404");
 
         AssertError(response, InstrumentoArchivisticoErrorCatalog.NotFound, "not_found", "req-404", 404);
@@ -116,7 +116,7 @@ public sealed class InstrumentoArchivisticoCicloTests
         repository.Setup(x => x.ListCyclesAsync(idTipo, "EMPRESA"))
             .ReturnsAsync([new InstrumentoArchivisticoCicloRow { IdCiclo = 7, NombreCiclo = "Archivo Central" }]);
 
-        var response = await new InstrumentoArchivisticoCicloService(repository.Object)
+        var response = await CreateService(repository.Object)
             .ListCyclesAsync(5, "EMPRESA", $"req-{tipo}");
 
         Assert.True(response.success);
@@ -137,7 +137,7 @@ public sealed class InstrumentoArchivisticoCicloTests
             .ReturnsAsync(new InstrumentoArchivisticoCicloContextRow { IdInstrumento = 10, IdTipoInstrumento = 3 });
         repository.Setup(x => x.ListCyclesAsync(3, "EMPRESA")).ReturnsAsync([]);
 
-        var response = await new InstrumentoArchivisticoCicloService(repository.Object)
+        var response = await CreateService(repository.Object)
             .ListCyclesAsync(10, "EMPRESA", "req-empty");
 
         Assert.True(response.success);
@@ -152,7 +152,7 @@ public sealed class InstrumentoArchivisticoCicloTests
         repository.Setup(x => x.GetInstrumentAsync(5, "EMPRESA"))
             .ThrowsAsync(new InvalidOperationException("SELECT password=secret C:\\private\\db.sql at Demo.Run()"));
 
-        var response = await new InstrumentoArchivisticoCicloService(repository.Object)
+        var response = await CreateService(repository.Object)
             .ListCyclesAsync(5, "EMPRESA", "req-500");
         var json = JsonSerializer.Serialize(response);
 
@@ -160,6 +160,24 @@ public sealed class InstrumentoArchivisticoCicloTests
         Assert.DoesNotContain("SELECT", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("secret", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("private", json, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Service_InstrumentoFueraDelScope_Retorna404AntesDeConsultarCiclos()
+    {
+        var cycles = new Mock<IInstrumentoArchivisticoCicloRepository>(MockBehavior.Strict);
+        var instruments = new Mock<IInstrumentoArchivisticoRepository>();
+        instruments.Setup(x => x.GetByIdAsync(5, "EMPRESA"))
+            .ReturnsAsync(new InstrumentoArchivisticoRow { IdInstrumento = 5, IdOrganigrama = 9 });
+        var scope = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        scope.Setup(x => x.ResolveAsync("EMPRESA"))
+            .ReturnsAsync(new InstrumentoArchivisticoScope(false, 7, "AREAS_AUTORIZADAS", [10]));
+
+        var response = await new InstrumentoArchivisticoCicloService(cycles.Object, instruments.Object, scope.Object)
+            .ListCyclesAsync(5, "EMPRESA", "req-hidden");
+
+        AssertError(response, InstrumentoArchivisticoErrorCatalog.NotFound, "not_found", "req-hidden", 404);
+        cycles.VerifyNoOtherCalls();
     }
 
     [Fact]
@@ -231,5 +249,22 @@ public sealed class InstrumentoArchivisticoCicloTests
         Assert.Equal(code, error.Code);
         Assert.Equal(error.Message, error.UserMessage);
         Assert.Equal(httpStatus, InstrumentoArchivisticoErrorResponseFactory.ResolveHttpStatus(code));
+    }
+
+    private static InstrumentoArchivisticoCicloService CreateService(
+        IInstrumentoArchivisticoCicloRepository repository)
+    {
+        var instruments = new Mock<IInstrumentoArchivisticoRepository>();
+        instruments.Setup(x => x.GetByIdAsync(It.IsAny<int>(), It.IsAny<string>()))
+            .ReturnsAsync((int id, string _) => new InstrumentoArchivisticoRow
+            {
+                IdInstrumento = id,
+                IdOrganigrama = 7,
+                EstadoInstrumento = 1
+            });
+        var scope = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        scope.Setup(x => x.ResolveAsync(It.IsAny<string>()))
+            .ReturnsAsync(new InstrumentoArchivisticoScope(true, null, "GLOBAL"));
+        return new InstrumentoArchivisticoCicloService(repository, instruments.Object, scope.Object);
     }
 }
