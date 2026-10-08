@@ -54,3 +54,24 @@ Antes de actualizar, el service carga el documento y valida que el contexto acti
 
 - La integración real contra MySQL depende de secretos locales y datos reproducibles; si no están disponibles, la prueba E2E debe quedar explícitamente bloqueada, no simulada como exitosa.
 - `CreatedBy`/`UpdatedBy` siguen visibles en el request durante la transición, pero son ignorados.
+
+## PR Composition Strategy
+
+Strategy: `multi_repo_compatible_sequence`
+
+Topology template: `dto-service-api-core`
+
+Final integration PR: `https://github.com/miguelurueta/DocuArchiCore/pull/660`
+
+Full reconstruct policy: `final_pr_only`
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO build and serialization contract pass |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.DTOs | Service build and focal lifecycle tests pass |
+| 3 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | Controller build and trusted-claim tests pass |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Services, DocuArchi.Api | Reconstructed solution build, 25 focal tests, documentation contract and OpenSpec validation pass |
+
+`MiApp.Models`, `MiApp.Repository`, `DocuArchiCore.Abstractions` and `DocuArchiCore.Web` have no functional diff in this change and must not receive empty PRs.
