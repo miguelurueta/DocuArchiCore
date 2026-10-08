@@ -13,7 +13,9 @@
 - `FullSaveEditorDocumentController` sólo validaba `defaulalias`; no obtenía `usuarioid`.
 - `ServiceFullSaveEditorDocument` copiaba `CreatedBy` y `UpdatedBy` del body.
 - `GuardaEditorDocumentRepository` actualiza siempre `TemplateId` y `TemplateVersion`; por ello el service debe hidratar los valores existentes antes de actualizar.
-- El repositorio existente por ID permite cargar auditoría y plantilla dentro de la misma transacción. No se requiere repositorio ni modelo nuevo.
+- El repositorio existente por ID permite cargar auditoría y plantilla dentro de la misma transacción. No se requiere un repositorio ni modelo nuevo.
+- La E2E real encontró que el SQL de escritura heredado referenciaba `DocumentId`, `TemplateId` y otros nombres PascalCase, mientras MySQL usa `document_id`, `template_id` y demás columnas `snake_case`; el error quedaba encapsulado como `GD_EDITOR_SAVE_FAILED`.
+- La API configura `PropertyNamingPolicy = null`; por tanto, los DTO/modelos del ciclo del editor requieren nombres JSON explícitos para mantener el contrato camelCase sin modificar `meta` ni `errors`.
 
 ## Decisions
 
@@ -50,9 +52,13 @@ Antes de actualizar, el service carga el documento y valida que el contexto acti
 - Agregar endpoints o repositorios paralelos: duplica la fuente de verdad.
 - Usar `COALESCE` en SQL: ocultaría solicitudes contradictorias y no valida propiedad del contexto.
 
+## Live E2E Result
+
+El 2026-10-08 se ejecutó el ciclo completo contra la API local compilada y MySQL real: resolve inicial, creación, resolve existente, actualización sin reenviar plantilla y recarga final. Se verificaron commit, persistencia física, rollback ante imagen inexistente, auditoría desde claims, rechazo de cambios inválidos, autenticación y limpieza de la fixture. Resultado: 1 E2E aprobada y 7/7 casos QA aprobados.
+
 ## Risks
 
-- La integración real contra MySQL depende de secretos locales y datos reproducibles; si no están disponibles, la prueba E2E debe quedar explícitamente bloqueada, no simulada como exitosa.
+- La repetición de la integración real contra MySQL depende de secretos locales y de una respuesta de radicado libre; si no están disponibles, la prueba debe quedar explícitamente bloqueada, no simulada como exitosa.
 - `CreatedBy`/`UpdatedBy` siguen visibles en el request durante la transición, pero son ignorados.
 
 ## PR Composition Strategy

@@ -26,12 +26,37 @@ public sealed class ServiceResolveEditorDocumentContractTests
             Html = "<p>x</p>"
         };
 
-        var json = JsonSerializer.Serialize(dto, new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        var json = JsonSerializer.Serialize(dto, new JsonSerializerOptions { PropertyNamingPolicy = null });
 
         Assert.Contains("\"documentId\":10", json, StringComparison.Ordinal);
         Assert.Contains("\"templateDefinitionId\":45", json, StringComparison.Ordinal);
         Assert.Contains("\"templateVersion\":3", json, StringComparison.Ordinal);
         Assert.DoesNotContain("TemplateVersion", json, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ContratoJson_FullSaveConservaCamelCaseConPoliticaApiReal()
+    {
+        var model = new RaEditorDocument
+        {
+            DocumentId = 10,
+            TemplateId = 45,
+            TemplateVersion = 3,
+            DocumentTitle = "Documento",
+            FormatCode = "html",
+            DocumentHtml = "<p>x</p>",
+            StatusCode = "saved",
+            CreatedBy = "42",
+            UpdatedBy = "42"
+        };
+
+        var json = JsonSerializer.Serialize(model, new JsonSerializerOptions { PropertyNamingPolicy = null });
+
+        Assert.Contains("\"documentId\":10", json, StringComparison.Ordinal);
+        Assert.Contains("\"templateId\":45", json, StringComparison.Ordinal);
+        Assert.Contains("\"templateVersion\":3", json, StringComparison.Ordinal);
+        Assert.Contains("\"createdBy\":\"42\"", json, StringComparison.Ordinal);
+        Assert.DoesNotContain("DocumentId", json, StringComparison.Ordinal);
     }
 
     [Fact]
