@@ -42,7 +42,10 @@ function extractPermissions(payload) {
 function hasClaim(payload, permissions, claim) {
   if (permissions.includes(claim)) return true;
   const direct = getByPath(payload, claim);
-  return direct === true || direct === 'true' || direct === claim;
+  if (direct == null || direct === false) return false;
+  if (typeof direct === 'string') return direct.trim().length > 0;
+  if (Array.isArray(direct)) return direct.length > 0;
+  return true;
 }
 
 function summarizeClaims(payload, claims) {
@@ -115,7 +118,10 @@ function sanitizeInstrumentData(data) {
     const allowed = [
       'idInstrumento', 'nombreInstrumento', 'idTipoInstrumento',
       'tipoInstrumento', 'idOrganigrama', 'activo', 'scopeEfectivo',
-      'descripcion'
+      'descripcion', 'mode', 'contextCode', 'entityId', 'documentId',
+      'templateDefinitionId', 'templateId', 'templateVersion', 'templateCode',
+      'documentTitle', 'formatCode', 'statusCode', 'createdBy', 'updatedBy',
+      'createdAt', 'updatedAt', 'images'
     ];
     return Object.fromEntries(allowed.filter((key) => Object.prototype.hasOwnProperty.call(item, key)).map((key) => [key, item[key]]));
   };

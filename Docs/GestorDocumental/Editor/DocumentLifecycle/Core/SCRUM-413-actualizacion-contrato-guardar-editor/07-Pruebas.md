@@ -9,7 +9,8 @@
 | Servicio resolve | Contratos `initial`/`existing` y rechazo de pareja parcial | Aprobado |
 | Contrato JSON | `documentId`, `templateDefinitionId` y `templateVersion` en camelCase | Aprobado |
 | Documentación | Inventario requerido, Mermaid y referencias estructurales al código | Aprobado |
-| E2E declarado | Cinco pasos y sustitución tipada de valores numéricos | Dry-run aprobado; ejecución live bloqueada por ambiente |
+| E2E real API/MySQL | Resolve, create, reload, update, reload; commit/rollback y limpieza | Aprobado: 1/1 |
+| QA funcional real | Errores, pertenencia, plantilla, auditoría, autenticación y recarga | Aprobado: 7/7 |
 
 Comando focal ejecutado:
 
@@ -17,7 +18,7 @@ Comando focal ejecutado:
 dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~Scrum413DocumentationContractTests|FullyQualifiedName~EditorDocumentErrorResponseFactoryTests|FullyQualifiedName~FullSaveEditorDocumentControllerTests|FullyQualifiedName~ServiceFullSaveEditorDocumentTests|FullyQualifiedName~ResolveEditorDocumentControllerTests|FullyQualifiedName~ServiceResolveEditorDocumentContractTests" --logger "console;verbosity=minimal"
 ```
 
-Resultado obtenido: 25 pruebas aprobadas, 0 fallidas.
+Resultado obtenido: 26 pruebas aprobadas, 0 fallidas.
 
 Build ejecutado:
 
@@ -33,23 +34,29 @@ Pruebas Node focales:
 node --test test/scenarioRunner.test.js test/scenarioSchema.test.js
 ```
 
-Resultado obtenido: 11 pruebas aprobadas, 0 fallidas. La suite Node completa no puede considerarse aprobada: siete escenarios live de otros tickets requieren variables y credenciales que no existen en este workspace.
+Resultado obtenido: 12 pruebas aprobadas, 0 fallidas. La suite Node completa no puede considerarse aprobada: siete escenarios live de otros tickets requieren variables y credenciales que no existen en este workspace.
 
-## E2E real
+## E2E real ejecutada
 
 - Runner: `Tools/e2e-agent/`.
 - Escenario: `Tools/e2e-agent/scenarios/scrum-413-editor-document-lifecycle.scenario.json`.
 - Recorrido: resolve inicial, creación, resolve existente, actualización sin plantilla y recarga.
-- Datos requeridos: URL del backend, token con `defaulalias` y `usuarioid`, `idTareaWf`, `contextCode` y `entityId` exclusivos de prueba.
-- Resultado esperado: la identidad de plantilla resuelta se conserva durante creación y actualización, y el actor proviene del JWT.
-- Resultado obtenido: definición y dry-run válidos; no se ejecutaron peticiones HTTP ni escrituras reales.
-- Bloqueo verificable: no existe `Tools/e2e-agent/config.local.json`, el perfil `editorDocumentLifecycle` ni sus defaults en el workspace aislado.
-- Cobertura alternativa: pruebas de controller, servicio, contrato JSON, transacción simulada y esquema del escenario.
+- Datos usados: API aislada local, autenticación real, claims `defaulalias`/`usuarioid`, una respuesta de radicado libre descubierta en MySQL y plantilla publicada resuelta por la API. Los secretos no se guardan en la evidencia.
+- Recorrido aprobado: los cinco pasos respondieron HTTP 200 y conservaron `documentId=2`, `templateId=1`, `templateVersion=1` durante la corrida.
+- Persistencia: create y update confirmados, un contexto activo, cero enlaces de imagen y actor de creación/actualización tomado del claim (`141`).
+- Rollback: verificado ante un `imageUid` inexistente; el estado físico antes y después fue idéntico.
+- Limpieza: completada con cero filas residuales de la fixture.
 
-Comando pendiente para un ambiente autorizado:
+Comando reproducible en un ambiente autorizado:
 
 ```powershell
-npm.cmd --prefix Tools/e2e-agent run scenario:run -- --scenario scrum-413-editor-document-lifecycle --config config.local.json --allow-mutations
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum413-real.ps1 -Port 5013 -ConfigPath Tools/e2e-agent/config.local.json -EnvFile Tools/e2e-agent/.env
 ```
 
-Esta limitación impide afirmar que la E2E contra API y MySQL pasó; no invalida los resultados unitarios, contractuales ni de build indicados arriba.
+Salida de transacción:
+
+```json
+{"status":"committed","createCommitted":true,"updateCommitted":true,"rollbackVerified":true,"documentId":2,"contextCode":"RAD_GESTION_RESPUESTA","entityId":672,"templateId":1,"templateVersion":1,"createdBy":"141","updatedBy":"141","statusCode":"saved","activeContextRows":1,"activeImageLinks":0}
+```
+
+Matriz QA: `partial-template-pair` 400, `document-context-mismatch` 409, `template-change-forbidden` 409, `image-sync-rollback` 500, `untrusted-audit-fields-ignored` 200, `final-resolve-reload` 200 y `authentication-required` 401; 7/7 aprobados. Los artefactos locales se generan en `Tools/e2e-agent/reports/scrum-413-editor-document-lifecycle-live/`.

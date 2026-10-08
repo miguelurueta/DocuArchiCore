@@ -21,7 +21,7 @@
 - [x] 3.5 Reject document/context mismatch and unauthorized template changes before writing.
 - [x] 3.6 Add sanitized editor document error catalog and requestId metadata.
 - [x] 3.7 Propagate cancellation from controllers into modified services.
-- [x] 3.8 Confirm no DI, repository or model change is necessary.
+- [x] 3.8 Correct the existing editor repository/model mappings to the real `snake_case` MySQL columns found by the live E2E.
 
 ## 4. Tests
 
@@ -30,7 +30,8 @@
 - [x] 4.3 Add resolve service tests for initial/existing template metadata and partial-pair rejection.
 - [x] 4.4 Add camelCase serialization contract coverage.
 - [x] 4.5 Execute the complete build and focal test suite.
-- [x] 4.6 Execute or explicitly document the real database E2E save/reload limitation.
+- [x] 4.6 Execute the real API/MySQL E2E for resolve, create, reload, update and final reload.
+- [x] 4.7 Verify commit, physical persistence, rollback, trusted audit fields, authentication and fixture cleanup; emit transaction and QA evidence.
 
 ## 5. Documentation
 

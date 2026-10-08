@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { validateScenario } = require('../src/scenarioSchema');
-const { applyTemplates, buildScenarioDryRun, runScenario } = require('../src/scenarioRunner');
+const { applyTemplates, buildScenarioDryRun, runScenario, summarizeClaims } = require('../src/scenarioRunner');
 const { runScenarioLoad, scenarioItems } = require('../src/scenarioLoadRunner');
 
 function jwt(payload) {
@@ -41,6 +41,16 @@ function config() {
     flow: { allowDestructiveMethods: false }
   };
 }
+
+test('scenario recognizes value-bearing JWT claims as present', () => {
+  const claims = summarizeClaims(
+    { defaulalias: 'DA', usuarioid: '42', empty: '', disabled: false },
+    { required: ['defaulalias', 'usuarioid'], forbidden: ['empty', 'disabled'] }
+  );
+  assert.equal(claims.preconditionsMet, true);
+  assert.deepEqual(claims.required, { defaulalias: true, usuarioid: true });
+  assert.deepEqual(claims.forbidden, { empty: false, disabled: false });
+});
 
 test('exact template placeholders preserve numeric and null JSON types', () => {
   const rendered = applyTemplates(

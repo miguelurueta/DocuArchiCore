@@ -9,7 +9,8 @@ El contrato actual del editor no permite completar con seguridad el ciclo `resol
 - Obtener el actor de auditoría exclusivamente del claim JWT `usuarioid`; `defaulalias` conserva únicamente su responsabilidad de seleccionar empresa/base.
 - Preservar `CreatedBy`, `TemplateId` y `TemplateVersion` en actualizaciones; rechazar cambios de plantilla no autorizados y documentos ajenos al contexto.
 - Estandarizar errores con `Code`, `UserMessage`, `requestId` y estado HTTP funcional, sin propagar excepciones crudas.
-- Agregar pruebas de controller, service y serialización para los contratos corregidos y documentar la integración frontend.
+- Agregar pruebas de controller, service y serialización para los contratos corregidos, más una E2E real API/MySQL con salida de transacción y matriz QA.
+- Corregir los mapeos heredados PascalCase de persistencia al esquema físico `snake_case` verificado en MySQL.
 
 ## Capabilities
 
@@ -24,7 +25,8 @@ El contrato actual del editor no permite completar con seguridad el ciclo `resol
 - `DocuArchi.Api`: controllers existentes de resolve y full-save.
 - `MiApp.DTOs`: DTOs existentes de respuesta resolve y request full-save.
 - `MiApp.Services`: servicios existentes y catálogo de errores del ciclo del documento.
-- `DocuArchiCore`: pruebas y documentación técnica.
-- `MiApp.Repository` y `MiApp.Models`: revisados; no requieren cambios de código.
+- `DocuArchiCore`: pruebas E2E reales, contrato de documentación y documentación técnica.
+- `MiApp.Repository`: SQL de documento, contexto e imágenes alineado con las columnas físicas.
+- `MiApp.Models`: atributos de columnas del editor alineados con las columnas físicas y nombres JSON explícitos para la respuesta full-save.
 - Reglas: `openspec/context/OPSXJ_BACKEND_RULES.md`.
 - Contexto multi-repo: `openspec/context/multi-repo-context.md`.
