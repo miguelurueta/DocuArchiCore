@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-413`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | controllers resolve/full-save actualizados | done | https://github.com/miguelurueta/DocuArchi.Api/pull/235 | pending | merged |
-| DocuArchiCore | yes | implementation_required | pruebas E2E reales, documentación y coordinación | done | https://github.com/miguelurueta/DocuArchiCore/pull/663 | pending | merged |
+| DocuArchi.Api | yes | implementation_required | controllers resolve/full-save actualizados | done | https://github.com/miguelurueta/DocuArchi.Api/pull/235 | done | archived |
+| DocuArchiCore | yes | implementation_required | pruebas E2E reales, documentación y coordinación | done | https://github.com/miguelurueta/DocuArchiCore/pull/663 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato resolve/full-save y JSON camelCase | done | https://github.com/miguelurueta/MiApp.DTOs/pull/183 | pending | merged |
-| MiApp.Services | yes | implementation_required | ciclo resolve/full-save y errores seguros actualizados | done | https://github.com/miguelurueta/MiApp.Services/pull/303 | pending | merged |
-| MiApp.Repository | yes | implementation_required | SQL alineado al esquema físico y rollback verificado | done | https://github.com/miguelurueta/MiApp.Repository/pull/195 | pending | merged |
-| MiApp.Models | yes | implementation_required | mapeos físicos y contrato JSON del documento | done | https://github.com/miguelurueta/MiApp.Models/pull/128 | pending | merged |
+| MiApp.DTOs | yes | implementation_required | contrato resolve/full-save y JSON camelCase | done | https://github.com/miguelurueta/MiApp.DTOs/pull/183 | done | archived |
+| MiApp.Services | yes | implementation_required | ciclo resolve/full-save y errores seguros actualizados | done | https://github.com/miguelurueta/MiApp.Services/pull/303 | done | archived |
+| MiApp.Repository | yes | implementation_required | SQL alineado al esquema físico y rollback verificado | done | https://github.com/miguelurueta/MiApp.Repository/pull/195 | done | archived |
+| MiApp.Models | yes | implementation_required | mapeos físicos y contrato JSON del documento | done | https://github.com/miguelurueta/MiApp.Models/pull/128 | done | archived |
 
 ## Operating Rule
 
