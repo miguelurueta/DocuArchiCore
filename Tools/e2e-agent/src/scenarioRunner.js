@@ -5,6 +5,11 @@ const { mask } = require('./masking');
 
 function applyTemplates(value, context) {
   if (typeof value === 'string') {
+    const exact = value.match(/^\{\{\s*([^}]+?)\s*\}\}$/);
+    if (exact) {
+      const resolved = getByPath(context, exact[1].trim());
+      if (resolved != null) return resolved;
+    }
     return value.replace(/\{\{([^}]+)\}\}/g, (_, key) => {
       const resolved = getByPath(context, String(key).trim());
       return resolved == null ? `{{${key}}}` : String(resolved);

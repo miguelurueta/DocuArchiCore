@@ -1,5 +1,7 @@
 # SCRUM-154 — Implementación Detallada: Resolve Editor Document
 
+> Vigencia: este documento conserva el diseño original de SCRUM-154. El contrato conjunto actualizado por SCRUM-413 —incluidos `TemplateDefinitionId` y `TemplateVersion` anulables, códigos de error y firmas actuales— está en [SCRUM-413: ciclo resolve/full-save](DocumentLifecycle/Core/SCRUM-413-actualizacion-contrato-guardar-editor/01-Resumen.md).
+
 ## Resumen
 
 Se implementó un endpoint único `GET /api/gestor-documental/editor/document/resolve` que resuelve:

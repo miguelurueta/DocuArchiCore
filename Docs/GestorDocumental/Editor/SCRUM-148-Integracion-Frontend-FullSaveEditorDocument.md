@@ -1,46 +1,56 @@
-# SCRUM-148 — Integración Frontend: Full Save Editor Document (Catálogo)
+# SCRUM-148 — Integración Frontend: Full Save Editor Document
 
-## Endpoint
+> Contrato vigente actualizado por SCRUM-413. Los endpoints son existentes; no se creó una API nueva.
 
-- Método: `POST`
-- Ruta: `/api/gestor-documental/editor/document/full-save`
-- Claim requerido: `defaulalias` (string)
+## Endpoints
 
-## Objetivo
+- `GET /api/gestor-documental/editor/document/resolve`
+- `POST /api/gestor-documental/editor/document/full-save`
 
-Ejecutar un guardado completo atómico que persiste:
+Ambos requieren JWT. `resolve` utiliza `defaulalias`; `full-save` valida independientemente `defaulalias` y `usuarioid`.
 
-- documento HTML (`ra_editor_documents`)
-- relación documento ↔ contexto usando catálogo (`ra_editor_context_definitions` → `ra_editor_document_context`)
-- sincronización de imágenes (`ra_editor_document_image_links`)
+## Ciclo frontend
 
-## Request (body)
+1. Invocar `resolve` con `contextCode` y `entityId`.
+2. Conservar `documentId`, `templateDefinitionId` y `templateVersion` recibidos.
+3. Enviar el contenido a `full-save`.
+4. Repetir `resolve` para recargar el documento persistido.
+
+`templateDefinitionId` y `templateVersion` son una pareja: ambos son positivos o ambos son `null`. El frontend no debe asumir `0` ni una versión `1`.
+
+## Request de full-save
 
 ```json
 {
-  "documentId": null,
-  "templateId": 1,
-  "templateVersion": 1,
+  "documentId": 123,
+  "templateId": 45,
+  "templateVersion": 3,
   "documentTitle": "Respuesta",
   "documentHtml": "<p>...</p>",
   "statusCode": "saved",
-  "createdBy": "usuario",
-  "updatedBy": "usuario",
   "contextCode": "RAD_GESTION_RESPUESTA",
   "entityId": 911,
   "imageUids": ["img-uid-1", "img-uid-2"]
 }
 ```
 
+`createdBy` y `updatedBy` permanecen aceptados por compatibilidad con clientes antiguos, pero se ignoran. El actor de auditoría se obtiene exclusivamente del claim JWT `usuarioid`.
+
+En una actualización:
+
+- si se omiten ambos campos de plantilla, el backend conserva la plantilla persistida;
+- si se envía una plantilla diferente, responde `GD_EDITOR_TEMPLATE_CHANGE_FORBIDDEN`;
+- si `documentId` pertenece a otro contexto, responde `GD_EDITOR_DOCUMENT_CONTEXT_MISMATCH`.
+
 ## Respuesta
 
-Wrapper: `AppResponses<RaEditorDocument?>`
+Wrapper: `AppResponses<RaEditorDocument?>`.
 
-- `success=true` → guardado completo OK (documento persistido)
-- `success=false` → fallo y rollback (sin persistencia parcial)
+- Éxito: `success=true` y `data.documentId > 0`.
+- Falla: `success=false`, error sanitizado y rollback completo.
+- `meta.Status`, `meta.RequestId`, `errors[].Code` y `errors[].Field` conservan el casing real del contrato.
 
-## Notas
+## Referencia detallada
 
-- `ContextCode` debe existir y estar activo en el catálogo.
-- `imageUids` puede ir vacío (en ese caso, se limpian relaciones previas según la lógica del sincronizador).
+La trazabilidad de clases, firmas, DTOs, errores y pruebas está en `DocumentLifecycle/Core/SCRUM-413-actualizacion-contrato-guardar-editor/`.
 
