@@ -29,6 +29,9 @@
         ▼
 [7] Front arma request de Full Save
         │
+        ├── documentId              ← null en creación; ID de resolve en actualización
+        ├── templateId              ← templateDefinitionId entregado por resolve
+        ├── templateVersion         ← versión entregada por resolve
         ├── documentHtml
         ├── documentTitle
         ├── statusCode
@@ -40,10 +43,17 @@
         ▼
 [8] Front → POST /api/gestor-documental/editor/document/full-save
         │
-        │   Ticket 9 (actualizado)
+        │   Valida JWT: defaulalias + usuarioid
+        │   createdBy/updatedBy del body se ignoran
         │   API orquestadora Full Save atómico
         ▼
 [9] Backend inicia transacción (una sola `conn` + `trans`)
+        │
+        ├── [9.0] Validar contexto, pertenencia y plantilla
+        │         ├── update: carga documento por ID dentro de la transacción
+        │         ├── exige que documentId pertenezca a contextCode + entityId
+        │         ├── conserva CreatedBy y la plantilla si fue omitida
+        │         └── rechaza una plantilla diferente antes de escribir
         │
         ├── [9.1] Guardar HTML del documento (repo puro)
         │         │
@@ -100,7 +110,7 @@
 [10] COMMIT
         │
         ▼
-[11] Backend responde OK + `documentId`
+[11] Backend responde OK + `documentId` positivo y auditoría del actor JWT
         │
         ▼
 [12] Reingreso posterior del usuario (otro día / otra sesión)
@@ -112,18 +122,17 @@
         └── entityId = tomado del proceso de negocio
         │
         ▼
-[14] Front → GET /api/gestor-documental/editor/document/by-context?contextCode=RAD_GESTION_RESPUESTA&entityId=911
+[14] Front → GET /api/gestor-documental/editor/document/resolve?contextCode=RAD_GESTION_RESPUESTA&entityId=911&prefer=existing
         │
-        │   Ticket 10 (actualizado)
         │   API + Service + Repository:
-        │   Obtener documento por contexto (catálogo)
+        │   Resolver documento y metadatos de plantilla por contexto
         ▼
 [15] Backend resuelve (solo lectura)
         │
         ├── normaliza `contextCode` (Trim + Upper)
         ├── `context_definition_id` desde `ra_editor_context_definitions` (activo)
         ├── `document_id` desde `ra_editor_document_context` (is_active=1)
-        │     └── si múltiples activos: tomar más reciente (ORDER BY created_at/context_id DESC LIMIT 1)
+        │     └── si múltiples activos: error funcional; no elegir uno arbitrariamente
         ├── documento desde `ra_editor_documents`
         └── imágenes activas desde links + imágenes (DeletedAt IS NULL, sin bytes)
         │
@@ -134,6 +143,8 @@
 [16] Backend retorna
         │
         ├── HTML persistido
+        ├── documentId
+        ├── templateDefinitionId + templateVersion persistidos
         ├── metadatos del documento
         ├── contexto asociado (incluye ContextCode + EntityId + ContextDefinitionId)
         └── imágenes activas (sin `image_bytes`)
