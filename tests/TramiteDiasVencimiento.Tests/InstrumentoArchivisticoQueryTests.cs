@@ -430,7 +430,7 @@ public sealed class InstrumentoArchivisticoQueryTests
     }
 
     [Fact]
-    public async Task Repository_SubSeries_UsaRelacionCompletaYOrdenEstable()
+    public async Task Repository_SubSeries_UsaRelacionCompletaYOrdenPorNombre()
     {
         QueryOptions? captured = null;
         var engine = new Mock<IDapperCrudEngine>();
@@ -444,7 +444,8 @@ public sealed class InstrumentoArchivisticoQueryTests
         Assert.Equal("DA", captured.DefaultAlias);
         Assert.Equal(10, captured.Filters["Ra_registro_instrumento_archivistico_id_instrumento"]);
         Assert.Equal(20, captured.Filters["Series_Documentales_Id_Series"]);
-        Assert.Equal(["Consecutivo_Subserie", "Id_SubSeries"], captured.OrderByFields.Select(x => x.Column));
+        Assert.Equal(["Nombre_Subserie", "Id_SubSeries"], captured.OrderByFields.Select(x => x.Column));
+        Assert.All(captured.OrderByFields, field => Assert.Equal("ASC", field.Direction));
     }
 
     [Fact]

@@ -39,6 +39,11 @@ La API MUST responder errores `AppResponses` con `Code`, `UserMessage`, `Field`,
 ### Requirement: RQ-04 Mapeo público
 El catálogo MUST usar `Id_SubSeries`, `Codigo_Arbitrario` o `Consecutivo_Subserie` como fallback, y MUST determinar `seleccionable` con estado activo y público.
 
+#### Scenario: Orden por nombre
+- **WHEN** el repositorio lista las subseries válidas para una serie y un instrumento
+- **THEN** las ordena por `Nombre_Subserie` ascendente
+- **AND** usa `Id_SubSeries` ascendente como desempate estable
+
 #### Scenario: Código y estado
 - **WHEN** `Codigo_Arbitrario` tiene valor
 - **THEN** se usa como `codigoSubSerie`

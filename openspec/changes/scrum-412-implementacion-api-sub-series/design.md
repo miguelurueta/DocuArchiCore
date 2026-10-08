@@ -21,6 +21,8 @@ El servicio resolverá scope y visibilidad del instrumento. El repositorio valid
 ### D-03 Código y estado
 El legacy distingue `Estado_SubSerie` (activación) de `Estado_Publico_Sub_Serie` (publicación). `codigoSubSerie` usa `Codigo_Arbitrario` no vacío y `Consecutivo_Subserie` como fallback. `seleccionable` requiere ambos estados en 1; los no seleccionables pueden listarse para conservar trazabilidad.
 
+La lista de subseries se ordena por `Nombre_Subserie ASC` y usa `Id_SubSeries ASC` como desempate estable.
+
 ### D-04 Responsable inequívoco
 El esquema actual de `expediente_archivo` conserva nombre e identificación, no ID. `GetForEditAsync` consultará `remit_dest_interno` por `IDENTIFICACION` y `Estado_Usuario=1`, límite 2. Solo una coincidencia asigna ID; cero o varias dejan null. `DefaultAlias` delimita tenant.
 

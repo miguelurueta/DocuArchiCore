@@ -1,4 +1,4 @@
-# Pruebas
+# Pruebas funcionales existentes
 
 Cobertura automatizada:
 
@@ -10,5 +10,5 @@ Cobertura automatizada:
 - ciclos y retención fuera de alcance;
 - errores sanitizados y DI existente.
 
-Build de API: 0 errores. Pruebas focales ejecutadas en .NET 10; los avisos NU1900 corresponden a la consulta de vulnerabilidades de NuGet sin red y no a fallas de compilación.
+La ejecución histórica del cambio obtuvo build de API con 0 errores y 54 pruebas focales correctas. Esa evidencia no se reutiliza como prueba de esta revisión documental; el resultado vigente de la prueba de documentación se registra en [07-Pruebas.md](07-Pruebas.md).
 
