@@ -41,5 +41,5 @@
 ## 6. Review and delivery
 
 - [x] 6.1 Run backend architecture review and record commit-bound evidence.
-- [ ] 6.2 Commit and publish only the repositories with functional diffs. <!-- opsxj:post-publish -->
+- [x] 6.2 Commit and publish only the repositories with functional diffs. Published manually after OPSXJ stopped before push because Jira credentials were unavailable. <!-- opsxj:post-publish -->
 - [ ] 6.3 Run `opsxj:orchestrate:publish`, verify CI/PRs and report residual risks. <!-- opsxj:post-publish -->

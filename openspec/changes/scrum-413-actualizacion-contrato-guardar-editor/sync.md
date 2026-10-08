@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-413`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | controllers resolve/full-save actualizados | done | https://github.com/miguelurueta/DocuArchi.Api/pull/235 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | pruebas, E2E declarado, documentación y coordinación | done | https://github.com/miguelurueta/DocuArchiCore/pull/660 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contrato resolve/full-save actualizado | done | https://github.com/miguelurueta/MiApp.DTOs/pull/182 | pending | in_review |
+| MiApp.Services | yes | implementation_required | ciclo resolve/full-save y errores seguros actualizados | done | https://github.com/miguelurueta/MiApp.Services/pull/303 | pending | in_review |
 | MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
