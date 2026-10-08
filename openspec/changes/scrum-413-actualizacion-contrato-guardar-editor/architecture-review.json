@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-413-actualizacion-contrato-guardar-editor",
+  "issueKey": "SCRUM-413",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-08T12:24:32Z",
+  "reviewedBy": "Codex",
+  "commitSha": "9dc515d095f8caed9886e209932313f991d5a08e",
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "DocuArchi.Api",
+      "commitSha": "49f35c8befae21fd2a351abcc47d4b5f6f769123"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "commitSha": "e77af20dec1522ff2d57575cf92e12b6812dce9e"
+    },
+    {
+      "name": "MiApp.Services",
+      "commitSha": "5b88373a77f6d1b6bfdbead64a2ca92828ddf43e"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "blocking": false,
+      "message": "La E2E live requiere configuración, credenciales y una entidad exclusiva de un ambiente autorizado; el escenario fue validado mediante esquema, pruebas del runner y dry-run local, sin afirmar tráfico HTTP real."
+    },
+    {
+      "severity": "minor",
+      "blocking": false,
+      "message": "El build multi-repo conserva advertencias preexistentes, incluidas NU1510 y NU1903 para Microsoft.OpenApi 2.3.0; la actualización de dependencias queda fuera del alcance funcional de SCRUM-413."
+    },
+    {
+      "severity": "minor",
+      "blocking": false,
+      "message": "El full-save registra etapa y correlación, pero no agrega métricas de duración por fase; es una mejora de observabilidad posterior y no altera el contrato corregido."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "scenario": "Tools/e2e-agent/scenarios/scrum-413-editor-document-lifecycle.scenario.json",
+    "status": "blocked_environment",
+    "dryRun": "passed",
+    "runnerTests": "11 passed, 0 failed",
+    "reason": "Tools/e2e-agent/config.local.json, profile editorDocumentLifecycle and authorized test entity defaults are unavailable in the isolated workspace"
+  },
+  "evidence": {
+    "build": "dotnet build DocuArchiCore.sln --no-restore: 0 errors, 180 warnings",
+    "focusedTests": "25 passed, 0 failed",
+    "diagramContract": "passed within Scrum413DocumentationContractTests",
+    "openSpecValidation": "npx openspec validate scrum-413-actualizacion-contrato-guardar-editor --strict: valid",
+    "diffCheck": "passed; only line-ending conversion notices"
+  }
+}
