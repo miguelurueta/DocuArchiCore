@@ -45,6 +45,13 @@ implementación:
 11. La transición gestionada es `Normal`: cierra el estado activo, crea una sucesora
     dirigida al destino calculado y actualiza el estado de Radicación de `0` a `2` en la
     misma transacción atómica.
+12. La fuente autoritativa del responsable interno en el modelo moderno es
+    `Remit_Dest_Interno_id_Remit_Dest_Int`; no se debe interpretar
+    `Destinatario_Externo_id_Dest_Ext` como usuario de Gestión porque el registro moderno
+    guarda allí el remitente/tercero externo.
+13. La relación autoritativa con Workflow es
+    `remit_dest_interno.Relacion_Workflow -> usuario_workflow.idU_suario`. No utilizar
+    `usuario_workflow.Relacion_Gestion` para elegir el destinatario de esta operación.
 
 ## CONTEXTO ACTUAL
 
@@ -183,6 +190,24 @@ La evidencia debe interpretarse así:
 - Al completar, el legado actualiza el registro de
   `ra_rad_estados_modulo_radicacion` a estado `2`.
 
+La lectura legacy de `Destinatario_Externo_id_Dest_Ext` es evidencia histórica, no el
+contrato que debe copiarse al modelo moderno. En la radicación entrante moderna:
+
+```text
+request.Remitente.id_Dest_Ext
+  -> Destinatario_Externo_id_Dest_Ext
+  -> remitente/tercero externo
+
+request.Destinatario.id_Remit_Dest_Int
+  -> Remit_Dest_Interno_id_Remit_Dest_Int
+  -> responsable interno del trámite
+```
+
+Por tanto, la implementación nueva debe preservar la intención funcional del legado
+—enviar al responsable interno configurado en el radicado—, pero debe resolverla con
+la semántica persistida actualmente y no copiando literalmente el nombre de columna
+utilizado por la función VB.
+
 No portar SQL concatenado, `Session`, WebForms, clases VB, scripts dinámicos ni manejo
 de conexión del legado.
 
@@ -226,7 +251,7 @@ IdActividadOrigen
 Contexto de flujo efectivo, si existe
 IdRespuesta
 IdPlantilla
-IdUsuarioGestionDestino
+IdResponsableInternoDestino
 IdUsuarioWorkflowDestino
 IdGrupoWorkflowDestino
 IdActividadDestino
@@ -254,8 +279,10 @@ validar contexto y alias confiables
   -> validar pertenencia y correspondencia respuesta-radicado-tarea
   -> validar respuesta completa y confirmada
   -> comprobar cero aprobaciones pendientes
-  -> leer Destinatario_Externo_id_Dest_Ext de la fila concreta de plantilla
-  -> resolver exactamente un usuario Workflow con Relacion_Gestion
+  -> leer Remit_Dest_Interno_id_Remit_Dest_Int de la fila concreta de plantilla
+  -> cargar exactamente un remit_dest_interno por id_Remit_Dest_Int
+  -> exigir Relacion_Workflow positiva
+  -> cargar exactamente un usuario_workflow por idU_suario = Relacion_Workflow
   -> exigir usuario Workflow destino activo
   -> exigir grupo Workflow destino válido
   -> resolver exactamente una actividad destino válida para la ruta efectiva
@@ -304,16 +331,47 @@ La fuente funcional de `Enviar a gestión` es:
 registro de Radicación
   -> nombre/id de plantilla autorizada
   -> fila concreta del radicado en la plantilla
-  -> Destinatario_Externo_id_Dest_Ext
-  -> usuario_workflow.Relacion_Gestion
+  -> Remit_Dest_Interno_id_Remit_Dest_Int
+  -> remit_dest_interno.id_Remit_Dest_Int
+  -> remit_dest_interno.Relacion_Workflow
+  -> usuario_workflow.idU_suario
   -> usuario Workflow activo
   -> grupo Workflow
   -> actividad destino compatible con la ruta efectiva
 ```
 
-No reutilizar `WorkflowVirtualDestinationRepository.ResponsibleUser` suponiendo
-equivalencia: actualmente esa modalidad consulta otro campo. Puede extraerse
-infraestructura común solamente si se conserva la semántica de cada política.
+`WorkflowVirtualDestinationRepository.ResponsibleUser` ya contiene esta cadena base y
+puede servir como evidencia o infraestructura reutilizable. No debe consumirse
+ciegamente: el resolvedor gestionado debe añadir las garantías que exige esta política,
+incluidas unicidad en cada salto, usuario Workflow activo, respuesta obligatoria,
+aprobaciones, compatibilidad con la ruta efectiva y revalidación durante la ejecución.
+
+Consulta conceptual de la relación de destino:
+
+```sql
+SELECT uw.idU_suario,
+       uw.Nombre_Usuario,
+       uw.ESTADO_USUARIO,
+       uw.Grupos_Workflow_Id_Grupo
+FROM remit_dest_interno rdi
+INNER JOIN usuario_workflow uw
+        ON uw.idU_suario = rdi.Relacion_Workflow
+WHERE rdi.id_Remit_Dest_Int = @IdResponsableInterno;
+```
+
+La consulta real debe implementarse mediante los repositorios y el motor de acceso a
+datos existentes, con parámetros, aliases confiables y límite defensivo de dos filas;
+este SQL es únicamente una descripción del vínculo. Cero filas, más de una fila,
+`Relacion_Workflow` nula/no positiva, usuario inactivo o grupo ausente hacen que el
+destino gestionado no esté disponible.
+
+No utilizar como destino:
+
+- `Destinatario_Externo_id_Dest_Ext`, porque representa al remitente/tercero externo en
+  el registro moderno.
+- `usuario_workflow.Relacion_Gestion`, porque esa relación se usa actualmente para
+  resolver identidad Gestión–Workflow del actor autenticado, no como fuente
+  autoritativa del responsable interno seleccionado en el radicado.
 
 La etiqueta enviada al frontend puede contener el nombre visible del usuario y la
 actividad/área, siguiendo las reglas de privacidad existentes. No incluir IDs internos,
@@ -563,10 +621,16 @@ enumerar tareas o destinos.
 6. Rechazo por respuesta sin confirmar o incompleta.
 7. Rechazo por aprobación pendiente.
 8. Rechazo por plantilla ausente o nombre dinámico no permitido.
-9. Lectura exacta de `Destinatario_Externo_id_Dest_Ext`.
-10. Rechazo por usuario Workflow destino inexistente, duplicado o inactivo.
-11. Rechazo por grupo o actividad destino ausente/ambigua/incompatible con la ruta.
-12. Éxito con etiqueta segura y sin IDs de destino en el DTO público.
+9. Lectura exacta de `Remit_Dest_Interno_id_Remit_Dest_Int` desde la fila del radicado.
+10. Verificación de que `Destinatario_Externo_id_Dest_Ext` no se usa para determinar el
+    usuario Workflow destino.
+11. Rechazo por responsable interno inexistente o duplicado.
+12. Rechazo por `remit_dest_interno.Relacion_Workflow` ausente, cero o inválida.
+13. Rechazo por usuario Workflow destino inexistente, duplicado o inactivo.
+14. Verificación de la relación exacta
+    `remit_dest_interno.Relacion_Workflow -> usuario_workflow.idU_suario`.
+15. Rechazo por grupo o actividad destino ausente/ambigua/incompatible con la ruta.
+16. Éxito con etiqueta segura y sin IDs de destino en el DTO público.
 
 ### Token
 
