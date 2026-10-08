@@ -12,7 +12,7 @@ namespace TramiteDiasVencimiento.Tests;
 public sealed class ResolveEditorDocumentControllerTests
 {
     [Fact]
-    public async Task Resolve_CuandoClaimInvalido_RetornaBadRequest()
+    public async Task Resolve_CuandoClaimInvalido_RetornaUnauthorized()
     {
         var claimValidation = new Mock<IClaimValidationService>();
         claimValidation.Setup(c => c.ValidateClaim<string>("defaulalias"))
@@ -28,7 +28,7 @@ public sealed class ResolveEditorDocumentControllerTests
 
         var action = await controller.Resolve("RAD", 1, 0, null, null, null);
 
-        Assert.IsType<BadRequestObjectResult>(action.Result);
+        Assert.IsType<UnauthorizedObjectResult>(action.Result);
         service.VerifyNoOtherCalls();
     }
 
@@ -72,23 +72,19 @@ public sealed class ResolveEditorDocumentControllerTests
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "db1", Response = null });
 
         var service = new Mock<IServiceResolveEditorDocument>();
-        service.Setup(s => s.ResolveAsync(0, "RAD", 911, null, null, null, "db1"))
-            .ReturnsAsync(new AppResponses<EditorResolveDocumentResponseDto?>
-            {
-                success = false,
-                message = "Conflict",
-                data = null,
-                errors =
-                [
-                    new MiApp.DTOs.DTOs.Errors.AppError { Type = "Conflict", Field = "contextCode", Message = "Multiple docs" }
-                ]
-            });
+        service.Setup(s => s.ResolveAsync(
+                0, "RAD", 911, null, null, null, "db1",
+                It.IsAny<string?>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(EditorDocumentErrorResponseFactory.Build<EditorResolveDocumentResponseDto?>(
+                EditorDocumentErrorCatalog.MultipleDocuments,
+                "req-1"));
 
         var controller = new ResolveEditorDocumentController(claimValidation.Object, service.Object);
 
         var action = await controller.Resolve("RAD", 911, 0, null, null, null);
 
-        Assert.IsType<ConflictObjectResult>(action.Result);
+        var conflict = Assert.IsType<ObjectResult>(action.Result);
+        Assert.Equal(409, conflict.StatusCode);
     }
 
     [Fact]
@@ -99,7 +95,9 @@ public sealed class ResolveEditorDocumentControllerTests
             .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "db1", Response = null });
 
         var service = new Mock<IServiceResolveEditorDocument>();
-        service.Setup(s => s.ResolveAsync(0, "RAD", 911, null, null, null, "db1"))
+        service.Setup(s => s.ResolveAsync(
+                0, "RAD", 911, null, null, null, "db1",
+                It.IsAny<string?>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new AppResponses<EditorResolveDocumentResponseDto?>
             {
                 success = true,

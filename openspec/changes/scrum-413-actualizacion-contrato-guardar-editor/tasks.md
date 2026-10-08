@@ -1,55 +1,45 @@
-## 1. Discovery
+## 1. Discovery and architecture
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-413 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 Review Jira SCRUM-413 and inspect the current controller, DTO, model, service, repository and tests.
+- [x] 1.2 Confirm affected repositories and physical routes.
+- [x] 1.3 Confirm no new table, model, endpoint or repository is required.
+- [x] 1.4 Review backend architecture rules and multi-repo context.
+- [x] 1.5 Classify the change as an end-to-end correction of existing APIs.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Specification
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Replace the generated proposal with the verified scope.
+- [x] 2.2 Define testable resolve, audit, update-integrity and error-contract requirements.
+- [x] 2.3 Document decisions, rejected alternatives and risks.
 
-## 3. Especificacion
+## 3. Implementation
 
-- [ ] 3.1 Completar specs/jira-scrum-413/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Make resolve template ID/version nullable and expose `TemplateVersion`.
+- [x] 3.2 Mark body audit fields obsolete while preserving JSON compatibility.
+- [x] 3.3 Validate `defaulalias` and `usuarioid` independently in full-save.
+- [x] 3.4 Preserve creator and template metadata during update.
+- [x] 3.5 Reject document/context mismatch and unauthorized template changes before writing.
+- [x] 3.6 Add sanitized editor document error catalog and requestId metadata.
+- [x] 3.7 Propagate cancellation from controllers into modified services.
+- [x] 3.8 Confirm no DI, repository or model change is necessary.
 
-## 4. Implementacion Por Repo
+## 4. Tests
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 4.1 Update controller tests for trusted claims and status mapping.
+- [x] 4.2 Add full-save service tests for partial template, rollback, trusted actor and update preservation.
+- [x] 4.3 Add resolve service tests for initial/existing template metadata and partial-pair rejection.
+- [x] 4.4 Add camelCase serialization contract coverage.
+- [x] 4.5 Execute the complete build and focal test suite.
+- [x] 4.6 Execute or explicitly document the real database E2E save/reload limitation.
 
-## 5. Documentacion Tecnica
+## 5. Documentation
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 5.1 Create the canonical SCRUM-413 technical documentation and link historical resolve/full-save documents.
+- [x] 5.2 Document API contracts, functions, security, errors, observability, tests, risks and frontend integration.
+- [x] 5.3 Add sequence/component diagrams and code traceability.
 
-## 6. Pruebas
+## 6. Review and delivery
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-
-## 7. Revision Arquitectonica Antes De Publish
-
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-
-## 8. Publicacion
-
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 6.1 Run backend architecture review and record commit-bound evidence.
+- [ ] 6.2 Commit and publish only the repositories with functional diffs. <!-- opsxj:post-publish -->
+- [ ] 6.3 Run `opsxj:orchestrate:publish`, verify CI/PRs and report residual risks. <!-- opsxj:post-publish -->

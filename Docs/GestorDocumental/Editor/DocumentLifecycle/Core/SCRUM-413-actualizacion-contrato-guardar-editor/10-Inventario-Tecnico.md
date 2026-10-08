@@ -1,0 +1,16 @@
+# Inventario técnico
+
+| Tipo | Repositorio / archivo | Clase o interfaz | Nombre exacto | Parámetros y tipos | Retorno | Descripción | Dependencias |
+|---|---|---|---|---|---|---|---|
+| Endpoint GET | DocuArchi.Api / `Controllers/GestorDocumental/Editor/ResolveEditorDocumentController.cs` | `ResolveEditorDocumentController` | `Resolve` | `string, long, long, long?, string?, string?, CancellationToken` | `Task<ActionResult<AppResponses<EditorResolveDocumentResponseDto?>>>` | Resuelve initial/existing; JWT | claims, service |
+| Endpoint POST | DocuArchi.Api / `Controllers/GestorDocumental/Editor/FullSaveEditorDocumentController.cs` | `FullSaveEditorDocumentController` | `FullSave` | `FullSaveEditorDocumentRequestDto, CancellationToken` | `Task<ActionResult<AppResponses<RaEditorDocument?>>>` | Full-save autorizado; JWT | claims, service |
+| DTO | MiApp.DTOs / `DTOs/GestorDocumental/Editor/EditorResolveDocumentResponseDto.cs` | `EditorResolveDocumentResponseDto` | Propiedades | `TemplateDefinitionId:long?`, `TemplateVersion:int?`, `DocumentId:long?` | No aplica | Contrato resolve | imágenes/tokens |
+| DTO | MiApp.DTOs / `DTOs/GestorDocumental/Editor/FullSaveEditorDocumentRequestDto.cs` | `FullSaveEditorDocumentRequestDto` | Propiedades | `DocumentId:long?`, `TemplateId:long?`, `TemplateVersion:int?`, `CreatedBy:string?`, `UpdatedBy:string?` | No aplica | Request compatible; auditoría obsoleta | No aplica |
+| Service | MiApp.Services / `Service/GestorDocumental/Editor/ServiceResolveEditorDocument.cs` | `IServiceResolveEditorDocument` | `ResolveAsync` | `long, string, long, long?, string?, string?, string, string?, CancellationToken` | `Task<AppResponses<EditorResolveDocumentResponseDto?>>` | Selección y mapeo | context/document/templates |
+| Service | MiApp.Services / `Service/GestorDocumental/Editor/ServiceFullSaveEditorDocument.cs` | `IServiceFullSaveEditorDocument` | `FullSaveAsync` | `FullSaveEditorDocumentRequestDto, string, string, string?, CancellationToken` | `Task<AppResponses<RaEditorDocument?>>` | Transacción completa | cinco repositorios/factory |
+| Error factory | MiApp.Services / `Service/GestorDocumental/Editor/EditorDocumentErrors.cs` | `EditorDocumentErrorResponseFactory` | `Build<T>` | `string, string?, string?` | `AppResponses<T>` | Error seguro | catálogo |
+| Repository | MiApp.Repository / `Repositorio/GestorDocumental/Editor/GuardaEditorDocumentRepository.cs` | `IGuardaEditorDocumentRepository` | `GuardaEditorDocumentAsync` | `GuardaEditorDocumentRequestDto, string, IDbConnection?, IDbTransaction?` | `Task<AppResponses<RaEditorDocument?>>` | Inserta/actualiza/relee | Dapper |
+| Repository | MiApp.Repository / `Repositorio/GestorDocumental/Editor/SolicitaEditorDocumentByIdRepository.cs` | `ISolicitaEditorDocumentByIdRepository` | `SolicitaByIdAsync` | `long, string, IDbConnection?, IDbTransaction?` | `Task<AppResponses<EditorDocumentDetailResponseDto?>>` | Estado existente | Dapper |
+| Model | MiApp.Models / `Models/GestorDocumental/Editor/RaEditorDocument.cs` | `RaEditorDocument` | Propiedades | columnas existentes | No aplica | Documento persistido | `ra_editor_documents` |
+
+Obligatoriedad: `contextCode`, `entityId`, `documentHtml` e `imageUids` son requeridos; la pareja de plantilla debe ser completa o totalmente nula; `usuarioid` y `defaulalias` son claims requeridos para full-save.

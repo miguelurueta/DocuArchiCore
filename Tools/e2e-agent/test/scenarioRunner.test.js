@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { validateScenario } = require('../src/scenarioSchema');
-const { buildScenarioDryRun, runScenario } = require('../src/scenarioRunner');
+const { applyTemplates, buildScenarioDryRun, runScenario } = require('../src/scenarioRunner');
 const { runScenarioLoad, scenarioItems } = require('../src/scenarioLoadRunner');
 
 function jwt(payload) {
@@ -41,6 +41,16 @@ function config() {
     flow: { allowDestructiveMethods: false }
   };
 }
+
+test('exact template placeholders preserve numeric and null JSON types', () => {
+  const rendered = applyTemplates(
+    { entityId: '{{entityId}}', templateId: '{{templateId}}', text: 'id={{entityId}}' },
+    { entityId: 911, templateId: null }
+  );
+  assert.equal(rendered.entityId, 911);
+  assert.equal(rendered.templateId, '{{templateId}}');
+  assert.equal(rendered.text, 'id=911');
+});
 
 test('scenario dry run is local and only exposes safe plan metadata', () => {
   const dryRun = buildScenarioDryRun(scenarioDefinition());

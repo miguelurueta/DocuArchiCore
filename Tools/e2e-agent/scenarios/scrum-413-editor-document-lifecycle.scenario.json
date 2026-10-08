@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "scrum-413-editor-document-lifecycle",
+  "ticket": "SCRUM-413",
+  "objective": "Validar con API y base reales resolve initial, full-save create, resolve existing, full-save update y recarga conservando documento, plantilla y versión.",
+  "tags": ["gestion-documental", "editor", "resolve", "full-save", "real-data"],
+  "authProfile": "editorDocumentLifecycle",
+  "claims": { "required": ["defaulalias", "usuarioid"] },
+  "steps": [
+    {
+      "id": "resolve-initial",
+      "method": "GET",
+      "path": "/api/gestor-documental/editor/document/resolve",
+      "query": {
+        "contextCode": "{{editorContextCode}}",
+        "entityId": "{{editorEntityId}}",
+        "idTareaWf": "{{editorTaskId}}",
+        "prefer": "initial"
+      },
+      "expect": {
+        "statuses": [200],
+        "appResponseSuccess": true,
+        "contract": true,
+        "fields": [
+          { "path": "data.documentId", "equals": null },
+          { "path": "data.templateDefinitionId", "exists": true },
+          { "path": "data.templateVersion", "exists": true },
+          { "path": "data.html", "exists": true }
+        ]
+      },
+      "save": {
+        "resolvedTemplateId": "data.templateDefinitionId",
+        "resolvedTemplateVersion": "data.templateVersion",
+        "resolvedHtml": "data.html"
+      }
+    },
+    {
+      "id": "full-save-create",
+      "method": "POST",
+      "path": "/api/gestor-documental/editor/document/full-save",
+      "body": {
+        "documentId": null,
+        "contextCode": "{{editorContextCode}}",
+        "entityId": "{{editorEntityId}}",
+        "templateId": "{{resolvedTemplateId}}",
+        "templateVersion": "{{resolvedTemplateVersion}}",
+        "documentTitle": "SCRUM-413 E2E",
+        "documentHtml": "{{resolvedHtml}}",
+        "statusCode": "saved",
+        "imageUids": []
+      },
+      "operation": {
+        "classification": "mutating",
+        "safe": true,
+        "dryRun": true,
+        "reason": "Crea un documento sobre una entidad de prueba exclusiva configurada localmente."
+      },
+      "expect": {
+        "statuses": [200],
+        "appResponseSuccess": true,
+        "contract": true,
+        "fields": [
+          { "path": "data.documentId", "exists": true },
+          { "path": "data.templateId", "exists": true },
+          { "path": "data.templateVersion", "exists": true },
+          { "path": "data.createdBy", "exists": true },
+          { "path": "data.updatedBy", "exists": true }
+        ]
+      },
+      "save": { "savedDocumentId": "data.documentId" }
+    },
+    {
+      "id": "resolve-existing-after-create",
+      "method": "GET",
+      "path": "/api/gestor-documental/editor/document/resolve",
+      "query": { "contextCode": "{{editorContextCode}}", "entityId": "{{editorEntityId}}", "prefer": "existing" },
+      "expect": {
+        "statuses": [200],
+        "appResponseSuccess": true,
+        "contract": true,
+        "fields": [
+          { "path": "data.documentId", "exists": true },
+          { "path": "data.templateDefinitionId", "exists": true },
+          { "path": "data.templateVersion", "exists": true },
+          { "path": "data.html", "exists": true },
+          { "path": "data.images", "exists": true }
+        ]
+      }
+    },
+    {
+      "id": "full-save-update-without-template",
+      "method": "POST",
+      "path": "/api/gestor-documental/editor/document/full-save",
+      "body": {
+        "documentId": "{{savedDocumentId}}",
+        "contextCode": "{{editorContextCode}}",
+        "entityId": "{{editorEntityId}}",
+        "templateId": null,
+        "templateVersion": null,
+        "documentTitle": "SCRUM-413 E2E update",
+        "documentHtml": "{{editorUpdatedHtml}}",
+        "statusCode": "saved",
+        "imageUids": []
+      },
+      "operation": {
+        "classification": "mutating",
+        "safe": true,
+        "dryRun": true,
+        "reason": "Actualiza únicamente el documento creado por este escenario y valida preservación de plantilla."
+      },
+      "expect": {
+        "statuses": [200],
+        "appResponseSuccess": true,
+        "contract": true,
+        "fields": [
+          { "path": "data.documentId", "exists": true },
+          { "path": "data.templateId", "exists": true },
+          { "path": "data.templateVersion", "exists": true },
+          { "path": "data.createdBy", "exists": true },
+          { "path": "data.updatedBy", "exists": true }
+        ]
+      }
+    },
+    {
+      "id": "resolve-existing-after-update",
+      "method": "GET",
+      "path": "/api/gestor-documental/editor/document/resolve",
+      "query": { "contextCode": "{{editorContextCode}}", "entityId": "{{editorEntityId}}", "prefer": "existing" },
+      "expect": {
+        "statuses": [200],
+        "appResponseSuccess": true,
+        "contract": true,
+        "fields": [
+          { "path": "data.documentId", "exists": true },
+          { "path": "data.templateDefinitionId", "exists": true },
+          { "path": "data.templateVersion", "exists": true },
+          { "path": "data.html", "exists": true },
+          { "path": "data.images", "exists": true }
+        ]
+      }
+    }
+  ]
+}

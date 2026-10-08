@@ -82,11 +82,23 @@
         "User": "${E2E_INSTRUMENTOS_MANAGER_USER}",
         "Password": "${E2E_INSTRUMENTOS_MANAGER_PASSWORD}"
       }
+    },
+    "editorDocumentLifecycle": {
+      "body": {
+        "IdEmpresa": 1,
+        "IdModulo": 1,
+        "User": "${E2E_EDITOR_USER}",
+        "Password": "${E2E_EDITOR_PASSWORD}"
+      }
     }
   },
   "defaults": {
     "IdEmpresa": 1,
-    "IdModulo": 1
+    "IdModulo": 1,
+    "editorContextCode": "REPLACE_WITH_TEST_CONTEXT",
+    "editorEntityId": 0,
+    "editorTaskId": 0,
+    "editorUpdatedHtml": "<p>SCRUM-413 E2E update</p>"
   },
   "requestDefaults": {},
   "flows": {

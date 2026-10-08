@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "notation": {
+    "code": "[CODE]",
+    "external": "[EXTERNAL]",
+    "concept": "[CONCEPT]"
+  },
+  "requiredDiagrams": [
+    { "file": "01-Casos-De-Uso.md", "kind": "flowchart" },
+    { "file": "02-Secuencia.md", "kind": "sequenceDiagram" },
+    { "file": "03-Estados.md", "kind": "stateDiagram-v2" },
+    { "file": "04-Clases.md", "kind": "classDiagram" }
+  ],
+  "externalSymbols": ["FrontendEditor", "BaseEmpresa"],
+  "conceptualSymbols": ["TransaccionAtomica", "SinDocumento"],
+  "codeSymbols": [
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "DocuArchi.Api",
+      "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/GestorDocumental/Editor/ResolveEditorDocumentController.cs",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Editor.ResolveEditorDocumentController",
+      "method": "Resolve",
+      "parameters": ["System.String", "System.Int64", "System.Int64", "System.Int64?", "System.String?", "System.String?", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Editor.EditorResolveDocumentResponseDto?>>>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceResolveEditorDocument.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.IServiceResolveEditorDocument",
+      "method": "ResolveAsync",
+      "parameters": ["System.Int64", "System.String", "System.Int64", "System.Int64?", "System.String?", "System.String?", "System.String", "System.String?", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Editor.EditorResolveDocumentResponseDto?>>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "DocuArchi.Api",
+      "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/GestorDocumental/Editor/FullSaveEditorDocumentController.cs",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Editor.FullSaveEditorDocumentController",
+      "method": "FullSave",
+      "parameters": ["MiApp.DTOs.DTOs.GestorDocumental.Editor.FullSaveEditorDocumentRequestDto", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.GestorDocumental.Editor.RaEditorDocument?>>>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceFullSaveEditorDocument.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.IServiceFullSaveEditorDocument",
+      "method": "FullSaveAsync",
+      "parameters": ["MiApp.DTOs.DTOs.GestorDocumental.Editor.FullSaveEditorDocumentRequestDto", "System.String", "System.String", "System.String?", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.GestorDocumental.Editor.RaEditorDocument?>>"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "sourceRepository": "MiApp.DTOs",
+      "sourcePath": "DTOs/GestorDocumental/Editor/EditorResolveDocumentResponseDto.cs",
+      "type": "MiApp.DTOs.DTOs.GestorDocumental.Editor.EditorResolveDocumentResponseDto",
+      "properties": {
+        "DocumentId": "System.Int64?",
+        "TemplateDefinitionId": "System.Int64?",
+        "TemplateVersion": "System.Int32?",
+        "TemplateCode": "System.String?"
+      }
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "sourceRepository": "MiApp.DTOs",
+      "sourcePath": "DTOs/GestorDocumental/Editor/FullSaveEditorDocumentRequestDto.cs",
+      "type": "MiApp.DTOs.DTOs.GestorDocumental.Editor.FullSaveEditorDocumentRequestDto",
+      "properties": {
+        "TemplateId": "System.Int64?",
+        "TemplateVersion": "System.Int32?",
+        "CreatedBy": "System.String?",
+        "UpdatedBy": "System.String?"
+      }
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/EditorDocumentErrors.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.EditorDocumentErrorResponseFactory"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/GuardaEditorDocumentRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.IGuardaEditorDocumentRepository"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/SolicitaEditorDocumentByIdRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.ISolicitaEditorDocumentByIdRepository"
+    }
+  ]
+}
