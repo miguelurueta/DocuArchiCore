@@ -67,7 +67,7 @@ Strategy: `multi_repo_compatible_sequence`
 
 Topology template: `dto-service-api-core`
 
-Final integration PR: `https://github.com/miguelurueta/DocuArchiCore/pull/660`
+Final integration PR: `https://github.com/miguelurueta/DocuArchiCore/pull/663`
 
 Full reconstruct policy: `final_pr_only`
 
@@ -76,8 +76,10 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.DTOs | implementation | repo_build | none | DTO build and serialization contract pass |
-| 2 | MiApp.Services | implementation | repo_build | MiApp.DTOs | Service build and focal lifecycle tests pass |
-| 3 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | Controller build and trusted-claim tests pass |
-| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Services, DocuArchi.Api | Reconstructed solution build, 25 focal tests, documentation contract and OpenSpec validation pass |
+| 2 | MiApp.Models | implementation | repo_build | none | Physical mappings build and live contract pass |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | Real create/update/rollback pass |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.DTOs | Service build and focal lifecycle tests pass |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.DTOs, MiApp.Services | Controller build and trusted-claim tests pass |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | all implementation repositories | Reconstructed solution, 26 focal tests, documentation contract, E2E evidence and OpenSpec validation pass |
 
-`MiApp.Models`, `MiApp.Repository`, `DocuArchiCore.Abstractions` and `DocuArchiCore.Web` have no functional diff in this change and must not receive empty PRs.
+`DocuArchiCore.Abstractions` and `DocuArchiCore.Web` have no functional diff in this change and must not receive empty PRs. Models and Repository became functional after the live E2E exposed physical-column incompatibilities.

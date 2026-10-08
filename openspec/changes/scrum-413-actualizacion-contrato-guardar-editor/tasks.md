@@ -42,5 +42,5 @@
 ## 6. Review and delivery
 
 - [x] 6.1 Run backend architecture review and record commit-bound evidence.
-- [x] 6.2 Commit and publish only the repositories with functional diffs. Published manually after OPSXJ stopped before push because Jira credentials were unavailable. <!-- opsxj:post-publish -->
-- [ ] 6.3 Run `opsxj:orchestrate:publish`, verify CI/PRs and report residual risks. <!-- opsxj:post-publish -->
+- [x] 6.2 Commit and publish only the repositories with functional diffs. The real E2E added functional diffs in DTOs, Models, Repository and Core. <!-- opsxj:post-publish -->
+- [x] 6.3 Complete the publish flow, verify all CI/PRs, transition Jira to review and report residual risks. PRs 183, 128, 195 and 663 merged with green CI; Jira transitioned to `En revisión`. <!-- opsxj:post-publish -->
