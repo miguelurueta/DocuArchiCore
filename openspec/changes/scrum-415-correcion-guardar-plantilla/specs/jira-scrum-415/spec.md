@@ -1,4 +1,4 @@
-## MODIFIED Requirements
+## ADDED Requirements
 
 ### Requirement: RQ-01: Resolve MUST return a coherent template pair
 
