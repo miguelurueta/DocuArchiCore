@@ -75,6 +75,30 @@ public sealed class FullSaveEditorDocumentControllerTests
         service.VerifyAll();
     }
 
+    [Fact]
+    public async Task FullSave_CuandoParejaPlantillaInvalida_RetornaBadRequest()
+    {
+        var claims = ValidAliasClaims();
+        claims.Setup(c => c.ValidateClaim<string>("usuarioid"))
+            .Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "1001" });
+        var service = new Mock<IServiceFullSaveEditorDocument>();
+        service.Setup(s => s.FullSaveAsync(
+                It.IsAny<FullSaveEditorDocumentRequestDto>(),
+                "db1",
+                "1001",
+                It.IsAny<string?>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(EditorDocumentErrorResponseFactory.Build<RaEditorDocument?>(
+                EditorDocumentErrorCatalog.TemplatePairInvalid,
+                "req-1"));
+
+        var action = await new FullSaveEditorDocumentController(service.Object, claims.Object)
+            .FullSave(ValidRequest());
+
+        var result = Assert.IsType<ObjectResult>(action.Result);
+        Assert.Equal(400, result.StatusCode);
+    }
+
     private static Mock<IClaimValidationService> ValidAliasClaims()
     {
         var claims = new Mock<IClaimValidationService>();

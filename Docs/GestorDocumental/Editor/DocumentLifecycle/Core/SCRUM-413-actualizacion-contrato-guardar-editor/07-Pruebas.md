@@ -10,7 +10,7 @@
 | Contrato JSON | `documentId`, `templateDefinitionId` y `templateVersion` en camelCase | Aprobado |
 | Documentación | Inventario requerido, Mermaid y referencias estructurales al código | Aprobado |
 | E2E real API/MySQL | Resolve, create, reload, update, reload; commit/rollback y limpieza | Aprobado: 1/1 |
-| QA funcional real | Errores, pertenencia, plantilla, auditoría, autenticación y recarga | Aprobado: 7/7 |
+| QA funcional real | Errores, pertenencia, plantilla, auditoría, autenticación, recarga e igualdad round-trip (SCRUM-415) | Aprobado: 8/8 en la corrida SCRUM-415 |
 
 Comando focal ejecutado:
 
@@ -59,4 +59,4 @@ Salida de transacción:
 {"status":"committed","createCommitted":true,"updateCommitted":true,"rollbackVerified":true,"documentId":2,"contextCode":"RAD_GESTION_RESPUESTA","entityId":672,"templateId":1,"templateVersion":1,"createdBy":"141","updatedBy":"141","statusCode":"saved","activeContextRows":1,"activeImageLinks":0}
 ```
 
-Matriz QA: `partial-template-pair` 400, `document-context-mismatch` 409, `template-change-forbidden` 409, `image-sync-rollback` 500, `untrusted-audit-fields-ignored` 200, `final-resolve-reload` 200 y `authentication-required` 401; 7/7 aprobados. Los artefactos locales se generan en `Tools/e2e-agent/reports/scrum-413-editor-document-lifecycle-live/`.
+Matriz QA: `template-pair-round-trip` 200, `partial-template-pair` 400, `document-context-mismatch` 409, `template-change-forbidden` 409, `image-sync-rollback` 500, `untrusted-audit-fields-ignored` 200, `final-resolve-reload` 200 y `authentication-required` 401; 8/8 aprobados en la corrida SCRUM-415. Los artefactos locales se generan en `Tools/e2e-agent/reports/scrum-413-editor-document-lifecycle-live/`.

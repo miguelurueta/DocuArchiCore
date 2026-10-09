@@ -14,6 +14,9 @@
 | MiApp.Repository | `Repositorio/GestorDocumental/Editor/SincronizaEditorDocumentImagesRepository.cs` | consultas y enlaces de imágenes alineados a columnas físicas `snake_case` |
 | MiApp.Models | `Models/GestorDocumental/Editor/RaEditorDocument*.cs` | atributos de columna físicos y nombres JSON camelCase del documento |
 | DocuArchiCore | `Tools/e2e-agent/test/scrum413EditorDocumentLifecycle.live.e2e.test.js` | E2E real, validaciones QA, commit/rollback y limpieza |
+| MiApp.DTOs (SCRUM-415) | `DTOs/GestorDocumental/Editor/EditorInitialContentResponseDto.cs` | Transporta el ID exacto de la definición seleccionada |
+| MiApp.Services (SCRUM-415) | `Service/GestorDocumental/Editor/ServiceInitialContentEditor.cs` | Devuelve ID, código, versión y HTML de una sola selección |
+| MiApp.Services (SCRUM-415) | `Service/GestorDocumental/Editor/ServiceResolveEditorDocument.cs` | Elimina la segunda resolución por código en modo initial |
 
 ## Persistencia
 

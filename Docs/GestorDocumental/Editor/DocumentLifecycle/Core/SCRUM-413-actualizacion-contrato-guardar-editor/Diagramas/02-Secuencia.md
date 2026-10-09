@@ -7,6 +7,7 @@ sequenceDiagram
     actor FE as [EXTERNAL] FrontendEditor
     participant RC as [CODE] ResolveController
     participant RS as [CODE] ResolveService
+    participant IC as [CODE] InitialContentService
     participant FC as [CODE] FullSaveController
     participant FS as [CODE] FullSaveService
     participant RP as [CODE] Repositories
@@ -21,7 +22,10 @@ sequenceDiagram
         RS->>RP: SolicitaEditorDocumentByContextAsync(contextCode:string, entityId:long, defaultDbAlias:string)
         RS-->>RC: mode existing con documentId plantilla version html imagenes
     else contenido inicial
-        RS-->>RC: mode initial con documentId null y plantilla version reales
+        RS->>IC: GetInitialContentAsync(idTareaWf, contextCode, entityId, alias, templateDefinitionId, templateCode)
+        IC->>RP: Selecciona definición y versión e hidrata HTML
+        IC-->>RS: TemplateDefinitionId y TemplateVersion de la misma selección
+        RS-->>RC: mode initial sin segunda resolución por código
     end
     RC-->>FE: AppResponses resolve
 

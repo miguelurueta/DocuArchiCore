@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "notation": {
+    "code": "[CODE]",
+    "external": "[EXTERNAL]",
+    "concept": "[CONCEPT]"
+  },
+  "requiredDiagrams": [
+    { "file": "01-Casos-De-Uso.md", "kind": "flowchart" },
+    { "file": "02-Secuencia.md", "kind": "sequenceDiagram" },
+    { "file": "03-Estados.md", "kind": "stateDiagram-v2" },
+    { "file": "04-Clases.md", "kind": "classDiagram" }
+  ],
+  "externalSymbols": ["FrontendEditor", "BaseEmpresa"],
+  "conceptualSymbols": ["ParejaPlantillaValida", "Conflicto409"],
+  "codeSymbols": [
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "DocuArchi.Api",
+      "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/GestorDocumental/Editor/ResolveEditorDocumentController.cs",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Editor.ResolveEditorDocumentController",
+      "method": "Resolve",
+      "parameters": ["System.String", "System.Int64", "System.Int64", "System.Int64?", "System.String?", "System.String?", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Editor.EditorResolveDocumentResponseDto?>>>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceResolveEditorDocument.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.IServiceResolveEditorDocument",
+      "method": "ResolveAsync",
+      "parameters": ["System.Int64", "System.String", "System.Int64", "System.Int64?", "System.String?", "System.String?", "System.String", "System.String?", "System.Threading.CancellationToken"],
+      "return": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Editor.EditorResolveDocumentResponseDto?>>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceInitialContentEditor.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.IServiceInitialContentEditor",
+      "method": "GetInitialContentAsync",
+      "parameters": ["System.Int64", "System.String", "System.Int64", "System.String", "System.Int64?", "System.String?"],
+      "return": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Editor.EditorInitialContentResponseDto?>>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/TemplateDefinitionsRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.ITemplateDefinitionsRepository",
+      "method": "GetDefinitionByIdAsync",
+      "parameters": ["System.Int64", "System.String", "System.Data.IDbConnection?", "System.Data.IDbTransaction?"],
+      "return": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Editor.TemplateDefinitionDto?>>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/TemplateDefinitionsRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.ITemplateDefinitionsRepository",
+      "method": "GetVersionsByDefinitionIdAsync",
+      "parameters": ["System.Int64", "System.String", "System.Data.IDbConnection?", "System.Data.IDbTransaction?"],
+      "return": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.IReadOnlyCollection<MiApp.DTOs.DTOs.GestorDocumental.Editor.TemplateVersionDto>>>"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "sourceRepository": "MiApp.DTOs",
+      "sourcePath": "DTOs/GestorDocumental/Editor/EditorInitialContentResponseDto.cs",
+      "type": "MiApp.DTOs.DTOs.GestorDocumental.Editor.EditorInitialContentResponseDto",
+      "properties": {
+        "TemplateDefinitionId": "System.Int64",
+        "TemplateCode": "System.String",
+        "TemplateVersion": "System.Int32",
+        "HtmlInicial": "System.String"
+      }
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "sourceRepository": "MiApp.DTOs",
+      "sourcePath": "DTOs/GestorDocumental/Editor/EditorResolveDocumentResponseDto.cs",
+      "type": "MiApp.DTOs.DTOs.GestorDocumental.Editor.EditorResolveDocumentResponseDto",
+      "properties": {
+        "TemplateDefinitionId": "System.Int64?",
+        "TemplateVersion": "System.Int32?",
+        "TemplateCode": "System.String?"
+      }
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceInitialContentEditor.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.IServiceInitialContentEditor"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Editor/ServiceResolveEditorDocument.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Editor.IServiceResolveEditorDocument"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.Repository",
+      "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/GestorDocumental/Editor/TemplateDefinitionsRepository.cs",
+      "type": "MiApp.Repository.Repositorio.GestorDocumental.Editor.ITemplateDefinitionsRepository"
+    }
+  ]
+}

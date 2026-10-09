@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-415-correcion-guardar-plantilla",
+  "issueKey": "SCRUM-415",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-10T03:15:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "0cb0345a7bce4ce184205855b5d9d99966acf508",
+  "status": "passed",
+  "verdict": "approved",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-413-editor-document-lifecycle-live/summary.json: passed; resolve initial, full-save create, resolve existing y update conservaron templateId=1/templateVersion=1; 8/8 QA; rollback y limpieza verificados.",
+  "scope": {
+    "publicApi": true,
+    "controllerCreated": false,
+    "dtoPublicCreated": false,
+    "modelDdlChanged": false,
+    "reposTouched": ["MiApp.DTOs", "MiApp.Services", "DocuArchiCore"],
+    "documentationFolder": "Docs/GestorDocumental/Editor/DocumentLifecycle/Core/SCRUM-415-correccion-pareja-plantilla-version/"
+  },
+  "satelliteCommits": {
+    "DocuArchi.Api": "6bdc79abf4d1948a556c7374bb64296be840d6bf",
+    "MiApp.DTOs": "2cc3100537b78b16d36d53faf4fdad5f44531bd3",
+    "MiApp.Models": "30e103994a3755c307532c506e8606ba5802f6d2",
+    "MiApp.Repository": "ea9fb3959663c1ca6eacfc899b28c39d6619518e",
+    "MiApp.Services": "33cdcdaecc2ee94bd3b3bc11262b4c1df76e1524"
+  },
+  "evidence": [
+    {
+      "type": "layers",
+      "result": "El cambio funcional queda en DTO y Services; controllers y repositories conservan sus responsabilidades y no se agregó SQL."
+    },
+    {
+      "type": "contract",
+      "result": "Resolve conserva ruta, Authorize, AppResponses y JSON camelCase; full-save sigue recibiendo templateId/templateVersion."
+    },
+    {
+      "type": "invariant",
+      "result": "Initial devuelve ID, versión y HTML de una sola selección; resolve no vuelve a buscar la definición por código."
+    },
+    {
+      "type": "security",
+      "result": "Alias y actor siguen procediendo de claims; errores y evidencia no exponen secretos, SQL ni HTML."
+    },
+    {
+      "type": "documentation",
+      "result": "PASS docs-review y 6/6 pruebas de diagramas/referencias estructurales."
+    }
+  ],
+  "commands": [
+    {
+      "command": "dotnet build DocuArchiCore.sln --no-restore --nologo -clp:ErrorsOnly",
+      "result": "passed",
+      "notes": "0 errores; 5 advertencias."
+    },
+    {
+      "command": "dotnet test ... --filter servicios/controllers/documentacion SCRUM-415",
+      "result": "passed",
+      "notes": "41 aprobadas, 0 fallidas, 0 omitidas."
+    },
+    {
+      "command": "powershell -File Tools/e2e-agent/run-scrum413-real.ps1",
+      "result": "passed",
+      "notes": "1/1 E2E real; 8/8 QA; igualdad round-trip y limpieza verificadas."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- Docs/GestorDocumental/Editor/DocumentLifecycle/Core/SCRUM-415-correccion-pareja-plantilla-version -NonInteractive",
+      "result": "passed"
+    },
+    {
+      "command": "openspec.cmd validate scrum-415-correcion-guardar-plantilla --strict",
+      "result": "passed"
+    }
+  ],
+  "findings": [],
+  "residualRisks": [
+    "La auditoría integral de metadata histórica no se ejecutó; queda una consulta read-only preparada y no se afirma estado global de datos.",
+    "NU1900 por acceso al índice de vulnerabilidades y advertencias heredadas permanecen fuera del alcance.",
+    "La evidencia E2E local se genera en una ruta ignorada por Git y debe regenerarse en cada ambiente autorizado."
+  ]
+}

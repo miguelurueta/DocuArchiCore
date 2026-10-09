@@ -172,6 +172,23 @@ SELECT r.ID_TAREA_WF,r.ID_RESPUESTA_RADICADO
     assert.ok(evidence.steps.every((step) => step.statusCode === 200 && step.passed),
       JSON.stringify(evidence.steps));
 
+    const initialPair = evidence.steps.find((step) => step.id === 'resolve-initial')?.responseDataSample;
+    const createdPair = evidence.steps.find((step) => step.id === 'full-save-create')?.responseDataSample;
+    const existingPair = evidence.steps.find((step) => step.id === 'resolve-existing-after-create')?.responseDataSample;
+    assert.ok(Number(initialPair?.templateDefinitionId) > 0, 'resolve initial debe entregar templateDefinitionId positivo');
+    assert.ok(Number(initialPair?.templateVersion) > 0, 'resolve initial debe entregar templateVersion positivo');
+    assert.equal(Number(createdPair?.templateId), Number(initialPair.templateDefinitionId));
+    assert.equal(Number(createdPair?.templateVersion), Number(initialPair.templateVersion));
+    assert.equal(Number(existingPair?.templateDefinitionId), Number(initialPair.templateDefinitionId));
+    assert.equal(Number(existingPair?.templateVersion), Number(initialPair.templateVersion));
+    qa.push({
+      case: 'template-pair-round-trip',
+      httpStatus: 200,
+      templateId: Number(initialPair.templateDefinitionId),
+      templateVersion: Number(initialPair.templateVersion),
+      passed: true
+    });
+
     const afterScenario = persistedSnapshot(connection, entityId);
     assert.equal(afterScenario.length, 1, 'Create y contexto deben quedar confirmados en MySQL');
     const persisted = afterScenario[0];

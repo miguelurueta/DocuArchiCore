@@ -11,15 +11,14 @@ namespace TramiteDiasVencimiento.Tests;
 
 public sealed class Scrum413DocumentationContractTests
 {
-    private static readonly string DocumentationRoot = Path.Combine(
-        FindCoreRoot(), "Docs", "GestorDocumental", "Editor", "DocumentLifecycle", "Core",
-        "SCRUM-413-actualizacion-contrato-guardar-editor");
     private static readonly NullabilityInfoContext Nullability = new();
 
-    [Fact]
-    public void Required_diagrams_exist_and_have_valid_supported_mermaid_structure()
+    [Theory]
+    [InlineData("SCRUM-413-actualizacion-contrato-guardar-editor")]
+    [InlineData("SCRUM-415-correccion-pareja-plantilla-version")]
+    public void Required_diagrams_exist_and_have_valid_supported_mermaid_structure(string documentationFolder)
     {
-        var contract = LoadContract();
+        var contract = LoadContract(documentationFolder);
         Assert.Equal(4, contract.RequiredDiagrams.Length);
         Assert.Equal("[CODE]", contract.Notation.Code);
         Assert.Equal("[EXTERNAL]", contract.Notation.External);
@@ -27,7 +26,7 @@ public sealed class Scrum413DocumentationContractTests
 
         foreach (var required in contract.RequiredDiagrams)
         {
-            var path = DiagramPath(required.File);
+            var path = DiagramPath(documentationFolder, required.File);
             Assert.True(File.Exists(path), $"{required.File}: diagrama requerido ausente");
             var markdown = File.ReadAllText(path);
             Assert.Contains("Convención", markdown, StringComparison.OrdinalIgnoreCase);
@@ -36,10 +35,12 @@ public sealed class Scrum413DocumentationContractTests
         }
     }
 
-    [Fact]
-    public void Diagram_references_resolve_to_source_compiled_owner_exact_overload_return_and_properties()
+    [Theory]
+    [InlineData("SCRUM-413-actualizacion-contrato-guardar-editor")]
+    [InlineData("SCRUM-415-correccion-pareja-plantilla-version")]
+    public void Diagram_references_resolve_to_source_compiled_owner_exact_overload_return_and_properties(string documentationFolder)
     {
-        var contract = LoadContract();
+        var contract = LoadContract(documentationFolder);
         var assemblies = Assemblies();
         var roots = RepositoryRoots();
         var diagrams = contract.RequiredDiagrams.Select(x => x.File).ToHashSet(StringComparer.Ordinal);
@@ -60,11 +61,11 @@ public sealed class Scrum413DocumentationContractTests
             {
                 var method = ResolveMethod(symbol, owner!);
                 Assert.Equal(symbol.Return, Display(method.ReturnType, Nullability.Create(method.ReturnParameter)));
-                Assert.Contains(SymbolMarker(symbol), File.ReadAllText(DiagramPath(symbol.Diagram)), StringComparison.Ordinal);
+                Assert.Contains(SymbolMarker(symbol), File.ReadAllText(DiagramPath(documentationFolder, symbol.Diagram)), StringComparison.Ordinal);
             }
             else
             {
-                Assert.Contains($"CODE-TYPE: {symbol.Type}", File.ReadAllText(DiagramPath(symbol.Diagram)), StringComparison.Ordinal);
+                Assert.Contains($"CODE-TYPE: {symbol.Type}", File.ReadAllText(DiagramPath(documentationFolder, symbol.Diagram)), StringComparison.Ordinal);
             }
 
             foreach (var property in symbol.Properties ?? [])
@@ -76,12 +77,14 @@ public sealed class Scrum413DocumentationContractTests
         }
     }
 
-    [Fact]
-    public void Only_declared_external_and_conceptual_symbols_skip_code_resolution()
+    [Theory]
+    [InlineData("SCRUM-413-actualizacion-contrato-guardar-editor")]
+    [InlineData("SCRUM-415-correccion-pareja-plantilla-version")]
+    public void Only_declared_external_and_conceptual_symbols_skip_code_resolution(string documentationFolder)
     {
-        var contract = LoadContract();
+        var contract = LoadContract(documentationFolder);
         var allText = string.Join(Environment.NewLine,
-            contract.RequiredDiagrams.Select(x => File.ReadAllText(DiagramPath(x.File))));
+            contract.RequiredDiagrams.Select(x => File.ReadAllText(DiagramPath(documentationFolder, x.File))));
         foreach (var symbol in contract.ExternalSymbols)
             Assert.Contains($"[EXTERNAL] {symbol}", allText, StringComparison.Ordinal);
         foreach (var symbol in contract.ConceptualSymbols)
@@ -176,11 +179,15 @@ public sealed class Scrum413DocumentationContractTests
         };
     }
 
-    private static string DiagramPath(string file) => Path.Combine(DocumentationRoot, "Diagramas", file);
-    private static DiagramContract LoadContract() => JsonSerializer.Deserialize<DiagramContract>(
-        File.ReadAllText(Path.Combine(DocumentationRoot, "Diagramas", "diagram-contract.json")),
+    private static string DocumentationRoot(string documentationFolder) => Path.Combine(
+        FindCoreRoot(), "Docs", "GestorDocumental", "Editor", "DocumentLifecycle", "Core",
+        documentationFolder);
+    private static string DiagramPath(string documentationFolder, string file) =>
+        Path.Combine(DocumentationRoot(documentationFolder), "Diagramas", file);
+    private static DiagramContract LoadContract(string documentationFolder) => JsonSerializer.Deserialize<DiagramContract>(
+        File.ReadAllText(Path.Combine(DocumentationRoot(documentationFolder), "Diagramas", "diagram-contract.json")),
         new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
-        ?? throw new InvalidOperationException("Contrato documental SCRUM-413 vacío");
+        ?? throw new InvalidOperationException($"Contrato documental {documentationFolder} vacío");
 
     private static string FindCoreRoot()
     {
