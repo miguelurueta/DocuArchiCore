@@ -10,7 +10,7 @@ class Authorization["CODE WorkflowPreviewAuthorizationService"]
 class TaskRepository["CODE WorkflowTaskPreviewRepository"]
 class ConnectorRepository["CODE WorkflowConnectorPreviewRepository"]
 class PreviewDto["CODE WorkflowTransitionPreviewDto"]
-class Database["EXTERNAL MySQLWorkflow"]
+class Database["EXTERNAL WorkflowDatabase"]
 Controller --> Service
 Service --> Authorization
 Service --> TaskRepository
@@ -20,7 +20,7 @@ TaskRepository --> Database
 ConnectorRepository --> Database
 ```
 
-<!-- CODE-TYPE: DocuArchiCore.Controllers.Workflow.Terminar.WorkflowTransitionPreviewController -->
+<!-- CODE-TYPE: DocuArchi.Api.Controllers.Workflow.Terminar.WorkflowTransitionPreviewController -->
 <!-- CODE-TYPE: MiApp.Services.Service.Workflow.Terminar.ConsultarTransicionesDisponiblesService -->
 <!-- CODE-TYPE: MiApp.Services.Service.Workflow.Terminar.WorkflowPreviewAuthorizationService -->
 <!-- CODE-TYPE: MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTaskPreviewRepository -->

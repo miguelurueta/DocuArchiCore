@@ -5,12 +5,17 @@ Convención: `[CODE]` es código resoluble; `[EXTERNAL]` es externo; `[CONCEPT]`
 ```mermaid
 sequenceDiagram
 actor U as EXTERNAL UsuarioWorkflow
+participant M as CONCEPT AuthenticationMiddleware
 participant C as CODE WorkflowTransitionPreviewController
 participant S as CODE ConsultarTransicionesDisponiblesService
 participant A as CODE WorkflowPreviewAuthorizationService
 participant T as CODE WorkflowTaskPreviewRepository
 participant R as CODE WorkflowConnectorPreviewRepository
-U->>C: GET idTarea long
+U->>M: GET /api/workflow/tareas/idTarea/transiciones
+alt principal ausente o inválido
+M-->>U: HTTP 401
+else principal autenticado
+M->>C: GetAsync(idTarea long, cancellationToken CancellationToken)
 C->>S: ConsultarAsync(idTarea long, cancellationToken CancellationToken)
 S->>A: ResolveAsync(cancellationToken CancellationToken)
 alt identidad denegada o incompleta
@@ -30,9 +35,10 @@ S-->>C: WorkflowPreviewServiceResult success
 C-->>U: AppResponses WorkflowTransitionPreviewDto
 end
 end
+end
 ```
 
-<!-- CODE-REF: DocuArchiCore.Controllers.Workflow.Terminar.WorkflowTransitionPreviewController.GetAsync(long,CancellationToken) : Task<ActionResult<AppResponses<WorkflowTransitionPreviewDto>>> -->
+<!-- CODE-REF: DocuArchi.Api.Controllers.Workflow.Terminar.WorkflowTransitionPreviewController.GetAsync(long,CancellationToken) : Task<ActionResult<AppResponses<WorkflowTransitionPreviewDto>>> -->
 <!-- CODE-REF: MiApp.Services.Service.Workflow.Terminar.ConsultarTransicionesDisponiblesService.ConsultarAsync(long,CancellationToken) : Task<WorkflowPreviewServiceResult> -->
 <!-- CODE-REF: MiApp.Services.Service.Workflow.Terminar.WorkflowPreviewAuthorizationService.ResolveAsync(CancellationToken) : Task<WorkflowPreviewAuthorizationResult> -->
 <!-- CODE-REF: MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTaskPreviewRepository.FindSelectedActiveAsync(long,string,CancellationToken) : Task<IReadOnlyList<WorkflowPreviewTaskRow>> -->

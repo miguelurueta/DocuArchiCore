@@ -2,6 +2,22 @@
 
 ## Ejecutado
 
+### Corrección de host público — 2026-10-08
+
+| Comando | Resultado |
+|---|---|
+| `dotnet build DocuArchi.Api.csproj --verbosity minimal -clp:ErrorsOnly` | Exit 0; 0 errores; 535 advertencias preexistentes. |
+| `dotnet build DocuArchiCore.csproj --no-restore --verbosity minimal -clp:ErrorsOnly` | Exit 0; 0 errores; 1 advertencia. |
+| `dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~WorkflowPreview|FullyQualifiedName~WorkflowTerminarDependencyInjectionTests|FullyQualifiedName~Scrum390DocumentationContractTests" --verbosity minimal -clp:ErrorsOnly` | Exit 0; 38 superadas, 0 fallidas, 0 omitidas; 841 ms. |
+| `powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/Validate-OpenSpecContextReference.ps1 -ChangeName fix-scrum-390-workflow-preview-public-api` | Exit 0; referencias multi-repo y sección `Context Reference` válidas. |
+| `openspec.cmd validate fix-scrum-390-workflow-preview-public-api --strict` | Exit 0; cambio válido. |
+
+`WorkflowPreviewHostingTests` hospeda la aplicación compilada `DocuArchi.Api` dentro del proceso de pruebas. `SwaggerWorkflow_PublishesPreviewGetFromDocuArchiApi` comprobó que `/swagger/workflow/swagger.json` contiene el GET `/api/workflow/tareas/{idTarea}/transiciones`; `PreviewGet_WithoutAuthentication_Returns401` realizó una solicitud sin credenciales y obtuvo 401. Se removieron únicamente los `IHostedService` durante esta prueba para impedir trabajos de fondo; no se sustituyeron routing, autenticación, autorización, controllers ni Swagger.
+
+La inspección final encontró una sola definición compilable de `WorkflowTransitionPreviewController`, bajo `DocuArchi.Api`, y ninguna configuración YARP/reverse proxy o `HttpClient` dirigida a Core. La prueba contractual también resuelve ambos assemblies y exige que el nombre anterior no exista en `DocuArchiCore`.
+
+### Evidencia original de SCRUM-390
+
 | Comando | Resultado |
 |---|---|
 | `dotnet build DocuArchiCore.csproj --no-restore --verbosity minimal -clp:ErrorsOnly` | Exit 0; 0 errores; 187 advertencias preexistentes. |
@@ -21,6 +37,6 @@ Los datos existentes no tenían una tarea propia del usuario E2E que además tuv
 
 La carga fue de 20 usuarios virtuales, 5 solicitudes por usuario y 100 solicitudes totales sobre el preview Ruta: 100 respuestas `200`, 0 fallos, mínimo 6 ms, promedio 21 ms, p50 19 ms, p95 41 ms, p99 47 ms y máximo 48 ms. La evidencia sanitizada está en [Evidencias/e2e-live-summary.json](Evidencias/e2e-live-summary.json).
 
-Para hospedar el controller con autenticación se compuso temporalmente `DocuArchi.Api` con el controller y los registros DI exactos de Core; no se modificó su lógica ni se conservaron esos cambios. Esto mantiene como consideración de despliegue que el host Core por sí solo no configura esquema de autenticación y que `[Authorize]` depende del host ejecutable.
+La ejecución E2E original compuso temporalmente `DocuArchi.Api`; la corrección posterior hace permanente esa topología: el controller y su DI residen ahora en la API pública y Core no publica ni redirige la operación.
 
 La prueba automática de diagramas valida existencia, sintaxis Mermaid y correspondencia estructural de símbolos compilados. No demuestra por sí sola fidelidad conductual completa ni cobertura de todos los casos de uso.
