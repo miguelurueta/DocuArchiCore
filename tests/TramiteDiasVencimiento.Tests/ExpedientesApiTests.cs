@@ -2,8 +2,11 @@ using System.Text.Json;
 using MiApp.DTOs.DTOs.GestorDocumental.Expedientes;
 using MiApp.Repository.Repositorio.GestorDocumental.Expedientes;
 using MiApp.Services.Service.GestorDocumental.Expedientes;
+using MiApp.Services.Service.GestorDocumental.InstrumentosArchivisticos;
+using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Xunit;
 
@@ -17,7 +20,7 @@ public sealed class ExpedientesApiTests
     public async Task Search_TextoVacio_NoInvocaRepository()
     {
         var repository = new Mock<IExpedienteRepository>(MockBehavior.Strict);
-        var service = new ExpedienteService(repository.Object);
+        var service = CreateService(repository.Object);
         var result = await service.SearchAsync(new ExpedienteSearchRequestDto { Texto = " " }, "DA", RequestId);
         Assert.False(result.success);
         Assert.Equal("EXPEDIENTE_SEARCH_TEXT_REQUIRED", result.message);
@@ -30,7 +33,7 @@ public sealed class ExpedientesApiTests
         var repository = new Mock<IExpedienteRepository>();
         repository.Setup(x => x.SearchAsync("9097", 50, 0, true, false, "DA"))
             .ReturnsAsync([new ExpedienteSearchResultDto { IdExpediente = 574, CodigoUnico = "EXP-9097", Seleccionable = true }]);
-        var result = await new ExpedienteService(repository.Object).SearchAsync(new ExpedienteSearchRequestDto { Texto = "9097", Limit = 500, Offset = -1 }, "DA", RequestId);
+        var result = await CreateService(repository.Object).SearchAsync(new ExpedienteSearchRequestDto { Texto = "9097", Limit = 500, Offset = -1 }, "DA", RequestId);
         Assert.True(result.success);
         Assert.Equal(50, result.data.Limit);
         Assert.Equal(574, result.data.Items.Single().IdExpediente);
@@ -40,7 +43,7 @@ public sealed class ExpedientesApiTests
     public async Task Validate_RechazaModuloNoPermitido()
     {
         var repository = new Mock<IExpedienteRepository>(MockBehavior.Strict);
-        var result = await new ExpedienteService(repository.Object).ValidateAsync(574, new ValidarSeleccionExpedienteRequestDto { ModuloOrigen = "INVALIDO" }, "DA", RequestId);
+        var result = await CreateService(repository.Object).ValidateAsync(574, new ValidarSeleccionExpedienteRequestDto { ModuloOrigen = "INVALIDO" }, "DA", RequestId);
         Assert.False(result.success);
         Assert.Equal("EXPEDIENTE_MODULE_INVALID", result.message);
         repository.VerifyNoOtherCalls();
@@ -51,7 +54,7 @@ public sealed class ExpedientesApiTests
     {
         var repository = new Mock<IExpedienteRepository>();
         repository.Setup(x => x.GetByIdAsync(999, "DA")).ReturnsAsync((ExpedienteDetalleDto?)null);
-        var result = await new ExpedienteService(repository.Object).GetByIdAsync(999, "DA", RequestId);
+        var result = await CreateService(repository.Object).GetByIdAsync(999, "DA", RequestId);
         Assert.False(result.success);
         Assert.Equal("EXPEDIENTE_NOT_FOUND", result.message);
         Assert.Equal(RequestId, result.meta?.RequestId);
@@ -92,4 +95,10 @@ public sealed class ExpedientesApiTests
         Assert.Contains(services, x => x.ServiceType == typeof(IExpedienteRepository) && x.ImplementationType == typeof(ExpedienteRepository) && x.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, x => x.ServiceType == typeof(IExpedienteService) && x.ImplementationType == typeof(ExpedienteService) && x.Lifetime == ServiceLifetime.Scoped);
     }
+
+    private static ExpedienteService CreateService(IExpedienteRepository repository) =>
+        new(repository,
+            Mock.Of<ICurrentUserService>(),
+            Mock.Of<IInstrumentoArchivisticoScopePolicy>(),
+            NullLogger<ExpedienteService>.Instance);
 }

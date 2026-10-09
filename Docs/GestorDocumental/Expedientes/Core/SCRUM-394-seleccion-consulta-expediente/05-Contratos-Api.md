@@ -33,7 +33,7 @@ Las respuestas excluyen SQL, excepciones crudas, tokens, conexiones, rutas inter
 | POST | `/search` | `ExpedienteSearchRequestDto` | 200 página | 400 validación/consulta; 401/403 |
 | GET | `/{idExpediente}` | path ID | 200 detalle | 400 ID/lectura; 404 inexistente; 401/403 |
 | POST | `/{idExpediente}/validar-seleccion` | path ID + body | 200 decisión | 400 módulo/expediente; 401/403 |
-| GET | `/capabilities` | ninguno | 200 capacidades | 401/403 |
+| GET | `/capabilities` | ninguno | 200 capacidades efectivas | 400 contexto; 401 sin autenticación; 403 alcance; 500 inesperado |
 
 ## Búsqueda
 
@@ -188,17 +188,26 @@ Un expediente con estado distinto de 1 retorna HTTP 200, `seleccionable=false` y
   "data": {
     "puedeConsultar": true,
     "puedeRelacionar": true,
-    "puedeCrear": false,
-    "puedeEditar": false,
+    "puedeCrear": true,
+    "puedeEditar": true,
     "puedeVerInstrumentosGlobales": false,
-    "scopeInstrumentos": "ORGANIGRAMA"
+    "scopeInstrumentos": "AREAS_AUTORIZADAS"
   },
   "meta": { "Status": "success", "RequestId": "<request-id>" },
   "errors": []
 }
 ```
 
+`puedeCrear` refleja `gd.exp.registrar`; `puedeEditar` refleja `gd.exp.editar` o
+`gd.manager.gestion`; `puedeVerInstrumentosGlobales` refleja
+`gd.manager.gestion`. `scopeInstrumentos` procede de
+`IInstrumentoArchivisticoScopePolicy` y sólo publica `GLOBAL` o
+`AREAS_AUTORIZADAS`. `puedeConsultar` y `puedeRelacionar` permanecen en `true`
+porque sus operaciones están protegidas únicamente por `[Authorize]`.
+
 El frontend sólo consume estas capacidades; nunca las envía para autorizarse.
+Las operaciones POST/PUT vuelven a validar permisos y reglas del expediente.
+Un cambio en `remit_dest_interno_perfil_produccion` requiere emitir un JWT nuevo.
 
 ## Error normalizado
 
@@ -223,6 +232,9 @@ El frontend sólo consume estas capacidades; nunca las envía para autorizarse.
 | `EXPEDIENTE_NOT_FOUND` | 404 detalle; 400 validación | expediente inexistente |
 | `EXPEDIENTE_READ_FAILED` | 400 | fallo sanitizado de lectura |
 | `EXPEDIENTE_MODULE_INVALID` | 400 | módulo no permitido |
+| `EXPEDIENTE_CAPABILITIES_CONTEXT_INVALID` | 400 | claims de contexto incompletos |
+| `EXPEDIENTE_CAPABILITIES_SCOPE_UNRESOLVED` | 403 | alcance archivístico no resoluble |
+| `EXPEDIENTE_CAPABILITIES_UNEXPECTED_ERROR` | 500 | error interno sanitizado |
 | seguridad | 401/403 | JWT ausente/inválido o acceso negado |
 
 Nunca se exponen SQL, stack traces, tokens, contraseñas, conexiones, rutas internas ni contenido documental.

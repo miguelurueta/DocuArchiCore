@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "notation": {
+    "code": "[CODE]",
+    "external": "[EXTERNAL]",
+    "concept": "[CONCEPT]"
+  },
+  "requiredDiagrams": [
+    {
+      "file": "01-Casos-De-Uso.md",
+      "kind": "flowchart"
+    },
+    {
+      "file": "02-Secuencia.md",
+      "kind": "sequenceDiagram"
+    },
+    {
+      "file": "03-Estados.md",
+      "kind": "stateDiagram-v2"
+    },
+    {
+      "file": "04-Clases.md",
+      "kind": "classDiagram"
+    }
+  ],
+  "externalSymbols": [
+    "Frontend",
+    "JWT bearer middleware"
+  ],
+  "conceptualSymbols": [
+    "Capability projection"
+  ],
+  "codeSymbols": [
+    {
+      "diagram": "01-Casos-De-Uso.md",
+      "assembly": "DocuArchi.Api",
+      "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/GestorDocumental/Expedientes/CapacidadesExpedientesController.cs",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Expedientes.CapacidadesExpedientesController"
+    },
+    {
+      "diagram": "01-Casos-De-Uso.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Expedientes/ExpedienteService.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Expedientes.IExpedienteService"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "DocuArchi.Api",
+      "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/GestorDocumental/Expedientes/CapacidadesExpedientesController.cs",
+      "type": "DocuArchi.Api.Controllers.GestorDocumental.Expedientes.CapacidadesExpedientesController",
+      "method": "Get",
+      "parameters": [
+        "System.Threading.CancellationToken"
+      ],
+      "return": "System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Expedientes.ExpedienteCapabilitiesDto>>>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Expedientes/ExpedienteService.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Expedientes.IExpedienteService",
+      "method": "CapabilitiesAsync",
+      "parameters": [
+        "System.String",
+        "System.Threading.CancellationToken"
+      ],
+      "return": "System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Expedientes.ExpedienteCapabilitiesDto>>"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+      "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService",
+      "method": "ResolveUsuarioIdOrThrow",
+      "parameters": [],
+      "return": "System.Int32"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+      "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService",
+      "method": "ResolveAliasOrThrow",
+      "parameters": [],
+      "return": "System.String"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+      "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService",
+      "method": "HasPermission",
+      "parameters": [
+        "System.String"
+      ],
+      "return": "System.Boolean"
+    },
+    {
+      "diagram": "02-Secuencia.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/InstrumentosArchivisticos/IInstrumentoArchivisticoScopePolicy.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.InstrumentosArchivisticos.IInstrumentoArchivisticoScopePolicy",
+      "method": "ResolveAsync",
+      "parameters": [
+        "System.String"
+      ],
+      "return": "System.Threading.Tasks.Task<MiApp.Services.Service.GestorDocumental.InstrumentosArchivisticos.InstrumentoArchivisticoScope>"
+    },
+    {
+      "diagram": "03-Estados.md",
+      "assembly": "MiApp.Services",
+      "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/GestorDocumental/Expedientes/ExpedienteCapabilitiesErrors.cs",
+      "type": "MiApp.Services.Service.GestorDocumental.Expedientes.ExpedienteCapabilitiesErrorResponseFactory"
+    },
+    {
+      "diagram": "04-Clases.md",
+      "assembly": "MiApp.DTOs",
+      "sourceRepository": "MiApp.DTOs",
+      "sourcePath": "DTOs/GestorDocumental/Expedientes/ExpedienteDtos.cs",
+      "type": "MiApp.DTOs.DTOs.GestorDocumental.Expedientes.ExpedienteCapabilitiesDto",
+      "properties": {
+        "PuedeConsultar": "System.Boolean",
+        "PuedeRelacionar": "System.Boolean",
+        "PuedeCrear": "System.Boolean",
+        "PuedeEditar": "System.Boolean",
+        "PuedeVerInstrumentosGlobales": "System.Boolean",
+        "ScopeInstrumentos": "System.String"
+      }
+    }
+  ]
+}
+
+

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-414-actualizacion-permisos-expedediente-radi",
+  "issueKey": "SCRUM-414",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-09T16:29:52.477Z",
+  "reviewedBy": "Codex",
+  "commitSha": "4703435658570ffc902ed1901db8042cb3a9c7fe",
+  "status": "passed",
+  "verdict": "approved_with_observations",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-414-expediente-capabilities-live/summary.json",
+  "scope": {
+    "repositories": {
+      "MiApp.DTOs": "59db0347f7f031ea9831c2b491e5bdada0c856e5",
+      "MiApp.Services": "9e8bf8a4d6ea215b636a0a8a5b28cf980dba8756",
+      "DocuArchi.Api": "7661926216c1ca5f892da81520828406db5ee95c",
+      "DocuArchiCore": "655418bbd2b09899a144babdf7b71f0ef12504e3"
+    },
+    "endpoint": "GET /api/gestion-expedientes/capabilities",
+    "publicContractChanged": true,
+    "databaseSchemaChanged": false
+  },
+  "findings": [
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "LEGACY_BUILD_WARNINGS",
+      "message": "El build conserva advertencias heredadas; NU1903 sobre Microsoft.OpenApi 2.3.0 requiere mantenimiento separado."
+    },
+    {
+      "severity": "info",
+      "blocking": false,
+      "code": "E2E_PROFILE_COVERAGE",
+      "message": "La E2E real cubrió el perfil manager/global; las otras combinaciones se verificaron con matriz unitaria de seis filas."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Layering",
+      "status": "passed",
+      "evidence": "Controller en API; reglas en Services; contrato en DTOs; sin repository/model nuevo."
+    },
+    {
+      "name": "Security and contracts",
+      "status": "passed",
+      "evidence": "Authorize, claims desde ICurrentUserService, AppResponses, catálogo/factory, requestId y sanitización."
+    },
+    {
+      "name": "Build",
+      "status": "passed",
+      "evidence": "dotnet build DocuArchi.Api.csproj --no-restore --disable-build-servers: 0 errores."
+    },
+    {
+      "name": "Focused regression",
+      "status": "passed",
+      "evidence": "53/53 pruebas aprobadas, incluido el puente de compatibilidad multi-repo."
+    },
+    {
+      "name": "Documentation contract",
+      "status": "passed",
+      "evidence": "Scrum414DocumentationContractTests: 3/3."
+    },
+    {
+      "name": "Documentation review",
+      "status": "passed",
+      "evidence": "opsxj docs-review: PASS."
+    },
+    {
+      "name": "OpenSpec",
+      "status": "passed",
+      "evidence": "openspec validate --strict: valid."
+    },
+    {
+      "name": "Live E2E",
+      "status": "passed",
+      "evidence": "Swagger 200 y ruta presente; sin autenticación 401; autenticada 200 coherente con claims."
+    }
+  ],
+  "residualRisks": [
+    "Los permisos persistidos no cambian un JWT ya emitido; se requiere reautenticación.",
+    "Validar en QA un usuario no manager con áreas autorizadas reales.",
+    "Microsoft.OpenApi 2.3.0 reporta NU1903 preexistente."
+  ]
+}
