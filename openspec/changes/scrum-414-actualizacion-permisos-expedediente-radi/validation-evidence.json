@@ -1,0 +1,37 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-09T16:36:34Z",
+    "generatedAtUtc":  "2026-10-09T16:36:37Z",
+    "updatedAtUtc":  "2026-10-09T16:36:37Z",
+    "issueKey":  "SCRUM-414",
+    "changeName":  "scrum-414-actualizacion-permisos-expedediente-radi",
+    "commitSha":  "21a04f535f57cb94d8b74f7f0ccdcf979ba5240f",
+    "source":  "workspace_reconstruct",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "manual_verified",
+                       "generatedAtUtc":  "2026-10-09T16:36:34Z",
+                       "commitSha":  "21a04f535f57cb94d8b74f7f0ccdcf979ba5240f"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "workspace_reconstruct",
+                       "generatedAtUtc":  "2026-10-09T16:36:35Z",
+                       "commitSha":  "21a04f535f57cb94d8b74f7f0ccdcf979ba5240f"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "workspace_reconstruct",
+                       "generatedAtUtc":  "2026-10-09T16:36:37Z",
+                       "commitSha":  "21a04f535f57cb94d8b74f7f0ccdcf979ba5240f"
+                   }
+               ]
+}
