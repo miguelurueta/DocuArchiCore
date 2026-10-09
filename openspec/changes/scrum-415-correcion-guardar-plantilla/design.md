@@ -57,3 +57,34 @@ Estrategia `multi_repo_compatible_sequence`, topología `dto-service-api-core`: 
 ## Out of Scope
 
 Autenticación, auditoría, imágenes, permisos, cambio de plantilla durante actualización, nuevas rutas, nuevas tablas, migraciones y corrección masiva de datos.
+
+## PR Composition Strategy
+
+Strategy: multi_repo_compatible_sequence
+
+Topology template: dto-service-api-core
+
+Allowed topology templates:
+- none
+- dto-service-api-core
+
+Allowed values:
+- docs_only
+- single_repo
+- multi_repo_independent
+- multi_repo_compatible_sequence
+- multi_repo_breaking_sequence
+
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/673
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | MiApp.DTOs | implementation | repo_build | none | build + contrato interno |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.DTOs | build + pruebas de selección/resolución |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Services | OpenSpec strict + 41 pruebas focales + E2E real + docs-review |
+
+`DocuArchi.Api`, `MiApp.Repository` y `MiApp.Models` son trazabilidad sin PR vacío.
