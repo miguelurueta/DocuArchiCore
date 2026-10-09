@@ -1,4 +1,4 @@
-## MODIFIED Requirements
+## ADDED Requirements
 
 ### Requirement: Capacidades derivadas del usuario autenticado
 El sistema MUST calcular capacidades únicamente con `ICurrentUserService` y MUST NOT aceptar usuario, alias, permisos o scope desde HTTP.
