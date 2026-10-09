@@ -3,7 +3,7 @@
 ### Requirement: RQ-01 Endpoint autenticado de preview
 `DocuArchi.Api` MUST exponer exclusivamente `GET /api/workflow/tareas/{idTarea}/transiciones` con `[ApiController]`, `[Authorize]`, `CancellationToken`, Swagger y `AppResponses<WorkflowTransitionPreviewDto>`. `DocuArchiCore` MUST NOT publicar un controller ejecutable equivalente ni actuar como proxy para esta operación.
 
-#### Scenario: Preview exitoso desde la API pública
+#### Scenario: Preview exitoso
 - **WHEN** un principal autenticado consulta en `DocuArchi.Api` un `idTarea` positivo que puede visualizar
 - **THEN** el endpoint responde `200` con tarea, ruta efectiva, token opaco y transiciones autorizadas
 
@@ -29,7 +29,7 @@ Las respuestas MUST usar identificadores de solicitud seguros; los errores MUST 
 ### Requirement: RQ-12 Composicion modular
 Las dependencias preview MUST registrarse una sola vez en `DocuArchi.Api.Infrastructure.DependencyInjection.WorkflowTerminarServiceCollectionExtensions.AddWorkflowTerminar`; `DocuArchi.Api/Program.cs` solo MUST invocar esa extensión. La composición MUST reutilizar `ICurrentUserService` y el `IWorkflowDatabaseDialect` seleccionado por `DbEngine`, sin registrar un dialecto fijo adicional.
 
-#### Scenario: Resolucion por DI para MySQL o SQL Server
+#### Scenario: Resolucion por DI
 - **WHEN** se construye el contenedor de `DocuArchi.Api` con `DbEngine=mysql` o `DbEngine=sqlserver`
 - **THEN** controller, servicio, autorización y repositorios se resuelven con lifetime scoped usando el dialecto configurado
 
