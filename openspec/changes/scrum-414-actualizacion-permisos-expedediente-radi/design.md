@@ -149,16 +149,16 @@ Allowed values:
 
 Final integration PR: DocuArchiCore
 
-Full reconstruct policy: required before publish
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | compatible contract | build | none | DTO keeps structure and removes fictitious default |
-| 2 | MiApp.Services | implementation | build + focal tests | MiApp.DTOs | claim matrix and safe errors pass |
-| 3 | DocuArchi.Api | HTTP adapter | build + contract/DI tests | MiApp.Services | route, auth and status mapping pass |
-| 4 | DocuArchiCore | final integration | docs + E2E + reconstruct | all previous | architecture review and evidence pass |
+| 1 | MiApp.DTOs | implementation | repo_build | none | DTO keeps structure and removes fictitious default |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.DTOs | claim matrix and safe errors pass |
+| 3 | DocuArchi.Api | implementation | repo_build | MiApp.Services | route, auth and status mapping pass |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | all previous | architecture review, reconstructed build, tests and E2E pass |
 
 ## As-built decisions
 
