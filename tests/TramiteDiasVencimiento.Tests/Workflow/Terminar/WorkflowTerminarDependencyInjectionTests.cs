@@ -1,3 +1,4 @@
+using AutoMapper;
 using DocuArchi.Api.Infrastructure.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,6 +30,7 @@ public sealed class WorkflowTerminarDependencyInjectionTests
             .Build();
 
         services.AddLogging();
+        services.AddScoped<IMapper>(_ => new Mock<IMapper>().Object);
         services.AddSingleton<IConfiguration>(configuration);
         services.AddScoped<IDbConnectionFactory>(_ => new Mock<IDbConnectionFactory>().Object);
         services.AddScoped<IDapperCrudEngine>(_ => new Mock<IDapperCrudEngine>().Object);
@@ -76,6 +78,7 @@ public sealed class WorkflowTerminarDependencyInjectionTests
             })
             .Build();
         services.AddLogging();
+        services.AddScoped<IMapper>(_ => new Mock<IMapper>().Object);
         services.AddSingleton<IConfiguration>(configuration);
         services.AddScoped<IDbConnectionFactory>(_ => new Mock<IDbConnectionFactory>().Object);
         services.AddScoped<IDapperCrudEngine>(_ => new Mock<IDapperCrudEngine>().Object);
@@ -113,6 +116,17 @@ public sealed class WorkflowTerminarDependencyInjectionTests
             && descriptor.ImplementationType == typeof(WorkflowAtomicTopologyGate));
         Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowDatabaseDialect)
             && descriptor.ImplementationType == typeof(MySqlWorkflowDatabaseDialect));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowPreviewIdentityRepository)
+            && descriptor.ImplementationType == typeof(WorkflowPreviewIdentityRepository));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowTaskPreviewRepository)
+            && descriptor.ImplementationType == typeof(WorkflowTaskPreviewRepository));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowConnectorPreviewRepository)
+            && descriptor.ImplementationType == typeof(WorkflowConnectorPreviewRepository));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowPreviewAuthorizationService)
+            && descriptor.ImplementationType == typeof(WorkflowPreviewAuthorizationService));
+        Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IConsultarTransicionesDisponiblesService)
+            && descriptor.ImplementationType == typeof(ConsultarTransicionesDisponiblesService));
+        Assert.Single(services, descriptor => descriptor.ServiceType == typeof(ICurrentUserService));
         Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(IWorkflowTransitionUnitOfWork)
             && descriptor.ImplementationType == typeof(MySqlWorkflowTransitionUnitOfWork));
         Assert.Contains(services, descriptor => descriptor.ServiceType == typeof(ICompleteWorkflowTaskService)
@@ -191,5 +205,26 @@ public sealed class WorkflowTerminarDependencyInjectionTests
 
         Assert.Throws<InvalidOperationException>(() =>
             new ServiceCollection().AddWorkflowTerminar(configuration));
+    }
+
+    [Theory]
+    [InlineData("mysql", typeof(MySqlWorkflowDatabaseDialect))]
+    [InlineData("sqlserver", typeof(SqlServerWorkflowDatabaseDialect))]
+    public void AddWorkflowTerminar_SelectsSingleConfiguredDialect(string engine, Type expectedDialect)
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["DbEngine"] = engine,
+                ["EmailDispatch:EnableDispatchService"] = "false"
+            })
+            .Build();
+        var services = new ServiceCollection();
+
+        services.AddWorkflowTerminar(configuration);
+
+        var descriptor = Assert.Single(services, value =>
+            value.ServiceType == typeof(IWorkflowDatabaseDialect));
+        Assert.Equal(expectedDialect, descriptor.ImplementationType);
     }
 }

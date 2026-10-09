@@ -4,15 +4,15 @@ Cada entrada documenta **Ruta**, **Firma**, **Responsabilidad**, **Parametros**,
 
 ## `WorkflowTransitionPreviewController.GetAsync`
 
-- Ruta: `DocuArchiCore/Controllers/Workflow/Terminar/WorkflowTransitionPreviewController.cs`.
+- Ruta: `DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTransitionPreviewController.cs`.
 - Firma: `Task<ActionResult<AppResponses<WorkflowTransitionPreviewDto>>> GetAsync(long idTarea, CancellationToken cancellationToken)`.
 - Responsabilidad: delegar y mapear 200/400/403/404/409/500.
 - Parametros: ID de ruta y cancelación.
 - Retorno: envelope tipado.
 - Errores: catálogo `WorkflowPreviewErrorCatalog`; cancelación se propaga.
 - Dependencias: `IConsultarTransicionesDisponiblesService`.
-- Observabilidad: `requestId` desde Activity/HTTP.
-- Pruebas: atributos, firma y matriz HTTP.
+- Observabilidad: `requestId` desde Activity/HTTP, validado contra la convención segura antes de publicarse.
+- Pruebas: assembly, atributos, firma, matriz HTTP, cancelación, saneamiento, Swagger y 401 real.
 
 ## `ConsultarTransicionesDisponiblesService.ConsultarAsync`
 

@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using DocuArchiCore.Controllers.Workflow.Terminar;
+using DocuArchi.Api.Controllers.Workflow.Terminar;
 using MiApp.DTOs.DTOs.Workflow.Terminar;
 using MiApp.Models.Models.Workflow.Terminar;
 using MiApp.Repository.Repositorio.Workflow.Terminar;

@@ -2,13 +2,13 @@
 
 | Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
 |---|---|---|---|---|---|---|
-| DocuArchiCore | `Controllers/Workflow/Terminar/WorkflowTransitionPreviewController.cs` | Controller | GET autenticado, Swagger y traducción HTTP | Route + principal + cancelación | `AppResponses<WorkflowTransitionPreviewDto>` | Nuevo |
+| DocuArchi.Api | `Controllers/Workflow/Terminar/WorkflowTransitionPreviewController.cs` | Controller | GET autenticado, Swagger y traducción HTTP | Route + principal + cancelación | `AppResponses<WorkflowTransitionPreviewDto>` | Movido al host público |
 | MiApp.Services | `Service/Workflow/Terminar/ConsultarTransicionesDisponiblesService.cs` | Service | Caso de uso Ruta/Flujo y token opaco | Tarea + contexto confiable | Resultado tipado | Nuevo |
 | MiApp.Services | `Service/Workflow/Terminar/WorkflowPreviewAuthorizationService.cs` | Service | Claims e identidad persistida | `ICurrentUserService` | Identidad autorizada | Nuevo |
 | MiApp.Repository | `Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs` | Repository | Lecturas estructuradas y allowlist | IDs y alias confiables | Proyecciones internas | Nuevo |
 | MiApp.DTOs | `DTOs/Workflow/Terminar/WorkflowTransitionPreviewDtos.cs` | DTO | Contrato HTTP mínimo | Resultado del caso de uso | JSON | Nuevo |
 | MiApp.Models | `Models/Workflow/Terminar/WorkflowPreviewModels.cs` | Models | Filas y contratos internos | Persistencia | Objetos tipados | Nuevo |
-| DocuArchiCore | `Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs` | DI | Registros scoped | `IServiceCollection` | Grafo del módulo | Nuevo |
+| DocuArchi.Api | `Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs` | DI | Registros scoped; reutiliza usuario actual y dialecto configurado | `IServiceCollection`, `IConfiguration` | Grafo del módulo | Actualizado |
 | DocuArchiCore | `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/` | Tests | Funcional, concurrencia y contrato documental | Código compilado + docs | Pass/fail preciso | Nuevo |
 
 ## Inconsistencias corregidas
@@ -18,3 +18,4 @@
 - Lista vacía ya no se documenta como error.
 - El contrato omite prioridad y anexo no verificables.
 - Los diagramas genéricos se reemplazaron por clases y firmas exactas.
+- El controller y el grafo preview dejaron de residir en Core y se integraron al assembly público `DocuArchi.Api`, sin proxy.

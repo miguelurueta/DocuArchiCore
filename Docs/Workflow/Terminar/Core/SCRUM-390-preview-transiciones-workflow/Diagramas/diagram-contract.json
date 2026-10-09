@@ -7,10 +7,10 @@
     { "file": "03-Estados.md", "kind": "stateDiagram-v2" },
     { "file": "04-Clases.md", "kind": "classDiagram" }
   ],
-  "externalSymbols": ["UsuarioWorkflow", "MySQLWorkflow"],
-  "conceptualSymbols": ["PreviewSoloLectura"],
+  "externalSymbols": ["UsuarioWorkflow", "WorkflowDatabase"],
+  "conceptualSymbols": ["PreviewSoloLectura", "AuthenticationMiddleware"],
   "codeSymbols": [
-    { "diagram": "02-Secuencia.md", "type": "DocuArchiCore.Controllers.Workflow.Terminar.WorkflowTransitionPreviewController", "method": "GetAsync", "parameters": ["long", "CancellationToken"], "return": "Task<ActionResult<AppResponses<WorkflowTransitionPreviewDto>>>" },
+    { "diagram": "02-Secuencia.md", "type": "DocuArchi.Api.Controllers.Workflow.Terminar.WorkflowTransitionPreviewController", "method": "GetAsync", "parameters": ["long", "CancellationToken"], "return": "Task<ActionResult<AppResponses<WorkflowTransitionPreviewDto>>>" },
     { "diagram": "02-Secuencia.md", "type": "MiApp.Services.Service.Workflow.Terminar.ConsultarTransicionesDisponiblesService", "method": "ConsultarAsync", "parameters": ["long", "CancellationToken"], "return": "Task<WorkflowPreviewServiceResult>" },
     { "diagram": "02-Secuencia.md", "type": "MiApp.Services.Service.Workflow.Terminar.WorkflowPreviewAuthorizationService", "method": "ResolveAsync", "parameters": ["CancellationToken"], "return": "Task<WorkflowPreviewAuthorizationResult>" },
     { "diagram": "02-Secuencia.md", "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTaskPreviewRepository", "method": "FindSelectedActiveAsync", "parameters": ["long", "string", "CancellationToken"], "return": "Task<IReadOnlyList<WorkflowPreviewTaskRow>>" },

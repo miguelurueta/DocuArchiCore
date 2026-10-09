@@ -6,12 +6,12 @@ Implementación de solo lectura de `GET /api/workflow/tareas/{idTarea}/transicio
 
 ## Alcance verificado
 
-Repositorios revisados: `DocuArchiCore`, `MiApp.DTOs`, `MiApp.Models`, `MiApp.Services` y `MiApp.Repository`. `DocuArchi.Api` se revisó como referencia de composición, pero no aloja este endpoint. También se contrastaron las fuentes VB legacy enumeradas en el OpenSpec; sólo se conservaron filtros y semántica comprobables.
+Repositorios revisados: `DocuArchi.Api`, `DocuArchiCore`, `MiApp.DTOs`, `MiApp.Models`, `MiApp.Services` y `MiApp.Repository`. El endpoint se publica exclusivamente desde `DocuArchi.Api`; `DocuArchiCore` conserva la documentación y las pruebas, pero no contiene un controller ejecutable ni un proxy para esta operación. También se contrastaron las fuentes VB legacy enumeradas en el OpenSpec; sólo se conservaron filtros y semántica comprobables.
 
 No se implementan terminación, reasignación, Final, escritura, correo, auditoría, eventos u outbox. Tampoco se infieren prioridad, `TransitionKind` ni anexo obligatorio.
 
 ## Resultado
 
-La API distingue conectores `Ruta` y `Flujo`, devuelve lista vacía como éxito, genera un token SHA-256 opaco y responde con errores estables 400/403/404/409/500. La autenticación real es una precondición del host o proxy: este host no registra actualmente un esquema propio en `Program.cs`.
+La API distingue conectores `Ruta` y `Flujo`, devuelve lista vacía como éxito, genera un token SHA-256 opaco y responde con errores estables 400/401/403/404/409/500. `DocuArchi.Api` aplica su middleware JWT y publica la operación en los documentos Swagger `v1` y `workflow`.
 
 Véanse [contrato API](05-Contratos-Api.md), [pruebas](07-Pruebas.md) y [riesgos](09-Riesgos-Y-Compatibilidad.md).
