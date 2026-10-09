@@ -7,7 +7,7 @@
 | Restauración focal | `dotnet restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj` | Correcta |
 | Build de API y dependencias | `dotnet build DocuArchi.Api.csproj --no-restore --disable-build-servers` | 0 errores; 307 advertencias heredadas, incluida NU1903 |
 | Pruebas focales iniciales | `dotnet test ... --filter "FullyQualifiedName~ExpedienteCapabilitiesTests|FullyQualifiedName~ExpedientesApiTests"` | 25 aprobadas, 0 fallidas |
-| Regresión focal final | `dotnet test ... --filter "ExpedienteCapabilitiesTests|ExpedientesApiTests|Scrum414DocumentationContractTests|CrearExpedienteTests|ExpedienteCreateModelTests|ExpedienteEditResponsableTests|InstrumentoArchivisticoScopeTests"` | 52 aprobadas, 0 fallidas |
+| Regresión focal final | `dotnet test ... --filter "ExpedienteCapabilitiesTests|ExpedientesApiTests|Scrum414DocumentationContractTests|CrearExpedienteTests|ExpedienteCreateModelTests|ExpedienteEditResponsableTests|InstrumentoArchivisticoScopeTests"` | 53 aprobadas, 0 fallidas; incluye puente compatible legado → async |
 | Inventario E2E | `npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope scrum-414 --format json` | Correcto; indicó crear escenario seguro específico |
 | E2E real | `powershell -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum414-real.ps1` | 1 aprobada, 0 fallidas; Swagger 200, ruta presente, 401 sin token y 200 autenticado |
 | Contrato documental | `Scrum414DocumentationContractTests` | 3 aprobadas, 0 fallidas; integrado en el filtro de CI |
@@ -56,4 +56,3 @@ La evidencia no contiene token ni credenciales. La matriz unitaria cubre seis co
 ## Alcance de la prueba documental
 
 La prueba verifica presencia, sintaxis estructural Mermaid y correspondencia de tipos, miembros, parámetros y retornos mediante reflexión. Esto no demuestra por sí solo fidelidad conductual completa ni cobertura de todos los casos de uso.
-

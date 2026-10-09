@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-414`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/238 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | implementación publicada y validada | done | https://github.com/miguelurueta/DocuArchi.Api/pull/238 | pending | merged |
 | DocuArchiCore | yes | implementation_required | pruebas, E2E, CI, documentación y OpenSpec | completed | pending | pending | implemented |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/186 | pending | in_review |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/305 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementación publicada y validada | done | https://github.com/miguelurueta/MiApp.DTOs/pull/184 | pending | merged |
+| MiApp.Services | yes | implementation_required | implementación publicada y validada | done | https://github.com/miguelurueta/MiApp.Services/pull/304 | pending | merged |
 | MiApp.Repository | no | no_code_change | política existente reutilizada; sin repository nuevo | n/a | n/a | n/a | reviewed |
 | MiApp.Models | no | no_code_change | sin tablas ni modelos nuevos | n/a | n/a | n/a | reviewed |
 
