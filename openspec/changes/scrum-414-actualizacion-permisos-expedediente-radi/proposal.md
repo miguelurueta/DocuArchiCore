@@ -1,24 +1,29 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+`GET /api/gestion-expedientes/capabilities` publica valores fijos que contradicen los permisos efectivos de creación, edición y alcance archivístico. Este FIX debe proyectar los claims del usuario autenticado y el scope resuelto por la política vigente, sin duplicar autorización ni consultar la tabla legacy en cada solicitud.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-414.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Convertir la capacidad existente a flujo asíncrono con propagación de `CancellationToken`.
+- Resolver identidad, alias y claims mediante `ICurrentUserService`.
+- Mapear `gd.exp.registrar`, `gd.exp.editar` y `gd.manager.gestion` a los booleanos existentes.
+- Obtener `scopeInstrumentos` de `IInstrumentoArchivisticoScopePolicy.ResolveAsync(alias).ScopeEfectivo`.
+- Conservar `AppResponses<ExpedienteCapabilitiesDto>` y agregar catálogo de errores seguro, requestId y observabilidad estructurada.
+- Actualizar documentación existente de SCRUM-394 y crear documentación verificable de SCRUM-414.
+- Cubrir matriz de claims, contrato HTTP, DI, documentación y E2E real.
 
 ## Capabilities
 
-### New Capabilities
-- jira-scrum-414: Inicio de cambio OpenSpec originado en Jira issue SCRUM-414.
-
 ### Modified Capabilities
-- None.
+- `jira-scrum-414`: las capacidades generales de expedientes reflejan claims y alcance reales.
+
+### New Capabilities
+- Ninguna ruta o capacidad funcional nueva.
 
 ## Impact
 
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-414
-- OpenSpec change path: openspec/changes/scrum-414-actualizacion-permisos-expedediente-radi/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-414
+- Repositorios modificados: `MiApp.DTOs`, `MiApp.Services`, `DocuArchi.Api` y `DocuArchiCore`.
+- Repositorios revisados sin cambios: `MiApp.Repository`, `MiApp.Models` y `DocuArchiCore.Abstractions`.
+- Reglas: `openspec/context/OPSXJ_BACKEND_RULES.md`.
+- Compatibilidad: misma ruta, wrapper y nombres JSON; cambian los valores para representar la autorización real.

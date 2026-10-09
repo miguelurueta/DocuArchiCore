@@ -132,9 +132,9 @@ Diagramas/04-Clases.md 05-Contratos-Api.md debe documentar método, ruta, contro
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
-Topology template: none
+Topology template: dto-service-api-core
 
 Allowed topology templates:
 - none
@@ -147,12 +147,30 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: required before publish
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | compatible contract | build | none | DTO keeps structure and removes fictitious default |
+| 2 | MiApp.Services | implementation | build + focal tests | MiApp.DTOs | claim matrix and safe errors pass |
+| 3 | DocuArchi.Api | HTTP adapter | build + contract/DI tests | MiApp.Services | route, auth and status mapping pass |
+| 4 | DocuArchiCore | final integration | docs + E2E + reconstruct | all previous | architecture review and evidence pass |
+
+## As-built decisions
+
+- The existing controller remains in `DocuArchi.Api` and contains no permission or SQL logic.
+- `IExpedienteService.CapabilitiesAsync(string, CancellationToken)` is the application boundary.
+- `ICurrentUserService.ResolveUsuarioIdOrThrow`, `ResolveAliasOrThrow` and `HasPermission` are reused; no HTTP identity inputs were added.
+- `IInstrumentoArchivisticoScopePolicy.ResolveAsync` is reused; no repository was added.
+- `ExpedienteCapabilitiesErrorCatalog` and `ExpedienteCapabilitiesErrorResponseFactory` define 400, 403 and 500 responses.
+- Existing SCRUM-394 documentation is corrected first; SCRUM-414 documentation adds traceability and executable diagram contracts.
+
+## Verified limitations
+
+- Capabilities are general UI guidance and do not replace record-level authorization.
+- Stored permission changes require a new JWT.
+- The real E2E profile verifies the manager/global combination; the other claim combinations are covered by the six-row unit matrix.
