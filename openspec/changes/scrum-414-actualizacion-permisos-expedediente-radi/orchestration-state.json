@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-414",
   "changeName": "scrum-414-actualizacion-permisos-expedediente-radi",
-  "phase": "planning",
+  "phase": "published",
   "flowRunId": "62bf1d86c0984d59866d06a247cc35de",
   "topologyTemplate": "dto-service-api-core",
   "createdAtUtc": "2026-10-09T16:03:11.2073277Z",
-  "updatedAtUtc": "2026-10-09T16:38:42.799Z",
+  "updatedAtUtc": "2026-10-09T20:38:46Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -18,26 +18,26 @@
       ],
       "branch": "scrum-414-actualizacion-permisos-expedediente-radi",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/238",
+        "number": 238,
+        "state": "merged"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
-        "conclusion": "pending",
+        "conclusion": "success",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "6bdc79abf4d1948a556c7374bb64296be840d6bf",
+        "mergedAtUtc": "2026-10-09T17:07:10Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     },
     {
       "name": "DocuArchiCore",
@@ -49,26 +49,26 @@
       ],
       "branch": "scrum-414-actualizacion-permisos-expedediente-radi",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/669",
+        "number": 669,
+        "state": "merged"
       },
       "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
+        "mode": "full_reconstruct",
+        "runId": "37987661238",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-10-09T20:38:46Z",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "f7aee7fc04bfa4fc92059c38303e1631476062c6",
+        "mergedAtUtc": "2026-10-09T20:38:46Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -136,26 +136,26 @@
       "dependsOn": [],
       "branch": "scrum-414-actualizacion-permisos-expedediente-radi",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/184",
+        "number": 184,
+        "state": "merged"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
-        "conclusion": "pending",
+        "conclusion": "success",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "eb4b0e40e451c644a85930677806576b95addcbc",
+        "mergedAtUtc": "2026-10-09T16:46:22Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     },
     {
       "name": "MiApp.Services",
@@ -167,26 +167,26 @@
       ],
       "branch": "scrum-414-actualizacion-permisos-expedediente-radi",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/304",
+        "number": 304,
+        "state": "merged"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
-        "conclusion": "pending",
+        "conclusion": "success",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
         "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "13a0386b4da74b9fbfbb3b4abb0df58bbb347eb7",
+        "mergedAtUtc": "2026-10-09T16:59:03Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     },
     {
       "name": "MiApp.Repository",
@@ -265,4 +265,3 @@
     "remoteVerifiedAtUtc": ""
   }
 }
-
