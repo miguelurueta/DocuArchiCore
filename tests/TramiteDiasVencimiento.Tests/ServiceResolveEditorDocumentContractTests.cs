@@ -120,6 +120,89 @@ public sealed class ServiceResolveEditorDocumentContractTests
     }
 
     [Fact]
+    public async Task Existing_SinPlantilla_DevuelveParejaNulaSinConsultarDefinicion()
+    {
+        var dependencies = ArrangeContextWithCount(1);
+        dependencies.DocumentService.Setup(s => s.SolicitaEditorDocumentByContextAsync("RAD", 911, "db1"))
+            .ReturnsAsync(new AppResponses<EditorDocumentDetailByContextResponseDto?>
+            {
+                success = true,
+                data = new EditorDocumentDetailByContextResponseDto
+                {
+                    DocumentId = 10,
+                    TemplateId = null,
+                    TemplateVersion = null,
+                    DocumentHtml = "<p>persisted</p>",
+                    Images = []
+                }
+            });
+
+        var result = await dependencies.CreateService().ResolveAsync(
+            0, "RAD", 911, null, null, "existing", "db1", "req-null");
+
+        Assert.True(result.success);
+        Assert.Null(result.data!.TemplateDefinitionId);
+        Assert.Null(result.data.TemplateVersion);
+        Assert.Null(result.data.TemplateCode);
+        dependencies.Templates.VerifyNoOtherCalls();
+    }
+
+    [Theory]
+    [InlineData(null, 3)]
+    [InlineData(0, 3)]
+    [InlineData(45, 0)]
+    [InlineData(-1, 3)]
+    public async Task Existing_ConParejaInvalida_RetornaConflictoControlado(int? templateId, int? templateVersion)
+    {
+        var dependencies = ArrangeContextWithCount(1);
+        dependencies.DocumentService.Setup(s => s.SolicitaEditorDocumentByContextAsync("RAD", 911, "db1"))
+            .ReturnsAsync(new AppResponses<EditorDocumentDetailByContextResponseDto?>
+            {
+                success = true,
+                data = new EditorDocumentDetailByContextResponseDto
+                {
+                    DocumentId = 10,
+                    TemplateId = templateId,
+                    TemplateVersion = templateVersion,
+                    DocumentHtml = "<p>persisted</p>"
+                }
+            });
+
+        var result = await dependencies.CreateService().ResolveAsync(
+            0, "RAD", 911, null, null, "existing", "db1", "req-invalid");
+
+        Assert.False(result.success);
+        Assert.Equal(EditorDocumentErrorCatalog.TemplateResolutionInvalid, ErrorCode(result));
+        dependencies.Templates.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task Existing_ConDefinicionInexistente_RetornaConflictoControlado()
+    {
+        var dependencies = ArrangeContextWithCount(1);
+        dependencies.DocumentService.Setup(s => s.SolicitaEditorDocumentByContextAsync("RAD", 911, "db1"))
+            .ReturnsAsync(new AppResponses<EditorDocumentDetailByContextResponseDto?>
+            {
+                success = true,
+                data = new EditorDocumentDetailByContextResponseDto
+                {
+                    DocumentId = 10,
+                    TemplateId = 45,
+                    TemplateVersion = 3,
+                    DocumentHtml = "<p>persisted</p>"
+                }
+            });
+        dependencies.Templates.Setup(r => r.GetDefinitionByIdAsync(45, "db1"))
+            .ReturnsAsync(new AppResponses<TemplateDefinitionDto?> { success = true, data = null });
+
+        var result = await dependencies.CreateService().ResolveAsync(
+            0, "RAD", 911, null, null, "existing", "db1", "req-missing-definition");
+
+        Assert.False(result.success);
+        Assert.Equal(EditorDocumentErrorCatalog.TemplateResolutionInvalid, ErrorCode(result));
+    }
+
+    [Fact]
     public async Task Initial_DevuelveIdYVersionRealesSinDefaults()
     {
         var dependencies = ArrangeContextWithCount(0);
@@ -132,18 +215,12 @@ public sealed class ServiceResolveEditorDocumentContractTests
                     IdTareaWf = 77,
                     EntityId = 911,
                     ContextCode = "RAD",
+                    TemplateDefinitionId = 45,
                     TemplateCode = "RAD",
                     TemplateVersion = 3,
                     HtmlInicial = "<p>initial</p>"
                 }
             });
-        dependencies.Templates.Setup(r => r.GetDefinitionByCodeAsync("RAD", "db1"))
-            .ReturnsAsync(new AppResponses<TemplateDefinitionDto?>
-            {
-                success = true,
-                data = new TemplateDefinitionDto { TemplateDefinitionId = 45, TemplateCode = "RAD" }
-            });
-
         var result = await dependencies.CreateService().ResolveAsync(
             77, "RAD", 911, null, "RAD", "initial", "db1", "req-3");
 
@@ -151,6 +228,37 @@ public sealed class ServiceResolveEditorDocumentContractTests
         Assert.Null(result.data!.DocumentId);
         Assert.Equal(45, result.data.TemplateDefinitionId);
         Assert.Equal(3, result.data.TemplateVersion);
+        dependencies.Templates.VerifyNoOtherCalls();
+    }
+
+    [Theory]
+    [InlineData(0, 3)]
+    [InlineData(45, 0)]
+    public async Task Initial_ConMetadataInvalida_RetornaConflictoSinResolverPorCodigo(long templateDefinitionId, int templateVersion)
+    {
+        var dependencies = ArrangeContextWithCount(0);
+        dependencies.InitialService.Setup(s => s.GetInitialContentAsync(77, "RAD", 911, "db1", null, "RAD"))
+            .ReturnsAsync(new AppResponses<EditorInitialContentResponseDto?>
+            {
+                success = true,
+                data = new EditorInitialContentResponseDto
+                {
+                    IdTareaWf = 77,
+                    EntityId = 911,
+                    ContextCode = "RAD",
+                    TemplateDefinitionId = templateDefinitionId,
+                    TemplateCode = "RAD",
+                    TemplateVersion = templateVersion,
+                    HtmlInicial = "<p>initial</p>"
+                }
+            });
+
+        var result = await dependencies.CreateService().ResolveAsync(
+            77, "RAD", 911, null, "RAD", "initial", "db1", "req-invalid-initial");
+
+        Assert.False(result.success);
+        Assert.Equal(EditorDocumentErrorCatalog.TemplateResolutionInvalid, ErrorCode(result));
+        dependencies.Templates.VerifyNoOtherCalls();
     }
 
     private static Dependencies ArrangeContextWithCount(long count)

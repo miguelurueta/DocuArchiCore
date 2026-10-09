@@ -68,4 +68,90 @@ public sealed class ServiceInitialContentEditorTests
 
         Assert.False(res.success);
     }
+
+    [Fact]
+    public async Task SeleccionExitosa_DevuelveIdVersionYCodigoDeLaMismaPlantilla()
+    {
+        var estructura = new Mock<IServiceSolicitaEstructuraRespuesta>(MockBehavior.Strict);
+        estructura.Setup(s => s.SolicitaEstructuraRespuestaIdTareaAsync(1, "db1"))
+            .ReturnsAsync(new AppResponses<List<RaRespuestaRadicado>>
+            {
+                success = true,
+                data = []
+            });
+
+        var context = new Mock<ISolicitaEditorContextDefinitionRepository>(MockBehavior.Strict);
+        context.Setup(r => r.SolicitaPorContextCodeAsync("RAD", "db1", null, null))
+            .ReturnsAsync(new AppResponses<RaEditorContextDefinition?>
+            {
+                success = true,
+                data = new RaEditorContextDefinition
+                {
+                    ContextDefinitionId = 1,
+                    ContextCode = "RAD",
+                    EntityName = "radicado",
+                    RelationType = "one",
+                    IsActive = true
+                }
+            });
+
+        var templates = new Mock<ITemplateDefinitionsRepository>(MockBehavior.Strict);
+        templates.Setup(r => r.GetDefinitionByIdAsync(45, "db1", null, null))
+            .ReturnsAsync(new AppResponses<TemplateDefinitionDto?>
+            {
+                success = true,
+                data = new TemplateDefinitionDto
+                {
+                    TemplateDefinitionId = 45,
+                    TemplateCode = "RAD",
+                    TemplateName = "Respuesta",
+                    IsActive = true
+                }
+            });
+        templates.Setup(r => r.GetVersionsByDefinitionIdAsync(45, "db1", null, null))
+            .ReturnsAsync(new AppResponses<IReadOnlyCollection<TemplateVersionDto>>
+            {
+                success = true,
+                data =
+                [
+                    new TemplateVersionDto
+                    {
+                        TemplateVersionId = 300,
+                        TemplateDefinitionId = 45,
+                        VersionNumber = 3,
+                        TemplateHtml = "<p>contenido</p>",
+                        IsActive = true,
+                        IsPublished = true
+                    }
+                ]
+            });
+
+        var tokens = new Mock<ITemplateTokensRepository>(MockBehavior.Strict);
+        tokens.Setup(r => r.GetTokensByDefinitionIdAsync(45, "db1", null, null))
+            .ReturnsAsync(new AppResponses<IReadOnlyCollection<TemplateTokenDto>>
+            {
+                success = true,
+                data = []
+            });
+
+        var rules = new Mock<ITemplateContextRulesRepository>(MockBehavior.Strict);
+        rules.Setup(r => r.TryGetTemplateDefinitionIdForContextAsync(1, "db1", null, null))
+            .ReturnsAsync(new AppResponses<long?> { success = true, data = 45 });
+
+        var service = new ServiceInitialContentEditor(
+            estructura.Object,
+            context.Object,
+            templates.Object,
+            tokens.Object,
+            rules.Object);
+
+        var result = await service.GetInitialContentAsync(1, "rad", 911, "db1");
+
+        Assert.True(result.success);
+        Assert.Equal(45, result.data!.TemplateDefinitionId);
+        Assert.Equal(3, result.data.TemplateVersion);
+        Assert.Equal("RAD", result.data.TemplateCode);
+        Assert.Equal("<p>contenido</p>", result.data.HtmlInicial);
+        templates.VerifyAll();
+    }
 }

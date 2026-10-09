@@ -2,10 +2,10 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-10-08 11:42:32 -05:00
-- OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
+- Updated: 2026-10-09 16:36:56 -05:00
+- OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\opsxj\scrum-413\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
-- Repositories found: 9
+- Repositories found: 0
 
 ## Reglas Obligatorias
 
@@ -17,42 +17,6 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
 
 ## Inventario de Repos
 
-- DocuArchi.Api
-  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-  - Branch: scrum-412-implementacion-api-sub-series
-  - Remote(origin): https://github.com/miguelurueta/DocuArchi.Api.git
-- DocuArchi.Api.scrum205-local
-  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum205-local
-  - Branch: scrum-205-crea-api-lista-documentos-radicados
-  - Remote(origin): D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/..\DocuArchi.Api
-- DocuArchiCore
-  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-  - Branch: docs-radicacion-terminar-tarea-continuacion
-  - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.git
-- DocuArchiCore.Abstractions
-  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions
-  - Branch: main
-  - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
-- DocuArchiCore.Abstractions
-  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions
-  - Branch: main
-  - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
-- MiApp.DTOs
-  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-  - Branch: scrum-412-workspace-aligned
-  - Remote(origin): https://github.com/miguelurueta/MiApp.DTOs.git
-- MiApp.Models
-  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-  - Branch: scrum-390-implementacion-preview
-  - Remote(origin): https://github.com/miguelurueta/MiApp.Models.git
-- MiApp.Repository
-  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-  - Branch: scrum-412-implementacion-api-sub-series
-  - Remote(origin): https://github.com/miguelurueta/MiApp.Repository.git
-- MiApp.Services
-  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-  - Branch: scrum-412-implementacion-api-sub-series
-  - Remote(origin): https://github.com/miguelurueta/MiApp.Services.git
 
 ## Referencias
 

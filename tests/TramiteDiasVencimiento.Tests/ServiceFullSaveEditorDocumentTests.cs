@@ -25,12 +25,19 @@ public sealed class ServiceFullSaveEditorDocumentTests
         dependencies.Factory.VerifyNoOtherCalls();
     }
 
-    [Fact]
-    public async Task PlantillaParcial_SeRechazaAntesDeAbrirConexion()
+    [Theory]
+    [InlineData(45, null)]
+    [InlineData(null, 3)]
+    [InlineData(0, 3)]
+    [InlineData(45, 0)]
+    [InlineData(-1, 3)]
+    [InlineData(45, -1)]
+    public async Task PlantillaInvalida_SeRechazaAntesDeAbrirConexion(int? templateId, int? templateVersion)
     {
         var dependencies = Dependencies.Strict();
         var request = ValidRequest();
-        request.TemplateVersion = null;
+        request.TemplateId = templateId;
+        request.TemplateVersion = templateVersion;
 
         var result = await dependencies.CreateService().FullSaveAsync(request, "db1", "1001");
 

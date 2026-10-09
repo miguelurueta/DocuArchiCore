@@ -1,24 +1,27 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+`GET /api/gestor-documental/editor/document/resolve` debe entregar una pareja coherente de plantilla y versión para que el frontend pueda invocar `full-save` sin inventar valores. La implementación heredada de SCRUM-413 ya cubre el documento existente y valida `full-save`, pero en modo `initial` el inicializador no transporta el identificador seleccionado y `ServiceResolveEditorDocument` vuelve a inferirlo por código.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-415.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Agregar `TemplateDefinitionId` al resultado interno de contenido inicial.
+- Proyectar en `resolve initial` el ID y la versión obtenidos en una única selección, sin una segunda consulta por `TemplateCode`.
+- Reforzar pruebas de pareja completa/nula, valores inválidos, ausencia de segunda resolución y validación previa a conexión en `full-save`.
+- Actualizar la documentación vigente de SCRUM-413 y crear la trazabilidad técnica puntual de SCRUM-415.
+- Preparar una auditoría SQL de sólo lectura; no corregir datos ni ejecutar escrituras masivas.
 
 ## Capabilities
 
-### New Capabilities
-- jira-scrum-415: Inicio de cambio OpenSpec originado en Jira issue SCRUM-415.
-
 ### Modified Capabilities
-- None.
+
+- `jira-scrum-415`: coherencia de `templateDefinitionId` y `templateVersion` durante `resolve -> full-save`.
 
 ## Impact
 
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-415
-- OpenSpec change path: openspec/changes/scrum-415-correcion-guardar-plantilla/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- `MiApp.DTOs`: contrato interno `EditorInitialContentResponseDto`.
+- `MiApp.Services`: `ServiceInitialContentEditor` y `ServiceResolveEditorDocument`.
+- `DocuArchiCore`: pruebas, OpenSpec, E2E reproducible y documentación.
+- Sin cambio funcional previsto en `DocuArchi.Api`, `MiApp.Repository` o `MiApp.Models`; se verifican como fronteras sin duplicar implementación.
+- Contexto multi-repo: `openspec/context/multi-repo-context.md`.
+- Reglas backend: `openspec/context/OPSXJ_BACKEND_RULES.md`.
+- Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-415

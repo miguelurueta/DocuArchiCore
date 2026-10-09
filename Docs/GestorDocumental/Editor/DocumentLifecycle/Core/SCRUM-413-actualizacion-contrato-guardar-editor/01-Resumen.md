@@ -21,3 +21,7 @@ No se modificaron rutas públicas ni casing JSON. `createdBy` y `updatedBy` perm
 - [Full-save SCRUM-148](../../../SCRUM-148-Implementacion-Detallada-FullSaveEditorDocument.md)
 
 Esta carpeta es la fuente vigente para el contrato conjunto. Los documentos históricos describen las implementaciones originales.
+
+## Corrección posterior SCRUM-415
+
+En modo `initial`, `ServiceInitialContentEditor` transporta desde SCRUM-415 el `TemplateDefinitionId` de la misma selección que produjo `TemplateVersion` y el HTML. `ServiceResolveEditorDocument` consume esa pareja directamente y ya no vuelve a resolver el ID por `TemplateCode`. El detalle y su evidencia están en `../SCRUM-415-correccion-pareja-plantilla-version/`.

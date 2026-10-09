@@ -76,7 +76,7 @@ public sealed class ResolveEditorDocumentControllerTests
                 0, "RAD", 911, null, null, null, "db1",
                 It.IsAny<string?>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(EditorDocumentErrorResponseFactory.Build<EditorResolveDocumentResponseDto?>(
-                EditorDocumentErrorCatalog.MultipleDocuments,
+                EditorDocumentErrorCatalog.TemplateResolutionInvalid,
                 "req-1"));
 
         var controller = new ResolveEditorDocumentController(claimValidation.Object, service.Object);
