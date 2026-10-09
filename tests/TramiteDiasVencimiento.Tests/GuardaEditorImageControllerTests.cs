@@ -3,6 +3,7 @@ using MiApp.DTOs.DTOs.GestorDocumental.Editor;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Services.Service.GestorDocumental.Editor;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
@@ -12,6 +13,15 @@ namespace TramiteDiasVencimiento.Tests;
 
 public sealed class GuardaEditorImageControllerTests
 {
+    [Fact]
+    public void Controller_RequiereAutenticacion()
+    {
+        var authorize = Assert.Single(
+            typeof(GuardaEditorImageController).GetCustomAttributes(typeof(AuthorizeAttribute), inherit: true));
+
+        Assert.IsType<AuthorizeAttribute>(authorize);
+    }
+
     [Fact]
     public async Task GuardarImagen_CuandoClaimInvalido_RetornaBadRequest()
     {
