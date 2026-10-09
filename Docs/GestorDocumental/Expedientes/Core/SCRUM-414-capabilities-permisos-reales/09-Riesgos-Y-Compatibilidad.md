@@ -10,6 +10,7 @@
 | Serialización mixta en `meta/errors` | Se conserva por compatibilidad y se documenta |
 | Advertencia `NU1903` en build | Dependencia vulnerable heredada; no se actualiza dentro de este cambio |
 | Cobertura E2E de perfiles | Se ejecutó un perfil autenticado real; las demás combinaciones están en matriz unitaria |
+| Puente síncrono legado | `IExpedienteService.Capabilities` se conserva obsoleto para compatibilidad de merge; delega en la operación asíncrona y la API final no lo usa |
 
 ## Pendientes de validación externa
 
@@ -22,4 +23,3 @@ No existen componentes funcionales de SCRUM-414 pendientes de revisión en los r
 ## Rollback
 
 Revertir coordinadamente los commits de API, Services y DTOs, seguido del commit de integración Core. No aplicar un rollback parcial que restaure el controller síncrono mientras conserve la interfaz asíncrona. No hay migraciones de datos que revertir.
-

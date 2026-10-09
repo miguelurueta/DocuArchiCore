@@ -67,6 +67,28 @@ public sealed class ExpedienteCapabilitiesTests
     }
 
     [Fact]
+    public void Capabilities_PuenteLegado_DelegaEnImplementacionAsincrona()
+    {
+        var currentUser = CurrentUser(new HashSet<string>
+        {
+            DocuArchiPermissionsGD.GA_REGISTRA_EXPEDIENTES
+        });
+        var scope = new Mock<IInstrumentoArchivisticoScopePolicy>(MockBehavior.Strict);
+        scope.Setup(value => value.ResolveAsync("DA")).ReturnsAsync(
+            new InstrumentoArchivisticoScope(false, 10, "AREAS_AUTORIZADAS", [20]));
+        IExpedienteService service = Service(currentUser.Object, scope.Object);
+
+#pragma warning disable CS0618
+        var response = service.Capabilities(RequestId);
+#pragma warning restore CS0618
+
+        Assert.True(response.success);
+        Assert.True(response.data.PuedeCrear);
+        Assert.Equal("AREAS_AUTORIZADAS", response.data.ScopeInstrumentos);
+        scope.Verify(value => value.ResolveAsync("DA"), Times.Once);
+    }
+
+    [Fact]
     public async Task CapabilitiesAsync_ContextoInvalido_RetornaErrorSeguro()
     {
         var currentUser = new Mock<ICurrentUserService>(MockBehavior.Strict);

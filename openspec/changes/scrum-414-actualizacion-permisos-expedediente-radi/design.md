@@ -164,6 +164,7 @@ PR Plan:
 
 - The existing controller remains in `DocuArchi.Api` and contains no permission or SQL logic.
 - `IExpedienteService.CapabilitiesAsync(string, CancellationToken)` is the application boundary.
+- The obsolete `IExpedienteService.Capabilities(string)` bridge delegates to the async boundary only to preserve compatible DTOs → Services → API merge order; the final API does not call it.
 - `ICurrentUserService.ResolveUsuarioIdOrThrow`, `ResolveAliasOrThrow` and `HasPermission` are reused; no HTTP identity inputs were added.
 - `IInstrumentoArchivisticoScopePolicy.ResolveAsync` is reused; no repository was added.
 - `ExpedienteCapabilitiesErrorCatalog` and `ExpedienteCapabilitiesErrorResponseFactory` define 400, 403 and 500 responses.
