@@ -1,4 +1,4 @@
-﻿# Repo Impact Plan Template
+# Repo Impact Plan Template
 
 Use this template at the start of each Jira ticket (`SCRUM-244`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
 
@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-244`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | ControladorCorreo y registro DI | complete | https://github.com/miguelurueta/DocuArchi.Api/pull/220 | pending | merged |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/239 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | Coordinador OpenSpec central | complete | https://github.com/miguelurueta/DocuArchiCore/pull/601 | pending | merged |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | Infraestructura IMessageBus y ServicioColaCorreo | complete | https://github.com/miguelurueta/MiApp.Services/pull/282 | pending | merged |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/308 | pending | in_review |
 | MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
@@ -45,4 +45,3 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
-
