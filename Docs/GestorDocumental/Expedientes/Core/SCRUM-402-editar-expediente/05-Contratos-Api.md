@@ -12,11 +12,15 @@ Incluye:
 - `capabilities`
 - catalogos de tipo expediente, tipo unidad documental, unidades conservacion, fondos, ciclos, organigramas, areas iniciales e instrumentos iniciales
 
+Cada elemento exitoso de `ciclos` contiene cinco campos válidos: `idCiclo > 0`, `nombreCiclo` no vacío, `idInstrumento > 0`, `idTipoInstrumento > 0` y `tipoInstrumento` no vacío. Su identidad contextual es `(idInstrumento, idCiclo)`. El servicio valida que la pareja persistida del expediente exista en el catálogo visible; no confunde `idCiclo` con `idTipoInstrumento`.
+
 Errores:
 - `EXPEDIENTE_EDIT_REQUEST_INVALID`
 - `EXPEDIENTE_EDIT_NOT_FOUND`
 - `EXPEDIENTE_EDIT_FORBIDDEN`
 - `EXPEDIENTE_EDIT_AUTOREG_BLOCKED`
+- `EXPEDIENTE_EDIT_INSTRUMENT_NOT_FOUND`
+- `EXPEDIENTE_EDIT_REFERENCE_INVALID`
 - `EXPEDIENTE_EDIT_FAILED`
 
 ## PUT editar expediente

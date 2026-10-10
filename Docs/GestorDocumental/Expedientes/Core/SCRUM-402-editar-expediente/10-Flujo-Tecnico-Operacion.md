@@ -32,7 +32,11 @@ Este diagrama muestra el recorrido completo de la operacion de edicion de expedi
 │ - Evalua auto-registro                       │
 │ - Evalua estado editable                     │
 │ - Evalua propiedad/responsable               │
-│ - Carga catalogos necesarios                 │
+│ - Carga instrumentos visibles                │
+│ - Agrupa por tipo y carga ciclos una vez/tipo│
+│ - Compone contexto (instrumento, ciclo)       │
+│ - Valida la pareja persistida                 │
+│ - Carga los demás catalogos necesarios       │
 └───────────────────────┬──────────────────────┘
                         │
                         │ consulta
