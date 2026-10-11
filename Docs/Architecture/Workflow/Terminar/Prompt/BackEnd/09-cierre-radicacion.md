@@ -12,6 +12,11 @@ concurrencia, idempotencia y auditoría.
 Implementar el comando propio de Radicación que materializa una política previamente
 resuelta por el Prompt 00, sin reutilizar el endpoint de terminación Workflow.
 
+Una vez aprobado G-07, ejecutar el detalle transaccional y contractual del
+[Prompt Backend 01 de CloseRadication](../../../../Radicacion/TerminarTarea/Exploracion/PromptBackend/01-implementar-close-radication.md),
+incluido su DDL MySQL 5.1 adjunto. Ese documento especializa este gate; no define una
+arquitectura paralela.
+
 ## CONTRATO
 
 ```text

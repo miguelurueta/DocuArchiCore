@@ -226,9 +226,16 @@ El comando requerido debe:
 
 ### 5.6 Distribución entre proyectos API
 
-La política y el POST de terminación están ubicados en `DocuArchi.Api`, mientras la previsualización fue localizada en el proyecto raíz `DocuArchiCore`.
+La revisión inicial localizó la previsualización únicamente en el host raíz
+`DocuArchiCore`. Ese hallazgo quedó superado: el commit `63ce869` publicó también
+`WorkflowTransitionPreviewController` en `DocuArchi.Api`, junto a la política y el
+POST de terminación.
 
-Debe confirmarse que despliegue, composición o proxy expongan los tres contratos bajo una API accesible para el frontend. La ubicación en proyectos distintos no prueba por sí sola un error de despliegue, pero sí constituye un punto de integración que debe verificarse.
+`DocuArchi.Api` registra `IConsultarTransicionesDisponiblesService`, autenticación JWT
+y autorización, y expone
+`GET /api/workflow/tareas/{idTarea}/transiciones`. Por tanto, la distribución entre
+hosts ya no es un bloqueante vigente. Debe conservarse como prueba de regresión que
+política, preview y comando continúen alcanzables desde la API pública.
 
 ## 6. Estado de `TomarRadicadoPendiente`
 
@@ -305,7 +312,7 @@ El frontend no debe interpretar directamente:
 | 4 | Backend | Preview y ejecución no resuelven conectores con las mismas reglas. | Una selección mostrada puede ser rechazada o revalidada de forma inconsistente. |
 | 5 | Backend | Límite de dos conectores en ejecución. | Opciones válidas pueden quedar fuera de la revalidación. |
 | 6 | Backend | Falta el comando `CloseRadication`. | Módulo 3 tiene política declarativa, pero no operación ejecutable. |
-| 7 | API | Debe verificarse la exposición conjunta de endpoints. | El frontend podría no alcanzar todo el recorrido desde una misma API. |
+| 7 | API | Exposición conjunta verificada en `DocuArchi.Api`. | Resuelto por `63ce869`; conservar prueba de regresión de rutas, DI y autenticación. |
 | 8 | Frontend | No consume la política ni implementa los tres recorridos. | No existe terminación integrada de extremo a extremo. |
 | 9 | Pruebas | Faltan pruebas de integración y E2E de la matriz completa. | Las piezas aisladas no demuestran el comportamiento del producto. |
 
@@ -321,8 +328,8 @@ La siguiente tabla convierte las brechas encontradas en trabajo concreto y expli
 | 4 | Backend | Unificar la resolución de conectores | La consulta de opciones y el comando deben aplicar exactamente los mismos filtros: ruta, grupo, actividad origen, usuario y flujo. También se debe eliminar el límite incorrecto de dos conectores.<br>**Prompts Jira:** retirar el límite con `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Workflow/Terminar/Prompt/BackEnd/12-correccion-sin-limite-conectores-ejecucion.md` y unificar la resolución con `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Workflow/Terminar/Prompt/BackEnd/16-unificar-resolucion-ruta-flujo-preview-ejecucion.md`. | Una opción mostrada por el backend puede ejecutarse mientras no haya cambiado el estado. |
 | 5 | Backend | Completar **Enviar a gestión** | Calcular el destinatario en el servidor sin exigir ni crear un conector, exigir una respuesta completa y confirmada sin aprobaciones pendientes, generar un token temporal y volver a validar todo al confirmar. El frontend no envía usuario, grupo ni actividad destino como datos autoritativos. La transición gestionada actualiza atómicamente Workflow y Radicación `0 -> 2`, preservando la rama manual.<br>**Prompt Jira:** `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Workflow/Terminar/Prompt/BackEnd/14-completar-enviar-a-gestion.md`. | El usuario ve el destinatario y confirma la terminación de manera segura. |
 | 6 | Backend | Completar **Enviar por ruta/flujo** | El backend debe determinar si la tarea opera por `Ruta` o `Flujo`, devolver únicamente conectores autorizados y aceptar el conector seleccionado. Preview y ejecución deben compartir la misma fuente, identidad efectiva y filtros, pero el POST conserva la revalidación autoritativa.<br>**Prompt Jira:** `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Workflow/Terminar/Prompt/BackEnd/16-unificar-resolucion-ruta-flujo-preview-ejecucion.md`; depende además de los prompts 12 y 15. | Se soportan las dos variantes sin que el frontend interprete reglas internas. |
-| 7 | Backend | Implementar `CloseRadication` | Crear un comando propio de Radicación que cambie condicionalmente el estado de `0` a `2`, con autorización, auditoría, idempotencia y `409 Conflict` si el estado ya cambió. No debe llamar a Workflow. | El módulo 3 puede ejecutar **Terminar radicado** correctamente. |
-| 8 | Backend/API | Exponer contratos en una API accesible | Confirmar que política, previsualización y terminación estén disponibles desde la misma API pública o mediante rutas/proxy configurados. Actualmente sus controladores se encuentran distribuidos entre proyectos. | El frontend puede completar todo el recorrido usando rutas realmente alcanzables. |
+| 7 | Backend | Implementar `CloseRadication` | Crear un comando propio de Radicación que cambie condicionalmente el estado de `0` a `2`, con autorización, auditoría, idempotencia y `409 Conflict` si el estado ya cambió. No debe llamar a Workflow.<br>**Prompt Jira:** `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Radicacion/TerminarTarea/Exploracion/PromptBackend/01-implementar-close-radication.md`.<br>**Gate:** ejecutar únicamente después de aprobar G-07 en el prompt canónico Backend 09. | El módulo 3 puede ejecutar **Terminar radicado** correctamente. |
+| 8 | Backend/API | Conservar contratos en la API pública | Verificar por prueba de regresión que política, previsualización y terminación sigan disponibles desde `DocuArchi.Api`, con DI y autenticación activas. El preview fue publicado allí por `63ce869`; no crear proxy ni otro controller alternativo. | El frontend puede completar todo el recorrido usando rutas realmente alcanzables. |
 | 9 | Frontend | Consultar la política de terminación | Al seleccionar el radicado, llamar a `GET /api/radicacion/estados/{idEstadoRadicado}/politica-terminacion`. `policy.mode` determina el único recorrido visible y `action.label` determina el texto del botón; el frontend no debe leer `util_tipo_modulo_envio` ni `requiere_respuesta`. Este prompt integra además las guardias del ítem 10 y los recorridos Workflow de los ítems 11 y 12, con gates explícitos para no habilitarlos antes de que sus contratos backend sean ejecutables.<br>**Prompt Jira:** `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Radicacion/TerminarTarea/Exploracion/PromptFront/01-politica-terminacion-y-acciones-workflow.md`. | La interfaz se construye exclusivamente con la decisión segura del backend. |
 | 10 | Frontend | Controlar botones cuando no existe tarea | Si `IdTareaWorkflow` es `null`, cero o inválido, no mostrar **Enviar a gestión**, **Enviar por ruta** ni **Enviar a flujo**. Esto no debe ocultar **Terminar radicado** cuando la política indique `CloseRadication`.<br>**Prompt relacionado:** FE-RT-01 registrado en el ítem 9. | No se intentan operaciones Workflow sin una tarea válida. |
 | 11 | Frontend | Implementar **Enviar a gestión** | Mostrar el destino calculado por el backend, solicitar confirmación y enviar `tokenVersion`, `policyVersion`, `managedDestinationPreviewToken` e `Idempotency-Key`, sin enviar el destino como autoridad.<br>**Prompt relacionado:** FE-RT-01 registrado en el ítem 9; exige previamente los prompts backend 13 y 14. | Recorrido funcional sin trasladar decisiones sensibles al navegador. |
@@ -590,40 +597,27 @@ Necesita un prompt nuevo construido contra el código actual. No debe reutilizar
 
 ### 14.5 Ítem 8 — Exponer los contratos en una API accesible
 
-**Estado: no cubierto y arquitectónicamente bloqueante.**
+**Estado: cubierto; requiere regresión.**
 
-Actualmente existen dos hosts web:
+La revisión vigente confirmó en `DocuArchi.Api`:
 
-```text
-DocuArchiCore
-  GET /api/workflow/tareas/{id}/transiciones
-  desarrollo: 5082 / 7220
+- `Controllers/Workflow/Terminar/WorkflowTransitionPreviewController.cs` con
+  `[ApiController]`, `[Authorize]` y
+  `GET /api/workflow/tareas/{idTarea}/transiciones`;
+- registro de `IConsultarTransicionesDisponiblesService` en
+  `WorkflowTerminarServiceCollectionExtensions`;
+- `AddAuthentication`, `UseAuthentication` y `UseAuthorization` en el host público;
+- política y POST de terminación en el mismo host consumido por React.
 
-DocuArchi.Api
-  GET  /api/radicacion/estados/{id}/politica-terminacion
-  POST /api/workflow/tareas/{id}/terminaciones
-  desarrollo: 5022 / 7101
-```
-
-El preview está en:
-
-- `DocuArchiCore/Controllers/Workflow/Terminar/WorkflowTransitionPreviewController.cs`, desde la línea 11.
-
-Política y ejecución están en:
-
-- `DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs`, desde la línea 16.
-- `DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs`, desde la línea 22.
-
-React utiliza un solo cliente Axios y, en desarrollo, todo `/api` se dirige a `https://localhost:7101`:
-
-- `D:/imagenesda/React/DocuArchiCore.react/src/api/Clienteaxios.ts`, desde la línea 8.
-- `D:/imagenesda/React/DocuArchiCore.react/vite.config.ts`, desde la línea 14.
-
-No se encontró un proxy por ruta que envíe `/transiciones` al host 7220. Además, el host `DocuArchiCore` contiene `[Authorize]` en el preview, pero su `Program.cs` no registra ni ejecuta autenticación JWT.
+La exposición proviene del commit `63ce869` (`fix(workflow): host transition preview
+in public API`). No se requiere un proxy por ruta ni un nuevo prompt de exposición.
 
 #### Decisión
 
-Necesita prompt. La solución con menor riesgo es mover o exponer el controller de preview y sus registros DI en `DocuArchi.Api`, conservando servicio, DTO y repositorios compartidos. Agregar otro proxy entre dos hosts introduciría complejidad innecesaria.
+Mantener pruebas de contrato, DI, autenticación y rutas en `DocuArchi.Api`. No crear
+otro controller ni reintroducir dependencia del host raíz para el frontend. Esto no
+resuelve los bloqueantes independientes de `tokenVersion`, paridad de conectores o
+gateway de política.
 
 ### 14.6 Ítem 9 — Consultar la política desde React
 
@@ -736,7 +730,6 @@ Aunque backend ya tiene gran parte de la lectura y ejecución, actualmente:
 
 - El token no es compatible.
 - Los filtros no tienen paridad.
-- El endpoint de preview está en otro host.
 - El gateway sigue desactivado.
 
 #### Decisión
@@ -851,7 +844,7 @@ Backend estable
     ├─ Ítem 3: unificar token
     ├─ Ítem 6: paridad diferencial preview/ejecución
     ├─ Ítem 7: comando CloseRadication
-    └─ Ítem 8: consolidar endpoints en la API pública
+    └─ Ítem 8: conservar regresión de endpoints en la API pública (cubierto)
              │
              ▼
 Frontend
