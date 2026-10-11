@@ -168,7 +168,7 @@ La E2E del 17-09-2026 obtuvo HTTP 200, 5 tipos de expediente, 2 tipos documental
       "activoParaExpediente": true
     }],
     "fondos": [{ "idFondo": 1, "nombre": "Camara de comercio de villavicencio", "activo": true }],
-    "ciclos": [{ "idCiclo": 4, "nombreCiclo": "Archivo Gestión", "idInstrumento": 0, "idTipoInstrumento": 0, "tipoInstrumento": "" }],
+    "ciclos": [{ "idCiclo": 4, "nombreCiclo": "Archivo Gestión", "idInstrumento": 3, "idTipoInstrumento": 1, "tipoInstrumento": "TRD" }],
     "organigramas": [{ "idOrganigrama": 1, "nombre": "VILLAVIVIENDA", "activo": true }],
     "areasIniciales": [],
     "instrumentosIniciales": [{
@@ -219,7 +219,7 @@ La E2E del 17-09-2026 obtuvo HTTP 200, 5 tipos de expediente, 2 tipos documental
 | `ResponsableGestionDto` | `idResponsable: number`, `nombreCompleto: string`, `identificacion: string \| null`, `cargo: string \| null`, `area: string \| null` |
 | `InstrumentoArchivisticoDto` | `idInstrumento: number`, `nombreInstrumento: string`, `idTipoInstrumento: number`, `tipoInstrumento: string`, `idOrganigrama: number \| null`, `activo: boolean`, `scopeEfectivo: string` |
 
-`CicloArchivoDto` es reutilizado: este servicio solo asigna `idCiclo` y `nombreCiclo`; los demás campos salen `0`, `0` y `""`. No usarlos para relacionar instrumentos.
+En los modelos agregados `create-model` y `edit-model`, `CicloArchivoDto` siempre incluye contexto real: `idInstrumento` e `idTipoInstrumento` son positivos y `tipoInstrumento` no está vacío. El frontend debe filtrar y relacionar ciclos mediante la pareja `(idInstrumento, idCiclo)`; `idCiclo` no se sustituye por `idTipoInstrumento`. El catálogo independiente `GET /api/archivo/ciclos` conserva su semántica global y no es la fuente para construir esa relación contextual.
 
 Ejemplo real de responsables:
 

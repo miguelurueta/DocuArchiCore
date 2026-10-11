@@ -15,3 +15,5 @@ Todos los endpoints requieren JWT por `[Authorize]` y responden `AppResponses<T>
 | GET | `/api/usuarios/responsables/search?texto={string}&limit={int}` | texto recortado mínimo 3; limit normalizado 1..20 | lista `ResponsableGestionDto` | 400 texto inválido; 401; 500 |
 
 `create-model` incluye: `capabilities`, `tiposExpediente`, `tiposUnidadDocumental`, `unidadesConservacion`, `fondos`, `ciclos`, `organigramas`, `areasIniciales`, `instrumentosIniciales` y `defaults`. Deliberadamente no incluye responsables, series ni subseries.
+
+En una respuesta exitosa de `create-model`, cada elemento de `ciclos` es contextual a un instrumento visible y contiene `idCiclo > 0`, `nombreCiclo` no vacío, `idInstrumento > 0`, `idTipoInstrumento > 0` y `tipoInstrumento` no vacío. La identidad que debe usar el cliente es `(idInstrumento, idCiclo)`. `estado_ciclo_archivo` se interpreta como discriminador del tipo de instrumento para este agregado, no como un booleano de actividad.
