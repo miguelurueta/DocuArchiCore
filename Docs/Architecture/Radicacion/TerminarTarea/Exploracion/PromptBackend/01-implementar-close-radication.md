@@ -172,6 +172,21 @@ El archivo crea:
 No sustituirlas por `workflow_terminaciones_idempotencia` ni `wf_log_workflow`: esas
 tablas pertenecen al agregado y la conexión efectiva de Workflow.
 
+Antes de habilitar la escritura, implementar un topology gate fail-closed sobre la
+base efectiva de Radicación. Debe comprobar, sin modificar el esquema:
+
+- existencia y columnas exactas de ambas tablas;
+- motor InnoDB para las dos tablas;
+- PK, índice único de intención, índices operativos y FK auditoría → idempotencia;
+- capacidad de abrir una transacción en la misma conexión física;
+- permisos efectivos: `SELECT`/`UPDATE` sobre el estado, `SELECT`/`INSERT`/`UPDATE`
+  sobre idempotencia e `INSERT` sobre auditoría;
+- ausencia de una variante parcial o incompatible del esquema.
+
+Si el gate no se satisface, devolver `RADICATION_CLOSE_ATOMICITY_UNAVAILABLE` sin
+reservar idempotencia ni cambiar el radicado. `CREATE TABLE IF NOT EXISTS` no demuestra
+que una tabla preexistente tenga columnas, índices, motor o permisos compatibles.
+
 Si el proyecto necesita también SQL Server, producir el DDL equivalente en un artefacto
 separado; no contaminar el archivo MySQL 5.1 con sintaxis de otro motor.
 
@@ -261,6 +276,22 @@ posible. No duplicar la matriz funcional en controller y service. Si se extrae u
 resolvedor común, tanto GET como POST deben consumirlo, manteniendo el GET sin
 escrituras.
 
+La validación previa sirve para rechazar temprano, pero no autoriza la escritura. Ya
+dentro de la misma conexión y transacción del cierre, leer con bloqueo la proyección
+autoritativa del registro y su configuración (`SELECT ... FOR UPDATE` o abstracción
+equivalente) y volver a comprobar obligatoriamente:
+
+- que el registro continúa en estado `0`;
+- que continúa perteneciendo al usuario de Radicación resuelto desde claims;
+- que plantilla y tipo documental continúan relacionados;
+- que `util_tipo_modulo_envio` continúa siendo `3`;
+- que la política efectiva continúa siendo `CloseRadication`.
+
+No usar la fotografía del GET ni una lectura anterior al `BEGIN` como autorización
+final. Si la relación Gestión → Radicación reside en la misma base efectiva, también
+revalidarla bajo la transacción; si no puede revalidarse de forma confiable, fallar
+cerrado antes del `UPDATE`.
+
 No exigir `IdTareaWorkflow > 0` para esta modalidad.
 
 ## CONCURRENCIA
@@ -327,10 +358,14 @@ Al completar:
 - persistir `codigo_resultado`;
 - persistir el resultado canónico necesario para replay;
 - enlazar `id_cierre_auditoria`;
-- actualizar `fecha_actualizacion` y expiración según la política aprobada.
+- actualizar `fecha_actualizacion`.
 
-La expiración permite mantenimiento del registro de idempotencia. Nunca elimina la
-auditoría funcional.
+La fila `COMPLETED` y su auditoría se conservan permanentemente. No existe expiración
+ni cleanup ordinario para este comando: el registro de estado sólo admite un cierre
+físico exitoso. Como la reserva, el cambio de estado y la auditoría comparten una sola
+transacción, una excepción hace rollback también de `RESERVED`; encontrar una reserva
+durable incompleta es una inconsistencia operativa y debe fallar cerrado, sin reciclarla
+automáticamente.
 
 ## AUDITORÍA
 
@@ -362,6 +397,7 @@ No incluir:
 - datos documentales;
 - cuerpo completo del request;
 - excepciones;
+- campos libres como `detalle`, observaciones o payloads arbitrarios;
 - usuario, estado o tipo de módulo suministrados por el frontend.
 
 No crear endpoints ordinarios para actualizar o eliminar auditorías. Los permisos de
@@ -374,11 +410,13 @@ El orden esperado es:
 
 ```text
 validación estructural y claims
-  -> resolver política/autorización vigente
+  -> topology gate satisfecho
+  -> resolver política/autorización para rechazo temprano
   -> BEGIN sobre la base efectiva de Radicación
        reservar o resolver idempotencia
        si replay COMPLETED: leer resultado y terminar sin mutaciones
-       volver a comprobar el registro efectivo cuando sea necesario
+       leer con bloqueo el registro y configuración efectivos
+       revalidar obligatoriamente propietario, estado 0, plantilla/tipo y módulo 3
        UPDATE condicional estado 0 → 2
        INSERT auditoría append-only
        UPDATE idempotencia RESERVED → COMPLETED
@@ -511,6 +549,10 @@ una prueba que resuelva el grafo completo.
 3. Dos requests concurrentes diferentes: exactamente uno cambia el estado.
 4. Cero filas afectadas: no inserta auditoría exitosa ni completa idempotencia.
 5. Falla tras el update: rollback devuelve el estado a `0`.
+6. Cambio de propietario, plantilla, tipo o módulo entre prevalidación y lock: rollback
+   y rechazo sin cierre.
+7. La lectura autoritativa dentro de la transacción usa bloqueo y no una fotografía
+   previa al `BEGIN`.
 
 ### Idempotencia
 
@@ -521,6 +563,9 @@ una prueba que resuelva el grafo completo.
 5. Replay no duplica auditoría.
 6. Resultado canónico puede deserializarse.
 7. El índice único coincide con la intención documentada.
+8. `COMPLETED` se conserva permanentemente y continúa permitiendo replay.
+9. Un rollback no deja una fila `RESERVED` durable.
+10. Una `RESERVED` durable preexistente falla cerrado y no se recicla.
 
 ### Auditoría
 
@@ -531,6 +576,7 @@ una prueba que resuelva el grafo completo.
 5. No registra tokens ni información sensible.
 6. Error o rollback no deja auditoría de éxito huérfana.
 7. No escribe `wf_log_workflow`, `ra_log_respuesta_radicado` ni `logdocuarchi`.
+8. El esquema no contiene `detalle` ni otro campo libre para payload arbitrario.
 
 ### Base de datos MySQL 5.1
 
@@ -542,6 +588,10 @@ Validar en una base desechable:
 4. Existen PK, índice único e índices operativos definidos.
 5. La FK entre las dos tablas nuevas es válida.
 6. El usuario runtime posee los permisos mínimos necesarios.
+7. El topology gate rechaza tabla ausente, columna faltante, índice incorrecto, motor
+   distinto de InnoDB o permiso insuficiente.
+8. El contrato no contiene `fecha_expiracion`, índice de cleanup ni eliminación
+   ordinaria de idempotencia completada.
 
 ## VERIFICACIÓN TÉCNICA
 
@@ -615,11 +665,15 @@ registrar comandos y resultados verificables.
 - No se exige ni crea una tarea Workflow.
 - El único cambio de negocio es `estado 0 → 2`.
 - La actualización, auditoría e idempotencia comparten transacción.
+- La autorización y política se revalidan bajo bloqueo dentro de esa transacción.
 - Un replay compatible devuelve el resultado original sin duplicar escrituras.
 - Una concurrencia distinta devuelve `409`.
 - La auditoría registra evidencia suficiente sin campos ficticios de documento o
   Workflow.
 - El DDL es compatible con MySQL 5.1 e idempotente para tablas ausentes.
+- Idempotencia completada y auditoría se conservan permanentemente, sin cleanup
+  contradictorio con la FK.
+- El topology gate impide cerrar sobre un esquema o permisos incompatibles.
 - No se modifica el motor probado de terminación Workflow.
 - Build y pruebas focales finalizan correctamente.
 
