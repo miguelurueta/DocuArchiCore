@@ -1,55 +1,52 @@
-## 1. Discovery
+## 1. Baseline and boundaries
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-423 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [ ] 1.1 Compare every owning repository with `origin/main`, confirm clean worktrees and record the exact baseline SHA before implementation.
+- [ ] 1.2 Reconfirm shared consumers of `ExpedienteDetalleDto` and `ResolveLookupAsync`; record JSON/OpenAPI creation and detail contracts that must not change.
+- [ ] 1.3 Run existing focal tests for expediente edit and execute `Tools/e2e-agent` inventory; record counts, skips and infrastructure limitations.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. MiApp.DTOs edit-only contract
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [ ] 2.1 Introduce or adapt an edit-specific expediente projection that preserves all existing edit-model JSON names and adds nullable `identificacionResponsable`.
+- [ ] 2.2 Keep the DTO used by `GET /api/gestion-expedientes/{idExpediente}` unchanged and document `rowVersion` as required and opaque.
+- [ ] 2.3 Add serialization tests proving the field is additive in edit-model and absent from the general detail contract.
 
-## 3. Especificacion
+## 3. MiApp.Repository stable transaction result
 
-- [ ] 3.1 Completar specs/jira-scrum-423/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [ ] 3.1 Build `ExpedienteEditResult` from trusted values loaded before the write and remove the essential `GetForEditAsync` call after commit.
+- [ ] 3.2 Preserve the single conditional `UPDATE` by `ID_EXPEDIENTE + fecha_registro`, explicit zero-row conflict, one transaction and no success log on conflict.
+- [ ] 3.3 Add disposable MySQL integration coverage for two simultaneous updates, exactly one success/one conflict, one mutation/one log and rollback when log insertion fails.
+- [ ] 3.4 Document MySQL version, `fecha_registro` precision, schema/seed isolation and cleanup; never use tenant or shared QA data.
 
-## 4. Implementacion Por Repo
+## 4. MiApp.Services edit-specific behavior
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [ ] 4.1 Map persisted responsible name and identification into the edit-only projection without synthesizing browser data.
+- [ ] 4.2 Add `EXPEDIENTE_EDIT_RESPONSIBLE_INVALID` through the institutional catalog/factory and map nonexistent, inactive or ambiguous positive responsible to HTTP 422.
+- [ ] 4.3 Isolate responsible validation from shared creation lookup semantics and add creation regressions for null, valid and invalid responsible.
+- [ ] 4.4 Add structured, sanitized stage logging with `requestId`, available `usuarioId`, `stage`, `durationMs`, `errorCode`, `metaStatus` and `httpStatus` for all required outcomes.
+- [ ] 4.5 Add focal tests for responsible preservation/replacement/error, no post-commit read dependency, sanitized errors and protected state/autorregistro/organization/cycle rules.
 
-## 5. Documentacion Tecnica
+## 5. DocuArchi.Api contract and composition
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [ ] 5.1 Declare `AppResponses<ExpedienteEditModelDto>` with HTTP 422 for organization failure on GET edit-model.
+- [ ] 5.2 Document PUT `rowVersion` as obligatory and opaque, HTTP 409 for stale version and HTTP 422 for invalid responsible.
+- [ ] 5.3 Keep controllers delegated, authenticated and free of SQL/repository access; keep DI only in `GestionExpedientesServiceCollectionExtensions`.
+- [ ] 5.4 Add controller, catalog/factory, DI and generated-OpenAPI tests for success, 400, 403, 409, 422 and sanitized 500 responses.
 
-## 6. Pruebas
+## 6. End-to-end regression evidence
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
+- [ ] 6.1 Add or update the focal live scenario under `Tools/e2e-agent` only after recording inventory evidence.
+- [ ] 6.2 Verify edit-model historical responsible contract, successful PUT, stale-token conflict and protected state/autorregistro behavior against disposable or authorized data.
+- [ ] 6.3 Verify create-model, POST creation, general detail and contextual cycles remain unchanged; record any E2E blocker without claiming approval.
 
-## 7. Revision Arquitectonica Antes De Publish
+## 7. Canonical documentation
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [ ] 7.1 Update the existing `Docs/GestorDocumental/Expedientes/Core/SCRUM-402-editar-expediente/` documents and diagrams; do not duplicate files to renumber them.
+- [ ] 7.2 Correct optional-rowVersion wording and document contracts, functions, observability, post-commit result, MySQL evidence, TOCTOU risk and frontend compatibility.
+- [ ] 7.3 Produce the final `brecha -> causa -> corrección -> prueba` traceability and separate executed evidence from blocked or pending evidence.
 
-## 8. Publicacion
+## 8. Validation and publication gates
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 8.1 Build and test each owning repository in dependency order, including serialization, service, repository MySQL, controller, DI and OpenAPI checks.
+- [ ] 8.2 Validate OpenSpec strictly and run the context-reference and backend architecture reviews against the final commit.
+- [ ] 8.3 Compare every diff with `origin/main`; confirm no changes to React, schema, creation, routes, permissions, cycles, `MiApp.Models` or `DocuArchiCore.Abstractions`.
+- [ ] 8.4 Publish satellite PRs in the declared compatible sequence and run full reconstruction only on the final DocuArchiCore integration PR.
