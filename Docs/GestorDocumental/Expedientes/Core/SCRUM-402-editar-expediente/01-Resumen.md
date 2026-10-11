@@ -24,4 +24,7 @@ Reglas preservadas desde legacy:
 
 Riesgos residuales:
 - La concurrencia usa `fecha_registro` como `rowVersion` compatible con el esquema actual, no un timestamp nativo de base de datos.
-- Las reglas de estado editable se restringen a estados `0` y `1` hasta que exista catalogo moderno documentado.
+- La edicion se autoriza exclusivamente cuando `ESTADO_EXPEDIENTE = 1`; `ESTADO_ARCHIVO_EXPEDIENTE` representa archivo fisico y no autoriza la operacion.
+- El organigrama se deriva desde `CODIGO_AREA_TRD`; una relacion ausente o ambigua falla de forma controlada.
+- `idResponsable = null` conserva el responsable historico y no significa eliminarlo.
+- `rowVersion` es obligatorio, opaco y participa en el mismo `UPDATE` que modifica el expediente.

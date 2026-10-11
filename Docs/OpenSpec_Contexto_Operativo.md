@@ -2,8 +2,8 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-10-09 16:36:56 -05:00
-- OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\opsxj\scrum-413\DocuArchiCore\openspec
+- Updated: 2026-10-11 08:05:12 -05:00
+- OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\expediente-edit-integrity\core\openspec
 - Context source: openspec/context/multi-repo-context.md
 - Repositories found: 0
 

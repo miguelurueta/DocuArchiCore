@@ -50,6 +50,10 @@ Campos editables:
 - `idUnidadConservacion`
 - `rowVersion`
 
+`rowVersion` es obligatorio y opaco. El frontend debe reenviar exactamente el valor recibido en `edit-model`; no debe interpretarlo ni fabricarlo. Un valor ausente o mal formado produce HTTP 400. Una version vencida produce HTTP 409 y obliga a recargar el modelo.
+
+`idResponsable = null` conserva nombre e identificacion persistidos. Solo un ID positivo solicita reemplazo; la eliminacion explicita no forma parte de este contrato.
+
 Campos no aceptados desde body:
 - `idExpediente`
 - `codigoUnico`
@@ -61,5 +65,8 @@ Codigos funcionales principales:
 - `EXPEDIENTE_EDIT_STATE_BLOCKED`
 - `EXPEDIENTE_EDIT_OWNER_BLOCKED`
 - `EXPEDIENTE_EDIT_CONCURRENCY`
+- `EXPEDIENTE_EDIT_ROW_VERSION_REQUIRED`
+- `EXPEDIENTE_EDIT_ROW_VERSION_INVALID`
+- `EXPEDIENTE_EDIT_ORGANIZATION_INVALID`
 - `EXPEDIENTE_EDIT_RETENTION_NOT_CONFIGURED`
 - `EXPEDIENTE_EDIT_REFERENCE_INVALID`
