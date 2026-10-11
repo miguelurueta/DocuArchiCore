@@ -18,11 +18,9 @@ CREATE TABLE IF NOT EXISTS ra_cierre_radicacion_idempotencia
     id_cierre_auditoria BIGINT NULL,
     fecha_creacion DATETIME NOT NULL,
     fecha_actualizacion DATETIME NOT NULL,
-    fecha_expiracion DATETIME NOT NULL,
     PRIMARY KEY (id_cierre_idempotencia),
     UNIQUE KEY UX_ra_cierre_idem_intencion
         (id_estado_radicado, id_usuario_gestion, operacion, client_request_id),
-    KEY IX_ra_cierre_idem_expiracion (estado, fecha_expiracion),
     KEY IX_ra_cierre_idem_auditoria (id_cierre_auditoria)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -42,7 +40,6 @@ CREATE TABLE IF NOT EXISTS ra_cierre_radicacion_auditoria
     payload_hash CHAR(64) NOT NULL,
     codigo_resultado VARCHAR(128) NOT NULL,
     ip_transaccion VARCHAR(64) NOT NULL,
-    detalle LONGTEXT NULL,
     fecha_evento_utc DATETIME NOT NULL,
     PRIMARY KEY (id_cierre_auditoria),
     UNIQUE KEY UX_ra_cierre_audit_idempotencia (id_cierre_idempotencia),
@@ -57,7 +54,10 @@ CREATE TABLE IF NOT EXISTS ra_cierre_radicacion_auditoria
 -- ra_cierre_radicacion_idempotencia.estado: RESERVED | COMPLETED
 -- ra_cierre_radicacion_auditoria.operacion: CLOSE_RADICATION
 -- La auditoria es append-only; no debe exponerse UPDATE/DELETE al runtime ordinario.
--- La expiracion aplica solo a idempotencia. La auditoria no se elimina con el cleanup.
+-- La idempotencia COMPLETED y su auditoria se conservan permanentemente. No existe
+-- expiracion ni cleanup ordinario: un id_estado_radicado solo admite un cierre fisico.
+-- Una fila RESERVED no debe sobrevivir a un rollback; si existe, el runtime falla
+-- cerrado y requiere diagnostico operativo, nunca reciclaje automatico.
 -- No se declara FK contra ra_rad_estados_modulo_radicacion porque el tipo fisico de
 -- su PK puede variar entre instalaciones legacy. El backend valida la referencia
 -- dentro de la misma transaccion del cierre.
