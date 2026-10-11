@@ -30,3 +30,9 @@ Manejo de errores:
 # Actualización SCRUM-412
 
 Edit-model conserva la subserie y la unidad asignadas en expediente.idSubSerie y expediente.idUnidadConservacion, e incluye el catálogo unidadesConservacion. La opción se compara por idTipoUnidadConservacion == expediente.idUnidadConservacion. El catálogo de subseries sí se recarga por instrumento/serie. El responsable se resuelve por identificación activa única; una ambigüedad devuelve idResponsable=null.
+# Integridad de edicion
+
+El frontend debe conservar `expediente.rowVersion` como cadena opaca y devolverla sin transformaciones en el PUT. Ante HTTP 409 con `EXPEDIENTE_EDIT_CONCURRENCY`, debe descartar el formulario obsoleto y volver a solicitar `edit-model`.
+
+Un `idResponsable` nulo representa preservacion del responsable historico. La interfaz no debe usarlo como orden de borrado. `idOrganigrama` y `areasIniciales` proceden del contexto persistido resuelto por backend.
+

@@ -1,8 +1,8 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-09 16:36:55 -05:00
-- OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\opsxj\scrum-413\DocuArchiCore\openspec
-- Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\opsxj\scrum-413
+- Generated: 2026-10-11 08:05:11 -05:00
+- OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\expediente-edit-integrity\core\openspec
+- Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\expediente-edit-integrity
 - Repositories found: 0
 
 ## Repository Inventory

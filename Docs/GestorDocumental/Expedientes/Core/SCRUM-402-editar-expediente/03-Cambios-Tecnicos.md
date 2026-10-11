@@ -19,3 +19,11 @@ Persistencia:
 
 Observabilidad:
 - `EditarExpedienteUseCase` registra `requestId`, `usuarioId`, `stage`, `durationMs`, `errorCode` y `metaStatus`.
+# Correccion de integridad de edicion
+
+- `MiApp.DTOs`: `rowVersion` obligatorio con nombre JSON compatible.
+- `MiApp.Repository`: lectura de `ESTADO_EXPEDIENTE`, resolucion area-organigrama y `UPDATE` condicionado por la version original.
+- `MiApp.Services`: codec opaco, politica estricta de estado, preservacion del responsable y conflicto funcional.
+- `DocuArchi.Api`: HTTP 400 para token ausente/invalido, 409 para concurrencia y 422 para contexto organizacional invalido.
+- No se agrega SQL concatenado, esquema nuevo ni endpoint paralelo.
+

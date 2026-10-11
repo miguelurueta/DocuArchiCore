@@ -104,3 +104,15 @@ E2E focalizado QA implementado y ejecutado:
 Riesgo residual:
 - Falta prueba automatizada de repository con MySQL/Testcontainers para verificar nombres exactos de columnas en ambientes con datos reales.
 - El runner generico `flow auto` mezcla endpoints de busqueda, creacion, edicion, seleccion y consultas bajo el mismo tag `GestorDocumental`; para QA se agrego una prueba live focalizada SCRUM-402 independiente del flujo generico.
+# Regresion de integridad
+
+La cobertura focal verifica:
+
+- solo estado funcional `1` editable;
+- codec opaco con round-trip y rechazo estricto;
+- codigos diferentes para token ausente e invalido;
+- lectura unica de responsable activo sin perder texto historico;
+- filtro atomico por expediente y version;
+- conflicto sin insercion de log;
+- regresion del contexto contextual de ciclos en `edit-model`.
+
