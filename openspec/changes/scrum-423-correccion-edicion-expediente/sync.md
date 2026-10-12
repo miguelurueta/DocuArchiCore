@@ -35,6 +35,7 @@
 - Las ramas se publicaron y los cinco PR quedaron abiertos sin auto-merge.
 - Los satélites fueron validados y fusionados el 2026-10-12 en el orden declarado: DTOs, Repository, Services y API.
 - La reconstrucción completa continúa reservada para el PR final de DocuArchiCore, ya con los cuatro satélites integrados.
+- El snapshot final se fija en `build-manifest.json`; no se permite usar por fallback el manifiesto activo de otro cambio.
 
 ## Dependency Resolution
 
