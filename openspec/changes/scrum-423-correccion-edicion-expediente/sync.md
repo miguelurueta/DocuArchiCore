@@ -11,13 +11,13 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | OpenAPI, mapeo HTTP y pruebas de controller/DI del flujo de edición | pending | pending | pending | todo |
+| DocuArchi.Api | yes | implementation_required | OpenAPI, mapeo HTTP y pruebas de controller/DI del flujo de edición | manual | https://github.com/miguelurueta/DocuArchi.Api/pull/242 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | Coordinación OpenSpec, documentación canónica y E2E; sin código productivo ni pruebas C# nuevas | done | https://github.com/miguelurueta/DocuArchiCore/pull/688 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | No requiere contratos transversales nuevos | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | Frontend fuera de alcance | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | Proyección edit-only para identificación histórica y contrato rowVersion | pending | pending | pending | todo |
-| MiApp.Services | yes | implementation_required | Mapeo, responsable inválido edit-only, errores y observabilidad | pending | pending | pending | todo |
-| MiApp.Repository | yes | implementation_required | Resultado estable post-commit y evidencia MySQL de concurrencia/rollback | pending | pending | pending | todo |
+| MiApp.DTOs | yes | implementation_required | Proyección edit-only para identificación histórica y contrato rowVersion | manual | https://github.com/miguelurueta/MiApp.DTOs/pull/191 | pending | in_review |
+| MiApp.Services | yes | implementation_required | Mapeo, responsable inválido edit-only, errores y observabilidad | manual | https://github.com/miguelurueta/MiApp.Services/pull/311 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | Resultado estable post-commit y evidencia MySQL de concurrencia/rollback | manual | https://github.com/miguelurueta/MiApp.Repository/pull/199 | pending | in_review |
 | MiApp.Models | no | no_code_change | El baseline ya contiene los modelos internos necesarios | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
@@ -27,6 +27,13 @@
 - La secuencia obligatoria es `MiApp.DTOs` → `MiApp.Repository` → `MiApp.Services` → `DocuArchi.Api` → `DocuArchiCore`.
 - `MiApp.Models`, `DocuArchiCore.Abstractions`, `DocuArchiCore.Web` y el repositorio React no deben modificarse.
 - No ejecutar implementación desde clones auxiliares detectados por el inventario; usar exclusivamente las rutas canónicas declaradas en `openspec/context/multi-repo-context.md`.
+
+## Publication Record
+
+- Publicación manual autorizada el 2026-10-12 porque `Assert-OpenSpecReviewGate` exige rígidamente `specs/jira-scrum-423/spec.md`, mientras este FIX modifica correctamente la capacidad existente `jira-scrum-402`.
+- No se restauró el spec artificial eliminado durante el refinamiento arquitectónico y no se modificó `opsxj` dentro de SCRUM-423.
+- Las ramas se publicaron y los cinco PR quedaron abiertos sin auto-merge.
+- La reconstrucción completa continúa reservada para el PR final de DocuArchiCore después de integrar los satélites en el orden declarado.
 
 ## Dependency Resolution
 
