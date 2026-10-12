@@ -2,11 +2,11 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-423",
     "changeName":  "scrum-423-correccion-edicion-expediente",
-    "phase":  "planning",
+    "phase":  "archive_prepared",
     "flowRunId":  "e21063676b2d4e1aa21157305b7f4854",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-11T17:41:09.6976038Z",
-    "updatedAtUtc":  "2026-10-11T18:10:00.0000000Z",
+    "updatedAtUtc":  "2026-10-12T22:22:18.0000000Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -18,26 +18,26 @@
                                     ],
                       "branch":  "scrum-423-correccion-edicion-expediente",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/242",
+                                 "number":  242,
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "architecture_guard",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38308843527",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "d787ad8025baf00da0479623d6460b1d4818d058",
+                                    "mergedAtUtc":  "2026-10-12T21:59:54.0000000Z"
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
+                      "opsNew":  "done",
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -54,24 +54,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/688",
                                  "number":  688,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38315729662",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-12T22:22:00.0000000Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "4d3ca4212531d7c24999ba1f90ada33da5355db1",
+                                    "mergedAtUtc":  "2026-10-12T22:22:18.0000000Z"
                                 },
                       "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -145,26 +145,26 @@
                                     ],
                       "branch":  "scrum-423-correccion-edicion-expediente",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/191",
+                                 "number":  191,
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38311047588",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "4ac9701255f65d2c13b3055454a7e55bd573dc89",
+                                    "mergedAtUtc":  "2026-10-12T21:35:29.0000000Z"
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
+                      "opsNew":  "done",
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -177,26 +177,26 @@
                                     ],
                       "branch":  "scrum-423-correccion-edicion-expediente",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/311",
+                                 "number":  311,
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38312543697",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "92453c292ff6f95fe9729027a2695d4e2f4fe7ca",
+                                    "mergedAtUtc":  "2026-10-12T21:54:40.0000000Z"
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
+                      "opsNew":  "done",
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -208,26 +208,26 @@
                                     ],
                       "branch":  "scrum-423-correccion-edicion-expediente",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/199",
+                                 "number":  199,
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38312536419",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "642acbfdfab76f4ca499a435c0eae02e590027b4",
+                                    "mergedAtUtc":  "2026-10-12T21:50:02.0000000Z"
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
+                      "opsNew":  "done",
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "MiApp.Models",
