@@ -49,4 +49,4 @@
 - [x] 8.1 Build and test each owning repository in dependency order, including serialization, service, repository MySQL, controller, DI and OpenAPI checks.
 - [x] 8.2 Validate OpenSpec strictly and run the context-reference and backend architecture reviews against the final commit.
 - [x] 8.3 Compare every diff with `origin/main`; confirm no changes to React, schema, creation, routes, permissions, cycles, `MiApp.Models` or `DocuArchiCore.Abstractions`.
-- [ ] 8.4 Publish satellite PRs in the declared compatible sequence and run full reconstruction only on the final DocuArchiCore integration PR. <!-- opsxj:post-publish -->
+- [x] 8.4 Publish satellite PRs in the declared compatible sequence and run full reconstruction only on the final DocuArchiCore integration PR. <!-- opsxj:post-publish -->
