@@ -23,4 +23,22 @@ Validaciones adicionales:
 - E2E vivo focal: PASS, 1 prueba, 15 escenarios y 0 fallos; estado/autorregistro restaurados y API temporal detenida.
 - `git diff --check`: PASS en los siete repositorios inspeccionados.
 
-No se ejecutó CI, workflow, publicación ni merge. Las mutaciones E2E se limitaron a fixtures creados por el runner en la base local autorizada; no se modificaron expedientes preexistentes ni una base QA/tenant compartida.
+Las mutaciones E2E se limitaron a fixtures creados por el runner en la base local autorizada; no se modificaron expedientes preexistentes ni una base QA/tenant compartida.
+
+## Validación de integración secuencial
+
+El 2026-10-12 se abrió una ventana pública temporal, debido al límite de Actions aplicable a repositorios privados, usando exclusivamente `Tools/jira-open/repo-visibility.ps1`. Cada satélite se revalidó y fusionó en el orden arquitectónico; ante los dos primeros fallos de compatibilidad la ventana se cerró antes de corregir y volver a validar.
+
+| Repositorio | Ejecución | Resultado | Merge |
+|---|---:|---|---|
+| MiApp.DTOs | `38311047588` | PASS; reconstrucción multi-repo | `4ac9701255f65d2c13b3055454a7e55bd573dc89` |
+| MiApp.Repository | `38312536419` | PASS; reconstrucción multi-repo | `642acbfdfab76f4ca499a435c0eae02e590027b4` |
+| MiApp.Services | `38312543697` | PASS; reconstrucción multi-repo | `92453c292ff6f95fe9729027a2695d4e2f4fe7ca` |
+| DocuArchi.Api | `38308843527` | PASS; reconstrucción multi-repo | `d787ad8025baf00da0479623d6460b1d4818d058` |
+
+Correcciones de compatibilidad detectadas por la secuencia:
+
+- DTOs mantiene conversión implícita desde `ExpedienteDetalleDto` para que el Services anterior compile durante el despliegue escalonado.
+- Repository conserva el orden posicional anterior de `ExpedienteEditCommand` y agrega `CodigoUnico` como argumento opcional final; el Services nuevo lo suministra explícitamente y evita la lectura posterior al commit.
+
+La reconstrucción integral final de DocuArchiCore permanece pendiente y la ventana pública se cerrará únicamente después de completar o abortar de forma segura esa validación.

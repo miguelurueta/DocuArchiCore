@@ -12,11 +12,12 @@ Resultado final: **PASS** en límites y dependencias.
 - Dependencia compatible: DTOs -> Repository -> Services -> API -> Core.
 - Sin esquema nuevo, rutas nuevas, cambios en `Program.cs`, creación, permisos o ciclos.
 - Todos los diffs pasan `git diff --check` y parten de los SHA registrados en baseline.
-- Commits satélite revisados:
-  - MiApp.DTOs: `f84cf32ca1c4bb2cefb60cebe02f7f6d085503ed`.
-  - MiApp.Repository: implementación `8f7b263` y evidencia final `2a6878621d576cd93f4261648f8ef70d64c974c8`.
-  - MiApp.Services: `8aa09e63df5707523786f15ad5c2970946b11fd3`.
+- Commits satélite finales revisados:
+  - MiApp.DTOs: `828a664` (compatibilidad secuencial incluida), merge `4ac9701255f65d2c13b3055454a7e55bd573dc89`.
+  - MiApp.Repository: `32a81c3` (compatibilidad secuencial incluida), merge `642acbfdfab76f4ca499a435c0eae02e590027b4`.
+  - MiApp.Services: `8cc7b94` (alineación del comando compatible incluida), merge `92453c292ff6f95fe9729027a2695d4e2f4fe7ca`.
   - DocuArchi.Api: `de61cc46ec9078da538f7a96b84527d8d1552ffc`.
+- Merge DocuArchi.Api: `d787ad8025baf00da0479623d6460b1d4818d058`.
 - Cada commit conserva `origin/main` como ancestro y los worktrees satélite quedaron limpios.
 
 ## Backend architecture review
