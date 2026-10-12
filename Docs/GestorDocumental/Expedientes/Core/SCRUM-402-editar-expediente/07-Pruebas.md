@@ -116,3 +116,34 @@ La cobertura focal verifica:
 - conflicto sin insercion de log;
 - regresion del contexto contextual de ciclos en `edit-model`.
 
+## Evidencia diferencial SCRUM-423
+
+| Nivel | Resultado ejecutado | Estado |
+|---|---|---|
+| DTO/serialización | 2 pruebas: campo aditivo edit-only y detalle general intacto | PASS |
+| Services | 21 pruebas: responsable, catálogo/factory, preservación, creación, ciclos, estado, autorregistro, errores y logs sanitizados | PASS |
+| API/OpenAPI/DI | 11 pruebas: 200/400/403/409/422/500, wrapper, 422 específico, registro modular y OpenAPI generado | PASS |
+| Repository MySQL | MySQL 5.7 desechable con concurrencia real y rollback | 2/2 PASS |
+| E2E vivo | 1 prueba, 15 escenarios reales: creación, precarga, PUT, persistencia, responsable histórico, conflicto, estado y autorregistro | PASS |
+
+La integración MySQL usa contenedor efímero MySQL 5.7, InnoDB, esquema aislado y `DATETIME` con precisión de segundos para ejercer el subconjunto compatible con MySQL 5.1. Las pruebas diseñadas ejecutan dos conexiones simultáneas, esperan un éxito/un conflicto/un log y verifican rollback si falla el log. La indisponibilidad local de Docker no equivale a prueba aprobada; MySQL 5.1 exacto continúa como riesgo de validación.
+
+El E2E se ejecutó contra la API local y la base autorizada usando un fixture creado por el propio runner (`idExpediente=595`). El resultado fue PASS con 15 escenarios y 0 fallos. Se validaron `edit-model`, PUT real, preservación del responsable histórico, persistencia, conflicto por versión vencida, ciclos contextuales y bloqueos por estado/autorregistro. Para estos dos últimos, la precarga permaneció consultable en modo readonly (`puedeEditar=false`) y el PUT devolvió 409 con el código específico. El runner restauró los campos mediante `finally`; la consulta posterior confirmó estado `1` y autorregistro `0`. La API temporal se detuvo y el reporte no contiene credenciales, JWT ni OTP.
+
+Reportes focales:
+
+- `Tools/e2e-agent/reports/scrum-402-editar-expediente-live/summary.json`.
+- `Tools/e2e-agent/reports/scrum-402-editar-expediente-live/report.html`.
+
+La evidencia ejecutada y los bloqueos restantes se conservan en `openspec/changes/scrum-423-correccion-edicion-expediente/evidence/`. La indisponibilidad local de Docker continúa bloqueando únicamente la ejecución de la suite repository/Testcontainers; el E2E real no se presenta como sustituto de esa puerta.
+
+Puerta final repetida el 2026-10-12:
+
+- MiApp.DTOs: 2/2 PASS.
+- MiApp.Repository: compilación exitosa y 2/2 pruebas MySQL/Testcontainers PASS; exactamente un éxito/un conflicto/un log y rollback ante fallo del log.
+- MiApp.Services: 21/21 PASS.
+- DocuArchi.Api: 11/11 PASS, incluidos controller, DI y OpenAPI; permanece NU1903 preexistente para `Microsoft.OpenApi` 2.3.0.
+- E2E real focal: 1/1 PASS, 15 escenarios, 0 fallos.
+
+La puerta 8.1 queda aprobada. Docker Desktop se usó temporalmente y se apagó al finalizar; la base local de la API no participó en estas pruebas.
+

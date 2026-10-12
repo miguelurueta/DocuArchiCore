@@ -133,7 +133,7 @@ Este diagrama muestra el recorrido completo de la operacion de edicion de expedi
 │ SERVICE                                      │
 │ Stage: load                                  │
 │ - Carga expediente actual desde repository   │
-│ - Valida rowVersion si viene informado       │
+│ - Exige y valida rowVersion opaco             │
 └───────────────────────┬──────────────────────┘
                         ▼
 ┌──────────────────────────────────────────────┐
@@ -262,3 +262,5 @@ Este diagrama muestra el recorrido completo de la operacion de edicion de expedi
 │ - Conserva meta.RequestId para soporte        │
 └──────────────────────────────────────────────┘
 ```
+
+SCRUM-423: si `idResponsable` es `null`, el flujo conserva nombre e identificación persistidos. Si es positivo, resuelve una única identidad activa o retorna 422. Tras UPDATE + log, el commit se confirma y la respuesta se construye con `CodigoUnico` ya conocido; no existe una lectura imprescindible posterior al commit.

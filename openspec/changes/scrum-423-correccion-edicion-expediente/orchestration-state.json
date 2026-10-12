@@ -1,0 +1,283 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-423",
+    "changeName":  "scrum-423-correccion-edicion-expediente",
+    "phase":  "planning",
+    "flowRunId":  "e21063676b2d4e1aa21157305b7f4854",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-10-11T17:41:09.6976038Z",
+    "updatedAtUtc":  "2026-10-11T18:10:00.0000000Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "OpenAPI, mapeo HTTP y pruebas de controller/DI del flujo de edición",
+                      "dependsOn":  [
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-423-correccion-edicion-expediente",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "architecture_guard",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "todo"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Coordinación OpenSpec, documentación canónica y E2E; sin código productivo ni pruebas C# nuevas",
+                      "dependsOn":  [
+                                        "DocuArchi.Api",
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-423-correccion-edicion-expediente",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/688",
+                                 "number":  688,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_review"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-423-correccion-edicion-expediente",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-423-correccion-edicion-expediente",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Proyección edit-only para identificación histórica y contrato rowVersion",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-423-correccion-edicion-expediente",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "planned"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "todo"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Mapeo, responsable inválido edit-only, errores y observabilidad",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-423-correccion-edicion-expediente",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "todo"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Resultado estable post-commit y evidencia MySQL de concurrencia/rollback",
+                      "dependsOn":  [
+                                        "MiApp.DTOs"
+                                    ],
+                      "branch":  "scrum-423-correccion-edicion-expediente",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "todo"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "El baseline ya contiene los modelos internos necesarios",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-423-correccion-edicion-expediente",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-10-11T17:41:09.6341690Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

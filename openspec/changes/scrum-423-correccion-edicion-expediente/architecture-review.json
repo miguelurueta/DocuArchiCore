@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-423-correccion-edicion-expediente",
+  "issueKey": "SCRUM-423",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-12T22:16:19.3801440Z",
+  "reviewedBy": "Codex",
+  "commitSha": "e5a11c03a5457413bd209c739b252ded634acbdc",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "major",
+      "blocking": false,
+      "code": "MYSQL_51_EXACT_VERSION_NOT_REPRODUCED",
+      "message": "La integración aprobó sobre MySQL 5.7 usando el subconjunto compatible documentado; MySQL 5.1 exacto permanece como riesgo residual."
+    },
+    {
+      "severity": "major",
+      "blocking": false,
+      "code": "PREEXISTING_MICROSOFT_OPENAPI_NU1903",
+      "message": "DocuArchi.Api conserva el aviso NU1903 preexistente para Microsoft.OpenApi 2.3.0; SCRUM-423 no modifica esa dependencia."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-402-editar-expediente-live/summary.json: PASS, 15 scenarios, 0 failures",
+  "satelliteCommits": {
+    "MiApp.DTOs": "828a664f72d2d0a597532933e3ae58696ec2afeb",
+    "MiApp.Repository": "32a81c3962dd9b13ba5ccedb97d5a35c5767fcac",
+    "MiApp.Services": "8cc7b94dc684e57d89cc93b885c93cfbbcfe7eb5",
+    "DocuArchi.Api": "de61cc46ec9078da538f7a96b84527d8d1552ffc"
+  },
+  "validation": {
+    "dtoTests": "2/2 PASS",
+    "repositoryMySqlTests": "2/2 PASS",
+    "serviceTests": "21/21 PASS",
+    "apiContractTests": "11/11 PASS",
+    "openSpecStrict": "PASS",
+    "docsReview": "PASS"
+  }
+}

@@ -2,10 +2,10 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-10-11 08:05:12 -05:00
-- OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\expediente-edit-integrity\core\openspec
+- Updated: 2026-10-11 13:07:12 -05:00
+- OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
-- Repositories found: 0
+- Repositories found: 9
 
 ## Reglas Obligatorias
 
@@ -17,6 +17,42 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
 
 ## Inventario de Repos
 
+- DocuArchi.Api
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
+  - Branch: hygiene/clean-main-20261011
+  - Remote(origin): https://github.com/miguelurueta/DocuArchi.Api.git
+- DocuArchi.Api.scrum205-local
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum205-local
+  - Branch: scrum-205-crea-api-lista-documentos-radicados
+  - Remote(origin): D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/..\DocuArchi.Api
+- DocuArchiCore
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
+  - Branch: scrum-423-correccion-edicion-expediente
+  - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.git
+- DocuArchiCore.Abstractions
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions
+  - Branch: main
+  - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
+- DocuArchiCore.Abstractions
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions
+  - Branch: main
+  - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
+- MiApp.DTOs
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
+  - Branch: hygiene/clean-main-20261011
+  - Remote(origin): https://github.com/miguelurueta/MiApp.DTOs.git
+- MiApp.Models
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
+  - Branch: hygiene/clean-main-20261011
+  - Remote(origin): https://github.com/miguelurueta/MiApp.Models.git
+- MiApp.Repository
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
+  - Branch: hygiene/clean-main-20261011
+  - Remote(origin): https://github.com/miguelurueta/MiApp.Repository.git
+- MiApp.Services
+  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
+  - Branch: hygiene/clean-main-20261011
+  - Remote(origin): https://github.com/miguelurueta/MiApp.Services.git
 
 ## Referencias
 

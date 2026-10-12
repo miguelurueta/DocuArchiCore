@@ -97,6 +97,7 @@ async function request(client, cfg, token, method, url, body) {
 function createEvidence() {
   return {
     issueKey: 'SCRUM-402',
+    correctionIssueKey: 'SCRUM-423',
     executedAtUtc: new Date().toISOString(),
     status: 'running',
     scenarios: []
@@ -174,13 +175,22 @@ function editRequestFrom(base, editModel, marker) {
 }
 
 test('SCRUM-402 E2E live edita expediente y valida reglas QA focales', async () => {
-  required('E2E_INSTRUMENTOS_MANAGER_USER', process.env.E2E_INSTRUMENTOS_MANAGER_USER);
-  required('E2E_INSTRUMENTOS_MANAGER_PASSWORD', process.env.E2E_INSTRUMENTOS_MANAGER_PASSWORD);
+  const hasDedicatedOrganigramaCredentials = Boolean(
+    process.env.E2E_INSTRUMENTOS_ORGANIGRAMA_USER
+    && process.env.E2E_INSTRUMENTOS_ORGANIGRAMA_PASSWORD);
+  process.env.E2E_INSTRUMENTOS_MANAGER_USER ||= process.env.E2E_USER;
+  process.env.E2E_INSTRUMENTOS_MANAGER_PASSWORD ||= process.env.E2E_PASSWORD;
+  process.env.E2E_INSTRUMENTOS_ORGANIGRAMA_USER ||= process.env.E2E_USER;
+  process.env.E2E_INSTRUMENTOS_ORGANIGRAMA_PASSWORD ||= process.env.E2E_PASSWORD;
+  required('E2E_INSTRUMENTOS_MANAGER_USER o E2E_USER', process.env.E2E_INSTRUMENTOS_MANAGER_USER);
+  required('E2E_INSTRUMENTOS_MANAGER_PASSWORD o E2E_PASSWORD', process.env.E2E_INSTRUMENTOS_MANAGER_PASSWORD);
 
   const evidence = createEvidence();
   const cfg = config();
   const client = createHttpClient(cfg);
-  const auth = await login(cfg, client);
+  const auth = process.env.E2E_BEARER_TOKEN
+    ? { token: process.env.E2E_BEARER_TOKEN }
+    : await login(cfg, client);
   const claims = decodeClaims(required('JWT manager real', auth.token));
   const alias = required('claim defaulalias', first(claims, ['defaulalias']));
   const userId = Number(required('claim uid/usuarioid', first(claims, ['uid', 'usuarioid'])));
@@ -205,6 +215,17 @@ test('SCRUM-402 E2E live edita expediente y valida reglas QA focales', async () 
     }
   }
 
+  const createModel = await scenario('regresion-create-model-ciclos-contextuales-200', 200,
+    () => request(client, cfg, auth.token, 'GET', '/api/gestion-expedientes/create-model'));
+  const createCycles = field(dataOf(createModel), ['ciclos']) || [];
+  assert.ok(createCycles.length > 0, 'create-model debe conservar ciclos contextualizados');
+  for (const cycle of createCycles) {
+    assert.ok(Number(field(cycle, ['idInstrumento'])) > 0, 'idInstrumento contextual debe ser positivo');
+    assert.ok(Number(field(cycle, ['idTipoInstrumento'])) > 0, 'idTipoInstrumento contextual debe ser positivo');
+    assert.ok(String(field(cycle, ['tipoInstrumento']) || '').trim(), 'tipoInstrumento contextual es obligatorio');
+    assert.ok(Number(field(cycle, ['idCiclo'])) > 0, 'idCiclo contextual debe ser positivo');
+  }
+
   const created = await scenario('setup-crea-expediente-fixture-201', 201,
     () => request(client, cfg, auth.token, 'POST', '/api/gestion-expedientes', createBody));
   assert.equal(successOf(created), true);
@@ -222,11 +243,22 @@ test('SCRUM-402 E2E live edita expediente y valida reglas QA focales', async () 
   assert.equal(successOf(editModel), true);
   const editData = dataOf(editModel);
   assert.equal(field(editData.expediente, ['codigoUnico']), codigoUnico);
+  assert.ok(Object.prototype.hasOwnProperty.call(editData.expediente, 'identificacionResponsable'),
+    'edit-model debe publicar identificacionResponsable de forma aditiva');
   assert.equal(field(editData.capabilities, ['puedeEditar']), true);
   assert.ok(!Object.prototype.hasOwnProperty.call(editData, 'contenidoDocumental'), 'edit-model no debe exponer contenido documental');
   assert.ok(!Object.prototype.hasOwnProperty.call(editData, 'xml'), 'edit-model no debe exponer XML');
 
-  const editBody = editRequestFrom(createBody, editModel, marker);
+  const responsibleBefore = queryRows(db, `SELECT NOMBRE_RESPONSABLE_EXPEDIENTE,IDENFICACION_RESPONSABLE_EXPEDIENTE FROM expediente_archivo WHERE ID_EXPEDIENTE=${idExpediente} LIMIT 1`)[0];
+  assert.equal(field(editData.expediente, ['nombreResponsable']), responsibleBefore?.[0] || null);
+  assert.equal(field(editData.expediente, ['identificacionResponsable']), responsibleBefore?.[1] || null);
+
+  const generalDetail = await scenario('regresion-detalle-general-sin-cambio-200', 200,
+    () => request(client, cfg, auth.token, 'GET', `/api/gestion-expedientes/${idExpediente}`));
+  assert.ok(!Object.prototype.hasOwnProperty.call(dataOf(generalDetail), 'identificacionResponsable'),
+    'el contrato general de detalle no debe ampliarse por SCRUM-423');
+
+  const editBody = { ...editRequestFrom(createBody, editModel, marker), idResponsable: null };
   const edited = await scenario('put-editar-expediente-200', 200,
     () => request(client, cfg, auth.token, 'PUT', `/api/gestion-expedientes/${idExpediente}`, editBody));
   assert.equal(successOf(edited), true);
@@ -241,6 +273,10 @@ test('SCRUM-402 E2E live edita expediente y valida reglas QA focales', async () 
   assert.equal(field(afterExpediente, ['nombreExpediente']), editBody.nombreExpediente);
   assert.equal(field(afterExpediente, ['aliasExpediente']), editBody.aliasExpediente);
   assert.equal(Number(field(afterExpediente, ['numeroFolios'])), editBody.numeroFolios);
+  assert.equal(field(afterExpediente, ['nombreResponsable']), responsibleBefore?.[0] || null,
+    'idResponsable null debe preservar el nombre histórico');
+  assert.equal(field(afterExpediente, ['identificacionResponsable']), responsibleBefore?.[1] || null,
+    'idResponsable null debe preservar la identificación histórica');
   assert.notEqual(String(field(afterExpediente, ['rowVersion'])), editBody.rowVersion, 'rowVersion debe cambiar después de editar');
   assert.ok(field(afterExpediente, ['fechaRetencionGestion']) || field(afterExpediente, ['fechaRetencionCentral']),
     'la edición debe exponer retención recalculada/configurada');
@@ -274,7 +310,7 @@ test('SCRUM-402 E2E live edita expediente y valida reglas QA focales', async () 
   await scenario('put-sin-jwt-401', 401,
     () => request(client, cfg, null, 'PUT', `/api/gestion-expedientes/${idExpediente}`, editBody));
 
-  if (process.env.E2E_INSTRUMENTOS_ORGANIGRAMA_USER && process.env.E2E_INSTRUMENTOS_ORGANIGRAMA_PASSWORD) {
+  if (hasDedicatedOrganigramaCredentials) {
     const orgCfg = config('instrumentosOrganigrama');
     const orgAuth = await login(orgCfg, client);
     const restricted = await request(client, orgCfg, orgAuth.token, 'PUT', `/api/gestion-expedientes/${idExpediente}`, {
@@ -292,6 +328,53 @@ test('SCRUM-402 E2E live edita expediente y valida reglas QA focales', async () 
       code: messageOf(restricted) ?? null,
       durationMs: restricted.durationMs
     });
+  }
+
+  const protectedOriginal = required('estado y autorregistro originales', queryRows(db, `
+SELECT ESTADO_EXPEDIENTE,ra_auto_registro_expediente_id_auto_registro
+FROM expediente_archivo WHERE ID_EXPEDIENTE=${idExpediente} LIMIT 1`)[0]);
+  const originalState = Number(protectedOriginal[0]);
+  const originalAutoRegistro = protectedOriginal[1] ? Number(protectedOriginal[1]) : null;
+  const autoRegistroCandidate = Number(required('autorregistro real para regla protegida', queryRows(db, `
+SELECT ra_auto_registro_expediente_id_auto_registro
+FROM expediente_archivo
+WHERE ra_auto_registro_expediente_id_auto_registro IS NOT NULL
+  AND ra_auto_registro_expediente_id_auto_registro<>0
+LIMIT 1`)[0])?.[0]);
+  try {
+    queryRows(db, `UPDATE expediente_archivo SET ESTADO_EXPEDIENTE=0 WHERE ID_EXPEDIENTE=${idExpediente}`);
+    const closedEditModel = await scenario('edit-model-estado-cerrado-readonly-200', 200,
+      () => request(client, cfg, auth.token, 'GET', `/api/gestion-expedientes/${idExpediente}/edit-model`));
+    const closedCapabilities = field(dataOf(closedEditModel), ['capabilities']);
+    assert.equal(field(closedCapabilities, ['puedeEditar']), false);
+    assert.ok(field(closedCapabilities, ['razonesBloqueo']).includes('estadoExpediente'));
+    await scenario('put-estado-cerrado-409', 409,
+      () => request(client, cfg, auth.token, 'PUT', `/api/gestion-expedientes/${idExpediente}`, {
+        ...editBody,
+        rowVersion: String(field(afterExpediente, ['rowVersion']))
+      }),
+      'EXPEDIENTE_EDIT_STATE_BLOCKED');
+
+    queryRows(db, `UPDATE expediente_archivo
+SET ESTADO_EXPEDIENTE=1,
+    ra_auto_registro_expediente_id_auto_registro=${autoRegistroCandidate}
+WHERE ID_EXPEDIENTE=${idExpediente}`);
+    const autoRegistroEditModel = await scenario('edit-model-autorregistro-readonly-200', 200,
+      () => request(client, cfg, auth.token, 'GET', `/api/gestion-expedientes/${idExpediente}/edit-model`));
+    const autoRegistroCapabilities = field(dataOf(autoRegistroEditModel), ['capabilities']);
+    assert.equal(field(autoRegistroCapabilities, ['puedeEditar']), false);
+    assert.ok(field(autoRegistroCapabilities, ['razonesBloqueo']).includes('autoRegistro'));
+    await scenario('put-autorregistro-409', 409,
+      () => request(client, cfg, auth.token, 'PUT', `/api/gestion-expedientes/${idExpediente}`, {
+        ...editBody,
+        rowVersion: String(field(afterExpediente, ['rowVersion']))
+      }),
+      'EXPEDIENTE_EDIT_AUTOREG_BLOCKED');
+  } finally {
+    queryRows(db, `UPDATE expediente_archivo
+SET ESTADO_EXPEDIENTE=${originalState},
+    ra_auto_registro_expediente_id_auto_registro=${originalAutoRegistro ?? 'NULL'}
+WHERE ID_EXPEDIENTE=${idExpediente}`);
   }
 
   const logRows = queryRows(db, `SELECT COUNT(*), MAX(desc_op) FROM ra_log_expediente WHERE ID_UNIDAD=${idExpediente} AND desc_op='EDITA UNIDAD'`);
@@ -313,6 +396,12 @@ test('SCRUM-402 E2E live edita expediente y valida reglas QA focales', async () 
     persistenciaVerificada: true,
     logEditaUnidad: Number(logRows[0]?.[0]),
     staleRejectedRows: 0,
+    contratoResponsableHistoricoPreservado: true,
+    detalleGeneralSinCambio: true,
+    ciclosContextualesPositivos: true,
+    estadoCerradoBloqueaGetYPut: true,
+    autoRegistroBloqueaGetYPut: true,
+    reglasProtegidasRestauradas: true,
     reportDir: 'Tools/e2e-agent/reports/scrum-402-editar-expediente-live'
   };
   writeEvidence(evidence);
