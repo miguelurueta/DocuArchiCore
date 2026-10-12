@@ -27,3 +27,11 @@ Observabilidad:
 - `DocuArchi.Api`: HTTP 400 para token ausente/invalido, 409 para concurrencia y 422 para contexto organizacional invalido.
 - No se agrega SQL concatenado, esquema nuevo ni endpoint paralelo.
 
+## Delta SCRUM-423
+
+- `MiApp.DTOs`: `ExpedienteEditDetalleDto` conserva el JSON previo de `expediente` y agrega únicamente `identificacionResponsable`; `ExpedienteDetalleDto` permanece intacto.
+- `MiApp.Repository`: `ResolveResponsibleAsync` exige una coincidencia activa, única, con nombre e identificación; `UpdateAsync` devuelve `CodigoUnico` conocido antes del commit y no relee después.
+- `MiApp.Services`: agrega `EXPEDIENTE_EDIT_RESPONSIBLE_INVALID` (422), preserva valores históricos para `null` y registra resultados estructurados sin excepción cruda.
+- `DocuArchi.Api`: declara 422 para `edit-model`; el PUT conserva 400 para token inválido, 409 para versión vencida y 422 para responsable inválido.
+- Pruebas C# permanecen en los repositorios propietarios; `DocuArchiCore` sólo contiene coordinación, E2E y documentación.
+

@@ -28,3 +28,7 @@ Riesgos residuales:
 - El organigrama se deriva desde `CODIGO_AREA_TRD`; una relacion ausente o ambigua falla de forma controlada.
 - `idResponsable = null` conserva el responsable historico y no significa eliminarlo.
 - `rowVersion` es obligatorio, opaco y participa en el mismo `UPDATE` que modifica el expediente.
+
+## Cierre diferencial SCRUM-423
+
+SCRUM-423 no reimplementa SCRUM-402. Agrega al `edit-model` la identificación histórica del responsable, incorpora un error específico para responsable positivo inexistente/inactivo/ambiguo, completa OpenAPI y observabilidad, y elimina la lectura imprescindible posterior al commit. No modifica creación, rutas, esquema, permisos, estado, autorregistro ni identidad contextual de ciclos.

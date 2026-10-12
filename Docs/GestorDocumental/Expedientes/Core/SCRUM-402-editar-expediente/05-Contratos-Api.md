@@ -7,10 +7,14 @@ Ruta: `/api/gestion-expedientes/{idExpediente}/edit-model`
 Autenticacion: Bearer, `[Authorize]`
 Response: `AppResponses<ExpedienteEditModelDto>`
 
+Claims y permisos: el controller toma `defaulalias` del principal autenticado; services resuelven `usuarioId` mediante el contexto confiable y exigen `GA_EDITA_EXPEDIENTES` o `GA_MANAGER_GESTION`. Ninguno se acepta desde query/body.
+
 Incluye:
 - `expediente`
 - `capabilities`
 - catalogos de tipo expediente, tipo unidad documental, unidades conservacion, fondos, ciclos, organigramas, areas iniciales e instrumentos iniciales
+
+En `expediente`, SCRUM-423 agrega de forma nullable `identificacionResponsable`. `nombreResponsable` e `identificacionResponsable` son valores persistidos; si el responsable histórico ya no puede resolverse, `idResponsable` puede ser `null` sin borrar esos textos. El DTO del detalle general no incorpora este campo.
 
 Cada elemento exitoso de `ciclos` contiene cinco campos válidos: `idCiclo > 0`, `nombreCiclo` no vacío, `idInstrumento > 0`, `idTipoInstrumento > 0` y `tipoInstrumento` no vacío. Su identidad contextual es `(idInstrumento, idCiclo)`. El servicio valida que la pareja persistida del expediente exista en el catálogo visible; no confunde `idCiclo` con `idTipoInstrumento`.
 
@@ -21,6 +25,7 @@ Errores:
 - `EXPEDIENTE_EDIT_AUTOREG_BLOCKED`
 - `EXPEDIENTE_EDIT_INSTRUMENT_NOT_FOUND`
 - `EXPEDIENTE_EDIT_REFERENCE_INVALID`
+- `EXPEDIENTE_EDIT_ORGANIZATION_INVALID` (HTTP 422)
 - `EXPEDIENTE_EDIT_FAILED`
 
 ## PUT editar expediente
@@ -70,3 +75,24 @@ Codigos funcionales principales:
 - `EXPEDIENTE_EDIT_ORGANIZATION_INVALID`
 - `EXPEDIENTE_EDIT_RETENTION_NOT_CONFIGURED`
 - `EXPEDIENTE_EDIT_REFERENCE_INVALID`
+- `EXPEDIENTE_EDIT_RESPONSIBLE_INVALID` (HTTP 422)
+
+OpenAPI declara para `edit-model` 200, 400, 403, 404, 409, 422 y 500. Para PUT declara, entre otros, 400 para `rowVersion` ausente/mal formado, 409 para versión vencida y 422 para responsable positivo no resoluble. Todos conservan `AppResponses<T>`, `meta.RequestId`, `Code` y `UserMessage` sanitizado.
+
+## Codigos HTTP
+
+| HTTP | Uso |
+|---|---|
+| 200 | Modelo o actualización exitosa |
+| 400 | Ruta/body o `rowVersion` inválido |
+| 403 | Permiso, scope o propiedad denegados |
+| 404 | Expediente/instrumento no disponible |
+| 409 | Estado, autorregistro, propietario o concurrencia |
+| 422 | Organización, retención, referencia o responsable inválido |
+| 500 | Falla inesperada sanitizada |
+
+## Sanitizacion
+
+Los errores públicos incluyen código, `UserMessage` y `meta.RequestId`; nunca incluyen `ex.Message`, stack trace, SQL, ruta física, alias, token, claim completo ni connection string.
+
+Compatibilidad: `identificacionResponsable` es aditivo y exclusivo de `edit-model`; no se retiran campos, no se cambia el wrapper ni se modifica el contrato general de detalle, creación o ciclos.

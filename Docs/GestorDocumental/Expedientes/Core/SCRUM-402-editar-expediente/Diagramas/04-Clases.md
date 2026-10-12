@@ -10,6 +10,8 @@ classDiagram
     class IExpedienteWriteRepository
     class ExpedienteWriteRepository
     class ExpedienteEditModelDto
+    class ExpedienteEditDetalleDto
+    class ExpedienteResponsibleLookup
     class EditarExpedienteRequestDto
     class EditarExpedienteResponseDto
 
@@ -21,6 +23,8 @@ classDiagram
     ExpedienteEditModelService --> IExpedienteWriteRepository
     EditarExpedienteUseCase --> IExpedienteWriteRepository
     IExpedienteEditModelService --> ExpedienteEditModelDto
+    ExpedienteEditModelDto --> ExpedienteEditDetalleDto
+    ExpedienteWriteRepository --> ExpedienteResponsibleLookup
     IEditarExpedienteUseCase --> EditarExpedienteRequestDto
     IEditarExpedienteUseCase --> EditarExpedienteResponseDto
 ```

@@ -11,6 +11,7 @@ stateDiagram-v2
     Editable --> Actualizado: PUT valido
     Editable --> Conflicto: rowVersion diferente
     Editable --> Rechazado: referencia invalida
+    Editable --> Rechazado: responsable positivo no resoluble (422)
     Actualizado --> [*]
     Bloqueado --> [*]
     Conflicto --> [*]
