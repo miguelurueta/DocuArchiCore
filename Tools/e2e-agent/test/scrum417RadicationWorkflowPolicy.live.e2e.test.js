@@ -139,7 +139,8 @@ test('SCRUM-417 E2E live: política Workflow autorizada y estrictamente read-onl
 }, async () => {
   const config = liveConfig();
   const client = createHttpClient(config);
-  const auth = await login(config, client);
+  const suppliedToken = process.env.SCRUM417_E2E_AUTH_TOKEN;
+  const auth = suppliedToken ? { token: suppliedToken } : await login(config, client);
   const claims = decodeClaims(auth.token);
   const managementUserId = Number(required('claim usuarioid', first(claims, ['usuarioid', 'uid'])));
   const daAlias = required('claim defaulalias', first(claims, ['defaulalias']));
