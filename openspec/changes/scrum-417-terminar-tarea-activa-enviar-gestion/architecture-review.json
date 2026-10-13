@@ -4,9 +4,9 @@
   "issueKey": "SCRUM-417",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-13T02:24:04.3858774Z",
+  "reviewedAtUtc": "2026-10-13T15:50:54.1228564Z",
   "reviewedBy": "Codex",
-  "commitSha": "3b3521eb79f5a2d8a13f42130aed6cf3e8834d5f",
+  "commitSha": "37306038e10bc906aaf84fc6d1a45d22e304d7cc",
   "status": "passed",
   "findings": [
     {
@@ -14,27 +14,24 @@
       "blocking": false,
       "code": "MANAGED_DESTINATION_FAILS_CLOSED",
       "message": "WorkflowManagedDestination permanece indisponible hasta integrar un resolvedor compartido con token revalidable; el fallback explícito evita éxito parcial o degradación a conectores."
-    },
-    {
-      "severity": "major",
-      "blocking": false,
-      "code": "SCRUM417_DIRECT_LIVE_E2E_NOT_EXECUTED",
-      "message": "La autenticación local exigió segundo factor y no se ejecutó el GET compuesto en una nueva corrida live. Se reutiliza evidencia live de los componentes propietarios SCRUM-390 y SCRUM-379; 23 pruebas focales y una regresión integrada de 94 aprobadas cubren la composición nueva sin atribuir cobertura directa inexistente."
     }
   ],
   "requiredE2E": true,
-  "e2eEvidence": "SCRUM-390 PASS: Docs/Workflow/Terminar/Core/SCRUM-390-preview-transiciones-workflow/Evidencias/e2e-live-summary.json; SCRUM-379 PASS: Docs/Workflow/Terminar/Core/SCRUM-379-conectores-finales/07-Pruebas.md; SCRUM-417 composition: 23/23 focal tests PASS",
+  "e2eEvidence": "SCRUM-417 PASS: 1/1 HTTP/Kestrel/MySQL live test, 401 unauthenticated, 200 authenticated, preexisting rows unchanged and exact technical-fixture cleanup; Docs/Radicacion/Terminar/Core/SCRUM-417-gateway-politica-workflow/Evidencias/e2e-live-summary.json",
   "satelliteCommits": {
     "MiApp.Models": "50428a4d314772f20bb15feeb2413ae39b64785e",
-    "MiApp.Services": "addd2dfc489f318781a1340bceca1b84c454bbd6",
+    "MiApp.Repository": "ebdbc047f52b63a91a740f4f47c307dcf1920f83",
+    "MiApp.Services": "3e9a69fb53dac393241508bce701c078ea77af9b",
     "DocuArchi.Api": "a1e7d6e48b5c8d7a5dcf2b8bce1f4a102257344c"
   },
   "validation": {
     "modelsBuild": "PASS, 0 errors",
+    "repositoryBuild": "PASS, 0 errors",
     "servicesBuild": "PASS, 0 errors",
     "apiBuild": "PASS, 0 errors",
     "focalTests": "23/23 PASS",
     "integratedRegressions": "94 passed, 0 failed, 8 infrastructure-dependent skipped",
+    "liveE2E": "PASS, 1 passed, 0 failed, disposable technical fixture cleaned",
     "openSpecStrict": "PASS",
     "docsReview": "PASS",
     "diffScopeReview": "PASS"
