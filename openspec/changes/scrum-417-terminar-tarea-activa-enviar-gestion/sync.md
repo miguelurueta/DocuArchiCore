@@ -10,14 +10,14 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Registro DI productivo y pruebas de composición/contrato | pending | pending | pending | todo |
+| DocuArchi.Api | yes | implementation_required | Registro DI productivo y pruebas de composición/contrato | done | https://github.com/miguelurueta/DocuArchi.Api/pull/243 | pending | published_draft |
 | DocuArchiCore | yes | implementation_required | Coordinación OpenSpec, pruebas integradas y documentación; sin código productivo | done | https://github.com/miguelurueta/DocuArchiCore/pull/690 | pending | planning |
 | DocuArchiCore.Abstractions | no | no_code_change | No requiere contratos transversales | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | Frontend fuera de alcance | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | No cambia el contrato HTTP público | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | Gateway real, autorización, despacho por modalidad y errores seguros | pending | pending | pending | todo |
+| MiApp.Services | yes | implementation_required | Gateway real, autorización, despacho por modalidad y errores seguros | done | https://github.com/miguelurueta/MiApp.Services/pull/312 | pending | published_draft |
 | MiApp.Repository | no | no_code_change | El contrato vigente ya resuelve tarea/estado Radicación con consulta parametrizada y límite de ambigüedad | n/a | n/a | n/a | n_a |
-| MiApp.Models | yes | implementation_required | Ampliación del contexto interno confiable del gateway | pending | pending | pending | todo |
+| MiApp.Models | yes | implementation_required | Ampliación del contexto interno confiable del gateway | done | https://github.com/miguelurueta/MiApp.Models/pull/129 | pending | published_draft |
 
 ## Operating Rule
 
