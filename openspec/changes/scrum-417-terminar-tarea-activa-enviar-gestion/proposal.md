@@ -1,24 +1,40 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+La política moderna de terminación de Radicación ya distingue `WorkflowConnectorSelection`,
+`WorkflowManagedDestination` y `CloseRadication`, pero el composition root registra
+`UnavailableWorkflowTerminationPolicyGateway`. Por ello, las modalidades Workflow fallan
+cerradas incluso cuando la tarea es válida. SCRUM-417 debe activar un gateway real sin
+duplicar reglas de Workflow ni anunciar `Enviar a gestión` mientras su preview y comando
+compartidos no sean ejecutables de extremo a extremo.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-417.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Ampliar el contexto interno confiable que Radicación entrega al gateway Workflow.
+- Implementar un gateway que reutilice autorización, identidad y lectura de tarea activa.
+- Validar de forma única propietario y relación tarea–estado de Radicación.
+- Para selección de conector, devolver únicamente la URI canónica de preview.
+- Para destino gestionado, delegar en la capacidad compartida; si no existe o no es
+  ejecutable, devolver `WORKFLOW_MANAGED_DESTINATION_UNAVAILABLE`.
+- Sustituir el adaptador indisponible como registro productivo predeterminado mediante DI
+  modular, manteniendo la consulta de política sin escrituras.
+- Incorporar pruebas focales, DI, regresión y documentación técnica canónica.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-417: Inicio de cambio OpenSpec originado en Jira issue SCRUM-417.
+
+- `jira-scrum-417`: gateway autorizado entre la política de Radicación y las capacidades de
+  Workflow/Terminar.
 
 ### Modified Capabilities
-- None.
+
+- `jira-scrum-374`: la política de terminación resuelve modalidades Workflow mediante un
+  gateway real y conserva falla cerrada para capacidades no ejecutables.
 
 ## Impact
 
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-417
-- OpenSpec change path: openspec/changes/scrum-417-terminar-tarea-activa-enviar-gestion/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-417
+- Implementación: `MiApp.Models`, `MiApp.Repository`, `MiApp.Services`, `DocuArchi.Api`.
+- Coordinación, pruebas integradas y documentación: `DocuArchiCore`.
+- Sin cambios: `MiApp.DTOs`, `DocuArchiCore.Abstractions`, `DocuArchiCore.Web` y frontend React.
+- Sin cambios de esquema, rutas públicas ni semántica de `CloseRadication`.

@@ -1,6 +1,4 @@
-# Repo Impact Plan Template
-
-Use this template at the start of each Jira ticket (`SCRUM-417`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
+# Repo Impact Plan
 
 ## Ticket
 
@@ -12,36 +10,28 @@ Use this template at the start of each Jira ticket (`SCRUM-417`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | Registro DI productivo y pruebas de composición/contrato | pending | pending | pending | todo |
+| DocuArchiCore | yes | implementation_required | Coordinación OpenSpec, pruebas integradas y documentación; sin código productivo | done | https://github.com/miguelurueta/DocuArchiCore/pull/690 | pending | planning |
+| DocuArchiCore.Abstractions | no | no_code_change | No requiere contratos transversales | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | Frontend fuera de alcance | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | no | no_code_change | No cambia el contrato HTTP público | n/a | n/a | n/a | n_a |
+| MiApp.Services | yes | implementation_required | Gateway real, autorización, despacho por modalidad y errores seguros | pending | pending | pending | todo |
+| MiApp.Repository | yes | implementation_required | Lectura parametrizada de tarea activa y relación tarea–Radicación | pending | pending | pending | todo |
+| MiApp.Models | yes | implementation_required | Ampliación del contexto interno confiable del gateway | pending | pending | pending | todo |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-417` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
-
-## Typical API Change Pattern
-
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+- Implementar sólo en filas `implementation_required` y únicamente desde rutas canónicas.
+- Secuencia: `MiApp.Models` → `MiApp.Repository` → `MiApp.Services` → `DocuArchi.Api` → `DocuArchiCore`.
+- `DocuArchiCore` conserva coordinación, pruebas integradas, tooling y documentación; no recibe código productivo.
+- No modificar DTO público, Abstractions, Web/React, esquema ni `CloseRadication`.
+- `WorkflowManagedDestination` permanece cerrado si la capacidad complementaria no es ejecutable.
 
 ## Dependency Resolution
 
 Schema version: 1.0
-Source: opsxj:orchestrate:new
+Source: architectural refinement after `opsxj:orchestrate:new`
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+| none | n/a | n/a | n/a | n/a | n/a | n/a | No external dependency is pinned during planning |
