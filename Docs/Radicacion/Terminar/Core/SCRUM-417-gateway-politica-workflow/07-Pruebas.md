@@ -8,6 +8,7 @@
 | `dotnet build MiApp.Services.csproj --configuration Debug --no-restore` | 0 errores; advertencias preexistentes |
 | `dotnet build DocuArchi.Api.csproj --configuration Debug --no-restore` | 0 errores; advertencias preexistentes |
 | `dotnet test` mediante arnés focal enlazado a worktrees SCRUM-417 | 23 aprobadas, 0 fallidas, 0 omitidas |
+| regresión integrada en el mismo arnés: `RadicationCompletionPolicy|WorkflowPreview|WorkflowRadicacionPreparation|WorkflowTermination` | 94 aprobadas, 0 fallidas, 8 omitidas |
 | `openspec validate scrum-417-terminar-tarea-activa-enviar-gestion --strict` | PASS |
 
 La evidencia focal cubre DTO público inalterado, contexto interno, DI MySQL/SQL Server, request
@@ -29,8 +30,9 @@ corrida live del GET compuesto. El intento directo de SCRUM-417 no obtuvo JWT po
 no alcanzó el endpoint y no modificó Radicación/Workflow. El escenario duplicado se retiró para no
 mantener otra implementación de autenticación, SQL de descubrimiento y fixture.
 
-## Pruebas pendientes de cierre
+## Omitidas y cierre
 
-Tras integrar los satélites se ejecutarán los filtros estándar de política, preview, preparación y
-terminación manual desde la topología reconstruida. Las integraciones condicionadas a Docker o
-infraestructura se reportarán con su conteo real, sin presentarlas como aprobadas si se omiten.
+Las ocho omitidas corresponden a seis integraciones MySQL, una integración SQL Server y un smoke
+SQL Server condicionados a contenedores/conectividad. SCRUM-379 aporta evidencia live MySQL del
+motor de terminación sin sustituir ni ocultar esas omisiones. Tras fusionar satélites, el PR final
+de Core debe repetir la reconstrucción estándar sobre la topología integrada.

@@ -68,6 +68,7 @@ advertencias preexistentes NU1510/NU1903 y NU1900 por consulta de vulnerabilidad
 | `dotnet build MiApp.Services.csproj --configuration Debug --no-restore` | 0 errores; advertencias preexistentes |
 | `dotnet build DocuArchi.Api.csproj --configuration Debug --no-restore` | 0 errores; advertencias preexistentes |
 | arnés focal enlazado a los worktrees SCRUM-417 | 23 aprobadas, 0 fallidas, 0 omitidas |
+| regresión integrada `RadicationCompletionPolicy|WorkflowPreview|WorkflowRadicacionPreparation|WorkflowTermination` en el arnés aislado | 94 aprobadas, 0 fallidas, 8 omitidas |
 | `opsxj:docs-review` sobre documentación SCRUM-417 | PASS |
 | `openspec validate scrum-417-terminar-tarea-activa-enviar-gestion --strict` | PASS |
 
@@ -75,6 +76,13 @@ El arnés temporal vive bajo `.tmp/opsxj/scrum-417` y no se versiona. Permite pr
 los satélites sin cambiar los checkouts canónicos que pueden estar siendo usados por otra consola.
 La reconstrucción estándar de Core se ejecutará después de integrar los satélites, según el orden
 compatible del cambio.
+
+Los ocho casos omitidos son seis integraciones MySQL, una integración SQL Server y un smoke SQL
+Server condicionados a contenedores/conectividad. La evidencia live reutilizada de SCRUM-379 sí
+cubre commit, replay, rollback y concurrencia MySQL del motor que SCRUM-417 no modifica. Un intento
+de ejecutar el proyecto estándar antes de fusionar satélites falló al compilar, porque el checkout
+canónico de Services aún no contiene el gateway nuevo; esto confirma la necesidad del orden
+multi-repo y no se presenta como regresión funcional.
 
 ## Evidencia E2E reutilizada
 

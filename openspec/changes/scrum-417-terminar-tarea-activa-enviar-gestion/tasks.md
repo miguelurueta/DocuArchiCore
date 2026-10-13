@@ -32,7 +32,7 @@
 
 ## 6. Regression and documentation
 
-- [ ] 6.1 [M] Ejecutar regresiones focales de política, preview, preparación y terminación manual. Área/archivos: `tests/TramiteDiasVencimiento.Tests`. Origen: D-08, RQ-11, RQ-12. Verificación: filtros Jira aprobados con conteos; cualquier omitida queda justificada.
+- [x] 6.1 [M] Ejecutar regresiones focales de política, preview, preparación y terminación manual. Área/archivos: `tests/TramiteDiasVencimiento.Tests`. Origen: D-08, RQ-11, RQ-12. Verificación: arnés aislado integrado aprobó 94, falló 0 y omitió 8 integraciones condicionadas a infraestructura.
 - [x] 6.2 [S] Actualizar documentación canónica de Radicación/TerminarTarea y Workflow/Terminar sin crear arquitectura paralela. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-374-politica-terminacion-radicado/` y `Docs/Workflow/Terminar/`. Origen: D-05, D-08, RQ-01, RQ-07, RQ-12. Verificación: documenta autorización, modos, dependencia gestionada, falla cerrada y ausencia de escrituras.
 - [x] 6.3 [S] Registrar explícitamente que frontend, CloseRadication, esquema y creación de tareas no cambiaron. Área/archivos: evidencia final y documentación. Origen: D-06, D-08, RQ-08, RQ-11. Verificación: `evidence.md` y diff multi-repo excluyen esos alcances.
 
