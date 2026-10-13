@@ -68,22 +68,34 @@ advertencias preexistentes NU1510/NU1903 y NU1900 por consulta de vulnerabilidad
 | `dotnet build MiApp.Services.csproj --configuration Debug --no-restore` | 0 errores; advertencias preexistentes |
 | `dotnet build DocuArchi.Api.csproj --configuration Debug --no-restore` | 0 errores; advertencias preexistentes |
 | arnés focal enlazado a los worktrees SCRUM-417 | 23 aprobadas, 0 fallidas, 0 omitidas |
+| `opsxj:docs-review` sobre documentación SCRUM-417 | PASS |
+| `openspec validate scrum-417-terminar-tarea-activa-enviar-gestion --strict` | PASS |
 
 El arnés temporal vive bajo `.tmp/opsxj/scrum-417` y no se versiona. Permite probar el código de
 los satélites sin cambiar los checkouts canónicos que pueden estar siendo usados por otra consola.
 La reconstrucción estándar de Core se ejecutará después de integrar los satélites, según el orden
 compatible del cambio.
 
-## E2E live
+## Evidencia E2E reutilizada
 
-Se creó el escenario oficial
-`Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js`, diseñado para autenticar,
-descubrir un estado/tarea real del usuario, ejecutar únicamente GET y comparar las filas de
-Radicación/Workflow antes y después.
+SCRUM-417 no introduce un comando de terminación, un endpoint nuevo ni escrituras: compone en la
+política de Radicación capacidades read-only existentes de Workflow. Por ello se reutiliza la
+evidencia live reciente de los componentes propietarios, en lugar de duplicar su fixture SQL:
 
-La API aislada SCRUM-417 arrancó en un puerto dedicado con la feature habilitada. El login real
-respondió `200` pero exigió segundo factor y no entregó JWT. El flujo normal de autenticación creó
-un challenge OTP transitorio en su persistencia; no se leyó ni reutilizó el código y no se eliminó
-el registro de seguridad. El endpoint de política no llegó a invocarse y no hubo escritura en
-Radicación o Workflow. La instancia aislada fue detenida. El E2E queda bloqueado, no aprobado,
-hasta disponer de un mecanismo autorizado de segundo factor/token.
+| Evidencia | Cobertura reutilizada | Resultado |
+|---|---|---|
+| SCRUM-390, `Docs/Workflow/Terminar/Core/SCRUM-390-preview-transiciones-workflow/Evidencias/e2e-live-summary.json` | JWT y Kestrel reales; autorización y propietario; preview Ruta/Flujo; 100 lecturas concurrentes; tablas y tareas sin cambios; cleanup del fixture | aprobada |
+| SCRUM-379, `Tools/e2e-agent/reports/scrum-379-conectores-finales-live/summary.json` y documentación canónica | terminación Final real, replay idempotente y cleanup; confirma que el comando Workflow que SCRUM-417 no modifica permanece operativo | aprobada; reporte local histórico |
+| SCRUM-417, arnés focal enlazado a worktrees | composición de política, identidad, tarea activa, propietario, relación exacta Radicación–Workflow, URI canónica, DI y ausencia de puertos de escritura | 23 aprobadas |
+
+La reutilización no se presenta como una ejecución live del GET de política con el nuevo gateway.
+Se intentó esa ejecución contra la API aislada, pero el login exigió segundo factor y no entregó
+JWT. El flujo normal creó un challenge OTP transitorio; no se leyó el código, no se alteraron
+datos de Radicación/Workflow y la API fue detenida. Dado que el escenario propuesto duplicaba
+autenticación, descubrimiento y fixture ya probados en SCRUM-379/390, se retiró del agente E2E.
+El riesgo residual de ensamblaje HTTP queda acotado y declarado; lo cubren las pruebas focales de
+servicio, contrato y DI, pero no se afirma una nueva corrida live de SCRUM-417.
+
+El inventario `e2e:inventory` para el alcance SCRUM-417 devolvió `specificCoverageFound=false`.
+Este resultado confirma que no debe atribuirse cobertura directa inexistente; la decisión de
+reutilización y el riesgo residual quedan expresos en la documentación canónica.

@@ -7,6 +7,7 @@ preview de conectores sin escribir datos.
 Repos impactados: `MiApp.Models`, `MiApp.Services`, `DocuArchi.Api`, `DocuArchiCore`.  
 Contrato público: sin cambios de ruta, verbo, body, wrapper o DTO.  
 Persistencia: sólo lecturas existentes; `MiApp.Repository` no cambia.  
+Endpoint: `GET /api/radicacion/estados/{idEstadoRadicado}/politica-terminacion`.
 
 La arquitectura canónica continúa en
 `Docs/Radicacion/Terminar/Core/SCRUM-374-politica-terminacion-radicado/` y
