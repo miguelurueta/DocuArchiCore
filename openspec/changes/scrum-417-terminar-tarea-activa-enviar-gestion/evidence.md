@@ -99,3 +99,17 @@ servicio, contrato y DI, pero no se afirma una nueva corrida live de SCRUM-417.
 El inventario `e2e:inventory` para el alcance SCRUM-417 devolvió `specificCoverageFound=false`.
 Este resultado confirma que no debe atribuirse cobertura directa inexistente; la decisión de
 reutilización y el riesgo residual quedan expresos en la documentación canónica.
+
+## Revisión arquitectónica y alcance del diff
+
+La comparación contra `origin/main` confirma la secuencia declarada:
+
+- `MiApp.Models`: un modelo interno de contexto; sin DTO HTTP.
+- `MiApp.Services`: gateway read-only nuevo y propagación de contexto desde la política.
+- `DocuArchi.Api`: únicamente composición DI modular.
+- `MiApp.Repository`, `MiApp.DTOs`, `DocuArchiCore.Abstractions` y frontend: sin cambio de código.
+- `DocuArchiCore`: pruebas, documentación, OpenSpec y evidencia; sin código productivo.
+
+La revisión según `backend-architecture-review` no encontró hallazgos bloqueantes. Conserva como
+riesgos no bloqueantes el destino gestionado indisponible y la falta de una corrida live específica
+del GET compuesto; ambos fallan o se declaran de forma explícita, sin atribuir cobertura falsa.
