@@ -16,7 +16,7 @@
 | DocuArchiCore.Web | no | no_code_change | Frontend fuera de alcance | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | No cambia el contrato HTTP público | n/a | n/a | n/a | n_a |
 | MiApp.Services | yes | implementation_required | Gateway real, autorización, despacho por modalidad y errores seguros | done | https://github.com/miguelurueta/MiApp.Services/pull/312 | pending | published_draft |
-| MiApp.Repository | yes | implementation_required | Compatibilidad de materialización Dapper/MySQL de la fila read-only, sin cambio de SQL | done | pending | pending | todo |
+| MiApp.Repository | yes | implementation_required | Compatibilidad de materialización Dapper/MySQL de la fila read-only, sin cambio de SQL | done | https://github.com/miguelurueta/MiApp.Repository/pull/200 | pending | published_draft |
 | MiApp.Models | yes | implementation_required | Ampliación del contexto interno confiable del gateway | done | https://github.com/miguelurueta/MiApp.Models/pull/129 | pending | published_draft |
 
 ## Operating Rule
