@@ -16,13 +16,13 @@
 | DocuArchiCore.Web | no | no_code_change | Frontend fuera de alcance | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | No cambia el contrato HTTP público | n/a | n/a | n/a | n_a |
 | MiApp.Services | yes | implementation_required | Gateway real, autorización, despacho por modalidad y errores seguros | done | https://github.com/miguelurueta/MiApp.Services/pull/312 | pending | published_draft |
-| MiApp.Repository | no | no_code_change | El contrato vigente ya resuelve tarea/estado Radicación con consulta parametrizada y límite de ambigüedad | n/a | n/a | n/a | n_a |
+| MiApp.Repository | yes | implementation_required | Compatibilidad de materialización Dapper/MySQL de la fila read-only, sin cambio de SQL | done | pending | pending | todo |
 | MiApp.Models | yes | implementation_required | Ampliación del contexto interno confiable del gateway | done | https://github.com/miguelurueta/MiApp.Models/pull/129 | pending | published_draft |
 
 ## Operating Rule
 
 - Implementar sólo en filas `implementation_required` y únicamente desde rutas canónicas.
-- Secuencia: `MiApp.Models` → `MiApp.Services` → `DocuArchi.Api` → `DocuArchiCore`.
+- Secuencia: `MiApp.Models` → `MiApp.Repository` → `MiApp.Services` → `DocuArchi.Api` → `DocuArchiCore`.
 - `DocuArchiCore` conserva coordinación, pruebas integradas, tooling y documentación; no recibe código productivo.
 - No modificar DTO público, Abstractions, Web/React, esquema ni `CloseRadication`.
 - `WorkflowManagedDestination` permanece cerrado si la capacidad complementaria no es ejecutable.

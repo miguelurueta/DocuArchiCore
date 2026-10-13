@@ -11,8 +11,8 @@
 
 ## 3. Existing Repository read-only validation
 
-- [x] 3.1 [M] Verificar y reutilizar la lectura vigente de tarea seleccionada activa sin cambiar la semántica del preview. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/`. Origen: D-02, RQ-04. Verificación: el contrato limita a dos filas y permite que Services falle ante cero o multiplicidad. Evidencia: inspección de `WorkflowTaskPreviewRepository`; sin diff funcional.
-- [x] 3.2 [M] Reutilizar `IWorkflowRadicacionPreparationRepository` y comparar en el gateway el estado resuelto con `IdEstadoRadicado`. Área/archivos: integración Services con Repository vigente. Origen: D-03, RQ-05. Verificación: pruebas cubren ausencia, ambigüedad y estado distinto sin introducir consultas nuevas.
+- [x] 3.1 [M] Verificar y reutilizar la lectura vigente de tarea seleccionada activa sin cambiar la semántica del preview. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/`. Origen: D-02, RQ-04. Verificación: el contrato limita a dos filas y permite que Services falle ante cero o multiplicidad. Evidencia: inspección de `WorkflowTaskPreviewRepository`; sin cambio de consulta.
+- [x] 3.2 [M] Reutilizar `IWorkflowRadicacionPreparationRepository`, hacer su fila materializable por Dapper/MySQL y comparar en el gateway el estado resuelto con `IdEstadoRadicado`. Área/archivos: integración Services con Repository vigente. Origen: D-03, RQ-05. Verificación: E2E real y pruebas cubren materialización, ausencia, ambigüedad y estado distinto sin cambiar SQL ni introducir consultas nuevas.
 - [x] 3.3 [S] Demostrar que las consultas del gateway no ejecutan escrituras. Área/archivos: pruebas de repositorio Workflow/Radicación. Origen: D-06, RQ-08. Verificación: el constructor sólo acepta puertos read-only y dobles estrictos comprueban las llamadas; no existe dependencia de store/UoW de escritura.
 
 ## 4. MiApp.Services gateway
@@ -38,7 +38,7 @@
 
 ## 7. Validation and publication gates
 
-- [x] 7.1 [M] Compilar y probar repositorios propietarios en orden Models → Repository → Services → API. Área/archivos: proyectos modificados. Origen: D-08, RQ-12. Verificación: tres proyectos modificados compilan con 0 errores; Repository sin diff se cubre transitivamente; 23 pruebas focales aprobadas.
+- [x] 7.1 [M] Compilar y probar repositorios propietarios en orden Models → Repository → Services → API. Área/archivos: proyectos modificados. Origen: D-08, RQ-12. Verificación: cuatro proyectos modificados compilan con 0 errores; 23 pruebas focales y E2E HTTP/MySQL real aprobadas.
 - [x] 7.2 [S] Validar OpenSpec estricto y ejecutar revisión arquitectónica contra el HEAD final. Área/archivos: cambio SCRUM-417 y `architecture-review.json`. Origen: D-08, RQ-01, RQ-12. Verificación: OpenSpec estricto y docs-review retornaron PASS; revisión sin bloqueantes preparada para ligarse al commit candidato.
-- [x] 7.3 [S] Comparar cada diff con `origin/main` y confirmar la composición compatible declarada. Área/archivos: cinco repositorios impactados y `sync.md`. Origen: D-07, D-08, RQ-01, RQ-12. Verificación: Models modifica un modelo interno, Services gateway/política y API sólo DI; Repository, DTOs, Abstractions y frontend permanecen sin cambio.
+- [x] 7.3 [S] Comparar cada diff con `origin/main` y confirmar la composición compatible declarada. Área/archivos: cinco repositorios impactados y `sync.md`. Origen: D-07, D-08, RQ-01, RQ-12. Verificación: Models modifica un modelo interno, Repository sólo materialización Dapper, Services gateway/política y API sólo DI; DTOs, Abstractions y frontend permanecen sin cambio.
 - [ ] 7.4 [M] Publicar satélites en orden y ejecutar reconstrucción completa únicamente en el PR final de DocuArchiCore. Área/archivos: flujo OPSXJ multi-repo. Origen: D-07, D-08, RQ-09, RQ-12. Verificación: PRs requeridos fusionados, full reconstruct PASS y evidencia ligada a los SHA. <!-- opsxj:post-publish -->

@@ -5,6 +5,7 @@
 | Comando/validación | Resultado |
 |---|---|
 | `dotnet build MiApp.Models.csproj --configuration Debug --no-restore` | 0 errores |
+| `dotnet build MiApp.Repository.csproj --configuration Debug --no-restore` | 0 errores; NU1900 por índice NuGet inaccesible |
 | `dotnet build MiApp.Services.csproj --configuration Debug --no-restore` | 0 errores; advertencias preexistentes |
 | `dotnet build DocuArchi.Api.csproj --configuration Debug --no-restore` | 0 errores; advertencias preexistentes |
 | `dotnet test` mediante arnés focal enlazado a worktrees SCRUM-417 | 23 aprobadas, 0 fallidas, 0 omitidas |
@@ -15,20 +16,34 @@ La evidencia focal cubre DTO público inalterado, contexto interno, DI MySQL/SQL
 inválido, autorización, cero/múltiples tareas, propietario, relación Radicación ausente/ambigua o
 distinta, URI canónica, modo gestionado, cancelación y ausencia de puertos de escritura.
 
-## E2E reutilizado
+## E2E real SCRUM-417
 
-No se creó otro fixture de terminación. Se reutiliza esta evidencia real:
+La E2E específica se ejecutó contra Kestrel y MySQL reales después de desactivar el segundo factor:
+
+```powershell
+$env:RUN_SCRUM417_LIVE_E2E='1'
+$env:E2E_BASE_URL='http://localhost:5417'
+$env:SCRUM417_API_REPO='D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\opsxj\scrum-417\DocuArchi.Api'
+npm.cmd --prefix Tools/e2e-agent run e2e:scrum417
+```
+
+Resultado: `1 passed, 0 failed`. El escenario comprobó `401` sin JWT y `200` autenticado, modo
+`WorkflowConnectorSelection`, tarea real y URI canónica. No existía una fila natural compatible;
+se clonaron filas técnicas nuevas con identificadores propios, se verificaron snapshots antes y
+después y el `finally` eliminó exactamente esas filas. No se actualizó ni eliminó un registro
+preexistente. El reporte sanitizado está en `Evidencias/e2e-live-summary.json`.
+
+La primera corrida autenticada devolvió `WORKFLOW_TASK_NOT_ACTIVE` y permitió descubrir una brecha
+real de materialización Dapper/MySQL en `WorkflowRadicacionPreparationRow`; tras la corrección
+focal en Repository, la misma prueba pasó.
+
+También se conserva evidencia reutilizada de capacidades subyacentes:
 
 - SCRUM-390: JWT/Kestrel/MySQL reales, autorización, propietario, preview Ruta/Flujo, 100 lecturas
   concurrentes, invariantes sin escritura y cleanup. Evidencia versionada en
   `Docs/Workflow/Terminar/Core/SCRUM-390-preview-transiciones-workflow/Evidencias/e2e-live-summary.json`.
 - SCRUM-379: terminación Final real, replay idempotente y cleanup. SCRUM-417 no modifica ni invoca
   ese comando. Resultado documentado en la carpeta canónica SCRUM-379 y reporte local histórico.
-
-La evidencia reutilizada valida los componentes propietarios, pero no se etiqueta como una nueva
-corrida live del GET compuesto. El intento directo de SCRUM-417 no obtuvo JWT por segundo factor,
-no alcanzó el endpoint y no modificó Radicación/Workflow. El escenario duplicado se retiró para no
-mantener otra implementación de autenticación, SQL de descubrimiento y fixture.
 
 ## Omitidas y cierre
 

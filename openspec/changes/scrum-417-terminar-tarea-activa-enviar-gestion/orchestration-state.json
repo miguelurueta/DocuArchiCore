@@ -47,6 +47,7 @@
                       "dependsOn":  [
                                         "DocuArchi.Api",
                                         "MiApp.Models",
+                                        "MiApp.Repository",
                                         "MiApp.Services"
                                     ],
                       "branch":  "scrum-417-terminar-tarea-activa-enviar-gestion",
@@ -171,7 +172,8 @@
                       "impactType":  "implementation_required",
                       "reason":  "Gateway real, autorización, despacho por modalidad y errores seguros",
                       "dependsOn":  [
-                                        "MiApp.Models"
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-417-terminar-tarea-activa-enviar-gestion",
                       "pr":  {
@@ -198,9 +200,9 @@
                   },
                   {
                       "name":  "MiApp.Repository",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "El contrato vigente ya resuelve tarea/estado Radicación con consulta parametrizada y límite de ambigüedad",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Compatibilidad de materialización Dapper/MySQL de la fila read-only, sin cambio de SQL",
                       "dependsOn":  [
 
                                     ],
@@ -208,10 +210,10 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -223,9 +225,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Models",

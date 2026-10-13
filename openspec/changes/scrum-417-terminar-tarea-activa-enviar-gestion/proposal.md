@@ -34,8 +34,9 @@ compartidos no sean ejecutables de extremo a extremo.
 ## Impact
 
 - Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-417
-- Implementación: `MiApp.Models`, `MiApp.Services`, `DocuArchi.Api`.
+- Implementación: `MiApp.Models`, `MiApp.Repository`, `MiApp.Services`, `DocuArchi.Api`.
 - Coordinación, pruebas integradas y documentación: `DocuArchiCore`.
-- Consulta y regresión sin diff funcional: `MiApp.Repository`.
+- `MiApp.Repository` ajusta exclusivamente la materialización Dapper de la fila read-only de
+  preparación Radicación, sin cambiar consulta ni semántica.
 - Sin cambios: `MiApp.DTOs`, `DocuArchiCore.Abstractions`, `DocuArchiCore.Web` y frontend React.
 - Sin cambios de esquema, rutas públicas ni semántica de `CloseRadication`.

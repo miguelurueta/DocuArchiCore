@@ -50,9 +50,10 @@ navegador.
 
 Se reutilizará `IWorkflowRadicacionPreparationRepository`, que ya consulta por tarea y estado,
 limita a dos filas y clasifica ausencia o ambigüedad. El gateway comparará además el
-`RadicacionStateId` resuelto con el solicitado. No se requiere diff funcional en
-`MiApp.Repository`; sus consultas existentes ya usan `DapperCrudEngine`, `QueryOptions`, alias
-confiables y parámetros.
+`RadicacionStateId` resuelto con el solicitado. La E2E real comprobó que el record posicional de
+la fila no era materializable de forma fiable con los tipos numéricos del MySQL legacy. Por ello
+`MiApp.Repository` conserva SQL, filtros y semántica, pero usa una clase mutable con constructor
+vacío para Dapper y constructor compatible para pruebas.
 
 ### D-04 — Selección de conectores referencia el preview canónico
 
@@ -98,10 +99,11 @@ filtrar existencia ni infraestructura. Se conservarán `AppResponses<T>`, `reque
 ## Migration Plan
 
 1. Integrar el contrato interno en `MiApp.Models`.
-2. Integrar gateway, errores y pruebas en `MiApp.Services`, reutilizando Repository sin modificarlo.
-3. Cambiar DI y validar el host en `DocuArchi.Api`.
-4. Actualizar documentación y ejecutar reconstrucción completa en `DocuArchiCore`.
-5. Si cualquier capa rompe autorización, modo 3 o terminación manual, detener publicación y
+2. Integrar la compatibilidad de materialización Dapper en `MiApp.Repository`.
+3. Integrar gateway, errores y pruebas en `MiApp.Services`.
+4. Cambiar DI y validar el host en `DocuArchi.Api`.
+5. Actualizar documentación y ejecutar reconstrucción completa en `DocuArchiCore`.
+6. Si cualquier capa rompe autorización, modo 3 o terminación manual, detener publicación y
    revertir el PR de esa capa; no existe migración de datos.
 
 ## PR Composition Strategy
@@ -130,6 +132,7 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.Models | implementation | repo_build | none | Contrato interno compila y no cambia contrato HTTP |
-| 2 | MiApp.Services | implementation | repo_build | MiApp.Models merged | Gateway, reutilización de Repository, errores y regresiones focales aprobados |
-| 3 | DocuArchi.Api | implementation | architecture_guard | MiApp.Services merged | DI resuelve gateway real y host conserva contratos existentes |
-| 4 | DocuArchiCore | final_integration | full_reconstruct | PRs satélite merged | OpenSpec estricto, documentación y reconstrucción completa aprobados |
+| 2 | MiApp.Repository | implementation | repo_build | none | Fila read-only materializable por Dapper/MySQL sin cambio de consulta |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.Models y MiApp.Repository merged | Gateway, errores y regresiones focales aprobados |
+| 4 | DocuArchi.Api | implementation | architecture_guard | MiApp.Services merged | DI resuelve gateway real y host conserva contratos existentes |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | PRs satélite merged | OpenSpec estricto, documentación y reconstrucción completa aprobados |

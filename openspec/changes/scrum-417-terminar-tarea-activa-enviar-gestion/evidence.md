@@ -24,7 +24,9 @@ interferir con otras consolas.
   límite dos para detectar ambigüedad.
 - `IWorkflowRadicacionPreparationRepository` ya resuelve una única fila de
   `ra_rad_estados_modulo_radicacion` por tarea y estado mediante Dapper/QueryOptions; el gateway
-  debe comparar el identificador resuelto con el solicitado. No se requiere cambio Repository.
+  debe comparar el identificador resuelto con el solicitado. La E2E real mostró que su record
+  posicional no era materializable de forma fiable con tipos numéricos MySQL legacy; se corrigió
+  la forma CLR sin alterar consulta ni semántica.
 - Legacy `Auto_terminar_flujo_documental` comprueba tarea seleccionada, radicado relacionado,
   respuesta del usuario cuando existe, confirmación de respuesta y ausencia de aprobaciones
   pendientes. Luego obtiene plantilla/radicado, usuario destino configurado, relación única con
@@ -53,8 +55,8 @@ advertencias preexistentes NU1510/NU1903 y NU1900 por consulta de vulnerabilidad
 
 - `MiApp.Models`: el contrato interno transporta estado Radicación, plantilla, tipo documental y
   alias Radicación; el DTO HTTP no cambió.
-- `MiApp.Repository`: sin diff. El gateway consume únicamente los puertos read-only existentes de
-  tarea activa y preparación Radicación.
+- `MiApp.Repository`: la fila de preparación Radicación ahora es una clase mutable con constructor
+  vacío para Dapper y constructor parametrizado compatible con pruebas; SQL y puerto siguen read-only.
 - `MiApp.Services`: gateway real con revalidación de identidad, tarea, propietario y relación
   tarea–Radicación; URI canónica de preview; destino gestionado detrás de resolvedor explícito con
   fallback cerrado.
@@ -65,6 +67,7 @@ advertencias preexistentes NU1510/NU1903 y NU1900 por consulta de vulnerabilidad
 | Validación aislada SCRUM-417 | Resultado |
 |---|---|
 | `dotnet build MiApp.Models.csproj --configuration Debug --no-restore` | 0 errores |
+| `dotnet build MiApp.Repository.csproj --configuration Debug --no-restore` | 0 errores; NU1900 por índice NuGet inaccesible |
 | `dotnet build MiApp.Services.csproj --configuration Debug --no-restore` | 0 errores; advertencias preexistentes |
 | `dotnet build DocuArchi.Api.csproj --configuration Debug --no-restore` | 0 errores; advertencias preexistentes |
 | arnés focal enlazado a los worktrees SCRUM-417 | 23 aprobadas, 0 fallidas, 0 omitidas |
@@ -84,25 +87,36 @@ de ejecutar el proyecto estándar antes de fusionar satélites falló al compila
 canónico de Services aún no contiene el gateway nuevo; esto confirma la necesidad del orden
 multi-repo y no se presenta como regresión funcional.
 
-## Evidencia E2E reutilizada
+## Evidencia E2E real y reutilizada
 
-SCRUM-417 no introduce un comando de terminación, un endpoint nuevo ni escrituras: compone en la
-política de Radicación capacidades read-only existentes de Workflow. Por ello se reutiliza la
-evidencia live reciente de los componentes propietarios, en lugar de duplicar su fixture SQL:
+Se ejecutó el GET compuesto de SCRUM-417 contra Kestrel y MySQL reales con autenticación efectiva:
+
+| Escenario | Resultado |
+|---|---|
+| sin token | HTTP 401 |
+| política autenticada sobre fixture técnico | HTTP 200, `WorkflowConnectorSelection`, tarea e URI canónica |
+| invariantes | filas preexistentes sin cambios |
+| cleanup | filas técnicas exactas eliminadas en `finally` y ausencia verificada |
+
+Comando: `RUN_SCRUM417_LIVE_E2E=1`, `E2E_BASE_URL=http://localhost:5417` y
+`npm.cmd --prefix Tools/e2e-agent run e2e:scrum417`. Resultado: **1 aprobada, 0 fallidas**.
+Al no existir una relación natural módulo 2 para el usuario autenticado, el agente clonó filas
+técnicas nuevas, operó sólo sobre sus IDs y las eliminó finalmente; no modificó registros
+existentes. Evidencia sanitizada versionada:
+`Docs/Radicacion/Terminar/Core/SCRUM-417-gateway-politica-workflow/Evidencias/e2e-live-summary.json`.
+
+La primera ejecución autenticada detectó `WORKFLOW_TASK_NOT_ACTIVE`. El logging por etapa ubicó la
+falla en `radicacion.resolve`; la causa fue la materialización del record posicional con Dapper y
+tipos MySQL legacy. Tras el ajuste focal de Repository, la misma E2E pasó y el log confirmó
+`stage=connector_preview.ready metaStatus=success`.
+
+También se conserva evidencia live previa de componentes propietarios:
 
 | Evidencia | Cobertura reutilizada | Resultado |
 |---|---|---|
 | SCRUM-390, `Docs/Workflow/Terminar/Core/SCRUM-390-preview-transiciones-workflow/Evidencias/e2e-live-summary.json` | JWT y Kestrel reales; autorización y propietario; preview Ruta/Flujo; 100 lecturas concurrentes; tablas y tareas sin cambios; cleanup del fixture | aprobada |
 | SCRUM-379, `Tools/e2e-agent/reports/scrum-379-conectores-finales-live/summary.json` y documentación canónica | terminación Final real, replay idempotente y cleanup; confirma que el comando Workflow que SCRUM-417 no modifica permanece operativo | aprobada; reporte local histórico |
 | SCRUM-417, arnés focal enlazado a worktrees | composición de política, identidad, tarea activa, propietario, relación exacta Radicación–Workflow, URI canónica, DI y ausencia de puertos de escritura | 23 aprobadas |
-
-La reutilización no se presenta como una ejecución live del GET de política con el nuevo gateway.
-Se intentó esa ejecución contra la API aislada, pero el login exigió segundo factor y no entregó
-JWT. El flujo normal creó un challenge OTP transitorio; no se leyó el código, no se alteraron
-datos de Radicación/Workflow y la API fue detenida. Dado que el escenario propuesto duplicaba
-autenticación, descubrimiento y fixture ya probados en SCRUM-379/390, se retiró del agente E2E.
-El riesgo residual de ensamblaje HTTP queda acotado y declarado; lo cubren las pruebas focales de
-servicio, contrato y DI, pero no se afirma una nueva corrida live de SCRUM-417.
 
 El inventario `e2e:inventory` para el alcance SCRUM-417 devolvió `specificCoverageFound=false`.
 Este resultado confirma que no debe atribuirse cobertura directa inexistente; la decisión de
@@ -113,11 +127,12 @@ reutilización y el riesgo residual quedan expresos en la documentación canóni
 La comparación contra `origin/main` confirma la secuencia declarada:
 
 - `MiApp.Models`: un modelo interno de contexto; sin DTO HTTP.
-- `MiApp.Services`: gateway read-only nuevo y propagación de contexto desde la política.
+- `MiApp.Repository`: compatibilidad de materialización Dapper de una fila read-only; sin cambio SQL.
+- `MiApp.Services`: gateway read-only nuevo, propagación de contexto y etapa de fallo sanitizada.
 - `DocuArchi.Api`: únicamente composición DI modular.
-- `MiApp.Repository`, `MiApp.DTOs`, `DocuArchiCore.Abstractions` y frontend: sin cambio de código.
+- `MiApp.DTOs`, `DocuArchiCore.Abstractions` y frontend: sin cambio de código.
 - `DocuArchiCore`: pruebas, documentación, OpenSpec y evidencia; sin código productivo.
 
 La revisión según `backend-architecture-review` no encontró hallazgos bloqueantes. Conserva como
-riesgos no bloqueantes el destino gestionado indisponible y la falta de una corrida live específica
-del GET compuesto; ambos fallan o se declaran de forma explícita, sin atribuir cobertura falsa.
+riesgo no bloqueante el destino gestionado indisponible. La brecha anterior de corrida live fue
+cerrada con una E2E HTTP/MySQL específica, incluyendo invariantes y cleanup verificado.

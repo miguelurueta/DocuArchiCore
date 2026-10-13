@@ -3,6 +3,7 @@
 | Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
 |---|---|---|---|---|---|---|
 | MiApp.Models | `Models/Radicacion/Terminar` | Modelo interno | Transportar contexto confiable | IDs y alias backend | request tipado | No es DTO HTTP |
+| MiApp.Repository | `Repositorio/Workflow/Terminar` | Mapper read-only | Materializar fila Radicación en Dapper/MySQL | columnas numéricas legacy | fila tipada | Sin cambio de SQL |
 | MiApp.Services | `Service/Radicacion/Terminar` | Service/gateway | Revalidar Workflow y Radicación | contexto interno | resolución tipada | Sólo lectura |
 | DocuArchi.Api | `Infrastructure/DependencyInjection` | DI | Componer gateway real y fallback | registros modulares | grafo scoped | Sin `Program.cs` |
 | DocuArchiCore | `tests`, `Docs`, `openspec` | pruebas/evidencia | Proteger contrato y regresiones | código integrado | pass/fail | Sin código productivo |
@@ -25,8 +26,10 @@ Radicación–Workflow. `RadicationCompletionPolicyService` le entrega el contex
 
 ## Repository
 
-No existe diff en `MiApp.Repository`. Se reutilizan interfaces read-only existentes con Dapper y
-`QueryOptions`; el gateway no contiene SQL ni depende de stores o unidades de trabajo de escritura.
+La E2E real detectó que Dapper/MySQL no materializaba de forma fiable el record posicional de
+`WorkflowRadicacionPreparationRow`. Se sustituyó únicamente esa forma por una clase mutable con
+constructor vacío para Dapper y constructor compatible para pruebas. Se conservan exactamente
+`DapperCrudEngine`, `QueryOptions`, SQL, filtros, límite y comportamiento read-only.
 
 ## DI
 
@@ -35,5 +38,5 @@ sin registros específicos en `Program.cs`.
 
 ## Alcance excluido
 
-No cambian DTOs públicos, Repository, Abstractions, frontend, esquema, `CloseRadication` ni el
-motor de terminación Workflow.
+No cambian DTOs públicos, Abstractions, frontend, esquema, `CloseRadication`, consultas Repository
+ni el motor de terminación Workflow.

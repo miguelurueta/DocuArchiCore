@@ -3,8 +3,9 @@
 ### Requirement: RQ-01 — Trazabilidad y alcance multi-repo
 
 El cambio MUST conservar trazabilidad con SCRUM-417 y limitar cambios funcionales a
-`MiApp.Models`, `MiApp.Services` y `DocuArchi.Api`, reutilizando `MiApp.Repository` sin diff
-funcional cuando su contrato vigente satisfaga la relación tarea–Radicación.
+`MiApp.Models`, `MiApp.Repository`, `MiApp.Services` y `DocuArchi.Api`. El cambio de Repository
+MUST limitarse a hacer materializable por Dapper el resultado read-only existente, sin modificar
+SQL, filtros ni semántica de la relación tarea–Radicación.
 
 #### Scenario: Revisión del cambio
 - **WHEN** se revisan artefactos y diffs

@@ -1,5 +1,15 @@
 # Funciones
 
+## `WorkflowRadicacionPreparationStore.FindAsync`
+
+- Ruta: `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionPreparationRepository.cs`.
+- Firma: `Task<IReadOnlyList<WorkflowRadicacionPreparationRow>> FindAsync(...)`.
+- Responsabilidad: leer como máximo dos relaciones tarea–Radicación mediante `DapperCrudEngine`.
+- Retorno: filas tipadas materializables por Dapper/MySQL mediante propiedades públicas settable.
+- Cambio focal: constructor vacío para materialización y constructor parametrizado conservado para pruebas.
+- Restricciones: sin escritura, sin SQL nuevo, sin cambio de filtros ni alias.
+- Pruebas: unitarias de preparación y E2E HTTP/MySQL real SCRUM-417.
+
 ## `WorkflowTerminationPolicyGateway.ResolveAsync`
 
 - Ruta: `MiApp.Services/Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs`.
@@ -11,7 +21,8 @@
 - Errores: acceso denegado, tarea no activa, relación inválida, destino gestionado no disponible y error técnico sanitizado.
 - Validaciones: valores positivos, alias presentes, identidad única, propietario efectivo y coincidencia exacta de estado.
 - Dependencias: tres puertos read-only y el resolvedor gestionado.
-- Observabilidad: logs estructurados por `requestId`, usuario, fase y código; sin datos sensibles.
+- Observabilidad: logs estructurados por `requestId`, usuario, fase real y código; sin datos sensibles
+  ni excepción completa.
 - Pruebas: `WorkflowTerminationPolicyGatewayTests`.
 
 ## `RadicationCompletionPolicyService.BuildWorkflowPolicyAsync`
