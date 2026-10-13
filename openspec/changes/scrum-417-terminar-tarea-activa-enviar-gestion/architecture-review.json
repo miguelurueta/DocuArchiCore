@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-417-terminar-tarea-activa-enviar-gestion",
+  "issueKey": "SCRUM-417",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-13T02:06:02.2321540Z",
+  "reviewedBy": "Codex",
+  "commitSha": "20315a48117cd6490afed227101d1f558c300192",
+  "status": "passed",
+  "findings": [
+    {
+      "severity": "major",
+      "blocking": false,
+      "code": "MANAGED_DESTINATION_FAILS_CLOSED",
+      "message": "WorkflowManagedDestination permanece indisponible hasta integrar un resolvedor compartido con token revalidable; el fallback explícito evita éxito parcial o degradación a conectores."
+    },
+    {
+      "severity": "major",
+      "blocking": false,
+      "code": "SCRUM417_DIRECT_LIVE_E2E_NOT_EXECUTED",
+      "message": "La autenticación local exigió segundo factor y no se ejecutó el GET compuesto en una nueva corrida live. Se reutiliza evidencia live de los componentes propietarios SCRUM-390 y SCRUM-379, mientras 23 pruebas focales cubren la composición nueva; no se atribuye cobertura directa inexistente."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "SCRUM-390 PASS: Docs/Workflow/Terminar/Core/SCRUM-390-preview-transiciones-workflow/Evidencias/e2e-live-summary.json; SCRUM-379 PASS: Docs/Workflow/Terminar/Core/SCRUM-379-conectores-finales/07-Pruebas.md; SCRUM-417 composition: 23/23 focal tests PASS",
+  "satelliteCommits": {
+    "MiApp.Models": "50428a4d314772f20bb15feeb2413ae39b64785e",
+    "MiApp.Services": "addd2dfc489f318781a1340bceca1b84c454bbd6",
+    "DocuArchi.Api": "a1e7d6e48b5c8d7a5dcf2b8bce1f4a102257344c"
+  },
+  "validation": {
+    "modelsBuild": "PASS, 0 errors",
+    "servicesBuild": "PASS, 0 errors",
+    "apiBuild": "PASS, 0 errors",
+    "focalTests": "23/23 PASS",
+    "openSpecStrict": "PASS",
+    "docsReview": "PASS",
+    "diffScopeReview": "PASS"
+  }
+}
