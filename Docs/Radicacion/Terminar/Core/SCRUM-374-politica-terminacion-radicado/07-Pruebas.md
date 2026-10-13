@@ -29,3 +29,15 @@ No aplica E2E viva en P00: el contrato Workflow que permitiría completar una ta
 ## Evidencia y Resultado
 
 La evidencia local son los 10 tests focalizados correctos, la compilación correcta y la validación OpenSpec estricta. Al integrar los Prompts 01–03 se agregará evidencia E2E por tenant/ruta antes de habilitar la bandera.
+
+## Evidencia SCRUM-417
+
+La validación aislada del incremento ejecutó 23 pruebas: contrato público, propagación del contexto
+interno, composición DI para MySQL y SQL Server, autorización denegada, cero/múltiples tareas,
+propietario ajeno, relación Radicación ausente/ambigua/distinta, URI canónica, delegación del modo
+gestionado, fallback indisponible y cancelación. Resultado: 23 aprobadas, 0 fallidas y 0 omitidas.
+
+Los builds focales de `MiApp.Models`, `MiApp.Services` y `DocuArchi.Api` terminaron con 0 errores.
+Persisten advertencias preexistentes y `NU1900` al consultar el índice de vulnerabilidades; no se
+usó una base real porque SCRUM-417 sólo compone repositorios de lectura ya cubiertos y no ejecuta
+mutaciones.

@@ -19,3 +19,12 @@
 - El contrato omite prioridad y anexo no verificables.
 - Los diagramas genéricos se reemplazaron por clases y firmas exactas.
 - El controller y el grafo preview dejaron de residir en Core y se integraron al assembly público `DocuArchi.Api`, sin proxy.
+
+## Consumo desde Radicación — SCRUM-417
+
+La política de terminación de Radicación reutiliza `WorkflowPreviewAuthorizationService`,
+`IWorkflowTaskPreviewRepository` e `IWorkflowRadicacionPreparationRepository`; no duplica sus
+consultas. El gateway comprueba que la identidad resuelta coincide con el usuario y alias internos,
+que existe exactamente una tarea seleccionada activa y que el estado de Radicación solicitado es
+el relacionado con esa tarea. Sólo entonces referencia la URI pública de preview. Esta integración
+es de lectura y no materializa conectores ni invoca terminación.
