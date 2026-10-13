@@ -45,3 +45,15 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Implementation Base Snapshots
+
+Los checkouts principales permanecen intactos. La implementación usa worktrees aislados registrados en `.opsxj/orchestrator/worktrees/scrum-418/`.
+
+| Repo | Branch | Base | Worktree |
+| --- | --- | --- | --- |
+| DocuArchi.Api | `scrum-418-terminar-tarea-completar-gestion` | `544572d3cf2ffea7467fe6845e61b9eedf70af06` | `DocuArchiCore/.tmp/opsxj/scrum-418/api` |
+| MiApp.DTOs | `scrum-418-terminar-tarea-completar-gestion` | `4ac9701255f65d2c13b3055454a7e55bd573dc89` | `DocuArchiCore/.tmp/opsxj/scrum-418/dtos` |
+| MiApp.Models | `scrum-418-terminar-tarea-completar-gestion` | `f6965d06f43a2a2cec6e18767d52306846c203a2` | `DocuArchiCore/.tmp/opsxj/scrum-418/models` |
+| MiApp.Repository | `scrum-418-terminar-tarea-completar-gestion` | `e7ec0613d8e3c2c81bc372f25f5fe115a1cc42bb` | `DocuArchiCore/.tmp/opsxj/scrum-418/repository` |
+| MiApp.Services | `scrum-418-terminar-tarea-completar-gestion` | `4f8794f2d79a1186c78b143a4fc03c5a02d1afa4` | `DocuArchiCore/.tmp/opsxj/scrum-418/services` |
