@@ -2,11 +2,11 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-417",
     "changeName":  "scrum-417-terminar-tarea-activa-enviar-gestion",
-    "phase":  "planning",
+    "phase":  "publishing",
     "flowRunId":  "eb0539fcbe0645af8740af65468cbfdb",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-12T22:50:55.3347635Z",
-    "updatedAtUtc":  "2026-10-13T01:51:54.6366854Z",
+    "updatedAtUtc":  "2026-10-13T16:48:00Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -20,24 +20,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/243",
                                  "number":  243,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "architecture_guard",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38334139433",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "544572d3cf2ffea7467fe6845e61b9eedf70af06",
+                                    "mergedAtUtc":  "2026-10-13T16:32:26Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "published_draft"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -54,12 +54,12 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/690",
                                  "number":  690,
-                                 "state":  "pr_created"
+                                 "state":  "ready_to_merge"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38432318053",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
@@ -69,9 +69,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "ready_to_merge"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -179,24 +179,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/312",
                                  "number":  312,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38427496458",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "4f8794f2d79a1186c78b143a4fc03c5a02d1afa4",
+                                    "mergedAtUtc":  "2026-10-13T16:26:00Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "published_draft"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -210,24 +210,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/200",
                                  "number":  200,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38427539354",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "e7ec0613d8e3c2c81bc372f25f5fe115a1cc42bb",
+                                    "mergedAtUtc":  "2026-10-13T16:19:09Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "published_draft"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -241,24 +241,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Models/pull/129",
                                  "number":  129,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38334138475",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "f6965d06f43a2a2cec6e18767d52306846c203a2",
+                                    "mergedAtUtc":  "2026-10-13T16:18:59Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "published_draft"
+                      "status":  "merged"
                   }
               ],
     "dependencyResolution":  {

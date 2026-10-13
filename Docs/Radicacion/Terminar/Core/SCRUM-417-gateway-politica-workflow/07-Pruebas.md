@@ -11,6 +11,9 @@
 | `dotnet test` mediante arnés focal enlazado a worktrees SCRUM-417 | 23 aprobadas, 0 fallidas, 0 omitidas |
 | regresión integrada en el mismo arnés: `RadicationCompletionPolicy|WorkflowPreview|WorkflowRadicacionPreparation|WorkflowTermination` | 94 aprobadas, 0 fallidas, 8 omitidas |
 | `openspec validate scrum-417-terminar-tarea-activa-enviar-gestion --strict` | PASS |
+| manifiesto inmutable, 7 SHA verificados remotamente | PASS; digest `sha256:2c7d856bfe9b874358deb588c1ff20d1dac0b241a23246f0c3e2d567d92a7239` |
+| GitHub Actions Core `38432318053` | reconstrucción multi-repo y gate inmutable PASS |
+| Swagger Kestrel real | HTTP 200, OpenAPI 3.0.4 y GET de política presente |
 
 La evidencia focal cubre DTO público inalterado, contexto interno, DI MySQL/SQL Server, request
 inválido, autorización, cero/múltiples tareas, propietario, relación Radicación ausente/ambigua o
@@ -50,4 +53,5 @@ También se conserva evidencia reutilizada de capacidades subyacentes:
 Las ocho omitidas corresponden a seis integraciones MySQL, una integración SQL Server y un smoke
 SQL Server condicionados a contenedores/conectividad. SCRUM-379 aporta evidencia live MySQL del
 motor de terminación sin sustituir ni ocultar esas omisiones. Tras fusionar satélites, el PR final
-de Core debe repetir la reconstrucción estándar sobre la topología integrada.
+de Core repitió la reconstrucción estándar sobre la topología integrada y aprobó el run
+`38432318053`.

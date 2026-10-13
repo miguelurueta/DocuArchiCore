@@ -74,6 +74,9 @@ advertencias preexistentes NU1510/NU1903 y NU1900 por consulta de vulnerabilidad
 | regresión integrada `RadicationCompletionPolicy|WorkflowPreview|WorkflowRadicacionPreparation|WorkflowTermination` en el arnés aislado | 94 aprobadas, 0 fallidas, 8 omitidas |
 | `opsxj:docs-review` sobre documentación SCRUM-417 | PASS |
 | `openspec validate scrum-417-terminar-tarea-activa-enviar-gestion --strict` | PASS |
+| manifiesto inmutable SCRUM-417 con verificación remota de 7 repositorios | PASS; digest `sha256:2c7d856bfe9b874358deb588c1ff20d1dac0b241a23246f0c3e2d567d92a7239` |
+| GitHub Actions Core, run `38432318053` | plan, reconstrucción multi-repo y gate inmutable PASS |
+| Swagger real sobre Kestrel aislado | HTTP 200; OpenAPI 3.0.4; ruta y operación GET presentes |
 
 El arnés temporal vive bajo `.tmp/opsxj/scrum-417` y no se versiona. Permite probar el código de
 los satélites sin cambiar los checkouts canónicos que pueden estar siendo usados por otra consola.
@@ -136,3 +139,16 @@ La comparación contra `origin/main` confirma la secuencia declarada:
 La revisión según `backend-architecture-review` no encontró hallazgos bloqueantes. Conserva como
 riesgo no bloqueante el destino gestionado indisponible. La brecha anterior de corrida live fue
 cerrada con una E2E HTTP/MySQL específica, incluyendo invariantes y cleanup verificado.
+
+## Integración remota
+
+| Repositorio | PR | Merge SHA | Resultado CI |
+|---|---|---|---|
+| MiApp.Models | `#129` | `f6965d06f43a2a2cec6e18767d52306846c203a2` | PASS |
+| MiApp.Repository | `#200` | `e7ec0613d8e3c2c81bc372f25f5fe115a1cc42bb` | PASS |
+| MiApp.Services | `#312` | `4f8794f2d79a1186c78b143a4fc03c5a02d1afa4` | PASS después de integrar dependencias |
+| DocuArchi.Api | `#243` | `544572d3cf2ffea7467fe6845e61b9eedf70af06` | PASS después de integrar Services |
+
+El primer run final de Core tomó por fallback el manifiesto de otro cambio y se descartó como
+evidencia de SCRUM-417. El manifiesto propio fija los cuatro merges anteriores y las bases vigentes;
+el run `38432318053` reconstruyó exactamente ese snapshot y aprobó todos sus gates.
