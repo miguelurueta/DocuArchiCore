@@ -24,8 +24,26 @@ No se ejecutan pruebas de integración Workflow en P00 porque sus módulos no ex
 
 ## E2E
 
-No aplica E2E viva en P00: el contrato Workflow que permitiría completar una tarea aún no existe y la feature queda deshabilitada. Esta es evidencia explícita de no activación, no una sustitución de la integración futura.
+En el baseline P00 no aplicaba E2E viva porque el contrato Workflow aún no existía y la feature
+permanecía deshabilitada. La integración posterior conserva como evidencia canónica los E2E reales
+de SCRUM-390 para autorización y preview read-only, y de SCRUM-379 para terminación y replay. El
+incremento SCRUM-417 no agrega ni ejecuta un comando de terminación.
 
 ## Evidencia y Resultado
 
-La evidencia local son los 10 tests focalizados correctos, la compilación correcta y la validación OpenSpec estricta. Al integrar los Prompts 01–03 se agregará evidencia E2E por tenant/ruta antes de habilitar la bandera.
+La evidencia local de P00 son los 10 tests focalizados correctos, la compilación correcta y la
+validación OpenSpec estricta. Para el estado integrado, consultar la evidencia SCRUM-417 siguiente
+y los reportes canónicos SCRUM-379/390; no se presenta su reutilización como una nueva corrida del
+GET compuesto.
+
+## Evidencia SCRUM-417
+
+La validación aislada del incremento ejecutó 23 pruebas: contrato público, propagación del contexto
+interno, composición DI para MySQL y SQL Server, autorización denegada, cero/múltiples tareas,
+propietario ajeno, relación Radicación ausente/ambigua/distinta, URI canónica, delegación del modo
+gestionado, fallback indisponible y cancelación. Resultado: 23 aprobadas, 0 fallidas y 0 omitidas.
+
+Los builds focales de `MiApp.Models`, `MiApp.Services` y `DocuArchi.Api` terminaron con 0 errores.
+Persisten advertencias preexistentes y `NU1900` al consultar el índice de vulnerabilidades; no se
+usó una base real porque SCRUM-417 sólo compone repositorios de lectura ya cubiertos y no ejecuta
+mutaciones.

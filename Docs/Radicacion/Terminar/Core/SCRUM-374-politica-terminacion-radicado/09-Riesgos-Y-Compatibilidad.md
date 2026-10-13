@@ -21,3 +21,11 @@
 ## Rollback
 
 Deshabilitar `FeatureFlags:RADICACION_TERMINATION_POLICY`. P00 no escribe datos, por lo que no requiere compensación ni reversión de estados.
+
+## Estado después de SCRUM-417
+
+La selección de conectores ya usa el gateway real con autorización y pertenencia revalidadas. El
+riesgo de exponer una acción gestionada incompleta se controla con
+`UnavailableWorkflowManagedDestinationPolicyResolver`: el modo falla cerrado hasta integrar una
+capacidad que emita y permita revalidar un token opaco. El rollback continúa siendo de código o
+feature flag; no hay datos que compensar.

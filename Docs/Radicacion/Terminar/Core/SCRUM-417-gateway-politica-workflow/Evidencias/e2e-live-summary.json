@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-417",
+  "executedAtUtc": "2026-10-13T02:53:36.341Z",
+  "status": "passed",
+  "database": "mysql-real-disposable-technical-fixture",
+  "transport": "http-kestrel-isolated",
+  "fixture": {
+    "technicalClone": true
+  },
+  "scenarios": [
+    {
+      "name": "sin-token",
+      "status": "passed",
+      "http": 401
+    },
+    {
+      "name": "politica-workflow-autorizada",
+      "status": "passed",
+      "http": 200
+    }
+  ],
+  "databaseInvariant": {
+    "status": "passed",
+    "preexistingRowsUnchanged": true
+  },
+  "fixtureCleanup": {
+    "status": "passed",
+    "exactRowsRemoved": true
+  },
+  "tests": {
+    "passed": 1,
+    "failed": 0
+  }
+}

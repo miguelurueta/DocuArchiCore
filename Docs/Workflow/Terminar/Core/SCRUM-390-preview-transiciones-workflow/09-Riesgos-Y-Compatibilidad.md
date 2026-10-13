@@ -13,3 +13,7 @@ Revertir coordinadamente el controller/DI de `DocuArchi.Api` y la retirada en Co
 - Compatibilidad: no se cambia lógica de terminación ni contrato legacy; no se garantiza equivalencia con WebForms/Session.
 
 La corrección de host no modifica las consultas ni reglas ya cubiertas por el E2E live de SCRUM-390. La validación focal de esta corrección comprueba build, Swagger, 401, assembly único, DI y contratos; no se ejecuta contra producción.
+
+SCRUM-417 agrega un consumidor interno de estas lecturas. Conserva el riesgo de obsolescencia del
+preview: el POST futuro debe revalidar autorización, tarea, relación y token. La política no trata
+el GET como autorización de ejecución y no escribe estado Workflow ni Radicación.

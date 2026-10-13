@@ -59,3 +59,11 @@ Es un endpoint nuevo y aditivo. `policyVersion` permite evolucionar los DTO sin 
 ## Sanitizacion
 
 No se entregan SQL, aliases, tokens, secretos, rutas físicas ni `ex.Message` crudo. El texto de UI proviene de `UserMessage`.
+
+## Compatibilidad SCRUM-417
+
+El endpoint, verbo, route, wrapper y DTO público permanecen iguales. El contexto adicional usado
+para autorizar Workflow es exclusivamente interno. En modo `WorkflowConnectorSelection`, una tarea
+válida publica la URI canónica de preview ya existente. En modo `WorkflowManagedDestination`, la
+ausencia de una capacidad compartida completa devuelve
+`WORKFLOW_MANAGED_DESTINATION_UNAVAILABLE`; no se publica token, destino o comando parcial.

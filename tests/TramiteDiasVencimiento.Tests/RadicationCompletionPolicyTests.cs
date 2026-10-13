@@ -1,4 +1,6 @@
+using AutoMapper;
 using DocuArchi.Api.Controllers.Radicacion.Terminar;
+using DocuArchi.Api.Infrastructure.DependencyInjection;
 using DocuArchi.Api.Infrastructure.Features;
 using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.Radicacion.Terminar;
@@ -6,12 +8,16 @@ using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.GestorDocumental.usuario;
 using MiApp.Models.Models.Radicacion.Terminar;
 using MiApp.Repository.Repositorio.Radicacion.Terminar;
+using MiApp.Repository.DataAccess;
+using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.Services.Service.Radicacion.Terminar;
 using MiApp.Services.Service.Radicacion.Terminar.Errors;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using MiApp.Services.Service.Usuario;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using Xunit;
 
@@ -19,6 +25,82 @@ namespace TramiteDiasVencimiento.Tests;
 
 public sealed class RadicationCompletionPolicyTests
 {
+    [Fact]
+    public void ContratoPublico_NoExponeContextoInternoDelGateway()
+    {
+        var propertyNames = typeof(RadicationCompletionPolicyDto)
+            .GetProperties()
+            .Select(property => property.Name)
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal(
+            ["Action", "Mode", "NextAction", "PolicyVersion", "Workflow"],
+            propertyNames);
+        Assert.DoesNotContain("DefaultRadicacionAlias", propertyNames);
+        Assert.DoesNotContain("IdPlantilla", propertyNames);
+        Assert.DoesNotContain("IdTipoDocEntrante", propertyNames);
+        Assert.DoesNotContain("IdUsuarioGestion", propertyNames);
+    }
+
+    [Fact]
+    public void AddRadicacionTerminar_RegistraGatewayRealYFallbackGestionado()
+    {
+        var services = new ServiceCollection();
+        var configuration = new ConfigurationBuilder().Build();
+
+        services.AddRadicacionTerminar(configuration);
+
+        Assert.Contains(services, descriptor =>
+            descriptor.ServiceType == typeof(IWorkflowTerminationPolicyGateway)
+            && descriptor.ImplementationType == typeof(WorkflowTerminationPolicyGateway)
+            && descriptor.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services, descriptor =>
+            descriptor.ServiceType == typeof(IWorkflowManagedDestinationPolicyResolver)
+            && descriptor.ImplementationType == typeof(UnavailableWorkflowManagedDestinationPolicyResolver)
+            && descriptor.Lifetime == ServiceLifetime.Scoped);
+        Assert.DoesNotContain(services, descriptor =>
+            descriptor.ServiceType == typeof(IWorkflowTerminationPolicyGateway)
+            && descriptor.ImplementationType == typeof(UnavailableWorkflowTerminationPolicyGateway));
+    }
+
+    [Theory]
+    [InlineData("mysql")]
+    [InlineData("sqlserver")]
+    public void AddRadicacionTerminar_ResuelveGrafoCompletoConMotoresSoportados(string engine)
+    {
+        var services = new ServiceCollection();
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["DbEngine"] = engine,
+                ["EmailDispatch:EnableDispatchService"] = "false"
+            })
+            .Build();
+        services.AddLogging();
+        services.AddSingleton<IConfiguration>(configuration);
+        services.AddScoped<IMapper>(_ => new Mock<IMapper>().Object);
+        services.AddScoped<IDbConnectionFactory>(_ => new Mock<IDbConnectionFactory>().Object);
+        services.AddScoped<IDapperCrudEngine>(_ => new Mock<IDapperCrudEngine>().Object);
+        services.AddScoped<IDapperCrudTransactionalEngine>(_ => new Mock<IDapperCrudTransactionalEngine>().Object);
+        services.AddScoped<ICurrentUserService>(_ => new Mock<ICurrentUserService>().Object);
+        services.AddScoped<IRemitDestInternoR>(_ => new Mock<IRemitDestInternoR>().Object);
+        services.AddWorkflowTerminar(configuration);
+        services.AddRadicacionTerminar(configuration);
+
+        using var provider = services.BuildServiceProvider(new ServiceProviderOptions
+        {
+            ValidateScopes = true,
+            ValidateOnBuild = true
+        });
+        using var scope = provider.CreateScope();
+
+        Assert.IsType<WorkflowTerminationPolicyGateway>(
+            scope.ServiceProvider.GetRequiredService<IWorkflowTerminationPolicyGateway>());
+        Assert.IsType<RadicationCompletionPolicyService>(
+            scope.ServiceProvider.GetRequiredService<IRadicationCompletionPolicyService>());
+    }
+
     [Fact]
     public async Task GetPolicy_CuandoLaBanderaEstaDeshabilitada_Retorna503YSinConsultarServicios()
     {
@@ -144,8 +226,10 @@ public sealed class RadicationCompletionPolicyTests
             },
             out _,
             out var workflow);
+        WorkflowTerminationPolicyRequest? trustedRequest = null;
         workflow
             .Setup(g => g.ResolveAsync(It.IsAny<WorkflowTerminationPolicyRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<WorkflowTerminationPolicyRequest, CancellationToken>((request, _) => trustedRequest = request)
             .ReturnsAsync(new WorkflowTerminationPolicyResolution
             {
                 Success = true,
@@ -159,6 +243,14 @@ public sealed class RadicationCompletionPolicyTests
         Assert.Equal("WorkflowConnectorSelection", result.data.Mode);
         Assert.Equal("/api/workflow/tareas/123/transiciones", result.data.Workflow?.TransitionsPreviewUri);
         Assert.Null(result.data.NextAction);
+        Assert.NotNull(trustedRequest);
+        Assert.Equal(99, trustedRequest.IdEstadoRadicado);
+        Assert.Equal(100, trustedRequest.IdPlantilla);
+        Assert.Equal(9, trustedRequest.IdTipoDocEntrante);
+        Assert.Equal(10, trustedRequest.IdUsuarioGestion);
+        Assert.Equal("DA", trustedRequest.DefaultRadicacionAlias);
+        Assert.Equal("WF", trustedRequest.DefaultWorkflowAlias);
+        Assert.Equal("req-connector", trustedRequest.RequestId);
     }
 
     [Fact]
