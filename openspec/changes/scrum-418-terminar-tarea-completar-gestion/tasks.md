@@ -1,55 +1,104 @@
-## 1. Discovery
+## Catálogo de trazabilidad
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-418 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+Las referencias siguientes nombran decisiones y requisitos ya cerrados en `design.md` y `specs/jira-scrum-418/spec.md`; no agregan alcance nuevo.
 
-## 2. Validacion Arquitectonica Inicial
+### Decisiones
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- `D-01`: Mantener una sola ruta HTTP con selecciones ManualConnector y WorkflowManagedDestination mutuamente excluyentes.
+- `D-02`: Resolver preview y confirmación con un único resolvedor funcional basado en persistencia confiable.
+- `D-03`: Usar `tokenVersion` canónico `long` y un preview token opaco, autenticado, temporal y revalidado.
+- `D-04`: Exigir exactamente una respuesta completa y confirmada, sin aprobaciones pendientes.
+- `D-05`: Resolver el destino por `Remit_Dest_Interno_id_Remit_Dest_Int -> remit_dest_interno.Relacion_Workflow -> usuario_workflow.idU_suario`.
+- `D-06`: Ejecutar la modalidad gestionada sin conector, reglas, eventos, correo ni outbox derivados de conector.
+- `D-07`: Cerrar Workflow, crear sucesora y actualizar Radicación `0 -> 2` en una transacción atómica.
+- `D-08`: Preservar idempotencia, replay canónico y conflictos por concurrencia o payload distinto.
+- `D-09`: Mantener sin cambios el comportamiento de la terminación manual por conector.
+- `D-10`: Proteger tokens con ASP.NET Core Data Protection, propósito versionado, TTL configurable y key ring compartido.
+- `D-11`: Exponer errores tipados y sanitizados mediante `AppResponses<T>`, `Code`, `UserMessage` y `requestId`.
+- `D-12`: No modificar frontend, CloseRadication, TomarRadicadoPendiente ni la matriz de módulos 2/3.
 
-## 3. Especificacion
+### Requisitos
 
-- [ ] 3.1 Completar specs/jira-scrum-418/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- `RQ-01`: La política gestionada devuelve `policyVersion`, `taskId`, `tokenVersion`, etiqueta segura, preview token y URI canónica.
+- `RQ-02`: El backend valida unicidad, pertenencia, completitud y confirmación de la respuesta.
+- `RQ-03`: El backend comprueba cero solicitudes de aprobación pendientes ligadas a la respuesta confiable.
+- `RQ-04`: Usuario, grupo y actividad destino se calculan exclusivamente en servidor y fallan cerrado ante ausencia o ambigüedad.
+- `RQ-05`: La confirmación valida criptografía, expiración y versión, recalcula la resolución y compara su fingerprint.
+- `RQ-06`: La modalidad gestionada crea una sucesora Normal sin consultar ni sintetizar conectores.
+- `RQ-07`: Workflow y Radicación confirman o revierten juntos; cualquier cardinalidad inesperada produce rollback.
+- `RQ-08`: Un replay idéntico devuelve el resultado comprometido aunque la tarea esté cerrada o el preview haya vencido después.
+- `RQ-09`: La rama manual conserva conectores, reglas, eventos, notificación, idempotencia, concurrencia y respuestas existentes.
+- `RQ-10`: DI, contrato JSON, errores públicos, observabilidad y configuración operativa quedan cubiertos por pruebas.
+- `RQ-11`: La solución documenta arquitectura, contratos, pruebas, riesgos del key ring, despliegue y rollback.
+- `RQ-12`: El cambio mantiene trazabilidad con SCRUM-418 y cumple `openspec/context/OPSXJ_BACKEND_RULES.md`.
 
-## 4. Implementacion Por Repo
+## 1. Preparación multi-repo y contratos
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [ ] 1.1 [S] Materializar ramas de implementación de SCRUM-418 para los cinco satélites desde bases limpias y registrar sus SHAs. Área/archivos: `openspec/changes/scrum-418-terminar-tarea-completar-gestion/orchestration-state.json`, `sync.md`. Origen: D-12, RQ-12. Verificación: `npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:status -- SCRUM-418 -NonInteractive` informa los seis repositorios `implementation_required` sin árbol sucio ajeno al ticket.
+- [ ] 1.2 [S] Completar el contrato interno de política con estado de Radicación, alias confiables, plantilla y `tokenVersion` canónico. Área/archivos: `MiApp.Models/Models/Radicacion/Terminar/RadicationCompletionPolicyModels.cs`. Origen: D-02, D-03, RQ-01. Verificación: pruebas de modelo demuestran que el gateway recibe el mismo `long` usado por el POST y ningún dato autoritativo del navegador.
+- [ ] 1.3 [S] Exponer `tokenVersion` canónico en el DTO de política gestionada sin agregar IDs internos de destino. Área/archivos: `MiApp.DTOs/DTOs/Radicacion/Terminar/RadicationCompletionPolicyDtos.cs`. Origen: D-03, D-05, RQ-01. Verificación: serialización JSON contiene `tokenVersion` y omite usuario, grupo, actividad, respuesta, plantilla y alias internos.
+- [ ] 1.4 [M] Modelar la resolución gestionada, sus estados tipados, fingerprint y plan de sucesora sin `ConnectorId`. Área/archivos: `MiApp.Models/Models/Workflow/Terminar/ManagedDestinationModels.cs`, `CompleteWorkflowTaskModels.cs`. Origen: D-02, D-04, D-05, D-06, RQ-02, RQ-04, RQ-06. Verificación: pruebas de modelos construyen un resultado Ready completo y rechazan planes incompletos sin usar `ManagedConnectorId = 0`.
+- [ ] 1.5 [M] Discriminar explícitamente la preparación confiable ManualConnector frente a ManagedDestination. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`. Origen: D-01, D-06, D-09, RQ-06, RQ-09. Verificación: tests de preparación prueban que sólo ManualConnector requiere conector y que ManagedDestination porta un plan server-side.
 
-## 5. Documentacion Tecnica
+## 2. Persistencia y resolución autoritativa
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [ ] 2.1 [S] Endurecer la consulta de política para detectar cero o múltiples estados y proyectar el contexto requerido por el gateway. Área/archivos: `MiApp.Repository/Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs`. Origen: D-02, D-07, RQ-01, RQ-07. Verificación: tests con `Limit = 2` distinguen Missing, Ready y Ambiguous sin `FirstOrDefault` silencioso.
+- [ ] 2.2 [M] Resolver de forma parametrizada el radicado, la plantilla allowlist y la fila concreta asociada a la tarea. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs`. Origen: D-02, D-05, RQ-02, RQ-04. Verificación: pruebas prueban cardinalidad exacta, rechazo de identificadores no permitidos y ausencia de valores de tabla/columna procedentes de HTTP.
+- [ ] 2.3 [M] Resolver exactamente una respuesta perteneciente al radicado y tarea seleccionados. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs`. Origen: D-04, RQ-02. Verificación: pruebas separan respuesta ausente, duplicada, ajena y válida con consultas `QueryOptions` limitadas a dos filas.
+- [ ] 2.4 [M] Evaluar completitud y confirmación de la respuesta según su configuración persistida. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs`, `MiApp.Services/Service/Workflow/Terminar/WorkflowManagedResponseEvaluator.cs`. Origen: D-04, RQ-02. Verificación: tests cubren `FECHA_RESPUETA`, radicado/documento requerido, tipo de envío y estado de confirmación.
+- [ ] 2.5 [S] Consultar aprobaciones pendientes exclusivamente por el identificador confiable de respuesta. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs`. Origen: D-04, RQ-03. Verificación: tests aceptan cero pendientes y rechazan cualquier solicitud sin decisión/fecha, sin filtrar sólo por usuario.
+- [ ] 2.6 [M] Resolver responsable interno, usuario Workflow activo, grupo y actividad compatibles con la ruta. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs`, `WorkflowVirtualDestinationRepository.cs`. Origen: D-05, RQ-04. Verificación: tests prueban la cadena `Remit_Dest_Interno_id_Remit_Dest_Int -> Relacion_Workflow -> idU_suario`, cardinalidad exacta y usuario activo.
+- [ ] 2.7 [S] Bloquear explícitamente `Destinatario_Externo_id_Dest_Ext` y `usuario_workflow.Relacion_Gestion` como fuentes del destino gestionado. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs`, pruebas de repositorio. Origen: D-05, RQ-04. Verificación: prueba de contrato inspecciona las proyecciones y falla si cualquiera de esos campos determina el destinatario.
+- [ ] 2.8 [S] Construir una etiqueta de destino segura sin IDs, alias, tabla ni datos de conexión. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs`. Origen: D-05, D-11, RQ-01, RQ-04. Verificación: tests verifican contenido permitido y sanitización de la etiqueta pública.
 
-## 6. Pruebas
+## 3. Preview, token y gateway compartido
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
+- [ ] 3.1 [M] Implementar `IWorkflowManagedDestinationResolver` como única secuencia de autorización, tarea, Radicación, respuesta, aprobaciones y destino. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs`. Origen: D-02, D-04, D-05, RQ-02, RQ-03, RQ-04. Verificación: tests cubren éxito y cada fallo tipado sin escrituras.
+- [ ] 3.2 [S] Calcular un fingerprint determinista sobre todos los campos que invalidan la intención gestionada. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/WorkflowManagedDestinationFingerprint.cs`. Origen: D-02, D-03, RQ-05. Verificación: pruebas prueban estabilidad con datos iguales y cambio ante tarea, respuesta, aprobación, actor, ruta, destino o política distintos.
+- [ ] 3.3 [M] Implementar el servicio de emisión y validación temporal del preview token con Data Protection. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/ManagedDestinationPreviewTokenService.cs`. Origen: D-03, D-10, RQ-05. Verificación: tests cubren token válido, alterado, truncado, vencido, otro propósito, otra versión y contexto distinto sin exponer detalles criptográficos.
+- [ ] 3.4 [S] Definir opciones validadas para versión, propósito y TTL del preview token. Área/archivos: `DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs`, `DocuArchi.Api/appsettings*.json`. Origen: D-03, D-10, RQ-05, RQ-10. Verificación: tests de options rechazan TTL ausente o fuera de rango y confirman que no existe duración hardcodeada en el servicio.
+- [ ] 3.5 [M] Implementar el resolvedor de política gestionada que comparte el resolvedor funcional y emite el preview. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolver.cs`. Origen: D-02, D-03, RQ-01, RQ-05. Verificación: tests devuelven etiqueta, token, `policyVersion`, `tokenVersion` y URI canónica a partir de una resolución Ready.
+- [ ] 3.6 [M] Sustituir el gateway no disponible por `WorkflowTerminationPolicyGateway` real para selección manual y destino gestionado. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs`, `UnavailableWorkflowTerminationPolicyGateway.cs`. Origen: D-01, D-02, RQ-01, RQ-09. Verificación: `WorkflowTerminationPolicyGatewayTests` demuestra preview sin escrituras y delegación gestionada exactamente una vez.
+- [ ] 3.7 [S] Propagar `tokenVersion` y errores tipados desde el gateway hasta la política pública. Área/archivos: `MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs`, `Errors/RadicationCompletionPolicyErrors.cs`. Origen: D-03, D-11, RQ-01, RQ-10. Verificación: tests de política validan success y `WORKFLOW_COMPLETION_PREVIEW_TOKEN_INVALID` con `requestId` sanitizado.
 
-## 7. Revision Arquitectonica Antes De Publish
+## 4. Confirmación y ejecución atómica
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [ ] 4.1 [M] Preparar la rama ManagedDestination validando token, reejecutando el resolvedor y comparando fingerprint antes de la UoW. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs`. Origen: D-02, D-03, RQ-05. Verificación: tests rechazan token inválido o resolución cambiada y no consultan conectores.
+- [ ] 4.2 [S] Añadir estados de servicio y catálogo público para token, respuesta y aprobaciones. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`, `Errors/WorkflowTerminationErrors.cs`. Origen: D-04, D-11, RQ-02, RQ-03, RQ-10. Verificación: tests de catálogo prueban códigos únicos, HTTP esperado, `UserMessage` y ausencia de texto técnico crudo.
+- [ ] 4.3 [M] Bifurcar `CompleteWorkflowTaskService` para omitir `ITransitionConnectorResolver` e `ITransitionRuleValidator` en ManagedDestination. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`. Origen: D-06, D-09, RQ-06, RQ-09. Verificación: mocks estrictos prueban cero llamadas gestionadas y las llamadas históricas en la rama manual.
+- [ ] 4.4 [M] Ejecutar la sucesora gestionada con usuario, grupo y actividad del plan recalculado. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`, `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowSuccessorTaskRepository.cs`. Origen: D-05, D-06, RQ-04, RQ-06. Verificación: prueba transaccional inspecciona la instrucción persistida y no encuentra conector sintético.
+- [ ] 4.5 [M] Revalidar bajo bloqueo tarea, propietario, tokenVersion, ruta, actividad y vínculo con Radicación. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`, `WorkflowTerminationPreparationTaskRepository.cs`. Origen: D-07, D-08, RQ-05, RQ-07. Verificación: cada cambio concurrente devuelve 409 antes de crear una segunda sucesora.
+- [ ] 4.6 [M] Aplicar Radicación `0 -> 2` en la misma UoW y exigir cardinalidad exacta. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionPreparationRepository.cs`, `WorkflowRadicacionTransitionRepository.cs`, `CompleteWorkflowTaskService.cs`. Origen: D-07, RQ-07. Verificación: pruebas MySQL/SQL Server confirman commit conjunto y rollback ante cero o múltiples filas afectadas.
+- [ ] 4.7 [S] Registrar auditoría tipada ManagedDestination con `ConnectorId = null` y origen explícito. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowTerminationAuditRepository.cs`, modelos de auditoría. Origen: D-06, D-07, RQ-06, RQ-07. Verificación: prueba de repositorio confirma auditoría gestionada sin `0` mágico.
+- [ ] 4.8 [S] Mantener eventos, outbox y notificación en `NotRequested` para la rama gestionada. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`. Origen: D-06, RQ-06. Verificación: mocks estrictos prueban cero consultas al catálogo de eventos, cero intents y cero dispatch de correo.
+- [ ] 4.9 [M] Resolver replay comprometido antes de exigir vigencia actual del preview y conservar conflicto por payload distinto. Área/archivos: `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`, `WorkflowIdempotencyRepository.cs`. Origen: D-08, RQ-08. Verificación: tests cubren replay con tarea cerrada/token expirado y conflicto con la misma key más payload diferente.
 
-## 8. Publicacion
+## 5. API, DI y operación
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 5.1 [S] Registrar resolvedor, repositorio, token service, gateway real y options sólo en extension methods modulares. Área/archivos: `DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs`, `RadicacionTerminarServiceCollectionExtensions.cs`. Origen: D-10, D-12, RQ-10, RQ-12. Verificación: tests DI resuelven todas las dependencias y `Program.cs` no recibe registros directos nuevos.
+- [ ] 5.2 [S] Mantener el POST canónico y validar selección manual/gestionada mutuamente excluyente sin campos desconocidos. Área/archivos: `DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs`, `MiApp.DTOs/DTOs/Workflow/Terminar/CompleteWorkflowTaskDtos.cs`. Origen: D-01, D-12, RQ-01, RQ-10. Verificación: tests de controller/JSON aceptan los dos cuerpos válidos y rechazan combinaciones o propiedades autoritativas adicionales.
+- [ ] 5.3 [S] Verificar persistencia y compartición del key ring y bloquear activación gestionada cuando el entorno no la garantice. Área/archivos: `DocuArchi.Api/Program.cs`, `appsettings*.json`, pruebas de hosting. Origen: D-10, RQ-10, RQ-11. Verificación: prueba de hosting comparte un token entre dos providers con el mismo key ring y falla cerrado con configuración inválida.
+- [ ] 5.4 [S] Asegurar observabilidad por fase sin registrar token, fingerprint sensible, SQL ni datos personales innecesarios. Área/archivos: servicios de `Radicacion/Terminar` y `Workflow/Terminar`. Origen: D-03, D-11, RQ-10. Verificación: pruebas de logging inspeccionan eventos de éxito/error y confirman ausencia del token y contenido protegido.
+
+## 6. Pruebas y regresión
+
+- [ ] 6.1 [M] Cubrir la matriz completa del resolvedor gestionado. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowManagedDestinationResolverTests.cs`. Origen: D-02, D-04, D-05, RQ-02, RQ-03, RQ-04. Verificación: `dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~WorkflowManagedDestinationResolver` pasa.
+- [ ] 6.2 [M] Cubrir token temporal y revalidación de fingerprint. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ManagedDestinationPreviewTokenServiceTests.cs`. Origen: D-03, D-10, RQ-05. Verificación: filtro `FullyQualifiedName~ManagedDestinationPreviewToken` pasa todos los casos criptográficos y de expiración.
+- [ ] 6.3 [M] Cubrir ejecución gestionada, rollback, concurrencia, idempotencia y ausencia de conectores/eventos/notificación. Área/archivos: `CompleteWorkflowTaskServiceTests.cs`, pruebas de integración MySQL/SQL Server. Origen: D-06, D-07, D-08, RQ-06, RQ-07, RQ-08. Verificación: filtros `FullyQualifiedName~CompleteWorkflowTask` y `FullyQualifiedName~ManagedDestination` pasan.
+- [ ] 6.4 [M] Ejecutar la regresión manual existente sin cambiar resultados ni contratos. Área/archivos: suite `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/`. Origen: D-09, RQ-09. Verificación: filtros `FullyQualifiedName~WorkflowTerminationPreparation|FullyQualifiedName~CompleteWorkflowTask` mantienen todos los casos manuales aprobados.
+- [ ] 6.5 [S] Ejecutar pruebas de política, gateway, controller, JSON y DI. Área/archivos: suites `Radicacion/Terminar`, `WorkflowTaskTerminationsControllerTests`, `WorkflowTerminarDependencyInjectionTests`. Origen: D-01, D-03, D-11, RQ-01, RQ-10. Verificación: los cuatro grupos finalizan sin fallos y registran conteos en documentación.
+- [ ] 6.6 [S] Compilar en orden `Models -> DTOs -> Repository -> Services -> Api -> Core tests`. Área/archivos: soluciones/proyectos de los seis repositorios. Origen: D-12, RQ-12. Verificación: cada comando `dotnet build` finaliza con exit code 0 y queda registrado con SHA.
+- [ ] 6.7 [S] Inventariar y ejecutar o justificar formalmente el E2E de Workflow/Radicación. Área/archivos: `Tools/e2e-agent/`, documentación de pruebas. Origen: D-07, D-12, RQ-07, RQ-11. Verificación: `npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-418 --format json` produce evidencia y la ruta elegida queda documentada.
+
+## 7. Documentación y gates
+
+- [ ] 7.1 [M] Actualizar la documentación canónica de política Radicación con el preview ejecutable y su contrato frontend. Área/archivos: `Docs/Radicacion/Terminar/Core/SCRUM-417-gateway-politica-workflow/`. Origen: D-01, D-02, D-03, RQ-01, RQ-11. Verificación: documentos y diagramas describen tokens, errores, URI canónica y ausencia de IDs autoritativos.
+- [ ] 7.2 [M] Actualizar la documentación canónica de terminación Workflow con resolución, transacción, replay y regresión manual. Área/archivos: `Docs/Workflow/Terminar/Core/SCRUM-377-motor-transaccion-atomica-terminar-tarea/`, `SCRUM-380-notificaciones-desacopladas/`. Origen: D-06, D-07, D-08, D-09, RQ-06, RQ-07, RQ-08, RQ-09, RQ-11. Verificación: documentación y diagramas distinguen ManualConnector/ManagedDestination y registran riesgos y rollback.
+- [ ] 7.3 [S] Registrar evidencia reproducible de pruebas, key ring y riesgos residuales de SCRUM-418 sin duplicar documentación canónica. Área/archivos: `Docs/Workflow/Terminar/Core/SCRUM-418-terminar-tarea-completar-gestion/`. Origen: D-10, D-12, RQ-10, RQ-11, RQ-12. Verificación: evidencia enumera comandos, resultados, SHAs, limitaciones y gate operativo del key ring.
+- [ ] 7.4 [S] Validar OpenSpec y ejecutar revisión backend-architecture-review sobre los diffs finales. Área/archivos: cambio OpenSpec, seis repositorios y `architecture-review.json`. Origen: D-11, D-12, RQ-10, RQ-12. Verificación: `openspec.cmd validate scrum-418-terminar-tarea-completar-gestion --strict` pasa y la revisión vigente ligada a HEAD no contiene bloqueantes.
+- [ ] 7.5 [S] Completar PR Composition Strategy y registrar evidencia de validación compatible con la secuencia multi-repo. Área/archivos: `design.md`, `orchestration-state.json`, `sync.md`. Origen: D-12, RQ-12. Verificación: `opsxj:orchestrate:status` no reporta bloqueos de composición, dependencias ni evidencia.
+
+## 8. Publicación y entrega
+
+- [ ] 8.1 [S] Publicar los PR satélite y el coordinador en el orden de dependencias aprobado. Área/archivos: estado OPSXJ y PRs de `MiApp.Models`, `MiApp.DTOs`, `MiApp.Repository`, `MiApp.Services`, `DocuArchi.Api`, `DocuArchiCore`. Origen: D-12, RQ-12. Verificación: `npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-418 -NonInteractive` finaliza sin promover repos no declarados. <!-- opsxj:post-publish -->
+- [ ] 8.2 [S] Entregar inventario de archivos, contratos, pruebas, documentación y riesgos residuales por repositorio. Área/archivos: `sync.md`, PRs y documentación SCRUM-418. Origen: RQ-11, RQ-12. Verificación: el resumen final enlaza cada entregable con su PR/commit y no omite pruebas fallidas o no ejecutadas. <!-- opsxj:post-publish -->
