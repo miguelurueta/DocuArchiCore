@@ -7,12 +7,12 @@
   "reviewedAtUtc": "2026-10-14T11:32:04.2712133Z",
   "reviewedBy": "Codex",
   "commitSha": "2da803838b87e011b1a3b303d01cf21630fe8594",
-  "status": "passed",
+  "status": "blocked",
   "reviewedRepositories": {
     "DocuArchiCore": "2da803838b87e011b1a3b303d01cf21630fe8594",
     "MiApp.Models": "59112a8adf7c42c3c392099f5ca2eb05a8e3a2d6",
     "MiApp.DTOs": "81c049ab2b8e6f4fe478cc005e9bb654d9b39aa8",
-    "MiApp.Repository": "60982cf9916212a43cc98861e7836c8650cfad88",
+    "MiApp.Repository": "c222a450923b96f6874af673d412e264a5f7c4d0",
     "MiApp.Services": "b380505afef9ee9d0c18ec36b53ce319e191ed1d",
     "DocuArchi.Api": "029829ffc9311193627e901e3561c4d06efc5d68"
   },
@@ -23,6 +23,13 @@
       "code": "DESTINATION_HTTP_INBOX_CREDENTIAL_NOT_AVAILABLE",
       "message": "La validación HTTP autenticada como carolina.cruz requiere una credencial operativa no almacenada.",
       "mitigation": "El E2E exige la asignación operacional MySQL exacta; si se suministra E2E_SCRUM418_DESTINATION_PASSWORD también exige una fila en la bandeja HTTP autenticada."
+    },
+    {
+      "severity": "major",
+      "blocking": true,
+      "code": "POST_FIX_REAL_E2E_RADICADO_REQUIRED",
+      "message": "La evidencia real existente precede la normalización de ESTADO_ACTIVIDA_MODULO_RAD y no acredita la corrección.",
+      "mitigation": "Ejecutar el runner endurecido con otro radicado abierto autorizado; no reutilizar 2600466700070 porque su replay idempotente no ejecuta nuevamente la transición."
     }
   ],
   "requiredE2E": true,
@@ -30,7 +37,8 @@
   "verification": {
     "openSpecStrict": "passed",
     "docsReview": "passed",
-    "focusedRegression": "184 passed, 0 failed, 0 skipped",
-    "realE2E": "1 passed, 0 failed; radicado 2600466700070 retained"
+    "focusedRegression": "338 passed in executable suites: 331 non-SQL Server plus 7 SQL Server contracts; MySQL transactional integration included 6 passed",
+    "realE2E": "post-fix execution pending a new open radicado; previous 2600466700070 evidence retained as pre-fix traceability",
+    "notExecuted": "2 SQL Server container tests require Docker, which is unavailable"
   }
 }

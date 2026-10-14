@@ -27,3 +27,10 @@ The radication writer MUST preserve the production physical layout while keeping
 #### Scenario: New incoming radication
 - **WHEN** the frontend supplies an external sender and an internal destination
 - **THEN** the backend persists both according to the established physical legacy layout without changing the HTTP contract
+
+### Requirement: Legacy-compatible workflow closure
+The backend MUST normalize `ESTADO_ACTIVIDA_MODULO_RAD` to `0` on the state being closed, in the same atomic update that persists its completion timestamps.
+
+#### Scenario: Managed destination closes an active Radicación state
+- **WHEN** an active state with `ESTADO_ACTIVIDA_MODULO_RAD = 1` is completed
+- **THEN** the closed state has `FECHA_FIN` populated and `ESTADO_ACTIVIDA_MODULO_RAD = 0`, matching established legacy records

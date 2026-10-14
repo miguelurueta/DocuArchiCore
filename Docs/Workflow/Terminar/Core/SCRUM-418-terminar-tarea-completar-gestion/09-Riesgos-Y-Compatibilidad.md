@@ -10,6 +10,9 @@ El POST canónico y la rama ManualConnector permanecen vigentes. El DTO de Radic
 - Datos ambiguos o responsables sin relación Workflow bloquean la terminación por diseño.
 - La consulta HTTP de bandeja requiere credencial separada de Carolina; la persistencia operacional sigue siendo verificable.
 - Repository, Services y Core requieren publicación coordinada para no desplegar versiones incompatibles.
+- Los radicados de prueba `2600466700069` y `2600466700070` se cerraron antes de la corrección del
+  marcador legacy; no deben presentarse como evidencia de esa invariante. La corrección no altera
+  retrospectivamente registros ya comprometidos.
 
 ## Mitigaciones
 

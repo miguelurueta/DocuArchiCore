@@ -207,6 +207,9 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
             "SELECT COUNT(*) FROM estados_tarea_workflow WHERE id_Estado = @StateId AND FECHA_FIN IS NOT NULL;",
             new { StateId = OriginalStateId }));
         Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT ESTADO_ACTIVIDA_MODULO_RAD FROM estados_tarea_workflow WHERE id_Estado = @StateId;",
+            new { StateId = OriginalStateId }));
+        Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea = @TaskId;",
             new { TaskId = OriginalTaskId }));
         Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
@@ -234,6 +237,9 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
 
         Assert.Equal(0, await workflowConnection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM estados_tarea_workflow WHERE id_Estado=@StateId AND FECHA_FIN IS NOT NULL;",
+            new { StateId = OriginalStateId }));
+        Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT ESTADO_ACTIVIDA_MODULO_RAD FROM estados_tarea_workflow WHERE id_Estado=@StateId;",
             new { StateId = OriginalStateId }));
         Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea=@TaskId;",
@@ -501,6 +507,9 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
         Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM estados_tarea_workflow WHERE id_Estado = @StateId AND FECHA_FIN IS NOT NULL;",
             new { StateId = OriginalStateId }));
+        Assert.Equal(0, await workflowConnection.ExecuteScalarAsync<int>(
+            "SELECT ESTADO_ACTIVIDA_MODULO_RAD FROM estados_tarea_workflow WHERE id_Estado = @StateId;",
+            new { StateId = OriginalStateId }));
         Assert.Equal(1, await workflowConnection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM inicio_tareas_workflow WHERE id_Tarea = @TaskId;",
             new { TaskId = OriginalTaskId }));
@@ -631,7 +640,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                      ESTADO_ACTIVIDA_MODULO_RAD, FECHA_INICIO, FECHA_SELECCION, FECHA_FIN,
                      ESTADO_PRIORIDAD, ESTADO_TAREA)
                 VALUES
-                    (@StateId, @TaskId, 41, 51, 61, 0, 0, 0, 0, 0, UTC_TIMESTAMP(), UTC_TIMESTAMP(), NULL, 0, 0);
+                    (@StateId, @TaskId, 41, 51, 61, 0, 0, 0, 0, 1, UTC_TIMESTAMP(), UTC_TIMESTAMP(), NULL, 0, 0);
                 """,
                 new { TaskId = OriginalTaskId, StateId = OriginalStateId });
         }

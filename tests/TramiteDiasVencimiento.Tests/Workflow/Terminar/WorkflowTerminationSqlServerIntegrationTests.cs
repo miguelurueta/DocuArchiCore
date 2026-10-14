@@ -210,6 +210,8 @@ public sealed class WorkflowTerminationSqlServerIntegrationTests : IAsyncLifetim
         await connection.OpenAsync();
         Assert.Equal(1, await connection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM wf.estados_tarea_workflow WHERE id_Estado=@StateId AND FECHA_FIN IS NOT NULL;", new { StateId = stateId }));
+        Assert.Equal(0, await connection.ExecuteScalarAsync<int>(
+            "SELECT ESTADO_ACTIVIDA_MODULO_RAD FROM wf.estados_tarea_workflow WHERE id_Estado=@StateId;", new { StateId = stateId }));
         Assert.Equal(1, await connection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM wf.inicio_tareas_workflow WHERE id_Tarea=@TaskId;", new { TaskId = taskId }));
         Assert.Equal(2, await connection.ExecuteScalarAsync<int>(
@@ -234,6 +236,8 @@ public sealed class WorkflowTerminationSqlServerIntegrationTests : IAsyncLifetim
         await connection.OpenAsync();
         Assert.Equal(0, await connection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM wf.estados_tarea_workflow WHERE id_Estado=@StateId AND FECHA_FIN IS NOT NULL;", new { StateId = stateId }));
+        Assert.Equal(1, await connection.ExecuteScalarAsync<int>(
+            "SELECT ESTADO_ACTIVIDA_MODULO_RAD FROM wf.estados_tarea_workflow WHERE id_Estado=@StateId;", new { StateId = stateId }));
         Assert.Equal(1, await connection.ExecuteScalarAsync<int>(
             "SELECT COUNT(*) FROM wf.inicio_tareas_workflow WHERE id_Tarea=@TaskId;", new { TaskId = taskId }));
         Assert.Equal(1, await connection.ExecuteScalarAsync<int>(
@@ -271,7 +275,7 @@ public sealed class WorkflowTerminationSqlServerIntegrationTests : IAsyncLifetim
             INSERT INTO wf.inicio_tareas_workflow(id_Tarea,Rutas_Workflow_id_Ruta,Fecha_Ini_Workflow,Flag_sistema,id_dat_ext) VALUES(@TaskId,41,SYSUTCDATETIME(),1,@TaskId);
             SET IDENTITY_INSERT wf.inicio_tareas_workflow OFF;
             SET IDENTITY_INSERT wf.estados_tarea_workflow ON;
-            INSERT INTO wf.estados_tarea_workflow(id_Estado,Inicio_Tareas_Workflow_id_Tarea,Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta,Id_Actividad,Id_Usuario,ID_FLUJO_TRABAJO,ID_ACTIVIDAD_FLUJO_TRABAJO,ID_USUARIO_WORKFLOW_FLUJO_TRABAJO,ESTADO_RECUPERACION_FLUJO_TRABAJO,ESTADO_ACTIVIDA_MODULO_RAD,FECHA_INICIO,FECHA_SELECCION,FECHA_FIN,ESTADO_PRIORIDAD,ESTADO_TAREA) VALUES(@StateId,@TaskId,41,51,61,0,0,0,0,0,SYSUTCDATETIME(),SYSUTCDATETIME(),NULL,0,0);
+            INSERT INTO wf.estados_tarea_workflow(id_Estado,Inicio_Tareas_Workflow_id_Tarea,Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta,Id_Actividad,Id_Usuario,ID_FLUJO_TRABAJO,ID_ACTIVIDAD_FLUJO_TRABAJO,ID_USUARIO_WORKFLOW_FLUJO_TRABAJO,ESTADO_RECUPERACION_FLUJO_TRABAJO,ESTADO_ACTIVIDA_MODULO_RAD,FECHA_INICIO,FECHA_SELECCION,FECHA_FIN,ESTADO_PRIORIDAD,ESTADO_TAREA) VALUES(@StateId,@TaskId,41,51,61,0,0,0,0,1,SYSUTCDATETIME(),SYSUTCDATETIME(),NULL,0,0);
             SET IDENTITY_INSERT wf.estados_tarea_workflow OFF;
             INSERT INTO da.ra_rad_estados_modulo_radicacion(id_estado_radicado,id_tarea_workflow,estado) VALUES(@RadicacionStateId,@TaskId,@State);
             """, new { TaskId = taskId, StateId = stateId, RadicacionStateId = radicacionStateId, State = OriginalRadicacionState });

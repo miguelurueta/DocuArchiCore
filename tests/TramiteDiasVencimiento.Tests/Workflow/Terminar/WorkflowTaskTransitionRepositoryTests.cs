@@ -1,5 +1,7 @@
 using System.Data;
 using MiApp.Models.Models.Workflow.Terminar;
+using MiApp.Repository.DataAccess;
+using MiApp.Repository.ErrorController;
 using MiApp.Repository.Repositorio.Workflow.Terminar;
 using Moq;
 using Xunit;
@@ -8,6 +10,31 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
 public sealed class WorkflowTaskTransitionRepositoryTests
 {
+    [Fact]
+    public async Task CloseStoreAsync_NormalizesTheLegacyRadicacionActivityMarker()
+    {
+        QueryOptions? captured = null;
+        var crud = new Mock<IDapperCrudTransactionalEngine>(MockBehavior.Strict);
+        crud.Setup(value => value.UpdateExactBeginTransV2Async(
+                It.IsAny<QueryOptions>(),
+                It.IsAny<IDbConnection>(),
+                It.IsAny<IDbTransaction>(),
+                It.IsAny<CancellationToken>()))
+            .Callback<QueryOptions, IDbConnection, IDbTransaction, CancellationToken>(
+                (options, _, _, _) => captured = options)
+            .ReturnsAsync(new QueryResult<bool> { Success = true, TotalRecords = 1, Data = [true] });
+        var store = new DapperCrudWorkflowTaskTransitionStore(
+            crud.Object,
+            new MySqlWorkflowDatabaseDialect(),
+            Mock.Of<IWorkflowTaskLockReader>());
+
+        var affected = await store.CloseAsync(CreateActiveTask(), CreateScope(), CancellationToken.None);
+
+        Assert.Equal(1, affected);
+        Assert.NotNull(captured);
+        Assert.Equal(0, captured.UpdateValues["ESTADO_ACTIVIDA_MODULO_RAD"]);
+    }
+
     [Fact]
     public async Task LockActiveAsync_AcquiresExactlyOneActiveStateWithTheExpectedToken()
     {

@@ -64,7 +64,7 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
 | --- | --- |
 | MiApp.Models | `59112a8` |
 | MiApp.DTOs | `81c049a` |
-| MiApp.Repository | `60982cf` |
+| MiApp.Repository | `c222a45` |
 | MiApp.Services | `b380505` |
 | DocuArchi.Api | `029829f` |
 
@@ -81,3 +81,16 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
   operacional real y registra explícitamente la comprobación HTTP como no ejecutada.
 - Estado al ejecutar: Models, DTOs y API limpios sobre los commits indicados; Core, Repository y Services
   incluían cambios de trabajo SCRUM-418 aún no confirmados, declarados también dentro del artefacto.
+
+## Corrección forense posterior a la E2E
+
+- Hallazgo: sólo las tareas nuevas `994` y `1008` conservaban
+  `ESTADO_ACTIVIDA_MODULO_RAD=1` después del cierre; 49 transiciones legacy equivalentes tenían `0`.
+- Corrección: el cierre condicional normaliza el marcador a `0` dentro del mismo `UPDATE`
+  transaccional de `FECHA_FIN` y duraciones.
+- Verificación: store 6/6; integración MySQL desechable 6/6; regresión Workflow/Terminar no-SQL
+  Server 331/331; contratos SQL Server 7/7; contrato runner E2E 1/1.
+- Limitación: las dos pruebas que requieren contenedor SQL Server no pudieron ejecutarse porque
+  Docker no está disponible.
+- La evidencia real anterior queda conservada como trazabilidad histórica, pero no acredita la
+  nueva invariante. Se requiere otro radicado abierto para regenerarla sin violar idempotencia.

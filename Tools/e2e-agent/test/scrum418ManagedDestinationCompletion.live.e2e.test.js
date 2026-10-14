@@ -60,6 +60,19 @@ function queryRows(connection, sql) {
   return output ? output.split(/\r?\n/).map((line) => line.split('\t')) : [];
 }
 
+function assertLegacyClosedSource(sourceAfter) {
+  assert.equal(Number(sourceAfter?.[0]?.[0]), 1,
+    'debe existir exactamente un estado origen cerrado');
+  assert.equal(Number(sourceAfter?.[0]?.[1]), 0,
+    'el estado cerrado debe normalizar ESTADO_ACTIVIDA_MODULO_RAD según el histórico legacy');
+}
+
+test('SCRUM-418 contrato E2E exige marcador legacy normalizado en el estado cerrado', () => {
+  assert.doesNotThrow(() => assertLegacyClosedSource([['1', '0']]));
+  assert.throws(() => assertLegacyClosedSource([['1', '1']]),
+    /ESTADO_ACTIVIDA_MODULO_RAD/);
+});
+
 function executeSql(connection, sql) {
   const output = execFileSync('powershell.exe', [
     '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
@@ -878,7 +891,8 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
     const successorStateId = Number(required('idEstadoCreado', first(result, ['idEstadoCreado'])));
     const auditId = Number(required('idAuditoria', first(result, ['idAuditoria'])));
 
-    const sourceAfter = queryRows(wfConnection, `SELECT COUNT(*) FROM estados_tarea_workflow
+    const sourceAfter = queryRows(wfConnection, `SELECT COUNT(*),
+        MIN(ESTADO_ACTIVIDA_MODULO_RAD) FROM estados_tarea_workflow
       WHERE id_Estado=${sourceStateId} AND Fecha_Fin IS NOT NULL`);
     const successor = queryRows(wfConnection, `SELECT Id_Usuario, Id_Actividad,
         Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta, ESTADO_ACTIVIDA_MODULO_RAD,
@@ -900,7 +914,7 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
         AND etw.ESTADO_ACTIVIDA_MODULO_RAD=0
         AND etw.Fecha_Seleccion IS NULL AND etw.Fecha_Fin IS NULL
         AND etw.Estado_Tarea=0`);
-    assert.equal(Number(sourceAfter[0][0]), 1);
+    assertLegacyClosedSource(sourceAfter);
     assert.equal(successor.length, 1);
     assert.deepEqual(successor[0].slice(0, 4).map(Number),
       [destinationWorkflowUserId, destinationActivityId, routeId, 0]);
@@ -920,6 +934,7 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
 
     evidence.status = 'passed';
     evidence.after = { radicationState: radicationAfter, sourceStateClosed: true,
+      sourceRadicacionActivityState: Number(sourceAfter[0][1]),
       successorStateId, successorWorkflowUserId: Number(successor[0][0]),
       successorActivityId: Number(successor[0][1]), successorRouteId: Number(successor[0][2]),
       successorRadicacionActivityState: Number(successor[0][3]),
@@ -927,6 +942,7 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
       idempotencyKey, resultRetained: true };
     evidence.scenarios.push({ name: 'real-managed-completion-and-operational-assignment',
       status: 'passed', http: 200, taskId, sourceStateId, successorStateId,
+      sourceRadicacionActivityState: Number(sourceAfter[0][1]),
       radicationStateBefore: 0, radicationStateAfter: radicationAfter,
       destinationWorkflowUserId, destinationGroupId, destinationActivityId,
       operationalAssignmentRows: 1,
