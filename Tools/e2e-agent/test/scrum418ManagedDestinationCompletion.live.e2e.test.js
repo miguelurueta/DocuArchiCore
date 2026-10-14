@@ -673,6 +673,7 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
       ORDER BY id_Estado DESC LIMIT 2`);
     assert.equal(source.length, 1, 'debe existir un único estado origen cerrado');
     assert.ok(source[0][5], 'el estado origen debe estar cerrado');
+    assertLegacyClosedSource([[source.length, source[0][3]]]);
     const route = queryRows(wfConnection, `SELECT Nombre_Ruta FROM rutas_workflow
       WHERE id_Ruta=${routeId} LIMIT 2`);
     assert.equal(route.length, 1);
@@ -722,19 +723,25 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
       environment: { transport: 'http-kestrel', database: 'mysql-real-radicado',
         cleanup: 'not-applicable-result-retained' },
       implementationShas: implementationShas(),
-      target: { radicado, radicationStateId, taskId, sourceStateId: Number(source[0][0]),
+      target: { ...(previousEvidence?.target || {}), radicado, radicationStateId, taskId,
+        sourceStateId: Number(source[0][0]),
         responseId: Number(response[0][0]), routeId, routeName, operationalTable,
-        managementUserId, workflowUserId, destinationWorkflowUserId, destinationActivityId },
+        managementUserId, workflowUserId,
+        destinationInternalResponsibleId: expectedDestination.internalResponsibleId,
+        destinationWorkflowUserId, destinationGroupId: expectedDestination.groupId,
+        destinationActivityId },
       before: previousEvidence?.before || null,
       scenarios: [
         ...(previousEvidence?.scenarios || []),
         { name: 'real-managed-completion-commit-recovered', status: 'passed',
           evidenceSource: 'idempotencia+auditoria+estado-persistido', idempotencyKey,
-          sourceStateClosed: true, successorStateId, radicationStateAfter: 2,
+          sourceStateClosed: true, sourceRadicacionActivityState: Number(source[0][3]),
+          successorStateId, radicationStateAfter: 2,
           destinationWorkflowUserId, destinationActivityId, successorRadicacionActivityState: 0,
           operationalAssignmentRows: 1, auditId }
       ],
-      after: { radicationState: 2, sourceStateClosed: true, successorStateId,
+      after: { radicationState: 2, sourceStateClosed: true,
+        sourceRadicacionActivityState: Number(source[0][3]), successorStateId,
         successorWorkflowUserId: destinationWorkflowUserId,
         successorActivityId: destinationActivityId, successorRouteId: routeId,
         successorRadicacionActivityState: 0, operationalAssignmentRows: 1,
@@ -763,7 +770,8 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
   const operationalTable = `dat_adic_tar${routeName}`;
 
   const sourceRows = queryRows(wfConnection, `SELECT id_Estado,
-      Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta, Id_Actividad, COALESCE(Id_Usuario,''),
+      Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta, Id_Actividad,
+      COALESCE(CAST(Id_Usuario AS CHAR),''),
       COALESCE(DATE_FORMAT(Fecha_Seleccion,'%Y-%m-%d %H:%i:%s'),''),
       ESTADO_ACTIVIDA_MODULO_RAD
     FROM estados_tarea_workflow
@@ -792,9 +800,10 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
   assert.equal(Number(destinationRows[0][1]), routeId, 'el destino debe pertenecer a la ruta efectiva');
 
   const responseRows = queryRows(daConnection, `SELECT ID_RESPUESTA_RADICADO,
-      COALESCE(id_tarea_wf,''), COALESCE(DATE_FORMAT(FECHA_RESPUETA,'%Y-%m-%d %H:%i:%s'),''),
-      COALESCE(radicado_respuesta,''), COALESCE(estado_respuesta,''),
-      COALESCE(id_tipo_doc_respuesta,''), COALESCE(id_solicitudes_aprobacion_resp,''),
+      COALESCE(CAST(id_tarea_wf AS CHAR),''), COALESCE(DATE_FORMAT(FECHA_RESPUETA,'%Y-%m-%d %H:%i:%s'),''),
+      COALESCE(radicado_respuesta,''), COALESCE(CAST(estado_respuesta AS CHAR),''),
+      COALESCE(CAST(id_tipo_doc_respuesta AS CHAR),''),
+      COALESCE(CAST(id_solicitudes_aprobacion_resp AS CHAR),''),
       COALESCE(DATE_FORMAT(fecha_registro_aprobacion,'%Y-%m-%d %H:%i:%s'),''),
       COALESCE(medio_envio,'')
     FROM ra_respuesta_radicado WHERE radicado='${radicado}' LIMIT 2`);

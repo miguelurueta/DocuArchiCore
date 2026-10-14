@@ -70,17 +70,18 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
 
 ## E2E real verificado
 
-- Fecha UTC de verificación final: `2026-10-14T11:23:28.258Z`.
-- Radicado real autorizado y resultado conservado: `2600466700070`.
+- Ejecución UTC: `2026-10-14T12:10:35.151Z`; reverificación post-commit: `2026-10-14T12:20:17.773Z`.
+- Radicado real autorizado y resultado conservado: `2600466700071`.
 - Runner reutilizable: `Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js`.
-- Resultado: preview HTTP, commit atómico, destino Carolina/Secretaría General, fila operacional,
-  auditoría e idempotencia aprobados; replay sin segunda transición.
+- Resultado: 2 pruebas aprobadas, 0 fallidas; preview HTTP, commit atómico, destino
+  Carolina/Secretaría General, origen cerrado con marcador legacy `0`, fila operacional, auditoría
+  e idempotencia aprobados; replay sin segunda transición.
 - Evidencia: `Docs/Workflow/Terminar/Core/SCRUM-418-terminar-tarea-completar-gestion/Evidencias/e2e-real.json`.
 - Limitación: la consulta HTTP autenticada como Carolina requiere
   `E2E_SCRUM418_DESTINATION_PASSWORD`; sin esa credencial el runner valida la bandeja por persistencia
   operacional real y registra explícitamente la comprobación HTTP como no ejecutada.
-- Estado al ejecutar: Models, DTOs y API limpios sobre los commits indicados; Core, Repository y Services
-  incluían cambios de trabajo SCRUM-418 aún no confirmados, declarados también dentro del artefacto.
+- Estado al ejecutar: Repository `c222a45` contiene la normalización; los seis SHAs ejecutados están
+  declarados dentro del artefacto.
 
 ## Corrección forense posterior a la E2E
 
@@ -92,5 +93,6 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
   Server 331/331; contratos SQL Server 7/7; contrato runner E2E 1/1.
 - Limitación: las dos pruebas que requieren contenedor SQL Server no pudieron ejecutarse porque
   Docker no está disponible.
-- La evidencia real anterior queda conservada como trazabilidad histórica, pero no acredita la
-  nueva invariante. Se requiere otro radicado abierto para regenerarla sin violar idempotencia.
+- Evidencia posterior: el radicado `2600466700071` cerró el estado `2637` con marcador `0`, creó
+  `2638` para Workflow `139`/actividad `116`/ruta `9`, dejó Radicación en `2`, auditoría `159` e
+  idempotencia `22` en `COMPLETED`. El comparador legacy `2600466700067` presenta la misma forma.

@@ -13,6 +13,8 @@ El POST canónico y la rama ManualConnector permanecen vigentes. El DTO de Radic
 - Los radicados de prueba `2600466700069` y `2600466700070` se cerraron antes de la corrección del
   marcador legacy; no deben presentarse como evidencia de esa invariante. La corrección no altera
   retrospectivamente registros ya comprometidos.
+- El radicado `2600466700071` sí fue terminado después de la corrección y constituye la evidencia
+  vigente: origen cerrado en `0`, sucesora de Carolina y Radicación en `2`.
 
 ## Mitigaciones
 
