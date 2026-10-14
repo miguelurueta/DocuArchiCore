@@ -20,6 +20,8 @@ La ejecución `2600466700071` fue invalidada: preparó por SQL la asignación y 
 por lo que no prueba el flujo productivo. El artefacto se conserva únicamente como evidencia forense.
 La E2E válida sobre `2600466700073` aprobó 3 casos, no falló ninguno y omitió únicamente la
 comprobación HTTP como Carolina por falta de credencial. Validó la asignación equivalente en MySQL.
+Tras reparar de forma condicionada la deuda técnica de la respuesta `729`, la reverificación
+idempotente aprobó 4 casos, 0 fallos y 1 omisión, y la matriz SQL aprobó 15/15 invariantes.
 
 Evidencia: `Evidencias/e2e-real.json` y `01-Evidencia-Y-Operacion.md`.
 

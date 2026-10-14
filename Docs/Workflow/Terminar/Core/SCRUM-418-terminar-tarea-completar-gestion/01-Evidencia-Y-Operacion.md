@@ -71,6 +71,12 @@ La evidencia vigente está en `Evidencias/e2e-real.json` con estado `passed`, lo
 resultado retenido. La ejecución posterior desde los commits registrados confirmó 3 pruebas
 aprobadas, 0 fallidas y 1 omitida (bandeja HTTP de destino sin credencial).
 
+La auditoría posterior detectó que la respuesta `729` había quedado nuevamente sin vínculo técnico.
+Se aplicó una corrección condicionada que afectó exactamente una fila sólo después de comprobar
+radicado, responsable, estado final, tarea, estados Workflow, auditoría e idempotencia. El resultado
+final es `ID_RUTA_WF=9`/`ID_TAREA_WF=1011`, sin modificar campos funcionales. La matriz posterior
+aprobó 15/15 invariantes y el runner real reutilizado aprobó 4, falló 0 y omitió 1.
+
 ## Key ring y despliegue
 
 El preview usa Data Protection, propósito versionado y TTL de cinco minutos. La configuración falla

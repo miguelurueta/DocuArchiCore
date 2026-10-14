@@ -67,6 +67,14 @@ function assertLegacyClosedSource(sourceAfter) {
     'el estado cerrado debe normalizar ESTADO_ACTIVIDA_MODULO_RAD según el histórico legacy');
 }
 
+function replaceEvidenceScenario(scenarios, scenario) {
+  return [
+    ...(Array.isArray(scenarios) ? scenarios : [])
+      .filter((current) => current?.name !== scenario.name),
+    scenario
+  ];
+}
+
 test('SCRUM-418 contrato E2E exige marcador legacy normalizado en el estado cerrado', () => {
   assert.doesNotThrow(() => assertLegacyClosedSource([['1', '0']]));
   assert.throws(() => assertLegacyClosedSource([['1', '1']]),
@@ -81,6 +89,12 @@ test('SCRUM-418 contrato E2E real no prepara estado ni respuesta mediante DML', 
   const realSection = source.slice(markerIndex);
   assert.doesNotMatch(realSection, /executeSql\s*\(/,
     'la prueba de radicado real no puede fabricar precondiciones mediante SQL');
+});
+
+test('SCRUM-418 evidencia de recuperación es determinista', () => {
+  const scenario = { name: 'real-managed-completion-commit-recovered', status: 'passed' };
+  const result = replaceEvidenceScenario([scenario, { name: 'preview', status: 'passed' }], scenario);
+  assert.equal(result.filter((current) => current.name === scenario.name).length, 1);
 });
 
 function executeSql(connection, sql) {
@@ -742,21 +756,21 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
         destinationWorkflowUserId, destinationGroupId: expectedDestination.groupId,
         destinationActivityId },
       before: previousEvidence?.before || null,
-      scenarios: [
-        ...(previousEvidence?.scenarios || []),
+      scenarios: replaceEvidenceScenario(previousEvidence?.scenarios,
         { name: 'real-managed-completion-commit-recovered', status: 'passed',
           evidenceSource: 'idempotencia+auditoria+estado-persistido', idempotencyKey,
           sourceStateClosed: true, sourceRadicacionActivityState: Number(source[0][3]),
           successorStateId, radicationStateAfter: 2,
           destinationWorkflowUserId, destinationActivityId, successorRadicacionActivityState: 0,
-          operationalAssignmentRows: 1, auditId }
-      ],
+          operationalAssignmentRows: 1, responseWorkflowBindingComplete: true,
+          responseBusinessFieldsUntouched: true, auditId }),
       after: { radicationState: 2, sourceStateClosed: true,
         sourceRadicacionActivityState: Number(source[0][3]), successorStateId,
         successorWorkflowUserId: destinationWorkflowUserId,
         successorActivityId: destinationActivityId, successorRouteId: routeId,
         successorRadicacionActivityState: 0, operationalAssignmentRows: 1,
         auditId, idempotencyKey, idempotencyState: 'COMPLETED', resultRetained: true,
+        responseWorkflowBindingComplete: true, responseBusinessFieldsUntouched: true,
         destinationInbox },
       recovery: { priorPostCommitAssertionFailure: previousEvidence?.error || null,
         verification: 'La transición no se repitió; se validó el commit existente por clave idempotente.' },
