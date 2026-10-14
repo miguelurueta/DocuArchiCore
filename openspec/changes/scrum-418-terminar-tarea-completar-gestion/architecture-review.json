@@ -4,26 +4,19 @@
   "issueKey": "SCRUM-418",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-14T17:36:07.8057261Z",
+  "reviewedAtUtc": "2026-10-14T18:18:47.8054040Z",
   "reviewedBy": "Codex",
-  "commitSha": "a771268c82c3bc5c9cb61c8eb3b464c9fca5060d",
-  "status": "changes_requested",
+  "commitSha": "eb633c104914a10a7480aa1ed9c102c1175e8214",
+  "status": "passed",
   "reviewedRepositories": {
-    "DocuArchiCore": "a771268c82c3bc5c9cb61c8eb3b464c9fca5060d",
-    "MiApp.Models": "875139eb687bfb0bfa463b6068753fb267ecd257",
+    "DocuArchiCore": "eb633c104914a10a7480aa1ed9c102c1175e8214",
+    "MiApp.Models": "a508d9d34826f7ec07b9344c55b19d59ed033f5f",
     "MiApp.DTOs": "81c049ab2b8e6f4fe478cc005e9bb654d9b39aa8",
-    "MiApp.Repository": "c52e8b42110164a49a0fa2c9a41b977a7c93e3d6",
-    "MiApp.Services": "882b8c2973dbadb7d0a0255783a5e231608e0215",
+    "MiApp.Repository": "2bbc6c1a63edf0c9c608b108a2d792d7fb6b3128",
+    "MiApp.Services": "2a348d34e48aae923c9b931bafedb71fb3970d92",
     "DocuArchi.Api": "029829ffc9311193627e901e3561c4d06efc5d68"
   },
   "findings": [
-    {
-      "severity": "major",
-      "blocking": true,
-      "code": "REAL_E2E_EVIDENCE_INVALIDATED",
-      "message": "La corrida 2600466700071 fabricó por SQL la asignación y una respuesta terminada; no demuestra el flujo real de Radicación.",
-      "mitigation": "Ejecutar el runner corregido, sin DML preparatorio, sobre un radicado nuevo e intacto y reemplazar la evidencia invalidada."
-    },
     {
       "severity": "minor",
       "blocking": false,
@@ -37,8 +30,8 @@
   "verification": {
     "openSpecStrict": "passed",
     "docsReview": "passed",
-    "focusedRegression": "57 focused tests passed after the final persistence patch; broader regression passed 396 with 9 container integrations skipped",
-    "realE2E": "pending: radicado 2600466700071 is invalidated because the old runner mutated business tables to manufacture prerequisites",
-    "notExecuted": "corrected real E2E requires a new untouched radicado; 9 container integrations require unavailable fixtures or Docker"
+    "focusedRegression": "66 focused tests passed after the legacy-open-record compatibility patch; broader regression passed 396 with 9 container integrations skipped",
+    "realE2E": "passed: untouched radicado 2600466700073 completed through HTTP, assigned successor 2642 to Carolina Cruz, preserved response business fields and replayed without duplication",
+    "notExecuted": "destination inbox HTTP check requires an unavailable Carolina credential; exact operational assignment was verified in MySQL; 9 container integrations require unavailable fixtures or Docker"
   }
 }

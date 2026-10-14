@@ -62,24 +62,25 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
 
 | Repo | Commit |
 | --- | --- |
-| MiApp.Models | `875139e` |
+| MiApp.Models | `a508d9d` |
 | MiApp.DTOs | `81c049a` |
-| MiApp.Repository | `c52e8b4` |
-| MiApp.Services | `882b8c2` |
+| MiApp.Repository | `2bbc6c1` |
+| MiApp.Services | `2a348d3` |
 | DocuArchi.Api | `029829f` |
 
-## E2E real pendiente de reverificación
+## E2E real verificada
 
 - La ejecución histórica sobre `2600466700071` fue invalidada: el runner anterior preparó por SQL
   la asignación y una respuesta terminada, por lo que no probó el flujo natural de Radicación.
 - Runner reutilizable: `Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js`.
-- Estado del runner corregido: contrato no invasivo 2/2; las dos pruebas live permanecen omitidas
-  hasta recibir un radicado nuevo e intacto.
+- Estado del runner corregido: contrato no invasivo 2/2; ejecución real sobre `2600466700073`
+  con 3 aprobadas, 0 fallidas y 1 omitida por credencial de bandeja de destino.
 - Evidencia: `Docs/Workflow/Terminar/Core/SCRUM-418-terminar-tarea-completar-gestion/Evidencias/e2e-real.json`.
 - Limitación: la consulta HTTP autenticada como Carolina requiere
   `E2E_SCRUM418_DESTINATION_PASSWORD`; sin esa credencial el runner valida la bandeja por persistencia
   operacional real y registra explícitamente la comprobación HTTP como no ejecutada.
-- La evidencia histórica permanece con estado `invalidated`; no habilita publicación.
+- La evidencia vigente permanece con estado `passed`, contiene los SHAs ejecutados y demuestra
+  cierre, asignación a Carolina Cruz, auditoría, idempotencia y replay sin duplicados.
 
 ## Corrección forense posterior a la E2E
 
@@ -87,9 +88,10 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
   `ESTADO_ACTIVIDA_MODULO_RAD=1` después del cierre; 49 transiciones legacy equivalentes tenían `0`.
 - Corrección: el cierre condicional normaliza el marcador a `0` dentro del mismo `UPDATE`
   transaccional de `FECHA_FIN` y duraciones.
-- Verificación posterior a la corrección integral: 57/57 pruebas enfocadas; regresión amplia
+- Verificación posterior a la corrección integral: 66/66 pruebas enfocadas; regresión amplia
   396 aprobadas y 9 integraciones de contenedor omitidas; contrato runner E2E 2/2.
-- Limitación: falta la ejecución live corregida sobre un radicado nuevo e intacto.
+- Compatibilidad productiva: la ejecución live corrigió dentro de la transacción únicamente los
+  metadatos técnicos ausentes del registro abierto, sin migración masiva ni cambio funcional de respuesta.
 - Evidencia posterior: el radicado `2600466700071` cerró el estado `2637` con marcador `0`, creó
   `2638` para Workflow `139`/actividad `116`/ruta `9`, dejó Radicación en `2`, auditoría `159` e
   idempotencia `22` en `COMPLETED`. El comparador legacy homogéneo `2500466700035`/tarea `933`

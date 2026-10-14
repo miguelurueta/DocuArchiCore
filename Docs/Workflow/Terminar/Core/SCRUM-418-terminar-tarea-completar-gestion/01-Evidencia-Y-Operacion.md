@@ -33,9 +33,8 @@ Los builds se ejecutaron en orden `MiApp.Models`, `MiApp.DTOs`, `MiApp.Repositor
 0. Hubo warnings preexistentes y `NU1900` al consultar vulnerabilidades sin acceso a NuGet, sin
 errores de compilación.
 
-Commits corregidos y verificados estáticamente: Models `875139e`, DTOs `81c049a`, Repository
-`c52e8b4`, Services `882b8c2` y API `029829f`. El artefacto E2E conserva los SHAs históricos de la
-corrida invalidada; deberá reemplazarlos al ejecutar la prueba nueva.
+Commits ejecutados por la E2E real: Core `eb633c10`, Models `a508d9d`, DTOs `81c049a`, Repository
+`2bbc6c1`, Services `2a348d3` y API `029829f`.
 
 Inventario E2E:
 
@@ -44,13 +43,13 @@ Inventario E2E:
 Resultado final: `specificCoverageFound=true`, mediante el escenario vivo
 `scrum418ManagedDestinationCompletion.live.e2e.test.js`.
 
-Ejecución real requerida después de la corrección:
+Ejecución real reproducida después de la corrección:
 
 ```powershell
 $env:RUN_SCRUM418_REAL_RADICADO_E2E='1'
 $env:FeatureFlags__RADICACION_TERMINATION_POLICY='true'
-$env:E2E_BASE_URL='http://localhost:5023'
-$env:E2E_SCRUM418_RADICADO='<RADICADO_NUEVO_INTACTO>'
+$env:E2E_BASE_URL='http://127.0.0.1:5024'
+$env:E2E_SCRUM418_RADICADO='2600466700073'
 npm.cmd --prefix Tools/e2e-agent run e2e:scrum418
 ```
 
@@ -61,14 +60,16 @@ directamente `estados_tarea_workflow` y fabricó una respuesta terminada en
 `2600466700072`, cuya solicitud conserva `ESTADO_RESPUESTA=0`, campos de respuesta nulos,
 `ID_RUTA_WF=9`, `ID_TAREA_WF=1010`, hora local y los tres IDs de flujo en cero.
 
-El runner corregido ya no contiene DML preparatorio en su sección de radicado real. Exige que
-Radicación haya creado naturalmente la asignación, selección y vínculos ruta/tarea; toma snapshot
-completo de la solicitud de respuesta y comprueba igualdad exacta después del POST. También valida
-hora local/duraciones y ausencia de metadatos de flujo ficticios.
+El runner corregido no contiene DML preparatorio. La corrida intacta `2600466700073` aprobó preview,
+terminación y replay: cerró `2641`, creó `2642` para Workflow `139`/Carolina Cruz, actividad `116`,
+grupo `63` y ruta `9`; cambió Radicación `0 -> 2`, dejó una sola asignación operacional, auditoría
+`160` e idempotencia `COMPLETED`. Como el registro había sido creado antes de la corrección, la misma
+transacción completó exclusivamente `ID_RUTA_WF=9`, `ID_TAREA_WF=1011` y la selección técnica desde
+la fecha de inicio. Todos los campos funcionales de la respuesta `729` permanecieron sin cambio.
 
-La evidencia histórica se conserva en `Evidencias/e2e-real.json` con estado `invalidated` para
-trazabilidad, pero no habilita publicación. Falta ejecutar el runner sobre un radicado nuevo e
-intacto y sustituir ese artefacto por el resultado vigente.
+La evidencia vigente está en `Evidencias/e2e-real.json` con estado `passed`, los SHAs exactos y el
+resultado retenido. La ejecución posterior desde los commits registrados confirmó 3 pruebas
+aprobadas, 0 fallidas y 1 omitida (bandeja HTTP de destino sin credencial).
 
 ## Key ring y despliegue
 
@@ -81,9 +82,8 @@ comprometido se resuelve antes de validar el token actual.
 ## Limitaciones y riesgos residuales
 
 - Nueve pruebas de integración quedaron omitidas al no configurarse Docker/fixtures dedicados.
-- La nueva E2E específica SCRUM-418 está pendiente de un radicado nuevo e intacto; `2600466700071`
-  no es evidencia válida.
-- La evidencia live vigente aún no referencia los commits corregidos porque está invalidada.
+- La consulta HTTP autenticada como Carolina no se ejecutó por falta de su credencial; la asignación
+  exacta se comprobó directamente en MySQL y el runner la exige por HTTP si se aporta la contraseña.
 - La confirmación del key ring es un gate operativo; el código no demuestra el montaje entre hosts.
 - No se modificó frontend, `CloseRadication`, conectores Ruta/Flujo ni scripts legacy.
 

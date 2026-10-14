@@ -66,6 +66,21 @@ Por ello `2600466700071` queda catalogado como evidencia contaminada y no puede 
 La próxima evidencia debe usar un radicado nuevo e intacto y demostrar invariancia completa de
 los campos de respuesta antes/después de la terminación.
 
+### Compatibilidad sin migración de históricos abiertos — 2026-10-14
+
+El radicado intacto `2600466700073` demostró que existen tareas productivas abiertas creadas antes
+de la corrección de Radicación: pueden no tener `FECHA_SELECCION` y su respuesta única puede tener
+`ID_RUTA_WF`/`ID_TAREA_WF` nulos, aunque la asignación y el responsable sean válidos. No se hará una
+migración masiva. Para `ManagedDestination`, el backend acepta exclusivamente esos valores legacy
+nulos/cero, rechaza contradicciones y, bajo el mismo bloqueo y transacción del cierre, completa los
+enlaces técnicos y normaliza la selección desde `FECHA_INICIO`. La rama manual conserva su requisito
+de selección. Los campos funcionales de respuesta nunca se completan ni modifican por esta adaptación.
+
+La E2E real sobre `2600466700073` cerró el estado `2641`, creó el sucesor `2642` para Workflow `139`
+(Carolina Cruz), actividad `116`, grupo `63` y ruta `9`; dejó Radicación en estado `2`, normalizó el
+marcador del origen a `0`, enlazó la respuesta `729` con ruta `9`/tarea `1011` y probó replay sin
+duplicados. Esta corrida reemplaza como evidencia vigente a `2600466700071`.
+
 ## Problem Statement
 
 Prompt 14 — Completar Enviar a gestión sin conector ROL ESPERADO Actúa como arquitecto y desarrollador backend senior .NET 10 especializado en Workflow, Radicación, Dapper, concurrencia, criptografía aplicada, idempotencia y transacciones atómicas. Implementa la capacidad WorkflowManagedDestination con cambios focales, preservando estrictamente la terminación manual por conectores que ya está probada. Antes de modificar código: Inspecciona completamente el servicio de preparación y terminación actual. Confirma las rutas físicas y el estado de los repositorios satélite. Revisa las pruebas vigentes de transición manual, idempotencia, concurrencia, atomicidad, auditoría, eventos y notificaciones. Contrasta en sólo lectura las reglas funcionales del legado indicadas aquí. Comprueba que la corrección del contrato canónico de tokenVersion esté aplicada o intégrala sin crear un segundo tipo de token de concurrencia. No reescribas el motor completo ni conviertas la rama manual en una implementación nueva. DECISIONES FUNCIONALES CERRADAS Las siguientes decisiones son obligatorias y no deben reinterpretarse durante la implementación: Enviar a gestión es una terminación Workflow iniciada por una persona y confirmada explícitamente; no es una transición automática silenciosa. No requiere ni utiliza conector Ruta o Flujo. No se debe crear un conector ficticio, oculto, sintético o exclusivo para cada destinatario gestionado. El backend calcula usuario Workflow, grupo y actividad destino desde persistencia confiable. La respuesta es obligatoria. Debe existir una única respuesta relacionada con el radicado/tarea, estar completa y confirmada. No puede haber solicitudes de aprobación pendientes para esa respuesta. El frontend no envía usuario, grupo, actividad, ruta, plantilla, respuesta ni destino como datos autoritativos. Preview y confirmación usan el mismo resolvedor funcional. Al confirmar, el backend vuelve a consultar y validar todo. El token de preview es opaco, autenticado, temporal y no sustituye autorización, concurrencia ni revalidación. La rama manual con idConector conserva exactamente su comportamiento. La transición gestionada es Normal : cierra el estado activo, crea una sucesora dirigida al destino calculado y actualiza el estado de Radicación de 0 a 2 en la misma transacción atómica. La fuente autoritativa del responsable interno en el modelo moderno es Remit_Dest_Interno_id_Remit_Dest_Int ; no se debe interpretar Destinatario_Externo_id_Dest_Ext como usuario de Gestión porque el registro moderno guarda allí el remitente/tercero externo. La relación autoritativa con Workflow es remit_dest_interno.Relacion_Workflow -> usuario_workflow.idU_suario . No utilizar usuario_workflow.Relacion_Gestion para elegir el destinatario de esta operación. CONTEXTO ACTUAL El contrato HTTP ya permite dos formas mutuamente excluyentes: Manual

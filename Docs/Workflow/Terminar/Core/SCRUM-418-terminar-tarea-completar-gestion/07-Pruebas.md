@@ -14,11 +14,12 @@ Resultado: 184 aprobadas, 0 fallidas, 0 omitidas.
 
 Ruta del agente E2E: `Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js`.
 
-Comando: definir `RUN_SCRUM418_REAL_RADICADO_E2E=1`, `FeatureFlags__RADICACION_TERMINATION_POLICY=true`, `E2E_BASE_URL=http://localhost:5023`, `E2E_SCRUM418_RADICADO=<RADICADO_NUEVO_INTACTO>` y ejecutar `npm.cmd --prefix Tools/e2e-agent run e2e:scrum418`.
+Comando: definir `RUN_SCRUM418_REAL_RADICADO_E2E=1`, `FeatureFlags__RADICACION_TERMINATION_POLICY=true`, `E2E_BASE_URL=http://127.0.0.1:5024`, `E2E_SCRUM418_RADICADO=2600466700073` y ejecutar `npm.cmd --prefix Tools/e2e-agent run e2e:scrum418`.
 
 La ejecución `2600466700071` fue invalidada: preparó por SQL la asignación y una respuesta ficticia,
 por lo que no prueba el flujo productivo. El artefacto se conserva únicamente como evidencia forense.
-La E2E válida está pendiente de un radicado nuevo e intacto.
+La E2E válida sobre `2600466700073` aprobó 3 casos, no falló ninguno y omitió únicamente la
+comprobación HTTP como Carolina por falta de credencial. Validó la asignación equivalente en MySQL.
 
 Evidencia: `Evidencias/e2e-real.json` y `01-Evidencia-Y-Operacion.md`.
 
@@ -40,11 +41,12 @@ Validación ejecutada después de la corrección:
 - Contrato del runner E2E: 1 aprobado; demuestra que marcador `1` hace fallar la evidencia.
 - Integración SQL Server y smoke: no ejecutables porque Docker no está disponible.
 
-La comparación integral vigente usa el radicado legacy funcional `2600466700072`. Esta reveló y
+La comparación integral usa el radicado legacy funcional `2600466700072`. Esta reveló y
 motivó las correcciones de vínculo ruta/tarea, propiedad de respuesta, hora local, duración inicial
 y metadatos sin flujo. La regresión corregida aprobó 396 casos, con 0 fallos y 9 omisiones de
 integraciones que requieren contenedor. El contrato del runner aprobó 2 casos y omitió las 2
-ejecuciones live por no haberse suministrado un nuevo radicado.
+ejecuciones live cuando no se suministra un radicado. Tras adaptar registros abiertos sin migración,
+la suite focal final aprobó 66 casos y la ejecución live de `2600466700073` quedó en estado `passed`.
 
 ## Pruebas no ejecutadas y motivo
 

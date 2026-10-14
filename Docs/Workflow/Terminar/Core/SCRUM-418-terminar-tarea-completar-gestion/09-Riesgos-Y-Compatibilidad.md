@@ -14,8 +14,11 @@ El POST canónico y la rama ManualConnector permanecen vigentes. El DTO de Radic
   marcador legacy; no deben presentarse como evidencia de esa invariante. La corrección no altera
   retrospectivamente registros ya comprometidos.
 - El radicado `2600466700071` fue contaminado por preparación SQL y no constituye evidencia E2E
-  válida. Se conserva sólo para auditoría forense; publish permanece bloqueado hasta una ejecución
-  con un radicado nuevo e intacto.
+  válida. Se conserva sólo para auditoría forense y fue reemplazado por la ejecución no invasiva
+  aprobada sobre `2600466700073`.
+- Los registros productivos abiertos previos a la corrección pueden carecer de selección o vínculos
+  técnicos. La compatibilidad se limita a ManagedDestination, sólo acepta nulos/cero y rechaza todo
+  vínculo contradictorio; no requiere migrar el histórico.
 
 ## Mitigaciones
 

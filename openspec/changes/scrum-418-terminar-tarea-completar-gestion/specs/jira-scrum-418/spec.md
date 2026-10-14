@@ -61,4 +61,14 @@ The retained-radicado E2E MUST consume a radicado produced through the applicati
 
 #### Scenario: Live managed-destination execution
 - **WHEN** the E2E receives an authorized untouched radicado
-- **THEN** it verifies the natural response/task/route linkage, calls preview and completion APIs, and proves that response-business fields were unchanged
+- **THEN** it verifies either complete natural linkage or the safe legacy null/zero shape, calls preview and completion APIs, and proves that only missing technical links were healed while response-business fields were unchanged
+
+### Requirement: Open production records require no mass migration
+Managed-destination completion MUST accept an active pre-correction record whose unique response has
+null/zero Workflow links or whose task lacks selection, provided assignment, ownership and cardinality
+are valid. It MUST reject contradictory nonzero links and MUST heal accepted technical metadata in the
+same transaction as completion. Manual connector completion MUST retain its existing selection rule.
+
+#### Scenario: Completing a legacy open managed task
+- **WHEN** an authorized actor completes a valid managed task with missing selection and missing response route/task links
+- **THEN** the backend derives selection from task start, binds the response to the locked route/task, completes atomically, and leaves all response-business fields unchanged
