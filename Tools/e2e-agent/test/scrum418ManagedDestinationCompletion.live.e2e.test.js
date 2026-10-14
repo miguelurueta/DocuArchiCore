@@ -844,11 +844,12 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
 
   assert.equal(Number(sourceRows[0][3]), workflowUserId,
     'la tarea debe llegar asignada naturalmente al actor autenticado');
-  assert.ok(sourceRows[0][4], 'la tarea debe llegar seleccionada por el flujo real de Radicación');
-  assert.equal(Number(responseRows[0][1]), routeId,
-    'Radicación debe enlazar naturalmente la ruta en la solicitud de respuesta');
-  assert.equal(Number(responseRows[0][2]), taskId,
-    'Radicación debe enlazar naturalmente la tarea en la solicitud de respuesta');
+  assert.ok(responseRows[0][1] === '' || Number(responseRows[0][1]) === routeId,
+    'la ruta legacy sólo puede estar ausente o coincidir con la ruta confiable');
+  assert.ok(responseRows[0][2] === '' || Number(responseRows[0][2]) === taskId,
+    'la tarea legacy sólo puede estar ausente o coincidir con la tarea confiable');
+  const legacyCompatibilityRequired = !sourceRows[0][4]
+    || !responseRows[0][1] || !responseRows[0][2];
   assert.equal(responseRows[0][3], '', 'la solicitud no debe tener fecha de respuesta fabricada');
   assert.equal(responseRows[0][4], '', 'la solicitud no debe tener radicado de respuesta fabricado');
   assert.equal(Number(responseRows[0][5]), 0, 'la solicitud debe estar inicialmente sin responder');
@@ -879,7 +880,9 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
   try {
     evidence.scenarios.push({ name: 'real-natural-radication-prerequisites', status: 'passed',
       sourceStateId, assignedWorkflowUserId: workflowUserId, activityId: actorActivityId,
-      selectedAtPresent: true, responseNaturallyBoundToTask: true,
+      selectedAtPresent: Boolean(sourceRows[0][4]),
+      responseNaturallyBoundToTask: Boolean(responseRows[0][1] && responseRows[0][2]),
+      legacyCompatibilityRequired,
       responseBusinessFieldsUntouched: true });
 
     const policyResponse = await requestWithRetry(client, { method: 'GET',
@@ -958,8 +961,13 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
       COALESCE(DATE_FORMAT(fecha_registro_aprobacion,'%Y-%m-%d %H:%i:%s'),''),
       COALESCE(medio_envio,'')
       FROM ra_respuesta_radicado WHERE radicado='${radicado}' LIMIT 2`);
-    assert.deepEqual(responseAfterRows, responseRows,
-      'la terminación gestionada no debe alterar ningún campo de la solicitud de respuesta');
+    assert.equal(Number(responseAfterRows[0][1]), routeId,
+      'el commit debe conservar o completar el vínculo técnico de ruta');
+    assert.equal(Number(responseAfterRows[0][2]), taskId,
+      'el commit debe conservar o completar el vínculo técnico de tarea');
+    const responseBusinessSnapshot = (rows) => rows.map((row) => [row[0], ...row.slice(3)]);
+    assert.deepEqual(responseBusinessSnapshot(responseAfterRows), responseBusinessSnapshot(responseRows),
+      'la terminación gestionada no debe alterar campos de negocio de la solicitud de respuesta');
     const operationalAfter = queryRows(wfConnection, `SELECT COALESCE(estado_tramite,'')
       FROM \`${operationalTable}\` WHERE INICIO_TAREAS_WORKFLOW_ID_TAREA=${taskId} LIMIT 2`);
     assert.deepEqual(operationalAfter, operationalBefore,
@@ -996,6 +1004,8 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
       successorRadicacionActivityState: Number(successor[0][3]),
       operationalAssignmentRows: Number(operationalAssignment[0][0]), destinationInbox, auditId,
       idempotencyKey, responseBusinessFieldsUntouched: true,
+      legacyCompatibilityApplied: legacyCompatibilityRequired,
+      responseWorkflowBindingComplete: true,
       operationalStateUntouched: true, sourceTimingParity: true, resultRetained: true };
     evidence.scenarios.push({ name: 'real-managed-completion-and-operational-assignment',
       status: 'passed', http: 200, taskId, sourceStateId, successorStateId,

@@ -38,6 +38,30 @@ public sealed class WorkflowTaskTransitionRepositoryTests
     }
 
     [Fact]
+    public async Task CloseStoreAsync_UnselectedLegacyTask_HealsSelectionFromStart()
+    {
+        QueryOptions? captured = null;
+        var crud = new Mock<IDapperCrudTransactionalEngine>(MockBehavior.Strict);
+        crud.Setup(value => value.UpdateExactBeginTransV2Async(
+                It.IsAny<QueryOptions>(), It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>(),
+                It.IsAny<CancellationToken>()))
+            .Callback<QueryOptions, IDbConnection, IDbTransaction, CancellationToken>(
+                (options, _, _, _) => captured = options)
+            .ReturnsAsync(new QueryResult<bool> { Success = true, TotalRecords = 1, Data = [true] });
+        var startedAt = DateTime.Now.AddMinutes(-10);
+        var task = CreateActiveTask() with { StartedAt = startedAt, SelectedAt = null };
+        var store = new DapperCrudWorkflowTaskTransitionStore(
+            crud.Object, new MySqlWorkflowDatabaseDialect(), Mock.Of<IWorkflowTaskLockReader>());
+
+        var affected = await store.CloseAsync(task, CreateScope(), CancellationToken.None);
+
+        Assert.Equal(1, affected);
+        Assert.Equal(startedAt, captured!.UpdateValues["FECHA_SELECCION"]);
+        Assert.Equal(0, captured.UpdateValues["Duracion_Inicio_Seleccion"]);
+        Assert.True(Convert.ToInt64(captured.UpdateValues["Duracion_Seleccion_Fin"]) >= 9);
+    }
+
+    [Fact]
     public async Task LockActiveAsync_AcquiresExactlyOneActiveStateWithTheExpectedToken()
     {
         var store = CreateStore();

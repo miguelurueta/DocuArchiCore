@@ -155,6 +155,22 @@ public sealed class WorkflowManagedDestinationResolverTests
         Assert.NotEqual(first, service.Compute(input with { HasPendingApproval = true }));
     }
 
+    [Fact]
+    public async Task ResolveAsync_UnboundLegacyResponse_IsReadyAndRequestsAtomicBinding()
+    {
+        var repository = ReadyRepository();
+        repository.Setup(value => value.ResolveResponseAsync(
+                19, "RAD-001", "RAD", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowManagedRepositoryResult<WorkflowManagedResponseRow>(
+                WorkflowManagedRepositoryStatus.Ready,
+                Response(workflowTaskId: 0)));
+
+        var result = await Create(repository.Object).ResolveAsync(Request(), CancellationToken.None);
+
+        Assert.True(result.IsReady);
+        Assert.True(result.ResponseRequiresBinding);
+    }
+
     private static WorkflowManagedDestinationResolver Create(
         IWorkflowManagedDestinationRepository repository) => new(
         repository,

@@ -248,6 +248,9 @@ public sealed class WorkflowTerminationPolicyGatewayTests
             Tasks
                 .Setup(repository => repository.FindSelectedActiveAsync(501, "WF", It.IsAny<CancellationToken>()))
                 .ReturnsAsync([task]);
+            Tasks
+                .Setup(repository => repository.FindActiveAsync(501, "WF", It.IsAny<CancellationToken>()))
+                .ReturnsAsync([task]);
         }
 
         public void SetupRadicacion(long radicacionStateId = 99)

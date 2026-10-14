@@ -197,7 +197,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
         currentUser.Setup(value => value.GetClaimValue("defaulalias")).Returns("RAD");
         currentUser.Setup(value => value.GetClaimValue("usuarioid")).Returns("71");
         var tasks = new Mock<IWorkflowTerminationPreparationTaskRepository>(MockBehavior.Strict);
-        tasks.Setup(value => value.FindSelectedActiveAsync(100, "WF", It.IsAny<CancellationToken>()))
+        tasks.Setup(value => value.FindActiveAsync(100, "WF", It.IsAny<CancellationToken>()))
             .ReturnsAsync([CreateTask() with { RadicacionActivityState = 1 }]);
         var connectors = new Mock<ITransitionConnectorResolver>(MockBehavior.Strict);
         var activityMetadata = new Mock<IWorkflowActivityMetadataRepository>(MockBehavior.Strict);
@@ -233,6 +233,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
             DestinationWorkflowUserId = 91,
             DestinationWorkflowGroupId = 12,
             DestinationActivityId = 44,
+            ResponseRequiresBinding = true,
             DestinationLabel = "Destino - Gestión",
             PolicyVersion = "1.0",
             Fingerprint = new string(changedFingerprint ? 'B' : 'A', 64),
@@ -266,6 +267,9 @@ public sealed class WorkflowTerminationPreparationResolverTests
             Assert.True(result.IsManagedDestinationPreviewValid);
             Assert.True(result.RequiresRadicacionUpdate);
             Assert.Equal(2, result.RadicacionTransition!.TargetState);
+            Assert.True(result.RadicacionTransition.BindLegacyResponse);
+            Assert.Equal(601, result.RadicacionTransition.ResponseId);
+            Assert.Equal(22, result.RadicacionTransition.WorkflowRouteId);
             Assert.Equal(91, result.Successor!.WorkflowUserId);
             Assert.Null(result.Successor.WorkflowGroupId);
             Assert.Equal(0, result.Successor.RadicacionActivityState);

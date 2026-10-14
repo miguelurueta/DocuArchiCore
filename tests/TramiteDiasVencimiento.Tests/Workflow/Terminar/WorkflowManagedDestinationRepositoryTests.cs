@@ -64,8 +64,9 @@ public sealed class WorkflowManagedDestinationRepositoryTests
 
         Assert.Equal(WorkflowManagedRepositoryStatus.Missing, result.Status);
         Assert.Equal(2, captured!.Limit);
-        Assert.Equal(19L, captured.Filters!["ID_TAREA_WF"]);
+        Assert.False(captured.Filters!.ContainsKey("ID_TAREA_WF"));
         Assert.Equal("RAD-001", captured.Filters["RADICADO"]);
+        Assert.Contains("ID_RUTA_WF AS WorkflowRouteId", captured.RawSelect);
         Assert.Contains("ID_REMIT_DEST_INT AS InternalResponsibleId", captured.RawSelect);
     }
 
