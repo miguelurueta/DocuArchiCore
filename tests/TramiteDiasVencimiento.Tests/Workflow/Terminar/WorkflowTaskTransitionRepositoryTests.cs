@@ -33,6 +33,8 @@ public sealed class WorkflowTaskTransitionRepositoryTests
         Assert.Equal(1, affected);
         Assert.NotNull(captured);
         Assert.Equal(0, captured.UpdateValues["ESTADO_ACTIVIDA_MODULO_RAD"]);
+        var closedAt = Assert.IsType<DateTime>(captured.UpdateValues["FECHA_FIN"]);
+        Assert.Equal(DateTimeKind.Local, closedAt.Kind);
     }
 
     [Fact]

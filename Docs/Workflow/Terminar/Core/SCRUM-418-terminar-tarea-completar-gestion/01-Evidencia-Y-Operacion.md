@@ -33,9 +33,9 @@ Los builds se ejecutaron en orden `MiApp.Models`, `MiApp.DTOs`, `MiApp.Repositor
 0. Hubo warnings preexistentes y `NU1900` al consultar vulnerabilidades sin acceso a NuGet, sin
 errores de compilación.
 
-Commits verificados: Models `59112a8`, DTOs `81c049a`, Repository `c222a45`, Services
-`b380505` y API `029829f`. El artefacto E2E conserva los SHAs exactos usados por la API, incluido el
-commit Repository que normaliza el marcador legacy. El SHA coordinador capturado fue `abb091b`.
+Commits corregidos y verificados estáticamente: Models `875139e`, DTOs `81c049a`, Repository
+`c52e8b4`, Services `882b8c2` y API `029829f`. El artefacto E2E conserva los SHAs históricos de la
+corrida invalidada; deberá reemplazarlos al ejecutar la prueba nueva.
 
 Inventario E2E:
 
@@ -44,53 +44,31 @@ Inventario E2E:
 Resultado final: `specificCoverageFound=true`, mediante el escenario vivo
 `scrum418ManagedDestinationCompletion.live.e2e.test.js`.
 
-Ejecución real:
+Ejecución real requerida después de la corrección:
 
 ```powershell
 $env:RUN_SCRUM418_REAL_RADICADO_E2E='1'
 $env:FeatureFlags__RADICACION_TERMINATION_POLICY='true'
 $env:E2E_BASE_URL='http://localhost:5023'
-$env:E2E_SCRUM418_RADICADO='2600466700071'
+$env:E2E_SCRUM418_RADICADO='<RADICADO_NUEVO_INTACTO>'
 npm.cmd --prefix Tools/e2e-agent run e2e:scrum418
 ```
 
-Resultado TAP final posterior a la corrección: 2 aprobadas, 0 fallidas y 1 omitida por diseño. La
-corrida trazable finalizó en `2026-10-14T12:10:35.151Z` y usa el run ID
-`scrum418-real-2600466700071-1791979835151`. La API satélite se inició con la política habilitada.
+La corrida `2600466700071` queda **invalidada** como evidencia de aceptación. El runner modificó
+directamente `estados_tarea_workflow` y fabricó una respuesta terminada en
+`ra_respuesta_radicado`; además dejó timestamps Workflow cinco horas adelantados y usuario de flujo
+`139` aunque `ID_FLUJO_TRABAJO=0`. La comparación autoritativa fue el radicado funcional legacy
+`2600466700072`, cuya solicitud conserva `ESTADO_RESPUESTA=0`, campos de respuesta nulos,
+`ID_RUTA_WF=9`, `ID_TAREA_WF=1010`, hora local y los tres IDs de flujo en cero.
 
-La prueba operó directamente el radicado de prueba `2600466700071`; no creó una copia y no ejecutó
-cleanup funcional. Antes de confirmar, asignó el estado Workflow `2637` al actor autenticado `137`,
-registró `Fecha_Seleccion` y completó/vinculó la respuesta real `727` con la tarea `1009`. El preview
-gestionado respondió 200 con `tokenVersion=2637`, mostró Carolina/Secretaría General y el POST canónico
-comprometió la terminación.
+El runner corregido ya no contiene DML preparatorio en su sección de radicado real. Exige que
+Radicación haya creado naturalmente la asignación, selección y vínculos ruta/tarea; toma snapshot
+completo de la solicitud de respuesta y comprueba igualdad exacta después del POST. También valida
+hora local/duraciones y ausencia de metadatos de flujo ficticios.
 
-El resultado persistido y conservado es: origen `2637` cerrado con
-`ESTADO_ACTIVIDA_MODULO_RAD=0`; sucesora `2638` para Workflow `139`, grupo `63`, actividad `116` y
-ruta `9`, también con marcador `0`; y una fila de asignación operacional en
-`dat_adic_tarCONTABILIDADCCV`. Radicación cambió `0 -> 2`; la auditoría `159` registra
-`managed_destination` con conector nulo y la idempotencia `22`, clave
-`scrum418-real-2600466700071-v1`, quedó `COMPLETED`. El replay respondió `replayed` sin crear estados.
-
-La auditoría independiente comparó esta forma con el caso legacy homogéneo
-`2500466700035`/tarea `933`: origen `2449` cerrado en `0`, sucesor `2450` activo para Workflow `139`,
-grupo `63`, actividad `116`, ruta `9`, marcador `0` y fila operacional
-`estado_modulo_radicado=1`. Radicación también está en `2`, con usuario `27` y plantilla `67`. El
-radicado `2600466700067` fue descartado como comparador completo porque su fila operacional usa la
-variante `0`. Por tanto, la nueva transición reproduce la semántica histórica aplicable sin migrar
-registros productivos.
-
-El comparador legacy no conserva fila en `ra_respuesta_radicado`; esa tabla no se utilizó para inferir
-paridad histórica. En `0071` sí se comprobó la respuesta `727` porque es una precondición explícita del
-nuevo flujo, no porque deba existir retrospectivamente en todos los casos antiguos.
-
-La visibilidad de bandeja queda demostrada en persistencia por la asignación operacional exacta a
-Workflow `139`/actividad `116`. La consulta HTTP autenticada como `carolina.cruz` es una comprobación
-adicional que el mismo runner ejecuta cuando se suministra `E2E_SCRUM418_DESTINATION_PASSWORD`; esa
-credencial no existe en el repositorio ni se incluyó en la evidencia.
-
-Evidencia versionada: `Evidencias/e2e-real.json`. El artefacto conserva run ID, fecha UTC, request IDs,
-IDs técnicos, SHAs base, estado de worktrees, invariantes y retención autorizada; excluye credenciales, JWT y token
-opaco de preview.
+La evidencia histórica se conserva en `Evidencias/e2e-real.json` con estado `invalidated` para
+trazabilidad, pero no habilita publicación. Falta ejecutar el runner sobre un radicado nuevo e
+intacto y sustituir ese artefacto por el resultado vigente.
 
 ## Key ring y despliegue
 
@@ -102,10 +80,10 @@ comprometido se resuelve antes de validar el token actual.
 
 ## Limitaciones y riesgos residuales
 
-- Siete pruebas de integración genéricas quedaron omitidas al no configurarse sus fixtures dedicados;
-  la E2E específica SCRUM-418 sí se ejecutó con MySQL real y API Kestrel.
-- El SHA coordinador del artefacto precede únicamente la actualización documental posterior a la
-  ejecución; el binario probado referencia Repository `c222a45`, que contiene la corrección.
+- Nueve pruebas de integración quedaron omitidas al no configurarse Docker/fixtures dedicados.
+- La nueva E2E específica SCRUM-418 está pendiente de un radicado nuevo e intacto; `2600466700071`
+  no es evidencia válida.
+- La evidencia live vigente aún no referencia los commits corregidos porque está invalidada.
 - La confirmación del key ring es un gate operativo; el código no demuestra el montaje entre hosts.
 - No se modificó frontend, `CloseRadication`, conectores Ruta/Flujo ni scripts legacy.
 

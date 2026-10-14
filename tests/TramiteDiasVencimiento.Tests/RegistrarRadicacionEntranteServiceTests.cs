@@ -327,7 +327,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
             It.IsAny<DateTime>(),
             "WF"), Times.Once);
-        fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaEstadoModuloRadicacio("DA", 444, 0, 321), Times.Once);
+        fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
     }
 
     [Fact]
@@ -387,7 +387,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
             It.IsAny<DateTime>(),
             "WF"), Times.Once);
-        fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaEstadoModuloRadicacio("DA", 444, 0, 321), Times.Once);
+        fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
     }
 
     [Fact]
@@ -446,7 +446,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
             It.IsAny<DateTime>(),
             "WF"), Times.Once);
-        fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaEstadoModuloRadicacio("DA", 444, 0, 321), Times.Once);
+        fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
     }
 
     [Fact]
@@ -535,7 +535,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
                 errors = [],
                 data = new SolicitaExistenciaRadicadoRutaWorkflowDto { IdTareaWorkflow = 0 }
             });
-        fx.RaRadEstadosModuloRadicacionRepository.Setup(r => r.ActualizaEstadoModuloRadicacio("DA", 444, 0, 321))
+        fx.RaRadEstadosModuloRadicacionRepository.Setup(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321))
             .ReturnsAsync(new AppResponses<bool>
             {
                 success = false,
@@ -974,7 +974,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
                 errors = [],
                 data = new RegistroTareaWorkflowResultDto { idTareaWorkflow = 321 }
             });
-        fx.RaRadEstadosModuloRadicacionRepository.Setup(r => r.ActualizaEstadoModuloRadicacio("DA", 444, 0, 321))
+        fx.RaRadEstadosModuloRadicacionRepository.Setup(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321))
             .ReturnsAsync(new AppResponses<bool>
             {
                 success = true,

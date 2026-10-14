@@ -3,6 +3,7 @@ using System.Data.Common;
 using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.Radicacion.Tramite;
 using MiApp.Repository.Repositorio.DataAccess;
+using MiApp.Repository.Repositorio.Radicador.PlantillaRadicado;
 using MiApp.Repository.Repositorio.Workflow.RutaTrabajo;
 using Xunit;
 
@@ -41,6 +42,10 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
         Assert.False(factory.LastConnection.LastTransaction.RolledBack);
         Assert.Equal(["Q01", "Q02", "Q03", "Q04"], factory.LastConnection.ExecutedSteps);
         Assert.Contains(factory.LastConnection.ExecutedCommands, sql => sql.Contains("DAT_ADIC_TARRUTA_TEST", StringComparison.OrdinalIgnoreCase));
+        var stateInsert = Assert.Single(factory.LastConnection.ExecutedCommands,
+            sql => sql.Contains("INSERT INTO ESTADOS_TAREA_WORKFLOW", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains("FECHA_SELECCION", stateInsert, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Duracion_Inicio_Seleccion", stateInsert, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -159,6 +164,39 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
         Assert.Equal("nombreRuta", result.errors!.OfType<AppError>().First().Field);
     }
 
+    [Fact]
+    public async Task ActualizaVinculosWorkflowRadicacion_EnlazaEstadoYRespuestaEnUnaTransaccion()
+    {
+        var factory = new FakeDbConnectionFactory { BindingMode = true };
+        var repository = new RaRadEstadosModuloRadicacionR(null!, factory);
+
+        var result = await repository.ActualizaVinculosWorkflowRadicacion(
+            "DA", 444, "RAD-TEST-1", 0, 9, 321);
+
+        Assert.True(result.success);
+        Assert.True(factory.LastConnection!.LastTransaction!.Committed);
+        Assert.False(factory.LastConnection.LastTransaction.RolledBack);
+        Assert.Contains(factory.LastConnection.ExecutedCommands,
+            sql => sql.Contains("UPDATE ra_rad_estados_modulo_radicacion", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(factory.LastConnection.ExecutedCommands,
+            sql => sql.Contains("SET ID_RUTA_WF", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public async Task ActualizaVinculosWorkflowRadicacion_RespuestaAmbigua_RevierteSinActualizar()
+    {
+        var factory = new FakeDbConnectionFactory { BindingMode = true, BindingResponseRows = 2 };
+        var repository = new RaRadEstadosModuloRadicacionR(null!, factory);
+
+        var result = await repository.ActualizaVinculosWorkflowRadicacion(
+            "DA", 444, "RAD-TEST-1", 0, 9, 321);
+
+        Assert.False(result.success);
+        Assert.True(factory.LastConnection!.LastTransaction!.RolledBack);
+        Assert.DoesNotContain(factory.LastConnection.ExecutedCommands,
+            sql => sql.Contains("UPDATE ra_rad_estados_modulo_radicacion", StringComparison.OrdinalIgnoreCase));
+    }
+
     private static IReadOnlyCollection<RelacionCamposRutaWorklflowDto> BuildRelaciones()
     {
         return
@@ -180,18 +218,20 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
     {
         public string? FailOnStep { get; set; }
         public bool RouteExists { get; set; } = true;
+        public bool BindingMode { get; set; }
+        public int BindingResponseRows { get; set; } = 1;
         public FakeDbConnection? LastConnection { get; private set; }
 
         public IDbConnection GetOpenConnection(string? dbAlias = null)
         {
-            LastConnection = new FakeDbConnection(FailOnStep, RouteExists);
+            LastConnection = new FakeDbConnection(FailOnStep, RouteExists, BindingMode, BindingResponseRows);
             LastConnection.Open();
             return LastConnection;
         }
 
         public Task<IDbConnection> GetOpenConnectionAsync(string? dbAlias = null)
         {
-            LastConnection = new FakeDbConnection(FailOnStep, RouteExists);
+            LastConnection = new FakeDbConnection(FailOnStep, RouteExists, BindingMode, BindingResponseRows);
             LastConnection.Open();
             return Task.FromResult<IDbConnection>(LastConnection);
         }
@@ -204,12 +244,16 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
     {
         private readonly string? _failOnStep;
         private readonly bool _routeExists;
+        private readonly bool _bindingMode;
+        private readonly int _bindingResponseRows;
         private ConnectionState _state = ConnectionState.Closed;
 
-        public FakeDbConnection(string? failOnStep, bool routeExists)
+        public FakeDbConnection(string? failOnStep, bool routeExists, bool bindingMode, int bindingResponseRows)
         {
             _failOnStep = failOnStep;
             _routeExists = routeExists;
+            _bindingMode = bindingMode;
+            _bindingResponseRows = bindingResponseRows;
         }
 
         public List<string> ExecutedSteps { get; } = [];
@@ -234,7 +278,7 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
 
         protected override DbCommand CreateDbCommand()
         {
-            return new FakeDbCommand(this, _failOnStep, _routeExists);
+            return new FakeDbCommand(this, _failOnStep, _routeExists, _bindingMode, _bindingResponseRows);
         }
     }
 
@@ -261,13 +305,22 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
         private readonly FakeDbConnection _connection;
         private readonly string? _failOnStep;
         private readonly bool _routeExists;
+        private readonly bool _bindingMode;
+        private readonly int _bindingResponseRows;
         private readonly FakeDbParameterCollection _parameters = new();
 
-        public FakeDbCommand(FakeDbConnection connection, string? failOnStep, bool routeExists)
+        public FakeDbCommand(
+            FakeDbConnection connection,
+            string? failOnStep,
+            bool routeExists,
+            bool bindingMode,
+            int bindingResponseRows)
         {
             _connection = connection;
             _failOnStep = failOnStep;
             _routeExists = routeExists;
+            _bindingMode = bindingMode;
+            _bindingResponseRows = bindingResponseRows;
         }
 
         public override string CommandText { get; set; } = string.Empty;
@@ -308,6 +361,26 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
         protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior)
         {
             Track();
+            if (_bindingMode && CommandText.Contains("FROM ra_rad_estados_modulo_radicacion", StringComparison.OrdinalIgnoreCase))
+            {
+                var state = new DataTable();
+                state.Columns.Add("WorkflowTaskId", typeof(long));
+                state.Columns.Add("Radicado", typeof(string));
+                state.Rows.Add(DBNull.Value, "RAD-TEST-1");
+                return state.CreateDataReader();
+            }
+
+            if (_bindingMode && CommandText.Contains("FROM ra_respuesta_radicado", StringComparison.OrdinalIgnoreCase))
+            {
+                var response = new DataTable();
+                response.Columns.Add("ResponseId", typeof(long));
+                response.Columns.Add("WorkflowTaskId", typeof(long));
+                response.Columns.Add("WorkflowRouteId", typeof(int));
+                for (var index = 0; index < _bindingResponseRows; index++)
+                    response.Rows.Add(700 + index, DBNull.Value, DBNull.Value);
+                return response.CreateDataReader();
+            }
+
             var table = new DataTable();
             table.Columns.Add("COLUMN_NAME", typeof(string));
             foreach (var column in new[]

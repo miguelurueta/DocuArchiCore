@@ -73,6 +73,16 @@ test('SCRUM-418 contrato E2E exige marcador legacy normalizado en el estado cerr
     /ESTADO_ACTIVIDA_MODULO_RAD/);
 });
 
+test('SCRUM-418 contrato E2E real no prepara estado ni respuesta mediante DML', () => {
+  const source = fs.readFileSync(__filename, 'utf8');
+  const marker = "\ntest('SCRUM-418 E2E real destructiva:";
+  const markerIndex = source.lastIndexOf(marker);
+  assert.ok(markerIndex > 0, 'debe existir la sección E2E de radicado real');
+  const realSection = source.slice(markerIndex);
+  assert.doesNotMatch(realSection, /executeSql\s*\(/,
+    'la prueba de radicado real no puede fabricar precondiciones mediante SQL');
+});
+
 function executeSql(connection, sql) {
   const output = execFileSync('powershell.exe', [
     '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
@@ -697,15 +707,16 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
       'la terminación comprometida debe conservar una asignación sucesora operativa');
     const destinationInbox = await verifyDestinationInboxWhenCredentialIsAvailable(
       config, client, expectedDestination, taskId);
-    const response = queryRows(daConnection, `SELECT ID_RESPUESTA_RADICADO, id_tarea_wf,
+    const response = queryRows(daConnection, `SELECT ID_RESPUESTA_RADICADO, id_ruta_wf, id_tarea_wf,
         COALESCE(DATE_FORMAT(FECHA_RESPUETA,'%Y-%m-%d %H:%i:%s'),''),
         COALESCE(radicado_respuesta,''), estado_respuesta
       FROM ra_respuesta_radicado WHERE radicado='${radicado}' LIMIT 2`);
     assert.equal(response.length, 1);
-    assert.equal(Number(response[0][1]), taskId);
-    assert.ok(response[0][2]);
-    assert.ok(response[0][3]);
-    assert.equal(Number(response[0][4]), 2);
+    assert.equal(Number(response[0][1]), routeId);
+    assert.equal(Number(response[0][2]), taskId);
+    assert.equal(response[0][3], '', 'la terminación no debe fabricar fecha de respuesta');
+    assert.equal(response[0][4], '', 'la terminación no debe fabricar radicado de respuesta');
+    assert.equal(Number(response[0][5]), 0, 'la solicitud debe permanecer sin respuesta elaborada');
     const audit = queryRows(wfConnection, `SELECT datos_operacion, descripcion_opcion
       FROM wf_log_workflow WHERE id_log_workflow=${auditId} AND ID_TAREA_WORKFLOW=${taskId}`);
     assert.equal(audit.length, 1);
@@ -773,7 +784,7 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
       Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta, Id_Actividad,
       COALESCE(CAST(Id_Usuario AS CHAR),''),
       COALESCE(DATE_FORMAT(Fecha_Seleccion,'%Y-%m-%d %H:%i:%s'),''),
-      ESTADO_ACTIVIDA_MODULO_RAD
+      ESTADO_ACTIVIDA_MODULO_RAD, COALESCE(Duracion_Inicio_Seleccion,0)
     FROM estados_tarea_workflow
     WHERE Inicio_Tareas_Workflow_id_Tarea=${taskId} AND Fecha_Fin IS NULL AND Estado_Tarea=0 LIMIT 2`);
   assert.equal(sourceRows.length, 1, 'la tarea real debe tener un único estado activo');
@@ -781,6 +792,8 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
   const routeId = Number(sourceRows[0][1]);
   assert.equal(Number(sourceRows[0][2]), actorActivityId,
     'la actividad origen debe corresponder al actor que toma la tarea');
+  assert.equal(Number(sourceRows[0][6]), 0,
+    'la selección inicial directa debe conservar duración inicio-selección legacy en cero');
 
   const internalResponsibleId = expectedDestination.internalResponsibleId;
   const destinationRelation = queryRows(daConnection, `SELECT Relacion_Workflow
@@ -800,7 +813,7 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
   assert.equal(Number(destinationRows[0][1]), routeId, 'el destino debe pertenecer a la ruta efectiva');
 
   const responseRows = queryRows(daConnection, `SELECT ID_RESPUESTA_RADICADO,
-      COALESCE(CAST(id_tarea_wf AS CHAR),''), COALESCE(DATE_FORMAT(FECHA_RESPUETA,'%Y-%m-%d %H:%i:%s'),''),
+      COALESCE(CAST(id_ruta_wf AS CHAR),''), COALESCE(CAST(id_tarea_wf AS CHAR),''), COALESCE(DATE_FORMAT(FECHA_RESPUETA,'%Y-%m-%d %H:%i:%s'),''),
       COALESCE(radicado_respuesta,''), COALESCE(CAST(estado_respuesta AS CHAR),''),
       COALESCE(CAST(id_tipo_doc_respuesta AS CHAR),''),
       COALESCE(CAST(id_solicitudes_aprobacion_resp AS CHAR),''),
@@ -817,16 +830,34 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
     sourceRadicacionActivityState: Number(sourceRows[0][5]),
     response: {
       responseId,
-      taskId: String(responseRows[0][1]),
-      responseAt: String(responseRows[0][2]),
-      responseRadicado: String(responseRows[0][3]),
-      state: String(responseRows[0][4]),
-      documentTypeId: String(responseRows[0][5]),
-      approvalRequestId: String(responseRows[0][6] ?? ''),
-      approvalAt: String(responseRows[0][7] ?? ''),
-      deliveryMethod: String(responseRows[0][8] ?? '')
+      routeId: String(responseRows[0][1]),
+      taskId: String(responseRows[0][2]),
+      responseAt: String(responseRows[0][3]),
+      responseRadicado: String(responseRows[0][4]),
+      state: String(responseRows[0][5]),
+      documentTypeId: String(responseRows[0][6]),
+      approvalRequestId: String(responseRows[0][7] ?? ''),
+      approvalAt: String(responseRows[0][8] ?? ''),
+      deliveryMethod: String(responseRows[0][9] ?? '')
     }
   };
+
+  assert.equal(Number(sourceRows[0][3]), workflowUserId,
+    'la tarea debe llegar asignada naturalmente al actor autenticado');
+  assert.ok(sourceRows[0][4], 'la tarea debe llegar seleccionada por el flujo real de Radicación');
+  assert.equal(Number(responseRows[0][1]), routeId,
+    'Radicación debe enlazar naturalmente la ruta en la solicitud de respuesta');
+  assert.equal(Number(responseRows[0][2]), taskId,
+    'Radicación debe enlazar naturalmente la tarea en la solicitud de respuesta');
+  assert.equal(responseRows[0][3], '', 'la solicitud no debe tener fecha de respuesta fabricada');
+  assert.equal(responseRows[0][4], '', 'la solicitud no debe tener radicado de respuesta fabricado');
+  assert.equal(Number(responseRows[0][5]), 0, 'la solicitud debe estar inicialmente sin responder');
+  assert.equal(responseRows[0][7] ?? '', '', 'la solicitud no debe tener aprobación fabricada');
+  assert.equal(responseRows[0][8] ?? '', '', 'la solicitud no debe tener fecha de aprobación fabricada');
+  assert.equal(responseRows[0][9] ?? '', '', 'la solicitud no debe tener medio de envío fabricado');
+  const operationalBefore = queryRows(wfConnection, `SELECT COALESCE(estado_tramite,'')
+    FROM \`${operationalTable}\` WHERE INICIO_TAREAS_WORKFLOW_ID_TAREA=${taskId} LIMIT 2`);
+  assert.equal(operationalBefore.length, 1, 'debe existir una única fila operacional antes de terminar');
 
   const evidence = {
     schemaVersion: 2,
@@ -846,27 +877,10 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
   };
 
   try {
-    const assigned = executeSql(wfConnection, `UPDATE estados_tarea_workflow
-      SET Id_Usuario=${workflowUserId}, Fecha_Seleccion=NOW()
-      WHERE id_Estado=${sourceStateId} AND Inicio_Tareas_Workflow_id_Tarea=${taskId}
-        AND Fecha_Fin IS NULL AND Estado_Tarea=0`);
-    assert.equal(assigned.affected, 1, 'la asignación real debe afectar exactamente un estado Workflow');
-    const completedResponse = executeSql(daConnection, `UPDATE ra_respuesta_radicado
-      SET id_tarea_wf=${taskId}, FECHA_RESPUETA=NOW(),
-          radicado_respuesta='E2E-SCRUM418-${taskId}', estado_respuesta=2,
-          id_tipo_doc_respuesta=0, id_solicitudes_aprobacion_resp=0,
-          fecha_registro_aprobacion=NOW(), medio_envio='ELECTRONICO'
-      WHERE ID_RESPUESTA_RADICADO=${responseId} AND radicado='${radicado}'`);
-    assert.equal(completedResponse.affected, 1, 'la preparación de respuesta debe afectar exactamente una fila');
-
-    const assignedState = queryRows(wfConnection, `SELECT Id_Usuario,
-        COALESCE(DATE_FORMAT(Fecha_Seleccion,'%Y-%m-%d %H:%i:%s'),''), Id_Actividad
-      FROM estados_tarea_workflow WHERE id_Estado=${sourceStateId}`);
-    assert.deepEqual([Number(assignedState[0][0]), Boolean(assignedState[0][1]), Number(assignedState[0][2])],
-      [workflowUserId, true, actorActivityId]);
-    evidence.scenarios.push({ name: 'real-source-assignment', status: 'passed',
+    evidence.scenarios.push({ name: 'real-natural-radication-prerequisites', status: 'passed',
       sourceStateId, assignedWorkflowUserId: workflowUserId, activityId: actorActivityId,
-      selectedAtPresent: true, responseCompletedAndBoundToTask: true });
+      selectedAtPresent: true, responseNaturallyBoundToTask: true,
+      responseBusinessFieldsUntouched: true });
 
     const policyResponse = await requestWithRetry(client, { method: 'GET',
       url: joinUrl(config.baseUrl, `/api/radicacion/estados/${radicationStateId}/politica-terminacion`),
@@ -906,7 +920,8 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
     const successor = queryRows(wfConnection, `SELECT Id_Usuario, Id_Actividad,
         Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta, ESTADO_ACTIVIDA_MODULO_RAD,
         COALESCE(DATE_FORMAT(Fecha_Seleccion,'%Y-%m-%d %H:%i:%s'),''),
-        COALESCE(DATE_FORMAT(Fecha_Fin,'%Y-%m-%d %H:%i:%s'),'')
+        COALESCE(DATE_FORMAT(Fecha_Fin,'%Y-%m-%d %H:%i:%s'),''),
+        ID_FLUJO_TRABAJO, ID_ACTIVIDAD_FLUJO_TRABAJO, ID_USUARIO_WORKFLOW_FLUJO_TRABAJO
       FROM estados_tarea_workflow WHERE id_Estado=${successorStateId}`);
     const radicationAfter = Number(queryRows(daConnection, `SELECT estado
       FROM ra_rad_estados_modulo_radicacion WHERE id_estado_radicado=${radicationStateId}`)[0][0]);
@@ -929,9 +944,41 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
       [destinationWorkflowUserId, destinationActivityId, routeId, 0]);
     assert.equal(successor[0][4] ?? '', '');
     assert.equal(successor[0][5] ?? '', '');
+    assert.deepEqual(successor[0].slice(6, 9).map(Number), [0, 0, 0],
+      'una sucesora sin flujo no debe conservar usuario ni actividad de flujo');
     assert.equal(radicationAfter, 2);
     assert.equal(Number(operationalAssignment[0][0]), 1,
       'la sucesora debe ser una asignación operativa completa para el destinatario');
+
+    const responseAfterRows = queryRows(daConnection, `SELECT ID_RESPUESTA_RADICADO,
+      COALESCE(CAST(id_ruta_wf AS CHAR),''), COALESCE(CAST(id_tarea_wf AS CHAR),''), COALESCE(DATE_FORMAT(FECHA_RESPUETA,'%Y-%m-%d %H:%i:%s'),''),
+      COALESCE(radicado_respuesta,''), COALESCE(CAST(estado_respuesta AS CHAR),''),
+      COALESCE(CAST(id_tipo_doc_respuesta AS CHAR),''),
+      COALESCE(CAST(id_solicitudes_aprobacion_resp AS CHAR),''),
+      COALESCE(DATE_FORMAT(fecha_registro_aprobacion,'%Y-%m-%d %H:%i:%s'),''),
+      COALESCE(medio_envio,'')
+      FROM ra_respuesta_radicado WHERE radicado='${radicado}' LIMIT 2`);
+    assert.deepEqual(responseAfterRows, responseRows,
+      'la terminación gestionada no debe alterar ningún campo de la solicitud de respuesta');
+    const operationalAfter = queryRows(wfConnection, `SELECT COALESCE(estado_tramite,'')
+      FROM \`${operationalTable}\` WHERE INICIO_TAREAS_WORKFLOW_ID_TAREA=${taskId} LIMIT 2`);
+    assert.deepEqual(operationalAfter, operationalBefore,
+      'la terminación no debe fabricar un cambio de estado_tramite operacional');
+
+    const sourceTiming = queryRows(wfConnection, `SELECT Duracion_Inicio_Seleccion,
+        Duracion_Seleccion_Fin, TOTAL_DURACION_ACTIVIDAD,
+        TIMESTAMPDIFF(MINUTE, Fecha_Seleccion, Fecha_Fin),
+        TIMESTAMPDIFF(MINUTE, Fecha_Inicio, Fecha_Fin),
+        TIMESTAMPDIFF(MINUTE, Fecha_Fin, NOW())
+      FROM estados_tarea_workflow WHERE id_Estado=${sourceStateId}`);
+    assert.equal(sourceTiming.length, 1);
+    assert.equal(Number(sourceTiming[0][0]), 0);
+    assert.ok(Math.abs(Number(sourceTiming[0][1]) - Number(sourceTiming[0][3])) <= 1,
+      'duración selección-fin debe corresponder a timestamps locales');
+    assert.ok(Math.abs(Number(sourceTiming[0][2]) - Number(sourceTiming[0][4])) <= 1,
+      'duración total debe corresponder a timestamps locales');
+    assert.ok(Math.abs(Number(sourceTiming[0][5])) <= 2,
+      'FECHA_FIN debe usar la misma convención horaria local de MySQL');
 
     const destinationInbox = await verifyDestinationInboxWhenCredentialIsAvailable(
       config, client, expectedDestination, taskId);
@@ -948,7 +995,8 @@ test('SCRUM-418 E2E real destructiva: asigna y termina el radicado de prueba ind
       successorActivityId: Number(successor[0][1]), successorRouteId: Number(successor[0][2]),
       successorRadicacionActivityState: Number(successor[0][3]),
       operationalAssignmentRows: Number(operationalAssignment[0][0]), destinationInbox, auditId,
-      idempotencyKey, resultRetained: true };
+      idempotencyKey, responseBusinessFieldsUntouched: true,
+      operationalStateUntouched: true, sourceTimingParity: true, resultRetained: true };
     evidence.scenarios.push({ name: 'real-managed-completion-and-operational-assignment',
       status: 'passed', http: 200, taskId, sourceStateId, successorStateId,
       sourceRadicacionActivityState: Number(sourceAfter[0][1]),

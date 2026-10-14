@@ -14,29 +14,29 @@ public sealed class WorkflowManagedResponseEvaluatorTests
     {
         Assert.Equal(
             WorkflowManagedDestinationStatus.Ready,
-            _evaluator.Evaluate(ValidResponse(), new(true, true, false)));
+            _evaluator.Evaluate(ValidResponse(), new(true, true, true, false)));
     }
 
     [Fact]
     public void Evaluate_MissingDateOrConfirmation_IsIncomplete()
     {
         Assert.Equal(WorkflowManagedDestinationStatus.ResponseIncomplete,
-            _evaluator.Evaluate(ValidResponse() with { ResponseDate = null }, new(true, true, false)));
+            _evaluator.Evaluate(ValidResponse() with { ResponseDate = null }, new(true, true, true, false)));
         Assert.Equal(WorkflowManagedDestinationStatus.ResponseIncomplete,
-            _evaluator.Evaluate(ValidResponse() with { ResponseState = 1 }, new(true, true, false)));
+            _evaluator.Evaluate(ValidResponse() with { ResponseState = 1 }, new(true, true, true, false)));
     }
 
     [Fact]
     public void Evaluate_AppliesPersistedRadicadoAndDocumentRequirements()
     {
         Assert.Equal(WorkflowManagedDestinationStatus.ResponseIncomplete,
-            _evaluator.Evaluate(ValidResponse() with { ResponseRadicado = null }, new(true, false, false)));
+            _evaluator.Evaluate(ValidResponse() with { ResponseRadicado = null }, new(true, true, false, false)));
         Assert.Equal(WorkflowManagedDestinationStatus.ResponseIncomplete,
-            _evaluator.Evaluate(ValidResponse() with { ResponseDocumentId = null }, new(false, true, false)));
+            _evaluator.Evaluate(ValidResponse() with { ResponseDocumentId = null }, new(true, false, true, false)));
         Assert.Equal(WorkflowManagedDestinationStatus.Ready,
             _evaluator.Evaluate(
                 ValidResponse() with { ResponseRadicado = null, ResponseDocumentId = null, ResponseCabinet = null },
-                new(false, false, false)));
+                new(true, false, false, false)));
     }
 
     [Fact]
@@ -45,14 +45,31 @@ public sealed class WorkflowManagedResponseEvaluatorTests
         var physical = ValidResponse() with { DeliveryMethod = "FISICO" };
 
         Assert.Equal(WorkflowManagedDestinationStatus.ResponseIncomplete,
-            _evaluator.Evaluate(physical, new(true, true, true)));
+            _evaluator.Evaluate(physical, new(true, true, true, true)));
         Assert.Equal(WorkflowManagedDestinationStatus.Ready,
             _evaluator.Evaluate(physical with
             {
                 ShippingCompany = "Transportadora",
                 ShippingGuide = "GUIA-1",
                 ShippingDate = DateTime.UtcNow
-            }, new(true, true, true)));
+            }, new(true, true, true, true)));
+    }
+
+    [Fact]
+    public void Evaluate_UnownedInitialResponse_PreservesLegacyBypass()
+    {
+        var initial = ValidResponse() with
+        {
+            ResponseDate = null,
+            ResponseRadicado = null,
+            ResponseDocumentId = null,
+            ResponseCabinet = null,
+            DeliveryMethod = null,
+            ResponseState = 0
+        };
+
+        Assert.Equal(WorkflowManagedDestinationStatus.Ready,
+            _evaluator.Evaluate(initial, new(false, true, true, true)));
     }
 
     private static WorkflowManagedResponseRow ValidResponse() => new(

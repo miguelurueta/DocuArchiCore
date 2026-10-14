@@ -21,8 +21,39 @@ public sealed class WorkflowManagedDestinationResolverTests
         Assert.Equal("Ana alert - Gestión", result.DestinationLabel);
         Assert.NotNull(result.SuccessorPlan);
         Assert.Equal(31, result.SuccessorPlan!.WorkflowUserId);
+        Assert.Equal(0, result.SuccessorPlan.FlowId);
+        Assert.Equal(0, result.SuccessorPlan.FlowActivityId);
+        Assert.Equal(0, result.SuccessorPlan.FlowWorkflowUserId);
         Assert.Equal(64, result.Fingerprint.Length);
         repository.Verify(value => value.HasPendingApprovalAsync(23, "RAD", It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ResolveAsync_UnownedInitialResponse_IsReadyWithoutManufacturingAResponse()
+    {
+        var repository = ReadyRepository();
+        repository.Setup(value => value.ResolveResponseAsync(
+                19, "RAD-001", "RAD", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowManagedRepositoryResult<WorkflowManagedResponseRow>(
+                WorkflowManagedRepositoryStatus.Ready,
+                Response() with
+                {
+                    ResponseDate = null,
+                    ResponseRadicado = null,
+                    ResponseDocumentId = null,
+                    ResponseCabinet = null,
+                    DeliveryMethod = null,
+                    ResponseState = 0,
+                    ApprovalDate = null,
+                    ApprovalRequestId = null
+                }));
+
+        var result = await Create(repository.Object).ResolveAsync(
+            Request() with { ManagementUserId = 7 }, CancellationToken.None);
+
+        Assert.True(result.IsReady);
+        repository.Verify(value => value.HasPendingApprovalAsync(
+            It.IsAny<long>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Fact]
@@ -155,7 +186,7 @@ public sealed class WorkflowManagedDestinationResolverTests
     }
 
     private static WorkflowManagedDestinationRequest Request() => new(
-        17, 19, 41, 7, 11, 5, 13, null, null, 29, "RAD", "WF", "managed-v1");
+        17, 19, 41, 30, 11, 5, 13, null, null, 29, "RAD", "WF", "managed-v1");
 
     private static WorkflowManagedDestinationResolution Resolution() => new()
     {

@@ -62,26 +62,24 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
 
 | Repo | Commit |
 | --- | --- |
-| MiApp.Models | `59112a8` |
+| MiApp.Models | `875139e` |
 | MiApp.DTOs | `81c049a` |
-| MiApp.Repository | `c222a45` |
-| MiApp.Services | `b380505` |
+| MiApp.Repository | `c52e8b4` |
+| MiApp.Services | `882b8c2` |
 | DocuArchi.Api | `029829f` |
 
-## E2E real verificado
+## E2E real pendiente de reverificación
 
-- Ejecución UTC: `2026-10-14T12:10:35.151Z`; reverificación post-commit: `2026-10-14T12:20:17.773Z`.
-- Radicado real autorizado y resultado conservado: `2600466700071`.
+- La ejecución histórica sobre `2600466700071` fue invalidada: el runner anterior preparó por SQL
+  la asignación y una respuesta terminada, por lo que no probó el flujo natural de Radicación.
 - Runner reutilizable: `Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js`.
-- Resultado: 2 pruebas aprobadas, 0 fallidas; preview HTTP, commit atómico, destino
-  Carolina/Secretaría General, origen cerrado con marcador legacy `0`, fila operacional, auditoría
-  e idempotencia aprobados; replay sin segunda transición.
+- Estado del runner corregido: contrato no invasivo 2/2; las dos pruebas live permanecen omitidas
+  hasta recibir un radicado nuevo e intacto.
 - Evidencia: `Docs/Workflow/Terminar/Core/SCRUM-418-terminar-tarea-completar-gestion/Evidencias/e2e-real.json`.
 - Limitación: la consulta HTTP autenticada como Carolina requiere
   `E2E_SCRUM418_DESTINATION_PASSWORD`; sin esa credencial el runner valida la bandeja por persistencia
   operacional real y registra explícitamente la comprobación HTTP como no ejecutada.
-- Estado al ejecutar: Repository `c222a45` contiene la normalización; los seis SHAs ejecutados están
-  declarados dentro del artefacto.
+- La evidencia histórica permanece con estado `invalidated`; no habilita publicación.
 
 ## Corrección forense posterior a la E2E
 
@@ -89,10 +87,9 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
   `ESTADO_ACTIVIDA_MODULO_RAD=1` después del cierre; 49 transiciones legacy equivalentes tenían `0`.
 - Corrección: el cierre condicional normaliza el marcador a `0` dentro del mismo `UPDATE`
   transaccional de `FECHA_FIN` y duraciones.
-- Verificación: store 6/6; integración MySQL desechable 6/6; regresión Workflow/Terminar no-SQL
-  Server 331/331; contratos SQL Server 7/7; contrato runner E2E 1/1.
-- Limitación: las dos pruebas que requieren contenedor SQL Server no pudieron ejecutarse porque
-  Docker no está disponible.
+- Verificación posterior a la corrección integral: 57/57 pruebas enfocadas; regresión amplia
+  396 aprobadas y 9 integraciones de contenedor omitidas; contrato runner E2E 2/2.
+- Limitación: falta la ejecución live corregida sobre un radicado nuevo e intacto.
 - Evidencia posterior: el radicado `2600466700071` cerró el estado `2637` con marcador `0`, creó
   `2638` para Workflow `139`/actividad `116`/ruta `9`, dejó Radicación en `2`, auditoría `159` e
   idempotencia `22` en `COMPLETED`. El comparador legacy homogéneo `2500466700035`/tarea `933`

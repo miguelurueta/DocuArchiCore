@@ -34,3 +34,31 @@ The backend MUST normalize `ESTADO_ACTIVIDA_MODULO_RAD` to `0` on the state bein
 #### Scenario: Managed destination closes an active Radicación state
 - **WHEN** an active state with `ESTADO_ACTIVIDA_MODULO_RAD = 1` is completed
 - **THEN** the closed state has `FECHA_FIN` populated and `ESTADO_ACTIVIDA_MODULO_RAD = 0`, matching established legacy records
+
+### Requirement: Legacy-compatible response ownership
+The managed-destination policy MUST require a unique response row linked to the radicado and Workflow task, but MUST require response confirmation and pending-approval validation only when the authenticated management actor owns that response, matching `Auto_terminar_flujo_documental`.
+
+#### Scenario: Radicator sends an untouched incoming radication to its responsible user
+- **WHEN** the authenticated actor is not `ra_respuesta_radicado.ID_REMIT_DEST_INT`
+- **THEN** the backend resolves the destination from that responsible user without populating response date, response radicado, response document, delivery or approval fields
+
+### Requirement: Radication creates the complete Workflow linkage
+After creating the Workflow task, Radication MUST atomically bind both `ra_rad_estados_modulo_radicacion` and the unique `ra_respuesta_radicado` row to the task, including `ID_RUTA_WF`, without manufacturing a completed response.
+
+#### Scenario: Incoming radication creates its initial Workflow task
+- **WHEN** Workflow returns a valid task identifier and route
+- **THEN** the Radicación state stores the task, the response row stores route and task, and its response-business fields remain in their initial values
+
+### Requirement: Legacy-compatible Workflow state metadata
+Workflow persistence MUST use the database's established local wall-clock convention and MUST keep flow-specific identifiers at zero when no flow exists.
+
+#### Scenario: Managed destination without a flow
+- **WHEN** a directly assigned task is completed with `ID_FLUJO_TRABAJO = 0`
+- **THEN** timestamps and durations are comparable with legacy rows and the successor has all flow-specific identifiers set to zero
+
+### Requirement: Non-invasive live E2E
+The retained-radicado E2E MUST consume a radicado produced through the application and MUST NOT update business tables to make policy preconditions pass.
+
+#### Scenario: Live managed-destination execution
+- **WHEN** the E2E receives an authorized untouched radicado
+- **THEN** it verifies the natural response/task/route linkage, calls preview and completion APIs, and proves that response-business fields were unchanged

@@ -5,7 +5,13 @@
   "executedAtUtc": "2026-10-14T12:10:35.151Z",
   "verifiedAtUtc": "2026-10-14T12:20:17.773Z",
   "baseUrl": "http://localhost:5023",
-  "status": "passed",
+  "status": "invalidated",
+  "invalidation": {
+    "date": "2026-10-14",
+    "reason": "El runner preparó por SQL la asignación Workflow y fabricó campos de respuesta; la comparación con 2600466700072 demostró falta de paridad productiva.",
+    "acceptanceEvidence": false,
+    "replacementRequired": "Nuevo radicado intacto creado por la aplicación y ejecutado sin DML preparatorio."
+  },
   "environment": {
     "transport": "http-kestrel",
     "database": "mysql-real-radicado",

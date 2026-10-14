@@ -14,11 +14,11 @@ Resultado: 184 aprobadas, 0 fallidas, 0 omitidas.
 
 Ruta del agente E2E: `Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js`.
 
-Comando: definir `RUN_SCRUM418_REAL_RADICADO_E2E=1`, `FeatureFlags__RADICACION_TERMINATION_POLICY=true`, `E2E_BASE_URL=http://localhost:5023`, `E2E_SCRUM418_RADICADO=2600466700071` y ejecutar `npm.cmd --prefix Tools/e2e-agent run e2e:scrum418`.
+Comando: definir `RUN_SCRUM418_REAL_RADICADO_E2E=1`, `FeatureFlags__RADICACION_TERMINATION_POLICY=true`, `E2E_BASE_URL=http://localhost:5023`, `E2E_SCRUM418_RADICADO=<RADICADO_NUEVO_INTACTO>` y ejecutar `npm.cmd --prefix Tools/e2e-agent run e2e:scrum418`.
 
-Escenario/datos: tarea `1009`, respuesta `727`, responsable interno `136`; preview, commit, replay y persistencia MySQL real.
-
-Resultado posterior a la corrección: 2 aprobadas, 0 fallidas y 1 omitida por diseño; origen `2637` cerrado con `ESTADO_ACTIVIDA_MODULO_RAD=0`, sucesora `2638`, Workflow `139`, actividad `116`, grupo `63`, Radicación `2`, auditoría `159`, idempotencia `COMPLETED` y una asignación operacional.
+La ejecución `2600466700071` fue invalidada: preparó por SQL la asignación y una respuesta ficticia,
+por lo que no prueba el flujo productivo. El artefacto se conserva únicamente como evidencia forense.
+La E2E válida está pendiente de un radicado nuevo e intacto.
 
 Evidencia: `Evidencias/e2e-real.json` y `01-Evidencia-Y-Operacion.md`.
 
@@ -40,11 +40,11 @@ Validación ejecutada después de la corrección:
 - Contrato del runner E2E: 1 aprobado; demuestra que marcador `1` hace fallar la evidencia.
 - Integración SQL Server y smoke: no ejecutables porque Docker no está disponible.
 
-La ejecución real posterior sobre `2600466700071` demuestra la nueva invariante. La comprobación
-independiente la contrastó con el caso legacy homogéneo `2500466700035`: ambos conservan origen
-cerrado en `0`, sucesor activo para Workflow `139`, grupo `63`, actividad `116`, ruta `9` y fila
-operacional `estado_modulo_radicado=1`. `2600466700067` se descartó como comparador porque usa la
-variante operacional `0`.
+La comparación integral vigente usa el radicado legacy funcional `2600466700072`. Esta reveló y
+motivó las correcciones de vínculo ruta/tarea, propiedad de respuesta, hora local, duración inicial
+y metadatos sin flujo. La regresión corregida aprobó 396 casos, con 0 fallos y 9 omisiones de
+integraciones que requieren contenedor. El contrato del runner aprobó 2 casos y omitió las 2
+ejecuciones live por no haberse suministrado un nuevo radicado.
 
 ## Pruebas no ejecutadas y motivo
 

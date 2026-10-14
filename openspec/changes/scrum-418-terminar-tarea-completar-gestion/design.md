@@ -43,6 +43,29 @@ dentro de la misma actualización transaccional que establece `FECHA_FIN` y las 
 sucesora continúa naciendo activa con marcador `0`. La prueba transaccional parte deliberadamente
 de un origen con valor `1` y valida tanto commit a `0` como conservación del valor ante rollback.
 
+### Corrección forense de paridad integral — 2026-10-14
+
+La comparación campo a campo entre el E2E `2600466700071` y el radicado legacy funcional
+`2600466700072` invalida la evidencia viva anterior y precisa la regla de respuesta:
+
+- `Auto_terminar_flujo_documental` exige confirmación y aprobaciones solamente cuando el actor
+  autenticado es propietario de la respuesta. El radicador que envía el trámite a su responsable
+  no convierte la solicitud de respuesta en una respuesta elaborada.
+- Radicación debe enlazar naturalmente la fila única de `ra_respuesta_radicado` con
+  `ID_RUTA_WF` e `ID_TAREA_WF` después de crear la tarea. Los demás campos de respuesta conservan
+  sus valores iniciales.
+- La tarea inicial asignada directamente debe persistir `FECHA_SELECCION` y
+  `Duracion_Inicio_Seleccion = 0`, como el escritor legacy.
+- La persistencia Workflow usa hora local compatible con las tablas históricas. Guardar UTC en
+  columnas legacy sin zona produjo un desfase de 300 minutos.
+- Cuando `ID_FLUJO_TRABAJO = 0`, la sucesora mantiene también en cero actividad y usuario de flujo.
+- Una E2E viva no puede ejecutar `UPDATE` sobre estado Workflow ni sobre la respuesta para fabricar
+  precondiciones. Debe fallar si el radicado no llegó listo por las APIs de Radicación/Workflow.
+
+Por ello `2600466700071` queda catalogado como evidencia contaminada y no puede habilitar publish.
+La próxima evidencia debe usar un radicado nuevo e intacto y demostrar invariancia completa de
+los campos de respuesta antes/después de la terminación.
+
 ## Problem Statement
 
 Prompt 14 — Completar Enviar a gestión sin conector ROL ESPERADO Actúa como arquitecto y desarrollador backend senior .NET 10 especializado en Workflow, Radicación, Dapper, concurrencia, criptografía aplicada, idempotencia y transacciones atómicas. Implementa la capacidad WorkflowManagedDestination con cambios focales, preservando estrictamente la terminación manual por conectores que ya está probada. Antes de modificar código: Inspecciona completamente el servicio de preparación y terminación actual. Confirma las rutas físicas y el estado de los repositorios satélite. Revisa las pruebas vigentes de transición manual, idempotencia, concurrencia, atomicidad, auditoría, eventos y notificaciones. Contrasta en sólo lectura las reglas funcionales del legado indicadas aquí. Comprueba que la corrección del contrato canónico de tokenVersion esté aplicada o intégrala sin crear un segundo tipo de token de concurrencia. No reescribas el motor completo ni conviertas la rama manual en una implementación nueva. DECISIONES FUNCIONALES CERRADAS Las siguientes decisiones son obligatorias y no deben reinterpretarse durante la implementación: Enviar a gestión es una terminación Workflow iniciada por una persona y confirmada explícitamente; no es una transición automática silenciosa. No requiere ni utiliza conector Ruta o Flujo. No se debe crear un conector ficticio, oculto, sintético o exclusivo para cada destinatario gestionado. El backend calcula usuario Workflow, grupo y actividad destino desde persistencia confiable. La respuesta es obligatoria. Debe existir una única respuesta relacionada con el radicado/tarea, estar completa y confirmada. No puede haber solicitudes de aprobación pendientes para esa respuesta. El frontend no envía usuario, grupo, actividad, ruta, plantilla, respuesta ni destino como datos autoritativos. Preview y confirmación usan el mismo resolvedor funcional. Al confirmar, el backend vuelve a consultar y validar todo. El token de preview es opaco, autenticado, temporal y no sustituye autorización, concurrencia ni revalidación. La rama manual con idConector conserva exactamente su comportamiento. La transición gestionada es Normal : cierra el estado activo, crea una sucesora dirigida al destino calculado y actualiza el estado de Radicación de 0 a 2 en la misma transacción atómica. La fuente autoritativa del responsable interno en el modelo moderno es Remit_Dest_Interno_id_Remit_Dest_Int ; no se debe interpretar Destinatario_Externo_id_Dest_Ext como usuario de Gestión porque el registro moderno guarda allí el remitente/tercero externo. La relación autoritativa con Workflow es remit_dest_interno.Relacion_Workflow -> usuario_workflow.idU_suario . No utilizar usuario_workflow.Relacion_Gestion para elegir el destinatario de esta operación. CONTEXTO ACTUAL El contrato HTTP ya permite dos formas mutuamente excluyentes: Manual
