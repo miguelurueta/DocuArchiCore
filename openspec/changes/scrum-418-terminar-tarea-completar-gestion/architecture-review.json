@@ -4,12 +4,12 @@
   "issueKey": "SCRUM-418",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-14T18:18:47.8054040Z",
+  "reviewedAtUtc": "2026-10-14T18:49:05.2383861Z",
   "reviewedBy": "Codex",
-  "commitSha": "eb633c104914a10a7480aa1ed9c102c1175e8214",
+  "commitSha": "bb5192665fcdf0048326aebfcda9f397edbcf938",
   "status": "passed",
   "reviewedRepositories": {
-    "DocuArchiCore": "eb633c104914a10a7480aa1ed9c102c1175e8214",
+    "DocuArchiCore": "bb5192665fcdf0048326aebfcda9f397edbcf938",
     "MiApp.Models": "a508d9d34826f7ec07b9344c55b19d59ed033f5f",
     "MiApp.DTOs": "81c049ab2b8e6f4fe478cc005e9bb654d9b39aa8",
     "MiApp.Repository": "2bbc6c1a63edf0c9c608b108a2d792d7fb6b3128",
@@ -31,7 +31,7 @@
     "openSpecStrict": "passed",
     "docsReview": "passed",
     "focusedRegression": "66 focused tests passed after the legacy-open-record compatibility patch; broader regression passed 396 with 9 container integrations skipped",
-    "realE2E": "passed: untouched radicado 2600466700073 completed through HTTP, assigned successor 2642 to Carolina Cruz, preserved response business fields and replayed without duplication",
+    "realE2E": "passed: radicado 2600466700073 has 15/15 registration invariants, response 729 bound to route 9/task 1011, successor 2642 assigned to Carolina Cruz, unchanged response business fields, and deterministic replay evidence (4 passed, 0 failed, 1 skipped)",
     "notExecuted": "destination inbox HTTP check requires an unavailable Carolina credential; exact operational assignment was verified in MySQL; 9 container integrations require unavailable fixtures or Docker"
   }
 }

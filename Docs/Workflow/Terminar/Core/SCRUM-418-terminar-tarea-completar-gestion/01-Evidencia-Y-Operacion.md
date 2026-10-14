@@ -33,7 +33,7 @@ Los builds se ejecutaron en orden `MiApp.Models`, `MiApp.DTOs`, `MiApp.Repositor
 0. Hubo warnings preexistentes y `NU1900` al consultar vulnerabilidades sin acceso a NuGet, sin
 errores de compilación.
 
-Commits ejecutados por la E2E real: Core `eb633c10`, Models `a508d9d`, DTOs `81c049a`, Repository
+Commits ejecutados por la reverificación E2E final: Core `bb519266`, Models `a508d9d`, DTOs `81c049a`, Repository
 `2bbc6c1`, Services `2a348d3` y API `029829f`.
 
 Inventario E2E:
@@ -68,7 +68,7 @@ transacción completó exclusivamente `ID_RUTA_WF=9`, `ID_TAREA_WF=1011` y la se
 la fecha de inicio. Todos los campos funcionales de la respuesta `729` permanecieron sin cambio.
 
 La evidencia vigente está en `Evidencias/e2e-real.json` con estado `passed`, los SHAs exactos y el
-resultado retenido. La ejecución posterior desde los commits registrados confirmó 3 pruebas
+resultado retenido. La ejecución final desde los commits registrados confirmó 4 pruebas
 aprobadas, 0 fallidas y 1 omitida (bandeja HTTP de destino sin credencial).
 
 La auditoría posterior detectó que la respuesta `729` había quedado nuevamente sin vínculo técnico.

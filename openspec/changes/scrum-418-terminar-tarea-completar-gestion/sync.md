@@ -62,6 +62,7 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
 
 | Repo | Commit |
 | --- | --- |
+| DocuArchiCore | `bb519266` |
 | MiApp.Models | `a508d9d` |
 | MiApp.DTOs | `81c049a` |
 | MiApp.Repository | `2bbc6c1` |
