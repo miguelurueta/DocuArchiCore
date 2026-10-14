@@ -62,7 +62,7 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
 
 | Repo | Commit |
 | --- | --- |
-| DocuArchiCore | `bb519266` |
+| DocuArchiCore | `323409fd` |
 | MiApp.Models | `a508d9d` |
 | MiApp.DTOs | `81c049a` |
 | MiApp.Repository | `2bbc6c1` |
@@ -82,6 +82,12 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
   operacional real y registra explícitamente la comprobación HTTP como no ejecutada.
 - La evidencia vigente permanece con estado `passed`, contiene los SHAs ejecutados y demuestra
   cierre, asignación a Carolina Cruz, auditoría, idempotencia y replay sin duplicados.
+- Verificación adicional: `2600466700075` aprobó 4/4 escenarios ejecutados, cerró `2643`, creó
+  `2644` para Workflow `139`/actividad `116`, completó respuesta `730` con ruta `9`/tarea `1012` y
+  no creó duplicados en el replay. La auditoría independiente está en
+  `Evidencias/e2e-real-2600466700075.json`.
+- La forma legacy observada antes del cierre identifica una brecha de despliegue, no de código: el
+  escritor corregido es `c52e8b4`, contenido en el SHA Repository verificado `2bbc6c1`.
 
 ## Corrección forense posterior a la E2E
 

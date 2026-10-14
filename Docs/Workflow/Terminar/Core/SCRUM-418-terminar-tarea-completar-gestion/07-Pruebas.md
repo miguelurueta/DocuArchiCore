@@ -25,6 +25,19 @@ idempotente aprobó 4 casos, 0 fallos y 1 omisión, y la matriz SQL aprobó 15/1
 
 Evidencia: `Evidencias/e2e-real.json` y `01-Evidencia-Y-Operacion.md`.
 
+Una segunda ejecución destructiva reutilizó exactamente el mismo runner con
+`E2E_BASE_URL=http://localhost:5022` y `E2E_SCRUM418_RADICADO=2600466700075`. Resultado: 4
+aprobadas, 0 fallidas y 1 omitida. La auditoría posterior, independiente del runner, confirmó
+Radicación `2`, respuesta única `730` enlazada a ruta `9`/tarea `1012`, exactamente dos estados
+Workflow con una sola sucesora activa `2644` para Carolina (`139`), una asignación operativa, una
+idempotencia `COMPLETED` y una auditoría gestionada sin conector. Evidencia trazable:
+`Evidencias/e2e-real-2600466700075.json`.
+
+La precondición de `0075` aún tenía forma histórica. El código corrector del escritor de Radicación
+sí está en `MiApp.Repository` (`c52e8b4`, incluido en `2bbc6c1`); por tanto, la causa es que el alta
+se hizo desde una instancia no desplegada con la rama SCRUM-418. La compatibilidad de cierre cubrió
+el registro sin migración ni alteración de campos funcionales.
+
 ### Corrección forense posterior
 
 La comparación con 49 transiciones legacy equivalentes detectó que la ejecución anterior dejó

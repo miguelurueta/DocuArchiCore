@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "issueKey": "SCRUM-418",
+  "runId": "scrum418-real-2600466700075-1792005407138",
+  "executedAtUtc": "2026-10-14T19:16:47.138Z",
+  "baseUrl": "http://localhost:5022",
+  "status": "passed",
+  "environment": {
+    "transport": "http-kestrel",
+    "database": "mysql-real-radicado",
+    "cleanup": "not-applicable-result-retained"
+  },
+  "implementationShas": {
+    "DocuArchiCore": "323409fdea625e4d74a8aa8d34067119c33d11ac",
+    "MiApp.Models": "a508d9d34826f7ec07b9344c55b19d59ed033f5f",
+    "MiApp.DTOs": "81c049ab2b8e6f4fe478cc005e9bb654d9b39aa8",
+    "MiApp.Repository": "2bbc6c1a63edf0c9c608b108a2d792d7fb6b3128",
+    "MiApp.Services": "2a348d34e48aae923c9b931bafedb71fb3970d92",
+    "DocuArchi.Api": "029829ffc9311193627e901e3561c4d06efc5d68"
+  },
+  "target": {
+    "radicado": "2600466700075",
+    "radicationStateId": 249,
+    "taskId": 1012,
+    "sourceStateId": 2643,
+    "responseId": 730,
+    "routeId": 9,
+    "routeName": "CONTABILIDADCCV",
+    "operationalTable": "dat_adic_tarCONTABILIDADCCV",
+    "managementUserId": 141,
+    "workflowUserId": 137,
+    "destinationInternalResponsibleId": 136,
+    "destinationWorkflowUserId": 139,
+    "destinationGroupId": 63,
+    "destinationActivityId": 116
+  },
+  "before": {
+    "radicationState": 0,
+    "sourceStateId": 2643,
+    "sourceAssignedUserRaw": "137",
+    "sourceSelectedAt": "",
+    "sourceRadicacionActivityState": 1,
+    "response": {
+      "responseId": 730,
+      "routeId": "",
+      "taskId": "",
+      "responseAt": "",
+      "responseRadicado": "",
+      "state": "0",
+      "documentTypeId": "1",
+      "approvalRequestId": "",
+      "approvalAt": "",
+      "deliveryMethod": ""
+    }
+  },
+  "scenarios": [
+    {
+      "name": "real-natural-radication-prerequisites",
+      "status": "passed",
+      "assignedWorkflowUserId": 137,
+      "activityId": 91,
+      "selectedAtPresent": false,
+      "responseNaturallyBoundToTask": false,
+      "legacyCompatibilityRequired": true,
+      "responseBusinessFieldsUntouched": true
+    },
+    {
+      "name": "real-managed-preview",
+      "status": "passed",
+      "http": 200,
+      "tokenVersion": 2643,
+      "destinationLabelPresent": true
+    },
+    {
+      "name": "real-managed-completion-and-operational-assignment",
+      "status": "passed",
+      "http": 200,
+      "successorStateId": 2644,
+      "sourceRadicacionActivityState": 0,
+      "radicationStateAfter": 2,
+      "destinationWorkflowUserId": 139,
+      "destinationGroupId": 63,
+      "destinationActivityId": 116,
+      "operationalAssignmentRows": 1
+    },
+    {
+      "name": "real-committed-replay",
+      "status": "passed",
+      "http": 200,
+      "metaStatus": "replayed",
+      "additionalWorkflowStates": 0
+    }
+  ],
+  "after": {
+    "radicationState": 2,
+    "sourceStateClosed": true,
+    "sourceRadicacionActivityState": 0,
+    "successorStateId": 2644,
+    "successorWorkflowUserId": 139,
+    "successorActivityId": 116,
+    "successorRouteId": 9,
+    "successorRadicacionActivityState": 0,
+    "operationalAssignmentRows": 1,
+    "auditId": 161,
+    "idempotencyKey": "scrum418-real-2600466700075-v1",
+    "idempotencyState": "COMPLETED",
+    "responseBusinessFieldsUntouched": true,
+    "legacyCompatibilityApplied": true,
+    "responseWorkflowBindingComplete": true,
+    "resultRetained": true,
+    "destinationInbox": {
+      "status": "not-executed",
+      "rows": null,
+      "reason": "E2E_SCRUM418_DESTINATION_PASSWORD no fue suministrada; la asignación operativa se valida en MySQL."
+    }
+  },
+  "independentPostRunAudit": {
+    "executedAtLocal": "2026-10-14",
+    "radicationRows": 1,
+    "radicationState": 2,
+    "responseRows": 1,
+    "responseWorkflowBinding": { "routeId": 9, "taskId": 1012 },
+    "responseBusinessFieldsUntouched": true,
+    "workflowStates": 2,
+    "activeWorkflowStates": 1,
+    "sourceClosedAndNormalized": true,
+    "successorMatchesDestination": true,
+    "operationalRows": 1,
+    "completedIdempotencyRows": 1,
+    "managedAuditRows": 1,
+    "destinationCatalogRows": 1,
+    "comparison": "La forma final coincide con 2600466700072 y 2600466700073."
+  },
+  "retention": {
+    "cleanupPerformed": false,
+    "reason": "El usuario autorizó conservar el radicado de prueba asignado y terminado."
+  }
+}

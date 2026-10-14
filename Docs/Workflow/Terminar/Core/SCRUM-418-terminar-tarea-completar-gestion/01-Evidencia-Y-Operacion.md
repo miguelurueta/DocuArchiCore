@@ -77,6 +77,21 @@ radicado, responsable, estado final, tarea, estados Workflow, auditoría e idemp
 final es `ID_RUTA_WF=9`/`ID_TAREA_WF=1011`, sin modificar campos funcionales. La matriz posterior
 aprobó 15/15 invariantes y el runner real reutilizado aprobó 4, falló 0 y omitió 1.
 
+Como verificación final adicional se consumió el radicado de prueba `2600466700075` mediante el
+mismo runner, contra Kestrel real en `http://localhost:5022` y MySQL real. Aprobó 4 pruebas, falló 0
+y omitió 1. Cerró el origen `2643`, creó la sucesora `2644` para Carolina Cruz (Workflow `139`,
+grupo `63`, actividad `116`, ruta `9`), dejó una sola asignación operativa y confirmó replay sin
+duplicados. La respuesta `730` terminó enlazada a ruta `9`/tarea `1012` con sus campos funcionales
+intactos. Una consulta SQL independiente verificó unicidad de Radicación, respuesta, estado activo,
+asignación, auditoría e idempotencia. El artefacto completo está en
+`Evidencias/e2e-real-2600466700075.json`; `Evidencias/e2e-real.json` conserva la trazabilidad del
+caso `0073` y su reparación condicionada.
+
+El registro `0075` nació aún sin selección ni enlaces técnicos porque la instancia que ejecutó el
+alta no tenía desplegado el escritor corregido. La rama sí contiene la corrección en Repository
+`c52e8b4` (incluida en `2bbc6c1`), de modo que el pendiente es desplegar la secuencia multi-repo; el
+adaptador de cierre ya protege registros históricos sin una migración masiva.
+
 ## Key ring y despliegue
 
 El preview usa Data Protection, propósito versionado y TTL de cinco minutos. La configuración falla
