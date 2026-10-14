@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-418-terminar-tarea-completar-gestion",
+  "issueKey": "SCRUM-418",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-14T11:29:54.6816634Z",
+  "reviewedBy": "Codex",
+  "commitSha": "b0df4a78a6545fc4145ac07210f692c5030d8803",
+  "status": "passed",
+  "reviewedRepositories": {
+    "DocuArchiCore": "b0df4a78a6545fc4145ac07210f692c5030d8803",
+    "MiApp.Models": "59112a8adf7c42c3c392099f5ca2eb05a8e3a2d6",
+    "MiApp.DTOs": "81c049ab2b8e6f4fe478cc005e9bb654d9b39aa8",
+    "MiApp.Repository": "60982cf9916212a43cc98861e7836c8650cfad88",
+    "MiApp.Services": "b380505afef9ee9d0c18ec36b53ce319e191ed1d",
+    "DocuArchi.Api": "029829ffc9311193627e901e3561c4d06efc5d68"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "blocking": false,
+      "code": "DESTINATION_HTTP_INBOX_CREDENTIAL_NOT_AVAILABLE",
+      "message": "La validación HTTP autenticada como carolina.cruz requiere una credencial operativa no almacenada.",
+      "mitigation": "El E2E exige la asignación operacional MySQL exacta; si se suministra E2E_SCRUM418_DESTINATION_PASSWORD también exige una fila en la bandeja HTTP autenticada."
+    }
+  ],
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/Workflow/Terminar/Core/SCRUM-418-terminar-tarea-completar-gestion/Evidencias/e2e-real.json",
+  "verification": {
+    "openSpecStrict": "passed",
+    "docsReview": "passed",
+    "focusedRegression": "184 passed, 0 failed, 0 skipped",
+    "realE2E": "1 passed, 0 failed; radicado 2600466700070 retained"
+  }
+}
