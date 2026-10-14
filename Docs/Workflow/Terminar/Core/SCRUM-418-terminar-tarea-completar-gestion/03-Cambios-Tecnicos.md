@@ -1,31 +1,33 @@
-# Cambios técnicos
+# Cambios técnicos y persistencia
 
-| Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
-|---|---|---|---|---|---|---|
-| DocuArchi.Api | `Controllers/*/Terminar`, `Infrastructure/DependencyInjection` | Controller y DI | Mantener endpoints y componer la modalidad gestionada | claims, route, body, flag | `AppResponses<T>` | HTTP/composición |
-| MiApp.DTOs | `DTOs/*/Terminar` | DTO | Exponer preview token y tokenVersion sin IDs destino | política resuelta | JSON público | contrato |
-| MiApp.Models | `Models/Workflow/Terminar` | Models | Tipar resolución, fingerprint y plan | estado confiable | modelos internos | dominio |
-| MiApp.Services | `Service/*/Terminar` | Service | Resolver, emitir/revalidar preview y orquestar commit | actor, tarea, token | resultado tipado | aplicación |
-| MiApp.Repository | `Repositorio/Workflow/Terminar` | Repository | Leer respuesta/destino y persistir UoW | IDs confiables | cardinalidad/modelos | persistencia |
-| MiApp.Repository | `Repositorio/Radicador/Tramite` | Repository/builder | Conservar semántica física legacy al radicar | DTO semántico | columnas/parámetros | compatibilidad |
-| DocuArchiCore | `tests`, `Tools/e2e-agent`, `Docs`, `openspec` | Tests/documentación | Verificar y trazar el cambio | solución compuesta | evidencia | calidad |
+## Arquitectura implementada
 
-## Controller y contrato
+El controller sólo vincula HTTP y claims. La capa Services clasifica la política, resuelve el destino y compone un plan confiable. Repository ejecuta lecturas con cardinalidad máxima dos y concentra todas las mutaciones en una única `WorkflowTransitionScope`. Models y DTOs separan los datos internos de los datos aceptados desde el cliente.
 
-Los controllers existentes conservan ruta, autenticación y `AppResponses<T>`; no acceden a Repository. Los errores se traducen mediante catálogos/factories sanitizados con `Code`, `UserMessage` y `requestId`.
+La ruta gestionada sigue `Cliente → Controller → Service de política → Gateway → Resolver gestionado → Repository` para el preview y `Cliente → Controller → PreparationResolver → CompleteWorkflowTaskService → Repository/UoW → respuesta` para la confirmación.
 
-## Service y modelos
+## Fuente autoritativa del destino
 
-`WorkflowManagedDestinationResolver` centraliza autorización, radicado, respuesta, aprobaciones y destino. `WorkflowTerminationPreparationResolver` valida token/fingerprint y produce el plan; `CompleteWorkflowTaskService` mantiene separadas las ramas ManualConnector y ManagedDestination.
+`WorkflowManagedDestinationRepository.ResolveResponseAsync` obtiene por radicado un máximo de dos respuestas; el resolver exige cardinalidad uno y valida que los vínculos de tarea/ruta, cuando existen, coincidan. `WorkflowManagedDestinationResolver` toma `WorkflowManagedResponseRow.InternalResponsibleId`, originado en `ra_respuesta_radicado.ID_REMIT_DEST_INT`, y lo resuelve a Workflow mediante `remit_dest_interno.Relacion_Workflow`, `usuario_workflow`, grupo y actividad compatibles con la ruta. Las columnas físicas históricamente cruzadas de la plantilla de Radicación no se usan para decidir el destino.
 
-## Repository y persistencia
+## Mutaciones de UC-02
 
-`WorkflowManagedDestinationRepository` usa consultas parametrizadas y `Limit=2`. Las tablas relevantes son `ra_respuesta_radicado`, `remit_dest_interno`, `usuario_workflow`, `grupos_workflow` y `listado_actividades_workflow`. No usa `Remit_Dest_Interno_id_Remit_Dest_Int` ni `Destinatario_Externo_id_Dest_Ext` como fuente del destino gestionado.
+| Orden | Tabla | Operación | Componente | Condición |
+|---:|---|---|---|---|
+| 1 | `workflow_terminaciones_idempotencia` | `INSERT` reservado o lectura bloqueada | `DapperCrudWorkflowIdempotencyStore.TryReserveAsync` / `WorkflowIdempotencyRepository` | Clave e intención nuevas |
+| 2 | `estados_tarea_workflow` | `UPDATE` | `DapperCrudWorkflowTaskTransitionStore.CloseAsync` | Estado activo, token y tarea coinciden; normaliza `ESTADO_ACTIVIDA_MODULO_RAD=0` |
+| 3 | `estados_tarea_workflow` | `INSERT` | `DapperCrudWorkflowSuccessorTaskStore.InsertActiveStateAsync` | Plan destino válido y exactamente un usuario/grupo |
+| 4 | `ra_rad_estados_modulo_radicacion` | `UPDATE` | `DapperCrudWorkflowRadicacionTransitionStore.UpdateAsync` | Fila única ligada a tarea, estado esperado `0`; cambia a `2` |
+| 5 | `ra_respuesta_radicado` | `UPDATE` condicional | mismo store | Sólo si `BindLegacyResponse`; completa ruta/tarea técnica ausente, sin cambiar respuesta funcional |
+| 6 | `wf_log_workflow` | `INSERT` | `DapperCrudWorkflowTerminationAuditStore.InsertAsync` | Auditoría `ManagedDestination`, conector nulo |
+| 7 | `workflow_terminaciones_idempotencia` | `UPDATE` completado | `DapperCrudWorkflowIdempotencyStore.CompleteAsync` | Reserva propia; persiste resultado canónico |
 
-## DTO, DI y observabilidad
+No hay `DELETE`. Para `ManagedDestination`, `connector` es nulo y el bloque que crea `workflow_event_outbox` no se ejecuta. Cualquier cardinalidad o fila afectada distinta de la esperada provoca rollback.
 
-El DTO omite IDs autoritativos. Las interfaces se registran por extension methods con lifetime scoped; el token service usa opciones validadas. Los logs registran fase, código y requestId, nunca token protegido, SQL ni credenciales.
+## Alta inicial relacionada
 
-## Pruebas
+El flujo existente de Radicación crea `INICIO_TAREAS_WORKFLOW`, la tabla dinámica `DAT_ADIC_TAR{NombreRuta}`, `ESTADOS_TAREA_WORKFLOW` y actualiza `ra_rad_estados_modulo_radicacion`/`ra_respuesta_radicado`. SCRUM-418 corrigió el adaptador físico de la plantilla, conservando el DTO semántico público. Esta documentación no presenta ese alta como parte de la transacción de terminación.
 
-184 pruebas de regresión corregida y un E2E MySQL/Kestrel real aprobado. Detalle en `07-Pruebas.md` y `01-Evidencia-Y-Operacion.md`.
+## Inyección y seguridad
+
+Las interfaces se registran con lifetime scoped. El token usa ASP.NET Data Protection, propósito versionado y TTL configurado; `SharedKeyRingConfirmed` es un gate. Los alias proceden de claims y los identificadores dinámicos de catálogos persistidos pasan por allowlist. No se registran token, fingerprint completo, SQL ni cadenas de conexión.

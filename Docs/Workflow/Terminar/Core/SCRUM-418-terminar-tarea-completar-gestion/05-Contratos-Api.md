@@ -1,27 +1,38 @@
 # Contratos API
 
-Se documentan Autenticacion, Claims, Request, Response, Codigos HTTP, Codigos Funcionales, Compatibilidad y Sanitizacion.
+## GET política
 
-## Preview
+| Campo | Contrato |
+|---|---|
+| Verbo y ruta | `GET /api/radicacion/estados/{idEstadoRadicado:long}/politica-terminacion` |
+| Acción | `RadicationCompletionPolicyController.GetPolicy(long, CancellationToken)` |
+| Autorización | `[Authorize]`; claims `defaulalias`, `usuarioid`; `defaulaliaswf` requerido efectivamente para modos Workflow |
+| Entrada | Route `idEstadoRadicado`, entero positivo; sin body |
+| Salida | `AppResponses<RadicationCompletionPolicyDto>` |
+| HTTP declarado | 200, 400, 401, 403, 404, 409, 500, 503 |
+| Efecto | Sólo lectura; no cambia tarea, Radicación, respuesta ni auditoría |
 
-- Método HTTP y ruta: `GET /api/radicacion/estados/{idEstadoRadicado}/politica-terminacion`.
-- Controller/acción: `RadicationCompletionPolicyController`.
-- Autenticación: Bearer; claims de usuario, Workflow y alias de bases.
-- Feature flag: `RADICACION_TERMINATION_POLICY`.
-- Request: parámetro route `idEstadoRadicado`.
-- Response: `AppResponses<RadicationCompletionPolicyDto>` con `mode`, `policyVersion`, `taskId`, `tokenVersion`, `managedDestinationPreview.destinationLabel`, `previewToken` y URI canónica.
+En modo gestionado, `workflow` contiene `taskId`, `tokenVersion` y `managedDestinationPreview { destinationLabel, previewToken }`; `nextAction.commandUri` apunta al POST canónico. No expone IDs destino, respuesta, plantilla ni alias.
 
-## Confirmación
+## POST confirmación
 
-- Método HTTP y ruta: `POST /api/workflow/tareas/{idTarea}/terminaciones`.
-- Controller/acción: `WorkflowTaskTerminationsController`.
-- Autenticación y claims: Bearer, usuario Gestión/Workflow y alias confiables.
-- Headers: `Idempotency-Key` y `Content-Type: application/json`.
-- Request: `{ tokenVersion, policyVersion, managedDestinationPreviewToken }`; no acepta IDs destino.
-- Response success: `AppResponses<CompleteWorkflowTaskResultDto>`, HTTP 200; replay incluye `meta.status=replayed`.
-- Códigos HTTP: 400 validación/token, 401/403 autenticación/autorización, 404 ausente, 409 concurrencia/idempotencia, 500 infraestructura.
-- Códigos funcionales: catálogos `WORKFLOW_*` y `RADICATION_*`, con `UserMessage`.
+| Campo | Contrato |
+|---|---|
+| Verbo y ruta | `POST /api/workflow/tareas/{idTarea:long}/terminaciones` |
+| Acción | `WorkflowTaskTerminationsController.CompleteAsync(long, CompleteWorkflowTaskRequestDto, string?, CancellationToken)` |
+| Autorización | `[Authorize]`; claims `IdUsuarioWorkflow` y `emp`; Services usa además claims de alias/identidad |
+| Headers | `Idempotency-Key` obligatorio; `Content-Type: application/json` |
+| Entrada gestionada | `{ tokenVersion, policyVersion, managedDestinationPreviewToken }`; `idConector` debe estar ausente |
+| Entrada manual | `{ tokenVersion, idConector }`; política y token gestionado deben estar ausentes |
+| Salida | `AppResponses<CompleteWorkflowTaskResponseDto>` |
+| HTTP declarado | 200, 400, 401, 403, 404, 409, 422, 500, 503 |
 
-## Compatibilidad y sanitización
+`CompleteWorkflowTaskResponseDto` contiene `idTareaCerrada`, `idTareaSucesora`, `radicacionActualizada`, `modoConsistencia`, `idAuditoria`, `idEstadoCreado`, `tipo` y `notificacion`. En modo gestionado la notificación queda `NotRequested`; la estructura permanece por compatibilidad del endpoint compartido.
 
-La modalidad ManualConnector conserva request/response. Los errores incluyen `requestId` y no exponen SQL, rutas, stack trace, tokens, passwords, headers Authorization ni connection strings.
+## Validaciones y sanitización
+
+- `[JsonUnmappedMemberHandling.Disallow]` rechaza propiedades desconocidas en el request.
+- `tokenVersion > 0` y exactamente una forma de selección son obligatorios.
+- El payload hash incluye únicamente las cuatro propiedades normalizadas del request; la clave se toma exclusivamente del header.
+- La etiqueta del preview es informativa; el POST no confía en ella ni la recibe.
+- Los errores públicos contienen código, mensaje seguro y `requestId`; no contienen SQL, stack trace, token, Authorization ni connection string.

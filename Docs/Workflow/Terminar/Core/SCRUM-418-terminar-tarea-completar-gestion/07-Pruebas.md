@@ -66,3 +66,23 @@ la suite focal final aprobó 66 casos y la ejecución live de `2600466700073` qu
 ## Pruebas no ejecutadas y motivo
 
 La consulta HTTP autenticada como `carolina.cruz` no se ejecutó porque su contraseña no está almacenada. Con `E2E_SCRUM418_DESTINATION_PASSWORD` el runner la exige; la cobertura alternativa obligatoria valida estado, usuario, actividad y fila operacional directamente en MySQL.
+
+## Contrato automático de documentación
+
+Archivo: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/Scrum418DocumentationContractTests.cs`.
+
+Inventario explícito: `Diagramas/diagram-contract.json`. El inventario enumera los cuatro diagramas y once documentos obligatorios; por tanto, un archivo ausente falla aunque no sea descubierto por búsqueda. Para cada referencia `[CODE]`, la prueba comprueba el archivo fuente, carga el tipo desde el ensamblado compilado y resuelve por reflexión el propietario, nombre, parámetros, nulabilidad, retorno y sobrecarga exacta. También comprueba propiedades DTO. Sólo los símbolos declarados `[EXTERNAL]` o `[CONCEPT]` se excluyen de resolución C#.
+
+Comando ejecutado contra los worktrees fijados de SCRUM-418:
+
+```powershell
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj `
+  --configuration Release `
+  -p:SatelliteRoot=D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\.tmp\opsxj\scrum-418 `
+  --filter FullyQualifiedName~Scrum418DocumentationContractTests `
+  --verbosity minimal
+```
+
+Resultado del 2026-10-14: **3 aprobadas, 0 fallidas, 0 omitidas**. La restauración/compilación emitió warnings preexistentes de nulabilidad, paquetes y vulnerabilidades; no produjo errores. El filtro se agregó al paso `Validate documentation diagrams against compiled code` de `.github/workflows/reusable-multirepo-backend-build.yml`.
+
+Esta prueba demuestra existencia, estructura Mermaid soportada y correspondencia estructural con metadatos compilados. Por sí sola no demuestra la fidelidad conductual completa de los diagramas ni que estén representados todos los casos de uso; esa conclusión requiere revisión arquitectónica y las pruebas funcionales/E2E descritas arriba.

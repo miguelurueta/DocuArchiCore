@@ -1,51 +1,26 @@
-# Funciones relevantes
+# Funciones y firmas relevantes
 
-Cada ficha documenta Ruta, Firma, Responsabilidad, Parametros, Retorno, Errores, Dependencias, Observabilidad y Pruebas.
+Las firmas siguientes fueron contrastadas con los ensamblados de los commits fijados en `sync.md`; el contrato automático las valida por reflexión y distingue sobrecargas.
 
-## `WorkflowManagedDestinationResolver.ResolveAsync`
+| Repositorio | Clase/interfaz | Firma exacta | Retorno | Responsabilidad |
+|---|---|---|---|---|
+| `DocuArchi.Api` | `RadicationCompletionPolicyController` | `GetPolicy(long idEstadoRadicado, CancellationToken cancellationToken)` | `Task<ActionResult<AppResponses<RadicationCompletionPolicyDto>>>` | Vincular GET, flag y claims |
+| `MiApp.Services` | `RadicationCompletionPolicyService` | `GetAsync(long idEstadoRadicado, int idUsuarioGestion, string defaultDbAlias, string? defaultWorkflowAlias, string requestId, CancellationToken cancellationToken)` | `Task<AppResponses<RadicationCompletionPolicyDto>>` | Cargar registro, validar propietario y clasificar modo |
+| `MiApp.Services` | `WorkflowTerminationPolicyGateway` | `ResolveAsync(WorkflowTerminationPolicyRequest request, CancellationToken cancellationToken)` | `Task<WorkflowTerminationPolicyResolution>` | Autorizar tarea/radicado y dirigir al modo gestionado/manual |
+| `MiApp.Services` | `WorkflowManagedDestinationPolicyResolver` | `ResolveAsync(WorkflowTerminationPolicyRequest request, WorkflowPreviewIdentity identity, WorkflowPreviewTaskRow task, CancellationToken cancellationToken)` | `Task<WorkflowTerminationPolicyResolution>` | Resolver destino y emitir preview protegido |
+| `MiApp.Services` | `WorkflowManagedDestinationResolver` | `ResolveAsync(WorkflowManagedDestinationRequest request, CancellationToken cancellationToken)` | `Task<WorkflowManagedDestinationResolution>` | Recalcular respuesta, requisitos, aprobación, destino y fingerprint |
+| `MiApp.Repository` | `WorkflowManagedDestinationRepository` | `ResolveRadicacionAsync(long radicacionStateId, long workflowTaskId, int templateId, string radicacionAlias, CancellationToken cancellationToken)` | `Task<WorkflowManagedRepositoryResult<WorkflowManagedRadicacionRow>>` | Resolver radicado único en estado 0 |
+| `MiApp.Repository` | `WorkflowManagedDestinationRepository` | `ResolveResponseAsync(long workflowTaskId, string radicado, string radicacionAlias, CancellationToken cancellationToken)` | `Task<WorkflowManagedRepositoryResult<WorkflowManagedResponseRow>>` | Resolver respuesta única y responsable autoritativo |
+| `MiApp.Repository` | `WorkflowManagedDestinationRepository` | `HasPendingApprovalAsync(long responseId, string radicacionAlias, CancellationToken cancellationToken)` | `Task<bool>` | Detectar aprobación pendiente cuando el actor posee la respuesta |
+| `MiApp.Repository` | `WorkflowManagedDestinationRepository` | `ResolveDestinationAsync(int internalResponsibleId, int routeId, string radicacionAlias, string workflowAlias, CancellationToken cancellationToken)` | `Task<WorkflowManagedRepositoryResult<WorkflowManagedDestinationRow>>` | Traducir responsable Gestión a destino Workflow |
+| `MiApp.Services` | `ManagedDestinationPreviewTokenService` | `Issue(WorkflowManagedDestinationResolution resolution)` | `string` | Proteger snapshot con expiración |
+| `MiApp.Services` | `ManagedDestinationPreviewTokenService` | `Validate(string token)` | `ManagedDestinationPreviewTokenValidation` | Desproteger y validar esquema/expiración |
+| `DocuArchi.Api` | `WorkflowTaskTerminationsController` | `CompleteAsync(long idTarea, CompleteWorkflowTaskRequestDto request, string? idempotencyKey, CancellationToken cancellationToken)` | `Task<ActionResult<AppResponses<CompleteWorkflowTaskResponseDto>>>` | Vincular POST, claims, hash e idempotencia |
+| `MiApp.Services` | `WorkflowTerminationPreparationResolver` | `ResolveAsync(CompleteWorkflowTaskCommand command, CancellationToken cancellationToken)` | `Task<TrustedWorkflowTerminationPreparation>` | Revalidar token/fingerprint y construir plan sólo con datos confiables |
+| `MiApp.Services` | `CompleteWorkflowTaskService` | `CompleteAsync(CompleteWorkflowTaskCommand command, CancellationToken cancellationToken)` | `Task<CompleteWorkflowTaskServiceResult>` | Replay o commit atómico |
+| `MiApp.Repository` | `WorkflowTaskTransitionRepository` | `CloseAsync(WorkflowTaskLockResult lockedTask, WorkflowTransitionScope scope, CancellationToken cancellationToken)` | `Task<WorkflowTaskCloseResolution>` | Cerrar estado bloqueado |
+| `MiApp.Repository` | `WorkflowSuccessorTaskRepository` | `CreateAsync(long workflowTaskId, TrustedWorkflowSuccessorInstruction instruction, WorkflowTransitionScope scope, CancellationToken cancellationToken)` | `Task<long>` | Crear sucesora activa |
+| `MiApp.Repository` | `WorkflowRadicacionTransitionRepository` | `UpdateIfRequiredAsync(WorkflowAtomicTopology topology, TrustedRadicacionStateTransition transition, WorkflowTransitionScope scope, CancellationToken cancellationToken)` | `Task<WorkflowRadicacionUpdateResolution>` | Aplicar transición de Radicación y vínculo legacy condicionado |
+| `MiApp.Repository` | `WorkflowTerminationAuditRepository` | `CreateAsync(TrustedWorkflowTerminationAudit audit, WorkflowTransitionScope scope, CancellationToken cancellationToken)` | `Task<long>` | Persistir auditoría |
 
-- Ruta: `MiApp.Services/Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs`.
-- Firma: `Task<WorkflowManagedDestinationResolution> ResolveAsync(WorkflowManagedDestinationContext, CancellationToken)`.
-- Responsabilidad: calcular la resolución completa desde persistencia confiable.
-- Parámetros: contexto autenticado/tarea y cancelación.
-- Retorno: estado tipado Ready o fallo funcional.
-- Errores: respuesta ausente/ambigua/incompleta, aprobación pendiente o destino inválido.
-- Dependencias: repository, evaluador y fingerprint.
-- Observabilidad: fase/código sin PII innecesaria.
-- Pruebas: `WorkflowManagedDestinationResolverTests`.
-
-## `WorkflowManagedDestinationRepository.ResolveDestinationAsync`
-
-- Ruta: `MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs`.
-- Firma: `Task<WorkflowManagedRepositoryResult<WorkflowManagedDestinationRow>> ResolveDestinationAsync(int internalResponsibleId, int routeId, CancellationToken)`.
-- Responsabilidad: resolver la cadena Gestión→Workflow con cardinalidad exacta.
-- Parámetros: responsable interno validado, ruta y cancelación.
-- Retorno: destino Missing/Ambiguous/Ready.
-- Errores: IDs no positivos, usuario inactivo o ruta incompatible.
-- Dependencias: `DapperCrudEngine`, `QueryOptions` y alias confiables.
-- Observabilidad: no registra SQL ni datos de conexión.
-- Pruebas: `WorkflowManagedDestinationRepositoryTests`.
-
-## `WorkflowTerminationPreparationResolver.ResolveAsync`
-
-- Ruta: `MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs`.
-- Firma: `Task<TrustedWorkflowTerminationPreparation> ResolveAsync(...)`.
-- Responsabilidad: discriminar modalidad, validar preview y construir plan server-side.
-- Parámetros: tarea, actor, request, idempotencia y cancelación.
-- Retorno: preparación confiable.
-- Errores: token inválido/vencido o fingerprint cambiado.
-- Dependencias: token service, resolvedores y repositories de preparación.
-- Observabilidad: códigos funcionales sanitizados.
-- Pruebas: `WorkflowTerminationPreparationResolverTests`.
-
-## `RegistroPlantillaBuilder.Build`
-
-- Ruta: `MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs`.
-- Firma: `RegistroPlantillaBuildResult Build(...)`.
-- Responsabilidad: construir columnas/parámetros respetando nombres físicos legacy.
-- Parámetros: plantilla y valores semánticos de radicación.
-- Retorno: columnas y parámetros Dapper.
-- Errores: configuración/campos inválidos.
-- Dependencias: metadata de plantilla.
-- Observabilidad: excepción contextual sin secretos.
-- Pruebas: `RegistrarRadicacionEntranteRepositoryTransactionTests` y `ValidaDimensionCamposServiceTests`.
+Los errores funcionales se expresan mediante `WorkflowManagedDestinationStatus`, `WorkflowTerminationPreparationStatus` y `CompleteWorkflowTaskServiceStatus`; una excepción inesperada se sanitiza antes de salir por HTTP.
