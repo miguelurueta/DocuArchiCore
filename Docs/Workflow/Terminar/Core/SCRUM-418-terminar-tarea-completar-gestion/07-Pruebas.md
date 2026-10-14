@@ -41,8 +41,10 @@ Validación ejecutada después de la corrección:
 - Integración SQL Server y smoke: no ejecutables porque Docker no está disponible.
 
 La ejecución real posterior sobre `2600466700071` demuestra la nueva invariante. La comprobación
-independiente la contrastó con el caso legacy equivalente `2600466700067`: ambos conservan origen
-cerrado en `0` y sucesor activo para Workflow `139`, actividad `116` y ruta `9`.
+independiente la contrastó con el caso legacy homogéneo `2500466700035`: ambos conservan origen
+cerrado en `0`, sucesor activo para Workflow `139`, grupo `63`, actividad `116`, ruta `9` y fila
+operacional `estado_modulo_radicado=1`. `2600466700067` se descartó como comparador porque usa la
+variante operacional `0`.
 
 ## Pruebas no ejecutadas y motivo
 

@@ -95,4 +95,6 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
   Docker no está disponible.
 - Evidencia posterior: el radicado `2600466700071` cerró el estado `2637` con marcador `0`, creó
   `2638` para Workflow `139`/actividad `116`/ruta `9`, dejó Radicación en `2`, auditoría `159` e
-  idempotencia `22` en `COMPLETED`. El comparador legacy `2600466700067` presenta la misma forma.
+  idempotencia `22` en `COMPLETED`. El comparador legacy homogéneo `2500466700035`/tarea `933`
+  presenta la misma forma, incluida la fila operacional en `1`; `2600466700067` usa otra variante
+  operacional y no se toma como comparador integral.

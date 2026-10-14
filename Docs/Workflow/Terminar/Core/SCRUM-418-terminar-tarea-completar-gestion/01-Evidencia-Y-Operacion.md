@@ -71,9 +71,17 @@ ruta `9`, también con marcador `0`; y una fila de asignación operacional en
 `managed_destination` con conector nulo y la idempotencia `22`, clave
 `scrum418-real-2600466700071-v1`, quedó `COMPLETED`. El replay respondió `replayed` sin crear estados.
 
-La auditoría independiente comparó esta forma con el caso legacy `2600466700067`/tarea `988`: origen
-`2607` cerrado en `0` y sucesor `2608` activo para Workflow `139`, actividad `116`, ruta `9` y marcador
-`0`. Por tanto, la nueva transición reproduce la semántica histórica sin migrar registros productivos.
+La auditoría independiente comparó esta forma con el caso legacy homogéneo
+`2500466700035`/tarea `933`: origen `2449` cerrado en `0`, sucesor `2450` activo para Workflow `139`,
+grupo `63`, actividad `116`, ruta `9`, marcador `0` y fila operacional
+`estado_modulo_radicado=1`. Radicación también está en `2`, con usuario `27` y plantilla `67`. El
+radicado `2600466700067` fue descartado como comparador completo porque su fila operacional usa la
+variante `0`. Por tanto, la nueva transición reproduce la semántica histórica aplicable sin migrar
+registros productivos.
+
+El comparador legacy no conserva fila en `ra_respuesta_radicado`; esa tabla no se utilizó para inferir
+paridad histórica. En `0071` sí se comprobó la respuesta `727` porque es una precondición explícita del
+nuevo flujo, no porque deba existir retrospectivamente en todos los casos antiguos.
 
 La visibilidad de bandeja queda demostrada en persistencia por la asignación operacional exacta a
 Workflow `139`/actividad `116`. La consulta HTTP autenticada como `carolina.cruz` es una comprobación
