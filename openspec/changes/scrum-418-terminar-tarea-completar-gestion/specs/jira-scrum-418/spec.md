@@ -13,3 +13,17 @@ Backend update requests MUST follow repository, architecture and testing constra
 #### Scenario: Missing implementation constraints
 - **WHEN** proposal/design/tasks are reviewed
 - **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch, Code/UserMessage/requestId error contract, sanitization and test requirements
+
+### Requirement: Legacy-compatible managed destination
+The backend MUST resolve the managed destination from the unique applicable response's `ID_REMIT_DEST_INT`, validate its `remit_dest_interno.Relacion_Workflow`, and MUST NOT infer it from the two historically ambiguous template columns.
+
+#### Scenario: Colliding identifiers in a legacy radication
+- **WHEN** the template columns contain identifiers that exist in both internal and external catalogs
+- **THEN** the response-bound internal responsible determines the Workflow user, group and activity
+
+### Requirement: Legacy-compatible radication persistence
+The radication writer MUST preserve the production physical layout while keeping the public DTO semantic: internal destination in `Destinatario_Externo_id_Dest_Ext` and external sender in `Remit_Dest_Interno_id_Remit_Dest_Int`.
+
+#### Scenario: New incoming radication
+- **WHEN** the frontend supplies an external sender and an internal destination
+- **THEN** the backend persists both according to the established physical legacy layout without changing the HTTP contract

@@ -10,6 +10,29 @@
 - openspec/context/OPSXJ_BACKEND_RULES.md
 - Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
 
+## Corrección forense autoritativa — 2026-10-14
+
+Esta decisión reemplaza cualquier afirmación posterior del prompt original que trate
+`Remit_Dest_Interno_id_Remit_Dest_Int` como responsable interno moderno o que prohíba la
+semántica física legacy.
+
+- Producción conserva el contrato histórico: `Destinatario_Externo_id_Dest_Ext` contiene el
+  responsable interno y `Remit_Dest_Interno_id_Remit_Dest_Int` contiene el remitente externo.
+- El DTO HTTP no cambia: `request.Destinatario` sigue siendo interno y `request.Remitente` externo;
+  el backend adapta esos valores al esquema físico existente.
+- No se migrará el histórico y las dos columnas de plantilla no se usarán como discriminador.
+- Para SCRUM-418, la fuente autoritativa es `ra_respuesta_radicado.ID_REMIT_DEST_INT` de la
+  respuesta única ya validada por `ID_TAREA_WF + RADICADO`.
+- La cadena termina en `remit_dest_interno.Relacion_Workflow -> usuario_workflow.idU_suario`,
+  usuario activo, grupo y actividad compatibles con la ruta.
+- `usuario_workflow.Relacion_Gestion` no determina el destino.
+
+La decisión está respaldada por el escritor y reasignador legacy y por la inspección de 630 filas:
+629 responsables existentes, 628 coincidencias de área y una anomalía técnica sin radicado. El caso
+real `2600466700069` resuelve `ID_REMIT_DEST_INT=136`, `carolina.cruz`, Workflow `139`, grupo `63` y
+actividad `116`, aun cuando las columnas ambiguas de `RAD_GESTION` contienen el identificador `258`
+que colisiona con un usuario interno distinto.
+
 ## Problem Statement
 
 Prompt 14 — Completar Enviar a gestión sin conector ROL ESPERADO Actúa como arquitecto y desarrollador backend senior .NET 10 especializado en Workflow, Radicación, Dapper, concurrencia, criptografía aplicada, idempotencia y transacciones atómicas. Implementa la capacidad WorkflowManagedDestination con cambios focales, preservando estrictamente la terminación manual por conectores que ya está probada. Antes de modificar código: Inspecciona completamente el servicio de preparación y terminación actual. Confirma las rutas físicas y el estado de los repositorios satélite. Revisa las pruebas vigentes de transición manual, idempotencia, concurrencia, atomicidad, auditoría, eventos y notificaciones. Contrasta en sólo lectura las reglas funcionales del legado indicadas aquí. Comprueba que la corrección del contrato canónico de tokenVersion esté aplicada o intégrala sin crear un segundo tipo de token de concurrencia. No reescribas el motor completo ni conviertas la rama manual en una implementación nueva. DECISIONES FUNCIONALES CERRADAS Las siguientes decisiones son obligatorias y no deben reinterpretarse durante la implementación: Enviar a gestión es una terminación Workflow iniciada por una persona y confirmada explícitamente; no es una transición automática silenciosa. No requiere ni utiliza conector Ruta o Flujo. No se debe crear un conector ficticio, oculto, sintético o exclusivo para cada destinatario gestionado. El backend calcula usuario Workflow, grupo y actividad destino desde persistencia confiable. La respuesta es obligatoria. Debe existir una única respuesta relacionada con el radicado/tarea, estar completa y confirmada. No puede haber solicitudes de aprobación pendientes para esa respuesta. El frontend no envía usuario, grupo, actividad, ruta, plantilla, respuesta ni destino como datos autoritativos. Preview y confirmación usan el mismo resolvedor funcional. Al confirmar, el backend vuelve a consultar y validar todo. El token de preview es opaco, autenticado, temporal y no sustituye autorización, concurrencia ni revalidación. La rama manual con idConector conserva exactamente su comportamiento. La transición gestionada es Normal : cierra el estado activo, crea una sucesora dirigida al destino calculado y actualiza el estado de Radicación de 0 a 2 en la misma transacción atómica. La fuente autoritativa del responsable interno en el modelo moderno es Remit_Dest_Interno_id_Remit_Dest_Int ; no se debe interpretar Destinatario_Externo_id_Dest_Ext como usuario de Gestión porque el registro moderno guarda allí el remitente/tercero externo. La relación autoritativa con Workflow es remit_dest_interno.Relacion_Workflow -> usuario_workflow.idU_suario . No utilizar usuario_workflow.Relacion_Gestion para elegir el destinatario de esta operación. CONTEXTO ACTUAL El contrato HTTP ya permite dos formas mutuamente excluyentes: Manual

@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-418`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | DI y configuración del preview gestionado | done | pending | pending | ready |
+| DocuArchiCore | yes | implementation_required | tests, documentación y orquestación central | done | [#692](https://github.com/miguelurueta/DocuArchiCore/pull/692) | pending | ready |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
-| MiApp.Services | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | <definir alcance> | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | contrato público gestionado y tokenVersion canónico | done | pending | pending | ready |
+| MiApp.Services | yes | implementation_required | resolución, token, preparación, replay y ejecución | done | pending | pending | ready |
+| MiApp.Repository | yes | implementation_required | lecturas autoritativas, transición y auditoría | done | pending | pending | ready |
+| MiApp.Models | yes | implementation_required | modelos internos tipados de destino y token | done | pending | pending | ready |
 
 ## Operating Rule
 
@@ -52,8 +52,32 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
 
 | Repo | Branch | Base | Worktree |
 | --- | --- | --- | --- |
-| DocuArchi.Api | `scrum-418-terminar-tarea-completar-gestion` | `544572d3cf2ffea7467fe6845e61b9eedf70af06` | `DocuArchiCore/.tmp/opsxj/scrum-418/api` |
-| MiApp.DTOs | `scrum-418-terminar-tarea-completar-gestion` | `4ac9701255f65d2c13b3055454a7e55bd573dc89` | `DocuArchiCore/.tmp/opsxj/scrum-418/dtos` |
-| MiApp.Models | `scrum-418-terminar-tarea-completar-gestion` | `f6965d06f43a2a2cec6e18767d52306846c203a2` | `DocuArchiCore/.tmp/opsxj/scrum-418/models` |
-| MiApp.Repository | `scrum-418-terminar-tarea-completar-gestion` | `e7ec0613d8e3c2c81bc372f25f5fe115a1cc42bb` | `DocuArchiCore/.tmp/opsxj/scrum-418/repository` |
-| MiApp.Services | `scrum-418-terminar-tarea-completar-gestion` | `4f8794f2d79a1186c78b143a4fc03c5a02d1afa4` | `DocuArchiCore/.tmp/opsxj/scrum-418/services` |
+| DocuArchi.Api | `scrum-418-terminar-tarea-completar-gestion` | `544572d3cf2ffea7467fe6845e61b9eedf70af06` | `DocuArchiCore/.tmp/opsxj/scrum-418/DocuArchi.Api` |
+| MiApp.DTOs | `scrum-418-terminar-tarea-completar-gestion` | `4ac9701255f65d2c13b3055454a7e55bd573dc89` | `DocuArchiCore/.tmp/opsxj/scrum-418/MiApp.DTOs` |
+| MiApp.Models | `scrum-418-terminar-tarea-completar-gestion` | `f6965d06f43a2a2cec6e18767d52306846c203a2` | `DocuArchiCore/.tmp/opsxj/scrum-418/MiApp.Models` |
+| MiApp.Repository | `scrum-418-terminar-tarea-completar-gestion` | `e7ec0613d8e3c2c81bc372f25f5fe115a1cc42bb` | `DocuArchiCore/.tmp/opsxj/scrum-418/MiApp.Repository` |
+| MiApp.Services | `scrum-418-terminar-tarea-completar-gestion` | `4f8794f2d79a1186c78b143a4fc03c5a02d1afa4` | `DocuArchiCore/.tmp/opsxj/scrum-418/MiApp.Services` |
+
+## Verified implementation commits
+
+| Repo | Commit |
+| --- | --- |
+| MiApp.Models | `59112a8` |
+| MiApp.DTOs | `81c049a` |
+| MiApp.Repository | `60982cf` |
+| MiApp.Services | `b380505` |
+| DocuArchi.Api | `029829f` |
+
+## E2E real verificado
+
+- Fecha UTC de verificación final: `2026-10-14T11:23:28.258Z`.
+- Radicado real autorizado y resultado conservado: `2600466700070`.
+- Runner reutilizable: `Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js`.
+- Resultado: preview HTTP, commit atómico, destino Carolina/Secretaría General, fila operacional,
+  auditoría e idempotencia aprobados; replay sin segunda transición.
+- Evidencia: `Docs/Workflow/Terminar/Core/SCRUM-418-terminar-tarea-completar-gestion/Evidencias/e2e-real.json`.
+- Limitación: la consulta HTTP autenticada como Carolina requiere
+  `E2E_SCRUM418_DESTINATION_PASSWORD`; sin esa credencial el runner valida la bandeja por persistencia
+  operacional real y registra explícitamente la comprobación HTTP como no ejecutada.
+- Estado al ejecutar: Models, DTOs y API limpios sobre los commits indicados; Core, Repository y Services
+  incluían cambios de trabajo SCRUM-418 aún no confirmados, declarados también dentro del artefacto.

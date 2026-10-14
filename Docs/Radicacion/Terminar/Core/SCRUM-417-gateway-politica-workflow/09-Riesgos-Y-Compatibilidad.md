@@ -14,6 +14,12 @@ Repository sólo cambia la forma CLR de la fila read-only para compatibilidad de
 - La E2E SCRUM-417 usa un fixture técnico desechable cuando no existe una fila natural; el riesgo se
   limita con IDs nuevos, snapshots, cleanup obligatorio en `finally` y verificación de ausencia.
 - Las ocho integraciones omitidas siguen condicionadas a contenedores; no se declaran ejecutadas.
+- El preview usa ASP.NET Core Data Protection. En múltiples instancias todas deben montar el mismo
+  key ring y conservar propósito/versión. La modalidad falla cerrado si
+  `SharedKeyRingConfirmed=false` o si el TTL queda fuera de 30 segundos a 15 minutos.
+- Operaciones debe verificar que la ruta persistente configurada sea realmente compartida antes de
+  escalar a varios hosts. Perder o aislar claves invalida previews pendientes, no transiciones ya
+  confirmadas.
 
 ## Rollback
 

@@ -44,7 +44,7 @@ public sealed class RadicationCompletionPolicyTests
     }
 
     [Fact]
-    public void AddRadicacionTerminar_RegistraGatewayRealYFallbackGestionado()
+    public void AddRadicacionTerminar_RegistraGatewayYResolvedorGestionadoReales()
     {
         var services = new ServiceCollection();
         var configuration = new ConfigurationBuilder().Build();
@@ -57,7 +57,7 @@ public sealed class RadicationCompletionPolicyTests
             && descriptor.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services, descriptor =>
             descriptor.ServiceType == typeof(IWorkflowManagedDestinationPolicyResolver)
-            && descriptor.ImplementationType == typeof(UnavailableWorkflowManagedDestinationPolicyResolver)
+            && descriptor.ImplementationType == typeof(WorkflowManagedDestinationPolicyResolver)
             && descriptor.Lifetime == ServiceLifetime.Scoped);
         Assert.DoesNotContain(services, descriptor =>
             descriptor.ServiceType == typeof(IWorkflowTerminationPolicyGateway)
@@ -74,7 +74,9 @@ public sealed class RadicationCompletionPolicyTests
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["DbEngine"] = engine,
-                ["EmailDispatch:EnableDispatchService"] = "false"
+                ["EmailDispatch:EnableDispatchService"] = "false",
+                ["WorkflowTermination:ManagedDestinationPreviewToken:TimeToLive"] = "00:05:00",
+                ["WorkflowTermination:ManagedDestinationPreviewToken:SharedKeyRingConfirmed"] = "true"
             })
             .Build();
         services.AddLogging();
@@ -234,6 +236,7 @@ public sealed class RadicationCompletionPolicyTests
             {
                 Success = true,
                 TaskId = "123",
+                TokenVersion = 900,
                 TransitionsPreviewUri = "/api/workflow/tareas/123/transiciones"
             });
 
@@ -241,10 +244,12 @@ public sealed class RadicationCompletionPolicyTests
 
         Assert.True(result.success);
         Assert.Equal("WorkflowConnectorSelection", result.data.Mode);
+        Assert.Equal(900, result.data.Workflow?.TokenVersion);
         Assert.Equal("/api/workflow/tareas/123/transiciones", result.data.Workflow?.TransitionsPreviewUri);
         Assert.Null(result.data.NextAction);
         Assert.NotNull(trustedRequest);
         Assert.Equal(99, trustedRequest.IdEstadoRadicado);
+        Assert.Equal(0, trustedRequest.EstadoRadicacion);
         Assert.Equal(100, trustedRequest.IdPlantilla);
         Assert.Equal(9, trustedRequest.IdTipoDocEntrante);
         Assert.Equal(10, trustedRequest.IdUsuarioGestion);
@@ -284,6 +289,84 @@ public sealed class RadicationCompletionPolicyTests
         Assert.False(result.success);
         Assert.Contains(RadicationCompletionPolicyErrorCatalog.ManagedDestinationUnavailable, result.message);
         Assert.Null(result.data);
+    }
+
+    [Fact]
+    public async Task GetAsync_DestinoGestionado_PropagaContratoEjecutableCompleto()
+    {
+        var service = BuildService(
+            new RadicationCompletionPolicyRecord
+            {
+                IdEstadoRadicado = 99,
+                IdUsuarioRadicador = 55,
+                IdPlantilla = 100,
+                IdTipoDocEntrante = 9,
+                IdPlantillaTipoDocEntrante = 100,
+                Estado = 0,
+                IdTareaWorkflow = 123,
+                UtilTipoModuloEnvio = 2,
+                RequiereRespuesta = 1
+            },
+            out _,
+            out var workflow);
+        workflow
+            .Setup(g => g.ResolveAsync(It.IsAny<WorkflowTerminationPolicyRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTerminationPolicyResolution
+            {
+                Success = true,
+                TaskId = "123",
+                TokenVersion = 900,
+                PolicyVersion = "managed-v7",
+                DestinationLabel = "Gestión documental",
+                PreviewToken = "opaque-preview",
+                CommandUri = "/api/workflow/tareas/123/terminar"
+            });
+
+        var result = await service.GetAsync(
+            99, 10, "DA", "WF", "req-managed-ok", CancellationToken.None);
+
+        Assert.True(result.success);
+        Assert.Equal("managed-v7", result.data.PolicyVersion);
+        Assert.Equal(900, result.data.Workflow!.TokenVersion);
+        Assert.Equal("opaque-preview", result.data.Workflow.ManagedDestinationPreview!.PreviewToken);
+        Assert.Equal("/api/workflow/tareas/123/terminar", result.data.NextAction!.CommandUri);
+    }
+
+    [Fact]
+    public async Task GetAsync_PreviewTokenInvalid_SanitizesRequestIdAndPreservesTypedError()
+    {
+        var service = BuildService(
+            new RadicationCompletionPolicyRecord
+            {
+                IdEstadoRadicado = 99,
+                IdUsuarioRadicador = 55,
+                IdPlantilla = 100,
+                IdTipoDocEntrante = 9,
+                IdPlantillaTipoDocEntrante = 100,
+                Estado = 0,
+                IdTareaWorkflow = 123,
+                UtilTipoModuloEnvio = 2,
+                RequiereRespuesta = 1
+            },
+            out _,
+            out var workflow);
+        workflow
+            .Setup(g => g.ResolveAsync(It.IsAny<WorkflowTerminationPolicyRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTerminationPolicyResolution
+            {
+                Success = false,
+                ErrorCode = RadicationCompletionPolicyErrorCatalog.PreviewTokenInvalid
+            });
+
+        var result = await service.GetAsync(
+            99, 10, "DA", "WF", "password=secret;Server=private", CancellationToken.None);
+
+        Assert.False(result.success);
+        var error = Assert.IsType<AppError>(Assert.Single(result.errors!));
+        Assert.Equal(RadicationCompletionPolicyErrorCatalog.PreviewTokenInvalid, error.Code);
+        Assert.Matches("^[a-f0-9]{32}$", result.meta!.RequestId!);
+        Assert.DoesNotContain("secret", result.message, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("server", result.message, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]

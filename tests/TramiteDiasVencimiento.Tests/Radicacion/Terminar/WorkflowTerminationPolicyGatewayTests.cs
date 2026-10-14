@@ -128,6 +128,7 @@ public sealed class WorkflowTerminationPolicyGatewayTests
 
         Assert.True(result.Success);
         Assert.Equal("501", result.TaskId);
+        Assert.Equal(900, result.TokenVersion);
         Assert.Equal("/api/workflow/tareas/501/transiciones", result.TransitionsPreviewUri);
         Assert.Null(result.CommandUri);
         fixture.Managed.VerifyNoOtherCalls();

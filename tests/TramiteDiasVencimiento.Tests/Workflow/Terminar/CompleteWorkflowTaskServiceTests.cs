@@ -308,6 +308,61 @@ public sealed class CompleteWorkflowTaskServiceTests
     }
 
     [Fact]
+    public async Task CompleteAsync_ReplaysManagedResultBeforeExpiredPreviewIsValidated()
+    {
+        var canonical = new CompleteWorkflowTaskResult(
+            501, 779, true, WorkflowTransitionConsistencyMode.AtomicRequired, 113);
+        var harness = CreateReadyHarness(
+            status: WorkflowTerminationPreparationStatus.PreviewTokenInvalid,
+            replayWorkflowAlias: "WF");
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReplayAsync(
+                It.Is<WorkflowIdempotencyKey>(key =>
+                    key.Operation == WorkflowTransitionOperation.Normal),
+                It.IsAny<WorkflowPayloadHash>(), It.IsAny<WorkflowTransitionScope>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(
+                WorkflowIdempotencyResolution.Replay, 42, canonical));
+
+        var result = await harness.Service.CompleteAsync(
+            CreateManagedCommand() with { ManagedDestinationPreviewToken = "expired-preview" },
+            CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Replayed, result.Status);
+        Assert.Equal(779, result.Result!.SuccessorTaskId);
+        Assert.True(result.Result.RadicacionUpdated);
+        harness.Preparation.VerifyNoOtherCalls();
+        harness.Tasks.VerifyNoOtherCalls();
+        harness.Successor.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task CompleteAsync_CommittedReplayWithDifferentPayloadConflictsBeforePreviewValidation()
+    {
+        var harness = CreateReadyHarness(
+            status: WorkflowTerminationPreparationStatus.PreviewTokenInvalid,
+            replayWorkflowAlias: "WF");
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReplayAsync(
+                It.Is<WorkflowIdempotencyKey>(key =>
+                    key.Operation == WorkflowTransitionOperation.Normal),
+                It.IsAny<WorkflowPayloadHash>(), It.IsAny<WorkflowTransitionScope>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(
+                WorkflowIdempotencyResolution.Conflict, 42, null));
+
+        var result = await harness.Service.CompleteAsync(
+            CreateManagedCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.IdempotencyConflict, result.Status);
+        harness.Preparation.VerifyNoOtherCalls();
+        harness.Tasks.VerifyNoOtherCalls();
+        harness.Successor.VerifyNoOtherCalls();
+    }
+
+    [Fact]
     public async Task CompleteAsync_ReplayWithPendingEmail_UsesCommittedTaskAndStateIdentity()
     {
         var canonical = CompleteWorkflowTaskResult.Final(
@@ -871,6 +926,137 @@ public sealed class CompleteWorkflowTaskServiceTests
         harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
     }
 
+    [Fact]
+    public async Task CompleteAsync_ManagedDestination_CommitsWithoutConnectorRulesEventsOrNotification()
+    {
+        var harness = CreateReadyHarness(
+            preparationOverride: CreateManagedPreparation(),
+            topologyResult: new WorkflowTopologyGateResult(
+                true, WorkflowTopologyFailure.None, CreateManagedTopology()));
+        harness.Session.Setup(value => value.CommitAsync(It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        harness.Idempotency.Setup(value => value.ReserveAsync(
+                It.IsAny<WorkflowIdempotencyKey>(), It.IsAny<WorkflowPayloadHash>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Proceed, 41, null));
+        harness.Tasks.Setup(value => value.LockActiveAsync(
+                501, 901, It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowTaskLockResult(WorkflowTaskLockResolution.Acquired, CreateActiveTask()));
+        harness.Tasks.Setup(value => value.CloseAsync(
+                It.IsAny<WorkflowTaskLockResult>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(WorkflowTaskCloseResolution.Closed);
+        harness.Successor.Setup(value => value.CreateAsync(
+                501,
+                It.Is<TrustedWorkflowSuccessorInstruction>(value =>
+                    value.WorkflowUserId == 81 && value.WorkflowGroupId == null && value.ActivityId == 44),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(777);
+        harness.Radicacion.Setup(value => value.UpdateIfRequiredAsync(
+                It.IsAny<WorkflowAtomicTopology>(),
+                It.Is<TrustedRadicacionStateTransition>(value => value.ExpectedState == 0 && value.TargetState == 2),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(WorkflowRadicacionUpdateResolution.Updated);
+        harness.Audit.Setup(value => value.CreateAsync(
+                It.Is<TrustedWorkflowTerminationAudit>(audit =>
+                    audit.Source == WorkflowTerminationSource.ManagedDestination
+                    && audit.ConnectorId == null),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(111);
+        harness.Idempotency.Setup(value => value.CompleteAsync(
+                It.IsAny<WorkflowIdempotencyReservation>(), It.IsAny<WorkflowPayloadHash>(), 901,
+                It.IsAny<CompleteWorkflowTaskResult>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+
+        var result = await harness.Service.CompleteAsync(CreateManagedCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
+        Assert.Equal(WorkflowTaskNotificationStatus.NotRequested, result.Result!.Notification.Status);
+        var logs = string.Join(
+            Environment.NewLine,
+            harness.Logger.Invocations
+                .Where(invocation => invocation.Method.Name == nameof(ILogger.Log))
+                .Select(invocation => invocation.Arguments[2]?.ToString()));
+        Assert.Contains("stage=ValidateFinal", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("opaque-preview", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("managed-v1", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("SELECT ", logs, StringComparison.OrdinalIgnoreCase);
+        harness.Connectors.VerifyNoOtherCalls();
+        harness.Rules.VerifyNoOtherCalls();
+        harness.EventCatalog.VerifyNoOtherCalls();
+        harness.BeforePipeline.VerifyNoOtherCalls();
+        harness.OutboxFactory.VerifyNoOtherCalls();
+        harness.Outbox.VerifyNoOtherCalls();
+        harness.NotificationDispatcher.VerifyNoOtherCalls();
+    }
+
+    [Theory]
+    [InlineData("token")]
+    [InlineData("owner")]
+    [InlineData("route")]
+    [InlineData("activity")]
+    public async Task CompleteAsync_ManagedDestination_RejectsLockedTaskChangesBeforeSuccessor(
+        string changedField)
+    {
+        var harness = CreateReadyHarness(preparationOverride: CreateManagedPreparation());
+        harness.Idempotency.Setup(value => value.ReserveAsync(
+                It.IsAny<WorkflowIdempotencyKey>(), It.IsAny<WorkflowPayloadHash>(),
+                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowIdempotencyReservation(
+                WorkflowIdempotencyResolution.Proceed, 42, null));
+        var lockResult = changedField == "token"
+            ? new WorkflowTaskLockResult(WorkflowTaskLockResolution.TokenConflict, null)
+            : new WorkflowTaskLockResult(
+                WorkflowTaskLockResolution.Acquired,
+                changedField switch
+                {
+                    "owner" => CreateActiveTask() with { WorkflowUserId = 72 },
+                    "route" => CreateActiveTask() with { RouteId = 23 },
+                    "activity" => CreateActiveTask() with { ActivityId = 34 },
+                    _ => throw new ArgumentOutOfRangeException(nameof(changedField))
+                });
+        harness.Tasks.Setup(value => value.LockActiveAsync(
+                501, 901, It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(lockResult);
+        harness.Session.Setup(value => value.RollbackAsync(CancellationToken.None))
+            .Returns(Task.CompletedTask);
+
+        var result = await harness.Service.CompleteAsync(
+            CreateManagedCommand(), CancellationToken.None);
+
+        Assert.Equal(
+            changedField == "owner"
+                ? CompleteWorkflowTaskServiceStatus.AccessDenied
+                : CompleteWorkflowTaskServiceStatus.ConcurrencyConflict,
+            result.Status);
+        harness.Successor.VerifyNoOtherCalls();
+        harness.Radicacion.VerifyNoOtherCalls();
+        harness.Audit.VerifyNoOtherCalls();
+        harness.Session.Verify(value => value.RollbackAsync(CancellationToken.None), Times.Once);
+    }
+
+    [Fact]
+    public async Task CompleteAsync_InvalidManagedPreview_LogsTypedStageWithoutProtectedContent()
+    {
+        var harness = CreateReadyHarness(
+            status: WorkflowTerminationPreparationStatus.PreviewTokenInvalid);
+
+        var result = await harness.Service.CompleteAsync(
+            CreateManagedCommand(), CancellationToken.None);
+
+        Assert.Equal(CompleteWorkflowTaskServiceStatus.PreviewTokenInvalid, result.Status);
+        var logs = string.Join(
+            Environment.NewLine,
+            harness.Logger.Invocations
+                .Where(invocation => invocation.Method.Name == nameof(ILogger.Log))
+                .Select(invocation => invocation.Arguments[2]?.ToString()));
+        Assert.Contains("stage=ValidateFinal", logs, StringComparison.Ordinal);
+        Assert.Contains("errorCode=PreviewTokenInvalid", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("opaque-preview", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("managed-v1", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("SELECT ", logs, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static Harness CreateReadyHarness(
         WorkflowTerminationPreparationStatus status = WorkflowTerminationPreparationStatus.Ready,
         IReadOnlyList<ResolvedTransitionConnector>? connectors = null,
@@ -880,7 +1066,8 @@ public sealed class CompleteWorkflowTaskServiceTests
         IReadOnlyList<WorkflowEventCatalogEntry>? compensableEvents = null,
         IReadOnlyList<WorkflowOutboxIntent>? posteriorIntents = null,
         TrustedWorkflowTerminationPreparation? preparationOverride = null,
-        IWorkflowTaskNotificationDispatcher? notificationDispatcherOverride = null)
+        IWorkflowTaskNotificationDispatcher? notificationDispatcherOverride = null,
+        string? replayWorkflowAlias = null)
     {
         var effectivePreparation = preparationOverride ?? CreatePreparation(status);
         var preparation = new Mock<IWorkflowTerminationPreparationResolver>(MockBehavior.Strict);
@@ -901,9 +1088,10 @@ public sealed class CompleteWorkflowTaskServiceTests
                 .ReturnsAsync(new ConnectorRuleValidationResult(CreateConnector(), true, [], [], []));
         }
         var topology = new Mock<IWorkflowAtomicTopologyGate>(MockBehavior.Strict);
-        if ((status == WorkflowTerminationPreparationStatus.Ready
-                || status == WorkflowTerminationPreparationStatus.TaskNotFoundOrInactive)
-            && (connectors ?? [CreateConnector()]).Count > 0)
+        if (((status == WorkflowTerminationPreparationStatus.Ready
+                    || status == WorkflowTerminationPreparationStatus.TaskNotFoundOrInactive)
+                && (connectors ?? [CreateConnector()]).Count > 0)
+            || !string.IsNullOrWhiteSpace(replayWorkflowAlias))
         {
             topology.Setup(value => value.ResolveAsync(It.IsAny<TrustedWorkflowTopologyRequest>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(topologyResult ?? new WorkflowTopologyGateResult(true, WorkflowTopologyFailure.None, CreateTopology()));
@@ -920,6 +1108,12 @@ public sealed class CompleteWorkflowTaskServiceTests
         var notificationDispatcher =
             new Mock<IWorkflowTaskNotificationDispatcher>(MockBehavior.Strict);
         var logger = new Mock<ILogger<CompleteWorkflowTaskService>>();
+        var currentUser = new Mock<ICurrentUserService>(MockBehavior.Strict);
+        if (!string.IsNullOrWhiteSpace(replayWorkflowAlias))
+        {
+            currentUser.Setup(value => value.GetClaimValue("defaulaliaswf"))
+                .Returns(replayWorkflowAlias);
+        }
         var effectiveConnectors = connectors ?? [CreateConnector()];
         var effectiveTopology = topologyResult ?? new WorkflowTopologyGateResult(true, WorkflowTopologyFailure.None, CreateTopology());
         if (status == WorkflowTerminationPreparationStatus.Ready
@@ -992,12 +1186,13 @@ public sealed class CompleteWorkflowTaskServiceTests
             outboxFactory.Object,
             outbox.Object,
             logger.Object,
-            notificationDispatcher: notificationDispatcherOverride ?? notificationDispatcher.Object);
+            notificationDispatcher: notificationDispatcherOverride ?? notificationDispatcher.Object,
+            currentUser: string.IsNullOrWhiteSpace(replayWorkflowAlias) ? null : currentUser.Object);
 
         return new Harness(
-            service, connectorResolver, rules, idempotency, tasks, successor,
+            service, preparation, connectorResolver, rules, idempotency, tasks, successor,
             radicacion, audit, outbox, session, factory, notificationDispatcher,
-            logger);
+            logger, eventCatalog, beforePipeline, outboxFactory);
     }
 
     private static CompleteWorkflowTaskCommand CreateCommand()
@@ -1006,6 +1201,14 @@ public sealed class CompleteWorkflowTaskServiceTests
         return new CompleteWorkflowTaskCommand(
             501, 71, 901, 44, null, null, key,
             new WorkflowPayloadHash(new string('a', 64)));
+    }
+
+    private static CompleteWorkflowTaskCommand CreateManagedCommand()
+    {
+        var key = new WorkflowIdempotencyKey(501, 71, WorkflowTransitionOperation.Normal, "managed-key");
+        return new CompleteWorkflowTaskCommand(
+            501, 71, 901, null, "managed-v1", "opaque-preview", key,
+            new WorkflowPayloadHash(new string('b', 64)));
     }
 
     private static void ConfigureSuccessfulFinalTransaction(Harness harness)
@@ -1057,7 +1260,6 @@ public sealed class CompleteWorkflowTaskServiceTests
         null,
         false,
         new TransitionResolutionContext(501, 71, 22, 33, 0, 0, null, "WF"),
-        0,
         false,
         new TrustedWorkflowSuccessorInstruction(22, 44, 71, 0, 0, 0, 0, 0, 0, 0),
         null,
@@ -1069,7 +1271,6 @@ public sealed class CompleteWorkflowTaskServiceTests
         null,
         false,
         new TransitionResolutionContext(501, 71, 22, 92, 39, 20, null, "WF"),
-        0,
         false,
         new TrustedWorkflowSuccessorInstruction(22, 130, 91, 20, 177, 91, 0, 0, 0, 0),
         null,
@@ -1082,7 +1283,6 @@ public sealed class CompleteWorkflowTaskServiceTests
         null,
         false,
         new TransitionResolutionContext(501, 71, 22, 33, 0, 0, null, "WF"),
-        0,
         false,
         null,
         null,
@@ -1096,6 +1296,26 @@ public sealed class CompleteWorkflowTaskServiceTests
             Operation = WorkflowTransitionOperation.Final
         }
     };
+
+    private static TrustedWorkflowTerminationPreparation CreateManagedPreparation()
+    {
+        var successor = new TrustedWorkflowSuccessorInstruction(
+            22, 44, 81, 0, 0, 81, 0, 0, 0, 0);
+        return new TrustedWorkflowTerminationPreparation(
+            WorkflowTerminationPreparationStatus.Ready,
+            "WF",
+            "RAD",
+            true,
+            new TransitionResolutionContext(501, 71, 22, 33, 0, 0, null, "WF"),
+            true,
+            successor,
+            new TrustedRadicacionStateTransition(17, 501, 0, 2),
+            new HashSet<string>(StringComparer.Ordinal))
+        {
+            Kind = WorkflowTerminationPreparationKind.ManagedDestination,
+            ManagedDestinationPlan = new ManagedDestinationSuccessorPlan(22, 44, 81, 82)
+        };
+    }
 
     private static ResolvedTransitionConnector CreateConnector() => new(
         44, 33, 44, 0, 0, null, null, 1, ConnectorSource.Ruta, true,
@@ -1112,6 +1332,11 @@ public sealed class CompleteWorkflowTaskServiceTests
     private static WorkflowAtomicTopology CreateTopology() => new(
         "WF", "trusted_workflow_schema", new MySqlEndpointIdentity("trusted-server", 3306, "mysql"),
         null, null, null, false, true, false, false, true);
+
+    private static WorkflowAtomicTopology CreateManagedTopology() => new(
+        "WF", "trusted_workflow_schema", new MySqlEndpointIdentity("trusted-server", 3306, "mysql"),
+        "RAD", "trusted_radicacion_schema", new MySqlEndpointIdentity("trusted-server", 3306, "mysql"),
+        true, true, true, true, true);
 
     private static WorkflowEventContext CreateEventContext() =>
         new(
@@ -1141,6 +1366,7 @@ public sealed class CompleteWorkflowTaskServiceTests
 
     private sealed record Harness(
         CompleteWorkflowTaskService Service,
+        Mock<IWorkflowTerminationPreparationResolver> Preparation,
         Mock<ITransitionConnectorResolver> Connectors,
         Mock<ITransitionRuleValidator> Rules,
         Mock<IWorkflowIdempotencyRepository> Idempotency,
@@ -1152,5 +1378,8 @@ public sealed class CompleteWorkflowTaskServiceTests
         Mock<IWorkflowMySqlTransactionSession> Session,
         Mock<IWorkflowMySqlTransactionSessionFactory> SessionFactory,
         Mock<IWorkflowTaskNotificationDispatcher> NotificationDispatcher,
-        Mock<ILogger<CompleteWorkflowTaskService>> Logger);
+        Mock<ILogger<CompleteWorkflowTaskService>> Logger,
+        Mock<IWorkflowEventCatalog> EventCatalog,
+        Mock<IWorkflowBeforeTransitionPipeline> BeforePipeline,
+        Mock<IWorkflowOutboxIntentFactory> OutboxFactory);
 }

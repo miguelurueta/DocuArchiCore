@@ -38,6 +38,30 @@ sequenceDiagram
   end
 ```
 
+## 2.5 Preparación y ejecución gestionada
+
+```mermaid
+sequenceDiagram
+  participant S as CompleteWorkflowTaskService
+  participant I as Idempotencia
+  participant P as Preparación gestionada
+  participant U as UoW única
+  participant W as Workflow
+  participant D as Radicación
+  S->>I: buscar replay por key + hash
+  alt replay comprometido
+    I-->>S: resultado canónico
+  else intención nueva
+    S->>P: validar token y recalcular destino
+    P-->>S: plan sin ConnectorId
+    S->>U: ejecutar atómicamente
+    U->>W: lock, cierre y sucesora gestionada
+    U->>D: UPDATE estado 0 a 2 por estado+tarea
+    U->>I: completar resultado canónico
+    U-->>S: commit único
+  end
+```
+
 ## 2.2 Preparación, conector, reglas y gate antes de escribir
 
 ```mermaid

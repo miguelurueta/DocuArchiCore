@@ -183,6 +183,99 @@ public sealed class WorkflowTerminationPreparationResolverTests
         harness.Requirements.VerifyNoOtherCalls();
     }
 
+    [Theory]
+    [InlineData(false, false, WorkflowTerminationPreparationStatus.Ready)]
+    [InlineData(false, true, WorkflowTerminationPreparationStatus.PreviewTokenInvalid)]
+    [InlineData(true, false, WorkflowTerminationPreparationStatus.PreviewTokenInvalid)]
+    public async Task ResolveAsync_Managed_RecalculatesFingerprintWithoutReadingConnectors(
+        bool invalidToken,
+        bool changedFingerprint,
+        WorkflowTerminationPreparationStatus expectedStatus)
+    {
+        var currentUser = new Mock<ICurrentUserService>(MockBehavior.Strict);
+        currentUser.Setup(value => value.GetClaimValue("defaulaliaswf")).Returns("WF");
+        currentUser.Setup(value => value.GetClaimValue("defaulalias")).Returns("RAD");
+        currentUser.Setup(value => value.GetClaimValue("usuarioid")).Returns("71");
+        var tasks = new Mock<IWorkflowTerminationPreparationTaskRepository>(MockBehavior.Strict);
+        tasks.Setup(value => value.FindSelectedActiveAsync(100, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([CreateTask() with { RadicacionActivityState = 1 }]);
+        var connectors = new Mock<ITransitionConnectorResolver>(MockBehavior.Strict);
+        var activityMetadata = new Mock<IWorkflowActivityMetadataRepository>(MockBehavior.Strict);
+        var activityPolicy = new Mock<IWorkflowActivityDestinationPolicyResolver>(MockBehavior.Strict);
+        var destination = new Mock<IWorkflowSuccessorDestinationResolver>(MockBehavior.Strict);
+        var virtualDestination = new Mock<IWorkflowVirtualDestinationRepository>(MockBehavior.Strict);
+        var requirements = new Mock<IWorkflowDocumentRequirementEvaluator>(MockBehavior.Strict);
+        var managed = new Mock<IWorkflowManagedDestinationResolver>(MockBehavior.Strict);
+        var tokens = new Mock<IManagedDestinationPreviewTokenService>(MockBehavior.Strict);
+        var radicacion = new Mock<IWorkflowRadicacionPreparationRepository>(MockBehavior.Strict);
+        var now = DateTimeOffset.UtcNow;
+        var payload = new ManagedDestinationPreviewTokenPayload(
+            1, "1.0", 801, 100, 9, 71, 71, 22, 33, 91, 12, 44, 601, 41,
+            new string('A', 64), now, now.AddMinutes(5));
+        tokens.Setup(value => value.Validate("protected-preview"))
+            .Returns(new ManagedDestinationPreviewTokenValidation(
+                invalidToken ? ManagedDestinationPreviewTokenStatus.Invalid : ManagedDestinationPreviewTokenStatus.Valid,
+                invalidToken ? null : payload));
+        var plan = new ManagedDestinationSuccessorPlan(22, 44, 91, 12);
+        var resolution = new WorkflowManagedDestinationResolution
+        {
+            Status = WorkflowManagedDestinationStatus.Ready,
+            RadicacionStateId = 801,
+            TaskId = 100,
+            TokenVersion = 9,
+            ManagementActorId = 71,
+            WorkflowActorId = 71,
+            RouteId = 22,
+            SourceActivityId = 33,
+            ResponseId = 601,
+            TemplateId = 41,
+            InternalResponsibleId = 81,
+            DestinationWorkflowUserId = 91,
+            DestinationWorkflowGroupId = 12,
+            DestinationActivityId = 44,
+            DestinationLabel = "Destino - Gestión",
+            PolicyVersion = "1.0",
+            Fingerprint = new string(changedFingerprint ? 'B' : 'A', 64),
+            SuccessorPlan = plan
+        };
+        managed.Setup(value => value.ResolveAsync(
+                It.Is<WorkflowManagedDestinationRequest>(request =>
+                    request.TemplateId == 41 && request.RadicacionStateId == 801),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(resolution);
+        radicacion.Setup(value => value.ResolveAsync(
+                true, 100, 0, 2, "RAD", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowRadicacionPreparationResult(
+                WorkflowRadicacionPreparationStatus.Ready,
+                new TrustedRadicacionStateTransition(801, 100, 0, 2)));
+        var resolver = new WorkflowTerminationPreparationResolver(
+            currentUser.Object, tasks.Object, connectors.Object, activityMetadata.Object,
+            activityPolicy.Object, destination.Object, virtualDestination.Object, requirements.Object,
+            managed.Object, tokens.Object, radicacion.Object);
+        var command = new CompleteWorkflowTaskCommand(
+            100, 71, 9, null, "1.0", "protected-preview",
+            new WorkflowIdempotencyKey(100, 71, WorkflowTransitionOperation.Normal, "managed-key"),
+            new WorkflowPayloadHash(new string('A', 64)));
+
+        var result = await resolver.ResolveAsync(command, CancellationToken.None);
+
+        Assert.Equal(expectedStatus, result.Status);
+        if (!invalidToken && !changedFingerprint)
+        {
+            Assert.Equal(WorkflowTerminationPreparationKind.ManagedDestination, result.Kind);
+            Assert.True(result.IsManagedDestinationPreviewValid);
+            Assert.True(result.RequiresRadicacionUpdate);
+            Assert.Equal(2, result.RadicacionTransition!.TargetState);
+            Assert.Equal(91, result.Successor!.WorkflowUserId);
+            Assert.Null(result.Successor.WorkflowGroupId);
+            Assert.Equal(0, result.Successor.RadicacionActivityState);
+            Assert.Equal(12, result.ManagedDestinationPlan!.WorkflowGroupId);
+        }
+        connectors.VerifyNoOtherCalls();
+        activityMetadata.VerifyNoOtherCalls();
+        requirements.VerifyNoOtherCalls();
+    }
+
     private static Harness CreateHarness(
         WorkflowTerminationPreparationTask task,
         bool setupDownstream = true,
