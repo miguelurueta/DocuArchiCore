@@ -1,0 +1,45 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-08-12T16:50:14Z",
+    "generatedAtUtc":  "2026-10-14T19:28:01Z",
+    "updatedAtUtc":  "2026-10-14T19:28:01Z",
+    "issueKey":  "SCRUM-418",
+    "changeName":  "scrum-418-terminar-tarea-completar-gestion",
+    "commitSha":  "f95b2947d7f0d236274f8e523c939c9c87bd68a0",
+    "source":  "Kestrel 5022 Swagger HTTP 200 and real E2E 0075",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "workspace_guard",
+                       "scope":  "changed_only",
+                       "status":  "PASS",
+                       "source":  "workspace guard strict",
+                       "generatedAtUtc":  "2026-10-14T11:34:25Z",
+                       "commitSha":  "cbd02173e7f8e72c8a8da359c31bd1699dcc871b"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "composed build 0 errors",
+                       "generatedAtUtc":  "2026-10-14T19:27:58Z",
+                       "commitSha":  "f95b2947d7f0d236274f8e523c939c9c87bd68a0"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "SatelliteRoot composed build 0 errors",
+                       "generatedAtUtc":  "2026-10-14T19:27:59Z",
+                       "commitSha":  "f95b2947d7f0d236274f8e523c939c9c87bd68a0"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "Kestrel 5022 Swagger HTTP 200 and real E2E 0075",
+                       "generatedAtUtc":  "2026-10-14T19:28:01Z",
+                       "commitSha":  "f95b2947d7f0d236274f8e523c939c9c87bd68a0"
+                   }
+               ]
+}

@@ -5,6 +5,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+  <PropertyGroup>
+    <SatelliteRoot Condition="'$(SatelliteRoot)' == ''">..</SatelliteRoot>
+  </PropertyGroup>
 
   <ItemGroup>
     <Compile Remove="DTOsBck\**" />
@@ -38,11 +41,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
-    <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
-    <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
-    <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
-    <ProjectReference Include="..\MiApp.Services\MiApp.Services.csproj" />
+    <ProjectReference Include="$(SatelliteRoot)\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
+    <ProjectReference Include="$(SatelliteRoot)\MiApp.DTOs\MiApp.DTOs.csproj" />
+    <ProjectReference Include="$(SatelliteRoot)\MiApp.Models\MiApp.Models.csproj" />
+    <ProjectReference Include="$(SatelliteRoot)\MiApp.Repository\MiApp.Repository.csproj" />
+    <ProjectReference Include="$(SatelliteRoot)\MiApp.Services\MiApp.Services.csproj" />
   </ItemGroup>
 
   <ItemGroup>

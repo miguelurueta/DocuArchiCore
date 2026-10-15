@@ -105,6 +105,35 @@ public sealed class ValidaDimensionCamposServiceTests
     }
 
     [Fact]
+    public async Task ValidaDimensionCamposAsync_UsaSemanticaFisicaLegacyParaResponsableYRemitente()
+    {
+        var repo = new Mock<IValidaDimensionCamposRepository>();
+        repo.Setup(r => r.SolicitaLongitudesCamposAsync(100, "DA", It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>()))
+            .ReturnsAsync(new AppResponses<Dictionary<string, int>?>
+            {
+                success = true,
+                message = "OK",
+                data = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+                {
+                    ["Destinatario_Externo_id_Dest_Ext"] = 3,
+                    ["Remit_Dest_Interno_id_Remit_Dest_Int"] = 3
+                }
+            });
+        var request = BuildRequest();
+        request.Remitente!.id_Dest_Ext = 12;
+        request.Destinatario!.id_Remit_Dest_Int = 3456;
+
+        var result = await new ValidaDimensionCamposService(repo.Object)
+            .ValidaDimensionCamposAsync(request, "DA", []);
+
+        Assert.False(result.success);
+        Assert.Contains(result.data!, error =>
+            error.Field == "Destinatario_Externo_id_Dest_Ext");
+        Assert.DoesNotContain(result.data!, error =>
+            error.Field == "Remit_Dest_Interno_id_Remit_Dest_Int");
+    }
+
+    [Fact]
     public async Task ValidaDimensionCamposAsync_CuandoSuperaLongitudCampoFijo_UsaAliasEnMensaje()
     {
         var repo = new Mock<IValidaDimensionCamposRepository>();

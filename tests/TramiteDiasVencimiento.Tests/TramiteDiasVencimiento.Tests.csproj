@@ -8,6 +8,9 @@
     <Nullable>enable</Nullable>
     <NoWarn>$(NoWarn);NU1903</NoWarn>
   </PropertyGroup>
+  <PropertyGroup>
+    <SatelliteRoot Condition="'$(SatelliteRoot)' == ''">..\..\..</SatelliteRoot>
+  </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="itext" Version="9.6.0" />
@@ -26,11 +29,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\DocuArchiCore.csproj" />
-    <ProjectReference Include="..\..\..\DocuArchi.Api\DocuArchi.Api.csproj" Aliases="global,DocuArchiApi" />
-    <ProjectReference Include="..\..\..\MiApp.Repository\MiApp.Repository.csproj" />
-    <ProjectReference Include="..\..\..\MiApp.Services\MiApp.Services.csproj" />
-    <ProjectReference Include="..\..\..\MiApp.DTOs\MiApp.DTOs.csproj" />
-    <ProjectReference Include="..\..\..\MiApp.Models\MiApp.Models.csproj" />
+    <ProjectReference Include="$(SatelliteRoot)\DocuArchi.Api\DocuArchi.Api.csproj" Aliases="global,DocuArchiApi" />
+    <ProjectReference Include="$(SatelliteRoot)\MiApp.Repository\MiApp.Repository.csproj" />
+    <ProjectReference Include="$(SatelliteRoot)\MiApp.Services\MiApp.Services.csproj" />
+    <ProjectReference Include="$(SatelliteRoot)\MiApp.DTOs\MiApp.DTOs.csproj" />
+    <ProjectReference Include="$(SatelliteRoot)\MiApp.Models\MiApp.Models.csproj" />
   </ItemGroup>
 
   <ItemGroup>

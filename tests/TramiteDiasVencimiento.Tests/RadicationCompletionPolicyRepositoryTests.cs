@@ -58,9 +58,35 @@ public sealed class RadicationCompletionPolicyRepositoryTests
         Assert.NotNull(captured);
         Assert.Equal("ra_rad_estados_modulo_radicacion", captured!.TableName);
         Assert.Equal("DA", captured.DefaultAlias);
-        Assert.Equal(1, captured.Limit);
+        Assert.Equal(2, captured.Limit);
         Assert.Equal(99L, captured.Filters!["id_estado_radicado"]);
         Assert.Contains("LEFT JOIN tipo_doc_entrante", captured.Joins!.Single());
+    }
+
+    [Fact]
+    public async Task GetAsync_MultiplesFilas_RetornaAmbiguedadSinElegirLaPrimera()
+    {
+        var engine = new Mock<IDapperCrudEngine>();
+        engine
+            .Setup(e => e.GetAllAsync<RadicationCompletionPolicyRecord>(It.IsAny<QueryOptions>()))
+            .ReturnsAsync(new QueryResult<RadicationCompletionPolicyRecord>
+            {
+                Success = true,
+                Data =
+                [
+                    new RadicationCompletionPolicyRecord { IdEstadoRadicado = 99 },
+                    new RadicationCompletionPolicyRecord { IdEstadoRadicado = 99 }
+                ]
+            });
+        var repository = new RadicationCompletionPolicyRepository(engine.Object);
+
+        var result = await repository.GetAsync(99, "DA", CancellationToken.None);
+
+        Assert.False(result.success);
+        Assert.Equal(
+            "RADICACION_COMPLETION_POLICY_AMBIGUOUS",
+            Assert.IsType<AppError>(result.errors!.Single()).Code);
+        Assert.Null(result.data);
     }
 
     [Fact]

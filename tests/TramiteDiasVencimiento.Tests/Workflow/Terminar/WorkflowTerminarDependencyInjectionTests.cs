@@ -25,7 +25,9 @@ public sealed class WorkflowTerminarDependencyInjectionTests
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["DbEngine"] = "mysql",
-                ["EmailDispatch:EnableDispatchService"] = "false"
+                ["EmailDispatch:EnableDispatchService"] = "false",
+                ["WorkflowTermination:ManagedDestinationPreviewToken:TimeToLive"] = "00:05:00",
+                ["WorkflowTermination:ManagedDestinationPreviewToken:SharedKeyRingConfirmed"] = "true"
             })
             .Build();
 
@@ -74,7 +76,9 @@ public sealed class WorkflowTerminarDependencyInjectionTests
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["DbEngine"] = "mysql",
-                ["EmailDispatch:EnableDispatchService"] = "true"
+                ["EmailDispatch:EnableDispatchService"] = "true",
+                ["WorkflowTermination:ManagedDestinationPreviewToken:TimeToLive"] = "00:05:00",
+                ["WorkflowTermination:ManagedDestinationPreviewToken:SharedKeyRingConfirmed"] = "true"
             })
             .Build();
         services.AddLogging();
@@ -216,7 +220,9 @@ public sealed class WorkflowTerminarDependencyInjectionTests
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["DbEngine"] = engine,
-                ["EmailDispatch:EnableDispatchService"] = "false"
+                ["EmailDispatch:EnableDispatchService"] = "false",
+                ["WorkflowTermination:ManagedDestinationPreviewToken:TimeToLive"] = "00:05:00",
+                ["WorkflowTermination:ManagedDestinationPreviewToken:SharedKeyRingConfirmed"] = "true"
             })
             .Build();
         var services = new ServiceCollection();

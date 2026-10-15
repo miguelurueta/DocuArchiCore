@@ -18,6 +18,10 @@ public sealed class WorkflowTerminationErrorResponseFactoryTests
     [InlineData(CompleteWorkflowTaskServiceStatus.EventConfigurationInvalid, "WORKFLOW_EVENT_CONFIGURATION_INVALID", 422)]
     [InlineData(CompleteWorkflowTaskServiceStatus.FinalActivityMissing, "WORKFLOW_FINAL_ACTIVITY_MISSING", 422)]
     [InlineData(CompleteWorkflowTaskServiceStatus.FinalActivityAmbiguous, "WORKFLOW_FINAL_ACTIVITY_AMBIGUOUS", 422)]
+    [InlineData(CompleteWorkflowTaskServiceStatus.PreviewTokenInvalid, "WORKFLOW_COMPLETION_PREVIEW_TOKEN_INVALID", 409)]
+    [InlineData(CompleteWorkflowTaskServiceStatus.ResponseRequired, "WORKFLOW_RESPONSE_REQUIRED", 409)]
+    [InlineData(CompleteWorkflowTaskServiceStatus.ResponseIncomplete, "WORKFLOW_RESPONSE_INCOMPLETE", 409)]
+    [InlineData(CompleteWorkflowTaskServiceStatus.ResponseApprovalPending, "WORKFLOW_RESPONSE_APPROVAL_PENDING", 409)]
     [InlineData(CompleteWorkflowTaskServiceStatus.UnexpectedFailure, "WORKFLOW_TRANSACTION_UNEXPECTED_ERROR", 500)]
     public void Create_UsesStableSanitizedDescriptors(
         CompleteWorkflowTaskServiceStatus status,

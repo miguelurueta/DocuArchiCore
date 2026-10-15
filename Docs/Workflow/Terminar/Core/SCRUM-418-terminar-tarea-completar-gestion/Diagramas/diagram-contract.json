@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "notation": { "code": "[CODE]", "external": "[EXTERNAL]", "concept": "[CONCEPT]" },
+  "requiredDocuments": [
+    "01-Resumen.md", "01-Evidencia-Y-Operacion.md", "02-Modelo-De-Requerimientos.md", "03-Cambios-Tecnicos.md",
+    "04-Funciones.md", "05-Contratos-Api.md", "06-Documento-Tecnico-Frontend.md",
+    "07-Pruebas.md", "08-Observabilidad.md", "09-Riesgos-Y-Compatibilidad.md",
+    "10-Inventario-Tecnico.md"
+  ],
+  "requiredDiagrams": [
+    { "file": "01-Casos-De-Uso.md", "kind": "flowchart" },
+    { "file": "02-Secuencia.md", "kind": "sequenceDiagram" },
+    { "file": "03-Estados.md", "kind": "stateDiagram-v2" },
+    { "file": "04-Clases.md", "kind": "classDiagram" }
+  ],
+  "externalSymbols": ["UsuarioAutenticado", "OperadorSoporte", "MySqlCompartido"],
+  "conceptualSymbols": ["PreviewProtegido", "TransaccionAtomica", "AuditoriaEIdempotencia"],
+  "codeSymbols": [
+    {
+      "diagram": "01-Casos-De-Uso.md", "assembly": "DocuArchi.Api", "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+      "type": "DocuArchi.Api.Controllers.Radicacion.Terminar.RadicationCompletionPolicyController"
+    },
+    {
+      "diagram": "01-Casos-De-Uso.md", "assembly": "DocuArchi.Api", "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs",
+      "type": "DocuArchi.Api.Controllers.Workflow.Terminar.WorkflowTaskTerminationsController"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "DocuArchi.Api", "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+      "type": "DocuArchi.Api.Controllers.Radicacion.Terminar.RadicationCompletionPolicyController",
+      "method": "GetPolicy", "parameters": ["long", "CancellationToken"],
+      "return": "Task<ActionResult<AppResponses<RadicationCompletionPolicyDto>>>"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Services", "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+      "type": "MiApp.Services.Service.Radicacion.Terminar.RadicationCompletionPolicyService",
+      "method": "GetAsync", "parameters": ["long", "int", "string", "string?", "string", "CancellationToken"],
+      "return": "Task<AppResponses<RadicationCompletionPolicyDto>>"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Services", "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs",
+      "type": "MiApp.Services.Service.Radicacion.Terminar.WorkflowTerminationPolicyGateway",
+      "method": "ResolveAsync", "parameters": ["WorkflowTerminationPolicyRequest", "CancellationToken"],
+      "return": "Task<WorkflowTerminationPolicyResolution>"
+    },
+    {
+      "diagram": "04-Clases.md", "assembly": "MiApp.Services", "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Radicacion/Terminar/WorkflowManagedDestinationPolicyResolver.cs",
+      "type": "MiApp.Services.Service.Radicacion.Terminar.WorkflowManagedDestinationPolicyResolver"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Services", "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs",
+      "type": "MiApp.Services.Service.Workflow.Terminar.WorkflowManagedDestinationResolver",
+      "method": "ResolveAsync", "parameters": ["WorkflowManagedDestinationRequest", "CancellationToken"],
+      "return": "Task<WorkflowManagedDestinationResolution>"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Repository", "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowManagedDestinationRepository",
+      "method": "ResolveRadicacionAsync", "parameters": ["long", "long", "int", "string", "CancellationToken"],
+      "return": "Task<WorkflowManagedRepositoryResult<WorkflowManagedRadicacionRow>>"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Repository", "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowManagedDestinationRepository",
+      "method": "ResolveResponseAsync", "parameters": ["long", "string", "string", "CancellationToken"],
+      "return": "Task<WorkflowManagedRepositoryResult<WorkflowManagedResponseRow>>"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Repository", "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowManagedDestinationRepository",
+      "method": "HasPendingApprovalAsync", "parameters": ["long", "string", "CancellationToken"],
+      "return": "Task<bool>"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Repository", "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowManagedDestinationRepository",
+      "method": "ResolveDestinationAsync", "parameters": ["int", "int", "string", "string", "CancellationToken"],
+      "return": "Task<WorkflowManagedRepositoryResult<WorkflowManagedDestinationRow>>"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Services", "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Workflow/Terminar/ManagedDestinationPreviewTokenService.cs",
+      "type": "MiApp.Services.Service.Workflow.Terminar.ManagedDestinationPreviewTokenService",
+      "method": "Issue", "parameters": ["WorkflowManagedDestinationResolution"], "return": "string"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Services", "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Workflow/Terminar/ManagedDestinationPreviewTokenService.cs",
+      "type": "MiApp.Services.Service.Workflow.Terminar.ManagedDestinationPreviewTokenService",
+      "method": "Validate", "parameters": ["string"], "return": "ManagedDestinationPreviewTokenValidation"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "DocuArchi.Api", "sourceRepository": "DocuArchi.Api",
+      "sourcePath": "Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs",
+      "type": "DocuArchi.Api.Controllers.Workflow.Terminar.WorkflowTaskTerminationsController",
+      "method": "CompleteAsync", "parameters": ["long", "CompleteWorkflowTaskRequestDto", "string?", "CancellationToken"],
+      "return": "Task<ActionResult<AppResponses<CompleteWorkflowTaskResponseDto>>>"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Services", "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "type": "MiApp.Services.Service.Workflow.Terminar.WorkflowTerminationPreparationResolver",
+      "method": "ResolveAsync", "parameters": ["CompleteWorkflowTaskCommand", "CancellationToken"],
+      "return": "Task<TrustedWorkflowTerminationPreparation>"
+    },
+    {
+      "diagram": "02-Secuencia.md", "assembly": "MiApp.Services", "sourceRepository": "MiApp.Services",
+      "sourcePath": "Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "type": "MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskService",
+      "method": "CompleteAsync", "parameters": ["CompleteWorkflowTaskCommand", "CancellationToken"],
+      "return": "Task<CompleteWorkflowTaskServiceResult>"
+    },
+    {
+      "diagram": "04-Clases.md", "assembly": "MiApp.Repository", "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/Workflow/Terminar/WorkflowTaskTransitionRepository.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTaskTransitionRepository"
+    },
+    {
+      "diagram": "04-Clases.md", "assembly": "MiApp.Repository", "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/Workflow/Terminar/WorkflowSuccessorTaskRepository.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowSuccessorTaskRepository"
+    },
+    {
+      "diagram": "04-Clases.md", "assembly": "MiApp.Repository", "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionTransitionRepository"
+    },
+    {
+      "diagram": "04-Clases.md", "assembly": "MiApp.Repository", "sourceRepository": "MiApp.Repository",
+      "sourcePath": "Repositorio/Workflow/Terminar/WorkflowTerminationAuditRepository.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTerminationAuditRepository"
+    },
+    {
+      "diagram": "04-Clases.md", "assembly": "MiApp.DTOs", "sourceRepository": "MiApp.DTOs",
+      "sourcePath": "DTOs/Workflow/Terminar/CompleteWorkflowTaskDtos.cs",
+      "type": "MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskRequestDto",
+      "properties": { "TokenVersion": "long", "IdConector": "long?", "PolicyVersion": "string?", "ManagedDestinationPreviewToken": "string?" }
+    },
+    {
+      "diagram": "04-Clases.md", "assembly": "MiApp.DTOs", "sourceRepository": "MiApp.DTOs",
+      "sourcePath": "DTOs/Radicacion/Terminar/RadicationCompletionPolicyDtos.cs",
+      "type": "MiApp.DTOs.DTOs.Radicacion.Terminar.RadicationCompletionPolicyDto",
+      "properties": { "PolicyVersion": "string", "Mode": "string", "Action": "RadicationCompletionActionDto", "Workflow": "RadicationCompletionWorkflowDto?", "NextAction": "RadicationCompletionNextActionDto?" }
+    },
+    {
+      "diagram": "04-Clases.md", "assembly": "MiApp.DTOs", "sourceRepository": "MiApp.DTOs",
+      "sourcePath": "DTOs/Workflow/Terminar/CompleteWorkflowTaskDtos.cs",
+      "type": "MiApp.DTOs.DTOs.Workflow.Terminar.CompleteWorkflowTaskResponseDto",
+      "properties": { "IdTareaCerrada": "long", "IdTareaSucesora": "long?", "RadicacionActualizada": "bool", "ModoConsistencia": "WorkflowTransitionConsistencyDto", "IdAuditoria": "long?", "IdEstadoCreado": "long?", "Tipo": "string", "Notificacion": "CompleteWorkflowTaskNotificationDto?" }
+    }
+  ]
+}

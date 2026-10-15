@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "issueKey": "SCRUM-418",
+  "runId": "scrum418-real-2600466700073-1792000905955",
+  "executedAtUtc": "2026-10-14T18:01:45.955Z",
+  "verifiedAtUtc": "2026-10-14T18:48:56.221Z",
+  "baseUrl": "http://127.0.0.1:5024",
+  "status": "passed",
+  "environment": { "transport": "http-kestrel", "database": "mysql-real-radicado", "cleanup": "not-applicable-result-retained" },
+  "implementationShas": {
+    "DocuArchiCore": "bb5192665fcdf0048326aebfcda9f397edbcf938",
+    "MiApp.Models": "a508d9d34826f7ec07b9344c55b19d59ed033f5f",
+    "MiApp.DTOs": "81c049ab2b8e6f4fe478cc005e9bb654d9b39aa8",
+    "MiApp.Repository": "2bbc6c1a63edf0c9c608b108a2d792d7fb6b3128",
+    "MiApp.Services": "2a348d34e48aae923c9b931bafedb71fb3970d92",
+    "DocuArchi.Api": "029829ffc9311193627e901e3561c4d06efc5d68"
+  },
+  "target": {
+    "radicado": "2600466700073", "radicationStateId": 248, "taskId": 1011,
+    "sourceStateId": 2641, "responseId": 729, "routeId": 9,
+    "routeName": "CONTABILIDADCCV", "operationalTable": "dat_adic_tarCONTABILIDADCCV",
+    "managementUserId": 141, "workflowUserId": 137,
+    "destinationInternalResponsibleId": 136, "destinationWorkflowUserId": 139,
+    "destinationGroupId": 63, "destinationActivityId": 116
+  },
+  "before": {
+    "radicationState": 0, "sourceStateId": 2641, "sourceAssignedUserRaw": "137",
+    "sourceSelectedAt": "", "sourceRadicacionActivityState": 1,
+    "response": {
+      "responseId": 729, "routeId": "", "taskId": "", "responseAt": "",
+      "responseRadicado": "", "state": "0", "documentTypeId": "1",
+      "approvalRequestId": "", "approvalAt": "", "deliveryMethod": ""
+    }
+  },
+  "scenarios": [
+    {
+      "name": "real-natural-radication-prerequisites", "status": "passed",
+      "sourceStateId": 2641, "assignedWorkflowUserId": 137, "activityId": 91,
+      "selectedAtPresent": false, "responseNaturallyBoundToTask": false,
+      "legacyCompatibilityRequired": true, "responseBusinessFieldsUntouched": true
+    },
+    {
+      "name": "real-managed-preview", "status": "passed", "http": 200,
+      "tokenVersion": 2641, "destinationLabelPresent": true,
+      "requestId": "0HNPA3JU1M7Q2:00000002"
+    },
+    {
+      "name": "real-managed-completion-and-operational-assignment", "status": "passed", "http": 200,
+      "taskId": 1011, "sourceStateId": 2641, "successorStateId": 2642,
+      "sourceRadicacionActivityState": 0, "radicationStateBefore": 0, "radicationStateAfter": 2,
+      "destinationWorkflowUserId": 139, "destinationGroupId": 63,
+      "destinationActivityId": 116, "operationalAssignmentRows": 1,
+      "requestId": "8f1b36e183674cba9ece53aa687f411f"
+    },
+    {
+      "name": "real-committed-replay", "status": "passed", "http": 200,
+      "metaStatus": "replayed", "additionalWorkflowStates": 0
+    },
+    {
+      "name": "real-managed-completion-commit-recovered", "status": "passed",
+      "evidenceSource": "idempotencia+auditoria+estado-persistido",
+      "idempotencyKey": "scrum418-real-2600466700073-v1",
+      "sourceStateClosed": true, "sourceRadicacionActivityState": 0,
+      "successorStateId": 2642, "radicationStateAfter": 2,
+      "destinationWorkflowUserId": 139, "destinationActivityId": 116,
+      "successorRadicacionActivityState": 0, "operationalAssignmentRows": 1,
+      "responseWorkflowBindingComplete": true, "responseBusinessFieldsUntouched": true,
+      "auditId": 160
+    }
+  ],
+  "after": {
+    "radicationState": 2, "sourceStateClosed": true, "sourceRadicacionActivityState": 0,
+    "successorStateId": 2642, "successorWorkflowUserId": 139,
+    "successorActivityId": 116, "successorRouteId": 9,
+    "successorRadicacionActivityState": 0, "operationalAssignmentRows": 1,
+    "auditId": 160, "idempotencyKey": "scrum418-real-2600466700073-v1",
+    "idempotencyState": "COMPLETED", "resultRetained": true,
+    "responseWorkflowBindingComplete": true, "responseBusinessFieldsUntouched": true,
+    "destinationInbox": {
+      "status": "not-executed", "rows": null,
+      "reason": "E2E_SCRUM418_DESTINATION_PASSWORD no fue suministrada; la asignación operativa se valida en MySQL."
+    }
+  },
+  "recovery": {
+    "priorPostCommitAssertionFailure": null,
+    "verification": "La transición no se repitió; se validaron el commit existente, la clave idempotente y el vínculo técnico respuesta/ruta/tarea."
+  },
+  "remediation": {
+    "executedAtUtc": "2026-10-14T18:43:05.4182917Z",
+    "type": "guarded-technical-binding-repair",
+    "affectedRows": 1,
+    "target": { "responseId": 729, "radicado": "2600466700073" },
+    "before": { "routeId": null, "taskId": null },
+    "after": { "routeId": 9, "taskId": 1011 },
+    "businessFieldsChanged": false,
+    "postRepairChecks": { "registrationInvariantsPassed": 15, "registrationInvariantsFailed": 0 },
+    "postRepairE2E": { "passed": 4, "failed": 0, "skipped": 1 }
+  },
+  "retention": {
+    "cleanupPerformed": false,
+    "reason": "El usuario autorizó conservar el radicado de prueba asignado y terminado."
+  }
+}

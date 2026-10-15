@@ -28,6 +28,23 @@ public sealed class WorkflowPreviewRepositoryTests
     }
 
     [Fact]
+    public async Task FindActiveAsync_LegacyCompatibilityDoesNotRequireSelection()
+    {
+        QueryOptions? captured = null;
+        var engine = Engine<WorkflowPreviewTaskRow>(option => captured = option);
+        var repository = new WorkflowTaskPreviewRepository(engine.Object, new MySqlWorkflowDatabaseDialect());
+
+        await repository.FindActiveAsync(501, "WF", CancellationToken.None);
+
+        Assert.NotNull(captured);
+        Assert.DoesNotContain(captured.RawConditions,
+            value => value.Contains("FECHA_SELECCION", StringComparison.Ordinal));
+        Assert.Contains(captured.RawConditions,
+            value => value.Contains("FECHA_FIN IS NULL", StringComparison.Ordinal));
+        engine.VerifyAll();
+    }
+
+    [Fact]
     public async Task ResolveConnectorSourceAsync_RejectsUnsafeDynamicTableBeforeDatabaseAccess()
     {
         var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);

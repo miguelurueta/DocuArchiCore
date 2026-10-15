@@ -261,3 +261,26 @@ construir `QueryOptions`. En todos los motores, las lecturas realizadas mediante
 configurada. La calificación entre namespaces se reserva para una mutación atómica desde
 la conexión transaccional WF y proviene de la topología efectiva, no de un literal del
 repositorio.
+
+## Modalidad `ManagedDestination` de SCRUM-418
+
+`Enviar a gestión` es una transición Normal confirmada por una persona y no utiliza conector. La
+preparación comparte un único resolvedor entre preview y confirmación. Exige exactamente una
+respuesta relacionada con el radicado/tarea, completa y confirmada, sin aprobaciones pendientes.
+
+La cadena autoritativa es
+`ra_respuesta_radicado.ID_REMIT_DEST_INT` de la respuesta única validada por tarea y radicado
+→ `remit_dest_interno.Relacion_Workflow`
+→ `usuario_workflow.idU_suario`
+→ grupo y actividad compatibles con la ruta. Las dos columnas de la plantilla tienen nombres
+históricos cruzados y no se usan para inferir el destino; `usuario_workflow.Relacion_Gestion`
+tampoco participa. Cada salto exige cardinalidad exacta, vigencia y estado activo.
+
+El token contiene versión, expiración absoluta y contexto/fingerprint autenticado. La confirmación
+recalcula respuesta, aprobaciones, usuario, grupo, actividad, ruta y política. Un cambio rechaza
+antes de la UoW. Un replay comprometido se consulta antes de exigir vigencia actual del token.
+
+En una UoW se reserva idempotencia, se bloquea por tarea y `tokenVersion`, se revalidan propietario
+y contexto, se cierra una fila, se crea la sucesora, se actualiza Radicación `0 -> 2`, se audita
+`ManagedDestination` con `ConnectorId=null` y se completa idempotencia. Cualquier cardinalidad
+distinta de uno revierte el conjunto.

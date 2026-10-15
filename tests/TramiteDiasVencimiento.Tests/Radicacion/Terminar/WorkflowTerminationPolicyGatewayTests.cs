@@ -128,6 +128,7 @@ public sealed class WorkflowTerminationPolicyGatewayTests
 
         Assert.True(result.Success);
         Assert.Equal("501", result.TaskId);
+        Assert.Equal(900, result.TokenVersion);
         Assert.Equal("/api/workflow/tareas/501/transiciones", result.TransitionsPreviewUri);
         Assert.Null(result.CommandUri);
         fixture.Managed.VerifyNoOtherCalls();
@@ -246,6 +247,9 @@ public sealed class WorkflowTerminationPolicyGatewayTests
         {
             Tasks
                 .Setup(repository => repository.FindSelectedActiveAsync(501, "WF", It.IsAny<CancellationToken>()))
+                .ReturnsAsync([task]);
+            Tasks
+                .Setup(repository => repository.FindActiveAsync(501, "WF", It.IsAny<CancellationToken>()))
                 .ReturnsAsync([task]);
         }
 

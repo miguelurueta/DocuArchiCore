@@ -86,6 +86,8 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         Assert.Equal("RAD-55", result.Parameters.Get<string>("Consecutivo_Rad"));
         Assert.Equal("VALOR OK", result.Parameters.Get<string>("CampoPersonalizado"));
         Assert.Equal("DESTINATARIO BACKEND", result.Parameters.Get<string>("Destinatario_Cor"));
+        Assert.Equal(9L, result.Parameters.Get<long>("Destinatario_Externo_id_Dest_Ext"));
+        Assert.Equal(123L, result.Parameters.Get<long>("Remit_Dest_Interno_id_Remit_Dest_Int"));
     }
 
     [Fact]

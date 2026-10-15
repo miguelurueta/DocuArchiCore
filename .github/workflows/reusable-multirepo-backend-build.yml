@@ -156,9 +156,12 @@ jobs:
 
       - name: Validate SCRUM-242 documentation references
         if: contains(steps.plan.outputs.profiles, 'backend')
-        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
+        # The documentation contract belongs to the submitted Core head. The
+        # immutable functional Core snapshot may predate this test project;
+        # only its satellite references come from the reconstructed workspace.
+        working-directory: DocuArchiCore
         shell: pwsh
-        run: dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --configuration Release --filter FullyQualifiedName~DocumentationDiagramsContractTests --verbosity minimal
+        run: dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --configuration Release -p:SatelliteRoot="${{ steps.plan.outputs.workspace_root }}" --filter FullyQualifiedName~DocumentationDiagramsContractTests --verbosity minimal
 
       - name: Run OPSXJ profile
         if: contains(steps.plan.outputs.profiles, 'opsxj')
@@ -205,7 +208,7 @@ jobs:
           dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj `
             --configuration Release `
             --no-restore `
-            --filter "FullyQualifiedName~InstrumentosArchivisticosDocumentationContractTests|FullyQualifiedName~Scrum380NotificationDocumentationTests|FullyQualifiedName~Scrum390DocumentationContractTests|FullyQualifiedName~Scrum400DocumentationContractTests|FullyQualifiedName~Scrum401DocumentationContractTests|FullyQualifiedName~Scrum405DocumentationContractTests|FullyQualifiedName~Scrum406AutocompleteDocumentationContractTests|FullyQualifiedName~Scrum411DocumentationContractTests|FullyQualifiedName~Scrum413DocumentationContractTests|FullyQualifiedName~Scrum414DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests"
+            --filter "FullyQualifiedName~InstrumentosArchivisticosDocumentationContractTests|FullyQualifiedName~Scrum380NotificationDocumentationTests|FullyQualifiedName~Scrum390DocumentationContractTests|FullyQualifiedName~Scrum400DocumentationContractTests|FullyQualifiedName~Scrum401DocumentationContractTests|FullyQualifiedName~Scrum405DocumentationContractTests|FullyQualifiedName~Scrum406AutocompleteDocumentationContractTests|FullyQualifiedName~Scrum411DocumentationContractTests|FullyQualifiedName~Scrum413DocumentationContractTests|FullyQualifiedName~Scrum414DocumentationContractTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests"
 
       - name: Publish immutable remote attestation
         id: attestation
