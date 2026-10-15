@@ -494,6 +494,37 @@ function Get-CrossRepoTarget {
     return $null
 }
 
+function Resolve-ProjectPath {
+    param(
+        [string]$ProjectPath,
+        $ProjectXml,
+        [string]$IncludeValue
+    )
+
+    if ([string]::IsNullOrWhiteSpace($IncludeValue)) { return $null }
+
+    $resolved = $IncludeValue
+    $propertyPattern = [regex]'\$\(([^)]+)\)'
+    foreach ($match in @($propertyPattern.Matches($IncludeValue))) {
+        $propertyName = [string]$match.Groups[1].Value
+        $propertyValue = $null
+        foreach ($propertyGroup in @($ProjectXml.Project.PropertyGroup)) {
+            $propertyNode = @($propertyGroup.ChildNodes | Where-Object { $_.Name -eq $propertyName } | Select-Object -First 1)
+            if ($propertyNode.Count -gt 0 -and -not [string]::IsNullOrWhiteSpace([string]$propertyNode[0].InnerText)) {
+                $propertyValue = [string]$propertyNode[0].InnerText
+                break
+            }
+        }
+
+        if ([string]::IsNullOrWhiteSpace($propertyValue) -or $propertyValue -match '\$\(') {
+            return $null
+        }
+        $resolved = $resolved.Replace([string]$match.Value, $propertyValue)
+    }
+
+    return [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $ProjectPath) $resolved))
+}
+
 function Test-CsprojRules {
     param($Catalog, [string[]]$ProjectFiles)
     $violations = New-Object System.Collections.Generic.List[object]
@@ -512,7 +543,12 @@ function Test-CsprojRules {
         foreach ($node in @($xml.Project.ItemGroup.ProjectReference)) {
             $include = [string]$node.Include
             if ([string]::IsNullOrWhiteSpace($include)) { continue }
-            $targetPath = [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $projectPath) $include))
+            $targetPath = Resolve-ProjectPath -ProjectPath $projectPath -ProjectXml $xml -IncludeValue $include
+            if ([string]::IsNullOrWhiteSpace($targetPath)) {
+                $line = Get-LineNumber $projectPath $include
+                $violations.Add((New-GuardViolation "unresolved-project-reference" "error" $projectPath $line "$fromRepo contains a ProjectReference whose MSBuild properties cannot be resolved by the workspace guard." "Declare a literal default value for every property used by ProjectReference Include.")) | Out-Null
+                continue
+            }
             $toRepo = Get-RepoNameForProject $Catalog $targetPath
             $allowed = Get-AllowedTargets $Catalog $fromRepo
             if ($toRepo -and $allowed -notcontains $toRepo) {

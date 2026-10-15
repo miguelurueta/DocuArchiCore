@@ -255,6 +255,28 @@ Test-GuardCase "disallowed ProjectReference and Web reference are detected" {
     }
 }
 
+Test-GuardCase "ProjectReference MSBuild properties use their declared default path" {
+    $ws = New-TestWorkspace
+    try {
+        Set-TextFile (Join-Path $ws.RepoRoot "DocuArchiCore.csproj") @'
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <SatelliteRoot Condition="'$(SatelliteRoot)' == ''">..</SatelliteRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(SatelliteRoot)\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
+  </ItemGroup>
+</Project>
+'@
+        $result = Invoke-WorkspaceGuard -RepoRoot $ws.RepoRoot
+        Assert-True ($result.ExitCode -eq 0) "Expected property-based allowed reference to pass. Output: $($result.Output)"
+        Assert-True (@($result.Json.violations | Where-Object rule -eq "no-disallowed-project-reference").Count -eq 0) "Expected no disallowed reference violation."
+    }
+    finally {
+        Remove-Item -LiteralPath $ws.Root -Recurse -Force
+    }
+}
+
 Test-GuardCase "required repo and solution missing project are detected" {
     $ws = New-TestWorkspace
     try {

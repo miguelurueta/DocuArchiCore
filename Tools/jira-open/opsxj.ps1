@@ -2290,7 +2290,8 @@ function Invoke-Git {
 function Invoke-Gh {
     param(
         [string[]]$CliArgs,
-        [switch]$IgnoreExitCode
+        [switch]$IgnoreExitCode,
+        [switch]$UseStoredCredentials
     )
 
     function Resolve-GhExecutable {
@@ -2312,7 +2313,11 @@ function Invoke-Gh {
     $previousGhToken = [Environment]::GetEnvironmentVariable("GH_TOKEN")
     $previousGithubToken = [Environment]::GetEnvironmentVariable("GITHUB_TOKEN")
     try {
-        if (-not [string]::IsNullOrWhiteSpace($token)) {
+        if ($UseStoredCredentials) {
+            Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
+            Remove-Item Env:GITHUB_TOKEN -ErrorAction SilentlyContinue
+        }
+        elseif (-not [string]::IsNullOrWhiteSpace($token)) {
             $env:GH_TOKEN = $token
             $env:GITHUB_TOKEN = $token
         }
@@ -7052,7 +7057,7 @@ function Get-OrchestrationCheckSummary {
             # GitHub reports a job skipped by an `if` condition as successful
             # overall. Some APIs surface it as skipped; that is acceptable only
             # for the known non-applicable docs-only heavy validation.
-            return -not ($conclusion -eq "skipped" -and $ValidationMode -eq "docs_only" -and [string]$_.name -match "(?i)multi.?repo")
+            return -not ($conclusion -eq "skipped" -and $ValidationMode -eq "docs_only" -and [string]$_.name -match "(?i)(multi.?repo|^validate immutable unit$)")
         })
     if ($notSuccessful.Count -gt 0) {
         return [pscustomobject]@{ outcome = "failed"; conclusion = "failed"; nextAction = "Repair or explicitly resolve failed/skipped required GitHub checks." }
@@ -7095,35 +7100,41 @@ function Get-OrchestrationPullRequestRemoteSnapshot {
         $githubToken = [string]$toolConfig.githubToken
         $checks = @()
         if (-not [string]::IsNullOrWhiteSpace($githubToken)) {
-            $pr = Invoke-GitHubApi -Method "Get" -Uri "https://api.github.com/repos/$repoRef/pulls/$($reference.number)" -Token $githubToken -Body $null
-            $headSha = [string]$pr.head.sha
-            if (-not [string]::IsNullOrWhiteSpace($headSha)) {
-                $checkResponse = Invoke-GitHubApi -Method "Get" -Uri "https://api.github.com/repos/$repoRef/commits/$headSha/check-runs?per_page=100" -Token $githubToken -Body $null
-                $checks = @($checkResponse.check_runs | ForEach-Object {
-                        [pscustomobject]@{
-                            name = [string]$_.name
-                            status = [string]$_.status
-                            conclusion = [string]$_.conclusion
-                            detailsUrl = [string]$_.details_url
-                        }
-                    })
+            try {
+                $pr = Invoke-GitHubApi -Method "Get" -Uri "https://api.github.com/repos/$repoRef/pulls/$($reference.number)" -Token $githubToken -Body $null
+                $headSha = [string]$pr.head.sha
+                if (-not [string]::IsNullOrWhiteSpace($headSha)) {
+                    $checkResponse = Invoke-GitHubApi -Method "Get" -Uri "https://api.github.com/repos/$repoRef/commits/$headSha/check-runs?per_page=100" -Token $githubToken -Body $null
+                    $checks = @($checkResponse.check_runs | ForEach-Object {
+                            [pscustomobject]@{
+                                name = [string]$_.name
+                                status = [string]$_.status
+                                conclusion = [string]$_.conclusion
+                                detailsUrl = [string]$_.details_url
+                            }
+                        })
+                }
+                return [pscustomobject]@{
+                    exists = $true
+                    remoteError = ""
+                    errorCode = ""
+                    state = [string]$pr.state
+                    merged = ([bool]$pr.merged -or -not [string]::IsNullOrWhiteSpace([string]$pr.merged_at))
+                    url = [string]$pr.html_url
+                    number = [int]$reference.number
+                    mergeSha = [string]$pr.merge_commit_sha
+                    mergedAtUtc = [string]$pr.merged_at
+                    headSha = $headSha
+                    checks = @($checks)
+                }
             }
-            return [pscustomobject]@{
-                exists = $true
-                remoteError = ""
-                errorCode = ""
-                state = [string]$pr.state
-                merged = ([bool]$pr.merged -or -not [string]::IsNullOrWhiteSpace([string]$pr.merged_at))
-                url = [string]$pr.html_url
-                number = [int]$reference.number
-                mergeSha = [string]$pr.merge_commit_sha
-                mergedAtUtc = [string]$pr.merged_at
-                headSha = $headSha
-                checks = @($checks)
+            catch {
+                # A stale file token must not hide a valid authenticated gh session.
+                # Fall through to the CLI transport before reporting a remote outage.
             }
         }
 
-        $json = Invoke-Gh -CliArgs @("pr", "view", $PrReference, "--repo", $repoRef, "--json", "state,mergedAt,mergeCommit,headRefOid,statusCheckRollup,url")
+        $json = Invoke-Gh -CliArgs @("pr", "view", $PrReference, "--repo", $repoRef, "--json", "state,mergedAt,mergeCommit,headRefOid,statusCheckRollup,url") -UseStoredCredentials
         $pr = $json | ConvertFrom-Json
         $checks = @($pr.statusCheckRollup | ForEach-Object {
                 [pscustomobject]@{
@@ -8686,13 +8697,19 @@ function Invoke-ArchivePullRequestMerge {
     $reference = Parse-GitHubPullRequestReference -PrReference $PrUrl
     if (-not $reference) { throw "Cannot resolve archive PR reference '$PrUrl'." }
     if (-not [string]::IsNullOrWhiteSpace($token)) {
-        $uri = "https://api.github.com/repos/$($reference.repo)/pulls/$($reference.number)/merge"
-        $payload = @{ merge_method = "squash"; commit_title = "opsxj: archive" }
-        $result = Invoke-GitHubApi -Method "Put" -Uri $uri -Token $token -Body $payload
-        if (-not [bool]$result.merged) { throw "GitHub did not merge archive PR '$PrUrl'." }
-        return $true
+        try {
+            $uri = "https://api.github.com/repos/$($reference.repo)/pulls/$($reference.number)/merge"
+            $payload = @{ merge_method = "squash"; commit_title = "opsxj: archive" }
+            $result = Invoke-GitHubApi -Method "Put" -Uri $uri -Token $token -Body $payload
+            if (-not [bool]$result.merged) { throw "GitHub did not merge archive PR '$PrUrl'." }
+            return $true
+        }
+        catch {
+            # Keep archive finalization available when the file token is stale
+            # but the authenticated GitHub CLI session has merge permission.
+        }
     }
-    Invoke-Gh -CliArgs @("pr", "merge", $PrUrl, "--squash", "--delete-branch") | Out-Null
+    Invoke-Gh -CliArgs @("pr", "merge", $PrUrl, "--squash", "--delete-branch") -UseStoredCredentials | Out-Null
     return $true
 }
 

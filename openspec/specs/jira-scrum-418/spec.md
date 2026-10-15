@@ -1,7 +1,8 @@
 # jira-scrum-418 Specification
 
 ## Purpose
-TBD - created by archiving change scrum-418-terminar-tarea-completar-gestion. Update Purpose after archive.
+Consolidar el contrato funcional aprobado para completar tareas con destino gestionado y compatibilidad legacy.
+
 ## Requirements
 ### Requirement: Traceability to Jira issue
 The system MUST keep traceability between this OpenSpec change and Jira issue SCRUM-418.
@@ -75,4 +76,3 @@ same transaction as completion. Manual connector completion MUST retain its exis
 #### Scenario: Completing a legacy open managed task
 - **WHEN** an authorized actor completes a valid managed task with missing selection and missing response route/task links
 - **THEN** the backend derives selection from task start, binds the response to the locked route/task, completes atomically, and leaves all response-business fields unchanged
-
