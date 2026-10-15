@@ -16,7 +16,7 @@ Use this template at the start of each Jira ticket (`SCRUM-418`) to decide exact
 | DocuArchiCore | yes | implementation_required | tests, documentación y orquestación central | done | [#692](https://github.com/miguelurueta/DocuArchiCore/pull/692) | pending | ready |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/193 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/194 | pending | in_review |
 | MiApp.Services | yes | implementation_required | resolución, token, preparación, replay y ejecución | done | pending | pending | ready |
 | MiApp.Repository | yes | implementation_required | lecturas autoritativas, transición y auditoría | done | pending | pending | ready |
 | MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/130 | pending | in_review |
