@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-14 05:59:55 -05:00
+- Generated: 2026-10-15 07:08:06 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -11,7 +11,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
 - Branch: scrum-423-correccion-edicion-expediente
-- Last commit: de61cc4 | 2026-10-12
+- Last commit: 21cf20f | 2026-10-14
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-418-terminar-tarea-completar-gestion
-- Last commit: dee210b9 | 2026-10-13
+- Branch: scrum-420-terminar-tarea-correcion-limite
+- Last commit: b7652140 | 2026-10-15
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -219,8 +219,8 @@
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:46: <ProjectReference Include="$(SatelliteRoot)\MiApp.Models\MiApp.Models.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:47: <ProjectReference Include="$(SatelliteRoot)\MiApp.Repository\MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:48: <ProjectReference Include="$(SatelliteRoot)\MiApp.Services\MiApp.Services.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj:16: <ProjectReference Include="../../../MiApp.Repository/MiApp.Repository.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj:17: <ProjectReference Include="../../../MiApp.Services/MiApp.Services.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj:19: <ProjectReference Include="$(SatelliteRoot)/MiApp.Repository/MiApp.Repository.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj:20: <ProjectReference Include="$(SatelliteRoot)/MiApp.Services/MiApp.Services.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:31: <ProjectReference Include="..\..\DocuArchiCore.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:32: <ProjectReference Include="$(SatelliteRoot)\DocuArchi.Api\DocuArchi.Api.csproj" Aliases="global,DocuArchiApi" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:33: <ProjectReference Include="$(SatelliteRoot)\MiApp.Repository\MiApp.Repository.csproj" />

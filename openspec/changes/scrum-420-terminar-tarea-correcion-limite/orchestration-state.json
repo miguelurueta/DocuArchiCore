@@ -1,0 +1,292 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-420",
+    "changeName":  "scrum-420-terminar-tarea-correcion-limite",
+    "phase":  "planning",
+    "flowRunId":  "284ff92cac7a423e84a5ed3793d2597e",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-10-15T11:47:53.0485720Z",
+    "updatedAtUtc":  "2026-10-15T11:47:53.0485720Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "contrato HTTP sin cambios",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-420-terminar-tarea-correcion-limite",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "pruebas de regresion, documentacion y PR coordinador",
+                      "dependsOn":  [
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-420-terminar-tarea-correcion-limite",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/696",
+                                 "number":  696,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_progress"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-420-terminar-tarea-correcion-limite",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-420-terminar-tarea-correcion-limite",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "contratos publicos sin cambios",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-420-terminar-tarea-correcion-limite",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "resolvedor inspeccionado, semantica sin cambios",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-420-terminar-tarea-correcion-limite",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "retirar dos limites de colecciones en TransitionConnectorRepository",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-420-terminar-tarea-correcion-limite",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/202",
+                                 "number":  202,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "90f2a6692110865c5d7bbd8291079864cc15b70a",
+                                         "lastCheckedAtUtc":  "2026-10-15T13:10:23Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "90f2a6692110865c5d7bbd8291079864cc15b70a",
+                                    "mergedAtUtc":  "2026-10-15T13:10:23Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "modelos de conectores sin cambios",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-420-terminar-tarea-correcion-limite",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-10-15T11:47:52.9818887Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+                                                 {
+                                                     "repo":  "MiApp.Repository",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "declared_pr",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                     "sha":  "b2c64e2387bfbcc6495f667969346fa42501caec",
+                                                     "pr":  {
+                                                                "number":  202,
+                                                                "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/202",
+                                                                "headSha":  "b2c64e2387bfbcc6495f667969346fa42501caec",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "DECLARED_TICKET_DEPENDENCY"
+                                                 }
+                                             ]
+                             },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

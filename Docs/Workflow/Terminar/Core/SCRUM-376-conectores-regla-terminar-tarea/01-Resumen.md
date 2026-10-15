@@ -36,3 +36,10 @@ No abre una transacción de escritura, no cierra `estados_tarea_workflow`, no cr
 sucesoras, no actualiza Radicación, no registra auditoría y no reserva idempotencia.
 Esas responsabilidades pertenecen al motor SCRUM-377 y sólo pueden activarse después
 de las compuertas G-01/G-04 y de su preparación server-side confiable.
+
+## Corrección SCRUM-420 — colección sin máximo funcional
+
+Las consultas Ruta y Flujo retornan todos los conectores que cumplen sus filtros. No
+existe un máximo funcional de dos conectores por origen. La ejecución continúa
+revalidando en servidor que el conector solicitado pertenece al conjunto autorizado;
+ampliar la colección no relaja esa autorización.

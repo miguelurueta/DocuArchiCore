@@ -21,3 +21,11 @@ El registro DI de SCRUM-376 puede ser consumido por SCRUM-377 para resolver cone
 pero no registra por sí mismo una capacidad de escritura. La unidad de trabajo, bloqueo
 condicional, idempotencia, auditoría y actualización DA se declaran y validan por separado
 en el módulo de transición atómica.
+
+## Ajuste SCRUM-420
+
+`TransitionConnectorRepository` omite `QueryOptions.Limit` únicamente en
+`GetRouteConnectorsAsync` y `GetFlowConnectorsAsync`. Se conservan tablas, columnas,
+alias, filtros y parámetros, incluido `@WorkflowUserId`. Los demás `Limit = 2` de
+`Workflow/Terminar` permanecen porque funcionan como centinelas para detectar
+configuración duplicada o ambigua, no como límites de una colección funcional.

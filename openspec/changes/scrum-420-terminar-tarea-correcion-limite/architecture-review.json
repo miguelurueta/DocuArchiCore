@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-420-terminar-tarea-correcion-limite",
+  "issueKey": "SCRUM-420",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-15T13:14:00Z",
+  "reviewedBy": "Codex",
+  "commitSha": "123ea8ece0da21d9a897255310bb6e6d6cf800ce",
+  "status": "passed",
+  "reviewedRepositories": {
+    "DocuArchiCore": "123ea8ece0da21d9a897255310bb6e6d6cf800ce",
+    "MiApp.Repository": "90f2a6692110865c5d7bbd8291079864cc15b70a"
+  },
+  "reviewedFiles": [
+    "MiApp.Repository/Repositorio/Workflow/Terminar/TransitionConnectorRepository.cs",
+    "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/TransitionConnectorRepositoryTests.cs",
+    "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/TransitionConnectorResolutionServiceTests.cs",
+    "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationPreparationResolverTests.cs",
+    "Docs/Workflow/Terminar/Core/SCRUM-376-conectores-regla-terminar-tarea/",
+    "openspec/changes/scrum-420-terminar-tarea-correcion-limite/"
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "blocking": false,
+      "code": "E2E_DATA_CARDINALITY_NOT_PROVISIONED",
+      "message": "No se aprovisionó un escenario MySQL con más de dos conectores autorizados para una misma actividad.",
+      "mitigation": "La cardinalidad, parametrización, deduplicación y selección del cuarto conector están cubiertas por 10 pruebas focales; el workspace multi-repo fijado por SHA compiló completo."
+    }
+  ],
+  "requiredE2E": false,
+  "e2eEvidence": "",
+  "verification": {
+    "verdict": "passed: cambio focal de persistencia sin contrato HTTP, DTO, modelo, DI ni mutación de estado",
+    "separationOfConcerns": "passed: el cambio funcional permanece en MiApp.Repository y Core contiene únicamente pruebas, documentación y orquestación",
+    "repositoryPattern": "passed: conserva DapperCrudEngine, QueryOptions, allowlist de columnas, filtros y parámetros; sólo omite los dos límites de colección",
+    "contractRisk": "none: no cambia API, JSON, AppResponses, DTO ni modelo",
+    "multiRepoRisk": "controlled: Repository PR #202 está integrado antes del Core PR #696 y build-manifest fija el SHA de merge",
+    "openSpecStrict": "passed",
+    "fullReconstruct": "passed post-merge: MANIFEST_INTEGRATION restore/build/manifest PASS, 0 warnings, 0 errors",
+    "focusedRegression": "passed: 10 correctas, 0 fallidas, 0 omitidas",
+    "preservedSentinels": "passed: permanecen 23 Limit = 2 de unicidad/ambigüedad fuera de TransitionConnectorRepository",
+    "residualRisk": "un catálogo muy grande devolverá más filas; se acepta porque no existe máximo funcional y la ejecución revalida autorización en servidor"
+  }
+}
