@@ -126,6 +126,12 @@ documentación sometidos en HEAD, inyecta únicamente los satélites reconstruid
 y conserva el filtro estructural. La verificación local posterior aprobó 1/1 prueba SCRUM-242 y 3/3
 pruebas documentales SCRUM-418; la aceptación final exige una nueva corrida remota completa.
 
+La segunda corrida (`38675728576`) tampoco se acepta: confirmó la resolución de `SatelliteRoot`, pero el
+manifiesto ajeno aún fijaba un API anterior a los archivos de correo compilados por el guard. Se añadió el
+`build-manifest.json` propio de SCRUM-418 con Core revisado y los cinco merges satélite. Su reconstrucción
+local obtuvo `Manifest: PASS`, `Restore: PASS`, cero errores; sobre esa materialización exacta pasaron
+SCRUM-242 1/1 y SCRUM-418 3/3. La corrida remota final continúa siendo el gate de aceptación.
+
 ## Limitaciones y riesgos residuales
 
 - Nueve pruebas de integración quedaron omitidas al no configurarse Docker/fixtures dedicados.

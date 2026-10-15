@@ -93,6 +93,14 @@ Este inventario cubre las piezas que implementan o transportan la modalidad `Wor
 
 Los DTOs no tienen atributos DataAnnotations. Las reglas de obligatoriedad se ejecutan en controller/Services y mediante invariantes de modelos; el request rechaza propiedades JSON no declaradas.
 
+## Infraestructura de validación y documentación
+
+| Tipo | Repositorio | Ruta del archivo | Nombre exacto | Parámetros y tipos | Retorno | Descripción | Relaciones o dependencias |
+|---|---|---|---|---|---|---|---|
+| Manifiesto inmutable | `DocuArchiCore` | `openspec/changes/scrum-418-terminar-tarea-completar-gestion/build-manifest.json` | `SCRUM-418 build manifest` | No aplica | Workspace multi-repositorio | Fija Core revisado y los cinco merges satélite usados por CI | `workspace-reconstruct.ps1`, PR #692 |
+| Proyecto de prueba | `DocuArchiCore` | `tests/EmailRepository.Tests/EmailRepository.Tests.csproj` | `SatelliteRoot` | propiedad MSBuild `string` | Referencias de proyecto resueltas | Permite ejecutar el guard documental desde HEAD usando satélites inmutables | `MiApp.Repository`, `MiApp.Services`, `DocuArchi.Api` |
+| Workflow CI | `DocuArchiCore` | `.github/workflows/reusable-multirepo-backend-build.yml` | `Validate SCRUM-242 documentation references` | `SatelliteRoot: string` | exit code | Ejecuta el contrato documental sin depender de que el snapshot Core histórico contenga el proyecto | `DocumentationDiagramsContractTests` |
+
 ## Tablas leídas y escritas
 
 | Tabla | Lectura | Escritura | Uso |

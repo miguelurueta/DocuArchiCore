@@ -89,6 +89,11 @@ SCRUM-242 intentó resolver un proyecto de pruebas ausente en el snapshot Core h
 infraestructura para ejecutar ese guard desde HEAD con los satélites reconstruidos por `SatelliteRoot`.
 Localmente pasaron SCRUM-242 1/1 y SCRUM-418 3/3; queda obligatoria la nueva reconstrucción remota.
 
+La corrida `38675728576` tampoco se contabiliza: reveló que el manifiesto fallback `fix-scrum-391`
+fijaba además un API anterior al guard. El manifiesto propio `build-manifest.json` fija Core `283a86f`,
+API `21cf20f`, DTOs `c196265`, Models `fe8b3ee`, Repository `4c7bbe6`, Services `0f32379` y Abstractions
+`d320815`. Reconstrucción local: manifiesto/restauración PASS, cero errores; contratos 1/1 y 3/3 PASS.
+
 ## E2E real verificada
 
 - La ejecución histórica sobre `2600466700071` fue invalidada: el runner anterior preparó por SQL
