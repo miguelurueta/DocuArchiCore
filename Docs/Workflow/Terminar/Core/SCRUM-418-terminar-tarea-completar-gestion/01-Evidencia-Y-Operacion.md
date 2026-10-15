@@ -112,7 +112,7 @@ de una reconstrucción multi-repositorio verde. El inventario autoritativo perma
 | MiApp.Repository | `#201` | `2bbc6c1` | `4c7bbe6` | `38660920109` |
 | MiApp.Services | `#313` | `2a348d3` | `0f32379` | `38672060409` |
 | DocuArchi.Api | `#244` | `029829f` | `21cf20f` | `38672617889` |
-| DocuArchiCore | `#692` | `79b4b20` (contenido revisado; seguido sólo por sello) | pendiente | pendiente de reconstrucción final |
+| DocuArchiCore | `#692` | `cfec0d4` (contenido y manifiesto revisados; seguido sólo por sello) | pendiente | pendiente de reconstrucción final |
 
 Los fallos iniciales de Actions en repositorios privados correspondieron al límite de facturación y no
 a errores de compilación. Para cada satélite se abrió una ventana pública temporal y exclusiva, se
