@@ -4,13 +4,13 @@
   "issueKey": "SCRUM-420",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-15T13:05:00Z",
+  "reviewedAtUtc": "2026-10-15T13:14:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "2c984e4daf39c2b1c6f32557dbfccbda31bb1e6f",
+  "commitSha": "123ea8ece0da21d9a897255310bb6e6d6cf800ce",
   "status": "passed",
   "reviewedRepositories": {
-    "DocuArchiCore": "2c984e4daf39c2b1c6f32557dbfccbda31bb1e6f",
-    "MiApp.Repository": "b2c64e2387bfbcc6495f667969346fa42501caec"
+    "DocuArchiCore": "123ea8ece0da21d9a897255310bb6e6d6cf800ce",
+    "MiApp.Repository": "90f2a6692110865c5d7bbd8291079864cc15b70a"
   },
   "reviewedFiles": [
     "MiApp.Repository/Repositorio/Workflow/Terminar/TransitionConnectorRepository.cs",
@@ -36,9 +36,9 @@
     "separationOfConcerns": "passed: el cambio funcional permanece en MiApp.Repository y Core contiene únicamente pruebas, documentación y orquestación",
     "repositoryPattern": "passed: conserva DapperCrudEngine, QueryOptions, allowlist de columnas, filtros y parámetros; sólo omite los dos límites de colección",
     "contractRisk": "none: no cambia API, JSON, AppResponses, DTO ni modelo",
-    "multiRepoRisk": "controlled: Repository PR #202 precede al Core PR #696 y build-manifest fija ambos SHA",
+    "multiRepoRisk": "controlled: Repository PR #202 está integrado antes del Core PR #696 y build-manifest fija el SHA de merge",
     "openSpecStrict": "passed",
-    "fullReconstruct": "passed: MANIFEST_INTEGRATION restore/build/manifest PASS, 0 warnings, 0 errors",
+    "fullReconstruct": "passed post-merge: MANIFEST_INTEGRATION restore/build/manifest PASS, 0 warnings, 0 errors",
     "focusedRegression": "passed: 10 correctas, 0 fallidas, 0 omitidas",
     "preservedSentinels": "passed: permanecen 23 Limit = 2 de unicidad/ambigüedad fuera de TransitionConnectorRepository",
     "residualRisk": "un catálogo muy grande devolverá más filas; se acepta porque no existe máximo funcional y la ejecución revalida autorización en servidor"
