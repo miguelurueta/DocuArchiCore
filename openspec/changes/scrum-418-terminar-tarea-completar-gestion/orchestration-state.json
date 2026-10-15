@@ -14,7 +14,10 @@
                       "impactType":  "implementation_required",
                       "reason":  "\u003cdefinir alcance\u003e",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-418-terminar-tarea-completar-gestion",
                       "pr":  {
@@ -23,7 +26,7 @@
                                  "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "architecture_guard",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -45,16 +48,20 @@
                       "impactType":  "implementation_required",
                       "reason":  "orquestador openspec central",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
                                     ],
                       "branch":  "scrum-418-terminar-tarea-completar-gestion",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/692",
+                                 "number":  692,
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -66,9 +73,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -136,32 +143,32 @@
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "\u003cdefinir alcance\u003e",
+                      "reason":  "contrato publico de terminacion gestionada",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-418-terminar-tarea-completar-gestion",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/192",
+                                 "number":  192,
+                                 "state":  "merged"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "c1962652c080f8149ea6f8a1d6f9ead9f6ffba03",
+                                    "mergedAtUtc":  "2026-10-15T00:08:17Z"
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -169,7 +176,9 @@
                       "impactType":  "implementation_required",
                       "reason":  "\u003cdefinir alcance\u003e",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-418-terminar-tarea-completar-gestion",
                       "pr":  {
@@ -178,7 +187,7 @@
                                  "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -200,7 +209,8 @@
                       "impactType":  "implementation_required",
                       "reason":  "\u003cdefinir alcance\u003e",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models"
                                     ],
                       "branch":  "scrum-418-terminar-tarea-completar-gestion",
                       "pr":  {
@@ -209,7 +219,7 @@
                                  "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -229,32 +239,32 @@
                       "name":  "MiApp.Models",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "\u003cdefinir alcance\u003e",
+                      "reason":  "modelos internos tipados de destino y token",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs"
                                     ],
                       "branch":  "scrum-418-terminar-tarea-completar-gestion",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/130",
+                                 "number":  130,
+                                 "state":  "merged"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "fe8b3eeced39bd0b6ddacb3e92f821a8e19e18d0",
+                                    "mergedAtUtc":  "2026-10-15T00:20:16Z"
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "merged"
                   }
               ],
     "dependencyResolution":  {
