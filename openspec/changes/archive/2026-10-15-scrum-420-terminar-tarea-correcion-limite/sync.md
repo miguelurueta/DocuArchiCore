@@ -13,12 +13,12 @@ Use this template at the start of each Jira ticket (`SCRUM-420`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | no | no_code_change | contrato HTTP sin cambios | n/a | n/a | n/a | n_a |
-| DocuArchiCore | yes | implementation_required | pruebas de regresion, documentacion y PR coordinador | done | https://github.com/miguelurueta/DocuArchiCore/pull/696 | pending | in_progress |
+| DocuArchiCore | yes | implementation_required | pruebas de regresion, documentacion y PR coordinador | done | https://github.com/miguelurueta/DocuArchiCore/pull/696 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | contratos publicos sin cambios | n/a | n/a | n/a | n_a |
 | MiApp.Services | no | no_code_change | resolvedor inspeccionado, semantica sin cambios | n/a | n/a | n/a | n_a |
-| MiApp.Repository | yes | implementation_required | retirar dos limites de colecciones en TransitionConnectorRepository | done | https://github.com/miguelurueta/MiApp.Repository/pull/202 | pending | merged |
+| MiApp.Repository | yes | implementation_required | retirar dos limites de colecciones en TransitionConnectorRepository | done | https://github.com/miguelurueta/MiApp.Repository/pull/202 | done | archived |
 | MiApp.Models | no | no_code_change | modelos de conectores sin cambios | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
@@ -41,4 +41,4 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.Repository | implementacion funcional | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | 90f2a6692110865c5d7bbd8291079864cc15b70a | #202 | merged | DocuArchiCore validara contra el SHA integrado antes de publish |
+| MiApp.Repository | yes | implementation_required | https://github.com/miguelurueta/MiApp.Repository.git | 90f2a6692110865c5d7bbd8291079864cc15b70a | #202 | done | archived |
