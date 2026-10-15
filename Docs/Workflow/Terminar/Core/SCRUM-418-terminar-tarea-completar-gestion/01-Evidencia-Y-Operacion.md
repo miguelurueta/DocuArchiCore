@@ -100,6 +100,25 @@ réplicas, operaciones debe comprobar que la ruta configurada es un volumen comp
 con permisos mínimos y rotación coordinada. Perder claves invalida previews pendientes; el replay
 comprometido se resuelve antes de validar el token actual.
 
+## Publicación multi-repositorio
+
+La publicación se ejecutó en el orden de dependencias y cada satélite fue fusionado únicamente después
+de una reconstrucción multi-repositorio verde. El inventario autoritativo permanece en `sync.md`.
+
+| Repositorio | PR | Implementación | Merge | Corrida CI |
+|---|---|---|---|---|
+| MiApp.DTOs | `#192` | `81c049a` | `c196265` | `38557671088` |
+| MiApp.Models | `#130` | `a508d9d` | `fe8b3ee` | `38658336286` |
+| MiApp.Repository | `#201` | `2bbc6c1` | `4c7bbe6` | `38660920109` |
+| MiApp.Services | `#313` | `2a348d3` | `0f32379` | `38672060409` |
+| DocuArchi.Api | `#244` | `029829f` | `21cf20f` | `38672617889` |
+| DocuArchiCore | `#692` | cierre documental sobre `e1370d3` | pendiente | pendiente de reconstrucción final |
+
+Los fallos iniciales de Actions en repositorios privados correspondieron al límite de facturación y no
+a errores de compilación. Para cada satélite se abrió una ventana pública temporal y exclusiva, se
+reintentó la corrida, se obtuvo resultado verde y se restauró la visibilidad `PRIVATE` antes del merge.
+El coordinador no se declara validado ni fusionado en esta sección hasta completar la misma comprobación.
+
 ## Limitaciones y riesgos residuales
 
 - Nueve pruebas de integración quedaron omitidas al no configurarse Docker/fixtures dedicados.

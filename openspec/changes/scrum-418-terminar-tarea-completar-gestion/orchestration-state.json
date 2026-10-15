@@ -2,17 +2,17 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-418",
     "changeName":  "scrum-418-terminar-tarea-completar-gestion",
-    "phase":  "planning",
+    "phase":  "publishing",
     "flowRunId":  "3c358b2c0685497aa7e738c95522a2f4",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-13T19:41:53.6042464Z",
-    "updatedAtUtc":  "2026-10-13T19:41:53.6042464Z",
+    "updatedAtUtc":  "2026-10-15T02:50:00Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "\u003cdefinir alcance\u003e",
+                      "reason":  "DI y configuración del preview gestionado",
                       "dependsOn":  [
                                         "MiApp.DTOs",
                                         "MiApp.Models",
@@ -21,26 +21,26 @@
                                     ],
                       "branch":  "scrum-418-terminar-tarea-completar-gestion",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/244",
+                                 "number":  244,
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "architecture_guard",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38672617889",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-15T02:49:01Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "21cf20f41f9094605900470a8ee293cbddbeecf3",
+                                    "mergedAtUtc":  "2026-10-15T02:49:46Z"
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -58,7 +58,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/692",
                                  "number":  692,
-                                 "state":  "waiting_dependencies"
+                                 "state":  "validation_pending"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -75,7 +75,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "validation_pending"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -155,10 +155,10 @@
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "38557671088",
                                          "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-15T00:06:22Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
@@ -174,7 +174,7 @@
                       "name":  "MiApp.Services",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "\u003cdefinir alcance\u003e",
+                      "reason":  "resolución, token, preparación, replay y ejecución",
                       "dependsOn":  [
                                         "MiApp.DTOs",
                                         "MiApp.Models",
@@ -182,58 +182,58 @@
                                     ],
                       "branch":  "scrum-418-terminar-tarea-completar-gestion",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/313",
+                                 "number":  313,
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38672060409",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-15T02:43:46Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "0f3237969889c1594bd9cb77a73d2c2437510eb5",
+                                    "mergedAtUtc":  "2026-10-15T02:44:30Z"
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "\u003cdefinir alcance\u003e",
+                      "reason":  "lecturas autoritativas, transición y auditoría",
                       "dependsOn":  [
                                         "MiApp.DTOs",
                                         "MiApp.Models"
                                     ],
                       "branch":  "scrum-418-terminar-tarea-completar-gestion",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/201",
+                                 "number":  201,
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "38660920109",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-15T02:37:52Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "4c7bbe6e60fca8b2f07390f829d4ac2391c47be6",
+                                    "mergedAtUtc":  "2026-10-15T02:38:10Z"
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -251,10 +251,10 @@
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "38658336286",
                                          "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-15T00:19:48Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },

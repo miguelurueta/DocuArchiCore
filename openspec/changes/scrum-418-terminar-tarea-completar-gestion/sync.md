@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-418`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | DI y configuración del preview gestionado | done | pending | pending | ready |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/692 | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | DI y configuración del preview gestionado | done | https://github.com/miguelurueta/DocuArchi.Api/pull/244 | pending | merged |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/692 | pending | validation_pending |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | contrato publico de terminacion gestionada | done | https://github.com/miguelurueta/MiApp.DTOs/pull/192 | pending | merged |
-| MiApp.Services | yes | implementation_required | resolución, token, preparación, replay y ejecución | done | pending | pending | ready |
-| MiApp.Repository | yes | implementation_required | lecturas autoritativas, transición y auditoría | done | pending | pending | ready |
+| MiApp.Services | yes | implementation_required | resolución, token, preparación, replay y ejecución | done | https://github.com/miguelurueta/MiApp.Services/pull/313 | pending | merged |
+| MiApp.Repository | yes | implementation_required | lecturas autoritativas, transición y auditoría | done | https://github.com/miguelurueta/MiApp.Repository/pull/201 | pending | merged |
 | MiApp.Models | yes | implementation_required | modelos internos tipados de destino y token | done | https://github.com/miguelurueta/MiApp.Models/pull/130 | pending | merged |
 
 ## Operating Rule
@@ -68,6 +68,21 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
 | MiApp.Repository | `2bbc6c1` |
 | MiApp.Services | `2a348d3` |
 | DocuArchi.Api | `029829f` |
+
+## Publicación verificada
+
+| Orden | Repo | PR | Commit implementado | Commit de merge | CI de publicación | Estado |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 1 | MiApp.DTOs | [#192](https://github.com/miguelurueta/MiApp.DTOs/pull/192) | `81c049a` | `c196265` | `38557671088` | merged |
+| 2 | MiApp.Models | [#130](https://github.com/miguelurueta/MiApp.Models/pull/130) | `a508d9d` | `fe8b3ee` | `38658336286` | merged |
+| 3 | MiApp.Repository | [#201](https://github.com/miguelurueta/MiApp.Repository/pull/201) | `2bbc6c1` | `4c7bbe6` | `38660920109` | merged |
+| 4 | MiApp.Services | [#313](https://github.com/miguelurueta/MiApp.Services/pull/313) | `2a348d3` | `0f32379` | `38672060409` | merged |
+| 5 | DocuArchi.Api | [#244](https://github.com/miguelurueta/DocuArchi.Api/pull/244) | `029829f` | `21cf20f` | `38672617889` | merged |
+| 6 | DocuArchiCore | [#692](https://github.com/miguelurueta/DocuArchiCore/pull/692) | `e1370d3` + cierre documental | pendiente | pendiente de reconstrucción final | open |
+
+Los cinco repositorios satélite fueron compilados mediante reconstrucción multi-repositorio antes de
+su merge. La validación y el merge del coordinador se ejecutan después de este cierre documental; no
+se declaran aprobados en este inventario hasta obtener evidencia verde del PR #692.
 
 ## E2E real verificada
 
