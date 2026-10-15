@@ -1,55 +1,27 @@
-## 1. Discovery
+## 1. Baseline y alcance
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-420 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [ ] 1.1 [S] Inventariar todos los `Limit = 2` de `Workflow/Terminar` y clasificar coleccion frente a centinela de unicidad. Area/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/`. Origen: D-03, RQ-04. Verificacion: guardar salida focal de `rg -n "Limit\s*=\s*2"` y justificar cada ocurrencia no modificada.
+- [ ] 1.2 [S] Confirmar el baseline de filtros y parametrizacion de las dos consultas de conectores. Area/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/TransitionConnectorRepository.cs`. Origen: D-02, RQ-01, RQ-02. Verificacion: registrar filtros, columnas, alias, `RawConditions` y `RawParameters` antes del cambio.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Implementacion Repository
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [ ] 2.1 [S] Eliminar la asignacion `Limit = 2` de `GetRouteConnectorsAsync` sin alterar ningun otro miembro de `QueryOptions`. Area/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/TransitionConnectorRepository.cs`. Origen: D-01, D-02, RQ-01. Verificacion: prueba captura `QueryOptions` y afirma limite ausente y filtros Ruta intactos.
+- [ ] 2.2 [S] Eliminar la asignacion `Limit = 2` de `GetFlowConnectorsAsync` sin introducir otro tope. Area/archivos: `MiApp.Repository/Repositorio/Workflow/Terminar/TransitionConnectorRepository.cs`. Origen: D-01, D-02, RQ-02. Verificacion: prueba afirma limite ausente, filtros de Flujo intactos y `WorkflowUserId` parametrizado.
 
-## 3. Especificacion
+## 3. Regresiones automatizadas
 
-- [ ] 3.1 Completar specs/jira-scrum-420/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [ ] 3.1 [M] Agregar pruebas de construccion de consultas Ruta y Flujo capturando el `QueryOptions` enviado a `IDapperCrudEngine`. Area/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/TransitionConnectorRepositoryTests.cs`. Origen: D-01, D-02, RQ-01, RQ-02. Verificacion: ambas pruebas pasan y no aceptan limite alternativo ni SQL con usuario concatenado.
+- [ ] 3.2 [M] Cubrir resolucion de cuatro conectores Ruta, conservando deduplicacion, orden y aislamiento de fuente. Area/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/TransitionConnectorResolutionServiceTests.cs`. Origen: D-02, D-04, RQ-01, RQ-03. Verificacion: los cuatro ids distintos sobreviven, duplicados exactos se colapsan y Flujo no se consulta.
+- [ ] 3.3 [M] Cubrir resolucion de cuatro conectores Flujo, conservando deduplicacion, orden y aislamiento de fuente. Area/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/TransitionConnectorResolutionServiceTests.cs`. Origen: D-02, D-04, RQ-02, RQ-03. Verificacion: los cuatro ids distintos sobreviven, duplicados exactos se colapsan y Ruta no se consulta.
+- [ ] 3.4 [M] Agregar regresion de preparacion/terminacion que seleccione el cuarto conector autorizado. Area/archivos: pruebas focales de `WorkflowTerminationPreparationResolver` o `CompleteWorkflowTaskService` bajo `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/`. Origen: D-02, D-04, RQ-03. Verificacion: el cuarto conector continua por el recorrido existente y un conector ajeno sigue rechazado.
 
-## 4. Implementacion Por Repo
+## 4. Evidencia de no regresion
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [ ] 4.1 [S] Demostrar que solo se retiraron los dos topes de coleccion y que permanecen los centinelas de unicidad. Area/archivos: diff de `MiApp.Repository/Repositorio/Workflow/Terminar/`. Origen: D-03, RQ-04. Verificacion: `git diff` y `rg` no muestran cambios en otros `Limit = 2`.
+- [ ] 4.2 [M] Ejecutar build y pruebas focales de conectores y preparacion. Area/archivos: `MiApp.Repository` y `tests/TramiteDiasVencimiento.Tests`. Origen: D-04, D-05, RQ-01, RQ-02, RQ-03. Verificacion: `dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~TransitionConnector"` mas el filtro real de la regresion de terminacion, reportando aprobadas/fallidas/omitidas.
 
-## 5. Documentacion Tecnica
+## 5. Documentacion e integracion
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-
-## 6. Pruebas
-
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-
-## 7. Revision Arquitectonica Antes De Publish
-
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-
-## 8. Publicacion
-
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 5.1 [S] Documentar ausencia de maximo funcional, limites de unicidad preservados, revalidacion autoritativa y deudas excluidas. Area/archivos: `Docs/Workflow/Terminar/Core/SCRUM-376-conectores-regla-terminar-tarea/` y referencias existentes aplicables. Origen: D-03, D-04, RQ-04, RQ-05. Verificacion: revision documental distingue coleccion, unicidad, Preview y `tokenVersion`.
+- [ ] 5.2 [S] Reconstruir y validar el workspace con el SHA de `MiApp.Repository`. Area/archivos: manifiesto/orquestacion SCRUM-420. Origen: D-05, RQ-05. Verificacion: `opsxj:workspace:reconstruct` resuelve Repository antes de Core y `openspec validate scrum-420-terminar-tarea-correcion-limite --strict` pasa.
+- [ ] 5.3 [S] Registrar revision arquitectonica y evidencia final antes de publicar. Area/archivos: `architecture-review.json`, `validation-evidence.json` y PR coordinador. Origen: D-05, RQ-05. Verificacion: revision ligada a HEAD, checks verdes y listado exacto de archivos/pruebas/riesgos.
