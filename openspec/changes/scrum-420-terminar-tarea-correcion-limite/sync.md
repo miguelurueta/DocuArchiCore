@@ -41,4 +41,4 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.Repository | implementacion funcional | declared_pr | https://github.com/miguelurueta/MiApp.Repository.git | b2c64e22eb2db769eadb2d0a09fc6cc8882cd81c | #202 | open | DocuArchiCore debe validar contra este SHA antes de publish |
+| MiApp.Repository | implementacion funcional | declared_pr | https://github.com/miguelurueta/MiApp.Repository.git | b2c64e2387bfbcc6495f667969346fa42501caec | #202 | open | DocuArchiCore debe validar contra este SHA antes de publish |
