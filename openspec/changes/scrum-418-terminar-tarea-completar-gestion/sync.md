@@ -78,7 +78,7 @@ Los checkouts principales permanecen intactos. La implementación usa worktrees 
 | 3 | MiApp.Repository | [#201](https://github.com/miguelurueta/MiApp.Repository/pull/201) | `2bbc6c1` | `4c7bbe6` | `38660920109` | merged |
 | 4 | MiApp.Services | [#313](https://github.com/miguelurueta/MiApp.Services/pull/313) | `2a348d3` | `0f32379` | `38672060409` | merged |
 | 5 | DocuArchi.Api | [#244](https://github.com/miguelurueta/DocuArchi.Api/pull/244) | `029829f` | `21cf20f` | `38672617889` | merged |
-| 6 | DocuArchiCore | [#692](https://github.com/miguelurueta/DocuArchiCore/pull/692) | `e1370d3` + cierre documental | pendiente | pendiente de reconstrucción final | open |
+| 6 | DocuArchiCore | [#692](https://github.com/miguelurueta/DocuArchiCore/pull/692) | `79b4b20` (contenido revisado; seguido sólo por sello) | pendiente | pendiente de reconstrucción final | open |
 
 Los cinco repositorios satélite fueron compilados mediante reconstrucción multi-repositorio antes de
 su merge. La validación y el merge del coordinador se ejecutan después de este cierre documental; no

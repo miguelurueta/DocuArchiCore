@@ -4,12 +4,12 @@
   "issueKey": "SCRUM-418",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-15T02:55:00Z",
+  "reviewedAtUtc": "2026-10-15T03:12:00Z",
   "reviewedBy": "Codex",
-  "commitSha": "939d287796213a2ed37a8e1755a751680d282afa",
+  "commitSha": "79b4b20e43ab4b8385e2716c21b1daca863f84f4",
   "status": "passed",
   "reviewedRepositories": {
-    "DocuArchiCore": "939d287796213a2ed37a8e1755a751680d282afa",
+    "DocuArchiCore": "79b4b20e43ab4b8385e2716c21b1daca863f84f4",
     "MiApp.Models": "a508d9d34826f7ec07b9344c55b19d59ed033f5f",
     "MiApp.DTOs": "81c049ab2b8e6f4fe478cc005e9bb654d9b39aa8",
     "MiApp.Repository": "2bbc6c1a63edf0c9c608b108a2d792d7fb6b3128",
@@ -29,7 +29,7 @@
   "e2eEvidence": "Docs/Workflow/Terminar/Core/SCRUM-418-terminar-tarea-completar-gestion/Evidencias/e2e-real-2600466700075.json",
   "verification": {
     "openSpecStrict": "passed",
-    "docsReview": "passed; technical documentation and final multi-repository publication inventory reconciled, four required diagrams inventoried, structural contract test passed 3/3, and OpenSpec strict validation passed",
+    "docsReview": "passed; technical documentation and publication inventory reconciled, four required diagrams inventoried, SCRUM-418 structural contract passed 3/3, SCRUM-242 documentation guard passed 1/1 with reconstructed satellites, and OpenSpec strict validation passed",
     "focusedRegression": "66 focused tests passed after the legacy-open-record compatibility patch; broader regression passed 396 with 9 container integrations skipped",
     "realE2E": "passed: radicado 2600466700075 completed 4 tests with 0 failures and 1 credential-dependent skip; independent SQL audit found one radication, one response 730 bound to route 9/task 1012, source 2643 closed, one active successor 2644 assigned to Carolina Cruz, one operational row, one completed idempotency row, one managed audit row, and unchanged response business fields",
     "notExecuted": "destination inbox HTTP check requires an unavailable Carolina credential; exact operational assignment was verified in MySQL; 9 container integrations require unavailable fixtures or Docker"
