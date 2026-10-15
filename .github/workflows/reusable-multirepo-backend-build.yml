@@ -156,9 +156,12 @@ jobs:
 
       - name: Validate SCRUM-242 documentation references
         if: contains(steps.plan.outputs.profiles, 'backend')
-        working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
+        # The documentation contract belongs to the submitted Core head. The
+        # immutable functional Core snapshot may predate this test project;
+        # only its satellite references come from the reconstructed workspace.
+        working-directory: DocuArchiCore
         shell: pwsh
-        run: dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --configuration Release --filter FullyQualifiedName~DocumentationDiagramsContractTests --verbosity minimal
+        run: dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --configuration Release -p:SatelliteRoot="${{ steps.plan.outputs.workspace_root }}" --filter FullyQualifiedName~DocumentationDiagramsContractTests --verbosity minimal
 
       - name: Run OPSXJ profile
         if: contains(steps.plan.outputs.profiles, 'opsxj')

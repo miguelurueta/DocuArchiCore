@@ -84,6 +84,11 @@ Los cinco repositorios satélite fueron compilados mediante reconstrucción mult
 su merge. La validación y el merge del coordinador se ejecutan después de este cierre documental; no
 se declaran aprobados en este inventario hasta obtener evidencia verde del PR #692.
 
+La corrida coordinadora `38674372045` no se contabiliza como aprobada: compiló el backend, pero el guard
+SCRUM-242 intentó resolver un proyecto de pruebas ausente en el snapshot Core histórico. Se corrigió la
+infraestructura para ejecutar ese guard desde HEAD con los satélites reconstruidos por `SatelliteRoot`.
+Localmente pasaron SCRUM-242 1/1 y SCRUM-418 3/3; queda obligatoria la nueva reconstrucción remota.
+
 ## E2E real verificada
 
 - La ejecución histórica sobre `2600466700071` fue invalidada: el runner anterior preparó por SQL

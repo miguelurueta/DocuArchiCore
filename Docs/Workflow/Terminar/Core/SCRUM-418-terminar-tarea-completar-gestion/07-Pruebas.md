@@ -85,4 +85,10 @@ dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.cspr
 
 Resultado del 2026-10-14: **3 aprobadas, 0 fallidas, 0 omitidas**. La restauración/compilación emitió warnings preexistentes de nulabilidad, paquetes y vulnerabilidades; no produjo errores. El filtro se agregó al paso `Validate documentation diagrams against compiled code` de `.github/workflows/reusable-multirepo-backend-build.yml`.
 
+El guard global `Validate SCRUM-242 documentation references` se ejecuta desde el checkout sometido y
+recibe `SatelliteRoot` apuntando al workspace inmutable reconstruido. Esto evita buscar el proyecto de
+pruebas en un snapshot Core anterior a su creación, sin sustituir ni omitir la validación. Comprobación
+local de la corrección: **1 aprobada, 0 fallidas, 0 omitidas**; el contrato SCRUM-418 permaneció en
+**3 aprobadas, 0 fallidas, 0 omitidas**.
+
 Esta prueba demuestra existencia, estructura Mermaid soportada y correspondencia estructural con metadatos compilados. Por sí sola no demuestra la fidelidad conductual completa de los diagramas ni que estén representados todos los casos de uso; esa conclusión requiere revisión arquitectónica y las pruebas funcionales/E2E descritas arriba.

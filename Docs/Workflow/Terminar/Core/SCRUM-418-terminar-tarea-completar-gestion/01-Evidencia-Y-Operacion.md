@@ -119,6 +119,13 @@ a errores de compilación. Para cada satélite se abrió una ventana pública te
 reintentó la corrida, se obtuvo resultado verde y se restauró la visibilidad `PRIVATE` antes del merge.
 El coordinador no se declara validado ni fusionado en esta sección hasta completar la misma comprobación.
 
+La primera reconstrucción del coordinador (`38674372045`) compiló sin errores, pero no se acepta como
+evidencia verde: el guard global `SCRUM-242` buscó `EmailRepository.Tests` dentro del snapshot funcional
+inmutable `cb36271`, anterior a la creación de ese proyecto. La corrección mantiene el código y la
+documentación sometidos en HEAD, inyecta únicamente los satélites reconstruidos mediante `SatelliteRoot`
+y conserva el filtro estructural. La verificación local posterior aprobó 1/1 prueba SCRUM-242 y 3/3
+pruebas documentales SCRUM-418; la aceptación final exige una nueva corrida remota completa.
+
 ## Limitaciones y riesgos residuales
 
 - Nueve pruebas de integración quedaron omitidas al no configurarse Docker/fixtures dedicados.
