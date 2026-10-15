@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-418`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | DI y configuración del preview gestionado | done | https://github.com/miguelurueta/DocuArchi.Api/pull/244 | pending | merged |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/692 | pending | validation_pending |
+| DocuArchi.Api | yes | implementation_required | DI y configuración del preview gestionado | done | https://github.com/miguelurueta/DocuArchi.Api/pull/244 | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/692 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | contrato publico de terminacion gestionada | done | https://github.com/miguelurueta/MiApp.DTOs/pull/192 | pending | merged |
-| MiApp.Services | yes | implementation_required | resolución, token, preparación, replay y ejecución | done | https://github.com/miguelurueta/MiApp.Services/pull/313 | pending | merged |
-| MiApp.Repository | yes | implementation_required | lecturas autoritativas, transición y auditoría | done | https://github.com/miguelurueta/MiApp.Repository/pull/201 | pending | merged |
-| MiApp.Models | yes | implementation_required | modelos internos tipados de destino y token | done | https://github.com/miguelurueta/MiApp.Models/pull/130 | pending | merged |
+| MiApp.DTOs | yes | implementation_required | contrato publico de terminacion gestionada | done | https://github.com/miguelurueta/MiApp.DTOs/pull/192 | done | archived |
+| MiApp.Services | yes | implementation_required | resolución, token, preparación, replay y ejecución | done | https://github.com/miguelurueta/MiApp.Services/pull/313 | done | archived |
+| MiApp.Repository | yes | implementation_required | lecturas autoritativas, transición y auditoría | done | https://github.com/miguelurueta/MiApp.Repository/pull/201 | done | archived |
+| MiApp.Models | yes | implementation_required | modelos internos tipados de destino y token | done | https://github.com/miguelurueta/MiApp.Models/pull/130 | done | archived |
 
 ## Operating Rule
 
