@@ -27,4 +27,4 @@ La ejecucion autoritativa de `Terminar tarea` recupera como maximo dos conectore
 - `DocuArchiCore`: pruebas focales, documentacion y coordinacion OpenSpec.
 - Sin cambios funcionales en API, DTOs, Models, frontend ni contratos HTTP.
 - Estrategia: `multi_repo_compatible_sequence`; primero Repository y despues el PR coordinador Core con pruebas/documentacion.
-- Referencias: `openspec/context/OPSXJ_BACKEND_RULES.md` y `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md`.
+- Referencias: `openspec/context/multi-repo-context.md`, `openspec/context/OPSXJ_BACKEND_RULES.md` y `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md`.

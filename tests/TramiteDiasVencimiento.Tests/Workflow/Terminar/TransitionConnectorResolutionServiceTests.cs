@@ -90,6 +90,56 @@ public sealed class TransitionConnectorResolutionServiceTests
     }
 
     [Fact]
+    public async Task ResolveAsync_RutaPreservesFourDistinctConnectorsAndDeduplicatesExactIdentity()
+    {
+        var repository = new Mock<ITransitionConnectorRepository>(MockBehavior.Strict);
+        repository.Setup(r => r.GetRouteConnectorsAsync(7, 10, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([
+                Route(1, 11, 4),
+                Route(2, 12, 3),
+                Route(3, 13, 2),
+                Route(4, 14, 1),
+                Route(3, 99, 9)
+            ]);
+
+        var result = await new TransitionConnectorResolver(repository.Object).ResolveAsync(
+            new TransitionResolutionContext(100, 99, 7, 10, null, null, null, "WF"),
+            CancellationToken.None);
+
+        Assert.Equal([4, 3, 2, 1], result.Select(value => value.Id));
+        Assert.All(result, value => Assert.Equal(ConnectorSource.Ruta, value.Source));
+        Assert.Equal(13, result.Single(value => value.Id == 3).DestinationActivityId);
+        repository.Verify(r => r.GetFlowConnectorsAsync(
+            It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(),
+            It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ResolveAsync_FlujoPreservesFourDistinctConnectorsAndDeduplicatesExactIdentity()
+    {
+        var repository = new Mock<ITransitionConnectorRepository>(MockBehavior.Strict);
+        repository.Setup(r => r.GetFlowConnectorsAsync(3, 20, 99, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync([
+                Flow(1, 21),
+                Flow(2, 22),
+                Flow(3, 23),
+                Flow(4, 24),
+                Flow(4, 94)
+            ]);
+
+        var result = await new TransitionConnectorResolver(repository.Object).ResolveAsync(
+            new TransitionResolutionContext(100, 99, 7, 10, 20, 3, null, "WF"),
+            CancellationToken.None);
+
+        Assert.Equal([1, 2, 3, 4], result.Select(value => value.Id));
+        Assert.All(result, value => Assert.Equal(ConnectorSource.Flujo, value.Source));
+        Assert.Equal(24, result.Single(value => value.Id == 4).DestinationFlowActivityId);
+        repository.Verify(r => r.GetRouteConnectorsAsync(
+            It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(),
+            It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
     public async Task ValidateAsync_BloqueaRequisitoPendiente()
     {
         var connector = new ResolvedTransitionConnector(1, 10, 11, null, null, null, null, 1, ConnectorSource.Ruta, true,
@@ -101,4 +151,21 @@ public sealed class TransitionConnectorResolutionServiceTests
         Assert.Contains(result.Violations, violation => violation.Code == "WORKFLOW_RULE_VALIDATION_FAILED" && violation.Rule == "response");
         Assert.Contains("response", result.PendingRequirements);
     }
+
+    private static RouteTransitionConnectorRecord Route(int id, int destination, int priority) => new()
+    {
+        id_actividades_disponibles_envio = checked((uint)id),
+        Listado_Actividades_Workflow_Id_Actividad = 10,
+        Id_Actividad_Siguiente = checked((uint)destination),
+        Prioridad_Actividad = checked((uint)priority)
+    };
+
+    private static FlowTransitionConnectorRecord Flow(int id, int destinationFlowActivity) => new()
+    {
+        ID_REGISTRO_ACTIVIDAD_ENVIO = checked((uint)id),
+        ID_ACTIVIDAD_FUENTE = 10,
+        ID_ACTIVIDAD_DESTINO = 12,
+        IDENT_ACTIVIDAD_FLUJO_TRAB_FUENTE = 20,
+        IDENT_ACTIVIDAD_FLUJO_TRAB_DESTINO = destinationFlowActivity
+    };
 }

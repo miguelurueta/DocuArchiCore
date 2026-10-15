@@ -27,6 +27,27 @@ public sealed class WorkflowTerminationPreparationResolverTests
     }
 
     [Fact]
+    public async Task ResolveAsync_SelectsFourthAuthorizedConnectorAndRejectsUnknownConnector()
+    {
+        var fourth = CreateConnector();
+        var connectors = new[]
+        {
+            fourth with { Id = 4, DestinationActivityId = 41 },
+            fourth with { Id = 5, DestinationActivityId = 42 },
+            fourth with { Id = 6, DestinationActivityId = 43 },
+            fourth
+        };
+        var harness = CreateHarness(CreateTask(), connector: fourth, resolvedConnectors: connectors);
+
+        var selected = await harness.Resolver.ResolveAsync(CreateCommand(7), CancellationToken.None);
+        var unknown = await harness.Resolver.ResolveAsync(CreateCommand(99), CancellationToken.None);
+
+        Assert.Equal(WorkflowTerminationPreparationStatus.Ready, selected.Status);
+        Assert.Equal(44, selected.Successor!.ActivityId);
+        Assert.Equal(WorkflowTerminationPreparationStatus.PreparationUnavailable, unknown.Status);
+    }
+
+    [Fact]
     public async Task ResolveAsync_RejectsDifferentPersistentOwnerBeforeConnectorRead()
     {
         var harness = CreateHarness(CreateTask() with { WorkflowUserId = 72 }, setupDownstream: false);
@@ -286,6 +307,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
         WorkflowNormalDestinationPolicy virtualPolicy = WorkflowNormalDestinationPolicy.Ordinary,
         WorkflowVirtualDestinationResult? virtualResult = null,
         ResolvedTransitionConnector? connector = null,
+        IReadOnlyList<ResolvedTransitionConnector>? resolvedConnectors = null,
         int finalActivityId = 99,
         WorkflowFinalActivityResolutionStatus finalResolutionStatus = WorkflowFinalActivityResolutionStatus.Found)
     {
@@ -306,7 +328,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
         if (setupDownstream)
         {
             connectors.Setup(value => value.ResolveAsync(It.IsAny<TransitionResolutionContext>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync([connector]);
+                .ReturnsAsync(resolvedConnectors ?? [connector]);
             WorkflowFinalActivityResolution finalResolution = finalResolutionStatus switch
             {
                 WorkflowFinalActivityResolutionStatus.Found => new(
@@ -372,8 +394,8 @@ public sealed class WorkflowTerminationPreparationResolverTests
     private static WorkflowTerminationPreparationTask CreateTask() => new(
         9, 100, 22, 33, 71, 0, 0, 0, 0, 0, 0, 5);
 
-    private static CompleteWorkflowTaskCommand CreateCommand() => new(
-        100, 71, 9, 7, null, null,
+    private static CompleteWorkflowTaskCommand CreateCommand(int connectorId = 7) => new(
+        100, 71, 9, connectorId, null, null,
         new WorkflowIdempotencyKey(100, 71, WorkflowTransitionOperation.Normal, "key"),
         new WorkflowPayloadHash(new string('A', 64)));
 

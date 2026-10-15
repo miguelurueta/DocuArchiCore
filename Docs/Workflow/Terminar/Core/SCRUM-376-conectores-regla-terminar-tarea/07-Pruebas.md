@@ -16,3 +16,13 @@
 - Datos/evidencia: fixtures unitarios de Ruta y Flujo; no se usa MySQL de ambiente.
 - Motivo de no ejecución E2E: el preview HTTP se difiere al Prompt 03; al crear ese endpoint, E2E será obligatorio.
 - Limitación reproducible: una ejecución quedó bloqueada por `Access denied` al escribir `MiApp.DTOs/obj`; no es un fallo funcional del resolver.
+
+## Regresión SCRUM-420
+
+- Se capturan las opciones de consulta Ruta y Flujo y se verifica `Limit == null`,
+  preservación de filtros y parametrización de `WorkflowUserId`.
+- Se resuelven cuatro conectores por cada origen, se conserva el orden determinista,
+  se colapsan duplicados exactos y no se consulta el origen alterno.
+- La preparación acepta el cuarto conector autorizado y sigue rechazando uno ajeno.
+- Ejecución focal en workspace multi-repo compatible: 10 correctas, 0 fallidas,
+  0 omitidas.

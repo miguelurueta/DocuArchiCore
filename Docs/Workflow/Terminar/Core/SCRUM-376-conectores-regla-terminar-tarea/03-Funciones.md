@@ -7,3 +7,7 @@
 
 `ITransitionRuleValidator.ValidateAsync(ResolvedTransitionConnector connector, IReadOnlySet<string> satisfiedRules, CancellationToken cancellationToken)` retorna `ConnectorRuleValidationResult` y evalúa requisitos declarativos contra el conjunto
 de requisitos satisfechos y devuelve violaciones estructuradas; nunca escribe en base de datos.
+
+Desde SCRUM-420, ambas lecturas carecen de tope funcional: devuelven todos los
+registros coincidentes. El resolver conserva la deduplicación por identidad exacta y
+el orden determinista; no trunca la colección antes de la validación autoritativa.

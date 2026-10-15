@@ -18,7 +18,7 @@ Use this template at the start of each Jira ticket (`SCRUM-420`) to decide exact
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | contratos publicos sin cambios | n/a | n/a | n/a | n_a |
 | MiApp.Services | no | no_code_change | resolvedor inspeccionado, semantica sin cambios | n/a | n/a | n/a | n_a |
-| MiApp.Repository | yes | implementation_required | retirar dos limites de colecciones en TransitionConnectorRepository | pending | pending | pending | todo |
+| MiApp.Repository | yes | implementation_required | retirar dos limites de colecciones en TransitionConnectorRepository | done | https://github.com/miguelurueta/MiApp.Repository/pull/202 | pending | in_progress |
 | MiApp.Models | no | no_code_change | modelos de conectores sin cambios | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
@@ -41,4 +41,4 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MiApp.Repository | implementacion funcional | branch SCRUM-420 | pending | pending | pending | planned | DocuArchiCore debe validar contra este SHA antes de publish |
+| MiApp.Repository | implementacion funcional | declared_pr | https://github.com/miguelurueta/MiApp.Repository.git | b2c64e22eb2db769eadb2d0a09fc6cc8882cd81c | #202 | open | DocuArchiCore debe validar contra este SHA antes de publish |

@@ -4,6 +4,8 @@
 
 El alcance es una correccion de cardinalidad, no un rediseño de Preview ni del motor transaccional.
 
+La topologia y las rutas canonicas vigentes se toman de `openspec/context/multi-repo-context.md`; las reglas backend se toman de `openspec/context/OPSXJ_BACKEND_RULES.md`.
+
 ## Goals / Non-Goals
 
 **Goals**

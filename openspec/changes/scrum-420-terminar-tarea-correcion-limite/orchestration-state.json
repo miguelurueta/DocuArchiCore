@@ -204,12 +204,12 @@
                                     ],
                       "branch":  "scrum-420-terminar-tarea-correcion-limite",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/202",
+                                 "number":  202,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -221,9 +221,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_progress"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -262,7 +262,20 @@
                                  "resolvedAtUtc":  "2026-10-15T11:47:52.9818887Z",
                                  "source":  "opsxj:orchestrate:new",
                                  "entries":  [
-
+                                                 {
+                                                     "repo":  "MiApp.Repository",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "declared_pr",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                     "sha":  "b2c64e22eb2db769eadb2d0a09fc6cc8882cd81c",
+                                                     "pr":  {
+                                                                "number":  202,
+                                                                "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/202",
+                                                                "headSha":  "b2c64e22eb2db769eadb2d0a09fc6cc8882cd81c",
+                                                                "state":  "open"
+                                                            },
+                                                     "reasonCode":  "DECLARED_TICKET_DEPENDENCY"
+                                                 }
                                              ]
                              },
     "archive":  {
