@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "2daf37f312e34431957c2ba4a509708d",
+    "issueKey":  "SCRUM-424",
+    "changeName":  "scrum-424-expediente-correcion-default-dependencia",
+    "capturedAtUtc":  "2026-10-16T20:25:11.3879373Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-10-16T09:29:32.7561639Z",
+                                    "completedAtUtc":  "2026-10-16T20:25:11.3879373Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-10-16T09:29:32.7561639Z",
+                                       "completedAtUtc":  "2026-10-16T20:25:11.3879373Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-10-16T20:25:11.3879373Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-10-16T20:25:11.3879373Z",
+                                    "completedAtUtc":  "2026-10-16T20:25:11.3879373Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-10-16T20:23:56.9805614Z",
+                                   "completedAtUtc":  "2026-10-16T20:25:11.3879373Z",
+                                   "durationMs":  74407,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
