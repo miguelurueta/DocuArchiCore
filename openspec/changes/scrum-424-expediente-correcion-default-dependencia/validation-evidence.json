@@ -1,0 +1,37 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-10-16T16:41:17Z",
+    "updatedAtUtc":  "2026-10-16T16:41:17Z",
+    "issueKey":  "SCRUM-424",
+    "changeName":  "scrum-424-expediente-correcion-default-dependencia",
+    "commitSha":  "cf46bf53996796abdb13ea8dd11767f2a818ceee",
+    "source":  "E2E live validated official gestor-documental Swagger and eight operations",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "workspace_guard",
+                       "scope":  "changed_only",
+                       "status":  "PASS",
+                       "source":  "workspace-guard strict ChangedOnly; 0 violations",
+                       "generatedAtUtc":  "2026-10-16T16:41:15Z",
+                       "commitSha":  "cf46bf53996796abdb13ea8dd11767f2a818ceee"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "MANIFEST_INTEGRATION restore/build/manifest PASS; 0 errors",
+                       "generatedAtUtc":  "2026-10-16T16:41:16Z",
+                       "commitSha":  "cf46bf53996796abdb13ea8dd11767f2a818ceee"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "E2E live validated official gestor-documental Swagger and eight operations",
+                       "generatedAtUtc":  "2026-10-16T16:41:17Z",
+                       "commitSha":  "cf46bf53996796abdb13ea8dd11767f2a818ceee"
+                   }
+               ]
+}
