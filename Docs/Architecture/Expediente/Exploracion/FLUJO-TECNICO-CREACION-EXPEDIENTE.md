@@ -14,11 +14,12 @@
 ```text
 1. GET  /api/gestion-expedientes/create-model
 2. GET  /api/estructura-organica/areas?organigramaId={id}
-3. GET  /api/instrumentos-archivisticos?soloActivos=true
+3. GET  /api/instrumentos-archivisticos?soloActivos=true&organigramaId={idOrganigrama}&areaId={idArea}
 4. GET  /api/instrumentos-archivisticos/{idInstrumento}/ciclos
-5. GET  /api/instrumentos-archivisticos/{idInstrumento}/series
+5. GET  /api/instrumentos-archivisticos/{idInstrumento}/series?areaId={idArea}
 6. GET  /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries
-7. POST /api/gestion-expedientes
+7. POST /api/gestion-expedientes/campos/autocomplete
+8. POST /api/gestion-expedientes
 ```
 
 ## Flujo completo de apertura
@@ -218,6 +219,7 @@
 ┌──────────────────────────────────────────────────────────────┐
 │ API 3                                                        │
 │ GET /api/instrumentos-archivisticos?soloActivos=true         │
+│     &organigramaId={idOrganigrama}&areaId={idArea}           │
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────────────────────┐
@@ -225,48 +227,37 @@
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ Service: InstrumentoArchivisticoQueryService.ListAsync()     │
-│ - Resuelve scope GLOBAL o restringido                        │
-│ - Solicita instrumentos activos                              │
+│ Service: InstrumentoArchivisticoQueryService                 │
+│          .ListForCreationAsync(organigramaId, areaId)        │
+│ - valida alcance efectivo y contexto                         │
+│ - exige instrumentos activos con series seleccionables       │
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ Repository: InstrumentoArchivisticoRepository.ListAsync()    │
-│ Tabla: ra_registro_instrumento_archivistico                  │
+│ Repository: InstrumentoArchivisticoRepository                │
+│             .ListForCreationAsync(organigramaId, areaId)     │
+│ - filtra instrumento por organigrama + área                  │
+│ - excluye instrumento sin serie pública seleccionable        │
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
-              ┌───────────────────────┐
-              │ ¿Scope es GLOBAL?     │
-              └──────────┬────────────┘
-                    SÍ   │    NO
-          ┌──────────────┘    └────────────────┐
-          ▼                                    ▼
-┌──────────────────────┐          ┌────────────────────────────┐
-│ Retorna instrumentos│          │ Filtra por organigrama del │
-│ de todos los         │          │ alcance                    │
-│ organigramas         │          └────────────────────────────┘
-└──────────┬───────────┘
-           ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ CLIENTE: filtrar instrumentos compatibles con el             │
-│ organigrama seleccionado                                     │
+│ HTTP 200                                                     │
+│ Instrumentos seleccionables para organigrama + área          │
+│ El cliente no reconstruye ni amplía el alcance               │
 └──────────────────────────────────────────────────────────────┘
 ```
 
-Limitación actual:
+Contrato implementado:
 
 ```text
-La API 3 no recibe organigramaId.
-
-Un manager global puede recibir instrumentos de organigramas
-inactivos o distintos al seleccionado.
-
-Corrección recomendada:
-
 GET /api/instrumentos-archivisticos
     ?soloActivos=true
     &organigramaId={idOrganigrama}
-    &soloSeleccionables=true
+    &areaId={idArea}
+
+organigramaId y areaId se envían juntos.
+Omitir ambos conserva el listado global para otros consumidores,
+pero ese modo no se usa para poblar el selector de creación.
 ```
 
 ## Cambio de instrumento
@@ -335,6 +326,7 @@ GET /api/instrumentos-archivisticos
 ```text
 ┌──────────────────────────────────────────────────────────────┐
 │ GET /api/instrumentos-archivisticos/{idInstrumento}/series  │
+│     ?areaId={idArea}                                         │
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────────────────────┐
@@ -342,47 +334,36 @@ GET /api/instrumentos-archivisticos
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ Service: InstrumentoArchivisticoQueryService.ListSeries()    │
-│ 1. Valida instrumento                                        │
-│ 2. Resuelve scope                                            │
-│ 3. Verifica visibilidad del instrumento                      │
+│ Service: InstrumentoArchivisticoQueryService                 │
+│          .ListSeriesAsync(idInstrumento, idArea)             │
+│ 1. Valida instrumento y área                                 │
+│ 2. Resuelve alcance                                          │
+│ 3. Verifica organigrama, autorización y seleccionabilidad    │
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ Repository: InstrumentoArchivisticoRepository.ListSeries()   │
+│ Repository: InstrumentoArchivisticoRepository                │
+│             .ListSeriesAsync(idInstrumento, idArea)          │
 │ Tabla: series_documentales                                   │
-│ Filtros actuales:                                            │
-│ - idInstrumento                                              │
-│ - áreas autorizadas, solo si el scope no es global           │
+│ Filtros obligatorios:                                        │
+│ - serie.idInstrumento = idInstrumento                        │
+│ - serie.idArea = idArea                                      │
+│ - área autorizada y serie pública/seleccionable              │
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ HTTP 200: cada serie incluye idArea                          │
-└──────────────────────┬───────────────────────────────────────┘
-                       ▼
-             ┌──────────────────────────┐
-             │ ¿serie.idArea coincide   │
-             │ con el área seleccionada?│
-             └────────────┬─────────────┘
-                    NO    │     SÍ
-          ┌───────────────┘     └──────────────┐
-          ▼                                    ▼
-┌────────────────────┐             ┌──────────────────────────┐
-│ No mostrar serie   │             │ Serie seleccionable      │
-└────────────────────┘             └──────────────────────────┘
+│ HTTP 200: solo series compatibles                           │
+│ HTTP 403/404: área o contexto no permitido                  │
+└──────────────────────────────────────────────────────────────┘
 ```
 
-Limitación actual:
+Contrato implementado:
 
 ```text
-La API 5 no recibe idArea.
-
-Contrato recomendado:
-
 GET /api/instrumentos-archivisticos/{idInstrumento}/series
     ?areaId={idArea}
 
-El Repository debe validar:
+Controller, Service y Repository validan:
 
 serie.idInstrumento = idInstrumento
 serie.idArea        = areaId
@@ -469,7 +450,7 @@ No necesita otra llamada: las unidades ya vienen en `create-model`.
 ```text
 ┌──────────────────────────────────────────────────────────────┐
 │ CLIENTE: enviar formulario                                   │
-│ API 7: POST /api/gestion-expedientes                         │
+│ API 8: POST /api/gestion-expedientes                         │
 └──────────────────────┬───────────────────────────────────────┘
                        ▼
 ┌──────────────────────────────────────────────────────────────┐
@@ -687,7 +668,8 @@ GET create-model
         │ SÍ
         ├── limpiar área/instrumento/ciclo/serie/subserie
         ├── GET áreas
-        └── GET instrumentos
+        ├── dejar área sin selección
+        └── al seleccionar área: GET instrumentos con organigrama + área
         │
         ▼
 ¿Cambia instrumento?
@@ -763,19 +745,14 @@ no pertenece al flujo de creación: busca expedientes completos y retorna identi
 La única ayuda aprobada para los campos textuales genéricos es:
 
 ```text
-POST /api/gestion-expedientes/campos/autocomplete
+API 7: POST /api/gestion-expedientes/campos/autocomplete
 ```
 
 Admite únicamente `nombreExpediente`, `aliasExpediente`, `nombreResponsable` e `identificacionResponsable`; backend resuelve columnas mediante allowlist fija, aplica tenant y alcance de áreas, y empareja nombre/identificación desde la misma fila. No aplica a fechas, folios ni selectores jerárquicos.
 
 ## Lectura arquitectónica final
 
-Las APIs 3 y 5 todavía no expresan completamente sus dependencias:
-
-- instrumentos debería poder filtrarse por organigrama;
-- series debería recibir el área seleccionada.
-
-Mientras esto no se corrija, el cliente debe filtrar esos resultados, pero `POST /api/gestion-expedientes` continúa siendo la última barrera de integridad.
+Las APIs 3 y 5 ya expresan sus dependencias completas: instrumentos recibe `organigramaId + areaId` y series recibe `idInstrumento + areaId`. El servidor filtra y autoriza; el cliente no filtra para compensar ni amplía resultados. `POST /api/gestion-expedientes` continúa siendo la última barrera de integridad y revalida la combinación completa.
 
 El flujo de estado correcto es:
 
