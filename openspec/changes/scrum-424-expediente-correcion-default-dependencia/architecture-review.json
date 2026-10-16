@@ -4,27 +4,20 @@
   "issueKey": "SCRUM-424",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-16T16:38:12.1085566Z",
+  "reviewedAtUtc": "2026-10-16T17:07:58.0109316Z",
   "reviewedBy": "Codex",
-  "commitSha": "36f453e8153407d848cd4e0bc9fdc2dbbaa6d947",
-  "status": "blocked",
+  "commitSha": "a8f27f33530b363bf6875eee397df2d8b853d7c2",
+  "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": "openspec/changes/scrum-424-expediente-correcion-default-dependencia/evidence/e2e-real-2026-10-16.md",
   "reviewedRepositories": {
-    "DocuArchiCore": "36f453e8153407d848cd4e0bc9fdc2dbbaa6d947",
+    "DocuArchiCore": "a8f27f33530b363bf6875eee397df2d8b853d7c2",
     "MiApp.DTOs": "75ab43ce9c54f0b2aaa8204882959eb4a23a7b4e",
     "MiApp.Repository": "1a88f99df91f05a9fef70e587926a3c34f951779",
     "MiApp.Services": "57454fc0ed012940c10a973718c08ae095b9d138",
     "DocuArchi.Api": "31faa03bd7ab558409b91d19af4c88fcc3bc6ba1"
   },
   "findings": [
-    {
-      "severity": "BLOCKER",
-      "blocking": true,
-      "code": "E2E_INSTRUMENT_VISIBILITY_REAL_DATA_MISSING",
-      "message": "No existe en la base real un instrumento activo cuya única causa de exclusión sea tener exclusivamente series no públicas; la rama está cubierta por Repository, pero no por E2E real.",
-      "resolution": "Ejecutar la E2E con un candidato real o con un fixture temporal explícitamente autorizado, trazable y eliminado al finalizar."
-    },
     {
       "severity": "minor",
       "blocking": false,
@@ -39,9 +32,9 @@
     "dependencyInjection": "passed: grafo modular scoped y catálogo relacional de responsables retirado",
     "security": "passed: JWT/claims determinan tenant y alcance; errores sanitizados; evidencia sin credenciales ni PII",
     "observability": "passed: RequestId, usuarioId, fase, duración, errorCode y metaStatus sin texto sensible",
-    "tests": "blocked únicamente por la variante real de visibilidad indicada; DTO 16/16, Repository 3/3, Services 23/23, API 15/15 y dos E2E live aprobadas",
+    "tests": "passed: DTO 16/16, Repository 3/3, Services 23/23, API 15/15, E2E manager 1/1, E2E restringida 1/1 y variante SERIE_NO_PUBLICA con remainingRows=0",
     "documentation": "passed: docs-review enterprise, diagramas, fuentes propietarias y hashes frontend",
-    "fullReconstruct": "passed: MANIFEST_INTEGRATION restore/build/manifest PASS, 0 warnings, 0 errors",
+    "fullReconstruct": "passed para a8f27f33530b363bf6875eee397df2d8b853d7c2: MANIFEST_INTEGRATION restore/build/manifest PASS, 0 warnings, 0 errors",
     "openSpecStrict": "passed"
   }
 }
