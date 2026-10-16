@@ -1,5 +1,11 @@
 # Contrato API y frontend
 
+> Procedencia SCRUM-424 — Fuente: `SCRUM-397-instrumentos-ciclos-archivo/03-Contrato-Api-Frontend.md`; prompt `PROMPT-04`; API ciclos; actualización 2026-10-16.
+
+## Contrato vigente desde SCRUM-424
+
+`GET /api/instrumentos-archivisticos/{idInstrumento}/ciclos` deriva el resultado del tipo real del instrumento: TRD devuelve ciclos TRD y TVD devuelve ciclos TVD. No inferir ciclos por nombre o ID. Al cambiar instrumento, limpiar ciclo, serie y subserie y volver a consultar; instrumento inexistente o no visible responde `404` con `RequestId`.
+
 `GET /api/instrumentos-archivisticos/{idInstrumento}/ciclos`
 
 - Autorización: bearer token, por `[Authorize]` en el controller.

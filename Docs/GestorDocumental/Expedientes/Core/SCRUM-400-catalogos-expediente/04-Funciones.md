@@ -7,21 +7,21 @@
 | Endpoint | DocuArchi.Api / Controllers/GestorDocumental/Archivo/ArchivoCatalogosController.cs | ArchivoCatalogosController | Fondos / Ciclos / Unidades / TiposUnidad | No aplica | Task<ActionResult<AppResponses<IReadOnlyList<T>>>> | GET bajo `/api/archivo`; delega a IExpedienteCatalogService |
 | Endpoint | DocuArchi.Api / Controllers/GestorDocumental/EstructuraOrganica/EstructuraOrganicaController.cs | EstructuraOrganicaController | Organigramas | No aplica | Task<ActionResult<AppResponses<IReadOnlyList<OrganigramaDto>>>> | GET `/api/estructura-organica/organigramas` |
 | Endpoint | DocuArchi.Api / mismo archivo | EstructuraOrganicaController | Areas | int organigramaId | Task<ActionResult<AppResponses<IReadOnlyList<AreaOrganicaDto>>>> | valida id y alcance en servicio |
-| Endpoint | DocuArchi.Api / Controllers/Usuarios/ResponsablesGestionController.cs | ResponsablesGestionController | Search | string texto, int limit=20 | Task<ActionResult<AppResponses<IReadOnlyList<ResponsableGestionDto>>>> | búsqueda diferida |
+| Endpoint | DocuArchi.Api / Controllers/GestorDocumental/Expedientes/GestionExpedientesCreateModelController.cs | GestionExpedientesCreateModelController | Autocomplete | ExpedienteAutocompleteRequestDto | Task<ActionResult<AppResponses<ExpedienteAutocompleteResponseDto>>> | sugerencias textuales |
 | Servicio | MiApp.Services / Service/GestorDocumental/Expedientes/ExpedienteCreateModelService.cs | IExpedienteCreateModelService / ExpedienteCreateModelService | GetAsync | string alias, string requestId | Task<AppResponses<ExpedienteCreateModelDto>> | permiso, alcance, catálogos, instrumentos y defaults |
 | Servicio | MiApp.Services / mismo archivo | IExpedienteCatalogService / ExpedienteCatalogService | ListExpedienteTypesAsync, ListDocumentUnitTypesAsync, ListConservationUnitTypesAsync, ListFondosAsync, ListCyclesAsync, ListOrganigramasAsync | string alias, string requestId | Task<AppResponses<IReadOnlyList<T>>> | mapea filas de catálogo |
 | Servicio | MiApp.Services / mismo archivo | IExpedienteCatalogService / ExpedienteCatalogService | ListAreasAsync | int organigramaId, string alias, string requestId | Task<AppResponses<IReadOnlyList<AreaOrganicaDto>>> | valida id y alcance |
-| Servicio | MiApp.Services / mismo archivo | IExpedienteCatalogService / ExpedienteCatalogService | SearchResponsablesAsync | string texto, int limit, string alias, string requestId | Task<AppResponses<IReadOnlyList<ResponsableGestionDto>>> | mínimo 3 caracteres; límite 1..20 |
+| Servicio | MiApp.Services / ExpedienteService.cs | IExpedienteService / ExpedienteService | AutocompleteAsync | request, alias, requestId | Task<AppResponses<ExpedienteAutocompleteResponseDto>> | allowlist, mínimo 2, límite 1..20 y scope |
 | Repositorio | MiApp.Repository / Repositorio/GestorDocumental/Expedientes/ExpedienteCreateCatalogRepositories.cs | IExpedienteTypeCatalogRepository / ExpedienteTypeCatalogRepository | ListActiveAsync | string defaultAlias | Task<IReadOnlyList<ExpedienteTypeRow>> | ra_tipo_expediente, estado=1 |
 | Repositorio | MiApp.Repository / mismo archivo | IArchivoCatalogRepository / ArchivoCatalogRepository | ListDocumentUnitTypesAsync, ListConservationUnitTypesAsync, ListFondosAsync, ListCyclesAsync | string alias | Task<IReadOnlyList<...Row>> | catálogos archivísticos activos |
 | Repositorio | MiApp.Repository / mismo archivo | IOrganizationalStructureCatalogRepository / OrganizationalStructureCatalogRepository | ListActiveOrganigramasAsync | string alias | Task<IReadOnlyList<OrganigramaRow>> | organigramas activos |
 | Repositorio | MiApp.Repository / mismo archivo | IOrganizationalStructureCatalogRepository / OrganizationalStructureCatalogRepository | ListActiveAreasAsync | int organigramaId, IReadOnlyCollection<int>? authorizedAreaIds, string alias | Task<IReadOnlyList<OrganizationalAreaRow>> | organigrama + áreas autorizadas |
-| Repositorio | MiApp.Repository / mismo archivo | IResponsableGestionRepository / ResponsableGestionRepository | SearchAsync | string text, int limit, string defaultAlias | Task<IReadOnlyList<ResponsableGestionRow>> | consulta parametrizada |
+| Repositorio | MiApp.Repository / ExpedienteRepository.cs | IExpedienteRepository / ExpedienteRepository | AutocompleteAsync | campo interno, prefijo, límite, áreas, alias | Task<IReadOnlyList<ExpedienteAutocompleteRow>> | consulta parametrizada y deduplicada |
 | Función interna | MiApp.Services / Service/GestorDocumental/Expedientes/ExpedienteCreateModelService.cs | Responses | Ok<T> | T data, string id | AppResponses<T> | crea respuesta exitosa y `meta.requestId` |
 | Función interna | MiApp.Services / mismo archivo | Responses | Fail<T> | string code, string message, string id | AppResponses<T> | crea error sanitizado con Code, UserMessage y RequestId |
 | Composición DI | DocuArchi.Api / Infrastructure/DependencyInjection/GestionExpedientesServiceCollectionExtensions.cs | GestionExpedientesServiceCollectionExtensions | AddGestionExpedientes | IServiceCollection services, IConfiguration configuration | IServiceCollection | registra interfaces e implementaciones `Scoped`; `configuration` no se usa directamente |
 | DTO | MiApp.DTOs / DTOs/GestorDocumental/Expedientes/ExpedienteCreateDtos.cs | ExpedienteCreateModelDto | propiedades | capabilities y colecciones tipadas | No aplica | contrato agregado |
-| DTO | MiApp.DTOs / mismo archivo | TipoExpedienteDto, TipoUnidadDocumentalDto, UnidadConservacionDto, FondoDto, OrganigramaDto, AreaOrganicaDto, ResponsableGestionDto, ExpedienteCreateDefaultsDto | propiedades JSON declaradas | tipos C# del archivo | No aplica | contratos de catálogo/defaults |
+| DTO | MiApp.DTOs / mismo archivo | catálogos, ExpedienteCreateDefaultsDto, ExpedienteAutocompleteRequestDto/ResponseDto | propiedades JSON declaradas | tipos C# del archivo | No aplica | contratos de catálogo/defaults/autocomplete |
 
 ## Propiedades de DTO
 
@@ -60,14 +60,9 @@ Todas las propiedades son de salida; no existe body de entrada en SCRUM-400. Las
 | AreaOrganicaDto | codigo / Codigo | string? | No | admite nulo |
 | AreaOrganicaDto | nombre / Nombre | string | Sí | No aplica validación adicional |
 | AreaOrganicaDto | activo / Activo | bool | Sí | estado activo y público |
-| ResponsableGestionDto | idResponsable / IdResponsable | int | Sí | identificador persistido |
-| ResponsableGestionDto | nombreCompleto / NombreCompleto | string | Sí | coincidencia de búsqueda |
-| ResponsableGestionDto | identificacion / Identificacion | string? | No | admite nulo; no se persiste en evidencia E2E |
-| ResponsableGestionDto | cargo / Cargo | string? | No | admite nulo |
-| ResponsableGestionDto | area / Area | string? | No | admite nulo |
 | ExpedienteCreateDefaultsDto | idOrganigrama / IdOrganigrama | int? | No | nulo para manager/global |
-| ExpedienteCreateDefaultsDto | idArea / IdArea | int? | No | primera área autorizada o nulo |
-| ExpedienteCreateDefaultsDto | idResponsable / IdResponsable | int? | No | claim `usuarioid`; falla composición si es inválido |
+| ExpedienteCreateDefaultsDto | idArea / IdArea | int? | No | área principal válida o nulo; sin fallback arbitrario |
+| ExpedienteCreateDefaultsDto | idInstrumento, idCiclo, idTipoExpediente, idTipoUnidadDocumental, idFondo, idUnidadConservacion | int? | No | candidato compatible según unicidad/regla explícita |
 | ExpedienteCreateDefaultsDto | fechaExtremaInicial / FechaExtremaInicial | DateTime | Sí | `DateTime.UtcNow.Date` |
 
 ## Elementos implementados sin participación en el flujo

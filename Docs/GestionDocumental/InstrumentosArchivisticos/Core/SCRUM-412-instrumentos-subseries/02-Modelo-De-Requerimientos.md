@@ -23,7 +23,7 @@ Actor y precondiciones: cliente JWT; instrumento/serie positivos; `fechaBase` IS
 
 ## UC-04 — Recuperar selección vigente al editar expediente
 
-Actor y precondiciones: usuario JWT con acceso al expediente. `GET /api/gestion-expedientes/{idExpediente:int}/edit-model` ejecuta `GetEditModel`, `IExpedienteEditModelService.GetAsync` e `IExpedienteWriteRepository.GetForEditAsync`. El repositorio lee `TIPO_UNIDAD_ID_TIPO` como `IdUnidadConservacion`; además busca hasta dos responsables activos por la identificación almacenada. Solo una ID positiva distinta produce `idResponsable`; cero o varias producen `null`. El servicio adjunta catálogos, capacidades y `rowVersion`.
+Actor y precondiciones: usuario JWT con acceso al expediente. `GET /api/gestion-expedientes/{idExpediente:int}/edit-model` ejecuta `GetEditModel`, `IExpedienteEditModelService.GetAsync` e `IExpedienteWriteRepository.GetForEditAsync`. El repositorio lee `TIPO_UNIDAD_ID_TIPO` como `IdUnidadConservacion` y conserva nombre/identificación del responsable como snapshot textual opcional. El servicio adjunta catálogos, capacidades y `rowVersion`.
 
 ## UC-05 — Obtener tipos de unidad de conservación
 

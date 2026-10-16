@@ -11,6 +11,6 @@ ListSubSeriesAsync valida identificadores, resuelve el alcance, verifica que el 
 
 El código visible usa Codigo_Arbitrario cuando tiene valor y, en caso contrario, Consecutivo_Subserie. Una subserie es seleccionable solo si Estado_SubSerie = 1 y Estado_Publico_Sub_Serie = 1.
 
-Al editar, IDENFICACION_RESPONSABLE_EXPEDIENTE se contrasta con responsables activos. Cero o más de una coincidencia dejan idResponsable = null.
+Al editar, `NOMBRE_RESPONSABLE_EXPEDIENTE` e `IDENFICACION_RESPONSABLE_EXPEDIENTE` se exponen como snapshot textual opcional, sin reconstruir identidad relacional.
 
 El inventario exhaustivo dentro del alcance, incluidas interfaces, implementaciones, endpoints y DTOs, está en [10-Inventario-Tecnico.md](10-Inventario-Tecnico.md).

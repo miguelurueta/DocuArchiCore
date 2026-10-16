@@ -435,11 +435,65 @@ El usuario queda registrado como responsable aunque nunca haya hecho esa selecci
 
 ### Conclusión sobre responsable
 
-- `idResponsable` no debe formar parte de `defaults`.
+- `idResponsable` debe eliminarse por completo de `defaults`, requests, DTOs, servicios, repositorios, OpenAPI, documentación y pruebas; se confirmó que ningún consumidor vigente lo utiliza.
 - El creador autenticado no debe convertirse automáticamente en responsable.
 - El contrato canónico debe representar `nombreResponsable` e `identificacionResponsable` como textos opcionales.
-- El endpoint de búsqueda de responsables puede conservarse como ayuda opcional, pero no debe ser requisito para crear.
-- `idResponsable` puede mantenerse temporalmente como compatibilidad, marcado como obsoleto y transformado en los textos persistentes.
+- No se requiere adaptador ni periodo de compatibilidad para `idResponsable`.
+- Si en el futuro se necesita una relación persistente con un responsable, debe diseñarse un campo nuevo, inequívoco y versionado; no se debe reutilizar `idResponsable` cambiándole la semántica.
+
+## Autocomplete de campos textuales genéricos
+
+El legacy configuraba autocomplete contra valores históricos de `expediente_archivo` para los campos textuales, incluidos `NOMBRE_RESPONSABLE_EXPEDIENTE` e `IDENFICACION_RESPONSABLE_EXPEDIENTE`. El backend moderno no ofrece un contrato equivalente para el formulario de creación. El frontend no debe consultar datos históricos directamente ni reutilizar el endpoint de Radicación `solicitaAutoCompleteTokenExpedienteRadicado`: esa API busca expedientes completos y retorna identidad/código del expediente, no sugerencias específicas de un campo.
+
+Se requiere una única API de ayuda, no una ruta por campo:
+
+```http
+POST /api/gestion-expedientes/campos/autocomplete
+```
+
+Campos habilitados inicialmente mediante enum/allowlist fija:
+
+| Campo contractual | Columna histórica | Resultado |
+|---|---|---|
+| `nombreExpediente` | `TEMA_EXPEDIENTE` | Valor textual |
+| `aliasExpediente` | `ALEAS_EXPEDIENTE` | Valor textual |
+| `nombreResponsable` | `NOMBRE_RESPONSABLE_EXPEDIENTE` | Pareja nombre + identificación de la misma fila |
+| `identificacionResponsable` | `IDENFICACION_RESPONSABLE_EXPEDIENTE` | Pareja identificación + nombre de la misma fila |
+
+Fechas, número de folios y campos de catálogo/selección no usan esta API. Los primeros conservan controles tipados; los segundos mantienen sus APIs jerárquicas.
+
+Request objetivo:
+
+```json
+{
+  "campo": "nombreResponsable",
+  "texto": "Jua",
+  "limite": 10
+}
+```
+
+Respuesta conceptual para responsable:
+
+```json
+{
+  "valor": "Juan Pérez",
+  "relacionados": {
+    "identificacionResponsable": "123456789"
+  }
+}
+```
+
+Reglas obligatorias:
+
+- el campo solicitado se resuelve mediante enum/allowlist del servidor; nunca se reciben ni interpolan tabla o columna;
+- consulta parametrizada por prefijo, con escape de comodines, mínimo dos caracteres y máximo configurable de 10 a 20 resultados distintos;
+- búsqueda limitada al tenant y al alcance efectivo de áreas del usuario: restringido ve históricos de sus áreas autorizadas y global ve los del tenant;
+- requiere autenticación y permisos del flujo de creación; no amplía capacidades de consulta;
+- nombre e identificación del responsable se retornan emparejados desde la misma fila para evitar combinaciones falsas;
+- la sugerencia es opcional: el usuario puede conservar texto libre o dejar el campo `null`;
+- no se admiten búsquedas vacías, comodín global ni descarga masiva;
+- logs y evidencias no contienen texto buscado, nombres ni identificaciones;
+- el POST normaliza y persiste los textos, pero no confía en la sugerencia como autorización o relación.
 
 ## Contrato objetivo de defaults
 
@@ -459,7 +513,7 @@ El usuario queda registrado como responsable aunque nunca haya hecho esa selecci
 }
 ```
 
-`idResponsable` queda excluido deliberadamente.
+`idResponsable` queda excluido deliberadamente de todo el contrato, no solamente de `defaults`.
 
 ## Política propuesta para los defaults
 
@@ -468,9 +522,9 @@ El usuario queda registrado como responsable aunque nunca haya hecho esa selecci
 | 1 | `idOrganigrama` | Resolver el organigrama del área principal del usuario, incluso para managers. Si no existe contexto personal y hay un único organigrama activo, usarlo |
 | 2 | `idArea` | Usar el área principal si está activa, es pública, pertenece al organigrama y está autorizada |
 | 3 | `idInstrumento` | Considerar únicamente instrumentos activos del organigrama inicial. Seleccionar el único elegible o una configuración explícita |
-| 4 | `idCiclo` | Resolver después del instrumento y seleccionar únicamente un ciclo compatible |
+| 4 | `idCiclo` | Resolver después del instrumento; como el DTO no expone actividad, seleccionar el primer ciclo compatible bajo orden backend explícito y estable |
 | 5 | `idTipoExpediente` | Obtener de configuración empresarial; no depender del primer ID, nombre u orden accidental |
-| 6 | `idTipoUnidadDocumental` | Obtener de configuración empresarial o usar el único elemento válido como fallback |
+| 6 | `idTipoUnidadDocumental` | Como el DTO no expone actividad, seleccionar el primer elemento compatible bajo orden backend explícito y estable |
 | 7 | `idFondo` | Seleccionar el único fondo activo; si hay varios, exigir configuración |
 | 8 | `idUnidadConservacion` | Resolver condicionalmente según `requiereUnidadConservacion` del tipo de expediente |
 | 9 | `fechaExtremaInicial` | Mantener la fecha UTC actual normalizada al día |
@@ -479,7 +533,7 @@ Regla transversal:
 
 > Todo identificador predeterminado debe existir en el catálogo entregado por la misma respuesta y debe satisfacer las relaciones entre organigrama, área, instrumento y ciclo.
 
-No debe utilizarse `FirstOrDefault()` como regla empresarial cuando existen varias alternativas válidas sin una configuración explícita.
+No debe utilizarse `FirstOrDefault()` sobre resultados sin orden ni para sustituir área principal, organigrama, instrumento, tipo de expediente, fondo o unidad de conservación. La única regla de “primero compatible” aplica a catálogos sin atributo de actividad (`tipoUnidadDocumental` y ciclos) y exige orden explícito y estable en backend.
 
 ## Dependencias entre defaults
 
@@ -552,15 +606,13 @@ Reglas:
 
 ## Compatibilidad contractual
 
-La transición recomendada es aditiva:
+Se confirmó que ningún consumidor vigente envía `idResponsable`; por tanto, no existe una transición que conservar:
 
-1. Agregar `nombreResponsable` e `identificacionResponsable` al request.
-2. Retirar `idResponsable` de `defaults` inmediatamente.
-3. Mantener temporalmente `idResponsable` en el request como propiedad obsoleta.
-4. Si llega solo `idResponsable`, resolverlo contra `remit_dest_interno` y persistir el snapshot textual.
-5. Si llegan solo los textos, persistirlos normalizados.
-6. Si llegan simultáneamente ID y textos, rechazar el request por ambigüedad con un error funcional explícito.
-7. Retirar `idResponsable` en una versión contractual posterior.
+1. Agregar `nombreResponsable` e `identificacionResponsable` opcionales al request.
+2. Eliminar `idResponsable` de `defaults`, requests, DTOs internos, servicios, repositorios, OpenAPI, ejemplos y pruebas.
+3. Persistir exclusivamente los textos normalizados o `NULL`.
+4. Agregar el autocomplete como ayuda opcional y desacoplada del POST.
+5. No aceptar ni ignorar silenciosamente `idResponsable`; el contrato publicado deja de declararlo.
 
 ## Coherencia requerida para instrumentos
 
@@ -593,9 +645,10 @@ Un manager puede conservar capacidad de consulta global, pero la selección inic
 | 4 | Consultar series mediante `idInstrumento + idArea` | La serie depende de ambos valores y el filtro debe aplicarse también en servidor |
 | 5 | Derivar ciclos exclusivamente desde `idTipoInstrumento` | Evita repetir la inconsistencia TVD + Archivo Gestión detectada en datos históricos |
 | 6 | Ampliar el DTO de defaults y calcularlos como conjunto | Evita IDs individualmente válidos pero incompatibles entre sí |
-| 7 | Retirar `idResponsable` de defaults y recuperar los textos opcionales | Restablece la semántica histórica y separa creador de responsable |
-| 8 | Sanear referencias históricas antes de agregar restricciones | Las FKs nuevas fallarían con instrumentos `0`, series/subseries inexistentes y ciclos incompatibles |
-| 9 | Corregir la semántica de `estado_ciclo_archivo` | Hoy se utiliza tanto como supuesto estado activo como tipo de instrumento |
+| 7 | Eliminar `idResponsable` y recuperar los textos opcionales | Restablece la semántica histórica y separa creador de responsable sin compatibilidad innecesaria |
+| 8 | Crear un autocomplete seguro para campos textuales genéricos | Recupera la ayuda histórica sin exponer consultas dinámicas ni convertir textos en relaciones |
+| 9 | Sanear referencias históricas antes de agregar restricciones | Las FKs nuevas fallarían con instrumentos `0`, series/subseries inexistentes y ciclos incompatibles |
+| 10 | Corregir la semántica de `estado_ciclo_archivo` | Hoy se utiliza tanto como supuesto estado activo como tipo de instrumento |
 
 `estado_ciclo_archivo` no representa de forma fiable un estado booleano. En la práctica funciona como relación con el tipo de instrumento (`1 = TRD`, `2 = TVD`, `3 = histórico`). Debe renombrarse conceptualmente o sustituirse por una FK explícita; mientras tanto, ninguna consulta genérica debe filtrar `= 1` suponiendo que significa “activo”.
 
@@ -608,7 +661,8 @@ Un manager puede conservar capacidad de consulta global, pero la selección inic
 | `GET /api/instrumentos-archivisticos/{id}/series` | Agregar `areaId` y filtrar por instrumento + área. | La serie depende de ambas ramas. |
 | `GET /api/instrumentos-archivisticos/{id}/series/{serie}/subseries` | Validar instrumento + serie. | Impide subseries fuera de la clasificación seleccionada. |
 | `GET /api/instrumentos-archivisticos/{id}/ciclos` | Garantizar ciclos según el tipo del instrumento. | Evita seleccionar Archivo Gestión para un instrumento TVD. |
-| `POST /api/gestion-expedientes` | Aplicar las mismas relaciones y manejar responsable como texto opcional. | Evita que el formulario permita combinaciones rechazadas al crear. |
+| `POST /api/gestion-expedientes/campos/autocomplete` | Buscar sugerencias históricas por campo permitido, tenant y alcance; emparejar responsable. | El frontend necesita autocomplete sin consultar BD ni reutilizar una API de Radicación con otra semántica. |
+| `POST /api/gestion-expedientes` | Aplicar las mismas relaciones, manejar responsable como texto opcional y eliminar `idResponsable`. | Evita combinaciones inválidas y elimina la confusión entre creador y responsable. |
 
 Ejemplo corregido para series:
 
@@ -634,10 +688,10 @@ GET /api/instrumentos-archivisticos/3/series?areaId=25
 
 | Repositorio | Responsabilidad del cambio |
 |---|---|
-| `MiApp.DTOs` | Ampliar `ExpedienteCreateDefaultsDto`; agregar textos de responsable; marcar `idResponsable` como obsoleto durante la transición |
-| `MiApp.Services` | Separar autorización de selección inicial; eliminar el responsable automático; aplicar las reglas de defaults |
-| `MiApp.Repository` | Resolver área principal y organigrama; filtrar series por área + instrumento; reforzar subserie + instrumento; aceptar persistencia textual del responsable; conservar adaptador temporal desde ID |
-| `DocuArchi.Api` | Mantener la ruta actual y actualizar OpenAPI, ejemplos y errores funcionales |
+| `MiApp.DTOs` | Ampliar defaults; agregar textos de responsable y DTOs cerrados de autocomplete; eliminar `idResponsable` |
+| `MiApp.Services` | Separar autorización de selección inicial; eliminar responsable automático; aplicar defaults y política de autocomplete por campo/alcance |
+| `MiApp.Repository` | Reforzar relaciones; persistir responsable textual; consultar sugerencias parametrizadas mediante mapeo fijo, tenant y áreas autorizadas; eliminar resolución por ID |
+| `DocuArchi.Api` | Mantener rutas existentes, agregar únicamente la ruta de autocomplete aprobada y actualizar OpenAPI/errores funcionales |
 | `DocuArchiCore` | Actualizar OpenSpec, pruebas, documentación y E2E multi-repositorio |
 | Frontend | Separar hidratación de cambios del usuario; aplicar cascadas; manejar responsable como dos entradas textuales opcionales |
 
@@ -652,9 +706,9 @@ GET /api/instrumentos-archivisticos/3/series?areaId=25
 7. Derivar instrumento, ciclo, serie y subserie respetando el grafo de dependencias.
 8. Extender DTOs de defaults de manera aditiva.
 9. Resolver tipo de expediente, tipo de unidad documental, fondo y unidad de conservación mediante configuración o unicidad verificable.
-10. Eliminar `idResponsable` de defaults e incorporar responsable textual al comando.
-11. Mantener y probar la compatibilidad temporal con `idResponsable`.
-12. Implementar las cascadas del frontend separando hidratación y cambios interactivos.
+10. Eliminar `idResponsable` de todo el flujo e incorporar responsable textual al comando.
+11. Implementar la API única de autocomplete con allowlist, alcance, consulta parametrizada y resultados emparejados.
+12. Implementar las cascadas y autocomplete del frontend separando hidratación y cambios interactivos.
 13. Actualizar OpenAPI, OpenSpec, documentación, pruebas y evidencia E2E.
 14. Solo después del saneamiento, evaluar restricciones físicas adicionales y normalización del modelo.
 
@@ -676,7 +730,7 @@ GET /api/instrumentos-archivisticos/3/series?areaId=25
 - Cambiar área invalida serie y subserie, pero conserva un instrumento compatible.
 - Cambiar instrumento invalida ciclo, serie y subserie y deriva un nuevo ciclo.
 - La hidratación inicial no dispara limpiezas que eliminen defaults válidos.
-- Con múltiples opciones y sin configuración no se selecciona arbitrariamente la primera.
+- Con múltiples opciones activas y sin configuración no se selecciona arbitrariamente la primera; para `tipoUnidadDocumental` y ciclos se aplica el primer compatible del orden explícito.
 
 ### Responsable
 
@@ -684,10 +738,19 @@ GET /api/instrumentos-archivisticos/3/series?areaId=25
 - Crear sin responsable persiste nombre e identificación como `NULL`.
 - El creador no se copia automáticamente como responsable.
 - Crear con textos persiste ambos valores normalizados.
-- El adaptador temporal de `idResponsable` resuelve un único usuario activo.
-- ID inexistente o ambiguo produce error funcional sanitizado.
-- ID y textos simultáneos producen error de entrada ambigua.
+- El contrato, OpenAPI y payload no contienen `idResponsable`.
 - Edición conserva los textos históricos aunque no puedan resolverse a un usuario activo.
+
+### Autocomplete
+
+- Cada campo permitido consulta exclusivamente su columna fija y rechaza campos desconocidos.
+- Texto vacío, menor de dos caracteres o comodín global no ejecuta consulta masiva.
+- `%`, `_` y el carácter de escape se tratan como texto literal.
+- Usuario restringido no recibe valores originados únicamente en áreas no autorizadas; manager global permanece limitado al tenant.
+- Nombre e identificación del responsable provienen de la misma fila histórica.
+- Resultados vacíos retornan éxito con colección vacía; límite, deduplicación y orden son deterministas.
+- Logs, errores y evidencias no contienen PII ni el texto buscado.
+- El usuario puede ignorar la sugerencia, escribir texto libre o dejar el campo vacío.
 
 ### Integración
 
@@ -732,27 +795,17 @@ GET /api/instrumentos-archivisticos/3/series?areaId=25
 - Cambiar el esquema de `expediente_archivo` exclusivamente para guardar un ID de responsable.
 - Usar responsable como fuente de autorización.
 - Precargar responsables masivamente en `create-model`.
+- Aceptar tabla o columna desde el cliente para construir el autocomplete.
+- Reutilizar `solicitaAutoCompleteTokenExpedienteRadicado` como contrato del formulario de creación.
 - Seleccionar elementos por orden accidental de base de datos.
 - Modificar código de aplicación durante esta fase de exploración.
 
-## Decisiones pendientes antes de implementar
+## Decisiones cerradas para implementar
 
-La decisión bloqueante es:
-
-> ¿La creación de expedientes nuevos debe permitir instrumentos archivísticos vinculados a organigramas inactivos?
-
-Recomendación: no permitirlo dentro del flujo ordinario. Si existe una necesidad retrospectiva, modelarla como capacidad separada, auditable y explícita.
-
-Debe definirse la fuente canónica por tenant para los defaults que puedan tener múltiples candidatos:
-
-- tipo de expediente;
-- tipo de unidad documental;
-- instrumento;
-- ciclo;
-- fondo;
-- unidad de conservación.
-
-Las alternativas aceptables son una configuración empresarial persistida o una regla de negocio explícita y estable. No se recomienda codificar nombres como `ELECTRONICO`, asumir IDs fijos ni depender del primer registro retornado.
+- Los instrumentos de organigramas inactivos no son seleccionables en el flujo ordinario.
+- Los catálogos con atributo de actividad requieren candidato compatible configurado o único; de lo contrario, el default es `null`.
+- `tipoUnidadDocumental` y ciclos, que no exponen atributo de actividad en el contrato, usan el primer candidato compatible bajo orden backend explícito y estable.
+- No se codifican nombres, IDs fijos, menor ID ni orden accidental de base de datos.
 
 ## Conclusión
 

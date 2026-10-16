@@ -1,5 +1,11 @@
 # SCRUM-395 — Documento técnico frontend
 
+> Procedencia SCRUM-424 — Fuente: `SCRUM-395-instrumentos-archivisticos-listado-detalle/06-Documento-Tecnico-Frontend.md`; prompt `PROMPT-02`; API instrumentos; actualización 2026-10-16.
+
+## Contrato vigente desde SCRUM-424
+
+La consulta sin contexto conserva el listado global. En creación enviar `soloActivos=true&organigramaId={idOrganigrama}&areaId={idArea}`: la respuesta incluye únicamente instrumentos activos del organigrama y área con series seleccionables dentro del alcance. Cambiar instrumento limpia ciclo, serie y subserie; luego consultar ciclos y series. El frontend no debe reconstruir ni ampliar el alcance.
+
 ## Objetivo
 
 Consumir listado y detalle sin replicar en UI las reglas de autorización del backend.

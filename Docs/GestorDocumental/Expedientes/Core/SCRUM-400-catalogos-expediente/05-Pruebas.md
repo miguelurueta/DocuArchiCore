@@ -17,7 +17,7 @@ El runner compila la API integrada en salida aislada, la inicia en una ventana o
 
 ## Resultado E2E real
 
-Ejecución final reforzada aprobada el 2026-09-17T13:05:44Z, sin `skip`: 1 prueba aprobada, 0 fallidas, 0 omitidas; duración total reportada por Node de 100.568,8701 ms. La compilación integrada terminó con 0 errores. La prueba comparó fila por fila —no solo cantidades— las respuestas con MySQL real para tipos de expediente, tipos de unidad documental, unidades de conservación, fondos, ciclos, organigramas, instrumentos, áreas y responsables, incluyendo identificadores, valores, estados, relaciones, orden y transformaciones del DTO.
+Ejecución final SCRUM-424 aprobada contra MySQL real: create-model con nueve defaults, áreas globales/restringidas exactas y autocomplete de cuatro campos con p95 25 ms, límite, caracteres especiales, deduplicación y privacidad.
 
 | Escenario | HTTP | Resultado real |
 |---|---:|---|
@@ -30,12 +30,12 @@ Ejecución final reforzada aprobada el 2026-09-17T13:05:44Z, sin `skip`: 1 prueb
 | organigramas | 200 | 1 elemento visible |
 | áreas del organigrama | 200 | 6 elementos, todos con el organigrama solicitado |
 | organigramaId=0 | 400 | `ORGANIGRAMA_ID_INVALID` |
-| texto responsable de 2 caracteres | 400 | `RESPONSABLE_SEARCH_TEXT_INVALID` |
-| responsables con limit=999 | 200 | 15 coincidencias; no excede el máximo servidor de 20 |
+| texto de 1 carácter | 400 | `EXPEDIENTE_AUTOCOMPLETE_TEXT_INVALID` |
+| autocomplete con límite | 200 | máximo servidor de 20 y `hasMore` |
 | sin JWT | 401 | rechazado por autenticación |
 | usuario sin `gd.exp.registrar` | 403 | `EXPEDIENTE_CREATE_FORBIDDEN` |
 
-La prueba también verificó que `create-model` no contenga `responsables`, `series` ni `subseries`. Cada respuesta aplicable incluyó `meta.requestId`.
+La prueba verificó que `create-model` no contenga colecciones textuales ni series/subseries y que cada respuesta aplicable incluya `meta.requestId`.
 
 Evidencia sanitizada: `Tools/e2e-agent/reports/scrum-400-expediente-create-model-live/summary.json` y `report.html`. Solo conserva estados, duraciones, requestId, cantidades, nombres de propiedades y códigos funcionales. La inspección confirmó que no contiene contraseñas, JWT, cadenas de conexión ni valores de identificación; `identificacion` aparece únicamente como nombre de propiedad del contrato.
 

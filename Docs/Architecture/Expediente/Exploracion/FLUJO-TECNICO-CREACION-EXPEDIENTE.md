@@ -572,8 +572,9 @@ No necesita otra llamada: las unidades ya vienen en `create-model`.
 │ fondo, si existe                                                         │
 │ └── está activo                                                          │
 │                                                                          │
-│ responsable, si llega idResponsable                                      │
-│ └── existe y está activo                                                 │
+│ responsable textual opcional                                             │
+│ ├── nombre/identificación normalizados con Trim                          │
+│ └── idResponsable no forma parte del contrato                            │
 │                                                                          │
 │ creador + empresa + ruta física                                          │
 └──────────────────────────────┬───────────────────────────────────────────┘
@@ -675,6 +676,13 @@ GET create-model
 [HIDRATAR DEFAULTS SIN DISPARAR LIMPIEZAS]
         │
         ▼
+[ESCRIBIR CAMPO TEXTUAL]
+        │ desde 2 caracteres
+        ├── POST campos/autocomplete
+        ├── ignorar respuesta obsoleta
+        └── sugerencia opcional; texto libre permitido
+        │
+        ▼
 ¿Cambia organigrama?
         │ SÍ
         ├── limpiar área/instrumento/ciclo/serie/subserie
@@ -744,13 +752,21 @@ GET /api/archivo/tipos-unidad-documental
 
 No deben llamarse nuevamente al abrir el formulario salvo que exista una necesidad explícita de refresco.
 
-La ruta:
+La ruta heredada de Radicación:
 
 ```text
-GET /api/usuarios/responsables/search?texto={texto}&limit={n}
+POST /api/PlantillaRadicado/solicitaAutoCompleteTokenExpedienteRadicado
 ```
 
-es auxiliar y no pertenece al flujo principal recomendado. Solo se utilizaría mientras se mantenga compatibilidad con `idResponsable`; con el contrato textual de responsable, no debe ejecutarse automáticamente.
+no pertenece al flujo de creación: busca expedientes completos y retorna identidad/código del expediente. Tampoco debe usarse una búsqueda relacional de usuarios, porque `idResponsable` fue eliminado y el responsable sigue siendo un snapshot textual opcional.
+
+La única ayuda aprobada para los campos textuales genéricos es:
+
+```text
+POST /api/gestion-expedientes/campos/autocomplete
+```
+
+Admite únicamente `nombreExpediente`, `aliasExpediente`, `nombreResponsable` e `identificacionResponsable`; backend resuelve columnas mediante allowlist fija, aplica tenant y alcance de áreas, y empareja nombre/identificación desde la misma fila. No aplica a fechas, folios ni selectores jerárquicos.
 
 ## Lectura arquitectónica final
 

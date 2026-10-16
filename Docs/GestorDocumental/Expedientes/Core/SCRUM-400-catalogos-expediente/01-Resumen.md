@@ -1,10 +1,12 @@
 # SCRUM-400 - Modelo de creación y catálogos de expediente
 
+> Vigencia SCRUM-424: [actualización as-built](SCRUM-424-Actualizacion-As-Built.md).
+
 ## Alcance implementado
 
-API autenticada de solo lectura para preparar el formulario de creación de expediente. Expone un modelo inicial agregado y catálogos independientes de tipos de expediente, tipos de unidad documental, unidades de conservación, fondos, ciclos, organigramas, áreas y búsqueda diferida de responsables.
+API autenticada para preparar el formulario de creación. Expone el modelo inicial, catálogos de tipos, conservación, fondos, ciclos, organigramas y áreas; los cuatro textos genéricos usan autocomplete diferido.
 
-No crea expedientes, no modifica tablas, no precarga responsables, series ni subseries y no incorpora el frontend en este cambio.
+No crea expedientes, no modifica tablas ni precarga series/subseries; el autocomplete retorna sugerencias textuales y no crea una identidad relacional.
 
 ## Repositorios revisados
 

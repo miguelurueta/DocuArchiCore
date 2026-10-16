@@ -1,5 +1,7 @@
 SCRUM-400 - FLUJO TÉCNICO AS-BUILT (TEXTO PLANO)
 
+Vigencia SCRUM-424: Cliente -> create-model -> Controller -> Service(scope+área principal) -> Repository -> Service(nueve defaults compatibles) -> 200/403. Cambio de organigrama -> limpiar descendientes -> GET áreas.
+
 Convención:
   [EXTERNAL] actor o infraestructura fuera del código revisado
   [CODE] clase/interfaz/método existente y compilado
@@ -180,44 +182,42 @@ FLUJO DETALLADO DE ÁREAS
 └──────────────────────────────────┘   │ -> 200 AppResponses<IReadOnlyList<...>>│
                                        └───────────────────────────────────────┘
 
-FLUJO DETALLADO DE RESPONSABLES
+FLUJO DETALLADO DE AUTOCOMPLETE TEXTUAL
 
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ [EXTERNAL] Cliente                                                         │
-│ GET /api/usuarios/responsables/search?texto={string}&limit={int opcional}  │
-│ Header Authorization: Bearer {JWT}; limit omitido toma 20.                 │
+│ POST /api/gestion-expedientes/campos/autocomplete                         │
+│ Body {campo,texto,limite}; JWT; limite omitido toma 10.                    │
 └──────────────────────────────────┬──────────────────────────────────────────┘
                                    ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ [CODE] [Authorize] + ResponsablesGestionController.Search(                 │
-│   [FromQuery] string texto, [FromQuery] int limit=20)                      │
-│ Llama IExpedienteCatalogService.SearchResponsablesAsync(                   │
-│   texto,limit,Alias(),HttpContext.TraceIdentifier).                        │
+│ [CODE] [Authorize] + GestionExpedientesCreateModelController.Autocomplete │
+│   ([FromBody] ExpedienteAutocompleteRequestDto request)                    │
+│ Llama IExpedienteService.AutocompleteAsync(request,Alias(),RequestId).      │
 └──────────────────────────────────┬──────────────────────────────────────────┘
                                    ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ [CODE] ExpedienteCatalogService.SearchResponsablesAsync(...)               │
-│ normalized = texto?.Trim() ?? string.Empty                                 │
+│ [CODE] ExpedienteService.AutocompleteAsync(...)                            │
+│ valida allowlist; normalized=request.Texto.Trim(); scope desde JWT         │
 └──────────────────────────────────┬──────────────────────────────────────────┘
                                    ▼
                      ┌──────────────────────────────┐
-                     │ ¿normalized.Length < 3?     │
+                     │ ¿normalized.Length < 2?     │
                      └──────────────┬───────────────┘
                            SÍ       │       NO
                ┌───────────────────┘       └─────────────────────────────┐
                ▼                                                         ▼
 ┌──────────────────────────────────┐  ┌───────────────────────────────────────┐
-│ RESPONSABLE_SEARCH_TEXT_INVALID │  │ safeLimit=Math.Clamp(limit,1,20)     │
-│ Controller -> 400                │  │ IResponsableGestionRepository.       │
-└──────────────────────────────────┘  │ SearchAsync(normalized,safeLimit,alias)│
+│ EXPEDIENTE_AUTOCOMPLETE_TEXT_   │  │ safeLimit=Math.Clamp(limit,1,20)     │
+│ INVALID -> 400                  │  │ IExpedienteRepository.Autocomplete  │
+└──────────────────────────────────┘  │ Async(campo,prefijo,scope,alias)      │
                                       └──────────────────┬────────────────────┘
                                                          ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ [CODE] ResponsableGestionRepository.SearchAsync(text,limit,defaultAlias)   │
-│ IDapperCrudEngine.GetAllAsync<ResponsableSourceRow>:                       │
-│ tabla remit_dest_interno; Estado_Usuario=1; LIMIT parametrizado;           │
-│ LIKE @SearchText sobre Nombre_Remitente, IDENTIFICACION o Login_Usuario;   │
-│ @SearchText="%{text.Trim()}%"; orden Nombre_Remitente ASC.                │
+│ [CODE] ExpedienteRepository.AutocompleteAsync(...)                         │
+│ IDapperCrudEngine.GetAllAsync<ExpedienteAutocompleteRow>:                  │
+│ tabla/columna internas por enum fijo; tenant+áreas; LIMIT parametrizado;   │
+│ prefijo escapado; deduplicación y orden determinista.                      │
 └──────────────────────────────────┬──────────────────────────────────────────┘
                                    ▼
                        ┌─────────────────────────────┐
@@ -227,8 +227,8 @@ FLUJO DETALLADO DE RESPONSABLES
              ┌───────────────────────┘      └────────────────────────────┐
              ▼                                                           ▼
 ┌──────────────────────────────────┐  ┌───────────────────────────────────────┐
-│ RESPONSABLE_CATALOG_FAILED       │  │ Extrae AreaId > 0 distintos.         │
-│ Service Execute captura          │  │ ¿Existe al menos un AreaId?          │
+│ EXPEDIENTE_AUTOCOMPLETE_FAILED   │  │ Usa AuthorizedAreaIds del scope.     │
+│ Service captura                  │  │ ¿Existe al menos un AreaId?          │
 │ Controller -> 500                │  └──────────────────┬────────────────────┘
 └──────────────────────────────────┘              NO     │     SÍ
                                          ┌───────────────┴───────────────┐
@@ -249,12 +249,12 @@ FLUJO DETALLADO DE RESPONSABLES
                                          │      ▼                      │
                                          │  RESP_AREA_CATALOG_FAILED   │
                                          │  capturado como             │
-                                         │  RESPONSABLE_CATALOG_FAILED │
+                                         │  AUTOCOMPLETE_FAILED        │
                                          │  -> 500                     │
                                          ──────────────┬─────────────────
                                                        ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ Mapea ResponsableGestionDto: idResponsable,nombreCompleto,identificacion,  │
+│ Mapea autocomplete textual: valor, etiqueta y pareja responsable          │
 │ cargo,area. Éxito incluso con lista vacía -> 200 AppResponses<List<Dto>>. │
 └─────────────────────────────────────────────────────────────────────────────┘
 
@@ -344,4 +344,4 @@ REFERENCIAS ESTRUCTURALES VERIFICABLES
 CODE-REF: DocuArchi.Api.Controllers.GestorDocumental.Expedientes.GestionExpedientesCreateModelController.GetCreateModel() : System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Expedientes.ExpedienteCreateModelDto>>>
 CODE-REF: MiApp.Services.Service.GestorDocumental.Expedientes.IExpedienteCreateModelService.GetAsync(System.String,System.String) : System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Expedientes.ExpedienteCreateModelDto>>
 CODE-REF: MiApp.Services.Service.GestorDocumental.Expedientes.IExpedienteCatalogService.ListAreasAsync(System.Int32,System.String,System.String) : System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.IReadOnlyList<MiApp.DTOs.DTOs.GestorDocumental.Expedientes.AreaOrganicaDto>>>
-CODE-REF: MiApp.Services.Service.GestorDocumental.Expedientes.IExpedienteCatalogService.SearchResponsablesAsync(System.String,System.Int32,System.String,System.String) : System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.IReadOnlyList<MiApp.DTOs.DTOs.GestorDocumental.Expedientes.ResponsableGestionDto>>>
+CODE-REF: MiApp.Services.Service.GestorDocumental.Expedientes.IExpedienteService.AutocompleteAsync(MiApp.DTOs.DTOs.GestorDocumental.Expedientes.ExpedienteAutocompleteRequestDto,System.String,System.String) : System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Expedientes.ExpedienteAutocompleteResponseDto>>

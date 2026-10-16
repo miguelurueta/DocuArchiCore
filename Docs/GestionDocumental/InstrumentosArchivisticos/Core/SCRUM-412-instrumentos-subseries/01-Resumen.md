@@ -1,10 +1,12 @@
 # SCRUM-412: API de subseries
 
+> Vigencia SCRUM-424: [actualización as-built](SCRUM-424-Actualizacion-As-Built.md).
+
 ## Objetivo
 
 Se incorpora el catálogo jerárquico de subseries para creación y edición de expedientes. La fuente canónica es un endpoint autenticado dependiente de instrumento y serie; create-model y edit-model no transportan esta colección.
 
-Además, la edición recupera idResponsable únicamente cuando la identificación persistida corresponde de forma unívoca a un responsable activo. Ciclos y retención aplican la misma visibilidad del instrumento que series.
+Además, la edición conserva el snapshot textual opcional del responsable; no intenta reconstruir una relación. Ciclos y retención aplican la misma visibilidad del instrumento que series.
 
 ## Alcance revisado
 

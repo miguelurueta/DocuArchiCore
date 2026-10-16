@@ -6,7 +6,7 @@ Corregir el formulario frontend existente para respetar la jerarquía de selecci
 
 Este prompt se ejecuta solamente después de integrar y estabilizar `PROMPT-14-BE-CORRECCION-DEFAULTS-DEPENDENCIAS-CREACION`.
 
-No iniciar la implementación frontend mientras el contrato final de las siete APIs, su OpenAPI y sus pruebas E2E no estén publicados y aprobados por `PROMPT-14`.
+No iniciar la implementación frontend mientras el contrato final de las ocho APIs, su OpenAPI y sus pruebas E2E no estén publicados y aprobados por `PROMPT-14`.
 
 ## Contexto obligatorio
 
@@ -56,6 +56,7 @@ GET  /api/instrumentos-archivisticos  (con el contexto final de organigrama y á
 GET  /api/instrumentos-archivisticos/{idInstrumento}/ciclos
 GET  /api/instrumentos-archivisticos/{idInstrumento}/series?areaId={idArea}
 GET  /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries
+POST /api/gestion-expedientes/campos/autocomplete
 POST /api/gestion-expedientes
 ```
 
@@ -162,11 +163,19 @@ No limpiar fondo ni tipo de unidad documental por cambios en la jerarquía archi
 
 ### 7. Responsable
 
-Usar nombre e identificación opcionales. No precargar al usuario autenticado ni enviar `idResponsable` desde el contrato nuevo.
+Usar nombre e identificación opcionales. `idResponsable` fue eliminado completamente y no debe existir en tipos, estado, payloads, adaptadores ni compatibilidad frontend.
 
 El usuario autenticado es el creador; no inferir que también es el responsable. Enviar solamente `nombreResponsable` e `identificacionResponsable` cuando el usuario los diligencie.
 
-### 8. Concurrencia
+### 8. Autocomplete textual
+
+Aplicar autocomplete a `nombreExpediente`, `aliasExpediente`, `nombreResponsable` e `identificacionResponsable` mediante la única ruta publicada por backend. Usar debounce y consultar solo desde dos caracteres. No enviar tabla, columna, tenant, alias de BD ni alcance.
+
+La sugerencia es ayuda opcional: permitir texto libre, borrar el valor y mantener `null`. Al seleccionar una sugerencia de responsable, completar nombre e identificación de la misma opción; no combinar resultados de consultas distintas. Si el usuario modifica posteriormente uno de los dos textos, conservar su edición y no tratar la sugerencia como identidad relacional.
+
+Cancelar o ignorar respuestas de autocomplete cuyo `campo + texto` ya no coincida con el estado actual. No cachear PII en almacenamiento persistente ni incluir texto/nombre/identificación en telemetría frontend. Fechas, folios y selectores jerárquicos no usan esta API.
+
+### 9. Concurrencia
 
 Cancelar o ignorar solicitudes iniciadas para un organigrama, área, instrumento o serie anterior. Aplicar la respuesta solo si coincide con la clave completa que la originó:
 
@@ -180,7 +189,7 @@ subseries     → instrumento + serie
 
 Una respuesta obsoleta nunca puede sobrescribir el estado actual.
 
-### 9. Envío y errores
+### 10. Envío y errores
 
 Antes del POST, validar los campos obligatorios, la unidad condicional y la coherencia del estado actual. El payload no debe incluir `idResponsable` ni valores descendientes eliminados por un cambio de selección.
 
@@ -206,12 +215,17 @@ La validación frontend mejora la experiencia, pero el `POST` sigue siendo la ba
 - Subseries compatibles exclusivamente con instrumento + serie.
 - Unidad requerida/no requerida.
 - Responsable vacío y textual.
-- El payload nuevo nunca contiene `idResponsable`.
+- Tipos, estado y payload nunca contienen `idResponsable`.
+- Autocomplete de los cuatro campos permitidos desde dos caracteres, con debounce y texto libre.
+- Seleccionar responsable completa nombre e identificación de la misma sugerencia; editar después no crea relación ni restaura valores.
+- Respuesta obsoleta de autocomplete no sobrescribe el texto vigente.
+- Fechas, folios y selectores no invocan autocomplete textual.
+- PII no se guarda en storage ni telemetría frontend.
 - Solicitudes fuera de orden.
 - Respuestas obsoletas para áreas, instrumentos, ciclos, series y subseries.
 - Errores 400, 403, 404 y 422 con código funcional y `RequestId`.
 - Creación exitosa 201.
-- E2E obligatorio del flujo completo contra el backend estabilizado por PROMPT-14, usando las siete APIs y terminando en creación `201`.
+- E2E obligatorio del flujo completo contra el backend estabilizado por PROMPT-14, usando las ocho APIs y terminando en creación `201`.
 - El E2E debe demostrar que los defaults aplicados y las selecciones producidas por el formulario son aceptados por el POST.
 
 ## Restricciones críticas
@@ -238,7 +252,7 @@ Reportar:
 
 - archivos modificados;
 - transición corregida por archivo;
-- firma contractual consumida por cada una de las siete APIs;
+- firma contractual consumida por cada una de las ocho APIs;
 - defaults aplicados y campos dejados para selección manual;
 - pruebas ejecutadas y resultados;
 - evidencia E2E completa con códigos funcionales y `RequestId`;

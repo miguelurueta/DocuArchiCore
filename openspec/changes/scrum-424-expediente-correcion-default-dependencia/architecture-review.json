@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-424-expediente-correcion-default-dependencia",
+  "issueKey": "SCRUM-424",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-16T17:23:38.9159826Z",
+  "reviewedBy": "Codex",
+  "commitSha": "5a43de09b9a5ad4762fdff51382295eafbab2c54",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "openspec/changes/scrum-424-expediente-correcion-default-dependencia/evidence/e2e-real-2026-10-16.md",
+  "reviewedRepositories": {
+    "DocuArchiCore": "5a43de09b9a5ad4762fdff51382295eafbab2c54",
+    "MiApp.DTOs": "75ab43ce9c54f0b2aaa8204882959eb4a23a7b4e",
+    "MiApp.Repository": "1a88f99df91f05a9fef70e587926a3c34f951779",
+    "MiApp.Services": "57454fc0ed012940c10a973718c08ae095b9d138",
+    "DocuArchi.Api": "31faa03bd7ab558409b91d19af4c88fcc3bc6ba1"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "blocking": false,
+      "code": "REMOTE_CI_BILLING_UNAVAILABLE",
+      "message": "Los runners de los cuatro PR satélite no iniciaron por facturación/límite de gasto; las suites locales y la reconstrucción inmutable aprobaron."
+    }
+  ],
+  "checks": {
+    "layering": "passed: Controller delega; Services aplica reglas; Repository usa DapperCrudEngine/QueryOptions; DTOs contienen contratos",
+    "contracts": "passed: ocho operaciones, nueve defaults, responsable textual y autocomplete cerrado; OpenAPI contractual 15/15",
+    "persistence": "passed: sin DDL; escritura transaccional, consecutivo, log, XML y rollback comprobados",
+    "dependencyInjection": "passed: grafo modular scoped y catálogo relacional de responsables retirado",
+    "security": "passed: JWT/claims determinan tenant y alcance; errores sanitizados; evidencia sin credenciales ni PII",
+    "observability": "passed: RequestId, usuarioId, fase, duración, errorCode y metaStatus sin texto sensible",
+    "tests": "passed: DTO 16/16, Repository 3/3, Services 23/23, API 15/15, E2E manager 1/1, E2E restringida 1/1 y variante SERIE_NO_PUBLICA con remainingRows=0",
+    "documentation": "passed: docs-review enterprise, diagramas, fuentes propietarias y hashes frontend",
+    "fullReconstruct": "passed para a8f27f33530b363bf6875eee397df2d8b853d7c2: MANIFEST_INTEGRATION restore/build/manifest PASS, 0 warnings, 0 errors",
+    "openSpecStrict": "passed"
+  }
+}

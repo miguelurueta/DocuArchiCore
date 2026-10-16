@@ -1,0 +1,283 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-424",
+    "changeName":  "scrum-424-expediente-correcion-default-dependencia",
+    "phase":  "integrating",
+    "flowRunId":  "2daf37f312e34431957c2ba4a509708d",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-10-16T09:29:32.7561639Z",
+    "updatedAtUtc":  "2026-10-16T20:10:34.8325460Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Controllers, DI, OpenAPI y mapeo HTTP de las ocho APIs, incluido autocomplete textual",
+                      "dependsOn":  [
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-424-expediente-correcion-default-dependencia",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/245",
+                                 "number":  245,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "architecture_guard",
+                                         "runId":  "local:dotnet-test:15/15",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "57454fc0ed012940c10a973718c08ae095b9d138",
+                                         "lastCheckedAtUtc":  "2026-10-16T16:29:27Z",
+                                         "errorCode":  "GITHUB_ACTIONS_BILLING",
+                                         "nextAction":  "Validar en reconstrucción completa de Core; el runner remoto no inició por facturación."
+                                     },
+                      "merge":  {
+                                    "sha":  "31faa03bd7ab558409b91d19af4c88fcc3bc6ba1",
+                                    "mergedAtUtc":  "2026-10-16T16:29:27Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Coordinación OpenSpec, documentación técnica, pruebas contractuales/E2E y evidencia final",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-424-expediente-correcion-default-dependencia",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/698",
+                                 "number":  698,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_progress"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-424-expediente-correcion-default-dependencia",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-424-expediente-correcion-default-dependencia",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Contratos de defaults, responsable textual sin ID y autocomplete cerrado",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-424-expediente-correcion-default-dependencia",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/195",
+                                 "number":  195,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "local:dotnet-test:16/16",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-10-16T16:18:15Z",
+                                         "errorCode":  "GITHUB_ACTIONS_BILLING",
+                                         "nextAction":  "Integrado; el runner remoto no inició por facturación."
+                                     },
+                      "merge":  {
+                                    "sha":  "75ab43ce9c54f0b2aaa8204882959eb4a23a7b4e",
+                                    "mergedAtUtc":  "2026-10-16T16:18:15Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Contexto inicial, autorización, compatibilidad jerárquica, autocomplete seguro, errores y orquestación",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-424-expediente-correcion-default-dependencia",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/314",
+                                 "number":  314,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "local:dotnet-test:23/23",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "75ab43ce9c54f0b2aaa8204882959eb4a23a7b4e+1a88f99df91f05a9fef70e587926a3c34f951779",
+                                         "lastCheckedAtUtc":  "2026-10-16T16:27:45Z",
+                                         "errorCode":  "GITHUB_ACTIONS_BILLING",
+                                         "nextAction":  "Integrado; el runner remoto no inició por facturación."
+                                     },
+                      "merge":  {
+                                    "sha":  "57454fc0ed012940c10a973718c08ae095b9d138",
+                                    "mergedAtUtc":  "2026-10-16T16:27:45Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Consultas Dapper/MySQL para jerarquía, validación final y sugerencias textuales por alcance",
+                      "dependsOn":  [
+                                        "MiApp.DTOs"
+                                    ],
+                      "branch":  "scrum-424-expediente-correcion-default-dependencia",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/203",
+                                 "number":  203,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "local:dotnet-test:3/3-focal",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "75ab43ce9c54f0b2aaa8204882959eb4a23a7b4e",
+                                         "lastCheckedAtUtc":  "2026-10-16T16:25:53Z",
+                                         "errorCode":  "GITHUB_ACTIONS_BILLING;DOCKER_UNAVAILABLE_FOR_LEGACY_TESTCONTAINERS",
+                                         "nextAction":  "Validar en reconstrucción completa; tres pruebas focales aprobadas."
+                                     },
+                      "merge":  {
+                                    "sha":  "1a88f99df91f05a9fef70e587926a3c34f951779",
+                                    "mergedAtUtc":  "2026-10-16T16:25:53Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "La exploración no exige cambios de esquema ni modelos físicos",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-424-expediente-correcion-default-dependencia",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-10-16T09:29:32.7091683Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}
