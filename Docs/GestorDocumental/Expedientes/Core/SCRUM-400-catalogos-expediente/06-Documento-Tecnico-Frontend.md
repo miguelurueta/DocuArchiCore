@@ -1,5 +1,11 @@
 # Documento técnico para integración frontend
 
+> Procedencia SCRUM-424 — Fuente: `SCRUM-400-catalogos-expediente/06-Documento-Tecnico-Frontend.md`; prompt `PROMPT-07`; APIs create-model y áreas; actualización 2026-10-16.
+
+## Contrato vigente desde SCRUM-424
+
+Consumir `GET /api/gestion-expedientes/create-model` como fotografía inicial autorizada. `defaults` contiene exactamente `idOrganigrama`, `idArea`, `idInstrumento`, `idCiclo`, `idTipoExpediente`, `idTipoUnidadDocumental`, `idFondo`, `idUnidadConservacion` y `fechaExtremaInicial`; `idResponsable` no existe. Aplicar un default solo si no es `null` y aparece en su colección. Al cambiar organigrama se limpian área, instrumento, ciclo, serie y subserie. `GET /api/estructura-organica/areas?organigramaId={id}` nunca amplía el alcance del usuario.
+
 ## 1. Objetivo, alcance y fuentes
 
 Este documento define el contrato que debe consumir el frontend para preparar el formulario de creación de expedientes de SCRUM-400. Describe exclusivamente los nueve endpoints implementados, su seguridad, parámetros, respuestas, estados UI y evidencia E2E obtenida contra la API y la base MySQL de pruebas.
@@ -24,7 +30,7 @@ Fuentes principales: `ExpedienteCreateDtos.cs`, `ExpedienteCreateModelService.cs
 |---|---|---|---|
 | Apertura | `GET /api/gestion-expedientes/create-model` | No duplicar los catálogos incluidos | Modelo, capacidades y defaults |
 | Cambio de organigrama | `GET /api/estructura-organica/areas?organigramaId={id}` | Limpiar primero el área | Áreas autorizadas |
-| Búsqueda de responsable | `GET /api/usuarios/responsables/search?texto={texto}&limit=20` | Trim, mínimo 3 caracteres y debounce | Máximo 20 responsables |
+| Autocomplete textual | `POST /api/gestion-expedientes/campos/autocomplete` | Campo permitido, trim, mínimo 2 y debounce | Máximo 20 sugerencias |
 | 401 | No tratar como catálogo vacío | Ejecutar flujo de sesión | Reautenticación |
 | 403 | No ampliar alcance localmente | Bloquear acción | Autoridad backend |
 | 400 | Conservar formulario | Corregir entrada | Nueva solicitud |
@@ -114,7 +120,7 @@ Ejemplo real de error observado (el `requestId` cambia por solicitud):
 | `instrumentosIniciales` | `InstrumentoArchivisticoDto[]` | Instrumentos activos dentro del alcance |
 | `defaults` | `ExpedienteCreateDefaultsDto` | Selecciones sugeridas y fecha UTC |
 
-No incluye `responsables`, `series` ni `subseries`. Responsables se consultan bajo demanda; SCRUM-400 no provee aquí series/subseries.
+No incluye colecciones textuales, series ni subseries. Los textos se sugieren bajo demanda; series/subseries siguen su jerarquía.
 
 ### 5.3 Capacidades y defaults
 
@@ -127,8 +133,10 @@ No incluye `responsables`, `series` ni `subseries`. Responsables se consultan ba
 | `puedeVerInstrumentosGlobales` | `boolean` | Permiso `GA_MANAGER_GESTION` |
 | `scopeInstrumentos` | `string` | `GLOBAL` para manager o alcance efectivo backend |
 | `defaults.idOrganigrama` | `number \| null` | Organigrama efectivo |
-| `defaults.idArea` | `number \| null` | Primera área autorizada, si existe |
-| `defaults.idResponsable` | `number \| null` | Usuario autenticado |
+| `defaults.idArea` | `number \| null` | Área principal válida; nunca primera permitida como reemplazo |
+| `defaults.idInstrumento`, `defaults.idCiclo` | `number \| null` | Tupla compatible o nulo ante ambigüedad |
+| `defaults.idTipoExpediente`, `defaults.idTipoUnidadDocumental` | `number \| null` | Tipo inequívoco; catálogo sin activo usa primer candidato bajo orden estable |
+| `defaults.idFondo`, `defaults.idUnidadConservacion` | `number \| null` | Opción activa/compatible inequívoca |
 | `defaults.fechaExtremaInicial` | ISO-8601 `string` | `DateTime.UtcNow.Date`; fecha de calendario |
 
 No convertir defaults `null` en `0` ni seleccionar automáticamente el primer elemento.
@@ -183,7 +191,12 @@ La E2E del 17-09-2026 obtuvo HTTP 200, 5 tipos de expediente, 2 tipos documental
     "defaults": {
       "idOrganigrama": null,
       "idArea": null,
-      "idResponsable": 141,
+      "idInstrumento": null,
+      "idCiclo": null,
+      "idTipoExpediente": null,
+      "idTipoUnidadDocumental": 1,
+      "idFondo": 1,
+      "idUnidadConservacion": null,
       "fechaExtremaInicial": "2026-09-17T00:00:00Z"
     }
   },
@@ -205,7 +218,6 @@ La E2E del 17-09-2026 obtuvo HTTP 200, 5 tipos de expediente, 2 tipos documental
 | `GET /api/archivo/tipos-unidad-documental` | Ninguno | `TipoUnidadDocumentalDto[]` | Orden por nombre |
 | `GET /api/estructura-organica/organigramas` | Ninguno | `OrganigramaDto[]` | Manager: activos; restringido: organigrama efectivo |
 | `GET /api/estructura-organica/areas` | `organigramaId: int > 0` | `AreaOrganicaDto[]` | Activas, públicas y autorizadas |
-| `GET /api/usuarios/responsables/search` | `texto` trim mínimo 3; `limit=20` | `ResponsableGestionDto[]` | Activos; nombre, identificación o login; límite servidor 1..20 |
 
 | DTO | Propiedades JSON exactas |
 |---|---|
@@ -216,31 +228,11 @@ La E2E del 17-09-2026 obtuvo HTTP 200, 5 tipos de expediente, 2 tipos documental
 | `CicloArchivoDto` | `idCiclo: number`, `nombreCiclo: string`, `idInstrumento: number`, `idTipoInstrumento: number`, `tipoInstrumento: string` |
 | `OrganigramaDto` | `idOrganigrama: number`, `nombre: string`, `activo: boolean` |
 | `AreaOrganicaDto` | `idArea: number`, `idOrganigrama: number`, `codigo: string \| null`, `nombre: string`, `activo: boolean` |
-| `ResponsableGestionDto` | `idResponsable: number`, `nombreCompleto: string`, `identificacion: string \| null`, `cargo: string \| null`, `area: string \| null` |
 | `InstrumentoArchivisticoDto` | `idInstrumento: number`, `nombreInstrumento: string`, `idTipoInstrumento: number`, `tipoInstrumento: string`, `idOrganigrama: number \| null`, `activo: boolean`, `scopeEfectivo: string` |
 
 En los modelos agregados `create-model` y `edit-model`, `CicloArchivoDto` siempre incluye contexto real: `idInstrumento` e `idTipoInstrumento` son positivos y `tipoInstrumento` no está vacío. El frontend debe filtrar y relacionar ciclos mediante la pareja `(idInstrumento, idCiclo)`; `idCiclo` no se sustituye por `idTipoInstrumento`. El catálogo independiente `GET /api/archivo/ciclos` conserva su semántica global y no es la fuente para construir esa relación contextual.
 
-Ejemplo real de responsables:
-
-```http
-GET /api/usuarios/responsables/search?texto=mar&limit=999
-Authorization: Bearer {JWT}
-```
-
-El servidor normalizó `999` a `20` y retornó HTTP 200 con 15 registros reales. Forma de cada elemento:
-
-```json
-{
-  "idResponsable": 141,
-  "nombreCompleto": "<dato real no versionado>",
-  "identificacion": "<dato o null>",
-  "cargo": "<dato o null>",
-  "area": "<dato o null>"
-}
-```
-
-La E2E compara cada fila contra MySQL, pero no versiona datos personales.
+Los textos de responsable son opcionales y se asisten mediante `POST /api/gestion-expedientes/campos/autocomplete`; no existe selección relacional de responsable en creación.
 
 ## 7. Reglas de presentación
 
@@ -267,7 +259,10 @@ interface ExpedienteCreateModel {
   fondos: Fondo[]; ciclos: CicloArchivo[]; organigramas: Organigrama[];
   areasIniciales: AreaOrganica[]; instrumentosIniciales: InstrumentoArchivistico[];
   defaults: { idOrganigrama: number | null; idArea: number | null;
-    idResponsable: number | null; fechaExtremaInicial: string };
+    idInstrumento: number | null; idCiclo: number | null;
+    idTipoExpediente: number | null; idTipoUnidadDocumental: number | null;
+    idFondo: number | null; idUnidadConservacion: number | null;
+    fechaExtremaInicial: string };
 }
 interface ExpedienteCapabilities { puedeConsultar: boolean; puedeRelacionar: boolean; puedeCrear: boolean; puedeEditar: boolean; puedeVerInstrumentosGlobales: boolean; scopeInstrumentos: string; }
 interface TipoExpediente { idTipoExpediente: number; nombre: string; requiereUnidadConservacion: boolean; activo: boolean; }
@@ -277,7 +272,6 @@ interface Fondo { idFondo: number; nombre: string; activo: boolean; }
 interface CicloArchivo { idCiclo: number; nombreCiclo: string; idInstrumento: number; idTipoInstrumento: number; tipoInstrumento: string; }
 interface Organigrama { idOrganigrama: number; nombre: string; activo: boolean; }
 interface AreaOrganica { idArea: number; idOrganigrama: number; codigo: string | null; nombre: string; activo: boolean; }
-interface ResponsableGestion { idResponsable: number; nombreCompleto: string; identificacion: string | null; cargo: string | null; area: string | null; }
 interface InstrumentoArchivistico { idInstrumento: number; nombreInstrumento: string; idTipoInstrumento: number; tipoInstrumento: string; idOrganigrama: number | null; activo: boolean; scopeEfectivo: string; }
 ```
 
@@ -288,7 +282,7 @@ Son tipos del wire contract; no obligan a duplicarlos si el frontend ya centrali
 | HTTP | `message` | Tratamiento |
 |---:|---|---|
 | 400 | `ORGANIGRAMA_ID_INVALID` | Solicitar ID válido |
-| 400 | `RESPONSABLE_SEARCH_TEXT_INVALID` | Esperar mínimo 3 caracteres |
+| 400 | `EXPEDIENTE_AUTOCOMPLETE_TEXT_INVALID` | Esperar mínimo 2 caracteres |
 | 401 | Middleware | Reautenticar |
 | 403 | `EXPEDIENTE_CREATE_FORBIDDEN` | Bloquear creación |
 | 403 | `EXPEDIENTE_SCOPE_FORBIDDEN` | Restaurar alcance autorizado |
@@ -300,7 +294,7 @@ Son tipos del wire contract; no obligan a duplicarlos si el frontend ya centrali
 | 500 | `ARCHIVE_CYCLE_CATALOG_FAILED` | Reintento de catálogo |
 | 500 | `ORGANIGRAMA_CATALOG_FAILED` | Reintento de catálogo |
 | 500 | `AREA_CATALOG_FAILED` | Conservar organigrama y reintentar |
-| 500 | `RESPONSABLE_CATALOG_FAILED` | Conservar texto y reintentar |
+| 500 | `EXPEDIENTE_AUTOCOMPLETE_FAILED` | Conservar texto libre y continuar o reintentar |
 
 Mostrar `errors[0].UserMessage` cuando exista y registrar `meta.requestId`; no exponer excepciones.
 
@@ -312,8 +306,8 @@ Mostrar `errors[0].UserMessage` cuando exista y registrar `meta.requestId`; no e
 - Defaults anulables sin conversión a cero.
 - Capacidades aplicadas a acciones UI.
 - Cambio de organigrama limpia y recarga áreas.
-- Búsqueda responsable con debounce, cancelación, mínimo 3 y máximo 20.
-- No espera responsables, series ni subseries en `create-model`.
+- Autocomplete con debounce, cancelación, mínimo 2 y máximo 20.
+- No espera colecciones textuales, series ni subseries en `create-model`.
 - Cubre loading, empty, success, 400, 401, 403 y retry de 500.
 
 ## 11. Evidencia E2E real
@@ -326,7 +320,7 @@ powershell -ExecutionPolicy Bypass -File Tools/e2e-agent/run-scrum400-real.ps1
 
 Resultado: compilación correcta; `1` prueba, `1` aprobada, `0` fallidas; duración `100568.8701 ms`. La API aislada se detuvo y las credenciales se retiraron al terminar.
 
-`Tools/e2e-agent/test/scrum400ExpedienteCreateModel.live.e2e.test.js` autentica manager y usuario restringido, consume los contratos y compara fila por fila contra MySQL. Verifica claves del modelo, ausencia de responsables/series/subseries, límite 20 y caminos 400/401/403.
+La E2E SCRUM-424 autentica manager y usuario restringido, compara alcance con MySQL y prueba create-model, límite 20 y caminos 400/403.
 
 Evidencia sanitizada:
 
@@ -343,7 +337,7 @@ Se registraron 13 escenarios. La prueba usa datos reales, pero no persiste crede
 | Tipos | `GetTypes()` → `ListExpedienteTypesAsync(string, string)` |
 | Archivo | `ArchivoCatalogosController` → `ListFondosAsync`, `ListCyclesAsync`, `ListConservationUnitTypesAsync`, `ListDocumentUnitTypesAsync` |
 | Estructura | `EstructuraOrganicaController` → `ListOrganigramasAsync` / `ListAreasAsync` |
-| Responsables | `ResponsablesGestionController.Search(string, int)` → `SearchResponsablesAsync(string, int, string, string)` |
+| Autocomplete | `GestionExpedientesCreateModelController.Autocomplete(...)` → `IExpedienteService.AutocompleteAsync(...)` |
 | DTOs | `MiApp.DTOs/DTOs/GestorDocumental/Expedientes/ExpedienteCreateDtos.cs` |
 | Servicio | `MiApp.Services/Service/GestorDocumental/Expedientes/ExpedienteCreateModelService.cs` |
 | Repositorios | `MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteCreateCatalogRepositories.cs` |
@@ -354,7 +348,7 @@ Se registraron 13 escenarios. La prueba usa datos reales, pero no persiste crede
 - [ ] Enviar JWT y ningún dato de infraestructura.
 - [ ] Respetar propiedades y nulabilidad del contrato.
 - [ ] Recargar áreas al cambiar organigrama.
-- [ ] Buscar responsables bajo demanda.
+- [ ] Consultar autocomplete bajo demanda sin bloquear texto libre.
 - [ ] Manejar 400/401/403/500 y conservar `requestId`.
 - [ ] No codificar datos del ambiente.
 

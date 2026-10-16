@@ -1,5 +1,7 @@
 # Secuencia exacta
 
+Vigencia SCRUM-424: Cliente -> GET ciclos(instrumento) -> Controller -> Service(instrumento/tipo) -> Repository(ciclos del tipo) -> 200/404. Cambio de instrumento -> limpiar ciclo, serie y subserie.
+
 ```mermaid
 sequenceDiagram
   participant U as EXT: Cliente

@@ -1,5 +1,11 @@
 # Integración frontend — Crear expediente
 
+> Procedencia SCRUM-424 — Fuente: `SCRUM-401-crear-expediente/06-Documento-Tecnico-Frontend.md`; prompt `PROMPT-08`; API crear expediente; actualización 2026-10-16.
+
+## Contrato vigente desde SCRUM-424
+
+`POST /api/gestion-expedientes` revalida toda la jerarquía; los listados previos no autorizan por sí solos. El creador se toma del JWT y se persiste en `ID_USUARIO_GESTION`. El responsable es texto libre opcional mediante `nombreResponsable` e `identificacionResponsable`; `idResponsable` no existe. Respuestas funcionales: `201` válido, `400` request, `403` alcance, `404` referencia no visible y `422` relación incompatible. Antes de enviar, limpiar descendientes cuando cambie organigrama, área, instrumento o serie.
+
 ## Objetivo
 
 Consumir el modelo de creación y enviar el contrato mínimo al POST, conservando dependencias de catálogo y manejando ambos contratos de error reales.
@@ -75,7 +81,8 @@ export interface CrearExpedienteRequest {
   fechaExtremaInicial: string;
   fechaExtremaFinal?: string | null;
   numeroFolios?: number | null;
-  idResponsable?: number | null;
+  nombreResponsable?: string | null;
+  identificacionResponsable?: string | null;
   idUnidadConservacion?: number | null;
 }
 
@@ -134,7 +141,8 @@ El Controller obtiene `ipAddress` de la conexión y `requestId` de `HttpContext.
 | `fechaExtremaInicial` | `string` fecha | Sí | No | debe deserializar a `DateTime`; no puede ser default | selector de fecha |
 | `fechaExtremaFinal` | `string` fecha | No | Sí | si se informa no puede ser anterior a la inicial | selector de fecha |
 | `numeroFolios` | `number` entero | No | Sí | rango `0..Int32.MaxValue`; backend usa `0` cuando es `null` | digitación numérica |
-| `idResponsable` | `number` entero | No | Sí | si se informa debe ser positivo, existir y estar activo | catálogo responsables |
+| `nombreResponsable` | `string` | No | Sí | máximo 255; trim; texto libre | digitación/autocomplete |
+| `identificacionResponsable` | `string` | No | Sí | máximo 120; trim; texto libre | digitación/autocomplete |
 | `idUnidadConservacion` | `number` entero | No | Sí | si se informa debe ser positiva/activa; puede ser requerida por el tipo | catálogo conservación |
 
 Para evitar ambigüedad de zona horaria, el frontend debe enviar fechas civiles en formato `YYYY-MM-DD`. El backend persiste la parte de fecha mediante `.Date`.
@@ -167,7 +175,8 @@ Content-Type: application/json
   "fechaExtremaInicial": "2026-09-18",
   "fechaExtremaFinal": null,
   "numeroFolios": 1,
-  "idResponsable": 141,
+  "nombreResponsable": "Responsable E2E",
+  "identificacionResponsable": "SCRUM424",
   "idUnidadConservacion": 3
 }
 ```

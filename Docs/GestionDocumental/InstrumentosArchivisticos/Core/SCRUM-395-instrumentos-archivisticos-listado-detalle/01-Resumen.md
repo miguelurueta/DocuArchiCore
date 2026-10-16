@@ -1,5 +1,7 @@
 # SCRUM-395 — Resumen
 
+> Vigencia SCRUM-424: [actualización as-built](SCRUM-424-Actualizacion-As-Built.md).
+
 ## Objetivo
 
 Se implementó la consulta autenticada de instrumentos archivísticos mediante listado y detalle. El módulo distingue managers con alcance global de usuarios restringidos, cuyo organigrama activo se resuelve exclusivamente en backend a partir del alias autenticado.

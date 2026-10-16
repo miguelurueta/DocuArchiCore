@@ -1,5 +1,7 @@
 # Secuencias reales
 
+Vigencia SCRUM-424: Cliente -> GET instrumentos(global o contexto) -> Controller -> Service(scope) -> Repository(activo+serie pública) -> 200. Cambio de instrumento -> limpiar ciclo, serie y subserie.
+
 Convención: `EXT:` actor externo, `CODE:` clase/interfaz o método existente, `CONCEPT:` decisión/resultado. Las firmas C# se declaran en `diagram-contract.json` para validación estructural.
 
 ## Listado

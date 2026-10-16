@@ -1,5 +1,7 @@
 # SCRUM-401 — Crear expediente
 
+> Vigencia SCRUM-424: [actualización as-built](SCRUM-424-Actualizacion-As-Built.md).
+
 ## Objetivo
 
 Crear un expediente electrónico con autoridad calculada en backend, persistencia transaccional, retención archivística e índice XML compatible con el formato legacy verificado.

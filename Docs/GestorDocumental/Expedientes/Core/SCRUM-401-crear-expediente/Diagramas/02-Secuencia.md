@@ -1,5 +1,7 @@
 # Flujo técnico detallado de texto
 
+Vigencia SCRUM-424: Cliente -> POST -> Controller -> Service(revalida jerarquía+scope) -> Repository(FOR UPDATE, expediente, consecutivo, log) -> XML -> commit -> 201; error -> rollback+compensación.
+
 ```plantuml
 @startuml
 actor "[EXTERNAL] Cliente" as Client

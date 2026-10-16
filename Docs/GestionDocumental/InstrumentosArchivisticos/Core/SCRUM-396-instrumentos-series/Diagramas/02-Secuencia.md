@@ -1,5 +1,7 @@
 # Secuencia real
 
+Vigencia SCRUM-424: Cliente -> GET series(instrumento, área) -> Controller -> Service(scope) -> Repository(tupla exacta) -> 200/403/404. Cambio de área/instrumento -> limpiar serie y subserie.
+
 Convención: `EXT:` actor externo; `CODE:` símbolo compilado; `CONCEPT:` condición o resultado.
 
 ```mermaid

@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-15 07:08:06 -05:00
+- Generated: 2026-10-16 05:33:28 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-420-terminar-tarea-correcion-limite
-- Last commit: b7652140 | 2026-10-15
+- Branch: scrum-424-expediente-correcion-default-dependencia
+- Last commit: 718d3c75 | 2026-10-16
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -155,8 +155,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-423-correccion-edicion-expediente
-- Last commit: 32a81c3 | 2026-10-12
+- Branch: scrum-420-terminar-tarea-correcion-limite
+- Last commit: b2c64e2 | 2026-10-15
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:

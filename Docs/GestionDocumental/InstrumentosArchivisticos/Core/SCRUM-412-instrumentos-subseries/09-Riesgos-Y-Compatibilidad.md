@@ -1,6 +1,6 @@
 # Riesgos y compatibilidad
 
-- Datos históricos con responsable ambiguo producen idResponsable=null deliberadamente.
+- Datos históricos con responsable incompleto conservan únicamente el snapshot textual disponible.
 - Subseries inactivas o no públicas pueden aparecer para contexto, pero nunca como seleccionables.
 - Cambiar instrumento o serie en frontend debe invalidar la subserie previa.
 - El payload llama idUnidadConservacion a la clave de tipo expuesta como idTipoUnidadConservacion; no confundirla con ID_UNIDAD_CONSERVACION de una caja física.

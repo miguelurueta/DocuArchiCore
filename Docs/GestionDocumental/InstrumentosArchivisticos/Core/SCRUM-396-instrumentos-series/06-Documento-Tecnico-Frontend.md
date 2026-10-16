@@ -1,5 +1,11 @@
 # Documento técnico frontend
 
+> Procedencia SCRUM-424 — Fuente: `SCRUM-396-instrumentos-series/06-Documento-Tecnico-Frontend.md`; prompt `PROMPT-03`; API series por área; actualización 2026-10-16.
+
+## Contrato vigente desde SCRUM-424
+
+Usar `GET /api/instrumentos-archivisticos/{idInstrumento}/series?areaId={idArea}` después de seleccionar instrumento y área. Cada elemento retornado pertenece a ambos IDs y es seleccionable. Un cambio de área o instrumento invalida serie y subserie. Un área fuera del alcance se rechaza; nunca reutilizar opciones obtenidas bajo otro contexto.
+
 ## Objetivo
 
 Consumir el listado de series de un instrumento sin administrar autorización por área.

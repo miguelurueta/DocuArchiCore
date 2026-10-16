@@ -1,5 +1,7 @@
 # SCRUM-397 — Listado de ciclos de archivo
 
+> Vigencia SCRUM-424: [actualización as-built](SCRUM-424-Actualizacion-As-Built.md).
+
 ## Alcance verificado
 
 Repositorios revisados: `DocuArchiCore` (documentación, tests y E2E), `DocuArchi.Api`, `MiApp.Services`, `MiApp.Repository`, `MiApp.DTOs` y el legado `DocuArchiNet`. `MiApp.Models` fue inspeccionado y no requiere cambio.

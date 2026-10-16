@@ -12,21 +12,22 @@ Use this template at the start of each Jira ticket (`SCRUM-424`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | Controllers, DI, OpenAPI y mapeo HTTP de las ocho APIs, incluido autocomplete textual | done | https://github.com/miguelurueta/DocuArchi.Api/pull/245 | pending | merged (`31faa03`) |
+| DocuArchiCore | yes | implementation_required | Coordinación OpenSpec, documentación técnica, pruebas contractuales/E2E y evidencia final | done | https://github.com/miguelurueta/DocuArchiCore/pull/698 | pending | in_progress |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | Contratos de defaults, responsable textual sin ID y autocomplete cerrado | done | https://github.com/miguelurueta/MiApp.DTOs/pull/195 | pending | merged (`75ab43c`) |
+| MiApp.Services | yes | implementation_required | Contexto inicial, autorización, compatibilidad jerárquica, autocomplete seguro, errores y orquestación | done | https://github.com/miguelurueta/MiApp.Services/pull/314 | pending | merged (`57454fc`) |
+| MiApp.Repository | yes | implementation_required | Consultas Dapper/MySQL para jerarquía, validación final y sugerencias textuales por alcance | done | https://github.com/miguelurueta/MiApp.Repository/pull/203 | pending | merged (`1a88f99`) |
+| MiApp.Models | no | no_code_change | La exploración no exige cambios de esquema ni modelos físicos | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
-Run `opsxj:new SCRUM-424` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+- Solo repos `implementation_required` autorizan ramas, commits y PRs funcionales.
+- Secuencia obligatoria: `MiApp.DTOs` → `MiApp.Repository` → `MiApp.Services` → `DocuArchi.Api` → `DocuArchiCore`.
+- `DocuArchiCore` conserva OpenSpec, documentación, tooling/E2E y evidencia coordinada; no aloja código funcional satélite.
+- `MiApp.Models`, `DocuArchiCore.Abstractions`, `DocuArchiCore.Web` y el frontend quedan sin cambios.
+- No usar clones auxiliares ni alterar repositorios dirty; implementar en workspaces limpios dedicados desde las rutas canónicas.
 
 ## Typical API Change Pattern
 

@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Corregir quirúrgicamente las APIs backend existentes usadas al crear expedientes para que `create-model`, catálogos dependientes y POST respeten las relaciones reales entre organigrama, área, instrumento, ciclo, serie y subserie. No reconstruir capacidades ni crear rutas duplicadas.
+Corregir quirúrgicamente las APIs backend usadas al crear expedientes para que `create-model`, catálogos dependientes, autocomplete textual y POST respeten las relaciones reales entre organigrama, área, instrumento, ciclo, serie y subserie. Reutilizar capacidades existentes y crear únicamente la ruta de autocomplete cuya ausencia confirmó la exploración.
 
 ## Contexto obligatorio
 
@@ -27,6 +27,7 @@ Antes de modificar cada API, leer la sección indicada. La fila resume, no susti
 | `GET /api/instrumentos-archivisticos/{idInstrumento}/series?areaId={idArea}` | **Modelo relacional real**, **Alcance de áreas permitidas** | Serie del instrumento y área autorizada; incluir válida, excluir otra área y rechazar área no autorizada |
 | `GET /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries` | **Dependencia y validación de subseries** | Serie del instrumento y área autorizada; solo subseries de instrumento + serie; rechazar serie ajena o fuera de alcance |
 | `GET /api/instrumentos-archivisticos/{idInstrumento}/ciclos` | **Dependencia y validación de ciclos** | Resolver instrumento → tipo → ciclos; probar TRD, TVD e instrumento inexistente/no visible |
+| `POST /api/gestion-expedientes/campos/autocomplete` | **Autocomplete de campos textuales genéricos** | Campo en allowlist, búsqueda parametrizada por prefijo, tenant/áreas autorizadas, límite/deduplicación y responsable emparejado; probar rechazo de campo y ausencia de PII en logs |
 | `POST /api/gestion-expedientes` | **POST como barrera final de integridad**, **Conclusión sobre responsable** | Revalidar jerarquía, separar creador/responsable y preservar transacción; probar `201/400/403/404/422`, responsable ausente/textual y efectos persistidos |
 
 ## Correcciones obligatorias
@@ -53,7 +54,7 @@ idOrganigrama, idArea, idInstrumento, idCiclo, idTipoExpediente,
 idTipoUnidadDocumental, idFondo, idUnidadConservacion, fechaExtremaInicial
 ```
 
-Eliminar `idResponsable` solo de `defaults`. Cada default debe existir en su colección, estar activo cuando aplique, autorizado, ser compatible con los demás y formar una combinación aceptada por el POST. No decidir por ID fijo, nombre, posición, orden de BD o `FirstOrDefault()` sin unicidad demostrada. Varios candidatos sin regla/configuración explícita ⇒ `null`.
+Eliminar `idResponsable` de todo el contrato y la implementación: `defaults`, requests, DTOs internos, Services, Repository, OpenAPI, ejemplos y pruebas. Se confirmó que ningún consumidor vigente lo utiliza; no crear compatibilidad, adaptador ni propiedad obsoleta. Cada default debe existir en su colección, estar activo cuando aplique, autorizado, ser compatible con los demás y formar una combinación aceptada por el POST. Para catálogos con atributo de actividad, usar configuración o unicidad compatible; varios candidatos sin regla explícita ⇒ `null`. Para catálogos sin atributo de actividad (`tipoUnidadDocumental` y ciclos compatibles), seleccionar el primer candidato bajo un orden backend explícito y estable. No usar ID fijo, nombre, menor ID ni el orden accidental de BD.
 
 ### 3. Instrumentos
 
@@ -109,13 +110,25 @@ nombreResponsable: string nullable
 identificacionResponsable: string nullable
 ```
 
-Aplicar `Trim`. Compatibilidad temporal con `idResponsable`: solo ID ⇒ resolver y guardar snapshot textual; solo textos ⇒ guardarlos; ID+textos ⇒ rechazar por ambigüedad; ninguno ⇒ `NULL`. No agregar FK de responsable a `expediente_archivo`.
+Aplicar `Trim`; guardar los textos o `NULL`. `idResponsable` no se acepta, resuelve, persiste ni documenta. No agregar FK de responsable a `expediente_archivo`. Una relación futura requiere un contrato nuevo, inequívoco y versionado.
 
-### 9. Unidad de conservación
+### 9. Autocomplete de campos textuales genéricos
+
+Crear una sola ruta:
+
+```http
+POST /api/gestion-expedientes/campos/autocomplete
+```
+
+Request: `campo` cerrado, `texto` y `limite`. Allowlist inicial: `nombreExpediente→TEMA_EXPEDIENTE`, `aliasExpediente→ALEAS_EXPEDIENTE`, `nombreResponsable→NOMBRE_RESPONSABLE_EXPEDIENTE`, `identificacionResponsable→IDENFICACION_RESPONSABLE_EXPEDIENTE`. Nunca recibir tabla/columna ni reutilizar como contrato `solicitaAutoCompleteTokenExpedienteRadicado`.
+
+Usar consulta parametrizada por prefijo con comodines escapados, mínimo dos caracteres, máximo 10–20 resultados distintos y orden determinista. Restringir por tenant y alcance efectivo de áreas. Para responsable retornar nombre e identificación de la misma fila. La selección es opcional y no impide texto libre o `null`. No registrar texto, nombre ni identificación. Campo no permitido o request inválido ⇒ `400`; acceso fuera de alcance ⇒ `403`; error controlado/sanitizado según estándar transversal.
+
+### 10. Unidad de conservación
 
 Si el tipo de expediente la requiere, exigir unidad activa; aplicar default solo con opción inequívoca. Si no la requiere, default y persistencia pueden ser `null`.
 
-### 10. Compatibilidad transversal
+### 11. Compatibilidad transversal
 
 Preservar rutas, permisos, tenant/alias, retención, transacción/consecutivo, log, índice XML/compensación, `RequestId`, observabilidad sanitizada e históricos. No cambiar esquema físico ni datos históricos.
 
@@ -130,6 +143,7 @@ Actualizar la documentación as-built de cada API en el mismo cambio, no crear d
 | series | `PROMPT-03-BE-INSTRUMENTOS-SERIES-POR-AREA.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-396-instrumentos-series/` | `06-Documento-Tecnico-Frontend.md` |
 | subseries | `PROMPT-11-BE-SUBSERIES-Y-CIERRE-CONTRATO-FRONTEND.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-412-instrumentos-subseries/` | `06-Documento-Tecnico-Frontend.md` |
 | ciclos | `PROMPT-04-BE-INSTRUMENTOS-CICLOS-ARCHIVO.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-397-instrumentos-ciclos-archivo/` | `03-Contrato-Api-Frontend.md` |
+| autocomplete textual | este `PROMPT-14` | `Docs/GestorDocumental/Expedientes/Core/SCRUM-420-correccion-defaults-dependencias-creacion/` | `06-Documento-Tecnico-Frontend.md` |
 | POST | `PROMPT-08-BE-CREAR-EXPEDIENTE.md` | `Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/` | `06-Documento-Tecnico-Frontend.md` |
 
 `PROMPT-10-BE-CONTRATOS-OBSERVABILIDAD-PRUEBAS.md` es estándar transversal, no reemplaza al propietario. Por fila: leer prompt/documentación; actualizar resumen, cambios, funciones, contrato, pruebas, riesgos, diagramas y archivo frontend con firma final, parámetros, jerarquía, errores, ejemplos e invalidaciones; enlazar la fuente desde SCRUM-420 y copiarla después de actualizarla.
@@ -168,15 +182,15 @@ Copiar en `Referencias-Frontend/`:
 06-SCRUM-401-Crear-Expediente-Frontend.md
 ```
 
-Cada copia lleva ruta fuente, prompt propietario, fecha y API. Create-model/áreas comparten SCRUM-400 y se copian una vez. No mover originales ni copiar versiones previas. Fuente ausente ⇒ detener cierre y reportar, sin inventar alternativa. `06` consolida las siete APIs y enlaza copias. `10` registra `API → prompt → fuente actualizada → copia → cambio → E2E → evidencia`. Documentación y copias son criterio de cierre.
+Cada copia lleva ruta fuente, prompt propietario, fecha y API. Create-model/áreas comparten SCRUM-400 y se copian una vez. El autocomplete nuevo se documenta directamente en SCRUM-420 y no genera una copia fuente ficticia. No mover originales ni copiar versiones previas. Fuente exigible ausente ⇒ detener cierre y reportar, sin inventar alternativa. `06` consolida las ocho APIs y enlaza copias. `10` registra `API → prompt → fuente actualizada → copia/no aplica justificado → cambio → E2E → evidencia`. Documentación y copias son criterio de cierre.
 
 ## Pruebas obligatorias
 
-Cubrir: global con contexto válido y todas las áreas activas solo del organigrama; restringido con principal+permitidas y rechazo de no autorizadas/otro organigrama; área principal válida como default y área inválida→`null` sin fallback; organigrama activo único y múltiples candidatos→`null`; todo default dentro de su colección; instrumento de otro organigrama/inactivo/sin series; serie de otra área; subserie de otra serie/instrumento o área no autorizada; ciclos TRD/TVD incompatibles; unidad requerida/no requerida; create-model sin `idResponsable`; creación sin responsable, con texto, compatibilidad por ID y rechazo ID+texto; históricos y contrato JSON.
+Cubrir: global con contexto válido y todas las áreas activas solo del organigrama; restringido con principal+permitidas y rechazo de no autorizadas/otro organigrama; área principal válida como default y área inválida→`null` sin fallback; organigrama activo único y múltiples candidatos activos con `null`; primer candidato compatible y orden estable para `tipoUnidadDocumental` y ciclos, que no exponen atributo de actividad; todo default dentro de su colección; instrumento de otro organigrama/inactivo/sin series; serie de otra área; subserie de otra serie/instrumento o área no autorizada; ciclos TRD/TVD incompatibles; unidad requerida/no requerida; ausencia total de `idResponsable`; creación sin responsable y con textos; autocomplete por cada campo permitido, responsable emparejado, campo inválido, prefijo corto, comodines literales, límite, deduplicación, alcance por áreas y logs/evidencias sin PII; históricos y contrato JSON.
 
 ### E2E por API y encadenado
 
-Ejecutar una prueba real individual para cada fila de la matriz normativa y un E2E encadenado en el orden del formulario que use las siete APIs y termine creando el expediente. Registrar ruta/parámetros, HTTP, código funcional, `RequestId`, fragmento relevante, aserciones y limpieza. Para POST verificar `expediente_archivo`, consecutivo, log e índice XML. Sin E2E aprobado por API no se completa el prompt.
+Ejecutar una prueba real individual para cada fila de la matriz normativa y un E2E encadenado en el orden del formulario que use las ocho APIs —incluido autocomplete— y termine creando el expediente. Registrar ruta/parámetros sanitizados, HTTP, código funcional, `RequestId`, fragmento relevante, aserciones y limpieza. Para POST verificar `expediente_archivo`, consecutivo, log e índice XML. Sin E2E aprobado por API no se completa el prompt.
 
 ## Orden multi-repositorio
 
@@ -188,7 +202,8 @@ Ejecutar build y pruebas tras actualizar cada dependencia.
 
 ## Restricciones
 
-- No duplicar APIs/capacidades ni debilitar alcance.
+- No duplicar APIs/capacidades ni debilitar alcance; la única API nueva autorizada es el autocomplete textual confirmado por la exploración.
+- No aceptar nombres de tabla/columna ni exponer PII en logs, errores o evidencia.
 - No hardcodear IDs, nombres o posiciones.
 - No corregir históricos automáticamente.
 - No mezclar frontend.

@@ -42,7 +42,8 @@ Request de ejemplo:
   "fechaExtremaInicial": "2026-09-17T00:00:00",
   "fechaExtremaFinal": null,
   "numeroFolios": 10,
-  "idResponsable": 55,
+  "nombreResponsable": "Responsable contractual",
+  "identificacionResponsable": "DOC-001",
   "idUnidadConservacion": 4
 }
 ```

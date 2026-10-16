@@ -1,5 +1,7 @@
 # Secuencia de consulta de subseries
 
+Vigencia SCRUM-424: Cliente -> GET subseries(instrumento, serie) -> Controller -> Service(serie+scope) -> Repository(tupla exacta) -> 200; tupla ajena -> 404 contextual.
+
 Notación: diagrama de interacción UML expresado en Mermaid para que el visor del repositorio lo renderice igual que los demás diagramas. Usa actor, lifelines, barras de activación, mensajes síncronos, retornos discontinuos y fragmentos combinados `alt`.
 
 ## Convención

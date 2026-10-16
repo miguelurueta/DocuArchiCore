@@ -142,9 +142,9 @@ sequenceDiagram
           U-->>S: puedeVerInstrumentosGlobales
           S->>U: HasPermission("GA_EDITA_EXPEDIENTES")
           U-->>S: puedeEditar
-          S->>U: ResolveUsuarioIdOrThrow()
-          U-->>S: idResponsable
-          S->>S: construye ExpedienteCreateModelDto y defaults con DateTime.UtcNow.Date
+          S->>U: ResolveUsuarioIdOrThrow() para contexto/alcance
+          U-->>S: usuario autenticado
+          S->>S: construye ExpedienteCreateModelDto con nueve defaults compatibles y DateTime.UtcNow.Date
           Note right of S: No incluye responsables, series ni subseries
           S-->>C: AppResponses<ExpedienteCreateModelDto> success=true
           C-->>Cliente: HTTP 200 OK + data + meta.requestId

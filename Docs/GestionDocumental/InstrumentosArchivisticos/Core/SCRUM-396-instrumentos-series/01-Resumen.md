@@ -1,5 +1,7 @@
 # SCRUM-396 — Listado de series
 
+> Vigencia SCRUM-424: [actualización as-built](SCRUM-424-Actualizacion-As-Built.md).
+
 ## Objetivo
 
 Documento base de implementación verificado contra `DocuArchi.Api`, `MiApp.Services`, `MiApp.Repository`, `MiApp.DTOs` y `DocuArchiCore`. El endpoint implementado es `GET /api/instrumentos-archivisticos/{idInstrumento}/series`; no recibe `areaId` porque el backend calcula el alcance.
