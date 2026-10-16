@@ -563,8 +563,8 @@ La hidratación inicial y una modificación realizada por el usuario deben trata
 
 | Evento del usuario | Valores que deben invalidarse | Datos que deben recargarse |
 |---|---|---|
-| Cambio de organigrama | Área, instrumento, ciclo, serie y subserie | Áreas e instrumentos compatibles |
-| Cambio de área | Serie y subserie | Series del instrumento para el área |
+| Cambio de organigrama | Área, instrumento, ciclo, serie y subserie | Áreas; instrumentos únicamente después de seleccionar un área válida |
+| Cambio de área | Serie y subserie; instrumento y ciclo solo si el instrumento deja de ser seleccionable | Instrumentos para organigrama + área; si el instrumento continúa vigente, sus series para el área |
 | Cambio de instrumento | Ciclo, serie y subserie | Ciclos por tipo de instrumento y series por área |
 | Cambio de serie | Subserie | Subseries por instrumento + serie |
 | Cambio de tipo de expediente | Unidad de conservación incompatible | Unidades aplicables |

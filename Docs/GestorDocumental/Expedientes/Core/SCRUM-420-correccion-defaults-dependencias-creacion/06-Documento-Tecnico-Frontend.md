@@ -6,7 +6,7 @@ Construir el formulario con mínima selección manual sin aceptar combinaciones 
 
 1. Cargar `create-model` y aplicar únicamente defaults no nulos presentes en su colección.
 2. Organigrama cambia → limpiar área, instrumento, ciclo, serie, subserie; cargar áreas.
-3. Área cambia → limpiar instrumento, ciclo, serie, subserie; cargar instrumentos contextualizados.
+3. Área cambia → limpiar serie y subserie; cargar instrumentos contextualizados. Conservar instrumento y ciclo solo si el instrumento continúa en la respuesta vigente; de lo contrario, limpiar ambos.
 4. Instrumento cambia → limpiar ciclo, serie, subserie; cargar ciclos y series.
 5. Serie cambia → limpiar subserie; cargar subseries.
 6. Tipo de expediente cambia → recalcular obligatoriedad/unidad de conservación.
@@ -21,7 +21,7 @@ Fuentes propietarias copiadas en `Referencias-Frontend/`; el backend siempre rev
 |---|---|---|---|---|---|---|
 | 1 | Abrir formulario | GET create-model | JWT | catálogos+defaults | controles iniciales | loading/success/403 |
 | 2 | Cambiar organigrama | GET áreas | organigrama | áreas autorizadas | área | loading parcial/vacío |
-| 3 | Cambiar área | GET instrumentos | organigrama+área | instrumentos seleccionables | instrumento | loading parcial/vacío |
+| 3 | Cambiar área | `GET /api/instrumentos-archivisticos?soloActivos=true&organigramaId={idOrganigrama}&areaId={idArea}` | organigrama+área | instrumentos seleccionables | instrumento | loading parcial/vacío |
 | 4 | Cambiar instrumento | GET ciclos y GET series | instrumento+área | ciclos/series | ciclo+serie | cargas paralelas |
 | 5 | Cambiar serie | GET subseries | instrumento+serie | subseries | subserie | vacío permitido |
 | 6 | Escribir campo textual | POST autocomplete | campo+prefijo+límite | sugerencias | input, sin forzar selección | debounce/cancelación |

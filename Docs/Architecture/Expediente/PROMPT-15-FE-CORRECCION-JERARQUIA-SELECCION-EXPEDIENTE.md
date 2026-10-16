@@ -52,7 +52,7 @@ El organigrama abre dos ramas conceptuales, pero no dos flujos independientes: e
 ```text
 GET  /api/gestion-expedientes/create-model
 GET  /api/estructura-organica/areas?organigramaId={id}
-GET  /api/instrumentos-archivisticos  (con el contexto final de organigrama y área publicado por backend)
+GET  /api/instrumentos-archivisticos?soloActivos=true&organigramaId={idOrganigrama}&areaId={idArea}
 GET  /api/instrumentos-archivisticos/{idInstrumento}/ciclos
 GET  /api/instrumentos-archivisticos/{idInstrumento}/series?areaId={idArea}
 GET  /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries
@@ -60,7 +60,7 @@ POST /api/gestion-expedientes/campos/autocomplete
 POST /api/gestion-expedientes
 ```
 
-Usar exactamente las firmas, parámetros, códigos funcionales y DTO publicados en `05-Contratos-Api.md`, el OpenAPI y las referencias frontend consolidadas por `PROMPT-14`. No fijar únicamente `organigramaId` para instrumentos si el contrato final exige también `areaId` o un indicador de contexto de creación. No inventar rutas alternativas.
+Usar exactamente las firmas, parámetros, códigos funcionales y DTO publicados en `05-Contratos-Api.md`, el OpenAPI y las referencias frontend consolidadas por `PROMPT-14`. La consulta contextual de instrumentos debe enviar juntos `organigramaId` y `areaId`; omitir ambos conserva el modo global para otros consumidores, pero no es válido para resolver opciones del formulario. No enviar solo uno de los dos parámetros ni inventar rutas alternativas.
 
 El frontend debe consumir el alcance calculado por backend sin ampliarlo ni reconstruirlo:
 
@@ -126,18 +126,20 @@ Después:
 
 ```text
 1. consultar las áreas visibles del nuevo organigrama;
-2. dejar el área sin selección, salvo que exista un default contractual válido para ese contexto;
+2. dejar el área sin selección;
 3. cuando exista un área seleccionada, consultar los instrumentos seleccionables para organigrama + área;
 4. mantener ciclo, serie y subserie vacíos hasta que exista un instrumento válido.
 ```
 
 No consultar instrumentos seleccionables sin el contexto de área requerido por el contrato final. No conservar un instrumento del organigrama anterior.
 
+Los defaults recibidos desde `create-model` pertenecen exclusivamente a la hidratación inicial. `GET /api/estructura-organica/areas` no retorna un default contextual; por tanto, después de un cambio explícito de organigrama no se debe reutilizar `defaults.idArea`, aunque el usuario vuelva al organigrama inicial.
+
 ### 3. Cambio de área
 
 Limpiar serie y subserie. Reconsultar instrumentos seleccionables usando el organigrama y la nueva área.
 
-Conservar el instrumento solamente si aparece en la respuesta vigente para el nuevo contexto. Si deja de ser seleccionable, limpiar también instrumento y ciclo. Si continúa siendo válido, conservarlo, recargar sus series mediante `idInstrumento + idArea` y mantener la serie sin selección.
+Conservar el instrumento solamente si aparece en la respuesta vigente para el nuevo contexto. Si deja de ser seleccionable, limpiar también instrumento y ciclo. Si continúa siendo válido, conservarlo junto con su ciclo vigente, recargar sus series mediante `idInstrumento + idArea` y mantener la serie sin selección. Esta regla específica prevalece sobre cualquier resumen anterior que ordene limpiar siempre instrumento y ciclo al cambiar el área.
 
 Una lista anterior de instrumentos no constituye evidencia de compatibilidad para la nueva área.
 
@@ -169,11 +171,11 @@ El usuario autenticado es el creador; no inferir que también es el responsable.
 
 ### 8. Autocomplete textual
 
-Aplicar autocomplete a `nombreExpediente`, `aliasExpediente`, `nombreResponsable` e `identificacionResponsable` mediante la única ruta publicada por backend. Usar debounce y consultar solo desde dos caracteres. No enviar tabla, columna, tenant, alias de BD ni alcance.
+Aplicar autocomplete a `nombreExpediente`, `aliasExpediente`, `nombreResponsable` e `identificacionResponsable` mediante la única ruta publicada por backend. Normalizar con `trim`, usar debounce y consultar solo cuando el texto normalizado tenga entre 2 y 120 caracteres. Enviar `limite` entre 1 y 20. No enviar tabla, columna, tenant, alias de BD ni alcance.
 
 La sugerencia es ayuda opcional: permitir texto libre, borrar el valor y mantener `null`. Al seleccionar una sugerencia de responsable, completar nombre e identificación de la misma opción; no combinar resultados de consultas distintas. Si el usuario modifica posteriormente uno de los dos textos, conservar su edición y no tratar la sugerencia como identidad relacional.
 
-Cancelar o ignorar respuestas de autocomplete cuyo `campo + texto` ya no coincida con el estado actual. No cachear PII en almacenamiento persistente ni incluir texto/nombre/identificación en telemetría frontend. Fechas, folios y selectores jerárquicos no usan esta API.
+Cancelar o ignorar respuestas de autocomplete cuya clave `campo + texto normalizado + limite` ya no coincida con el estado actual. No cachear PII en almacenamiento persistente ni incluir texto/nombre/identificación en telemetría frontend. Fechas, folios y selectores jerárquicos no usan esta API.
 
 ### 9. Concurrencia
 
@@ -193,7 +195,11 @@ Una respuesta obsoleta nunca puede sobrescribir el estado actual.
 
 Antes del POST, validar los campos obligatorios, la unidad condicional y la coherencia del estado actual. El payload no debe incluir `idResponsable` ni valores descendientes eliminados por un cambio de selección.
 
-Mostrar diferenciadamente los códigos funcionales `400`, `403`, `404` y `422`, conservar el `RequestId` para soporte y manejar fallos inesperados sin convertir todos los resultados en un único mensaje genérico.
+Enviar `fechaExtremaInicial` y `fechaExtremaFinal` como fechas civiles `YYYY-MM-DD`, sin convertirlas a UTC ni aplicar desplazamientos de zona horaria.
+
+Mostrar diferenciadamente `400`, `401`, `403`, `404`, `422` y `500`. Las respuestas de dominio usan `AppResponses<T>` y exponen `meta.requestId`; un `400` producido por model binding puede usar `ValidationProblemDetails` y exponer `traceId`. El adaptador frontend debe soportar ambas formas sin asumir que todo error contiene el mismo envelope. `401` se delega al flujo global de sesión; los demás errores conservan el identificador disponible para soporte.
+
+No reintentar automáticamente `POST /api/gestion-expedientes` cuando la respuesta sea incierta por timeout, cancelación o pérdida de conexión: la operación puede haberse persistido y consumir consecutivo aunque el cliente no haya recibido el `201`.
 
 La validación frontend mejora la experiencia, pero el `POST` sigue siendo la barrera final de integridad. No duplicar ni relajar las reglas de autorización del backend.
 
@@ -206,6 +212,7 @@ La validación frontend mejora la experiencia, pero el `POST` sigue siendo la ba
 - Ausencia de defaults de serie y subserie no genera selección artificial.
 - Cambio de organigrama, área, instrumento y serie.
 - Cambio de organigrama consulta primero áreas y solo después instrumentos con área válida.
+- Cambio de organigrama deja el área vacía y no reutiliza los defaults de la hidratación inicial.
 - Cambio de área reconsulta instrumentos; conserva el actual si continúa disponible y lo limpia junto con el ciclo si deja de ser válido.
 - Usuario restringido consume únicamente área principal + permitidas; manager global consume las áreas activas retornadas para el organigrama.
 - Instrumento de otro organigrama, incompatible con el área o sin series no puede seleccionarse.
@@ -216,14 +223,16 @@ La validación frontend mejora la experiencia, pero el `POST` sigue siendo la ba
 - Unidad requerida/no requerida.
 - Responsable vacío y textual.
 - Tipos, estado y payload nunca contienen `idResponsable`.
-- Autocomplete de los cuatro campos permitidos desde dos caracteres, con debounce y texto libre.
+- Autocomplete de los cuatro campos permitidos con texto normalizado de 2..120 caracteres, límite 1..20, debounce y texto libre.
 - Seleccionar responsable completa nombre e identificación de la misma sugerencia; editar después no crea relación ni restaura valores.
-- Respuesta obsoleta de autocomplete no sobrescribe el texto vigente.
+- Respuesta obsoleta de autocomplete por `campo + texto normalizado + limite` no sobrescribe el texto vigente.
 - Fechas, folios y selectores no invocan autocomplete textual.
 - PII no se guarda en storage ni telemetría frontend.
 - Solicitudes fuera de orden.
 - Respuestas obsoletas para áreas, instrumentos, ciclos, series y subseries.
-- Errores 400, 403, 404 y 422 con código funcional y `RequestId`.
+- Errores `400`, `401`, `403`, `404`, `422` y `500`; cubrir `AppResponses<T>` y `ValidationProblemDetails`, conservando `RequestId` o `traceId` cuando exista.
+- Fechas civiles `YYYY-MM-DD` sin desplazamiento por zona horaria.
+- Timeout o pérdida de conexión del POST no genera reintento automático.
 - Creación exitosa 201.
 - E2E obligatorio del flujo completo contra el backend estabilizado por PROMPT-14, usando las ocho APIs y terminando en creación `201`.
 - El E2E debe demostrar que los defaults aplicados y las selecciones producidas por el formulario son aceptados por el POST.
