@@ -51,6 +51,33 @@ function queryRows(connection, sql) {
 
 function execute(connection, sql) { return mysql('mysqlExecute.ps1', connection, sql); }
 
+function quotedIdentifier(value) {
+  assert.match(String(value), /^[A-Za-z0-9_]+$/, `Identificador SQL inesperado: ${value}`);
+  return `\`${value}\``;
+}
+
+function cloneFixtureRow(connection, table, sourceIdColumn, sourceId, overrides) {
+  const columns = queryRows(connection, `SELECT COLUMN_NAME,EXTRA
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=${sqlLiteral(table)}
+ORDER BY ORDINAL_POSITION`);
+  assert.ok(columns.length > 0, `Esquema real no contiene ${table}`);
+  const insertable = columns.filter(([, extra]) => !String(extra).toLowerCase().includes('auto_increment'));
+  const normalizedOverrides = new Map(Object.entries(overrides).map(([name, expression]) => [name.toLowerCase(), expression]));
+  for (const requiredOverride of normalizedOverrides.keys()) {
+    assert.ok(insertable.some(([name]) => name.toLowerCase() === requiredOverride), `${table}.${requiredOverride} no existe en esquema real`);
+  }
+  const columnSql = insertable.map(([name]) => quotedIdentifier(name)).join(',');
+  const valueSql = insertable.map(([name]) => normalizedOverrides.get(name.toLowerCase()) ?? quotedIdentifier(name)).join(',');
+  const result = execute(connection, `INSERT INTO ${quotedIdentifier(table)} (${columnSql})
+SELECT ${valueSql} FROM ${quotedIdentifier(table)}
+WHERE ${quotedIdentifier(sourceIdColumn)}=${Number(sourceId)} LIMIT 1`);
+  const [affected, insertedId] = result.split('\t').map(Number);
+  assert.equal(affected, 1, `No fue posible clonar fixture en ${table}`);
+  assert.ok(insertedId > 0, `${table} no retornó LastInsertedId`);
+  return insertedId;
+}
+
 function config() {
   const cfg = loadConfig(process.env.E2E_CONFIG || path.resolve(coreRoot, 'Tools/e2e-agent/config.local.json'));
   cfg.baseUrl = process.env.E2E_BASE_URL || cfg.baseUrl;
@@ -99,6 +126,7 @@ test('SCRUM-424 E2E real recorre las ocho APIs y crea con jerarquía coherente',
   const db = connectionString(alias);
   const evidence = { issueKey: 'SCRUM-424', executedAtUtc: new Date().toISOString(), status: 'failed', apis: [], cleanup: false };
   const createdArtifacts = [];
+  const fixture = { marker: `E2E424NP_${Date.now().toString(36)}_${process.pid}`, instrumentId: null, seriesId: null };
 
   try {
     const openApiResponse = await request(client, cfg, '', 'GET', '/swagger/gestor-documental/swagger.json');
@@ -177,6 +205,26 @@ ORDER BY i.id_instrumento,s.Id_Series,c.Id_tipos_ciclo_archivo LIMIT 1`)[0]);
     assert.ok(areas.every((item) => Number(first(item, ['idOrganigrama'])) === organizationId && first(item, ['activo']) === true));
     evidence.apis.push({ api: 'GET areas', status: 200, count: areas.length, itemFields: keysOf(areas[0]) });
 
+    fixture.instrumentId = cloneFixtureRow(db, 'ra_registro_instrumento_archivistico', 'id_instrumento', instrumentId, {
+      nombre_instrumento: sqlLiteral(fixture.marker),
+      estado_instrumento: '1',
+      registro_organigrama_id_organigrama: String(organizationId),
+      descripcion: sqlLiteral(fixture.marker)
+    });
+    fixture.seriesId = cloneFixtureRow(db, 'series_documentales', 'Id_Series', seriesId, {
+      nombre_serie: sqlLiteral(fixture.marker),
+      estado_serie: '1',
+      estado_publico_serie: '0',
+      codigo_arbitrario: sqlLiteral(fixture.marker),
+      ra_registro_instrumento_archivistico_id_instrumento: String(fixture.instrumentId),
+      areas_depart_radicacion_codigo_area: String(areaId)
+    });
+    assert.equal(Number(queryRows(db, `SELECT COUNT(*) FROM series_documentales
+WHERE Id_Series=${fixture.seriesId}
+ AND Ra_registro_instrumento_archivistico_id_instrumento=${fixture.instrumentId}
+ AND Areas_Depart_Radicacion_Codigo_Area=${areaId}
+ AND Estado_Publico_Serie<>1`)[0]?.[0]), 1, 'fixture no público creado con relación real');
+
     const instruments = assertOk(await request(client, cfg, token, 'GET', `/api/instrumentos-archivisticos?soloActivos=true&organigramaId=${organizationId}&areaId=${areaId}`), 'instrumentos');
     assert.ok(instruments.some((item) => Number(first(item, ['idInstrumento'])) === instrumentId));
     assert.ok(instruments.every((item) => Number(first(item, ['idOrganigrama'])) === organizationId && first(item, ['activo']) === true));
@@ -218,14 +266,17 @@ SELECT motivo,id_instrumento FROM (
     for (const [reason, excludedId] of excludedInstrumentCandidates) {
       assert.equal(actualInstrumentIds.includes(Number(excludedId)), false, `${reason}: instrumento ${excludedId} excluido`);
     }
+    assert.ok(excludedInstrumentCandidates.some(([reason, id]) => reason === 'SERIE_NO_PUBLICA' && Number(id) === fixture.instrumentId), 'fixture prueba exclusión por única serie no pública');
     evidence.apis.push({
       api: 'GET instrumentos contextual', status: 200, count: instruments.length,
       exactMySqlIds: expectedInstrumentIds, excludedRealCandidates: excludedInstrumentCandidates.map(([reason, id]) => ({ reason, id: Number(id) })),
+      fixtureValidation: { reason: 'SERIE_NO_PUBLICA', instrumentId: fixture.instrumentId, seriesId: fixture.seriesId },
       itemFields: keysOf(instruments[0])
     });
 
     const globalInstruments = assertOk(await request(client, cfg, token, 'GET', '/api/instrumentos-archivisticos?soloActivos=true'), 'instrumentos-global');
     assert.ok(globalInstruments.some((item) => Number(first(item, ['idInstrumento'])) === instrumentId), 'modo global preserva instrumento contextual');
+    assert.ok(globalInstruments.some((item) => Number(first(item, ['idInstrumento'])) === fixture.instrumentId), 'modo global preserva instrumento activo aunque no sea seleccionable en creación');
     evidence.variants = [{ api: 'GET instrumentos global', status: 200, count: globalInstruments.length }];
 
     const series = assertOk(await request(client, cfg, token, 'GET', `/api/instrumentos-archivisticos/${instrumentId}/series?areaId=${areaId}`), 'series');
@@ -452,6 +503,30 @@ GROUP BY i.id_tipo_instrumento ORDER BY i.id_tipo_instrumento`);
         && (!artifact.xmlPath || !fs.existsSync(artifact.xmlPath)));
       assert.equal(evidence.cleanup, true, 'limpieza E2E');
     }
+    if (fixture.seriesId != null) {
+      execute(db, `DELETE FROM series_documentales
+WHERE Id_Series=${fixture.seriesId}
+ AND Ra_registro_instrumento_archivistico_id_instrumento=${fixture.instrumentId}
+ AND Nombre_Serie=${sqlLiteral(fixture.marker)}`);
+    }
+    if (fixture.instrumentId != null) {
+      execute(db, `DELETE FROM ra_registro_instrumento_archivistico
+WHERE id_instrumento=${fixture.instrumentId}
+ AND nombre_instrumento=${sqlLiteral(fixture.marker)}`);
+    }
+    const fixtureSeriesRemaining = fixture.seriesId == null ? 0 : Number(queryRows(db, `SELECT COUNT(*) FROM series_documentales WHERE Id_Series=${fixture.seriesId}`)[0]?.[0] || 0);
+    const fixtureInstrumentRemaining = fixture.instrumentId == null ? 0 : Number(queryRows(db, `SELECT COUNT(*) FROM ra_registro_instrumento_archivistico WHERE id_instrumento=${fixture.instrumentId}`)[0]?.[0] || 0);
+    evidence.fixtureCleanup = {
+      marker: fixture.marker,
+      instrumentId: fixture.instrumentId,
+      seriesId: fixture.seriesId,
+      remainingRows: fixtureSeriesRemaining + fixtureInstrumentRemaining
+    };
+    if (fixture.instrumentId != null || fixture.seriesId != null) {
+      assert.equal(fixtureSeriesRemaining, 0, 'limpieza exacta de serie fixture');
+      assert.equal(fixtureInstrumentRemaining, 0, 'limpieza exacta de instrumento fixture');
+    }
+    evidence.cleanup = evidence.cleanup && fixtureSeriesRemaining === 0 && fixtureInstrumentRemaining === 0;
     const reportDir = path.resolve(coreRoot, 'Tools/e2e-agent/reports/scrum-424-expediente-dependencies-live');
     fs.mkdirSync(reportDir, { recursive: true });
     fs.writeFileSync(path.join(reportDir, 'summary.json'), JSON.stringify(evidence, null, 2));

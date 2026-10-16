@@ -17,7 +17,7 @@ El runner compila la API integrada en salida aislada, la inicia en una ventana o
 
 ## Resultado E2E real
 
-Ejecución final SCRUM-424 aprobada contra MySQL real: create-model con nueve defaults, áreas globales/restringidas exactas y autocomplete de cuatro campos con p95 15 ms, límite, caracteres especiales, deduplicación y privacidad.
+Ejecución final SCRUM-424 aprobada contra MySQL real: create-model con nueve defaults, áreas globales/restringidas exactas y autocomplete de cuatro campos con p95 25 ms, límite, caracteres especiales, deduplicación y privacidad.
 
 | Escenario | HTTP | Resultado real |
 |---|---:|---|

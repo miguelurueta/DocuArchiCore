@@ -3,7 +3,7 @@
 ## Riesgos y compatibilidad
 
 - Defaults ambiguos permanecen `null`; elegir arbitrariamente generaría expedientes inválidos.
-- La falta de candidato real “solo serie no pública” impide declarar esa rama E2E aunque Repository la cubre.
+- La rama “solo serie no pública” requiere un fixture temporal porque el catálogo permanente no aporta el candidato; la prueba lo identifica, elimina por ID+marcador y exige cero filas residuales.
 - La consulta autocomplete usa índices existentes y no agrega DDL; vigilar p95 con crecimiento de datos.
 - El POST protege contra estado frontend obsoleto y concurrencia del consecutivo.
 - No se modifican rutas existentes, esquema ni históricos. El modo global de instrumentos se conserva.
