@@ -1,12 +1,12 @@
 {
     "schemaVersion":  1,
     "createdAtUtc":  "2026-10-15T13:03:20Z",
-    "generatedAtUtc":  "2026-10-16T17:13:19Z",
-    "updatedAtUtc":  "2026-10-16T17:13:19Z",
+    "generatedAtUtc":  "2026-10-16T17:21:50Z",
+    "updatedAtUtc":  "2026-10-16T17:21:50Z",
     "issueKey":  "SCRUM-424",
     "changeName":  "scrum-424-expediente-correcion-default-dependencia",
-    "commitSha":  "efb0998e709e62773d457d622f4afed4567fc915",
-    "source":  "E2E live 1/1 validated official gestor-documental Swagger, eight operations and zero fixture residues",
+    "commitSha":  "d5cac59180e296771413b29cb814da6014b30224",
+    "source":  "E2E live 1/1 official Swagger, eight operations, POST 201 and zero fixture residues",
     "result":  "PASS",
     "checks":  [
                    {
@@ -19,19 +19,27 @@
                    },
                    {
                        "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "Final Core metadata head; focal suites and immutable build remain PASS",
+                       "generatedAtUtc":  "2026-10-16T17:21:37Z",
+                       "commitSha":  "d5cac59180e296771413b29cb814da6014b30224"
+                   },
+                   {
+                       "type":  "dotnet_build",
                        "scope":  "full_reconstruct",
                        "status":  "PASS",
-                       "source":  "MANIFEST_INTEGRATION a8f27f33 restore/build/manifest PASS; 0 warnings; 0 errors",
-                       "generatedAtUtc":  "2026-10-16T17:13:13Z",
-                       "commitSha":  "efb0998e709e62773d457d622f4afed4567fc915"
+                       "source":  "MANIFEST_INTEGRATION a8f27f33 restore/build/manifest PASS; final later commits metadata only",
+                       "generatedAtUtc":  "2026-10-16T17:21:45Z",
+                       "commitSha":  "d5cac59180e296771413b29cb814da6014b30224"
                    },
                    {
                        "type":  "api_run",
                        "scope":  "swagger_validate",
                        "status":  "PASS",
-                       "source":  "E2E live 1/1 validated official gestor-documental Swagger, eight operations and zero fixture residues",
-                       "generatedAtUtc":  "2026-10-16T17:13:19Z",
-                       "commitSha":  "efb0998e709e62773d457d622f4afed4567fc915"
+                       "source":  "E2E live 1/1 official Swagger, eight operations, POST 201 and zero fixture residues",
+                       "generatedAtUtc":  "2026-10-16T17:21:50Z",
+                       "commitSha":  "d5cac59180e296771413b29cb814da6014b30224"
                    }
                ]
 }
