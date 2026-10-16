@@ -2,331 +2,144 @@
 
 ## Objetivo
 
-Corregir quirúrgicamente las APIs backend existentes que participan en la creación de expedientes, alineando `create-model`, los catálogos dependientes y el POST con las relaciones reales entre organigrama, área, instrumento, ciclo, serie y subserie.
-
-No reconstruir capacidades ya implementadas ni crear rutas duplicadas.
+Corregir quirúrgicamente las APIs backend existentes usadas al crear expedientes para que `create-model`, catálogos dependientes y POST respeten las relaciones reales entre organigrama, área, instrumento, ciclo, serie y subserie. No reconstruir capacidades ni crear rutas duplicadas.
 
 ## Contexto obligatorio
 
-Leer completamente antes de modificar código:
+Leer completos:
 
 ```text
 Docs/Architecture/Expediente/Exploracion/DEFAULTS-CREATE-MODEL-RESPONSABLE.md
 Docs/Architecture/Expediente/Exploracion/FLUJO-TECNICO-CREACION-EXPEDIENTE.md
 ```
 
-Inspeccionar el código as-built en:
+Inspeccionar el as-built en `MiApp.DTOs`, `MiApp.Repository`, `MiApp.Services`, `DocuArchi.Api` y `DocuArchiCore`. APIs, seguridad, retención, transacción, log e índice XML ya existen: implementar solo diferencias confirmadas por la exploración.
 
-```text
-MiApp.DTOs
-MiApp.Repository
-MiApp.Services
-DocuArchi.Api
-DocuArchiCore
-```
+## Alcance y trazabilidad normativa
 
-Las APIs, controllers, services, repositories, seguridad, retención, transacción, log e índice XML ya existen. Implementar solamente las diferencias confirmadas por la exploración.
+Antes de modificar cada API, leer la sección indicada. La fila resume, no sustituye, la exploración. Toda API modificada exige E2E real individual contra MySQL y evidencia reproducible; mocks o cobertura indirecta no cumplen.
 
-## APIs en alcance
-
-| API existente | Corrección requerida |
-|---|---|
-| `GET /api/gestion-expedientes/create-model` | Defaults completos, deterministas y compatibles; retirar `idResponsable` del default |
-| `GET /api/estructura-organica/areas?organigramaId={id}` | Preservar y verificar el alcance efectivo de áreas según el tipo de usuario |
-| `GET /api/instrumentos-archivisticos` | Permitir contexto por organigrama para devolver instrumentos seleccionables en creación |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/series` | Recibir `areaId` y filtrar por instrumento + área + alcance |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries` | Validar instrumento + serie antes de listar subseries |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/ciclos` | Garantizar ciclos compatibles con el tipo del instrumento |
-| `POST /api/gestion-expedientes` | Aplicar las mismas relaciones y corregir la semántica del responsable |
-
-## Matriz de trazabilidad obligatoria
-
-Usar esta matriz como índice normativo. Antes de modificar cada API, leer completamente la sección de exploración indicada. La fila solo resume la regla y no sustituye el contenido de la exploración.
-
-| API | Sección exacta de `Exploracion/DEFAULTS-CREATE-MODEL-RESPONSABLE.md` | Regla obligatoria | Evidencia E2E mínima |
-|---|---|---|---|
-| `GET /api/gestion-expedientes/create-model` | **Contrato objetivo de defaults**, **Política propuesta para los defaults** y **Coherencia requerida para instrumentos** | Entregar defaults deterministas, presentes en sus catálogos y compatibles; excluir `idResponsable` | Defaults pertenecen a las colecciones; área de pertenencia válida es el default; combinación aceptada por el POST |
-| `GET /api/estructura-organica/areas?organigramaId={id}` | **Alcance de áreas permitidas** | Usuario restringido ve área principal + permitidas dentro del organigrama; manager global ve áreas activas del organigrama | Inclusión del área principal y permitidas; exclusión de área no autorizada y de otro organigrama |
-| `GET /api/instrumentos-archivisticos` | **Contradicción entre instrumentos globales y creación** y **Coherencia requerida para instrumentos** | Para creación, incluir solo instrumentos activos, compatibles con organigrama/área y con series seleccionables | Incluir instrumento utilizable; excluir instrumento de otro organigrama, organigrama inactivo o sin series |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/series?areaId={idArea}` | **Modelo relacional real** y **Alcance de áreas permitidas** | Serie pertenece simultáneamente al instrumento y al área autorizada | Incluir serie válida; excluir serie de otra área; rechazar área no autorizada |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries` | **Dependencia y validación de subseries** | La serie pertenece al instrumento y a un área autorizada; listar solo subseries del instrumento + serie | Caso válido; serie ajena al instrumento; serie en área no autorizada |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/ciclos` | **Dependencia y validación de ciclos** | Resolver instrumento → `idTipoInstrumento` → ciclos compatibles | Instrumento TRD, instrumento TVD e instrumento inexistente/no visible |
-| `POST /api/gestion-expedientes` | **POST como barrera final de integridad** y **Conclusión sobre responsable** | Revalidar toda la jerarquía; separar creador de responsable; preservar transacción existente | `201` válido; `400/403/404/422`; responsable ausente/textual; persistencia, log, consecutivo e índice XML |
-
-Ninguna fila puede considerarse completada sin implementación verificada, prueba E2E individual y evidencia reproducible. El entregable final debe conservar esta misma correspondencia API → exploración → regla → E2E.
-
-## Objetivo específico de documentación por API
-
-Las APIs corregidas ya fueron implementadas por prompts anteriores. Antes de cambiar una API, localizar su documentación as-built y tratarla como documentación propietaria: debe actualizarse en el mismo cambio, no reemplazarse por documentación paralela.
-
-| API | Prompt de implementación propietario | Documentación técnica existente que debe actualizarse | Archivo frontend fuente que debe copiarse a la documentación de SCRUM-420 |
-|---|---|---|---|
-| `GET /api/gestion-expedientes/create-model` | `PROMPT-07-BE-CREATE-MODEL-CATALOGOS-EXPEDIENTE.md` | `Docs/GestorDocumental/Expedientes/Core/SCRUM-400-catalogos-expediente/` | `SCRUM-400-catalogos-expediente/06-Documento-Tecnico-Frontend.md` |
-| `GET /api/estructura-organica/areas?organigramaId={id}` | `PROMPT-07-BE-CREATE-MODEL-CATALOGOS-EXPEDIENTE.md` | `Docs/GestorDocumental/Expedientes/Core/SCRUM-400-catalogos-expediente/` | `SCRUM-400-catalogos-expediente/06-Documento-Tecnico-Frontend.md` |
-| `GET /api/instrumentos-archivisticos` | `PROMPT-02-BE-INSTRUMENTOS-ARCHIVISTICOS-LISTADO-DETALLE.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-395-instrumentos-archivisticos-listado-detalle/` | `SCRUM-395-instrumentos-archivisticos-listado-detalle/06-Documento-Tecnico-Frontend.md` |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/series?areaId={idArea}` | `PROMPT-03-BE-INSTRUMENTOS-SERIES-POR-AREA.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-396-instrumentos-series/` | `SCRUM-396-instrumentos-series/06-Documento-Tecnico-Frontend.md` |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries` | `PROMPT-11-BE-SUBSERIES-Y-CIERRE-CONTRATO-FRONTEND.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-412-instrumentos-subseries/` | `SCRUM-412-instrumentos-subseries/06-Documento-Tecnico-Frontend.md` |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/ciclos` | `PROMPT-04-BE-INSTRUMENTOS-CICLOS-ARCHIVO.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-397-instrumentos-ciclos-archivo/` | `SCRUM-397-instrumentos-ciclos-archivo/03-Contrato-Api-Frontend.md` |
-| `POST /api/gestion-expedientes` | `PROMPT-08-BE-CREAR-EXPEDIENTE.md` | `Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/` | `SCRUM-401-crear-expediente/06-Documento-Tecnico-Frontend.md` |
-
-`PROMPT-10-BE-CONTRATOS-OBSERVABILIDAD-PRUEBAS.md` se conserva como estándar transversal de contrato, errores, observabilidad y documentación; no reemplaza al prompt propietario de cada API.
-
-Para cada fila se debe:
-
-1. leer el prompt propietario y su documentación técnica completa;
-2. actualizar en la carpeta original `01-Resumen.md`, cambios técnicos, funciones, contrato API, pruebas, riesgos y diagramas que hayan quedado afectados;
-3. actualizar el archivo frontend original con la firma final, parámetros, jerarquía de selección, códigos HTTP, ejemplos y reglas de invalidación;
-4. registrar en la documentación de SCRUM-420 un vínculo hacia la fuente original actualizada;
-5. copiar el archivo frontend fuente a la carpeta consolidada definida más adelante, preservando trazabilidad de origen.
+| API | Sección de `DEFAULTS-CREATE-MODEL-RESPONSABLE.md` | Regla y E2E mínimo |
+|---|---|---|
+| `GET /api/gestion-expedientes/create-model` | **Contrato objetivo de defaults**, **Política propuesta para los defaults**, **Coherencia requerida para instrumentos** | Defaults deterministas, compatibles y presentes en sus colecciones; área de pertenencia válida como default; sin `idResponsable`; combinación aceptada por POST |
+| `GET /api/estructura-organica/areas?organigramaId={id}` | **Alcance de áreas permitidas** | Restringido: área principal + permitidas del organigrama; global: áreas activas del organigrama; excluir no autorizadas y otro organigrama |
+| `GET /api/instrumentos-archivisticos` | **Contradicción entre instrumentos globales y creación**, **Coherencia requerida para instrumentos** | En creación, solo activos, visibles, compatibles con organigrama/área y con series seleccionables; excluir otro organigrama, inactivo o sin series |
+| `GET /api/instrumentos-archivisticos/{idInstrumento}/series?areaId={idArea}` | **Modelo relacional real**, **Alcance de áreas permitidas** | Serie del instrumento y área autorizada; incluir válida, excluir otra área y rechazar área no autorizada |
+| `GET /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries` | **Dependencia y validación de subseries** | Serie del instrumento y área autorizada; solo subseries de instrumento + serie; rechazar serie ajena o fuera de alcance |
+| `GET /api/instrumentos-archivisticos/{idInstrumento}/ciclos` | **Dependencia y validación de ciclos** | Resolver instrumento → tipo → ciclos; probar TRD, TVD e instrumento inexistente/no visible |
+| `POST /api/gestion-expedientes` | **POST como barrera final de integridad**, **Conclusión sobre responsable** | Revalidar jerarquía, separar creador/responsable y preservar transacción; probar `201/400/403/404/422`, responsable ausente/textual y efectos persistidos |
 
 ## Correcciones obligatorias
 
-### 1. Contexto inicial
+### 1. Contexto y alcance
 
-Separar las responsabilidades de:
-
-```text
-AuthorizationScope
-InitialExpedienteContext
-```
-
-Resolver el contexto inicial desde el área principal real del usuario y su organigrama. Validar estado activo y alcance autorizado.
-
-No usar `AuthorizedAreaIds.FirstOrDefault()` como área principal. Para un manager global, `GLOBAL` no significa que el organigrama y el área inicial deban ser `null`.
-
-El organigrama activo único puede utilizarse como fallback solamente cuando no exista contexto personal y la unicidad esté demostrada.
-
-#### Alcance efectivo de áreas
-
-Implementar o preservar esta regla obligatoria:
+Separar `AuthorizationScope` de `InitialExpedienteContext`. Resolver contexto inicial desde el área principal real del usuario y su organigrama; validar estado y autorización. No usar `AuthorizedAreaIds.FirstOrDefault()` como área principal. `GLOBAL` no obliga a retornar organigrama/área inicial `null`. Solo usar organigrama activo único como fallback cuando no exista contexto personal y la unicidad esté demostrada.
 
 ```text
-Usuario restringido:
-áreas visibles = áreas activas del organigrama
-               ∩ (área principal + áreas explícitamente permitidas)
-
-Manager global:
-áreas visibles = áreas activas del organigrama seleccionado
+Restringido = áreas activas del organigrama ∩ (área principal + áreas explícitamente permitidas)
+Global      = áreas activas del organigrama seleccionado
 ```
 
-Fuentes de autorización:
+Fuentes: `remit_dest_interno.Areas_Dep_Radicacion_id_Areas_Dep`, `ra_area_departamento_permitida_usuario_gestion` y `areas_depart_radicacion.Registro_Organigrama_Id_Organigrama`.
+
+El área de pertenencia es default prioritario y debe aparecer en `areasIniciales` y `defaults.idArea` solo si está activa, pertenece al organigrama y al alcance efectivo. Si falla, retornar `null`; nunca sustituir por menor ID, primera permitida u otra área. El área principal no elimina las demás permitidas. Frontend no amplía el conjunto; Controller, Service, Repository y POST lo revalidan. Instrumentos y series seleccionables se derivan únicamente de áreas autorizadas.
+
+### 2. Defaults
+
+`create-model` puede retornar:
 
 ```text
-remit_dest_interno.Areas_Dep_Radicacion_id_Areas_Dep
-ra_area_departamento_permitida_usuario_gestion
-areas_depart_radicacion.Registro_Organigrama_Id_Organigrama
+idOrganigrama, idArea, idInstrumento, idCiclo, idTipoExpediente,
+idTipoUnidadDocumental, idFondo, idUnidadConservacion, fechaExtremaInicial
 ```
 
-El área de pertenencia registrada para el usuario es el default prioritario. Debe incluirse en `areasIniciales` y asignarse a `defaults.idArea` cuando:
+Eliminar `idResponsable` solo de `defaults`. Cada default debe existir en su colección, estar activo cuando aplique, autorizado, ser compatible con los demás y formar una combinación aceptada por el POST. No decidir por ID fijo, nombre, posición, orden de BD o `FirstOrDefault()` sin unicidad demostrada. Varios candidatos sin regla/configuración explícita ⇒ `null`.
 
-- esté activa;
-- pertenezca al organigrama seleccionado;
-- forme parte del alcance efectivo del usuario.
+### 3. Instrumentos
 
-Si incumple alguna condición, `defaults.idArea` debe ser `null`. No sustituirla por el menor ID, la primera área permitida ni otra selección arbitraria.
+Conservar la consulta global para otros consumidores. En creación, devolver solo instrumentos activos, visibles, del organigrama seleccionado, compatibles con el área y con al menos una serie seleccionable. No ofrecer instrumentos de organigramas inactivos o no disponibles en el formulario.
 
-El área principal válida no elimina las demás áreas permitidas. El frontend no puede ampliar este conjunto. Controller, Service, Repository y `POST /api/gestion-expedientes` deben validar nuevamente el área efectiva.
+### 4. Series
 
-Las series y los instrumentos seleccionables para creación deben derivarse exclusivamente de áreas pertenecientes a este conjunto autorizado.
-
-### 2. Defaults de `create-model`
-
-El contrato debe poder retornar:
-
-```text
-idOrganigrama
-idArea
-idInstrumento
-idCiclo
-idTipoExpediente
-idTipoUnidadDocumental
-idFondo
-idUnidadConservacion
-fechaExtremaInicial
-```
-
-Eliminar `idResponsable` exclusivamente de `defaults`.
-
-Cada default debe:
-
-- existir en una colección de la misma respuesta;
-- estar activo cuando corresponda;
-- pertenecer al alcance autorizado;
-- ser compatible con los demás defaults;
-- formar una combinación aceptada por `POST /api/gestion-expedientes`.
-
-No seleccionar por ID fijo, nombre, posición, orden de base de datos ni `FirstOrDefault()` sin unicidad demostrada. Si existen varios candidatos sin configuración o regla explícita, devolver `null`.
-
-### 3. Instrumentos seleccionables
-
-Conservar la consulta global para consumidores que la necesiten. En el contexto de creación, devolver solamente instrumentos que:
-
-- estén activos;
-- pertenezcan al organigrama seleccionado;
-- sean visibles para el usuario;
-- sean compatibles con el área;
-- tengan al menos una serie seleccionable.
-
-No mostrar como seleccionable un instrumento perteneciente a un organigrama inactivo o no disponible en el formulario.
-
-### 4. Series por área
-
-Corregir el contrato existente:
+Contrato existente:
 
 ```http
 GET /api/instrumentos-archivisticos/{idInstrumento}/series?areaId={idArea}
 ```
 
-Validar en Controller, Service y Repository:
-
-```text
-idInstrumento válido
-idArea válida
-área autorizada
-instrumento compatible con el organigrama
-serie.idInstrumento = idInstrumento
-serie.idArea = idArea
-```
-
-El filtro de área no puede quedar exclusivamente en el frontend.
+Controller, Service y Repository validan instrumento, área, autorización, compatibilidad con organigrama y que `serie.idInstrumento = idInstrumento` y `serie.idArea = idArea`. El filtro no puede depender del frontend.
 
 ### 5. Subseries
 
-Aplicar la regla documentada en `Exploracion/DEFAULTS-CREATE-MODEL-RESPONSABLE.md`, sección **Dependencia y validación de subseries**.
-
-Antes de listar subseries, demostrar que:
-
-- el instrumento existe y es visible;
-- la serie pertenece al instrumento solicitado;
-- el área de la serie forma parte del alcance efectivo del usuario.
-
-Después, listar subseries mediante:
-
-```text
-idInstrumento + idSerie
-```
-
-La consulta debe retornar exclusivamente registros donde:
+Antes de listar: instrumento existente/visible, serie perteneciente al instrumento y área de la serie autorizada. Retornar solo registros con:
 
 ```text
 subserie.idInstrumento = idInstrumento solicitado
 AND subserie.idSerie = idSerie solicitado
 ```
 
-No aceptar una subserie validada únicamente por `idSerie + idSubSerie`. Si la serie pertenece a otro instrumento o queda fuera del alcance, responder como serie no encontrada dentro del contexto solicitado, sin devolver subseries ni revelar información ajena.
-
-En los lookups de creación y edición, validar la tupla completa:
-
-```text
-idInstrumento + idSerie + idSubSerie
-```
+Serie ajena o fuera de alcance ⇒ serie no encontrada en ese contexto, sin datos ni filtración de información. En creación/edición validar la tupla `idInstrumento + idSerie + idSubSerie`; nunca solo `idSerie + idSubSerie`.
 
 ### 6. Ciclos
 
-Aplicar la regla documentada en `Exploracion/DEFAULTS-CREATE-MODEL-RESPONSABLE.md`, sección **Dependencia y validación de ciclos**.
+Validar instrumento existente, activo y visible; resolver exclusivamente `instrumento → idTipoInstrumento → ciclos`. En el esquema actual `estado_ciclo_archivo = 1` discrimina tipo de instrumento, no un booleano activo. No hardcodear IDs/nombres. Garantizar TRD→ciclo TRD y TVD→ciclo TVD. Instrumento inexistente/no visible ⇒ no encontrado sin exponer ciclos. POST revalida instrumento+ciclo.
 
-Conservar la resolución contextual:
+### 7. POST: barrera final
 
-```text
-instrumento → idTipoInstrumento → ciclos compatibles
-```
-
-Antes de consultar ciclos, verificar que el instrumento exista, esté activo y sea visible dentro del alcance. Después, usar exclusivamente su `idTipoInstrumento` para consultar los ciclos.
-
-No interpretar `estado_ciclo_archivo = 1` como estado booleano activo; en el esquema vigente funciona como discriminador del tipo de instrumento.
-
-No hardcodear IDs ni nombres de ciclos. Garantizar al menos:
-
-```text
-TRD → ciclo compatible con TRD
-TVD → ciclo compatible con TVD
-```
-
-Un instrumento inexistente o no visible debe responder como no encontrado y no debe exponer ciclos. `POST /api/gestion-expedientes` debe volver a validar la compatibilidad entre instrumento y ciclo.
-
-### 7. Integridad del `POST /api/gestion-expedientes`
-
-Aplicar la regla documentada en `Exploracion/DEFAULTS-CREATE-MODEL-RESPONSABLE.md`, sección **POST como barrera final de integridad**.
-
-El POST no puede confiar en el estado del frontend ni en consultas previas. Antes de iniciar la transacción debe revalidar:
+No confiar en el frontend ni consultas anteriores. Antes de transacción/consecutivo, validar:
 
 ```text
 organigrama activo
-área perteneciente al organigrama y al alcance efectivo
-instrumento activo, visible y perteneciente al organigrama
-serie perteneciente al instrumento y al área
-subserie perteneciente a la serie y al instrumento
-ciclo compatible con el tipo del instrumento
+área del organigrama y alcance efectivo
+instrumento activo, visible y del organigrama
+serie del instrumento y área
+subserie de serie e instrumento
+ciclo compatible con tipo de instrumento
 unidad válida cuando el tipo de expediente la requiere
 ```
 
-Resultados mínimos:
-
-```text
-combinación válida                 → 201
-área fuera del alcance             → 403
-referencia inexistente/no visible  → 404
-clasificación incompatible         → 422
-request inválido                   → 400
-```
-
-Ejecutar estas validaciones antes de adquirir el consecutivo y escribir. Conservar sin regresiones la transacción, el bloqueo `FOR UPDATE`, el expediente, el log, el índice XML, el rollback y la compensación.
+Resultados: válido `201`; request inválido `400`; área fuera de alcance `403`; referencia inexistente/no visible `404`; clasificación incompatible `422`. Conservar `FOR UPDATE`, transacción, expediente, log, índice XML, rollback y compensación.
 
 ### 8. Responsable
 
-El usuario autenticado sigue siendo el creador persistido en `ID_USUARIO_GESTION`; no debe convertirse automáticamente en responsable.
-
-Eliminar la asignación automática de `idResponsable` en `create-model`.
-
-El contrato canónico debe aceptar:
+El autenticado es creador (`ID_USUARIO_GESTION`), no responsable automático. Contrato canónico:
 
 ```text
 nombreResponsable: string nullable
 identificacionResponsable: string nullable
 ```
 
-Normalizar mediante `Trim`. Si se mantiene temporalmente `idResponsable`:
-
-- solo ID: resolver y persistir snapshot textual;
-- solo textos: persistir los textos;
-- ID y textos: rechazar por ambigüedad;
-- ninguno: persistir `NULL`.
-
-No agregar una FK de responsable a `expediente_archivo`.
+Aplicar `Trim`. Compatibilidad temporal con `idResponsable`: solo ID ⇒ resolver y guardar snapshot textual; solo textos ⇒ guardarlos; ID+textos ⇒ rechazar por ambigüedad; ninguno ⇒ `NULL`. No agregar FK de responsable a `expediente_archivo`.
 
 ### 9. Unidad de conservación
 
-- Si el tipo de expediente la requiere, validar una unidad activa.
-- Aplicar default solamente cuando exista una opción inequívoca.
-- Si no la requiere, el default y el valor persistido pueden ser `null`.
+Si el tipo de expediente la requiere, exigir unidad activa; aplicar default solo con opción inequívoca. Si no la requiere, default y persistencia pueden ser `null`.
 
-### 10. Compatibilidad
+### 10. Compatibilidad transversal
 
-Preservar:
+Preservar rutas, permisos, tenant/alias, retención, transacción/consecutivo, log, índice XML/compensación, `RequestId`, observabilidad sanitizada e históricos. No cambiar esquema físico ni datos históricos.
 
-- rutas existentes;
-- autorización y permisos;
-- aislamiento por tenant y alias;
-- cálculo de retención;
-- transacción y consecutivo;
-- log de expediente;
-- índice XML, rollback y compensación;
-- `RequestId` y observabilidad sanitizada;
-- lectura de expedientes históricos.
+## Documentación propietaria
 
-No modificar datos históricos ni esquema físico en este cambio.
+Actualizar la documentación as-built de cada API en el mismo cambio, no crear documentación paralela:
 
-## Documentación técnica obligatoria de SCRUM-420
+| API | Prompt propietario | Carpeta fuente | Archivo frontend fuente |
+|---|---|---|---|
+| create-model y áreas | `PROMPT-07-BE-CREATE-MODEL-CATALOGOS-EXPEDIENTE.md` | `Docs/GestorDocumental/Expedientes/Core/SCRUM-400-catalogos-expediente/` | `06-Documento-Tecnico-Frontend.md` |
+| instrumentos | `PROMPT-02-BE-INSTRUMENTOS-ARCHIVISTICOS-LISTADO-DETALLE.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-395-instrumentos-archivisticos-listado-detalle/` | `06-Documento-Tecnico-Frontend.md` |
+| series | `PROMPT-03-BE-INSTRUMENTOS-SERIES-POR-AREA.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-396-instrumentos-series/` | `06-Documento-Tecnico-Frontend.md` |
+| subseries | `PROMPT-11-BE-SUBSERIES-Y-CIERRE-CONTRATO-FRONTEND.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-412-instrumentos-subseries/` | `06-Documento-Tecnico-Frontend.md` |
+| ciclos | `PROMPT-04-BE-INSTRUMENTOS-CICLOS-ARCHIVO.md` | `Docs/GestionDocumental/InstrumentosArchivisticos/Core/SCRUM-397-instrumentos-ciclos-archivo/` | `03-Contrato-Api-Frontend.md` |
+| POST | `PROMPT-08-BE-CREAR-EXPEDIENTE.md` | `Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/` | `06-Documento-Tecnico-Frontend.md` |
 
-Crear o actualizar la documentación consolidada en:
+`PROMPT-10-BE-CONTRATOS-OBSERVABILIDAD-PRUEBAS.md` es estándar transversal, no reemplaza al propietario. Por fila: leer prompt/documentación; actualizar resumen, cambios, funciones, contrato, pruebas, riesgos, diagramas y archivo frontend con firma final, parámetros, jerarquía, errores, ejemplos e invalidaciones; enlazar la fuente desde SCRUM-420 y copiarla después de actualizarla.
+
+## Documentación consolidada SCRUM-420
+
+Crear/actualizar:
 
 ```text
 Docs/GestorDocumental/Expedientes/Core/SCRUM-420-correccion-defaults-dependencias-creacion/
-```
-
-Contenido mínimo:
-
-```text
 01-Resumen.md
 02-Modelo-De-Requerimientos.md
 03-Cambios-Tecnicos.md
@@ -344,7 +157,7 @@ Diagramas/04-Clases.md
 Referencias-Frontend/
 ```
 
-Copiar dentro de `Referencias-Frontend/` los archivos técnicos frontend de cada API, sin perder su procedencia:
+Copiar en `Referencias-Frontend/`:
 
 ```text
 01-SCRUM-400-CreateModel-Areas-Frontend.md
@@ -355,127 +168,37 @@ Copiar dentro de `Referencias-Frontend/` los archivos técnicos frontend de cada
 06-SCRUM-401-Crear-Expediente-Frontend.md
 ```
 
-Reglas de copia:
-
-- La copia se obtiene del archivo fuente señalado en la matriz anterior después de actualizarlo.
-- `create-model` y áreas comparten el archivo fuente SCRUM-400; se copia una sola vez y debe documentar ambas APIs.
-- Cada copia debe iniciar con una nota de procedencia que indique ruta fuente, prompt propietario, fecha de actualización y API cubierta.
-- No mover ni eliminar el archivo original.
-- No copiar documentación desactualizada antes de aplicar la corrección.
-- Si una ruta fuente no existe, detener el cierre y reportar el faltante; no inventar una fuente alternativa.
-
-`06-Documento-Tecnico-Frontend.md` de SCRUM-420 debe consolidar el recorrido completo de las siete APIs y enlazar cada copia de `Referencias-Frontend/`. `10-Matriz-Trazabilidad-Apis.md` debe reproducir la relación:
-
-```text
-API
-→ prompt propietario
-→ documentación fuente actualizada
-→ archivo frontend copiado
-→ cambio implementado
-→ prueba E2E
-→ evidencia
-```
-
-La documentación técnica y las copias frontend son parte del criterio de cierre, no una actividad opcional posterior.
+Cada copia lleva ruta fuente, prompt propietario, fecha y API. Create-model/áreas comparten SCRUM-400 y se copian una vez. No mover originales ni copiar versiones previas. Fuente ausente ⇒ detener cierre y reportar, sin inventar alternativa. `06` consolida las siete APIs y enlaza copias. `10` registra `API → prompt → fuente actualizada → copia → cambio → E2E → evidencia`. Documentación y copias son criterio de cierre.
 
 ## Pruebas obligatorias
 
-- Manager global con contexto inicial válido.
-- Manager global puede listar todas las áreas activas del organigrama seleccionado, pero no áreas de otro organigrama.
-- Usuario restringido recibe su área principal y sus áreas explícitamente permitidas.
-- `defaults.idArea` corresponde exactamente al área de pertenencia cuando cumple las reglas de estado, organigrama y autorización.
-- Área de pertenencia inválida produce `defaults.idArea = null`, sin fallback arbitrario a otra área permitida.
-- Usuario restringido no puede listar ni utilizar un área no permitida.
-- Un área permitida de otro organigrama no aparece en el organigrama seleccionado.
-- Fallback de organigrama único.
-- Múltiples candidatos sin default arbitrario.
-- Todo default pertenece a las colecciones retornadas.
-- Instrumento de otro organigrama o de organigrama inactivo.
-- Instrumento sin series seleccionables.
-- Serie de otra área.
-- Subserie de otra serie o instrumento.
-- Serie válida perteneciente a un área autorizada retorna únicamente sus subseries compatibles.
-- Serie perteneciente a otro instrumento responde sin datos y con el error funcional esperado.
-- Serie perteneciente a un área no autorizada no expone subseries.
-- Ciclo incompatible con TRD/TVD.
-- Unidad requerida y no requerida.
-- `create-model` sin `idResponsable`.
-- Creación sin responsable y con responsable textual.
-- Compatibilidad temporal con `idResponsable`.
-- Rechazo de ID y textos simultáneos.
-- Regresión de registros históricos.
-- Contrato JSON e integración.
+Cubrir: global con contexto válido y todas las áreas activas solo del organigrama; restringido con principal+permitidas y rechazo de no autorizadas/otro organigrama; área principal válida como default y área inválida→`null` sin fallback; organigrama activo único y múltiples candidatos→`null`; todo default dentro de su colección; instrumento de otro organigrama/inactivo/sin series; serie de otra área; subserie de otra serie/instrumento o área no autorizada; ciclos TRD/TVD incompatibles; unidad requerida/no requerida; create-model sin `idResponsable`; creación sin responsable, con texto, compatibilidad por ID y rechazo ID+texto; históricos y contrato JSON.
 
-### E2E obligatorio para cada API actualizada
+### E2E por API y encadenado
 
-Toda API cuyo contrato, filtro, validación o comportamiento sea modificado por este prompt debe tener una prueba E2E real e individual contra MySQL. No es suficiente cubrirla indirectamente desde otra prueba ni mediante mocks.
-
-| API actualizada | Evidencia E2E obligatoria |
-|---|---|
-| `GET /api/gestion-expedientes/create-model` | Defaults completos y compatibles; `defaults.idArea` corresponde al área de pertenencia válida y queda `null` cuando esta incumple la regla |
-| `GET /api/estructura-organica/areas?organigramaId={id}` | Usuario restringido ve área principal + permitidas; manager global ve áreas activas del organigrama; áreas no autorizadas u otro organigrama quedan excluidas |
-| `GET /api/instrumentos-archivisticos` | Filtro de organigrama y exclusión de instrumentos no seleccionables |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/series?areaId={idArea}` | Inclusión de series válidas y rechazo/exclusión de series de otra área |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/series/{idSerie}/subseries` | Subseries compatibles; rechazo E2E de serie ajena al instrumento y de serie ubicada en un área no autorizada |
-| `GET /api/instrumentos-archivisticos/{idInstrumento}/ciclos` | Instrumento TRD retorna solo ciclos TRD; instrumento TVD retorna solo ciclos TVD; instrumento inexistente/no visible no expone ciclos |
-| `POST /api/gestion-expedientes` | Creación 201 con combinación válida; 403 para área fuera del alcance; 404 para referencia inexistente/no visible; 422 para serie, subserie o ciclo incompatibles; verificación de responsable opcional |
-
-Además de las pruebas individuales, ejecutar un E2E encadenado que recorra las siete APIs en el orden real del formulario y termine creando el expediente.
-
-Cada evidencia debe registrar como mínimo:
-
-- ruta y parámetros utilizados;
-- código HTTP;
-- código funcional y `RequestId`;
-- fragmento relevante de la respuesta;
-- aserciones realizadas;
-- para el POST, verificación de `expediente_archivo`, consecutivo, log e índice XML;
-- limpieza o compensación del dato de prueba.
-
-Si una API actualizada no tiene E2E real ejecutado y aprobado, el prompt no puede marcarse como completado. Una prueba basada únicamente en mocks no satisface este criterio.
+Ejecutar una prueba real individual para cada fila de la matriz normativa y un E2E encadenado en el orden del formulario que use las siete APIs y termine creando el expediente. Registrar ruta/parámetros, HTTP, código funcional, `RequestId`, fragmento relevante, aserciones y limpieza. Para POST verificar `expediente_archivo`, consecutivo, log e índice XML. Sin E2E aprobado por API no se completa el prompt.
 
 ## Orden multi-repositorio
 
 ```text
-MiApp.DTOs
-→ MiApp.Repository
-→ MiApp.Services
-→ DocuArchi.Api
-→ DocuArchiCore
+MiApp.DTOs → MiApp.Repository → MiApp.Services → DocuArchi.Api → DocuArchiCore
 ```
 
-Ejecutar build y pruebas después de cada actualización de dependencia.
+Ejecutar build y pruebas tras actualizar cada dependencia.
 
-## Restricciones críticas
+## Restricciones
 
-- No crear APIs duplicadas.
-- No reimplementar capacidades existentes.
-- No debilitar el scope para admitir combinaciones inválidas.
-- No codificar IDs, nombres ni posiciones.
-- No corregir datos históricos automáticamente.
-- No mezclar cambios de frontend en este prompt.
-- No crear documentación paralela sin actualizar primero la documentación propietaria de cada API.
-- No cerrar el cambio si falta una copia frontend o si difiere del contrato final implementado.
+- No duplicar APIs/capacidades ni debilitar alcance.
+- No hardcodear IDs, nombres o posiciones.
+- No corregir históricos automáticamente.
+- No mezclar frontend.
+- No crear documentación paralela antes de actualizar la propietaria.
+- No cerrar con copias faltantes o distintas del contrato implementado.
 
 ## Criterio de aceptación
 
-Una respuesta exitosa de `create-model` no contiene defaults ni opciones seleccionables que el POST rechace por incompatibilidad entre organigrama, área, instrumento, ciclo, serie o subserie.
+`create-model` no entrega defaults ni opciones que el POST rechace por incompatibilidad. Cada API modificada tiene E2E MySQL individual aprobado, el recorrido encadenado termina en `201`, y documentación propietaria/consolidada/copiada coincide con el contrato final.
 
-Todas las APIs actualizadas cuentan con prueba E2E real individual aprobada y existe evidencia adicional del recorrido encadenado hasta `POST /api/gestion-expedientes`.
+## Entregable
 
-La documentación original de cada API está actualizada y la documentación de SCRUM-420 contiene las seis copias frontend trazables, consistentes con el contrato final y vinculadas con sus pruebas E2E.
-
-## Entregable final
-
-Reportar:
-
-- archivos modificados;
-- regla corregida por archivo;
-- contrato final de las APIs afectadas;
-- pruebas ejecutadas y resultados;
-- matriz API actualizada → prueba E2E → resultado → evidencia;
-- evidencia del E2E encadenado;
-- matriz API → prompt propietario → documentación actualizada → copia frontend;
-- inventario de archivos técnicos originales actualizados;
-- inventario de copias creadas en `Referencias-Frontend/`;
-- riesgos o decisiones pendientes.
+Reportar archivos y regla por archivo; contratos finales; builds/pruebas; matriz API→E2E→resultado→evidencia; E2E encadenado; matriz API→prompt→documentación→copia; inventario de originales/copias; riesgos y decisiones pendientes.
