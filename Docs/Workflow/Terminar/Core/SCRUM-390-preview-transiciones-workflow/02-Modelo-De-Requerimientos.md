@@ -24,7 +24,7 @@ Permitir que un usuario autenticado consulte, sin efectos, las transiciones conf
 4. Se valida el propietario antes de leer conectores.
 5. `ResolveConnectorSourceAsync` selecciona Ruta o Flujo.
 6. Se consultan conectores con filtros de grupo/ruta o flujo/usuario.
-7. Se publica el DTO seguro y token opaco.
+7. Se publica el DTO seguro y `tokenVersion` numérico igual al `StateId` activo.
 
 ## Reglas
 
@@ -47,7 +47,7 @@ Permitir que un usuario autenticado consulte, sin efectos, las transiciones conf
 
 ## Postcondiciones
 
-La base no cambia. El cliente obtiene sólo ruta efectiva, destinos, requisitos comprobados y un token opaco.
+La base no cambia. El cliente obtiene sólo ruta efectiva, destinos, requisitos comprobados y la versión de concurrencia `StateId`; este valor no concede autorización.
 
 ## Criterios
 

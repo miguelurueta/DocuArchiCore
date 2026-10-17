@@ -11,6 +11,9 @@ participant S as CODE ConsultarTransicionesDisponiblesService
 participant A as CODE WorkflowPreviewAuthorizationService
 participant T as CODE WorkflowTaskPreviewRepository
 participant R as CODE WorkflowConnectorPreviewRepository
+participant P as CODE WorkflowTaskTerminationsController
+participant W as CODE WorkflowTerminationPreparationResolver
+participant DB as EXTERNAL WorkflowDatabase
 U->>M: GET /api/workflow/tareas/idTarea/transiciones
 alt principal ausente o inválido
 M-->>U: HTTP 401
@@ -31,8 +34,16 @@ S->>R: FindRouteAsync(routeId int, sourceActivityId int, workflowGroupId int, wo
 else ConnectorSource Flujo
 S->>R: FindFlowAsync(workflowId int, sourceFlowActivityId int, workflowUserId int, workflowAlias string, cancellationToken CancellationToken)
 end
-S-->>C: WorkflowPreviewServiceResult success
+S-->>C: success con tokenVersion long = StateId activo
 C-->>U: AppResponses WorkflowTransitionPreviewDto
+U->>P: POST terminaciones con el mismo tokenVersion e idConector
+P->>W: ResolveAsync command
+W->>DB: releer tarea activa y comparar StateId == tokenVersion
+alt versión vigente
+DB-->>W: tarea autorizada y vigente
+else estado cambiado o tarea cerrada
+DB-->>W: rechazo tipado sin escritura
+end
 end
 end
 end

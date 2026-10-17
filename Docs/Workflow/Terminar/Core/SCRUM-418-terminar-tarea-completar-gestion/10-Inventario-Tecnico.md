@@ -63,7 +63,7 @@ Este inventario cubre las piezas que implementan o transportan la modalidad `Wor
 
 | DTO | Propiedad JSON | Tipo | Obligatoria / validación | Descripción |
 |---|---|---|---|---|
-| `CompleteWorkflowTaskRequestDto` | `tokenVersion` | `long` | Sí; `> 0` | Versión persistida del estado activo |
+| `CompleteWorkflowTaskRequestDto` | `tokenVersion` | `long` | Sí; JSON number `> 0` | Copia exacta del `StateId` activo publicado por preview/política; se compara antes y durante el bloqueo |
 | `CompleteWorkflowTaskRequestDto` | `idConector` | `long?` | Sólo modo manual; `> 0` | Selección manual preexistente |
 | `CompleteWorkflowTaskRequestDto` | `policyVersion` | `string?` | Sólo modo gestionado; no vacío | Versión de política devuelta por GET |
 | `CompleteWorkflowTaskRequestDto` | `managedDestinationPreviewToken` | `string?` | Sólo modo gestionado; no vacío, protegido y vigente | Snapshot opaco; nunca se registra |
@@ -76,7 +76,7 @@ Este inventario cubre las piezas que implementan o transportan la modalidad `Wor
 | `RadicationCompletionActionDto` | `requiresConfirmation` | `bool` | Sí | Indica confirmación de UI |
 | `RadicationCompletionActionDto` | `confirmationMessage` | `string?` | Opcional | Mensaje seguro |
 | `RadicationCompletionWorkflowDto` | `taskId` | `string` | Positivo representado como texto | Tarea canónica |
-| `RadicationCompletionWorkflowDto` | `tokenVersion` | `long` | `> 0` | Token de concurrencia |
+| `RadicationCompletionWorkflowDto` | `tokenVersion` | `long` | JSON number `> 0` | `StateId` activo canónico; distinto del preview token protegido |
 | `RadicationCompletionWorkflowDto` | `transitionsPreviewUri` | `string?` | Sólo modo manual | URI del preview de conectores |
 | `RadicationCompletionWorkflowDto` | `managedDestinationPreview` | `RadicationManagedDestinationPreviewDto?` | Sólo modo gestionado | Etiqueta y token |
 | `RadicationManagedDestinationPreviewDto` | `destinationLabel` | `string?` | No vacío en éxito gestionado; saneado y máximo 120 | Destino informativo |

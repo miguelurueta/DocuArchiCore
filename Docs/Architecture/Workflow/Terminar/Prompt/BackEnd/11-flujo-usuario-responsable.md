@@ -182,7 +182,7 @@ ruta workflow
   -> radicado
   -> ra_registro_general_radicacion
   -> plantilla DA real
-  -> Remit_Dest_Interno_id_Remit_Dest_Int
+  -> Destinatario_Externo_id_Dest_Ext (nombre físico legacy; responsable interno)
   -> remit_dest_interno.Relacion_Workflow
   -> usuario_workflow activo
 ```

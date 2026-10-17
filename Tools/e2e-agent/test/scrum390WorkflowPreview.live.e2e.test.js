@@ -325,7 +325,9 @@ function assertSuccess(response, fixture, source) {
   assert.equal(first(response.data, ['success']), true);
   const data = required('data', first(response.data, ['data']));
   assert.equal(Number(first(data, ['IdTarea', 'idTarea'])), fixture.taskId);
-  assert.notEqual(String(first(data, ['TokenVersion', 'tokenVersion'])), String(fixture.stateId));
+  const tokenVersion = first(data, ['TokenVersion', 'tokenVersion']);
+  assert.equal(typeof tokenVersion, 'number', 'tokenVersion debe ser JSON number');
+  assert.equal(tokenVersion, fixture.stateId, 'tokenVersion debe ser exactamente el StateId persistido');
   const transitions = required('transiciones', first(data, ['Transiciones', 'transiciones']));
   assert.ok(Array.isArray(transitions));
   for (const transition of transitions) {
@@ -335,7 +337,7 @@ function assertSuccess(response, fixture, source) {
     assert.equal('Prioridad' in transition || 'prioridad' in transition, false);
     assert.equal('AnexoObligatorio' in transition || 'anexoObligatorio' in transition, false);
   }
-  return { transitions: transitions.length, tokenLength: String(first(data, ['TokenVersion', 'tokenVersion'])).length };
+  return { transitions: transitions.length, tokenVersion, stateId: fixture.stateId };
 }
 
 function percentile(values, value) {

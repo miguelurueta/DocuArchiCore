@@ -12,6 +12,6 @@ No se implementan terminación, reasignación, Final, escritura, correo, auditor
 
 ## Resultado
 
-La API distingue conectores `Ruta` y `Flujo`, devuelve lista vacía como éxito, genera un token SHA-256 opaco y responde con errores estables 400/401/403/404/409/500. `DocuArchi.Api` aplica su middleware JWT y publica la operación en los documentos Swagger `v1` y `workflow`.
+La API distingue conectores `Ruta` y `Flujo`, devuelve lista vacía como éxito y publica `tokenVersion` como el `StateId` activo (`Int64`, JSON number) para la concurrencia optimista del POST de terminación. Responde con errores estables 400/401/403/404/409/500. `DocuArchi.Api` aplica su middleware JWT y publica la operación en los documentos Swagger `v1` y `workflow`.
 
 Véanse [contrato API](05-Contratos-Api.md), [pruebas](07-Pruebas.md) y [riesgos](09-Riesgos-Y-Compatibilidad.md).

@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.Json;
 using AutoMapper;
 using DocuArchi.Api.Controllers.Workflow.Terminar;
 using DocuArchi.Api.Infrastructure.DependencyInjection;
@@ -23,6 +24,24 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
 public sealed class WorkflowPreviewContractTests
 {
+    [Fact]
+    public void PublicDto_ExposesTokenVersionAsInt64JsonNumber()
+    {
+        var property = typeof(WorkflowTransitionPreviewDto).GetProperty(nameof(WorkflowTransitionPreviewDto.TokenVersion));
+        Assert.NotNull(property);
+        Assert.Equal(typeof(long), property!.PropertyType);
+
+        var json = JsonSerializer.Serialize(new WorkflowTransitionPreviewDto
+        {
+            IdTarea = 501,
+            TokenVersion = 92731
+        }, JsonSerializerOptions.Web);
+        using var document = JsonDocument.Parse(json);
+        var token = document.RootElement.GetProperty("tokenVersion");
+        Assert.Equal(JsonValueKind.Number, token.ValueKind);
+        Assert.Equal(92731, token.GetInt64());
+    }
+
     [Fact]
     public void PublicDto_OmitsForbiddenTechnicalFieldsAndMappingIsValid()
     {

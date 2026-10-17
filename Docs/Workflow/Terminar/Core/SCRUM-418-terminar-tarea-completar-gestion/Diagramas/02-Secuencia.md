@@ -33,17 +33,23 @@ sequenceDiagram
   MR->>PR: ResolveDestinationAsync(int, int, string, string, CancellationToken)
   MR-->>GW: WorkflowManagedDestinationResolution
   GW->>TS: Issue(WorkflowManagedDestinationResolution)
-  PC-->>UI: AppResponses<RadicationCompletionPolicyDto>
-  UI->>TC: CompleteAsync(long, CompleteWorkflowTaskRequestDto, string?, CancellationToken)
+  PC-->>UI: policy con tokenVersion long = StateId y previewToken opaco separado
+  UI->>TC: CompleteAsync(long, request con el mismo tokenVersion, Idempotency-Key, CancellationToken)
   TC->>CS: CompleteAsync(CompleteWorkflowTaskCommand, CancellationToken)
   alt replay COMPLETED con mismo hash
     CS-->>TC: CompleteWorkflowTaskServiceResult Replayed
   else intención nueva
     CS->>Prep: ResolveAsync(CompleteWorkflowTaskCommand, CancellationToken)
+    Prep->>DB: releer tarea activa y comparar StateId == tokenVersion
     Prep->>TS: Validate(string token)
     Prep->>MR: ResolveAsync(WorkflowManagedDestinationRequest, CancellationToken)
     Prep-->>CS: TrustedWorkflowTerminationPreparation
-    CS->>DB: BEGIN; reserve; lock; close; insert successor; radicación 0 a 2; audit; complete
+    CS->>DB: BEGIN; reserve; lock tarea; comparar otra vez StateId == tokenVersion
+    alt versión vigente
+      CS->>DB: close; insert successor; radicación 0 a 2; audit; complete
+    else versión obsoleta o tarea cerrada
+      DB-->>CS: rechazo tipado; ROLLBACK sin escritura
+    end
     alt todas las cardinalidades son exactas
       DB-->>CS: COMMIT
       CS-->>TC: CompleteWorkflowTaskServiceResult Completed

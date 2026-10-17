@@ -45,10 +45,11 @@ implementación:
 11. La transición gestionada es `Normal`: cierra el estado activo, crea una sucesora
     dirigida al destino calculado y actualiza el estado de Radicación de `0` a `2` en la
     misma transacción atómica.
-12. La fuente autoritativa del responsable interno en el modelo moderno es
-    `Remit_Dest_Interno_id_Remit_Dest_Int`; no se debe interpretar
-    `Destinatario_Externo_id_Dest_Ext` como usuario de Gestión porque el registro moderno
-    guarda allí el remitente/tercero externo.
+12. Para la rama gestionada, la fuente autoritativa es
+    `ra_respuesta_radicado.ID_REMIT_DEST_INT`. En la plantilla base, el contrato físico
+    histórico preservado por el escritor moderno guarda el responsable interno en
+    `Destinatario_Externo_id_Dest_Ext` y el tercero externo en
+    `Remit_Dest_Interno_id_Remit_Dest_Int`; no inferir la semántica por el nombre físico.
 13. La relación autoritativa con Workflow es
     `remit_dest_interno.Relacion_Workflow -> usuario_workflow.idU_suario`. No utilizar
     `usuario_workflow.Relacion_Gestion` para elegir el destinatario de esta operación.
@@ -190,23 +191,22 @@ La evidencia debe interpretarse así:
 - Al completar, el legado actualiza el registro de
   `ra_rad_estados_modulo_radicacion` a estado `2`.
 
-La lectura legacy de `Destinatario_Externo_id_Dest_Ext` es evidencia histórica, no el
-contrato que debe copiarse al modelo moderno. En la radicación entrante moderna:
+La lectura legacy de `Destinatario_Externo_id_Dest_Ext` coincide con el contrato físico
+que preservan `RegistroPlantillaBuilder` y `CamposRadicacionRequestMap`:
 
 ```text
-request.Remitente.id_Dest_Ext
-  -> Destinatario_Externo_id_Dest_Ext
-  -> remitente/tercero externo
-
 request.Destinatario.id_Remit_Dest_Int
-  -> Remit_Dest_Interno_id_Remit_Dest_Int
+  -> Destinatario_Externo_id_Dest_Ext
   -> responsable interno del trámite
+
+request.Remitente.id_Dest_Ext
+  -> Remit_Dest_Interno_id_Remit_Dest_Int
+  -> remitente/tercero externo
 ```
 
-Por tanto, la implementación nueva debe preservar la intención funcional del legado
-—enviar al responsable interno configurado en el radicado—, pero debe resolverla con
-la semántica persistida actualmente y no copiando literalmente el nombre de columna
-utilizado por la función VB.
+Por tanto, no se debe escoger una columna por su nombre nominal ni aplicar fallback por
+coincidencia de IDs. La rama gestionada usa el responsable confirmado en la respuesta;
+la rama manual `USUARIORESPONSABLE` usa la columna física histórica de la plantilla.
 
 No portar SQL concatenado, `Session`, WebForms, clases VB, scripts dinámicos ni manejo
 de conexión del legado.
@@ -279,7 +279,7 @@ validar contexto y alias confiables
   -> validar pertenencia y correspondencia respuesta-radicado-tarea
   -> validar respuesta completa y confirmada
   -> comprobar cero aprobaciones pendientes
-  -> leer Remit_Dest_Interno_id_Remit_Dest_Int de la fila concreta de plantilla
+  -> leer ID_REMIT_DEST_INT de la única respuesta concreta y confirmada
   -> cargar exactamente un remit_dest_interno por id_Remit_Dest_Int
   -> exigir Relacion_Workflow positiva
   -> cargar exactamente un usuario_workflow por idU_suario = Relacion_Workflow
@@ -329,9 +329,8 @@ La fuente funcional de `Enviar a gestión` es:
 
 ```text
 registro de Radicación
-  -> nombre/id de plantilla autorizada
-  -> fila concreta del radicado en la plantilla
-  -> Remit_Dest_Interno_id_Remit_Dest_Int
+  -> respuesta única, completa y confirmada del radicado/tarea
+  -> ra_respuesta_radicado.ID_REMIT_DEST_INT
   -> remit_dest_interno.id_Remit_Dest_Int
   -> remit_dest_interno.Relacion_Workflow
   -> usuario_workflow.idU_suario
@@ -340,11 +339,11 @@ registro de Radicación
   -> actividad destino compatible con la ruta efectiva
 ```
 
-`WorkflowVirtualDestinationRepository.ResponsibleUser` ya contiene esta cadena base y
-puede servir como evidencia o infraestructura reutilizable. No debe consumirse
-ciegamente: el resolvedor gestionado debe añadir las garantías que exige esta política,
-incluidas unicidad en cada salto, usuario Workflow activo, respuesta obligatoria,
-aprobaciones, compatibilidad con la ruta efectiva y revalidación durante la ejecución.
+`WorkflowVirtualDestinationRepository.ResponsibleUser` comparte la resolución
+`remit_dest_interno -> usuario_workflow`, pero su fuente es la plantilla base. No debe
+reutilizarse como fuente de la rama gestionada: ésta parte de
+`ra_respuesta_radicado.ID_REMIT_DEST_INT` y añade respuesta obligatoria, aprobaciones,
+compatibilidad con la ruta efectiva y revalidación durante la ejecución.
 
 Consulta conceptual de la relación de destino:
 
@@ -367,8 +366,12 @@ destino gestionado no esté disponible.
 
 No utilizar como destino:
 
-- `Destinatario_Externo_id_Dest_Ext`, porque representa al remitente/tercero externo en
-  el registro moderno.
+- `Remit_Dest_Interno_id_Remit_Dest_Int` de la plantilla base: bajo el contrato físico
+  preservado representa al tercero externo y una colisión numérica con
+  `remit_dest_interno` podría enrutar al usuario equivocado.
+- `Destinatario_Externo_id_Dest_Ext` como sustituto de la respuesta en la rama
+  gestionada; esa columna sí representa al responsable interno en la plantilla, pero
+  `Enviar a gestión` exige el responsable confirmado en `ra_respuesta_radicado`.
 - `usuario_workflow.Relacion_Gestion`, porque esa relación se usa actualmente para
   resolver identidad Gestión–Workflow del actor autenticado, no como fuente
   autoritativa del responsable interno seleccionado en el radicado.
@@ -621,9 +624,9 @@ enumerar tareas o destinos.
 6. Rechazo por respuesta sin confirmar o incompleta.
 7. Rechazo por aprobación pendiente.
 8. Rechazo por plantilla ausente o nombre dinámico no permitido.
-9. Lectura exacta de `Remit_Dest_Interno_id_Remit_Dest_Int` desde la fila del radicado.
-10. Verificación de que `Destinatario_Externo_id_Dest_Ext` no se usa para determinar el
-    usuario Workflow destino.
+9. Lectura exacta de `ra_respuesta_radicado.ID_REMIT_DEST_INT` desde la respuesta única.
+10. Verificación de que ninguna columna nominal de la plantilla sustituye el responsable
+    confirmado por la respuesta en la rama gestionada.
 11. Rechazo por responsable interno inexistente o duplicado.
 12. Rechazo por `remit_dest_interno.Relacion_Workflow` ausente, cero o inválida.
 13. Rechazo por usuario Workflow destino inexistente, duplicado o inactivo.

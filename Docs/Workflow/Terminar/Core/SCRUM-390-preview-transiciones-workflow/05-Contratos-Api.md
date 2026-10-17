@@ -14,7 +14,9 @@ El factory sólo publica mensajes del catálogo y normaliza `requestId`; no inco
 
 `GET /api/workflow/tareas/{idTarea}/transiciones` requiere autenticación. No admite body, alias, usuario, grupo, ruta o actividad aportados por cliente.
 
-Éxito 200: `AppResponses<WorkflowTransitionPreviewDto>` con `success=true`, `meta.status=success`, `meta.requestId`, ruta efectiva y conectores. `connectorSource` sólo vale `Ruta` o `Flujo`; `tokenVersion` es SHA-256 hexadecimal opaco.
+Éxito 200: `AppResponses<WorkflowTransitionPreviewDto>` con `success=true`, `meta.status=success`, `meta.requestId`, ruta efectiva y conectores. `connectorSource` sólo vale `Ruta` o `Flujo`; `tokenVersion` es un `Int64` serializado como JSON number y coincide exactamente con el `StateId` activo seleccionado. Un `StateId <= 0` produce 409.
+
+El cliente debe enviar ese mismo número, sin conversión, en `POST /api/workflow/tareas/{idTarea}/terminaciones`. El servidor relee y bloquea la tarea y compara nuevamente `StateId == tokenVersion`; el campo controla concurrencia, no autenticación ni autorización.
 
 | HTTP | Código | Condición |
 |---:|---|---|

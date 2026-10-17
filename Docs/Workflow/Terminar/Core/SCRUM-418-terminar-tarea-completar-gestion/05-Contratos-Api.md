@@ -14,6 +14,16 @@
 
 En modo gestionado, `workflow` contiene `taskId`, `tokenVersion` y `managedDestinationPreview { destinationLabel, previewToken }`; `nextAction.commandUri` apunta al POST canónico. No expone IDs destino, respuesta, plantilla ni alias.
 
+## Mecanismos independientes
+
+| Valor | Tipo/origen | Finalidad | Validación en POST |
+|---|---|---|---|
+| `tokenVersion` | `long`, `StateId` activo; proviene del preview manual o de la política | Concurrencia optimista | Relectura y comparación exacta `task.StateId == tokenVersion`, también bajo bloqueo |
+| `managedDestinationPreviewToken` | `string` opaco protegido, sólo modo gestionado | Integridad y vigencia del snapshot de destino | Data Protection, expiración, identidad, versión de política y fingerprint recalculado |
+| `Idempotency-Key` | header `string` generado por intención | Replay seguro del mismo comando | Clave + hash canónico del payload; una clave con payload distinto se rechaza |
+
+Estos valores no son intercambiables. Ninguno sustituye autenticación, autorización ni revalidación de propietario.
+
 ## POST confirmación
 
 | Campo | Contrato |
@@ -32,7 +42,7 @@ En modo gestionado, `workflow` contiene `taskId`, `tokenVersion` y `managedDesti
 ## Validaciones y sanitización
 
 - `[JsonUnmappedMemberHandling.Disallow]` rechaza propiedades desconocidas en el request.
-- `tokenVersion > 0` y exactamente una forma de selección son obligatorios.
+- `tokenVersion` debe ser JSON number `Int64`, `> 0`, y exactamente una forma de selección es obligatoria. Strings y hashes no son compatibles.
 - El payload hash incluye únicamente las cuatro propiedades normalizadas del request; la clave se toma exclusivamente del header.
 - La etiqueta del preview es informativa; el POST no confía en ella ni la recibe.
 - Los errores públicos contienen código, mensaje seguro y `requestId`; no contienen SQL, stack trace, token, Authorization ni connection string.

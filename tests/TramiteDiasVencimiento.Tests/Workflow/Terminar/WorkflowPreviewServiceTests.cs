@@ -50,7 +50,7 @@ public sealed class WorkflowPreviewServiceTests
     }
 
     [Fact]
-    public async Task ConsultarAsync_RouteSource_ReturnsSafeSortedPreviewAndOpaqueToken()
+    public async Task ConsultarAsync_RouteSource_ReturnsSafeSortedPreviewAndStateToken()
     {
         var harness = Harness();
         Authorize(harness);
@@ -67,11 +67,58 @@ public sealed class WorkflowPreviewServiceTests
         var result = await harness.Service.ConsultarAsync(501, CancellationToken.None);
 
         Assert.True(result.IsSuccess);
-        Assert.Equal(64, result.Data!.TokenVersion.Length);
-        Assert.DoesNotContain("501", result.Data.TokenVersion, StringComparison.Ordinal);
+        Assert.Equal(900, result.Data!.TokenVersion);
         Assert.Equal(["Alfa", "Zeta"], result.Data.Transiciones.Select(value => value.Destino.NombreActividad));
         Assert.Equal("Ruta", result.Data.Transiciones[0].ConnectorSource);
         Assert.Equal("AUTHORIZATION_REQUIRED", Assert.Single(result.Data.Transiciones[0].Requisitos).Codigo);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public async Task ConsultarAsync_InvalidStateId_FailsClosedBeforeConnectorReads(long stateId)
+    {
+        var harness = Harness();
+        Authorize(harness);
+        var task = Task();
+        task.StateId = stateId;
+        harness.Tasks.Setup(value => value.FindSelectedActiveAsync(501, "WF", CancellationToken.None))
+            .ReturnsAsync([task]);
+
+        var result = await harness.Service.ConsultarAsync(501, CancellationToken.None);
+
+        Assert.Equal(WorkflowPreviewServiceStatus.ConfigurationIncomplete, result.Status);
+        Assert.Null(result.Data);
+        harness.Tasks.Verify(value => value.ResolveConnectorSourceAsync(
+            It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+        harness.Connectors.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task ConsultarAsync_TokenIsStableAndChangesExactlyWithStateId()
+    {
+        var harness = Harness();
+        Authorize(harness);
+        var first = Task();
+        first.StateId = 92731;
+        var second = Task();
+        second.StateId = 92732;
+        harness.Tasks.SetupSequence(value => value.FindSelectedActiveAsync(501, "WF", CancellationToken.None))
+            .ReturnsAsync([first])
+            .ReturnsAsync([first])
+            .ReturnsAsync([second]);
+        harness.Tasks.Setup(value => value.ResolveConnectorSourceAsync(501, "RAD", "WF", CancellationToken.None))
+            .ReturnsAsync([new WorkflowPreviewSourceRow { FlowId = 0 }]);
+        harness.Connectors.Setup(value => value.FindRouteAsync(9, 12, 4, "WF", CancellationToken.None))
+            .ReturnsAsync([Route(1, "Destino")]);
+
+        var firstResult = await harness.Service.ConsultarAsync(501, CancellationToken.None);
+        var repeatedResult = await harness.Service.ConsultarAsync(501, CancellationToken.None);
+        var changedResult = await harness.Service.ConsultarAsync(501, CancellationToken.None);
+
+        Assert.Equal(92731, firstResult.Data!.TokenVersion);
+        Assert.Equal(firstResult.Data.TokenVersion, repeatedResult.Data!.TokenVersion);
+        Assert.Equal(92732, changedResult.Data!.TokenVersion);
     }
 
     [Fact]
@@ -156,6 +203,7 @@ public sealed class WorkflowPreviewServiceTests
         Assert.All(results, result => Assert.True(result.IsSuccess));
         Assert.Equal(20, results.Select(result => result.Data!.IdTarea).Distinct().Count());
         Assert.Equal(20, results.Select(result => result.Data!.TokenVersion).Distinct().Count());
+        Assert.All(results, result => Assert.Equal(1000 + result.Data!.IdTarea, result.Data.TokenVersion));
         connectors.Verify(value => value.FindRouteAsync(9, 12, 4, "WF", It.IsAny<CancellationToken>()), Times.Exactly(20));
     }
 

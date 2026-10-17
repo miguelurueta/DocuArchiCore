@@ -13,12 +13,12 @@ Use this template at the start of each Jira ticket (`SCRUM-419`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | pruebas, E2E, documentación y coordinación; depende de Services y Repository | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | cambia `WorkflowTransitionPreviewDto.TokenVersion` de `string` a `long` | pending | planned | pending | todo |
+| MiApp.Services | yes | implementation_required | propaga `StateId` y retira el hash del preview manual; depende de DTOs | pending | planned | pending | todo |
+| MiApp.Repository | yes | implementation_required | corrige la fuente física de `USUARIORESPONSABLE` demostrada por la E2E | pending | planned | pending | todo |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
@@ -27,6 +27,9 @@ Run `opsxj:new SCRUM-419` only in rows with `Impacta? = yes`.
 Only repos marked `implementation_required` should open branch/commit/PR.
 Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
 Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
+
+Orden compatible de integración: `MiApp.DTOs` y `MiApp.Repository` independientes -> `MiApp.Services` después de DTOs -> `DocuArchiCore` después de Services y Repository.
+`DocuArchi.Api` y `MiApp.Models` permanecen de regresión/trazabilidad porque su contrato ya es `Int64` o deriva el esquema del DTO.
 
 ## Typical API Change Pattern
 

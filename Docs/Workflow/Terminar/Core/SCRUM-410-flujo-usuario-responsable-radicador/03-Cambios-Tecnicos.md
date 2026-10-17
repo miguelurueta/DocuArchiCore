@@ -25,3 +25,18 @@
 - En `ExecuteInTransactionAsync(...)`, despues del lock, calcula usuario efectivo sobre `WorkflowLockedActiveTask`.
 - `MatchesLockedTask(...)` compara contra usuario efectivo, ruta, actividad origen, flow id y flow activity.
 
+## Rectificación SCRUM-419
+
+La E2E real posterior demostró que la resolución original de `USUARIORESPONSABLE`
+interpretaba el nombre físico de la columna y podía seleccionar al tercero externo.
+El contrato persistido por legacy y por el escritor moderno es:
+
+```text
+Destinatario_Externo_id_Dest_Ext       -> responsable interno
+Remit_Dest_Interno_id_Remit_Dest_Int  -> tercero externo
+```
+
+`WorkflowVirtualDestinationRepository` debe leer exclusivamente la primera columna y
+resolverla contra `remit_dest_interno.id_Remit_Dest_Int`, sin fallback. Esta
+rectificación no modifica `USUARIORESPONSABLERADICADOR`, contratos HTTP ni transacción.
+

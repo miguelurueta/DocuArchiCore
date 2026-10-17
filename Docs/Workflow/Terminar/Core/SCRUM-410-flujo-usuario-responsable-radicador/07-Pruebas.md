@@ -22,6 +22,14 @@ Tambien se ejecuto un filtro amplio `FullyQualifiedName~Workflow.Terminar`. El c
 - E2E viva mutante con fixture real `USUARIORESPONSABLE`.
 - E2E viva para `USUARIORESPONSABLERADICADOR` si existe fixture.
 
+## Rectificación de evidencia SCRUM-419
+
+La E2E original con `2000466703321` certificó HTTP exitoso y usuario Workflow `153`,
+pero ese usuario provenía del identificador externo `161`, que colisionaba con una fila
+de `remit_dest_interno`. La semántica legacy correcta resolvía el responsable interno
+`136` hacia el usuario Workflow `139`. Por ello, éxito HTTP no basta: las regresiones
+deben comprobar columna física, relación Workflow y usuario sucesor.
+
 ## Inventario E2E
 
 ```powershell

@@ -18,16 +18,17 @@ La UI usa Bearer y permisos existentes. Nunca persiste ni envía usuario, grupo,
 
 ## 4. Contratos por endpoint
 
-El GET no lleva body. El POST envía `tokenVersion`, `policyVersion` y `managedDestinationPreviewToken`; el header `Idempotency-Key` debe conservarse durante reintentos del mismo intento.
+El GET no lleva body. El POST envía `tokenVersion` como JSON number, `policyVersion` y `managedDestinationPreviewToken`; el header `Idempotency-Key` debe conservarse durante reintentos del mismo intento. En modo manual, `tokenVersion` se copia exactamente de `GET /api/workflow/tareas/{idTarea}/transiciones`; en modo gestionado, de la política. Nunca se convierte a string ni se calcula en frontend.
 
 ## 5. Tabla general de campos
 
 | Campo | Origen | Uso |
 |---|---|---|
 | `destinationLabel` | GET | texto seguro visible |
-| `tokenVersion` | GET | copiar al POST |
+| `tokenVersion` | GET, `StateId` activo | copiar como número al POST; controla concurrencia |
 | `policyVersion` | GET | copiar al POST |
 | `previewToken` | GET | copiar al POST; no inspeccionar |
+| `Idempotency-Key` | frontend, una por intención | header estable sólo para reintentos del mismo payload |
 
 ## 6. Relación entre pasos y valores que Frontend debe conservar
 
@@ -35,7 +36,7 @@ Los tres valores del preview y la misma clave idempotente se conservan sólo has
 
 ## 7. Reglas de validación y negocio
 
-No mezclar `connectorId` con `managedDestinationPreviewToken`. La etiqueta no es autoritativa. El backend recalcula todo al confirmar.
+No mezclar `connectorId` con `managedDestinationPreviewToken`. `tokenVersion`, `managedDestinationPreviewToken` e `Idempotency-Key` tienen validaciones independientes. La etiqueta no es autoritativa. El backend recalcula todo al confirmar.
 
 ## 8. Estados UI recomendados
 
