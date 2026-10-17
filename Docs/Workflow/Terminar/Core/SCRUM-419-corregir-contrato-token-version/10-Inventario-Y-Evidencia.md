@@ -57,10 +57,12 @@ Commits de implementación satélite:
 
 | Repo | Commit |
 |---|---|
-| `MiApp.DTOs` | `16c2e85` |
-| `MiApp.Services` | `541dd32` |
-| `MiApp.Repository` | `7762417` |
-| `DocuArchiCore` | Se fija en el commit coordinador y se completa en la evidencia de revisión/publicación |
+| `MiApp.DTOs` | `16c2e8506c1d15d0168021c931d166bab2c4fb5b` |
+| `MiApp.Services` | `541dd327c3cdac1cd0495135e300d04f711e8beb` |
+| `MiApp.Repository` | `7762417ae1bd6cef0ab568e7e130ccbd9ed0ad55` |
+| `DocuArchiCore` | `53b637225a201f631cc7f5292ef3b84186931e68` |
+
+Los identificadores y URL de PR se incorporan automáticamente a `orchestration-state.json` y `sync.md` durante `orchestrate:publish`; no existen antes de la publicación.
 
 ## Verificación ejecutada
 
@@ -145,3 +147,4 @@ Contrato de éxito observado:
 - El proyecto global de pruebas debe realinearse con los contratos actuales de Expedientes antes de poder repetir en un único comando las pruebas unitarias focales incorporadas.
 - La E2E de SCRUM-390 conserva escenarios Ruta/Flujo y ya exige igualdad exacta. El usuario aceptó la E2E controlada SCRUM-419 —contrato real, escritura temporal, rechazo obsoleto y limpieza— como gate real suficiente para este cambio.
 - La corrección no cambia el contrato HTTP del POST ni las ramas de `FilingResponsibleUser`; limita el cambio a la fuente física de `ResponsibleUser`.
+- La revisión arquitectónica está ligada al commit coordinador `53b637225a201f631cc7f5292ef3b84186931e68`. El proyecto global de pruebas conserva un bloqueo de baseline por contratos obsoletos de Expedientes; no es un fallo funcional de SCRUM-419 y no se ocultó con exclusiones.

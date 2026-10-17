@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-10-17T20:41:18Z",
+    "updatedAtUtc":  "2026-10-17T20:41:18Z",
+    "issueKey":  "SCRUM-419",
+    "changeName":  "scrum-419-terminar-tarea-corregir-contrato-token",
+    "commitSha":  "53b637225a201f631cc7f5292ef3b84186931e68",
+    "source":  "swagger-contract-tests-and-real-e2e",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "local-multirepo-builds-and-focused-tests",
+                       "generatedAtUtc":  "2026-10-17T20:41:16Z",
+                       "commitSha":  "53b637225a201f631cc7f5292ef3b84186931e68"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "swagger-contract-tests-and-real-e2e",
+                       "generatedAtUtc":  "2026-10-17T20:41:18Z",
+                       "commitSha":  "53b637225a201f631cc7f5292ef3b84186931e68"
+                   }
+               ]
+}

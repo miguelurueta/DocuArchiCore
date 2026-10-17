@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-419-terminar-tarea-corregir-contrato-token",
+  "issueKey": "SCRUM-419",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-17T20:41:08.1592878Z",
+  "reviewedBy": "Codex",
+  "commitSha": "53b637225a201f631cc7f5292ef3b84186931e68",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Tools/e2e-agent/reports/scrum-419-workflow-token-version-live/summary.json",
+  "reviewedRepositories": {
+    "DocuArchiCore": "53b637225a201f631cc7f5292ef3b84186931e68",
+    "MiApp.DTOs": "16c2e8506c1d15d0168021c931d166bab2c4fb5b",
+    "MiApp.Services": "541dd327c3cdac1cd0495135e300d04f711e8beb",
+    "MiApp.Repository": "7762417ae1bd6cef0ab568e7e130ccbd9ed0ad55",
+    "DocuArchi.Api": "31faa03bd7ab558409b91d19af4c88fcc3bc6ba1",
+    "MiApp.Models": "fe8b3eeced39bd0b6ddacb3e92f821a8e19e18d0"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "blocking": false,
+      "code": "GLOBAL_TEST_PROJECT_BASELINE_MISMATCH",
+      "message": "El proyecto global de pruebas contiene contratos obsoletos de Expedientes ajenos a SCRUM-419 y no compila en el estado actual del workspace.",
+      "mitigation": "Se ejecutaron 28 pruebas focales aisladas del repositorio y preparación, las suites Workflow registradas, builds por repositorio y la E2E real controlada GET→POST con limpieza total. No se excluyeron pruebas en el árbol final."
+    },
+    {
+      "severity": "minor",
+      "blocking": false,
+      "code": "REPOSITORY_VULNERABILITY_WARNINGS_PREEXISTING",
+      "message": "El build de MiApp.Repository conserva dos advertencias de vulnerabilidad de dependencias preexistentes y no introducidas por este cambio."
+    }
+  ],
+  "checks": {
+    "layering": "passed: DTOs define el contrato, Services proyecta StateId, Repository conserva el lock y corrige únicamente la fuente física del responsable; Core coordina pruebas, E2E y documentación",
+    "contracts": "passed: GET publica tokenVersion integer/int64 igual al StateId y POST conserva Int64 estricto, sin alias ni unión string|number",
+    "persistence": "passed: comparación optimista antes y bajo bloqueo; versión obsoleta no escribe; E2E limpia toda persistencia temporal",
+    "dependencyInjection": "passed: no se modificó composición DI",
+    "security": "passed: tokenVersion continúa siendo control de concurrencia y no autorización; propietario y conector autorizado se revalidan",
+    "observability": "passed: respuestas conservan AppResponses, RequestId y códigos tipados; no se exponen credenciales",
+    "tests": "passed: suites focales y contractuales, 28/28 del cambio físico y E2E real controlada 1/1 con GET→POST, obsolescencia y limpieza",
+    "documentation": "passed: documentación canónica SCRUM-390/SCRUM-410/SCRUM-418 y expediente SCRUM-419 actualizados",
+    "fullReconstruct": "not executed: el proyecto global de tests está bloqueado por contratos obsoletos de Expedientes ajenos; builds por repositorio y Core/API aprobaron y el bloqueo quedó separado del resultado funcional",
+    "openSpecStrict": "passed"
+  }
+}
