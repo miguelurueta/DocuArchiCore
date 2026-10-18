@@ -1,4 +1,4 @@
-## MODIFIED Requirements
+## ADDED Requirements
 
 ### Requirement: RQ-01 Trazabilidad y arquitectura
 
