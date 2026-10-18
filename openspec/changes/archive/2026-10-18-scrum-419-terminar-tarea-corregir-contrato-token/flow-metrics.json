@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "08196aedde174b89ad0da954d795ceeb",
+    "issueKey":  "SCRUM-419",
+    "changeName":  "scrum-419-terminar-tarea-corregir-contrato-token",
+    "capturedAtUtc":  "2026-10-18T12:03:20.9398962Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-10-16T23:49:25.9521430Z",
+                                    "completedAtUtc":  "2026-10-18T12:03:20.9398962Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-10-16T23:49:25.9521430Z",
+                                       "completedAtUtc":  "2026-10-18T12:03:20.9398962Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-10-18T12:03:20.9398962Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-10-18T12:03:20.9398962Z",
+                                    "completedAtUtc":  "2026-10-18T12:03:20.9398962Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-10-18T12:03:06.0366978Z",
+                                   "completedAtUtc":  "2026-10-18T12:03:20.9398962Z",
+                                   "durationMs":  14903,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
