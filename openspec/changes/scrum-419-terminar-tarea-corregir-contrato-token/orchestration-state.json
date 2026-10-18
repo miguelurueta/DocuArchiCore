@@ -6,7 +6,7 @@
     "flowRunId":  "08196aedde174b89ad0da954d795ceeb",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-16T23:49:25.9521430Z",
-    "updatedAtUtc":  "2026-10-18T11:26:42.4550328Z",
+    "updatedAtUtc":  "2026-10-18T11:28:00.8422838Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -176,24 +176,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/315",
                                  "number":  315,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "ci_required",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created"
+                                         "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "e207d41b6e6c7e3d8784d876ca56c2549be62d89",
+                                    "mergedAtUtc":  "2026-10-18T11:26:59Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Repository",
