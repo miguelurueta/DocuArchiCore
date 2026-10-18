@@ -19,7 +19,7 @@ Usar el cliente autenticado del entorno. No enviar alias, usuario, grupo, ruta, 
 
 ## Response
 
-Consumir `data.rutaEfectiva`, `data.transiciones`, `data.tokenVersion` opaco y `meta.requestId`.
+Consumir `data.rutaEfectiva`, `data.transiciones`, `data.tokenVersion` numérico y `meta.requestId`.
 
 ## Estados UI
 
@@ -31,18 +31,22 @@ Mostrar `errors[].UserMessage`; conservar `meta.requestId`; no mostrar infraestr
 
 ## Valores Que Frontend Debe Conservar
 
-Durante la interacción: `idTarea`, `tokenVersion` opaco y `requestId`. No persistir alias, IDs internos o configuración.
+Durante la interacción: `idTarea`, `tokenVersion` como número y `requestId`. No persistir alias, IDs internos o configuración.
 
 ## Checklist
 
 - [ ] Enviar sólo `idTarea`.
 - [ ] Aceptar lista vacía como éxito.
-- [ ] No parsear `tokenVersion`.
+- [ ] Conservar `tokenVersion` como número y enviarlo al POST sin transformarlo.
 - [ ] No inferir Final, prioridad o anexo.
 - [ ] Tratar 401/403/404/409 por separado.
 
 El consumidor envía únicamente `idTarea` positivo en la URL y conserva `meta.requestId` para soporte. Una respuesta 200 con colección vacía es válida y debe mostrar que no hay transiciones disponibles; no debe tratarse como error.
 
-El frontend no debe interpretar `connectorSource` como tipo de decisión ni derivar Final, reasignación, prioridad o requisito de anexo. `tokenVersion` es opaco: puede conservarse para correlación de una futura operación, pero no debe parsearse.
+El frontend no debe interpretar `connectorSource` como tipo de decisión ni derivar Final, reasignación, prioridad o requisito de anexo. Debe copiar literalmente `data.tokenVersion` al body del POST junto con `idConector`; no debe convertirlo a string, generar hashes ni tratarlo como autorización.
+
+```json
+{"tokenVersion":92731,"idConector":19}
+```
 
 Ante 401 debe iniciar el flujo de autenticación provisto por el entorno; ante 403 no debe revelar si la tarea pertenece a otra persona; ante 404 debe refrescar la bandeja; ante 409 debe mostrar el `UserMessage` y permitir reportar `requestId`; ante 500 puede reintentar de forma controlada.

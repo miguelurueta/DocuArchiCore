@@ -12,8 +12,24 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
 public sealed class Scrum390DocumentationContractTests
 {
+    private static readonly string DocumentationRoot = Path.Combine(FindCoreRoot(), "Docs", "Workflow", "Terminar", "Core",
+        "SCRUM-390-preview-transiciones-workflow");
     private static readonly string Root = Path.Combine(FindCoreRoot(), "Docs", "Workflow", "Terminar", "Core",
         "SCRUM-390-preview-transiciones-workflow", "Diagramas");
+
+    [Fact]
+    public void ContractDocuments_RequireNumericStateIdTokenAndForbidObsoleteHashSemantics()
+    {
+        var files = new[] { "01-Resumen.md", "03-Funciones.md", "05-Contratos-Api.md", "06-Documento-Tecnico-Frontend.md", "07-Pruebas.md", "09-Riesgos-Y-Compatibilidad.md" };
+        var text = string.Join(Environment.NewLine, files.Select(file => File.ReadAllText(Path.Combine(DocumentationRoot, file))));
+
+        Assert.Contains("TokenVersion: long", text, StringComparison.Ordinal);
+        Assert.Contains("StateId", text, StringComparison.Ordinal);
+        Assert.Contains("JSON number", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("token SHA-256 opaco", text, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("tokenVersion` es opaco", text, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("tokenVersion` opaco", text, StringComparison.OrdinalIgnoreCase);
+    }
 
     [Fact]
     public void RequiredDiagrams_ExistAndHaveSupportedBalancedMermaid()

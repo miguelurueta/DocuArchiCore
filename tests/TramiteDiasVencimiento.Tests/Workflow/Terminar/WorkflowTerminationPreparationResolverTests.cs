@@ -27,6 +27,42 @@ public sealed class WorkflowTerminationPreparationResolverTests
     }
 
     [Fact]
+    public async Task ResolveAsync_AcceptsPreviewStateIdWithoutTransformation()
+    {
+        var task = CreateTask() with { StateId = 92731 };
+        var harness = CreateHarness(task);
+        var command = CreateCommand() with { TokenVersion = 92731 };
+
+        var result = await harness.Resolver.ResolveAsync(command, CancellationToken.None);
+
+        Assert.Equal(WorkflowTerminationPreparationStatus.Ready, result.Status);
+    }
+
+    [Fact]
+    public async Task ResolveAsync_RejectsObsoleteStateIdBeforeConnectorRead()
+    {
+        var harness = CreateHarness(CreateTask() with { StateId = 92732 }, setupDownstream: false);
+
+        var result = await harness.Resolver.ResolveAsync(
+            CreateCommand() with { TokenVersion = 92731 }, CancellationToken.None);
+
+        Assert.Equal(WorkflowTerminationPreparationStatus.TaskNotFoundOrInactive, result.Status);
+        harness.Connectors.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task ResolveAsync_RejectsTaskClosedAfterPreviewBeforeConnectorRead()
+    {
+        var harness = CreateHarness(CreateTask() with { StateId = 92731 }, setupDownstream: false, taskFound: false);
+
+        var result = await harness.Resolver.ResolveAsync(
+            CreateCommand() with { TokenVersion = 92731 }, CancellationToken.None);
+
+        Assert.Equal(WorkflowTerminationPreparationStatus.TaskNotFoundOrInactive, result.Status);
+        harness.Connectors.VerifyNoOtherCalls();
+    }
+
+    [Fact]
     public async Task ResolveAsync_SelectsFourthAuthorizedConnectorAndRejectsUnknownConnector()
     {
         var fourth = CreateConnector();
@@ -103,13 +139,17 @@ public sealed class WorkflowTerminationPreparationResolverTests
         harness.Requirements.VerifyNoOtherCalls();
     }
 
-    [Fact]
-    public async Task ResolveAsync_FlowVirtualDestinationCreatesSuccessorWithResponsibleFlowContext()
+    [Theory]
+    [InlineData(WorkflowNormalDestinationPolicy.ResponsibleUser, WorkflowVirtualDestinationKind.ResponsibleUser)]
+    [InlineData(WorkflowNormalDestinationPolicy.FilingResponsibleUser, WorkflowVirtualDestinationKind.FilingResponsibleUser)]
+    public async Task ResolveAsync_FlowVirtualDestinationCreatesSuccessorWithResponsibleFlowContext(
+        WorkflowNormalDestinationPolicy policy,
+        WorkflowVirtualDestinationKind kind)
     {
         var connector = CreateFlowConnector();
         var harness = CreateHarness(
             CreateTask() with { FlowId = 20, FlowActivityId = 39, FlowWorkflowUserId = 71 },
-            virtualPolicy: WorkflowNormalDestinationPolicy.FilingResponsibleUser,
+            virtualPolicy: policy,
             connector: connector);
 
         var result = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
@@ -123,7 +163,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
         Assert.Equal(91, result.Successor.WorkflowUserId);
         Assert.Null(result.Successor.WorkflowGroupId);
         harness.VirtualDestination.Verify(value => value.ResolveAsync(
-            WorkflowVirtualDestinationKind.FilingResponsibleUser,
+            kind,
             100, 22, "WF", "DA", It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -309,7 +349,8 @@ public sealed class WorkflowTerminationPreparationResolverTests
         ResolvedTransitionConnector? connector = null,
         IReadOnlyList<ResolvedTransitionConnector>? resolvedConnectors = null,
         int finalActivityId = 99,
-        WorkflowFinalActivityResolutionStatus finalResolutionStatus = WorkflowFinalActivityResolutionStatus.Found)
+        WorkflowFinalActivityResolutionStatus finalResolutionStatus = WorkflowFinalActivityResolutionStatus.Found,
+        bool taskFound = true)
     {
         connector ??= CreateConnector();
         var currentUser = new Mock<ICurrentUserService>(MockBehavior.Strict);
@@ -318,7 +359,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
             currentUser.Setup(value => value.GetClaimValue("defaulalias")).Returns("DA");
         var tasks = new Mock<IWorkflowTerminationPreparationTaskRepository>(MockBehavior.Strict);
         tasks.Setup(value => value.FindSelectedActiveAsync(100, "WF", It.IsAny<CancellationToken>()))
-            .ReturnsAsync([task]);
+            .ReturnsAsync(taskFound ? [task] : []);
         var connectors = new Mock<ITransitionConnectorResolver>(MockBehavior.Strict);
         var activityMetadata = new Mock<IWorkflowActivityMetadataRepository>(MockBehavior.Strict);
         var activityPolicy = new Mock<IWorkflowActivityDestinationPolicyResolver>(MockBehavior.Strict);

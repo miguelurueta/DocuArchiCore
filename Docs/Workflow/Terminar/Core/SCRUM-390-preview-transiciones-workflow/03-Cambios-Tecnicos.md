@@ -3,7 +3,7 @@
 | Repo | Ubicacion | Pieza | Funcion/Responsabilidad | Entradas Principales | Salida | Alcance |
 |---|---|---|---|---|---|---|
 | DocuArchi.Api | `Controllers/Workflow/Terminar/WorkflowTransitionPreviewController.cs` | Controller | GET autenticado, Swagger y traducción HTTP | Route + principal + cancelación | `AppResponses<WorkflowTransitionPreviewDto>` | Movido al host público |
-| MiApp.Services | `Service/Workflow/Terminar/ConsultarTransicionesDisponiblesService.cs` | Service | Caso de uso Ruta/Flujo y token opaco | Tarea + contexto confiable | Resultado tipado | Nuevo |
+| MiApp.Services | `Service/Workflow/Terminar/ConsultarTransicionesDisponiblesService.cs` | Service | Caso de uso Ruta/Flujo y versión canónica `StateId` | Tarea + contexto confiable | Resultado tipado | Actualizado por SCRUM-419 |
 | MiApp.Services | `Service/Workflow/Terminar/WorkflowPreviewAuthorizationService.cs` | Service | Claims e identidad persistida | `ICurrentUserService` | Identidad autorizada | Nuevo |
 | MiApp.Repository | `Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs` | Repository | Lecturas estructuradas y allowlist | IDs y alias confiables | Proyecciones internas | Nuevo |
 | MiApp.DTOs | `DTOs/Workflow/Terminar/WorkflowTransitionPreviewDtos.cs` | DTO | Contrato HTTP mínimo | Resultado del caso de uso | JSON | Nuevo |

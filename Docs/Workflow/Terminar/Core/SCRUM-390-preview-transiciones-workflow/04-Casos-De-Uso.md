@@ -7,7 +7,7 @@
 - Flujo: GET → autorización → estado efectivo → `FLUJO_TRABAJO_WF` → conectores Ruta o Flujo → DTO seguro.
 - Alternativas: sin conectores retorna 200 con `transiciones: []`; fuente 0 usa Ruta; fuente positiva usa Flujo.
 - Errores: 400 identificador inválido, 403 contexto/propietario, 404 tarea no activa, 409 configuración ambigua/inválida, 500 fallo inesperado.
-- Resultado: lectura sin efectos y token opaco.
+- Resultado: lectura sin efectos y `tokenVersion` numérico igual al `StateId` activo.
 - Trazabilidad: endpoint `GetAsync`; servicios `ResolveAsync` y `ConsultarAsync`; repositorios `FindSelectedActiveAsync`, `ResolveConnectorSourceAsync`, `FindRouteAsync`/`FindFlowAsync`.
 
 ## CU-02 Rechazar acceso ajeno

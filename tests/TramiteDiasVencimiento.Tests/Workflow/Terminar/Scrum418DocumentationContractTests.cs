@@ -21,6 +21,20 @@ public sealed class Scrum418DocumentationContractTests
     private static readonly NullabilityInfoContext Nullability = new();
 
     [Fact]
+    public void ContractDocuments_SeparateConcurrencyPreviewAndIdempotencyTokens()
+    {
+        var text = string.Join(Environment.NewLine,
+            new[] { "05-Contratos-Api.md", "06-Documento-Tecnico-Frontend.md", "10-Inventario-Tecnico.md" }
+                .Select(file => File.ReadAllText(Path.Combine(DocumentationRoot, file))));
+
+        Assert.Contains("StateId", text, StringComparison.Ordinal);
+        Assert.Contains("JSON number", text, StringComparison.Ordinal);
+        Assert.Contains("managedDestinationPreviewToken", text, StringComparison.Ordinal);
+        Assert.Contains("Idempotency-Key", text, StringComparison.Ordinal);
+        Assert.Contains("no son intercambiables", text, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void Required_documents_and_diagrams_exist_with_supported_mermaid_and_notation()
     {
         var contract = LoadContract();

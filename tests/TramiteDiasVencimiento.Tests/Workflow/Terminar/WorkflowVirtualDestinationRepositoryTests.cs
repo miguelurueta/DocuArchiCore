@@ -32,19 +32,31 @@ public sealed class WorkflowVirtualDestinationRepositoryTests
             captured.Select(value => value.DefaultAlias).ToArray());
         Assert.Contains(captured, value => value.TableName == "DAT_ADIC_TARPQRS");
         Assert.Contains(captured, value => value.TableName == "remit_dest_interno");
+        var responsibleRead = Assert.Single(captured, value =>
+            value.TableName == "ra_plantilla_pqrs"
+            && value.RawSelect?.Contains("ManagementUserId", StringComparison.Ordinal) == true);
+        Assert.Equal(
+            "Destinatario_Externo_id_Dest_Ext AS ManagementUserId",
+            responsibleRead.RawSelect);
+        Assert.DoesNotContain(captured, value =>
+            value.RawSelect?.Contains(
+                "Remit_Dest_Interno_id_Remit_Dest_Int AS ManagementUserId",
+                StringComparison.Ordinal) == true);
         Assert.All(captured, value => Assert.Equal(2, value.Limit));
     }
 
     [Fact]
-    public async Task ResolveAsync_ResponsibleUser_AcceptsUnsignedIntegralRowsFromMysql()
+    public async Task ResolveAsync_ResponsibleUser_UsesInternalResponsibleWhenExternalIdAlsoMatchesWorkflowUser()
     {
         var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
         var captured = new List<QueryOptions>();
         Setup(engine, captured, new WorkflowVirtualRouteConfiguration("TARCONTABILIDADCCV", "RADICADO"));
         Setup(engine, captured, new WorkflowVirtualRadicadoRow("2000466703321"));
         Setup(engine, captured, new WorkflowVirtualRadicacionRegistryRow("RAD_GESTION"));
-        Setup(engine, captured, new WorkflowVirtualManagementUserRow(Convert.ToUInt64(161)));
-        Setup(engine, captured, new WorkflowVirtualUserRelationRow(Convert.ToUInt64(153)));
+        // Real historical collision: external third-party 161 also resolves to Workflow 153,
+        // while the authoritative internal responsible 136 must resolve to Workflow 139.
+        Setup(engine, captured, new WorkflowVirtualManagementUserRow(Convert.ToUInt64(136)));
+        Setup(engine, captured, new WorkflowVirtualUserRelationRow(Convert.ToUInt64(139)));
         Setup(engine, captured, new WorkflowVirtualUserGroupRow(Convert.ToUInt64(65)));
         Setup(engine, captured, new WorkflowVirtualGroupActivityRow(Convert.ToUInt64(130)));
         var repository = new WorkflowVirtualDestinationRepository(
@@ -55,7 +67,14 @@ public sealed class WorkflowVirtualDestinationRepositoryTests
             677, 9, "WF", "DA", CancellationToken.None);
 
         Assert.True(result.IsReady);
-        Assert.Equal((153, 65, 130), (result.WorkflowUserId, result.WorkflowGroupId, result.ActivityId));
+        Assert.Equal((139, 65, 130), (result.WorkflowUserId, result.WorkflowGroupId, result.ActivityId));
+        Assert.Contains(captured, value =>
+            value.RawSelect == "Destinatario_Externo_id_Dest_Ext AS ManagementUserId");
+        var workflowRelation = Assert.Single(captured, value => value.TableName == "remit_dest_interno");
+        Assert.Equal(136, workflowRelation.Filters!["id_Remit_Dest_Int"]);
+        Assert.DoesNotContain(captured, value =>
+            value.TableName == "remit_dest_interno"
+            && Equals(value.Filters!["id_Remit_Dest_Int"], 161));
     }
 
     [Fact]

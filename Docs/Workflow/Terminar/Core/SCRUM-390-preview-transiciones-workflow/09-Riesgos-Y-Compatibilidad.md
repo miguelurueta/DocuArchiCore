@@ -9,8 +9,8 @@ Revertir coordinadamente el controller/DI de `DocuArchi.Api` y la retirada en Co
 - Identidad: se exige una fila única y valores positivos; datos ambiguos producen 409.
 - Tabla dinámica: `DAT_ADIC_TAR{RouteName}` se deriva de metadato persistido y pasa por allowlist de identificador; no proviene del HTTP.
 - Cancelación: `IDapperCrudEngine.GetAllAsync` no recibe token en su firma; el repositorio lo comprueba antes y después de la lectura, por lo que no puede cancelar el comando SQL ya iniciado.
-- Consistencia: son lecturas separadas sin snapshot transaccional; un cambio concurrente puede volver obsoleto el preview. `tokenVersion` permite detectar versión en una operación futura, que no está incluida.
-- Compatibilidad: no se cambia lógica de terminación ni contrato legacy; no se garantiza equivalencia con WebForms/Session.
+- Consistencia: son lecturas separadas sin snapshot transaccional; un cambio concurrente puede volver obsoleto el preview. El POST implementado relee y bloquea la tarea y rechaza cuando `StateId != tokenVersion`, sin escritura parcial.
+- Compatibilidad: SCRUM-419 cambia de forma intencional el response `tokenVersion` de string hexadecimal a JSON number `Int64`. Los consumidores deben desplegarse coordinadamente; no existe unión de tipos ni compatibilidad temporal con hashes.
 
 La corrección de host no modifica las consultas ni reglas ya cubiertas por el E2E live de SCRUM-390. La validación focal de esta corrección comprueba build, Swagger, 401, assembly único, DI y contratos; no se ejecuta contra producción.
 

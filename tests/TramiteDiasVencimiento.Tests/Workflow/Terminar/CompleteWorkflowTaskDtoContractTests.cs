@@ -23,6 +23,16 @@ public sealed class CompleteWorkflowTaskDtoContractTests
     }
 
     [Theory]
+    [InlineData("\"7\"")]
+    [InlineData("\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"")]
+    public void Request_RejectsStringOrHashTokenVersion(string tokenJson)
+    {
+        var json = $$"""{ "tokenVersion": {{tokenJson}}, "idConector": 19 }""";
+
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<CompleteWorkflowTaskRequestDto>(json));
+    }
+
+    [Theory]
     [InlineData("alias")]
     [InlineData("usuario")]
     [InlineData("ruta")]
