@@ -7,6 +7,13 @@
 - Naturaleza: diagnóstico y recomendación; no representa todavía una implementación aprobada.
 - Fecha de análisis: 2026-10-15.
 
+## Exploraciones relacionadas
+
+- [`DIAGNOSTICO-EXPEDIENTE-CREATE-FAILED.md`](./DIAGNOSTICO-EXPEDIENTE-CREATE-FAILED.md):
+  diagnóstico reproducible del error genérico HTTP 500 durante
+  `POST /api/gestion-expedientes`, evidencias verificadas y protocolo para
+  retomar la investigación con payload, usuario y `RequestId`.
+
 ## Problema observado
 
 El endpoint `GET /api/gestion-expedientes/create-model` entrega correctamente los catálogos necesarios para pintar el formulario, pero el objeto `defaults` solo contiene:

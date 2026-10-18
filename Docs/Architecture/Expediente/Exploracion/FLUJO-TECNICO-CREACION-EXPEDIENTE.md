@@ -9,6 +9,13 @@
 - Fecha: 2026-10-15.
 - Naturaleza: diagnóstico del comportamiento actual y señalamiento de ajustes recomendados; no representa implementación aprobada.
 
+## Exploraciones relacionadas
+
+- [`DIAGNOSTICO-EXPEDIENTE-CREATE-FAILED.md`](./DIAGNOSTICO-EXPEDIENTE-CREATE-FAILED.md):
+  rama de diagnóstico del HTTP 500 genérico en la etapa de creación, con
+  puntos de captura por `Stage`, comprobaciones DB/XML y protocolo de
+  reproducción.
+
 ## APIs del flujo principal
 
 ```text
