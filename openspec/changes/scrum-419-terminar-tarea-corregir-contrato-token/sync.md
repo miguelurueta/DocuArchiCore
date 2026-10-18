@@ -16,9 +16,9 @@ Use this template at the start of each Jira ticket (`SCRUM-419`) to decide exact
 | DocuArchiCore | yes | implementation_required | pruebas, E2E, documentación y coordinación; depende de Services y Repository | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | cambia `WorkflowTransitionPreviewDto.TokenVersion` de `string` a `long` | pending | planned | pending | todo |
-| MiApp.Services | yes | implementation_required | propaga `StateId` y retira el hash del preview manual; depende de DTOs | pending | planned | pending | todo |
-| MiApp.Repository | yes | implementation_required | corrige la fuente física de `USUARIORESPONSABLE` demostrada por la E2E | pending | planned | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/196 | pending | in_review |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/315 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/204 | pending | in_review |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
