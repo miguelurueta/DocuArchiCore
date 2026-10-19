@@ -202,6 +202,56 @@ Test-DoctorCase "disallowed backend reference to Web is detected" {
     }
 }
 
+Test-DoctorCase "MSBuild properties imports and conditions resolve project references" {
+    $ws = New-TestWorkspace
+    $previousSatelliteRoot = $env:SatelliteRoot
+    try {
+        $env:SatelliteRoot = $ws.WorkspaceRoot
+        Set-TextFile (Join-Path $ws.RepoRoot "references.props") @'
+<Project><PropertyGroup><SatelliteRoot Condition="'$(SatelliteRoot)' == ''">missing-default</SatelliteRoot></PropertyGroup></Project>
+'@
+        Set-TextFile (Join-Path $ws.RepoRoot "DocuArchiCore.csproj") @'
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="references.props" />
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(SatelliteRoot)\MiApp.DTOs\MiApp.DTOs.csproj" />
+    <ProjectReference Include="$(SatelliteRoot)\DocuArchiCore.Web\DocuArchiCore.Web.csproj" Condition="'false' == 'true'" />
+  </ItemGroup>
+</Project>
+'@
+        $result = Invoke-Doctor -RepoRoot $ws.RepoRoot -WorkspaceRoot $ws.WorkspaceRoot
+        Assert-True ($result.ExitCode -eq 0) "Expected evaluated references to pass: $($result.Output)"
+        Assert-True (@($result.Json.warnings | Where-Object code -eq "unknown_project_reference").Count -eq 0) "Expected reference resolved to catalog."
+    }
+    finally {
+        $env:SatelliteRoot = $previousSatelliteRoot
+        $resolved = [System.IO.Path]::GetFullPath($ws.Root)
+        if (-not $resolved.StartsWith([System.IO.Path]::GetTempPath(), [System.StringComparison]::OrdinalIgnoreCase)) { throw "Unexpected fixture path." }
+        Remove-Item -LiteralPath $resolved -Recurse -Force
+    }
+}
+
+Test-DoctorCase "property based backend reference to Web remains blocked" {
+    $ws = New-TestWorkspace
+    try {
+        Set-TextFile (Join-Path $ws.RepoRoot "DocuArchiCore.csproj") @'
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><ReferenceRoot>..</ReferenceRoot></PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(ReferenceRoot)\DocuArchiCore.Web\DocuArchiCore.Web.csproj" /></ItemGroup>
+</Project>
+'@
+        $result = Invoke-Doctor -RepoRoot $ws.RepoRoot -WorkspaceRoot $ws.WorkspaceRoot
+        Assert-True ($result.ExitCode -ne 0) "Expected forbidden reference to fail."
+        Assert-True (@($result.Json.errors | Where-Object code -eq "backend_reference_to_web").Count -eq 1) "Expected evaluated Web reference detected: $($result.Output)"
+    }
+    finally {
+        $resolved = [System.IO.Path]::GetFullPath($ws.Root)
+        if (-not $resolved.StartsWith([System.IO.Path]::GetTempPath(), [System.StringComparison]::OrdinalIgnoreCase)) { throw "Unexpected fixture path." }
+        Remove-Item -LiteralPath $resolved -Recurse -Force
+    }
+}
+
 Test-DoctorCase "secret marker is reported without value" {
     $ws = New-TestWorkspace
     try {

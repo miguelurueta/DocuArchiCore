@@ -146,7 +146,6 @@ public sealed class ExpedienteEditCycleContextTests
         NumeroFolios: 0,
         NombreResponsable: null,
         IdentificacionResponsable: null,
-        IdResponsable: 77,
         IdUnidadConservacion: null,
         FechaRetencionGestion: null,
         FechaRetencionCentral: null,

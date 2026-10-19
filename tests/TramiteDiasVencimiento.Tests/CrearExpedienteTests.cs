@@ -115,6 +115,7 @@ public sealed class CrearExpedienteTests
             Mock.Of<IExpedienteCreateModelService>(),
             Mock.Of<IExpedienteCatalogService>(),
             useCase.Object,
+            Mock.Of<IExpedienteService>(),
             Mock.Of<IExpedienteEditModelService>(),
             Mock.Of<IEditarExpedienteUseCase>())
         {
@@ -141,6 +142,7 @@ public sealed class CrearExpedienteTests
             Mock.Of<IExpedienteCreateModelService>(),
             Mock.Of<IExpedienteCatalogService>(),
             useCase.Object,
+            Mock.Of<IExpedienteService>(),
             Mock.Of<IExpedienteEditModelService>(),
             Mock.Of<IEditarExpedienteUseCase>())
         { ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() } };
@@ -217,7 +219,7 @@ public sealed class CrearExpedienteTests
         try
         {
             var lookup = new ExpedienteCreateLookup("SERIE", 0, "COMPUESTA", null,
-                "ORG", "AREA", null, "GESTION", "CONTRATOS", null, null, null,
+                "ORG", "AREA", null, "GESTION", "CONTRATOS", null,
                 1, root, "USUARIO", "EMPRESA");
             var result = new ExpedienteWriteResult(123, 9, "26-1-1-9", "2600000009", 1, root);
             var sut = new ExpedienteIndiceXmlInitializer();
@@ -240,10 +242,10 @@ public sealed class CrearExpedienteTests
 
     private static ExpedienteWriteCommand BuildWriteCommand() => new(
         141, 2, "LUZ.AGUILERA", "127.0.0.1", "Expediente", "Alias", 6, 1, 3,
-        4, null, 1, 46, 1, null, new DateTime(2026, 9, 18), null, 1, 141, 3,
+        4, null, 1, 46, 1, null, new DateTime(2026, 9, 18), null, 1, "RESPONSABLE", "123", 3,
         new DateTime(2027, 9, 18), new DateTime(2037, 9, 18),
         new ExpedienteCreateLookup("TIPO", 1, "UNIDAD", "CAJA", "ORG", "AREA", null,
-            "GESTION", "SERIE", null, "RESPONSABLE", "123", 1, "C:\\expedientes", "AUTOR", "EMPRESA"));
+            "GESTION", "SERIE", null, 1, "C:\\expedientes", "AUTOR", "EMPRESA"));
 
     private sealed class ExpedienteFakeCrudEngine(int sequence) : IDapperCrudEngine
     {

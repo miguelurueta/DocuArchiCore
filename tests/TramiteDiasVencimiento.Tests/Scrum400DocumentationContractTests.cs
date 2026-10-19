@@ -4,7 +4,6 @@ using System.Text.RegularExpressions;
 using DocuArchi.Api.Controllers.GestorDocumental.Archivo;
 using DocuArchi.Api.Controllers.GestorDocumental.EstructuraOrganica;
 using DocuArchi.Api.Controllers.GestorDocumental.Expedientes;
-using DocuArchi.Api.Controllers.Usuarios;
 using MiApp.DTOs.DTOs.GestorDocumental.Expedientes;
 using MiApp.Repository.Repositorio.GestorDocumental.Expedientes;
 using MiApp.Services.Service.GestorDocumental.Expedientes;
@@ -117,8 +116,13 @@ public sealed class Scrum400DocumentationContractTests
             ("Unidades", "unidades-conservacion", Type.EmptyTypes), ("TiposUnidad", "tipos-unidad-documental", Type.EmptyTypes));
         AssertController(typeof(EstructuraOrganicaController), "api/estructura-organica",
             ("Organigramas", "organigramas", Type.EmptyTypes), ("Areas", "areas", [typeof(int)]));
-        AssertController(typeof(ResponsablesGestionController), "api/usuarios/responsables",
-            ("Search", "search", [typeof(string), typeof(int)]));
+        // SCRUM-424 replaced the user directory endpoint with expediente-field autocomplete.
+        var autocomplete = typeof(GestionExpedientesCreateModelController).GetMethod("Autocomplete",
+            [typeof(ExpedienteAutocompleteRequestDto)]);
+        Assert.NotNull(autocomplete);
+        Assert.Equal("campos/autocomplete", autocomplete.GetCustomAttribute<HttpPostAttribute>()?.Template);
+        Assert.Null(typeof(GestionExpedientesCreateModelController).Assembly.GetType(
+            "DocuArchi.Api.Controllers.Usuarios.ResponsablesGestionController"));
     }
 
     private static void AssertController(Type controller, string route, params (string Method, string Template, Type[] Parameters)[] endpoints)
