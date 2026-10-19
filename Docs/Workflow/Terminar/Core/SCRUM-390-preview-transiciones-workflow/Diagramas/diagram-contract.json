@@ -1,21 +1,124 @@
-{
-  "schemaVersion": 1,
-  "notation": { "code": "[CODE]", "external": "[EXTERNAL]", "concept": "[CONCEPT]" },
-  "requiredDiagrams": [
-    { "file": "01-Casos-De-Uso.md", "kind": "flowchart" },
-    { "file": "02-Secuencia.md", "kind": "sequenceDiagram" },
-    { "file": "03-Estados.md", "kind": "stateDiagram-v2" },
-    { "file": "04-Clases.md", "kind": "classDiagram" }
-  ],
-  "externalSymbols": ["UsuarioWorkflow", "WorkflowDatabase"],
-  "conceptualSymbols": ["PreviewSoloLectura", "AuthenticationMiddleware"],
-  "codeSymbols": [
-    { "diagram": "02-Secuencia.md", "type": "DocuArchi.Api.Controllers.Workflow.Terminar.WorkflowTransitionPreviewController", "method": "GetAsync", "parameters": ["long", "CancellationToken"], "return": "Task<ActionResult<AppResponses<WorkflowTransitionPreviewDto>>>" },
-    { "diagram": "02-Secuencia.md", "type": "MiApp.Services.Service.Workflow.Terminar.ConsultarTransicionesDisponiblesService", "method": "ConsultarAsync", "parameters": ["long", "CancellationToken"], "return": "Task<WorkflowPreviewServiceResult>" },
-    { "diagram": "02-Secuencia.md", "type": "MiApp.Services.Service.Workflow.Terminar.WorkflowPreviewAuthorizationService", "method": "ResolveAsync", "parameters": ["CancellationToken"], "return": "Task<WorkflowPreviewAuthorizationResult>" },
-    { "diagram": "02-Secuencia.md", "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTaskPreviewRepository", "method": "FindSelectedActiveAsync", "parameters": ["long", "string", "CancellationToken"], "return": "Task<IReadOnlyList<WorkflowPreviewTaskRow>>" },
-    { "diagram": "02-Secuencia.md", "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTaskPreviewRepository", "method": "ResolveConnectorSourceAsync", "parameters": ["long", "string", "string", "CancellationToken"], "return": "Task<IReadOnlyList<WorkflowPreviewSourceRow>>" },
-    { "diagram": "02-Secuencia.md", "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowConnectorPreviewRepository", "method": "FindRouteAsync", "parameters": ["int", "int", "int", "string", "CancellationToken"], "return": "Task<IReadOnlyList<WorkflowPreviewRouteConnectorRow>>" },
-    { "diagram": "02-Secuencia.md", "type": "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowConnectorPreviewRepository", "method": "FindFlowAsync", "parameters": ["int", "int", "int", "string", "CancellationToken"], "return": "Task<IReadOnlyList<WorkflowPreviewFlowConnectorRow>>" }
-  ]
+﻿{
+    "schemaVersion":  1,
+    "notation":  {
+                     "code":  "[CODE]",
+                     "external":  "[EXTERNAL]",
+                     "concept":  "[CONCEPT]"
+                 },
+    "requiredDiagrams":  [
+                             {
+                                 "file":  "01-Casos-De-Uso.md",
+                                 "kind":  "flowchart"
+                             },
+                             {
+                                 "file":  "02-Secuencia.md",
+                                 "kind":  "sequenceDiagram"
+                             },
+                             {
+                                 "file":  "03-Estados.md",
+                                 "kind":  "stateDiagram-v2"
+                             },
+                             {
+                                 "file":  "04-Clases.md",
+                                 "kind":  "classDiagram"
+                             }
+                         ],
+    "externalSymbols":  [
+                            "UsuarioWorkflow",
+                            "WorkflowDatabase"
+                        ],
+    "conceptualSymbols":  [
+                              "PreviewSoloLectura",
+                              "AuthenticationMiddleware"
+                          ],
+    "codeSymbols":  [
+                        {
+                            "diagram":  "02-Secuencia.md",
+                            "type":  "DocuArchi.Api.Controllers.Workflow.Terminar.WorkflowTransitionPreviewController",
+                            "method":  "GetAsync",
+                            "parameters":  [
+                                               "long",
+                                               "CancellationToken"
+                                           ],
+                            "return":  "Task\u003cActionResult\u003cAppResponses\u003cWorkflowTransitionPreviewDto\u003e\u003e\u003e"
+                        },
+                        {
+                            "diagram":  "02-Secuencia.md",
+                            "type":  "MiApp.Services.Service.Workflow.Terminar.ConsultarTransicionesDisponiblesService",
+                            "method":  "ConsultarAsync",
+                            "parameters":  [
+                                               "long",
+                                               "CancellationToken"
+                                           ],
+                            "return":  "Task\u003cWorkflowPreviewServiceResult\u003e"
+                        },
+                        {
+                            "diagram":  "02-Secuencia.md",
+                            "type":  "MiApp.Services.Service.Workflow.Terminar.WorkflowPreviewAuthorizationService",
+                            "method":  "ResolveAsync",
+                            "parameters":  [
+                                               "CancellationToken"
+                                           ],
+                            "return":  "Task\u003cWorkflowPreviewAuthorizationResult\u003e"
+                        },
+                        {
+                            "diagram":  "02-Secuencia.md",
+                            "type":  "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTaskPreviewRepository",
+                            "method":  "FindSelectedActiveAsync",
+                            "parameters":  [
+                                               "long",
+                                               "string",
+                                               "CancellationToken"
+                                           ],
+                            "return":  "Task\u003cIReadOnlyList\u003cWorkflowPreviewTaskRow\u003e\u003e"
+                        },
+                        {
+                            "diagram":  "02-Secuencia.md",
+                            "type":  "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTaskPreviewRepository",
+                            "method":  "ResolveConnectorSourceAsync",
+                            "parameters":  [
+                                               "long",
+                                               "string",
+                                               "string",
+                                               "CancellationToken"
+                                           ],
+                            "return":  "Task\u003cIReadOnlyList\u003cWorkflowPreviewSourceRow\u003e\u003e"
+                        },
+                        {
+                            "diagram":  "02-Secuencia.md",
+                            "type":  "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowConnectorPreviewRepository",
+                            "method":  "FindRouteAsync",
+                            "parameters":  [
+                                               "int",
+                                               "int",
+                                               "int",
+                                               "string",
+                                               "CancellationToken"
+                                           ],
+                            "return":  "Task\u003cIReadOnlyList\u003cWorkflowPreviewRouteConnectorRow\u003e\u003e"
+                        },
+                        {
+                            "diagram":  "02-Secuencia.md",
+                            "type":  "MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowConnectorPreviewRepository",
+                            "method":  "FindFlowAsync",
+                            "parameters":  [
+                                               "int",
+                                               "int",
+                                               "int",
+                                               "string",
+                                               "CancellationToken"
+                                           ],
+                            "return":  "Task\u003cIReadOnlyList\u003cWorkflowPreviewFlowConnectorRow\u003e\u003e"
+                        },
+                        {
+                            "diagram":  "02-Secuencia.md",
+                            "type":  "MiApp.Services.Service.Workflow.Terminar.TransitionConnectorResolver",
+                            "method":  "ResolveSelectionAsync",
+                            "parameters":  [
+                                               "TransitionResolutionContext",
+                                               "CancellationToken"
+                                           ],
+                            "return":  "Task\u003cTransitionConnectorSelectionResult\u003e"
+                        }
+                    ]
 }

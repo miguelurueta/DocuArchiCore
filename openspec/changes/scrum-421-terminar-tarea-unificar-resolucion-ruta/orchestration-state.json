@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-421",
     "changeName":  "scrum-421-terminar-tarea-unificar-resolucion-ruta",
@@ -6,17 +6,17 @@
     "flowRunId":  "730973145d864f03ba6f41edb89e7770",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-18T21:52:20.6312404Z",
-    "updatedAtUtc":  "2026-10-18T21:52:20.6312404Z",
+    "updatedAtUtc":  "2026-10-19T14:26:57.3502035Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
                       "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "reason":  "DI modular existente y controladores compatibles; pruebas de resolución y HTTP aprobadas. Sin cambios SCRUM-421 en API.",
                       "dependsOn":  [
 
                                     ],
-                      "branch":  "scrum-421-terminar-tarea-unificar-resolucion-ruta",
+                      "branch":  "",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
@@ -43,9 +43,11 @@
                       "name":  "DocuArchiCore",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "Implementacion SCRUM-421 conforme a PR Composition Strategy",
                       "dependsOn":  [
-
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-421-terminar-tarea-unificar-resolucion-ruta",
                       "pr":  {
@@ -54,7 +56,7 @@
                                  "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -166,10 +168,11 @@
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "Implementacion SCRUM-421 conforme a PR Composition Strategy",
                       "dependsOn":  [
-
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-421-terminar-tarea-unificar-resolucion-ruta",
                       "pr":  {
@@ -178,7 +181,7 @@
                                  "state":  "not_required"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -192,15 +195,15 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "Implementacion SCRUM-421 conforme a PR Composition Strategy",
                       "dependsOn":  [
-
+                                        "MiApp.Models"
                                     ],
                       "branch":  "scrum-421-terminar-tarea-unificar-resolucion-ruta",
                       "pr":  {
@@ -209,7 +212,7 @@
                                  "state":  "not_required"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -223,13 +226,13 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Models",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "Implementacion SCRUM-421 conforme a PR Composition Strategy",
                       "dependsOn":  [
 
                                     ],
@@ -240,7 +243,7 @@
                                  "state":  "not_required"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -254,7 +257,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   }
               ],
     "dependencyResolution":  {

@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-16 05:33:28 -05:00
+- Generated: 2026-10-19 09:35:01 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-423-correccion-edicion-expediente
-- Last commit: 21cf20f | 2026-10-14
+- Branch: main
+- Last commit: 31faa03 | 2026-10-16
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-424-expediente-correcion-default-dependencia
-- Last commit: 718d3c75 | 2026-10-16
+- Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
+- Last commit: 5bd34358 | 2026-10-18
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -128,8 +128,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-423-correccion-edicion-expediente
-- Last commit: 828a664 | 2026-10-12
+- Branch: scrum-419-terminar-tarea-corregir-contrato-token
+- Last commit: 16c2e85 | 2026-10-17
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -142,8 +142,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: hygiene/clean-main-20261011
-- Last commit: 30e1039 | 2026-10-08
+- Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
+- Last commit: a093b33 | 2026-10-19
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -155,8 +155,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-420-terminar-tarea-correcion-limite
-- Last commit: b2c64e2 | 2026-10-15
+- Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
+- Last commit: bc91825 | 2026-10-19
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -169,8 +169,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-423-correccion-edicion-expediente
-- Last commit: 8cc7b94 | 2026-10-12
+- Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
+- Last commit: b3f0624 | 2026-10-19
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
@@ -233,10 +233,10 @@
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\MiApp.Repository.csproj:20: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\MiApp.Repository.csproj:21: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\tests\MiApp.Repository.Tests\MiApp.Repository.Tests.csproj:21: <ProjectReference Include="..\..\MiApp.Repository.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:32: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:33: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:34: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:35: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:36: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:37: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:38: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:39: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\tests\MiApp.Services.Tests\MiApp.Services.Tests.csproj:17: <ProjectReference Include="..\..\MiApp.Services.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services.scrum126-clean\MiApp.Services.csproj:32: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services.scrum126-clean\MiApp.Services.csproj:33: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />

@@ -60,7 +60,7 @@ public sealed class WorkflowPreviewRepositoryTests
     public async Task FindRouteAsync_ConstrainsGroupActivityRouteAndDestinationRoute()
     {
         QueryOptions? captured = null;
-        var engine = Engine<WorkflowPreviewRouteConnectorRow>(option => captured = option);
+        var engine = Engine<RouteTransitionConnectorRecord>(option => captured = option);
         var repository = new WorkflowConnectorPreviewRepository(engine.Object, new MySqlWorkflowDatabaseDialect());
 
         await repository.FindRouteAsync(9, 12, 4, "WF", CancellationToken.None);
@@ -76,7 +76,7 @@ public sealed class WorkflowPreviewRepositoryTests
     public async Task FindFlowAsync_ConstrainsWorkflowSourceActivityAndSourceUser()
     {
         QueryOptions? captured = null;
-        var engine = Engine<WorkflowPreviewFlowConnectorRow>(option => captured = option);
+        var engine = Engine<FlowTransitionConnectorRecord>(option => captured = option);
         var repository = new WorkflowConnectorPreviewRepository(engine.Object, new MySqlWorkflowDatabaseDialect());
 
         await repository.FindFlowAsync(33, 44, 71, "WF", CancellationToken.None);

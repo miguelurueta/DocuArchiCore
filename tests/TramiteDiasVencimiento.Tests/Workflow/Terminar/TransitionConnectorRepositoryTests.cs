@@ -17,15 +17,16 @@ public sealed class TransitionConnectorRepositoryTests
             engine.Object,
             new MySqlWorkflowDatabaseDialect());
 
-        await repository.GetRouteConnectorsAsync(22, 33, "WF", CancellationToken.None);
+        await repository.GetRouteConnectorsAsync(22, 33, 4, "WF", CancellationToken.None);
 
         Assert.NotNull(captured);
         Assert.Equal("WF", captured.DefaultAlias);
-        Assert.Equal(22, captured.Filters["id_Ruta"]);
-        Assert.Equal(33, captured.Filters["Listado_Actividades_Workflow_Id_Actividad"]);
+        Assert.Equal(22, captured.RawParameters["RouteId"]);
+        Assert.Equal(33, captured.RawParameters["SourceActivityId"]);
         Assert.Null(captured.Limit);
-        Assert.Empty(captured.RawConditions);
-        Assert.Empty(captured.RawParameters);
+        Assert.Contains("AND origen.ID_GRUPO = @WorkflowGroupId", captured.RawConditions);
+        Assert.Contains("AND destino.RUTAS_WORKFLOW_ID_RUTA = @RouteId", captured.RawConditions);
+        Assert.Equal(4, captured.RawParameters["WorkflowGroupId"]);
         engine.VerifyAll();
     }
 
@@ -42,8 +43,8 @@ public sealed class TransitionConnectorRepositoryTests
 
         Assert.NotNull(captured);
         Assert.Equal("WF", captured.DefaultAlias);
-        Assert.Equal(20, captured.Filters["wf_flujos_trabajo_ID_WF_FLUJOS_TRABAJO"]);
-        Assert.Equal(39, captured.Filters["IDENT_ACTIVIDAD_FLUJO_TRAB_FUENTE"]);
+        Assert.Equal(20, captured.RawParameters["WorkflowId"]);
+        Assert.Equal(39, captured.RawParameters["SourceFlowActivityId"]);
         Assert.Contains(captured.RawConditions,
             value => value.Contains("@WorkflowUserId", StringComparison.Ordinal)
                 && !value.Contains("71", StringComparison.Ordinal));

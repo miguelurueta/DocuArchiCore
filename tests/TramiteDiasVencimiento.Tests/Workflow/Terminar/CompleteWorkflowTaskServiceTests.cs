@@ -21,6 +21,27 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
 public sealed class CompleteWorkflowTaskServiceTests
 {
+    [Theory]
+    [InlineData(WorkflowTerminationPreparationStatus.ConcurrencyConflict, CompleteWorkflowTaskServiceStatus.ConcurrencyConflict)]
+    [InlineData(WorkflowTerminationPreparationStatus.ConfigurationIncomplete, CompleteWorkflowTaskServiceStatus.ConfigurationIncomplete)]
+    [InlineData(WorkflowTerminationPreparationStatus.ConnectorUnavailable, CompleteWorkflowTaskServiceStatus.ConnectorUnavailable)]
+    [InlineData(WorkflowTerminationPreparationStatus.AccessDenied, CompleteWorkflowTaskServiceStatus.AccessDenied)]
+    [InlineData(WorkflowTerminationPreparationStatus.UnexpectedFailure, CompleteWorkflowTaskServiceStatus.UnexpectedFailure)]
+    public async Task CanonicalPreparationFailurePropagatesWithoutTransitionWrites(
+        WorkflowTerminationPreparationStatus preparationStatus, CompleteWorkflowTaskServiceStatus expected)
+    {
+        var harness = CreateReadyHarness(status: preparationStatus);
+        var result = await harness.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
+        Assert.Equal(expected, result.Status);
+        harness.Tasks.VerifyNoOtherCalls();
+        harness.Successor.VerifyNoOtherCalls();
+        harness.Radicacion.VerifyNoOtherCalls();
+        harness.Audit.VerifyNoOtherCalls();
+        harness.Outbox.VerifyNoOtherCalls();
+        harness.Connectors.VerifyNoOtherCalls();
+        harness.Session.Verify(value => value.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
     [Fact]
     public async Task CompleteAsync_DryRunFromControllerToEmailBoundary_BuildsRequestAfterCommitWithoutSending()
     {

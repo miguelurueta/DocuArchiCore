@@ -104,9 +104,9 @@ public sealed class WorkflowPreviewServiceTests
         var second = Task();
         second.StateId = 92732;
         harness.Tasks.SetupSequence(value => value.FindSelectedActiveAsync(501, "WF", CancellationToken.None))
-            .ReturnsAsync([first])
-            .ReturnsAsync([first])
-            .ReturnsAsync([second]);
+            .ReturnsAsync([first]).ReturnsAsync([first])
+            .ReturnsAsync([first]).ReturnsAsync([first])
+            .ReturnsAsync([second]).ReturnsAsync([second]);
         harness.Tasks.Setup(value => value.ResolveConnectorSourceAsync(501, "RAD", "WF", CancellationToken.None))
             .ReturnsAsync([new WorkflowPreviewSourceRow { FlowId = 0 }]);
         harness.Connectors.Setup(value => value.FindRouteAsync(9, 12, 4, "WF", CancellationToken.None))
@@ -194,7 +194,7 @@ public sealed class WorkflowPreviewServiceTests
             .ReturnsAsync([Route(1, "Destino")]);
         var mapper = new MapperConfiguration(options => options.AddProfile<AutoMapperProfile>(), NullLoggerFactory.Instance).CreateMapper();
         var service = new ConsultarTransicionesDisponiblesService(
-            authorization.Object, tasks.Object, connectors.Object, mapper,
+            authorization.Object, tasks.Object, PreviewCanonicalFixture.Create(authorization.Object, tasks.Object, connectors.Object), mapper,
             NullLogger<ConsultarTransicionesDisponiblesService>.Instance);
 
         var results = await System.Threading.Tasks.Task.WhenAll(Enumerable.Range(1, 20)
@@ -211,13 +211,15 @@ public sealed class WorkflowPreviewServiceTests
     {
         var authorization = new Mock<IWorkflowPreviewAuthorizationService>(MockBehavior.Strict);
         var tasks = new Mock<IWorkflowTaskPreviewRepository>(MockBehavior.Strict);
+        tasks.Setup(x => x.FindFlowActivityAsync(88, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new[] { new WorkflowFlowActivityRow { FlowActivityId = 88, FlowId = 33, ActivityId = 12 } });
         var connectors = new Mock<IWorkflowConnectorPreviewRepository>(MockBehavior.Strict);
         var mapper = new MapperConfiguration(
             options => options.AddProfile<AutoMapperProfile>(),
             NullLoggerFactory.Instance).CreateMapper();
         return new(authorization, tasks, connectors,
             new ConsultarTransicionesDisponiblesService(
-                authorization.Object, tasks.Object, connectors.Object, mapper,
+                authorization.Object, tasks.Object, PreviewCanonicalFixture.Create(authorization.Object, tasks.Object, connectors.Object), mapper,
                 NullLogger<ConsultarTransicionesDisponiblesService>.Instance));
     }
 
@@ -236,6 +238,7 @@ public sealed class WorkflowPreviewServiceTests
         ActivityId = 12,
         ActivityName = "Revisar",
         WorkflowUserId = owner,
+        FlowId = flowActivityId > 0 ? 33 : 0,
         FlowActivityId = flowActivityId
     };
 

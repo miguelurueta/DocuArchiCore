@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-421`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | traceability_only | DI y controladores existentes verificados; sin diff SCRUM-421 | not_required | n/a | not_required | tracked |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | Implementacion SCRUM-421 conforme al diseño | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | Implementacion SCRUM-421 conforme al diseño | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | Implementacion SCRUM-421 conforme al diseño | pending | n/a | pending | todo |
 
 ## Operating Rule
 
@@ -45,3 +45,7 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Composición acordada de SCRUM-421
+
+Orden: MiApp.Models → MiApp.Repository → MiApp.Services → DocuArchiCore (#705). Tres satélites requieren implementación; API y DTOs conservan trazabilidad sin PR vacío y Web no cambia. Publicación y verificaciones continúan pendientes. No se altera dependencyResolution de Prompts previos ni se inventan SHA/PR publicados. El plan detallado y los gates están en design.md; orchestration-state.json refleja las dependencias internas y modos de validación.

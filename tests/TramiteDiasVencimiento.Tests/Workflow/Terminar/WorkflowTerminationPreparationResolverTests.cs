@@ -46,7 +46,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
         var result = await harness.Resolver.ResolveAsync(
             CreateCommand() with { TokenVersion = 92731 }, CancellationToken.None);
 
-        Assert.Equal(WorkflowTerminationPreparationStatus.TaskNotFoundOrInactive, result.Status);
+        Assert.Equal(WorkflowTerminationPreparationStatus.ConcurrencyConflict, result.Status);
         harness.Connectors.VerifyNoOtherCalls();
     }
 
@@ -80,7 +80,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
 
         Assert.Equal(WorkflowTerminationPreparationStatus.Ready, selected.Status);
         Assert.Equal(44, selected.Successor!.ActivityId);
-        Assert.Equal(WorkflowTerminationPreparationStatus.PreparationUnavailable, unknown.Status);
+        Assert.Equal(WorkflowTerminationPreparationStatus.ConnectorUnavailable, unknown.Status);
     }
 
     [Fact]
@@ -312,7 +312,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
                 new TrustedRadicacionStateTransition(801, 100, 0, 2)));
         var resolver = new WorkflowTerminationPreparationResolver(
             currentUser.Object, tasks.Object, connectors.Object, activityMetadata.Object,
-            activityPolicy.Object, destination.Object, virtualDestination.Object, requirements.Object,
+            activityPolicy.Object, destination.Object, virtualDestination.Object, requirements.Object, ManualAuthorization(),
             managed.Object, tokens.Object, radicacion.Object);
         var command = new CompleteWorkflowTaskCommand(
             100, 71, 9, null, "1.0", "protected-preview",
@@ -368,8 +368,8 @@ public sealed class WorkflowTerminationPreparationResolverTests
         var requirements = new Mock<IWorkflowDocumentRequirementEvaluator>(MockBehavior.Strict);
         if (setupDownstream)
         {
-            connectors.Setup(value => value.ResolveAsync(It.IsAny<TransitionResolutionContext>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync(resolvedConnectors ?? [connector]);
+            connectors.Setup(value => value.ResolveSelectionAsync(It.IsAny<TransitionResolutionContext>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new TransitionConnectorSelectionResult(TransitionConnectorSelectionStatus.Success, connector.Source, resolvedConnectors ?? [connector]));
             WorkflowFinalActivityResolution finalResolution = finalResolutionStatus switch
             {
                 WorkflowFinalActivityResolutionStatus.Found => new(
@@ -386,7 +386,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
                 return new Harness(
                     new WorkflowTerminationPreparationResolver(
                         currentUser.Object, tasks.Object, connectors.Object, activityMetadata.Object,
-                        activityPolicy.Object, destination.Object, virtualDestination.Object, requirements.Object),
+                        activityPolicy.Object, destination.Object, virtualDestination.Object, requirements.Object, ManualAuthorization()),
                     connectors,
                     virtualDestination,
                     destination,
@@ -425,7 +425,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
         return new Harness(
             new WorkflowTerminationPreparationResolver(
                 currentUser.Object, tasks.Object, connectors.Object, activityMetadata.Object, activityPolicy.Object,
-                destination.Object, virtualDestination.Object, requirements.Object),
+                destination.Object, virtualDestination.Object, requirements.Object, ManualAuthorization()),
             connectors,
             virtualDestination,
             destination,
@@ -440,6 +440,14 @@ public sealed class WorkflowTerminationPreparationResolverTests
         new WorkflowIdempotencyKey(100, 71, WorkflowTransitionOperation.Normal, "key"),
         new WorkflowPayloadHash(new string('A', 64)));
 
+    private static IWorkflowPreviewAuthorizationService ManualAuthorization()
+    {
+        var authorization = new Mock<IWorkflowPreviewAuthorizationService>();
+        authorization.Setup(x => x.ResolveAsync(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowPreviewAuthorizationResult(WorkflowPreviewAuthorizationStatus.Authorized,
+                new WorkflowPreviewIdentity(71, 71, 4, 22, "WF")));
+        return authorization.Object;
+    }
     private static ResolvedTransitionConnector CreateConnector(
         bool emailNotificationEnabled = false) => new(
         7, 33, 44, null, null, null, null, 0, ConnectorSource.Ruta, true,
