@@ -279,12 +279,14 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Models | implementation | repo_build | none | Conservar constructores existentes; propiedades init y resultado tipado |
+| 1 | MiApp.Models | bridge | repo_build | none | Introducir el resultado tipado compartido y metadata que conectan preview y ejecución; conservar constructores de conectores |
 | 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | Nuevo grupo obligatorio en lectura Ruta; integrar junto con Services, sin migración de datos |
-| 3 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.Repository | Adaptador ResolveAsync y pruebas de consumidores; no desplegar antes de composición API |
+| 3 | MiApp.Services | cleanup | repo_build | MiApp.Models, MiApp.Repository | Retirar la política duplicada del preview/preparación, conservar ResolveAsync como adaptador y verificar consumidores |
 | 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services | Cero tareas bloqueantes; publicar mediante orquestador |
 
 Este orden define dependencias de integración, no autorización de despliegues parciales. Los contratos internos añaden grupo obligatorio en Repository y dependencias en Services; por ello se declara secuencia con cambio de contratos, sin afirmar compatibilidad de binarios intermedios. No desplegar hasta la integración completa. Models, Repository y Services contienen implementación; Core coordina e integra. API y DTOs permanecen solo en trazabilidad: DI y controladores actuales ya son compatibles y fueron verificados. La decisión final de 3.5 conserva HTTP y excluye cambios de frontend.
+
+Las fases `bridge` y `cleanup` identifican cambios reales: Models introduce el contrato común sin eliminar los constructores de conectores, y Services retira las decisiones y normalización paralelas cuando ambos consumidores adoptan ese contrato. No se crean PR vacíos para satisfacer el gate. La compatibilidad HTTP permanece; no se promete ejecución de combinaciones intermedias de versiones internas.
 
 ### Evidencia y acuerdo final de 3.5
 
