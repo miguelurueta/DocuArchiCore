@@ -256,7 +256,7 @@ Decisión 3.5 cerrada: conservar tokenVersion numérico e idConector. No agregar
 
 ## PR Composition Strategy
 
-Strategy: multi_repo_compatible_sequence
+Strategy: multi_repo_breaking_sequence
 
 Topology template: none
 
@@ -280,12 +280,11 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.Models | implementation | repo_build | none | Conservar constructores existentes; propiedades init y resultado tipado |
-| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | Conservar firmas usadas durante la transición; sin migración de datos |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | Nuevo grupo obligatorio en lectura Ruta; integrar junto con Services, sin migración de datos |
 | 3 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.Repository | Adaptador ResolveAsync y pruebas de consumidores; no desplegar antes de composición API |
-| — | DocuArchi.Api | traceability_only | Validación integrada | MiApp.Services | DI y controladores existentes compatibles, comprobados; sin PR vacío |
 | 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services | Cero tareas bloqueantes; publicar mediante orquestador |
 
-Este orden define dependencias de integración, no autorización de despliegues parciales. No crear PR vacío en DTOs: el alcance base conserva HTTP. La decisión final de 3.5 conserva los contratos HTTP y excluye cambios de frontend. Models, Repository, Services y API contienen implementación; Core coordina e integra. DTOs permanece solo en trazabilidad.
+Este orden define dependencias de integración, no autorización de despliegues parciales. Los contratos internos añaden grupo obligatorio en Repository y dependencias en Services; por ello se declara secuencia con cambio de contratos, sin afirmar compatibilidad de binarios intermedios. No desplegar hasta la integración completa. Models, Repository y Services contienen implementación; Core coordina e integra. API y DTOs permanecen solo en trazabilidad: DI y controladores actuales ya son compatibles y fueron verificados. La decisión final de 3.5 conserva HTTP y excluye cambios de frontend.
 
 ### Evidencia y acuerdo final de 3.5
 
