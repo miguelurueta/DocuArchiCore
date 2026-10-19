@@ -6,7 +6,7 @@
     "flowRunId":  "730973145d864f03ba6f41edb89e7770",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-18T21:52:20.6312404Z",
-    "updatedAtUtc":  "2026-10-19T14:26:57.3502035Z",
+    "updatedAtUtc":  "2026-10-19T14:42:36.1379696Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -51,26 +51,26 @@
                                     ],
                       "branch":  "scrum-421-terminar-tarea-unificar-resolucion-ruta",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/705",
+                                 "number":  705,
+                                 "state":  "open"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "failure",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
+                                         "lastCheckedAtUtc":  "2026-10-19T14:42:36.1379696Z",
+                                         "errorCode":  "GITHUB_ACTIONS_BILLING_BLOCKED",
+                                         "nextAction":  "Restablecer facturacion/limite de GitHub Actions y reejecutar checks; no iniciaron jobs."
                                      },
                       "merge":  {
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -238,26 +238,26 @@
                                     ],
                       "branch":  "scrum-421-terminar-tarea-unificar-resolucion-ruta",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/131",
+                                 "number":  131,
+                                 "state":  "open"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "failure",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
+                                         "lastCheckedAtUtc":  "2026-10-19T14:42:36.1379696Z",
+                                         "errorCode":  "GITHUB_ACTIONS_BILLING_BLOCKED",
+                                         "nextAction":  "Restablecer facturacion/limite de GitHub Actions y reejecutar checks; no iniciaron jobs."
                                      },
                       "merge":  {
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "in_review"
                   }
               ],
     "dependencyResolution":  {

@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-421`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | traceability_only | DI y controladores existentes verificados; sin diff SCRUM-421 | not_required | n/a | not_required | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/705 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
@@ -49,3 +49,6 @@ Source: opsxj:orchestrate:new
 ## Composición acordada de SCRUM-421
 
 Orden: MiApp.Models → MiApp.Repository → MiApp.Services → DocuArchiCore (#705). Tres satélites requieren implementación; API y DTOs conservan trazabilidad sin PR vacío y Web no cambia. Publicación y verificaciones continúan pendientes. No se altera dependencyResolution de Prompts previos ni se inventan SHA/PR publicados. El plan detallado y los gates están en design.md; orchestration-state.json refleja las dependencias internas y modos de validación.
+## Bloqueo de publicación 2026-10-19
+
+Models #131 y Core #705 publicados. CI no inició por facturación/límite de GitHub Actions; Repository/Services permanecen en commits locales verificados hasta resolver la dependencia. Evidencia: Docs/Workflow/Terminar/Core/SCRUM-421-unificar-resolucion-ruta-flujo/10-Estado-Publicacion.md.
