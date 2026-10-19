@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-421`) to decide exact
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | Implementacion SCRUM-421 conforme al diseño | pending | n/a | pending | todo |
 | MiApp.Repository | yes | implementation_required | Implementacion SCRUM-421 conforme al diseño | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | Implementacion SCRUM-421 conforme al diseño | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/131 | pending | in_review |
 
 ## Operating Rule
 
