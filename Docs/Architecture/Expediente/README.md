@@ -1,4 +1,4 @@
-﻿# Prompts Enterprise Backend: Gestion Expediente
+# Prompts Enterprise Backend: Gestion Expediente
 
 Ruta absoluta:
 
@@ -43,6 +43,8 @@ La secuencia se separa para individualizar pruebas y evitar PRs monoliticos:
 - `PROMPT-13`: cierra brechas residuales de integridad en edición.
 - `PROMPT-14`: corrige defaults y dependencias backend encontradas en la exploración de creación.
 - `PROMPT-15`: se ejecuta después de `PROMPT-14` y corrige la jerarquía de selección en frontend.
+
+- [PROMPT-17](PROMPT-17-BE-CORRECCION-LOOKUP-SUBSERIE-EXPEDIENTE.md): corrige el identificador SQL del lookup compartido de subserie en creación y edición, con validación contra esquema real y alcance separado de observabilidad.
 
 ## Convenciones Obligatorias
 
