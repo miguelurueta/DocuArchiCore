@@ -22,7 +22,6 @@ Matriz reconciliada con la ampliación backend D-09. React es referencia de diag
 | MiApp.Services | yes | implementation_required | Validación, renombrado y conservación de omitidos | pending | pending | pending | implementation_local |
 | MiApp.Repository | yes | implementation_required | Lookup y persistencia/lectura de campos existentes | pending | pending | pending | implementation_local |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore.react | no | no_code_change | Exclusión explícita del usuario; traspaso por PROMPT-18 | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
