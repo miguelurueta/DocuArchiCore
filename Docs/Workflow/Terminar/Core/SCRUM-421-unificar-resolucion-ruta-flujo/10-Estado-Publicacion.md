@@ -57,3 +57,11 @@ Se alinearon los workflows de Models, Repository y Services con el `repo_build` 
 Verificación local: `dotnet build ../<Repo>/<Repo>.csproj --configuration Release --no-restore -warnaserror:MSB9008` pasó en los tres proyectos. Los tres YAML se analizaron correctamente y se comprobó que checkout precede al build y se conserva el paso manual de pruebas de solución.
 
 Commits de la corrección de CI: Models `9019e50896eb615542a09b14f366e1c112829caf`, Repository `d4010cd9538a646d514cacdc1d65e3d57e0e09cf`, Services `03e36df52a14be93013faeabbd886d00cd515895`. La corrección se limita al workflow; los HEAD funcionales y las evidencias E2E previas conservan su alcance. La aprobación remota y los merges se registrarán después de observarlos.
+
+### Satélites integrados
+
+Los tres CI pasaron con el alcance corregido. Se integraron Models #131 (`56c478ed1e85985ab9fa48aff60ce1d569e196e1`, run `39433780159`), Repository #206 (`5e7b0e82991eb9eaa4404e84eba3de371628beb1`, run `39434790686`) y Services #317 (`2595497de368a49c47b80e203643540d412eb799`, run `39435440232`). Services devolvió un 502 durante la solicitud de merge; una consulta posterior confirmó MERGED y el SHA, sin repetir la operación.
+
+Cada satélite volvió a PRIVATE tras su ventana de validación. Los PR de Repository y Services se publicaron mediante `opsxj:orchestrate:publish -AutoMerge`; los merges posteriores se condicionaron a CI aprobado y al SHA exacto validado. Los cambios locales ajenos fueron respaldados temporalmente y restaurados.
+
+Core #705 dispone ahora de `build-manifest.json` propio, con los siete repositorios y los SHA integrados, y perfiles backend/docs/e2e-node/opsxj. La validación final completa permanece pendiente hasta observar su resultado remoto.

@@ -19,7 +19,7 @@ API y DTOs conservan trazabilidad sin PR vacío. Abstractions y Web no requieren
 - Regresión: 433 aprobadas, 0 fallidas, 8 omitidas por infraestructura; familias focales finales: 113 aprobadas. Comandos, filtros y comparación en `07-Pruebas.md`.
 - Paridad E2E: 78/83 casos reales aprobados y limpieza verificada. Los cinco límites de esquema/outbox aceptados por el usuario no se contabilizan como E2E aprobado. Matriz en `38-Matriz-Resultados-Por-Caso.md` y decisión en `evidencias/acceptance-decision.json`.
 - Corrección de CI: build Release local de Models, Repository y Services aprobado; YAML válido. Los satélites validan su proyecto y dependencias; Core conserva la reconstrucción completa. Las pruebas manuales de solución siguen disponibles.
-- CI de Models: run `39433780159`, aprobado y PR integrado. CI de Repository: run `39434790686`, aprobado y PR integrado. Services: run `39435440232`, pendiente al emitir esta entrega; su resultado definitivo y el de Core deben consultarse en los PR y en el estado reconciliado.
+- CI de Models: run `39433780159`, aprobado y PR integrado. CI de Repository: run `39434790686`, aprobado y PR integrado. CI de Services: run `39435440232`, aprobado y PR integrado. Core conserva pendiente la validación de la integración completa.
 
 ## Límites y dependencias residuales
 

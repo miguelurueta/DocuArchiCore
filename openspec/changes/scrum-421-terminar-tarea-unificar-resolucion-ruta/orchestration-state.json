@@ -6,7 +6,7 @@
     "flowRunId":  "730973145d864f03ba6f41edb89e7770",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-18T21:52:20.6312404Z",
-    "updatedAtUtc":  "2026-10-20T14:00:57.3058956Z",
+    "updatedAtUtc":  "2026-10-20T14:07:49.3990932Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -178,24 +178,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/317",
                                  "number":  317,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "39435440232",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-20T14:07:49.3990932Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: pr_created"
+                                         "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "2595497de368a49c47b80e203643540d412eb799",
+                                    "mergedAtUtc":  "2026-10-20T14:05:09Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -213,7 +213,7 @@
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "39434790686",
                                          "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
@@ -244,7 +244,7 @@
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "39271080636",
+                                         "runId":  "39433780159",
                                          "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "2026-10-20T13:00:34.9472004Z",
