@@ -2,11 +2,11 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-421",
     "changeName":  "scrum-421-terminar-tarea-unificar-resolucion-ruta",
-    "phase":  "planning",
+    "phase":  "publishing",
     "flowRunId":  "730973145d864f03ba6f41edb89e7770",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-18T21:52:20.6312404Z",
-    "updatedAtUtc":  "2026-10-20T12:59:46.5108655Z",
+    "updatedAtUtc":  "2026-10-20T13:00:36.5038597Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -53,7 +53,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/705",
                                  "number":  705,
-                                 "state":  "pr_created"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -61,8 +61,8 @@
                                          "conclusion":  "failure",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "2026-10-19T14:42:36.1379696Z",
-                                         "errorCode":  "GITHUB_ACTIONS_BILLING_BLOCKED",
-                                         "nextAction":  "Restablecer facturacion/limite de GitHub Actions y reejecutar checks; no iniciaron jobs."
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.Models: ci_failed; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -70,7 +70,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -178,7 +178,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -187,7 +187,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Models: ci_failed; MiApp.Repository: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -195,7 +195,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -209,7 +209,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -218,7 +218,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Models: ci_failed"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -226,7 +226,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -240,16 +240,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Models/pull/131",
                                  "number":  131,
-                                 "state":  "pr_created"
+                                 "state":  "ci_failed"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "failure",
+                                         "runId":  "39271080636",
+                                         "conclusion":  "failed",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-10-19T14:42:36.1379696Z",
-                                         "errorCode":  "GITHUB_ACTIONS_BILLING_BLOCKED",
-                                         "nextAction":  "Restablecer facturacion/limite de GitHub Actions y reejecutar checks; no iniciaron jobs."
+                                         "lastCheckedAtUtc":  "2026-10-20T13:00:34.9472004Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -257,7 +257,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_failed"
                   }
               ],
     "dependencyResolution":  {
