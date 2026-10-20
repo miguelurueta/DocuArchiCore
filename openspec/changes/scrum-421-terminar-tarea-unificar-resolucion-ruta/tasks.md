@@ -129,8 +129,8 @@ Todas las rutas de pruebas siguientes están bajo `tests/TramiteDiasVencimiento.
 
 ## 8. Publicacion
 
-- [ ] 8.1 [S] Publicar los cambios reales mediante `opsxj:orchestrate:publish -- SCRUM-421 -NonInteractive` una vez satisfechos los gates. Área/archivos: PR coordinador y repos con implementación declarada en el estado de orquestación. Origen: D-06, RQ-10. Verificación: PR y SHA registrados por repo, sin PR satélite vacío. <!-- opsxj:post-publish -->
-- [ ] 8.2 [S] Entregar el resultado por repositorio con pruebas, documentación y dependencias residuales. Área/archivos: entrega técnica SCRUM-421 y `sync.md`. Origen: D-06, RQ-08, RQ-09, RQ-10. Verificación: la entrega identifica archivos/PR, comparación de filtros, evidencia de paridad, motor preservado y limitaciones sin declarar cierre mientras quede una resolución divergente. <!-- opsxj:post-publish -->
+- [x] 8.1 [S] Publicar los cambios reales mediante `opsxj:orchestrate:publish -- SCRUM-421 -NonInteractive` una vez satisfechos los gates. Área/archivos: PR coordinador y repos con implementación declarada en el estado de orquestación. Origen: D-06, RQ-10. Verificación: PR y SHA registrados por repo, sin PR satélite vacío. <!-- opsxj:post-publish -->
+- [x] 8.2 [S] Entregar el resultado por repositorio con pruebas, documentación y dependencias residuales. Área/archivos: entrega técnica SCRUM-421 y `sync.md`. Origen: D-06, RQ-08, RQ-09, RQ-10. Verificación: la entrega identifica archivos/PR, comparación de filtros, evidencia de paridad, motor preservado y limitaciones sin declarar cierre mientras quede una resolución divergente. <!-- opsxj:post-publish -->
 
 ## Evidencia de discovery
 
@@ -145,3 +145,5 @@ La aceptación requiere E2E real, no solo dobles o justificación de omisión. S
 Actualización 2026-10-20: 78/83 casos E2E reales acreditados hasta la corrida 28, con limpieza comprobada. Matriz por caso: `Docs/Workflow/Terminar/Core/SCRUM-421-unificar-resolucion-ruta-flujo/38-Matriz-Resultados-Por-Caso.md`. Permanecen cinco límites verificados (cuatro condiciones impedidas por esquema y outbox deshabilitado), cuya clasificación se consultó al usuario y sigue pendiente. 6.13 y 7.3 continúan abiertas; no se ejecuta publicación mientras no se resuelva la aceptación.
 
 Aceptación 2026-10-20: el usuario autorizó el cierre con cinco límites documentados, sin acreditarlos como E2E. Se completan 6.13 y 7.3 con 78 E2E reales, limpieza y revisión renovada; 8.1 y 8.2 siguen pendientes hasta completar los gates de publicación/archivo. Decisión: evidencias/acceptance-decision.json del paquete documental.
+
+Publicación y entrega 2026-10-20: los cuatro PR están publicados. Evidencia por repositorio, pruebas y límites en 39-Entrega-Publicacion.md del paquete documental. Se cierran 8.1/8.2; la integración final, sus checks y el archivo siguen sujetos a los gates independientes.
