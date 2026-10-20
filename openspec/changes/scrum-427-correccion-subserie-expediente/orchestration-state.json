@@ -1,4 +1,4 @@
-﻿{
+{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-427",
     "changeName":  "scrum-427-correccion-subserie-expediente",
@@ -6,7 +6,7 @@
     "flowRunId":  "7d36615152724505b0e29cc224b23826",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-20T15:13:45.9440836Z",
-    "updatedAtUtc":  "2026-10-20T21:50:07.9206162Z",
+    "updatedAtUtc":  "2026-10-20T22:02:40.0888750Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -53,24 +53,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/710",
                                  "number":  710,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "39503548902",
-                                         "conclusion":  "pending",
+                                         "runId":  "39504461426",
+                                         "conclusion":  "success",
                                          "dependencySha":  "MiApp.DTOs=901324d18ecbe3733857d066c7e065362e595367;MiApp.Repository=24fc8fe35a632ce17921d51900ff2d87d22ebdad;MiApp.Services=566358edba00cfa100e4289685bbf707fc0562d4",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-20T22:02:37.3643401Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Dependencies validated by run 39503548902; await CI for completed delivery snapshot."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "d534d8557b6ba75aa16af8882becf4b9a3e27d6e",
+                                    "mergedAtUtc":  "2026-10-20T22:02:40.0857910Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
