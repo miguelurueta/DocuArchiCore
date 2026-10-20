@@ -65,3 +65,9 @@ Los tres CI pasaron con el alcance corregido. Se integraron Models #131 (`56c478
 Cada satélite volvió a PRIVATE tras su ventana de validación. Los PR de Repository y Services se publicaron mediante `opsxj:orchestrate:publish -AutoMerge`; los merges posteriores se condicionaron a CI aprobado y al SHA exacto validado. Los cambios locales ajenos fueron respaldados temporalmente y restaurados.
 
 Core #705 dispone ahora de `build-manifest.json` propio, con los siete repositorios y los SHA integrados, y perfiles backend/docs/e2e-node/opsxj. La validación final completa permanece pendiente hasta observar su resultado remoto.
+
+### Corrección de contratos documentales de integración
+
+El run Core `39436916504` aprobó reconstrucción inmutable, preflight, build completo, OPSXJ, E2E Node y estructura documental; falló en un contrato documental de Instrumentos Archivísticos. Los diagramas de SCRUM-395/396 conservaban firmas anteriores a SCRUM-424.
+
+Se actualizaron únicamente los diagramas y sus contratos para reflejar el área principal del usuario, sus áreas autorizadas y el parámetro de área al listar series. No se modificaron código de producto ni pruebas. La ejecución local de los doce grupos de contratos documentales aprobó 51/51 pruebas, sin omisiones. Se actualiza el snapshot del manifiesto para que CI reconstruya esta corrección; el resultado remoto sigue pendiente.

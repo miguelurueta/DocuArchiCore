@@ -6,6 +6,8 @@ Convención: `EXT:` actor externo, `CODE:` clase/interfaz o método existente, `
 
 ## Listado
 
+El recorrido siguiente describe el listado sin contexto de creación (organigramaId y areaId ausentes). La firma vigente también admite ambos parámetros opcionales para la consulta contextual incorporada en SCRUM-424.
+
 ```mermaid
 sequenceDiagram
   participant EXT as EXT: Cliente HTTP autenticado
@@ -15,7 +17,7 @@ sequenceDiagram
   participant POLICY as CODE: InstrumentoArchivisticoScopePolicy
   participant REPO as CODE: InstrumentoArchivisticoRepository
   participant ENGINE as CODE: IDapperCrudEngine
-  EXT->>CTRL: List(bool soloActivos = true)
+  EXT->>CTRL: List(bool soloActivos = true, int? organigramaId = null, int? areaId = null)
   CTRL->>USER: ResolveAliasOrThrow()
   USER-->>CTRL: string alias
   CTRL->>SVC: ListAsync(bool soloActivos, string alias, string requestId)
@@ -25,13 +27,19 @@ sequenceDiagram
   alt Tiene GA_MANAGER_GESTION
     POLICY-->>SVC: Task<InstrumentoArchivisticoScope> GLOBAL
   else Usuario restringido
-    POLICY->>REPO: GetActiveOrganigramaAsync(string defaultAlias)
-    REPO->>ENGINE: GetAllAsync<ActiveOrganigramaRow>(QueryOptions options)
-    ENGINE-->>REPO: Task<QueryResult<ActiveOrganigramaRow>>
-    alt ID activo mayor que cero
-      REPO-->>POLICY: Task<int?>
-      POLICY-->>SVC: Task<InstrumentoArchivisticoScope> ORGANIGRAMA
-    else Sin organigrama activo
+    POLICY->>USER: ResolveUsuarioIdOrThrow()
+    USER-->>POLICY: int idUsuario
+    POLICY->>REPO: GetUserPrimaryAreaAsync(int idUsuario, string defaultAlias)
+    REPO-->>POLICY: Task<UserPrimaryAreaRow?>
+    alt Área principal activa y pública con organigrama válido
+      POLICY->>REPO: GetAuthorizedAreaIdsAsync(int idUsuario, int idOrganigrama, string defaultAlias)
+      REPO-->>POLICY: Task<IReadOnlyList<int>>
+      alt El conjunto incluye el área principal
+        POLICY-->>SVC: Task<InstrumentoArchivisticoScope> AREAS_AUTORIZADAS
+      else Área principal fuera del conjunto
+        POLICY--xSVC: UnauthorizedAccessException
+      end
+    else Área principal inválida o ausente
       POLICY--xSVC: UnauthorizedAccessException
     end
   end
