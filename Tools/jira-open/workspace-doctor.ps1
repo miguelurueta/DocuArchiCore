@@ -106,7 +106,8 @@ function Get-RepoNameForProject {
     $bestLength = -1
     foreach ($repo in @($Catalog.repos)) {
         $repoPath = Get-RepoAbsolutePath $repo
-        if ($full.StartsWith($repoPath.TrimEnd("\", "/"), [System.StringComparison]::OrdinalIgnoreCase) -and $repoPath.Length -gt $bestLength) {
+        $repoPrefix = $repoPath.TrimEnd("\", "/") + [System.IO.Path]::DirectorySeparatorChar
+        if ($full.StartsWith($repoPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and $repoPath.Length -gt $bestLength) {
             $best = [string]$repo.name
             $bestLength = $repoPath.Length
         }
@@ -186,10 +187,32 @@ function Test-ProjectReferences {
 
         $fromRepo = [string]$repo.name
         $allowed = @(Get-AllowedTargets $Catalog $fromRepo)
-        foreach ($node in @($xml.Project.ItemGroup.ProjectReference)) {
-            $include = [string]$node.Include
+        $includes = @($xml.Project.ItemGroup.ProjectReference | ForEach-Object { [string]$_.Include } | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+        if (@($includes | Where-Object { $_.Contains('$(') }).Count -gt 0) {
+            # Let MSBuild evaluate properties, imports and conditions without
+            # restoring packages or executing build targets.
+            $previousPreference = $ErrorActionPreference
+            try {
+                $ErrorActionPreference = "Continue"
+                $evaluationOutput = & dotnet msbuild $projectPath -nologo -getItem:ProjectReference 2>&1
+                $evaluationExitCode = $LASTEXITCODE
+                $ErrorActionPreference = "Stop"
+                if ($evaluationExitCode -ne 0) { throw "MSBuild evaluation failed." }
+                $evaluation = ($evaluationOutput -join "`n") | ConvertFrom-Json
+                if ($null -eq $evaluation.Items.ProjectReference) { throw "Missing evaluated references." }
+                $includes = @($evaluation.Items.ProjectReference | ForEach-Object { [string]$_.FullPath })
+            }
+            catch {
+                $Findings.Add((New-Finding "error" "project_reference_evaluation_failed" "Could not evaluate project references with MSBuild. Run dotnet msbuild with -getItem:ProjectReference for this project." $projectPath)) | Out-Null
+                continue
+            }
+            finally {
+                $ErrorActionPreference = $previousPreference
+            }
+        }
+        foreach ($include in $includes) {
             if ([string]::IsNullOrWhiteSpace($include)) { continue }
-            $targetPath = [System.IO.Path]::GetFullPath((Join-Path $repoPath $include))
+            $targetPath = if ([System.IO.Path]::IsPathRooted($include)) { [System.IO.Path]::GetFullPath($include) } else { [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $projectPath) $include)) }
             $toRepo = Get-RepoNameForProject $Catalog $targetPath
             if ([string]::IsNullOrWhiteSpace($toRepo)) {
                 $Findings.Add((New-Finding "warning" "unknown_project_reference" "$fromRepo references a project outside the catalog." $projectPath)) | Out-Null
