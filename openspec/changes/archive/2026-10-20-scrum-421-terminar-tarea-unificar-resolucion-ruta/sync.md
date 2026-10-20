@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-421`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | DI modular existente y controladores compatibles; pruebas de resolución y HTTP aprobadas. Sin cambios SCRUM-421 en API. | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | Implementacion SCRUM-421 conforme a PR Composition Strategy | done | https://github.com/miguelurueta/DocuArchiCore/pull/705 | pending | ready_to_merge |
+| DocuArchi.Api | yes | traceability_only | DI modular existente y controladores compatibles; pruebas de resolución y HTTP aprobadas. Sin cambios SCRUM-421 en API. | pending | n/a | done | archived |
+| DocuArchiCore | yes | implementation_required | Implementacion SCRUM-421 conforme a PR Composition Strategy | done | https://github.com/miguelurueta/DocuArchiCore/pull/705 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | Implementacion SCRUM-421 conforme a PR Composition Strategy | done | https://github.com/miguelurueta/MiApp.Services/pull/317 | pending | merged |
-| MiApp.Repository | yes | implementation_required | Implementacion SCRUM-421 conforme a PR Composition Strategy | done | https://github.com/miguelurueta/MiApp.Repository/pull/206 | pending | merged |
-| MiApp.Models | yes | implementation_required | Implementacion SCRUM-421 conforme a PR Composition Strategy | done | https://github.com/miguelurueta/MiApp.Models/pull/131 | pending | merged |
+| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | done | archived |
+| MiApp.Services | yes | implementation_required | Implementacion SCRUM-421 conforme a PR Composition Strategy | done | https://github.com/miguelurueta/MiApp.Services/pull/317 | done | archived |
+| MiApp.Repository | yes | implementation_required | Implementacion SCRUM-421 conforme a PR Composition Strategy | done | https://github.com/miguelurueta/MiApp.Repository/pull/206 | done | archived |
+| MiApp.Models | yes | implementation_required | Implementacion SCRUM-421 conforme a PR Composition Strategy | done | https://github.com/miguelurueta/MiApp.Models/pull/131 | done | archived |
 
 ## Operating Rule
 
