@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-19 09:35:01 -05:00
+- Generated: 2026-10-20 08:40:36 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -44,15 +44,16 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
 - Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
-- Last commit: 5bd34358 | 2026-10-18
+- Last commit: 7dfe14ad | 2026-10-20
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
   - .sln: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.sln
-  - .csproj count: 4
+  - .csproj count: 5
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj
+    - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\WorkflowRealFaultHost\WorkflowRealFaultHost.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\MySqlToSqlServerMigration\MySqlToSqlServerMigration.csproj
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\bin\Debug\net10.0\Tools\e2e-agent\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\bin\Debug\net10.0\Tools\iis-deploy\package.json
@@ -66,6 +67,7 @@
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Release\net10.0\Tools\e2e-agent\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Release\net10.0\Tools\iis-deploy\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Release\net10.0\Tools\jira-open\package.json
+  - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\WorkflowRealFaultHost\bin\Debug\net10.0\Tools\jira-open\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\node_modules\agent-base\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\node_modules\asynckit\package.json
@@ -227,6 +229,8 @@
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:34: <ProjectReference Include="$(SatelliteRoot)\MiApp.Services\MiApp.Services.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:35: <ProjectReference Include="$(SatelliteRoot)\MiApp.DTOs\MiApp.DTOs.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:36: <ProjectReference Include="$(SatelliteRoot)\MiApp.Models\MiApp.Models.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\WorkflowRealFaultHost\WorkflowRealFaultHost.csproj:9: <ProjectReference Include="../../../DocuArchi.Api/DocuArchi.Api.csproj" Aliases="DocuArchiApi" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\WorkflowRealFaultHost\WorkflowRealFaultHost.csproj:10: <ProjectReference Include="../../../MiApp.Repository/MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs\tests\MiApp.DTOs.Tests\MiApp.DTOs.Tests.csproj:20: <ProjectReference Include="..\..\MiApp.DTOs.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models\MiApp.Models.csproj:10: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\MiApp.Repository.csproj:19: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />

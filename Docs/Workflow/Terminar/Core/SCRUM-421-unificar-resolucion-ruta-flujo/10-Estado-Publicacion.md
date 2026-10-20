@@ -25,3 +25,35 @@ Verificación local permanece: 433 aprobadas / 0 fallidas / 8 omitidas; 113 foca
 Restablecer GitHub Actions en Billing & plans y reejecutar los checks fallidos. Después revisar/integrar Models y continuar la publicación secuencial Repository → Services → coordinador conforme al plan. No se ejecutaron merges, no se cambiaron repositorios privados a públicos, no se omitieron gates ni se archivó el cambio. Las tareas 8.1/8.2 permanecen abiertas mientras falte publicar y entregar la secuencia completa.
 
 `-Resume` es lectura remota y no publica ni integra por sí mismo. El orquestador inicial actualizó sync.md pero dejó las referencias de PR del JSON sin reconciliar; se registraron las referencias observadas de Models #131 y Core #705, sin inventar resultados de validación ni SHA de merge.
+
+## Reanudación 2026-10-20: diagnóstico actual y prerrequisito
+
+La reejecución de Models run `39271080636`, job `118641650166`, sí inició. Detect Build-Relevant Changes pasó; la reconstrucción falló en `workspace:doctor` antes de restore/build. El artefacto `multirepo-build-reports` contiene cinco errores `disallowed_project_reference`: el diagnóstico interpreta referencias con propiedades MSBuild como referencias de Core a sí mismo. El mensaje de facturación anterior pertenece a otro intento y no describe este fallo.
+
+El workflow satélite obtiene Core desde `main`, mientras la corrección de doctor ya incluida en SCRUM-421 (`64186fd1`) espera la integración final del coordinador. Para separar este prerrequisito se publicó https://github.com/miguelurueta/DocuArchiCore/pull/707, commit `eb5a3431`, únicamente con `workspace-doctor.ps1` y sus pruebas. Verificación local: 10 pruebas aprobadas mediante `npm.cmd --prefix Tools/jira-open run opsxj:test-workspace-doctor`; `git diff --check` sin errores. Checks remotos pendientes al registrar esta actualización.
+
+Siguiente paso: revisar e integrar #707 cuando sus checks pasen, reejecutar CI de Models #131 y continuar Models → Repository → Services → Core. No se acredita todavía compilación remota ni se cierran 8.1/8.2. La reanudación local también encontró cambios ajenos a SCRUM-421 en documentación de Expediente/Opsxj; se preservaron y el prerrequisito se preparó en un worktree aislado.
+
+### Prerrequisito integrado y nuevo bloqueo de cuenta
+
+El PR #707 se integró mediante squash como `37d0a91ea613dc4598b8eecc074301ab9edcce58`, después de aprobar sus cinco checks: detector, pruebas de tooling, validación de unidad inmutable, gate y resumen de CI.
+
+Se reejecutaron los jobs fallidos del run de Models `39271080636`. El nuevo job `118655953287` terminó el 2026-10-20 a las 13:31:08 UTC sin ejecutar pasos. Su anotación indica que no inició debido a pagos recientes fallidos o a la necesidad de aumentar el límite de gasto de la cuenta. Este es un bloqueo de infraestructura observado en el nuevo intento, distinto del fallo de doctor del intento anterior.
+
+Pendiente: restablecer GitHub Actions en la cuenta y reejecutar `gh run rerun 39271080636 --repo miguelurueta/MiApp.Models --failed`. No se acredita aún el build satélite con la corrección integrada; Models #131 permanece sin merge y Repository/Services siguen pendientes de publicación. Las tareas 8.1/8.2 permanecen abiertas.
+
+### Ventana pública autorizada: resultado de compilación
+
+El usuario autorizó utilizar el comando de visibilidad para ejecutar CI y mergear, devolviendo los repositorios a privados. Se cambió temporalmente Models a público con `repo-visibility.ps1` y se reejecutó el run `39271080636`. El job `118656911779` inició y aprobó reconstrucción del workspace y restore; falló en build con CS1503 en `MiApp.Services/Service/Workflow/Terminar/ConsultarTransicionesDisponiblesService.cs:92`: no puede convertir `int?` a `int`.
+
+Diagnóstico: el workflow de Models reconstruye Core/main y los demás satélites/main, incorpora Models del PR y compila la solución completa. El cambio de `WorkflowPreviewSourceRow.FlowId` a nullable requiere el consumidor actualizado de SCRUM-421 en Services, aún pendiente de publicación por la secuencia. El plan declara `repo_build` en satélites y `full_reconstruct` en Core; el workflow satélite ejecuta una reconstrucción completa de una combinación intermedia. Debe resolverse esta incompatibilidad entre validación y composición antes del merge; no se considera este fallo un PASS ni se omitió el check.
+
+Models fue restaurado a PRIVATE en `finally`. La revisión posterior confirmó Repository y Services privados y detectó Core público, que también se restauró mediante el comando de visibilidad. Los cuatro repositorios con implementación quedan privados. Models #131 sigue abierto; no se ejecutó merge con CI fallido ni se cerraron las tareas 8.1/8.2.
+
+### Corrección del alcance de validación
+
+Se alinearon los workflows de Models, Repository y Services con el `repo_build` aprobado: restore/build del proyecto satélite y sus dependencias transitivas. La ejecución manual con `run_tests=true` conserva restore/build de la solución completa antes de sus pruebas. Core mantiene su validación final de integración completa. No se modificó el contrato nullable ni se suprimió el error funcional mediante conversiones.
+
+Verificación local: `dotnet build ../<Repo>/<Repo>.csproj --configuration Release --no-restore -warnaserror:MSB9008` pasó en los tres proyectos. Los tres YAML se analizaron correctamente y se comprobó que checkout precede al build y se conserva el paso manual de pruebas de solución.
+
+Commits de la corrección de CI: Models `9019e50896eb615542a09b14f366e1c112829caf`, Repository `d4010cd9538a646d514cacdc1d65e3d57e0e09cf`, Services `03e36df52a14be93013faeabbd886d00cd515895`. La corrección se limita al workflow; los HEAD funcionales y las evidencias E2E previas conservan su alcance. La aprobación remota y los merges se registrarán después de observarlos.
