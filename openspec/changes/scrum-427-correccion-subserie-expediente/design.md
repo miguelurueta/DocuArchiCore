@@ -155,29 +155,25 @@ El catch de edición registra `ex.GetType().Name`, pero no entrega `ex` al logge
 - Definir alcance y no-alcance antes de implementar.
 - Validar con openspec.cmd validate scrum-427-correccion-subserie-expediente.
 
+## Decisions
+
+- D-01: Sustituir una proyeccion en ResolveLookupAsync; conservar AS Name y filtros. No modificar esquema ni observabilidad.
+- D-02: Regresion con DapperCrudEngine y MySQL Testcontainers, fixture minimo schema.sql/seed.sql. Ejecutar antes/despues del parche. Los E2E contra ambiente real requieren autorizacion de ambiente/cuentas; no equiparar prueba de lookup con POST/PUT reales.
+- D-03: Repository contiene el fix; Core contiene pruebas y seguimiento. Consumidores API/Services mantienen trazabilidad sin PR vacio. Mantener pendientes E2E y gates que no se hayan ejecutado.
+
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: DocuArchiCore
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Repository | implementation | repo_build | none | CI passed |
+| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository | CI passed and functional evidence |

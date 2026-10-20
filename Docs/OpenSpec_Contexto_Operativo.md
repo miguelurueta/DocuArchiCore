@@ -2,7 +2,7 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-10-20 08:40:54 -05:00
+- Updated: 2026-10-20 10:19:50 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
 - Repositories found: 9
@@ -27,7 +27,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/..\DocuArchi.Api
 - DocuArchiCore
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-  - Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
+  - Branch: scrum-427-correccion-subserie-expediente
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.git
 - DocuArchiCore.Abstractions
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions
@@ -47,7 +47,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): https://github.com/miguelurueta/MiApp.Models.git
 - MiApp.Repository
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-  - Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
+  - Branch: scrum-427-correccion-subserie-expediente
   - Remote(origin): https://github.com/miguelurueta/MiApp.Repository.git
 - MiApp.Services
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services

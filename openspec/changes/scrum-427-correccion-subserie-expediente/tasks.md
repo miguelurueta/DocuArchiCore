@@ -1,55 +1,19 @@
-## 1. Discovery
+## 1. Alcance
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-427 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 [S] Confirmar defecto y consumidores. Area: Repository/ExpedienteWriteRepository y Services/CrearExpedienteUseCase/EditarExpedienteUseCase. Origen: D-01, RQ-01. Verificacion: proyeccion incorrecta y llamadas antes de transaccion.
+- [x] 1.2 [S] Alinear plan multi-repo. Area: sync.md y orchestration-state.json. Origen: D-03, RQ-03. Verificacion: Repository implementation_required y Core final full_reconstruct.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Correccion y regresion
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 [M] Incorporar regresion del lookup sobre MySQL aislado. Area: tests/TramiteDiasVencimiento.Tests/ExpedienteSubserieLookupMySqlTests.cs y Database/ExpedienteSubserieLookup. Origen: D-02, RQ-01, RQ-02. Verificacion: nombre valido, null y cinco rechazos con motor real.
+- [x] 2.2 [S] Demostrar fallo antes del parche. Area: prueba MySQL y evidencia. Origen: D-02, RQ-03. Verificacion: EXPEDIENTE_LOOKUP_FAILED y columna inexistente.
+- [x] 2.3 [S] Sustituir solo la proyeccion defectuosa. Area: MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteRepository.cs. Origen: D-01, RQ-01. Verificacion: diff de una linea y prueba MySQL aprobada.
+- [x] 2.4 [S] Compilar y ejecutar regresiones de expedientes. Area: tests/TramiteDiasVencimiento.Tests. Origen: D-02, RQ-02. Verificacion: build y pruebas focales aprobados.
 
-## 3. Especificacion
+## 3. Validacion funcional y entrega
 
-- [ ] 3.1 Completar specs/jira-scrum-427/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
-
-## 4. Implementacion Por Repo
-
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-
-## 5. Documentacion Tecnica
-
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-
-## 6. Pruebas
-
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-
-## 7. Revision Arquitectonica Antes De Publish
-
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-
-## 8. Publicacion
-
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 3.1 [M] Verificar creacion autorizada con y sin subserie. Area: POST gestion-expedientes y evidencia. Origen: D-02, RQ-03. Verificacion: respuesta, datos, auditoria y XML.
+- [ ] 3.2 [M] Verificar edicion autorizada con y sin subserie. Area: PUT gestion-expedientes y evidencia. Origen: D-02, RQ-03. Verificacion: guardado, auditoria y cambio solo de nombre.
+- [ ] 3.3 [S] Documentar evidencia y revision arquitectonica. Area: Docs/GestorDocumental/Expedientes/Core/SCRUM-427-correccion-subserie-expediente y architecture-review.json. Origen: D-03, RQ-03. Verificacion: revision ligada a commits y pendientes explicitos.
+- [ ] 3.4 [S] Publicar con gates aprobados. Area: PR Repository y Core #710. Origen: D-03, RQ-03. Verificacion: CI y publicacion observados. <!-- opsxj:post-publish -->
+- [ ] 3.5 [S] Entregar alcance, resultados y riesgos. Area: diagnostico y resumen. Origen: D-03, RQ-03. Verificacion: no atribuir PASS a pruebas no ejecutadas. <!-- opsxj:post-publish -->

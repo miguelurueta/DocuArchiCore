@@ -6,7 +6,7 @@
     "flowRunId":  "7d36615152724505b0e29cc224b23826",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-20T15:13:45.9440836Z",
-    "updatedAtUtc":  "2026-10-20T15:13:45.9440836Z",
+    "updatedAtUtc":  "2026-10-20T15:24:13.0856152Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -45,16 +45,16 @@
                       "impactType":  "implementation_required",
                       "reason":  "orquestador openspec central",
                       "dependsOn":  [
-
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-427-correccion-subserie-expediente",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/710",
+                                 "number":  710,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -66,9 +66,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "pr_created"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -197,19 +197,19 @@
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "Corregir proyeccion SQL compartida",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-427-correccion-subserie-expediente",
                       "pr":  {
-                                 "url":  "n/a",
+                                 "url":  "",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -223,7 +223,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "planned"
                   },
                   {
                       "name":  "MiApp.Models",

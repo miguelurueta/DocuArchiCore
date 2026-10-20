@@ -1,24 +1,25 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+SCRUM-427 corrige una columna inexistente en el lookup compartido de creacion y edicion de expedientes. NOMBRE_SUB_SERIE debe ser Nombre_Subserie.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-427.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Corregir exclusivamente la proyeccion Nombre_Subserie AS Name.
+- Verificar con Dapper y MySQL real aislado, filtros y ausencia de subserie.
+- Validar consumidores con pruebas existentes y registrar E2E autorizados por separado.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-427: Inicio de cambio OpenSpec originado en Jira issue SCRUM-427.
+- jira-scrum-427: resolucion compatible del nombre de subserie en expedientes.
 
 ### Modified Capabilities
 - None.
 
 ## Impact
 
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-427
-- OpenSpec change path: openspec/changes/scrum-427-correccion-subserie-expediente/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-427
+- Repository: una proyeccion SQL; Core: pruebas, docs y seguimiento.
+- Services/API: consumidores sin cambio. DTO, Models, DI, frontend y esquema sin cambio.
+- Referencias: openspec/context/multi-repo-context.md, openspec/context/OPSXJ_BACKEND_RULES.md, Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
+- Observabilidad de PROMPT-16 fuera del alcance.

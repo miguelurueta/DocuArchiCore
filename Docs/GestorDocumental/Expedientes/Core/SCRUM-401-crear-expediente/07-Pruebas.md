@@ -1,5 +1,7 @@
 # Pruebas y evidencia
 
+Seguimiento del lookup de subserie: [SCRUM-427: corrección y evidencia](../SCRUM-427-correccion-subserie-expediente/01-Diagnostico-Y-Validacion.md). Distingue la regresión SQL aislada de los nuevos E2E pendientes; no modifica los resultados históricos de esta página.
+
 ## dotnet build
 
 `dotnet build DocuArchi.Api.csproj --no-restore -p:OutDir=.tmp\scrum401-build\out\`
