@@ -72,4 +72,4 @@ La exportación SQL independiente coincide con las últimas instantáneas de los
 
 ## Límites de la evidencia
 
-Es un E2E de backend por HTTP, MySQL y sistema de archivos; no es una prueba de navegador React. Las pruebas no acreditan publicación, despliegue remoto, merge ni cierre Jira. Los gates de publicación y la revisión ligada a commits siguen pendientes.
+Es un E2E de backend por HTTP, MySQL y sistema de archivos; no es una prueba de navegador React. Las pruebas no acreditan publicación, despliegue remoto, merge ni cierre Jira. La revisión ligada a commits consta en architecture-review.json; la publicación y el cierre se verifican por separado en sync.md y orchestration-state.json.
