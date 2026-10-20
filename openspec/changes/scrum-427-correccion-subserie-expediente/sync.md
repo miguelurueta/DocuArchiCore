@@ -18,9 +18,9 @@ Matriz reconciliada con la ampliación backend D-09. React es referencia de diag
 | DocuArchiCore | yes | implementation_required | Pruebas, E2E real y coordinación SCRUM-427 | done | https://github.com/miguelurueta/DocuArchiCore/pull/710 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | Contrato de campos y presencia JSON; validaciones D-09 | done | https://github.com/miguelurueta/MiApp.DTOs/pull/198 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | Contrato de campos y presencia JSON; validaciones D-09 | done | https://github.com/miguelurueta/MiApp.DTOs/pull/198 | pending | merged |
 | MiApp.Services | yes | implementation_required | Validaciones y conservación de campos omitidos | pending |  | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | Lookup subserie y persistencia/lectura de campos | pending |  | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | Lookup subserie y persistencia/lectura de campos | done | https://github.com/miguelurueta/MiApp.Repository/pull/207 | pending | in_review |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
