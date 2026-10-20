@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-20 08:40:36 -05:00
+- Generated: 2026-10-20 13:32:03 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
-- Last commit: 7dfe14ad | 2026-10-20
+- Branch: scrum-427-correccion-subserie-expediente
+- Last commit: 18386f2e | 2026-10-20
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -130,8 +130,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-419-terminar-tarea-corregir-contrato-token
-- Last commit: 16c2e85 | 2026-10-17
+- Branch: scrum-427-correccion-subserie-expediente
+- Last commit: ea6cf9a | 2026-10-18
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -145,7 +145,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
 - Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
-- Last commit: a093b33 | 2026-10-19
+- Last commit: 9019e50 | 2026-10-20
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -157,8 +157,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
-- Last commit: bc91825 | 2026-10-19
+- Branch: scrum-427-correccion-subserie-expediente
+- Last commit: adb67fe | 2026-10-20
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -171,8 +171,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
-- Last commit: b3f0624 | 2026-10-19
+- Branch: scrum-427-correccion-subserie-expediente
+- Last commit: 2595497 | 2026-10-20
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

@@ -112,5 +112,10 @@
     </None>
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Database\ExpedienteSubserieLookup\*.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>
 

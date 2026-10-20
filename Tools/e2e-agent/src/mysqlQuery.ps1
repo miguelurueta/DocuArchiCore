@@ -1,5 +1,7 @@
 param(
-    [string]$Sql
+    [string]$Sql,
+    [ValidateSet('Tsv', 'JsonHex')]
+    [string]$OutputFormat = 'Tsv'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -49,6 +51,9 @@ try {
 catch [System.Reflection.ReflectionTypeLoadException] {
     # Windows PowerShell puede no cargar MySql.Data netstandard desde el SDK .NET.
     # En ese caso reutiliza el cliente MySQL instalado, sin cambiar el contrato del runner.
+    if ($OutputFormat -eq 'JsonHex') {
+        throw 'JsonHex requires a compatible MySql.Data.dll; CLI fallback cannot preserve typed values.'
+    }
     $mysql = $env:MYSQL_CLI_PATH
     if ([string]::IsNullOrWhiteSpace($mysql)) {
         $mysqlCommand = Get-Command mysql.exe -ErrorAction SilentlyContinue
@@ -82,6 +87,27 @@ try {
     $connection.Open()
     $reader = $command.ExecuteReader()
     while ($reader.Read()) {
+        if ($OutputFormat -eq 'JsonHex') {
+            # Serialize on the client: legacy MySQL 5.1 has no JSON_OBJECT.
+            # Preserve DBNull, empty strings, control characters and column names.
+            $row = [ordered]@{}
+            for ($i = 0; $i -lt $reader.FieldCount; $i++) {
+                $value = $null
+                if (-not $reader.IsDBNull($i)) {
+                    $value = $reader.GetValue($i)
+                    if ($value -is [DateTime]) {
+                        $format = 'yyyy-MM-dd HH:mm:ss.ffffff'
+                        if ($reader.GetDataTypeName($i) -eq 'DATE') { $format = 'yyyy-MM-dd' }
+                        $value = $value.ToString($format, [Globalization.CultureInfo]::InvariantCulture)
+                    }
+                }
+                $row[$reader.GetName($i)] = $value
+            }
+            $json = ConvertTo-Json -InputObject $row -Compress -Depth 8
+            $hex = [BitConverter]::ToString([Text.Encoding]::UTF8.GetBytes($json)).Replace('-', '')
+            [Console]::Out.WriteLine($hex)
+            continue
+        }
         $values = @()
         for ($i = 0; $i -lt $reader.FieldCount; $i++) {
             if ($reader.IsDBNull($i)) {

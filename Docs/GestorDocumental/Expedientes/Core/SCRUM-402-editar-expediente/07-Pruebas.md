@@ -1,5 +1,7 @@
 # Pruebas
 
+Seguimiento del lookup de subserie compartido: [SCRUM-427: corrección y evidencia](../SCRUM-427-correccion-subserie-expediente/01-Diagnostico-Y-Validacion.md). El impacto en edición se confirmó por código; los nuevos E2E están pendientes y no se confunden con la evidencia histórica siguiente.
+
 Build ejecutado:
 
 ```powershell
