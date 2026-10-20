@@ -3,7 +3,6 @@ using System.Text.Json;
 using DocuArchi.Api.Controllers.GestorDocumental.Archivo;
 using DocuArchi.Api.Controllers.GestorDocumental.EstructuraOrganica;
 using DocuArchi.Api.Controllers.GestorDocumental.Expedientes;
-using DocuArchi.Api.Controllers.Usuarios;
 using MiApp.DTOs.DTOs.GestorDocumental.Expedientes;
 using MiApp.DTOs.DTOs.GestorDocumental.InstrumentosArchivisticos;
 using MiApp.DTOs.DTOs.Utilidades;
@@ -16,6 +15,7 @@ using MiApp.Services.Service.Seguridad.Autorizacion.Permisos;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Moq;
 using Xunit;
 
@@ -36,7 +36,8 @@ public sealed class ExpedienteCreateModelTests
         user.Setup(x => x.HasPermission(DocuArchiPermissionsGD.GA_REGISTRA_EXPEDIENTES)).Returns(false);
 
         var result = await new ExpedienteCreateModelService(catalogs.Object, instruments.Object,
-                Mock.Of<IExpedienteCycleContextService>(), scope.Object, user.Object)
+                Mock.Of<IExpedienteCycleContextService>(), scope.Object,
+                Mock.Of<IInitialExpedienteContextResolver>(), user.Object)
             .GetAsync(Alias, RequestId);
 
         Assert.False(result.success);
@@ -51,7 +52,7 @@ public sealed class ExpedienteCreateModelTests
     {
         var catalogs = BuildSuccessfulCatalogs();
         var instruments = new Mock<IInstrumentoArchivisticoQueryService>();
-        instruments.Setup(x => x.ListAsync(true, Alias, RequestId)).ReturnsAsync(Ok<IReadOnlyList<InstrumentoArchivisticoDto>>(
+        instruments.Setup(x => x.ListForCreationAsync(4, 9, Alias, RequestId)).ReturnsAsync(Ok<IReadOnlyList<InstrumentoArchivisticoDto>>(
             [new InstrumentoArchivisticoDto { IdInstrumento = 7, NombreInstrumento = "TRD 2026", IdTipoInstrumento = 1, TipoInstrumento = "TRD", IdOrganigrama = 4, Activo = true }]));
         var cycleContext = new Mock<IExpedienteCycleContextService>();
         cycleContext.Setup(x => x.ListForInstrumentsAsync(It.IsAny<IReadOnlyList<InstrumentoArchivisticoDto>>(), Alias, RequestId))
@@ -64,14 +65,16 @@ public sealed class ExpedienteCreateModelTests
         user.Setup(x => x.HasPermission(DocuArchiPermissionsGD.GA_MANAGER_GESTION)).Returns(false);
         user.Setup(x => x.ResolveUsuarioIdOrThrow()).Returns(77);
 
+        var initial = new Mock<IInitialExpedienteContextResolver>();
+        initial.Setup(x => x.ResolveAsync(Alias)).ReturnsAsync(new InitialExpedienteContext(4, 9));
         var result = await new ExpedienteCreateModelService(catalogs.Object, instruments.Object,
-                cycleContext.Object, scope.Object, user.Object)
+                cycleContext.Object, scope.Object, initial.Object, user.Object)
             .GetAsync(Alias, RequestId);
 
         Assert.True(result.success);
         Assert.Equal(4, result.data.Defaults.IdOrganigrama);
         Assert.Equal(9, result.data.Defaults.IdArea);
-        Assert.Equal(77, result.data.Defaults.IdResponsable);
+        Assert.Null(typeof(ExpedienteCreateDefaultsDto).GetProperty("IdResponsable"));
         Assert.Equal("AREAS_AUTORIZADAS", result.data.Capabilities.ScopeInstrumentos);
         Assert.False(result.data.Capabilities.PuedeVerInstrumentosGlobales);
         Assert.Single(result.data.TiposExpediente);
@@ -171,31 +174,34 @@ public sealed class ExpedienteCreateModelTests
     }
 
     [Fact]
-    public async Task SearchResponsables_TextoCorto_NoConsultaRepositorio()
+    public async Task Autocomplete_TextoCorto_NoConsultaRepositorio()
     {
-        var responsables = new Mock<IResponsableGestionRepository>(MockBehavior.Strict);
-        var service = BuildCatalogService(responsables.Object);
+        var responsables = new Mock<IExpedienteRepository>(MockBehavior.Strict);
+        var service = BuildAutocompleteService(responsables.Object);
 
-        var result = await service.SearchResponsablesAsync("ab", 20, Alias, RequestId);
+        var result = await service.AutocompleteAsync(new ExpedienteAutocompleteRequestDto
+            { Campo = ExpedienteAutocompleteCampo.NombreExpediente, Texto = "a", Limite = 20 }, Alias, RequestId);
 
         Assert.False(result.success);
-        Assert.Equal("RESPONSABLE_SEARCH_TEXT_INVALID", result.message);
+        Assert.Equal("EXPEDIENTE_AUTOCOMPLETE_TEXT_INVALID", result.message);
         responsables.VerifyNoOtherCalls();
     }
 
     [Fact]
-    public async Task SearchResponsables_LimitaServidorAMaximoVeinte()
+    public async Task Autocomplete_LimitaServidorAMaximoVeinte()
     {
-        var responsables = new Mock<IResponsableGestionRepository>();
-        responsables.Setup(x => x.SearchAsync("mar", 20, Alias)).ReturnsAsync(
-            [new ResponsableGestionRow { Id = 3, Name = "María Pérez", Identification = "123", Position = "Profesional", Area = "Archivo" }]);
-        var service = BuildCatalogService(responsables.Object);
+        var responsables = new Mock<IExpedienteRepository>(MockBehavior.Strict);
+        responsables.Setup(x => x.AutocompleteAsync(ExpedienteAutocompleteCampo.NombreExpediente,
+            "mar", 20, It.IsAny<IReadOnlyCollection<int>>(), Alias))
+            .ReturnsAsync(new ExpedienteAutocompleteQueryResult([], false));
+        var service = BuildAutocompleteService(responsables.Object);
 
-        var result = await service.SearchResponsablesAsync(" mar ", 999, Alias, RequestId);
+        var result = await service.AutocompleteAsync(new ExpedienteAutocompleteRequestDto
+            { Campo = ExpedienteAutocompleteCampo.NombreExpediente, Texto = " mar ", Limite = 999 }, Alias, RequestId);
 
         Assert.True(result.success);
-        Assert.Equal("María Pérez", result.data.Single().NombreCompleto);
-        responsables.Verify(x => x.SearchAsync("mar", 20, Alias), Times.Once);
+        Assert.Empty(result.data.Items);
+        responsables.VerifyAll();
     }
 
     [Fact]
@@ -204,7 +210,7 @@ public sealed class ExpedienteCreateModelTests
         var controllers = new[]
         {
             typeof(GestionExpedientesCreateModelController), typeof(ArchivoCatalogosController),
-            typeof(EstructuraOrganicaController), typeof(ResponsablesGestionController)
+            typeof(EstructuraOrganicaController)
         };
         Assert.All(controllers, type => Assert.NotNull(type.GetCustomAttribute<AuthorizeAttribute>()));
     }
@@ -226,7 +232,7 @@ public sealed class ExpedienteCreateModelTests
                     TipoInstrumento = "TRD"
                 }
             ],
-            Defaults = new ExpedienteCreateDefaultsDto { IdOrganigrama = 4, IdArea = 9, IdResponsable = 77 }
+            Defaults = new ExpedienteCreateDefaultsDto { IdOrganigrama = 4, IdArea = 9 }
         });
         using var document = JsonDocument.Parse(json);
         Assert.True(document.RootElement.GetProperty("capabilities").GetProperty("puedeCrear").GetBoolean());
@@ -246,7 +252,7 @@ public sealed class ExpedienteCreateModelTests
         AssertScoped<IExpedienteTypeCatalogRepository, ExpedienteTypeCatalogRepository>(services);
         AssertScoped<IArchivoCatalogRepository, ArchivoCatalogRepository>(services);
         AssertScoped<IOrganizationalStructureCatalogRepository, OrganizationalStructureCatalogRepository>(services);
-        AssertScoped<IResponsableGestionRepository, ResponsableGestionRepository>(services);
+        AssertScoped<IInitialExpedienteContextResolver, InitialExpedienteContextResolver>(services);
         AssertScoped<IExpedienteCatalogService, ExpedienteCatalogService>(services);
         AssertScoped<IExpedienteCycleContextService, ExpedienteCycleContextService>(services);
         AssertScoped<IExpedienteCreateModelService, ExpedienteCreateModelService>(services);
@@ -265,10 +271,15 @@ public sealed class ExpedienteCreateModelTests
         return mock;
     }
 
-    private static ExpedienteCatalogService BuildCatalogService(IResponsableGestionRepository responsables) => new(
-        Mock.Of<IExpedienteTypeCatalogRepository>(), Mock.Of<IArchivoCatalogRepository>(),
-        Mock.Of<IOrganizationalStructureCatalogRepository>(), responsables,
-        Mock.Of<IInstrumentoArchivisticoScopePolicy>());
+    private static ExpedienteService BuildAutocompleteService(IExpedienteRepository repository)
+    {
+        var user = new Mock<ICurrentUserService>();
+        user.Setup(x => x.HasPermission(DocuArchiPermissionsGD.GA_REGISTRA_EXPEDIENTES)).Returns(true);
+        var scope = new Mock<IInstrumentoArchivisticoScopePolicy>();
+        scope.Setup(x => x.ResolveAsync(Alias))
+            .ReturnsAsync(new InstrumentoArchivisticoScope(false, 4, "AREAS_AUTORIZADAS", [9]));
+        return new ExpedienteService(repository, user.Object, scope.Object, Mock.Of<ILogger<ExpedienteService>>());
+    }
 
     private static InstrumentoArchivisticoDto Instrument(int idInstrumento, int idTipoInstrumento, string tipo) => new()
     {

@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-421",
+  "description": "Acceptance catalog. Every case requires observed evidence; omission does not pass. expected names identify outcomes to detail in case evidence.",
+  "cases": [
+    {
+      "id": "identity/anonymous",
+      "requirement": "RQ-01",
+      "expected": "anonymous",
+      "required": true
+    },
+    {
+      "id": "identity/invalid-task-id",
+      "requirement": "RQ-01",
+      "expected": "invalid-task-id",
+      "required": true
+    },
+    {
+      "id": "identity/missing-identity",
+      "requirement": "RQ-01",
+      "expected": "missing-identity",
+      "required": true
+    },
+    {
+      "id": "identity/ambiguous-identity",
+      "requirement": "RQ-01",
+      "expected": "ambiguous-identity",
+      "required": true
+    },
+    {
+      "id": "identity/invalid-group",
+      "requirement": "RQ-01",
+      "expected": "invalid-group",
+      "required": true
+    },
+    {
+      "id": "identity/foreign-owner",
+      "requirement": "RQ-01",
+      "expected": "foreign-owner",
+      "required": true
+    },
+    {
+      "id": "identity/contradictory-owner",
+      "requirement": "RQ-01",
+      "expected": "contradictory-owner",
+      "required": true
+    },
+    {
+      "id": "identity/stale-user-claim",
+      "requirement": "RQ-01",
+      "expected": "stale-user-claim",
+      "required": true
+    },
+    {
+      "id": "identity/missing-task",
+      "requirement": "RQ-01",
+      "expected": "missing-task",
+      "required": true
+    },
+    {
+      "id": "identity/closed-task",
+      "requirement": "RQ-01",
+      "expected": "closed-task",
+      "required": true
+    },
+    {
+      "id": "identity/unselected-task",
+      "requirement": "RQ-01",
+      "expected": "unselected-task",
+      "required": true
+    },
+    {
+      "id": "identity/multiple-selected-states",
+      "requirement": "RQ-01",
+      "expected": "multiple-selected-states",
+      "required": true
+    },
+    {
+      "id": "source/route-zero-matches",
+      "requirement": "RQ-02",
+      "expected": "route-zero-matches",
+      "required": true
+    },
+    {
+      "id": "source/positive-flow-matches",
+      "requirement": "RQ-02",
+      "expected": "positive-flow-matches",
+      "required": true
+    },
+    {
+      "id": "source/empty-flow-no-route-fallback",
+      "requirement": "RQ-02",
+      "expected": "empty-flow-no-route-fallback",
+      "required": true
+    },
+    {
+      "id": "source/missing-dynamic-row",
+      "requirement": "RQ-02",
+      "expected": "missing-dynamic-row",
+      "required": true
+    },
+    {
+      "id": "source/null-state-flow",
+      "requirement": "RQ-02",
+      "expected": "null-state-flow",
+      "required": true
+    },
+    {
+      "id": "source/null-dynamic-flow",
+      "requirement": "RQ-02",
+      "expected": "null-dynamic-flow",
+      "required": true
+    },
+    {
+      "id": "source/negative-state-flow",
+      "requirement": "RQ-02",
+      "expected": "negative-state-flow",
+      "required": true
+    },
+    {
+      "id": "source/negative-dynamic-flow",
+      "requirement": "RQ-02",
+      "expected": "negative-dynamic-flow",
+      "required": true
+    },
+    {
+      "id": "source/multiple-dynamic-rows",
+      "requirement": "RQ-02",
+      "expected": "multiple-dynamic-rows",
+      "required": true
+    },
+    {
+      "id": "source/contradictory-flow",
+      "requirement": "RQ-02",
+      "expected": "contradictory-flow",
+      "required": true
+    },
+    {
+      "id": "source/missing-flow-activity",
+      "requirement": "RQ-02",
+      "expected": "missing-flow-activity",
+      "required": true
+    },
+    {
+      "id": "source/foreign-flow-activity",
+      "requirement": "RQ-02",
+      "expected": "foreign-flow-activity",
+      "required": true
+    },
+    {
+      "id": "source/different-workflow-activity",
+      "requirement": "RQ-02",
+      "expected": "different-workflow-activity",
+      "required": true
+    },
+    {
+      "id": "route-filter/wrong-route",
+      "requirement": "RQ-03",
+      "expected": "wrong-route",
+      "required": true
+    },
+    {
+      "id": "route-filter/wrong-source-activity",
+      "requirement": "RQ-03",
+      "expected": "wrong-source-activity",
+      "required": true
+    },
+    {
+      "id": "route-filter/wrong-effective-group",
+      "requirement": "RQ-03",
+      "expected": "wrong-effective-group",
+      "required": true
+    },
+    {
+      "id": "route-filter/foreign-route-destination",
+      "requirement": "RQ-03",
+      "expected": "foreign-route-destination",
+      "required": true
+    },
+    {
+      "id": "flow-filter/global-null-user",
+      "requirement": "RQ-04",
+      "expected": "global-null-user",
+      "required": true
+    },
+    {
+      "id": "flow-filter/global-zero-user",
+      "requirement": "RQ-04",
+      "expected": "global-zero-user",
+      "required": true
+    },
+    {
+      "id": "flow-filter/effective-user",
+      "requirement": "RQ-04",
+      "expected": "effective-user",
+      "required": true
+    },
+    {
+      "id": "flow-filter/foreign-user",
+      "requirement": "RQ-04",
+      "expected": "foreign-user",
+      "required": true
+    },
+    {
+      "id": "flow-filter/wrong-flow",
+      "requirement": "RQ-04",
+      "expected": "wrong-flow",
+      "required": true
+    },
+    {
+      "id": "flow-filter/wrong-source-flow-activity",
+      "requirement": "RQ-04",
+      "expected": "wrong-source-flow-activity",
+      "required": true
+    },
+    {
+      "id": "flow-filter/missing-destination",
+      "requirement": "RQ-04",
+      "expected": "missing-destination",
+      "required": true
+    },
+    {
+      "id": "flow-filter/foreign-flow-destination",
+      "requirement": "RQ-04",
+      "expected": "foreign-flow-destination",
+      "required": true
+    },
+    {
+      "id": "flow-filter/mismatched-workflow-destination",
+      "requirement": "RQ-04",
+      "expected": "mismatched-workflow-destination",
+      "required": true
+    },
+    {
+      "id": "normalization/equivalent-duplicates",
+      "requirement": "RQ-05",
+      "expected": "equivalent-duplicates",
+      "required": true
+    },
+    {
+      "id": "normalization/conflicting-duplicates",
+      "requirement": "RQ-05",
+      "expected": "conflicting-duplicates",
+      "required": true
+    },
+    {
+      "id": "normalization/global-versus-specific-duplicate",
+      "requirement": "RQ-05",
+      "expected": "global-versus-specific-duplicate",
+      "required": true
+    },
+    {
+      "id": "normalization/distinct-ids-same-destination",
+      "requirement": "RQ-05",
+      "expected": "distinct-ids-same-destination",
+      "required": true
+    },
+    {
+      "id": "normalization/invalid-required-id",
+      "requirement": "RQ-05",
+      "expected": "invalid-required-id",
+      "required": true
+    },
+    {
+      "id": "normalization/empty-destination-name",
+      "requirement": "RQ-05",
+      "expected": "empty-destination-name",
+      "required": true
+    },
+    {
+      "id": "normalization/nonbinary-flags",
+      "requirement": "RQ-05",
+      "expected": "nonbinary-flags",
+      "required": true
+    },
+    {
+      "id": "normalization/ordinal-name-id-order",
+      "requirement": "RQ-05",
+      "expected": "ordinal-name-id-order",
+      "required": true
+    },
+    {
+      "id": "normalization/opposite-priority-order",
+      "requirement": "RQ-05",
+      "expected": "opposite-priority-order",
+      "required": true
+    },
+    {
+      "id": "normalization/more-than-two-connectors",
+      "requirement": "RQ-05",
+      "expected": "more-than-two-connectors",
+      "required": true
+    },
+    {
+      "id": "parity/route-get-post-destination-rules",
+      "requirement": "RQ-06",
+      "expected": "route-get-post-destination-rules",
+      "required": true
+    },
+    {
+      "id": "parity/flow-get-post-destination-rules",
+      "requirement": "RQ-06",
+      "expected": "flow-get-post-destination-rules",
+      "required": true
+    },
+    {
+      "id": "parity/preview-no-writes",
+      "requirement": "RQ-06",
+      "expected": "preview-no-writes",
+      "required": true
+    },
+    {
+      "id": "parity/post-revalidates-current-context",
+      "requirement": "RQ-06",
+      "expected": "post-revalidates-current-context",
+      "required": true
+    },
+    {
+      "id": "contract/numeric-state-token",
+      "requirement": "RQ-07",
+      "expected": "numeric-state-token",
+      "required": true
+    },
+    {
+      "id": "contract/stale-token-409",
+      "requirement": "RQ-07",
+      "expected": "stale-token-409",
+      "required": true
+    },
+    {
+      "id": "contract/unavailable-connector-409",
+      "requirement": "RQ-07",
+      "expected": "unavailable-connector-409",
+      "required": true
+    },
+    {
+      "id": "contract/invalid-post-400",
+      "requirement": "RQ-07",
+      "expected": "invalid-post-400",
+      "required": true
+    },
+    {
+      "id": "contract/spoofed-context-not-authoritative",
+      "requirement": "RQ-07",
+      "expected": "spoofed-context-not-authoritative",
+      "required": true
+    },
+    {
+      "id": "contract/get-unexpected-500-sanitized",
+      "requirement": "RQ-07",
+      "expected": "get-unexpected-500-sanitized",
+      "required": true
+    },
+    {
+      "id": "contract/post-unexpected-500-sanitized",
+      "requirement": "RQ-07",
+      "expected": "post-unexpected-500-sanitized",
+      "required": true
+    },
+    {
+      "id": "contract/cancellation",
+      "requirement": "RQ-07",
+      "expected": "cancellation",
+      "required": true
+    },
+    {
+      "id": "configuration-change/deleted-connector",
+      "requirement": "RQ-08",
+      "expected": "deleted-connector",
+      "required": true
+    },
+    {
+      "id": "configuration-change/recreated-id-same-destination",
+      "requirement": "RQ-08",
+      "expected": "recreated-id-same-destination",
+      "required": true
+    },
+    {
+      "id": "configuration-change/administrative-group-delete-recreate",
+      "requirement": "RQ-08",
+      "expected": "administrative-group-delete-recreate",
+      "required": true
+    },
+    {
+      "id": "configuration-change/lost-authorization",
+      "requirement": "RQ-08",
+      "expected": "lost-authorization",
+      "required": true
+    },
+    {
+      "id": "configuration-change/source-becomes-inconsistent",
+      "requirement": "RQ-08",
+      "expected": "source-becomes-inconsistent",
+      "required": true
+    },
+    {
+      "id": "configuration-change/new-unsatisfied-requirement",
+      "requirement": "RQ-08",
+      "expected": "new-unsatisfied-requirement",
+      "required": true
+    },
+    {
+      "id": "configuration-change/added-other-connector-allowed",
+      "requirement": "RQ-08",
+      "expected": "added-other-connector-allowed",
+      "required": true
+    },
+    {
+      "id": "configuration-change/renamed-destination-allowed",
+      "requirement": "RQ-08",
+      "expected": "renamed-destination-allowed",
+      "required": true
+    },
+    {
+      "id": "configuration-change/new-group-still-authorized",
+      "requirement": "RQ-08",
+      "expected": "new-group-still-authorized",
+      "required": true
+    },
+    {
+      "id": "regression/normal-transition",
+      "requirement": "RQ-09",
+      "expected": "normal-transition",
+      "required": true
+    },
+    {
+      "id": "regression/final-transition-no-successor",
+      "requirement": "RQ-09",
+      "expected": "final-transition-no-successor",
+      "required": true
+    },
+    {
+      "id": "regression/ordinary-destination",
+      "requirement": "RQ-09",
+      "expected": "ordinary-destination",
+      "required": true
+    },
+    {
+      "id": "regression/virtual-responsible",
+      "requirement": "RQ-09",
+      "expected": "virtual-responsible",
+      "required": true
+    },
+    {
+      "id": "regression/virtual-filing-responsible",
+      "requirement": "RQ-09",
+      "expected": "virtual-filing-responsible",
+      "required": true
+    },
+    {
+      "id": "regression/managed-destination",
+      "requirement": "RQ-09",
+      "expected": "managed-destination",
+      "required": true
+    },
+    {
+      "id": "regression/document-requirements",
+      "requirement": "RQ-09",
+      "expected": "document-requirements",
+      "required": true
+    },
+    {
+      "id": "regression/concurrent-confirmations",
+      "requirement": "RQ-09",
+      "expected": "concurrent-confirmations",
+      "required": true
+    },
+    {
+      "id": "regression/idempotent-replay",
+      "requirement": "RQ-09",
+      "expected": "idempotent-replay",
+      "required": true
+    },
+    {
+      "id": "regression/idempotency-payload-conflict",
+      "requirement": "RQ-09",
+      "expected": "idempotency-payload-conflict",
+      "required": true
+    },
+    {
+      "id": "regression/rollback-after-write",
+      "requirement": "RQ-09",
+      "expected": "rollback-after-write",
+      "required": true
+    },
+    {
+      "id": "regression/audit-once",
+      "requirement": "RQ-09",
+      "expected": "audit-once",
+      "required": true
+    },
+    {
+      "id": "regression/outbox-once",
+      "requirement": "RQ-09",
+      "expected": "outbox-once",
+      "required": true
+    },
+    {
+      "id": "regression/notification-boundary-no-real-email",
+      "requirement": "RQ-09",
+      "expected": "notification-boundary-no-real-email",
+      "required": true
+    }
+  ]
+}

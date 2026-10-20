@@ -11,18 +11,15 @@ namespace TramiteDiasVencimiento.Tests;
 public sealed class ExpedienteEditResponsableTests
 {
     [Fact]
-    public async Task GetForEdit_IdentificacionActivaUnica_ConservaIdResponsable()
+    public async Task GetForEdit_ConservaIdentificacionSinConsultarDirectorio()
     {
         var engine = new EditFakeCrudEngine(" 9001 ", [77]);
         var repository = CreateRepository(engine);
 
         var result = await repository.GetForEditAsync(12, "DA", CancellationToken.None);
 
-        Assert.Equal(77, result?.IdResponsable);
-        Assert.Equal("remit_dest_interno", engine.ResponsibleQuery?.TableName);
-        Assert.Equal("9001", engine.ResponsibleQuery?.Filters["IDENTIFICACION"]);
-        Assert.Equal(1, engine.ResponsibleQuery?.Filters["Estado_Usuario"]);
-        Assert.Equal(2, engine.ResponsibleQuery?.Limit);
+        Assert.Equal(" 9001 ", result?.IdentificacionResponsable);
+        Assert.Null(engine.ResponsibleQuery);
     }
 
     [Theory]
@@ -33,7 +30,7 @@ public sealed class ExpedienteEditResponsableTests
         var result = await CreateRepository(new EditFakeCrudEngine("9001", ids))
             .GetForEditAsync(12, "DA", CancellationToken.None);
 
-        Assert.Null(result?.IdResponsable);
+        Assert.Null(typeof(ExpedienteEditRecord).GetProperty("IdResponsable"));
         Assert.Equal("9001", result?.IdentificacionResponsable);
     }
 

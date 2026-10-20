@@ -1,0 +1,18 @@
+{
+  "issueKey": "SCRUM-421",
+  "decisionDate": "2026-10-20",
+  "status": "accepted-with-documented-limits",
+  "authorization": "User instructed closure after receiving the explicit proposal to accept the five documented limits: ya debo cerrar este SCRUM!",
+  "realE2EPassed": 78,
+  "catalogCases": 83,
+  "acceptedNonE2ECases": [
+    "source/null-state-flow",
+    "source/null-dynamic-flow",
+    "source/negative-state-flow",
+    "normalization/global-versus-specific-duplicate",
+    "regression/outbox-once"
+  ],
+  "evidence": "boundaries-observed-20261019.json",
+  "limitations": "Four conditions cannot be represented under the unchanged database schema; complementary unit tests remain explicitly non-E2E. Outbox exactly-once creation is not applicable while the production catalog/outbox implementations are disabled.",
+  "effect": "Accept the implementation with these limits. Preserve raw coverage at 78/83; do not waive publication, CI, dependency, merge or archive gates."
+}

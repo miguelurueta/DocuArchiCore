@@ -265,6 +265,8 @@ public sealed class InstrumentoArchivisticoCicloTests
         var scope = new Mock<IInstrumentoArchivisticoScopePolicy>();
         scope.Setup(x => x.ResolveAsync(It.IsAny<string>()))
             .ReturnsAsync(new InstrumentoArchivisticoScope(true, null, "GLOBAL"));
+        instruments.Setup(x => x.ListSeriesAsync(It.IsAny<int>(), null, It.IsAny<string>()))
+            .ReturnsAsync([new InstrumentoArchivisticoSerieRow { IdSerie = 1, IdArea = 10 }]);
         return new InstrumentoArchivisticoCicloService(repository, instruments.Object, scope.Object);
     }
 }

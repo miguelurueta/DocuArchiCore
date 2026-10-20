@@ -1,5 +1,13 @@
 # Preparación server-side: mapa de fuentes y límites
 
+## Actualización SCRUM-421 — selección manual compartida
+
+La preparación manual relee identidad Gestión–Workflow y tarea seleccionada; compara el usuario del comando y `tokenVersion` numérico con el propietario y `StateId` vigentes. Invoca `ITransitionConnectorResolver.ResolveSelectionAsync`, igual que el preview, y exige que el ID elegido permanezca en el conjunto autorizado. El resolvedor valida el estado frente a `DAT_ADIC_TAR{NombreRuta}` y la pertenencia de la actividad al flujo. No se modifican tablas ni se introduce otro token manual.
+
+Un ID eliminado no se sustituye por otro: devuelve 409 `WORKFLOW_CONNECTOR_NOT_AVAILABLE`. Un estado cambiado devuelve 409 `WORKFLOW_TASK_CONCURRENCY_CONFLICT`; configuración incoherente, 409 `WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE`; acceso ajeno, 403; tarea ausente/inactiva, 404. Cambiar nombre o grupo manteniendo autorización permite continuar; los requisitos se evalúan nuevamente. El cambio administrativo de destino/grupo exige eliminar primero el conector y crear otro ID, según el procedimiento acordado. SQL directo que omita ese procedimiento queda fuera de esa garantía.
+
+Las secciones siguientes conservan el diagnóstico histórico de SCRUM-377. En el estado actual ya existen recorridos Normal/Final, virtual y gestionado. SCRUM-421 conserva el motor, transacción, idempotencia/replay, auditoría, eventos/outbox y notificaciones de los Prompts 12/15; modifica la selección manual compartida con el preview del Prompt 13. La modalidad gestionada conserva su token y recorrido específicos.
+
 ## Resultado de la inspección quirúrgica
 
 Se revisó en sólo lectura el legado autorizado

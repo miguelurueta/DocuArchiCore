@@ -1,0 +1,63 @@
+{
+  "issueKey": "SCRUM-421",
+  "executedAtUtc": "2026-10-19T23:58:53.673Z",
+  "executionKind": "read-only-database-and-code-inspection",
+  "status": "not-e2e",
+  "observed": {
+    "columns": [
+      [
+        "dat_adic_tarcontabilidadccv",
+        "FLUJO_TRABAJO_WF",
+        "int(11)",
+        "NO"
+      ],
+      [
+        "estados_tarea_workflow",
+        "ID_FLUJO_TRABAJO",
+        "int(10) unsigned",
+        "NO"
+      ]
+    ],
+    "flowConnectorPrimaryKey": [
+      [
+        "ID_REGISTRO_ACTIVIDAD_ENVIO",
+        "1",
+        "0"
+      ]
+    ],
+    "disabledCatalog": true,
+    "disabledOutbox": true
+  },
+  "sourceReferences": [
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+      "sha256": "48efa62723af49eb0029173af6f4a239d780b81dd82a3d2da17ab4e96f5659af"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/TransitionConnectorRepository.cs",
+      "sha256": "7cd62453a2b028736a8a77cf4cbe2ae1218865f939096fa50a29513876c458f8"
+    }
+  ],
+  "cases": [
+    {
+      "id": "source/null-state-flow",
+      "reason": "State flow column NOT NULL cannot persist the requested NULL without schema changes."
+    },
+    {
+      "id": "source/null-dynamic-flow",
+      "reason": "Dynamic flow column NOT NULL cannot persist the requested NULL without schema changes."
+    },
+    {
+      "id": "source/negative-state-flow",
+      "reason": "Unsigned state flow column cannot persist a negative value."
+    },
+    {
+      "id": "normalization/global-versus-specific-duplicate",
+      "reason": "One connector PK row has one source-user value; the actual JOIN projects source user from that row. Conflicting global and specific values for the same connector identity cannot be stored as two rows under the current PK."
+    },
+    {
+      "id": "regression/outbox-once",
+      "reason": "Production DI registers disabled event catalog and disabled outbox; a successful transition with zero events cannot demonstrate exactly-once creation of an event."
+    }
+  ]
+}

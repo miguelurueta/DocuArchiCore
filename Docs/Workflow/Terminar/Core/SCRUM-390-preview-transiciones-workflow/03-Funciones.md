@@ -2,6 +2,8 @@
 
 Las rutas son relativas al repositorio indicado. “No aplica” indica que el campo no existe para ese tipo.
 
+Actualización SCRUM-421: `ConsultarTransicionesDisponiblesService` consume `ITransitionConnectorResolver.ResolveSelectionAsync(TransitionResolutionContext, CancellationToken)`, cuyo resultado tipado contiene estado, fuente y colección canónica. `ResolveConnectorSourceAsync` comprueba consistencia con el estado; no decide una fuente independiente. `FindRouteAsync` y `FindFlowAsync` permanecen como adaptadores compatibles a `TransitionConnectorRepository`; el GET ya no los consume. Ruta incorpora grupo efectivo y pertenencia del destino; Flujo valida flujo, actividad y usuario fuente NULL/0/efectivo. La colección se normaliza una sola vez en Services.
+
 | Tipo | Repositorio / ruta del archivo | Clase o interfaz | Nombre exacto | Parámetros y tipos | Retorno | Descripción | Relaciones o dependencias |
 |---|---|---|---|---|---|---|---|
 | Endpoint GET `/api/workflow/tareas/{idTarea}/transiciones` | DocuArchi.Api / `Controllers/Workflow/Terminar/WorkflowTransitionPreviewController.cs` | `WorkflowTransitionPreviewController` | `GetAsync` | `long idTarea`, `CancellationToken cancellationToken` | `Task<ActionResult<AppResponses<WorkflowTransitionPreviewDto>>>` | Preview público; requiere `[ApiController]` y `[Authorize]`; entrada ruta, salida DTO. | `IConsultarTransicionesDisponiblesService`, middleware JWT |

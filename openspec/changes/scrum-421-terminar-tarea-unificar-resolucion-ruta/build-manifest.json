@@ -1,0 +1,77 @@
+{
+    "schemaVersion":  1,
+    "catalogVersion":  "2026.06.07",
+    "solution":  "DocuArchiCore.sln",
+    "coordinator":  {
+                        "repo":  "DocuArchiCore",
+                        "remote":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                        "sha":  "4d66a788380361d59a64ec09f7311e659f14b290",
+                        "snapshotKind":  "functional_commit",
+                        "source":  {
+                                       "selection":  "change_head",
+                                       "branch":  "scrum-421-terminar-tarea-unificar-resolucion-ruta"
+                                   }
+                    },
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                             "sha":  "31faa03bd7ab558409b91d19af4c88fcc3bc6ba1",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "remote":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                             "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                             "sha":  "16c2e8506c1d15d0168021c931d166bab2c4fb5b",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Models.git",
+                             "sha":  "56c478ed1e85985ab9fa48aff60ce1d569e196e1",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                             "sha":  "5e7b0e82991eb9eaa4404e84eba3de371628beb1",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                             "sha":  "2595497de368a49c47b80e203643540d412eb799",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         }
+                     ],
+    "validationProfiles":  [
+                               "backend",
+                               "docs",
+                               "e2e-node",
+                               "opsxj"
+                           ]
+}

@@ -1,0 +1,32 @@
+{
+    "schemaVersion":  "1.0.0",
+    "changeName":  "scrum-421-terminar-tarea-unificar-resolucion-ruta",
+    "issueKey":  "SCRUM-421",
+    "skill":  "backend-architecture-review",
+    "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc":  "2026-10-20T14:36:54.3777062Z",
+    "reviewedBy":  "Codex",
+    "commitSha":  "3a607dc51b8b845798f8a0abc90f4c688de72f45",
+    "status":  "passed",
+    "findings":  [
+
+                 ],
+    "requiredE2E":  true,
+    "e2eEvidence":  "Docs/Workflow/Terminar/Core/SCRUM-421-unificar-resolucion-ruta-flujo/38-Matriz-Resultados-Por-Caso.md; evidencias/coverage-status.json y evidencias/acceptance-decision.json: 78/83 casos E2E reales aprobados, limpieza comprobada y 5 limites aceptados expresamente para el cierre, sin contarlos como E2E. CI y merges siguen siendo gates independientes.",
+    "report":  "Docs/Workflow/Terminar/Core/SCRUM-421-unificar-resolucion-ruta-flujo/09-Revision-Arquitectonica.md",
+    "repositoryHeads":  {
+                            "MiApp.Repository":  "d4010cd9538a646d514cacdc1d65e3d57e0e09cf",
+                            "MiApp.Services":  "03e36df52a14be93013faeabbd886d00cd515895",
+                            "MiApp.Models":  "9019e50896eb615542a09b14f366e1c112829caf"
+                        },
+    "validation":  {
+                       "workflowSkipped":  8,
+                       "reconstructionRunId":  "6b13bcda6ca643f784b32c4cd9a3b7f9",
+                       "workflowFailed":  0,
+                       "workflowPassed":  433,
+                       "focalPassed":  113,
+                       "api":  "PASS",
+                       "build":  "PASS"
+                   },
+    "ciScopeReview":  "Satellite workflows align with approved repo_build; full solution retained for manual run_tests and final Core integration. Three local project builds PASS; remote checks remain independent gates."
+}

@@ -18,11 +18,11 @@ Cada entrada documenta **Ruta**, **Firma**, **Responsabilidad**, **Parametros**,
 
 - Ruta: `MiApp.Services/Service/Workflow/Terminar/ConsultarTransicionesDisponiblesService.cs`.
 - Firma: `Task<WorkflowPreviewServiceResult> ConsultarAsync(long idTarea, CancellationToken cancellationToken)`.
-- Responsabilidad: autorización, estado, propietario, fuente, conectores, requisitos y token.
+- Responsabilidad: autorización inicial y estado; delegar fuente, autorización vigente y normalización a `ITransitionConnectorResolver.ResolveSelectionAsync`, proyectando requisitos y token numérico.
 - Parametros: ID y cancelación.
 - Retorno: estado tipado con DTO opcional.
 - Errores: convierte fallos inesperados a `UnexpectedFailure`; propaga cancelación.
-- Dependencias: autorización, dos repositorios, AutoMapper y logger.
+- Dependencias: autorización, repositorio de tarea, resolvedor canónico, AutoMapper y logger.
 - Observabilidad: stages `preview.complete`, `preview.validation`, `preview.unexpected`.
 - Pruebas: Ruta, Flujo, vacío, 400/403/404/409/500 y 20 lectores concurrentes.
 

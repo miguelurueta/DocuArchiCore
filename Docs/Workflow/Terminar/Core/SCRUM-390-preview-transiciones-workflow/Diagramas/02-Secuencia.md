@@ -10,7 +10,7 @@ participant C as CODE WorkflowTransitionPreviewController
 participant S as CODE ConsultarTransicionesDisponiblesService
 participant A as CODE WorkflowPreviewAuthorizationService
 participant T as CODE WorkflowTaskPreviewRepository
-participant R as CODE WorkflowConnectorPreviewRepository
+participant R as CODE TransitionConnectorResolver
 participant P as CODE WorkflowTaskTerminationsController
 participant W as CODE WorkflowTerminationPreparationResolver
 participant DB as EXTERNAL WorkflowDatabase
@@ -28,12 +28,9 @@ S->>T: FindSelectedActiveAsync(taskId long, workflowAlias string, cancellationTo
 alt no activa, ajena o ambigua
 S-->>C: 404, 403 o 409
 else tarea autorizada
-S->>T: ResolveConnectorSourceAsync(taskId long, routeName string, workflowAlias string, cancellationToken CancellationToken)
-alt ConnectorSource Ruta
-S->>R: FindRouteAsync(routeId int, sourceActivityId int, workflowGroupId int, workflowAlias string, cancellationToken CancellationToken)
-else ConnectorSource Flujo
-S->>R: FindFlowAsync(workflowId int, sourceFlowActivityId int, workflowUserId int, workflowAlias string, cancellationToken CancellationToken)
-end
+S->>R: ResolveSelectionAsync(context, cancellationToken)
+R->>T: Releer estado y comprobar datos dinámicos y actividad de flujo
+R-->>S: Resultado canónico validado, deduplicado y ordenado
 S-->>C: success con tokenVersion long = StateId activo
 C-->>U: AppResponses WorkflowTransitionPreviewDto
 U->>P: POST terminaciones con el mismo tokenVersion e idConector
@@ -41,6 +38,8 @@ P->>W: ResolveAsync command
 W->>DB: releer tarea activa y comparar StateId == tokenVersion
 alt versión vigente
 DB-->>W: tarea autorizada y vigente
+W->>R: ResolveSelectionAsync(context, cancellationToken)
+R-->>W: Conectores vigentes; exigir ID elegido y requisitos actuales
 else estado cambiado o tarea cerrada
 DB-->>W: rechazo tipado sin escritura
 end
@@ -56,3 +55,4 @@ end
 <!-- CODE-REF: MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowTaskPreviewRepository.ResolveConnectorSourceAsync(long,string,string,CancellationToken) : Task<IReadOnlyList<WorkflowPreviewSourceRow>> -->
 <!-- CODE-REF: MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowConnectorPreviewRepository.FindRouteAsync(int,int,int,string,CancellationToken) : Task<IReadOnlyList<WorkflowPreviewRouteConnectorRow>> -->
 <!-- CODE-REF: MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowConnectorPreviewRepository.FindFlowAsync(int,int,int,string,CancellationToken) : Task<IReadOnlyList<WorkflowPreviewFlowConnectorRow>> -->
+<!-- CODE-REF: MiApp.Services.Service.Workflow.Terminar.TransitionConnectorResolver.ResolveSelectionAsync(TransitionResolutionContext,CancellationToken) : Task<TransitionConnectorSelectionResult> -->
