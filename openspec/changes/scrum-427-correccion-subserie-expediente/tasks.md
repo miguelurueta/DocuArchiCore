@@ -19,7 +19,7 @@ Las tareas completadas de las secciones 1 y 2 conservan su alcance original de s
 - [x] 3.1 [M] Verificar creacion autorizada con y sin subserie. Area: POST gestion-expedientes y evidencia. Origen: D-02, RQ-03. Verificacion: respuesta, datos, auditoria y XML. Evidencia real 2026-10-20: LUZ.AGUILERA, IDs 612/613, reporte SCRUM427-1792518939369-fa4bc7.
 - [x] 3.2 [M] Verificar edicion autorizada con y sin subserie. Area: PUT gestion-expedientes y evidencia. Origen: D-02, D-06, RQ-03. Verificacion: guardado, auditoria y conservación de nombre/descripciones; renombrado pendiente de decisión explícita. Evidencia real: IDs 612/613, 68 columnas y concurrencia.
 - [x] 3.3 [S] Documentar evidencia y revision arquitectonica. Area: Docs/GestorDocumental/Expedientes/Core/SCRUM-427-correccion-subserie-expediente y architecture-review.json. Origen: D-03, RQ-03. Verificacion: revision ligada a commits y pendientes explicitos.
-- [ ] 3.4 [S] Publicar con gates aprobados. Area: PR Repository y Core #710. Origen: D-03, RQ-03. Verificacion: CI y publicacion observados. <!-- opsxj:post-publish -->
+- [x] 3.4 [S] Publicar con gates aprobados. Area: PR DTOs #198, Repository #207, Services #318 y Core #710. Origen: D-03, RQ-03. Verificacion: tres satelites mergeados con CI aprobado; integracion Core aprobada en run 39503548902. Los commits posteriores de cierre conservan el gate remoto antes del merge.
 - [x] 3.5 [S] Entregar alcance, resultados y riesgos. Area: diagnostico y resumen. Origen: D-03, RQ-03. Verificacion: evidencia 05, revisión 06, pruebas 07 y descripción Core #710; React y despliegue separados, sin atribuir PASS a pruebas no ejecutadas.
 
 ## 4. Ampliación autorizada: nombre, tema y asunto
