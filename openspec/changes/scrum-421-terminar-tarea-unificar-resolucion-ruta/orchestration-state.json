@@ -6,7 +6,7 @@
     "flowRunId":  "730973145d864f03ba6f41edb89e7770",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-18T21:52:20.6312404Z",
-    "updatedAtUtc":  "2026-10-20T14:07:49.3990932Z",
+    "updatedAtUtc":  "2026-10-20T14:36:54.1098810Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -53,16 +53,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/705",
                                  "number":  705,
-                                 "state":  "waiting_dependencies"
+                                 "state":  "ready_to_merge"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "failure",
+                                         "runId":  "39439756301",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-10-19T14:42:36.1379696Z",
+                                         "lastCheckedAtUtc":  "2026-10-20T14:36:54.1098810Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
+                                         "nextAction":  "Merge Core #705 after current-head checks pass."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -70,7 +70,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "ready_to_merge"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
