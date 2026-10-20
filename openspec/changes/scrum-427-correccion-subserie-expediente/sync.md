@@ -19,8 +19,8 @@ Matriz reconciliada con la ampliación backend D-09. React es referencia de diag
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | Contrato de campos y presencia JSON; validaciones D-09 | done | https://github.com/miguelurueta/MiApp.DTOs/pull/198 | pending | merged |
-| MiApp.Services | yes | implementation_required | Validaciones y conservación de campos omitidos | pending |  | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | Lookup subserie y persistencia/lectura de campos | done | https://github.com/miguelurueta/MiApp.Repository/pull/207 | pending | in_review |
+| MiApp.Services | yes | implementation_required | Validaciones y conservación de campos omitidos | done | https://github.com/miguelurueta/MiApp.Services/pull/318 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | Lookup subserie y persistencia/lectura de campos | done | https://github.com/miguelurueta/MiApp.Repository/pull/207 | pending | merged |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
