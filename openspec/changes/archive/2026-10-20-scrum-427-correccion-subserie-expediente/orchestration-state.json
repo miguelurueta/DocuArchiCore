@@ -6,7 +6,7 @@
     "flowRunId":  "7d36615152724505b0e29cc224b23826",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-20T15:13:45.9440836Z",
-    "updatedAtUtc":  "2026-10-20T21:50:07.9206162Z",
+    "updatedAtUtc":  "2026-10-20T22:09:36.7057917Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -36,8 +36,8 @@
                                     "mergedAtUtc":  ""
                                 },
                       "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -53,24 +53,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/710",
                                  "number":  710,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "39503548902",
-                                         "conclusion":  "pending",
+                                         "runId":  "39504461426",
+                                         "conclusion":  "success",
                                          "dependencySha":  "MiApp.DTOs=901324d18ecbe3733857d066c7e065362e595367;MiApp.Repository=24fc8fe35a632ce17921d51900ff2d87d22ebdad;MiApp.Services=566358edba00cfa100e4289685bbf707fc0562d4",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-20T22:02:37.3643401Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Dependencies validated by run 39503548902; await CI for completed delivery snapshot."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "d534d8557b6ba75aa16af8882becf4b9a3e27d6e",
+                                    "mergedAtUtc":  "2026-10-20T22:02:40.0857910Z"
                                 },
                       "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -162,8 +162,8 @@
                                     "mergedAtUtc":  "2026-10-20T21:12:15Z"
                                 },
                       "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -194,8 +194,8 @@
                                     "mergedAtUtc":  "2026-10-20T21:22:35Z"
                                 },
                       "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -225,8 +225,8 @@
                                     "mergedAtUtc":  "2026-10-20T21:17:07Z"
                                 },
                       "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -256,8 +256,8 @@
                                     "mergedAtUtc":  ""
                                 },
                       "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   }
               ],
     "dependencyResolution":  {
@@ -269,14 +269,14 @@
                                              ]
                              },
     "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
+                    "branch":  "archive/scrum-427-correccion-subserie-expediente",
                     "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-427",
+                    "preparedAtUtc":  "2026-10-20T22:08:26.0761013Z"
                 }
 }
