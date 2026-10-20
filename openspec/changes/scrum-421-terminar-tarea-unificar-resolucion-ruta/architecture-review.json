@@ -4,9 +4,9 @@
     "issueKey":  "SCRUM-421",
     "skill":  "backend-architecture-review",
     "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-    "reviewedAtUtc":  "2026-10-20T12:58:50.7643436Z",
+    "reviewedAtUtc":  "2026-10-20T13:52:13.7130447Z",
     "reviewedBy":  "Codex",
-    "commitSha":  "4fca9aada808c3e4eca325e4e2380576a02e71cc",
+    "commitSha":  "7e4e556712d9a4295e6ff8dc80c79d456415ccda",
     "status":  "passed",
     "findings":  [
 
@@ -15,9 +15,9 @@
     "e2eEvidence":  "Docs/Workflow/Terminar/Core/SCRUM-421-unificar-resolucion-ruta-flujo/38-Matriz-Resultados-Por-Caso.md; evidencias/coverage-status.json y evidencias/acceptance-decision.json: 78/83 casos E2E reales aprobados, limpieza comprobada y 5 limites aceptados expresamente para el cierre, sin contarlos como E2E. CI y merges siguen siendo gates independientes.",
     "report":  "Docs/Workflow/Terminar/Core/SCRUM-421-unificar-resolucion-ruta-flujo/09-Revision-Arquitectonica.md",
     "repositoryHeads":  {
-                            "MiApp.Repository":  "bc91825e32079046147adb4f2761b54866da8af4",
-                            "MiApp.Services":  "b3f0624f89d5dbda698f766ef11d11c9111439bc",
-                            "MiApp.Models":  "a093b3358a8d4683ded2c57332e1574db6fc9ffe"
+                            "MiApp.Repository":  "d4010cd9538a646d514cacdc1d65e3d57e0e09cf",
+                            "MiApp.Services":  "03e36df52a14be93013faeabbd886d00cd515895",
+                            "MiApp.Models":  "9019e50896eb615542a09b14f366e1c112829caf"
                         },
     "validation":  {
                        "workflowSkipped":  8,
@@ -27,5 +27,6 @@
                        "focalPassed":  113,
                        "api":  "PASS",
                        "build":  "PASS"
-                   }
+                   },
+    "ciScopeReview":  "Satellite workflows align with approved repo_build; full solution retained for manual run_tests and final Core integration. Three local project builds PASS; remote checks remain independent gates."
 }
