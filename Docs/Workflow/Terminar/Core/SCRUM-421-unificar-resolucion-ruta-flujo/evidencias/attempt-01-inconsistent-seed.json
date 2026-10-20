@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-421",
+  "executedAtUtc": "2026-10-19T15:10:00.419Z",
+  "baseUrl": "http://localhost:5022",
+  "status": "failed",
+  "radicado": "2600506700066",
+  "target": {
+    "sourceTaskId": 978,
+    "sourceStateId": 2597,
+    "technicalTaskId": 1019,
+    "technicalStateId": 2652,
+    "routeId": 9,
+    "routeName": "CONTABILIDADCCV",
+    "activityId": 91,
+    "sourceFlowId": 24,
+    "internalResponsibleId": 223,
+    "destinationWorkflowUserId": 190
+  },
+  "environment": {
+    "transport": "http-kestrel",
+    "database": "mysql-real-controlled-fixture",
+    "emailDispatch": "disabled-for-e2e"
+  },
+  "scenarios": [],
+  "error": "{\"success\":false,\"message\":\"La configuracion de transiciones esta incompleta.\",\"data\":null,\"meta\":{\"Total\":0,\"Page\":0,\"PageSize\":0,\"Status\":\"configuration_incomplete\",\"RequestId\":\"082d79aaceea42de32b0117a6f16b77f\",\"ResponseVersion\":\"1.0\",\"RetryAfterMs\":null,\"Metadata\":null},\"errors\":[{\"Type\":\"Configuration\",\"Code\":\"WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE\",\"Message\":\"La configuracion de transiciones esta incompleta.\",\"UserMessage\":\"No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.\",\"Field\":null}]}\n\n409 !== 200\n",
+  "cleanup": {
+    "status": "passed",
+    "checks": [
+      [
+        "inicio_tareas_workflow",
+        "0"
+      ],
+      [
+        "estados_tarea_workflow",
+        "0"
+      ],
+      [
+        "wf_log_workflow",
+        "0"
+      ],
+      [
+        "workflow_terminaciones_idempotencia",
+        "0"
+      ],
+      [
+        "dat_adic_tarcontabilidadccv",
+        "0"
+      ],
+      [
+        "workflow_event_outbox",
+        "0"
+      ]
+    ]
+  }
+}

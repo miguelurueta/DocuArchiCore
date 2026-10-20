@@ -1,0 +1,2280 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-421",
+  "executedAtUtc": "2026-10-19T16:07:33.041Z",
+  "baseUrl": "http://localhost:5022",
+  "status": "failed",
+  "radicado": "2600506700066",
+  "target": {
+    "sourceTaskId": 978,
+    "sourceStateId": 2597,
+    "technicalTaskId": 1025,
+    "technicalStateId": 2661,
+    "routeId": 9,
+    "routeName": "CONTABILIDADCCV",
+    "activityId": 137,
+    "sourceFlowId": 24,
+    "internalResponsibleId": 223,
+    "destinationWorkflowUserId": 190,
+    "connectorId": 300,
+    "destinationActivityId": 134,
+    "destinationFlowActivityId": 196
+  },
+  "environment": {
+    "transport": "http-kestrel",
+    "database": "mysql-real-controlled-fixture",
+    "emailDispatch": "disabled-for-e2e"
+  },
+  "scenarios": [
+    {
+      "name": "preview-contract",
+      "http": 200,
+      "status": "passed",
+      "requestId": "563bcd7c9208e479d26d4833dcbf3e65",
+      "tokenVersion": 2661,
+      "persistedStateId": 2661,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTarea": 1025,
+          "EstadoTarea": "Activa",
+          "TokenVersion": 2661,
+          "RutaEfectiva": {
+            "IdRuta": 9,
+            "NombreRuta": "CONTABILIDADCCV",
+            "IdActividadActual": 137,
+            "NombreActividadActual": "ASESOR COMERCIAL"
+          },
+          "Transiciones": [
+            {
+              "IdConector": 300,
+              "ConnectorSource": "Flujo",
+              "Nombre": "Enviar a DIR COMERCIAL",
+              "Destino": {
+                "NombreActividad": "DIR COMERCIAL"
+              },
+              "Permitida": true,
+              "Requisitos": [
+                {
+                  "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                  "Descripcion": "Notificacion por correo configurada.",
+                  "Procedencia": "ConfiguracionWorkflow"
+                }
+              ]
+            }
+          ]
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "563bcd7c9208e479d26d4833dcbf3e65",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "id": "source/route-zero-matches",
+      "name": "source/route-zero-matches",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:09:53.348Z",
+      "expected": {
+        "http": 200,
+        "source": "Ruta",
+        "ids": [
+          1
+        ],
+        "noWrites": true
+      },
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "fixture": {
+        "taskId": 1026,
+        "stateId": 2662,
+        "group": 44,
+        "activity": 91,
+        "route": 9
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2662|91|137|0|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "http": 200,
+        "source": [
+          "Ruta"
+        ],
+        "ids": [
+          1
+        ],
+        "tokenVersion": 2662
+      },
+      "httpEvidence": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTarea": 1026,
+          "EstadoTarea": "Activa",
+          "TokenVersion": 2662,
+          "RutaEfectiva": {
+            "IdRuta": 9,
+            "NombreRuta": "CONTABILIDADCCV",
+            "IdActividadActual": 91,
+            "NombreActividadActual": "ESCANERVILLAVO"
+          },
+          "Transiciones": [
+            {
+              "IdConector": 1,
+              "ConnectorSource": "Ruta",
+              "Nombre": "Enviar a AUXILIARCONTABLE",
+              "Destino": {
+                "NombreActividad": "AUXILIARCONTABLE"
+              },
+              "Permitida": true,
+              "Requisitos": [
+                {
+                  "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                  "Descripcion": "Notificacion por correo configurada.",
+                  "Procedencia": "ConfiguracionWorkflow"
+                }
+              ]
+            }
+          ]
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "23a3749fab7f000d4d365b26590abd12",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2662|91|137|0|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real HTTP response and persisted outcome match scenario",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "identity/anonymous",
+      "name": "identity/anonymous",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:10:14.811Z",
+      "expected": {
+        "getHttp": 401,
+        "postHttp": 401,
+        "noWrites": true
+      },
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "fixture": {
+        "taskId": 1026,
+        "stateId": 2662,
+        "group": 44,
+        "activity": 91,
+        "route": 9
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2662|91|137|0|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 401,
+        "postHttp": 401
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2662|91|137|0|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real HTTP response and persisted outcome match scenario",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "identity/invalid-task-id",
+      "name": "identity/invalid-task-id",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:10:36.257Z",
+      "expected": {
+        "getHttp": 400,
+        "postHttp": 400,
+        "noWrites": true
+      },
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "fixture": {
+        "taskId": 1026,
+        "stateId": 2662,
+        "group": 44,
+        "activity": 91,
+        "route": 9
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2662|91|137|0|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 400,
+        "postHttp": 400,
+        "getCodes": [
+          "WORKFLOW_TASK_ID_INVALID"
+        ],
+        "postCodes": [
+          "WORKFLOW_REQUEST_INVALID"
+        ]
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2662|91|137|0|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real HTTP response and persisted outcome match scenario",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "contract/invalid-post-400",
+      "name": "contract/invalid-post-400",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:10:57.720Z",
+      "expected": {
+        "http": 400,
+        "code": "WORKFLOW_REQUEST_INVALID",
+        "noWrites": true
+      },
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "fixture": {
+        "taskId": 1026,
+        "stateId": 2662,
+        "group": 44,
+        "activity": 91,
+        "route": 9
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2662|91|137|0|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "http": 400,
+        "codes": [
+          "WORKFLOW_REQUEST_INVALID"
+        ]
+      },
+      "httpEvidence": {
+        "success": false,
+        "message": "La solicitud de terminaci?n no es v?lida.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "invalid_request",
+          "RequestId": "32efd550921b4ea29b7b1b49e2005228",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": [
+          {
+            "Type": "Validation",
+            "Code": "WORKFLOW_REQUEST_INVALID",
+            "Message": "La solicitud de terminaci?n no es v?lida.",
+            "UserMessage": "Revise la informaci?n de la solicitud e intente nuevamente.",
+            "Field": "request"
+          }
+        ]
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2662|91|137|0|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real HTTP response and persisted outcome match scenario",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "parity/route-get-post-destination-rules",
+      "name": "parity/route-get-post-destination-rules",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:11:19.282Z",
+      "expected": {
+        "http": 200,
+        "destinationActivity": 92,
+        "flowId": 0,
+        "destinationGroup": 45,
+        "individualOwner": null
+      },
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "fixture": {
+        "taskId": 1026,
+        "stateId": 2662,
+        "group": 44,
+        "activity": 91,
+        "route": 9
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2662|91|137|0|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "httpEvidence": {
+        "success": true,
+        "message": "La tarea Workflow fue terminada.",
+        "data": {
+          "idTareaCerrada": 1026,
+          "idTareaSucesora": 2663,
+          "radicacionActualizada": false,
+          "modoConsistencia": 1,
+          "idAuditoria": 166,
+          "idEstadoCreado": 2663,
+          "tipo": "Normal",
+          "notificacion": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "completed",
+          "RequestId": "b325d330c3744e8c8f65f0359bbb4ad1",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "observed": {
+        "http": 200,
+        "successor": {
+          "stateId": 2663,
+          "activity": 92,
+          "flowId": 0,
+          "owner": 0,
+          "ownerIsNull": true,
+          "group": 45
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2662|91|137|0|0|2026-10-19 11:11:30"
+        ],
+        [
+          "state",
+          "2663|92|0|0|"
+        ],
+        [
+          "audit",
+          "1"
+        ],
+        [
+          "idempotency",
+          "1"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real HTTP response and persisted outcome match scenario",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "regression/idempotent-replay",
+      "name": "regression/idempotent-replay",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:11:51.875Z",
+      "expected": {
+        "http": 200,
+        "noWrites": true,
+        "sameResult": true
+      },
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "fixture": {
+        "taskId": 1026,
+        "stateId": 2662,
+        "group": 44,
+        "activity": 91,
+        "route": 9
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2662|91|137|0|0|2026-10-19 11:11:30"
+        ],
+        [
+          "state",
+          "2663|92|0|0|"
+        ],
+        [
+          "audit",
+          "1"
+        ],
+        [
+          "idempotency",
+          "1"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "httpEvidence": {
+        "success": true,
+        "message": "La tarea Workflow fue terminada.",
+        "data": {
+          "idTareaCerrada": 1026,
+          "idTareaSucesora": 2663,
+          "radicacionActualizada": false,
+          "modoConsistencia": 1,
+          "idAuditoria": 166,
+          "idEstadoCreado": 2663,
+          "tipo": "Normal",
+          "notificacion": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "replayed",
+          "RequestId": "0cbd1515a466429086cd91af33443826",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "observed": {
+        "http": 200,
+        "data": {
+          "idTareaCerrada": 1026,
+          "idTareaSucesora": 2663,
+          "radicacionActualizada": false,
+          "modoConsistencia": 1,
+          "idAuditoria": 166,
+          "idEstadoCreado": 2663,
+          "tipo": "Normal",
+          "notificacion": null
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2662|91|137|0|0|2026-10-19 11:11:30"
+        ],
+        [
+          "state",
+          "2663|92|0|0|"
+        ],
+        [
+          "audit",
+          "1"
+        ],
+        [
+          "idempotency",
+          "1"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real HTTP response and persisted outcome match scenario",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "source/positive-flow-matches",
+      "name": "source/positive-flow-matches",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:15:16.299Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [
+          303
+        ],
+        "postHttp": null,
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [
+          303
+        ],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1025,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2661,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": [
+              {
+                "IdConector": 303,
+                "ConnectorSource": "Flujo",
+                "Nombre": "Enviar a DIR COMERCIAL",
+                "Destino": {
+                  "NombreActividad": "DIR COMERCIAL"
+                },
+                "Permitida": true,
+                "Requisitos": [
+                  {
+                    "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                    "Descripcion": "Notificacion por correo configurada.",
+                    "Procedencia": "ConfiguracionWorkflow"
+                  }
+                ]
+              }
+            ]
+          },
+          "meta": {
+            "Total": 1,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "6057110827fe517786e4517443e5a16f",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "identity/multiple-selected-states",
+      "name": "identity/multiple-selected-states",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:15:37.867Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "state",
+          "2664|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "getCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "getResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "a2e4f5b6d570b2f8b07f40bde5d860d0",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "6aee7ab91ad442dd8e6e67aa999b3672",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "state",
+          "2664|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "source/missing-dynamic-row",
+      "name": "source/missing-dynamic-row",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:16:53.282Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "getCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "getResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "c7f27ea4960b1f4e00e267af6dce9340",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "11fbd62eaf824fef8ca4e1355b65d40d",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "source/multiple-dynamic-rows",
+      "name": "source/multiple-dynamic-rows",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:17:36.329Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "getCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "getResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "6b727cfc0c987ab7aa8b37ca68dacf17",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "ca3cb6be5c6c4e02a295c0b9092fc5c0",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "source/foreign-flow-activity",
+      "name": "source/foreign-flow-activity",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:18:30.126Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|192|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "getCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "getResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "2e2cf5cf2778d7f4828bb41c6c2fc5b5",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "48625bff38ca499b9eb2b6546dce3c46",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|192|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "source/different-workflow-activity",
+      "name": "source/different-workflow-activity",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:19:13.170Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|134|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "getCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "getResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "b9e1dacd7cd84db8ae47e82bf7c66f83",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "84636f9a010b4ab6ba94c61a2781b06b",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|134|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "flow-filter/foreign-user",
+      "name": "flow-filter/foreign-user",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:19:56.176Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1025,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2661,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": []
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "947b5deab23f6806bc243558d0268814",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_CONNECTOR_NOT_AVAILABLE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "El conector no est? disponible.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "connector_unavailable",
+            "RequestId": "8db230b3d4ac4ddd803ee6ede4aa1372",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Business",
+              "Code": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+              "Message": "El conector no est? disponible.",
+              "UserMessage": "El destino seleccionado ya no est? disponible.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "flow-filter/wrong-flow",
+      "name": "flow-filter/wrong-flow",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:20:39.311Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1025,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2661,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": []
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "b91f51f0445b6839f4ebbbc7306973b7",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_CONNECTOR_NOT_AVAILABLE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "El conector no est? disponible.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "connector_unavailable",
+            "RequestId": "3a8f3620d0524679bf486b7f0e3a3852",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Business",
+              "Code": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+              "Message": "El conector no est? disponible.",
+              "UserMessage": "El destino seleccionado ya no est? disponible.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "flow-filter/wrong-source-flow-activity",
+      "name": "flow-filter/wrong-source-flow-activity",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:21:22.393Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1025,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2661,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": []
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "3a547f1e7f7d6a2cf9fb72336728fcb9",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_CONNECTOR_NOT_AVAILABLE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "El conector no est? disponible.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "connector_unavailable",
+            "RequestId": "cbfb90824c0749b2a20d5a8a90c90cbe",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Business",
+              "Code": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+              "Message": "El conector no est? disponible.",
+              "UserMessage": "El destino seleccionado ya no est? disponible.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "flow-filter/missing-destination",
+      "name": "flow-filter/missing-destination",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:22:05.470Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1025,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2661,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": []
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "7d12e7c9acc103fa5fe41051f880aaf2",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_CONNECTOR_NOT_AVAILABLE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "El conector no est? disponible.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "connector_unavailable",
+            "RequestId": "0ad5a3d6ec024ca0bfa0edf9ce0eb624",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Business",
+              "Code": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+              "Message": "El conector no est? disponible.",
+              "UserMessage": "El destino seleccionado ya no est? disponible.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "flow-filter/foreign-flow-destination",
+      "name": "flow-filter/foreign-flow-destination",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:22:48.540Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1025,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2661,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": []
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "4108cefd521e6960f48239e6a8ef17ad",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_CONNECTOR_NOT_AVAILABLE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "El conector no est? disponible.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "connector_unavailable",
+            "RequestId": "665804d77cfe4a9f9755f0cc044571dd",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Business",
+              "Code": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+              "Message": "El conector no est? disponible.",
+              "UserMessage": "El destino seleccionado ya no est? disponible.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "flow-filter/mismatched-workflow-destination",
+      "name": "flow-filter/mismatched-workflow-destination",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T16:23:31.631Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1025,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2661,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": []
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "60b7a7a26063dfa8f6762aec231b3dba",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_CONNECTOR_NOT_AVAILABLE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "El conector no est? disponible.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "connector_unavailable",
+            "RequestId": "1b3f33b5de2b4cf2bb9c64470d78b66b",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Business",
+              "Code": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+              "Message": "El conector no est? disponible.",
+              "UserMessage": "El destino seleccionado ya no est? disponible.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2661|137|137|26|199|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "seedCorrection": {
+    "originalActivityId": 91,
+    "clonedActivityId": 137,
+    "scope": "technical-clone-only",
+    "reason": "original-state-flow-activity-mismatch"
+  },
+  "routeFixture": {
+    "taskId": 1026,
+    "stateId": 2662,
+    "status": "cleaned",
+    "checks": [
+      [
+        "inicio_tareas_workflow",
+        "0"
+      ],
+      [
+        "estados_tarea_workflow",
+        "0"
+      ],
+      [
+        "wf_log_workflow",
+        "0"
+      ],
+      [
+        "workflow_terminaciones_idempotencia",
+        "0"
+      ],
+      [
+        "dat_adic_tarcontabilidadccv",
+        "0"
+      ],
+      [
+        "workflow_event_outbox",
+        "0"
+      ]
+    ]
+  },
+  "isolatedFlowFixture": {
+    "status": "cleaned",
+    "rows": [
+      {
+        "table": "wf_flujos_trabajo",
+        "pk": "ID_WF_FLUJOS_TRABAJO",
+        "id": 26
+      },
+      {
+        "table": "wf_registro_actividaes_flujos_trabajo",
+        "pk": "ID_REGISTRO_ACTIVIDAD_FLUJO_TRABAJO",
+        "id": 199
+      },
+      {
+        "table": "wf_registro_actividaes_flujos_trabajo",
+        "pk": "ID_REGISTRO_ACTIVIDAD_FLUJO_TRABAJO",
+        "id": 200
+      },
+      {
+        "table": "wf_registro_conectores_actividades_envio_flujo_trabajo",
+        "pk": "ID_REGISTRO_ACTIVIDAD_ENVIO",
+        "id": 303
+      },
+      {
+        "table": "estados_tarea_workflow",
+        "pk": "id_Estado",
+        "id": 2664
+      },
+      {
+        "table": "dat_adic_tarcontabilidadccv",
+        "pk": "ID_DAT",
+        "id": 807
+      }
+    ],
+    "residues": [
+      [
+        "wf_flujos_trabajo:26",
+        "0"
+      ],
+      [
+        "wf_registro_actividaes_flujos_trabajo:199",
+        "0"
+      ],
+      [
+        "wf_registro_actividaes_flujos_trabajo:200",
+        "0"
+      ],
+      [
+        "wf_registro_conectores_actividades_envio_flujo_trabajo:303",
+        "0"
+      ],
+      [
+        "estados_tarea_workflow:2664",
+        "0"
+      ],
+      [
+        "dat_adic_tarcontabilidadccv:807",
+        "0"
+      ]
+    ]
+  },
+  "error": "The expression evaluated to a falsy value:\n\n  assert.ok(otherRoute>0)\n",
+  "cleanup": {
+    "status": "passed",
+    "checks": [
+      [
+        "inicio_tareas_workflow",
+        "0"
+      ],
+      [
+        "estados_tarea_workflow",
+        "0"
+      ],
+      [
+        "wf_log_workflow",
+        "0"
+      ],
+      [
+        "workflow_terminaciones_idempotencia",
+        "0"
+      ],
+      [
+        "dat_adic_tarcontabilidadccv",
+        "0"
+      ],
+      [
+        "workflow_event_outbox",
+        "0"
+      ]
+    ]
+  }
+}

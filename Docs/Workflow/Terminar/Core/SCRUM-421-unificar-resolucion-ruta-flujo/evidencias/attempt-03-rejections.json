@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-421",
+  "executedAtUtc": "2026-10-19T15:20:25.360Z",
+  "baseUrl": "http://localhost:5022",
+  "status": "passed",
+  "radicado": "2600506700066",
+  "target": {
+    "sourceTaskId": 978,
+    "sourceStateId": 2597,
+    "technicalTaskId": 1021,
+    "technicalStateId": 2655,
+    "routeId": 9,
+    "routeName": "CONTABILIDADCCV",
+    "activityId": 137,
+    "sourceFlowId": 24,
+    "internalResponsibleId": 223,
+    "destinationWorkflowUserId": 190,
+    "connectorId": 300,
+    "destinationActivityId": 134,
+    "destinationFlowActivityId": 196
+  },
+  "environment": {
+    "transport": "http-kestrel",
+    "database": "mysql-real-controlled-fixture",
+    "emailDispatch": "disabled-for-e2e"
+  },
+  "scenarios": [
+    {
+      "name": "preview-contract",
+      "http": 200,
+      "status": "passed",
+      "requestId": "8433e45f71da5a8e87567fb58eb98ab5",
+      "tokenVersion": 2655,
+      "persistedStateId": 2655,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTarea": 1021,
+          "EstadoTarea": "Activa",
+          "TokenVersion": 2655,
+          "RutaEfectiva": {
+            "IdRuta": 9,
+            "NombreRuta": "CONTABILIDADCCV",
+            "IdActividadActual": 137,
+            "NombreActividadActual": "ASESOR COMERCIAL"
+          },
+          "Transiciones": [
+            {
+              "IdConector": 300,
+              "ConnectorSource": "Flujo",
+              "Nombre": "Enviar a DIR COMERCIAL",
+              "Destino": {
+                "NombreActividad": "DIR COMERCIAL"
+              },
+              "Permitida": true,
+              "Requisitos": [
+                {
+                  "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                  "Descripcion": "Notificacion por correo configurada.",
+                  "Procedencia": "ConfiguracionWorkflow"
+                }
+              ]
+            }
+          ]
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "8433e45f71da5a8e87567fb58eb98ab5",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "id": "identity/unselected-task",
+      "name": "identity/unselected-task",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T15:21:19.136Z",
+      "expected": {
+        "getHttp": 404,
+        "postHttp": 404,
+        "code": "WORKFLOW_TASK_NOT_FOUND_OR_INACTIVE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": {
+        "states": [
+          [
+            "2655",
+            "137",
+            "137",
+            "24",
+            "192",
+            "137",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ]
+        ]
+      },
+      "observed": {
+        "getHttp": 404,
+        "postHttp": 404,
+        "getCodes": [
+          "WORKFLOW_TASK_NOT_FOUND_OR_INACTIVE"
+        ],
+        "postCodes": [
+          "WORKFLOW_TASK_NOT_FOUND_OR_INACTIVE"
+        ]
+      },
+      "persistenceAfter": {
+        "states": [
+          [
+            "2655",
+            "137",
+            "137",
+            "24",
+            "192",
+            "137",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "identity/closed-task",
+      "name": "identity/closed-task",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T15:22:23.619Z",
+      "expected": {
+        "getHttp": 404,
+        "postHttp": 404,
+        "code": "WORKFLOW_TASK_NOT_FOUND_OR_INACTIVE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": {
+        "states": [
+          [
+            "2655",
+            "137",
+            "137",
+            "24",
+            "192",
+            "137",
+            "0",
+            "2026-10-19 10:22:34"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ]
+        ]
+      },
+      "observed": {
+        "getHttp": 404,
+        "postHttp": 404,
+        "getCodes": [
+          "WORKFLOW_TASK_NOT_FOUND_OR_INACTIVE"
+        ],
+        "postCodes": [
+          "WORKFLOW_TASK_NOT_FOUND_OR_INACTIVE"
+        ]
+      },
+      "persistenceAfter": {
+        "states": [
+          [
+            "2655",
+            "137",
+            "137",
+            "24",
+            "192",
+            "137",
+            "0",
+            "2026-10-19 10:22:34"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "identity/foreign-owner",
+      "name": "identity/foreign-owner",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T15:23:28.080Z",
+      "expected": {
+        "getHttp": 403,
+        "postHttp": 403,
+        "code": "WORKFLOW_TASK_ACCESS_DENIED",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": {
+        "states": [
+          [
+            "2655",
+            "137",
+            "62",
+            "24",
+            "192",
+            "62",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ]
+        ]
+      },
+      "observed": {
+        "getHttp": 403,
+        "postHttp": 403,
+        "getCodes": [
+          "WORKFLOW_TASK_ACCESS_DENIED"
+        ],
+        "postCodes": [
+          "WORKFLOW_TASK_ACCESS_DENIED"
+        ]
+      },
+      "persistenceAfter": {
+        "states": [
+          [
+            "2655",
+            "137",
+            "62",
+            "24",
+            "192",
+            "62",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "source/contradictory-flow",
+      "name": "source/contradictory-flow",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T15:24:32.593Z",
+      "expected": {
+        "getHttp": 409,
+        "postHttp": 409,
+        "code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": {
+        "states": [
+          [
+            "2655",
+            "137",
+            "137",
+            "24",
+            "192",
+            "137",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ]
+        ]
+      },
+      "observed": {
+        "getHttp": 409,
+        "postHttp": 409,
+        "getCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "postCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ]
+      },
+      "persistenceAfter": {
+        "states": [
+          [
+            "2655",
+            "137",
+            "137",
+            "24",
+            "192",
+            "137",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "source/missing-flow-activity",
+      "name": "source/missing-flow-activity",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T15:25:37.061Z",
+      "expected": {
+        "getHttp": 409,
+        "postHttp": 409,
+        "code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": {
+        "states": [
+          [
+            "2655",
+            "137",
+            "137",
+            "24",
+            "0",
+            "137",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ]
+        ]
+      },
+      "observed": {
+        "getHttp": 409,
+        "postHttp": 409,
+        "getCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "postCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ]
+      },
+      "persistenceAfter": {
+        "states": [
+          [
+            "2655",
+            "137",
+            "137",
+            "24",
+            "0",
+            "137",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "obsolete-version",
+      "http": 409,
+      "status": "passed",
+      "request": {
+        "tokenVersion": 2656,
+        "idConector": 300
+      },
+      "response": {
+        "success": false,
+        "message": "La tarea cambi? durante la transici?n.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "concurrency_conflict",
+          "RequestId": "7e4d5be66de0437eadb7ca4d5c2ec03e",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": [
+          {
+            "Type": "Business",
+            "Code": "WORKFLOW_TASK_CONCURRENCY_CONFLICT",
+            "Message": "La tarea cambi? durante la transici?n.",
+            "UserMessage": "La tarea fue modificada por otra operaci?n. Actualice e intente nuevamente.",
+            "Field": null
+          }
+        ]
+      },
+      "persistenceUnchanged": true
+    },
+    {
+      "name": "get-to-post-literal-token",
+      "http": 200,
+      "status": "passed",
+      "request": {
+        "tokenVersion": 2655,
+        "idConector": 300
+      },
+      "response": {
+        "success": true,
+        "message": "La tarea Workflow fue terminada.",
+        "data": {
+          "idTareaCerrada": 1021,
+          "idTareaSucesora": 2656,
+          "radicacionActualizada": false,
+          "modoConsistencia": 1,
+          "idAuditoria": 164,
+          "idEstadoCreado": 2656,
+          "tipo": "Normal",
+          "notificacion": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "completed",
+          "RequestId": "51036cc5249e4ed1bb11d33aacdd9d35",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "sameValueWithoutConversion": true,
+      "persistence": {
+        "createdStateId": 2656,
+        "internalResponsibleId": 223,
+        "destinationWorkflowUserId": 190,
+        "destinationActivityId": 134,
+        "destinationFlowActivityId": 196,
+        "successorWorkflowUserId": 190,
+        "successorFlowWorkflowUserId": 190
+      }
+    }
+  ],
+  "seedCorrection": {
+    "originalActivityId": 91,
+    "clonedActivityId": 137,
+    "scope": "technical-clone-only",
+    "reason": "original-state-flow-activity-mismatch"
+  },
+  "cleanup": {
+    "status": "passed",
+    "checks": [
+      [
+        "inicio_tareas_workflow",
+        "0"
+      ],
+      [
+        "estados_tarea_workflow",
+        "0"
+      ],
+      [
+        "wf_log_workflow",
+        "0"
+      ],
+      [
+        "workflow_terminaciones_idempotencia",
+        "0"
+      ],
+      [
+        "dat_adic_tarcontabilidadccv",
+        "0"
+      ],
+      [
+        "workflow_event_outbox",
+        "0"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,510 @@
+{
+  "issueKey": "SCRUM-421",
+  "status": "incomplete",
+  "total": 83,
+  "passed": 78,
+  "pending": 5,
+  "cleanupPassed": true,
+  "commitsRecorded": true,
+  "findings": [],
+  "cases": [
+    {
+      "id": "identity/anonymous",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/invalid-task-id",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/missing-identity",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/ambiguous-identity",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/invalid-group",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/foreign-owner",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/contradictory-owner",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/stale-user-claim",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/missing-task",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/closed-task",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/unselected-task",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "identity/multiple-selected-states",
+      "requirement": "RQ-01",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "source/route-zero-matches",
+      "requirement": "RQ-02",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "source/positive-flow-matches",
+      "requirement": "RQ-02",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "source/empty-flow-no-route-fallback",
+      "requirement": "RQ-02",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "source/missing-dynamic-row",
+      "requirement": "RQ-02",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "source/null-state-flow",
+      "requirement": "RQ-02",
+      "status": "pending",
+      "reason": "not-executed"
+    },
+    {
+      "id": "source/null-dynamic-flow",
+      "requirement": "RQ-02",
+      "status": "pending",
+      "reason": "not-executed"
+    },
+    {
+      "id": "source/negative-state-flow",
+      "requirement": "RQ-02",
+      "status": "pending",
+      "reason": "not-executed"
+    },
+    {
+      "id": "source/negative-dynamic-flow",
+      "requirement": "RQ-02",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "source/multiple-dynamic-rows",
+      "requirement": "RQ-02",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "source/contradictory-flow",
+      "requirement": "RQ-02",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "source/missing-flow-activity",
+      "requirement": "RQ-02",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "source/foreign-flow-activity",
+      "requirement": "RQ-02",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "source/different-workflow-activity",
+      "requirement": "RQ-02",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "route-filter/wrong-route",
+      "requirement": "RQ-03",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "route-filter/wrong-source-activity",
+      "requirement": "RQ-03",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "route-filter/wrong-effective-group",
+      "requirement": "RQ-03",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "route-filter/foreign-route-destination",
+      "requirement": "RQ-03",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "flow-filter/global-null-user",
+      "requirement": "RQ-04",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "flow-filter/global-zero-user",
+      "requirement": "RQ-04",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "flow-filter/effective-user",
+      "requirement": "RQ-04",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "flow-filter/foreign-user",
+      "requirement": "RQ-04",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "flow-filter/wrong-flow",
+      "requirement": "RQ-04",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "flow-filter/wrong-source-flow-activity",
+      "requirement": "RQ-04",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "flow-filter/missing-destination",
+      "requirement": "RQ-04",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "flow-filter/foreign-flow-destination",
+      "requirement": "RQ-04",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "flow-filter/mismatched-workflow-destination",
+      "requirement": "RQ-04",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "normalization/equivalent-duplicates",
+      "requirement": "RQ-05",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "normalization/conflicting-duplicates",
+      "requirement": "RQ-05",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "normalization/global-versus-specific-duplicate",
+      "requirement": "RQ-05",
+      "status": "pending",
+      "reason": "not-executed"
+    },
+    {
+      "id": "normalization/distinct-ids-same-destination",
+      "requirement": "RQ-05",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "normalization/invalid-required-id",
+      "requirement": "RQ-05",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "normalization/empty-destination-name",
+      "requirement": "RQ-05",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "normalization/nonbinary-flags",
+      "requirement": "RQ-05",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "normalization/ordinal-name-id-order",
+      "requirement": "RQ-05",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "normalization/opposite-priority-order",
+      "requirement": "RQ-05",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "normalization/more-than-two-connectors",
+      "requirement": "RQ-05",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "parity/route-get-post-destination-rules",
+      "requirement": "RQ-06",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "parity/flow-get-post-destination-rules",
+      "requirement": "RQ-06",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "parity/preview-no-writes",
+      "requirement": "RQ-06",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "parity/post-revalidates-current-context",
+      "requirement": "RQ-06",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "contract/numeric-state-token",
+      "requirement": "RQ-07",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "contract/stale-token-409",
+      "requirement": "RQ-07",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "contract/unavailable-connector-409",
+      "requirement": "RQ-07",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "contract/invalid-post-400",
+      "requirement": "RQ-07",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "contract/spoofed-context-not-authoritative",
+      "requirement": "RQ-07",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "contract/get-unexpected-500-sanitized",
+      "requirement": "RQ-07",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "contract/post-unexpected-500-sanitized",
+      "requirement": "RQ-07",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "contract/cancellation",
+      "requirement": "RQ-07",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "configuration-change/deleted-connector",
+      "requirement": "RQ-08",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "configuration-change/recreated-id-same-destination",
+      "requirement": "RQ-08",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "configuration-change/administrative-group-delete-recreate",
+      "requirement": "RQ-08",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "configuration-change/lost-authorization",
+      "requirement": "RQ-08",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "configuration-change/source-becomes-inconsistent",
+      "requirement": "RQ-08",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "configuration-change/new-unsatisfied-requirement",
+      "requirement": "RQ-08",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "configuration-change/added-other-connector-allowed",
+      "requirement": "RQ-08",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "configuration-change/renamed-destination-allowed",
+      "requirement": "RQ-08",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "configuration-change/new-group-still-authorized",
+      "requirement": "RQ-08",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/normal-transition",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/final-transition-no-successor",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/ordinary-destination",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/virtual-responsible",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/virtual-filing-responsible",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/managed-destination",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/document-requirements",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/concurrent-confirmations",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/idempotent-replay",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/idempotency-payload-conflict",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/rollback-after-write",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/audit-once",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    },
+    {
+      "id": "regression/outbox-once",
+      "requirement": "RQ-09",
+      "status": "pending",
+      "reason": "not-executed"
+    },
+    {
+      "id": "regression/notification-boundary-no-real-email",
+      "requirement": "RQ-09",
+      "status": "passed",
+      "reason": null
+    }
+  ]
+}

@@ -127,9 +127,23 @@ La integración MUST conservar transacción, autorización bajo bloqueo, idempot
 ### Requirement: RQ-10 Evidencia de aceptación
 El cambio MUST registrar línea base, compilación de repos afectados, pruebas de paridad y regresión, documentación y revisión arquitectónica conforme a openspec/context/OPSXJ_BACKEND_RULES.md y openspec/context/multi-repo-context.md antes de publicar.
 
+La aceptación MUST incluir ejecución E2E real de los casos del alcance, con resultado esperado, observado, aserciones, evidencia HTTP/persistencia, commits probados y limpieza. Un caso omitido, bloqueado, no ejecutado o cubierto solo con dobles MUST NOT contarse como E2E aprobado. El catálogo `Tools/e2e-agent/scenarios/scrum-421-coverage.json` establece la matriz mínima trazable RQ-01 a RQ-09; las variantes de campos de D-04 también deben quedar explícitas en las aserciones, sin considerar el número de casos una prueba de exhaustividad por sí mismo.
+
+#### Scenario: Resultado incompleto
+- **WHEN** falta ejecución, observación o evidencia de algún caso requerido, falla una aserción o la limpieza deja residuos
+- **THEN** la evaluación permanece incompleta y no declara aceptación E2E ni reemplaza los resultados faltantes por pruebas unitarias
+
+#### Scenario: Caso no representable sin alterar el esquema
+- **WHEN** una restricción física impide construir un caso defensivo con datos reales
+- **THEN** registra la restricción comprobada y su prueba complementaria; no modifica tablas ni lo contabiliza como E2E ejecutado, y conserva pendiente la resolución explícita de cobertura
+
 #### Scenario: Verificación de entrega
 - **WHEN** se evalúa la entrega
 - **THEN** identifica comandos, resultados y evidencia, los PR dependientes y las limitaciones; no declara aceptación si persiste una política divergente
+
+#### Scenario: Clasificación explícita de límites de validación
+- **WHEN** el usuario autoriza cerrar con las cinco limitaciones verificadas de esquema y outbox deshabilitado
+- **THEN** registra aceptación con límites y conserva 78/83 como cobertura E2E real, sin convertir los cinco casos en aprobaciones ni omitir gates de publicación, CI, dependencias o archivo
 
 #### Scenario: E2E sin ambiente autorizado
 - **WHEN** no hay autorización explícita de ambiente y cuentas para E2E autenticado

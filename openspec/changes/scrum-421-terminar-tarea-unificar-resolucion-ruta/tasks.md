@@ -119,7 +119,7 @@ Todas las rutas de pruebas siguientes están bajo `tests/TramiteDiasVencimiento.
 - [x] 6.10.12 [S] Ejecutar la regresión de notificaciones. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/` (WorkflowTaskNotificationDispatcherTests.cs, WorkflowTaskNotificationMessageComposerTests.cs, WorkflowTaskNotificationRecipientRepositoryTests.cs, WorkflowTaskNotificationContextRepositoryTests.cs, WorkflowTaskEmailDispatchRequestFactoryTests.cs). Origen: D-06, RQ-09. Verificación: composición y despacho conservan expectativas sin envío real a terceros; registrar comando/filtro exacto, conteos y resultado sin alterar expectativas. Una omisión por infraestructura se documenta como pendiente/omitida, nunca como PASS.
 - [x] 6.11 [S] Ejecutar las tres familias focales sobre la implementación final. Área/archivos: `tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj`. Origen: D-06, RQ-08, RQ-10. Verificación: filtros WorkflowPreview, TransitionConnector y WorkflowTerminationPreparation terminan correctamente, con resultados comparables a 1.4.
 - [x] 6.12 [S] Compilar los proyectos afectados en el orden de dependencias registrado. Área/archivos: proyectos de Models, Repository, Services, API y coordinador según impacto final. Origen: D-06, RQ-10. Verificación: registrar comandos exactos y builds sin errores, conservando las advertencias visibles.
-- [x] 6.13 [M] Resolver la cobertura E2E de paridad o documentar formalmente su impedimento y cobertura alternativa. Área/archivos: `Tools/e2e-agent/` y `07-Pruebas.md` de SCRUM-421. Origen: D-06, RQ-08, RQ-10. Verificación: usar el inventario local existente (sin cobertura específica), registrar escenario/resultado o justificación; E2E autenticado requiere ambiente y cuentas explícitamente autorizados conforme a AGENTS.md.
+- [x] 6.13 [M] Implementar y ejecutar E2E real de paridad reutilizando la infraestructura afín SCRUM-390/419/378/379; una justificación de omisión no cierra esta tarea, conforme a la instrucción posterior del usuario. Área/archivos: `Tools/e2e-agent/` y `07-Pruebas.md` de SCRUM-421. Origen: D-06, RQ-08, RQ-10. Verificación: usar el inventario local existente (sin cobertura específica), registrar escenario/resultado o justificación; E2E autenticado requiere ambiente y cuentas explícitamente autorizados conforme a AGENTS.md.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
@@ -137,3 +137,11 @@ Todas las rutas de pruebas siguientes están bajo `tests/TramiteDiasVencimiento.
 - `Docs/Workflow/Terminar/Core/SCRUM-421-unificar-resolucion-ruta-flujo/01-Discovery-Y-Linea-Base.md`.
 - Se conservan las siete tareas de discovery completadas y se cierran únicamente las decisiones documentales 1.5 y 3.2 con los acuerdos de 2026-10-19; no se acredita implementación ni ejecución de pruebas.
 - La corrección previa de workspace-doctor sigue local y no demuestra que la línea base funcional de SCRUM-421 haya pasado.
+
+## Exigencia E2E posterior del usuario
+
+La aceptación requiere E2E real, no solo dobles o justificación de omisión. Se reabren 6.13 y 7.3. Inventario quirúrgico y escenarios concretos: Docs/Workflow/Terminar/Core/SCRUM-421-unificar-resolucion-ruta-flujo/11-Infraestructura-E2E-Reutilizable.md. El bloqueo de GitHub Actions es independiente de la ejecución local Kestrel/MySQL.
+
+Actualización 2026-10-20: 78/83 casos E2E reales acreditados hasta la corrida 28, con limpieza comprobada. Matriz por caso: `Docs/Workflow/Terminar/Core/SCRUM-421-unificar-resolucion-ruta-flujo/38-Matriz-Resultados-Por-Caso.md`. Permanecen cinco límites verificados (cuatro condiciones impedidas por esquema y outbox deshabilitado), cuya clasificación se consultó al usuario y sigue pendiente. 6.13 y 7.3 continúan abiertas; no se ejecuta publicación mientras no se resuelva la aceptación.
+
+Aceptación 2026-10-20: el usuario autorizó el cierre con cinco límites documentados, sin acreditarlos como E2E. Se completan 6.13 y 7.3 con 78 E2E reales, limpieza y revisión renovada; 8.1 y 8.2 siguen pendientes hasta completar los gates de publicación/archivo. Decisión: evidencias/acceptance-decision.json del paquete documental.

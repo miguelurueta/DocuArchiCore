@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-421",
+  "executedAtUtc": "2026-10-19T19:50:34.075Z",
+  "baseUrl": "http://localhost:5022",
+  "status": "failed",
+  "radicado": "2600506700066",
+  "target": {
+    "sourceTaskId": 978,
+    "sourceStateId": 2597,
+    "technicalTaskId": 1038,
+    "technicalStateId": 2683,
+    "routeId": 9,
+    "routeName": "CONTABILIDADCCV",
+    "activityId": 137,
+    "sourceFlowId": 24,
+    "internalResponsibleId": 223,
+    "destinationWorkflowUserId": 190,
+    "connectorId": 300,
+    "destinationActivityId": 134,
+    "destinationFlowActivityId": 196
+  },
+  "environment": {
+    "transport": "http-kestrel",
+    "database": "mysql-real-controlled-fixture",
+    "emailDispatch": "disabled-for-e2e"
+  },
+  "scenarios": [
+    {
+      "name": "preview-contract",
+      "http": 200,
+      "status": "passed",
+      "id": "contract/numeric-state-token",
+      "executedAtUtc": "2026-10-19T19:51:17.345Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "http": 200,
+        "tokenVersion": 2683,
+        "type": "number"
+      },
+      "observed": {
+        "http": 200,
+        "tokenVersion": 2683,
+        "type": "number"
+      },
+      "persistenceBefore": [
+        [
+          "2683",
+          "9",
+          "1038",
+          "137",
+          "137",
+          "10/19/2026 14:50:12",
+          "10/19/2026 14:50:12",
+          "",
+          "0",
+          "0",
+          "0",
+          "0",
+          "24",
+          "192",
+          "137",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "persistenceAfter": [
+        [
+          "2683",
+          "9",
+          "1038",
+          "137",
+          "137",
+          "10/19/2026 14:50:12",
+          "10/19/2026 14:50:12",
+          "",
+          "0",
+          "0",
+          "0",
+          "0",
+          "24",
+          "192",
+          "137",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "JSON numeric token equals actual selected StateId",
+          "passed": true
+        },
+        {
+          "name": "State rows unchanged by GET",
+          "passed": true
+        }
+      ],
+      "requestId": "d412dfaddf995ba03795b94857bb67f7",
+      "tokenVersion": 2683,
+      "persistedStateId": 2683,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTarea": 1038,
+          "EstadoTarea": "Activa",
+          "TokenVersion": 2683,
+          "RutaEfectiva": {
+            "IdRuta": 9,
+            "NombreRuta": "CONTABILIDADCCV",
+            "IdActividadActual": 137,
+            "NombreActividadActual": "ASESOR COMERCIAL"
+          },
+          "Transiciones": [
+            {
+              "IdConector": 300,
+              "ConnectorSource": "Flujo",
+              "Nombre": "Enviar a DIR COMERCIAL",
+              "Destino": {
+                "NombreActividad": "DIR COMERCIAL"
+              },
+              "Permitida": true,
+              "Requisitos": [
+                {
+                  "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                  "Descripcion": "Notificacion por correo configurada.",
+                  "Procedencia": "ConfiguracionWorkflow"
+                }
+              ]
+            }
+          ]
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "d412dfaddf995ba03795b94857bb67f7",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    }
+  ],
+  "seedCorrection": {
+    "originalActivityId": 91,
+    "clonedActivityId": 137,
+    "scope": "technical-clone-only",
+    "reason": "original-state-flow-activity-mismatch"
+  },
+  "error": "Command failed: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\src\\mysqlQuery.ps1\nExcepción al llamar a \"ExecuteReader\" con los argumentos \"0\": \"FUNCTION workflowtconta.SHA2 does not exist\"\r\nEn D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\src\\mysqlQuery.ps1: 83 Carácter: 5\r\n+     $reader = $command.ExecuteReader()\r\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : MySqlException\r\n \r\n",
+  "cleanup": {
+    "status": "passed",
+    "checks": [
+      [
+        "inicio_tareas_workflow",
+        "0"
+      ],
+      [
+        "estados_tarea_workflow",
+        "0"
+      ],
+      [
+        "wf_log_workflow",
+        "0"
+      ],
+      [
+        "workflow_terminaciones_idempotencia",
+        "0"
+      ],
+      [
+        "dat_adic_tarcontabilidadccv",
+        "0"
+      ],
+      [
+        "workflow_event_outbox",
+        "0"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,955 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-421",
+  "executedAtUtc": "2026-10-19T20:25:15.161Z",
+  "baseUrl": "http://localhost:5022",
+  "status": "passed",
+  "radicado": "2600506700066",
+  "target": {
+    "sourceTaskId": 978,
+    "sourceStateId": 2597,
+    "technicalTaskId": 1040,
+    "technicalStateId": 2686,
+    "routeId": 9,
+    "routeName": "CONTABILIDADCCV",
+    "activityId": 137,
+    "sourceFlowId": 24,
+    "internalResponsibleId": 223,
+    "destinationWorkflowUserId": 190,
+    "connectorId": 300,
+    "destinationActivityId": 134,
+    "destinationFlowActivityId": 196
+  },
+  "environment": {
+    "transport": "http-kestrel",
+    "database": "mysql-real-controlled-fixture",
+    "emailDispatch": "disabled-for-e2e"
+  },
+  "scenarios": [
+    {
+      "name": "preview-contract",
+      "http": 200,
+      "status": "passed",
+      "id": "contract/numeric-state-token",
+      "executedAtUtc": "2026-10-19T20:25:58.563Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "http": 200,
+        "tokenVersion": 2686,
+        "type": "number"
+      },
+      "observed": {
+        "http": 200,
+        "tokenVersion": 2686,
+        "type": "number"
+      },
+      "persistenceBefore": [
+        [
+          "2686",
+          "9",
+          "1040",
+          "137",
+          "137",
+          "10/19/2026 15:24:53",
+          "10/19/2026 15:24:53",
+          "",
+          "0",
+          "0",
+          "0",
+          "0",
+          "24",
+          "192",
+          "137",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "persistenceAfter": [
+        [
+          "2686",
+          "9",
+          "1040",
+          "137",
+          "137",
+          "10/19/2026 15:24:53",
+          "10/19/2026 15:24:53",
+          "",
+          "0",
+          "0",
+          "0",
+          "0",
+          "24",
+          "192",
+          "137",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "JSON numeric token equals actual selected StateId",
+          "passed": true
+        },
+        {
+          "name": "State rows unchanged by GET",
+          "passed": true
+        }
+      ],
+      "requestId": "b559c2cfefea22cbb7803340d8ff186a",
+      "tokenVersion": 2686,
+      "persistedStateId": 2686,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTarea": 1040,
+          "EstadoTarea": "Activa",
+          "TokenVersion": 2686,
+          "RutaEfectiva": {
+            "IdRuta": 9,
+            "NombreRuta": "CONTABILIDADCCV",
+            "IdActividadActual": 137,
+            "NombreActividadActual": "ASESOR COMERCIAL"
+          },
+          "Transiciones": [
+            {
+              "IdConector": 300,
+              "ConnectorSource": "Flujo",
+              "Nombre": "Enviar a DIR COMERCIAL",
+              "Destino": {
+                "NombreActividad": "DIR COMERCIAL"
+              },
+              "Permitida": true,
+              "Requisitos": [
+                {
+                  "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                  "Descripcion": "Notificacion por correo configurada.",
+                  "Procedencia": "ConfiguracionWorkflow"
+                }
+              ]
+            }
+          ]
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "b559c2cfefea22cbb7803340d8ff186a",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "id": "route-filter/wrong-effective-group",
+      "name": "route-filter/wrong-effective-group",
+      "status": "passed",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "executedAtUtc": "2026-10-19T20:29:12.520Z",
+      "fixture": {
+        "taskId": 1041,
+        "stateId": 2687,
+        "originalGroup": 44,
+        "temporaryGroup": 98,
+        "connector": 1,
+        "activity": 91,
+        "destination": 92,
+        "destinationGroup": 45
+      },
+      "expected": {
+        "previewBefore": 200,
+        "getHttp": 200,
+        "postHttp": 409,
+        "connectorStillAllowed": false,
+        "restoreUser": true
+      },
+      "persistenceBefore": {
+        "states": [
+          [
+            "2687",
+            "9",
+            "1041",
+            "91",
+            "137",
+            "10/19/2026 15:28:50",
+            "10/19/2026 15:28:50",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ]
+      },
+      "previewBeforeChange": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTarea": 1041,
+          "EstadoTarea": "Activa",
+          "TokenVersion": 2687,
+          "RutaEfectiva": {
+            "IdRuta": 9,
+            "NombreRuta": "CONTABILIDADCCV",
+            "IdActividadActual": 91,
+            "NombreActividadActual": "ESCANERVILLAVO"
+          },
+          "Transiciones": [
+            {
+              "IdConector": 1,
+              "ConnectorSource": "Ruta",
+              "Nombre": "Enviar a AUXILIARCONTABLE",
+              "Destino": {
+                "NombreActividad": "AUXILIARCONTABLE"
+              },
+              "Permitida": true,
+              "Requisitos": [
+                {
+                  "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                  "Descripcion": "Notificacion por correo configurada.",
+                  "Procedencia": "ConfiguracionWorkflow"
+                }
+              ]
+            }
+          ]
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "7c9a50a6d6c4df3565944b4f55edfd2f",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "postHttp": 409,
+        "codes": [
+          "WORKFLOW_CONNECTOR_NOT_AVAILABLE"
+        ]
+      },
+      "previewAfterChange": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTarea": 1041,
+          "EstadoTarea": "Activa",
+          "TokenVersion": 2687,
+          "RutaEfectiva": {
+            "IdRuta": 9,
+            "NombreRuta": "CONTABILIDADCCV",
+            "IdActividadActual": 91,
+            "NombreActividadActual": "ESCANERVILLAVO"
+          },
+          "Transiciones": []
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "8135c2b805ce0dae721f65981f392895",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "httpEvidence": {
+        "success": false,
+        "message": "El conector no est? disponible.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "connector_unavailable",
+          "RequestId": "2aa48061f15943c9861740ab4d93e26f",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": [
+          {
+            "Type": "Business",
+            "Code": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+            "Message": "El conector no est? disponible.",
+            "UserMessage": "El destino seleccionado ya no est? disponible.",
+            "Field": null
+          }
+        ]
+      },
+      "restoration": {
+        "status": "passed",
+        "userHashBefore": "57 56 49 102 52 49 99 102 101 57 97 102 51 51 55 57 54 54 56 49 54 56 97 48 55 49 98 100 97 57 98 97 52 53 56 97 98 48 56 102",
+        "userHashAfter": "57 56 49 102 52 49 99 102 101 57 97 102 51 51 55 57 54 54 56 49 54 56 97 48 55 49 98 100 97 57 98 97 52 53 56 97 98 48 56 102"
+      },
+      "persistenceAfter": {
+        "states": [
+          [
+            "2687",
+            "9",
+            "1041",
+            "91",
+            "137",
+            "10/19/2026 15:28:50",
+            "10/19/2026 15:28:50",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ]
+      },
+      "assertions": [
+        {
+          "name": "Same token and connector revalidated against actual new group",
+          "passed": true
+        },
+        {
+          "name": "Rejected connector without task writes",
+          "passed": true
+        },
+        {
+          "name": "Original user fingerprint restored",
+          "passed": true
+        }
+      ],
+      "cleanup": [
+        [
+          "inicio_tareas_workflow",
+          "0"
+        ],
+        [
+          "estados_tarea_workflow",
+          "0"
+        ],
+        [
+          "wf_log_workflow",
+          "0"
+        ],
+        [
+          "workflow_terminaciones_idempotencia",
+          "0"
+        ],
+        [
+          "dat_adic_tarcontabilidadccv",
+          "0"
+        ],
+        [
+          "workflow_event_outbox",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "configuration-change/new-group-still-authorized",
+      "name": "configuration-change/new-group-still-authorized",
+      "status": "passed",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "executedAtUtc": "2026-10-19T20:33:20.148Z",
+      "fixture": {
+        "taskId": 1042,
+        "stateId": 2688,
+        "originalGroup": 44,
+        "temporaryGroup": 98,
+        "connector": 1,
+        "activity": 91,
+        "destination": 92,
+        "destinationGroup": 45
+      },
+      "expected": {
+        "previewBefore": 200,
+        "getHttp": 200,
+        "postHttp": 200,
+        "connectorStillAllowed": true,
+        "restoreUser": true
+      },
+      "persistenceBefore": {
+        "states": [
+          [
+            "2688",
+            "9",
+            "1042",
+            "91",
+            "137",
+            "10/19/2026 15:32:58",
+            "10/19/2026 15:32:58",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ]
+      },
+      "previewBeforeChange": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTarea": 1042,
+          "EstadoTarea": "Activa",
+          "TokenVersion": 2688,
+          "RutaEfectiva": {
+            "IdRuta": 9,
+            "NombreRuta": "CONTABILIDADCCV",
+            "IdActividadActual": 91,
+            "NombreActividadActual": "ESCANERVILLAVO"
+          },
+          "Transiciones": [
+            {
+              "IdConector": 1,
+              "ConnectorSource": "Ruta",
+              "Nombre": "Enviar a AUXILIARCONTABLE",
+              "Destino": {
+                "NombreActividad": "AUXILIARCONTABLE"
+              },
+              "Permitida": true,
+              "Requisitos": [
+                {
+                  "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                  "Descripcion": "Notificacion por correo configurada.",
+                  "Procedencia": "ConfiguracionWorkflow"
+                }
+              ]
+            }
+          ]
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "07e0514951595866027a0e8985300f3c",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [
+          1
+        ],
+        "postHttp": 200,
+        "codes": [],
+        "createdStateId": 2689,
+        "destinationState": [
+          92,
+          1,
+          0
+        ]
+      },
+      "previewAfterChange": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTarea": 1042,
+          "EstadoTarea": "Activa",
+          "TokenVersion": 2688,
+          "RutaEfectiva": {
+            "IdRuta": 9,
+            "NombreRuta": "CONTABILIDADCCV",
+            "IdActividadActual": 91,
+            "NombreActividadActual": "ESCANERVILLAVO"
+          },
+          "Transiciones": [
+            {
+              "IdConector": 1,
+              "ConnectorSource": "Ruta",
+              "Nombre": "Enviar a AUXILIARCONTABLE",
+              "Destino": {
+                "NombreActividad": "AUXILIARCONTABLE"
+              },
+              "Permitida": true,
+              "Requisitos": [
+                {
+                  "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                  "Descripcion": "Notificacion por correo configurada.",
+                  "Procedencia": "ConfiguracionWorkflow"
+                }
+              ]
+            }
+          ]
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "f0e09093187d68a21c9a05af2ee4d74e",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "httpEvidence": {
+        "success": true,
+        "message": "La tarea Workflow fue terminada.",
+        "data": {
+          "idTareaCerrada": 1042,
+          "idTareaSucesora": 2689,
+          "radicacionActualizada": false,
+          "modoConsistencia": 1,
+          "idAuditoria": 175,
+          "idEstadoCreado": 2689,
+          "tipo": "Normal",
+          "notificacion": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "completed",
+          "RequestId": "e8e083e8c2934ef9b96dac2fa392d802",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "restoration": {
+        "status": "passed",
+        "userHashBefore": "57 56 49 102 52 49 99 102 101 57 97 102 51 51 55 57 54 54 56 49 54 56 97 48 55 49 98 100 97 57 98 97 52 53 56 97 98 48 56 102",
+        "userHashAfter": "57 56 49 102 52 49 99 102 101 57 97 102 51 51 55 57 54 54 56 49 54 56 97 48 55 49 98 100 97 57 98 97 52 53 56 97 98 48 56 102"
+      },
+      "persistenceAfter": {
+        "states": [
+          [
+            "2688",
+            "9",
+            "1042",
+            "91",
+            "137",
+            "10/19/2026 15:32:58",
+            "10/19/2026 15:32:58",
+            "10/19/2026 15:34:24",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "2689",
+            "9",
+            "1042",
+            "92",
+            "",
+            "10/19/2026 15:34:24",
+            "",
+            "",
+            "",
+            "",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "counts": [
+          [
+            "audit",
+            "1"
+          ],
+          [
+            "idempotency",
+            "1"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ]
+      },
+      "assertions": [
+        {
+          "name": "Same token and connector revalidated against actual new group",
+          "passed": true
+        },
+        {
+          "name": "Transition persisted correct ordinary destination",
+          "passed": true
+        },
+        {
+          "name": "Original user fingerprint restored",
+          "passed": true
+        }
+      ],
+      "cleanup": [
+        [
+          "inicio_tareas_workflow",
+          "0"
+        ],
+        [
+          "estados_tarea_workflow",
+          "0"
+        ],
+        [
+          "wf_log_workflow",
+          "0"
+        ],
+        [
+          "workflow_terminaciones_idempotencia",
+          "0"
+        ],
+        [
+          "dat_adic_tarcontabilidadccv",
+          "0"
+        ],
+        [
+          "workflow_event_outbox",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "obsolete-version",
+      "http": 409,
+      "status": "passed",
+      "id": "contract/stale-token-409",
+      "executedAtUtc": "2026-10-19T20:37:49.453Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "http": 409,
+        "code": "WORKFLOW_TASK_CONCURRENCY_CONFLICT"
+      },
+      "observed": {
+        "http": 409,
+        "codes": [
+          "WORKFLOW_TASK_CONCURRENCY_CONFLICT"
+        ]
+      },
+      "persistenceBefore": [
+        [
+          "2686",
+          "9",
+          "1040",
+          "137",
+          "137",
+          "10/19/2026 15:24:53",
+          "10/19/2026 15:24:53",
+          "",
+          "0",
+          "0",
+          "0",
+          "0",
+          "24",
+          "192",
+          "137",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "persistenceAfter": [
+        [
+          "2686",
+          "9",
+          "1040",
+          "137",
+          "137",
+          "10/19/2026 15:24:53",
+          "10/19/2026 15:24:53",
+          "",
+          "0",
+          "0",
+          "0",
+          "0",
+          "24",
+          "192",
+          "137",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Stale token returns HTTP 409 with concurrency code",
+          "passed": true
+        },
+        {
+          "name": "State rows unchanged after rejection",
+          "passed": true
+        }
+      ],
+      "request": {
+        "tokenVersion": 2687,
+        "idConector": 300
+      },
+      "response": {
+        "success": false,
+        "message": "La tarea cambi? durante la transici?n.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "concurrency_conflict",
+          "RequestId": "1d7f30e73ab24f659869270fc072220a",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": [
+          {
+            "Type": "Business",
+            "Code": "WORKFLOW_TASK_CONCURRENCY_CONFLICT",
+            "Message": "La tarea cambi? durante la transici?n.",
+            "UserMessage": "La tarea fue modificada por otra operaci?n. Actualice e intente nuevamente.",
+            "Field": null
+          }
+        ]
+      },
+      "persistenceUnchanged": true
+    },
+    {
+      "name": "get-to-post-literal-token",
+      "http": 200,
+      "status": "passed",
+      "id": "regression/normal-transition",
+      "executedAtUtc": "2026-10-19T20:38:00.271Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "http": 200,
+        "destinationActivityId": 134,
+        "destinationFlowActivityId": 196,
+        "destinationWorkflowUserId": 190
+      },
+      "observed": {
+        "http": 200,
+        "createdStateId": 2690,
+        "successor": [
+          [
+            "190",
+            "190",
+            "134",
+            "196"
+          ]
+        ]
+      },
+      "persistenceBefore": [
+        [
+          "2686",
+          "9",
+          "1040",
+          "137",
+          "137",
+          "10/19/2026 15:24:53",
+          "10/19/2026 15:24:53",
+          "",
+          "0",
+          "0",
+          "0",
+          "0",
+          "24",
+          "192",
+          "137",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "persistenceAfter": [
+        [
+          "2686",
+          "9",
+          "1040",
+          "137",
+          "137",
+          "10/19/2026 15:24:53",
+          "10/19/2026 15:24:53",
+          "10/19/2026 15:37:49",
+          "0",
+          "13",
+          "0",
+          "0",
+          "24",
+          "192",
+          "137",
+          "0",
+          "0",
+          "13"
+        ],
+        [
+          "2690",
+          "9",
+          "1040",
+          "134",
+          "190",
+          "10/19/2026 15:37:49",
+          "",
+          "",
+          "",
+          "",
+          "0",
+          "0",
+          "24",
+          "196",
+          "190",
+          "0",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real termination creates expected activity and responsible user",
+          "passed": true
+        }
+      ],
+      "request": {
+        "tokenVersion": 2686,
+        "idConector": 300
+      },
+      "response": {
+        "success": true,
+        "message": "La tarea Workflow fue terminada.",
+        "data": {
+          "idTareaCerrada": 1040,
+          "idTareaSucesora": 2690,
+          "radicacionActualizada": false,
+          "modoConsistencia": 1,
+          "idAuditoria": 176,
+          "idEstadoCreado": 2690,
+          "tipo": "Normal",
+          "notificacion": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "completed",
+          "RequestId": "ef969a0e9c424dab9e6d3e5e01dc98fa",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "sameValueWithoutConversion": true,
+      "persistence": {
+        "createdStateId": 2690,
+        "internalResponsibleId": 223,
+        "destinationWorkflowUserId": 190,
+        "destinationActivityId": 134,
+        "destinationFlowActivityId": 196,
+        "successorWorkflowUserId": 190,
+        "successorFlowWorkflowUserId": 190
+      }
+    }
+  ],
+  "seedCorrection": {
+    "originalActivityId": 91,
+    "clonedActivityId": 137,
+    "scope": "technical-clone-only",
+    "reason": "original-state-flow-activity-mismatch"
+  },
+  "groupChangeFixture": {
+    "status": "restored",
+    "original": {
+      "owner": 137,
+      "management": 141,
+      "group": 44,
+      "route": 9,
+      "userHash": "57 56 49 102 52 49 99 102 101 57 97 102 51 51 55 57 54 54 56 49 54 56 97 48 55 49 98 100 97 57 98 97 52 53 56 97 98 48 56 102",
+      "groupHash": "50 97 98 101 54 48 56 53 52 53 101 51 100 49 100 102 100 102 53 51 49 49 98 53 57 100 97 97 98 56 99 100 48 56 50 53 54 97 49 57"
+    },
+    "backupPath": ".tmp\\scrum421-identity-restore-1040.json",
+    "temporaryGroup": 98,
+    "temporaryActivity": 150,
+    "residues": 0,
+    "restoredGroupHash": "50 97 98 101 54 48 56 53 52 53 101 51 100 49 100 102 100 102 53 51 49 49 98 53 57 100 97 97 98 56 99 100 48 56 50 53 54 97 49 57"
+  }
+}

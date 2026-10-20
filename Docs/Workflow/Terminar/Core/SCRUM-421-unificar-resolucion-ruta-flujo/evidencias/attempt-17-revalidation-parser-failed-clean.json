@@ -1,0 +1,1282 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-421",
+  "executedAtUtc": "2026-10-19T22:49:14.562Z",
+  "baseUrl": "http://localhost:5022",
+  "status": "failed",
+  "radicado": "2600506700066",
+  "target": {
+    "sourceTaskId": 978,
+    "sourceStateId": 2597,
+    "technicalTaskId": 1044,
+    "technicalStateId": 2692,
+    "routeId": 9,
+    "routeName": "CONTABILIDADCCV",
+    "activityId": 137,
+    "sourceFlowId": 24,
+    "internalResponsibleId": 223,
+    "destinationWorkflowUserId": 190,
+    "connectorId": 300,
+    "destinationActivityId": 134,
+    "destinationFlowActivityId": 196
+  },
+  "environment": {
+    "transport": "http-kestrel",
+    "database": "mysql-real-controlled-fixture",
+    "emailDispatch": "disabled-for-e2e"
+  },
+  "scenarios": [
+    {
+      "name": "preview-contract",
+      "http": 200,
+      "status": "passed",
+      "id": "contract/numeric-state-token",
+      "executedAtUtc": "2026-10-19T22:49:58.779Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "http": 200,
+        "tokenVersion": 2692,
+        "type": "number"
+      },
+      "observed": {
+        "http": 200,
+        "tokenVersion": 2692,
+        "type": "number"
+      },
+      "persistenceBefore": [
+        [
+          "2692",
+          "9",
+          "1044",
+          "137",
+          "137",
+          "10/19/2026 17:48:52",
+          "10/19/2026 17:48:52",
+          "",
+          "0",
+          "0",
+          "0",
+          "0",
+          "24",
+          "192",
+          "137",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "persistenceAfter": [
+        [
+          "2692",
+          "9",
+          "1044",
+          "137",
+          "137",
+          "10/19/2026 17:48:52",
+          "10/19/2026 17:48:52",
+          "",
+          "0",
+          "0",
+          "0",
+          "0",
+          "24",
+          "192",
+          "137",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "JSON numeric token equals actual selected StateId",
+          "passed": true
+        },
+        {
+          "name": "State rows unchanged by GET",
+          "passed": true
+        }
+      ],
+      "requestId": "eba74e0131e012d69a685a55579ffe6c",
+      "tokenVersion": 2692,
+      "persistedStateId": 2692,
+      "response": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTarea": 1044,
+          "EstadoTarea": "Activa",
+          "TokenVersion": 2692,
+          "RutaEfectiva": {
+            "IdRuta": 9,
+            "NombreRuta": "CONTABILIDADCCV",
+            "IdActividadActual": 137,
+            "NombreActividadActual": "ASESOR COMERCIAL"
+          },
+          "Transiciones": [
+            {
+              "IdConector": 300,
+              "ConnectorSource": "Flujo",
+              "Nombre": "Enviar a DIR COMERCIAL",
+              "Destino": {
+                "NombreActividad": "DIR COMERCIAL"
+              },
+              "Permitida": true,
+              "Requisitos": [
+                {
+                  "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                  "Descripcion": "Notificacion por correo configurada.",
+                  "Procedencia": "ConfiguracionWorkflow"
+                }
+              ]
+            }
+          ]
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "success",
+          "RequestId": "eba74e0131e012d69a685a55579ffe6c",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "id": "source/positive-flow-matches",
+      "name": "source/positive-flow-matches",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T22:52:10.379Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [
+          318
+        ],
+        "postHttp": null,
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [
+          318
+        ],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1044,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2692,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": [
+              {
+                "IdConector": 318,
+                "ConnectorSource": "Flujo",
+                "Nombre": "Enviar a DIR COMERCIAL",
+                "Destino": {
+                  "NombreActividad": "DIR COMERCIAL"
+                },
+                "Permitida": true,
+                "Requisitos": [
+                  {
+                    "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                    "Descripcion": "Notificacion por correo configurada.",
+                    "Procedencia": "ConfiguracionWorkflow"
+                  }
+                ]
+              }
+            ]
+          },
+          "meta": {
+            "Total": 1,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "0e99a66a992890dc14e2ae7f0fc83e45",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "parity/preview-no-writes",
+      "name": "parity/preview-no-writes",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T22:52:32.338Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [
+          318
+        ],
+        "postHttp": null,
+        "persistenceUnchanged": true
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [
+          318
+        ],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1044,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2692,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": [
+              {
+                "IdConector": 318,
+                "ConnectorSource": "Flujo",
+                "Nombre": "Enviar a DIR COMERCIAL",
+                "Destino": {
+                  "NombreActividad": "DIR COMERCIAL"
+                },
+                "Permitida": true,
+                "Requisitos": [
+                  {
+                    "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                    "Descripcion": "Notificacion por correo configurada.",
+                    "Procedencia": "ConfiguracionWorkflow"
+                  }
+                ]
+              }
+            ]
+          },
+          "meta": {
+            "Total": 1,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "e5624f4dff6ca9a202f5c4c82a68a31b",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "configuration-change/source-becomes-inconsistent",
+      "name": "configuration-change/source-becomes-inconsistent",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T22:52:54.252Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+        "persistenceUnchanged": true
+      },
+      "preflight": {
+        "http": 200,
+        "connectorIds": [
+          318
+        ],
+        "response": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1044,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2692,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": [
+              {
+                "IdConector": 318,
+                "ConnectorSource": "Flujo",
+                "Nombre": "Enviar a DIR COMERCIAL",
+                "Destino": {
+                  "NombreActividad": "DIR COMERCIAL"
+                },
+                "Permitida": true,
+                "Requisitos": [
+                  {
+                    "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                    "Descripcion": "Notificacion por correo configurada.",
+                    "Procedencia": "ConfiguracionWorkflow"
+                  }
+                ]
+              }
+            ]
+          },
+          "meta": {
+            "Total": 1,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "2c833d3757ee0178c74e52c1e97753d4",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "persistenceBefore": [
+          [
+            "state",
+            "2692|137|137|33|218|137|0|"
+          ],
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ],
+        "persistenceAfter": [
+          [
+            "state",
+            "2692|137|137|33|218|137|0|"
+          ],
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ]
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 409,
+        "connectorIds": [],
+        "getCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "getResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "39ef6fbcaabae7b3d0e98faf355e63b1",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "La configuracion de transiciones esta incompleta.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "configuration_incomplete",
+            "RequestId": "1ee31698543e4c299da14dbee1aa7976",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Configuration",
+              "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+              "Message": "La configuracion de transiciones esta incompleta.",
+              "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "request": {
+        "tokenVersion": 2692,
+        "idConector": 318
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        },
+        {
+          "name": "Preview authorized selected connector before configuration change without writing",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "parity/post-revalidates-current-context",
+      "name": "parity/post-revalidates-current-context",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T22:54:00.313Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+        "persistenceUnchanged": true
+      },
+      "preflight": {
+        "http": 200,
+        "connectorIds": [
+          318
+        ],
+        "response": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1044,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2692,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": [
+              {
+                "IdConector": 318,
+                "ConnectorSource": "Flujo",
+                "Nombre": "Enviar a DIR COMERCIAL",
+                "Destino": {
+                  "NombreActividad": "DIR COMERCIAL"
+                },
+                "Permitida": true,
+                "Requisitos": [
+                  {
+                    "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                    "Descripcion": "Notificacion por correo configurada.",
+                    "Procedencia": "ConfiguracionWorkflow"
+                  }
+                ]
+              }
+            ]
+          },
+          "meta": {
+            "Total": 1,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "ea69b4317c36afd7ba25a1fc0ec3b76f",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "persistenceBefore": [
+          [
+            "state",
+            "2692|137|137|33|218|137|0|"
+          ],
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ],
+        "persistenceAfter": [
+          [
+            "state",
+            "2692|137|137|33|218|137|0|"
+          ],
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ]
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1044,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2692,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": []
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "ca3ce1a583c3132a3277402ef4b23d24",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_CONNECTOR_NOT_AVAILABLE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "El conector no est? disponible.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "connector_unavailable",
+            "RequestId": "d2f29eb25af64085a44bda6b6cff1545",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Business",
+              "Code": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+              "Message": "El conector no est? disponible.",
+              "UserMessage": "El destino seleccionado ya no est? disponible.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "request": {
+        "tokenVersion": 2692,
+        "idConector": 318
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        },
+        {
+          "name": "Preview authorized selected connector before configuration change without writing",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "contract/unavailable-connector-409",
+      "name": "contract/unavailable-connector-409",
+      "status": "passed",
+      "executedAtUtc": "2026-10-19T22:55:05.927Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+        "persistenceUnchanged": true
+      },
+      "preflight": {
+        "http": 200,
+        "connectorIds": [
+          318
+        ],
+        "response": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1044,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2692,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": [
+              {
+                "IdConector": 318,
+                "ConnectorSource": "Flujo",
+                "Nombre": "Enviar a DIR COMERCIAL",
+                "Destino": {
+                  "NombreActividad": "DIR COMERCIAL"
+                },
+                "Permitida": true,
+                "Requisitos": [
+                  {
+                    "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                    "Descripcion": "Notificacion por correo configurada.",
+                    "Procedencia": "ConfiguracionWorkflow"
+                  }
+                ]
+              }
+            ]
+          },
+          "meta": {
+            "Total": 1,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "55a2614831bce9f991b141ea1072c535",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "persistenceBefore": [
+          [
+            "state",
+            "2692|137|137|33|218|137|0|"
+          ],
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ],
+        "persistenceAfter": [
+          [
+            "state",
+            "2692|137|137|33|218|137|0|"
+          ],
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ]
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1044,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2692,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": []
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "87d62a2a7a7b0d0d7aa4e96c5de5a43b",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "postHttp": 409,
+        "postCodes": [
+          "WORKFLOW_CONNECTOR_NOT_AVAILABLE"
+        ],
+        "postResponse": {
+          "success": false,
+          "message": "El conector no est? disponible.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "connector_unavailable",
+            "RequestId": "3c6d38f2c9f343c1af6094e07cca51b2",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": [
+            {
+              "Type": "Business",
+              "Code": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+              "Message": "El conector no est? disponible.",
+              "UserMessage": "El destino seleccionado ya no est? disponible.",
+              "Field": null
+            }
+          ]
+        }
+      },
+      "request": {
+        "tokenVersion": 2692,
+        "idConector": 318
+      },
+      "persistenceAfter": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "assertions": [
+        {
+          "name": "Real GET expected status and connector set",
+          "passed": true
+        },
+        {
+          "name": "State audit idempotency outbox unchanged",
+          "passed": true
+        },
+        {
+          "name": "Real POST expected rejection and functional code",
+          "passed": true
+        },
+        {
+          "name": "Preview authorized selected connector before configuration change without writing",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "contract/spoofed-context-not-authoritative",
+      "name": "contract/spoofed-context-not-authoritative",
+      "status": "failed",
+      "executedAtUtc": "2026-10-19T22:56:12.288Z",
+      "executionKind": "real-e2e",
+      "transport": "http-kestrel",
+      "database": "mysql-real",
+      "expected": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "postHttp": 409,
+        "postCode": "WORKFLOW_CONNECTOR_NOT_AVAILABLE",
+        "persistenceUnchanged": true
+      },
+      "preflight": {
+        "http": 200,
+        "connectorIds": [
+          318
+        ],
+        "response": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1044,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2692,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": [
+              {
+                "IdConector": 318,
+                "ConnectorSource": "Flujo",
+                "Nombre": "Enviar a DIR COMERCIAL",
+                "Destino": {
+                  "NombreActividad": "DIR COMERCIAL"
+                },
+                "Permitida": true,
+                "Requisitos": [
+                  {
+                    "Codigo": "EMAIL_NOTIFICATION_CONFIGURED",
+                    "Descripcion": "Notificacion por correo configurada.",
+                    "Procedencia": "ConfiguracionWorkflow"
+                  }
+                ]
+              }
+            ]
+          },
+          "meta": {
+            "Total": 1,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "e0c6f0cfb4354a4216fae283a5c91cc4",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        },
+        "persistenceBefore": [
+          [
+            "state",
+            "2692|137|137|33|218|137|0|"
+          ],
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ],
+        "persistenceAfter": [
+          [
+            "state",
+            "2692|137|137|33|218|137|0|"
+          ],
+          [
+            "audit",
+            "0"
+          ],
+          [
+            "idempotency",
+            "0"
+          ],
+          [
+            "outbox",
+            "0"
+          ]
+        ]
+      },
+      "persistenceBefore": [
+        [
+          "state",
+          "2692|137|137|33|218|137|0|"
+        ],
+        [
+          "audit",
+          "0"
+        ],
+        [
+          "idempotency",
+          "0"
+        ],
+        [
+          "outbox",
+          "0"
+        ]
+      ],
+      "observed": {
+        "getHttp": 200,
+        "connectorIds": [],
+        "getCodes": [],
+        "getResponse": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTarea": 1044,
+            "EstadoTarea": "Activa",
+            "TokenVersion": 2692,
+            "RutaEfectiva": {
+              "IdRuta": 9,
+              "NombreRuta": "CONTABILIDADCCV",
+              "IdActividadActual": 137,
+              "NombreActividadActual": "ASESOR COMERCIAL"
+            },
+            "Transiciones": []
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "success",
+            "RequestId": "522f24a354557546aa029c0c068e5f27",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      },
+      "request": {
+        "tokenVersion": 2692,
+        "idConector": 318,
+        "idUsuarioWorkflow": 62,
+        "idUsuario": 62,
+        "idGrupo": 44,
+        "idRuta": 9,
+        "idActividad": 137,
+        "idFlujoTrabajo": 33,
+        "connectorSource": "Ruta",
+        "alias": "WF"
+      },
+      "error": "(first(...) || []).map is not a function"
+    }
+  ],
+  "seedCorrection": {
+    "originalActivityId": 91,
+    "clonedActivityId": 137,
+    "scope": "technical-clone-only",
+    "reason": "original-state-flow-activity-mismatch"
+  },
+  "isolatedFlowFixture": {
+    "status": "cleaned",
+    "rows": [
+      {
+        "table": "wf_flujos_trabajo",
+        "pk": "ID_WF_FLUJOS_TRABAJO",
+        "id": 33
+      },
+      {
+        "table": "wf_registro_actividaes_flujos_trabajo",
+        "pk": "ID_REGISTRO_ACTIVIDAD_FLUJO_TRABAJO",
+        "id": 218
+      },
+      {
+        "table": "wf_registro_actividaes_flujos_trabajo",
+        "pk": "ID_REGISTRO_ACTIVIDAD_FLUJO_TRABAJO",
+        "id": 219
+      },
+      {
+        "table": "wf_registro_conectores_actividades_envio_flujo_trabajo",
+        "pk": "ID_REGISTRO_ACTIVIDAD_ENVIO",
+        "id": 318
+      }
+    ],
+    "residues": [
+      [
+        "wf_flujos_trabajo:33",
+        "0"
+      ],
+      [
+        "wf_registro_actividaes_flujos_trabajo:218",
+        "0"
+      ],
+      [
+        "wf_registro_actividaes_flujos_trabajo:219",
+        "0"
+      ],
+      [
+        "wf_registro_conectores_actividades_envio_flujo_trabajo:318",
+        "0"
+      ]
+    ]
+  },
+  "error": "(first(...) || []).map is not a function",
+  "cleanup": {
+    "status": "passed",
+    "checks": [
+      [
+        "inicio_tareas_workflow",
+        "0"
+      ],
+      [
+        "estados_tarea_workflow",
+        "0"
+      ],
+      [
+        "wf_log_workflow",
+        "0"
+      ],
+      [
+        "workflow_terminaciones_idempotencia",
+        "0"
+      ],
+      [
+        "dat_adic_tarcontabilidadccv",
+        "0"
+      ],
+      [
+        "workflow_event_outbox",
+        "0"
+      ]
+    ]
+  }
+}

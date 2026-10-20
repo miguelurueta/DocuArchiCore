@@ -1,5 +1,7 @@
 # Verificación de SCRUM-421
 
+**Criterio vigente posterior:** el usuario exige E2E real con resultados de todos los casos del alcance. La justificación de omisión conservada abajo es histórica y ya no satisface aceptación. 6.13 y 7.3 están reabiertas. Ver `11-Infraestructura-E2E-Reutilizable.md` y `12-Criterio-De-Resultados-E2E.md`.
+
 Fecha: 2026-10-19. Evidencia local de implementación; publicación y revisión final se registran separadamente.
 
 ## Ejecuciones
@@ -40,8 +42,12 @@ Las ocho omisiones son seis integraciones MySQL, una integración SQL Server y u
 
 ## Decisión E2E
 
-Ruta oficial: `Tools/e2e-agent/`. El inventario no contiene escenario SCRUM-421. No hay ambiente/cuentas explícitamente autorizados para E2E autenticado, requisito de `D:/imagenesda/GestorDocumental/AGENTS.md`; no se ejecutaron escrituras reales ni se activaron gates.
+Actualización de resultados reales, 2026-10-20: **78/83 casos acreditados**, con HTTP Kestrel/MySQL y limpieza comprobada. [Matriz completa por caso](38-Matriz-Resultados-Por-Caso.md). Los cinco pendientes corresponden a cuatro condiciones que el esquema no permite representar y al outbox deshabilitado; su clasificación sigue pendiente de decisión explícita. La atomicidad real tras un INSERT sí quedó comprobada en la corrida 22 mediante fallo controlado en un host de pruebas separado; la limitación indicada en la regresión unitaria anterior es histórica. No se modificó esa evidencia anterior ni se cuentan sus omisiones como aprobaciones.
 
-Escenario pendiente de infraestructura: autenticar un usuario propietario, consultar Ruta y Flujo, eliminar A y recrear B mediante administración, confirmar A con el mismo StateId y observar 409 sin transición; confirmar una opción vigente y verificar una única transición/replay. Datos requeridos: tareas desechables y conectores de un ambiente autorizado, nunca producción implícita. Resultado real: no ejecutado. Cobertura alternativa: las 15 pruebas de paridad descritas y regresión del motor. Esta justificación cumple la alternativa prevista por la tarea 6.13, sin acreditar un E2E PASS.
+Ruta oficial: `Tools/e2e-agent/`. El usuario autorizó el ambiente y perfil existentes de SCRUM-419 y los datos desechables para SCRUM-421. Las corridas usan HTTP real sobre Kestrel y MySQL real; los resultados están preservados en `evidencias/`. No se activó el gate legacy ni se modificó el esquema.
 
-No cambian tablas, columnas ni datos. Se mantiene la limitación acordada: cambios por SQL directo que reutilicen el mismo ID sin eliminar el conector no están cubiertos por la garantía administrativa de identidad.
+La aceptación posterior exige resultados E2E por caso: las tareas 6.13 y 7.3 permanecen abiertas. El índice `evidencias/coverage-status.json` registra únicamente casos observados y con limpieza verificada; los pendientes no se consideran aprobados. Los fallos de preparación y limpieza de corridas anteriores también se conservan. Resúmenes legibles: `13-Resultados-E2E-Reales.md`, `14-Resultados-E2E-Corrida-06.md` y `15-Resultados-E2E-Corrida-07.md`.
+
+Las pruebas crean y eliminan filas desechables identificadas por sus IDs, sin alterar tareas ni conectores operativos. El usuario autorizó después modificar temporalmente las relaciones del usuario Workflow 137 y el grupo 44 y restaurarlas. El bloque de identidad conserva valores originales y huellas de filas completas; restaura después de cada caso y verifica la eliminación del usuario auxiliar. La garantía administrativa sigue basada en eliminar y recrear conectores con un ID nuevo.
+
+Actualización de aceptación 2026-10-20: el usuario instruyó cerrar SCRUM-421 con los cinco límites presentados. Quedan aceptados documentalmente y no se cuentan como E2E aprobados. La decisión vigente es evidencias/acceptance-decision.json; sustituye la condición anterior de clasificación pendiente. Cobertura real: 78/83. Publicación, CI y archivo siguen sus gates.
