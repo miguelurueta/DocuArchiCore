@@ -22,6 +22,40 @@ namespace TramiteDiasVencimiento.Tests;
 
 public sealed class CrearExpedienteTests
 {
+    [Theory]
+    [InlineData("prueba2")]
+    [InlineData("  prueba2  ")]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Repository_create_separa_nombre_tema_asunto_y_solo_genera_si_falta_nombre(string name)
+    {
+        var transactional = new ExpedienteFakeTransactionalEngine();
+        var sut = new ExpedienteWriteRepository(new ExpedienteFakeCrudEngine(40), transactional,
+            new ExpedienteFakeConnectionFactory(new ExpedienteFakeConnection()));
+        var command = BuildWriteCommand() with
+        {
+            NombreExpediente = name, TemaExpediente = "Tema A", AsuntoExpediente = "Asunto B"
+        };
+        var result = await sut.CreateAsync(command, "DA", (_, _) => Task.FromResult("a.xml"),
+            (_, _) => Task.CompletedTask, CancellationToken.None);
+        Assert.Equal(string.IsNullOrWhiteSpace(name) ? $"{DateTime.UtcNow:yy}00000041" : name.Trim(), result.CodigoUnico);
+        Assert.Equal(result.CodigoUnico, transactional.ExpedienteInsert!.ReglasValidacionCampo["CODIGO_UNICO"]);
+        Assert.Equal("Tema A", transactional.ExpedienteInsert.ReglasValidacionCampo["TEMA_EXPEDIENTE"]);
+        Assert.Equal("Asunto B", transactional.ExpedienteInsert.ReglasValidacionCampo["ASUNTO_EXPEDIENTE"]);
+    }
+
+    [Fact]
+    public async Task Repository_create_nombre_largo_se_rechaza_antes_de_abrir_conexion()
+    {
+        var connection = new Mock<IDbConnectionFactory>(MockBehavior.Strict);
+        var sut = new ExpedienteWriteRepository(Mock.Of<IDapperCrudEngine>(),
+            Mock.Of<IDapperCrudTransactionalEngine>(), connection.Object);
+        await Assert.ThrowsAsync<ArgumentException>(() => sut.CreateAsync(
+            BuildWriteCommand() with { NombreExpediente = new string('a', 71) }, "DA",
+            (_, _) => Task.FromResult("a.xml"), (_, _) => Task.CompletedTask, CancellationToken.None));
+        connection.VerifyNoOtherCalls();
+    }
+
     [Fact]
     public async Task Repository_create_reserva_con_for_update_persiste_log_xml_y_commit()
     {
@@ -241,7 +275,7 @@ public sealed class CrearExpedienteTests
     }
 
     private static ExpedienteWriteCommand BuildWriteCommand() => new(
-        141, 2, "LUZ.AGUILERA", "127.0.0.1", "Expediente", "Alias", 6, 1, 3,
+        141, 2, "LUZ.AGUILERA", "127.0.0.1", "", "Alias", 6, 1, 3,
         4, null, 1, 46, 1, null, new DateTime(2026, 9, 18), null, 1, "RESPONSABLE", "123", 3,
         new DateTime(2027, 9, 18), new DateTime(2037, 9, 18),
         new ExpedienteCreateLookup("TIPO", 1, "UNIDAD", "CAJA", "ORG", "AREA", null,
@@ -278,12 +312,16 @@ public sealed class CrearExpedienteTests
     private sealed class ExpedienteFakeTransactionalEngine(long identity = 586) : IDapperCrudTransactionalEngine
     {
         public bool FailLog { get; init; }
+        public QueryOptions? ExpedienteInsert { get; private set; }
         public QueryOptions? Update { get; private set; }
         public QueryOptions? LogInsert { get; private set; }
 
         public Task<QueryResult<long>> InsertLongBeginTransV2Async(QueryOptions option, IDbConnection connection,
-            IDbTransaction transaction, CancellationToken cancellationToken) =>
-            Task.FromResult(new QueryResult<long> { Success = true, Data = [identity] });
+            IDbTransaction transaction, CancellationToken cancellationToken)
+        {
+            ExpedienteInsert = option;
+            return Task.FromResult(new QueryResult<long> { Success = true, Data = [identity] });
+        }
 
         public Task<QueryResult<int>> InsertExactBeginTransV2Async(QueryOptions option, IDbConnection connection,
             IDbTransaction transaction, CancellationToken cancellationToken)

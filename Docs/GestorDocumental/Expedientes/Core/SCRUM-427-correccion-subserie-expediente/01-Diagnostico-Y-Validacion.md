@@ -1,5 +1,7 @@
 # SCRUM-427: corrección del lookup de subserie
 
+Este documento conserva la evidencia del alcance original. El usuario amplió SCRUM-427 para corregir nombre, tema y asunto: véase [02-Nombre-Tema-Asunto.md](02-Nombre-Tema-Asunto.md). Las restricciones y resultados siguientes corresponden al fix de subserie, no a la ampliación pendiente.
+
 ## Alcance
 
 Bug: https://contasoftcompany.atlassian.net/browse/SCRUM-427.

@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-20 10:19:22 -05:00
+- Generated: 2026-10-20 13:32:03 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -44,7 +44,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
 - Branch: scrum-427-correccion-subserie-expediente
-- Last commit: 14db7997 | 2026-10-20
+- Last commit: 18386f2e | 2026-10-20
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -130,8 +130,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-419-terminar-tarea-corregir-contrato-token
-- Last commit: 16c2e85 | 2026-10-17
+- Branch: scrum-427-correccion-subserie-expediente
+- Last commit: ea6cf9a | 2026-10-18
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -158,7 +158,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
 - Branch: scrum-427-correccion-subserie-expediente
-- Last commit: 5e7b0e8 | 2026-10-20
+- Last commit: adb67fe | 2026-10-20
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -171,8 +171,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
-- Last commit: 03e36df | 2026-10-20
+- Branch: scrum-427-correccion-subserie-expediente
+- Last commit: 2595497 | 2026-10-20
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

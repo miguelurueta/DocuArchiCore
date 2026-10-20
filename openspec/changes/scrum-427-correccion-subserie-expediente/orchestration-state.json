@@ -6,7 +6,7 @@
     "flowRunId":  "7d36615152724505b0e29cc224b23826",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-20T15:13:45.9440836Z",
-    "updatedAtUtc":  "2026-10-20T15:24:13.0856152Z",
+    "updatedAtUtc":  "2026-10-20T20:35:34.0012091Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -43,9 +43,11 @@
                       "name":  "DocuArchiCore",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "Pruebas, E2E real y coordinación SCRUM-427",
                       "dependsOn":  [
-                                        "MiApp.Repository"
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-427-correccion-subserie-expediente",
                       "pr":  {
@@ -135,19 +137,19 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "Contrato de campos y presencia JSON; validaciones D-09",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-427-correccion-subserie-expediente",
                       "pr":  {
-                                 "url":  "n/a",
+                                 "url":  "",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "pending"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -161,24 +163,25 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "Validaciones y conservación de campos omitidos",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-427-correccion-subserie-expediente",
                       "pr":  {
-                                 "url":  "n/a",
+                                 "url":  "",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "pending"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -192,15 +195,15 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "Corregir proyeccion SQL compartida",
+                      "reason":  "Lookup subserie y persistencia/lectura de campos",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs"
                                     ],
                       "branch":  "scrum-427-correccion-subserie-expediente",
                       "pr":  {

@@ -1,5 +1,7 @@
 ## Context
 
+**Restricción vigente: solo backend, según corrección explícita del usuario.** No modificar ni probar React. Las propuestas previas que incluyen implementación frontend quedan fuera del alcance; conservarlas únicamente como diagnóstico y dependencia externa. Los cambios React realizados se retiraron. La validación manual del usuario sigue pendiente; no tratar las pruebas locales como aprobación del frontend.
+
 - Jira issue key: SCRUM-427
 - Jira summary: CORRECCION-SUBSERIE-EXPEDIENTE
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-427
@@ -11,6 +13,8 @@
 - Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
 
 ## Problem Statement
+
+El PROMPT-17 transcrito a continuación conserva el alcance original de subserie. La ampliación autorizada de nombre/tema/asunto se define en D-04 a D-07 y en `02-Nombre-Tema-Asunto.md`; esas decisiones prevalecen sobre las restricciones originales que excluían cambios frontend/DTO/Services. La evidencia del fix original no acredita la ampliación.
 
 # PROMPT-17-BE-CORRECCION-LOOKUP-SUBSERIE-EXPEDIENTE
 
@@ -160,6 +164,18 @@ El catch de edición registra `ex.GetType().Name`, pero no entrega `ex` al logge
 - D-01: Sustituir una proyeccion en ResolveLookupAsync; conservar AS Name y filtros. No modificar esquema ni observabilidad.
 - D-02: Regresion con DapperCrudEngine y MySQL Testcontainers, fixture minimo schema.sql/seed.sql. Ejecutar antes/despues del parche. Los E2E contra ambiente real requieren autorizacion de ambiente/cuentas; no equiparar prueba de lookup con POST/PUT reales.
 - D-03: Repository contiene el fix; Core contiene pruebas y seguimiento. Consumidores API/Services mantienen trazabilidad sin PR vacio. Mantener pendientes E2E y gates que no se hayan ejecutado.
+- D-04: En creación, nombreExpediente informa CODIGO_UNICO; si se omite, es null, vacío o solo espacios, usar el generador existente. Conservar contador y CODIGO_LARGO. Máximo 70 caracteres para el nombre efectivo, sin truncar ni rechazar duplicados por nombre.
+- D-05: Los controles React temaExpediente/asuntoExpediente ya existen. Conectar estado, request, DTO, comando y persistencia a TEMA_EXPEDIENTE/ASUNTO_EXPEDIENTE respectivamente. Nunca rellenarlos con nombreExpediente ni con el código generado. La normalización de vacíos y compatibilidad de clientes que omiten estos campos debe quedar explícita antes de implementar.
+- D-06: Auditar lecturas, búsqueda, selector, edición, XML y referencias por CODIGO_UNICO para conservar identidad por ID_EXPEDIENTE cuando se repiten nombres. No autogenerar ni renombrar códigos durante edición como consecuencia implícita de esta regla de creación; definir el comportamiento de edición antes de cambiarlo.
+- D-07: Ampliación funcional pendiente. Reconciliar composición y matriz operativa con DTOs, Services, Repository y el frontend real externo al catálogo backend; confirmar el rol de API. No publicar con la composición original de solo Repository/Core.
+
+### D-08: QA backend encadenado
+
+Reutilizar auth/config/httpClient/masking/mysqlQuery de Tools/e2e-agent en un escenario SCRUM-427, sin importar suites históricas que registran tests con otras expectativas o hacen UPDATE SQL. Crear nueve expedientes sintéticos, editar cada ID después de comprobar su registro y volver a consultar. Escribir solo por POST/PUT; leer catálogos, snapshots de todas las columnas y auditoría mediante SELECT. Mantener XML y rechazos de concurrencia bajo comprobación. Contratos sin soporte y renombrado permanecen pendientes explícitos. La ejecución live requiere ambiente/cuenta identificados y autorización; el comando deshabilitado se omite, no acredita PASS. Diseño operativo: `Docs/GestorDocumental/Expedientes/Core/SCRUM-427-correccion-subserie-expediente/03-QA-Registro-Edicion-Real.md`.
+
+### D-09: Contrato de validación y conservación
+
+Ampliación autorizada posterior al diagnóstico: nombre de hasta 70 en POST/PUT; POST ausente genera y PUT ausente conserva, mientras PUT explícito vacío/null rechaza. Renombrar actualiza CODIGO_UNICO por ID y versión, sin alterar consecutivo/CODIGO_LARGO/identidad/XML. Propiedades opcionales PUT registran presencia JSON para distinguir omisión de borrado; resolver omitidos desde el registro autorizado antes de retención/lookup. Incorporar tema/asunto/observación/solicitante a escritura y lectura, con identificación de solicitante de 60 caracteres; contadores permanecen derivados y de solo lectura. No inventar un límite de negocio para LONGTEXT. Rechazar propiedades desconocidas en DTO de escritura para no aceptar silenciosamente campos no soportados. Proteger fechas fuera del rango SQL y desbordamiento de retención con error funcional. Reutilizar E2E real y probar también omisión y borrado, sin modificar React.
 
 ## PR Composition Strategy
 
@@ -173,7 +189,11 @@ Full reconstruct policy: final_pr_only
 
 PR Plan:
 
+Composición actualizada para D-09. Los cambios locales aún requieren publicar/revisar sus PR y comprobar los gates correspondientes. API recompila y consume los contratos, sin diff propio. React está excluido.
+
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Repository | implementation | repo_build | none | CI passed |
-| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository | CI passed and functional evidence |
+| 1 | MiApp.DTOs | implementation | repo_build | none | Validación y revisión del contrato |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | Validación SQL y revisión |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | Validación de reglas y revisión |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services | Gates y evidencia E2E actualizados |
