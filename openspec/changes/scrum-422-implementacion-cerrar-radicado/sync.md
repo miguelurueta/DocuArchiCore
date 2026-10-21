@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-422`) to decide exact
 | DocuArchiCore | yes | implementation_required | Pruebas, E2E, documentacion y coordinacion | pending | pending | pending | implementation |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | Contrato publico CloseRadication | pending | pending | pending | implementation |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/199 | pending | in_review |
 | MiApp.Services | yes | implementation_required | Caso de uso, diagnosticos y politica compartida | pending | pending | pending | implementation |
 | MiApp.Repository | yes | implementation_required | Topologia y persistencia atomica | pending | pending | pending | implementation |
-| MiApp.Models | yes | implementation_required | Comando, resultado, fallos y matriz pura | pending | pending | pending | implementation |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/132 | pending | in_review |
 
 ## Operating Rule
 
