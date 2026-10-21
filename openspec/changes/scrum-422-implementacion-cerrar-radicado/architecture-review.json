@@ -4,9 +4,9 @@
     "issueKey":  "SCRUM-422",
     "skill":  "backend-architecture-review",
     "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-    "reviewedAtUtc":  "2026-10-21T19:26:32.6439907Z",
+    "reviewedAtUtc":  "2026-10-21T20:58:45.5182371Z",
     "reviewedBy":  "Codex",
-    "commitSha":  "ef3e8c84bc51c378a12419b237a969891b44173c",
+    "commitSha":  "8ec2d2f84de8c6573caa2de0b06494377720cc4e",
     "status":  "passed",
     "findings":  [
 
@@ -178,5 +178,6 @@
                                                     "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy\" --logger \"trx;LogFileName=scrum422-verified.trx\" --results-directory .tmp/scrum422-implementation-results"
                                                 }
                                             ]
-                       }
+                       },
+    "integrationManifest":  "openspec/changes/scrum-422-implementacion-cerrar-radicado/build-manifest.json"
 }
