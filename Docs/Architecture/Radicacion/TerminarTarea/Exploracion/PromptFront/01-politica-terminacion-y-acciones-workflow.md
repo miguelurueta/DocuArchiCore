@@ -14,8 +14,13 @@ WebForms, no uses endpoints legacy y no reconstruyas reglas de negocio en React.
 
 ## Dependencias y gates obligatorios
 
-No iniciar la integración ejecutable ni crear mocks contractuales mientras no estén
-disponibles y verificados estos contratos backend:
+Seguir el [orden canónico de implementación](../../../../Workflow/Terminar/Prompt/FrontEnd/README.md):
+construir y probar FE-01…FE-04 como núcleo antes de componer sus capacidades disponibles
+desde Radicación. Este prompt no vuelve a implementar preview, AppTable, preparación ni
+comando manual. También incorpora el ítem 10 / FE-RT-10 mediante la sección de guardias
+de este documento; no existe una dependencia adicional a un archivo FE-RT-10 separado.
+
+Verificar los contratos backend por capacidad antes de habilitarla:
 
 1. `GET /api/radicacion/estados/{idEstadoRadicado}/politica-terminacion` accesible desde
    el mismo host/API pública consumida por React.
@@ -32,9 +37,26 @@ disponibles y verificados estos contratos backend:
 7. `POST /api/workflow/tareas/{idTarea}/terminaciones` acepta tanto la forma manual
    como la forma gestionada acordadas.
 
-Si falta cualquiera de estos contratos, fallar cerrado y documentar el bloqueo. No
-crear endpoints alternos, adaptadores temporales, datos estáticos, tokens simulados ni
-fallback al sistema antiguo.
+El GET de política es una precondición común. Para selección manual, verificar preview,
+resolución de conectores y POST manual, con gates de Normal/Final según corresponda.
+Para destino gestionado, verificar gateway real, preview gestionado y POST sin conector.
+La ausencia de una capacidad bloquea ese recorrido, no autoriza sustituciones ni impide
+probar otros modos disponibles. Para CloseRadication, reconocer la política y aplicar
+las guardias aquí; la ejecución depende exclusivamente de FE-RT-13 y SCRUM-422.
+Documentar capacidades bloqueadas sin declarar todo el flujo completado. No crear
+endpoints alternos, adaptadores temporales, datos operativos estáticos, tokens simulados
+ni fallback antiguo para eludir gates.
+
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: frontend. Consume contratos backend existentes sin modificarlos. Leer y aplicar
+la [norma ERR-01…ERR-08](../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md) para revisar
+consumidores y evidencia backend. Conservar Code, UserMessage, RequestId, significado
+de message y HTTP status; probar serialización compatible y presentación sanitizada.
+Exigir evidencia backend de causa preservada, correlación y diagnóstico en Production,
+sin declararla demostrada por build o prompt-review. Reportar brechas al ticket backend
+responsable; no ampliar este alcance para migrar APIs. Incluir norma, rutas de evidencia
+y commits revisados en traspasos a repos hermanos.
 
 ## Objetivo
 
@@ -121,7 +143,12 @@ Integrar la acción de terminación en la experiencia posterior al registro:
 RadicacionPostRegistroPage
   -> RadicacionDocumentosProvider
   -> CapDocument
-  -> región/acción de terminación declarativa
+  -> región documental consumidora del núcleo Workflow
+
+Orquestador posterior al registro de Radicación
+  -> política por idEstadoRadicado
+  -> acción declarativa del modo vigente
+  -> cierre independiente FE-RT-13 fuera de guardias exclusivas de Documentos
 ```
 
 No agregar esta acción a `RadicacionFormFooter.tsx`: ese componente pertenece al
@@ -132,6 +159,10 @@ documentos.
 La composición visual puede ubicarse en la barra superior de `CapDocument` o en un
 componente hijo especializado, respetando el diseño actual. La lógica HTTP, los tipos,
 las queries y las mutaciones deben permanecer fuera del componente de presentación.
+
+Para el cierre independiente, usar el orquestador accesible que determine FE-RT-13 si
+las guardias de Documentos impiden montar esa barra. No debilitar las guardias de
+digitalización/visor para hacer visible una acción de Radicación.
 
 ## Arquitectura frontend esperada
 
@@ -156,11 +187,37 @@ src/modules/radicacion/terminarTarea/
   index.ts
 ```
 
-Si ya existe `src/modules/Workflow/Terminar/`, reutilizar sus contratos, services,
-hooks y componentes genéricos de preview/terminación. Radicación debe aportar solamente
+Reutilizar el núcleo construido en FE-01…FE-04 bajo `src/modules/Workflow/Terminar/`
+o su ruta real comprobada: contratos, services, hooks y componentes de preview/terminación.
+Si falta una capacidad, registrar el corte pendiente; no crear una copia en Radicación.
+Radicación debe aportar solamente
 el adaptador de política y la composición visual. No duplicar un segundo cliente de
 Workflow ni introducir una dependencia de Radicación dentro del módulo reutilizable de
 Workflow.
+
+El preview de FE-01 es una capacidad de lectura independiente incluso de los comandos
+Workflow FE-03/04. Radicación consulta su política, valida modo/identidad y decide cuándo
+montarlo o activarlo; le entrega sólo tarea, activación y callbacks de su API pública.
+No le pasa `idEstadoRadicado`, política, providers documentales ni navegación. Otros
+consumidores pueden usar ese mismo núcleo sin consultar la política de Radicación.
+
+Recibir una selección no ejecuta el POST: el adaptador conserva conector, tarea y token
+del mismo preview para el paso de preparación/confirmación correspondiente. Al recibir
+invalidación, limpiar la preparación anterior. No duplicar el parser ni enriquecer la
+selección con tipo Normal/Final o reglas inferidas. El GET público inspeccionado no
+expone esa clasificación ni evaluación detallada. Normal/Final lo resuelve backend al
+ejecutar: FE-03 usa confirmación neutral y FE-04 presenta el resultado final. No bloquear
+ese recorrido por ausencia de tipo en preview ni ampliar el GET sólo para reproducir
+una decisión del servidor. Documentar por separado la evaluación de requisitos pendiente
+de FE-02 y bloquear sólo los pasos que realmente dependan de ella.
+
+Los nombres orientativos `useCompleteRadicationWorkflowTask` y
+`WorkflowConnectorSelectionPanel` representan adaptadores/composición del núcleo, no
+otro servicio POST ni otro selector. Para destino gestionado, extender de forma tipada
+la capacidad de comando Workflow conforme al contrato real, sin conector sintético;
+Radicación prepara la intención gestionada desde su política. Cada comando tiene un
+único dueño de llave, payload y estado pending. Nunca reutilizar esa intención para
+el comando CloseRadication.
 
 Separación mínima:
 
@@ -266,6 +323,26 @@ La UI no debe combinar condiciones para inventar el botón. El orden correcto es
    tarea sea nula.
 7. Sólo puede existir una acción principal de terminación a la vez.
 
+### Ítem 10 / FE-RT-10 — Guardia sin tarea Workflow (incorporado)
+
+Esta sección y sus pruebas satisfacen la dependencia de FE-RT-13 denominada FE-RT-10.
+Evaluar política por `idEstadoRadicado` aunque la tarea sea nula, cero o inválida.
+Aplicar la guardia de tarea sólo a modos Workflow: ID contractual positivo, identidad
+local compatible y contratos del recorrido disponibles. CloseRadication no usa esa
+guardia, incluso si existe una tarea positiva; sin FE-RT-13 o sin su contrato backend,
+mantener el cierre no ejecutable, pero nunca convertirlo a Workflow.
+
+Revisar guardias superiores de tabs, página y contexto documental. Un bloqueo de
+gabinete/documentos no debe ocultar el cierre autorizado en el orquestador posterior al
+registro. No consultar preview ni ejecutar Workflow para CloseRadication, ni consultar
+conectores para destino gestionado. Durante carga, error, contradicción o cambio de
+política, retirar la acción anterior y descartar selección/confirmación obsoletas.
+
+Probar con el consumidor completo tareas null, cero, inválidas y positivas cruzadas
+con los tres modos; probar ausencia de gabinete y cambio de modo durante confirmación.
+Antes de FE-RT-13 verificar visibilidad/estado no ejecutable del cierre; después,
+completar la prueba de acceso y ejecución exclusiva de `/cierre`.
+
 No codificar localmente los textos `Enviar a gestión`, `Enviar por ruta`, `Enviar a
 flujo` o `Terminar radicado` como criterio de decisión. Pueden existir como fallback
 puramente accesible únicamente si el contrato formal lo autoriza; la acción no se
@@ -343,7 +420,8 @@ React no debe conocer, consultar ni reproducir esa cadena.
 
 Para cada intención confirmada:
 
-1. Generar `Idempotency-Key` con `crypto.randomUUID()`.
+1. Delegar en el núcleo Workflow la generación de `Idempotency-Key` con
+   `crypto.randomUUID()` al confirmar; el adaptador no genera otra llave.
 2. Mantener la misma llave para un reintento explícito del mismo payload.
 3. Crear una intención nueva y otra llave si cambia modo, tarea, conector, token o
    política.
@@ -359,6 +437,11 @@ Para cada intención confirmada:
    cerrar cualquier intención obsoleta, invalidar y volver a consultar la política.
 9. No reenviar automáticamente con otra llave ni degradar de gestión a conector.
 
+El consumidor sincroniza explícitamente el contexto mediante sus setters/limpieza
+reales; invalidar una query no modifica por sí solo el `useState` de los providers.
+Verificar la reconciliación y evitar rehidratar resultados obsoletos. El núcleo emite
+el resultado tipado y no importa los contextos ni decide navegación de Radicación.
+
 ## Manejo de `CloseRadication`
 
 Este prompt debe reconocer el modo para que no sea confundido con una acción Workflow.
@@ -371,7 +454,9 @@ Mientras el backend no entregue un `commandUri` ejecutable para `CloseRadication
   patrón UX aprobado.
 
 Cuando exista el contrato completo, su ejecución debe implementarse en un corte
-separado porque pertenece al dominio Radicación y no al comando Workflow.
+separado: [FE-RT-13](13-implementar-terminar-radicado-close-radication.md), porque
+pertenece al dominio Radicación y no al comando Workflow. Tener commandUri sin ese
+corte implementado y probado no habilita el POST. No confundirlo con un conector Final.
 
 ## Errores y recuperación
 
@@ -453,6 +538,9 @@ de destino ni contenido documental.
 4. Contradicción entre tarea local y `workflow.taskId` falla cerrado y refresca.
 5. `CloseRadication` no se oculta por tarea nula, pero no ejecuta sin `commandUri`.
 6. Error o modo desconocido no deja botones residuales de una política anterior.
+7. Evidencia del ítem 10 / FE-RT-10 incorporado: matriz de tareas null/cero/inválidas/
+   positivas por modo, guardias superiores y ausencia de contexto documental.
+8. Cambio de modo descarta selección/modal y no deja dos acciones ni requests cruzados.
 
 ### Conectores
 
@@ -520,6 +608,8 @@ Actualizar la documentación frontend canónica de Radicación/TerminarTarea y r
 - tratamiento de errores y concurrencia;
 - diferencia entre gestión, conector y cierre de radicado;
 - dependencias backend y gates de activación.
+- evidencia del ítem 10 incorporado y capacidades pendientes por modo/tipo;
+- reutilización de FE-01…FE-04 y propietario único de cada intención Workflow.
 
 No crear documentación paralela si ya existe una sección canónica.
 

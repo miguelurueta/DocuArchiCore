@@ -215,6 +215,15 @@ La reversa detiene nuevas transiciones del motor nuevo para el alcance afectado,
 - Los Prompts 08 y 09 no se habilitan sin sus gates funcionales propios; no son conectores Ruta/Flujo ni extensiones implícitas de la terminación normal.
 - El Prompt 07 no habilita producción automáticamente: exige gates, aprobación y evidencia operacional por cada alcance.
 
+## Corrección focal posterior a la implementación
+
+[Prompt 17 — Propagación y diagnóstico de errores de terminación](17-corregir-propagacion-diagnostico-errores-terminacion.md)
+corrige la pérdida de causa de requisitos documentales y su conversión en 503 genérico.
+Incluye correlación y verificación ERR-01 a ERR-08 del comando existente. Complementa
+los cortes 02/03/05 y aporta evidencia al 07; no implementa lectores documentales,
+eventos/outbox ni el cierre independiente de SCRUM-422. No tiene ticket Jira asignado
+por la creación de este documento.
+
 ## Observación de consistencia de gates
 
 G-04 significa exclusivamente la aprobación de D-05 (idempotencia y concurrencia).
