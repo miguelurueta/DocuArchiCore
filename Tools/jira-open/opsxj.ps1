@@ -6602,6 +6602,15 @@ function Test-ArchitectureReviewCoordinatorMetadataCommits {
     return ($changedFiles.Count -gt 0 -and @($changedFiles | Where-Object { $_ -notin $allowedPaths }).Count -eq 0)
 }
 
+function Get-ApiErrorEvidenceHash {
+    param([string]$Path)
+    # Avoid module auto-loading differences when Windows PowerShell is launched from pwsh in CI.
+    $stream = [IO.File]::OpenRead($Path)
+    $algorithm = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-', '') }
+    finally { $algorithm.Dispose(); $stream.Dispose() }
+}
+
 function Test-ApiErrorEvidenceFile {
     param([string]$RepoRoot, $Evidence)
     if ($null -eq $Evidence -or [string]::IsNullOrWhiteSpace([string]$Evidence.path) -or
@@ -6610,7 +6619,7 @@ function Test-ApiErrorEvidenceFile {
         $path = [string]$Evidence.path
         if (-not [IO.Path]::IsPathRooted($path)) { $path = Join-Path $RepoRoot $path }
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return $false }
-        return (Get-FileHash -LiteralPath $path -Algorithm SHA256 -ErrorAction Stop).Hash -eq [string]$Evidence.sha256
+        return (Get-ApiErrorEvidenceHash -Path $path) -eq [string]$Evidence.sha256
     } catch { return $false }
 }
 

@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $tokens = $null; $parseErrors = $null
 $ast = [Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot 'opsxj.ps1'), [ref]$tokens, [ref]$parseErrors)
 if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
-foreach ($name in @('Test-ApiErrorEvidenceFile','Test-ApiErrorImplementationReview','Assert-ArchitectureReviewGate')) {
+foreach ($name in @('Get-ApiErrorEvidenceHash','Test-ApiErrorEvidenceFile','Test-ApiErrorImplementationReview','Assert-ArchitectureReviewGate')) {
     $node = $ast.Find({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name}, $true)
     if (!$node) { throw "Missing $name" }
     . ([scriptblock]::Create($node.Extent.Text))
@@ -22,12 +22,17 @@ function Invoke-GitAtRepoRoot { 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }
 function Test-ArchitectureReviewHasBlockingFindings { $false }
 function Write-OpsxjLog {}
 try {
+    [IO.File]::WriteAllBytes((Join-Path $root 'known.txt'), [Text.Encoding]::ASCII.GetBytes('abc'))
+    if ((Get-ApiErrorEvidenceHash (Join-Path $root 'known.txt')) -ne 'BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD') {
+        throw 'SHA256 known vector mismatch'
+    }
+    $script:cases++
     Set-Content (Join-Path $root 'code.cs') 'controlled failure mapping'
     Set-Content (Join-Path $root 'test.cs') 'HTTP response assertion'
     Set-Content (Join-Path $root 'result.txt') 'test execution passed'
     $refs = @{}
     foreach ($pair in @(@('code','code.cs'),@('test','test.cs'),@('result','result.txt'))) {
-        $refs[$pair[0]] = @{path=$pair[1]; sha256=(Get-FileHash (Join-Path $root $pair[1])).Hash}
+        $refs[$pair[0]] = @{path=$pair[1]; sha256=(Get-ApiErrorEvidenceHash (Join-Path $root $pair[1]))}
     }
     $script:valid = @{skill='backend-architecture-review'; reviewedAtUtc=[DateTime]::UtcNow.ToString('o'); commitSha='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'; status='passed'; findings=@(); apiErrorReview=@{
         scope='existing_api_errors'; reason='Change error handling for POST /api/sample'; requirements=@(1..8 | ForEach-Object {

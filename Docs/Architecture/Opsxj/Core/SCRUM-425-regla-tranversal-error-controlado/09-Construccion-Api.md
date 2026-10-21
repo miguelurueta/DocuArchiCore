@@ -25,7 +25,9 @@ Validación local realizada:
 | `npm.cmd --prefix Tools/jira-open run opsxj:test-architecture-review-gate` | PASS: gate, revisión vigente, evidencia y publicación simulada |
 | `npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-new-architecture-tasks` | PASS: generación incluye norma y evidencia |
 
-Los 20 casos cubren evidencia válida, declaración ausente, exclusión justificada/injustificada, alcance inválido, requisito ausente/duplicado, archivos ausentes o modificados en cada categoría, pruebas fallidas, comando/explicación ausentes, compatibilidad nueva/existente y conexión al gate obligatorio. Son fixtures locales; no acreditan comportamiento de APIs reales ni publican a Jira/GitHub.
+Los 21 casos cubren evidencia válida, declaración ausente, exclusión justificada/injustificada, alcance inválido, requisito ausente/duplicado, archivos ausentes o modificados en cada categoría, pruebas fallidas, comando/explicación ausentes, compatibilidad nueva/existente y conexión al gate obligatorio. Son fixtures locales; no acreditan comportamiento de APIs reales ni publican a Jira/GitHub.
 
 ## Validacion de publicacion
 El primer CI remoto identifico dependencia de la pagina de codigos de Windows PowerShell en la prueba de tildes. Se construyen esos caracteres por Unicode y se lee el prompt explicitamente en UTF-8; la regresion CLI incluye entrada acentuada sin BOM. La publicacion paso preflight y PR #712 contiene el manifiesto y revision vinculados a commits. El cierre depende de la validacion remota final y merge.
+
+El runner remoto no autoloaded Get-FileHash al lanzar Windows PowerShell desde pwsh. Get-ApiErrorEvidenceHash calcula SHA256 mediante .NET y libera stream/algoritmo; se verifica con el vector conocido abc. La evidencia no depende de modulos PowerShell opcionales.
