@@ -2,11 +2,11 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-244",
     "changeName":  "scrum-244-api-rest-controller-email-service",
-    "phase":  "planning",
+    "phase":  "archived",
     "flowRunId":  "972e17f2d27b4b58a0c827397505be84",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-09-14T18:28:36.1662215Z",
-    "updatedAtUtc":  "2026-09-14T20:15:38.8668306Z",
+    "updatedAtUtc":  "2026-10-21T21:37:06Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -18,26 +18,26 @@
                                     ],
                       "branch":  "scrum-244-api-rest-controller-email-service",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/220",
+                                 "number":  220,
+                                 "state":  "merged"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "historical_integration",
                                          "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "9719eef91557c127b426f4bb6808a7288cf60090",
+                                         "lastCheckedAtUtc":  "2026-10-21T20:38:37Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "none"
                                      },
                       "merge":  {
-                                    "sha":  "",
+                                    "sha":  "9719eef91557c127b426f4bb6808a7288cf60090",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
+                      "opsNew":  "complete",
+                      "opsArchive":  "prepared",
+                      "status":  "integrated"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -47,28 +47,28 @@
                       "dependsOn":  [
 
                                     ],
-                      "branch":  "scrum-244-api-rest-controller-email-service",
+                      "branch":  "scrum-244-documentacion-validacion",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/715",
+                                 "number":  715,
+                                 "state":  "merged"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "39672084983",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "329cea2646c000f500cbcfa73a4eb624fd17fb23",
+                                         "lastCheckedAtUtc":  "2026-10-21T21:32:58Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "archive"
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "32bc831e8ac2a8f76fac72a664f05c57d8be0444",
+                                    "mergedAtUtc":  "2026-10-21T21:37:06Z"
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
+                      "opsNew":  "complete",
+                      "opsArchive":  "prepared",
+                      "status":  "integrated"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -266,25 +266,29 @@
                                              ]
                              },
     "archive":  {
-                    "state":  "not_started",
+                    "state":  "archived_locally_pending_archive_pr_merge",
                     "worktreePath":  "",
-                    "branch":  "",
+                    "branch":  "scrum-244-archive",
                     "prUrl":  "",
                     "prNumber":  "",
                     "commitSha":  "",
                     "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
+                    "preparedAtUtc":  "2026-10-21T21:37:06Z",
                     "remoteVerifiedAtUtc":  ""
                 },
     "publicationReview":  {
                               "scope":  "DocuArchiCore documentation/tests only",
                               "branch":  "scrum-244-documentacion-validacion",
-                              "remoteCi":  "blocked_account_billing",
+                              "remoteCi":  "success_run_39672084983",
                               "localXunitPassed":  12,
                               "localNodePassed":  7,
                               "snapshotManifest":  "build-manifest.json",
-                              "jiraClosure":  "pending_remote_validation",
+                              "jiraClosure":  "ready_after_archive_integration",
                               "pr":  "https://github.com/miguelurueta/DocuArchiCore/pull/715",
-                              "duplicateApiPr":  "239 closed; 220 already merged"
+                              "duplicateApiPr":  "239 closed; 220 already merged",
+                              "headSha":  "329cea2646c000f500cbcfa73a4eb624fd17fb23",
+                              "mergeCommit":  "32bc831e8ac2a8f76fac72a664f05c57d8be0444",
+                              "mergedAtUtc":  "2026-10-21T21:37:06Z",
+                              "repositoryVisibilityAfterFlow":  "private"
                           }
 }
