@@ -1,12 +1,12 @@
-﻿{
+{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-422",
     "changeName":  "scrum-422-implementacion-cerrar-radicado",
-    "phase":  "planning",
+    "phase":  "publishing",
     "flowRunId":  "7fe477e98371408382f6a22b27d1ed6b",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-21T13:21:12.9346755Z",
-    "updatedAtUtc":  "2026-10-21T16:21:01.2054974Z",
+    "updatedAtUtc":  "2026-10-21T19:38:11.4235800Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -23,7 +23,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -32,7 +32,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -40,7 +40,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -58,7 +58,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/714",
                                  "number":  714,
-                                 "state":  "pr_created"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -67,7 +67,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -75,7 +75,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -151,24 +151,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/199",
                                  "number":  199,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "39661988014",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-21T19:37:57.6273567Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "441c0741f57bc83124a964c37c664148fa1baf24",
+                                    "mergedAtUtc":  "2026-10-21T19:38:00.6867368Z"
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -184,7 +184,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -193,7 +193,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -201,7 +201,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -213,39 +213,8 @@
                                     ],
                       "branch":  "scrum-422-implementacion-cerrar-radicado",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Comando, resultado, fallos y matriz pura",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-422-implementacion-cerrar-radicado",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/132",
-                                 "number":  132,
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/208",
+                                 "number":  208,
                                  "state":  "pr_created"
                              },
                       "validation":  {
@@ -261,9 +230,40 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_review"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Comando, resultado, fallos y matriz pura",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-422-implementacion-cerrar-radicado",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/132",
+                                 "number":  132,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "39661976969",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-10-21T19:38:01.8226736Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "PR is ready to merge."
+                                     },
+                      "merge":  {
+                                    "sha":  "9c59b042c9f1045fb0ae2f83cb76769c790ed9ec",
+                                    "mergedAtUtc":  "2026-10-21T19:38:04.5341446Z"
+                                },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "merged"
                   }
               ],
     "dependencyResolution":  {
