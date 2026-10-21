@@ -1,25 +1,15 @@
-# Modelo de requerimientos
+# Casos de uso implementados
 
-## Objetivo
-Exponer una entrada HTTP segura para solicitar el despacho.
+Todas las variantes usan POST /api/correo/enviar, ControladorCorreo.EnviarAsync y la sobrecarga de IServiceDespachoCorreo.SolicitarEnvioAsync con idEmpresa. Firmas completas en inventario y secuencia. Actor principal: cliente autenticado; apoyos: IClaimValidationService, IRepositorioCorreo e IServicioColaCorreo. ConsultarEstadosAsync existe como servicio, no como endpoint de este controlador.
 
-## Actores
-Cliente HTTP autorizado; `IServiceDespachoCorreo` como servicio interno; `IClaimValidationService` como validador de contexto.
+| Caso | Precondiciones | Flujo principal y métodos | Alternativas / errores | Resultado |
+|---|---|---|---|---|
+| UC-01 Nuevo despacho | Autenticación, binding, tamaño, claims y composición DI válidos; catálogos/remitente activos | EnviarAsync valida null y ContainsHeaderInjection; ValidateClaim<string> para defaulalias y emp; SolicitarEnvioAsync llama Validate, ObtenerProcesoAsync, ObtenerRemitentesEmpresaAsync, ObtenerProveedorAsync, ObtenerTipoEnvioAsync y ObtenerEnvioPorIdempotenciaAsync; persiste con RegistrarDespachoAtomicoAsync y publica con PublicarAsync | Opciones inválidas, contenido, catálogo o remitente inválido detienen el flujo. EnablePartialSuccess puede descartar destinatarios inválidos si quedan destinatarios To válidos | HTTP 200 y RespuestaEnvioCorreoDto con EN_COLA; no entrega confirmada |
+| UC-02 Replay | Mismos requisitos de validación y clave idempotente existente | ObtenerEnvioPorIdempotenciaAsync, Replay y EsEquivalente devuelven original sin republicar | Contenido distinto: EMAIL_IDEMPOTENCY_CONFLICT/409; duplicado concurrente intenta recuperar ganador | FueIdempotente=true y estado original, o conflicto |
+| UC-03 Rechazo | Solicitud alcanza host, controlador o servicio | Primera validación fallida detiene el flujo | Null/CRLF: 400; alias: EMAIL_ALIAS_REQUIRED/401; emp inválido: EMAIL_COMPANY_REQUIRED/401. SENDER_INVALID: 400; SENDER_NOT_FOUND/SENDER_AMBIGUOUS/PROCESS_NOT_FOUND: 500 por fallback actual | AppResponses generado por acción o servicio; envelope de rechazo del host no garantizado |
+| UC-04 Fallo técnico | Solicitud validada; puede existir commit previo | Error de repositorio: EMAIL_REPOSITORY_ERROR/503; excepción al publicar: EMAIL_QUEUE_PUBLISH_ERROR/503 | Commit no se revierte al fallar cola; metadata persisted=true, recoveryRequired=true, publicationOutcome=unknown. Excepción del controlador: EMAIL_CONTROLLER_ERROR/500 | Conservar identificadores; no asumir que una publicación fallida no llegó al transporte |
+| UC-05 Cancelación | CancellationToken cancelado | EnviarAsync, SolicitarEnvioAsync, repositorio y PublicarAsync propagan OperationCanceledException | Puede ocurrir después del commit; no implica reversión automática | Sin HTTP fijo definido por la acción |
 
-## Precondiciones
-Bearer valido, claim `defaulalias` presente y request JSON dentro del limite de 512000 bytes.
+La clave suministrada se usa directamente; si falta, IdempotencyKeyFactory.Crear genera una huella con alias y contenido. En estos SHA no se aplica el prefijo email:empresa del borrador local. El remitente usa FromName de ra_email_configuracion_empresa, no nombre_remitente.
 
-## Postcondiciones
-El servicio recibe el alias del claim y el CancellationToken; el Controller devuelve un `AppResponses<RespuestaEnvioCorreoDto>`.
-
-## Reglas
-No SQL, Dapper, Repository directo, publicacion de cola ni envio de correo en el Controller. Rechazar CRLF y no exponer excepciones tecnicas.
-
-## Flujo
-Recibir request, validar null/CRLF, validar claim, delegar al Service, adjuntar requestId/xRequestId y traducir resultado HTTP.
-
-## Criterios
-POST protegido, alias solo desde claim, errores con Code/UserMessage/requestId, respuestas sanitizadas y CancellationToken propagado.
-
-## Fuera de alcance
-Persistencia, broker, Worker, proveedores, Webhooks, DLQ y nuevos DTOs/modelos.
+La ruta obsoleta de tres argumentos del servicio delega con idEmpresa=0 y no reemplaza la sobrecarga utilizada por el controlador. El límite 512000 bytes, autenticación y model validation pertenecen al host. Esta entrega documental no modifica esos comportamientos.

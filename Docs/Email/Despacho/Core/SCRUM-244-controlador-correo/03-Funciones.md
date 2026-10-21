@@ -1,5 +1,3 @@
 # Funciones
 
-`ControladorCorreo.EnviarAsync(SolicitudEnvioCorreoDto?, CancellationToken)` retorna `ActionResult<AppResponses<RespuestaEnvioCorreoDto>>`, valida request y CRLF, obtiene `defaulalias`, delega al servicio y asigna HTTP 400/401/409/503/500 segun el resultado. Propaga cancelacion y sanitiza excepciones tecnicas.
-
-Dependencias: `IServiceDespachoCorreo`, `IClaimValidationService`, `ILogger<ControladorCorreo>` y `ActivitySource`. No recibe alias desde el body.
+Documento de entrada conservado por compatibilidad. La revisión contra código, actualizada el 21 de octubre de 2026, se mantiene en [04-Funciones.md](04-Funciones.md). No se mantiene una copia independiente del contrato.

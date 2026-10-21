@@ -45,3 +45,9 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Refinamiento documental de 2026-10-21
+
+La publicación actual solo modifica DocuArchiCore. Los seis repositorios satélite se consumen desde main limpio fijado en build-manifest.json; no se publican sus cambios locales ni PRs vacíos. Pruebas locales: 12 xUnit y 7 Node aprobadas. CI remoto bloqueado por facturación/límite de gasto de GitHub; no se declara integración final completada.
+
+Integración histórica verificada: API #220 y Core #601 fusionados; Services #282 fusionado. PR API #239 contiene la entrega histórica del controlador ya integrada mediante #220 y extendida en main; su resolución queda registrada en la publicación actual.

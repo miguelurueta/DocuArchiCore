@@ -1,0 +1,194 @@
+[
+  {
+    "repo": "DocuArchi.Api",
+    "file": "Controllers/Email/Despacho/ControladorCorreo.cs",
+    "type": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "DocuArchi.Api",
+    "file": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+    "type": "DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IServiceDespachoCorreo.cs",
+    "type": "MiApp.Services.Service.Email.IServiceDespachoCorreo",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/ServicioDespachoCorreo.cs",
+    "type": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IIdempotencyKeyFactory.cs",
+    "type": "MiApp.Services.Service.Email.IIdempotencyKeyFactory",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IdempotencyKeyFactory.cs",
+    "type": "MiApp.Services.Service.Email.IdempotencyKeyFactory",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/EmailDispatchOptions.cs",
+    "type": "MiApp.Services.Service.Email.EmailDispatchOptions",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/IServicioColaCorreo.cs",
+    "type": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/ServicioColaCorreo.cs",
+    "type": "MiApp.Services.Service.Email.Queue.ServicioColaCorreo",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/IMessageBus.cs",
+    "type": "MiApp.Services.Service.Email.Queue.IMessageBus",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/MessageBus.cs",
+    "type": "MiApp.Services.Service.Email.Queue.MessageBus",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs",
+    "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.IClaimValidationService",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs",
+    "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationService",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "type": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "review": "Firmas completas; comportamiento revisado solo para llamadas del despacho. DLQ, evidencias y consultas ajenas quedan fuera de revisi?n funcional."
+  },
+  {
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/RepositorioCorreo.cs",
+    "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+    "review": "Firmas completas; comportamiento revisado solo para llamadas del despacho. DLQ, evidencias y consultas ajenas quedan fuera de revisi?n funcional."
+  },
+  {
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+    "type": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Core/RespuestaEnvioCorreoDto.cs",
+    "type": "MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Core/CorreoDestinatarioDto.cs",
+    "type": "MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "type": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "type": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "review": "Modelo usado por el despacho; no implica revisar todos sus consumidores."
+  },
+  {
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailIdempotencia.cs",
+    "type": "MiApp.Models.Models.Email.RaEmailIdempotencia",
+    "review": "Modelo usado por el despacho; no implica revisar todos sus consumidores."
+  },
+  {
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailEstado.cs",
+    "type": "MiApp.Models.Models.Email.RaEmailEstado",
+    "review": "Modelo usado por el despacho; no implica revisar todos sus consumidores."
+  },
+  {
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailConfiguracionEmpresa.cs",
+    "type": "MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa",
+    "review": "Modelo usado por el despacho; no implica revisar todos sus consumidores."
+  },
+  {
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailProceso.cs",
+    "type": "MiApp.Models.Models.Email.RaEmailProceso",
+    "review": "Modelo usado por el despacho; no implica revisar todos sus consumidores."
+  },
+  {
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailProveedor.cs",
+    "type": "MiApp.Models.Models.Email.RaEmailProveedor",
+    "review": "Modelo usado por el despacho; no implica revisar todos sus consumidores."
+  },
+  {
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailTipoEnvio.cs",
+    "type": "MiApp.Models.Models.Email.RaEmailTipoEnvio",
+    "review": "Modelo usado por el despacho; no implica revisar todos sus consumidores."
+  },
+  {
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Utilidades/AppResponses.cs",
+    "type": "MiApp.DTOs.DTOs.Utilidades.AppResponses`1",
+    "review": "Contrato compartido; revisi?n funcional limitada a su uso por ControladorCorreo."
+  },
+  {
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Utilidades/AppResponses.cs",
+    "type": "MiApp.DTOs.DTOs.Utilidades.AppMeta",
+    "review": "Contrato compartido; revisi?n funcional limitada a su uso por ControladorCorreo."
+  },
+  {
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Errors/AppError.cs",
+    "type": "MiApp.DTOs.DTOs.Errors.AppError",
+    "review": "Contrato compartido; revisi?n funcional limitada a su uso por ControladorCorreo."
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs",
+    "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationResult`1",
+    "review": "Contrato compartido; revisi?n funcional limitada a su uso por ControladorCorreo."
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+    "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService",
+    "review": "Contrato compartido; revisi?n funcional limitada a su uso por ControladorCorreo."
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+    "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService",
+    "review": "Contrato compartido; revisi?n funcional limitada a su uso por ControladorCorreo."
+  }
+]

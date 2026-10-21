@@ -1,3 +1,3 @@
 # Observabilidad
 
-`ActivitySource`: `MiApp.Email.Controller`. Operacion: `EmailController.RequestDispatch`. Tags: `request_id`, `x_request_id`, `correlation_id` y `metaStatus`. Logs sanitizados incluyen requestId, xRequestId y errorCode; no incluyen payload, secretos ni excepciones hacia el cliente.
+Documento de entrada conservado por compatibilidad. La revisión contra código, actualizada el 21 de octubre de 2026, se mantiene en [08-Observabilidad.md](08-Observabilidad.md). No se mantiene una copia independiente del contrato.

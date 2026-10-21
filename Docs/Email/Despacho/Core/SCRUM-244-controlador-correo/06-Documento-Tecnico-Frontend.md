@@ -1,34 +1,14 @@
-# Documento tecnico Frontend
+# Integración Frontend
 
-## Objetivo
-Consumir `POST /api/correo/enviar` desde un cliente autorizado.
+Consumir POST /api/correo/enviar según [05-Contratos-Api](05-Contratos-Api.md). Autenticación y claims confiables defaulalias/emp proceden del host; no son campos de entrada. La solicitud no soporta adjuntos.
 
-## Seguridad
-Enviar Bearer valido; el alias se obtiene del claim y no se envia como campo de confianza.
+| Resultado | Acción |
+|---|---|
+| 200 nuevo o replay | Mostrar despacho aceptado o existente; conservar identificadores; no afirmar entrega |
+| 400/401 de la acción | Mostrar UserMessage y corregir entrada o sesión |
+| 409 | Identificar conflicto de idempotencia por Code |
+| 503 con persisted=true | Conservar identificadores; publicación incierta; no crear automáticamente una nueva clave |
+| 500/503 restante | Mensaje seguro y meta.RequestId para soporte |
+| Error automático del host | Admitir respuesta sin AppResponses, incluyendo 400/401/413 |
 
-## Tabla de flujo
-| Estado | HTTP | Accion |
-|---|---:|---|
-| Exito | 200 | Mostrar confirmacion y conservar identificadores |
-| Validacion/autorizacion | 400/401 | Mostrar UserMessage |
-| Conflicto | 409 | Informar conflicto de idempotencia |
-| Dependencia | 503 | Permitir reintento controlado |
-| Tecnico | 500 | Mostrar mensaje seguro y conservar requestId |
-
-## Request
-JSON `SolicitudEnvioCorreoDto`; header opcional `x-request-id`.
-
-## Response
-`AppResponses<RespuestaEnvioCorreoDto>` con `success`, `message`, `data`, `meta` y `errors`.
-
-## Estados UI
-Idle, Enviando, Exito, Error y Reintento.
-
-## Manejo de errores
-Usar `errors[].UserMessage` y `meta.RequestId`; nunca mostrar payload o ex.Message.
-
-## Valores que Frontend debe conservar
-`requestId`, `xRequestId`, `MessageId`, `CorrelationId`, `IdEmailOutbox` e `IdempotencyKey` cuando estén disponibles.
-
-## Checklist
-Autorizacion, body valido, x-request-id correlacionable, UserMessage visible y no exposición de secretos.
+x-request-id opcional se refleja en metadata de resultados del servicio, no en un header de respuesta garantizado. Cancelar HTTP no revierte necesariamente un commit. El endpoint no expone recuperación ni consulta de estado.

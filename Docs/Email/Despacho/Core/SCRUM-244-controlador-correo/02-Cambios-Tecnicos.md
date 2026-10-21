@@ -1,10 +1,7 @@
-# Cambios tecnicos
+# Cambios técnicos
 
-| Repositorio | Ruta | Pieza | Responsabilidad |
-|---|---|---|---|
-| DocuArchi.Api | `Controllers/Email/Despacho/ControladorCorreo.cs` | `ControladorCorreo` | POST, autorizacion, claim, validacion CRLF, trazabilidad y delegacion |
-| MiApp.Services | `Service/Email/IServiceDespachoCorreo.cs` | `IServiceDespachoCorreo` | Contrato de caso de uso existente |
-| MiApp.DTOs | `DTOs/Email/Core/SolicitudEnvioCorreoDto.cs` | `SolicitudEnvioCorreoDto` | Request existente reutilizado |
-| MiApp.DTOs | `DTOs/Email/Core/RespuestaEnvioCorreoDto.cs` | `RespuestaEnvioCorreoDto` | Response existente reutilizado |
+Entrega exclusivamente documental y de pruebas. Se contrasta el endpoint integrado en main, se corrigen casos de uso, contrato, diagramas y trazabilidad. Se incorporan inventario explícito, prueba con metadatos/Roslyn/Mermaid y CI sobre los documentos del head con bibliotecas fijadas por manifiesto.
 
-No se agregan modelos, tablas, queries, repositorios ni endpoints de consulta.
+El borrador basado en cambios locales de SCRUM-245 se sustituye: código de empresa EMAIL_COMPANY_REQUIRED; remitente FromName; MapStatus con reglas de main; parcial según opciones; clave sin prefijo de empresa; EN_COLA tras publicar; sin transporte Azure ni registro de cola en la extensión inspeccionada.
+
+No se alteran lógica de aplicación, contratos productivos, SQL ni DI.
