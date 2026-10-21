@@ -1,12 +1,12 @@
-﻿{
+{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-425",
     "changeName":  "scrum-425-regla-tranversal-error-controlado",
-    "phase":  "planning",
+    "phase":  "publishing",
     "flowRunId":  "e9d5d294b1c64b12843eb5ae6bc09964",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-20T23:11:53.3915057Z",
-    "updatedAtUtc":  "2026-10-20T23:33:00.7935861Z",
+    "updatedAtUtc":  "2026-10-21T10:58:19.9426793Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -51,24 +51,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/712",
                                  "number":  712,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "39587336515",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-21T10:58:16.1047230Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "5c26f5c04e65261cfcea980084c2efbb82753475",
+                                    "mergedAtUtc":  "2026-10-21T10:58:19.9426793Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "implementation_local"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
