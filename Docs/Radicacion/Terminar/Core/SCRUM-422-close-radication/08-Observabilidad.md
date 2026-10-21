@@ -1,0 +1,9 @@
+# Observabilidad
+
+ERR-01..08 aplican al nuevo comando y a la extensión compatible del GET. Las descripciones técnicas provienen de un vocabulario controlado; los mensajes de proveedor y la cadena de excepciones permanecen internos. QueryResult.Cause es interno al repositorio y no agrega campos al JSON público. Los resultados fallidos sin excepción también se envuelven como causas internas.
+
+Los logs de cierre incluyen requestId, stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando se resuelve. El servicio agrega technicalCode y rollbackFailed en fallos. No recibe el objeto Exception en ILogger, ni imprime llave, payload, IP, conexión o contenido documental. La IP solo forma parte de la auditoría persistida prevista por el contrato.
+
+HTTP Production se prueba mediante Kestrel con controlador y servicio reales y persistencia doble explícita: fallo conocido, fallo desconocido, sanitización, rechazo de JSON y correlación observable. Esto prueba el contrato, no sustituye E2E de registros reales. Además, la prueba de desconexión real de MySQL después del UPDATE recorre persistencia, servicio y HTTP Production: verifica causa principal, RollbackFailed, sanitización y RequestId correlacionado, y confirma ausencia de escrituras parciales. Resultado vigente: 27 pruebas aprobadas, documentadas en evidencias/implementation-tests.json. El proveedor se ejecuta en un contenedor desechable; el E2E con radicado de negocio autorizado pasó posteriormente, según evidencias/live-e2e-radicado-2600576700077.json.
+
+Registrar architecture-review.json.apiErrorReview únicamente al completar la revisión: scope new_api, ERR-01..08 con código, pruebas, resultados y hashes del checkout revisado. ERR-07 sigue siendo aplicable al GET. Build, prompt-review y estas instrucciones no acreditan aprobación final.

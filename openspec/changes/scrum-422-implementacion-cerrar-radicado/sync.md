@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-422`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | POST canonico y DI modular | pending | pending | pending | implementation |
+| DocuArchiCore | yes | implementation_required | Pruebas, E2E, documentacion y coordinacion | pending | pending | pending | implementation |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | Contrato publico CloseRadication | pending | pending | pending | implementation |
+| MiApp.Services | yes | implementation_required | Caso de uso, diagnosticos y politica compartida | pending | pending | pending | implementation |
+| MiApp.Repository | yes | implementation_required | Topologia y persistencia atomica | pending | pending | pending | implementation |
+| MiApp.Models | yes | implementation_required | Comando, resultado, fallos y matriz pura | pending | pending | pending | implementation |
 
 ## Operating Rule
 

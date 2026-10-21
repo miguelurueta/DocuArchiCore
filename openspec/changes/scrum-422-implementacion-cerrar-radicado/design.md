@@ -6,6 +6,8 @@
 
 ## Context Reference
 
+- G-07 aprobado explícitamente por el usuario el 2026-10-21. Evidencia y contraste del repositorio legado: [g07-approval.md](g07-approval.md). Esta aprobación funcional no acredita schema, implementación ni E2E.
+
 - openspec/context/multi-repo-context.md
 - openspec/context/OPSXJ_BACKEND_RULES.md
 - Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
@@ -98,6 +100,21 @@ dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.cspr
 
 ## Approach
 
+### Decisiones ejecutables del refinamiento SCRUM-422
+
+Actualización de ejecución 2026-10-21: el usuario autorizó expresamente aplicar los cambios MySQL. La alineación real terminó correctamente, con respaldo de estructura, tablas vacías antes/después y preservación de columnas restantes, índices y FK. Evidencia: `Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/schema-alignment-execution.json`. Esto resuelve las tres diferencias de esquema descritas en la exploración posterior; no acredita todavía el comando ni sus E2E.
+
+- D-01 / RQ-01: API nueva en `../DocuArchi.Api/Controllers/Radicacion/Terminar/CloseRadicationController.cs`; DTOs en `../MiApp.DTOs/DTOs/Radicacion/Terminar/`. Mantener la ruta POST canónica y las identidades exclusivamente del servidor.
+- D-02 / RQ-02: reutilizar la matriz de política existente; separar su evaluación pura de la lectura GET. Modelos internos en `../MiApp.Models/Models/Radicacion/Terminar/` y caso de uso en `../MiApp.Services/Service/Radicacion/Terminar/`. No agregar dependencias a Workflow para cerrar.
+- D-03 / RQ-03: autorizar antes de replay, pero comprobar estado 0 solamente para una escritura nueva. Preservar el resultado canónico completado; no renovar ni eliminar idempotencia.
+- D-04 / RQ-04: repositorio y unidad transaccional en `../MiApp.Repository/Repositorio/Radicacion/Terminar/`, reutilizando `IDbConnectionFactory`, `DapperCrudEngine`, `QueryOptions` y operaciones transaccionales disponibles. La inspección encontró `remit_dest_interno` como origen de la relación de usuario, `tipo_doc_entrante` como origen de módulo/plantilla y `ra_rad_estados_modulo_radicacion` como estado/propietario; sus motores y tipos reales están pendientes de comprobar en el ambiente identificado. No inferir InnoDB del uso de IDbTransaction.
+- D-05 / RQ-05: una conexión y transacción para reserva, cierre condicional, auditoría y finalización. Bloqueos de filas de autorización/configuración efectivos hasta commit; rollback de toda escritura ante error. Ningún cambio automático de motor.
+- D-06 / RQ-06: extender únicamente el descriptor CloseRadication del GET con CommandUri. Registrar el grafo en `../DocuArchi.Api/Infrastructure/DependencyInjection/RadicacionTerminarServiceCollectionExtensions.cs`; verificar serialización y consumidor real antes de declarar compatibilidad.
+- D-07 / RQ-07: aplicar ERR-01..08 también en los repositorios satélite mediante el traspaso de estas instrucciones. El repositorio actual de relación de usuario contiene retornos con excepción cruda; no trasladarlos a respuesta/log del nuevo comando ni modificar globalmente su contrato. Preservar causa interna y traducir por catálogo controlado. ERR-07 aplica al GET modificado.
+- D-08 / RQ-08: reutilizar el proyecto `tests/TramiteDiasVencimiento.Tests`, Testcontainers.MySql y `Tools/e2e-agent`; diferenciar línea base, DDL, integración de persistencia y HTTP E2E. Documentación de entrega en `Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/`. No publicar ni archivar hasta completar pruebas y revisión con evidencia vigente.
+
+La aprobación G-07 está en `g07-approval.md`. La inspección posterior del esquema real está en `Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/schema-observed.json`: las cinco tablas son InnoDB, pero hay `fecha_expiracion NOT NULL` sin default, índice de expiración y auditoría `detalle`, excluidos por el contrato aprobado. Los tipos relacionados ya fueron observados. Esta observación es histórica: la alineación fue autorizada y ejecutada el 2026-10-21, según `evidencias/schema-alignment-execution.json`. El gate runtime de esquema y permisos pasó posteriormente en la base configurada, sin escrituras. El E2E con el radicado autorizado 2600576700077 pasó; evidencia: `evidencias/live-e2e-radicado-2600576700077.json`.
+
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
@@ -107,7 +124,7 @@ dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.cspr
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -122,12 +139,17 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/714
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | modelos aditivos y matriz compartida |
+| 2 | MiApp.DTOs | implementation | repo_build | none | contrato JSON verificado |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models | topologia y persistencia MySQL verificadas |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository | politica compatible y diagnosticos |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository, MiApp.Services | OpenAPI, DI y HTTP Production |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | E2E real, revision ERR-01..08 y reconstruccion completa |

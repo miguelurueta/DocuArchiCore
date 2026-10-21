@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-20 13:32:03 -05:00
+- Generated: 2026-10-21 14:23:24 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: main
-- Last commit: 31faa03 | 2026-10-16
+- Branch: scrum-422-implementacion-cerrar-radicado
+- Last commit: 7e9177c | 2026-10-21
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-427-correccion-subserie-expediente
-- Last commit: 18386f2e | 2026-10-20
+- Branch: scrum-422-implementacion-cerrar-radicado
+- Last commit: 84b69023 | 2026-10-21
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -130,8 +130,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-427-correccion-subserie-expediente
-- Last commit: ea6cf9a | 2026-10-18
+- Branch: scrum-422-implementacion-cerrar-radicado
+- Last commit: b2f4c24 | 2026-10-21
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -144,8 +144,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-421-terminar-tarea-unificar-resolucion-ruta
-- Last commit: 9019e50 | 2026-10-20
+- Branch: scrum-422-implementacion-cerrar-radicado
+- Last commit: 4298aaa | 2026-10-21
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -157,8 +157,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-427-correccion-subserie-expediente
-- Last commit: adb67fe | 2026-10-20
+- Branch: scrum-422-implementacion-cerrar-radicado
+- Last commit: f8c8a70 | 2026-10-21
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -171,8 +171,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-427-correccion-subserie-expediente
-- Last commit: 2595497 | 2026-10-20
+- Branch: scrum-422-implementacion-cerrar-radicado
+- Last commit: b1407db | 2026-10-21
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
