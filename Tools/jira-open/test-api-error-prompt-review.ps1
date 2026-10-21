@@ -18,7 +18,7 @@ function Check-Errors {
     foreach($finding in $actual) { if(!$finding.expected -or !$finding.evidence -or !$finding.message){throw "$Label missing actionable evidence"} }
     $script:cases++
 }
-$valid = Get-Content (Join-Path $PSScriptRoot 'fixtures/prompt-review/api-error-compliant.md') -Raw
+$valid = Get-Content (Join-Path $PSScriptRoot 'fixtures/prompt-review/api-error-compliant.md') -Raw -Encoding UTF8
 Check-Errors 'existing additive' $valid
 Check-Errors 'HTTP operation scope' ($valid.Replace('Tipo: API existente. Modificar el manejo de errores de POST /api/ejemplo.', 'Implementar una correccion en POST /api/ejemplo para incluir diagnostico de fallos en la respuesta HTTP.'))
 Check-Errors 'new API' ($valid.Replace('Tipo: API existente. Modificar el manejo de errores de POST /api/ejemplo.', 'Tipo: API nueva.'))
@@ -47,6 +47,7 @@ foreach($kind in @('tooling','documentacion','frontend')) {
 Check-Errors 'ambiguous' "## OBJETIVO`nMejorar API de expedientes." @('API_ERROR_SCOPE_REVIEW_REQUIRED') 'MAJOR'
 Check-Errors 'generic exemption' ($valid.Replace('ERR-04: Exigir sanitizacion antes de truncar.', 'ERR-04: No aplica sanitizacion antes de truncar.')) @('API_ERROR_SANITIZATION_REQUIRED') 'BLOCKER'
 Check-Errors 'contradictory scope' ($valid.Replace('Tipo: API existente.', 'Tipo: API existente. Sin modificar contratos de API.')) @('API_ERROR_SCOPE_REVIEW_REQUIRED') 'MAJOR'
-Check-Errors 'accents casing LF' ($valid.ToUpperInvariant().Replace('OPERACION','OPERACIÓN').Replace('SANITIZACION','SANITIZACIÓN').Replace("`r`n","`n"))
+# Construct accented characters independently of Windows PowerShell's ANSI source decoding.
+Check-Errors 'accents casing LF' ($valid.ToUpperInvariant().Replace('OPERACION',('OPERACI' + [char]0x00D3 + 'N')).Replace('SANITIZACION',('SANITIZACI' + [char]0x00D3 + 'N')).Replace("`r`n","`n"))
 Check-Errors 'CRLF' ($valid.Replace("`r`n","`n").Replace("`n","`r`n"))
 Write-Output "PASS API error prompt review: $script:cases cases (local AST functions; no network/runtime API)."

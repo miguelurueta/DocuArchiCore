@@ -9440,7 +9440,7 @@ function Resolve-PromptReviewInput {
 function Read-PromptReviewText {
     param([string]$PromptPath)
 
-    $text = Get-Content -Path $PromptPath -Raw
+    $text = Get-Content -Path $PromptPath -Raw -Encoding UTF8
     if ([string]::IsNullOrWhiteSpace($text)) {
         throw "Prompt file is empty: $PromptPath"
     }

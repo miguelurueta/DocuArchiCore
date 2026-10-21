@@ -12,7 +12,7 @@
 - [x] 3.2 [S] Revisar PROMPT-16 sin modificarlo. Área: reporte local. Origen: D-06, RQ-06. Verificación: PASS textual 0 BLOCKER/MAJOR, sin atribuir corrección runtime.
 - [x] 3.3 [M] Documentar funciones, contratos, diagramas y límites. Área: Docs/Architecture/Opsxj/Core/SCRUM-425-regla-tranversal-error-controlado. Origen: D-06, RQ-06. Verificación: enlaces y evidencia reproducible.
 - [x] 3.4 [S] Revisar diff y registrar arquitectura. Área: expediente SCRUM-425. Origen: D-01/D-05, RQ-01/RQ-05. Verificación: alcance Core y pruebas aprobadas.
-- [ ] 3.5 [S] Publicar con gates vigentes. Área: PR Core #712. Origen: D-05, RQ-05. Verificación: revisión y CI ligados a commits; las pruebas no publican. <!-- opsxj:post-publish -->
+- [x] 3.5 [S] Publicar con gates vigentes. Área: PR Core #712. Origen: D-05, RQ-05. Verificación: revisión y CI ligados a commits; las pruebas no publican. <!-- opsxj:post-publish -->
 
 ## 4. Construccion de APIs y evidencia
 - [x] 4.1 [M] Extender instrucciones, plantilla y generación OpenSpec a implementación y evidencia ERR-01..08. Origen: D-07/RQ-07. Verificar tareas generadas y norma.

@@ -148,7 +148,7 @@ Sin blockers.
 Archivos, pruebas, reporte y riesgos.
 '@
 
-    $validPrompt += "`n" + (Get-Content (Join-Path $PSScriptRoot 'fixtures/prompt-review/api-error-compliant.md') -Raw).Replace('Tipo: API existente. Modificar el manejo de errores de POST /api/ejemplo.', 'Tipo: API nueva.')
+    $validPrompt += "`n" + (Get-Content (Join-Path $PSScriptRoot 'fixtures/prompt-review/api-error-compliant.md') -Raw -Encoding UTF8).Replace('Tipo: API existente. Modificar el manejo de errores de POST /api/ejemplo.', 'Tipo: API nueva.')
     & (Join-Path $PSScriptRoot 'test-api-error-prompt-review.ps1')
     & (Join-Path $PSScriptRoot 'test-api-error-implementation-review.ps1')
     $validPath = Join-Path $promptDir "PROMPT-valid.md"
@@ -161,6 +161,10 @@ Archivos, pruebas, reporte y riesgos.
     Write-Prompt -Path $accentPath -Content ($validPrompt.ToUpperInvariant().Replace('SANITIZACION', ('SANITIZACI' + [char]0x00D3 + 'N')).Replace("`r`n", "`n"))
     $accent = Run-PromptReview -RepoRoot $repoRoot -PromptInput $accentPath
     Assert-ExitCode -Actual $accent.exitCode -Expected 0 -Context 'CLI accents casing and LF' -Output $accent.output
+    $accentText = [IO.File]::ReadAllText($accentPath)
+    [IO.File]::WriteAllText($accentPath, $accentText, [Text.UTF8Encoding]::new($false))
+    $accentNoBom = Run-PromptReview -RepoRoot $repoRoot -PromptInput $accentPath
+    Assert-ExitCode -Actual $accentNoBom.exitCode -Expected 0 -Context 'CLI accented UTF8 without BOM' -Output $accentNoBom.output
 
     $majorPath = Join-Path $promptDir 'PROMPT-major-only.md'
     Write-Prompt -Path $majorPath -Content ([regex]::Replace($validPrompt, '(?m)^ERR-06:[^\r\n]*', ''))
