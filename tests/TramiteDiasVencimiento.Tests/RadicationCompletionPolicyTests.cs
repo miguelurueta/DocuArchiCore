@@ -101,6 +101,8 @@ public sealed class RadicationCompletionPolicyTests
             scope.ServiceProvider.GetRequiredService<IWorkflowTerminationPolicyGateway>());
         Assert.IsType<RadicationCompletionPolicyService>(
             scope.ServiceProvider.GetRequiredService<IRadicationCompletionPolicyService>());
+        Assert.IsType<CloseRadicationService>(
+            scope.ServiceProvider.GetRequiredService<ICloseRadicationService>());
     }
 
     [Fact]
@@ -176,6 +178,7 @@ public sealed class RadicationCompletionPolicyTests
         Assert.True(result.success);
         Assert.Equal("CloseRadication", result.data.Mode);
         Assert.Equal("close-radication", result.data.Action.Key);
+        Assert.Equal("/api/radicacion/estados/99/cierre", result.data.NextAction!.CommandUri);
         Assert.Equal("req-close", result.meta?.RequestId);
         workflow.Verify(
             g => g.ResolveAsync(It.IsAny<WorkflowTerminationPolicyRequest>(), It.IsAny<CancellationToken>()),

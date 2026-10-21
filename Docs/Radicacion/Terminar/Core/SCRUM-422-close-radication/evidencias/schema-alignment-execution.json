@@ -1,0 +1,34 @@
+﻿{
+    "issue":  "SCRUM-422",
+    "startedAtUtc":  "2026-10-21T15:24:54.7743476Z",
+    "status":  "passed",
+    "authorization":  "User explicitly requested execution of the reviewed MySQL adjustments",
+    "operations":  [
+                       "Removed expiration index and column from idempotency",
+                       "Removed free-text audit column"
+                   ],
+    "backupDirectory":  "scrum422-schema-backup-20261021-102454",
+    "ddlIsTransactional":  false,
+    "countsBefore":  {
+                         "ra_cierre_radicacion_idempotencia":  0,
+                         "ra_cierre_radicacion_auditoria":  0
+                     },
+    "backupSha256":  [
+                         {
+                             "file":  "ra_cierre_radicacion_auditoria.sql",
+                             "sha256":  "516AB41F697F5820636DB4FE17947F6C1320397DE440EF2ABA0685C3274C9D1F"
+                         },
+                         {
+                             "file":  "ra_cierre_radicacion_idempotencia.sql",
+                             "sha256":  "0F74FBD64A5D331FEDF71EDF92200E724CC5B6E94AED0E5C3236EB40E205ED95"
+                         }
+                     ],
+    "countsAfter":  {
+                        "ra_cierre_radicacion_idempotencia":  0,
+                        "ra_cierre_radicacion_auditoria":  0
+                    },
+    "columnsVerified":  true,
+    "indexesVerified":  true,
+    "foreignKeyPreserved":  true,
+    "completedAtUtc":  "2026-10-21T15:25:05.3890068Z"
+}

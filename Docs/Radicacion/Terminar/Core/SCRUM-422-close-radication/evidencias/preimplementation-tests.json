@@ -1,0 +1,118 @@
+﻿{
+    "issue":  "SCRUM-422",
+    "recordedAtUtc":  "2026-10-21T14:10:21.1159148Z",
+    "scope":  "Baseline and isolated DDL only; not command integration or HTTP E2E",
+    "mysqlImage":  "mysql:5.7",
+    "runs":  [
+                 {
+                     "run":  "baseline",
+                     "total":  17,
+                     "passed":  17,
+                     "failed":  0,
+                     "executed":  17,
+                     "sourceSha256":  "5C59A391CA163C7DDF131999447F8DA866D383D155EF5A640F4CE446FD13C990",
+                     "tests":  [
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.AddRadicacionTerminar_ResuelveGrafoCompletoConMotoresSoportados(engine: \"mysql\")",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0062497"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_DestinoGestionadoNoDisponible_FallaSinComando",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0014409"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyRepositoryTests.GetAsync_IdentificadorInvalido_NoInvocaMotor",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.3273531"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyRepositoryTests.GetAsync_MultiplesFilas_RetornaAmbiguedadSinElegirLaPrimera",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0012788"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.AddRadicacionTerminar_ResuelveGrafoCompletoConMotoresSoportados(engine: \"sqlserver\")",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.1213527"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyRepositoryTests.GetAsync_ConsultaUnaFilaParametrizada_ConservaAliasYFiltro",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0083722"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyRepositoryTests.GetAsync_FallaDelMotor_RetornaErrorSanitizado",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0113358"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_CierreDirecto_DevuelvePoliticaSinInvocarWorkflow",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.1400042"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_UsuarioSinPertenencia_FallaCerradoYSinWorkflow",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0012673"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_DestinoGestionado_PropagaContratoEjecutableCompleto",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0030222"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.ContratoPublico_NoExponeContextoInternoDelGateway",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.1943370"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_SeleccionDeConector_EntregaSoloPreviewWorkflow",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0070402"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_PreviewTokenInvalid_SanitizesRequestIdAndPreservesTypedError",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0026729"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetPolicy_CuandoLaBanderaEstaDeshabilitada_Retorna503YSinConsultarServicios",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0015694"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetPolicy_ConsultaCorrecta_RetornaPoliticaDeclarativa",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0262491"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_ConfiguracionEnConflicto_FallaCerradoYSinInvocarWorkflow",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0083566"
+                                   },
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.AddRadicacionTerminar_RegistraGatewayYResolvedorGestionadoReales",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:00.0015891"
+                                   }
+                               ]
+                 },
+                 {
+                     "run":  "schema",
+                     "total":  1,
+                     "passed":  1,
+                     "failed":  0,
+                     "executed":  1,
+                     "sourceSha256":  "711674E1A8A63734C2EA7710D58D3033659AD0FE0714BEB5C9D834D2DFC95019",
+                     "tests":  [
+                                   {
+                                       "name":  "TramiteDiasVencimiento.Tests.CloseRadicationSchemaMySqlTests.ApprovedDdl_CanRunTwice_EnforcesIntentAndAuditUniqueness_AndRollsBack",
+                                       "outcome":  "Passed",
+                                       "duration":  "00:00:14.5362261"
+                                   }
+                               ]
+                 }
+             ]
+}

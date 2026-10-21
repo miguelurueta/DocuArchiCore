@@ -1,0 +1,183 @@
+﻿{
+    "schemaVersion":  "1.0.0",
+    "changeName":  "scrum-422-implementacion-cerrar-radicado",
+    "issueKey":  "SCRUM-422",
+    "skill":  "backend-architecture-review",
+    "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc":  "2026-10-21T20:58:45.5182371Z",
+    "reviewedBy":  "Codex",
+    "commitSha":  "8ec2d2f84de8c6573caa2de0b06494377720cc4e",
+    "status":  "passed",
+    "findings":  [
+
+                 ],
+    "requiredE2E":  true,
+    "e2eEvidence":  "Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/live-e2e-radicado-2600576700077.json",
+    "reviewReport":  "Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/09-Revision-Arquitectonica.md",
+    "repositories":  {
+                         "MiApp.Repository":  "f8c8a704bbbc85750f483bbbe1912e7610fca711",
+                         "MiApp.Services":  "b1407db9ae82267b68baf13d0c47f7984f589178",
+                         "MiApp.DTOs":  "b2f4c24109992a883a84aa2045f037088898f436",
+                         "DocuArchi.Api":  "7e9177cde0c014d19ef28327a877512ce5fddc5f",
+                         "MiApp.Models":  "4298aaa24855f0e214a02483344d086a8ce7bb69"
+                     },
+    "apiErrorReview":  {
+                           "scope":  "new_api",
+                           "reason":  "New Radicacion closure API plus additive CommandUri on existing GET; ERR-07 applies to preserved GET contract. No general API migration.",
+                           "requirements":  [
+                                                {
+                                                    "id":  "ERR-01",
+                                                    "testOutcome":  "passed",
+                                                    "result":  {
+                                                                   "sha256":  "66ED48E19D5A3E5BA0138AC6684179A969CBF336539882743787A6245346EA40",
+                                                                   "path":  "Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/implementation-tests.json"
+                                                               },
+                                                    "code":  {
+                                                                 "sha256":  "3D6B588DBD873D1B0F70482751892030C3C296F6F080F37402C2641466D0A113",
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/Terminar/Errors/CloseRadicationErrors.cs"
+                                                             },
+                                                    "status":  "passed",
+                                                    "explanation":  "HTTP asserts stable message and errors.Code, nonempty UserMessage; DTO and AppResponses preserve public casing. New command uses controlled catalogue.",
+                                                    "test":  {
+                                                                 "sha256":  "3D745CCA3BA7807AA1B6BCC6AA797DE25F53B670611362510ED2A271CA62AEC2",
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/CloseRadicationHttpTests.cs"
+                                                             },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy\" --logger \"trx;LogFileName=scrum422-verified.trx\" --results-directory .tmp/scrum422-implementation-results"
+                                                },
+                                                {
+                                                    "id":  "ERR-02",
+                                                    "testOutcome":  "passed",
+                                                    "result":  {
+                                                                   "sha256":  "66ED48E19D5A3E5BA0138AC6684179A969CBF336539882743787A6245346EA40",
+                                                                   "path":  "Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/implementation-tests.json"
+                                                               },
+                                                    "code":  {
+                                                                 "sha256":  "3D6B588DBD873D1B0F70482751892030C3C296F6F080F37402C2641466D0A113",
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/Terminar/Errors/CloseRadicationErrors.cs"
+                                                             },
+                                                    "status":  "passed",
+                                                    "explanation":  "Known and unknown HTTP failures expose Operation and classified TechnicalCode; factory provides controlled Stage and TechnicalDetail. Physical rollback HTTP test asserts audit stage and primary code.",
+                                                    "test":  {
+                                                                 "sha256":  "3D745CCA3BA7807AA1B6BCC6AA797DE25F53B670611362510ED2A271CA62AEC2",
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/CloseRadicationHttpTests.cs"
+                                                             },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy\" --logger \"trx;LogFileName=scrum422-verified.trx\" --results-directory .tmp/scrum422-implementation-results"
+                                                },
+                                                {
+                                                    "id":  "ERR-03",
+                                                    "testOutcome":  "passed",
+                                                    "result":  {
+                                                                   "sha256":  "66ED48E19D5A3E5BA0138AC6684179A969CBF336539882743787A6245346EA40",
+                                                                   "path":  "Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/implementation-tests.json"
+                                                               },
+                                                    "code":  {
+                                                                 "sha256":  "946FB8F448649BB6EC132F9F9AB99DE8ED407952610E50BF6B4F07F3EC613E50",
+                                                                 "path":  "../MiApp.Repository/Repositorio/Radicacion/Terminar/CloseRadicationRepository.cs"
+                                                             },
+                                                    "status":  "passed",
+                                                    "explanation":  "Failed engine result retains internal cause; physical disconnect after UPDATE produces RollbackFailed without replacing primary DATABASE_OPERATION_FAILED. SQL checks show no partial writes.",
+                                                    "test":  {
+                                                                 "sha256":  "28BA7FED8F5CF99479E07CDBC25DE763EBAA208090AD2B79B2A531D3B74490C1",
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/CloseRadicationMySqlTests.cs"
+                                                             },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy\" --logger \"trx;LogFileName=scrum422-verified.trx\" --results-directory .tmp/scrum422-implementation-results"
+                                                },
+                                                {
+                                                    "id":  "ERR-04",
+                                                    "testOutcome":  "passed",
+                                                    "result":  {
+                                                                   "sha256":  "66ED48E19D5A3E5BA0138AC6684179A969CBF336539882743787A6245346EA40",
+                                                                   "path":  "Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/implementation-tests.json"
+                                                               },
+                                                    "code":  {
+                                                                 "sha256":  "3D6B588DBD873D1B0F70482751892030C3C296F6F080F37402C2641466D0A113",
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/Terminar/Errors/CloseRadicationErrors.cs"
+                                                             },
+                                                    "status":  "passed",
+                                                    "explanation":  "Controlled vocabulary is selected before output, with no raw provider text or truncation of secrets. Long sensitive cause, paths, SQL and private key excluded from response/log; HTTP verifies known and unknown secret exclusion.",
+                                                    "test":  {
+                                                                 "sha256":  "B11E3FD47B554EAB1B2AA9DD25938EB906649650AD682FD58B67AACB71ABAD42",
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/CloseRadicationServiceTests.cs"
+                                                             },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy\" --logger \"trx;LogFileName=scrum422-verified.trx\" --results-directory .tmp/scrum422-implementation-results"
+                                                },
+                                                {
+                                                    "id":  "ERR-05",
+                                                    "testOutcome":  "passed",
+                                                    "result":  {
+                                                                   "sha256":  "66ED48E19D5A3E5BA0138AC6684179A969CBF336539882743787A6245346EA40",
+                                                                   "path":  "Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/implementation-tests.json"
+                                                               },
+                                                    "code":  {
+                                                                 "sha256":  "2373E43A69162EAF7B6E3812CA3EDC3B1BD99C9683313D0E997B482AC5193F49",
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/Terminar/CloseRadicationService.cs"
+                                                             },
+                                                    "status":  "passed",
+                                                    "explanation":  "Production HTTP RequestId is observed in captured service log, alongside stage, operation, errorCode, metaStatus, durationMs and resolved user. Live E2E additionally correlates audit/response/log.",
+                                                    "test":  {
+                                                                 "sha256":  "3D745CCA3BA7807AA1B6BCC6AA797DE25F53B670611362510ED2A271CA62AEC2",
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/CloseRadicationHttpTests.cs"
+                                                             },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy\" --logger \"trx;LogFileName=scrum422-verified.trx\" --results-directory .tmp/scrum422-implementation-results"
+                                                },
+                                                {
+                                                    "id":  "ERR-06",
+                                                    "testOutcome":  "passed",
+                                                    "result":  {
+                                                                   "sha256":  "66ED48E19D5A3E5BA0138AC6684179A969CBF336539882743787A6245346EA40",
+                                                                   "path":  "Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/implementation-tests.json"
+                                                               },
+                                                    "code":  {
+                                                                 "sha256":  "2373E43A69162EAF7B6E3812CA3EDC3B1BD99C9683313D0E997B482AC5193F49",
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/Terminar/CloseRadicationService.cs"
+                                                             },
+                                                    "status":  "passed",
+                                                    "explanation":  "Actual Kestrel requests run with EnvironmentName Production and assert public safe metadata without DeveloperExceptionPage. Physical provider rollback also traverses this HTTP host.",
+                                                    "test":  {
+                                                                 "sha256":  "3D745CCA3BA7807AA1B6BCC6AA797DE25F53B670611362510ED2A271CA62AEC2",
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/CloseRadicationHttpTests.cs"
+                                                             },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy\" --logger \"trx;LogFileName=scrum422-verified.trx\" --results-directory .tmp/scrum422-implementation-results"
+                                                },
+                                                {
+                                                    "id":  "ERR-07",
+                                                    "testOutcome":  "passed",
+                                                    "result":  {
+                                                                   "sha256":  "66ED48E19D5A3E5BA0138AC6684179A969CBF336539882743787A6245346EA40",
+                                                                   "path":  "Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/implementation-tests.json"
+                                                               },
+                                                    "code":  {
+                                                                 "sha256":  "AA6F0D52E7D649BAB3F4C4BE8FE82B0520092B73176379BE6D1CB36F1423754D",
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs"
+                                                             },
+                                                    "status":  "passed",
+                                                    "explanation":  "GET diff only shares identical pure matrix and adds CloseRadication CommandUri; existing message, codes and Workflow branches preserved by 17 regression tests. Actual serializer and status mapping inspected. React source search found no consumer of this new contract; UI runtime not certified.",
+                                                    "test":  {
+                                                                 "sha256":  "65B629A634E44F98D6479A5C2C265E3FB00FFECF676B8129014170D128AC240F",
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/RadicationCompletionPolicyTests.cs"
+                                                             },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy\" --logger \"trx;LogFileName=scrum422-verified.trx\" --results-directory .tmp/scrum422-implementation-results"
+                                                },
+                                                {
+                                                    "id":  "ERR-08",
+                                                    "testOutcome":  "passed",
+                                                    "result":  {
+                                                                   "sha256":  "66ED48E19D5A3E5BA0138AC6684179A969CBF336539882743787A6245346EA40",
+                                                                   "path":  "Docs/Radicacion/Terminar/Core/SCRUM-422-close-radication/evidencias/implementation-tests.json"
+                                                               },
+                                                    "code":  {
+                                                                 "sha256":  "F01B61D2E9A04DA74CE05DAE905626C36C97DE257E26E7C1AE6ABB383B73D8DA",
+                                                                 "path":  "../DocuArchi.Api/Controllers/Radicacion/Terminar/CloseRadicationController.cs"
+                                                             },
+                                                    "status":  "passed",
+                                                    "explanation":  "27 passing focal tests include Production HTTP, sanitization, observable log correlation, rollback cause preservation, policy regression and actual Program OpenAPI/DI. Real authenticated E2E passed separately on state 252.",
+                                                    "test":  {
+                                                                 "sha256":  "3D745CCA3BA7807AA1B6BCC6AA797DE25F53B670611362510ED2A271CA62AEC2",
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/CloseRadicationHttpTests.cs"
+                                                             },
+                                                    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy\" --logger \"trx;LogFileName=scrum422-verified.trx\" --results-directory .tmp/scrum422-implementation-results"
+                                                }
+                                            ]
+                       },
+    "integrationManifest":  "openspec/changes/scrum-422-implementacion-cerrar-radicado/build-manifest.json"
+}

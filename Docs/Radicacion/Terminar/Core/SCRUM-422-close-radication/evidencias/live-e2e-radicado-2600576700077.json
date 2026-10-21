@@ -1,0 +1,74 @@
+﻿{
+    "issueKey":  "SCRUM-422",
+    "status":  "passed",
+    "transport":  "real-http-and-mysql",
+    "idEstadoRadicado":  252,
+    "startedAtUtc":  "2026-10-21T19:17:43.889Z",
+    "requests":  [
+                     {
+                         "method":  "POST",
+                         "route":  "/api/radicacion/estados/252/cierre",
+                         "status":  401,
+                         "expected":  401,
+                         "requestId":  null
+                     },
+                     {
+                         "method":  "GET",
+                         "route":  "/api/radicacion/estados/252/politica-terminacion",
+                         "status":  200,
+                         "expected":  200,
+                         "requestId":  "0HNPFKV2K1QE4:00000001"
+                     },
+                     {
+                         "method":  "POST",
+                         "route":  "/api/radicacion/estados/252/cierre",
+                         "status":  200,
+                         "expected":  200,
+                         "requestId":  "0HNPFKV2K1QE5:00000001"
+                     },
+                     {
+                         "method":  "POST",
+                         "route":  "/api/radicacion/estados/252/cierre",
+                         "status":  200,
+                         "expected":  200,
+                         "requestId":  "0HNPFKV2K1QE6:00000001"
+                     },
+                     {
+                         "method":  "POST",
+                         "route":  "/api/radicacion/estados/252/cierre",
+                         "status":  409,
+                         "expected":  409,
+                         "requestId":  "0HNPFKV2K1QE7:00000001"
+                     }
+                 ],
+    "before":  {
+                   "state":  0,
+                   "counts":  [
+                                  0,
+                                  0
+                              ],
+                   "fingerprint":  "99 53 52 54 48 102 57 56 52 48 55 97 56 48 97 98 102 56 56 100 48 98 100 97 53 97 97 97 53 100 98 53 54 50 55 102 102 49 99 97"
+               },
+    "after":  {
+                  "state":  2,
+                  "counts":  [
+                                 1,
+                                 1
+                             ],
+                  "fingerprint":  "99 53 52 54 48 102 57 56 52 48 55 97 56 48 97 98 102 56 56 100 48 98 100 97 53 97 97 97 53 100 98 53 54 50 55 102 102 49 99 97",
+                  "auditId":  1
+              },
+    "completedAtUtc":  "2026-10-21T19:18:59.628Z",
+    "recordsRetained":  true,
+    "radicado":  "2600576700077",
+    "account":  "LUZ.AGUILERA",
+    "idUsuarioGestion":  141,
+    "idUsuarioRadicacion":  27,
+    "runnerSha256":  "D05ECCA3CA8C89B6EBA6899D125599208F0CDDBC07F30DC8753FAB500536D009",
+    "executedCommand":  "node --test --test-force-exit Tools/e2e-agent/test/scrum422CloseRadication.live.e2e.test.js (authorized environment prepared by .tmp/scrum422-run-authorized.js)",
+    "correlatedLogs":  [
+                           "CloseRadication requestId=0HNPFKV2K1QE5:00000001 stage=completion operation=CloseRadication errorCode= metaStatus=ok durationMs=91 usuarioId=141",
+                           "CloseRadication requestId=0HNPFKV2K1QE6:00000001 stage=completion operation=CloseRadication errorCode= metaStatus=replayed durationMs=16 usuarioId=141",
+                           "CloseRadication requestId=0HNPFKV2K1QE7:00000001 stage=policy operation=CloseRadication errorCode=RADICATION_CLOSE_CONCURRENCY_CONFLICT metaStatus=error durationMs=18 usuarioId=141 technicalCode=STATE_NOT_OPEN rollbackFailed=False"
+                       ]
+}

@@ -117,5 +117,11 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\Docs\Architecture\Radicacion\TerminarTarea\Exploracion\PromptBackend\01-create-close-radication-mysql51.sql"
+          Link="Database\CloseRadication\schema.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Docs\Radicacion\Terminar\Core\SCRUM-422-close-radication\02-Alineacion-Esquema-Pendiente.sql"
+          Link="Database\CloseRadication\align-schema.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
 
