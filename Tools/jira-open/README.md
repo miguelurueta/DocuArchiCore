@@ -161,7 +161,7 @@ npm.cmd --prefix Tools/jira-open run opsxj:docs-review -- <DOCS-FOLDER|ISSUE-KEY
 
 `opsxj:docs-review` is local and read-only. It validates the Core/SCRUM technical documentation shape, required files, API/frontend/test/observability sections, and renderable diagrams using `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md` plus the Almacenamiento enterprise documentation baseline. The JSON report is written to `Tools/jira-open/.opsxj/reports/docs-review-report.json`. `opsxj:orchestrate:new` runs the same review as a non-blocking advisory when it can resolve a documentation folder for the issue.
 
-`opsxj:prompt-review` enforces the base API error contract for any prompt that creates or updates an API/controller. API prompts must require `AppResponses<T>`, `Code`, `UserMessage`, `requestId`, sanitization, and an explicit prohibition on raw `ex.Message` being exposed to frontend. Critical APIs keep the stronger catalog/factory requirement: `ErrorCatalog`, `ErrorDescriptor`, `ErrorResponseFactory`, tests, and sanitization.
+`opsxj:prompt-review` retains its base API rules and adds [ERR-01 to ERR-08](../../Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md) for new APIs and explicit error-handling/contract changes. Declare applicability using the [prompt section template](../../Docs/Architecture/Core/Prompts/PLANTILLA-Contrato-Errores-Api.md). Scope ambiguity is a MAJOR requiring manual review; exit 0 still means no BLOCKER, not runtime compliance. The report schema and exit codes remain unchanged. Critical APIs keep their existing catalog/factory rules. Run `opsxj:test-prompt-review` for isolated local fixtures; to review a document, run `powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/opsxj.ps1 prompt-review <path>`.
 
 Run environment diagnostics before `new/archive`:
 
@@ -417,3 +417,6 @@ npm.cmd --prefix Tools/jira-open run opsxj:jira-pending -- [PROJECT-KEY|ISSUE-KE
 - Audit entries in `openspec/logs/*.log.jsonl` include the execution mode (`legacy` or `noninteractive`).
 - Tooling protection: changes under `Tools/jira-open/**` are blocked by CI unless PR/commit metadata includes `opsx:explore` and authorization key `Maria20230126*`.
 - In this environment, running via `npm --prefix Tools/jira-open` from repo root is more reliable than running from `Tools/jira-open` directly.
+
+### Evidencia de construccion de APIs (SCRUM-425)
+El gate arquitectonico requiere architecture-review.json.apiErrorReview: scope y reason; para APIs aplicables, ocho requisitos ERR-01..08 con explicacion, evidencia code/test/result (path y sha256), testCommand y testOutcome. Consultar Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md para formato y alcance. Las revisiones anteriores deben incorporar la declaracion antes de publicar. Se conservan modos obligatorio/advisory/off; los hashes no sustituyen revision semantica. Las pruebas focales se integran en opsxj:test-prompt-review.

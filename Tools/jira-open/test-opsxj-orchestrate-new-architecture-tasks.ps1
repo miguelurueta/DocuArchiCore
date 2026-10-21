@@ -165,6 +165,9 @@ try {
             Assert-Contains -Value $tasks -Expected "e2e:inventory"
             Assert-Contains -Value $tasks -Expected "El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local."
             Assert-Contains -Value $tasks -Expected "architecture-review.json"
+            Assert-Contains -Value $tasks -Expected "apiErrorReview.scope"
+            Assert-Contains -Value $tasks -Expected "ERR-01..08"
+            Assert-Contains -Value $design -Expected "REGLA-DIAGNOSTICO-ERRORES-API.md"
         }
         finally {
             Pop-Location

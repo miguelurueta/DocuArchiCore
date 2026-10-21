@@ -101,6 +101,7 @@ function Write-ArchitectureReview {
         commitSha = $CommitSha
         status = $Status
         findings = @()
+        apiErrorReview = @{ scope = 'not_applicable'; reason = 'Documentation-only publication fixture; no API changes.' }
         requiredE2E = $RequiredE2E
         e2eEvidence = $E2EEvidence
     }
