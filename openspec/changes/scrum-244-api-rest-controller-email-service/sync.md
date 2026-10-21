@@ -51,3 +51,5 @@ Source: opsxj:orchestrate:new
 La publicación actual solo modifica DocuArchiCore. Los seis repositorios satélite se consumen desde main limpio fijado en build-manifest.json; no se publican sus cambios locales ni PRs vacíos. Pruebas locales: 12 xUnit y 7 Node aprobadas. CI remoto bloqueado por facturación/límite de gasto de GitHub; no se declara integración final completada.
 
 Integración histórica verificada: API #220 y Core #601 fusionados; Services #282 fusionado. PR API #239 contiene la entrega histórica del controlador ya integrada mediante #220 y extendida en main; su resolución queda registrada en la publicación actual.
+
+PR de esta entrega: https://github.com/miguelurueta/DocuArchiCore/pull/715 . PR API #239 cerrado como redundante de #220. CI del PR #715 no arranca por bloqueo de facturacion; Jira sigue En revision y merge pendiente. Evidencia en Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Evidencias/publicacion-pr-715.json.

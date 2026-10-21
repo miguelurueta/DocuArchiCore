@@ -60,7 +60,7 @@ Refinamiento: 2026-10-21. Las casillas completadas de la implementación origina
 - [x] 7.1 Ejecutar revisión arquitectónica original; registrar que evolucionó de bloqueada a passed en la evidencia histórica del 2026-09-16.
 - [x] 7.2 Conservar architecture-review.json como evidencia histórica ligada a su commit; no se renovó durante el refinamiento.
 - [ ] 7.3 Renovar revisión arquitectónica sobre SHA final; resolver o justificar explícitamente las brechas de ErrorCatalog/factory, logging de Exception, telemetría y reglas de DI; actualizar evidencia vigente antes de publicar. Reabierta por divergencias actuales, sin invalidar el registro histórico.
-- [ ] 7.4 Comparar PR API #239 con #220/main y determinar si contiene cambios necesarios o es redundante; resolver conflictos/checks si procede, o cerrar justificadamente si se confirma redundancia.
+- [x] 7.4 Comparar PR API #239 con #220/main: implementacion ya integrada por #220 y extendida en main; #239 cerrado como redundante. Seguimiento documental en PR Core #715.
 - [ ] 7.5 Reconciliar design, sync.md, orchestration-state.json y logs con los PR/evidencias reales; no crear PRs vacíos para repos de trazabilidad.
 
 ## 8. Publicacion
