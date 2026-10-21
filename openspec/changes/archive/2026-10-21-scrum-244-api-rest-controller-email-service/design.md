@@ -26,13 +26,13 @@ Fuera de alcance: Worker, proveedores, recuperación, Webhooks, DLQ y adjuntos. 
 
 Referencia obligatoria: openspec/context/OPSXJ_BACKEND_RULES.md y Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md. Se registra el conflicto de reglas genéricas antiguas con DI modular y el gap de catálogo/factory/logging/telemetría. La revisión de esta entrega solo aprueba documentación y pruebas sin regresión funcional; no afirma cumplimiento productivo nuevo de esas brechas.
 
-Se requieren seis diagramas Mermaid y una vista ASCII con clasificación code/external/concept. Metadatos compilados validan firmas y sobrecargas; Roslyn, fuentes y funciones locales; Mermaid, sintaxis y nodos. La prueba no demuestra fidelidad completa de comportamiento. CI consume documentos del head y dependencias inmutables del manifiesto usando SatelliteRoot, sin copiar documentación antigua sobre el head.
+Se requieren seis diagramas Mermaid y una vista ASCII con clasificación code/external/concept. Metadatos compilados validan firmas y sobrecargas; Roslyn, fuentes y funciones locales; Mermaid, sintaxis y nodos. La prueba no demuestra fidelidad completa de comportamiento. El run 39672084983 consumió documentos del head y dependencias inmutables del manifiesto usando SatelliteRoot, sin copiar documentación antigua sobre el head, y terminó en success.
 
-Comandos, evidencia y límites en 05-Pruebas.md. E2E histórico se conserva como histórico; esta entrega sin cambios de API/seguridad/persistencia no afirma un E2E nuevo. La resolución de PR #239 y publicación/cierre se registrarán con evidencia efectiva en tasks/sync/orchestration-state.
+Comandos, evidencia y límites en 05-Pruebas.md. E2E histórico se conserva como histórico; esta entrega sin cambios de API/seguridad/persistencia no afirma un E2E nuevo. PR #239 quedó cerrado como redundante, PR #715 se fusionó como 32bc831e y la publicación se registró en tasks/sync/orchestration-state.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: coordinator_only
 
 Topology template: none
 
@@ -47,14 +47,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/715 (merged)
 
-Full reconstruct policy: pending
+Full reconstruct policy: required_and_passed_run_39672084983
 
 PR Plan:
 
-Integración histórica; esta tabla no acredita el cierre del refinamiento actual.
+Integración final verificada el 2026-10-21.
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | DocuArchiCore | coordinator | full_reconstruct | clean main snapshots in build-manifest.json | run 39672084983 success; PR #715 merged |

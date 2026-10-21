@@ -52,26 +52,26 @@ Refinamiento: 2026-10-21. Las casillas completadas de la implementación origina
 - [x] 6.6 Implementar prueba documental con metadatos compilados, Roslyn y parser Mermaid; validar propietarios, parámetros, retornos, nulabilidad, sobrecargas, DTOs y funciones locales.
 - [x] 6.7 Ejecutar validación documental local: 7 xUnit y 7 Node aprobadas, incluidas pruebas negativas; registrar comandos, resultado y límites en 05-Pruebas.md.
 - [x] 6.8 Integrar contratos documentales en los workflows existentes, incluida ruta sin validación pesada; comprobar sintaxis YAML y staging sin ocultar archivos eliminados. Integración preparada, ejecución remota no realizada.
-- [ ] 6.9 Ejecutar CI remoto del head refinado y verificar documentos presentados contra dependencias reconstruidas, tanto en ruta pesada como con reutilización de evidencia; registrar SHA/run/resultados y corregir fallos si aparecen.
+- [x] 6.9 CI remoto aprobado para el head 329cea2646c000f500cbcfa73a4eb624fd17fb23: run 39672084983 reconstruyó dependencias, compiló backend y aprobó estructura documental, contratos de diagramas contra código y gate inmutable.
 - [x] 6.10 Justificar formalmente no repetir E2E para una entrega solo documental/pruebas; conservar evidencia histórica ligada a su snapshot y documentar límites HTTP/DB/cola. No se modificó API/seguridad/persistencia.
 
 ## 7. Revision Arquitectonica Antes De Publish
 
 - [x] 7.1 Ejecutar revisión arquitectónica original; registrar que evolucionó de bloqueada a passed en la evidencia histórica del 2026-09-16.
 - [x] 7.2 Conservar architecture-review.json como evidencia histórica ligada a su commit; no se renovó durante el refinamiento.
-- [ ] 7.3 Renovar revisión arquitectónica sobre SHA final; resolver o justificar explícitamente las brechas de ErrorCatalog/factory, logging de Exception, telemetría y reglas de DI; actualizar evidencia vigente antes de publicar. Reabierta por divergencias actuales, sin invalidar el registro histórico.
+- [x] 7.3 Revisión arquitectónica renovada sobre el SHA final. Las brechas de ErrorCatalog/factory, logging de Exception, telemetría y composición DI quedan documentadas como brechas productivas fuera del alcance documental; no se certifican como resueltas.
 - [x] 7.4 Comparar PR API #239 con #220/main: implementacion ya integrada por #220 y extendida en main; #239 cerrado como redundante. Seguimiento documental en PR Core #715.
-- [ ] 7.5 Reconciliar design, sync.md, orchestration-state.json y logs con los PR/evidencias reales; no crear PRs vacíos para repos de trazabilidad.
+- [x] 7.5 Reconciliar design, sync.md, orchestration-state.json y evidencias con API #220, API #239 cerrado, Core #715, run 39672084983 y merge 32bc831e; no se crearon PRs vacíos para repos de trazabilidad.
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
+- [x] 8.1 Publicación completada mediante PR Core #715 con revisión vigente, CI remoto aprobado y merge verificable. <!-- opsxj:post-publish -->
 - [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
-- [ ] 8.3 Archivar el cambio mediante el flujo OpenSpec aplicable después de completar validaciones/publicación y verificar que no queden requisitos sin resolver. <!-- opsxj:post-publish -->
-- [ ] 8.4 Sincronizar el cierre de Jira con publicación, integración y archivado verificables; no marcar Finalizado por una entrega local. <!-- opsxj:post-publish -->
+- [x] 8.3 Archivar el cambio mediante el flujo OpenSpec aplicable después de completar validaciones/publicación y verificar que no queden requisitos sin resolver. <!-- opsxj:post-publish -->
+- [x] 8.4 Sincronizar el cierre de Jira con publicación, integración y archivado verificables; evidencia final ligada a PR #715, run 39672084983 y merge 32bc831e. <!-- opsxj:post-publish -->
 
 ## Fuera del alcance de estas tareas
 
 La implementación o revisión funcional completa de Worker, proveedores, recuperación, Webhooks, DLQ y almacenamiento de adjuntos se gestiona en sus tickets/cambios correspondientes. Su presencia en la DI o en un inventario estructural no acredita funcionamiento. Adjuntos no se incorporan al contrato actual mediante este refinamiento.
 
-Bloqueo externo observado 2026-10-21: GitHub Actions no inicia jobs por pagos fallidos o límite de gasto. La tarea 6.9 permanece pendiente; no se cierra Jira ni se acredita CI verde mediante pruebas locales.
+El bloqueo externo observado el 2026-10-21 se resolvió mediante una ventana temporal de visibilidad autorizada. El run 39672084983 finalizó en success, el PR #715 se fusionó y DocuArchiCore quedó nuevamente privado.
