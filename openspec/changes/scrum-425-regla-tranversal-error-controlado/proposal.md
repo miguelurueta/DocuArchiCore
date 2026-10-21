@@ -5,6 +5,7 @@ SCRUM-425 exige que los prompts de APIs nuevas o cambios al manejo de errores re
 - Fuente normativa ERR-01 a ERR-08 e instrucciones/plantilla del coordinador.
 - Detección acotada de alcance, normalización y hallazgos accionables.
 - Fixtures locales y documentación de límites, preservando reporte y exit codes.
+- Ampliación solicitada: instrucciones de construcción y gate de evidencia de implementación ERR-01..08, reutilizando la revisión arquitectónica de publicación. Todas las revisiones futuras declaran aplicabilidad; APIs aportan código, pruebas y resultados verificables.
 
 ## Capabilities
 ### New Capabilities

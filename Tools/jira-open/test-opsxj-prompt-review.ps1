@@ -150,6 +150,7 @@ Archivos, pruebas, reporte y riesgos.
 
     $validPrompt += "`n" + (Get-Content (Join-Path $PSScriptRoot 'fixtures/prompt-review/api-error-compliant.md') -Raw).Replace('Tipo: API existente. Modificar el manejo de errores de POST /api/ejemplo.', 'Tipo: API nueva.')
     & (Join-Path $PSScriptRoot 'test-api-error-prompt-review.ps1')
+    & (Join-Path $PSScriptRoot 'test-api-error-implementation-review.ps1')
     $validPath = Join-Path $promptDir "PROMPT-valid.md"
     Write-Prompt -Path $validPath -Content $validPrompt
     $valid = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-valid.md"

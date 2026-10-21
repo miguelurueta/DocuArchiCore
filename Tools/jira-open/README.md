@@ -417,3 +417,6 @@ npm.cmd --prefix Tools/jira-open run opsxj:jira-pending -- [PROJECT-KEY|ISSUE-KE
 - Audit entries in `openspec/logs/*.log.jsonl` include the execution mode (`legacy` or `noninteractive`).
 - Tooling protection: changes under `Tools/jira-open/**` are blocked by CI unless PR/commit metadata includes `opsx:explore` and authorization key `Maria20230126*`.
 - In this environment, running via `npm --prefix Tools/jira-open` from repo root is more reliable than running from `Tools/jira-open` directly.
+
+### Evidencia de construccion de APIs (SCRUM-425)
+El gate arquitectonico requiere architecture-review.json.apiErrorReview: scope y reason; para APIs aplicables, ocho requisitos ERR-01..08 con explicacion, evidencia code/test/result (path y sha256), testCommand y testOutcome. Consultar Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md para formato y alcance. Las revisiones anteriores deben incorporar la declaracion antes de publicar. Se conservan modos obligatorio/advisory/off; los hashes no sustituyen revision semantica. Las pruebas focales se integran en opsxj:test-prompt-review.

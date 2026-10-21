@@ -1,5 +1,20 @@
 ## ADDED Requirements
 
+### Requirement: RQ-07 Construcción y evidencia de implementación
+El agente MUST aplicar ERR-01..08 al diseñar, implementar y probar APIs. Las tareas generadas MUST exigir evidencia. El gate arquitectónico MUST exigir apiErrorReview.scope y reason en cada revisión; para APIs aplicables MUST comprobar ocho requisitos únicos, explicación, estado aprobado, comando ejecutado y archivos de código, prueba y resultado con SHA256 coincidente. MUST conservar modos del gate y revisión ligada al commit. El revisor MUST comprobar semántica y resultados; hashes no certifican comportamiento.
+#### Scenario: Publicación sin declaración
+- **WHEN** una revisión carece de apiErrorReview en modo obligatorio
+- **THEN** se bloquea publicación y se solicita declarar alcance y evidencia
+#### Scenario: Evidencia obsoleta
+- **WHEN** cambia un archivo de código, prueba o resultado referenciado
+- **THEN** el hash no coincide y el gate obligatorio bloquea publicación
+#### Scenario: Alcance no API
+- **WHEN** el cambio declara not_applicable y explica el alcance ajeno a APIs
+- **THEN** no se exigen pruebas runtime de APIs y la justificación queda sujeta a revisión humana
+#### Scenario: Compatibilidad
+- **WHEN** el cambio afecta errores de una API existente
+- **THEN** ERR-07 requiere evidencia y no admite exención de API nueva
+
 ### Requirement: RQ-01 Fuente normativa
 El coordinador MUST publicar ERR-01 a ERR-08 en una sola fuente y enlazarla desde instrucciones, plantillas y revisión arquitectónica, manteniendo OPSXJ_BACKEND_RULES y SCRUM-425.
 #### Scenario: Descubrimiento

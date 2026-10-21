@@ -13,7 +13,34 @@ Fuente normativa única de ERR-01 a ERR-08. Aplica al crear APIs o modificar exp
 | ERR-07 | Inspeccionar consumidores, serializadores y resolución del HTTP status antes de cambiar contratos existentes. Preservar significado de message y códigos/estados existentes. Admitir un contrato alternativo con diagnóstico equivalente si se identifica y se aportan evidencia y pruebas; no duplicarlo ni migrarlo solo para cumplir una convención. |
 | ERR-08 | Exigir pruebas de contrato, sanitización, propagación, compatibilidad y correlación observable. Aprobación textual no certifica ejecución ni resolución del incidente original. |
 
-## Ejemplo compatible
+## Aplicación durante la construcción y aprobación
+
+El agente debe aplicar la tabla durante diseño, implementación y pruebas, no solo escribirla en el prompt. Antes de editar debe identificar el contrato serializado, consumidores y puntos de pérdida de causa; reutilizar infraestructura existente. Antes de aprobar debe inspeccionar el código y ejecutar pruebas que observen respuesta HTTP y correlación con logs: causa conocida y desconocida, resultado fallido sin excepción, fallo secundario de compensación cuando exista, datos sensibles, sanitización antes del truncado y ejecución con configuración Production. Los campos no disponibles no se inventan. Para APIs existentes debe comprobar estabilidad de message, Code, HTTP status y comportamiento del consumidor; documentar contratos alternativos equivalentes.
+
+Registrar `apiErrorReview` dentro de `architecture-review.json`. Su `scope` es `new_api`, `existing_api_errors` o `not_applicable`, y `reason` explica operaciones revisadas o por qué el cambio no afecta APIs. En los dos primeros casos incluir exactamente ocho entradas `requirements` con `id` ERR-01..ERR-08, `status: passed`, `explanation` del comportamiento observado y evidencia. Solo ERR-07 puede ser `not_applicable` en `new_api`, con explicación. Una misma prueba puede cubrir varios requisitos si la explicación identifica sus aserciones.
+
+Ejemplo de una entrada (repetir y completar para cada requisito; los placeholders no son evidencia válida):
+
+```json
+{
+  "id": "ERR-04",
+  "status": "passed",
+  "explanation": "La prueba indicada observa la respuesta serializada y verifica que secretos y rutas no se exponen, incluso con truncado.",
+  "code": {"path": "../MiApp.Services/ruta/Implementacion.cs", "sha256": "<SHA256 del archivo revisado>"},
+  "test": {"path": "Tests/ruta/Prueba.cs", "sha256": "<SHA256 de la prueba>"},
+  "result": {"path": "Docs/ruta/resultado-sanitizado.txt", "sha256": "<SHA256 del resultado>"},
+  "testCommand": "<comando realmente ejecutado>",
+  "testOutcome": "passed"
+}
+```
+
+Las rutas se resuelven desde el coordinador; se admiten repos hermanos y rutas absolutas locales. No incluir secretos ni respuestas sensibles en evidencia. Mantener resultados accesibles en el entorno donde se publica; documentar commits satélite en la explicación o reporte de revisión. Calcular hashes tras la última edición y con los bytes del checkout que se revisa.
+
+El gate arquitectónico de publicación comprueba declaración, cobertura, estado, comando y existencia/hash de código, prueba y resultado. No ejecuta comandos declarados ni interpreta aserciones o resultados: el revisor debe comprobarlos. El hash detecta evidencia modificada, no demuestra por sí mismo corrección ni autenticidad de una ejecución. El vínculo al commit de la revisión sigue vigente. Se conservan los modos del gate: obligatorio bloquea, advisory advierte y off lo desactiva.
+
+Desde esta versión, revisiones que se publiquen sin `apiErrorReview` requieren actualizarse, incluso cambios no API (declaración justificada). No se reescriben archivos históricos ni se migra el runtime de APIs existentes. Los traspasos a repos hermanos deben incluir esta norma y las obligaciones de evidencia; AGENTS del coordinador no se hereda allí.
+
+## Ejemplo de respuesta compatible
 
 Fragmento ilustrativo del fallo de creación de expediente; conservar los demás campos del contrato:
 

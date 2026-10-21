@@ -9,3 +9,6 @@
 Evidencia local de comandos: `.tmp/scrum425-tests.log`, `.tmp/scrum425-prompt16.log`; reporte CLI en `Tools/jira-open/.opsxj/reports/prompt-review-report.json`. Los reportes temporales no se publican ni requieren credenciales.
 
 No se ejecutó build .NET ni E2E runtime porque no hay cambios en código de negocio. Esta evidencia corresponde a instrucciones textuales y comportamiento del revisor; no demuestra seguridad ni corrección de APIs existentes.
+
+## Ampliacion de construccion
+Ver [evidencia de ampliacion](09-Construccion-Api.md): 20 casos adicionales y regresiones del gate arquitectonico y generacion de tareas. Sin ejecucion de APIs reales.

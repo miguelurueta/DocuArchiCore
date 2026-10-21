@@ -11,7 +11,10 @@ Solo coordinador: no se requieren modelo, esquema, rutas de controller ni DI.
 - D-05 / RQ-05: Mantener reporte, consola y exit 0/1/2. MAJOR no fuerza fallo. Pruebas AST y CLI en repos temporales sin red.
 - D-06 / RQ-06: Documentar en Docs/Architecture/Opsxj/Core/SCRUM-425-regla-tranversal-error-controlado y enlazar documentación histórica. Revisar PROMPT-16 sin modificar su contenido.
 
+- D-07 / RQ-07: El agente aplica ERR-01..08 durante construcción y revisión. El generador incluye obligaciones en diseño/tareas. Assert-ArchitectureReviewGate integra Test-ApiErrorImplementationReview: scope/reason obligatorios; para APIs ocho requisitos únicos, explicación, estado, comando y archivos code/test/result con SHA256. ERR-07 admite no aplica solo para APIs nuevas. Reutilizar modos enforced/advisory/off y vínculo de revisión al commit; no ejecutar comandos de evidencia. Revisiones anteriores deben completar declaración antes de publicar. El revisor humano valida alcance, aserciones y resultados; integridad de archivos no equivale a corrección semántica. No se cambia runtime ni se evalúan automáticamente APIs antiguas.
+
 ## Risks
+
 Detección léxica conservadora, con falsos positivos/negativos posibles y revisión manual necesaria. Otras reglas históricas conservan detección amplia. AGENTS del coordinador no cubre hermanos; enviar enlace en traspasos. PASS no certifica seguridad ni ejecución runtime.
 
 ## PR Composition Strategy

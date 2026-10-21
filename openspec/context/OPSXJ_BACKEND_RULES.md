@@ -73,3 +73,6 @@ For new APIs or explicit error-contract/handling changes, apply [ERR-01 to ERR-0
 - `tests/.../Database/seed.sql`
 - MySQL Testcontainers fixture
 - `dotnet test` passing
+
+## Construccion y revision de errores API
+Aplicar ERR-01..08 durante diseno, implementacion y pruebas, segun Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md. Registrar apiErrorReview en architecture-review.json con evidencia de codigo, pruebas ejecutadas y resultados. Incluir estas obligaciones en traspasos a repos hermanos. Un PASS de prompt-review no aprueba implementacion.

@@ -6017,6 +6017,7 @@ function Write-ChangeArtifacts {
         "- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.",
         "- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.",
         "- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.",
+        "- Al construir APIs, implementar y probar ERR-01..08 de Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md; incluir estas obligaciones en traspasos a repos hermanos.",
         "- Definir alcance y no-alcance antes de implementar.",
         "- Validar con openspec.cmd validate $ChangeName.",
         "",
@@ -6073,7 +6074,8 @@ function Write-ChangeArtifacts {
         "",
         "- [ ] 7.1 Ejecutar revision contra backend-architecture-review.",
         "- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.",
-        "- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.",
+        "- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.",
+        "- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.",
         "",
         "## 8. Publicacion",
         "",
@@ -6600,6 +6602,51 @@ function Test-ArchitectureReviewCoordinatorMetadataCommits {
     return ($changedFiles.Count -gt 0 -and @($changedFiles | Where-Object { $_ -notin $allowedPaths }).Count -eq 0)
 }
 
+function Test-ApiErrorEvidenceFile {
+    param([string]$RepoRoot, $Evidence)
+    if ($null -eq $Evidence -or [string]::IsNullOrWhiteSpace([string]$Evidence.path) -or
+        [string]$Evidence.sha256 -notmatch '^[a-fA-F0-9]{64}$') { return $false }
+    try {
+        $path = [string]$Evidence.path
+        if (-not [IO.Path]::IsPathRooted($path)) { $path = Join-Path $RepoRoot $path }
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return $false }
+        return (Get-FileHash -LiteralPath $path -Algorithm SHA256 -ErrorAction Stop).Hash -eq [string]$Evidence.sha256
+    } catch { return $false }
+}
+
+function Test-ApiErrorImplementationReview {
+    param([string]$RepoRoot, $Review)
+    # Validate evidence integrity; semantic acceptance remains the reviewer's responsibility.
+    $contract = $Review.apiErrorReview
+    if ($null -eq $contract) { return 'apiErrorReview is required: declare scope and implementation evidence (ERR-01..08).' }
+    if ([string]$contract.scope -notin @('new_api', 'existing_api_errors', 'not_applicable')) {
+        return 'apiErrorReview.scope must be new_api, existing_api_errors or not_applicable.'
+    }
+    if ([string]::IsNullOrWhiteSpace([string]$contract.reason)) { 'apiErrorReview.reason must describe the reviewed scope.' }
+    if ($contract.scope -eq 'not_applicable') { return }
+    $requirements = @($contract.requirements)
+    if ($requirements.Count -ne 8) { 'apiErrorReview requires exactly eight ERR-01..08 entries.' }
+    foreach ($number in 1..8) {
+        $id = 'ERR-{0:00}' -f $number
+        $entries = @($requirements | Where-Object { $_.id -eq $id })
+        if ($entries.Count -ne 1) { "$id requires one unique review entry."; continue }
+        $entry = $entries[0]
+        if ($id -eq 'ERR-07' -and $contract.scope -eq 'new_api' -and $entry.status -eq 'not_applicable' -and
+            -not [string]::IsNullOrWhiteSpace([string]$entry.explanation)) { continue }
+        if ($entry.status -ne 'passed' -or [string]::IsNullOrWhiteSpace([string]$entry.explanation)) {
+            "$id requires passed status and an explanation of the observed behavior."
+        }
+        foreach ($kind in @('code', 'test', 'result')) {
+            if (-not (Test-ApiErrorEvidenceFile -RepoRoot $RepoRoot -Evidence $entry.$kind)) {
+                "$id.$kind requires an existing file and matching SHA256."
+            }
+        }
+        if ([string]::IsNullOrWhiteSpace([string]$entry.testCommand) -or $entry.testOutcome -ne 'passed') {
+            "$id requires the executed testCommand and passed testOutcome."
+        }
+    }
+}
+
 function Assert-ArchitectureReviewGate {
     param(
         [string]$RepoRoot,
@@ -6633,6 +6680,9 @@ function Assert-ArchitectureReviewGate {
         }
 
         if ($null -ne $review) {
+            foreach ($error in @(Test-ApiErrorImplementationReview -RepoRoot $RepoRoot -Review $review)) {
+                [void]$errors.Add($error)
+            }
             if ([string]$review.skill -ne "backend-architecture-review") {
                 [void]$errors.Add("skill must be backend-architecture-review.")
             }
