@@ -21,7 +21,11 @@ Detección léxica conservadora, con falsos positivos/negativos posibles y revis
 Strategy: single_repo
 Topology template: none
 Final integration PR: DocuArchiCore
-Full reconstruct policy: Conservar gates del flujo de publicación. La validación local de esta implementación es sintaxis y tests PowerShell; no corresponde build .NET ni E2E de negocio.
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+Conservar los gates remotos del perfil opsxj. La validación local es sintaxis y tests PowerShell; no se modifica runtime .NET.
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
