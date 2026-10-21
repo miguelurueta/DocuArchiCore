@@ -1,5 +1,3 @@
-# Contrato HTTP
+# Contratos
 
-`POST /api/correo/enviar` requiere `[Authorize]` y `[ApiController]`. Body: `SolicitudEnvioCorreoDto`. Header opcional: `x-request-id`. CancellationToken es proporcionado por ASP.NET Core.
-
-Respuesta exitosa: `AppResponses<RespuestaEnvioCorreoDto>`. Error: mismo envoltorio con `success=false`, `meta.RequestId`, `errors[].Code`, `errors[].UserMessage` y mensaje sanitizado. El alias se obtiene del claim `defaulalias`.
+Documento de entrada conservado por compatibilidad. La revisión contra código, actualizada el 21 de octubre de 2026, se mantiene en [05-Contratos-Api.md](05-Contratos-Api.md). No se mantiene una copia independiente del contrato.

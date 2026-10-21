@@ -1,183 +1,25 @@
-================================================================================================================
- FLUJO TÉCNICO REAL — SCRUM-244 / DESPACHO DE CORREO
-================================================================================================================
+SCRUM-244: vista textual complementaria, no Mermaid.
+[external] Cliente -> ASP.NET [Authorize], RequestSizeLimit(512000)
+-> [code] DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs
+   EnviarAsync: null / CRLF -> 400; defaulalias / emp -> 401; cancelación -> propaga
+-> [code] MiApp.Services/Service/Email/ServicioDespachoCorreo.cs
+   SolicitarEnvioAsync: validación -> catálogos -> remitente -> idempotencia
+   existente equivalente -> replay; diferente -> conflicto; nuevo -> persistir
+-> [code] MiApp.Repository/Repositorio/Email/RepositorioCorreo.Despacho.cs
+   RegistrarDespachoAtomicoAsync: outbox + reserva + estado EN_COLA
+-> [code] MiApp.Services/Service/Email/Queue/ServicioColaCorreo.cs
+   PublicarAsync -> IMessageBus.PublishAsync<T>
+   [concept] fallo -> EMAIL_QUEUE_PUBLISH_ERROR + persisted + recoveryRequired
+   [concept] aceptado -> conserva EN_COLA; no demuestra entrega
+-> [code] ControladorCorreo.MapStatus / meta.RequestId / meta.Metadata.xRequestId
 
-┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ CLIENTE                                                                                                    │
-│                                                                                                            │
-│ POST /api/correo/enviar                                                                                     │
-│ Body: SolicitudEnvioCorreoDto                                                                              │
-│ Header opcional: X-Request-Id                                                                              │
-└───────────────────────────────────────────────┬────────────────────────────────────────────────────────────┘
-                                                │
-                                                ▼
-┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ API / CONTROLLER                                                                                            │
-│ DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo                                                │
-│ EnviarAsync(SolicitudEnvioCorreoDto? request, CancellationToken ct)                                        │
-│ Retorno: ActionResult<AppResponses<RespuestaEnvioCorreoDto>>                                             │
-│                                                                                                            │
-│ Seguridad y trazabilidad:                                                                                  │
-│ • [ApiController], [Authorize], [Route("api/correo")], [HttpPost("enviar")]                              │
-│ • genera requestId y toma X-Request-Id cuando existe                                                       │
-│ • crea ActivitySource "MiApp.Email.Controller"                                                           │
-│ • obtiene exclusivamente el claim "defaulalias" mediante IClaimValidationService                         │
-│ • propaga CancellationToken al Service                                                                     │
-│ • no recibe alias de base de datos en el body                                                              │
-└───────────────────────────────────────────────┬────────────────────────────────────────────────────────────┘
-                                                │
-                                                ▼
-                             ┌───────────────────────────────────────┐
-                             │ ¿request es null o contiene CRLF?     │
-                             └──────────────────┬────────────────────┘
-                                      SÍ         │         NO
-                         ┌──────────────────────┴──────────────────────┐
-                         ▼                                             ▼
-┌──────────────────────────────────────┐              ┌─────────────────────────────────────────────────────┐
-│ 400 BadRequest                       │              │ IClaimValidationService                            │
-│ AppResponses sanitizada              │              │ ValidateClaim<string>("defaulalias")               │
-│ EMAIL_REQUEST_INVALID                 │              └──────────────────────┬──────────────────────────────┘
-└──────────────────────────────────────┘                                     │
-                                                                              ▼
-                                                         ┌───────────────────────────────────────┐
-                                                         │ ¿claim defaulalias válido?            │
-                                                         └──────────────────┬────────────────────┘
-                                                                    NO      │      SÍ
-                                                        ┌───────────────────┴───────────────────┐
-                                                        ▼                                       ▼
-                                          ┌────────────────────────┐     ┌───────────────────────┐
-                                          │ 401 Unauthorized       │     │ IServiceDespachoCorreo│
-                                          │ claim requerido        │     │ SolicitarEnvioAsync(  │
-                                          └────────────────────────┘     │  SolicitudEnvioCorreoDto,│
-                                                                         │  string defaultDbAlias,│
-                                                                         │  CancellationToken)    │
-                                                                         └───────────┬───────────┘
-                                                                                     │
-                                                                                     ▼
-┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ SERVICE                                                                                                     │
-│ MiApp.Services.Service.Email.ServicioDespachoCorreo                                                        │
-│                                                                                                            │
-│ 1. Comprueba CancellationToken.                                                                            │
-│ 2. Valida EmailDispatchOptions.                                                                            │
-│ 3. Valida campos, límites, direcciones y destinatarios.                                                   │
-│ 4. Normaliza valores y elimina destinatarios duplicados.                                                  │
-│ 5. Consulta catálogos mediante IRepositorioCorreo.                                                        │
-│ 6. Aplica reglas de proceso, radicado, entidad, proveedor y tipo.                                        │
-│ 7. Construye RaEmailOutbox, RaEmailIdempotencia y RaEmailEstado.                                          │
-│ 8. Comprueba idempotencia.                                                                                │
-│ 9. Persiste las tres entidades atomícamente.                                                              │
-│ 10. Publica EmailQueueMessageV1 mediante IServicioColaCorreo.                                             │
-│ 11. Registra ActivitySource "MiApp.Email.Service" y logs sanitizados.                                    │
-└───────────────────────────────────────────────┬────────────────────────────────────────────────────────────┘
-                                                │
-                                                ▼
-                             ┌───────────────────────────────────────┐
-                             │ ¿opciones/request válidos?            │
-                             └──────────────────┬────────────────────┘
-                                      NO         │         SÍ
-                         ┌──────────────────────┴──────────────────────┐
-                         ▼                                             ▼
-                 ┌────────────────────┐                    ┌────────────────────────────────────┐
-                 │ 400 sanitizado     │                    │ IRepositorioCorreo                 │
-                 │ EMAIL_OPTIONS_INVALID│                   │ ObtenerProcesoAsync(...)           │
-                 │ o EMAIL_REQUEST_INVALID│                  │ ObtenerProveedorAsync(...)        │
-                 └────────────────────┘                    │ ObtenerTipoEnvioAsync(...)         │
-                                                           └─────────────────┬──────────────────┘
-                                                                             │
-                                                                             ▼
-                             ┌────────────────────────────────────────────────────────────┐
-                             │ ¿catálogos activos y reglas funcionales válidas?            │
-                             │ • proceso activo                                            │
-                             │ • radicado requerido cuando aplica                         │
-                             │ • entidad workflow/usuario consistente                     │
-                             │ • proveedor AZURE_ACS o CERTIMAIL                         │
-                             │ • tipo NORMAL o CERTIFICADO                               │
-                             │ • certificado permitido por el proveedor                  │
-                             └──────────────────────────┬─────────────────────────────────┘
-                                    NO                    │                    SÍ
-                     ┌──────────────┴──────────────┐       ▼
-                     ▼                             │   ┌─────────────────────────────────────┐
-┌─────────────────────────────────────────────┐   │   │ IRepositorioCorreo                   │
-│ 400 sanitizado                              │   │   │ ObtenerEnvioPorIdempotenciaAsync(...) │
-│ EMAIL_PROCESS_NOT_FOUND                     │   │   └──────────────────┬──────────────────┘
-│ EMAIL_RADICADO_REQUIRED                     │   │                      │
-│ EMAIL_WORKFLOW_REQUIRED                     │   │                      ▼
-│ EMAIL_USER_REQUIRED                         │   │   ┌─────────────────────────────────────┐
-│ EMAIL_PROVIDER_INVALID / EMAIL_TYPE_INVALID │   │   │ ¿idempotencia existente?             │
-└─────────────────────────────────────────────┘   │   └──────────────────┬──────────────────┘
-                                                  │          SÍ            │            NO
-                                                  │   ┌────────────────────┴───────┐    ▼
-                                                  │   ▼                            │  ┌──────────────────────────────────┐
-                                                  │ ┌────────────────────────────┐ │  │ Generar MessageId y construir   │
-                                                  │ │ ¿solicitud equivalente?    │ │  │ reserva + estado EN_COLA         │
-                                                  │ └──────────────┬─────────────┘ │  └────────────────┬─────────────────┘
-                                                  │       SÍ       │       NO       │                   │
-                                                  │       ▼        ▼                │                   ▼
-                                                  │ ┌───────────┐ ┌────────────────┐ │  ┌──────────────────────────────────┐
-                                                  │ │ Replay    │ │ 409 Conflict   │ │  │ RegistrarDespachoAtomicoAsync    │
-                                                  │ │ original  │ │ EMAIL_IDEMPOTENCY│ │  │ (outbox, reservation, initialState,│
-                                                  │ │ 200       │ │ _CONFLICT       │ │  │  defaultDbAlias, ct)              │
-                                                  │ └───────────┘ └────────────────┘ │  └────────────────┬─────────────────┘
-                                                  │                                   │                   │
-                                                  └───────────────────────────────────┘                   ▼
-                                                                                     ┌──────────────────────────────┐
-                                                                                     │ ¿transacción exitosa?        │
-                                                                                     └──────────────┬───────────────┘
-                                                                                            NO     │     SÍ
-                                                                                  ┌─────────┴─────┐ ▼
-                                                                                  ▼               ┌──────────────────────────────┐
-                                                        ┌──────────────────────┐ │               │ IServicioColaCorreo           │
-                                                        │ 500 sanitizado       │ │               │ PublicarAsync(EmailQueueMessageV1,│
-                                                        │ EMAIL_REPOSITORY_ERROR│ │               │ CancellationToken)            │
-                                                        └──────────────────────┘ │               └──────────────┬───────────────┘
-                                                                                 │                              │
-                                                                                 │                              ▼
-                                                                                 │               ┌──────────────────────────────┐
-                                                                                 │               │ ¿publicación correcta?        │
-                                                                                 │               └──────────────┬───────────────┘
-                                                                                 │                      NO     │     SÍ
-                                                                                 │            ┌─────────┴─────┐ ▼
-                                                                                 │            ▼               ▼
-                                                                                 │  ┌──────────────────────┐ ┌──────────────────────────────┐
-                                                                                 │  │ Error 500/503        │ │ Respuesta 200               │
-                                                                                 │  │ EMAIL_QUEUE_PUBLISH_ │ │ AppResponses<Respuesta...>  │
-                                                                                 │  │ ERROR                │ │ MessageId, CorrelationId,   │
-                                                                                 │  │ persisted=true       │ │ EstadoEnvio, requestId      │
-                                                                                 │  │ recoveryRequired=true│ └──────────────────────────────┘
-                                                                                 │  └──────────────────────┘
-                                                                                 ▼
-┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ REPOSITORY                                                                                                  │
-│ MiApp.Repository.Repositorio.Email.RepositorioCorreo                                                       │
-│ RegistrarDespachoAtomicoAsync(...)                                                                          │
-│                                                                                                            │
-│ • valida alias y las tres entidades.                                                                       │
-│ • valida DataAnnotations y consistencia de MessageId, CorrelationId, proceso, entidad y estado.            │
-│ • exige estado inicial EN_COLA y claves sin identidad generada.                                           │
-│ • usa IDapperCrudDispatchTransactionEngine.InsertDispatchAtomicAsync.                                     │
-│ • inserta outbox + idempotencia + estado en una transacción.                                               │
-│ • devuelve el IdEmailOutbox o un código de error sanitizado.                                              │
-│ • no recibe ni concatena SQL desde el Controller.                                                          │
-└────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+La vista Mermaid 02-Secuencia.md contiene las firmas completas verificadas.
+Esta vista textual se exige por inventario; no tiene gramática Mermaid.
 
-SALIDAS HTTP OBSERVADAS EN EL CONTROLLER
-
-Solicitud nula, CRLF, error de validación o error funcional mapeado       → 400 BadRequest
-JWT ausente/inválido o claim defaulalias ausente                          → 401 Unauthorized
-EMAIL_IDEMPOTENCY_CONFLICT                                                → 409 Conflict
-Error técnico sanitizado del Service/cola                                → 500 InternalServerError
-Servicio no disponible (mapeo configurado por código)                    → 503 ServiceUnavailable
-Solicitud aceptada y publicada                                            → 200 OK
-
-REGLAS DE SEGURIDAD
-
-• El alias confiable proviene del claim defaulalias; no del body.
-• No se registran payloads completos, HTML, texto del correo, secretos ni tokens.
-• El Controller no ejecuta SQL, no usa Dapper y no accede directamente al Repository.
-• CancellationToken se propaga y una cancelación no se convierte en respuesta de éxito.
-• La idempotencia devuelve el resultado original si la solicitud es equivalente; si no, devuelve conflicto.
-
-================================================================================================================
-FIN DEL ESQUEMA — actualizar firmas y decisiones si cambia la implementación.
-================================================================================================================
+Referencias estructurales verificadas:
+[code] DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs :: DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo :: EnviarAsync(request: SolicitudEnvioCorreoDto?, ct: CancellationToken): Task<ActionResult<AppResponses<RespuestaEnvioCorreoDto>>>
+[code] MiApp.Services/Service/Email/ServicioDespachoCorreo.cs :: MiApp.Services.Service.Email.ServicioDespachoCorreo :: SolicitarEnvioAsync(solicitud: SolicitudEnvioCorreoDto, defaultDbAlias: string, idEmpresa: int, cancellationToken: CancellationToken = default): Task<AppResponses<RespuestaEnvioCorreoDto>>
+[code] MiApp.Repository/Repositorio/Email/RepositorioCorreo.Despacho.cs :: MiApp.Repository.Repositorio.Email.RepositorioCorreo :: RegistrarDespachoAtomicoAsync(outbox: RaEmailOutbox, idempotency: RaEmailIdempotencia, initialState: RaEmailEstado, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>>
+[code] MiApp.Services/Service/Email/Queue/ServicioColaCorreo.cs :: MiApp.Services.Service.Email.Queue.ServicioColaCorreo :: PublicarAsync(mensaje: EmailQueueMessageV1, ct: CancellationToken): Task
+[code] MiApp.Services/Service/Email/Queue/IMessageBus.cs :: MiApp.Services.Service.Email.Queue.IMessageBus :: PublishAsync<T>(message: T, ct: CancellationToken): Task
+[code] DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs :: DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo :: MapStatus(result: AppResponses<RespuestaEnvioCorreoDto>): int

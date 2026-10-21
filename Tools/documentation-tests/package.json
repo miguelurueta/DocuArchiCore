@@ -1,0 +1,14 @@
+{
+  "name": "docuarchi-documentation-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test validate-diagrams.test.mjs",
+    "validate": "node validate-diagrams.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "mermaid": "11.12.0",
+    "yaml": "2.8.1"
+  }
+}

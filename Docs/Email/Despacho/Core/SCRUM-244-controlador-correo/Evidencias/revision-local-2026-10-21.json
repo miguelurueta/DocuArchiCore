@@ -1,0 +1,159 @@
+{
+  "basis": "Clean main snapshots pinned by build-manifest.json",
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "head": "5562b04e55d19645d8d3e8415682023a2201c6ca",
+      "files": [
+        {
+          "path": "Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "0c56c146901ee1606c2196e8141dc7cf0e748e10679390cd35fab8c7fd95a9a0"
+        },
+        {
+          "path": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+          "sha256": "12982554245ffedcf1fce6354730f23220eaa250362d1f6e2d0fb1c3de44a75e"
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "441c0741f57bc83124a964c37c664148fa1baf24",
+      "files": [
+        {
+          "path": "DTOs/Email/Core/CorreoDestinatarioDto.cs",
+          "sha256": "54095b612a5837a05f11e0b9c9dfedc780ebd265794342c15abea2eced6ef92b"
+        },
+        {
+          "path": "DTOs/Email/Core/RespuestaEnvioCorreoDto.cs",
+          "sha256": "3dcad50f130d69c4aaba14d251094534a36ca240402064903789409ba48c983d"
+        },
+        {
+          "path": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+          "sha256": "638d43e62ee9ce750507cb1f01d8c75be69b865952d2fe71d4389b1f41cdb4c3"
+        },
+        {
+          "path": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+          "sha256": "0dcff1716c41359e4041cd8876d3b37706806d1159f02b30da2324ec8571a7e5"
+        },
+        {
+          "path": "DTOs/Errors/AppError.cs",
+          "sha256": "03ad75650b6471d1c4e92438b07cf73f9518f50369efa5b84dfac76bb6bd9748"
+        },
+        {
+          "path": "DTOs/Utilidades/AppResponses.cs",
+          "sha256": "e3f4632945fb4fb4ef891727680e2bfe8bca5f5f9b7641dd7604265b0cad85d1"
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.Models",
+      "head": "9c59b042c9f1045fb0ae2f83cb76769c790ed9ec",
+      "files": [
+        {
+          "path": "Models/Email/RaEmailConfiguracionEmpresa.cs",
+          "sha256": "e5aa2e151bc09141d03fdfdcad539ece82053bc8bef10cc249f2e65e6bc81408"
+        },
+        {
+          "path": "Models/Email/RaEmailEstado.cs",
+          "sha256": "c0c3c19ff3db99d853923e13308d84d19c74d2c6199c0bc907f88dfac5b574fa"
+        },
+        {
+          "path": "Models/Email/RaEmailIdempotencia.cs",
+          "sha256": "03e77d31bb361cfbe5bb5199046d19a200145f2eefadfd69203375991b1d3736"
+        },
+        {
+          "path": "Models/Email/RaEmailOutbox.cs",
+          "sha256": "02e83498f76c811dc7069ec6a47cbd91c9f9ca591353d398816c234bc5fc4dcc"
+        },
+        {
+          "path": "Models/Email/RaEmailProceso.cs",
+          "sha256": "fcfaf28f073652b4c0a49848de98d6dbde5f4dbe56c51d2c01d2ecda26e5502d"
+        },
+        {
+          "path": "Models/Email/RaEmailProveedor.cs",
+          "sha256": "0ec8e65904184a48c15fbc1b7df9b2ab57fef23dd14dea398db9adfcfae93110"
+        },
+        {
+          "path": "Models/Email/RaEmailTipoEnvio.cs",
+          "sha256": "8fb12816ee89072d31fa286bea3f6ab21914ea3724f60856f09c36bf5f751d96"
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "04286b33f26f200c4bc24457483e17a1a141e834",
+      "files": [
+        {
+          "path": "Repositorio/Email/IRepositorioCorreo.cs",
+          "sha256": "bfce4e307fb9d5e40113c2f410d66d855c9690f482016ded2f4a26ec6dc485ad"
+        },
+        {
+          "path": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+          "sha256": "22acd98b00c019ca662cc391637882027232f8b05fa190a4132f820e9e29b5e1"
+        },
+        {
+          "path": "Repositorio/Email/RepositorioCorreo.Remitentes.cs",
+          "sha256": "330ae9d20d4f8b5c023080ede2e703da614024bc86b62b2c8973b1ed6294edba"
+        },
+        {
+          "path": "Repositorio/Email/RepositorioCorreo.Transactions.cs",
+          "sha256": "bbc6620153763e3de4da43e5b923f0cf8aa6a641c179ed7b343d1400f977a353"
+        },
+        {
+          "path": "Repositorio/Email/RepositorioCorreo.cs",
+          "sha256": "2510bf37cb7269287b2257337e36ce414df90e6061c07f5933d97652c11b177b"
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "25097a8fdcb182d774304420d61d977d3178c1e5",
+      "files": [
+        {
+          "path": "Service/Email/EmailDispatchOptions.cs",
+          "sha256": "9395e1bf11673ae8fba4fd65dad902ebe301dcea2f286333dea81cd4399f3a35"
+        },
+        {
+          "path": "Service/Email/IIdempotencyKeyFactory.cs",
+          "sha256": "0a8919534257a4d3503d08a4231a8a322e6ab0d8d657f9d56b9d1e53e35e34ac"
+        },
+        {
+          "path": "Service/Email/IServiceDespachoCorreo.cs",
+          "sha256": "e01653725566e9358b52d7327b3d6c20ad9b8f1078921e52cbdb232c09ef0201"
+        },
+        {
+          "path": "Service/Email/IdempotencyKeyFactory.cs",
+          "sha256": "0d50a113c8b9defa31fc60ba3ff39d59b54dacdb10c42646b67d39d171324898"
+        },
+        {
+          "path": "Service/Email/Queue/IMessageBus.cs",
+          "sha256": "c4aa492af2f1f00d463e3384f9fc81f5116a2627cc870ae317fb514cb496bca5"
+        },
+        {
+          "path": "Service/Email/Queue/IServicioColaCorreo.cs",
+          "sha256": "b5d855b2ed5ca05fb4f7f52a7bf54466f5131c1b445024df45cf26b1f362b113"
+        },
+        {
+          "path": "Service/Email/Queue/MessageBus.cs",
+          "sha256": "edf92730c6bebec8e0766d576890eeed8309077fd314d058e48cac076d8eede7"
+        },
+        {
+          "path": "Service/Email/Queue/ServicioColaCorreo.cs",
+          "sha256": "b13b017bd107cec6e96e36370698170b086437cde0cfe788d4d008140242f4da"
+        },
+        {
+          "path": "Service/Email/ServicioDespachoCorreo.cs",
+          "sha256": "be557a165597a93030f3f8b1b0d5648abcfa2b85989c917e6881079a0cdc2c61"
+        },
+        {
+          "path": "Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs",
+          "sha256": "0e8393c935a5a13b197cd88c4cec7d91f015b8bbd492dc228a456380f972fbf6"
+        },
+        {
+          "path": "Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+          "sha256": "8a0eff42e6ed743df20a2d056f10507bbe9563855ff83241b48208cf762e9291"
+        }
+      ]
+    }
+  ]
+}

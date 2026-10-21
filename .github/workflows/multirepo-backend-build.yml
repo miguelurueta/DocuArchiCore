@@ -42,6 +42,7 @@ jobs:
       attestation_run_status: ${{ steps.plan.outputs.attestation_run_status }}
       attestation_run_conclusion: ${{ steps.plan.outputs.attestation_run_conclusion }}
       attestation_artifact_name: ${{ steps.plan.outputs.attestation_artifact_name }}
+      documentation_changed: ${{ steps.event.outputs.documentation_changed }}
       manifest_path: ${{ steps.event.outputs.manifest_path }}
       changed_ref: ${{ steps.event.outputs.head_sha }}
     steps:
@@ -107,6 +108,11 @@ jobs:
           if [[ -z "$manifest_path" ]]; then
             manifest_path="$(find openspec/changes/archive -path '*/build-manifest.json' -print | sort | tail -n 1 || true)"
           fi
+          documentation_changed=false
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]] || grep -Eq '^(Docs/Email/Despacho/Core/SCRUM-24[24]-|Tools/documentation-tests/|tests/EmailRepository.Tests/|.github/workflows/(multirepo-backend-build|reusable-multirepo-backend-build)\.yml)' "$changed_files_path"; then
+            documentation_changed=true
+          fi
+          printf 'documentation_changed=%s\n' "$documentation_changed" >> "$GITHUB_OUTPUT"
           manifest_path="${manifest_path#./}"
           printf 'base_sha=%s\n' "$base_sha" >> "$GITHUB_OUTPUT"
           printf 'head_sha=%s\n' "$head_sha" >> "$GITHUB_OUTPUT"
@@ -256,11 +262,44 @@ jobs:
     secrets:
       MULTIREPO_READ_TOKEN: ${{ secrets.MULTIREPO_READ_TOKEN }}
 
+  documentation-contracts:
+    name: Validate submitted documentation without heavy build
+    needs: detect-plan
+    if: needs.detect-plan.outputs.documentation_changed == 'true' && needs.detect-plan.outputs.requires_heavy_validation != 'true'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.detect-plan.outputs.changed_ref }}
+          path: DocuArchiCore
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: DocuArchiCore/global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Reconstruct libraries and validate submitted documentation
+        working-directory: DocuArchiCore
+        shell: pwsh
+        env:
+          MULTIREPO_READ_TOKEN: ${{ secrets.MULTIREPO_READ_TOKEN }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:MULTIREPO_READ_TOKEN)) { throw 'MULTIREPO_READ_TOKEN is required for structural documentation validation.' }
+          git config --global core.longpaths true
+          $encoded = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:MULTIREPO_READ_TOKEN"))
+          git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $encoded"
+          $workspace = Join-Path $env:RUNNER_TEMP "documentation-${{ github.run_id }}-${{ github.run_attempt }}"
+          & npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -WorkspaceRoot $workspace -ManifestPath "${{ needs.detect-plan.outputs.manifest_path }}" -SyncMode fetch -SkipBuild -SkipApiValidation -NonInteractive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & ./Tools/documentation-tests/test-reconstructed-workspace.ps1 -WorkspaceRoot $workspace
+
   validation-gate:
     name: Immutable validation gate
     needs:
       - detect-plan
       - multirepo-build
+      - documentation-contracts
     if: always() && needs.detect-plan.result == 'success'
     runs-on: ubuntu-latest
     outputs:
@@ -268,6 +307,10 @@ jobs:
       failure_code: ${{ steps.gate.outputs.failure_code }}
       next_action: ${{ steps.gate.outputs.next_action }}
     steps:
+      - name: Require documentation contract result
+        if: needs.documentation-contracts.result == 'failure' || needs.documentation-contracts.result == 'cancelled'
+        run: exit 1
+
       - name: Checkout gate implementation
         uses: actions/checkout@v4
         with:
@@ -358,6 +401,7 @@ jobs:
       - detect-plan
       - multirepo-build
       - validation-gate
+      - documentation-contracts
     if: always()
     runs-on: ubuntu-latest
     steps:

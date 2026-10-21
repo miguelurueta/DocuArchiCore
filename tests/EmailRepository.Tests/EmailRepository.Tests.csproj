@@ -21,6 +21,9 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Use the parser shipped with the pinned SDK; no application dependency. -->
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" />
     <None Update="Database/*.sql" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="../TramiteDiasVencimiento.Tests/EmailContractsTests.cs" Link="EmailContractsTests.cs" />
     <Compile Include="$(SatelliteRoot)/DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs" Link="EmailServiceCollectionExtensions.cs" />

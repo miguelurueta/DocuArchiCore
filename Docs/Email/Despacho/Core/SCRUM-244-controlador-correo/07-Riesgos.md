@@ -1,3 +1,3 @@
-# Riesgos y compatibilidad
+# Riesgos
 
-El Controller depende de la implementacion de `IServiceDespachoCorreo` y de la infraestructura de cola de EMAIL-05. No se habilita ningun publicador nuevo. Los errores de cola se conservan como resultado del servicio y se traducen a 503 cuando el codigo lo indica.
+Documento de entrada conservado por compatibilidad. La revisión contra código, actualizada el 21 de octubre de 2026, se mantiene en [09-Riesgos-Y-Compatibilidad.md](09-Riesgos-Y-Compatibilidad.md). No se mantiene una copia independiente del contrato.

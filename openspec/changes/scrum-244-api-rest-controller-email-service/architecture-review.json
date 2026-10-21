@@ -1,32 +1,55 @@
-﻿{
+{
     "skill":  "backend-architecture-review",
-    "reviewedAtUtc":  "2026-09-15T20:00:00Z",
-    "commitSha":  "994630d8",
-    "status":  "review",
-    "requiredE2E":  true,
-    "e2eEvidence":  "Prueba E2E HTTP autenticada ejecutada contra localhost y base de prueba con datos de remit_dest_interno; resultado pass 1, fail 0. Se validó login, POST /api/correo/enviar, persistencia y publicación en cola.",
-    "validation":  {
-                       "apiBuild":  {
-                                        "passed":  true,
-                                        "errors":  0,
-                                        "warnings":  18
-                                    },
-                       "focalTests":  {
-                                          "passed":  10,
-                                          "failed":  0,
-                                          "skipped":  0
-                                      },
-                       "docsReview":  {
-                                          "passed":  true,
-                                          "blockers":  0,
-                                          "majors":  0
-                                      }
-                   },
+    "reviewedAtUtc":  "2026-10-21T20:38:37.8728788Z",
+    "scope":  "Documentation, documentation tests and CI only; immutable main snapshots; no application logic changes",
+    "status":  "blocked",
+    "localDocumentationValidation":  {
+                                         "xunitPassed":  12,
+                                         "nodePassed":  7,
+                                         "openspecStrict":  "valid",
+                                         "manifest":  "PASS",
+                                         "types":  32,
+                                         "inventoryEntries":  410
+                                     },
+    "requiredE2E":  false,
+    "e2eJustification":  "No functional API, security, storage or persistence change. Historical product E2E is not claimed as a fresh run.",
     "findings":  [
                      {
-                         "severity":  "INFO",
-                         "code":  "SATELLITE_PR_CREATED",
-                         "message":  "La rama satelite fue publicada y el PR https://github.com/miguelurueta/DocuArchi.Api/pull/220 fue creado; queda pendiente su validacion/merge."
+                         "severity":  "BLOCKER",
+                         "code":  "REMOTE_CI_ACCOUNT_BILLING_BLOCKED",
+                         "message":  "GitHub Actions jobs do not start because recent account payments failed or spending limit must be increased. Remote validation and merge/closure remain pending."
                      }
-                 ]
+                 ],
+    "historicalReview":  {
+                             "skill":  "backend-architecture-review",
+                             "reviewedAtUtc":  "2026-09-15T20:00:00Z",
+                             "commitSha":  "994630d8",
+                             "status":  "review",
+                             "requiredE2E":  true,
+                             "e2eEvidence":  "Prueba E2E HTTP autenticada ejecutada contra localhost y base de prueba con datos de remit_dest_interno; resultado pass 1, fail 0. Se validÃ³ login, POST /api/correo/enviar, persistencia y publicaciÃ³n en cola.",
+                             "validation":  {
+                                                "apiBuild":  {
+                                                                 "passed":  true,
+                                                                 "errors":  0,
+                                                                 "warnings":  18
+                                                             },
+                                                "focalTests":  {
+                                                                   "passed":  10,
+                                                                   "failed":  0,
+                                                                   "skipped":  0
+                                                               },
+                                                "docsReview":  {
+                                                                   "passed":  true,
+                                                                   "blockers":  0,
+                                                                   "majors":  0
+                                                               }
+                                            },
+                             "findings":  [
+                                              {
+                                                  "severity":  "INFO",
+                                                  "code":  "SATELLITE_PR_CREATED",
+                                                  "message":  "La rama satelite fue publicada y el PR https://github.com/miguelurueta/DocuArchi.Api/pull/220 fue creado; queda pendiente su validacion/merge."
+                                              }
+                                          ]
+                         }
 }
