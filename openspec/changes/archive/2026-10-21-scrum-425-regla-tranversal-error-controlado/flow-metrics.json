@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "e9d5d294b1c64b12843eb5ae6bc09964",
+    "issueKey":  "SCRUM-425",
+    "changeName":  "scrum-425-regla-tranversal-error-controlado",
+    "capturedAtUtc":  "2026-10-21T11:01:00.0040842Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-10-20T23:11:53.3915057Z",
+                                    "completedAtUtc":  "2026-10-21T11:01:00.0040842Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-10-20T23:11:53.3915057Z",
+                                       "completedAtUtc":  "2026-10-21T11:01:00.0040842Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-10-21T11:01:00.0040842Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-10-21T11:01:00.0040842Z",
+                                    "completedAtUtc":  "2026-10-21T11:01:00.0040842Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-10-21T10:59:29.9003086Z",
+                                   "completedAtUtc":  "2026-10-21T11:01:00.0040842Z",
+                                   "durationMs":  90104,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
