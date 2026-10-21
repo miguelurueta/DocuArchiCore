@@ -31,6 +31,8 @@ El skill debe producir una revision accionable, orientada a riesgos, deuda tecni
 
 ## Principios Base
 
+Para APIs nuevas o cambios explícitos al contrato/manejo de errores, revisar [ERR-01 a ERR-08](../REGLA-DIAGNOSTICO-ERRORES-API.md). Exigir evidencia de código, compatibilidad y pruebas; el PASS de prompt-review solo acredita revisión textual. No ordenar migración general de APIs existentes.
+
 - No cambiar comportamiento funcional observable durante una revision.
 - No aprobar deuda estructural nueva sin explicitar riesgo y correccion.
 - No mezclar responsabilidades entre capas.

@@ -9398,6 +9398,78 @@ function Read-PromptReviewText {
     return $text
 }
 
+function ConvertTo-ErrorReviewText {
+    param([string]$Text)
+    $builder = New-Object System.Text.StringBuilder
+    foreach ($character in $Text.Normalize([Text.NormalizationForm]::FormD).ToCharArray()) {
+        if ([Globalization.CharUnicodeInfo]::GetUnicodeCategory($character) -ne [Globalization.UnicodeCategory]::NonSpacingMark) {
+            [void]$builder.Append($character)
+        }
+    }
+    return (($builder.ToString().ToLowerInvariant() -replace '[`*_]', '') -replace '\r\n?', "`n")
+}
+
+function Get-ApiErrorPromptScope {
+    param([string]$Text)
+    $normalized = ConvertTo-ErrorReviewText $Text
+    # Only scope-bearing sections decide applicability. Examples and references
+    # elsewhere cannot turn a tooling/documentation request into an API change.
+    $sections = [regex]::Matches($normalized, '(?ms)^\s*#{1,6}\s*(objetivo|alcance|aplicabilidad[^\n]*|contrato de errores)\s*\n(.*?)(?=^\s*#{1,6}\s|\z)')
+    $scope = (@($sections | ForEach-Object { $_.Groups[2].Value }) -join "`n")
+    $newApi = $scope -match '(?m)^\s*(?:[-+]\s*)?(?:tipo\s*:\s*api nueva|(?:crear|implementar|desarrollar)\s+(?:una?\s+)?(?:nuev[oa]\s+)?(?:api|endpoint|controller|controlador)\b)'
+    $existing = $scope -match '(?m)^\s*(?:[-+]\s*)?(?:tipo\s*:\s*api existente|(?:modificar|actualizar|corregir|extender|mejorar)\b[^\n]{0,180}(?:manejo|contrato|respuesta|diagnostico)[^\n]{0,80}(?:errores?|fallos?)|(?:modificar|actualizar|corregir|extender)\b[^\n]{0,80}(?:errores?|fallos?)[^\n]{0,80}(?:api|endpoint|http))'
+    $existing = $existing -or ($scope -match '(?m)^\s*(?:[-+]\s*)?(?:implementar|corregir|actualizar|extender)\b[^\n]{0,180}\b(?:post|put|patch|delete|get)\s+/api/[^\n]{0,180}(?:fallos?|errores?|diagnostico)')
+    $excluded = $scope -match '(?m)^\s*(?:[-+]\s*)?tipo\s*:\s*(?:tooling|documentacion|frontend)\b' -or
+        $scope -match '\b(?:no modificar|sin modificar|no implementar ni migrar)\b[^\n]{0,90}(?:apis?|contratos?|manejo de errores)'
+    $incidental = $scope -match '(?m)^\s*(?:[-+]\s*)?(?:documentar|revisar|implementar|extender|crear|actualizar)\b[^\n]{0,100}(?:tooling|revisor|prompt-review|documentacion|frontend)'
+    $ambiguous = ($excluded -and ($newApi -or $existing)) -or
+        (-not ($newApi -or $existing -or $excluded -or $incidental) -and $normalized -match '\b(api|endpoint|controller|controlador)\b')
+    return [pscustomobject]@{ applies = ($newApi -or $existing); existing = $existing; ambiguous = $ambiguous; evidence = $scope.Trim(); text = $normalized }
+}
+
+function Test-ApiErrorPromptRequirements {
+    param([object]$Scope)
+    $result = New-Object System.Collections.Generic.List[object]
+    $reference = 'Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md'
+    if ($Scope.ambiguous) {
+        Add-PromptReviewFinding -Findings $result -Severity 'MAJOR' -Code 'API_ERROR_SCOPE_REVIEW_REQUIRED' -Message 'Alcance de errores ambiguo: requiere revision manual; no acredita conformidad semantica.' -Expected "Declarar Tipo y alcance en APLICABILIDAD / CONTRATO DE ERRORES. Ver $reference." -Evidence 'Objetivo/alcance ausente, insuficiente o contradictorio.'
+    }
+    if (-not $Scope.applies) { return @($result.ToArray()) }
+
+    # Collect instructional paragraphs/bullets, not JSON samples or bare lists.
+    # Requirements may be expressed across several instructions in a real prompt.
+    $clauses = @([regex]::Split($Scope.text, '\n\s*\n|\n\s*[-+]\s+|\n\s*#{1,6}\s+'))
+    $positive = @($clauses | Where-Object {
+        $_ -match '\b(debe[n]?|exigir|conservar|preservar|publicar|incluir|registrar|correlacionar|sanitizar|filtrar|verificar|probar|ejecutar|mantener|inspeccionar|revisar|preferir|separar|prohibir|examinar)\b' -and
+        $_ -notmatch '\b(?:no\s+(?:(?:se\s+)?debe[n]?\s+)?(?:exigir|verificar|probar|conservar|preservar|sanitizar)|no es necesario|no hace falta|no aplica|es opcional|opcionalmente)\b|\bopcional\s*:'
+    })
+    $rules = @(
+        @{ id='ERR-01/ERR-02'; code='API_ERROR_DIAGNOSTIC_REQUIRED'; severity='BLOCKER'; patterns=@('\b(?:publicar|incluir|debe[n]?|exigir)\b.*(?:respuesta http|respuesta de error|metadata|network)', '(?:stage|etapa).*(?:operation|operacion)|(?:operation|operacion).*(?:stage|etapa)', 'technicalcode|codigo tecnico', 'technicaldetail|detalle', 'sanitizad[oa]', 'separar|distinguir', 'errors\[\]\.code|codigo publico', 'usermessage|mensaje funcional', '(?:conservar|preservar|mantener).*message', 'disponible|no inventar'); expected='Exigir diagnostico publico sanitizado con etapa, operacion, codigo tecnico y detalle disponibles; separar Code/UserMessage y conservar message.' },
+        @{ id='ERR-03'; code='API_ERROR_CAUSE_PRESERVATION_REQUIRED'; severity='BLOCKER'; patterns=@('(?:preservar|conservar|debe[n]?).*causa', 'repositorio|repository', 'servicio|service', 'http|frontera', 'resultado.*fall|success\s*=\s*false', 'cadena|innerexception', 'compensacion|rollback', 'principal|primaria'); expected='Exigir preservar causa y cadena entre repositorio, servicio y HTTP, incluyendo resultados fallidos y errores secundarios de compensacion.' },
+        @{ id='ERR-04'; code='API_ERROR_SANITIZATION_REQUIRED'; severity='BLOCKER'; patterns=@('(?:sanitiza\w*|filtrar).*antes de truncar', '(?:no (?:exponer|devolver|publicar)|prohibir|no ex\.message).*', 'sql', 'secretos|credenciales|tokens', 'rutas', 'stack trace', 'datos personales|datos sensibles', 'controlad[oa]'); expected='Exigir sanitizacion antes de truncar y prohibir excepcion cruda, SQL, secretos, rutas, stack traces y datos sensibles; usar descripciones controladas.' },
+        @{ id='ERR-05'; code='API_ERROR_CORRELATION_REQUIRED'; severity='BLOCKER'; patterns=@('correlacion\w*', 'respuesta', 'logs?', 'requestid', 'stage|etapa', 'operation|operacion', 'errorcode', 'metastatus', 'durationms', 'usuarioid', 'resuelto|pertinente', 'no registrar|prohibir', 'tokens|secretos', 'contenido documental|datos sensibles'); expected='Exigir respuesta/logs correlacionados por RequestId y contexto estructurado; usuarioId cuando resuelto, sin secretos ni contenido documental.' },
+        @{ id='ERR-06'; code='API_ERROR_PRODUCTION_REQUIRED'; severity='MAJOR'; patterns=@('(?:debe[n]?|exigir|mantener|verificar).*production', '(?:sin depender|independiente|no depender)', 'stdout', 'development|depuracion', 'network'); expected='Exigir diagnostico seguro en Production visible en Network sin depender de stdout ni Development; Console requiere frontend.' },
+        @{ id='ERR-08'; code='API_ERROR_TESTS_REQUIRED'; severity='MAJOR'; patterns=@('(?:ejecutar|exigir|probar|verificar).*pruebas', 'pruebas[^.]{0,180}contrato', 'pruebas[^.]{0,180}sanitizacion', 'propagacion|causa', 'compatibilidad', 'correlacion'); expected='Exigir pruebas de contrato, sanitizacion, propagacion, compatibilidad y correlacion; PASS textual no certifica runtime.' }
+    )
+    if ($Scope.existing) {
+        $rules += @{ id='ERR-07'; code='API_ERROR_COMPATIBILITY_REQUIRED'; severity='BLOCKER'; patterns=@('(?:inspeccionar|revisar|verificar).*consumidor', 'serializ(?:ador|acion|ado)', 'http.*status|estados? http|codigos http', '(?:conservar|preservar|mantener).*message', 'compatibilidad|equivalencia', 'pruebas|evidencia'); expected='Inspeccionar consumidores, serializadores y HTTP status; conservar significado de message y codigos/estados, con evidencia y pruebas de compatibilidad.' }
+    }
+    foreach ($rule in $rules) {
+        $flat = ($positive -join ' ') -replace '\s+', ' '
+        $missingPatterns = @($rule.patterns | Where-Object { $flat -notmatch $_ })
+        $matched = $missingPatterns.Count -eq 0
+        # An affirmative unsafe instruction cannot be excused by a later list
+        # of safe words. This is intentionally lexical, not a semantic proof.
+        $unsafeInstruction = $rule.id -eq 'ERR-04' -and $Scope.text -match '(?m)^\s*(?:[-+]\s*)?(?:(?:se\s+)?debe\s+)?(?:devolver|publicar|exponer|usar)\s+(?:el\s+)?(?:ex\.message|ex\.tostring\(\))'
+        if ($unsafeInstruction) { $matched = $false }
+        if (-not $matched) {
+            $evidence = if ($unsafeInstruction) { 'Se encontro una instruccion afirmativa de devolver/publicar/exponer/usar ex.Message o ex.ToString hacia el consumidor.' } else { "Patrones de instruccion no acreditados: " + ($missingPatterns -join '; ') + '. Revisar el texto; no es una conclusion sobre runtime.' }
+            Add-PromptReviewFinding -Findings $result -Severity $rule.severity -Code $rule.code -Message "$($rule.id): instruccion verificable ausente o insuficiente." -Expected "$($rule.expected) Ver $reference." -Evidence $evidence
+        }
+    }
+    return @($result.ToArray())
+}
+
 function Test-PromptReview {
     param(
         [string]$PromptText
@@ -9406,6 +9478,7 @@ function Test-PromptReview {
     $findings = New-Object System.Collections.Generic.List[object]
     $text = [string]$PromptText
     $lower = $text.ToLowerInvariant()
+    $errorScope = Get-ApiErrorPromptScope -Text $text
 
     $requiredBlockerSections = @(
         @{ name = "ROL ESPERADO"; pattern = "(?i)\brol\s+esperado\b" },
@@ -9501,10 +9574,10 @@ function Test-PromptReview {
                 Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_BASE_ERROR_CONTRACT_REQUIRED" -Message "API debe exigir $required en errores/metadata." -Expected "AppResponses<T> con Code funcional, UserMessage y requestId." -Evidence $null
             }
         }
-        if ($text -notmatch "Sanitizacion") {
+        if (-not $errorScope.applies -and $text -notmatch "Sanitizacion") {
             Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_BASE_ERROR_SANITIZATION_REQUIRED" -Message "API debe exigir sanitizacion de errores tecnicos." -Expected "Sanitizacion de SQL, rutas, secretos, stack trace y ex.Message crudo." -Evidence $null
         }
-        if (-not (Test-PromptContainsAny -Text $lower -Patterns @("no\s+ex\.message\s+crudo", "no\s+exponer\s+ex\.message", "ex\.message\s+crudo\s+al\s+frontend", "no\s+mostrar\s+ex\.message"))) {
+        if (-not $errorScope.applies -and -not (Test-PromptContainsAny -Text $lower -Patterns @("no\s+ex\.message\s+crudo", "no\s+exponer\s+ex\.message", "ex\.message\s+crudo\s+al\s+frontend", "no\s+mostrar\s+ex\.message"))) {
             Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_RAW_EXCEPTION_FORBIDDEN_REQUIRED" -Message "API debe prohibir ex.Message crudo hacia frontend." -Expected "No ex.Message crudo hacia frontend; usar mensaje sanitizado y UserMessage." -Evidence $null
         }
         if (-not (Test-PromptContainsAny -Text $lower -Patterns @("no\s+sql", "no\s+acceso\s+directo\s+a\s+repositories|no\s+acceso\s+directo\s+a\s+repositorios", "delegar\s+a\s+service|delegar\s+a\s+use\s+case"))) {
@@ -9528,6 +9601,7 @@ function Test-PromptReview {
     $touchesCriticalApi = $touchesApi -and (Test-PromptContainsAny -Text $lower -Patterns @("api\s+critica|api\s+cr[ií]tica", "almacenamiento", "eliminar\s+documento", "workflow", "radicaci[oó]n|radicacion", "seguridad", "claims", "permisos"))
     if ($touchesCriticalApi) {
         foreach ($required in @("ErrorCatalog", "ErrorDescriptor", "ErrorResponseFactory", "Sanitizacion")) {
+            if ($required -eq 'Sanitizacion' -and $errorScope.applies) { continue }
             if ($text -notmatch [regex]::Escape($required)) {
                 Add-PromptReviewFinding -Findings $findings -Severity "BLOCKER" -Code "API_ERROR_PATTERN_REQUIRED" -Message "API critica debe exigir patron de errores: $required." -Expected "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion." -Evidence $null
             }
@@ -9594,6 +9668,7 @@ function Test-PromptReview {
         }
     }
 
+    foreach ($finding in @(Test-ApiErrorPromptRequirements -Scope $errorScope)) { [void]$findings.Add($finding) }
     if ($findings.Count -eq 0) {
         Add-PromptReviewFinding -Findings $findings -Severity "INFO" -Code "MANUAL_REVIEW_RECOMMENDED" -Message "Validacion automatica sin bloqueantes; revisar manualmente coherencia semantica antes de Jira." -Expected "Revision humana del prompt." -Evidence $null
     }

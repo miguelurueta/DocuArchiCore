@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-425",
     "changeName":  "scrum-425-regla-tranversal-error-controlado",
@@ -6,7 +6,7 @@
     "flowRunId":  "e9d5d294b1c64b12843eb5ae6bc09964",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-20T23:11:53.3915057Z",
-    "updatedAtUtc":  "2026-10-20T23:11:53.3915057Z",
+    "updatedAtUtc":  "2026-10-20T23:33:00.7935861Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -43,18 +43,18 @@
                       "name":  "DocuArchiCore",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "Tooling prompt-review, norma, instrucciones y pruebas locales",
                       "dependsOn":  [
 
                                     ],
                       "branch":  "scrum-425-regla-tranversal-error-controlado",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/712",
+                                 "number":  712,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -66,9 +66,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "implementation_local"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",

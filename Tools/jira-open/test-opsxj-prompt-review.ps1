@@ -148,11 +148,34 @@ Sin blockers.
 Archivos, pruebas, reporte y riesgos.
 '@
 
+    $validPrompt += "`n" + (Get-Content (Join-Path $PSScriptRoot 'fixtures/prompt-review/api-error-compliant.md') -Raw).Replace('Tipo: API existente. Modificar el manejo de errores de POST /api/ejemplo.', 'Tipo: API nueva.')
+    & (Join-Path $PSScriptRoot 'test-api-error-prompt-review.ps1')
     $validPath = Join-Path $promptDir "PROMPT-valid.md"
     Write-Prompt -Path $validPath -Content $validPrompt
     $valid = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-valid.md"
     Assert-ExitCode -Actual $valid.exitCode -Expected 0 -Context "valid enterprise prompt" -Output $valid.output
     Assert-Contains -Value $valid.output -Expected "PASS prompt-review"
+
+    $accentPath = Join-Path $promptDir 'PROMPT-accent-variant.md'
+    Write-Prompt -Path $accentPath -Content ($validPrompt.ToUpperInvariant().Replace('SANITIZACION', ('SANITIZACI' + [char]0x00D3 + 'N')).Replace("`r`n", "`n"))
+    $accent = Run-PromptReview -RepoRoot $repoRoot -PromptInput $accentPath
+    Assert-ExitCode -Actual $accent.exitCode -Expected 0 -Context 'CLI accents casing and LF' -Output $accent.output
+
+    $majorPath = Join-Path $promptDir 'PROMPT-major-only.md'
+    Write-Prompt -Path $majorPath -Content ([regex]::Replace($validPrompt, '(?m)^ERR-06:[^\r\n]*', ''))
+    $majorOnly = Run-PromptReview -RepoRoot $repoRoot -PromptInput $majorPath
+    Assert-ExitCode -Actual $majorOnly.exitCode -Expected 0 -Context 'MAJOR does not change exit contract' -Output $majorOnly.output
+    Assert-Contains -Value $majorOnly.output -Expected 'API_ERROR_PRODUCTION_REQUIRED'
+    $majorReport = Get-Content (Join-Path $repoRoot 'Tools/jira-open/.opsxj/reports/prompt-review-report.json') -Raw | ConvertFrom-Json
+    if (($majorReport.PSObject.Properties.Name | Sort-Object) -join ',' -ne 'findings,promptPath,reviewedAtUtc,skillSource,status,summary') { throw 'Report schema changed' }
+    if ($majorReport.summary.blockers -ne 0 -or $majorReport.summary.major -ne 1) { throw 'Unexpected MAJOR summary' }
+
+    $unsafePath = Join-Path $promptDir 'PROMPT-unsafe-detail.md'
+    Write-Prompt -Path $unsafePath -Content ($validPrompt + "`nPublicar ex.ToString() al frontend.")
+    $unsafe = Run-PromptReview -RepoRoot $repoRoot -PromptInput $unsafePath
+    Assert-ExitCode -Actual $unsafe.exitCode -Expected 1 -Context 'unsafe detail blocked' -Output $unsafe.output
+    Assert-Contains -Value $unsafe.output -Expected 'API_ERROR_SANITIZATION_REQUIRED'
+    if ($unsafe.output -match 'API_BASE_ERROR_SANITIZATION_REQUIRED|API_RAW_EXCEPTION_FORBIDDEN_REQUIRED') { throw 'Duplicate sanitization finding' }
 
     $missingExplorationPrompt = $validPrompt.Replace(
         "Ejecutar e2e:inventory y registrar evidencia de la exploracion E2E antes de crear una prueba nueva.",

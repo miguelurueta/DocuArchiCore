@@ -298,6 +298,8 @@ Exit code:
 
 ### 1. Estructura Enterprise Del Prompt
 
+Actualización SCRUM-425: los prompts de APIs nuevas o cambios explícitos al manejo de errores deben incorporar [la sección reutilizable](PLANTILLA-Contrato-Errores-Api.md) y aplicar [ERR-01 a ERR-08](../REGLA-DIAGNOSTICO-ERRORES-API.md). La aprobación del texto no certifica la implementación runtime; no se exige una migración general.
+
 Debe contener secciones equivalentes a:
 
 ```text

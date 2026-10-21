@@ -1,5 +1,7 @@
 # Reglas De Validacion
 
+Actualización SCRUM-425: consultar la [fuente normativa de diagnóstico API](../../REGLA-DIAGNOSTICO-ERRORES-API.md) y la [evidencia](../../../Opsxj/Core/SCRUM-425-regla-tranversal-error-controlado/05-Pruebas.md). Las reglas históricas siguientes se conservan salvo consolidación de sanitización cuando aplica ERR-04. PASS textual no certifica runtime.
+
 ## Estructura Enterprise
 
 Valida secciones obligatorias:

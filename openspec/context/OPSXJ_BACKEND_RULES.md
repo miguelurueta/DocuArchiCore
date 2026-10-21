@@ -2,6 +2,8 @@
 
 Use these rules for OpenSpec update requests created with `opsxj:new`.
 
+For new APIs or explicit error-contract/handling changes, apply [ERR-01 to ERR-08](../../Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md) and include its link in cross-repository handoffs. Existing equivalent error contracts require compatibility evidence, not a general migration. Text review does not certify runtime behavior.
+
 ## Repository Requirements
 
 - Use `DocuArchi.Api` structure as the baseline for new backend development.

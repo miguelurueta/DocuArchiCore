@@ -1,24 +1,18 @@
 ## Why
-
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+SCRUM-425 exige que los prompts de APIs nuevas o cambios al manejo de errores requieran diagnóstico seguro, preservación de causa y compatibilidad. El revisor anterior comprobaba principalmente nombres de campos.
 
 ## What Changes
-
-- Crear artefactos base del cambio a partir del issue SCRUM-425.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Fuente normativa ERR-01 a ERR-08 e instrucciones/plantilla del coordinador.
+- Detección acotada de alcance, normalización y hallazgos accionables.
+- Fixtures locales y documentación de límites, preservando reporte y exit codes.
 
 ## Capabilities
-
 ### New Capabilities
-- jira-scrum-425: Inicio de cambio OpenSpec originado en Jira issue SCRUM-425.
-
+- jira-scrum-425: Revisión textual de requisitos de diagnóstico API.
 ### Modified Capabilities
 - None.
 
 ## Impact
-
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-425
-- OpenSpec change path: openspec/changes/scrum-425-regla-tranversal-error-controlado/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+Solo DocuArchiCore: Tools/jira-open, instrucciones, Docs y OpenSpec. Sin cambios de APIs, DTOs, servicios, repositorios ni SQL. Referencias: openspec/context/OPSXJ_BACKEND_RULES.md y Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
+Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-425.
+Las pruebas son locales: sin Jira/GitHub, login ni E2E runtime.
