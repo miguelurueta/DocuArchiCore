@@ -14,7 +14,7 @@ Runner agregado: `npm.cmd --prefix Tools/e2e-agent run e2e:scrum422`. Su archivo
 
 Evidencia E2E: [live-e2e-radicado-2600576700077.json](evidencias/live-e2e-radicado-2600576700077.json). Se verificaron HTTP 401 sin autenticación, GET 200 con CloseRadication, cierre 200, replay 200 y nueva intención 409. Persistencia final: estado 2, una intención COMPLETED y una auditoría (AuditId 1); RequestId de auditoría coincide con la respuesta y los logs. La huella de las demás columnas permaneció idéntica. Se conservaron los registros y se detuvo la instancia local de prueba. Duración del test: 140.6 segundos. Esta corrida usa la API real en Development y MySQL configurado; las pruebas independientes anteriores acreditan HTTP de errores en Production. No se probó React ni se certifica MySQL 5.1.
 
-Pendientes: revisión ERR-01..08 completa, publicación, merge y archivo del SCRUM.
+Revisión ERR-01..08 aprobada y satélites publicados/mergeados con CI aprobado. Pendientes la integración final del coordinador y el archivo; ver 10-Integracion.md.
 
 ## Estado vigente: alineación real ejecutada
 
