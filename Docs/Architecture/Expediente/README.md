@@ -1,4 +1,4 @@
-# Prompts Enterprise Backend: Gestion Expediente
+﻿# Prompts Enterprise Backend: Gestion Expediente
 
 Ruta absoluta:
 
@@ -28,6 +28,7 @@ No desplegar el modulo completo de Gestion Expediente dentro de Radicacion. No c
 12. `PROMPT-13-BE-CORRECCION-INTEGRIDAD-EDICION-EXPEDIENTE.md`
 13. `PROMPT-14-BE-CORRECCION-DEFAULTS-DEPENDENCIAS-CREACION.md`
 14. `PROMPT-15-FE-CORRECCION-JERARQUIA-SELECCION-EXPEDIENTE.md`
+15. `PROMPT-16-BE-DIAGNOSTICO-ERRORES-CREAR-EXPEDIENTE.md`
 
 ## Orden De Implementacion
 
@@ -43,8 +44,9 @@ La secuencia se separa para individualizar pruebas y evitar PRs monoliticos:
 - `PROMPT-13`: cierra brechas residuales de integridad en edición.
 - `PROMPT-14`: corrige defaults y dependencias backend encontradas en la exploración de creación.
 - `PROMPT-15`: se ejecuta después de `PROMPT-14` y corrige la jerarquía de selección en frontend.
-
+- `PROMPT-16`: agrega diagnóstico técnico sanitizado al POST de creación mediante metadata, conservando los campos existentes y verificando compatibilidad frontend.
 - [PROMPT-17](PROMPT-17-BE-CORRECCION-LOOKUP-SUBSERIE-EXPEDIENTE.md): corrige el identificador SQL del lookup compartido de subserie en creación y edición, con validación contra esquema real y alcance separado de observabilidad.
+- [PROMPT-18](PROMPT-18-FE-CORRECCION-CREACION-EDICION-NOMBRE-Y-CAMPOS.md): conserva el diagnóstico React de creación y edición, campos omitidos, nombre y etiqueta del selector; incluye dependencias backend, decisiones pendientes y matriz de pruebas.
 
 ## Convenciones Obligatorias
 
