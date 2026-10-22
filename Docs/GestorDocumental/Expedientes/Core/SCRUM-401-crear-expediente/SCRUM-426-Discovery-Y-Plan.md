@@ -44,7 +44,7 @@ Esto sustenta una extensión aditiva; no acredita recorrido visual ejecutado ni 
 
 ## Arquitectura inicial
 
-Aplican ERR-01..08 a una API existente. Se conservarán interfaces, DI modular, DapperCrudEngine y QueryOptions; no hacen falta nuevas tablas, DTOs, endpoints ni registros de servicios. La ruta canónica de los archivos está definida en el [refinamiento](../../../../../openspec/changes/scrum-426-expediente-corregir-control-error/refinement.md).
+Aplican ERR-01..08 a una API existente. Se conservarán interfaces, DI modular, DapperCrudEngine y QueryOptions; no hacen falta nuevas tablas, DTOs, endpoints ni registros de servicios. La ruta canónica de los archivos está definida en el [refinamiento](../../../../../openspec/changes/archive/2026-10-22-scrum-426-expediente-corregir-control-error/refinement.md).
 
 La alternativa de copiar directamente la sanitización regex de almacenamiento se descarta por no garantizar la eliminación de datos documentales arbitrarios. Se propone una proyección de vocabulario controlado, conservando clasificación estructurada del proveedor y causas originales solo en memoria. Debe verificarse también lo que recibe ILogger: mantener la causa no autoriza registrar sus secretos.
 
