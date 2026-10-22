@@ -6,7 +6,7 @@
     "flowRunId":  "57564561195141e38388e3570786e17a",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-21T22:21:11.1328187Z",
-    "updatedAtUtc":  "2026-10-22T10:48:27.3114492Z",
+    "updatedAtUtc":  "2026-10-22T10:49:00.1463647Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -178,24 +178,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/320",
                                  "number":  320,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "39762804979",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "MiApp.Repository=b769be99ece7464ad0b4808617105a463889b847",
-                                         "lastCheckedAtUtc":  "2026-10-22T10:48:26.1906535Z",
+                                         "lastCheckedAtUtc":  "2026-10-22T10:48:57.5752461Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for required GitHub checks to complete."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "015df7be048e598e0bf64f0509079a31d17e7a00",
+                                    "mergedAtUtc":  "2026-10-22T10:49:00.1463647Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Repository",
