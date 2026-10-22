@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-429`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | contrato OpenAPI del GET, sin cambiar resolucion HTTP | done | https://github.com/miguelurueta/DocuArchi.Api/pull/248 | pending | merged |
-| DocuArchiCore | yes | implementation_required | coordinacion, pruebas reales y documentacion propia SCRUM-429 | done | https://github.com/miguelurueta/DocuArchiCore/pull/723 | pending | blocked |
+| DocuArchi.Api | yes | implementation_required | contrato OpenAPI del GET, sin cambiar resolucion HTTP | done | https://github.com/miguelurueta/DocuArchi.Api/pull/248 | done | archived |
+| DocuArchiCore | yes | implementation_required | coordinacion, pruebas reales y documentacion propia SCRUM-429 | done | https://github.com/miguelurueta/DocuArchiCore/pull/723 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | sin modelo de tabla, abstraccion o frontend nuevo en este FIX | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | sin modelo de tabla, abstraccion o frontend nuevo en este FIX | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | DTO existente de 31 propiedades; contrato verificado sin diff ni PR vacio | n/a | n/a | n/a | tracked |
-| MiApp.Services | yes | implementation_required | fachada de codec compatible y diagnostico seguro del GET | done | https://github.com/miguelurueta/MiApp.Services/pull/321 | pending | merged |
-| MiApp.Repository | yes | implementation_required | proyeccion completa, causa y utilidades puras compartidas de lectura | done | https://github.com/miguelurueta/MiApp.Repository/pull/210 | pending | merged |
+| MiApp.DTOs | yes | traceability_only | DTO existente de 31 propiedades; contrato verificado sin diff ni PR vacio | n/a | n/a | done | archived |
+| MiApp.Services | yes | implementation_required | fachada de codec compatible y diagnostico seguro del GET | done | https://github.com/miguelurueta/MiApp.Services/pull/321 | done | archived |
+| MiApp.Repository | yes | implementation_required | proyeccion completa, causa y utilidades puras compartidas de lectura | done | https://github.com/miguelurueta/MiApp.Repository/pull/210 | done | archived |
 | MiApp.Models | no | no_code_change | sin modelo de tabla, abstraccion o frontend nuevo en este FIX | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
@@ -44,6 +44,6 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | 8cfe902254a8242d11966d5be8b9ee995d4274ea | n/a | merged | MERGED_BASELINE |
-| MiApp.Repository | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | b769be99ece7464ad0b4808617105a463889b847 | n/a | merged | MERGED_BASELINE |
-| MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | 015df7be048e598e0bf64f0509079a31d17e7a00 | n/a | merged | MERGED_BASELINE |
+| DocuArchi.Api | yes | implementation_required | https://github.com/miguelurueta/DocuArchi.Api.git | 8cfe902254a8242d11966d5be8b9ee995d4274ea | n/a | done | archived |
+| MiApp.Repository | yes | implementation_required | https://github.com/miguelurueta/MiApp.Repository.git | b769be99ece7464ad0b4808617105a463889b847 | n/a | done | archived |
+| MiApp.Services | yes | implementation_required | https://github.com/miguelurueta/MiApp.Services.git | 015df7be048e598e0bf64f0509079a31d17e7a00 | n/a | done | archived |

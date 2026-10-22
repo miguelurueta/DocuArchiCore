@@ -1,6 +1,6 @@
 # Riesgos y operación
 
-SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación local verificada; publicación y despliegue no acreditados por estas pruebas.
+SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación integrada en main con CI verificado; despliegue no certificado. El archivo y Jira siguen el flujo nativo.
 
 | Riesgo | Tratamiento / comprobación |
 |---|---|

@@ -1,6 +1,6 @@
 # Contrato HTTP
 
-SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación local verificada; publicación y despliegue no acreditados por estas pruebas.
+SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación integrada en main con CI verificado; despliegue no certificado. El archivo y Jira siguen el flujo nativo.
 
 `GET /api/gestion-expedientes/{idExpediente:int}` requiere JWT mediante `[Authorize]`. Usa claim `defaulalias` para la conexión y TraceIdentifier para correlación. No se agrega permiso por área/propietario. Response conserva `success`, `message`, `data`, `meta`, `errors`; DTO y casing no cambian.
 

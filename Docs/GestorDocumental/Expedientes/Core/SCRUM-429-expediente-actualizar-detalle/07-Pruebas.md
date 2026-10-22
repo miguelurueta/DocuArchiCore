@@ -1,6 +1,6 @@
 # Pruebas ejecutadas
 
-SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación local verificada; publicación y despliegue no acreditados por estas pruebas.
+SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación integrada en main con CI verificado; despliegue no certificado. El archivo y Jira siguen el flujo nativo.
 
 Fecha: 2026-10-22 UTC. .NET SDK 10.0.302, Node 24, Docker/MySQL 5.7. Se usó un workspace aislado de siete clones para preservar cambios concurrentes. El HEAD inicial Core fue 95d8839a; las pruebas incluyen cambios locales no publicados. Los SHA funcionales revisados se ligarán al architecture-review antes del merge.
 
