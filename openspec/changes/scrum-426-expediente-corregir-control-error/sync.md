@@ -12,7 +12,7 @@ Use this template at the start of each Jira ticket (`SCRUM-426`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | alcance de implementacion revisado SCRUM-426 | done | https://github.com/miguelurueta/DocuArchi.Api/pull/247 | pending | blocked |
+| DocuArchi.Api | yes | implementation_required | alcance de implementacion revisado SCRUM-426 | done | https://github.com/miguelurueta/DocuArchi.Api/pull/247 | pending | ci_pending |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/718 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
