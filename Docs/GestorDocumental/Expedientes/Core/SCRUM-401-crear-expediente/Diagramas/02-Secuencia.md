@@ -109,3 +109,26 @@ CODE-REF: DocuArchi.Api.Controllers.GestorDocumental.Expedientes.GestionExpedien
 CODE-REF: MiApp.Services.Service.GestorDocumental.Expedientes.ICrearExpedienteUseCase.ExecuteAsync(MiApp.DTOs.DTOs.GestorDocumental.Expedientes.CrearExpedienteRequestDto,System.String,System.String,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.GestorDocumental.Expedientes.CrearExpedienteResponseDto>>
 
 CODE-REF: MiApp.Repository.Repositorio.GestorDocumental.Expedientes.IExpedienteWriteRepository.CreateAsync(MiApp.Repository.Repositorio.GestorDocumental.Expedientes.ExpedienteWriteCommand,System.String,System.Func<MiApp.Repository.Repositorio.GestorDocumental.Expedientes.ExpedienteWriteResult,System.Threading.CancellationToken,System.Threading.Tasks.Task<System.String>>,System.Func<System.String,System.Threading.CancellationToken,System.Threading.Tasks.Task>,System.Threading.CancellationToken) : System.Threading.Tasks.Task<MiApp.Repository.Repositorio.GestorDocumental.Expedientes.ExpedienteWriteResult>
+
+## SCRUM-426 — diagnóstico seguro
+
+```mermaid
+sequenceDiagram
+  participant C as Cliente
+  participant U as CrearExpedienteUseCase
+  participant R as ExpedienteWriteRepository
+  participant F as ErrorResponseFactory
+  participant L as Logger
+  C->>U: POST autorizado
+  U->>R: CreateAsync
+  R->>R: Capturar operación y causa principal
+  opt Fallo con recursos adquiridos
+    R->>R: Intentar rollback, compensación y liberación
+    Note over R: Conservar fallos secundarios; commit puede ser incierto
+  end
+  R-->>U: ExpedienteWriteException interna
+  U->>U: Proyectar contexto seguro
+  U->>L: Campos seguros y RequestId, sin Exception
+  U->>F: Build con diagnóstico opcional
+  F-->>C: Código público estable, UserMessage y Metadata
+```

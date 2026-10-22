@@ -141,7 +141,7 @@ public sealed class ExpedienteSubserieLookupMySqlTests
         transactional.VerifyNoOtherCalls();
     }
 
-    private sealed class TestConnectionFactory(string connectionString) : IDbConnectionFactory
+    internal sealed class TestConnectionFactory(string connectionString) : IDbConnectionFactory
     {
         public IDbConnection GetOpenConnection(string? dbAlias = null)
         {

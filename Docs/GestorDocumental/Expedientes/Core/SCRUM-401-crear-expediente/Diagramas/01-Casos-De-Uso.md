@@ -31,3 +31,14 @@ Execute --> Validate
 Execute --> Persist
 @enduml
 ```
+
+## SCRUM-426 — diagnóstico seguro
+
+```mermaid
+flowchart LR
+  Cliente --> POST[Crear expediente]
+  POST --> Contexto[Capturar operación y preservar causa]
+  Contexto --> Seguro[Proyectar diagnóstico seguro]
+  Seguro --> HTTP[AppResponses con UserMessage y Metadata]
+  Seguro --> Log[Evento correlacionado por RequestId]
+```

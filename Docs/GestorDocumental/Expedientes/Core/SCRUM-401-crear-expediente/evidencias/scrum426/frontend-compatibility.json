@@ -1,0 +1,56 @@
+{
+  "issueKey": "SCRUM-426",
+  "command": "node .tmp/scrum426-frontend-compatibility.cjs",
+  "executedAtUtc": "2026-10-21T23:30:27.525Z",
+  "status": "passed",
+  "method": "Compile actual unchanged TypeScript modules in memory with installed esbuild; invoke exported consumer functions on actual captured HTTP responses",
+  "sources": [
+    {
+      "file": "D:\\imagenesda\\React\\DocuArchiCore.react\\src\\shared\\api\\appResponseError.ts",
+      "sha256": "93c384be9638ee329dc1d1b478016e6d45cf862f81195c97e3864d46b2e71c8c"
+    },
+    {
+      "file": "D:\\imagenesda\\React\\DocuArchiCore.react\\src\\modules\\gestionExpedientes\\utils\\gestionExpedientesError.ts",
+      "sha256": "4d7bc5daa3384b4f317860765d1b31b767490ce364941782c21a390b9c567663"
+    }
+  ],
+  "cases": [
+    {
+      "source": "http-known.json",
+      "outcome": "passed",
+      "messagePreserved": true,
+      "codePreserved": true,
+      "requestIdPreserved": true,
+      "metadataAccepted": true
+    },
+    {
+      "source": "http-unknown.json",
+      "outcome": "passed",
+      "messagePreserved": true,
+      "codePreserved": true,
+      "requestIdPreserved": true,
+      "metadataAccepted": true
+    },
+    {
+      "source": "http-cleanup.json",
+      "outcome": "passed",
+      "messagePreserved": true,
+      "codePreserved": true,
+      "requestIdPreserved": true,
+      "metadataAccepted": true
+    },
+    {
+      "source": "mysql57-lookup.json",
+      "outcome": "passed",
+      "messagePreserved": true,
+      "codePreserved": true,
+      "requestIdPreserved": true,
+      "metadataAccepted": true
+    }
+  ],
+  "limits": [
+    "No React source changes",
+    "No browser/visual form execution",
+    "Does not fix existing name-length policy mismatch"
+  ]
+}

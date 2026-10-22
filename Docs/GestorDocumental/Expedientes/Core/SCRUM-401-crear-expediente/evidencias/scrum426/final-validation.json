@@ -1,0 +1,63 @@
+{
+  "issueKey": "SCRUM-426",
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --no-restore",
+    "status": "passed",
+    "errors": 0,
+    "warnings": 298,
+    "logSha256": "90ca062962ad633ded0b7953403a898d6677a642148594b0dabbd90de0c297e8"
+  },
+  "api": {
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -ValidateOnly -NoBrowser",
+    "status": "PASS",
+    "workspaceMode": "FULL",
+    "swaggerValidated": true,
+    "keepRunning": false,
+    "durationMs": 93489,
+    "doctorExitCode": 0,
+    "limitations": "doctor envía exit 0 con WARN internos preexistentes; health separado no ejecutado"
+  },
+  "satelliteHeads": {
+    "MiApp.Repository": "b2716156286a9ec2d9854366831fafa72f48ea8f",
+    "MiApp.Services": "8c1b534356bd69df7cade655926163bcd9772907",
+    "DocuArchi.Api": "93fc7db04bcc006901d90afa4d07471b54a2d46d"
+  },
+  "sources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "16d28b2c724ed674ba128ba3fd7871a6b41df6a05952e9f6fb8030acc19a7338"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteRepository.cs",
+      "sha256": "7a22aad74d4fab2bc49bf137f1f2ea4aae16f76f69e68fa2c412b56f2ba40392"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteException.cs",
+      "sha256": "5d4f91fa6b8513812046c376e490c2b3d738015363f2a6aa6a2e64b458390749"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/InstrumentosArchivisticos/InstrumentoArchivisticoRetencionRepository.cs",
+      "sha256": "e4ba703cb44a1319db3350d4ae18faa9ffe84f86103e7e54f1fa201a59fbcf3a"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteUseCase.cs",
+      "sha256": "e0113c031ed60b4a2fea82ee06a049fbd7e6ae9ebf9cbc92a7124bd24d5e23b6"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteErrors.cs",
+      "sha256": "fafeea9532b79af372c14c48905fcfff9670d3b49ead8d497894777be0fe0ac9"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteDiagnostic.cs",
+      "sha256": "481ecac0268ec39bc87510498677b29caba38e62645b0e3c9dc35f9668592fe2"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/GestorDocumental/Expedientes/GestionExpedientesCreateModelController.cs",
+      "sha256": "a69aadbd8c971e584bfd49439bd9fe0a6d4e0dbd88c91295b290679a075a4bd2"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/InstrumentosArchivisticos/InstrumentoArchivisticoRetencionService.cs",
+      "sha256": "0b75a2c059145f9e17e8948a55c50ecd848057d1cb42ea53b2af4cc36fc1a67b"
+    }
+  ]
+}

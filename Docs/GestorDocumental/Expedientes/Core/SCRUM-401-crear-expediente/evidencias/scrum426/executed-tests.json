@@ -1,0 +1,978 @@
+{
+  "issueKey": "SCRUM-426",
+  "runs": [
+    {
+      "trx": ".tmp/scrum426-results/scrum426-focused.trx",
+      "sha256": "6a6a6a6b5b6e4ac0056b70b76b8468b0354ba5126bca2623f25a1bbd4c409349",
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnostic|FullyQualifiedName~CrearExpedienteTests|FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~ExpedienteEditPreservationTests|FullyQualifiedName~ExpedienteEditCycleContextTests|FullyQualifiedName~StorageErrorCatalogTests|FullyQualifiedName~ExpedienteSubserieLookupMySqlTests|FullyQualifiedName~CloseRadicationHttpTests\" --logger \"trx;LogFileName=scrum426-focused.trx\" --results-directory .tmp/scrum426-results",
+      "counters": {
+        "total": "122",
+        "executed": "122",
+        "passed": "110",
+        "failed": "12",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "note": "12 fallos del helper de constructor MySqlException, corregidos en ejecución focal posterior; el resto pasó"
+    },
+    {
+      "trx": ".tmp/scrum426-results/scrum426-diagnostic-unit.trx",
+      "sha256": "45897f472e1748192018aeb8f0274056ac4cb028d7045ea14549a57553f3b644",
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnosticTests\" --logger \"trx;LogFileName=scrum426-diagnostic-unit.trx\" --results-directory .tmp/scrum426-results",
+      "counters": {
+        "total": "54",
+        "executed": "54",
+        "passed": "54",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "note": "Constructor corregido y fronteras añadidas"
+    },
+    {
+      "trx": ".tmp/scrum426-results/scrum426-xml-guards.trx",
+      "sha256": "87c55bc2742c3e61362f8ed50e0653344e19e728b33aec5d80d26231a38bf284",
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Xml_KnownGuardsDoNotOverwriteExistingIndex|FullyQualifiedName~Diagnostic_KnownXmlGuardCodeSurvivesSerialization\" --logger \"trx;LogFileName=scrum426-xml-guards.trx\" --results-directory .tmp/scrum426-results",
+      "counters": {
+        "total": "5",
+        "executed": "5",
+        "passed": "5",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "note": "Guardas XML añadidas"
+    },
+    {
+      "trx": ".tmp/scrum426-results/scrum426-retention-docs.trx",
+      "sha256": "2c21f475d7f44e149a8be78e968bf41de3d2232268a5aa671ac8a1c3d44125a1",
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~Scrum401DocumentationContractTests\" --logger \"trx;LogFileName=scrum426-retention-docs.trx\" --results-directory .tmp/scrum426-results",
+      "counters": {
+        "total": "15",
+        "executed": "15",
+        "passed": "15",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "note": "Regresión de logger compartido y firmas"
+    },
+    {
+      "trx": ".tmp/scrum426-results/scrum426-final-docs-stack.trx",
+      "sha256": "4e7d8a0a8ee6820dba43875ca34a6dee9cc65538ebd8de09530719658c42f40c",
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Create_PrincipalAndRollbackAndDisposeFail|FullyQualifiedName~Scrum401DocumentationContractTests\" --logger \"trx;LogFileName=scrum426-final-docs-stack.trx\" --results-directory .tmp/scrum426-results",
+      "counters": {
+        "total": "4",
+        "executed": "4",
+        "passed": "3",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "note": "Un fallo documental: regla histórica prohibía Mermaid; preservación de stack pasó"
+    },
+    {
+      "trx": ".tmp/scrum426-results/scrum426-final-docs-stack-fixed.trx",
+      "sha256": "9d90ce953ae4874ae7ed2f0f7f1651796ec0143ba6622ecb8b7e2957df436c85",
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Create_PrincipalAndRollbackAndDisposeFail|FullyQualifiedName~Scrum401DocumentationContractTests\" --logger \"trx;LogFileName=scrum426-final-docs-stack-fixed.trx\" --results-directory .tmp/scrum426-results",
+      "counters": {
+        "total": "4",
+        "executed": "4",
+        "passed": "4",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "note": "Regla adaptada al Mermaid requerido sin retirar checks de firmas; cuatro pasaron"
+    }
+  ],
+  "aggregation": "Resultado más reciente por nombre completo de caso; sin sumar repeticiones. Histórico de fallos conservado. Parámetros hostiles no se copian a este resumen.",
+  "uniqueCases": 137,
+  "passed": 137,
+  "failed": 0,
+  "notExecuted": 0,
+  "cases": [
+    {
+      "caseHash": "224fde30401e7e4a522be9eb8d0a4b87029f12122724d73999633f166dc43ac7",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "09f7899b8bdd3f55b1571214a4a8244ede386263af15f405f954808636a39bc3",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Service_FechaInvalida_Retorna400SinRepositorio",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "b3a30f87ea7ab14c9d9b66260e8ab4ed9d7f79852fd618bcbcc64dc7bde22078",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "988779841162134b71a408969c309602c7b27b549caddb121f89e939ee03fec3",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_StatusMatrixPreservesPublicContract",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "ffe0a7e0d7c15f5209b8a00bb3236d1d677faf4ee560f61559730772b7016495",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.NombreExplicitoInvalido_NoCargaNiEscribe",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "1b0ec9836e94b39769d2c4d10142750a10bf306c41d76ebde6ef205e17c8e6ad",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_reserva_con_for_update_persiste_log_xml_y_commit",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "af1043a3df7e6ca3423d700c500ff8989863151d2e63e73e872381b520f5cff7",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "a2a401dd7b6fea978dd3084c634e7ba72dfc0b8b3d1310f507fcbeb4386859d1",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteSubserieLookupMySqlTests.Create_PersisteDescripciones_Duplicados_Fallback_YEditRenombra",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "afd105ac76b3140b116b8d32ee77b4858be3ef1b254ae0b9a588b913b51c2474",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "c6c0fe648b470d1d32e9aa6120e419e6e056dc402df7459bb7fb17437877d369",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteSubserieLookupMySqlTests.Lookup_ResuelveNombreFisico_ConservaFiltros_YPermiteNull",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "266cf9c492d4d90cb75c85c2c94dc82005643403f0d56cb8de094159571bd2c0",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "e3355022b2d93c27933129a49d749538d22d31c21114d1db0688ac7c3ba102d4",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "35e942b412d5b0b88d9fa29fcd5b21e7183cf850cfa48cc616684c9f84e4ae9f",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "8a10bb75e12a08fd43eedce41826084080bb722b673eeef47bedd82ad41e4d49",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "8fedad9b4b83ed80162a6238107448c58f120489ad923744177d7a6670d5d4d5",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "38f68ddf520ef34f51d75ad1921387a3fe5c86fe9520263d3f470dd9dae9e04d",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "4b56da6022fc4355b85bd640c2357ca18d7b4b1ff1c9f438c9c9b0588a31d112",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_PrincipalAndRollbackAndDisposeFail",
+      "outcome": "Passed",
+      "run": "scrum426-final-docs-stack-fixed.trx"
+    },
+    {
+      "caseHash": "55cbeec63816e671e68b500d7412c2cc5ee12cdae93fc3450760ff00f1cfdc4a",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteEditCycleContextTests.GetAsync_CicloPersistidoIncompatible_RetornaReferenciaInvalida",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "db56c356d71e4215b0f99eeea4486528f03175af13cea9a19293fc165a73bc7a",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_StatusMatrixPreservesPublicContract",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "90f0950bafa60bd53207b4337e16cc18df169f5ef4be04fd2105fefc4fca3caa",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Rules_Tvd_CalculaSoloCentralDesdeFechaBase",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "ad74fbb0229d13da1543cb5a4df0759cc622e8500ce6e5566b6141603e0c77a4",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_con_reservas_sucesivas_genera_codigos_distintos",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "a00fad26e856be6aed076ec899b9a2405ad43b6de0379a3d44fe5247deb75abb",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_separa_nombre_tema_asunto_y_solo_genera_si_falta_nombre",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "15451228acd5bcb81b09e7462eccab998bc905bc3e8f2ba2e629c31c0e0365fa",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_separa_nombre_tema_asunto_y_solo_genera_si_falta_nombre",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "21a1ace33825301035f0b680f9216d5a32ea9269146af80a34f0c45af97b3f16",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteEditCycleContextTests.GetAsync_InstrumentoPersistidoFueraDeCatalogo_RetornaErrorSanitizado",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "70fb9e0eb9159e270244111475ae8a0f1037e40a3c4d8f9e3c30db3d39885354",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "3767648636a464af682ed179ef1c6f9af69a783eb67c6e0566127e0d3b0762a0",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "294b70a547dbc32d627545d89c4fa797421fe520ee74fce8b567cf15180f4eb4",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "6498084dbd3c150ebf5a39fd6cfcb57917f17b1030f6c4efd192b8caaed39775",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "ea6625dba370df353067bf29463d3fb2cafd36a04f95832a5e48c5dbb95ffaf2",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "7b26ef8a2ba4a77adb4807aed94ee7c82a0273dfc20d4ecd914a1b20f25978f1",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "4f15f22b7d384df5f7d24c2986a035e3b6308da8bb0f31230abf246a00bab84a",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "f68707549e61f3e798f1b030e67b88db8656831b838ddfc0b5db711756c703d3",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "bc35978ec469b396b1411f144fe1597430f691b1ef4c55607a37625df21bdeb1",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_nombre_largo_se_rechaza_antes_de_abrir_conexion",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "107e3b448394c7cdcdc47bc1174f96810a70428346a7bd4c38cf13f080468b28",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.Omitidos_PreservanValoresIncluidosEspaciosHistoricos",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "b24e90abe2715518b91997a0925fda4891d2ffdf81045b8f88541e4d3ae293e2",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Controller_PropagaContextoBackendSinValidarPermisoManager",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "b4e445a3cf18e2d547f504a76a9c176a3145fac7358a3e1e29d3010fb476d61c",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "04b1adaa9561d90fa941dd057fdfe1c5e401ccd1dd10640d7f2decf0981f6c92",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "c4d67805e0be9ff1821642fb7a51ddb73844bfd3c2aae41d5bdabb400dc4be3d",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "cd08bbe78596c48eb763dc6af7f9d49c0196620c974f64a1d3aeea79f9e70b41",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "b3cf712621343059b5ba47995c732fbb1a26d7c63c920a14035e48555d78476e",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_StatusMatrixPreservesPublicContract",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "4d6b8f81b1de51c7e19f88710397ef506bf1514c8bbcf5ce9e8fd5e75ff0cf49",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_separa_nombre_tema_asunto_y_solo_genera_si_falta_nombre",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "6bc6211055fa4af7f14e84daae147c5283812c241a04576c25c358f129e0f235",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldHaveUniqueCodesAndCompleteDescriptors",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "9d738b1558db7953b85df371e29529436929c9dd099c9c92f9cc1dd7d1023cb2",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "4a48188ea97613abe1b283b8f3b14dbfe84939ab8bf926333f2a66c648b725d7",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_DisposeAfterCommitDoesNotReturnSuccess",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "ed3e308e104dbc23ddaecfc42fa65e65239c883c452387926b537c5161c7c980",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "24326d1b8d9db11fc775c3a574ed867e5a29ce5502f9801f5747c730ebd4479f",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "519adf32e9834f8ccef6e9ad49fbdb3c25bd7d3488c01ff7a8e3c7b909d826ed",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "079a2dccba6218e937219c7abf51d2342694422f2665f20019d8c000a90cff66",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "aab8da189841ff28f435146fa94b426e4959eeecd46ded6fb5832505643ce188",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_StatusMatrixPreservesPublicContract",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "6591bca2ff5d1a156705c4922ee331480802be79bfd467fdcb493b4b964c3c71",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Lookup_ResultFailure_ThrownFailure_EmptySuccess",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "4ffcf065bb6e772c6bb8f08b87f901976e1384d41f1836384df6ef539fc1cec8",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_StatusMatrixPreservesPublicContract",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "aa1e44cb922ae52db413d348ef8dff85cc0117ae35212baaf46b852bf5ab6a6b",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_si_falla_xml_hace_rollback_y_no_compensa_ruta_inexistente",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "86fc453969ba7ddb499631934850bd1ba6441da70093aa211c5f60c1a9ad9ed5",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_KnownUnknownFailedResultAndCleanup",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "3c498a34d0f45ad12a749d18de600fd286db624b4d842905c331b5568e87ebe0",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_separa_nombre_tema_asunto_y_solo_genera_si_falta_nombre",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "c95ee424fba96531201de1f912b4d1a5985d0d7c01dd9d8ec058a2ede89d8242",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "2ffb0bbf1b042d5a345624b22c1b001e797ff2804e361d6a309cda23198cdffb",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_StatusMatrixPreservesPublicContract",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "4cc3622c461fbf837c4b268bf15fbf418016f7d0fbd227b5ae74b5bea5d4dce8",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "0465880a2db4da193ce0f344726953343d0266151928acaeb0a494502147ba96",
+      "method": "TramiteDiasVencimiento.Tests.CloseRadicationHttpTests.ProductionHttp_UsesPublicContract_RejectsMalformedBody_AndCorrelatesSanitizedErrors",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "e7640cfdc51b7ab4993329ba6b4bd35a60f89a84033978c2d328bda76d7a24bf",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_si_falla_despues_de_xml_compensa_y_hace_rollback",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "a9fffe1ef677ef4f159bf6ac176d425c06984186eb314a7ed06e7891076bfa61",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "e956cc818fe784abe4cf31b9a3cef459c913969732513379f450d5b7083fce87",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "ded3d26ebdf38d3ed379d30aa20c9d98ff3803cb50a0d9e8dd5510d8a5c9cdaf",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "8a5b442bbc0cf2cb751f5b830652a8144268ee21d56549bb5fa29679d25cc60d",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "1f6ca8677226b05520344b107ede9cf3d80e9f586f13379cc0d970e65d61abf2",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.XmlInitializer_crea_formato_legacy_y_compensacion_lo_elimina",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "3964f028598f37836bd675c804ac3f1fe378dee1ca95e4d380e488b4d65e60a9",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.NullExplicito_LimpiaOpcionales_YNombreInformadoRenombra",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "6321a2338f7f67a71082f746ac6a9a2f0bffd464d1d3f2f32bbcfcfaa71593e4",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteEditCycleContextTests.GetAsync_ConservaCicloCuatroDistintoDelTipoInstrumento",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "78ea8ec92a915d15cb5d65c1547bc5fad1c52adec5bb6336e1f14ec63d7bacf7",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Lookup_ResultFailure_ThrownFailure_EmptySuccess",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "748f5d1fc76dd8d19881db99c207362378b675eea43900db46a98318220551d5",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "ffa96a543152e05f26f37d509f434ce5a34cb4700efdad050f168b433a44fb8f",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_CommitAndCompensationFail",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "30b16cb104a21e432a87d750d29d14132bcb1f15c74d707bae5a02d1b20d18c0",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "688f18a5cb24157361cbc61729b61700159f9e1c998116f37d01c06ae7d68855",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.NombreExplicitoInvalido_NoCargaNiEscribe",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "ad9d89ce3c0b0bec32912a5aed6d1f6fafc22a8e5e3ac0d889877d31fa15d3c6",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "53b20ccee95f5b58729a5b1f915e75b254a33ab04b72fa04ce76e7b3acfaccfc",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "c441bb4618463e6c85ba37e46aa9a016951d1d85ed5b1c22856ad72f439b396b",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Factory_OptionalDiagnosticIsAdditive",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "2cc8f89873668d2aa6e5f59110abb306e87c879f062c904253dcc950615ebfc6",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_StatusMatrixPreservesPublicContract",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "e5d3307fb9dd7b1c7072b8afdb6223d039665c0ab856e6c05aa49a32f79e153c",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "00907e15b7372a24701fd57bbc262daff5c002d82d0b3c2f017b223f320b7097",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "4af2c611b3ec72a35057624fe71d02abd231492af953c266f6ec00b9001a05e7",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OpenConnectionFails",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "2e71e583b6456ad8017e5effc6eae15445f879bc66452aa295e6dab92cfb855c",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.ExecuteAsync_sin_permiso_retorna_forbidden_y_no_escribe",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "9f5ef1608f242b1f3990020149089f5199ae559be3b124f67da2e3303df3ebe7",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.ResponseFactory_ShouldBuildSafeAppResponses",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "cf58b984a581a2306b202fb01b3b9512832b0e47ed2897f2a17fd3ff64da5fb9",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Rules_SinTiempoObligatorio_RetornaWarningSinInventarFechas",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "e0ed3ae31d298b76237e25641d26b1f0081b92dd3623fc0570c963f82ca35409",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Xml_WriteAndTemporaryCleanupFail",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "65d0eef1a7cf4c170a218e6079a797519275f27216d2e83b43e8796a7f91c243",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Service_InstrumentoFueraDelScope_Retorna404AntesDeConsultarRetencion",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "63c92d8b1d938312b21e82b7aa5b199b7e018597237cac6ae8a9a2dab7d2c147",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "ea01e510be94a2f673291fc756b37dea4a8c9f7aa5021b5dbca7531ff7b42a29",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "10ab3f6124493bbab88df100e87111b2a86708ab6088ae44e018ef5c19e44b4c",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_StatusMatrixPreservesPublicContract",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "1df4d7689f2eccdd48f76aca3a2a05de0e97022869eb1500451c7fe99856bb70",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "2c59440f99643b513c85e6a17c3ed9b462082433172776e4354855a9bd0e2da6",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Dependency_injection_registra_frontera_completa_de_creacion",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "fef146520331cfadcca13d9eb5acab6f50d91977d59320e64137306e1acc72f1",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.FechaFinalConservada_IncompatibleConNuevaInicial_NoEscribe",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "d2303c61eed582d6e854b0a2b185dad15bcdaeac2c50c91068a95429442c02ed",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.DependencyInjection_RegistraRetencionYCorrelacionComoScoped",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "8ab380f45ca48696be381b7b7478fd1ffc2a005072eff0df3c4b5e4620fc4cb3",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_BeginTransactionFails",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "c942c9ed41b45660e121014155d054b707140e5d73bf9bc2a30b7af11e04d2ad",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "c19c332cffcea1702309c52d634232f49c75349a631fba1fb5b7057fb60221ba",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UnknownContextDoesNotInventDetails",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "06ef9018b20c40f9926ca507bda65d7103e0a188f757b1c6d9033ba58d771da0",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "151c07749c51234779896f7d44269d2d1091ed6b9f5534964a9ebb2730835725",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_KnownUnknownFailedResultAndCleanup",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "a16b09b14883f70dbb8798a47a43fbfb60d413b41029a688ebee24ff82d43852",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "ed68c4e7524d21340ac7c54b9a9f41a59f285674ebea9163f27205cfca248b12",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Correlation_UsaHeaderSeguroYLoReplicaEnRespuesta",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "539a949edbf67ac2d10e600d69896a1f23279ed616f446575d3ad1e71340775f",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Lookup_ResultFailure_ThrownFailure_EmptySuccess",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "b9e2adcb9903d061641f1f92e4bc5001490e394f9b2ebdb2ae5a72230f307608",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Controller_create_delega_contexto_y_retorna_201",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "1cf3f427c80df8c804971fb11aa388239af3399877803bf0d773a9ad71234197",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Service_ErrorRepositorio_Retorna500Sanitizado",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "367852f3f28cbe48ee46946b46c2f510fed7eaf6f2f597829fe1a85dbf9d5277",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_KnownUnknownFailedResultAndCleanup",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "f9d30a5155f300e2d8cbfd601d216368a7c358ba312417ae35cb0dd2d756aa54",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "ab75bcdd431625f2be22b3694792ea36c21239fdff26f0e5d326c51b2bb93988",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "f4e264df7f5447893e16f8a9d413fd5dcd7adafb45883e6a1d8ed872f545d402",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_StatusMatrixPreservesPublicContract",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "24f23765dbb77d17e5fdcadaa08fd10c79d8965fdb2fdaa1b97ce67585c1a37c",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "1f94908e8bf2fc1b6f502109cb8f16414f7ce8d3b95aab5918b71cac372c6bdf",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "a6b361a7081b1a04ef40468c6c546c27cc78a429a78c441e81a0bc3c4c2119b7",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "80ced2b0c918c7092fdad357450167be7d565d1da57dcc4b5063089ce9666e1c",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "c2841cb469791e6ee67cc49c79410065527456946a74db13c9d3fd35149eb71f",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Rules_Trd_CalculaGestionYCentralEnSecuenciaLegacy",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "00a77f4d1f5024be7bd2d4eca5b9fb6ae59900d31d9db04109d99fac84805161",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Retention_FailedResultRetainsCause",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "a4782b5338de73cf52cb9fb30917b68c8333261ad8cfe4b3144d145953531aeb",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Request_no_expone_campos_de_autoridad_o_identidad_generada",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "70e7b979ef65cf95467f5568c1bb1f918591c16979b2bed6434c6dad32701e12",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_KnownUnknownFailedResultAndCleanup",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "2f29d16fbd9d3cfe8ab2780aa66ac71b7b641e737c6441b1c9082c217fba77f2",
+      "method": "TramiteDiasVencimiento.Tests.StorageErrorCatalogTests.Catalog_ShouldResolveMandatoryCode",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "c23fa8925242e6dd1775727d184bea49abd10162feb5b22c29566fe4fa20db03",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticMySqlTests.RealMysql57_CausePropagationAndAtomicRollbackThroughProductionHttp",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "4c3041f8e0006e80079499428545f37cd87369a787ee827b38587a2e98d97286",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Error_factory_conserva_codigo_request_id_y_mensaje_sanitizado_de_catalogo",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "60bbc70e4a0e659b81bf8e7cf4a1ae318663fc4a674fb3868a1df20195dcf9fe",
+      "method": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.NombreExplicitoInvalido_NoCargaNiEscribe",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "170de5d62844f2196a48e67a7db7ee57885ecede918f678edd80e77bd2371231",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Controller_create_mapea_referencia_incompatible_a_422",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "439b222f933eaf02d6f1a71208ab2fb9cdad2f4b7d98da53b5c24bde7f968675",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "cc390ba91442519f370539d0e870ae5ae0d74db75b49a26a9ce7a1d4ee2d8772",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Repository_Serie_UsaAliasYFiltrosParametrizadosDeInstrumento",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "bfcb4624b7ab73e99b9ba5ee749e224dbafac4b1554bbeec391991d93a26c06a",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticHttpTests.Http_KnownUnknownFailedResultAndCleanup",
+      "outcome": "Passed",
+      "run": "scrum426-focused.trx"
+    },
+    {
+      "caseHash": "583e434ec549559be9863b1c6edd65368fd0bc899af111332bd0ac2c67960093",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Service_Subserie_ValidaPrimeroQueSeriePertenezcaAlInstrumento",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "d74d4b0f4751761842d325add6759be354fca7c99d185bccba849f1bef7c8918",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "aa035bc8093cd6e187d63855f21e0f5fb1241781e457af0042e08f099e12ee19",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "e97c931a069e7fa4b85805cc0910378b26d95c871d82ba8af5a675696d0f0cfd",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "9f2ecfb8de5fa96769f17b854b7d1acc75374b60df971cca6a24cee527598eb6",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "a613f0bf4aea49a73c0169ef5dcf10f77b7affd0a8df718e27c8719494149c93",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "0be271a3d90567e760cf6761be9465a6f5b2318c8e3e62464d87e302f81288da",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "af92704c6894d5c57ff22c94ffc5d6e8508e43c7640150416135d982a50aee76",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary",
+      "outcome": "Passed",
+      "run": "scrum426-diagnostic-unit.trx"
+    },
+    {
+      "caseHash": "ace1b906d2b2907bc8ca570d1fc337bff5837fcafbdb055c93b797e4d1a98669",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_KnownXmlGuardCodeSurvivesSerialization",
+      "outcome": "Passed",
+      "run": "scrum426-xml-guards.trx"
+    },
+    {
+      "caseHash": "51480a495ea00b9d5377dfd4cebda23b072329007ff25ac3ea0500825e0f3e8b",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Xml_KnownGuardsDoNotOverwriteExistingIndex",
+      "outcome": "Passed",
+      "run": "scrum426-xml-guards.trx"
+    },
+    {
+      "caseHash": "e54a7630ede5f05120c732094a32a3a94a469b37940d11d65674f107de9dc03e",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_KnownXmlGuardCodeSurvivesSerialization",
+      "outcome": "Passed",
+      "run": "scrum426-xml-guards.trx"
+    },
+    {
+      "caseHash": "9d8e26dbb4ebbe63554cc052136feded42507992faa6fc571c27a84baefd5914",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Xml_KnownGuardsDoNotOverwriteExistingIndex",
+      "outcome": "Passed",
+      "run": "scrum426-xml-guards.trx"
+    },
+    {
+      "caseHash": "8dca30c905aac64c93898d055a4d2a726c424e8f1eb13c80e39e4b85055f381f",
+      "method": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_KnownXmlGuardCodeSurvivesSerialization",
+      "outcome": "Passed",
+      "run": "scrum426-xml-guards.trx"
+    },
+    {
+      "caseHash": "b17cda834661a3690dacb321831ad2f6ac90817ecde4b5e89db35fd815684640",
+      "method": "TramiteDiasVencimiento.Tests.Scrum401DocumentationContractTests.Contract_inventory_is_explicit_not_discovered_from_disk",
+      "outcome": "Passed",
+      "run": "scrum426-final-docs-stack-fixed.trx"
+    },
+    {
+      "caseHash": "2e3b606c04b6644c49cd883a28f2ff246d90e88c4d8052be8019008cdd15451c",
+      "method": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Service_PreservedRepositoryCauseDoesNotLeakToLoggerOrChangeResponse",
+      "outcome": "Passed",
+      "run": "scrum426-retention-docs.trx"
+    },
+    {
+      "caseHash": "e11a7841411a8ccc06e3d49ae7009dc63576a36237fdd53a052efbdc052f6a5b",
+      "method": "TramiteDiasVencimiento.Tests.Scrum401DocumentationContractTests.Diagram_references_resolve_exact_compiled_owners_overloads_and_properties",
+      "outcome": "Passed",
+      "run": "scrum426-final-docs-stack-fixed.trx"
+    },
+    {
+      "caseHash": "8f347b3ec968153754c82307197a975f5cad6f075f04b28469e526375488ee68",
+      "method": "TramiteDiasVencimiento.Tests.Scrum401DocumentationContractTests.Required_diagrams_exist_and_supported_syntax_is_balanced",
+      "outcome": "Passed",
+      "run": "scrum426-final-docs-stack-fixed.trx"
+    }
+  ]
+}

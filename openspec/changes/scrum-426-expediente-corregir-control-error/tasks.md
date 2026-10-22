@@ -1,56 +1,131 @@
-## 1. Discovery
+# SCRUM-426 — tareas ejecutables del diseño
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-426 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+Plan canónico de ejecución. Sustituye las 33 tareas iniciales; `tasks-proposed.md` conserva un borrador anterior y no dirige la implementación. El código adelantado es un candidato local que debe revisarse, no evidencia de tareas completadas. Las casillas completadas se sustentan en las evidencias ejecutadas y el informe SCRUM-426. S/M indican complejidad relativa, no duración.
 
-## 2. Validacion Arquitectonica Inicial
+## Rutas y convenciones
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+| Alias | Ruta exacta desde DocuArchiCore |
+|---|---|
+| `OS` | `openspec/changes/scrum-426-expediente-corregir-control-error/` |
+| `R-Exp` | `../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/` |
+| `R-Dapper` | `../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs` |
+| `R-Ret` | `../MiApp.Repository/Repositorio/GestorDocumental/InstrumentosArchivisticos/InstrumentoArchivisticoRetencionRepository.cs` |
+| `S-Exp` | `../MiApp.Services/Service/GestorDocumental/Expedientes/` |
+| `API` | `../DocuArchi.Api/Controllers/GestorDocumental/Expedientes/GestionExpedientesCreateModelController.cs` |
+| `T` | `tests/TramiteDiasVencimiento.Tests/` |
+| `DOC` | `Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/` |
+| `EVID` | `DOC/evidencias/scrum426/` |
+| `FE` | `D:/imagenesda/React/DocuArchiCore.react/src/` — solo lectura |
 
-## 3. Especificacion
+Los nombres nuevos de casos de prueba especifican el resultado que deberá implementarse; no afirman que existan ni que hayan pasado. Reutilizar `CrearExpedienteTests` y la infraestructura antes de agregar clases. Si conviene separarlas por responsabilidad, los destinos previstos son `T/CrearExpedienteDiagnosticTests.cs`, `T/CrearExpedienteDiagnosticHttpTests.cs` y `T/CrearExpedienteDiagnosticMySqlTests.cs`; no crear runners o fixtures paralelos cuando baste extender los existentes.
 
-- [ ] 3.1 Completar specs/jira-scrum-426/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+Orden: cerrar 1.5 y 1.6 antes de retomar código; ejecutar 2 → 3 → 4, verificar la frontera HTTP en 5 y la persistencia real en 6. La preparación ya ejecutada no sustituye la validación final de 7. No marcar una prueba ejecutada por existir un mock, un skip, un build o este plan.
 
-## 4. Implementacion Por Repo
+## 1. Preparación y revisión del alcance
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+- [x] 1.1 [S] Registrar la reconstrucción ya ejecutada sobre el árbol local. Área/archivos: `EVID/workspace-reconstruction.json`. Origen: D-07, RQ-08. Verificación: el reconstructionRunId del JSON identifica el resultado real FULL, build PASS, Swagger PASS, 0 errores, WARN y SyncMode none; el informe declara que el árbol contiene código no aprobado.
+- [x] 1.2 [S] Documentar dónde se pierde la causa en el código base. Área/archivos: `DOC/SCRUM-426-Discovery-Y-Plan.md`, tabla Hallazgos del código base. Origen: D-02, RQ-02. Verificación: identifica `OneAsync`, `CreateAsync`, `GetAllAsync`, `GetAllBeginTransAsync`, `EnsureSuccess` y el catch del caso de uso; registra los cuatro HEAD inspeccionados y separa el diff local.
+- [x] 1.3 [S] Registrar cómo muestra errores el consumidor React existente. Área/archivos: `DOC/SCRUM-426-Discovery-Y-Plan.md`, sección Compatibilidad frontend; `FE/shared/api/appResponseError.ts::getUserVisibleAppResponseMessage`. Origen: D-08, RQ-07. Verificación: evidencia estática de prioridad UserMessage y lectura de RequestId; no declara recorrido visual ni ejecución de React.
+- [x] 1.4 [S] Conservar el inventario y los runners reutilizables. Área/archivos: `EVID/e2e-inventory.json`. Origen: D-07, RQ-08. Verificación: comando ejecutado, 483 hallazgos/21 live y selección explícita de SCRUM-401, SCRUM-402 y SCRUM-427; el resultado no se etiqueta E2E ejecutado.
+- [x] 1.5 [M] Reconciliar el alcance planificado con la matriz y el estado persistido. Área/archivos: `OS/sync.md`, `OS/orchestration-state.json` y PR Plan en `OS/design.md`. Origen: D-07, RQ-07. Verificación: Repository → Services → API → Core, final #718/full_reconstruct; los tres satélites con diff quedan coherentes en ambos artefactos; DTOs/Models sin implementación; dependencias se resuelven con la lógica nativa sin inventar SHA ni marcar PRs inexistentes.
+- [x] 1.6 [M] Revisar el diff adelantado contra cada decisión antes de continuarlo. Área/archivos: diff de `R-Exp/ExpedienteWriteRepository.cs`, `R-Exp/ExpedienteWriteException.cs`, `R-Dapper`, `R-Ret`, `S-Exp/CrearExpedienteUseCase.cs`, `S-Exp/CrearExpedienteErrors.cs`, `S-Exp/CrearExpedienteDiagnostic.cs` y `API`; informe `DOC/SCRUM-426-Discovery-Y-Plan.md`. Origen: D-01, D-02, D-03, D-04, D-05, D-06, D-07, D-08, RQ-01, RQ-02, RQ-03, RQ-04, RQ-05, RQ-06, RQ-07, RQ-08. Verificación: matriz por archivo con decisión aceptada/corrección pendiente; resuelve ubicación de clasificación de proveedor, preservación de stack y limpieza/disposición; ninguna regla de negocio, firma pública o SQL cambia sin justificación explícita.
 
-## 5. Documentacion Tecnica
+## 2. Conservación de causa en persistencia
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 2.1 [M] Definir el contexto interno de fallo sin introducir un contrato HTTP nuevo. Área/archivos: `R-Exp/ExpedienteWriteException.cs`. Origen: D-02, D-03, RQ-02, RQ-03. Verificación: caso `Context_PreservesPrincipalAndSecondaryCauses` comprueba Operation/TechnicalCode/Stage, referencia original en InnerException y causas secundarias separadas; el objeto no se agrega a data, errors ni Metadata.
+- [x] 2.2 [S] Conservar la excepción de una lectura no transaccional fallida. Área/archivos: `R-Dapper::GetAllAsync<T>`. Origen: D-02, RQ-02. Verificación: el caso MySQL real 6.1 demuestra que Success=false conserva internamente MySqlException.Number=1054; no cambia ErrorCode/Message/ErrorMessage/Data públicos ni hace público QueryResult.Cause.
+- [x] 2.3 [S] Conservar la excepción de una lectura transaccional fallida. Área/archivos: `R-Dapper::GetAllBeginTransAsync<T>`. Origen: D-02, RQ-02. Verificación: el caso `SequenceRead_RealProviderFailurePreservesCause` conserva Number/cadena dentro de la misma conexión y transacción; el motor no hace commit/rollback por cuenta del repositorio.
+- [x] 2.4 [M] Propagar los tres resultados posibles del lookup sin mezclarlos. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::OneAsync<T>`. Origen: D-02, RQ-02. Verificación: teoría `Lookup_ResultFailure_ThrownFailure_EmptySuccess` exige lookup/resolve-lookup/EXPEDIENTE_LOOKUP_FAILED en los dos fallos, preserva Cause o ErrorMessage disponible sin imprimirlo y retorna null solo para Success=true sin filas.
+- [x] 2.5 [M] Preservar el resultado que provoca el fallo de retención. Área/archivos: `R-Ret::EnsureSuccess` y sus tres llamadas. Origen: D-02, RQ-02. Verificación: caso `Retention_FailedResultRetainsCause` inspecciona la causa anidada; `InstrumentoArchivisticoRetencionTests.Service_ErrorRepositorio_Retorna500Sanitizado` conserva código/status público y no expone el detalle interno.
 
-## 6. Pruebas
+## 3. Operaciones transaccionales y limpieza
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
+- [x] 3.1 [M] Capturar el fallo al abrir conexión antes de disponer de transacción. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::CreateAsync`, llamada `GetOpenConnectionAsync`. Origen: D-03, RQ-03. Verificación: `Create_OpenConnectionFails` exige transaction/open-connection/EXPEDIENTE_CONNECTION_FAILED, conserva la excepción original y comprueba cero llamadas a BeginTransaction, Dapper y XML.
+- [x] 3.2 [M] Capturar el fallo de inicio sin intentar revertir una transacción inexistente. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::CreateAsync`, llamada `BeginTransaction`. Origen: D-03, RQ-03. Verificación: `Create_BeginTransactionFails` exige begin-transaction/EXPEDIENTE_TRANSACTION_BEGIN_FAILED, conexión liberada y ausencia de escrituras, XML y rollback.
+- [x] 3.3 [M] Contextualizar la lectura/bloqueo fallido o vacío del consecutivo. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::CreateAsync`, `sequenceResult`. Origen: D-03, RQ-03. Verificación: `Create_SequenceUnavailable` cubre Success=false y Data vacía con read-sequence/EXPEDIENTE_SEQUENCE_UNAVAILABLE; mantiene ForUpdate y comprueba rollback sin insert.
+- [x] 3.4 [M] Contextualizar el fallo de inserción sin consumir definitivamente el consecutivo. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::CreateAsync`, `InsertLongBeginTransV2Async`. Origen: D-03, RQ-03. Verificación: `Create_InsertFailsOrReturnsNoIdentity` cubre resultado fallido/identidad no positiva con insert-expediente/EXPEDIENTE_INSERT_FAILED; no llama actualización, auditoría ni XML y conserva la causa.
+- [x] 3.5 [M] Contextualizar una actualización de consecutivo no confirmada. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::CreateAsync`, `UpdateExactBeginTransV2Async`. Origen: D-03, RQ-03. Verificación: `Create_SequenceUpdateFails` cubre Success=false y Data=false con update-sequence/EXPEDIENTE_SEQUENCE_UPDATE_FAILED; mantiene filtro sobre valor anterior y no llama auditoría/XML/commit.
+- [x] 3.6 [M] Contextualizar la auditoría fallida antes de escribir XML. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::CreateAsync`, `InsertExactBeginTransV2Async` para `ra_log_expediente`. Origen: D-03, RQ-03. Verificación: `Create_AuditFailsOrWritesNoRows` exige insert-audit/EXPEDIENTE_LOG_FAILED, rollback intentado y cero inicializaciones XML; 6.3 demuestra el rollback real.
+- [x] 3.7 [M] Distinguir los fallos conocidos del índice XML. Área/archivos: `S-Exp/CrearExpedienteUseCase.cs::ExpedienteIndiceXmlInitializer.InitializeAsync`. Origen: D-03, RQ-03. Verificación: teoría `Xml_KnownFailuresKeepDistinctCodes` conserva initialize-xml con BASE_PATH_NOT_FOUND, PATH_INVALID y ALREADY_EXISTS; I/O desconocido usa EXPEDIENTE_XML_FAILED sin revelar rutas; no sobrescribe un XML existente.
+- [x] 3.8 [M] Conservar el fallo de commit como resultado incierto. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::CreateAsync`, `transaction.Commit`. Origen: D-03, RQ-03. Verificación: `Create_CommitFails` exige commit/EXPEDIENTE_COMMIT_FAILED y causa original; el detalle no afirma reversión ni éxito y la regresión comprueba que se intenta compensar el XML ya creado.
+- [x] 3.9 [M] Registrar un rollback fallido como causa secundaria. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::CreateAsync`, catch transaccional. Origen: D-03, RQ-03. Verificación: `Create_PrincipalAndRollbackFail` fuerza auditoría y luego Rollback a fallar; la causa principal sigue siendo auditoría y RollbackFailure referencia la segunda excepción, sin declarar rollback exitoso.
+- [x] 3.10 [M] Registrar compensación fallida sin sustituir el commit fallido. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::CreateAsync`, callback `compensateXml`. Origen: D-03, RQ-03. Verificación: `Create_CommitAndCompensationFail` mantiene commit como principal, conserva CompensationFailure y ejecuta compensación con CancellationToken.None solo cuando initializeXml entregó una ruta.
+- [x] 3.11 [M] Preservar el fallo principal si no se puede eliminar el XML temporal. Área/archivos: `S-Exp/CrearExpedienteUseCase.cs::ExpedienteIndiceXmlInitializer.InitializeAsync`, catch de limpieza temporal. Origen: D-03, RQ-03. Verificación: `Xml_WriteAndTemporaryCleanupFail` conserva el fallo de escritura y la excepción de limpieza por separado; la prueba usa recursos temporales aislados o una frontera reutilizable, sin cambiar permisos productivos.
+- [x] 3.12 [M] Impedir que Dispose o el relanzamiento destruyan el diagnóstico original. Área/archivos: `R-Exp/ExpedienteWriteRepository.cs::CreateAsync`, finally y rethrow. Origen: D-02, D-03, RQ-02, RQ-03. Verificación: `Create_PrincipalAndDisposeFail` conserva la causa y su stack, registra el fallo secundario de liberación y libera la conexión aun si falla Dispose de transacción; no añade claves HTTP sin diseño ni devuelve éxito ante un fallo de liberación.
 
-## 7. Revision Arquitectonica Antes De Publish
+## 4. Proyección segura y caso de uso
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 4.1 [M] Proyectar cada código de operación a un diagnóstico controlado. Área/archivos: `S-Exp/CrearExpedienteDiagnostic.cs`, catálogo interno. Origen: D-04, RQ-04. Verificación: teoría `Diagnostic_MapsOperationCodes` recorre los códigos de 2.4 y 3.1–3.8 y comprueba Stage/Operation/TechnicalCode correctos, detalle comprensible distinto del código público y longitud <=300.
+- [x] 4.2 [M] Distinguir causas MySQL mediante campos estructurados. Área/archivos: límite de clasificación revisado en 1.6 y `S-Exp/CrearExpedienteDiagnostic.cs::From`. Origen: D-02, D-04, RQ-02, RQ-04. Verificación: `Diagnostic_UsesProviderNumberNotMessage` cubre 1054, 1146, 1044/1045/1142/1143, 1062, 1451/1452, 1406 y 1205/1213; cambia el texto de excepción manteniendo Number y obtiene el mismo diagnóstico; no infiere Number desde texto.
+- [x] 4.3 [M] Definir fallback sin fabricar etapa, operación ni causa. Área/archivos: `S-Exp/CrearExpedienteDiagnostic.cs::From/ToMetadata`. Origen: D-01, D-04, RQ-01, RQ-04. Verificación: `Diagnostic_UnknownContextDoesNotInventDetails` cubre excepción desconocida, mensaje vacío/largo y contexto no reconocido; conserva la etapa real disponible, omite operación desconocida y no la convierte arbitrariamente en transaction/insert.
+- [x] 4.4 [M] Añadir diagnóstico opcional a la fábrica sin cambiar llamadas existentes. Área/archivos: `S-Exp/CrearExpedienteErrors.cs::CrearExpedienteErrorResponseFactory.Build`. Origen: D-01, RQ-01. Verificación: `Factory_OptionalDiagnosticIsAdditive` compara respuesta sin contexto con la base, conserva message/Code/UserMessage/Field/Status/RequestId y añade únicamente meta.Metadata para Infrastructure; no modifica mensajes de validación ni el catálogo de almacenamiento.
+- [x] 4.5 [M] Transportar la etapa y operación desde la llamada que puede fallar. Área/archivos: `S-Exp/CrearExpedienteUseCase.cs::ExecuteAsync`. Origen: D-01, D-02, RQ-01, RQ-02. Verificación: `UseCase_ReportsActualBoundary` inyecta fallo en identidad, scope, instrumento, retención, cálculo, lookup y CreateAsync; exige authorize/resolve-identity, scope/resolve-scope, retention/read-instrument, retention/read-retention, retention/calculate-retention, lookup/resolve-lookup y el contexto preciso del repositorio respectivamente.
+- [x] 4.6 [M] Emitir el evento técnico con valores seguros y correlacionados. Área/archivos: `S-Exp/CrearExpedienteUseCase.cs`, ILogger. Origen: D-05, RQ-05. Verificación: `Logging_UsesSafeStructuredContext` captura propiedades de estado y argumento Exception; contiene RequestId, Stage, Operation, TechnicalCode, ErrorCode, MetaStatus y DurationMs >=0, UsuarioId solo si fue resuelto, y no recibe la excepción cruda ni secretos; los flags de rollback/compensación reflejan 3.9/3.10.
+- [x] 4.7 [M] Restringir el catch de autorización a la frontera real de permisos. Área/archivos: `S-Exp/CrearExpedienteUseCase.cs::ExecuteAsync`, catch UnauthorizedAccessException. Origen: D-06, RQ-06. Verificación: `UseCase_ScopeDeniedVsXmlDenied` comprueba EXPEDIENTE_SCOPE_FORBIDDEN para scope y EXPEDIENTE_CREATE_FAILED para XML, conservando el usuario resuelto sin incluir su identidad en Metadata; 5.2 confirma 403/500 reales.
 
-## 8. Publicacion
+## 5. Contrato HTTP y consumidor
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 5.1 [M] Preparar el host HTTP de diagnóstico con la configuración de serialización real. Área/archivos: `T/CrearExpedienteDiagnosticHttpTests.cs`, reutilizando `T/CloseRadicationHttpTests.cs` y DI existente de expedientes. Origen: D-07, RQ-07, RQ-08. Verificación: Kestrel escucha loopback, Environment=Production, sin proveedor Console/stdout, autenticación de prueba explícita y ruta canónica POST; toda respuesta atraviesa MVC y no una llamada directa al controller.
+- [x] 5.2 [M] Congelar los códigos HTTP públicos de creación mediante una matriz parametrizada. Área/archivos: `T/CrearExpedienteDiagnosticHttpTests.cs`, `API::Create`. Origen: D-01, D-06, RQ-01, RQ-06. Verificación: `Http_StatusMatrixPreservesPublicContract` cubre 201 creado, 400 request inválido, 401 no autenticado, 403 sin permiso/scope, 404 instrumento ausente, 422 referencia/clasificación/retención y 500 técnico; XML access denied es 500 con initialize-xml, mientras scope denied permanece 403.
+- [x] 5.3 [M] Verificar Metadata a través del caso de uso real y los puntos de fallo del repositorio. Área/archivos: `T/CrearExpedienteDiagnosticHttpTests.cs`, factory/caso de uso reales. Origen: D-01, D-02, D-04, RQ-01, RQ-02, RQ-04, RQ-08. Verificación: `Http_KnownUnknownAndFailedResult` cubre excepción conocida, desconocida y QueryResult.Success=false, conserva casing y EXPEDIENTE_CREATE_FAILED en message/errors.Code, agrega Metadata útil y mantiene UserMessage; declara qué persistencia está doblada.
+- [x] 5.4 [M] Correlacionar el fallo principal y la limpieza fallida entre HTTP y log. Área/archivos: `T/CrearExpedienteDiagnosticHttpTests.cs`, captura estructurada de ILogger. Origen: D-03, D-05, RQ-03, RQ-05. Verificación: `Http_CleanupFailureKeepsPrincipalCorrelation` compara meta.RequestId/Stage/Operation/TechnicalCode con el evento capturado, conserva commit o auditoría como principal y exige flags secundarios verdaderos solo cuando fallan; excepción y texto sensible ausentes en ambos destinos.
+- [x] 5.5 [M] Publicar y comprobar la descripción OpenAPI del POST existente. Área/archivos: `API::Create` y prueba de Swagger generado. Origen: D-07, RQ-07. Verificación: `OpenApi_CreateDescribesAdditiveDiagnostics` lee `/swagger/v1/swagger.json` de la API correspondiente y encuentra ejemplos request/201/500, Metadata y explicación 403 scope frente a 500 filesystem; no aparece un endpoint alternativo de diagnóstico.
+- [x] 5.6 [M] Comprobar el normalizador React existente con una respuesta aditiva real. Área/archivos: `FE/shared/api/appResponseError.ts`, `FE/modules/gestionExpedientes/utils/gestionExpedientesError.ts`; evidencia `EVID/frontend-compatibility.json`, sin editar React. Origen: D-08, RQ-07. Verificación: ejecutar el código del normalizador contra el JSON capturado en 5.3 produce el mismo UserMessage/código/RequestId que al retirar Metadata y no muestra TechnicalDetail; identificar si otra validación del cliente rechaza campos adicionales y declarar pendiente el recorrido visual si no se ejecuta.
+
+## 6. MySQL real y recorrido persistido
+
+- [x] 6.1 [M] Extender el lookup MySQL existente para observar un error 1054 real hasta HTTP. Área/archivos: `T/ExpedienteSubserieLookupMySqlTests.cs::Lookup_ResuelveNombreFisico_ConservaFiltros_YPermiteNull`, `T/Database/ExpedienteSubserieLookup/schema.sql` y host 5.1. Origen: D-02, D-07, RQ-02, RQ-08. Verificación: fixture aislado induce columna no disponible sin cambiar el SQL productivo, real Dapper→repositorio→use case→HTTP conserva Number internamente y publica lookup/resolve-lookup con detalle controlado; la causa no se simula con un mock.
+- [x] 6.2 [M] Verificar atomicidad ante un INSERT rechazado por MySQL. Área/archivos: `T/CrearExpedienteDiagnosticMySqlTests.cs`, reutilizando fábrica/esquema `T/Database/ExpedienteSubserieLookup/write-schema.sql`. Origen: D-03, D-07, RQ-03, RQ-08. Verificación: restricción del fixture rechaza el insert, HTTP muestra insert-expediente y consultas SQL antes/después confirman consecutivo sin consumo y cero expediente/auditoría nuevos; XML no fue invocado.
+- [x] 6.3 [M] Verificar rollback real cuando falla auditoría después de insertar expediente. Área/archivos: `T/CrearExpedienteDiagnosticMySqlTests.cs`, esquema de escritura existente y tabla de log aislada. Origen: D-03, RQ-03, RQ-08. Verificación: el proveedor rechaza `ra_log_expediente`, HTTP identifica insert-audit y SQL confirma expediente/consecutivo/log revertidos; la alteración de fixture nunca se aplica a una base de usuario.
+- [x] 6.4 [M] Verificar rollback real cuando falla inicialización XML. Área/archivos: `T/CrearExpedienteDiagnosticMySqlTests.cs`, directorio temporal propio e inicializador existente. Origen: D-03, D-06, RQ-03, RQ-06, RQ-08. Verificación: fallo controlado en XML después de auditoría produce initialize-xml, ausencia de persistencia parcial por SQL y ausencia de XML final huérfano atribuible al intento; no se cambia ACL de una carpeta productiva.
+- [x] 6.5 [M] Ejecutar la regresión MySQL de registro y edición ya existente. Área/archivos: `T/ExpedienteSubserieLookupMySqlTests.cs::Create_PersisteDescripciones_Duplicados_Fallback_YEditRenombra` y `Lookup_ResuelveNombreFisico_ConservaFiltros_YPermiteNull`. Origen: D-02, D-07, RQ-02, RQ-07, RQ-08. Verificación: nombres repetidos, fallback vacío/espacios, límite 70, descripciones, consecutivo, XML, log y edición conservan sus aserciones originales; registrar imagen MySQL ejecutada (suite actual 8.0), y ejecutar/registrar 5.7 del diseño o declarar esa versión pendiente sin confundirlas.
+- [x] 6.6 [M] Reutilizar el runner live del ciclo de expedientes con fixture autorizado. Área/archivos: `Tools/e2e-agent/test/scrum427ExpedienteLifecycle.live.e2e.test.js`, runner SCRUM-401 y sus scripts de arranque existentes. Origen: D-07, RQ-08. Verificación: ejecutar registro→consulta→edición→consulta contra API y SQL reales, registrar IDs propios/requestIds/resultados en evidencia sanitizada; no vale skip ni solo HTTP con dobles. Si falta ambiente/cuenta/fixture, conservar esta tarea pendiente y registrar el bloqueo sin reutilizar IDs históricos ni provocar fallos destructivos.
+
+## 7. Regresión y comprobaciones finales
+
+- [x] 7.1 [M] Ejecutar la matriz de sanitización de entradas hostiles. Área/archivos: `T/CrearExpedienteDiagnosticTests.cs`. Origen: D-04, RQ-04. Verificación: `Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog` usa secretos, connection strings, tokens/cookies, SQL, trazas, datos personales/documentales y rutas Windows/UNC/Unix, también después del carácter 300; ni JSON ni evento capturado contienen los marcadores y todo detalle público mide <=300 tras proyección.
+- [x] 7.2 [M] Adaptar las aserciones de excepción interna preservando las de comportamiento. Área/archivos: `T/CrearExpedienteTests.cs::Repository_create_si_falla_xml_hace_rollback_y_no_compensa_ruta_inexistente` y `Repository_create_si_falla_despues_de_xml_compensa_y_hace_rollback`. Origen: D-02, D-03, RQ-02, RQ-03. Verificación: si la excepción contextual cambia el tipo externo, comprobar InnerException original además de rollback/compensación; no reemplazar aserciones por un simple ThrowsAny ni reducir la prueba a que hay un error.
+- [x] 7.3 [M] Ejecutar las suites focales que comparten lookup, retención y edición. Área/archivos: `T/CrearExpedienteTests.cs`, `InstrumentoArchivisticoRetencionTests.cs`, `ExpedienteEditPreservationTests.cs`, `ExpedienteEditCycleContextTests.cs`, `StorageErrorCatalogTests.cs`. Origen: D-02, D-07, RQ-02, RQ-07, RQ-08. Verificación: registrar comando filtrado, total/pass/fail/skip y TRX final; edición/retención/almacenamiento conservan códigos, validaciones y contratos, sin modificar el alcance funcional.
+- [x] 7.4 [M] Recompilar y validar Swagger después de la última edición funcional. Área/archivos: `DocuArchiCore.sln`, proyectos afectados, `opsxj:api:run -ValidateOnly -NoBrowser`. Origen: D-07, RQ-07, RQ-08. Verificación: build/API PASS ligados a HEAD y hashes del árbol final; no reutilizar la reconstrucción inicial como evidencia del código que cambió después ni sobrescribir evidencia de otro SCRUM.
+
+## 8. Documentación existente del componente
+
+- [x] 8.1 [S] Describir el problema y el alcance final sin atribuir causa al incidente histórico. Área/archivos: `DOC/01-Resumen.md`, informe SCRUM-426 y `Docs/Architecture/Expediente/Exploracion/DIAGNOSTICO-EXPEDIENTE-CREATE-FAILED.md`. Origen: D-01, D-08, RQ-01, RQ-08. Verificación: distingue mejora de observabilidad, fallo SQL de SCRUM-427 y reproducción remota no acreditada; ningún texto afirma resuelto IIS por tener Metadata.
+- [x] 8.2 [M] Documentar funciones y propagación realmente implementadas. Área/archivos: `DOC/03-Cambios-Tecnicos.md`, `DOC/04-Funciones.md`. Origen: D-02, D-03, D-04, D-05, RQ-02, RQ-03, RQ-04, RQ-05. Verificación: parámetros, retornos, contexto opcional, códigos por operación, limpieza secundaria y regla de logging coinciden con firmas y código final, sin prometer detalles que se perdieron en origen.
+- [x] 8.3 [S] Documentar el contrato aditivo y el cambio semántico filesystem 500. Área/archivos: `DOC/05-Contratos-Api.md`. Origen: D-01, D-06, RQ-01, RQ-06. Verificación: incluye ejemplo real sanitizado de 5.3, casing exacto, UserMessage, RequestId y tabla HTTP 201/400/401/403/404/422/500; distingue código público del técnico y no cambia el significado de message.
+- [x] 8.4 [S] Documentar el comportamiento verificado del consumidor. Área/archivos: `DOC/06-Documento-Tecnico-Frontend.md`. Origen: D-08, RQ-07. Verificación: archivos y resultado de 5.6, UserMessage para presentación, Metadata visible en Network, sin prometer console.error automático ni declarar probado un navegador que no se ejecutó.
+- [x] 8.5 [M] Incorporar evidencia y límites en pruebas/observabilidad/riesgos. Área/archivos: `DOC/07-Pruebas.md`, `DOC/08-Observabilidad.md`, `DOC/09-Riesgos-Y-Compatibilidad.md`, `EVID`. Origen: D-03, D-05, D-07, D-08, RQ-03, RQ-05, RQ-08. Verificación: cada comando se liga a resultado y tipo de entorno real; muestra correlación segura, rollback/commit incierto y pendientes; conserva resultados históricos identificados como tales.
+- [x] 8.6 [M] Actualizar los diagramas existentes del flujo afectado. Área/archivos: `DOC/Diagramas`, casos de uso, secuencia, estados y clases existentes. Origen: D-01, D-02, D-03, D-05, RQ-01, RQ-02, RQ-03, RQ-05. Verificación: Mermaid representa captura→preservación→proyección segura→HTTP/log y ruta de limpieza sin convertir la DB y XML en una transacción distribuida; no crea una arquitectura paralela.
+
+## 9. Revisión y gates de publicación
+
+- [x] 9.1 [M] Cerrar la revisión arquitectónica contra el código y pruebas finales. Área/archivos: `OS/architecture-review.json.apiErrorReview`. Origen: D-01, D-02, D-03, D-04, D-05, D-06, D-07, D-08, RQ-01, RQ-02, RQ-03, RQ-04, RQ-05, RQ-06, RQ-07, RQ-08. Verificación: existing_api_errors y exactamente ERR-01..08 con explicación, code/test/result existentes, SHA256 finales y testCommand/testOutcome realmente ejecutados; se inspecciona el argumento Exception del logger y no hay hallazgos bloqueantes; un skip de una comprobación requerida no se declara passed.
+- [x] 9.2 [S] Confirmar la revisión OpenSpec y la consistencia de publicación. Área/archivos: `OS/proposal.md`, `design.md`, `specs/jira-scrum-426/spec.md`, `tasks.md`, `sync.md`, `orchestration-state.json`. Origen: D-07, RQ-07, RQ-08. Verificación: `openspec.cmd validate scrum-426-expediente-corregir-control-error --strict` pasa y status no tiene bloqueos de planificación; confirmar OPSXJ_OPENSPEC_REVIEW_CONFIRMED solo tras revisión real, sin forzar tareas incompletas.
+- [ ] 9.3 [M] Publicar los PRs reales en la secuencia del diseño. Área/archivos: `opsxj:orchestrate:publish`, PRs Repository/Services/API y coordinador #718. Origen: D-07, RQ-08. Verificación: publicar únicamente con gates satisfechos, diffs del ticket y dependencias/SHA verificadas; si se necesita ventana pública, cada repositorio vuelve a PRIVATE; ninguna tarea de prueba pendiente se oculta para publicar. <!-- opsxj:post-publish -->
+- [ ] 9.4 [S] Entregar el estado verificable de integración y limitaciones. Área/archivos: informe SCRUM-426 del expediente documental y referencias PR/CI. Origen: D-07, D-08, RQ-08. Verificación: tabla de archivos/repos, pruebas ejecutadas, CI y pendientes distingue implementación de incidente original; merge/archive/Jira se realizan solo con sus verificaciones efectivas, sin declarar Finalizado antes de tiempo. <!-- opsxj:post-publish -->
+
+## Cobertura del diseño
+
+| Decisión | Requisitos | Tareas principales |
+|---|---|---|
+| D-01 contrato aditivo | RQ-01 | 4.3–4.5, 5.2–5.3, 8.3 |
+| D-02 causa disponible | RQ-02 | 1.2, 2.1–2.5, 3.12, 4.2, 4.5, 6.1, 7.2–7.3 |
+| D-03 operaciones y limpieza | RQ-03 | 2.1, 3.1–3.12, 5.4, 6.2–6.4, 7.2 |
+| D-04 proyección segura | RQ-04 | 4.1–4.3, 5.3, 7.1 |
+| D-05 logs correlacionados | RQ-05 | 4.6, 5.4, 8.2, 8.5–8.6 |
+| D-06 autorización frente a filesystem | RQ-06 | 4.7, 5.2, 6.4, 8.3 |
+| D-07 infraestructura y alcance | RQ-07, RQ-08 | 1.1, 1.4–1.6, 5.1, 5.5, 6.1–6.6, 7.3–7.4, 9.1–9.4 |
+| D-08 consumidor y evidencia limitada | RQ-07, RQ-08 | 1.3, 5.6, 6.6, 8.1, 8.4–8.5, 9.1, 9.4 |
+
+## Comandos previstos de comprobación
+
+Comandos de referencia; los comandos realmente ejecutados y sus resultados se conservan en `EVID/executed-tests.json`:
+
+```powershell
+openspec.cmd validate scrum-426-expediente-corregir-control-error --strict
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~CrearExpedienteDiagnostic" --logger "trx;LogFileName=scrum426-diagnostics.trx"
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~CrearExpedienteTests|FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~ExpedienteEditPreservationTests|FullyQualifiedName~ExpedienteEditCycleContextTests|FullyQualifiedName~StorageErrorCatalogTests|FullyQualifiedName~ExpedienteSubserieLookupMySqlTests" --logger "trx;LogFileName=scrum426-regression.trx"
+npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -ValidateOnly -NoBrowser
+```
+
+Para los casos integrados añadidos a una clase existente, incluir también esa clase en el filtro de diagnóstico final. Registrar cada tipo de ejecución por separado; nunca convertir la recopilación de inventario, la compilación o una respuesta fabricada en evidencia de E2E real.

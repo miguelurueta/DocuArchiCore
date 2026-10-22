@@ -105,24 +105,33 @@ public sealed class CloseRadicationHttpTests
         public ClaimValidationResult<T> ValidateClaim<T>(string name)
         { var value=accessor.HttpContext?.User.FindFirstValue(name); return new(){Success=value!=null,ClaimValue=value}; }
     }
-    private sealed class ContractAuthentication(IOptionsMonitor<AuthenticationSchemeOptions> options,ILoggerFactory logger,UrlEncoder encoder)
+    internal sealed class ContractAuthentication(IOptionsMonitor<AuthenticationSchemeOptions> options,ILoggerFactory logger,UrlEncoder encoder)
         : AuthenticationHandler<AuthenticationSchemeOptions>(options,logger,encoder)
     {
         protected override Task<AuthenticateResult> HandleAuthenticateAsync()=>Task.FromResult(Request.Headers.Authorization=="ContractTest"
             ? AuthenticateResult.Success(new AuthenticationTicket(new ClaimsPrincipal(new ClaimsIdentity(new[]{new Claim("usuarioid","1"),new Claim("defaulalias","da")},Scheme.Name)),Scheme.Name))
             : AuthenticateResult.NoResult());
     }
-    internal sealed class CaptureProvider : ILoggerProvider
+    internal sealed class CaptureProvider(string categoryFilter = "CloseRadication") : ILoggerProvider
     {
         public System.Collections.Concurrent.ConcurrentBag<string> Messages { get; }=[];
-        public ILogger CreateLogger(string category)=>new CaptureLogger(Messages,category);
+        public System.Collections.Concurrent.ConcurrentBag<LogEntry> Entries { get; }=[];
+        public sealed record LogEntry(string Message, Exception? Exception, IReadOnlyDictionary<string, object?> Fields);
+        public ILogger CreateLogger(string category)=>new CaptureLogger(Messages,Entries,category,categoryFilter);
         public void Dispose(){}
-        private sealed class CaptureLogger(System.Collections.Concurrent.ConcurrentBag<string> messages,string category):ILogger
+        private sealed class CaptureLogger(System.Collections.Concurrent.ConcurrentBag<string> messages,
+            System.Collections.Concurrent.ConcurrentBag<LogEntry> entries,string category,string filter):ILogger
         {
             public IDisposable? BeginScope<TState>(TState state) where TState:notnull=>null;
             public bool IsEnabled(LogLevel level)=>true;
             public void Log<TState>(LogLevel level,EventId id,TState state,Exception? ex,Func<TState,Exception?,string> formatter)
-            { if(category.Contains("CloseRadication",StringComparison.Ordinal))messages.Add(formatter(state,ex)); }
+            {
+                if(!category.Contains(filter,StringComparison.Ordinal))return;
+                var message=formatter(state,ex);messages.Add(message);
+                var fields=state is IEnumerable<KeyValuePair<string,object?>> pairs
+                    ? pairs.ToDictionary(x=>x.Key,x=>x.Value) : new Dictionary<string,object?>();
+                entries.Add(new(message,ex,fields));
+            }
         }
     }
 }

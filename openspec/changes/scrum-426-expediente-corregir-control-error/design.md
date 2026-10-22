@@ -58,7 +58,7 @@ PROMPT-16-BE-DIAGNOSTICO-ERRORES-CREAR-EXPEDIENTE ROL ESPERADO Actuar como ingen
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -73,12 +73,81 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/718
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Repository | implementation | repo_build | none | causa preservada y regresión transaccional verificada |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | contrato aditivo, sanitización y logs correlacionados |
+| 3 | DocuArchi.Api | implementation | repo_build | MiApp.Repository, MiApp.Services | OpenAPI real y respuesta HTTP Production |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository, MiApp.Services, DocuArchi.Api | pruebas ejecutadas, revisión ERR-01..08 y evidencia vigente |
+
+## Decisiones y requisitos trazables
+
+El diseño técnico detallado, las rutas y sus alternativas se registran en [refinement.md](refinement.md), D-01..D-08, y se vinculan con RQ-01..RQ-08 de la especificación. Estado: diseño y tareas revisados por el usuario; continuación autorizada. Evidencias de implementación en el informe SCRUM-426.
+
+| Decisión | Solución | Límite y evidencia requerida |
+|---|---|---|
+| D-01 / RQ-01 | Extensión opcional de la fábrica existente hacia `meta.Metadata` | El controlador sigue resolviendo HTTP por `message`; probar 201/400/403/404/422/500 y serialización real. |
+| D-02 / RQ-02 | Conservar `QueryResult.Cause` y el detalle disponible en la cadena interna | Reutilizar la propiedad interna existente, sin cambiar DTOs; verificar fallos devueltos y excepciones lanzadas. |
+| D-03 / RQ-03 | Contexto de operación desde el repositorio y causas secundarias separadas | Mantener bloqueo, orden y parámetros de escritura; comprobar rollback/compensación. Commit incierto exige verificar persistencia. |
+| D-04 / RQ-04 | Proyección de detalle a vocabulario controlado antes de limitar 300 caracteres | El patrón regex de almacenamiento no cubre texto personal arbitrario; no modificar almacenamiento. Probar secretos y causas anidadas. |
+| D-05 / RQ-05 | Respuesta y log comparten contexto seguro y RequestId | Capturar también la excepción que recibe el logger para comprobar que no se filtra su cadena. |
+| D-06 / RQ-06 | Distinguir autorización real de acceso a XML | Cambia explícitamente un falso 403 de filesystem a infraestructura 500; probar ambas ramas por HTTP. |
+| D-07 / RQ-07 | Interfaces/DI/endpoint existentes; OpenAPI y compatibilidad del consumidor | Sin nuevos registros en Program.cs, controladores paralelos ni cambio React. |
+| D-08 / RQ-08 | Reutilizar pruebas focales, Kestrel Production y MySQL aislado; inventario E2E previo | Distinguir HTTP con dobles, integración MySQL y live E2E; no afirmar incidente remoto corregido. |
+
+## Contrato de errores
+
+Aplicabilidad: API existente, `existing_api_errors`, ERR-01..08. Se conservan los demás campos de AppResponses, el casing configurado y los códigos públicos.
+
+```json
+{
+  "success": false,
+  "message": "EXPEDIENTE_CREATE_FAILED",
+  "data": null,
+  "errors": [{ "Type": "Infrastructure", "Code": "EXPEDIENTE_CREATE_FAILED", "Field": "create", "Message": "No fue posible crear el expediente.", "UserMessage": "No fue posible crear el expediente." }],
+  "meta": { "Status": "error", "RequestId": "request-correlacionado", "Metadata": {
+    "Stage": "transaction", "Operation": "insert-expediente", "TechnicalCode": "EXPEDIENTE_INSERT_FAILED",
+    "TechnicalDetail": "No fue posible insertar el expediente."
+  } }
+}
+```
+
+Ejemplo de diseño; no acredita ejecución. Metadata solo en fallo técnico. Los campos no disponibles no se inventan. No se registra SQL, alias, payload, rutas, usuario nominal ni identificaciones en diagnóstico público. Logs incluyen UsuarioId solo cuando fue resuelto, además de RequestId, Stage, Operation, TechnicalCode, ErrorCode, DurationMs y MetaStatus.
+
+## Compatibilidad y alcance de rutas
+
+Antes de modificar se inspeccionaron `CrearExpedienteErrors.cs`, `CrearExpedienteUseCase.cs`, `ExpedienteWriteRepository.cs`, `DapperCrudEngine.cs`, `AppResponses.cs` y el controlador canónico. Las funciones públicas de servicio y repositorio conservan sus interfaces. La excepción contextual propuesta deriva de `InvalidOperationException`; se revisarán los tests que asumen tipos exactos de excepción interna.
+
+Consumidor: `D:/imagenesda/React/DocuArchiCore.react/src/modules/gestionExpedientes/services/gestionExpedientes.service.ts`, `utils/gestionExpedientesError.ts` y `src/shared/api/appResponseError.ts`. Este último prioriza `errors[].UserMessage`, no meta.Metadata. La compatibilidad estática observada requiere prueba del normalizador con la respuesta aditiva; el recorrido visual del navegador permanece pendiente hasta ejecutarlo. Las discrepancias previas sobre longitud/obligatoriedad del nombre no se corrigen en este ticket.
+
+La documentación principal del componente ya existe en `Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/`. Se actualizarán sus referencias y la exploración `Docs/Architecture/Expediente/Exploracion/DIAGNOSTICO-EXPEDIENTE-CREATE-FAILED.md`; se añadirá un informe de SCRUM-426 al mismo expediente para conservar trazabilidad sin duplicar toda la documentación.
+
+## Revisión inicial y riesgos abiertos
+
+- No se requiere DDL ni un nuevo modelo de tabla; no corresponde pedir un esquema para esta corrección.
+- No se crea interfaz/DI para una proyección pura de errores: no introduce recursos ni dependencias externas. La clasificación de proveedor debe permanecer en el límite adecuado y verificarse al revisar código.
+- El lookup y la retención se comparten con otras operaciones. La preservación de causa no debe alterar sus códigos públicos; incluir regresión de edición y retención.
+- La base de datos y el filesystem no forman una transacción distribuida. Preservar compensación; registrar fallo secundario sin afirmar rollback exitoso.
+- Una excepción durante cierre/disposición de recursos tampoco debe ocultar la principal; revisar expresamente el cambio adelantado.
+- No se ha reproducido el incidente remoto de IIS del 19/10/2026. No usar su payload/IDs como fixture universal ni introducir fallos en producción.
+
+## Secuencia de ejecución y aceptación
+
+1. Registrar reconstrucción del workspace con `SyncMode none`, indicando el árbol local y sus cambios adelantados.
+2. Consolidar discovery, requisitos, diseño, tareas y matriz de impacto; revisar OpenSpec antes de implementar.
+3. Ajustar la implementación local a las decisiones revisadas, sin tomarla como solución aprobada por existir.
+4. Ejecutar pruebas focales, contrato HTTP Production sin consola, persistencia MySQL aislada y compatibilidad del consumidor; documentar limitaciones de E2E/servidor histórico.
+5. Build, OpenAPI, revisión arquitectónica ERR-01..08 con evidencia ejecutada y SHA256, documentación y PR Composition Strategy consistentes.
+6. Publicación proporcional, CI, merge y archivo solo tras cumplir los gates. El workaround de visibilidad se limita a ventanas autorizadas y restaura PRIVATE.
+
+## Ajuste indispensable de seguridad compartida
+
+Al preservar causas en retención, su consumidor existente `MiApp.Services/Service/GestorDocumental/InstrumentosArchivisticos/InstrumentoArchivisticoRetencionService.cs` recibiría una cadena más detallada. Su catch genérico deja de pasar `ex` a ILogger y registra únicamente el tipo. No cambia su respuesta pública ni introduce diagnóstico nuevo en esa API. `Service_PreservedRepositoryCauseDoesNotLeakToLoggerOrChangeResponse` compara JSON con/sin causa y revisa el argumento Exception del logger. Se trata del tramo indispensable de D-02/D-05, sin migración general.
+
+Los diagramas existentes incorporan las cuatro vistas Mermaid requeridas, conservando CODE-REF y reflexión de firmas. La prueba documental se adapta para exigir una vista del tipo correcto y fences balanceados; se conserva la comprobación del UML anterior.
