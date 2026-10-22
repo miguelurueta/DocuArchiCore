@@ -1,0 +1,32 @@
+﻿{
+    "issueKey":  "SCRUM-426",
+    "command":  "npm.cmd --silent --prefix Tools/e2e-agent run e2e:inventory -- --scope expediente --format json",
+    "executedAtUtc":  "2026-10-21T22:45:56.7662913Z",
+    "mode":  "local_read_only",
+    "summary":  {
+                    "findings":  483,
+                    "byType":  {
+                                   "documentation":  462,
+                                   "live_e2e":  21
+                               },
+                    "specificCoverageFound":  true
+                },
+    "selected":  [
+                     {
+                         "type":  "live_e2e",
+                         "source":  "Tools/e2e-agent/test/scrum401CrearExpediente.live.e2e.test.js",
+                         "command":  "node --test Tools/e2e-agent/test/scrum401CrearExpediente.live.e2e.test.js"
+                     },
+                     {
+                         "type":  "live_e2e",
+                         "source":  "Tools/e2e-agent/test/scrum402EditarExpediente.live.e2e.test.js",
+                         "command":  "node --test Tools/e2e-agent/test/scrum402EditarExpediente.live.e2e.test.js"
+                     },
+                     {
+                         "type":  "live_e2e",
+                         "source":  "Tools/e2e-agent/test/scrum427ExpedienteLifecycle.live.e2e.test.js",
+                         "command":  "node --test Tools/e2e-agent/test/scrum427ExpedienteLifecycle.live.e2e.test.js"
+                     }
+                 ],
+    "decision":  "Reutilizar runners existentes para regresión live; validar diagnósticos con HTTP Production y MySQL aislado. Inventario no equivale a E2E ejecutado."
+}

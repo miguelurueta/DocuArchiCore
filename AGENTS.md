@@ -1,5 +1,7 @@
 # Instrucciones del coordinador
 
+Cada implementación debe tener su propia carpeta de documentación técnica identificada por SCRUM dentro del área correspondiente de `Docs`. Los cambios sobre un componente existente deben enlazar su documentación previa y mantener separados sus propios cambios, contratos, pruebas y evidencias; no acumular la documentación de distintos SCRUM en la carpeta de la implementación original. Conservar la trazabilidad de las evidencias y referencias históricas al reorganizar documentación.
+
 Al redactar o revisar prompts de APIs nuevas o cambios explícitos al contrato/manejo de errores, leer y aplicar [ERR-01 a ERR-08](Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md). Declarar la aplicabilidad y exigir evidencia de compatibilidad y pruebas; `prompt-review` solo valida instrucciones textuales.
 
 Estas instrucciones cubren este repositorio. No se heredan en DocuArchi.Api, MiApp.DTOs, MiApp.Services, MiApp.Repository ni MiApp.Models; al coordinar cambios allí, incluir el enlace en el prompt de traspaso. No ordenar una migración general de APIs existentes.

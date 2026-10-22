@@ -1,0 +1,31 @@
+﻿{
+    "remoteValidation":  "passed",
+    "manifest":  "openspec/changes/scrum-426-expediente-corregir-control-error/build-manifest.json",
+    "manifestSha256":  "F86214BC50EFD1D589D218FE305CACC3CA4D545A7F898803449868238E1B595C",
+    "reason":  "CI anterior seleccionaba manifiesto heredado fix-scrum-391; unidad SCRUM-426 fija snapshots verificados. Fuentes mixtas explicitas: Core en rama de integracion aprobada y dependencias contenidas en main.",
+    "satelliteMerges":  [
+                            {
+                                "mergedAtUtc":  "2026-10-22T10:58:39Z",
+                                "mainContainsMerge":  true,
+                                "mergeSha":  "8cfe902254a8242d11966d5be8b9ee995d4274ea",
+                                "pr":  "https://github.com/miguelurueta/DocuArchi.Api/pull/247",
+                                "repo":  "DocuArchi.Api"
+                            },
+                            {
+                                "mergedAtUtc":  "2026-10-22T10:23:53Z",
+                                "mainContainsMerge":  true,
+                                "mergeSha":  "b769be99ece7464ad0b4808617105a463889b847",
+                                "pr":  "https://github.com/miguelurueta/MiApp.Repository/pull/209",
+                                "repo":  "MiApp.Repository"
+                            },
+                            {
+                                "mergedAtUtc":  "2026-10-22T10:48:58Z",
+                                "mainContainsMerge":  true,
+                                "mergeSha":  "015df7be048e598e0bf64f0509079a31d17e7a00",
+                                "pr":  "https://github.com/miguelurueta/MiApp.Services/pull/320",
+                                "repo":  "MiApp.Services"
+                            }
+                        ],
+    "issueKey":  "SCRUM-426",
+    "functionalSha":  "54d0b0785bed8a6b610a4558453f1cdef2627109"
+}
