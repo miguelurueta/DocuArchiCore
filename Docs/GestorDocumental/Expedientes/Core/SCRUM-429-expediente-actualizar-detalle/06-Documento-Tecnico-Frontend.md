@@ -1,6 +1,6 @@
 # Consumidor React
 
-SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación integrada en main con CI verificado; despliegue no certificado. El archivo y Jira siguen el flujo nativo.
+SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación integrada con CI aprobado; archivo verificado y Jira Finalizado. Sin certificación de despliegue.
 
 Se ejecutaron las funciones reales actuales `adaptExpedienteDetalleResponse` de `src/modules/gestionExpedientes/adapters/expediente.adapter.ts` y `createFunctionalGestionExpedientesError` de `utils/gestionExpedientesError.ts`, compiladas en memoria con esbuild contra siete respuestas HTTP capturadas. [Resultados y SHA de las fuentes](evidencias/implementacion/react-compatibility.json).
 
