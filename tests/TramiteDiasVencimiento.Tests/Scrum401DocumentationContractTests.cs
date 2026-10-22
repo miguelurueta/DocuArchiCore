@@ -29,7 +29,24 @@ public sealed class Scrum401DocumentationContractTests
             var text = File.ReadAllText(path);
             Assert.Contains("Convención", text, StringComparison.OrdinalIgnoreCase);
             Assert.Contains("[CODE]", text, StringComparison.Ordinal);
-            Assert.DoesNotContain("```mermaid", text, StringComparison.OrdinalIgnoreCase);
+            // SCRUM-426 adds a current Mermaid view alongside the legacy diagrams.
+            // Keep the exact symbol/owner checks below and validate the new view explicitly.
+            var mermaid = Assert.Single(Regex.Matches(text, @"```mermaid\s*\r?\n(?<body>[\s\S]*?)\r?\n```")
+                .Cast<Match>());
+            var body = mermaid.Groups["body"].Value;
+            var expected = file switch
+            {
+                "01-Casos-De-Uso.md" => "flowchart LR",
+                "02-Secuencia.md" => "sequenceDiagram",
+                "03-Estados.md" => "stateDiagram-v2",
+                "04-Clases.md" => "classDiagram",
+                _ => throw new InvalidOperationException("Unexpected required diagram")
+            };
+            Assert.StartsWith(expected, body.TrimStart(), StringComparison.Ordinal);
+            Assert.Equal(Regex.Matches(text, @"(?m)^```[^\r\n]*$").Count % 2, 0);
+            if (file == "02-Secuencia.md")
+                Assert.Equal(Regex.Matches(body, @"(?m)^\s*opt ").Count,
+                    Regex.Matches(body, @"(?m)^\s*end\s*$").Count);
         }
         foreach (var file in contract.RequiredMermaidDiagrams)
         {

@@ -391,3 +391,17 @@ flow:dry -> completar inputs -> flow:auto -> flow:load
 `flow:load` reutiliza el planner generico, validacion de inputs y contrato de `flow:auto`. No existe runner hardcodeado por controller. Por defecto no ejecuta DELETE ni mutaciones sin `--allow-mutations`.
 
 La guia completa esta en `docs/LOAD_TESTING.md`.
+
+## SCRUM-426: diagnóstico con contexto real
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run e2e:scrum426 -- --live
+```
+
+Requiere el workspace backend compilado, Docker con MySQL 5.7, la cuenta autorizada LUZ.AGUILERA en `.env`, `config.scrum402.local.json` y los dos fixtures de catálogo descubiertos por el ciclo SCRUM-427 en `scrum427-fixtures.local.json`. No habilitar la ejecución desde CI ni agregar credenciales a archivos versionados. Sin `--live` el launcher rechaza la ejecución; el test aislado sin su contexto explícito queda pendiente.
+
+Reutiliza login, cliente HTTP, validación de fixtures y lector MySQL existentes. El login real emite el JWT; una segunda instancia completa de la API en Production valida ese token con el middleware y los servicios originales, sin reemplazar DI, identidad, permisos, scope, retención, Dapper ni XML. Los esquemas reales y únicamente los campos de catálogo necesarios se copian mediante lecturas a un MySQL Docker temporal. No se copian credenciales de usuarios ni expedientes históricos. Las columnas ajenas a la proyección se inicializan con defaults solo en la preparación aislada; no se afirma clonación íntegra de datos ni pruebas de otros módulos.
+
+Comprueba 401 sin token/firma inválida, creación válida, fallos reales de lookup/consecutivo/inserción/auditoría/XML y creación posterior. Cada fallo exige HTTP 500, código público y UserMessage estables, diagnóstico de operación, RequestId compartido con el evento real, ausencia de marcadores sensibles y SQL/XML sin persistencia parcial. Los cambios que provocan fallos solo pueden ejecutarse por `docker exec` en el contenedor con el nombre y label de propiedad de la ejecución; el origen recibe SELECT/SHOW CREATE TABLE. El login conserva su comportamiento normal de sesión.
+
+Los informes sanitizados quedan en `reports/scrum-426-expediente-diagnostics/`. El runner usa el proveedor JSON Console existente para capturar eventos de esta ejecución; el diagnóstico HTTP no depende de leer stdout. La comprobación de Production sin Console se ejecuta por separado en `CrearExpedienteDiagnosticHttpTests`. El launcher detiene sus procesos y elimina exclusivamente su contenedor temporal; conserva informes y XML propios en `.tmp` para revisión local. No ejecuta un navegador ni reproduce el incidente IIS histórico.

@@ -11,7 +11,7 @@ Para cada símbolo, la tabla siguiente documenta su **Firma**, **Responsabilidad
 | Servicio/interfaz | misma ruta | `IExpedienteIndiceXmlInitializer` / `ExpedienteIndiceXmlInitializer` | `InitializeAsync` | `ExpedienteWriteResult result`, `ExpedienteCreateLookup lookup`, `CancellationToken cancellationToken` | `Task<string>` | Escribe temporal UTF-8 y mueve atómicamente el XML legacy | `System.IO`, `XmlWriter` |
 | Servicio/interfaz | misma ruta | `IExpedienteIndiceXmlInitializer` / `ExpedienteIndiceXmlInitializer` | `CompensateAsync` | `string path`, `CancellationToken cancellationToken` | `Task` | Elimina idempotentemente el XML después del rollback | `System.IO` |
 | Errores | `MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteErrors.cs` | `CrearExpedienteErrorCatalog` | `Resolve` | `string code` | `CrearExpedienteErrorDescriptor` | Resuelve código, tipo, campo, mensaje, HTTP y meta status | Diccionario inmutable por código |
-| Errores | misma ruta | `CrearExpedienteErrorResponseFactory` | `Build` | `string code`, `string? requestId`, `string? userMessageOverride = null` | `AppResponses<CrearExpedienteResponseDto>` | Produce error normalizado sin detalle técnico | `CrearExpedienteErrorCatalog`, `AppError` |
+| Errores | misma ruta | `CrearExpedienteErrorResponseFactory` | `Build` | `string code`, `string? requestId`, `string? userMessageOverride = null`, `CrearExpedienteDiagnostic? diagnostic = null` | `AppResponses<CrearExpedienteResponseDto>` | Produce error normalizado; agrega diagnóstico seguro opcional en Metadata para infraestructura | `CrearExpedienteErrorCatalog`, `AppError` |
 | Repository/interfaz | `MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteRepository.cs` | `IExpedienteWriteRepository` / `ExpedienteWriteRepository` | `ResolveLookupAsync` | IDs de tipo, unidad documental, instrumento, ciclo, fondo, organigrama, área, serie, subserie y unidad de conservación; empresa, usuario, alias y cancelación | `Task<ExpedienteCreateLookup?>` | Resuelve catálogos y compatibilidades exclusivamente desde backend | `IDapperCrudEngine`, `QueryOptions` |
 | Repository/interfaz | misma ruta | `IExpedienteWriteRepository` / `ExpedienteWriteRepository` | `CreateAsync` | `ExpedienteWriteCommand command`, `string alias`, `Func<ExpedienteWriteResult,CancellationToken,Task<string>> initializeXml`, `Func<string,CancellationToken,Task> compensateXml`, `CancellationToken` | `Task<ExpedienteWriteResult>` | Bloquea consecutivo, inserta expediente/log, actualiza contador, coordina XML, commit/rollback | `IDapperCrudEngine`, `IDapperCrudTransactionalEngine`, `IDbConnectionFactory` |
 | Registro DI | `DocuArchi.Api/Infrastructure/DependencyInjection/GestionExpedientesServiceCollectionExtensions.cs` | `GestionExpedientesServiceCollectionExtensions` | `AddGestionExpedientes` | `IServiceCollection services`, `IConfiguration configuration` | `IServiceCollection` | Registra repositorio, inicializador, use case y engine transaccional | Microsoft DI |
@@ -25,7 +25,7 @@ Para cada símbolo, la tabla siguiente documenta su **Firma**, **Responsabilidad
 
 | Propiedad | Tipo | Obligatoria | Validación |
 |---|---|---:|---|
-| `NombreExpediente` | `string` | Sí | 1..120, no whitespace |
+| `NombreExpediente` | `string?` | No | Política vigente de SCRUM-427: hasta 70; omitido, vacío o espacios usa autogeneración. SCRUM-426 no cambia esta política. |
 | `AliasExpediente` | `string?` | No | máximo 120 |
 | `IdTipoExpediente`, `IdTipoUnidadDocumental`, `IdInstrumento`, `IdCiclo`, `IdOrganigrama`, `IdArea`, `IdSerie` | `int` | Sí | mayor que cero y referencia compatible |
 | `IdFondo`, `IdSubSerie`, `IdUnidadConservacion` | `int?` | No | si aparece, mayor que cero y existente |
@@ -41,7 +41,7 @@ Para cada símbolo, la tabla siguiente documenta su **Firma**, **Responsabilidad
 | Propiedad | Tipo | Origen |
 |---|---|---|
 | `IdExpediente` | `int` | identidad de `expediente_archivo` |
-| `CodigoUnico` | `string` | año de dos dígitos + consecutivo con relleno a ocho |
+| `CodigoUnico` | `string` | nombre normalizado recibido o autogeneración con año y consecutivo, según SCRUM-427 |
 | `CodigoCorto` | `string` | `YY-empresaId-usuarioId-consecutivo` |
 | `Consecutivo` | `int` | contador bloqueado e incrementado en backend |
 | `AliasExpediente` | `string?` | valor opcional normalizado del request |
@@ -63,3 +63,16 @@ Para cada símbolo, la tabla siguiente documenta su **Firma**, **Responsabilidad
 | `remit_dest_interno` | responsable activo; autor por usuario autenticado |
 
 Todas las consultas usan `QueryOptions`, diccionarios de parámetros y el alias obtenido del claim; el cliente no envía tabla, columna ni alias de conexión.
+
+## SCRUM-426 — diagnóstico seguro
+
+| Símbolo | Parámetros / retorno | Responsabilidad y verificación |
+|---|---|---|
+| `CrearExpedienteDiagnostic.From` | `Exception exception, string stage, string? operation` → `CrearExpedienteDiagnostic` | Proyecta contexto y causa disponibles a valores seguros; pruebas de proveedor, fallback y entradas hostiles. |
+| `CrearExpedienteDiagnostic.ToMetadata` | sin argumentos → `Dictionary<string,object?>` | TechnicalCode/TechnicalDetail; Stage/Operation solo conocidos; flags secundarios solo verdaderos. |
+| `ExpedienteWriteException` | operación, código, causa y compensación opcionales | Conserva causas en memoria; no es DTO ni servicio registrable. |
+| `ExpedienteWriteException.ClassifyProviderCause` | `Exception` → `ExpedientePersistenceCause` | Recorre cadena principal y clasifica números MySQL conocidos en Repository. |
+| `PreserveInitializationFailure` | `Exception principal, Action cleanup` → contexto interno | Frontera privada para preservar escritura temporal y limpieza fallida; sin abstracción global de filesystem. |
+| `EnsureSuccess<T>` | `QueryResult<T>` → `void` | Retención conserva código exterior y causa interna; el consumidor compartido evita registrar esa cadena. |
+
+`QueryResult.Cause` ya era interno; no se modifica el DTO público ni se introduce una dependencia de DI para estos valores puros. Las interfaces de servicio/repositorio y los marcadores CODE-REF existentes conservan sus firmas.

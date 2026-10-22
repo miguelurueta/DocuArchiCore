@@ -36,3 +36,20 @@ Creado201 --> [*]
    v
 [CONCEPT] Creado 201
 ```
+
+## SCRUM-426 — diagnóstico seguro
+
+Representa el procesamiento del error; no agrega estados persistidos del dominio.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Operacion
+  Operacion --> CausaPreservada: fallo
+  CausaPreservada --> LimpiezaIntentada: recursos adquiridos
+  LimpiezaIntentada --> DiagnosticoSeguro: conservar secundarios
+  CausaPreservada --> DiagnosticoSeguro: sin recursos
+  DiagnosticoSeguro --> RespuestaYLog: mismo RequestId
+  RespuestaYLog --> [*]
+  Operacion --> ResultadoPorVerificar: commit incierto
+  ResultadoPorVerificar --> CausaPreservada
+```

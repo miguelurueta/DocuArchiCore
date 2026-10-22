@@ -1,0 +1,323 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-426",
+    "changeName":  "scrum-426-expediente-corregir-control-error",
+    "phase":  "publishing",
+    "flowRunId":  "57564561195141e38388e3570786e17a",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-10-21T22:21:11.1328187Z",
+    "updatedAtUtc":  "2026-10-22T10:58:42.0762255Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "alcance de implementacion revisado SCRUM-426",
+                      "dependsOn":  [
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-426-expediente-corregir-control-error",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/247",
+                                 "number":  247,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "39766219864",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.Repository=b769be99ece7464ad0b4808617105a463889b847;MiApp.Services=015df7be048e598e0bf64f0509079a31d17e7a00",
+                                         "lastCheckedAtUtc":  "2026-10-22T10:58:38.9446169Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "PR is ready to merge."
+                                     },
+                      "merge":  {
+                                    "sha":  "8cfe902254a8242d11966d5be8b9ee995d4274ea",
+                                    "mergedAtUtc":  "2026-10-22T10:58:41.2392970Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-426-expediente-corregir-control-error",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/718",
+                                 "number":  718,
+                                 "state":  "blocked"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "blocked"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-426-expediente-corregir-control-error",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-426-expediente-corregir-control-error",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-426-expediente-corregir-control-error",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "alcance de implementacion revisado SCRUM-426",
+                      "dependsOn":  [
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-426-expediente-corregir-control-error",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/320",
+                                 "number":  320,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "39762804979",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.Repository=b769be99ece7464ad0b4808617105a463889b847",
+                                         "lastCheckedAtUtc":  "2026-10-22T10:48:57.5752461Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "015df7be048e598e0bf64f0509079a31d17e7a00",
+                                    "mergedAtUtc":  "2026-10-22T10:48:58Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "alcance de implementacion revisado SCRUM-426",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-426-expediente-corregir-control-error",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/209",
+                                 "number":  209,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "39700091454",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-10-22T10:23:52.0247428Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "b769be99ece7464ad0b4808617105a463889b847",
+                                    "mergedAtUtc":  "2026-10-22T10:23:53Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-426-expediente-corregir-control-error",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-10-21T23:02:14.4493202Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+                                                 {
+                                                     "repo":  "DocuArchi.Api",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                                                     "sha":  "5562b04e55d19645d8d3e8415682023a2201c6ca",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Repository",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                     "sha":  "04286b33f26f200c4bc24457483e17a1a141e834",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Services",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                                                     "sha":  "25097a8fdcb182d774304420d61d977d3178c1e5",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 }
+                                             ]
+                             },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

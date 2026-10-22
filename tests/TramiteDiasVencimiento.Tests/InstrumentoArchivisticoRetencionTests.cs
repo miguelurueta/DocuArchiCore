@@ -117,6 +117,24 @@ public sealed class InstrumentoArchivisticoRetencionTests
     }
 
     [Fact]
+    public async Task Service_PreservedRepositoryCauseDoesNotLeakToLoggerOrChangeResponse()
+    {
+        var capture=new CloseRadicationHttpTests.CaptureProvider("InstrumentoArchivisticoRetencion");
+        using var loggerFactory=LoggerFactory.Create(builder=>builder.ClearProviders().AddProvider(capture));
+        var logger=loggerFactory.CreateLogger<InstrumentoArchivisticoRetencionService>();
+        var failure=new InvalidOperationException("INSTRUMENTO_RETENCION_REPOSITORY_FAILED",
+            new IOException("password=private-sentinel SELECT personal_data C:\\private-sentinel\\document.xml"));
+        var repository=new Mock<IInstrumentoArchivisticoRetencionRepository>();
+        repository.Setup(x=>x.GetInstrumentAsync(1,"DA")).ThrowsAsync(failure);
+        var response=await CreateService(repository.Object,logger).CalculateAsync(1,2,null,"2024-01-15","DA",7,"req-safe-retention");
+        repository.Setup(x=>x.GetInstrumentAsync(1,"DA")).ThrowsAsync(new InvalidOperationException("INSTRUMENTO_RETENCION_REPOSITORY_FAILED"));
+        var baseline=await CreateService(repository.Object).CalculateAsync(1,2,null,"2024-01-15","DA",7,"req-safe-retention");
+        Assert.Equal(JsonSerializer.Serialize(baseline),JsonSerializer.Serialize(response));
+        var entry=Assert.Single(capture.Entries);Assert.Null(entry.Exception);Assert.DoesNotContain("private-sentinel",entry.Message);
+        Assert.Equal("req-safe-retention",entry.Fields["RequestId"]);
+    }
+
+    [Fact]
     public async Task Service_InstrumentoFueraDelScope_Retorna404AntesDeConsultarRetencion()
     {
         var retention = new Mock<IInstrumentoArchivisticoRetencionRepository>(MockBehavior.Strict);
@@ -196,7 +214,7 @@ public sealed class InstrumentoArchivisticoRetencionTests
     }
 
     private static InstrumentoArchivisticoRetencionService CreateService(
-        IInstrumentoArchivisticoRetencionRepository repository)
+        IInstrumentoArchivisticoRetencionRepository repository, ILogger<InstrumentoArchivisticoRetencionService>? logger=null)
     {
         var instruments = new Mock<IInstrumentoArchivisticoRepository>();
         instruments.Setup(x => x.GetByIdAsync(It.IsAny<int>(), It.IsAny<string>()))
@@ -213,6 +231,6 @@ public sealed class InstrumentoArchivisticoRetencionTests
             repository,
             instruments.Object,
             scope.Object,
-            Mock.Of<ILogger<InstrumentoArchivisticoRetencionService>>());
+            logger??Mock.Of<ILogger<InstrumentoArchivisticoRetencionService>>());
     }
 }

@@ -89,9 +89,11 @@ public sealed class CrearExpedienteTests
         var sut = new ExpedienteWriteRepository(new ExpedienteFakeCrudEngine(10),
             new ExpedienteFakeTransactionalEngine(), new ExpedienteFakeConnectionFactory(connection));
 
-        await Assert.ThrowsAsync<IOException>(() => sut.CreateAsync(BuildWriteCommand(), "DA",
+        var failure = await Assert.ThrowsAsync<ExpedienteWriteException>(() => sut.CreateAsync(BuildWriteCommand(), "DA",
             (_, _) => throw new IOException("xml failure"),
             (_, _) => { compensated = true; return Task.CompletedTask; }, CancellationToken.None));
+        Assert.IsType<IOException>(failure.InnerException);
+        Assert.Equal("initialize-xml", failure.Operation);
 
         Assert.True(connection.Transaction.RolledBack);
         Assert.False(connection.Transaction.Committed);
@@ -107,9 +109,11 @@ public sealed class CrearExpedienteTests
         var sut = new ExpedienteWriteRepository(new ExpedienteFakeCrudEngine(10), transactional,
             new ExpedienteFakeConnectionFactory(connection));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => sut.CreateAsync(BuildWriteCommand(), "DA",
+        var failure = await Assert.ThrowsAsync<ExpedienteWriteException>(() => sut.CreateAsync(BuildWriteCommand(), "DA",
             (_, _) => Task.FromResult("indice-creado.xml"),
             (path, _) => { compensatedPath = path; return Task.CompletedTask; }, CancellationToken.None));
+        Assert.IsType<InvalidOperationException>(failure.InnerException);
+        Assert.Equal("commit", failure.Operation);
 
         Assert.True(connection.Transaction.RolledBack);
         Assert.False(connection.Transaction.Committed);
@@ -274,15 +278,19 @@ public sealed class CrearExpedienteTests
         }
     }
 
-    private static ExpedienteWriteCommand BuildWriteCommand() => new(
+    internal static ExpedienteWriteCommand BuildWriteCommand() => new(
         141, 2, "LUZ.AGUILERA", "127.0.0.1", "", "Alias", 6, 1, 3,
         4, null, 1, 46, 1, null, new DateTime(2026, 9, 18), null, 1, "RESPONSABLE", "123", 3,
         new DateTime(2027, 9, 18), new DateTime(2037, 9, 18),
         new ExpedienteCreateLookup("TIPO", 1, "UNIDAD", "CAJA", "ORG", "AREA", null,
             "GESTION", "SERIE", null, 1, "C:\\expedientes", "AUTOR", "EMPRESA"));
 
-    private sealed class ExpedienteFakeCrudEngine(int sequence) : IDapperCrudEngine
+    internal sealed class ExpedienteFakeCrudEngine(int sequence) : IDapperCrudEngine
     {
+        public bool FailSequence { get; init; }
+        public bool EmptySequence { get; init; }
+        public bool EmptyLookup { get; init; }
+        public Exception? LookupException { get; init; }
         public QueryOptions? SequenceQuery { get; private set; }
         public bool OptionForUpdate { get; private set; }
 
@@ -293,11 +301,15 @@ public sealed class CrearExpedienteTests
             OptionForUpdate = optionForUpdate;
             var item = Activator.CreateInstance(typeof(T), nonPublic: true)!;
             typeof(T).GetProperty("Value", BindingFlags.Public | BindingFlags.Instance)!.SetValue(item, sequence);
-            return Task.FromResult(new QueryResult<T> { Success = true, Data = [(T)item] });
+            return Task.FromResult(new QueryResult<T> { Success = !FailSequence,
+                ErrorMessage = FailSequence ? "provider-private-sentinel" : "",
+                Data = FailSequence || EmptySequence ? [] : [(T)item] });
         }
 
         public Task<QueryResult<T>> GetAllAsync<T>(QueryOptions option) where T : class =>
-            throw new NotSupportedException();
+            LookupException is not null ? Task.FromException<QueryResult<T>>(LookupException)
+                : Task.FromResult(new QueryResult<T> { Success = EmptyLookup,
+                    ErrorMessage = EmptyLookup ? "" : "provider-private-sentinel" });
         public Task<QueryResult<int>> InsertBeginTrandAsync<T>(QueryOptions o, T e, string u, IDbConnection c, IDbTransaction t, bool r = true, string k = "") => throw new NotSupportedException();
         public Task<QueryResult<bool>> UpdateBeginTransAsync(QueryOptions o, IDbConnection c, IDbTransaction t, string u) => throw new NotSupportedException();
         public Task<QueryResult<int>> InsertAsync<T>(QueryOptions o, T e, string u, bool r = true) => throw new NotSupportedException();
@@ -309,9 +321,14 @@ public sealed class CrearExpedienteTests
         public QueryOptions CreateQuery() => new();
     }
 
-    private sealed class ExpedienteFakeTransactionalEngine(long identity = 586) : IDapperCrudTransactionalEngine
+    internal sealed class ExpedienteFakeTransactionalEngine(long identity = 586) : IDapperCrudTransactionalEngine
     {
+        public bool FailInsert { get; init; }
+        public bool EmptyInsert { get; init; }
+        public bool FailSequenceUpdate { get; init; }
+        public bool EmptySequenceUpdate { get; init; }
         public bool FailLog { get; init; }
+        public bool EmptyLog { get; init; }
         public QueryOptions? ExpedienteInsert { get; private set; }
         public QueryOptions? Update { get; private set; }
         public QueryOptions? LogInsert { get; private set; }
@@ -320,25 +337,31 @@ public sealed class CrearExpedienteTests
             IDbTransaction transaction, CancellationToken cancellationToken)
         {
             ExpedienteInsert = option;
-            return Task.FromResult(new QueryResult<long> { Success = true, Data = [identity] });
+            return Task.FromResult(new QueryResult<long> { Success = !FailInsert,
+                ErrorMessage = FailInsert ? "provider-private-sentinel" : "",
+                Data = FailInsert || EmptyInsert ? [] : [identity] });
         }
 
         public Task<QueryResult<int>> InsertExactBeginTransV2Async(QueryOptions option, IDbConnection connection,
             IDbTransaction transaction, CancellationToken cancellationToken)
         {
             LogInsert = option;
-            return Task.FromResult(new QueryResult<int> { Success = !FailLog, Data = FailLog ? [0] : [1] });
+            return Task.FromResult(new QueryResult<int> { Success = !FailLog,
+                ErrorMessage = FailLog ? "provider-private-sentinel" : "",
+                Data = FailLog || EmptyLog ? [0] : [1] });
         }
 
         public Task<QueryResult<bool>> UpdateExactBeginTransV2Async(QueryOptions option, IDbConnection connection,
             IDbTransaction transaction, CancellationToken cancellationToken)
         {
             Update = option;
-            return Task.FromResult(new QueryResult<bool> { Success = true, Data = [true] });
+            return Task.FromResult(new QueryResult<bool> { Success = !FailSequenceUpdate,
+                ErrorMessage = FailSequenceUpdate ? "provider-private-sentinel" : "",
+                Data = [!FailSequenceUpdate && !EmptySequenceUpdate] });
         }
     }
 
-    private sealed class ExpedienteFakeConnectionFactory(ExpedienteFakeConnection connection) : IDbConnectionFactory
+    internal sealed class ExpedienteFakeConnectionFactory(ExpedienteFakeConnection connection) : IDbConnectionFactory
     {
         public IDbConnection GetOpenConnection(string? dbAlias = null) => connection;
         public Task<IDbConnection> GetOpenConnectionAsync(string? dbAlias = null) => Task.FromResult<IDbConnection>(connection);
@@ -346,25 +369,32 @@ public sealed class CrearExpedienteTests
         public IEnumerable<string> GetAvailableAliases() => ["DA"];
     }
 
-    private sealed class ExpedienteFakeConnection : IDbConnection
+    internal sealed class ExpedienteFakeConnection : IDbConnection
     {
+        public bool ThrowOnBegin { get; init; }
+        public bool ThrowOnDispose { get; init; }
+        public bool Disposed { get; private set; }
         public ExpedienteFakeTransaction Transaction { get; set; } = new();
         public string ConnectionString { get; set; } = string.Empty;
         public int ConnectionTimeout => 0;
         public string Database => "test";
         public ConnectionState State => ConnectionState.Open;
         public IDbTransaction BeginTransaction() => Transaction;
-        public IDbTransaction BeginTransaction(IsolationLevel il) { Transaction.Isolation = il; return Transaction; }
+        public IDbTransaction BeginTransaction(IsolationLevel il)
+        { if (ThrowOnBegin) throw new InvalidOperationException("begin-private-sentinel"); Transaction.Isolation = il; return Transaction; }
         public void ChangeDatabase(string databaseName) { }
         public void Close() { }
         public IDbCommand CreateCommand() => throw new NotSupportedException();
         public void Open() { }
-        public void Dispose() { }
+        public void Dispose() { Disposed = true; if (ThrowOnDispose) throw new IOException("dispose-private-sentinel"); }
     }
 
-    private sealed class ExpedienteFakeTransaction : IDbTransaction
+    internal sealed class ExpedienteFakeTransaction : IDbTransaction
     {
         public bool ThrowOnCommit { get; init; }
+        public bool ThrowOnRollback { get; init; }
+        public bool ThrowOnDispose { get; init; }
+        public bool Disposed { get; private set; }
         public bool Committed { get; private set; }
         public bool RolledBack { get; private set; }
         public IsolationLevel Isolation { get; set; }
@@ -375,7 +405,7 @@ public sealed class CrearExpedienteTests
             if (ThrowOnCommit) throw new InvalidOperationException("commit failure");
             Committed = true;
         }
-        public void Rollback() => RolledBack = true;
-        public void Dispose() { }
+        public void Rollback() { RolledBack = true; if (ThrowOnRollback) throw new IOException("rollback-private-sentinel"); }
+        public void Dispose() { Disposed = true; if (ThrowOnDispose) throw new IOException("dispose-private-sentinel"); }
     }
 }

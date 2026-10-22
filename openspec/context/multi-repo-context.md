@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-21 14:23:24 -05:00
+- Generated: 2026-10-21 17:25:11 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-422-implementacion-cerrar-radicado
-- Last commit: 84b69023 | 2026-10-21
+- Branch: scrum-426-expediente-corregir-control-error
+- Last commit: b130e679 | 2026-10-21
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -68,6 +68,7 @@
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Release\net10.0\Tools\iis-deploy\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Release\net10.0\Tools\jira-open\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\WorkflowRealFaultHost\bin\Debug\net10.0\Tools\jira-open\package.json
+  - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\documentation-tests\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\node_modules\agent-base\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\node_modules\asynckit\package.json

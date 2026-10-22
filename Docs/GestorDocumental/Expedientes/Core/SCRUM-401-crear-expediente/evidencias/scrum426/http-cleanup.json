@@ -1,0 +1,55 @@
+{
+  "scenario": "cleanup",
+  "response": {
+    "success": false,
+    "message": "EXPEDIENTE_CREATE_FAILED",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "error",
+      "RequestId": "0HNPFP9QD7B1V:00000001",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "TechnicalCode": "EXPEDIENTE_COMMIT_FAILED",
+        "TechnicalDetail": "No se pudo confirmar el resultado del commit; verifique el estado persistido antes de reintentar.",
+        "Stage": "transaction",
+        "Operation": "commit",
+        "RollbackFailed": true,
+        "CompensationFailed": true
+      }
+    },
+    "errors": [
+      {
+        "Type": "Infrastructure",
+        "Code": "EXPEDIENTE_CREATE_FAILED",
+        "Message": "No fue posible crear el expediente.",
+        "UserMessage": "No fue posible crear el expediente.",
+        "Field": "create"
+      }
+    ]
+  },
+  "log": {
+    "Message": "Create expediente failed RequestId 0HNPFP9QD7B1V:00000001 UsuarioId 1 Stage transaction Operation commit TechnicalCode EXPEDIENTE_COMMIT_FAILED TechnicalDetail No se pudo confirmar el resultado del commit; verifique el estado persistido antes de reintentar. DurationMs 1.1374 ErrorCode EXPEDIENTE_CREATE_FAILED MetaStatus error RollbackFailed True CompensationFailed True CleanupFailed False",
+    "Fields": {
+      "RequestId": "0HNPFP9QD7B1V:00000001",
+      "UsuarioId": 1,
+      "Stage": "transaction",
+      "Operation": "commit",
+      "TechnicalCode": "EXPEDIENTE_COMMIT_FAILED",
+      "TechnicalDetail": "No se pudo confirmar el resultado del commit; verifique el estado persistido antes de reintentar.",
+      "DurationMs": 1.1374,
+      "ErrorCode": "EXPEDIENTE_CREATE_FAILED",
+      "MetaStatus": "error",
+      "RollbackFailed": true,
+      "CompensationFailed": true,
+      "CleanupFailed": false,
+      "{OriginalFormat}": "Create expediente failed RequestId {RequestId} UsuarioId {UsuarioId} Stage {Stage} Operation {Operation} TechnicalCode {TechnicalCode} TechnicalDetail {TechnicalDetail} DurationMs {DurationMs} ErrorCode {ErrorCode} MetaStatus {MetaStatus} RollbackFailed {RollbackFailed} CompensationFailed {CompensationFailed} CleanupFailed {CleanupFailed}"
+    }
+  },
+  "environment": "Production",
+  "consoleLogging": false,
+  "persistence": "explicit doubles"
+}

@@ -1,0 +1,53 @@
+{
+  "scenario": "xml-denied",
+  "response": {
+    "success": false,
+    "message": "EXPEDIENTE_CREATE_FAILED",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "error",
+      "RequestId": "0HNPFP9QD7B20:00000001",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "TechnicalCode": "EXPEDIENTE_XML_FAILED",
+        "TechnicalDetail": "No fue posible inicializar el \u00EDndice XML. El sistema rechaz\u00F3 el acceso al recurso necesario.",
+        "Stage": "transaction",
+        "Operation": "initialize-xml"
+      }
+    },
+    "errors": [
+      {
+        "Type": "Infrastructure",
+        "Code": "EXPEDIENTE_CREATE_FAILED",
+        "Message": "No fue posible crear el expediente.",
+        "UserMessage": "No fue posible crear el expediente.",
+        "Field": "create"
+      }
+    ]
+  },
+  "log": {
+    "Message": "Create expediente failed RequestId 0HNPFP9QD7B20:00000001 UsuarioId 1 Stage transaction Operation initialize-xml TechnicalCode EXPEDIENTE_XML_FAILED TechnicalDetail No fue posible inicializar el \u00EDndice XML. El sistema rechaz\u00F3 el acceso al recurso necesario. DurationMs 1.0015 ErrorCode EXPEDIENTE_CREATE_FAILED MetaStatus error RollbackFailed False CompensationFailed False CleanupFailed False",
+    "Fields": {
+      "RequestId": "0HNPFP9QD7B20:00000001",
+      "UsuarioId": 1,
+      "Stage": "transaction",
+      "Operation": "initialize-xml",
+      "TechnicalCode": "EXPEDIENTE_XML_FAILED",
+      "TechnicalDetail": "No fue posible inicializar el \u00EDndice XML. El sistema rechaz\u00F3 el acceso al recurso necesario.",
+      "DurationMs": 1.0015,
+      "ErrorCode": "EXPEDIENTE_CREATE_FAILED",
+      "MetaStatus": "error",
+      "RollbackFailed": false,
+      "CompensationFailed": false,
+      "CleanupFailed": false,
+      "{OriginalFormat}": "Create expediente failed RequestId {RequestId} UsuarioId {UsuarioId} Stage {Stage} Operation {Operation} TechnicalCode {TechnicalCode} TechnicalDetail {TechnicalDetail} DurationMs {DurationMs} ErrorCode {ErrorCode} MetaStatus {MetaStatus} RollbackFailed {RollbackFailed} CompensationFailed {CompensationFailed} CleanupFailed {CleanupFailed}"
+    }
+  },
+  "environment": "Production",
+  "consoleLogging": false,
+  "persistence": "explicit doubles"
+}

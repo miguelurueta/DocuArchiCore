@@ -322,3 +322,9 @@ Se toleran ambas capitalizaciones en `meta` y `errors[]` porque la evidencia liv
 # Actualización SCRUM-412
 
 Antes de crear, frontend obtiene idSubSerie del endpoint dependiente de instrumento y serie. Para conservación toma idTipoUnidadConservacion de GET /api/archivo/unidades-conservacion y envía ese valor como idUnidadConservacion; el cambio de nombre es una particularidad del contrato actual.
+
+## SCRUM-426 — diagnóstico seguro
+
+Se ejecutaron las funciones reales de `src/shared/api/appResponseError.ts` y `src/modules/gestionExpedientes/utils/gestionExpedientesError.ts`, compiladas en memoria sin modificar React, contra cuatro respuestas HTTP capturadas: lookup conocido, causa desconocida, limpieza secundaria y lookup MySQL 5.7. Para cada una se comparó el mismo JSON con y sin Metadata: mensaje, código público, RequestId, tipo y status permanecen iguales; el código técnico no se muestra como notificación.
+
+[frontend-compatibility.json](evidencias/scrum426/frontend-compatibility.json) contiene resultados y hashes de los archivos inspeccionados. `errors[].UserMessage` sigue siendo la fuente funcional. Metadata es visible en Network → Response; no se añadió `console.error` automático ni se ejecutó un recorrido visual en navegador. Las discrepancias previas de validación del nombre en React permanecen fuera de este cambio.

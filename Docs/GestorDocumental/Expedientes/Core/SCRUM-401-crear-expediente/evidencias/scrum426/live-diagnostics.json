@@ -1,0 +1,518 @@
+{
+  "issueKey": "SCRUM-426",
+  "status": "passed",
+  "command": "node Tools/e2e-agent/run-scrum426-real.cjs --live",
+  "nodeTest": {
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "scenarios": 7
+  },
+  "summary": {
+    "issueKey": "SCRUM-426",
+    "status": "passed",
+    "scenarios": [
+      {
+        "name": "control-before-failures",
+        "status": "passed",
+        "http": 201,
+        "id": 648,
+        "database": "scrum426_diagnostics",
+        "requestId": "0HNPG4NLDVT5J:00000001",
+        "persisted": {
+          "userId": 141,
+          "companyId": 2,
+          "retention": true,
+          "audit": true
+        },
+        "before": {
+          "expedientes": 0,
+          "audits": 0,
+          "sequenceValue": 665
+        },
+        "after": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "xml": {
+          "000000001\\000000648.xml": "d906730f116dcbe4167c38af9e33770b0e8dcbcd835c5294e1f68c3d8bc40a0b"
+        }
+      },
+      {
+        "name": "lookup-real-mysql-1054",
+        "status": "passed",
+        "http": 500,
+        "response": {
+          "success": false,
+          "message": "EXPEDIENTE_CREATE_FAILED",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "0HNPG4NLDVT5K:00000001",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "TechnicalCode": "EXPEDIENTE_LOOKUP_FAILED",
+              "TechnicalDetail": "No fue posible consultar las referencias del expediente. Una columna requerida no está disponible en el esquema.",
+              "Stage": "lookup",
+              "Operation": "resolve-lookup"
+            }
+          },
+          "errors": [
+            {
+              "Type": "Infrastructure",
+              "Code": "EXPEDIENTE_CREATE_FAILED",
+              "Message": "No fue posible crear el expediente.",
+              "UserMessage": "No fue posible crear el expediente.",
+              "Field": "create"
+            }
+          ]
+        },
+        "log": {
+          "category": "MiApp.Services.Service.GestorDocumental.Expedientes.CrearExpedienteUseCase",
+          "message": "Create expediente failed RequestId 0HNPG4NLDVT5K:00000001 UsuarioId 141 Stage lookup Operation resolve-lookup TechnicalCode EXPEDIENTE_LOOKUP_FAILED TechnicalDetail No fue posible consultar las referencias del expediente. Una columna requerida no está disponible en el esquema. DurationMs 17.0291 ErrorCode EXPEDIENTE_CREATE_FAILED MetaStatus error RollbackFailed False CompensationFailed False CleanupFailed False",
+          "fields": {
+            "RequestId": "0HNPG4NLDVT5K:00000001",
+            "UsuarioId": 141,
+            "Stage": "lookup",
+            "Operation": "resolve-lookup",
+            "TechnicalCode": "EXPEDIENTE_LOOKUP_FAILED",
+            "TechnicalDetail": "No fue posible consultar las referencias del expediente. Una columna requerida no está disponible en el esquema.",
+            "DurationMs": 17.0291,
+            "ErrorCode": "EXPEDIENTE_CREATE_FAILED",
+            "MetaStatus": "error",
+            "RollbackFailed": false,
+            "CompensationFailed": false,
+            "CleanupFailed": false,
+            "{OriginalFormat}": "Create expediente failed RequestId {RequestId} UsuarioId {UsuarioId} Stage {Stage} Operation {Operation} TechnicalCode {TechnicalCode} TechnicalDetail {TechnicalDetail} DurationMs {DurationMs} ErrorCode {ErrorCode} MetaStatus {MetaStatus} RollbackFailed {RollbackFailed} CompensationFailed {CompensationFailed} CleanupFailed {CleanupFailed}"
+          },
+          "exceptionPresent": false
+        },
+        "before": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "after": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "xmlUnchanged": true
+      },
+      {
+        "name": "sequence-real-mysql-1054",
+        "status": "passed",
+        "http": 500,
+        "response": {
+          "success": false,
+          "message": "EXPEDIENTE_CREATE_FAILED",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "0HNPG4NLDVT5L:00000001",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "TechnicalCode": "EXPEDIENTE_SEQUENCE_UNAVAILABLE",
+              "TechnicalDetail": "No fue posible obtener y bloquear el consecutivo. Una columna requerida no está disponible en el esquema.",
+              "Stage": "transaction",
+              "Operation": "read-sequence"
+            }
+          },
+          "errors": [
+            {
+              "Type": "Infrastructure",
+              "Code": "EXPEDIENTE_CREATE_FAILED",
+              "Message": "No fue posible crear el expediente.",
+              "UserMessage": "No fue posible crear el expediente.",
+              "Field": "create"
+            }
+          ]
+        },
+        "log": {
+          "category": "MiApp.Services.Service.GestorDocumental.Expedientes.CrearExpedienteUseCase",
+          "message": "Create expediente failed RequestId 0HNPG4NLDVT5L:00000001 UsuarioId 141 Stage transaction Operation read-sequence TechnicalCode EXPEDIENTE_SEQUENCE_UNAVAILABLE TechnicalDetail No fue posible obtener y bloquear el consecutivo. Una columna requerida no está disponible en el esquema. DurationMs 44.7128 ErrorCode EXPEDIENTE_CREATE_FAILED MetaStatus error RollbackFailed False CompensationFailed False CleanupFailed False",
+          "fields": {
+            "RequestId": "0HNPG4NLDVT5L:00000001",
+            "UsuarioId": 141,
+            "Stage": "transaction",
+            "Operation": "read-sequence",
+            "TechnicalCode": "EXPEDIENTE_SEQUENCE_UNAVAILABLE",
+            "TechnicalDetail": "No fue posible obtener y bloquear el consecutivo. Una columna requerida no está disponible en el esquema.",
+            "DurationMs": 44.7128,
+            "ErrorCode": "EXPEDIENTE_CREATE_FAILED",
+            "MetaStatus": "error",
+            "RollbackFailed": false,
+            "CompensationFailed": false,
+            "CleanupFailed": false,
+            "{OriginalFormat}": "Create expediente failed RequestId {RequestId} UsuarioId {UsuarioId} Stage {Stage} Operation {Operation} TechnicalCode {TechnicalCode} TechnicalDetail {TechnicalDetail} DurationMs {DurationMs} ErrorCode {ErrorCode} MetaStatus {MetaStatus} RollbackFailed {RollbackFailed} CompensationFailed {CompensationFailed} CleanupFailed {CleanupFailed}"
+          },
+          "exceptionPresent": false
+        },
+        "before": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "after": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "xmlUnchanged": true
+      },
+      {
+        "name": "insert-rejected-by-real-provider",
+        "status": "passed",
+        "http": 500,
+        "response": {
+          "success": false,
+          "message": "EXPEDIENTE_CREATE_FAILED",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "0HNPG4NLDVT5M:00000001",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "TechnicalCode": "EXPEDIENTE_INSERT_FAILED",
+              "TechnicalDetail": "No fue posible insertar el expediente.",
+              "Stage": "transaction",
+              "Operation": "insert-expediente"
+            }
+          },
+          "errors": [
+            {
+              "Type": "Infrastructure",
+              "Code": "EXPEDIENTE_CREATE_FAILED",
+              "Message": "No fue posible crear el expediente.",
+              "UserMessage": "No fue posible crear el expediente.",
+              "Field": "create"
+            }
+          ]
+        },
+        "log": {
+          "category": "MiApp.Services.Service.GestorDocumental.Expedientes.CrearExpedienteUseCase",
+          "message": "Create expediente failed RequestId 0HNPG4NLDVT5M:00000001 UsuarioId 141 Stage transaction Operation insert-expediente TechnicalCode EXPEDIENTE_INSERT_FAILED TechnicalDetail No fue posible insertar el expediente. DurationMs 44.1942 ErrorCode EXPEDIENTE_CREATE_FAILED MetaStatus error RollbackFailed False CompensationFailed False CleanupFailed False",
+          "fields": {
+            "RequestId": "0HNPG4NLDVT5M:00000001",
+            "UsuarioId": 141,
+            "Stage": "transaction",
+            "Operation": "insert-expediente",
+            "TechnicalCode": "EXPEDIENTE_INSERT_FAILED",
+            "TechnicalDetail": "No fue posible insertar el expediente.",
+            "DurationMs": 44.1942,
+            "ErrorCode": "EXPEDIENTE_CREATE_FAILED",
+            "MetaStatus": "error",
+            "RollbackFailed": false,
+            "CompensationFailed": false,
+            "CleanupFailed": false,
+            "{OriginalFormat}": "Create expediente failed RequestId {RequestId} UsuarioId {UsuarioId} Stage {Stage} Operation {Operation} TechnicalCode {TechnicalCode} TechnicalDetail {TechnicalDetail} DurationMs {DurationMs} ErrorCode {ErrorCode} MetaStatus {MetaStatus} RollbackFailed {RollbackFailed} CompensationFailed {CompensationFailed} CleanupFailed {CleanupFailed}"
+          },
+          "exceptionPresent": false
+        },
+        "before": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "after": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "xmlUnchanged": true
+      },
+      {
+        "name": "audit-rejected-after-insert",
+        "status": "passed",
+        "http": 500,
+        "response": {
+          "success": false,
+          "message": "EXPEDIENTE_CREATE_FAILED",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "0HNPG4NLDVT5N:00000001",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "TechnicalCode": "EXPEDIENTE_LOG_FAILED",
+              "TechnicalDetail": "No fue posible escribir la auditoría transaccional.",
+              "Stage": "transaction",
+              "Operation": "insert-audit"
+            }
+          },
+          "errors": [
+            {
+              "Type": "Infrastructure",
+              "Code": "EXPEDIENTE_CREATE_FAILED",
+              "Message": "No fue posible crear el expediente.",
+              "UserMessage": "No fue posible crear el expediente.",
+              "Field": "create"
+            }
+          ]
+        },
+        "log": {
+          "category": "MiApp.Services.Service.GestorDocumental.Expedientes.CrearExpedienteUseCase",
+          "message": "Create expediente failed RequestId 0HNPG4NLDVT5N:00000001 UsuarioId 141 Stage transaction Operation insert-audit TechnicalCode EXPEDIENTE_LOG_FAILED TechnicalDetail No fue posible escribir la auditoría transaccional. DurationMs 52.4339 ErrorCode EXPEDIENTE_CREATE_FAILED MetaStatus error RollbackFailed False CompensationFailed False CleanupFailed False",
+          "fields": {
+            "RequestId": "0HNPG4NLDVT5N:00000001",
+            "UsuarioId": 141,
+            "Stage": "transaction",
+            "Operation": "insert-audit",
+            "TechnicalCode": "EXPEDIENTE_LOG_FAILED",
+            "TechnicalDetail": "No fue posible escribir la auditoría transaccional.",
+            "DurationMs": 52.4339,
+            "ErrorCode": "EXPEDIENTE_CREATE_FAILED",
+            "MetaStatus": "error",
+            "RollbackFailed": false,
+            "CompensationFailed": false,
+            "CleanupFailed": false,
+            "{OriginalFormat}": "Create expediente failed RequestId {RequestId} UsuarioId {UsuarioId} Stage {Stage} Operation {Operation} TechnicalCode {TechnicalCode} TechnicalDetail {TechnicalDetail} DurationMs {DurationMs} ErrorCode {ErrorCode} MetaStatus {MetaStatus} RollbackFailed {RollbackFailed} CompensationFailed {CompensationFailed} CleanupFailed {CleanupFailed}"
+          },
+          "exceptionPresent": false
+        },
+        "before": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "after": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "xmlUnchanged": true
+      },
+      {
+        "name": "xml-unavailable-after-sql-writes",
+        "status": "passed",
+        "http": 500,
+        "response": {
+          "success": false,
+          "message": "EXPEDIENTE_CREATE_FAILED",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "error",
+            "RequestId": "0HNPG4NLDVT5O:00000001",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "TechnicalCode": "EXPEDIENTE_XML_BASE_PATH_NOT_FOUND",
+              "TechnicalDetail": "La ubicación base del índice XML no está disponible.",
+              "Stage": "transaction",
+              "Operation": "initialize-xml"
+            }
+          },
+          "errors": [
+            {
+              "Type": "Infrastructure",
+              "Code": "EXPEDIENTE_CREATE_FAILED",
+              "Message": "No fue posible crear el expediente.",
+              "UserMessage": "No fue posible crear el expediente.",
+              "Field": "create"
+            }
+          ]
+        },
+        "log": {
+          "category": "MiApp.Services.Service.GestorDocumental.Expedientes.CrearExpedienteUseCase",
+          "message": "Create expediente failed RequestId 0HNPG4NLDVT5O:00000001 UsuarioId 141 Stage transaction Operation initialize-xml TechnicalCode EXPEDIENTE_XML_BASE_PATH_NOT_FOUND TechnicalDetail La ubicación base del índice XML no está disponible. DurationMs 61.2403 ErrorCode EXPEDIENTE_CREATE_FAILED MetaStatus error RollbackFailed False CompensationFailed False CleanupFailed False",
+          "fields": {
+            "RequestId": "0HNPG4NLDVT5O:00000001",
+            "UsuarioId": 141,
+            "Stage": "transaction",
+            "Operation": "initialize-xml",
+            "TechnicalCode": "EXPEDIENTE_XML_BASE_PATH_NOT_FOUND",
+            "TechnicalDetail": "La ubicación base del índice XML no está disponible.",
+            "DurationMs": 61.2403,
+            "ErrorCode": "EXPEDIENTE_CREATE_FAILED",
+            "MetaStatus": "error",
+            "RollbackFailed": false,
+            "CompensationFailed": false,
+            "CleanupFailed": false,
+            "{OriginalFormat}": "Create expediente failed RequestId {RequestId} UsuarioId {UsuarioId} Stage {Stage} Operation {Operation} TechnicalCode {TechnicalCode} TechnicalDetail {TechnicalDetail} DurationMs {DurationMs} ErrorCode {ErrorCode} MetaStatus {MetaStatus} RollbackFailed {RollbackFailed} CompensationFailed {CompensationFailed} CleanupFailed {CleanupFailed}"
+          },
+          "exceptionPresent": false
+        },
+        "before": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "after": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "xmlUnchanged": true
+      },
+      {
+        "name": "control-after-failures",
+        "status": "passed",
+        "http": 201,
+        "id": 651,
+        "database": "scrum426_diagnostics",
+        "requestId": "0HNPG4NLDVT5P:00000001",
+        "persisted": {
+          "userId": 141,
+          "companyId": 2,
+          "retention": true,
+          "audit": true
+        },
+        "before": {
+          "expedientes": 1,
+          "audits": 1,
+          "sequenceValue": 666
+        },
+        "after": {
+          "expedientes": 2,
+          "audits": 2,
+          "sequenceValue": 667
+        },
+        "xml": {
+          "000000001\\000000648.xml": "d906730f116dcbe4167c38af9e33770b0e8dcbcd835c5294e1f68c3d8bc40a0b",
+          "000000001\\000000651.xml": "a8d2b173f6a7abc2697ac484dca5dd17d3738981ff5b43f429c8d0a98adb9f94"
+        }
+      }
+    ],
+    "transport": "real login JWT + complete Production API + MySQL 5.7 + filesystem",
+    "doubles": [],
+    "marker": "scrum426-1792664307165-d008fa",
+    "account": {
+      "userId": 141,
+      "companyId": 2
+    },
+    "catalogTables": [
+      "ra_tipo_expediente",
+      "tipos_unidad_documental",
+      "ra_registro_instrumento_archivistico",
+      "ra_de_tipos_ciclos_archivo",
+      "registro_organigrama",
+      "areas_depart_radicacion",
+      "series_documentales",
+      "subseries_documentales",
+      "tipo_unidad_conservacion",
+      "ra_de_fondo_documental",
+      "remit_dest_interno",
+      "empresa_gestion_documental"
+    ],
+    "authentication": {
+      "issuedByRealLogin": true,
+      "missingToken": 401,
+      "invalidSignature": 401
+    },
+    "controlAttempts": [
+      {
+        "name": "control-before-failures",
+        "http": 201,
+        "requestId": "0HNPG4NLDVT5J:00000001"
+      },
+      {
+        "name": "control-after-failures",
+        "http": 201,
+        "requestId": "0HNPG4NLDVT5P:00000001"
+      }
+    ],
+    "completedAtUtc": "2026-10-22T10:19:41.561Z"
+  },
+  "environment": {
+    "sourceBefore": {
+      "expedienteRows": 468,
+      "auditRows": 971,
+      "sequenceValue": 665
+    },
+    "sourceAfter": {
+      "expedienteRows": 468,
+      "auditRows": 971,
+      "sequenceValue": 665
+    },
+    "sourceBusinessCommands": "SELECT / SHOW CREATE TABLE only",
+    "unchangedDuringRun": true,
+    "schemas": "DDL copied from source into a disposable Docker MySQL 5.7; only projected catalog fields copied, no user credentials or historical expedientes",
+    "authentication": "real login as LUZ.AGUILERA; issued JWT validated by unmodified Production API middleware",
+    "loginHostEnvironment": "Development",
+    "diagnosticHostEnvironment": "Production",
+    "serviceOverrides": [],
+    "logCapture": "existing JSON Console provider captured by the runner; public response does not depend on reading stdout"
+  },
+  "sources": [
+    {
+      "path": "Tools/e2e-agent/run-scrum426-real.cjs",
+      "sha256": "edd27ecec7801734de2e82202330071beeb3b67b3deac43e33a8f5f052341d96"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum426ReadCatalog.ps1",
+      "sha256": "6f9b40c7b0bfed052d0932353b6a8d104e3f107e6e59ea81c8abe480e882157c"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum426ExpedienteDiagnostics.live.e2e.test.js",
+      "sha256": "9aa58625c5005c68f0bea8fddc524c6a2bce7090ac5a71535490a1a844a38389"
+    }
+  ],
+  "localReport": "Tools/e2e-agent/reports/scrum-426-expediente-diagnostics/scrum426-1792664307165-d008fa",
+  "executionHistory": [
+    {
+      "run": "scrum426-1792630015678-1d6bc0",
+      "status": "failed",
+      "completedScenarios": 0,
+      "failureAtTestLine": 66
+    },
+    {
+      "run": "scrum426-1792663924849-d9e12e",
+      "status": "failed",
+      "completedScenarios": 0,
+      "failureAtTestLine": 72
+    },
+    {
+      "run": "scrum426-1792664030345-249288",
+      "status": "failed",
+      "completedScenarios": 0,
+      "failureAtTestLine": 75
+    },
+    {
+      "run": "scrum426-1792664125329-b96167",
+      "status": "failed",
+      "completedScenarios": 5,
+      "failureAtTestLine": 44
+    },
+    {
+      "run": "scrum426-1792664307165-d008fa",
+      "status": "passed",
+      "completedScenarios": 7,
+      "failureAtTestLine": null
+    }
+  ],
+  "preparationCorrections": [
+    "PowerShell batch reader flattened JSON array and captured the existing Console writer",
+    "Temporary connection uses SslMode=Preferred, supported by both clients",
+    "Control reads the actual JSON idExpediente property",
+    "Missing XML fixture path kept within the actual RUTA capacity"
+  ],
+  "limits": [
+    "No browser UI execution",
+    "Catalog projections and real DDL copied into disposable MySQL 5.7, not a complete clone of all source records",
+    "Login host Development; diagnostic API Production; real issued JWT and actual middleware/policies/retention/repositories, no DI substitutions",
+    "Actual JSON Console logger captured for this E2E; separate Production-without-Console HTTP tests remain applicable",
+    "Commit/rollback/compensation secondary-failure injection covered separately; not claimed as live faults",
+    "Remote IIS historical incident not reproduced"
+  ]
+}
