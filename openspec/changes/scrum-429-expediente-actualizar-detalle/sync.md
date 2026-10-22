@@ -17,8 +17,8 @@ Use this template at the start of each Jira ticket (`SCRUM-429`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | sin modelo de tabla, abstraccion o frontend nuevo en este FIX | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | sin modelo de tabla, abstraccion o frontend nuevo en este FIX | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | DTO existente de 31 propiedades; contrato verificado sin diff ni PR vacio | n/a | n/a | n/a | tracked |
-| MiApp.Services | yes | implementation_required | fachada de codec compatible y diagnostico seguro del GET | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | proyeccion completa, causa y utilidades puras compartidas de lectura | done | https://github.com/miguelurueta/MiApp.Repository/pull/210 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | fachada de codec compatible y diagnostico seguro del GET | done | https://github.com/miguelurueta/MiApp.Services/pull/321 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | proyeccion completa, causa y utilidades puras compartidas de lectura | done | https://github.com/miguelurueta/MiApp.Repository/pull/210 | pending | merged |
 | MiApp.Models | no | no_code_change | sin modelo de tabla, abstraccion o frontend nuevo en este FIX | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
