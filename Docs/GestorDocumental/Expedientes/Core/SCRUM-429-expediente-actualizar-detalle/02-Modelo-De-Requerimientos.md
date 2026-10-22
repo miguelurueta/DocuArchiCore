@@ -1,6 +1,6 @@
 # Trazabilidad
 
-SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación integrada en main con CI verificado; despliegue no certificado. El archivo y Jira siguen el flujo nativo.
+SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación integrada con CI aprobado; archivo verificado y Jira Finalizado. Sin certificación de despliegue.
 
 | Requisito | Resultado | Código | Evidencia / verificación |
 |---|---|---|---|
@@ -13,6 +13,6 @@ SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación inte
 | RQ-07 | Errores seguros correlacionados | `ExpedienteDetailDiagnostic / Service` | diagnostic tests; http-known.json; live-detail.json |
 | RQ-08 | Persistencia y E2E reales | `MySqlTests / run-scrum429-real.cjs` | 3 MySQL + 12 E2E; dotnet-results.json |
 | RQ-09 | Dossier técnico propio | `Este directorio` | README y documentos 01–10/diagramas |
-| RQ-10 | Integración reproducible | `OpenSpec / orquestación` | workspace-reconstruction.json; integración final pendiente |
+| RQ-10 | Integración reproducible | `OpenSpec / orquestación` | workspace-reconstruction.json; integración y cierre verificados en closure-verified.json |
 
 Las rutas de evidencia corresponden a `evidencias/implementacion/`. [Resultados](evidencias/implementacion/dotnet-results.json). La publicación permanece pendiente hasta CI/merge reales.

@@ -1,6 +1,6 @@
 # Catálogo de códigos
 
-SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación integrada en main con CI verificado; despliegue no certificado. El archivo y Jira siguen el flujo nativo.
+SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación integrada con CI aprobado; archivo verificado y Jira Finalizado. Sin certificación de despliegue.
 
 | Código | HTTP / ubicación | Significado | Etapa / operación | Qué revisar / causa |
 |---|---|---|---|---|
