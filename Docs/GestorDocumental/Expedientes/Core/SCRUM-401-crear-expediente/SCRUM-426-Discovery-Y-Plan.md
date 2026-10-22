@@ -44,7 +44,7 @@ Esto sustenta una extensión aditiva; no acredita recorrido visual ejecutado ni 
 
 ## Arquitectura inicial
 
-Aplican ERR-01..08 a una API existente. Se conservarán interfaces, DI modular, DapperCrudEngine y QueryOptions; no hacen falta nuevas tablas, DTOs, endpoints ni registros de servicios. La ruta canónica de los archivos está definida en el [refinamiento](../../../../../openspec/changes/scrum-426-expediente-corregir-control-error/refinement.md).
+Aplican ERR-01..08 a una API existente. Se conservarán interfaces, DI modular, DapperCrudEngine y QueryOptions; no hacen falta nuevas tablas, DTOs, endpoints ni registros de servicios. La ruta canónica de los archivos está definida en el [refinamiento](../../../../../openspec/changes/archive/2026-10-22-scrum-426-expediente-corregir-control-error/refinement.md).
 
 La alternativa de copiar directamente la sanitización regex de almacenamiento se descarta por no garantizar la eliminación de datos documentales arbitrarios. Se propone una proyección de vocabulario controlado, conservando clasificación estructurada del proveedor y causas originales solo en memoria. Debe verificarse también lo que recibe ILogger: mantener la causa no autoriza registrar sus secretos.
 
@@ -143,3 +143,11 @@ Core #718 utiliza ahora un manifiesto propio SCRUM-426 con siete fuentes remotas
 El E2E permitió alinear el ejemplo Swagger con `idExpediente`, `codigoUnico`, `codigoCorto` y `consecutivo`. El commit API 52428f1 solo cambia ese ejemplo, sin lógica ni contrato. Build aislado con restore locked y Swagger generado verifican que ejemplo/schema coinciden; evidencia `openapi-final.json`. La captura `openapi.json` anterior acredita presencia de descripción/status antes de este ajuste documental; no se usa como comprobación del casing final.
 
 La orquestación se aisló en checkouts limpios para conservar los documentos que se editan en paralelo y la configuración .user en el workspace principal. Las credenciales existentes se usaron solo en memoria. Las ventanas públicas de los satélites terminaron con los cuatro repositorios en PRIVATE; Core abrirá una ventana separada únicamente para su CI final.
+
+## Integración verificada — 2026-10-22
+
+Repository #209, Services #320, API #247 y Core #718 están mergeados con CI aprobado. Core: merge 7c7e5e7aed98ea6dcb5bd10768deaf0008642730; workflow 39768297624, conclusión success. Evidencia: evidencias/scrum426/ci-final.json.
+
+Validación: 137 casos .NET y E2E real de diagnóstico con siete escenarios, sin omisiones. El E2E usa API completa, JWT, MySQL y XML reales en entorno aislado; no constituye una prueba de navegador ni confirma la resolución del incidente histórico de IIS. Los registros empresariales originales permanecieron sin cambios.
+
+La publicación e integración están completas. El archivo y el cierre de Jira se verifican por el flujo nativo después de aprobar el PR de archivo; este informe no anticipa su resultado.

@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-426",
     "changeName":  "scrum-426-expediente-corregir-control-error",
@@ -6,7 +6,7 @@
     "flowRunId":  "57564561195141e38388e3570786e17a",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-21T22:21:11.1328187Z",
-    "updatedAtUtc":  "2026-10-22T10:58:42.0762255Z",
+    "updatedAtUtc":  "2026-10-22T11:22:11.4488751Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -54,24 +54,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/718",
                                  "number":  718,
-                                 "state":  "blocked"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                         "runId":  "39768297624",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "DocuArchi.Api=8cfe902254a8242d11966d5be8b9ee995d4274ea;MiApp.Repository=b769be99ece7464ad0b4808617105a463889b847;MiApp.Services=015df7be048e598e0bf64f0509079a31d17e7a00",
+                                         "lastCheckedAtUtc":  "2026-10-22T11:22:11.4251032Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "7c7e5e7aed98ea6dcb5bd10768deaf0008642730",
+                                    "mergedAtUtc":  "2026-10-22T11:12:10Z"
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -310,14 +310,14 @@
                                              ]
                              },
     "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
+                    "branch":  "archive/scrum-426-expediente-corregir-control-error",
                     "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum426-coordination-v2\\.tmp\\opsxj-archive\\scrum-426",
+                    "preparedAtUtc":  "2026-10-22T11:22:29.1985946Z"
                 }
 }
