@@ -16,3 +16,14 @@ SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación loca
 Orden de integración: Repository → Services → API → Core. DTOs/Models/Abstractions sin diff no requieren PR vacío. Verificar SHA remotos, manifiesto inmutable y reconstrucción final, luego CI requerido. La excepción documental anterior sin CI no aplica. Visibilidad pública temporal controlada cuando sea necesaria para cuota, retorno PRIVATE al finalizar.
 
 Despliegue no realizado por esta validación. Después de desplegar, consultar un expediente autorizado y comparar campos/RA/versión con SQL; confirmar código/mensaje/RequestId de error sin datos sensibles. No inducir fallos SQL en producción. Reversión: restaurar conjunto coherente API/Services/Repository a los SHA anteriores, conservados en refinamiento/manifiesto. No hay migración que revertir.
+
+
+## Dependencias integradas y reconstrucción final
+
+| Repositorio | PR | SHA de merge |
+|---|---|---|
+| DocuArchi.Api | [248](https://github.com/miguelurueta/DocuArchi.Api/pull/248) | `25fb1258ef3355e1433a7bf73b927cb5c36ef521` |
+| MiApp.Services | [321](https://github.com/miguelurueta/MiApp.Services/pull/321) | `2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae` |
+| MiApp.Repository | [210](https://github.com/miguelurueta/MiApp.Repository/pull/210) | `a24c1dfa99239f59d5100b501cfe3ae189fa7ebd` |
+
+Manifiesto final verificado remotamente con siete fuentes; los satélites se fijan a SHA de merge y Core al snapshot funcional `5c010d3f`. [Evidencia](evidencias/implementacion/immutable-integration.json). Reconstrucción nativa en workspace dedicado: PASS, run `f302228ae71f43cf8385ca59e8b6d671`; [reporte completo](evidencias/implementacion/final-reconstruction.json). El CI y merge final de Core aún deben verificarse.

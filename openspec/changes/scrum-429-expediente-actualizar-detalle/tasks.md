@@ -82,9 +82,9 @@ Cada tarea entrega un archivo o una actualización focal verificable. Documentar
 
 - [x] 8.1 [M] Compilar y ejecutar las suites afectadas sobre dependencias verificadas. Área/archivos: `solución Core y proyectos Repository/Services/API`. Origen: D-08, D-10, RQ-08, RQ-10. Verificación: build y suites con comandos/commits y resultados reales; skips/fallos/bloqueos no se declaran aceptación.
 - [x] 8.2 [M] Completar revisión arquitectónica con evidencia ejecutada ERR-01..08. Área/archivos: `openspec/changes/scrum-429-expediente-actualizar-detalle/architecture-review.json`. Origen: D-07, D-10, RQ-07, RQ-10. Verificación: scope existing_api_errors y ocho entradas con código/pruebas/resultados/sha/comandos revisados ligados al HEAD, sin aprobación textual ficticia.
-- [ ] 8.3 [M] Preparar manifiesto inmutable con SHA reales y reconstrucción final. Área/archivos: `build-manifest.json, sync.md y orchestration-state.json del cambio`. Origen: D-10, RQ-10. Verificación: Repository→Services→API→Core consistentes, dependencias remotas verificadas y full_reconstruct final; sin PR vacíos de DTOs/Models. <!-- opsxj:post-publish -->
+- [x] 8.3 [M] Preparar manifiesto inmutable con SHA reales y reconstrucción final. Área/archivos: `build-manifest.json, sync.md y orchestration-state.json del cambio`. Origen: D-10, RQ-10. Verificación: Repository→Services→API→Core consistentes, dependencias remotas verificadas y full_reconstruct final; sin PR vacíos de DTOs/Models. <!-- opsxj:post-publish -->
 - [ ] 8.4 [M] Publicar e integrar los PR reales en el orden diseñado. Área/archivos: `opsxj:orchestrate:publish y PR coordinador #723`. Origen: D-10, RQ-10. Verificación: solo con gates satisfechos, SHA revisados y política de visibilidad controlada si se requiere; no heredar la excepción sin CI de la publicación documental previa. <!-- opsxj:post-publish -->
-- [ ] 8.5 [S] Entregar estado final, limitaciones y archivo verificados. Área/archivos: `informe SCRUM-429 y flujo nativo archive/Jira`. Origen: D-09, D-10, RQ-09, RQ-10. Verificación: merges, pruebas, documentación y estado Jira comprobados; no afirmar despliegue ni corregir incidentes no reproducidos. <!-- opsxj:post-publish -->
+- [ ] 8.5 [S] Entregar informe de integración, limitaciones y traspaso verificable al archivo nativo. Área/archivos: `informe SCRUM-429 y flujo nativo archive/Jira`. Origen: D-09, D-10, RQ-09, RQ-10. Verificación: merges, pruebas, documentación y estado Jira actual comprobados; registrar por separado el resultado posterior de archivo/cierre sin anticiparlo, ni afirmar despliegue o incidentes no reproducidos. <!-- opsxj:post-publish -->
 
 ## Cobertura D/RQ
 
@@ -102,3 +102,5 @@ Cada tarea entrega un archivo o una actualización focal verificable. Documentar
 | D-10 / RQ-10 | 1.4, 1.5, 7.9, 8.1, 8.2, 8.3, 8.4, 8.5 |
 
 La tarea 8.3 se ejecuta tras integrar satélites para fijar sus SHA de merge y repetir reconstrucción final. Es pospublicación de dependencias; permanece pendiente y no se elude el gate final Core.
+
+La tarea 8.5 entrega evidencia de integración y traspaso, verificable antes de archivar. El cierre real de archivo y Jira sigue siendo obligatorio en el estado nativo y se comprueba después; no se marca como realizado antes de su confirmación remota.

@@ -29,3 +29,18 @@ Preparación: primer compile del fixture requirió importar IDbConnectionFactory
 Segundo intento de preparación detectó charset de metadatos con nombres de columna con ñ en el cliente heredado. Se fijó CharSet=utf8 en la conexión aislada; no se renombraron columnas ni se cambió el helper o producto. El tercer intento pasó ambos runners. La ruta XML corta también pertenece exclusivamente al entorno de prueba.
 
 La aserción obsoleta de SCRUM-402 se actualizó tras inspección; no se ejecutó su suite completa, que conserva otras suposiciones históricas sobre renombrado. Las regresiones efectivamente ejecutadas son SCRUM-427/394 y las suites .NET de edición; no se atribuye un PASS a SCRUM-402.
+
+
+## Dependencias integradas y reconstrucción final
+
+| Repositorio | PR | SHA de merge |
+|---|---|---|
+| DocuArchi.Api | [248](https://github.com/miguelurueta/DocuArchi.Api/pull/248) | `25fb1258ef3355e1433a7bf73b927cb5c36ef521` |
+| MiApp.Services | [321](https://github.com/miguelurueta/MiApp.Services/pull/321) | `2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae` |
+| MiApp.Repository | [210](https://github.com/miguelurueta/MiApp.Repository/pull/210) | `a24c1dfa99239f59d5100b501cfe3ae189fa7ebd` |
+
+Manifiesto final verificado remotamente con siete fuentes; los satélites se fijan a SHA de merge y Core al snapshot funcional `5c010d3f`. [Evidencia](evidencias/implementacion/immutable-integration.json). Reconstrucción nativa en workspace dedicado: PASS, run `f302228ae71f43cf8385ca59e8b6d671`; [reporte completo](evidencias/implementacion/final-reconstruction.json). El CI y merge final de Core aún deben verificarse.
+
+El reporte final usa MANIFEST_INTEGRATION: restore y build Release PASS; apiValidation figura SKIPPED con «Deferred to received validation plan», conforme al perfil nativo. No se atribuyen pruebas HTTP a esa etapa: sus resultados están en las suites y E2E ejecutados por separado. La reconstrucción inicial FULL sí registró ApiValidation PASS. El contador warnings del flujo mide hallazgos del script y no sustituye las advertencias del compilador ya documentadas.
+
+Se capturó el JSON final en un proceso separado y workspace nuevo: reutilizar el primer directorio fue rechazado por artefactos de build que lo dejaban no limpio. No se modificaron workspace-doctor ni las reglas del materializador para eludirlo.

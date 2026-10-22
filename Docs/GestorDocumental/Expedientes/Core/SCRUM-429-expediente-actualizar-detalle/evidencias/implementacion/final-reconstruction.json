@@ -1,0 +1,181 @@
+﻿{
+    "status":  "PASS",
+    "command":  "workspace:reconstruct",
+    "reconstructionRunId":  "f302228ae71f43cf8385ca59e8b6d671",
+    "workspaceMode":  "MANIFEST_INTEGRATION",
+    "catalogVersion":  "2026.06.07",
+    "repoRoot":  "\u003cexternal\u003e",
+    "workspaceRoot":  ".",
+    "materialization":  "required",
+    "syncMode":  "none",
+    "manifestPath":  "provided",
+    "dryRun":  false,
+    "reposCloned":  [
+
+                    ],
+    "reposExisting":  [
+
+                      ],
+    "reposDirty":  [
+
+                   ],
+    "reposFailed":  [
+
+                    ],
+    "sync":  [
+
+             ],
+    "hygiene":  {
+                    "name":  "hygiene",
+                    "status":  "SKIPPED",
+                    "exitCode":  null,
+                    "message":  "",
+                    "report":  null,
+                    "durationMs":  0
+                },
+    "bootstrap":  {
+                      "name":  "bootstrap",
+                      "status":  "SKIPPED",
+                      "exitCode":  null,
+                      "message":  "",
+                      "report":  null,
+                      "durationMs":  0
+                  },
+    "guard":  {
+                  "name":  "guard",
+                  "status":  "SKIPPED",
+                  "exitCode":  null,
+                  "message":  "",
+                  "report":  null,
+                  "durationMs":  0
+              },
+    "doctor":  {
+                   "name":  "doctor",
+                   "status":  "SKIPPED",
+                   "exitCode":  null,
+                   "message":  "",
+                   "report":  null,
+                   "durationMs":  0
+               },
+    "restore":  {
+                    "name":  "restore",
+                    "status":  "PASS",
+                    "exitCode":  0,
+                    "message":  "restore pass.",
+                    "report":  null,
+                    "durationMs":  2680
+                },
+    "build":  {
+                  "name":  "build",
+                  "status":  "PASS",
+                  "exitCode":  0,
+                  "message":  "build pass.",
+                  "report":  null,
+                  "durationMs":  15826
+              },
+    "apiValidation":  {
+                          "name":  "apiValidation",
+                          "status":  "SKIPPED",
+                          "exitCode":  null,
+                          "message":  "Deferred to received validation plan.",
+                          "report":  null,
+                          "durationMs":  0
+                      },
+    "manifest":  {
+                     "name":  "manifest",
+                     "status":  "PASS",
+                     "exitCode":  0,
+                     "message":  "manifest completed with status PASS.",
+                     "report":  {
+                                    "command":  "materialize",
+                                    "repositoryCount":  7,
+                                    "manifestDigest":  "sha256:09a990a955da9b94a13c5e55ae4f6eb83e0306ff9fb69740c57bc5b215536916",
+                                    "coordinatorSha":  "5c010d3f3be11c84b76a1727e468258b2643a9ea",
+                                    "heads":  [
+                                                  {
+                                                      "repo":  "DocuArchiCore",
+                                                      "sha":  "5c010d3f3be11c84b76a1727e468258b2643a9ea"
+                                                  },
+                                                  {
+                                                      "repo":  "DocuArchi.Api",
+                                                      "sha":  "25fb1258ef3355e1433a7bf73b927cb5c36ef521"
+                                                  },
+                                                  {
+                                                      "repo":  "DocuArchiCore.Abstractions",
+                                                      "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                                                  },
+                                                  {
+                                                      "repo":  "MiApp.DTOs",
+                                                      "sha":  "441c0741f57bc83124a964c37c664148fa1baf24"
+                                                  },
+                                                  {
+                                                      "repo":  "MiApp.Models",
+                                                      "sha":  "9c59b042c9f1045fb0ae2f83cb76769c790ed9ec"
+                                                  },
+                                                  {
+                                                      "repo":  "MiApp.Repository",
+                                                      "sha":  "a24c1dfa99239f59d5100b501cfe3ae189fa7ebd"
+                                                  },
+                                                  {
+                                                      "repo":  "MiApp.Services",
+                                                      "sha":  "2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae"
+                                                  }
+                                              ]
+                                },
+                     "durationMs":  40476
+                 },
+    "manifestDigest":  "sha256:09a990a955da9b94a13c5e55ae4f6eb83e0306ff9fb69740c57bc5b215536916",
+    "materializedHeads":  [
+                              {
+                                  "repo":  "DocuArchiCore",
+                                  "sha":  "5c010d3f3be11c84b76a1727e468258b2643a9ea"
+                              },
+                              {
+                                  "repo":  "DocuArchi.Api",
+                                  "sha":  "25fb1258ef3355e1433a7bf73b927cb5c36ef521"
+                              },
+                              {
+                                  "repo":  "DocuArchiCore.Abstractions",
+                                  "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                              },
+                              {
+                                  "repo":  "MiApp.DTOs",
+                                  "sha":  "441c0741f57bc83124a964c37c664148fa1baf24"
+                              },
+                              {
+                                  "repo":  "MiApp.Models",
+                                  "sha":  "9c59b042c9f1045fb0ae2f83cb76769c790ed9ec"
+                              },
+                              {
+                                  "repo":  "MiApp.Repository",
+                                  "sha":  "a24c1dfa99239f59d5100b501cfe3ae189fa7ebd"
+                              },
+                              {
+                                  "repo":  "MiApp.Services",
+                                  "sha":  "2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae"
+                              }
+                          ],
+    "integrationProfile":  {
+                               "profileId":  "backend-integration-release-v1",
+                               "schemaVersion":  1,
+                               "sdkVersion":  "10.0.302",
+                               "restore":  "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config",
+                               "build":  "dotnet build DocuArchiCore.sln --configuration Release --no-restore",
+                               "testPlan":  "deferred-to-prompt-13"
+                           },
+    "validationPlan":  {
+                           "name":  "validationPlan",
+                           "status":  "SKIPPED",
+                           "exitCode":  null,
+                           "message":  "No validation plan supplied.",
+                           "report":  null,
+                           "durationMs":  0
+                       },
+    "warnings":  [
+
+                 ],
+    "errors":  [
+
+               ],
+    "durationMs":  59231
+}

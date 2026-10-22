@@ -14,6 +14,6 @@ SCRUM-429 · GET /api/gestion-expedientes/{idExpediente} · Implementación loca
 | ExpedienteDetailReadException.FromResult<T>(string operation,QueryResult<T> result) | Success=false de proveedor | Excepción interna con Cause o detalle interno disponible | No respuesta pública |
 | ExpedienteDetailDiagnostic.From(Exception exception) | Recorre causa/contexto; clasificación numérica conocida | Stage/Operation/TechnicalCode/TechnicalDetail controlados | No copia ex.Message ni SQL/rutas |
 | ExpedienteDetailDiagnostic.ToMetadata() | Contexto ya proyectado | Dictionary<string,object?> de cuatro claves | Aditivo al envelope existente |
-| ExpedienteWriteRepository.GetForEditAsync(...) | Lectura existente para editar; conserva validaciones | Modelo de edición y organigrama bajo regla compartida | No cambia UpdateAsync |
+| ExpedienteWriteRepository.GetForEditAsync(int idExpediente, string alias, CancellationToken cancellationToken) | Lectura existente para editar; conserva validaciones | Task<ExpedienteEditRecord?> y organigrama bajo regla compartida; cancelación y errores públicos existentes | No cambia UpdateAsync |
 
 Los archivos se identifican por capa en [03](03-Cambios-Tecnicos.md). El GET no inicia transacciones, actualiza auditoría ni genera XML. El servicio no añade una política por área: conserva la autorización existente; ver riesgos.
