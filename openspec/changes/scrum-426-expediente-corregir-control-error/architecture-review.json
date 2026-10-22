@@ -4,16 +4,17 @@
   "issueKey": "SCRUM-426",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-10-22T00:27:13.509426+00:00",
+  "reviewedAtUtc": "2026-10-22T10:22:05.621742+00:00",
   "reviewedBy": "Codex",
-  "commitSha": "1e751854167af4b98c3550037575cffd43af802d",
+  "commitSha": "54d0b0785bed8a6b610a4558453f1cdef2627109",
   "status": "passed",
   "requiredE2E": true,
   "e2eEvidence": {
     "status": "passed",
-    "command": "node .tmp/scrum427-real.js --live",
-    "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/live-lifecycle.json",
-    "result": "84 solicitudes;11 escenarios;IDs639–647;HTTP+SQL+XML reales; sin navegador"
+    "command": "node Tools/e2e-agent/run-scrum426-real.cjs --live",
+    "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/live-diagnostics.json",
+    "result": "7 escenarios, JWT real, API completa Production, DDL/catálogos reales en MySQL5.7 aislado, SQL/XML/log correlacionados; origen sin cambios de negocio",
+    "regressionEvidence": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/live-lifecycle.json"
   },
   "satelliteHeads": {
     "MiApp.Repository": "b2716156286a9ec2d9854366831fafa72f48ea8f",
@@ -24,8 +25,10 @@
   "limitations": [
     "Incidente remoto IIS no reproducido",
     "Sin recorrido visual React",
-    "Doble fallo escritura/limpieza XML probado en frontera privada; PATH_INVALID como código serializado",
-    "Doctor interno WARN preexistente; build 298 warnings y0errores"
+    "Catálogos proyectados y DDL real en Docker5.7, sin clonación completa de datos históricos",
+    "Login Development y API diagnóstica Production; JSON Console capturado en este E2E, Production sin Console verificado por la suite HTTP separada",
+    "Doble fallo escritura/limpieza XML y secundarios de commit probados separadamente en frontera privada/dobles",
+    "Doctor interno WARN preexistente; build298warnings0errores"
   ],
   "apiErrorReview": {
     "scope": "existing_api_errors",
@@ -72,20 +75,20 @@
       {
         "id": "ERR-03",
         "status": "passed",
-        "explanation": "Dapper conserva Cause. MySQL 5.7 real demuestra 1054 anidado; fallos SQL/XML revierten en fixture aislado. Matriz comprueba principal, rollback, compensación y Dispose separados, conservando stack.",
+        "explanation": "E2E real sin dobles demuestra MySQL1054 lookup/consecutivo, rechazo INSERT/auditoría por el proveedor, fallo XML y rollback por SQL/hashes. Creaciones de control antes/después verificadas. Las pruebas .NET previas conservan causa principal, stack y secundarios; no se sustituyen por este E2E.",
         "code": {
           "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteRepository.cs",
           "sha256": "7a22aad74d4fab2bc49bf137f1f2ea4aae16f76f69e68fa2c412b56f2ba40392"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticMySqlTests.cs",
-          "sha256": "43cb2439121d1a88713229323b71cd6251219725b370ddd6e6c1f920f0b0f868"
+          "path": "Tools/e2e-agent/test/scrum426ExpedienteDiagnostics.live.e2e.test.js",
+          "sha256": "9aa58625c5005c68f0bea8fddc524c6a2bce7090ac5a71535490a1a844a38389"
         },
         "result": {
-          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/mysql57-audit.json",
-          "sha256": "463ea5779dac066b3dcaf345f715f6931a9d39f81f7e91b6c4a653962e8ea4e5"
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/live-diagnostics.json",
+          "sha256": "e0b269fe5cd6e18ce1cdd79cd8b6390ae4a0ea50fb2e4acc23b5766c3e0c692f"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnostic|FullyQualifiedName~CrearExpedienteTests|FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~ExpedienteEditPreservationTests|FullyQualifiedName~ExpedienteEditCycleContextTests|FullyQualifiedName~StorageErrorCatalogTests|FullyQualifiedName~ExpedienteSubserieLookupMySqlTests|FullyQualifiedName~CloseRadicationHttpTests\" --logger \"trx;LogFileName=scrum426-focused.trx\" --results-directory .tmp/scrum426-results",
+        "testCommand": "node Tools/e2e-agent/run-scrum426-real.cjs --live",
         "testOutcome": "passed"
       },
       {
@@ -110,20 +113,20 @@
       {
         "id": "ERR-05",
         "status": "passed",
-        "explanation": "HTTP y evento comparten RequestId/Stage/Operation/TechnicalCode. Evento incorpora DurationMs/ErrorCode/MetaStatus y UsuarioId cuando resuelto. Caso cleanup conserva principal y flags; Exception es null. Consumidor compartido de retención probado sin filtración.",
+        "explanation": "Cada uno de los cinco fallos E2E correlaciona RequestId/Stage/Operation/TechnicalCode/TechnicalDetail entre HTTP y evento ILogger real del proceso Production, con UsuarioId141, DurationMs,ErrorCode/MetaStatus. No hay Exception ni sentinels de SQL/secretos/rutas. Caso secundario sigue cubierto por prueba HTTP separada.",
         "code": {
           "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteUseCase.cs",
           "sha256": "e0113c031ed60b4a2fea82ee06a049fbd7e6ae9ebf9cbc92a7124bd24d5e23b6"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticHttpTests.cs",
-          "sha256": "2b0f294f72f9dab7cbcb70aa4da26e7ad20f64f028cc995f6cbab610c6536186"
+          "path": "Tools/e2e-agent/test/scrum426ExpedienteDiagnostics.live.e2e.test.js",
+          "sha256": "9aa58625c5005c68f0bea8fddc524c6a2bce7090ac5a71535490a1a844a38389"
         },
         "result": {
-          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/http-cleanup.json",
-          "sha256": "0c61adb1b8fda32af8ec2465ca3bc4cfc8b5170ff684f93e65a768778bea4a95"
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/live-diagnostics.json",
+          "sha256": "e0b269fe5cd6e18ce1cdd79cd8b6390ae4a0ea50fb2e4acc23b5766c3e0c692f"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnostic|FullyQualifiedName~CrearExpedienteTests|FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~ExpedienteEditPreservationTests|FullyQualifiedName~ExpedienteEditCycleContextTests|FullyQualifiedName~StorageErrorCatalogTests|FullyQualifiedName~ExpedienteSubserieLookupMySqlTests|FullyQualifiedName~CloseRadicationHttpTests\" --logger \"trx;LogFileName=scrum426-focused.trx\" --results-directory .tmp/scrum426-results",
+        "testCommand": "node Tools/e2e-agent/run-scrum426-real.cjs --live",
         "testOutcome": "passed"
       },
       {
@@ -167,20 +170,20 @@
       {
         "id": "ERR-08",
         "status": "passed",
-        "explanation": "137 casos .NET distintos con último resultado passed, sin skips; histórico de helper y regla Mermaid corregidos registrado. HTTP Production y MySQL 5.7/8.0 separados del E2E real: 84 requests,11 escenarios,registros639–647. No acredita resolver causa histórica.",
+        "explanation": "Se cerró la brecha QA con un E2E específico ejecutado: 7 escenarios sin skips, JWT del login real, middleware/políticas/retención/repositorios/XML originales y MySQL5.7 con DDL real copiado. Contadores del origen468/971/665 antes/después iguales. Se mantienen137 casos.NET, MySQL8 y ciclo live84requests; historial de fallos de preparación registrado.",
         "code": {
           "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteRepository.cs",
           "sha256": "7a22aad74d4fab2bc49bf137f1f2ea4aae16f76f69e68fa2c412b56f2ba40392"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticMySqlTests.cs",
-          "sha256": "43cb2439121d1a88713229323b71cd6251219725b370ddd6e6c1f920f0b0f868"
+          "path": "Tools/e2e-agent/test/scrum426ExpedienteDiagnostics.live.e2e.test.js",
+          "sha256": "9aa58625c5005c68f0bea8fddc524c6a2bce7090ac5a71535490a1a844a38389"
         },
         "result": {
-          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/executed-tests.json",
-          "sha256": "c28e6ded0e2cb132bd22a90d447c2ca7db0a53abc2d51dcc181132b4b7d236f3"
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/live-diagnostics.json",
+          "sha256": "e0b269fe5cd6e18ce1cdd79cd8b6390ae4a0ea50fb2e4acc23b5766c3e0c692f"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnostic|FullyQualifiedName~CrearExpedienteTests|FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~ExpedienteEditPreservationTests|FullyQualifiedName~ExpedienteEditCycleContextTests|FullyQualifiedName~StorageErrorCatalogTests|FullyQualifiedName~ExpedienteSubserieLookupMySqlTests|FullyQualifiedName~CloseRadicationHttpTests\" --logger \"trx;LogFileName=scrum426-focused.trx\" --results-directory .tmp/scrum426-results",
+        "testCommand": "node Tools/e2e-agent/run-scrum426-real.cjs --live",
         "testOutcome": "passed"
       }
     ]
