@@ -1,0 +1,20 @@
+{
+  "sourceBefore": {
+    "expedienteRows": 468,
+    "auditRows": 971,
+    "sequenceValue": 665
+  },
+  "sourceAfter": {
+    "expedienteRows": 468,
+    "auditRows": 971,
+    "sequenceValue": 665
+  },
+  "sourceBusinessCommands": "SELECT / SHOW CREATE TABLE only",
+  "unchangedDuringRun": true,
+  "schemas": "DDL copied from source into a disposable Docker MySQL 5.7; only projected catalog fields copied, no user credentials or historical expedientes",
+  "authentication": "real login as LUZ.AGUILERA; issued JWT validated by unmodified Production API middleware",
+  "loginHostEnvironment": "Development",
+  "diagnosticHostEnvironment": "Production",
+  "serviceOverrides": [],
+  "logCapture": "existing JSON Console provider captured by the runner; public response does not depend on reading stdout"
+}

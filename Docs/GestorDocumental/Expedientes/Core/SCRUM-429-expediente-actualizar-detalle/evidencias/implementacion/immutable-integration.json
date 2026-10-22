@@ -1,0 +1,31 @@
+﻿{
+    "remoteValidation":  "passed",
+    "manifest":  "openspec/changes/scrum-429-expediente-actualizar-detalle/build-manifest.json",
+    "manifestSha256":  "33E4FAACDDBD7DB0BBFFADD7E4510161D3B78AAE790C8B43F2ED466F62B6F2F0",
+    "reason":  "Manifiesto final SCRUM-429 sustituye las ramas de integracion por los SHA de merge verificados. Fuentes mixtas explicitas: Core en rama de integracion aprobada y dependencias contenidas en main.",
+    "satelliteMerges":  [
+                            {
+                                "mergedAtUtc":  "2026-10-22T15:35:30Z",
+                                "mainContainsMerge":  true,
+                                "mergeSha":  "25fb1258ef3355e1433a7bf73b927cb5c36ef521",
+                                "pr":  "https://github.com/miguelurueta/DocuArchi.Api/pull/248",
+                                "repo":  "DocuArchi.Api"
+                            },
+                            {
+                                "mergedAtUtc":  "2026-10-22T15:17:59Z",
+                                "mainContainsMerge":  true,
+                                "mergeSha":  "a24c1dfa99239f59d5100b501cfe3ae189fa7ebd",
+                                "pr":  "https://github.com/miguelurueta/MiApp.Repository/pull/210",
+                                "repo":  "MiApp.Repository"
+                            },
+                            {
+                                "mergedAtUtc":  "2026-10-22T15:26:22Z",
+                                "mainContainsMerge":  true,
+                                "mergeSha":  "2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae",
+                                "pr":  "https://github.com/miguelurueta/MiApp.Services/pull/321",
+                                "repo":  "MiApp.Services"
+                            }
+                        ],
+    "issueKey":  "SCRUM-429",
+    "functionalSha":  "5c010d3f3be11c84b76a1727e468258b2643a9ea"
+}

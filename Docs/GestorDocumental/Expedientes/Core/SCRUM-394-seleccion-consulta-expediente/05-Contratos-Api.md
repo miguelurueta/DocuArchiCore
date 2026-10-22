@@ -31,7 +31,7 @@ Las respuestas excluyen SQL, excepciones crudas, tokens, conexiones, rutas inter
 | Método | Ruta | Request | Éxito | Error |
 |---|---|---|---|---|
 | POST | `/search` | `ExpedienteSearchRequestDto` | 200 página | 400 validación/consulta; 401/403 |
-| GET | `/{idExpediente}` | path ID | 200 detalle | 400 ID/lectura; 404 inexistente; 401/403 |
+| GET | `/{idExpediente}` | path ID | 200 detalle completo | 400 ID/lectura; 404 inexistente; 401 |
 | POST | `/{idExpediente}/validar-seleccion` | path ID + body | 200 decisión | 400 módulo/expediente; 401/403 |
 | GET | `/capabilities` | ninguno | 200 capacidades efectivas | 400 contexto; 401 sin autenticación; 403 alcance; 500 inesperado |
 
@@ -109,9 +109,27 @@ La búsqueda usa LIKE + OR sobre código, alias, nombre/identificación de perso
 | `label` | string | no | `código — responsable`; sin responsable, código | Etiqueta visible |
 | `disabled` | boolean | no | Inverso de `seleccionable` | Deshabilitar opción |
 
-## Detalle
+## Detalle vigente desde SCRUM-429
 
-`GET /api/gestion-expedientes/574`. `idExpediente` debe ser entero mayor que cero.
+`GET /api/gestion-expedientes/{idExpediente}` requiere ID entero positivo y JWT; la consulta conserva alias autenticado y filtro por ID. El contrato completo vigente publica las 31 propiedades del DTO existente. La [matriz columna → DTO → JSON y ejemplos HTTP reales](../SCRUM-429-expediente-actualizar-detalle/05-Contratos-Api.md) se mantiene en el dossier propio de la corrección.
+
+| Campo o comportamiento | Fuente / regla vigente |
+|---|---|
+| nombreExpediente y codigoUnico | CODIGO_UNICO; aliasExpediente sigue leyendo ALEAS_EXPEDIENTE |
+| idTipoExpediente | FK RA_TIP_EXPE_ID_TIPO_EXPEDIENTE; no usar TIPO_EXPEDIENTE ni fallback si RA es null |
+| idOrganigrama | Relación por área; DISTINCT de positivos y un único candidato, en otro caso null |
+| rowVersion | Codec compartido desde fecha_registro persistida; null si falta fecha, sin habilitar edición sin versión |
+| estadoPublico | Estado_Publico_Sub_Expediente real, incluyendo cero |
+| Campos opcionales y retenciones | Valores persistidos y null originales; sin inventar fechas ni recalcular retención |
+| Fallo técnico | HTTP400 y EXPEDIENTE_READ_FAILED conservados; Metadata técnica segura correlacionada por RequestId |
+
+No se publica idResponsable en el DTO vigente; responsable se representa por nombreResponsable e identificacionResponsable. No se expone XML ni contenido documental. [Catálogo vigente de errores de lectura](../SCRUM-429-expediente-actualizar-detalle/10-Catalogo-De-Codigos-De-Error.md).
+
+### Ejemplo histórico de la documentación SCRUM-394
+
+El ejemplo que sigue se conserva como referencia histórica; sus propiedades/defaults no describen el payload vigente. Para integrar consumidores usar el contrato y las capturas SCRUM-429 enlazados arriba.
+
+`GET /api/gestion-expedientes/574`.
 
 ```json
 {
@@ -238,3 +256,8 @@ Un cambio en `remit_dest_interno_perfil_produccion` requiere emitir un JWT nuevo
 | seguridad | 401/403 | JWT ausente/inválido o acceso negado |
 
 Nunca se exponen SQL, stack traces, tokens, contraseñas, conexiones, rutas internas ni contenido documental.
+
+
+## Actualización SCRUM-429
+
+La lectura completa del GET, las fuentes/null del DTO y el diagnóstico aditivo se documentan separadamente en [SCRUM-429](../SCRUM-429-expediente-actualizar-detalle/05-Contratos-Api.md). El tipo lee la FK RA y la versión lee fecha_registro (null si ausente). El algoritmo reside en Repository/ExpedienteRowVersionTokenCodec; Services conserva la fachada ExpedienteRowVersionCodec. Detalle y edit-model reutilizan DISTINCT de organigramas positivos y solo aceptan un ID distinto. No cambian las políticas de edición/escritura. Esta nota no sustituye las evidencias históricas de este documento.

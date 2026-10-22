@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-429-expediente-actualizar-detalle",
+  "issueKey": "SCRUM-429",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-22T15:45:14.889262+00:00",
+  "reviewedBy": "Codex",
+  "commitSha": "d88252538a82e8c2df0d88f9cb73011f52f0dd38",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "status": "passed",
+    "command": "node Tools/e2e-agent/run-scrum429-real.cjs --live",
+    "path": "Docs\\GestorDocumental\\Expedientes\\Core\\SCRUM-429-expediente-actualizar-detalle\\evidencias\\implementacion\\live-detail.json",
+    "result": "12 escenarios reales con JWT/SQL/API Production; sin writes en origen",
+    "regressionEvidence": "Docs\\GestorDocumental\\Expedientes\\Core\\SCRUM-429-expediente-actualizar-detalle\\evidencias\\implementacion\\live-lifecycle.json"
+  },
+  "satelliteHeads": {
+    "MiApp.Repository": "9c20d6f6655f6f5641954200ef382a1674641bab",
+    "MiApp.Services": "166c25581ec5e6a6045f33d2dd9021646ca91e85",
+    "DocuArchi.Api": "265d288e84289881260a1563b7696298f30e0550"
+  },
+  "findings": [],
+  "limitations": [
+    "Sin navegador React ni despliegue/IIS",
+    "Esquema mínimo sintético en E2E de lectura; catálogos/DDL origen en regresión427, sin clonación de usuarios",
+    "402 runner actualizado pero no ejecutado completo; regresión427/394 y edición.NET ejecutadas",
+    "Deuda preexistente: Repository retorna DTO; GET sin ACL adicional por área/propietario",
+    "Build local545warnings0errores; reconstrucción FULL/WARN sin ocultar avisos"
+  ],
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Solo GET detalle existente. Diagnóstico aditivo y causa compartida de lectura; no migración general. Commits satélite en satelliteHeads; contratos DTO y DI preservados.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Conserva message, Code, UserMessage y RequestId; HTTP serializado mantiene códigos y 400 técnico heredado.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/ExpedienteService.cs",
+          "sha256": "658b5102a25feca761980d838f52eb04d8512d83726205218b2745e1855390a0"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ExpedienteDetailHttpTests.cs",
+          "sha256": "15fc74abbd0a72ede96c51186b2eec1524baa9a71535efa50f1be7689e26be28"
+        },
+        "result": {
+          "path": "Docs\\GestorDocumental\\Expedientes\\Core\\SCRUM-429-expediente-actualizar-detalle\\evidencias\\implementacion\\http-known.json",
+          "sha256": "23e69cc58f72089111d35e1458c56af6abe8dd705eeb246275db360eabda6fd1"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~ExpedienteDetail",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Contexto real consulta/relación/mapping y fallback identificado; SQL1054 real en API completa confirma etapa y causa disponibles, sin inventar proveedor por texto.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/ExpedienteDetailDiagnostic.cs",
+          "sha256": "e09ef3b9bdacf2e5bd7c42c1d8121bc690a7f21318ca7ce4adaf23f91fdd91c8"
+        },
+        "test": {
+          "path": "Tools/e2e-agent/test/scrum429ExpedienteDetail.live.e2e.test.js",
+          "sha256": "9aafff5ac5369401814c6f9c2f46e27ddb8302d589c22133e18ad8d9fbbc8b38"
+        },
+        "result": {
+          "path": "Docs\\GestorDocumental\\Expedientes\\Core\\SCRUM-429-expediente-actualizar-detalle\\evidencias\\implementacion\\live-detail.json",
+          "sha256": "d283efd6b62d0be2e3e5d97f5aea5f1bfc41d288cea3fc2cfa96e0581056a6c8"
+        },
+        "testCommand": "node Tools/e2e-agent/run-scrum429-real.cjs --live",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Excepción tipada conserva Cause o ErrorMessage interno. Throws, resultados fallidos con/sin Cause y relación son probados. GET sin transacción: no hay rollback/compensación que mezclar.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteDetailReadException.cs",
+          "sha256": "368dec57d1ac45ce2f519c9abc862d29d2ee05fc034707130377b76d611fae0e"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ExpedienteDetailRepositoryTests.cs",
+          "sha256": "facf05e7c0461debd5b27eb3247fd647a6d5718da9d5feefa6981ee9391db92c"
+        },
+        "result": {
+          "path": "Docs\\GestorDocumental\\Expedientes\\Core\\SCRUM-429-expediente-actualizar-detalle\\evidencias\\implementacion\\dotnet-results.json",
+          "sha256": "ab0616059eb25a2bd2f0ce9a80f58dde2f438ab25476d9bce86e3430ad05f8c6"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~ExpedienteDetail",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Vocabulario controlado se construye antes de límite300. Pruebas verifican sentinels de secretos, rutas y SQL anidados y después de300, JSON y argumentos log sin excepción cruda.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/ExpedienteDetailDiagnostic.cs",
+          "sha256": "e09ef3b9bdacf2e5bd7c42c1d8121bc690a7f21318ca7ce4adaf23f91fdd91c8"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ExpedienteDetailDiagnosticTests.cs",
+          "sha256": "3b40b446c2dd68bfb89b5236995399f1fd2c9839a86be5da362f72fc73d7b208"
+        },
+        "result": {
+          "path": "Docs\\GestorDocumental\\Expedientes\\Core\\SCRUM-429-expediente-actualizar-detalle\\evidencias\\implementacion\\dotnet-results.json",
+          "sha256": "ab0616059eb25a2bd2f0ce9a80f58dde2f438ab25476d9bce86e3430ad05f8c6"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~ExpedienteDetail",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Respuesta y evento comparten RequestId/Stage/Operation/código/detalle; log agrega tiempo/código público/estado y usuario resuelto. Sin ex en logger ni identidad inventada si falla resolución.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/ExpedienteService.cs",
+          "sha256": "658b5102a25feca761980d838f52eb04d8512d83726205218b2745e1855390a0"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ExpedienteDetailHttpTests.cs",
+          "sha256": "15fc74abbd0a72ede96c51186b2eec1524baa9a71535efa50f1be7689e26be28"
+        },
+        "result": {
+          "path": "Docs\\GestorDocumental\\Expedientes\\Core\\SCRUM-429-expediente-actualizar-detalle\\evidencias\\implementacion\\http-relation.json",
+          "sha256": "2118d0d66c3e58139735a55148c5317d1bf3ff857a61c9782c2cc4b727c9524b"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~ExpedienteDetail",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "HTTP real MVC Production con Console desactivado conserva Metadata; E2E completo Production adicional usa JWT real y JSON Console existente, sin depender de stdout para respuesta.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/ExpedienteService.cs",
+          "sha256": "658b5102a25feca761980d838f52eb04d8512d83726205218b2745e1855390a0"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ExpedienteDetailHttpTests.cs",
+          "sha256": "15fc74abbd0a72ede96c51186b2eec1524baa9a71535efa50f1be7689e26be28"
+        },
+        "result": {
+          "path": "Docs\\GestorDocumental\\Expedientes\\Core\\SCRUM-429-expediente-actualizar-detalle\\evidencias\\implementacion\\http-known.json",
+          "sha256": "23e69cc58f72089111d35e1458c56af6abe8dd705eeb246275db360eabda6fd1"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter FullyQualifiedName~ExpedienteDetail",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Inspección previa de Controller, DTO y React; status y significado message preservados. Siete capturas HTTP aceptadas por funciones React actuales; no prueba navegador ni muestra siete campos que su adaptador ignora.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/GestorDocumental/Expedientes/DetalleExpedientesController.cs",
+          "sha256": "d960897b31c6f6a7514d98d793f72dff0f8058339a4dff7fb6252db4eca01726"
+        },
+        "test": {
+          "path": "Tools/e2e-agent/verify-scrum429-react.cjs",
+          "sha256": "05e717a70a6eb3ad0d45a34160406e8b67d3538ada85c9dd1f5e3e09c85cba93"
+        },
+        "result": {
+          "path": "Docs\\GestorDocumental\\Expedientes\\Core\\SCRUM-429-expediente-actualizar-detalle\\evidencias\\implementacion\\react-compatibility.json",
+          "sha256": "1508c6369fe42e531cba312ae7eab04f9432b901149dbb68f2404b033edc1326"
+        },
+        "testCommand": "node Tools/e2e-agent/verify-scrum429-react.cjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "207 pruebas.NET sin skips, 12 escenarios E2E lectura, regresión427:11escenarios/84requests/9filas Docker, y394 selección PASS. SQL/correlación reales y fixtures/dobles diferenciados. No se declara resuelto incidente IIS ni despliegue.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/ExpedienteService.cs",
+          "sha256": "658b5102a25feca761980d838f52eb04d8512d83726205218b2745e1855390a0"
+        },
+        "test": {
+          "path": "Tools/e2e-agent/test/scrum429ExpedienteDetail.live.e2e.test.js",
+          "sha256": "9aafff5ac5369401814c6f9c2f46e27ddb8302d589c22133e18ad8d9fbbc8b38"
+        },
+        "result": {
+          "path": "Docs\\GestorDocumental\\Expedientes\\Core\\SCRUM-429-expediente-actualizar-detalle\\evidencias\\implementacion\\live-detail.json",
+          "sha256": "d283efd6b62d0be2e3e5d97f5aea5f1bfc41d288cea3fc2cfa96e0581056a6c8"
+        },
+        "testCommand": "node Tools/e2e-agent/run-scrum429-real.cjs --live",
+        "testOutcome": "passed"
+      }
+    ]
+  }
+}

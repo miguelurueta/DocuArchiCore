@@ -1,0 +1,30 @@
+{
+  "scenario": "missing",
+  "status": 404,
+  "response": {
+    "success": false,
+    "message": "EXPEDIENTE_NOT_FOUND",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "error",
+      "RequestId": "0HNPG8A4J55PB:00000001",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": null
+    },
+    "errors": [
+      {
+        "Code": "EXPEDIENTE_NOT_FOUND",
+        "UserMessage": "El expediente no existe.",
+        "RequestId": "0HNPG8A4J55PB:00000001"
+      }
+    ]
+  },
+  "environment": "Production",
+  "consoleLogging": false,
+  "persistence": "explicit interface doubles",
+  "log": null
+}

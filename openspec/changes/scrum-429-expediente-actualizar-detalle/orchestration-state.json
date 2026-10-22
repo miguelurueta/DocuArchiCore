@@ -1,0 +1,323 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-429",
+    "changeName":  "scrum-429-expediente-actualizar-detalle",
+    "phase":  "publishing",
+    "flowRunId":  "7133040fdb1a4a5caa71f5ac8902a284",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-10-22T12:35:24.0324192Z",
+    "updatedAtUtc":  "2026-10-22T15:35:34.6844352Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "contrato OpenAPI del GET, sin cambiar resolucion HTTP",
+                      "dependsOn":  [
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-429-expediente-actualizar-detalle",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/248",
+                                 "number":  248,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "39804855705",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.Repository=a24c1dfa99239f59d5100b501cfe3ae189fa7ebd;MiApp.Services=2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae",
+                                         "lastCheckedAtUtc":  "2026-10-22T15:35:28.8966888Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "PR is ready to merge."
+                                     },
+                      "merge":  {
+                                    "sha":  "25fb1258ef3355e1433a7bf73b927cb5c36ef521",
+                                    "mergedAtUtc":  "2026-10-22T15:35:31.9753257Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "coordinacion, pruebas reales y documentacion propia SCRUM-429",
+                      "dependsOn":  [
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-429-expediente-actualizar-detalle",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/723",
+                                 "number":  723,
+                                 "state":  "blocked"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "blocked"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "sin modelo de tabla, abstraccion o frontend nuevo en este FIX",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-429-expediente-actualizar-detalle",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "sin modelo de tabla, abstraccion o frontend nuevo en este FIX",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-429-expediente-actualizar-detalle",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "DTO existente de 31 propiedades; contrato verificado sin diff ni PR vacio",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-429-expediente-actualizar-detalle",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "fachada de codec compatible y diagnostico seguro del GET",
+                      "dependsOn":  [
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-429-expediente-actualizar-detalle",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/321",
+                                 "number":  321,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "39803532836",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.Repository=a24c1dfa99239f59d5100b501cfe3ae189fa7ebd",
+                                         "lastCheckedAtUtc":  "2026-10-22T15:26:21.6380674Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae",
+                                    "mergedAtUtc":  "2026-10-22T15:26:22Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "proyeccion completa, causa y utilidades puras compartidas de lectura",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-429-expediente-actualizar-detalle",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/210",
+                                 "number":  210,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "39802741847",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-10-22T15:17:58.2141665Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "a24c1dfa99239f59d5100b501cfe3ae189fa7ebd",
+                                    "mergedAtUtc":  "2026-10-22T15:17:59Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "sin modelo de tabla, abstraccion o frontend nuevo en este FIX",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-429-expediente-actualizar-detalle",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-10-22T12:50:13.9001005Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+                                                 {
+                                                     "repo":  "DocuArchi.Api",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                                                     "sha":  "8cfe902254a8242d11966d5be8b9ee995d4274ea",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Repository",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                     "sha":  "b769be99ece7464ad0b4808617105a463889b847",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Services",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                                                     "sha":  "015df7be048e598e0bf64f0509079a31d17e7a00",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 }
+                                             ]
+                             },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

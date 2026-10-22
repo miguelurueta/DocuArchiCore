@@ -1,0 +1,71 @@
+﻿{
+    "coordinator":  {
+                        "sha":  "5c010d3f3be11c84b76a1727e468258b2643a9ea",
+                        "source":  {
+                                       "selection":  "approved_integration_branch",
+                                       "branch":  "scrum-429-expediente-actualizar-detalle"
+                                   },
+                        "snapshotKind":  "functional_commit",
+                        "repo":  "DocuArchiCore",
+                        "remote":  "https://github.com/miguelurueta/DocuArchiCore.git"
+                    },
+    "schemaVersion":  1,
+    "repositories":  [
+                         {
+                             "sha":  "25fb1258ef3355e1433a7bf73b927cb5c36ef521",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        },
+                             "repo":  "DocuArchi.Api",
+                             "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git"
+                         },
+                         {
+                             "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        },
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "remote":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git"
+                         },
+                         {
+                             "sha":  "441c0741f57bc83124a964c37c664148fa1baf24",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        },
+                             "repo":  "MiApp.DTOs",
+                             "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git"
+                         },
+                         {
+                             "sha":  "9c59b042c9f1045fb0ae2f83cb76769c790ed9ec",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        },
+                             "repo":  "MiApp.Models",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Models.git"
+                         },
+                         {
+                             "sha":  "a24c1dfa99239f59d5100b501cfe3ae189fa7ebd",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        },
+                             "repo":  "MiApp.Repository",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Repository.git"
+                         },
+                         {
+                             "sha":  "2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        },
+                             "repo":  "MiApp.Services",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Services.git"
+                         }
+                     ],
+    "catalogVersion":  "2026.06.07",
+    "solution":  "DocuArchiCore.sln"
+}
