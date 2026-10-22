@@ -1,0 +1,28 @@
+﻿{
+    "purpose":  "Validacion documental sin conexiones de negocio; JWT dummy solo para iniciar Swagger. Autenticacion real se verifica por separado en live-diagnostics.json.",
+    "apiSourceSha256":  "D9AA2B59AC8C02F0C19BD83E8A00C3F84B249AF5F7A6F9880D95B3EF90278B4C",
+    "issueKey":  "SCRUM-426",
+    "responseStatuses":  [
+                             "201",
+                             "400",
+                             "401",
+                             "403",
+                             "404",
+                             "422",
+                             "500"
+                         ],
+    "apiCommit":  "52428f1c3d2ae5f9eaf6059baa2115a210052387",
+    "description":  "Crea un expediente con identidad y alcance resueltos desde el contexto autenticado.\r\nEjemplo de request (IDs ilustrativos, utilizar catálogos autorizados):\r\n{ \"nombreExpediente\": \"Expediente de prueba\", \"idTipoExpediente\": 7, \"idTipoUnidadDocumental\": 1,\r\n  \"idInstrumento\": 3, \"idCiclo\": 4, \"idOrganigrama\": 1, \"idArea\": 46, \"idSerie\": 2,\r\n  \"fechaExtremaInicial\": \"2026-10-21\" }\r\nÉxito 201: { \"success\": true, \"message\": \"EXPEDIENTE_CREATED\", \"data\": { \"idExpediente\": 1,\r\n  \"codigoUnico\": \"Expediente de prueba\", \"codigoCorto\": \"26-2-141-1\", \"consecutivo\": 1 },\r\n  \"errors\": [], \"meta\": { \"Status\": \"success\", \"RequestId\": \"correlation-id\" } }\r\nFallo técnico 500, contrato aditivo:\r\n{ \"success\": false, \"message\": \"EXPEDIENTE_CREATE_FAILED\", \"data\": null,\r\n  \"errors\": [{ \"Type\": \"Infrastructure\", \"Code\": \"EXPEDIENTE_CREATE_FAILED\", \"Field\": \"create\",\r\n  \"Message\": \"No fue posible crear el expediente.\", \"UserMessage\": \"No fue posible crear el expediente.\" }],\r\n  \"meta\": { \"Status\": \"error\", \"RequestId\": \"correlation-id\", \"Metadata\": { \"Stage\": \"transaction\",\r\n  \"Operation\": \"insert-expediente\", \"TechnicalCode\": \"EXPEDIENTE_INSERT_FAILED\",\r\n  \"TechnicalDetail\": \"No fue posible insertar el expediente.\" } } }\r\nLas operaciones distinguen conexión, inicio, lectura y actualización del consecutivo, inserción, auditoría,\r\nXML y commit. Metadata puede indicar RollbackFailed o CompensationFailed sin sustituir la causa principal.\r\nMostrar errors[].UserMessage al usuario; message conserva su código público y su uso para resolver HTTP status.\r\nRespuestas: 201 creado; 400 validación/contexto; 401 sin autenticación; 403 autorización;\r\n404 instrumento; 422 clasificación/retención/referencia; 500 infraestructura.\r\nEl acceso denegado a archivos en XML es infraestructura 500; una denegación real de alcance conserva 403.",
+    "build":  "passed; locked restore; 0 errors",
+    "dataSchemaProperties":  [
+                                 "idExpediente",
+                                 "codigoUnico",
+                                 "codigoCorto",
+                                 "consecutivo",
+                                 "aliasExpediente",
+                                 "fechaRetencionGestion",
+                                 "fechaRetencionCentral"
+                             ],
+    "status":  "passed",
+    "operation":  "POST /api/gestion-expedientes"
+}

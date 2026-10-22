@@ -139,3 +139,5 @@ Respuesta real del host Kestrel Production (persistencia doblada explícitamente
 ```
 
 La evidencia completa correlaciona ese RequestId con el evento seguro en [http-known.json](evidencias/scrum426/http-known.json). Las integraciones MySQL reales se identifican aparte. `RollbackFailed` y `CompensationFailed` se agregan solo si son verdaderos; `CleanupFailed` permanece exclusivamente en logs. `EXPEDIENTE_COMMIT_FAILED` exige verificar persistencia. `EXPEDIENTE_RESOURCES_RELEASE_FAILED` indica escritura confirmada y liberación fallida; consultar antes de reintentar.
+
+La comprobacion final del ejemplo 201 y del schema generado usa los nombres JSON reales en camelCase; ver [openapi-final.json](evidencias/scrum426/openapi-final.json). El ajuste documental no cambia el payload ni la respuesta.

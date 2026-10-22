@@ -133,3 +133,13 @@ Cada fallo conserva message/Code/UserMessage, agrega Metadata de la operación y
 La [evidencia sanitizada](evidencias/scrum426/live-diagnostics.json) contiene respuestas, requestIds, eventos, SQL antes/después, hashes XML, hashes de los tres scripts y los intentos previos fallidos. Esos intentos no se contabilizan como éxitos: se corrigieron preparación del batch PowerShell, enum SSL temporal, casing idExpediente y longitud de la ruta temporal. No se modificó código funcional por estos ajustes de prueba.
 
 Este E2E captura el proveedor JSON Console existente; la prueba Production sin Console se mantiene separada en CrearExpedienteDiagnosticHttpTests. No se ejecutó navegador ni se reproduce el incidente histórico de IIS. Los procesos propios y el contenedor fueron cerrados; los informes y XML propios quedan en `.tmp` para revisión. Los registros 639–647 del ciclo live anterior permanecen en la base original.
+
+## Integración y unidad de validación final
+
+Repository #209, Services #320 y API #247 fueron integrados con CI aprobado y revalidación por dependencia. Los PRs y SHA remotos verificados se conservan en `evidencias/scrum426/immutable-integration.json`.
+
+Core #718 utiliza ahora un manifiesto propio SCRUM-426 con siete fuentes remotas verificadas; la selección anterior heredaba fix-scrum-391 y no acreditaba este cambio. No se modificó el workflow ni se omitió el gate. La validación CI de esta nueva unidad queda pendiente hasta su ejecución.
+
+El E2E permitió alinear el ejemplo Swagger con `idExpediente`, `codigoUnico`, `codigoCorto` y `consecutivo`. El commit API 52428f1 solo cambia ese ejemplo, sin lógica ni contrato. Build aislado con restore locked y Swagger generado verifican que ejemplo/schema coinciden; evidencia `openapi-final.json`. La captura `openapi.json` anterior acredita presencia de descripción/status antes de este ajuste documental; no se usa como comprobación del casing final.
+
+La orquestación se aisló en checkouts limpios para conservar los documentos que se editan en paralelo y la configuración .user en el workspace principal. Las credenciales existentes se usaron solo en memoria. Las ventanas públicas de los satélites terminaron con los cuatro repositorios en PRIVATE; Core abrirá una ventana separada únicamente para su CI final.
