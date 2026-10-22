@@ -1,0 +1,53 @@
+{
+  "scenario": "unknown",
+  "response": {
+    "success": false,
+    "message": "EXPEDIENTE_CREATE_FAILED",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "error",
+      "RequestId": "0HNPFP9QD7B22:00000001",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "TechnicalCode": "EXPEDIENTE_TECHNICAL_FAILURE",
+        "TechnicalDetail": "No se pudo completar la operaci\u00F3n en la etapa indicada.",
+        "Stage": "transaction",
+        "Operation": "create-expediente"
+      }
+    },
+    "errors": [
+      {
+        "Type": "Infrastructure",
+        "Code": "EXPEDIENTE_CREATE_FAILED",
+        "Message": "No fue posible crear el expediente.",
+        "UserMessage": "No fue posible crear el expediente.",
+        "Field": "create"
+      }
+    ]
+  },
+  "log": {
+    "Message": "Create expediente failed RequestId 0HNPFP9QD7B22:00000001 UsuarioId 1 Stage transaction Operation create-expediente TechnicalCode EXPEDIENTE_TECHNICAL_FAILURE TechnicalDetail No se pudo completar la operaci\u00F3n en la etapa indicada. DurationMs 0.3238 ErrorCode EXPEDIENTE_CREATE_FAILED MetaStatus error RollbackFailed False CompensationFailed False CleanupFailed False",
+    "Fields": {
+      "RequestId": "0HNPFP9QD7B22:00000001",
+      "UsuarioId": 1,
+      "Stage": "transaction",
+      "Operation": "create-expediente",
+      "TechnicalCode": "EXPEDIENTE_TECHNICAL_FAILURE",
+      "TechnicalDetail": "No se pudo completar la operaci\u00F3n en la etapa indicada.",
+      "DurationMs": 0.3238,
+      "ErrorCode": "EXPEDIENTE_CREATE_FAILED",
+      "MetaStatus": "error",
+      "RollbackFailed": false,
+      "CompensationFailed": false,
+      "CleanupFailed": false,
+      "{OriginalFormat}": "Create expediente failed RequestId {RequestId} UsuarioId {UsuarioId} Stage {Stage} Operation {Operation} TechnicalCode {TechnicalCode} TechnicalDetail {TechnicalDetail} DurationMs {DurationMs} ErrorCode {ErrorCode} MetaStatus {MetaStatus} RollbackFailed {RollbackFailed} CompensationFailed {CompensationFailed} CleanupFailed {CleanupFailed}"
+    }
+  },
+  "environment": "Production",
+  "consoleLogging": false,
+  "persistence": "explicit doubles"
+}

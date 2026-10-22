@@ -1,0 +1,44 @@
+{
+  "scenario": "insert",
+  "transport": "Production HTTP \u002B MySQL 5.7 \u002B Dapper \u002B real repository/use case",
+  "context": "isolated identity/scope/retention doubles",
+  "response": {
+    "success": false,
+    "message": "EXPEDIENTE_CREATE_FAILED",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "error",
+      "RequestId": "0HNPFP9QD7B24:00000002",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "TechnicalCode": "EXPEDIENTE_INSERT_FAILED",
+        "TechnicalDetail": "No fue posible insertar el expediente. Un valor excede la capacidad de una columna.",
+        "Stage": "transaction",
+        "Operation": "insert-expediente"
+      }
+    },
+    "errors": [
+      {
+        "Type": "Infrastructure",
+        "Code": "EXPEDIENTE_CREATE_FAILED",
+        "Message": "No fue posible crear el expediente.",
+        "UserMessage": "No fue posible crear el expediente.",
+        "Field": "create"
+      }
+    ]
+  },
+  "before": {
+    "Rows": 0,
+    "Logs": 0,
+    "Sequence": 40
+  },
+  "after": {
+    "Rows": 0,
+    "Logs": 0,
+    "Sequence": 40
+  }
+}

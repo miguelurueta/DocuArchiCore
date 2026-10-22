@@ -1,0 +1,81 @@
+﻿{
+    "issueKey":  "SCRUM-426",
+    "executedAtUtc":  "2026-10-21T22:48:00.1333265Z",
+    "command":  "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive -SyncMode none",
+    "reconstructionRunId":  "1310188ce400464d9cbdc79b1e66fa3e",
+    "status":  "WARN",
+    "workspaceMode":  "FULL",
+    "syncMode":  "none",
+    "dryRun":  false,
+    "tree":  "local-dirty-includes-unreviewed-SCRUM426-code",
+    "coordinatorSha":  "b130e679b34846d0fc5029750cc279aeb10784af",
+    "steps":  [
+                  {
+                      "name":  "hygiene",
+                      "status":  "WARN",
+                      "exitCode":  0,
+                      "durationMs":  27440
+                  },
+                  {
+                      "name":  "bootstrap",
+                      "status":  "WARN",
+                      "exitCode":  0,
+                      "durationMs":  6469
+                  },
+                  {
+                      "name":  "guard",
+                      "status":  "WARN",
+                      "exitCode":  0,
+                      "durationMs":  66069
+                  },
+                  {
+                      "name":  "doctor",
+                      "status":  "WARN",
+                      "exitCode":  0,
+                      "durationMs":  144523
+                  },
+                  {
+                      "name":  "restore",
+                      "status":  "SKIPPED",
+                      "exitCode":  null,
+                      "durationMs":  0
+                  },
+                  {
+                      "name":  "build",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "durationMs":  38790
+                  },
+                  {
+                      "name":  "apiValidation",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "durationMs":  107102
+                  }
+              ],
+    "swaggerValidated":  true,
+    "warnings":  [
+                     {
+                         "code":  "hygiene_warning",
+                         "message":  "workspace:hygiene reported advisory findings."
+                     },
+                     {
+                         "code":  "guard_advisory",
+                         "message":  "workspace:guard advisory reported findings."
+                     },
+                     {
+                         "code":  "doctor_warning",
+                         "message":  "workspace:doctor reported warnings."
+                     }
+                 ],
+    "errorCount":  0,
+    "sourceReport":  "Tools/jira-open/.opsxj/reports/workspace-reconstruction-report.json",
+    "sourceReportSha256":  "6EBE215E6BC9A146803C23CBA05B62CE722615891EA827839FE54F2C14B26971",
+    "durationMs":  391038,
+    "limits":  [
+                   "Not a clean baseline",
+                   "Does not run SCRUM426 functional tests",
+                   "Does not prove remote IIS incident resolved",
+                   "Doctor SDK warning contradicted by installed SDK 10.0.302"
+               ]
+}

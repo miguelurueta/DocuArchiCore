@@ -1,6 +1,6 @@
 # Exploración: `EXPEDIENTE_CREATE_FAILED` al crear expediente
 
-Seguimiento 2026-10-21: [SCRUM-426: discovery y plan de diagnóstico](../../../GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/SCRUM-426-Discovery-Y-Plan.md). Su alcance es mejorar observabilidad; todavía no acredita la corrección ni la reproducción causal del incidente histórico.
+Seguimiento 2026-10-21: [SCRUM-426: discovery y plan de diagnóstico](../../../GestorDocumental/Expedientes/Core/SCRUM-426-expediente-corregir-control-error/SCRUM-426-Discovery-Y-Plan.md). Su alcance es mejorar observabilidad; todavía no acredita la corrección ni la reproducción causal del incidente histórico.
 
 ## Estado de la investigación
 
