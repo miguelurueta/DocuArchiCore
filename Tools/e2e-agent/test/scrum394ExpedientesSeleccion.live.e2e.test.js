@@ -7,6 +7,7 @@ const { login } = require('../src/auth');
 const { loadConfig } = require('../src/config');
 const { createHttpClient } = require('../src/httpClient');
 const { joinUrl } = require('../src/utils');
+const { assertDetailAgainstSql } = require('../src/scrum429ExpedienteDetail');
 
 const repoRoot = path.resolve(__dirname, '..', '..', '..');
 const RUN_LIVE = process.env.RUN_SCRUM394_LIVE_E2E === '1';
@@ -41,6 +42,18 @@ function queryRows(sql) {
     stdio: ['pipe', 'pipe', 'pipe']
   }).trim();
   return output ? output.split(/\r?\n/).map((line) => line.split('\t')) : [];
+}
+
+// Typed HEX transport reused from the lifecycle runner: preserves null, date and text.
+function queryDetailRows(sql) {
+  assert.ok(/^SELECT\s/i.test(sql) && !sql.includes(';'), 'comprobación de detalle solo SELECT');
+  const output = execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+    path.join(repoRoot, 'Tools/e2e-agent/src/mysqlQuery.ps1'), '-OutputFormat', 'JsonHex'], {
+    input: sql, encoding: 'utf8', windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'],
+    env: { ...process.env, SCRUM307_MYSQL_CONNECTION_STRING: CONNECTION_STRING,
+      SCRUM307_MYSQL_COMMAND_TIMEOUT_SECONDS: process.env.SCRUM394_MYSQL_COMMAND_TIMEOUT_SECONDS || '60' }
+  }).trim();
+  return output ? output.split(/\r?\n/).map(line => JSON.parse(Buffer.from(line, 'hex').toString('utf8'))) : [];
 }
 
 function sqlString(value) {
@@ -139,7 +152,7 @@ test('SCRUM-394 E2E real consulta y valida seleccion de expediente', {
   const evidence = { status: 'failed', baseUrl: cfg.baseUrl, fixture: { idExpediente: expediente.idExpediente }, assertions: {} };
 
   try {
-    const auth = await login(cfg, client);
+    const auth = process.env.E2E_BEARER_TOKEN ? { token: process.env.E2E_BEARER_TOKEN } : await login(cfg, client);
     assert.ok(auth.token, 'login real debe retornar JWT');
 
     const search = await request(client, cfg, auth.token, 'POST', '/api/gestion-expedientes/search', {
@@ -174,6 +187,7 @@ test('SCRUM-394 E2E real consulta y valida seleccion de expediente', {
     assert.equal(detail.statusCode, 200, JSON.stringify(detail.data));
     assert.equal(Number(first(dataOf(detail.data), ['idExpediente'])), expediente.idExpediente);
     assert.equal(first(dataOf(detail.data), ['codigoUnico']), expediente.codigoUnico);
+    evidence.assertions.detailFields = assertDetailAgainstSql(dataOf(detail.data), queryDetailRows, expediente.idExpediente);
     assert.equal(JSON.stringify(detail.data).toLowerCase().includes('xml'), false, 'detalle no expone XML de indice');
 
     const selection = await request(client, cfg, auth.token, 'POST', `/api/gestion-expedientes/${expediente.idExpediente}/validar-seleccion`, {

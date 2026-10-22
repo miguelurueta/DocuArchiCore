@@ -70,7 +70,7 @@ Inventario ejecutado: 502 hallazgos, 22 runners live. Seleccionados: SCRUM-394 (
 2. MySQL real desechable con esquema representativo: lectura de expediente y relación; tipos distintos, todos los campos poblados, null legítimos, precisión datetime y fallos de proveedor inducidos solo allí. El origen solo admite metadatos/SELECT; no tocar el expediente del incidente.
 3. HTTP Production con MVC/serializador real y logger capturable sin Console: 200/400/404/401, error contextual, sanitización y mismo RequestId; los dobles de persistencia de ese host se etiquetan.
 4. E2E completo: login real autorizado, JWT validado por API completa, SQL real, comparación propiedad por propiedad y snapshots antes/después de datos, fecha_registro, auditoría y XML. Errores de esquema solo en contenedor. Un skip/bloqueo no equivale a PASS; no usar el fallo de XML de creación como impedimento artificial para probar este GET.
-5. Regresión: búsqueda/selección, edit-model, versión y permisos de edición, POST/PUT y semántica de error de métodos no tocados. Actualizar solo la aserción de SCRUM-402 que exigía rowVersion/idOrganigrama ausentes; reemplazarla por fuentes correctas y comparación con edit-model, sin quitar el resto de sus aserciones.
+5. Regresión: búsqueda/selección, edit-model, versión y permisos de edición, POST/PUT y semántica de error de métodos no tocados. Actualizar solo la aserción de SCRUM-402 que exigía identificacionResponsable ausente; reemplazarla por fuentes correctas y comparación con edit-model, sin quitar el resto de sus aserciones.
 
 No se han ejecutado build, pruebas funcionales, E2E ni despliegue de SCRUM-429. Las consultas de esquema son evidencia de exploración, no aceptación de implementación.
 

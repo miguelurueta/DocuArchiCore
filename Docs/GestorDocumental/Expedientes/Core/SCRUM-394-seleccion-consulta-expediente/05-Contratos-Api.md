@@ -238,3 +238,8 @@ Un cambio en `remit_dest_interno_perfil_produccion` requiere emitir un JWT nuevo
 | seguridad | 401/403 | JWT ausente/inválido o acceso negado |
 
 Nunca se exponen SQL, stack traces, tokens, contraseñas, conexiones, rutas internas ni contenido documental.
+
+
+## Actualización SCRUM-429
+
+La lectura completa del GET, las fuentes/null del DTO y el diagnóstico aditivo se documentan separadamente en [SCRUM-429](../SCRUM-429-expediente-actualizar-detalle/05-Contratos-Api.md). El tipo lee la FK RA y la versión lee fecha_registro (null si ausente). El algoritmo reside en Repository/ExpedienteRowVersionTokenCodec; Services conserva la fachada ExpedienteRowVersionCodec. Detalle y edit-model reutilizan DISTINCT de organigramas positivos y solo aceptan un ID distinto. No cambian las políticas de edición/escritura. Esta nota no sustituye las evidencias históricas de este documento.

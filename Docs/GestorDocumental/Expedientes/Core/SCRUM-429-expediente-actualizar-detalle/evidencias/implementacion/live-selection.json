@@ -1,0 +1,64 @@
+{
+  "executedAtUtc": "2026-10-22T14:57:07.930Z",
+  "status": "passed",
+  "baseUrl": "http://127.0.0.1:8527",
+  "fixture": {
+    "idExpediente": 659
+  },
+  "assertions": {
+    "realDatabaseFixture": true,
+    "normalizedContract": true,
+    "uiControlContract": true,
+    "noIndexXml": true,
+    "selectionRadicacion": true,
+    "invalidModuleRejected": true,
+    "unauthenticatedRejected": true,
+    "legacyEndpointNotBroken": true
+  },
+  "requests": {
+    "searchByCode": {
+      "statusCode": 200,
+      "success": true,
+      "requestId": "0HNPG9IGJNB2E:00000001",
+      "message": "OK"
+    },
+    "searchByText": {
+      "statusCode": 200,
+      "success": true,
+      "requestId": "0HNPG9IGJNB2E:00000002",
+      "message": "OK"
+    },
+    "detail": {
+      "statusCode": 200,
+      "success": true,
+      "requestId": "0HNPG9IGJNB2E:00000003",
+      "message": "OK"
+    },
+    "selection": {
+      "statusCode": 200,
+      "success": true,
+      "requestId": "0HNPG9IGJNB2E:00000004",
+      "message": "OK"
+    },
+    "invalidModule": {
+      "statusCode": 400,
+      "success": false,
+      "requestId": "0HNPG9IGJNB2E:00000005",
+      "message": "EXPEDIENTE_MODULE_INVALID"
+    },
+    "capabilities": {
+      "statusCode": 200,
+      "success": true,
+      "requestId": "0HNPG9IGJNB2E:00000006",
+      "message": "OK"
+    },
+    "unauthenticated": {
+      "statusCode": 401
+    },
+    "legacy": {
+      "statusCode": 200,
+      "success": true,
+      "message": "OK"
+    }
+  }
+}

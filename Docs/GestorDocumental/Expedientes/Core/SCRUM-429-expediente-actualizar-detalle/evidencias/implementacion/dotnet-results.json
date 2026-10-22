@@ -1,0 +1,953 @@
+{
+  "executedAtUtc": "2026-10-22T14:58:28.538640+00:00",
+  "suites": [
+    {
+      "artifact": "scrum429-api-contract.trx",
+      "sha256": "27eea93bb55f427eefd3dd3fbd81770cec7574b914fa786ae9c0f900bfa2cf23",
+      "counters": {
+        "total": "15",
+        "executed": "15",
+        "passed": "15",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "tests": [
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.Update_MapsInvalidResponsibleTo422WithoutChangingWrapper",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.GetEditModel_MapsPublishedFailureMatrix(code: \"EXPEDIENTE_EDIT_REQUEST_INVALID\", expectedStatus: 400)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.Autocomplete_MapsClosedFailureMatrix(code: \"EXPEDIENTE_AUTOCOMPLETE_TEXT_INVALID\", expectedStatus: 400)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.GeneratedOpenApi_DeclaresProtectedEditModelResponsesAndRequiredOpaqueRowVersion",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.Autocomplete_MapsClosedFailureMatrix(code: \"EXPEDIENTE_AUTOCOMPLETE_FAILED\", expectedStatus: 500)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.GetEditModel_MapsPublishedFailureMatrix(code: \"EXPEDIENTE_EDIT_FAILED\", expectedStatus: 500)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.GetEditModel_MapsPublishedFailureMatrix(code: \"EXPEDIENTE_EDIT_ORGANIZATION_INVALID\", expectedStatus: 422)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.Autocomplete_MapsClosedFailureMatrix(code: \"EXPEDIENTE_CREATE_FORBIDDEN\", expectedStatus: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.GetEditModel_Returns200WithInstitutionalWrapper",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.ModularRegistration_ContainsCompleteEditGraph",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.GetEditModel_MapsPublishedFailureMatrix(code: \"EXPEDIENTE_EDIT_CONCURRENCY\", expectedStatus: 409)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.Autocomplete_MapsClosedFailureMatrix(code: \"EXPEDIENTE_SCOPE_FORBIDDEN\", expectedStatus: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.GetEditModel_MapsPublishedFailureMatrix(code: \"EXPEDIENTE_EDIT_FORBIDDEN\", expectedStatus: 403)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.GetEditModel_MapsFunctionalValidationTo422(code: \"EXPEDIENTE_EDIT_ORGANIZATION_INVALID\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DocuArchi.Api.Tests.GestionExpedientesApiContractTests.GetEditModel_MapsFunctionalValidationTo422(code: \"EXPEDIENTE_EDIT_RESPONSIBLE_INVALID\")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "artifact": "scrum429-detail-focused.trx",
+      "sha256": "86cdbf0a2a0c26491d5606af2a7c9e0717d48b36309f0a1698878a36d6af02c1",
+      "counters": {
+        "total": "64",
+        "executed": "64",
+        "passed": "64",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "tests": [
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ReportsSafeActualContextWithStablePublicContract(operation: \"unknown-private-sentinel\", stage: \"read\", technicalCode: \"EXPEDIENTE_DETAIL_TECHNICAL_FAILURE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"C:\\\\detail-private-sentinel\\\\file.xml\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailHttpTests.Http_PreservesContractAndProductionDiagnosticsWithoutConsole(scenario: \"missing\", status: 404, code: \"EXPEDIENTE_NOT_FOUND\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_UnknownCauseDoesNotInferProviderCauseFromRawText",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1054, expected: \"Una columna requerida\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_PreservesPrincipalAndActualBoundary(scenario: \"query-throw\", stage: \"read\", operation: \"read-expediente\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_PreservesPrincipalAndActualBoundary(scenario: \"relation-throw\", stage: \"relation\", operation: \"resolve-organization\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1213, expected: \"concurrencia\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_PreservesPrincipalAndActualBoundary(scenario: \"mapping\", stage: \"mapping\", operation: \"map-detail\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_DoesNotNormalizePersistedText(value: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"Authorization: Bearer detail-private-sentinel\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"Documento detalle detail-private-sentinel persona\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Organization_SharedReadsOnlyAcceptOneDistinctPositiveId(scenario: \"duplicates\", expected: 53)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_PublicStateComesFromPersistence(state: 0)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.CodecFacade_PreservesTicksAndStrictValidation(subsecondTicks: 1234560)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_EmptyFailedResultKeepsKnownOperationWithoutInventingCause",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \" at detail-private-sentinel.Main() in /etc/private\"\u00b7\u00b7\u00b7)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailHttpTests.Http_PreservesContractAndProductionDiagnosticsWithoutConsole(scenario: \"message-only\", status: 400, code: \"EXPEDIENTE_READ_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailHttpTests.Http_PreservesContractAndProductionDiagnosticsWithoutConsole(scenario: \"unknown\", status: 400, code: \"EXPEDIENTE_READ_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\u00b7\u00b7\u00b7)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"password=detail-private-sentinel\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ReportsSafeActualContextWithStablePublicContract(operation: \"read-expediente\", stage: \"read\", technicalCode: \"EXPEDIENTE_DETAIL_QUERY_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ReportsSafeActualContextWithStablePublicContract(operation: \"resolve-organization\", stage: \"relation\", technicalCode: \"EXPEDIENTE_DETAIL_ORGANIZATION_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ControlledFailuresDoNotReceiveTechnicalMetadata(id: -1, code: \"EXPEDIENTE_ID_INVALID\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Organization_SharedReadsOnlyAcceptOneDistinctPositiveId(scenario: \"absent\", expected: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_PublicStateComesFromPersistence(state: 2)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1045, expected: \"rechaz\u00f3 el acceso\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1062, expected: \"unicidad\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailHttpTests.Http_PreservesContractAndProductionDiagnosticsWithoutConsole(scenario: \"known\", status: 400, code: \"EXPEDIENTE_READ_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1205, expected: \"concurrencia\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailHttpTests.Http_PreservesContractAndProductionDiagnosticsWithoutConsole(scenario: \"no-auth\", status: 401, code: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailHttpTests.Http_PreservesContractAndProductionDiagnosticsWithoutConsole(scenario: \"invalid\", status: 400, code: \"EXPEDIENTE_ID_INVALID\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailHttpTests.Http_PreservesContractAndProductionDiagnosticsWithoutConsole(scenario: \"success\", status: 200, code: \"OK\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1452, expected: \"integridad\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_PreservesPrincipalAndActualBoundary(scenario: \"relation-result\", stage: \"relation\", operation: \"resolve-organization\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_PreservesPrincipalAndActualBoundary(scenario: \"query-message-only\", stage: \"read\", operation: \"read-expediente\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_PublicStateComesFromPersistence(state: 1)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\u00b7\u00b7\u00b7)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.CodecFacade_PreservesTicksAndStrictValidation(subsecondTicks: 0)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"/opt/detail-private-sentinel/document\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1143, expected: \"rechaz\u00f3 el acceso\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ControlledFailuresDoNotReceiveTechnicalMetadata(id: 999, code: \"EXPEDIENTE_NOT_FOUND\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_DoesNotNormalizePersistedText(value: \"l\u00ednea\\nsegunda\\t\u00e1\u00e9\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_PreservesPrincipalAndActualBoundary(scenario: \"query-result\", stage: \"read\", operation: \"read-expediente\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"SELECT name FROM detail-private-sentinel\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1142, expected: \"rechaz\u00f3 el acceso\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1451, expected: \"integridad\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Organization_SharedReadsOnlyAcceptOneDistinctPositiveId(scenario: \"invalid\", expected: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ReportsSafeActualContextWithStablePublicContract(operation: \"map-detail\", stage: \"mapping\", technicalCode: \"EXPEDIENTE_DETAIL_MAPPING_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_ProjectsEveryFieldAndUsesCatalogTypeAuthenticatedAliasAndId",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1146, expected: \"Una tabla requerida\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1406, expected: \"capacidad\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Organization_SharedReadsOnlyAcceptOneDistinctPositiveId(scenario: \"single\", expected: 53)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"\\\\\\\\server\\\\detail-private-sentinel\\\\file\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Organization_SharedReadsOnlyAcceptOneDistinctPositiveId(scenario: \"ambiguous\", expected: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"Cookie: detail-private-sentinel\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_NoRowRemainsNotFoundAndDoesNotResolveOrganization",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ControlledFailuresDoNotReceiveTechnicalMetadata(id: 0, code: \"EXPEDIENTE_ID_INVALID\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Diagnostic_ClassifiesProviderNumberWithoutReadingItsMessage(number: 1044, expected: \"rechaz\u00f3 el acceso\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailDiagnosticTests.Service_ProjectsBeforeTruncationAndDoesNotLeakCauseToLogger(sensitive: \"Server=detail-private-sentinel;User Id=private;Pas\"\u00b7\u00b7\u00b7)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_PreservesNullableFieldsAndNoDateMeansNoVersion",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailHttpTests.Http_PreservesContractAndProductionDiagnosticsWithoutConsole(scenario: \"relation\", status: 400, code: \"EXPEDIENTE_READ_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailRepositoryTests.Detail_DoesNotNormalizePersistedText(value: \"  \")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "artifact": "scrum429-detail-mysql.trx",
+      "sha256": "320a6ca493e565de5adc91efe00eb60a1c0c208ffef42533772c5f5cb6d6e853",
+      "counters": {
+        "total": "3",
+        "executed": "3",
+        "passed": "3",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "tests": [
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailMySqlTests.RealMysql_ReadsCompleteProjectionDifferentTypesAndSameEditVersionWithoutWrites",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailMySqlTests.RealMysql_PreservesNullsAndPublicZeroWithoutVersionOrOrganization",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteDetailMySqlTests.RealMysql_ColumnAndRelationFailuresPreserveProviderContextAndRestoreSchema",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "artifact": "scrum429-regression.trx",
+      "sha256": "4c3f390d2f48ad2f6dcdce4739c8e2eeabddaa40d69542e2bfb3305ce722a56a",
+      "counters": {
+        "total": "106",
+        "executed": "106",
+        "passed": "106",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "tests": [
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"/opt/private-sentinel/document\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedientesApiTests.Detail_Inexistente_RetornaCodigoEstableYRequestId",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1213, expected: Concurrency)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal(point: \"insert-empty\", operation: \"insert-expediente\", code: \"EXPEDIENTE_INSERT_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Rules_Trd_CalculaGestionYCentralEnSecuenciaLegacy",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Xml_KnownGuardsDoNotOverwriteExistingIndex(existing: False, expectedCode: \"EXPEDIENTE_XML_BASE_PATH_NOT_FOUND\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal(point: \"update-empty\", operation: \"update-sequence\", code: \"EXPEDIENTE_SEQUENCE_UPDATE_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1143, expected: PermissionDenied)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Rules_Tvd_CalculaSoloCentralDesdeFechaBase",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary(point: \"scope\", stage: \"scope\", operation: \"resolve-scope\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedientesApiTests.Validate_RechazaModuloNoPermitido",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary(point: \"instrument\", stage: \"retention\", operation: \"read-instrument\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal(point: \"sequence-error\", operation: \"read-sequence\", code: \"EXPEDIENTE_SEQUENCE_UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"password=private-sentinel;pwd=private-sentinel\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1452, expected: IntegrityConstraint)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Retention_FailedResultRetainsCause",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_si_falla_despues_de_xml_compensa_y_hace_rollback",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary(point: \"create\", stage: \"transaction\", operation: \"create-expediente\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\u00b7\u00b7\u00b7)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.FechaFinalConservada_IncompatibleConNuevaInicial_NoEscribe",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditResponsableTests.GetForEdit_SinCoincidenciaUnica_NoInventaIdResponsable(ids: [])",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Factory_OptionalDiagnosticIsAdditive",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedientesApiTests.ContratoUi_UsaIdComoValueAunqueElCodigoUnicoSeRepita",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_CommitAndCompensationFail",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1451, expected: IntegrityConstraint)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Service_ErrorRepositorio_Retorna500Sanitizado",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditResponsableTests.GetForEdit_ConservaIdentificacionSinConsultarDirectorio",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Repository_Serie_UsaAliasYFiltrosParametrizadosDeInstrumento",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Controller_create_delega_contexto_y_retorna_201",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1054, expected: ColumnUnavailable)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_DisposeAfterCommitDoesNotReturnSuccess",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary(point: \"lookup\", stage: \"lookup\", operation: \"resolve-lookup\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedientesApiTests.AddGestionExpedientes_RegistraRepositoryYServiceScoped",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"SELECT name FROM private-sentinel\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedientesApiTests.Search_TextoVacio_NoInvocaRepository",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_con_reservas_sucesivas_genera_codigos_distintos",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Service_PreservedRepositoryCauseDoesNotLeakToLoggerOrChangeResponse",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_separa_nombre_tema_asunto_y_solo_genera_si_falta_nombre(name: \"prueba2\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedientesApiTests.ContratosJson_ExponenCamelCaseYNoColumnasLegacy",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_separa_nombre_tema_asunto_y_solo_genera_si_falta_nombre(name: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.NullExplicito_LimpiaOpcionales_YNombreInformadoRenombra",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\u00b7\u00b7\u00b7)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Rules_SinTiempoObligatorio_RetornaWarningSinInventarFechas",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Lookup_ResultFailure_ThrownFailure_EmptySuccess(mode: \"throw\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Dependency_injection_registra_frontera_completa_de_creacion",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1045, expected: PermissionDenied)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Correlation_UsaHeaderSeguroYLoReplicaEnRespuesta",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditCycleContextTests.GetAsync_CicloPersistidoIncompatible_RetornaReferenciaInvalida",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"Authorization: Bearer private-sentinel\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Service_Subserie_ValidaPrimeroQueSeriePertenezcaAlInstrumento",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_separa_nombre_tema_asunto_y_solo_genera_si_falta_nombre(name: \"  prueba2  \")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"Nombre privado private-sentinel Documento privado \"\u00b7\u00b7\u00b7)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal(point: \"insert-error\", operation: \"insert-expediente\", code: \"EXPEDIENTE_INSERT_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal(point: \"audit-error\", operation: \"insert-audit\", code: \"EXPEDIENTE_LOG_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1146, expected: TableUnavailable)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Lookup_ResultFailure_ThrownFailure_EmptySuccess(mode: \"empty\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1044, expected: PermissionDenied)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary(point: \"calculation\", stage: \"retention\", operation: \"calculate-retention\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Controller_PropagaContextoBackendSinValidarPermisoManager",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Request_no_expone_campos_de_autoridad_o_identidad_generada",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.XmlInitializer_crea_formato_legacy_y_compensacion_lo_elimina",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.NombreExplicitoInvalido_NoCargaNiEscribe(name: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1406, expected: ValueTooLong)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Xml_KnownGuardsDoNotOverwriteExistingIndex(existing: True, expectedCode: \"EXPEDIENTE_XML_ALREADY_EXISTS\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \" at Private.private-sentinel() in /etc/private-sen\"\u00b7\u00b7\u00b7)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UnknownContextDoesNotInventDetails",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Service_FechaInvalida_Retorna400SinRepositorio",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_separa_nombre_tema_asunto_y_solo_genera_si_falta_nombre(name: \"   \")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Lookup_ResultFailure_ThrownFailure_EmptySuccess(mode: \"result\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"C:\\\\private-sentinel\\\\file.xml\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1142, expected: PermissionDenied)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_PrincipalAndRollbackAndDisposeFail",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Xml_WriteAndTemporaryCleanupFail",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_KnownXmlGuardCodeSurvivesSerialization(code: \"EXPEDIENTE_XML_BASE_PATH_NOT_FOUND\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.ExecuteAsync_sin_permiso_retorna_forbidden_y_no_escribe",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary(point: \"identity\", stage: \"authorize\", operation: \"resolve-identity\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedientesApiTests.Search_NormalizaLimitYOffsetYMapeaResultado",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal(point: \"xml\", operation: \"initialize-xml\", code: \"EXPEDIENTE_XML_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OpenConnectionFails",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditResponsableTests.GetForEdit_SinCoincidenciaUnica_NoInventaIdResponsable(ids: [77, 88])",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_nombre_largo_se_rechaza_antes_de_abrir_conexion",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"\\\\\\\\server\\\\private-sentinel\\\\file.xml\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_KnownXmlGuardCodeSurvivesSerialization(code: \"EXPEDIENTE_XML_ALREADY_EXISTS\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_reserva_con_for_update_persiste_log_xml_y_commit",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1062, expected: DuplicateKey)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"Cookie: session=private-sentinel\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Controller_create_mapea_referencia_incompatible_a_422",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.NombreExplicitoInvalido_NoCargaNiEscribe(name: \"\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.Omitidos_PreservanValoresIncluidosEspaciosHistoricos",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_BeginTransactionFails",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_UsesProviderNumberNotMessage(number: 1205, expected: Concurrency)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.Service_InstrumentoFueraDelScope_Retorna404AntesDeConsultarRetencion",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditCycleContextTests.GetAsync_ConservaCicloCuatroDistintoDelTipoInstrumento",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditPreservationTests.NombreExplicitoInvalido_NoCargaNiEscribe(name: \"   \")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.UseCase_ReportsActualBoundary(point: \"retention\", stage: \"retention\", operation: \"read-retention\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.ExpedienteEditCycleContextTests.GetAsync_InstrumentoPersistidoFueraDeCatalogo_RetornaErrorSanitizado",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.InstrumentoArchivisticoRetencionTests.DependencyInjection_RegistraRetencionYCorrelacionComoScoped",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal(point: \"update-error\", operation: \"update-sequence\", code: \"EXPEDIENTE_SEQUENCE_UPDATE_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Error_factory_conserva_codigo_request_id_y_mensaje_sanitizado_de_catalogo",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal(point: \"audit-empty\", operation: \"insert-audit\", code: \"EXPEDIENTE_LOG_FAILED\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_KnownXmlGuardCodeSurvivesSerialization(code: \"EXPEDIENTE_XML_PATH_INVALID\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal(point: \"sequence-empty\", operation: \"read-sequence\", code: \"EXPEDIENTE_SEQUENCE_UNAVAILABLE\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Diagnostic_SensitiveNestedInputsNeverReachResponseOrLog(sensitive: \"Server=private-sentinel;User Id=private-sentinel;P\"\u00b7\u00b7\u00b7)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteTests.Repository_create_si_falla_xml_hace_rollback_y_no_compensa_ruta_inexistente",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.CrearExpedienteDiagnosticTests.Create_OperationFailureStopsLaterWritesAndKeepsPrincipal(point: \"commit\", operation: \"commit\", code: \"EXPEDIENTE_COMMIT_FAILED\")",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "artifact": "scrum429-service-edit.trx",
+      "sha256": "cbb85beb7bbf1b527030450a7fadb576e8c43346a5f0e2a27de72f2ad38d01d1",
+      "counters": {
+        "total": "19",
+        "executed": "19",
+        "passed": "19",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "tests": [
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditGapClosureTests.Creation_PassesTextWithoutRelationalLookup",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditIntegrityTests.AutoRegistroPolicy_BloqueaOrigenAutomatico(id: 0, blocked: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditGapClosureTests.Edit_TreatsEachResponsibleTextAsIndependentlyOptional(name: \"Solo nombre\", identification: null, expectedName: \"Solo nombre\", expectedIdentification: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditGapClosureTests.EditModelMapping_ExposesPersistedTextualResponsible",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditGapClosureTests.Edit_NormalizesAndPersistsFreeTextResponsible",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditCycleRegressionTests.EditModel_WithAmbiguousOrMissingOrganization_FailsClosed",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditIntegrityTests.EstadoPolicy_SoloEstadoUnoEsEditable(state: 2, expected: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditCycleRegressionTests.EditModel_PreservesContextualCycleIdentityAndPositiveInstrumentTypes",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditIntegrityTests.AutoRegistroPolicy_BloqueaOrigenAutomatico(id: null, blocked: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditIntegrityTests.AutoRegistroPolicy_BloqueaOrigenAutomatico(id: 9, blocked: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditIntegrityTests.RowVersion_EsOpacoReversibleYEstricto",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditIntegrityTests.Repository_ConflictoAtomico_NoEscribeLog",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditGapClosureTests.Edit_TreatsEachResponsibleTextAsIndependentlyOptional(name: null, identification: \"9002\", expectedName: null, expectedIdentification: \"9002\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditCycleRegressionTests.EditModel_WithIncompatibleCycle_ReturnsSanitizedReferenceError",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditIntegrityTests.EstadoPolicy_SoloEstadoUnoEsEditable(state: 0, expected: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditGapClosureTests.Edit_AllowsClearingOptionalResponsibleText",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditGapClosureTests.Edit_TreatsEachResponsibleTextAsIndependentlyOptional(name: null, identification: null, expectedName: null, expectedIdentification: null)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditIntegrityTests.Validator_DistingueVersionAusenteEInvalida",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MiApp.Services.Tests.ExpedienteEditIntegrityTests.EstadoPolicy_SoloEstadoUnoEsEditable(state: 1, expected: True)",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ]
+}

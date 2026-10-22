@@ -1,0 +1,50 @@
+{
+  "scenario": "known",
+  "status": 400,
+  "response": {
+    "success": false,
+    "message": "EXPEDIENTE_READ_FAILED",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "error",
+      "RequestId": "0HNPG8A4J55PE:00000001",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "read",
+        "Operation": "read-expediente",
+        "TechnicalCode": "EXPEDIENTE_DETAIL_QUERY_FAILED",
+        "TechnicalDetail": "No fue posible consultar los datos del expediente. Una columna requerida no est\u00E1 disponible en el esquema."
+      }
+    },
+    "errors": [
+      {
+        "Code": "EXPEDIENTE_READ_FAILED",
+        "UserMessage": "No fue posible consultar el expediente.",
+        "RequestId": "0HNPG8A4J55PE:00000001"
+      }
+    ]
+  },
+  "environment": "Production",
+  "consoleLogging": false,
+  "persistence": "explicit interface doubles",
+  "log": {
+    "Message": "Read expediente failed RequestId 0HNPG8A4J55PE:00000001 UsuarioId 141 Stage read Operation read-expediente TechnicalCode EXPEDIENTE_DETAIL_QUERY_FAILED TechnicalDetail No fue posible consultar los datos del expediente. Una columna requerida no est\u00E1 disponible en el esquema. DurationMs 0.4477 ErrorCode EXPEDIENTE_READ_FAILED MetaStatus error",
+    "Exception": null,
+    "Fields": {
+      "RequestId": "0HNPG8A4J55PE:00000001",
+      "UsuarioId": 141,
+      "Stage": "read",
+      "Operation": "read-expediente",
+      "TechnicalCode": "EXPEDIENTE_DETAIL_QUERY_FAILED",
+      "TechnicalDetail": "No fue posible consultar los datos del expediente. Una columna requerida no est\u00E1 disponible en el esquema.",
+      "DurationMs": 0.4477,
+      "ErrorCode": "EXPEDIENTE_READ_FAILED",
+      "MetaStatus": "error",
+      "{OriginalFormat}": "Read expediente failed RequestId {RequestId} UsuarioId {UsuarioId} Stage {Stage} Operation {Operation} TechnicalCode {TechnicalCode} TechnicalDetail {TechnicalDetail} DurationMs {DurationMs} ErrorCode {ErrorCode} MetaStatus {MetaStatus}"
+    }
+  }
+}

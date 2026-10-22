@@ -71,3 +71,7 @@ Matriz generada a partir de las 31 propiedades declaradas en el DTO vigente. En 
 - Fuentes originales: Jira SCRUM-429 y `Docs/Architecture/Expediente/PROMPT-19-BE-COMPLETAR-DETALLE-EXPEDIENTE.md`.
 - Reglas: `openspec/context/OPSXJ_BACKEND_RULES.md`, `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md` y `Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md`.
 - Las propuestas reemplazan el esqueleto automático genérico; no se reescriben decisiones archivadas de otros tickets.
+
+## Aplicación autorizada y verificación local
+
+El usuario autorizó continuar el flujo y la implementación. Se usa un workspace aislado de siete repositorios para preservar los borradores concurrentes. La inspección del runner SCRUM-402 corrigió una imprecisión del plan: la aserción obsoleta prohibía identificacionResponsable, no rowVersion/idOrganigrama. Se sustituye por el valor persistido y se añaden comparaciones de relación/versión. Evidencias ejecutadas en `evidencias/implementacion` del dossier propio; no implica publicación ni despliegue.

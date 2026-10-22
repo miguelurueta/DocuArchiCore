@@ -96,3 +96,8 @@ OpenAPI declara para `edit-model` 200, 400, 403, 404, 409, 422 y 500. Para PUT d
 Los errores públicos incluyen código, `UserMessage` y `meta.RequestId`; nunca incluyen `ex.Message`, stack trace, SQL, ruta física, alias, token, claim completo ni connection string.
 
 Compatibilidad: `identificacionResponsable` es aditivo y exclusivo de `edit-model`; no se retiran campos, no se cambia el wrapper ni se modifica el contrato general de detalle, creación o ciclos.
+
+
+## Actualización SCRUM-429
+
+La lectura completa del GET, las fuentes/null del DTO y el diagnóstico aditivo se documentan separadamente en [SCRUM-429](../SCRUM-429-expediente-actualizar-detalle/05-Contratos-Api.md). El tipo lee la FK RA y la versión lee fecha_registro (null si ausente). El algoritmo reside en Repository/ExpedienteRowVersionTokenCodec; Services conserva la fachada ExpedienteRowVersionCodec. Detalle y edit-model reutilizan DISTINCT de organigramas positivos y solo aceptan un ID distinto. No cambian las políticas de edición/escritura. Esta nota no sustituye las evidencias históricas de este documento.

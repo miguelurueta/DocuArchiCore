@@ -1,0 +1,30 @@
+{
+  "scenario": "invalid",
+  "status": 400,
+  "response": {
+    "success": false,
+    "message": "EXPEDIENTE_ID_INVALID",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "error",
+      "RequestId": "0HNPG8A4J55PC:00000001",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": null
+    },
+    "errors": [
+      {
+        "Code": "EXPEDIENTE_ID_INVALID",
+        "UserMessage": "El identificador de expediente no es valido.",
+        "RequestId": "0HNPG8A4J55PC:00000001"
+      }
+    ]
+  },
+  "environment": "Production",
+  "consoleLogging": false,
+  "persistence": "explicit interface doubles",
+  "log": null
+}

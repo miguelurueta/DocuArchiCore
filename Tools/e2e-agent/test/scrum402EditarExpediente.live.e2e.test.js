@@ -253,10 +253,16 @@ test('SCRUM-402 E2E live edita expediente y valida reglas QA focales', async () 
   assert.equal(field(editData.expediente, ['nombreResponsable']), responsibleBefore?.[0] || null);
   assert.equal(field(editData.expediente, ['identificacionResponsable']), responsibleBefore?.[1] || null);
 
-  const generalDetail = await scenario('regresion-detalle-general-sin-cambio-200', 200,
+  const generalDetail = await scenario('regresion-detalle-general-compatible-200', 200,
     () => request(client, cfg, auth.token, 'GET', `/api/gestion-expedientes/${idExpediente}`));
-  assert.ok(!Object.prototype.hasOwnProperty.call(dataOf(generalDetail), 'identificacionResponsable'),
-    'el contrato general de detalle no debe ampliarse por SCRUM-423');
+  const detailData = dataOf(generalDetail);
+  assert.equal(field(detailData, ['identificacionResponsable']) ?? null,
+    field(editData.expediente, ['identificacionResponsable']) ?? null,
+    'el detalle conserva la identificación persistida del responsable');
+  assert.equal(field(detailData, ['idOrganigrama']) ?? null,
+    field(editData.expediente, ['idOrganigrama']) ?? null, 'misma relación de organigrama');
+  assert.equal(field(detailData, ['rowVersion']), field(editData.expediente, ['rowVersion']),
+    'misma fecha persistida produce versión compatible con edit-model');
 
   const editBody = { ...editRequestFrom(createBody, editModel, marker), idResponsable: null };
   const edited = await scenario('put-editar-expediente-200', 200,
