@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-426`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | alcance de implementacion revisado SCRUM-426 | done | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/718 | pending | todo |
+| DocuArchi.Api | yes | implementation_required | alcance de implementacion revisado SCRUM-426 | done | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/718 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | alcance de implementacion revisado SCRUM-426 | done | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/209 | pending | in_review |
+| MiApp.Services | yes | implementation_required | alcance de implementacion revisado SCRUM-426 | done | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | alcance de implementacion revisado SCRUM-426 | done | https://github.com/miguelurueta/MiApp.Repository/pull/209 | pending | in_review |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
@@ -45,5 +45,5 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | 5562b04e55d19645d8d3e8415682023a2201c6ca | n/a | merged | MERGED_BASELINE |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/209 | pending | in_review |
+| MiApp.Repository | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | 04286b33f26f200c4bc24457483e17a1a141e834 | n/a | merged | MERGED_BASELINE |
 | MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | 25097a8fdcb182d774304420d61d977d3178c1e5 | n/a | merged | MERGED_BASELINE |
