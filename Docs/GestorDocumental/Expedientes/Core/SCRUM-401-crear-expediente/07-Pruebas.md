@@ -44,3 +44,25 @@ Se ejecutaron **137 casos .NET distintos con resultado final passed, cero pendie
 [live-lifecycle.json](evidencias/scrum426/live-lifecycle.json) conserva IDs, requestIds, escenarios, auditoría y ruta del informe local; los registros se conservaron para revisión. [frontend-compatibility.json](evidencias/scrum426/frontend-compatibility.json) distingue ejecución de funciones y recorrido visual pendiente. No se indujeron fallos destructivos en la base real.
 
 La doble falla de XML temporal/limpieza se fuerza en una frontera privada reutilizable; no se presenta como doble falla real del filesystem. PATH_INVALID se comprueba como código serializado; no se afirma haber alcanzado esa guarda con los componentes numéricos confiables actuales. El incidente IIS histórico permanece sin reproducción causal. Los resultados previos de SCRUM-401/424 en este documento son históricos.
+
+## SCRUM-426 — E2E específico del diagnóstico con contexto real
+
+Se completó la cobertura 6.7 solicitada en revisión QA. Comando ejecutado: `node Tools/e2e-agent/run-scrum426-real.cjs --live` (también disponible como `npm.cmd --prefix Tools/e2e-agent run e2e:scrum426 -- --live`). Resultado: **un test Node, siete escenarios passed, cero fallos y cero skips**.
+
+| Escenario | Resultado real observado |
+|---|---|
+| Control anterior | POST 201; expediente, autor/empresa, retención, auditoría, consecutivo y XML comprobados por SQL/filesystem. |
+| Lookup | MySQL 1054 real; 500 con lookup/resolve-lookup/EXPEDIENTE_LOOKUP_FAILED y causa segura de columna no disponible. |
+| Consecutivo | MySQL 1054 real; 500 con transaction/read-sequence/EXPEDIENTE_SEQUENCE_UNAVAILABLE. |
+| Inserción | El proveedor rechaza INSERT mediante trigger exclusivo del contenedor; 500 insert-expediente/EXPEDIENTE_INSERT_FAILED. |
+| Auditoría | El proveedor rechaza auditoría después de insertar; 500 insert-audit/EXPEDIENTE_LOG_FAILED y rollback real comprobado. |
+| XML | Ruta base temporal ausente después de escrituras SQL; 500 initialize-xml/EXPEDIENTE_XML_BASE_PATH_NOT_FOUND, sin persistencia parcial ni cambios del XML previo. |
+| Control posterior | POST 201 y comprobaciones SQL/XML nuevamente satisfactorias tras todos los fallos. |
+
+El login real de LUZ.AGUILERA emite el JWT; una segunda instancia de la API completa en Production valida firma/issuer/audience y ejecuta servicios originales. Se comprobaron además 401 sin token y con firma inválida. **No hay dobles de identidad, permisos, scope, retención, Dapper ni XML.** Se copiaron esquemas reales y campos necesarios de catálogos, sin credenciales de usuarios ni expedientes históricos, a un MySQL 5.7 desechable. No equivale a clonar todos los datos del origen.
+
+Cada fallo conserva message/Code/UserMessage, agrega Metadata de la operación y comparte RequestId/campos con un evento ILogger del proceso real. El evento no contiene Exception ni los marcadores de contraseña, SQL, documentos o rutas del proveedor. Se verifican contadores SQL antes/después y hashes XML. El origen mantuvo **468 expedientes, 971 auditorías y consecutivo 665**; sus operaciones de negocio desde el runner fueron SELECT/SHOW CREATE TABLE. El login conserva su comportamiento normal de sesión.
+
+La [evidencia sanitizada](evidencias/scrum426/live-diagnostics.json) contiene respuestas, requestIds, eventos, SQL antes/después, hashes XML, hashes de los tres scripts y los intentos previos fallidos. Esos intentos no se contabilizan como éxitos: se corrigieron preparación del batch PowerShell, enum SSL temporal, casing idExpediente y longitud de la ruta temporal. No se modificó código funcional por estos ajustes de prueba.
+
+Este E2E captura el proveedor JSON Console existente; la prueba Production sin Console se mantiene separada en CrearExpedienteDiagnosticHttpTests. No se ejecutó navegador ni se reproduce el incidente histórico de IIS. Los procesos propios y el contenedor fueron cerrados; los informes y XML propios quedan en `.tmp` para revisión. Los registros 639–647 del ciclo live anterior permanecen en la base original.

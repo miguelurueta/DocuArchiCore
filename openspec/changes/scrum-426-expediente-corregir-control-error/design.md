@@ -151,3 +151,9 @@ La documentación principal del componente ya existe en `Docs/GestorDocumental/E
 Al preservar causas en retención, su consumidor existente `MiApp.Services/Service/GestorDocumental/InstrumentosArchivisticos/InstrumentoArchivisticoRetencionService.cs` recibiría una cadena más detallada. Su catch genérico deja de pasar `ex` a ILogger y registra únicamente el tipo. No cambia su respuesta pública ni introduce diagnóstico nuevo en esa API. `Service_PreservedRepositoryCauseDoesNotLeakToLoggerOrChangeResponse` compara JSON con/sin causa y revisa el argumento Exception del logger. Se trata del tramo indispensable de D-02/D-05, sin migración general.
 
 Los diagramas existentes incorporan las cuatro vistas Mermaid requeridas, conservando CODE-REF y reflexión de firmas. La prueba documental se adapta para exigir una vista del tipo correcto y fences balanceados; se conserva la comprobación del UML anterior.
+
+## Cobertura E2E adicional solicitada por QA
+
+La tarea 6.7 agrega `Tools/e2e-agent/run-scrum426-real.cjs`, `src/scrum426ReadCatalog.ps1` y `test/scrum426ExpedienteDiagnostics.live.e2e.test.js`, reutilizando login, HTTP, validación de fixtures y lector MySQL existentes. JWT emitido por login real, API Production completa sin overrides de DI, DDL real y catálogos proyectados en Docker MySQL5.7. Se ejecutaron siete escenarios de control/fallo/recuperación; evidencia en el expediente documental existente, `evidencias/scrum426/live-diagnostics.json`. No hay cambios funcionales adicionales. El historial de correcciones de preparación no se oculta. El ciclo anterior live de SCRUM-427 sigue siendo regresión funcional, distinto de esta prueba específica.
+
+La selección CI anterior cayó en el manifiesto heredado de fix-scrum-391 por faltar un manifiesto propio; debe fijarse una unidad de validación SCRUM-426 con los commits reales antes de integrar Core. No alterar el workflow ni omitir ese gate para ocultarlo.
