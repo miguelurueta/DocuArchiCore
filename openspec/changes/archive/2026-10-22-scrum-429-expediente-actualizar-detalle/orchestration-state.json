@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-429",
     "changeName":  "scrum-429-expediente-actualizar-detalle",
@@ -6,7 +6,7 @@
     "flowRunId":  "7133040fdb1a4a5caa71f5ac8902a284",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-22T12:35:24.0324192Z",
-    "updatedAtUtc":  "2026-10-22T15:35:34.6844352Z",
+    "updatedAtUtc":  "2026-10-22T15:58:09.3557075Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -54,24 +54,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/723",
                                  "number":  723,
-                                 "state":  "blocked"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                         "runId":  "39807898872",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "DocuArchi.Api=25fb1258ef3355e1433a7bf73b927cb5c36ef521;MiApp.Repository=a24c1dfa99239f59d5100b501cfe3ae189fa7ebd;MiApp.Services=2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae",
+                                         "lastCheckedAtUtc":  "2026-10-22T15:58:09.3349105Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "fccf12a4bd7616b70a24b25a90c4c16053702727",
+                                    "mergedAtUtc":  "2026-10-22T15:51:59Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -310,14 +310,14 @@
                                              ]
                              },
     "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
+                    "branch":  "archive/scrum-429-expediente-actualizar-detalle",
                     "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s429\\.tmp\\opsxj-archive\\scrum-429",
+                    "preparedAtUtc":  "2026-10-22T15:58:30.1891151Z"
                 }
 }

@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "7133040fdb1a4a5caa71f5ac8902a284",
+    "issueKey":  "SCRUM-429",
+    "changeName":  "scrum-429-expediente-actualizar-detalle",
+    "capturedAtUtc":  "2026-10-22T15:58:30.2384781Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-10-22T12:35:24.0324192Z",
+                                    "completedAtUtc":  "2026-10-22T15:58:30.2384781Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-10-22T12:35:24.0324192Z",
+                                       "completedAtUtc":  "2026-10-22T15:58:30.2384781Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-10-22T15:58:30.2384781Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-10-22T15:58:30.2384781Z",
+                                    "completedAtUtc":  "2026-10-22T15:58:30.2384781Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-10-22T15:58:15.6925949Z",
+                                   "completedAtUtc":  "2026-10-22T15:58:30.2384781Z",
+                                   "durationMs":  14546,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
