@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-429`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | contrato OpenAPI del GET, sin cambiar resolucion HTTP | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | coordinacion, pruebas reales y documentacion propia SCRUM-429 | done | https://github.com/miguelurueta/DocuArchiCore/pull/723 | pending | pr_created |
+| DocuArchiCore.Abstractions | no | no_code_change | sin modelo de tabla, abstraccion o frontend nuevo en este FIX | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | sin modelo de tabla, abstraccion o frontend nuevo en este FIX | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | yes | traceability_only | DTO existente de 31 propiedades; contrato verificado sin diff ni PR vacio | n/a | n/a | n/a | tracked |
+| MiApp.Services | yes | implementation_required | fachada de codec compatible y diagnostico seguro del GET | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | proyeccion completa, causa y utilidades puras compartidas de lectura | pending | n/a | pending | todo |
+| MiApp.Models | no | no_code_change | sin modelo de tabla, abstraccion o frontend nuevo en este FIX | n/a | n/a | n/a | n_a |
 
 ## Operating Rule
 
@@ -44,4 +44,6 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+| DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | 8cfe902254a8242d11966d5be8b9ee995d4274ea | n/a | merged | MERGED_BASELINE |
+| MiApp.Repository | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | b769be99ece7464ad0b4808617105a463889b847 | n/a | merged | MERGED_BASELINE |
+| MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | 015df7be048e598e0bf64f0509079a31d17e7a00 | n/a | merged | MERGED_BASELINE |

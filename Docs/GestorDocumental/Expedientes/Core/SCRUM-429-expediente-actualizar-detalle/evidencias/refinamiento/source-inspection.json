@@ -1,0 +1,109 @@
+{
+  "issueKey": "SCRUM-429",
+  "executedAtUtc": "2026-10-22T12:48:57.385826+00:00",
+  "status": "inspection-complete",
+  "sources": [
+    {
+      "path": "../DocuArchi.Api/Controllers/GestorDocumental/Expedientes/DetalleExpedientesController.cs",
+      "sha256": "c439f26aabfeb0221f21525c49063f1ca9b4c96b29d2a35a37433c9780944891"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/GestionExpedientesServiceCollectionExtensions.cs",
+      "sha256": "304f7b0a184d9931506a110afc02c631cbc9159d1e18c2a5d13ded498e1f63b1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+      "sha256": "17f0d8e0f39f94c0db30dd9da1510f3c17528f7be4f09345315be7477b07c326"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteRepository.cs",
+      "sha256": "7a22aad74d4fab2bc49bf137f1f2ea4aae16f76f69e68fa2c412b56f2ba40392"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteException.cs",
+      "sha256": "5d4f91fa6b8513812046c376e490c2b3d738015363f2a6aa6a2e64b458390749"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/ExpedienteService.cs",
+      "sha256": "4a446bc45039ce6de672442e0d0e2a8705e19f4272c7440f30e669530b92adc3"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/EditarExpedienteUseCase.cs",
+      "sha256": "c7dd67dc9988d47d8ebb0bbc65ebb0181a4c18a4238440ec4a4112d18302c86f"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/ExpedienteRowVersionCodec.cs",
+      "sha256": "79328144f28fee024d59b87a83b3b702051ab9522c1245b61b2263560f07af60"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/GestorDocumental/Expedientes/ExpedienteDtos.cs",
+      "sha256": "eac06f26177eed0b720be1ff37deff9de7b7a7df214e7f795e7d3dbb67e87db2"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum394ExpedientesSeleccion.live.e2e.test.js",
+      "sha256": "00e06cb48a153941c0ec212501c313ccd83dd1bf59047d9d089dd5fb0c1c754d"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum402EditarExpediente.live.e2e.test.js",
+      "sha256": "3fda275601170dabc38e60df18475f9555cefd77277121358cb23990148d6c49"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum427ExpedienteLifecycle.live.e2e.test.js",
+      "sha256": "d79aec1fcfb87da3bc3af08fa27f4c6021b49af18df2c49efa8a92248442bfa3"
+    },
+    {
+      "path": "D:\\imagenesda\\React\\DocuArchiCore.react\\src\\modules\\gestionExpedientes\\adapters\\expediente.adapter.ts",
+      "sha256": "e214b91e29d628a1752bce352a45acd6073c3aae639b4ada9791473bff070b03"
+    },
+    {
+      "path": "D:\\imagenesda\\React\\DocuArchiCore.react\\src\\modules\\gestionExpedientes\\services\\gestionExpedientes.service.ts",
+      "sha256": "e4e9f7521dbdd12f75e45c8619c10618826b4a2830a5f47944ac859b015f643a"
+    },
+    {
+      "path": "D:\\imagenesda\\React\\DocuArchiCore.react\\src\\modules\\gestionExpedientes\\components\\ExpedienteFormDrawer\\ExpedienteFormDrawer.tsx",
+      "sha256": "acd3604db33b7a8e85ee1ddc15ca4e2f0f376cc0f92b612f69d65075741443e9"
+    }
+  ],
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "head": "b74c12a0ab3414307d697377b8072bbf70abc737",
+      "status": [
+        " M Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/Exploracion-Inventario-Implementacion-Y-Brechas-AgentContext.md",
+        "?? Docs/GestorDocumental/Expedientes/Core/SCRUM-429-expediente-actualizar-detalle/"
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "head": "52428f1c3d2ae5f9eaf6059baa2115a210052387",
+      "status": [
+        " M DocuArchi.Api.csproj.user"
+      ]
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "b2f4c24109992a883a84aa2045f037088898f436",
+      "status": []
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "8c1b534356bd69df7cade655926163bcd9772907",
+      "status": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "b2716156286a9ec2d9854366831fafa72f48ea8f",
+      "status": []
+    },
+    {
+      "repo": "MiApp.Models",
+      "head": "4298aaa24855f0e214a02483344d086a8ce7bb69",
+      "status": []
+    }
+  ],
+  "limits": [
+    "Inspección de checkouts locales; no acredita despliegue",
+    "La modificación .csproj.user de API es ajena y debe preservarse",
+    "No se ejecutaron pruebas de la corrección ni se consultó la fila del incidente"
+  ]
+}

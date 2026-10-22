@@ -6,55 +6,25 @@
     "flowRunId":  "7133040fdb1a4a5caa71f5ac8902a284",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-22T12:35:24.0324192Z",
-    "updatedAtUtc":  "2026-10-22T12:35:24.0329492Z",
+    "updatedAtUtc":  "2026-10-22T12:50:13.9463207Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-429-expediente-actualizar-detalle",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "contrato OpenAPI del GET, sin cambiar resolucion HTTP",
                       "dependsOn":  [
-
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-429-expediente-actualizar-detalle",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -71,10 +41,43 @@
                       "status":  "todo"
                   },
                   {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "coordinacion, pruebas reales y documentacion propia SCRUM-429",
+                      "dependsOn":  [
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-429-expediente-actualizar-detalle",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/723",
+                                 "number":  723,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "pr_created"
+                  },
+                  {
                       "name":  "DocuArchiCore.Abstractions",
                       "impact":  "no",
                       "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
+                      "reason":  "sin modelo de tabla, abstraccion o frontend nuevo en este FIX",
                       "dependsOn":  [
 
                                     ],
@@ -105,7 +108,7 @@
                       "name":  "DocuArchiCore.Web",
                       "impact":  "no",
                       "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
+                      "reason":  "sin modelo de tabla, abstraccion o frontend nuevo en este FIX",
                       "dependsOn":  [
 
                                     ],
@@ -136,7 +139,7 @@
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
                       "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "reason":  "DTO existente de 31 propiedades; contrato verificado sin diff ni PR vacio",
                       "dependsOn":  [
 
                                     ],
@@ -159,26 +162,26 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
                       "status":  "tracked"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "fachada de codec compatible y diagnostico seguro del GET",
                       "dependsOn":  [
-
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-429-expediente-actualizar-detalle",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -192,13 +195,13 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "proyeccion completa, causa y utilidades puras compartidas de lectura",
                       "dependsOn":  [
 
                                     ],
@@ -206,10 +209,10 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -223,13 +226,13 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "todo"
                   },
                   {
                       "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "sin modelo de tabla, abstraccion o frontend nuevo en este FIX",
                       "dependsOn":  [
 
                                     ],
@@ -252,17 +255,58 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
                   }
               ],
     "dependencyResolution":  {
                                  "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-10-22T12:35:23.9535577Z",
+                                 "resolvedAtUtc":  "2026-10-22T12:50:13.9001005Z",
                                  "source":  "opsxj:orchestrate:new",
                                  "entries":  [
-
+                                                 {
+                                                     "repo":  "DocuArchi.Api",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                                                     "sha":  "8cfe902254a8242d11966d5be8b9ee995d4274ea",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Repository",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                     "sha":  "b769be99ece7464ad0b4808617105a463889b847",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Services",
+                                                     "purpose":  "development_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                                                     "sha":  "015df7be048e598e0bf64f0509079a31d17e7a00",
+                                                     "pr":  {
+                                                                "number":  null,
+                                                                "url":  "",
+                                                                "headSha":  "",
+                                                                "state":  "merged"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASELINE"
+                                                 }
                                              ]
                              },
     "archive":  {

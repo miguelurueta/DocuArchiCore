@@ -1,0 +1,184 @@
+{
+  "issueKey": "SCRUM-429",
+  "executedAtUtc": "2026-10-22T12:42:16.424Z",
+  "status": "passed",
+  "mode": "read-only-schema-and-aggregate-counts",
+  "queries": [
+    "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_KEY FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND ((TABLE_NAME='expediente_archivo' AND COLUMN_NAME IN ('Estado_Publico_Sub_Expediente','TIPO_EXPEDIENTE','RA_TIP_EXPE_ID_TIPO_EXPEDIENTE','fecha_registro','ID_TIPO_UNIDAD_DOCUMENTAL','Id_tipos_ciclo_archivo','ID_FONDO','FECHA_EXTREMA_INICIAL','FECHA_EXTREMA_FINAL','NUMERO_FOLIOS_CONTENIDOS','TIPO_UNIDAD_ID_TIPO','fecha_ret_gestion','fecha_ret_central')) OR (TABLE_NAME='areas_depart_radicacion' AND COLUMN_NAME IN ('Codigo_Area','Registro_Organigrama_Id_Organigrama'))) ORDER BY TABLE_NAME,ORDINAL_POSITION",
+    "SELECT TABLE_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('expediente_archivo','areas_depart_radicacion') AND COLUMN_NAME IN ('TIPO_EXPEDIENTE','RA_TIP_EXPE_ID_TIPO_EXPEDIENTE','Codigo_Area','Registro_Organigrama_Id_Organigrama') ORDER BY TABLE_NAME,COLUMN_NAME",
+    "SELECT COUNT(*) AS total,SUM(Estado_Publico_Sub_Expediente IS NULL) AS nullPublicState,SUM(fecha_registro IS NULL) AS nullRegistrationDate,SUM(NOT (TIPO_EXPEDIENTE <=> RA_TIP_EXPE_ID_TIPO_EXPEDIENTE)) AS differentTypeColumns,SUM(RA_TIP_EXPE_ID_TIPO_EXPEDIENTE IS NULL) AS nullCatalogType FROM expediente_archivo",
+    "SELECT COUNT(*) AS ambiguousAreaCodes FROM (SELECT Codigo_Area FROM areas_depart_radicacion GROUP BY Codigo_Area HAVING COUNT(DISTINCT Registro_Organigrama_Id_Organigrama)>1) AS ambiguous"
+  ],
+  "results": [
+    {
+      "rows": [
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Codigo_Area",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Registro_Organigrama_Id_Organigrama",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "FECHA_EXTREMA_INICIAL",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "FECHA_EXTREMA_FINAL",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "NUMERO_FOLIOS_CONTENIDOS",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "TIPO_EXPEDIENTE",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "RA_TIP_EXPE_ID_TIPO_EXPEDIENTE",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "TIPO_UNIDAD_ID_TIPO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "Estado_Publico_Sub_Expediente",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "ID_FONDO",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "Id_tipos_ciclo_archivo",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "fecha_registro",
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "fecha_ret_central",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "fecha_ret_gestion",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": ""
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Codigo_Area",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Registro_Organigrama_Id_Organigrama",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "areas_depart_radicacion",
+          "COLUMN_NAME": "Registro_Organigrama_Id_Organigrama",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "RA_TIP_EXPE_ID_TIPO_EXPEDIENTE",
+          "REFERENCED_TABLE_NAME": "ra_tipo_expediente",
+          "REFERENCED_COLUMN_NAME": "ID_TIPO_EXPEDIENTE"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "total": 468,
+          "nullPublicState": 0,
+          "nullRegistrationDate": 101,
+          "differentTypeColumns": 278,
+          "nullCatalogType": 0
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "ambiguousAreaCodes": 0
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No incident row queried",
+    "No business data or schema writes",
+    "No API or feature tests executed"
+  ],
+  "preparationHistory": [
+    {
+      "status": "failed",
+      "description": "La primera consulta incluyó DATETIME_PRECISION y el helper terminó con exit 1; no se atribuye una causa de proveedor no conservada."
+    },
+    {
+      "status": "passed",
+      "description": "Se repitió con COLUMN_TYPE e IS_NULLABLE y se obtuvieron cuatro resultados de consultas de lectura."
+    }
+  ]
+}
