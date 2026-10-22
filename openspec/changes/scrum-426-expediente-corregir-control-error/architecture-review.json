@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-426-expediente-corregir-control-error",
+  "issueKey": "SCRUM-426",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-10-22T00:27:13.509426+00:00",
+  "reviewedBy": "Codex",
+  "commitSha": "1e751854167af4b98c3550037575cffd43af802d",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": {
+    "status": "passed",
+    "command": "node .tmp/scrum427-real.js --live",
+    "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/live-lifecycle.json",
+    "result": "84 solicitudes;11 escenarios;IDs639–647;HTTP+SQL+XML reales; sin navegador"
+  },
+  "satelliteHeads": {
+    "MiApp.Repository": "b2716156286a9ec2d9854366831fafa72f48ea8f",
+    "MiApp.Services": "8c1b534356bd69df7cade655926163bcd9772907",
+    "DocuArchi.Api": "93fc7db04bcc006901d90afa4d07471b54a2d46d"
+  },
+  "findings": [],
+  "limitations": [
+    "Incidente remoto IIS no reproducido",
+    "Sin recorrido visual React",
+    "Doble fallo escritura/limpieza XML probado en frontera privada; PATH_INVALID como código serializado",
+    "Doctor interno WARN preexistente; build 298 warnings y0errores"
+  ],
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "POST existente /api/gestion-expedientes; diagnóstico aditivo y preservación segura de causa en tramos compartidos indispensables. No migración general. Commits satélite registrados en satelliteHeads y final-validation.json.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Se conserva message/Code/UserMessage/RequestId. La fábrica opcional añade Metadata solo en Infrastructure; teoría HTTP congela status y contrato serializado.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteErrors.cs",
+          "sha256": "fafeea9532b79af372c14c48905fcfff9670d3b49ead8d497894777be0fe0ac9"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticHttpTests.cs",
+          "sha256": "2b0f294f72f9dab7cbcb70aa4da26e7ad20f64f028cc995f6cbab610c6536186"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/http-known.json",
+          "sha256": "73007a277dedc6078c6ebe8e8f55f637e4564a190a241b4552a8e07b8f779445"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnostic|FullyQualifiedName~CrearExpedienteTests|FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~ExpedienteEditPreservationTests|FullyQualifiedName~ExpedienteEditCycleContextTests|FullyQualifiedName~StorageErrorCatalogTests|FullyQualifiedName~ExpedienteSubserieLookupMySqlTests|FullyQualifiedName~CloseRadicationHttpTests\" --logger \"trx;LogFileName=scrum426-focused.trx\" --results-directory .tmp/scrum426-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Operaciones concretas conservadas desde Repository. Contexto desconocido omite campos; vocabulario controlado aporta causa disponible y no repite el código público como supuesto detalle.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteDiagnostic.cs",
+          "sha256": "481ecac0268ec39bc87510498677b29caba38e62645b0e3c9dc35f9668592fe2"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticTests.cs",
+          "sha256": "48a1a78d23b6c48dd3711c292d00cb7017381fc76027a2974ccb2f4ff520eb15"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/executed-tests.json",
+          "sha256": "c28e6ded0e2cb132bd22a90d447c2ca7db0a53abc2d51dcc181132b4b7d236f3"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnosticTests\" --logger \"trx;LogFileName=scrum426-diagnostic-unit.trx\" --results-directory .tmp/scrum426-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Dapper conserva Cause. MySQL 5.7 real demuestra 1054 anidado; fallos SQL/XML revierten en fixture aislado. Matriz comprueba principal, rollback, compensación y Dispose separados, conservando stack.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteRepository.cs",
+          "sha256": "7a22aad74d4fab2bc49bf137f1f2ea4aae16f76f69e68fa2c412b56f2ba40392"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticMySqlTests.cs",
+          "sha256": "43cb2439121d1a88713229323b71cd6251219725b370ddd6e6c1f920f0b0f868"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/mysql57-audit.json",
+          "sha256": "463ea5779dac066b3dcaf345f715f6931a9d39f81f7e91b6c4a653962e8ea4e5"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnostic|FullyQualifiedName~CrearExpedienteTests|FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~ExpedienteEditPreservationTests|FullyQualifiedName~ExpedienteEditCycleContextTests|FullyQualifiedName~StorageErrorCatalogTests|FullyQualifiedName~ExpedienteSubserieLookupMySqlTests|FullyQualifiedName~CloseRadicationHttpTests\" --logger \"trx;LogFileName=scrum426-focused.trx\" --results-directory .tmp/scrum426-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Se proyecta desde códigos y tipos antes de limitar 300 caracteres. Trece entradas hostiles anidadas, incluso secretos después de 300, no aparecen en HTTP ni log; no se pasa Exception al logger.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteDiagnostic.cs",
+          "sha256": "481ecac0268ec39bc87510498677b29caba38e62645b0e3c9dc35f9668592fe2"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticTests.cs",
+          "sha256": "48a1a78d23b6c48dd3711c292d00cb7017381fc76027a2974ccb2f4ff520eb15"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/executed-tests.json",
+          "sha256": "c28e6ded0e2cb132bd22a90d447c2ca7db0a53abc2d51dcc181132b4b7d236f3"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnosticTests\" --logger \"trx;LogFileName=scrum426-diagnostic-unit.trx\" --results-directory .tmp/scrum426-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "HTTP y evento comparten RequestId/Stage/Operation/TechnicalCode. Evento incorpora DurationMs/ErrorCode/MetaStatus y UsuarioId cuando resuelto. Caso cleanup conserva principal y flags; Exception es null. Consumidor compartido de retención probado sin filtración.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteUseCase.cs",
+          "sha256": "e0113c031ed60b4a2fea82ee06a049fbd7e6ae9ebf9cbc92a7124bd24d5e23b6"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticHttpTests.cs",
+          "sha256": "2b0f294f72f9dab7cbcb70aa4da26e7ad20f64f028cc995f6cbab610c6536186"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/http-cleanup.json",
+          "sha256": "0c61adb1b8fda32af8ec2465ca3bc4cfc8b5170ff684f93e65a768778bea4a95"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnostic|FullyQualifiedName~CrearExpedienteTests|FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~ExpedienteEditPreservationTests|FullyQualifiedName~ExpedienteEditCycleContextTests|FullyQualifiedName~StorageErrorCatalogTests|FullyQualifiedName~ExpedienteSubserieLookupMySqlTests|FullyQualifiedName~CloseRadicationHttpTests\" --logger \"trx;LogFileName=scrum426-focused.trx\" --results-directory .tmp/scrum426-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Kestrel Production ejecuta MVC real sin Console; captura demuestra Metadata en respuesta y log correlacionado. XML access denied es 500 y scope conserva 403. No depende de stdout ni se afirma reproducción remota IIS.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteUseCase.cs",
+          "sha256": "e0113c031ed60b4a2fea82ee06a049fbd7e6ae9ebf9cbc92a7124bd24d5e23b6"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticHttpTests.cs",
+          "sha256": "2b0f294f72f9dab7cbcb70aa4da26e7ad20f64f028cc995f6cbab610c6536186"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/http-xml-denied.json",
+          "sha256": "a67a5e1755c4a090387c49cf0abcf9935019dfb0477d03af6819f0866c533596"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnostic|FullyQualifiedName~CrearExpedienteTests|FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~ExpedienteEditPreservationTests|FullyQualifiedName~ExpedienteEditCycleContextTests|FullyQualifiedName~StorageErrorCatalogTests|FullyQualifiedName~ExpedienteSubserieLookupMySqlTests|FullyQualifiedName~CloseRadicationHttpTests\" --logger \"trx;LogFileName=scrum426-focused.trx\" --results-directory .tmp/scrum426-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Consumidores reales React procesan cuatro respuestas capturadas, con/sin Metadata, conservando mensaje/código/RequestId/status. Hashes registrados. Controlador mantiene resolución por message; ajuste explícito XML500. Sin edición React ni afirmación visual.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/Expedientes/CrearExpedienteErrors.cs",
+          "sha256": "fafeea9532b79af372c14c48905fcfff9670d3b49ead8d497894777be0fe0ac9"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticHttpTests.cs",
+          "sha256": "2b0f294f72f9dab7cbcb70aa4da26e7ad20f64f028cc995f6cbab610c6536186"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/frontend-compatibility.json",
+          "sha256": "ac5716ed4825e68b0c4433b9ed042bd8cce1e556283b899178d4a0a5c545f4af"
+        },
+        "testCommand": "node .tmp/scrum426-frontend-compatibility.cjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "137 casos .NET distintos con último resultado passed, sin skips; histórico de helper y regla Mermaid corregidos registrado. HTTP Production y MySQL 5.7/8.0 separados del E2E real: 84 requests,11 escenarios,registros639–647. No acredita resolver causa histórica.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteWriteRepository.cs",
+          "sha256": "7a22aad74d4fab2bc49bf137f1f2ea4aae16f76f69e68fa2c412b56f2ba40392"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/CrearExpedienteDiagnosticMySqlTests.cs",
+          "sha256": "43cb2439121d1a88713229323b71cd6251219725b370ddd6e6c1f920f0b0f868"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/Expedientes/Core/SCRUM-401-crear-expediente/evidencias/scrum426/executed-tests.json",
+          "sha256": "c28e6ded0e2cb132bd22a90d447c2ca7db0a53abc2d51dcc181132b4b7d236f3"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~CrearExpedienteDiagnostic|FullyQualifiedName~CrearExpedienteTests|FullyQualifiedName~InstrumentoArchivisticoRetencionTests|FullyQualifiedName~ExpedienteEditPreservationTests|FullyQualifiedName~ExpedienteEditCycleContextTests|FullyQualifiedName~StorageErrorCatalogTests|FullyQualifiedName~ExpedienteSubserieLookupMySqlTests|FullyQualifiedName~CloseRadicationHttpTests\" --logger \"trx;LogFileName=scrum426-focused.trx\" --results-directory .tmp/scrum426-results",
+        "testOutcome": "passed"
+      }
+    ]
+  }
+}
