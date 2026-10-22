@@ -6,7 +6,7 @@
     "flowRunId":  "7133040fdb1a4a5caa71f5ac8902a284",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-22T12:35:24.0324192Z",
-    "updatedAtUtc":  "2026-10-22T15:34:57.0238058Z",
+    "updatedAtUtc":  "2026-10-22T15:35:34.6844352Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -21,24 +21,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/248",
                                  "number":  248,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "39804855705",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "MiApp.Repository=a24c1dfa99239f59d5100b501cfe3ae189fa7ebd;MiApp.Services=2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae",
-                                         "lastCheckedAtUtc":  "2026-10-22T15:34:55.4933469Z",
+                                         "lastCheckedAtUtc":  "2026-10-22T15:35:28.8966888Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for required GitHub checks to complete."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "25fb1258ef3355e1433a7bf73b927cb5c36ef521",
+                                    "mergedAtUtc":  "2026-10-22T15:35:31.9753257Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -54,7 +54,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/723",
                                  "number":  723,
-                                 "state":  "waiting_dependencies"
+                                 "state":  "blocked"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -62,8 +62,8 @@
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: ci_pending"
+                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -71,7 +71,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "blocked"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
