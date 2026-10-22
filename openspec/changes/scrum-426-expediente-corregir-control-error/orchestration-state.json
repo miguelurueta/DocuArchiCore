@@ -6,7 +6,7 @@
     "flowRunId":  "57564561195141e38388e3570786e17a",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-21T22:21:11.1328187Z",
-    "updatedAtUtc":  "2026-10-22T10:49:00.1463647Z",
+    "updatedAtUtc":  "2026-10-22T10:51:24.6942127Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -19,9 +19,9 @@
                                     ],
                       "branch":  "scrum-426-expediente-corregir-control-error",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/247",
+                                 "number":  247,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -38,7 +38,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -63,7 +63,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: ci_pending; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: DocuArchi.Api: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -187,11 +187,11 @@
                                          "dependencySha":  "MiApp.Repository=b769be99ece7464ad0b4808617105a463889b847",
                                          "lastCheckedAtUtc":  "2026-10-22T10:48:57.5752461Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "015df7be048e598e0bf64f0509079a31d17e7a00",
-                                    "mergedAtUtc":  "2026-10-22T10:49:00.1463647Z"
+                                    "mergedAtUtc":  "2026-10-22T10:48:58Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
