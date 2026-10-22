@@ -27,3 +27,9 @@ Despliegue no realizado por esta validación. Después de desplegar, consultar u
 | MiApp.Repository | [210](https://github.com/miguelurueta/MiApp.Repository/pull/210) | `a24c1dfa99239f59d5100b501cfe3ae189fa7ebd` |
 
 Manifiesto final verificado remotamente con siete fuentes; los satélites se fijan a SHA de merge y Core al snapshot funcional `5c010d3f`. [Evidencia](evidencias/implementacion/immutable-integration.json). Reconstrucción nativa en workspace dedicado: PASS, run `f302228ae71f43cf8385ca59e8b6d671`; [reporte completo](evidencias/implementacion/final-reconstruction.json). El CI y merge final de Core se verificaron posteriormente; véase la evidencia de cierre.
+
+## Selección de unidad después del archivo
+
+El push de main posterior al PR documental #725 seleccionó por fallback el manifiesto activo de SCRUM-391. Ese snapshot antiguo de API no contiene EmailServiceCollectionExtensions.cs ni ControladorCorreo.cs, exigidos por los contratos de documentación actuales (run 39816662770, CS2001). El PR #725 sí había validado SCRUM-429 y aprobado sus checks.
+
+Para la publicación de cierre se normaliza la serialización UTF-8 del manifiesto archivado de SCRUM-429 retirando únicamente el BOM. Su presencia explícita en el diff hace que el selector existente elija esta unidad también en main. Los siete SHA, todos los valores JSON y su huella canónica se conservan, como comprueba [manifest-serialization.json](evidencias/implementacion/manifest-serialization.json). El SHA bruto anterior de immutable-integration.json es histórico; la evidencia nueva registra ambos hashes de serialización. No se modifican el selector, los workflows ni el manifiesto de otro SCRUM. La validación debe conservar la unidad de la implementación al publicar documentación posterior a su archivo.
