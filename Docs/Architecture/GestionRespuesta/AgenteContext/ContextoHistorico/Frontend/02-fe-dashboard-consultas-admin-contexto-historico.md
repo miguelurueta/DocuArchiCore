@@ -1,4 +1,12 @@
-﻿# FE 02 - Dashboard de consultas administrativas de Contexto Historico
+# FE 02 - Dashboard de consultas administrativas de Contexto Historico
+
+## Integración obligatoria con núcleo OCR — 2026-10-23
+
+Leer y aplicar [contrato común de administración](../Contrato-Administracion-Historica-Nucleo-OCR.md) antes de implementar. Forma parte de este prompt y debe acompañar cualquier traspaso o publicación en Jira.
+
+Usar prefijo /admin/consultas para resumen/integridad/fallidos. Cada tarjeta respeta permiso propio y distingue carga/vacío/no autorizado/pendiente/fallo. No sumar backlog compartido como si fuera exclusivo del histórico.
+
+Cerrar esta entrega con pruebas de su frontera y documentación por SCRUM; distinguir contrato propuesto, código implementado y comportamiento probado. No cambiar APIs/consumidores ajenos ni certificar integración por una revisión textual.
 
 ## Contexto
 
@@ -30,9 +38,9 @@ src/modules/administrador/contextoHistorico/adapters/contextoHistoricoAdminRespo
 Consumir cuando existan:
 
 ```text
-GET /api/GestionCorrespondencia/respuestas/contexto-historico/admin/resumen
-GET /api/GestionCorrespondencia/respuestas/contexto-historico/admin/integridad
-GET /api/GestionCorrespondencia/respuestas/contexto-historico/admin/fallidos
+GET /api/GestionCorrespondencia/respuestas/contexto-historico/admin/consultas/resumen
+GET /api/GestionCorrespondencia/respuestas/contexto-historico/admin/consultas/integridad
+GET /api/GestionCorrespondencia/respuestas/contexto-historico/admin/consultas/fallidos
 ```
 
 No usar SQL desde frontend.
@@ -113,3 +121,11 @@ Playwright:
 - ver resumen;
 - refrescar;
 - validar que no aparece SQL, token, path fisico ni contenido documental.
+
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: frontend. Alcance: consumir contratos publicados; no implementar APIs .NET ni modificar contratos backend desde esta entrega. Reutilizar tratamiento de errores existente, mostrar mensaje funcional autorizado y correlación segura; probar compatibilidad con módulos existentes. La evidencia ERR-01..08 del proveedor se enlaza, no se certifica desde React.
+
+## DOCUMENTACION TECNICA Y VERIFICACION
+
+Crear carpeta técnica propia por SCRUM según convención del repo React, con 01-Resumen.md, 02-Cambios-Tecnicos.md, 04-Contratos.md, 05-Pruebas.md y 06-Observabilidad.md. Documentar funciones, parámetros, retorno y errores, rutas/DTOs/permisos consumidos y commits backend. Inventariar pruebas existentes antes de extenderlas. Ejecutar build/typecheck y pruebas unit/focal Vitest y E2E Playwright según impacto; reportar comandos y límites, sin confundir mocks con API real. No registrar passwords, tokens, SQL sensible ni contenido documental. Entregar archivos, contratos consumidos, evidencia y bloqueos.

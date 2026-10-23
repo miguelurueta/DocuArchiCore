@@ -1,4 +1,12 @@
-﻿# FE 08 - Pruebas Vitest y Playwright del modulo Administrador Contexto Historico
+# FE 08 - Pruebas Vitest y Playwright del modulo Administrador Contexto Historico
+
+## Integración obligatoria con núcleo OCR — 2026-10-23
+
+Leer y aplicar [contrato común de administración](../Contrato-Administracion-Historica-Nucleo-OCR.md) antes de implementar. Forma parte de este prompt y debe acompañar cualquier traspaso o publicación en Jira.
+
+Cubrir FE-01–10 según capacidades entregadas: rutas exactas, claims reales, lectura sin jobs, aceptación/seguimiento asíncrono, timeout ambiguo sin reenvío automático, cambio de ámbito, concurrencia de política y protección de datos. Mocks no acreditan E2E con 443/453. Registrar comandos y evidencia.
+
+Cerrar esta entrega con pruebas de su frontera y documentación por SCRUM; distinguir contrato propuesto, código implementado y comportamiento probado. No cambiar APIs/consumidores ajenos ni certificar integración por una revisión textual.
 
 ## Contexto
 
@@ -137,3 +145,11 @@ No imprimir credenciales ni tokens.
 - No hay datos sensibles renderizados.
 - Rutas protegidas funcionan.
 - App no rompe dashboard, menu ni gestion correspondencia.
+
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: frontend. Alcance: consumir contratos publicados; no implementar APIs .NET ni modificar contratos backend desde esta entrega. Reutilizar tratamiento de errores existente, mostrar mensaje funcional autorizado y correlación segura; probar compatibilidad con módulos existentes. La evidencia ERR-01..08 del proveedor se enlaza, no se certifica desde React.
+
+## DOCUMENTACION TECNICA Y VERIFICACION
+
+Crear carpeta técnica propia por SCRUM según convención del repo React, con 01-Resumen.md, 02-Cambios-Tecnicos.md, 04-Contratos.md, 05-Pruebas.md y 06-Observabilidad.md. Documentar funciones, parámetros, retorno y errores, rutas/DTOs/permisos consumidos y commits backend. Inventariar pruebas existentes antes de extenderlas. Ejecutar build/typecheck y pruebas unit/focal Vitest y E2E Playwright según impacto; reportar comandos y límites, sin confundir mocks con API real. No registrar passwords, tokens, SQL sensible ni contenido documental. Entregar archivos, contratos consumidos, evidencia y bloqueos.

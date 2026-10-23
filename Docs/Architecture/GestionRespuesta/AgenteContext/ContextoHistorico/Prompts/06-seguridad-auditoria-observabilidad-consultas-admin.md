@@ -1,5 +1,13 @@
 # Prompt 06 - Seguridad, auditoria y observabilidad de consultas administrativas
 
+## Integración obligatoria con núcleo OCR — 2026-10-23
+
+Leer y aplicar [contrato común de administración](../Contrato-Administracion-Historica-Nucleo-OCR.md) antes de implementar. Forma parte de este prompt y debe acompañar cualquier traspaso o publicación en Jira.
+
+Implementar exclusivamente la matriz de permisos común. Reutilizar autorización actual para endpoints existentes y RBAC BE-16 para consultas nuevas. Verificar JWT real, acceso directo, revocación, ámbito/gabinete y ACL antes de conteos/previews. No aceptar index.operar como superpermiso de consultas nuevas.
+
+Cerrar esta entrega con pruebas de su frontera y documentación por SCRUM; distinguir contrato propuesto, código implementado y comportamiento probado. No cambiar APIs/consumidores ajenos ni certificar integración por una revisión textual.
+
 ## ROL ESPERADO
 
 Actua como arquitecto senior de seguridad backend .NET, especializado en claims JWT reales, permisos por perfil de produccion, auditoria administrativa, privacidad documental y observabilidad segura.
@@ -26,36 +34,9 @@ Implementar seguridad y auditoria para:
 
 ## PERMISOS PROPUESTOS
 
-Agregar columnas en `remit_dest_interno_perfil_produccion` si el flujo de permisos lo requiere:
+Usar RBAC normalizado de BE-16. No agregar flags de consultas en perfiles legacy. Aplicar la matriz única del [contrato común](../Contrato-Administracion-Historica-Nucleo-OCR.md): ADM_CTX_HIST_CONSULTA, DIAGNOSTICO, PREVIEW, AUDITORIA y CONFIG. No emitir una segunda familia gcor.ctxhist.admin.*.
 
-| Columna BD | Claim `perm` | Alcance |
-|---|---|---|
-| `UTIL_GCOR_CTX_HIST_ADMIN_CONSULTA` | `gcor.ctxhist.admin.consulta` | Resumen, operaciones, documentos. |
-| `UTIL_GCOR_CTX_HIST_ADMIN_DIAGNOSTICO` | `gcor.ctxhist.admin.diagnostico` | Fallidos, integridad, eventos tecnicos. |
-| `UTIL_GCOR_CTX_HIST_ADMIN_AUDITORIA` | `gcor.ctxhist.admin.auditoria` | Usuario, reason, parametros sanitizados. |
-| `UTIL_GCOR_CTX_HIST_ADMIN_PREVIEW` | `gcor.ctxhist.admin.preview` | Preview truncado de fragmentos si se aprueba. |
-
-Regla de compatibilidad:
-
-- `gcor.ctxhist.index.operar` puede actuar como superpermiso tecnico para consultas administrativas.
-- No usar `admin`, `role`, `esadmin`, `permission` ni claims no emitidos por login.
-
-## ENDPOINTS POR PERMISO
-
-| Endpoint | Permiso minimo |
-|---|---|
-| `/resumen` | `admin.consulta` o `index.operar` |
-| `/operaciones` | `admin.consulta` o `index.operar` |
-| `/operaciones/{operationId}` | `admin.consulta` o `index.operar` |
-| `/documentos` | `admin.consulta` o `index.operar` |
-| `/documentos/{id}` | `admin.consulta` o `index.operar` |
-| `/documentos/{id}/fragmentos` sin preview | `admin.consulta` o `index.operar` |
-| `/documentos/{id}/fragmentos?includePreview=true` | `admin.preview` o `index.operar` |
-| `/eventos` | `admin.diagnostico` o `index.operar` |
-| `/fallidos` | `admin.diagnostico` o `index.operar` |
-| `/integridad` | `admin.diagnostico` o `index.operar` |
-| `/artefactos` | `admin.diagnostico` o `index.operar` |
-| campos de auditoria usuario/reason/parametros | `admin.auditoria` o `index.operar` |
+Preservar permisos gcor.ctxhist.index.* en operaciones existentes. No concederles acceso automático a nuevas consultas, configuración compartida o preview documental. La autorización documental se comprueba además del permiso administrativo.
 
 ## VALIDACION DE CLAIMS
 
@@ -172,11 +153,11 @@ Cada error debe tener:
 - Sin `defaulalias` responde error de claim.
 - Sin `usuarioid` responde error de claim.
 - Sin permiso responde `403`.
-- `admin.consulta` no accede a `/integridad`.
-- `admin.diagnostico` accede a `/fallidos`.
-- `admin.consulta` sin preview no puede usar `includePreview=true`.
-- `admin.preview` habilita preview truncado.
-- Sin `admin.auditoria` no se exponen campos de auditoria.
+- `ADM_CTX_HIST_CONSULTA` no accede a `/integridad`.
+- `ADM_CTX_HIST_DIAGNOSTICO` accede a `/fallidos`.
+- `ADM_CTX_HIST_CONSULTA` sin preview no puede usar `includePreview=true`.
+- `ADM_CTX_HIST_PREVIEW` junto con CONSULTA y ACL vigente habilita preview truncado.
+- Sin `ADM_CTX_HIST_AUDITORIA` no se exponen campos de auditoria.
 - Logs no contienen token, texto, paths ni SQL.
 - Claims builder emite permisos nuevos si se agregan columnas.
 
@@ -184,14 +165,14 @@ Cada error debe tener:
 
 E2E real:
 
-1. Usuario con `admin.consulta`.
-2. Usuario con `admin.diagnostico`.
-3. Usuario con `admin.preview` si existe ambiente.
+1. Usuario con `ADM_CTX_HIST_CONSULTA`.
+2. Usuario con `ADM_CTX_HIST_DIAGNOSTICO`.
+3. Usuario con `ADM_CTX_HIST_PREVIEW` si existe ambiente.
 4. Usuario sin permisos.
 5. Validar respuestas 200/403 por endpoint.
 6. Validar que payload no contiene campos prohibidos.
 
-Si el ambiente no tiene usuarios separados, documentar bloqueo y ejecutar al menos usuario operador con `index.operar`.
+Si el ambiente no tiene usuarios con permisos separados, documentar bloqueo de la prueba de autorización; no sustituirla por un operador con permisos distintos ni declarar cierre.
 
 ## CRITERIOS DE ACEPTACION
 
@@ -259,3 +240,31 @@ Reportar archivos modificados, contratos API, documentacion tecnica, pruebas eje
 - Controller sin SQL, no acceso directo a repositories desde controller y delegar a service/use case.
 - API critica debe usar `ErrorCatalog`, `ErrorDescriptor`, `ErrorResponseFactory`, Tests y `Sanitizacion`.
 - Repository debe usar `DapperCrudEngine` + `QueryOptions`.
+
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: API nueva.
+Alcance: Implementar las APIs administrativas nuevas descritas en este prompt y verificar sus productores internos.
+
+Aplicar ERR-01 a ERR-08 de `Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md` durante diseno, implementacion y pruebas. Incluir esta ruta en el traspaso a cada repo hermano: AGENTS del coordinador no se hereda alli. Reutilizar ErrorCatalog, ErrorDescriptor, ErrorResponseFactory y Sanitizacion existentes; no crear otro mecanismo por defecto ni ordenar migracion general de APIs.
+
+ERR-01/02: Se debe publicar en la respuesta HTTP diagnostico sanitizado con etapa (Stage), operacion (Operation), codigo tecnico (TechnicalCode) y detalle (TechnicalDetail) disponibles, preferentemente en meta.Metadata. Separar errors[].Code estable y errors[].UserMessage funcional, conservar message y meta.RequestId. No inventar informacion desconocida.
+
+ERR-03: Preservar la causa y cadena interna entre repositorio, servicio y frontera HTTP, incluso un resultado fallido (Success=false). Conservar la causa principal y distinguir fallos secundarios de compensacion o rollback. No descartar upstreamErrors sin extraer la causa segura disponible.
+
+ERR-04: Exigir sanitizacion antes de truncar. No exponer ex.Message crudo, ex.ToString(), SQL, secretos, rutas absolutas, stack traces ni datos personales/documentales. Preferir descripciones controladas cuando no se pueda garantizar la limpieza del proveedor.
+
+ERR-05: Correlacionar respuesta y logs por RequestId; registrar stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando resuelto y pertinente. No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible.
+
+ERR-06: Mantener diagnostico seguro disponible en Production, visible en Network sin depender de stdout ni Development. Console requiere comportamiento frontend y no se promete automaticamente.
+
+ERR-07: Inspeccionar consumidores, serializadores y resolucion de HTTP status; conservar significado de message, codigos y estados existentes. Exigir evidencia y pruebas de compatibilidad. Si existe diagnostico equivalente, documentar contrato alternativo y evidencia de equivalencia sin migrarlo. Para API nueva registrar el contrato inicial y la compatibilidad de infraestructura compartida; justificar cualquier requisito no aplicable conforme a la norma.
+
+ERR-08: Ejecutar pruebas de contrato, sanitizacion, propagacion de causa, compatibilidad y correlacion observable. Una aprobacion textual no demuestra cumplimiento runtime ni resuelve el incidente original.
+
+Inspeccionar codigo y ejecutar pruebas de respuesta HTTP serializada: causa conocida/desconocida, resultado fallido sin excepcion, fallo secundario de compensacion cuando exista, secretos/rutas/datos personales, sanitizacion antes del truncado y configuracion Production. Registrar por requisito en architecture-review.json.apiErrorReview explicacion, referencias y hashes de codigo/prueba/resultado, comando ejecutado y resultado, con commits revisados. No declarar passed sin ejecutar y examinar las aserciones. En entregas internas de persistencia/configuracion, probar la propagacion interna y vincular la verificacion HTTP a la entrega de API dependiente; no inventar un controller para aprobar esta fase ni declarar cierre HTTP anticipado.
+
+
+## Exploración E2E de esta entrega
+
+Antes de implementar realizar inventario local E2E en Tools/e2e-agent/ y pruebas existentes de los repos afectados; registrar evidencia, cobertura, entorno y decisión de reutilizar/extender/crear. Ejecutar pruebas pertinentes al alcance, documentar bloqueos reales y no sustituir integración por regex o mocks. Para tareas internas/documentales declarar apiErrorReview.scope justificado sin atribuir verificación HTTP no ejecutada.

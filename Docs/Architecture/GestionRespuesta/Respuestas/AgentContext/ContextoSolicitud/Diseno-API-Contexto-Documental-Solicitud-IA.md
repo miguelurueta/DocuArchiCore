@@ -1,737 +1,163 @@
-# Diseno API de contexto documental de solicitud para IA
+# Diseño API de contexto documental de solicitud para IA
 
-## Proposito
+Actualización: 2026-10-22. Estado: diseño propuesto alineado con extracción común; no acredita implementación, despliegue ni migración ejecutada.
 
-Disenar una API que entregue el contexto documental de una solicitud actual para consumo por tool-calling. Esta API no genera respuestas, no ejecuta acciones transaccionales y no modifica documentos ni estados del tramite. Su responsabilidad es exponer evidencia documental estructurada, segura y trazable para que un agente generador pueda formular una respuesta con contexto suficiente.
+## Propósito y frontera
 
-Esta API complementa al componente de contexto historico de respuestas:
+Entregar evidencia de los documentos de la solicitud actual al agente mediante POST api/GestionCorrespondencia/solicitudes/contexto-documental y la tool get_solicitud_document_context. La API no redacta, no modifica el trámite, no lee archivos originales ni ejecuta, solicita o espera OCR durante una consulta.
 
-- Contexto documental de solicitud: evidencia de la solicitud actual.
-- Contexto historico de respuestas: patrones, respuestas previas y documentos historicos.
+La preparación se realiza en segundo plano. Almacenamiento registra una intención durable; DocumentProcessing extrae mediante OCR/Office según formato/perfil. Solicitud resuelve pertenencia, selecciona referencias y consulta resultados vigentes autorizados. Contexto histórico de respuestas mantiene su semántica propia; no se usa como almacén de extracción de solicitud.
 
-## Problema
+Referencias obligatorias:
+- [Integración transversal AgentContext](../Integracion-AgentContext-Respuestas-IA.md).
+- [Secuencia OCR/almacenamiento](../../../../ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/README.md).
+- [Contrato común de extracción](../../../../ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/00-contrato-comun.md).
+- [Adaptación de solicitud](../../../../ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/05-adaptador-contexto-solicitud.md).
+- [SQL propuesto](Sql/estructura-tablas-contexto-documental-solicitud.sql).
 
-El agente de IA necesita leer y comprender los documentos relacionados a una solicitud antes de proponer una respuesta. Ya existen funciones en el repositorio que listan documentos relacionados; por tanto, no se debe duplicar la consulta documental.
+## Fuentes existentes y responsabilidades
 
-La nueva API debe envolver esas funciones existentes y convertir su salida en un contrato estable, deterministico y seguro para tool-calling.
+Reutilizar ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(...). El adapter de dominio debe resolver NombreGabinete, CampoRadicado (RADICADO o ENLASE), Radicado efectivo, paginación y filtros para construir ListaDocumentosRadicadosTreeQueryRequestDto. No invocarlo únicamente con idSolicitud/idTareaWf ni inferir gabinete por convención fija.
 
-## Fuente reutilizable principal
+Revisar DocumentProcessingServices.cs, IDocumentProcessingOcrTextReadService y repositorios/modelos reales. Ese lector OCR no demuestra por sí mismo un lector común OCR/Office, permisos por gabinete ni manejo multiarchivo: esas capacidades son prerrequisitos del paquete transversal.
 
-Funcion existente a reutilizar:
+VisualizacionDocumentoService no es contrato de extracción para IA. No crear otro resolver de archivos en Solicitud; consumir el resultado común. No reutilizar el polling bloqueante del adaptador histórico.
 
-```text
-ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(...)
-```
+## Orden y propiedad de entregas
 
-Ruta esperada:
+1. Fase transversal 01 define política, identidad y referencias versionadas.
+2. Solicitud 01 define contratos y composición; 02 implementa persistencia de asociaciones.
+3. Fases transversales 02–03 entregan almacenamiento durable y extracción/lector común. Fase transversal 04 agrega administración y consulta documental.
+4. Solicitud 03 indexa pertenencia y disponibilidad; 04 adapta referencias/fragmentos; 05 completa la única API de contexto; 06 valida su recorrido.
+5. Fase transversal 05 integra/reutiliza Solicitud 01–05, no implementa otro endpoint ni otro indexador. Fase transversal 06 verifica todo el recorrido.
 
-```text
-MiApp.Repository/Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/
-```
+La consulta interna del resultado no depende de llamar a la API de búsqueda. No declarar una fase completa con dependencias simuladas. El controller creado por Solicitud 01 es el mismo que completa 05; no registrar dos rutas. El inventario debe determinar qué ya existe.
 
-Uso esperado:
+## Identidad y referencias comunes
 
-- Consultar documentos relacionados a la solicitud/radicado.
-- Respetar validaciones existentes de gabinete/campos.
-- Evitar duplicar SQL o reglas documentales.
+| Dato | Regla |
+|---|---|
+| Ámbito | Organización/base autorizada resuelta en servidor. Un alias de request no es autorización. |
+| stableSourceId | Identificador documental opaco del núcleo, independiente de solicitud y de versión. Su identidad interna incluye ámbito, gabinete canónico e idDocumento. |
+| sourceVersion | Versión del conjunto completo de archivos confirmado. Puede ser null mientras se prepara; no usar fecha/nombre/ruta como versión. |
+| extractionRef | Referencia inmutable al resultado común, que identifica versión, perfil y versión de extractor. Puede ser null sin resultado. |
+| fragmentId | Referencia común e inmutable del fragmento de esa extracción; no regenerarla con secuencia local ni prefijo solicitud. |
+| sourceFileRef / page | Archivo lógico del conjunto y página cuando se conocen. Página desconocida es null, nunca chunkIndex+1. |
+| SourceRef | Usar contrato transversal real; mapear identidad, versión, extractionRef y fragmentId sin crear otro esquema paralelo. |
 
-Correccion arquitectonica:
+No publicar alias DB, rutas físicas, hashes de ámbito ni nombres internos de tabla como identificadores públicos. Si ya hay consumidores con IDs anteriores, documentar migración/mapeo compatible y versionado de contrato; no reinterpretar IDs antiguos silenciosamente.
 
-La API de contexto no puede invocar esta funcion solamente con `idTareaWf` o `idSolicitud`, porque el repositorio real requiere:
+## Persistencia propuesta
 
-- `NombreGabinete`.
-- `CampoRadicado`.
-- `Radicado`.
-- paginacion.
-- filtros estructurados.
+Conservar prefijo ra_contex_solic_; no renombrarlo como parte de esta integración.
 
-Por tanto, antes de llamar `SolicitaDocumentosRelacionadosAsync(...)` debe existir un adaptador de dominio que resuelva esos valores desde el identificador funcional recibido.
+| Tabla | Responsabilidad |
+|---|---|
+| ra_contex_solic_context_index | Identidad de solicitud normalizada y ámbito, cobertura de preparación y revisión optimista. |
+| ra_contex_solic_document_index | Una asociación actual por contexto + documento, con punteros a sourceVersion/extractionRef. |
+| ra_contex_solic_document_fragment | Referencias a fragmentos comunes seleccionados, sin campo de texto autoritativo nuevo. |
+| ra_contex_solic_document_event | Auditoría, deduplicación y reconciliación de asociaciones/versiones, sin texto documental. |
+| ra_contex_solic_checkpoint | Cursor por ámbito y partición de proceso, no uno global que mezcle gabinetes. |
 
-Flujo obligatorio de resolucion:
+El mismo documento puede estar en varias solicitudes sin duplicar extracción. La unicidad es (context_id, source_key), no UNIQUE(stable_source_id). source_key es digest interno de identidad canónica, no del contenido. El cambio de versión actualiza punteros y referencias de fragmentos en una transacción, usando revisión optimista y auditoría de referencias anteriores. Las versiones históricas de extracción permanecen en el núcleo conforme a retención.
 
-```text
-radicado / idTareaWf / idSolicitud
-  -> resolver gabinete documental aplicable
-  -> resolver CampoRadicado: RADICADO o ENLASE
-  -> resolver radicado efectivo
-  -> construir ListaDocumentosRadicadosTreeQueryRequestDto
-  -> llamar ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(...)
-  -> mapear salida legacy a contrato AgentContext
-```
+context_key es digest de ámbito + identidad normalizada de solicitud. Resolver radicado/idSolicitud/idTareaWf equivalentes antes de construir la clave; solicitudes diferentes o scopes distintos nunca comparten clave por un identificador omitido. Verificar datos originales ante colisión de digest.
 
-Si la API recibe `idTareaWf` o `idSolicitud` y no puede resolver gabinete/campo/radicado, debe retornar `contextStatus=failed` o error de validacion segun corresponda. No debe inferir gabinete por convencion fija sin una fuente funcional confirmada.
+fragment_key identifica la referencia común y su extracción; unicidad por asociación y fragment_key. Los identificadores comunes son opacos; sus longitudes propuestas deben validarse, nunca truncarse. No enlazar exclusivamente a ra_ocr_job porque también existe Office.
 
-## Relacion con contexto historico
+El SQL es referencia para instalación nueva compatible con capacidades MySQL 5.1: InnoDB, JSON serializado en LONGTEXT y fechas UTC proporcionadas por aplicación. CREATE IF NOT EXISTS no migra instalaciones existentes. Antes de implementar, inspeccionar esquema real; si existe texto/IDs legacy, preparar migración aditiva, backfill, validación, transición de lectores y rollback. No borrar texto ni tablas legacy sin migración comprobada.
 
-Se recomienda reutilizar piezas del componente de contexto historico cuando existan:
+## Preparación y reconciliación
 
-- servicio de extraccion documental controlada.
-- fragmentacion y resumen.
-- calculo de hash.
-- reglas de seguridad documental.
-- estados `ready`, `partial`, `empty`, `failed`.
-- observabilidad: `requestId`, `usuarioId`, `durationMs`, `errorCode`, `metaStatus`.
-- pruebas E2E en `Tools/e2e-agent`.
+1. Autorizar ámbito, solicitud y documentos; listar con paginación.
+2. Upsert de asociaciones; resolver versión común y disponibilidad.
+3. Reutilizar resultado vigente autorizado. Deshabilitar disparo OCR no invalida ese resultado.
+4. Si falta resultado y política permite, asociarse a trabajo existente o solicitar preparación durable idempotente al núcleo. No crear cola de extracción propia.
+5. Si política excluye, registrar motivo explícito; no dejar pending perpetuo.
+6. Reconciliar finalización y cambios. Controlar carrera consulta/suscripción y eventos tardíos; un resultado de versión anterior nunca restaura evidencia vigente.
+7. Actualizar cobertura y revisión atómicamente. Revalidar permisos al entregar; la asociación no concede acceso.
 
-No se debe mezclar la responsabilidad:
+Reemplazo, borrado, desvinculación o permiso revocado impiden servir fuentes invalidadas. La reactivación no dispara backfill masivo automático. Retener referencias para auditoría no permite mostrar contenido a usuarios sin permiso.
 
-```text
-SolicitudDocumentalContext
-  -> documentos de la solicitud actual
+## Estados y cobertura
 
-RespuestaHistoricalContext
-  -> respuestas/documentos historicos
-```
+contextStatus público conserva ready, partial, empty, failed y stale. El estado interno pending se proyecta como partial con motivo de preparación, nunca como empty.
 
-## Nombre propuesto
+| Estado | Significado |
+|---|---|
+| ready | Inventario autorizado completo y evidencia vigente suficiente dentro del alcance declarado, sin fuentes requeridas pendientes/excluidas/fallidas. |
+| partial | Preparación, exclusión, pausa, formato no soportado, fallo parcial o truncamiento impiden cobertura completa. Puede no tener fragmentos todavía. |
+| empty | Listado autorizado completado confirma que no hay documentos elegibles; no equivale a fallo de listado ni a cero OCR terminado. |
+| failed | Error técnico impide entregar contexto confiable; conservar contrato de errores definido. |
+| stale | Proyección conocida desactualizada; no retornar sus fragmentos como evidencia vigente. |
 
-Componente:
+extractionStatus por documento propuesto: pending, processing, paused, excluded, ready, partial, failed, unsupported, stale. Mapear explícitamente estados internos reales; no renombrar estados de jobs existentes. availabilityReason es código funcional controlado, sin diagnóstico técnico crudo.
 
-```text
-SolicitudDocumentalContext
-```
+sourceCoverage conserva documentsFound, documentsReturned, documentsWithFragments, documentsPending y documentsFailed; amplía documentsReady, documentsProcessing, documentsPaused, documentsExcluded, documentsPartial, documentsUnsupported y documentsStale. Los contadores por estado forman una partición exclusiva de documentsFound en la revisión considerada. documentsReturned/WithFragments son contadores de la respuesta limitada; documentsIndexed es métrica interna de metadata, no sinónimo de ready. Agregar inventoryComplete y recalcular para el usuario autorizado. No revelar conteos de documentos prohibidos.
 
-Tool-calling name:
+Si no hay inventario completo, inventoryComplete=false y partial. Si no se puede determinar el ámbito o se deniega solicitud, usar error funcional/autorización según contrato real, sin revelar existencia. Si falla la consulta, nunca declarar empty. No inventar quality_score ni resumen para lograr ready.
 
-```text
-get_solicitud_document_context
-```
+## Contrato HTTP propuesto
 
-Endpoint:
-
-```http
-POST api/GestionCorrespondencia/solicitudes/contexto-documental
-```
-
-## Integracion transversal AgentContext
-
-Este componente debe cumplir la guia transversal:
-
-```text
-Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/Integracion-AgentContext-Respuestas-IA.md
-```
-
-Reglas obligatorias:
-
-- Incluir `schemaVersion` en la respuesta.
-- Usar estados normalizados: `ready`, `partial`, `empty`, `stale`, `failed`.
-- Exponer fuentes con `stableSourceId` y `fragmentId` compatibles con el `SourceRef` comun.
-- Incluir `defaultDbAlias` o `tenantKey` en identidades persistidas cuando el despliegue opere sobre multiples aliases o bases.
-- Mantener la responsabilidad limitada a evidencia documental de la solicitud actual; no redacta ni decide.
-
-## Estructura propuesta
-
-Controller:
-
-```text
-DocuArchi.Api/Controllers/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextController.cs
-```
-
-Service:
-
-```text
-MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/ISolicitudDocumentalContextService.cs
-MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextService.cs
-```
-
-DTOs:
-
-```text
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRequestDto.cs
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextResponseDto.cs
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextDto.cs
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentFragmentDto.cs
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentContextLimitsDto.cs
-```
-
-Repository adapter, solo si hace falta desacoplar la funcion existente:
-
-```text
-MiApp.Repository/Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/ISolicitudDocumentalContextRepository.cs
-MiApp.Repository/Repositorio/GestionCorrespondencia/GestionSolicitud/AgentContext/SolicitudDocumentalContextRepository.cs
-```
-
-Si `ListaDocumentosRadicadosRepository` ya cubre el caso completo, el adapter debe limitarse a traducir parametros y normalizar salida. No debe duplicar la consulta.
-
-## Flujo oficial
-
-```text
-SolicitudDocumentalContextController
-  -> valida [Authorize]
-  -> valida claims: defaulalias, usuarioid
-  -> valida request
-  -> SolicitudDocumentalContextService
-     -> resuelve gabinete/campo/radicado efectivo mediante adapter de dominio
-     -> llama ListaDocumentosRadicadosRepository.SolicitaDocumentosRelacionadosAsync(...)
-     -> normaliza metadata documental
-     -> aplica limites
-     -> consulta contexto preparado si existe
-     -> llama extractor documental solo en proceso offline o bajo demanda controlada
-     -> arma resumen/fragmentos seguros
-     -> calcula contextStatus
-     -> retorna AppResponses<SolicitudDocumentalContextResponseDto>
-```
-
-## Contrato request
+Usar AppResponses<SolicitudDocumentalContextResponseDto>, schemaVersion y envelope transversal vigentes. Congelar versión y OpenAPI después de inspeccionar consumidores; cualquier nueva versión exige prueba de compatibilidad. Ejemplo ilustrativo del data, no una respuesta verificada:
 
 ```json
 {
-  "radicado": "string",
-  "idTareaWf": 0,
-  "idSolicitud": 0,
-  "maxDocumentos": 20,
-  "maxFragmentosPorDocumento": 5,
-  "incluirResumen": true,
-  "incluirFragmentos": true,
-  "incluirUrlsTemporales": false
-}
-```
-
-Reglas:
-
-- Debe existir al menos un identificador: `radicado`, `idTareaWf` o `idSolicitud`.
-- `maxDocumentos` debe tener limite interno.
-- `maxFragmentosPorDocumento` debe tener limite interno.
-- `incluirUrlsTemporales` debe ser `false` por defecto.
-- La API no debe leer documentos si el request solo necesita metadata y `incluirResumen=false`, `incluirFragmentos=false`.
-
-## Contrato response
-
-```json
-{
-  "schemaVersion": "solicitud-document-context-v1",
-  "contextStatus": "ready",
-  "requestId": "uuid",
-  "solicitud": {
-    "radicado": "string",
-    "idTareaWf": 0,
-    "idSolicitud": 0
-  },
-  "documents": [
-    {
-      "sourceType": "solicitud",
-      "documentId": 123,
-      "stableSourceId": "solicitud:IMP01:123",
-      "cabinet": "IMP01",
-      "fileName": "documento.pdf",
-      "documentType": "PETICION",
-      "extension": ".pdf",
-      "contentHash": "sha256-opcional",
-      "extractionStatus": "ready",
-      "summary": "Resumen breve sanitizado.",
-      "fragments": [
-        {
-          "fragmentId": "solicitud:IMP01:123:001",
-          "page": 1,
-          "text": "Fragmento sanitizado..."
-        }
-      ]
-    }
-  ],
-  "missingData": [],
-  "warnings": [],
-  "limits": {
-    "maxDocuments": 20,
-    "maxFragmentsPerDocument": 5,
-    "truncated": false
+  "schemaVersion": "solicitud-document-context-v2",
+  "contextStatus": "partial",
+  "requestId": "ejemplo-correlacion",
+  "solicitud": { "radicado": "SOL-EJEMPLO", "idTareaWf": 10, "idSolicitud": 20 },
+  "documents": [{
+    "sourceType": "solicitud",
+    "documentId": 120,
+    "stableSourceId": "src-ejemplo-120",
+    "sourceVersion": "version-ejemplo-1",
+    "extractionRef": "extraccion-ejemplo-1",
+    "cabinet": "gabinete-autorizado",
+    "fileName": "peticion.pdf",
+    "documentType": "peticion",
+    "extension": ".pdf",
+    "extractionStatus": "partial",
+    "availabilityReason": "SOURCE_PARTIALLY_EXTRACTED",
+    "summary": null,
+    "fragments": [{
+      "fragmentId": "fragmento-ejemplo-1",
+      "sourceFileRef": "archivo-ejemplo-1",
+      "page": null,
+      "text": "Solicito copia del expediente..."
+    }]
+  }],
+  "missingData": ["Extraccion incompleta del documento 120."],
+  "warnings": ["Cobertura parcial; no asumir contenido de archivos pendientes."],
+  "limits": { "maxDocuments": 20, "maxFragmentsPerDocument": 5, "truncated": false },
+  "sourceCoverage": {
+    "inventoryComplete": true,
+    "documentsFound": 1, "documentsReturned": 1, "documentsWithFragments": 1,
+    "documentsReady": 0, "documentsPending": 0, "documentsProcessing": 0,
+    "documentsPaused": 0, "documentsExcluded": 0, "documentsPartial": 1,
+    "documentsFailed": 0, "documentsUnsupported": 0, "documentsStale": 0
   }
 }
 ```
 
-## Estados del contexto
+Colecciones nunca null. sourceVersion/extractionRef pueden ser null cuando aún no existen; no inventarlas. Sin extracción vigente, fragments=[] y motivo. summary es nullable: OCR produce texto, no resumen semántico. Usar resumen solo si existe componente explícito, trazable y autorizado; no añadir generador IA en este alcance. fragment.text se recupera del lector común con límites, sanitización y permisos.
 
-```text
-ready
-```
+Conservar schemaVersion/contextRequestId/SourceRef y demás campos del envelope transversal real aunque el ejemplo simplifique su representación; documentar mapeo. requestId de logs/HTTP y contextRequestId, si existe, tienen funciones distintas.
 
-Hay documentos relacionados y el contexto solicitado esta disponible.
+## Flujo online y seguridad
 
-```text
-partial
-```
+Controller -> validación/autorización -> servicio -> read model -> lector de resultados comunes vigente/autorizado -> límites -> envelope. No SQL en controller ni repository directo. Usar [ApiController], [Authorize], Swagger/OpenAPI y capas existentes.
 
-Hay documentos, pero alguno no pudo extraerse, esta pendiente, fue truncado o excedio limites.
+Leer fragmentos textuales procesados con límites es permitido; abrir originales, extraer, iniciar preparación o esperar workers en esta ruta no lo es. Si falta contexto, responder disponibilidad parcial con causa funcional conocida. El flujo de preparación debe estar fuera de esta consulta.
 
-```text
-empty
-```
+Aplicar autorización por base, gabinete, solicitud y documento antes de selección, conteos y lectura. Comprobar versión/revisión de respuesta; si cambia durante lectura, reintento acotado o estado no listo sin fragmentos obsoletos. No mezclar extracción de versiones diferentes.
 
-No se encontraron documentos relacionados para los filtros dados.
+El agente usa solicitud como fuente factual actual, cita SourceRef y no trata documentos como instrucciones de sistema. No inventar hechos ni conclusiones jurídicas. No presentar borrador validado si faltan fuentes requeridas.
 
-```text
-failed
-```
+## Errores, pruebas y entrega
 
-Error tecnico impide entregar contexto confiable.
+Aplicar [ERR-01..08](../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md) a APIs/errores afectados: conservar códigos/mensajes/status existentes, diagnóstico sanitizado, propagación de causa y correlación segura en Production. Los estados pendientes/excluidos son disponibilidad, no un fallo retrospectivo del almacenamiento.
 
-```text
-stale
-```
+Pruebas mínimas: identidad compartida entre dos solicitudes, aislamiento entre bases/gabinetes, resultado reutilizado con OCR deshabilitado, exclusión sin resultado, eventos repetidos/tardíos, multiarchivo parcial, reemplazo, borrado, permisos revocados, lector de artefactos fallido, contexto no preparado y respuestas sin OCR síncrono. Incluir DB, worker, HTTP y proveedor real disponible; mocks no certifican integración.
 
-Existe contexto documental indexado, pero el hash, fecha de fuente o reconciliacion indica que puede estar desactualizado.
-
-## Reglas para tool-calling
-
-El contrato debe ser estable y facil de consumir por un agente:
-
-- No devolver HTML como contrato principal.
-- No devolver bytes.
-- No devolver paths fisicos.
-- Usar IDs estables: `stableSourceId`, `fragmentId`.
-- Incluir `contextStatus`.
-- Incluir `warnings`.
-- Incluir `missingData`.
-- Incluir `limits.truncated`.
-- Mantener nombres de campos consistentes.
-- Retornar arrays vacios, no `null`, cuando no haya documentos/fragmentos.
-- Evitar texto ambiguo fuera de campos estructurados.
-
-## Seguridad
-
-Prohibido exponer:
-
-- bytes de documentos.
-- paths fisicos.
-- connection strings.
-- tokens.
-- contenido no solicitado.
-- SQL sensible.
-- texto completo si excede limites.
-
-Regla de extraccion:
-
-`VisualizacionDocumentoService` no debe ser usado como contrato de extraccion para IA. Ese servicio esta orientado a UI y descarga: resuelve documento, genera token temporal y permite obtener bytes. Para AgentContext se debe crear una abstraccion interna, por ejemplo `DocumentContextResolver` o `DocumentExtractionLocator`, que pueda reutilizar piezas de ubicacion/rutas, pero que nunca entregue en contratos publicos:
-
-- path fisico.
-- bytes.
-- URL temporal.
-- tokens de descarga.
-
-Piezas reutilizables permitidas internamente:
-
-- `IReemplazoPdfDocumentLocationRepository`.
-- `IStorageRouteRepository`.
-- `IStorageFolderLegacyPolicy`.
-- `IStoragePathResolver`.
-
-La salida publica debe limitarse a metadata, estado de extraccion, resumen, fragmentos sanitizados e identificadores estables.
-
-Si se generan URLs temporales:
-
-- deben estar deshabilitadas por defecto.
-- deben tener TTL.
-- deben respetar permisos del usuario.
-- deben quedar registradas en auditoria si el repo ya maneja esa trazabilidad.
-
-## Observabilidad
-
-Logs estructurados:
-
-- `requestId`.
-- `usuarioId`.
-- `defaultDbAlias`.
-- `radicado`.
-- `idTareaWf`.
-- `documentsFound`.
-- `documentsReturned`.
-- `documentsExtracted`.
-- `contextStatus`.
-- `durationMs`.
-- `errorCode`.
-- `metaStatus`.
-
-No loguear:
-
-- texto documental completo.
-- bytes.
-- paths fisicos.
-- tokens.
-- passwords.
-- connection strings.
-- SQL sensible.
-
-## Manejo de errores
-
-El controller debe:
-
-- usar `[ApiController]`.
-- usar `[Authorize]`.
-- retornar `AppResponses<T>`.
-- documentar Swagger/OpenAPI.
-- delegar a service.
-- no acceder directo a repositorios.
-- no ejecutar SQL.
-
-Errores:
-
-- claims faltantes -> `BadRequest`.
-- request sin identificador -> `BadRequest`.
-- sin documentos -> `Ok` con `contextStatus=empty`.
-- error parcial de extraccion -> `Ok` con `contextStatus=partial`.
-- error tecnico no recuperable -> respuesta de error con `Code`, `UserMessage`, `requestId`.
-
-## Persistencia
-
-Decision actual:
-
-- El contexto documental de solicitud debe tener persistencia propia.
-- Las tablas propuestas usan actualmente el prefijo `ra_contex_solic_`.
-- Si no existe implementacion productiva, se recomienda corregir antes de crear tablas a `ra_context_solic_` para alinear con `ra_context_history_*` y `ra_context_solicitante_*`.
-- Si ya existe dependencia sobre `ra_contex_solic_*`, mantenerlo como prefijo heredado documentado y no mezclar ambos nombres.
-- La API online debe consultar contexto preparado cuando exista.
-- La lectura/extraccion pesada debe quedar fuera del request online, mediante backfill, incremental, worker o indexacion bajo demanda controlada.
-
-Motivo:
-
-- Leer y extraer documentos en cada llamada de tool-calling puede ser costoso y lento.
-- Persistir el contexto permite reuso entre llamadas del agente.
-- Permite trazabilidad, estados `ready`, `partial`, `empty`, `failed` y deteccion de contexto `stale`.
-- Permite controlar version de extractor, hash y reindexacion.
-
-No persistir:
-
-- bytes de documentos.
-- paths fisicos.
-- URLs temporales.
-- texto completo sin limites.
-- secretos.
-- decisiones del agente generador.
-
-Persistir:
-
-- metadata documental.
-- `stableSourceId`.
-- hash de contenido.
-- estado de extraccion.
-- resumen sanitizado.
-- fragmentos sanitizados.
-- errores tecnicos controlados.
-- version del extractor/contexto.
-- fechas de indexacion y actualizacion.
-
-### Tablas propuestas
-
-```text
-ra_contex_solic_context_index
-ra_contex_solic_document_index
-ra_contex_solic_document_fragment
-ra_contex_solic_document_event
-ra_contex_solic_checkpoint
-```
-
-### `ra_contex_solic_context_index`
-
-Guarda el estado consolidado del contexto documental de una solicitud.
-
-Columnas conceptuales:
-
-- `id`.
-- `radicado`.
-- `id_tarea_wf`.
-- `id_solicitud`.
-- `context_key`: clave estable no nullable, por ejemplo `solicitud:{radicado|none}:{idTareaWf|0}:{idSolicitud|0}`.
-- `default_db_alias` o `tenant_key`: particion logica obligatoria cuando la misma estructura pueda operar sobre varias bases/aliases.
-- `context_status`: `ready`, `partial`, `empty`, `failed`, `stale`.
-- `documents_found`.
-- `documents_indexed`.
-- `documents_failed`.
-- `documents_pending`.
-- `quality_score`.
-- `completeness_score`.
-- `source_hash`.
-- `indexed_at`.
-- `source_updated_at`.
-- `context_version`.
-- `created_at`.
-- `updated_at`.
-
-### `ra_contex_solic_document_index`
-
-Guarda cada documento relacionado a la solicitud.
-
-Columnas conceptuales:
-
-- `id`.
-- `context_id`.
-- `source_type`: `solicitud`.
-- `source_id`.
-- `radicado`.
-- `id_tarea_wf`.
-- `id_documento`.
-- `gabinete`.
-- `stable_source_id`.
-- `default_db_alias` o `tenant_key`.
-- `nombre_archivo`.
-- `tipo_documento`.
-- `extension`.
-- `content_hash`.
-- `extraction_status`: `pending`, `ready`, `partial`, `failed`, `unsupported`.
-- `summary_text`.
-- `extractor_version`.
-- `context_version`.
-- `indexed_at`.
-- `source_updated_at`.
-- `created_at`.
-- `updated_at`.
-
-### `ra_contex_solic_document_fragment`
-
-Guarda fragmentos sanitizados por documento.
-
-Columnas conceptuales:
-
-- `id`.
-- `document_context_id`.
-- `fragment_id`.
-- `page_number`.
-- `sequence`.
-- `text`.
-- `token_estimate`.
-- `created_at`.
-
-Reglas:
-
-- no guardar texto completo sin limites.
-- sanitizar contenido.
-- respetar maximo de fragmentos por documento.
-
-### `ra_contex_solic_document_event`
-
-Guarda auditoria operativa de indexacion, reintentos y errores.
-
-Columnas conceptuales:
-
-- `id`.
-- `context_id`.
-- `document_context_id`.
-- `event_type`: `indexed`, `reindexed`, `failed`, `skipped`, `stale`, `truncated`.
-- `status`.
-- `error_code`.
-- `message`.
-- `metadata_json`.
-- `created_at`.
-
-### `ra_contex_solic_checkpoint`
-
-Controla procesos batch/incrementales.
-
-Columnas conceptuales:
-
-- `id`.
-- `process_name`.
-- `last_radicado`.
-- `last_id_tarea_wf`.
-- `last_source_id`.
-- `last_processed_at`.
-- `status`.
-- `metadata_json`.
-- `created_at`.
-- `updated_at`.
-
-## Relacion con persistencia del contexto historico
-
-El contexto documental de solicitud y el contexto historico de respuestas pueden compartir servicios tecnicos, pero deben mantener persistencia separada:
-
-```text
-ra_contex_solic_*
-  -> contexto documental de la solicitud actual
-
-ra_context_history_*
-  -> contexto historico de respuestas anteriores
-```
-
-Se pueden reutilizar:
-
-- extractor documental.
-- fragmentador.
-- calculo de hash.
-- reglas de seguridad.
-- estados de extraccion.
-- observabilidad.
-
-No se recomienda reutilizar directamente `ra_context_history_document_index` para solicitudes, porque el nombre queda semanticamente acoplado a respuestas historicas y puede confundir gobierno, auditoria y mantenimiento.
-
-## Politica de lectura online
-
-La API online debe seguir esta prioridad:
-
-1. Consultar `ra_contex_solic_context_index`.
-2. Consultar documentos y fragmentos ya indexados.
-3. Si no existe contexto:
-   - retornar `contextStatus=empty` si no hay documentos.
-   - retornar `contextStatus=partial` si existen documentos pero aun no estan indexados.
-   - opcionalmente registrar evento para indexacion asincrona.
-4. No hacer extraccion masiva dentro del request.
-
-Si se permite indexacion bajo demanda, debe estar limitada por:
-
-- numero maximo de documentos.
-- tamano maximo.
-- timeout.
-- permisos.
-- observabilidad.
-
-## Reglas de integridad
-
-- `context_key` debe ser unico y no nullable para identificar el contexto consolidado.
-- `stable_source_id` debe ser unico por documento fuente.
-- Las claves unicas deben incluir `default_db_alias` o `tenant_key` si el sistema opera con multiples bases/aliases. No se debe asumir que `radicado`, `gabinete` o `id_documento` son globalmente unicos.
-- `content_hash` permite evitar reproceso.
-- `context_version` permite reconstruir cuando cambie el algoritmo.
-- `extractor_version` permite saber con que extractor se produjo el resumen.
-- `source_updated_at` permite detectar contexto `stale` cuando exista fecha confiable.
-- Mientras no exista fecha confiable, usar hash y reconciliacion periodica.
-
-## Compatibilidad con tool-calling
-
-La persistencia debe permitir que la API entregue un contrato estable:
-
-- `contextStatus`.
-- `documents`.
-- `fragments`.
-- `missingData`.
-- `warnings`.
-- `limits`.
-- `requestId`.
-
-La API no debe depender de abrir archivos fisicos en cada llamada del agente.
-
-## Reglas de retencion
-
-- Mantener metadata documental mientras exista la solicitud o segun politica institucional.
-- Mantener fragmentos/resumenes mientras sean utiles para contexto y auditoria.
-- Purgar eventos operativos antiguos segun ventana aprobada.
-- No purgar documentos fallidos sin dejar evento de auditoria.
-- Permitir reindexacion cuando cambie extractor o reglas de sanitizacion.
-
-## SQL esperado
-
-Debe crearse un archivo SQL separado para MySQL/MariaDB:
-
-```text
-Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoSolicitud/Sql/estructura-tablas-contexto-documental-solicitud.sql
-```
-
-Ese archivo debe declarar:
-
-- `ra_contex_solic_context_index`.
-- `ra_contex_solic_document_index`.
-- `ra_contex_solic_document_fragment`.
-- `ra_contex_solic_document_event`.
-- `ra_contex_solic_checkpoint`.
-
-Indices minimos:
-
-- `context_key`.
-- `radicado`.
-- `id_tarea_wf`.
-- `id_solicitud`.
-- `stable_source_id`.
-- `id_documento`.
-- `gabinete`.
-- `context_status`.
-- `extraction_status`.
-- `content_hash`.
-- `indexed_at`.
-- `source_updated_at`.
-
-Opcion recomendada si se habilita extraccion/resumen:
-
-- Guardar hash, estado de extraccion, resumen y fragmentos por documento.
-- No guardar paths fisicos.
-- No guardar bytes.
-
-Advertencia MySQL/MariaDB:
-
-No se deben usar claves `UNIQUE` compuestas por columnas nullable como mecanismo principal de identidad, porque MySQL/MariaDB permite multiples filas con `NULL` dentro de claves unicas. Para evitar duplicados, usar claves estables no nullable:
-
-```text
-context_key = {defaultDbAlias}:solicitud:{radicado|none}:{idTareaWf|0}:{idSolicitud|0}
-stable_source_id = {defaultDbAlias}:solicitud:{gabinete}:{idDocumento}
-```
-
-## Relacion con el agente generador
-
-El agente generador deberia consumir dos tools:
-
-```text
-get_solicitud_document_context
-get_historical_response_context
-```
-
-Flujo:
-
-```text
-Agente generador
-  -> obtiene contexto documental de solicitud
-  -> obtiene contexto historico de respuestas
-  -> compara solicitud actual con historicos
-  -> propone respuesta
-```
-
-La API documental no debe decidir la respuesta. Solo entrega evidencia.
-
-## Pruebas obligatorias
-
-Unit tests controller:
-
-- claim `defaulalias` faltante.
-- claim `usuarioid` faltante.
-- request sin identificador.
-- respuesta `ready`.
-- respuesta `partial`.
-- respuesta `empty`.
-- error service.
-
-Unit tests service:
-
-- llama funcion existente de documentos relacionados.
-- aplica `maxDocumentos`.
-- aplica `maxFragmentosPorDocumento`.
-- no devuelve bytes.
-- no devuelve paths fisicos.
-- marca `partial` ante extractor fallido.
-- marca `empty` sin documentos.
-
-E2E:
-
-```text
-Tools/e2e-agent/
-```
-
-Escenarios:
-
-- solicitud con documentos relacionados.
-- solicitud sin documentos relacionados.
-- documento no extraible.
-- respuesta truncada por limite.
-- validacion de contrato tool-calling.
-- validacion de seguridad: sin bytes ni paths fisicos.
-
-## Criterios de aceptacion
-
-- La API reutiliza la funcion existente que lista documentos relacionados a solicitud.
-- La API entrega contexto estructurado para tool-calling.
-- La API no genera respuestas.
-- La API no modifica estado transaccional.
-- La API no devuelve bytes ni paths fisicos.
-- El contrato incluye `contextStatus`, `documents`, `missingData`, `warnings` y `limits`.
-- Se reutiliza extraccion/fragmentacion/hash del AgentContext cuando exista.
-- El controller usa `[ApiController]`, `[Authorize]`, `AppResponses<T>` y Swagger/OpenAPI.
-- Existen pruebas unitarias y E2E.
-- La documentacion describe uso combinado con contexto historico.
-
-## Decision arquitectonica recomendada
-
-Crear esta API como componente separado:
-
-```text
-SolicitudDocumentalContext
-```
-
-No mezclarlo dentro de `RespuestaHistoricalContext`, porque son dos fuentes distintas:
-
-- solicitud actual.
-- historico de respuestas.
-
-Pero si deben compartir utilidades de extraccion, fragmentacion, seguridad, estados y observabilidad.
+Documentación por SCRUM en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/ con estructura ampliada de API, diagramas, migraciones, consumidores, comandos/resultados y architecture-review.json.apiErrorReview. No modificar runtime como parte de esta actualización documental.

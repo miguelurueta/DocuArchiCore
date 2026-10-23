@@ -3,7 +3,7 @@
 Esta carpeta consolida el handoff arquitectonico para crear la interfaz administrativa de Contexto Historico en el repo frontend:
 
 ```text
-D:\imagenesda\GestorDocumental\DocuArchiCore.react
+D:\imagenesda\React\DocuArchiCore.react
 ```
 
 ## Estado actual
@@ -203,3 +203,7 @@ Estos prompts asumen que el backend implementa primero el prompt:
 ```text
 ../Prompts/16-admin-menu-permisos-modulo-administrador-contexto-historico.md
 ```
+
+## Actualización de integración — 2026-10-23
+
+Leer [contrato común](../Contrato-Administracion-Historica-Nucleo-OCR.md) y [FE-10 política OCR por gabinete](10-fe-politica-ocr-por-gabinete.md). Son 10 prompts frontend. FE-02/03/04 usan /admin/consultas. FE-05 permanece de solo lectura; FE-09 requiere contrato asíncrono de SCRUM-443 y permiso operativo real gcor.ctxhist.index.operar. FE-10 depende de SCRUM-450/453; no inventar endpoints ni permisos. ADM_CTX_HIST_OPERAR permanece reservado y no concede operaciones existentes. No interpretar el prototipo como evidencia runtime.

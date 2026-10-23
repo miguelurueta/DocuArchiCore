@@ -1,5 +1,13 @@
 # FE 09 - Extraccion documental operativa por respuesta, rango y fuentes estables
 
+## Integración obligatoria con núcleo OCR — 2026-10-23
+
+Leer y aplicar [contrato común de administración](../Contrato-Administracion-Historica-Nucleo-OCR.md) antes de implementar. Forma parte de este prompt y debe acompañar cualquier traspaso o publicación en Jira.
+
+Depende del contrato implementado y publicado por SCRUM-443; no consumir automáticamente el contrato síncrono de SCRUM-297. Mantener selección/dryRun/force, adaptar aceptación y conteos parciales/terminales. Implementar seguimiento acotado/cancelable y reanudable por operación autorizada; no prometer HTTP 202/ruta de seguimiento aún no definidos. Ante timeout consultar estado y no reenviar ciegamente. No habilitar botón hasta demostrar permisos operativos y compatibilidad.
+
+Cerrar esta entrega con pruebas de su frontera y documentación por SCRUM; distinguir contrato propuesto, código implementado y comportamiento probado. No cambiar APIs/consumidores ajenos ni certificar integración por una revisión textual.
+
 ## Contexto
 
 La API operativa existente de Contexto Historico permite ejecutar extraccion documental de forma acotada. Esta capacidad no pertenece a las consultas administrativas puras: es una accion mutable primaria y debe vivir en un tab propio `Extraccion`.
@@ -23,7 +31,7 @@ La UI debe permitir:
 - ejecutar extraccion por lista de `stableSourceIds`;
 - ejecutar primero en `dryRun`;
 - mostrar resultado con `operationId`, `requestId` y conteos;
-- refrescar estado despues de ejecutar;
+- seguir la operación aceptada hasta estado terminal con consultas acotadas, sin bloquear el servidor;
 - permitir reintento de fallidos acotado cuando aplique.
 
 ## Ruta UI
@@ -40,7 +48,7 @@ Tab primario: Extraccion
 La UI debe requerir permiso operativo:
 
 ```text
-ADM_CTX_HIST_OPERAR
+gcor.ctxhist.index.operar
 ```
 
 Si el usuario solo tiene `ADM_CTX_HIST_CONSULTA`, puede ver estado y operaciones, pero no debe ver botones activos para ejecutar extraccion, `force` ni reintentos.
@@ -113,9 +121,9 @@ POST /api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/reinte
 - Si se especifican `stableSourceIds`, informar que backend prioriza esa lista sobre otros filtros.
 - No permitir ejecuciones masivas sin filtros.
 
-## Respuesta esperada
+## Contrato anterior de referencia: no asumir respuesta terminal al aceptar
 
-Mostrar:
+Los campos siguientes pertenecen a la referencia anterior. Mostrar solo los publicados por 443, diferenciando aceptación, progreso y resultado terminal; no rellenar ausentes con cero:
 
 - `requestId`;
 - `operationId`;
@@ -182,7 +190,7 @@ Vitest:
 - bloquea rango invalido;
 - bloquea `force=true` sin `reason`;
 - serializa `dryRun`, `maxDocumentos`, `batchSize` y `estados`;
-- deshabilita ejecucion sin `ADM_CTX_HIST_OPERAR`;
+- deshabilita ejecucion sin `gcor.ctxhist.index.operar`;
 - sanitiza mensajes y warnings.
 
 Playwright:
@@ -192,3 +200,11 @@ Playwright:
 - usuario administrador ejecuta extraccion por respuesta;
 - resultado muestra `operationId` y `requestId`;
 - DOM no contiene contenido documental, rutas fisicas, SQL, tokens ni connection strings.
+
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: frontend. Alcance: consumir contratos publicados; no implementar APIs .NET ni modificar contratos backend desde esta entrega. Reutilizar tratamiento de errores existente, mostrar mensaje funcional autorizado y correlación segura; probar compatibilidad con módulos existentes. La evidencia ERR-01..08 del proveedor se enlaza, no se certifica desde React.
+
+## DOCUMENTACION TECNICA Y VERIFICACION
+
+Crear carpeta técnica propia por SCRUM según convención del repo React, con 01-Resumen.md, 02-Cambios-Tecnicos.md, 04-Contratos.md, 05-Pruebas.md y 06-Observabilidad.md. Documentar funciones, parámetros, retorno y errores, rutas/DTOs/permisos consumidos y commits backend. Inventariar pruebas existentes antes de extenderlas. Ejecutar build/typecheck y pruebas unit/focal Vitest y E2E Playwright según impacto; reportar comandos y límites, sin confundir mocks con API real. No registrar passwords, tokens, SQL sensible ni contenido documental. Entregar archivos, contratos consumidos, evidencia y bloqueos.
