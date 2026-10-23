@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "4e3aecbbf6d24ea0aadf6ea9d5d4e4c0",
+    "issueKey":  "SCRUM-428",
+    "changeName":  "scrum-428-terminar-tarea-workflow-corregir-pprop-e",
+    "capturedAtUtc":  "2026-10-23T21:05:54.0212057Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-10-23T15:42:50.1159862Z",
+                                    "completedAtUtc":  "2026-10-23T21:05:54.0212057Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-10-23T15:42:50.1159862Z",
+                                       "completedAtUtc":  "2026-10-23T21:05:54.0212057Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-10-23T21:05:54.0212057Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-10-23T21:05:54.0212057Z",
+                                    "completedAtUtc":  "2026-10-23T21:05:54.0212057Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-10-23T21:05:37.7224381Z",
+                                   "completedAtUtc":  "2026-10-23T21:05:54.0212057Z",
+                                   "durationMs":  16299,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
