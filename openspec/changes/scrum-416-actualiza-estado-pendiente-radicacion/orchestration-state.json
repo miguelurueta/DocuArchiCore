@@ -6,7 +6,7 @@
     "flowRunId":  "43260e7e19294dcf9ea18437f1f417ee",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-23T21:34:29.8419465Z",
-    "updatedAtUtc":  "2026-10-23T23:41:08.1807277Z",
+    "updatedAtUtc":  "2026-10-23T23:53:00.5489073Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -30,7 +30,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: ci_failed; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -64,7 +64,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: ci_failed; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -148,24 +148,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/200",
                                  "number":  200,
-                                 "state":  "ci_failed"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "40040819712",
-                                         "conclusion":  "failed",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-10-23T23:41:07.0398463Z",
+                                         "lastCheckedAtUtc":  "2026-10-23T23:52:53.1273431Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "807b7ca44383053f16b792b7e0025aaa26a09c7e",
+                                    "mergedAtUtc":  "2026-10-23T23:52:55.2680301Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_failed"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -189,7 +189,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: ci_failed; MiApp.Repository: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -209,9 +209,9 @@
                                     ],
                       "branch":  "scrum-416-actualiza-estado-pendiente-radicacion",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/212",
+                                 "number":  212,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -226,9 +226,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Models",
