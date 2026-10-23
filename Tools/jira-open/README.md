@@ -2,6 +2,11 @@
 
 This folder exposes PowerShell-based integration commands for OpenSpec + Jira.
 
+Publicación de prompts individuales/carpetas, grupos, vínculos y actualizaciones:
+[guía de opsxj:jira-batch](../../openspec/changes/opsxj-jira-batch/implementation.md).
+Entrada: `npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- --help`.
+Planifica primero; `apply` publica. No requiere un plan JSON escrito a mano.
+
 Guia recomendada de operacion multi-repo:
 - `Docs/Guia_Opsxj_MultiRepo.md`
 - Politica operativa de agentes Codex:

@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "validation:evidence", "archive", "orchestrate:archive", "jira-done", "jira-blocked", "jira-review", "doctor", "jira-pending", "prompt-review", "docs-review")]
+    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "validation:evidence", "archive", "orchestrate:archive", "jira-done", "jira-blocked", "jira-review", "doctor", "jira-pending", "jira-batch", "prompt-review", "docs-review")]
     [string]$Command,
 
     [Parameter(Position = 1)]
@@ -28,7 +28,8 @@ param(
     [string]$Status,
     [string]$Source = "manual",
     [ValidateSet("text", "json")]
-    [string]$Output = "text"
+    [string]$Output = "text",
+    [string[]]$BatchArguments = @()
 )
 
 $ErrorActionPreference = "Stop"
@@ -10230,6 +10231,23 @@ function Invoke-JiraDone {
 
     $doneState = Set-JiraIssueToDone -IssueKey $normalized
     Write-Output "Jira issue transitioned: $normalized -> $doneState"
+}
+
+if ($Command -eq 'jira-batch') {
+    $previousBatchContext = $env:OPSXJ_BATCH_AUTH_CONTEXT
+    try {
+        if ($BatchArguments.Count -gt 0 -and $BatchArguments -notcontains '--help') {
+            $batchContext = Get-JiraAuthContext
+            $batchContext.root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+            $batchContext.project = (Get-ToolConfig).jiraProjectKey
+            $batchContext.callerDirectory = if ($env:INIT_CWD) { $env:INIT_CWD } else { (Get-Location).Path }
+            $env:OPSXJ_BATCH_AUTH_CONTEXT = $batchContext | ConvertTo-Json -Depth 5 -Compress
+        }
+        & node (Join-Path $PSScriptRoot 'jira-batch-cli.cjs') @BatchArguments
+        $batchExitCode = $LASTEXITCODE
+    }
+    finally { $env:OPSXJ_BATCH_AUTH_CONTEXT = $previousBatchContext }
+    exit $batchExitCode
 }
 
 $repoRoot = Get-RepoRoot

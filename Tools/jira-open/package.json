@@ -3,6 +3,8 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
+    "opsxj:jira-batch": "powershell -NoProfile -ExecutionPolicy Bypass -File ./jira-batch.ps1",
+    "opsxj:test-jira-batch": "node --test ./test-jira-batch.cjs",
     "test": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrated-suite.ps1",
     "opsxj:test-jira": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-jira-connection.ps1",
     "opsxj:test-pr": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-pr-flow.ps1",

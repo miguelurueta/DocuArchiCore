@@ -33,7 +33,10 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
+
+      - name: Run opsxj:test-jira-batch
+        run: npm run opsxj:test-jira-batch
 
       - name: Run opsxj:test-pr
         run: npm run opsxj:test-pr
