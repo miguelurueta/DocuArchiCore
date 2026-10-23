@@ -6,7 +6,7 @@
     "flowRunId":  "4e3aecbbf6d24ea0aadf6ea9d5d4e4c0",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-23T15:42:50.1159862Z",
-    "updatedAtUtc":  "2026-10-23T20:43:39.8374071Z",
+    "updatedAtUtc":  "2026-10-23T20:47:06.7735569Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -20,16 +20,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/249",
                                  "number":  249,
-                                 "state":  "pr_created"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "40021443073",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
+                                         "dependencySha":  "MiApp.Services=b59a16affd718ab8c9ec4e93b2fb4bf9c4a76768",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: ci_pending"
+                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -37,7 +37,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -63,7 +63,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: pr_created"
+                                         "nextAction":  "Wait for: DocuArchi.Api: ci_pending"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -188,11 +188,11 @@
                                          "dependencySha":  "MiApp.Models=c1e0f5d181938f11815872f3d8ff3eae2e0de373;MiApp.Repository=b345afdb09c4b63774c2ebe181adcbcf434bf79d",
                                          "lastCheckedAtUtc":  "2026-10-23T20:43:32.6459527Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "b59a16affd718ab8c9ec4e93b2fb4bf9c4a76768",
-                                    "mergedAtUtc":  "2026-10-23T20:43:35.3524130Z"
+                                    "mergedAtUtc":  "2026-10-23T20:43:34Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
