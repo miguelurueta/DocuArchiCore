@@ -1,0 +1,158 @@
+{
+  "issueKey": "SCRUM-428",
+  "capturedAtUtc": "2026-10-23T15:56:06.183199+00:00",
+  "kind": "read_only_exploration_not_runtime_validation",
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "head": "fc151ddb9edabacb98bc3fdd2af084c0d96b04ee",
+      "branch": "main",
+      "workingTree": [
+        "M Docs/Architecture/Radicacion/TerminarTarea/Exploracion/PromptFront/13-implementar-terminar-radicado-close-radication.md",
+        "?? Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/",
+        "?? openspec/changes/scrum-428-terminar-tarea-workflow-corregir-pprop-e/"
+      ],
+      "rootAgentsPresent": true
+    },
+    {
+      "name": "MiApp.Models",
+      "head": "9c59b042c9f1045fb0ae2f83cb76769c790ed9ec",
+      "branch": "main",
+      "workingTree": [],
+      "rootAgentsPresent": false
+    },
+    {
+      "name": "MiApp.Repository",
+      "head": "a24c1dfa99239f59d5100b501cfe3ae189fa7ebd",
+      "branch": "main",
+      "workingTree": [],
+      "rootAgentsPresent": false
+    },
+    {
+      "name": "MiApp.Services",
+      "head": "2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae",
+      "branch": "main",
+      "workingTree": [],
+      "rootAgentsPresent": false
+    },
+    {
+      "name": "MiApp.DTOs",
+      "head": "441c0741f57bc83124a964c37c664148fa1baf24",
+      "branch": "main",
+      "workingTree": [],
+      "rootAgentsPresent": false
+    },
+    {
+      "name": "DocuArchi.Api",
+      "head": "25fb1258ef3355e1433a7bf73b927cb5c36ef521",
+      "branch": "main",
+      "workingTree": [
+        "M DocuArchi.Api.csproj.user"
+      ],
+      "rootAgentsPresent": false
+    }
+  ],
+  "sources": [
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowDocumentRequirementEvaluator.cs",
+      "sha256": "76354e7a64de6cff99b8387532caf965dfbd83ac724e1f889184d92c9d33f48e"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "sha256": "43d96973a9c402851c74016d5159d91534c3a6b200475753ec88042076be4180"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "sha256": "121432e54d66f124960abf603a014dc3c934fcac3b64adfca9b7369c23dcd6ad"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationErrors.cs",
+      "sha256": "b5e1c1dc9e3b3d6084c350edc3a43555f7dd4036e3175c05abe30933e3d283df"
+    },
+    {
+      "path": "../MiApp.Services/Service/Mapping/Workflow/Terminar/CompleteWorkflowTaskMapping.cs",
+      "sha256": "ff3939bf632da23913947f04d5fba51a7afa88f1cdfcc098c4a1d829a39f7d87"
+    },
+    {
+      "path": "../MiApp.Models/Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs",
+      "sha256": "e54e37cbf41daaa0d8e8c609e54f190ea287a2e83d5959676a1c0ca73962f429"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/Workflow/Terminar/CompleteWorkflowTaskDtos.cs",
+      "sha256": "1bfb677f3b96302a6e486354f285684fa861f5dca8108522af510eee472ed8f7"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/Utilidades/AppResponses.cs",
+      "sha256": "e3f4632945fb4fb4ef891727680e2bfe8bca5f5f9b7641dd7604265b0cad85d1"
+    },
+    {
+      "path": "../MiApp.DTOs/DTOs/Errors/AppError.cs",
+      "sha256": "03ad75650b6471d1c4e92438b07cf73f9518f50369efa5b84dfac76bb6bd9748"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs",
+      "sha256": "72a0f870961ecd48b33a731b415fec1249569025e8e4c5bd100f12d37d5c09ef"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/SqlServerWorkflowTransitionUnitOfWork.cs",
+      "sha256": "26b02871632e0e948dc8c8715e5111ab187baf118c10849e0592b28b54ad4936"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs",
+      "sha256": "fb5e3c63c60a75e608498900864da6b17f839c9c8815404a83ed72d9de2b89ab"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/Observability/RequestCorrelationContext.cs",
+      "sha256": "bb149072e475a6681a477cb60e17e4c4cf65c4057ae2dd303ab37026e078b8c4"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+      "sha256": "48efa62723af49eb0029173af6f4a239d780b81dd82a3d2da17ab4e96f5659af"
+    },
+    {
+      "path": "../DocuArchi.Api/Program.cs",
+      "sha256": "5675b80e83f14832f98e50c2e200b06a72d4cc0285bc6d09e8f09b5fadb39cdb"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowDocumentRequirementEvaluatorTests.cs",
+      "sha256": "6e14d35ee3128821e00f868bbc2f057d24759d92b946c3445f1b599d24b58ec7"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationPreparationResolverTests.cs",
+      "sha256": "679894a3d6f294e89986b72583360f0616eb04c982b53a3581d8b3d7128254d1"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/CompleteWorkflowTaskServiceTests.cs",
+      "sha256": "f748f65f5c4e6732a12cf499804e1f4517cd2cbca634156db48283f7c1100b2c"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorResponseFactoryTests.cs",
+      "sha256": "41673df45306de1d6668608bd94765a81e8c947ef536143d97ece97092aff967"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowPreviewHostingTests.cs",
+      "sha256": "a332fde6cf38437c0a391f9ebb94862d3f6a7ae8318aa8dd42f9480b359108c2"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationMySqlIntegrationTests.cs",
+      "sha256": "05aa6ad7efec117613bf619c14a3d3003731c1e29402aca639d22f2b917b8134"
+    },
+    {
+      "path": "Tools/e2e-agent/src/workflowLiveFixtures.js",
+      "sha256": "e57ef68234d59ceaaaf55621403b4d92b32a005ddb3736413c61ba642299532d"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/shared/api/appResponseError.ts",
+      "sha256": "93c384be9638ee329dc1d1b478016e6d45cf862f81195c97e3864d46b2e71c8c"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/api/Clienteaxios.ts",
+      "sha256": "ea76aafb18551402c1bc06436fbf69e484663d669399bb1aa93f127eaf548e9c"
+    }
+  ],
+  "limitations": [
+    "React Git SHA unavailable under sandbox identity ownership; source hashes captured.",
+    "No concrete documentary reader or React termination POST consumer located in inspected paths.",
+    "No product code or functional tests changed or executed during refinement."
+  ]
+}

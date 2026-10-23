@@ -1,64 +1,126 @@
 ## Context
 
-- Jira issue key: SCRUM-428
-- Jira summary: TERMINAR-TAREA-WORKFLOW-CORREGIR-PPROP-ERRORES
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-428
+SCRUM-428, TERMINAR-TAREA-WORKFLOW-CORREGIR-PPROP-ERRORES. Endpoint existente: `POST /api/workflow/tareas/{idTarea}/terminaciones`. Contexto original de Jira conservado en el commit de inicialización `1dd98e835b0ece32be77c77c6428f83a86623d43`. Referencias actuales: `refinement.md` y `evidence/exploration-baseline.json`.
 
-## Context Reference
+Sólo refinamiento: no se modificó producto ni se ejecutaron pruebas funcionales. Los archivos/rutas existentes quedan confirmados; no se crean controllers, tablas ni DTOs públicos.
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
-- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+## Goals / Non-Goals
 
-## Problem Statement
+Conservar causa, clasificación y diagnóstico seguro, con correlación uniforme. Mantener autorización, selección manual/gestionada, concurrencia, idempotencia, replay, atomicidad y notificación posterior al commit. Excluir lectores faltantes, nuevas reglas, UI React, preview, DDL y cierre directo de Radicación SCRUM-422. Aplicar ERR-01..08 y OPSXJ_BACKEND_RULES dentro de las convenciones del módulo: DI en extensión modular, no registros nuevos directos en Program.
 
-Prompt 17 — Corregir propagación y diagnóstico de errores de terminación Rol Actúa como arquitecto y desarrollador backend senior Core del ecosistema DocuArchiCore. Corrige el manejo de errores del comando existente de terminación Workflow, reutilizando sus resultados tipados, catálogos, repositorios y pruebas. Inspecciona las instrucciones AGENTS.md de cada repositorio antes de modificarlo y conserva cambios de otros agentes. Objetivo Evitar que un requisito documental incumplido se pierda durante la preparación y termine presentado como indisponibilidad técnica genérica. Conservar la causa desde su origen hasta la respuesta HTTP y los logs, con diagnóstico seguro y correlación consistente. Operación afectada: POST /api/workflow/tareas/{idTarea}/terminaciones . No crear otra ruta ni trasladar validaciones al frontend. La clasificación Normal/Final sigue resuelta por backend; el preview continúa informativo y desacoplado. Evidencia inicial que debe revalidarse Los siguientes hallazgos proceden de la inspección local; registrar los commits y el estado actual antes de implementar, pues pueden cambiar por trabajo concurrente: WorkflowDocumentRequirementEvaluator distingue requisitos satisfechos, incumplidos y configuración incompleta, y produce Violations . WorkflowTerminationPreparationResolver convierte !finalRequirementResult.Allowed y !requirementResult.Allowed en Unavailable() . Esa conversión pierde la causa y produce PreparationUnavailable . El catálogo asigna WORKFLOW_TERMINATION_PREPARATION_UNAVAILABLE a HTTP 503. CompleteWorkflowTaskServiceResult dispone de RuleViolations , pero WorkflowTerminationErrorResponseFactory construye una respuesta genérica desde el estado y no conserva ese detalle. WorkflowTaskTerminationsController genera un identificador de request, mientras varios logs del servicio usan IdempotencyKey.ClientRequestId . No asumir equivalencia entre correlación HTTP e identidad del comando. No deducir del hallazgo que todas las validaciones están implementadas: faltan lectores documentales concretos en el código revisado. Este corte debe representar esa ausencia correctamente, sin simular evidencia satisfecha. Inspección y rutas canónicas Desde el repositorio coordinador, revisar como mínimo: ../MiApp.Services/Service/Workflow/Terminar/WorkflowDocumentRequirementEvaluator.cs
-../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs
-../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs
-../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationErrors.cs
-../MiApp.Services/Service/Mapping/Workflow/Terminar/CompleteWorkflowTaskMapping.cs
-../MiApp.Models/Models/Workflow/Terminar/
-../MiApp.DTOs/DTOs/Workflow/Terminar/CompleteWorkflowTaskDtos.cs
-../MiApp.DTOs/DTOs/Errors/
-../MiApp.DTOs/DTOs/Utilidades/
-../MiApp.Repository/Repositorio/Workflow/Terminar/
-../DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs
-../DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs
-../DocuArchi.Api/Program.cs
-tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ Ubicar las suites reales antes de añadir pruebas. Revisar el consumidor React en D:/imagenesda/React/DocuArchiCore.react , especialmente src/shared/api/appResponseError.ts , cliente HTTP y consumidores de terminación. Inventariar request, response, casing, nulabilidad, serialización y decisiones de reintento por HTTP status/Code. No basta leer los DTO. Alcance y decisiones de implementación Propagar resultados tipados de evaluación a preparación, servicio y fábrica HTTP. No utilizar textos de excepción como códigos ni analizar mensajes para decidir reglas. Evitar un segundo catálogo paralelo. Documentar explícitamente el cambio observable de los casos erróneamente clasificados como 503 a 409/422. Mantener los significados y códigos de los demás escenarios. Probar consumidores y reglas de reintento para ese cambio; no declararlo compatible sólo por ser una corrección. Conservar el error principal en errors[] y el significado de message . Si se publican detalles de requisitos, usar el mecanismo existente compatible de errores estructurados; definir y probar el contrato antes de ampliarlo. Permitir únicamente códigos, campos y mensajes funcionales autorizados, sin exponer el modelo interno ConnectorRuleSet ni el objeto completo de violaciones. El frontend anterior debe seguir entendiendo el error principal. Revisar ramas Normal y Final y los puntos compartidos del destino gestionado. Preservar los códigos específicos de respuesta requerida/incompleta/aprobación pendiente; no unificar todos los rechazos en un error genérico. Resolver correlación HTTP una vez en la frontera mediante el mecanismo existente y propagarla a las capas afectadas. Un replay es otra petición HTTP de la misma intención: no cambiar la llave ni el fingerprint de idempotencia al añadir correlación. No registrar la llave completa. Mantener autorización, concurrencia, atomicidad, rollback y auditoría. Un rechazo previo a la transacción no inserta estados, sucesoras, auditoría de éxito, idempotencia de éxito, outbox ni notificaciones. Un fallo durante escritura conserva las garantías de rollback existentes. APLICABILIDAD / CONTRATO DE ERRORES Tipo: API existente. Alcance: modificación explícita de clasificación, propagación, diagnóstico y correlación de errores del POST de terminación Workflow. Leer y aplicar ERR-01 a ERR-08 durante diseño, implementación y pruebas: ERR-01: separar errors[].Code , errors[].UserMessage y meta.RequestId ; conservar el significado de message . El mensaje funcional no contiene detalles de infraestructura. ERR-02: publicar contexto técnico útil y sanitizado mediante meta.Metadata.Stage , Operation , TechnicalCode y TechnicalDetail cuando esté disponible, o demostrar equivalencia del mecanismo existente. No inventar causas ni repetir el código público como supuesto diagnóstico. ERR-03: preservar la causa disponible entre repositorio, evaluador, preparación, servicio y frontera HTTP, incluidos resultados fallidos sin excepción. Si falla rollback/compensación, conservar la causa principal y distinguir el fallo secundario. ERR-04: sanitizar antes de truncar respuestas y logs. Prohibir ex.Message crudo, ex.ToString() , SQL, stack traces, rutas absolutas, tokens, contraseñas, connection strings y datos personales/documentales. Usar descripciones controladas cuando no pueda garantizarse la limpieza del proveedor. ERR-05: correlacionar respuesta y logs con el mismo requestId; registrar stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando se conozca y corresponda. No incluir secretos, cuerpos completos ni claves completas de idempotencia. ERR-06: mantener diagnóstico público seguro en Production, observable en la respuesta HTTP/Network, sin depender de Development, stdout o páginas de excepción. No prometer salida automática en Console de React. ERR-07: inspeccionar consumidores, serializadores y resolución de HTTP status. Mantener contratos existentes salvo la corrección explícita descrita, aportando pruebas del comportamiento anterior y posterior, códigos y reintentos. No migrar otras APIs. ERR-08: ejecutar pruebas de respuesta HTTP serializada, propagación de causa, sanitización, correlación, compatibilidad y Production. Registrar evidencia por requisito; compilación y prompt-review no certifican ejecución. Pruebas y evidencia obligatorias Caso Aserciones mínimas Lector retorna incumplimiento Causa conservada hasta HTTP 422; código funcional seguro; cero escrituras. Lector ausente, duplicado o resultado indeterminado HTTP 409 de configuración; no 503 genérico ni éxito; cero escrituras. Evaluación satisfecha Normal/Final mantienen su comportamiento y contrato de éxito; no se introduce clasificación en preview. Fallo técnico conocido y desconocido Diagnóstico real cuando exista; mensaje seguro cuando no; no causa fabricada. Resultado fallido sin excepción La causa atraviesa todas las capas y llega al diagnóstico HTTP permitido. Fallo de rollback/compensación, si aplica No reemplaza el error primario; ambos quedan diferenciados de forma segura. Payloads sensibles y textos extensos Sanitización previa a truncado; ausencia de secretos en respuesta y logs. Correlación y replay RequestId de cada respuesta coincide con sus logs; misma intención conserva idempotencia y no duplica efectos. Consumidor existente Lee el error principal; reacciona correctamente a 409/422/503; no depende de nuevos detalles opcionales. Host en Production HTTP real serializado y logs capturados acreditan diagnóstico seguro, casing y status; no basta invocar el controller directamente. Regresión Token obsoleto, acceso denegado, respuesta requerida y resultados de éxito/replay conservan su contrato salvo cambios documentados. Ejecutar build de proyectos afectados y suites focales existentes. Para demostrar ausencia de escrituras usar aserciones de efectos y, cuando corresponda, persistencia real en entorno aislado autorizado. Separar dobles de prueba de integración real. No simular evidencia aprobada ni usar tareas productivas. Registrar comandos ejecutados, resultados, entorno, commits y limitaciones. Si falta infraestructura, describir el bloqueo reproducible y no declarar aprobada la verificación HTTP/Production o transaccional pendiente. Dependencias y exclusiones Este corte complementa los Prompts 02/03/05 y entrega evidencia consumible por Prompt 07 / SCRUM-381 . No delegar allí la corrección del error para considerarla terminada. No implementa lectores documentales faltantes, fuentes de firma/expediente ni nuevas reglas de negocio. La ausencia de lector debe permanecer bloqueante para el requisito afectado y tener diagnóstico correcto. No implementa catálogo/worker/outbox, flags ni DryRun. No altera el POST de cierre directo de Radicación de SCRUM-422, trabajado por otro agente. No amplía el preview con Normal/Final, formularios o estados de cumplimiento. No modifica React salvo pruebas de compatibilidad autorizadas dentro del repositorio consumidor. No crea ni modifica tickets Jira como efecto de ejecutar este prompt. Entregable y aceptación Entregar archivos modificados por repositorio, matriz de causa → resultado interno → Code/HTTP → comportamiento del consumidor, pruebas ejecutadas y riesgos residuales. Actualizar la documentación existente de Workflow/Terminar, sin abrir una arquitectura paralela. Registrar architecture-review.json.apiErrorReview con scope: existing_api_errors , razón y las ocho entradas ERR-01..ERR-08, explicación, rutas/hash de código, pruebas y resultados, comandos reales y commits revisados según la norma. No marcar requisitos pendientes como passed. En cada traspaso a repos hermanos incluir el enlace resuelto a D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md , estas obligaciones, las rutas de evidencia y commits revisados: las instrucciones AGENTS del coordinador no se heredan allí. Se acepta cuando los rechazos funcionales/configuración conservan su causa y clasificación correcta, los fallos técnicos siguen distinguiéndose, la correlación es verificable y las pruebas HTTP/Production y compatibilidad aportan evidencia. Un PASS de revisión textual no satisface estos criterios.
+## Decisions
 
-## Approach
+### D-01 — Transporte tipado documental (RQ-01, RQ-02)
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Al construir APIs, implementar y probar ERR-01..08 de Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md; incluir estas obligaciones en traspasos a repos hermanos.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-428-terminar-tarea-workflow-corregir-pprop-e.
+Extender aditivamente `TrustedWorkflowTerminationPreparation` con violaciones y diagnóstico; añadir al final de su enum el estado de incumplimiento, sin renumerar valores. Estos tipos viven hoy en `MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs`; no moverlos entre ensamblados por esta corrección. Colecciones nuevas vacías por defecto, constructores existentes utilizables.
+
+En los dos rechazos del evaluador de `WorkflowTerminationPreparationResolver`, preservar `Violations`. Precedencia determinista: si hay configuración incompleta, devolver `ConfigurationIncomplete`; de lo contrario incumplimiento reconocido → estado de incumplimiento → `RuleValidationFailed` del servicio. `Allowed=false` sin causa tipada reconocida bloquea como configuración inválida; nunca supone satisfacción. No decidir por textos ni cambiar todos los `Unavailable()` ajenos a este defecto.
+
+Para distinguir lector ausente/duplicado/indeterminado, ampliar el resultado del evaluador con razones internas tipadas: hoy las tres causas comparten Code. Preservar información sin excepción y listas completas en memoria, incluso cuando haya causas mixtas.
+
+### D-02 — Un catálogo público y detalle funcional permitido (RQ-02, RQ-03)
+
+Extender `WorkflowTerminationErrorCatalog` y `WorkflowTerminationErrorResponseFactory`, sin catálogo público paralelo. El primer `errors[]` sigue siendo el descriptor principal. Mantener `message`, `Message`, `UserMessage`, `Type`, Code y MetaStatus del descriptor de cada estado; sólo cambia el descriptor de los rechazos documentales mal clasificados.
+
+Después del primero, permitir hasta seis `AppError` documentales, deduplicados y ordenados por requisito. Code permitido: `WORKFLOW_RULE_VALIDATION_FAILED` o `WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE`. Field permitido: `authorization`, `digitalSignatureAuthorization`, `copyStructure`, `assignCaseFile`, `digitalSignature`, `completeStructureCopy`. Textos funcionales controlados por código/requisito; no copiar Message/severity arbitrarios de violaciones ni serializar ConnectorRuleSet, objetos internos, IDs o contenido documental. Detalles desconocidos se omiten sin eliminar el principal. Reutilizar AppError; no modificar MiApp.DTOs.
+
+### D-03 — Diagnóstico aditivo y seguro (RQ-03, RQ-04)
+
+Reutilizar `AppMeta.Metadata`: Stage, Operation, TechnicalCode, TechnicalDetail. Archivo interno propuesto: `MiApp.Models/Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs`; no es modelo de tabla. Services selecciona descripciones controladas y la fábrica proyecta Metadata. No depender de clases de Expediente ni crear un sanitizador global por este corte.
+
+Etapas permitidas: request, preparation, validation, topology, transaction, notification. Operaciones: bind-request, evaluate-document-requirements, resolve-managed-destination, resolve-topology, reserve-idempotency, close-source, create-state, update-radicacion, write-audit, complete-idempotency, commit, request-notification; publicar sólo el punto realmente conocido. La clasificación técnica no altera el Code público.
+
+| Causa tipada | TechnicalCode propuesto | Detalle controlado |
+|---|---|---|
+| Incumplimiento | WORKFLOW_DOCUMENT_REQUIREMENT_UNSATISFIED | No se satisface un requisito documental obligatorio. |
+| Lector ausente | WORKFLOW_DOCUMENT_READER_MISSING | No está disponible el validador de un requisito obligatorio. |
+| Lectores duplicados | WORKFLOW_DOCUMENT_READER_AMBIGUOUS | Hay más de un validador para el requisito. |
+| Resultado indeterminado | WORKFLOW_DOCUMENT_REQUIREMENT_INDETERMINATE | No se pudo determinar el cumplimiento del requisito. |
+| Resultado inconsistente | WORKFLOW_DOCUMENT_EVALUATION_INVALID | La evaluación no entregó un resultado utilizable. |
+| Timeout tipado | WORKFLOW_DEPENDENCY_TIMEOUT | Se agotó el tiempo de espera de una dependencia. |
+| Fallo de persistencia tipado | WORKFLOW_PERSISTENCE_FAILED | Falló una operación de persistencia de la terminación. |
+| Desconocida | WORKFLOW_UNEXPECTED_FAILURE | Ocurrió un fallo no clasificado al terminar la tarea. |
+
+Esta tabla define valores nuevos propuestos, no salidas ya capturadas. Priorizar razones tipadas; no analizar mensajes del proveedor para detectar causas. Si sólo se conoce una etapa, conservarla sin inventar más precisión. Textos controlados antes del truncado (máximo 300 caracteres de TechnicalDetail), tanto en respuesta como en logs. Prohibir ex.Message/ex.ToString crudos, SQL, rutas, stack, connection strings, tokens y datos personales/documentales.
+
+Los fallos anteriores al try transaccional (replay, preparación, resolución, topología y eventos) también deben producir diagnóstico seguro. Conservar cancelación como cancelación; no etiquetar por defecto todos los fallos como Rollback. Fallos de notificación posteriores al commit mantienen la alarma y el éxito ya confirmado.
+
+### D-04 — Correlación HTTP independiente de intención (RQ-05)
+
+Reutilizar `DocuArchi.Api/Infrastructure/Observability/IRequestCorrelationContext`; resolver una vez en el controller. Registrar TryAddScoped en `WorkflowTerminarServiceCollectionExtensions.cs` si es necesario. El contexto valida X-Correlation-ID, fija TraceIdentifier y header de respuesta. No duplicar mecanismos ni agregar registros directos a Program.
+
+Añadir RequestId opcional/init al comando interno `CompleteWorkflowTaskCommand` en Models; propagar por una clave server-only de `CompleteWorkflowTaskMapping`. No añadirlo al request DTO, `WorkflowIdempotencyKey` ni `CreatePayloadHash`. Para llamadas internas sin HTTP resolver una correlación segura una vez en la frontera del servicio.
+
+Alinear fábrica y contexto: hoy la fábrica acepta 8..96 caracteres sin punto, el contexto 1..128 con punto. No regenerar un ID válido después de escribir logs. Header inseguro no se refleja. Conservar RequestId y CompanyId al reconstruir comandos en `WithServerResolvedOperation`/`WithServerResolvedIntention`.
+
+Reemplazar sólo usos de ClientRequestId que significan correlación en logs y WorkflowEventContext.RequestId. Mantener los que forman intención/idempotencia. Un replay es otra petición HTTP de la misma intención: puede llevar otro RequestId, no otro fingerprint, clave o efecto. No registrar la clave completa.
+
+Registrar RequestId, Stage, Operation, ErrorCode público, MetaStatus y DurationMs del comando, más UsuarioId cuando esté resuelto y sea pertinente; WorkflowUserId debe identificarse como tal, sin asumir equivalencia con usuario de gestión. TechnicalCode/TechnicalDetail sólo controlados. No loguear cuerpos completos, claves o excepciones crudas. Mantener diagnóstico útil en respuesta Production sin exigir salida de consola React.
+
+### D-05 — Rollback secundario sin perder causa principal (RQ-06)
+
+Las UoW MySQL y SQL Server silencian errores de rollback. Registrar evidencia secundaria segura y transportarla si existe respuesta. Si se introduce un contenedor interno, sólo para fallo secundario: preservar la causa principal y reconocer sus tipos en Services antes de mapear estado. Concurrencia/negocio no se transforman en UnexpectedFailure por el contenedor. OperationCanceledException mantiene su semántica; registrar el secundario sin convertir cancelación en resultado de negocio.
+
+Publicar RollbackFailed=true y código secundario controlado cuando esté disponible; diferenciarlo del TechnicalCode primario. No afirmar rollback exitoso si falló ni sustituir la causa al disponer recursos. Reutilizar sesiones/una conexión/transacción existentes. No crear compensaciones ni cambiar Dapper/SQL. Verificar ambos proveedores y la disposición de recursos.
+
+### D-06 — Rechazo previo sin efectos (RQ-01, RQ-06)
+
+Normal/Final salen antes de topología/UoW ante rechazo documental. Lecturas de replay existentes pueden ocurrir, pero no reserva de idempotencia, estados, sucesoras, auditoría de éxito, outbox ni notificación. Rama gestionada no ejecuta hoy el evaluador documental: conservar su comportamiento y sus códigos RESPONSE_REQUIRED/INCOMPLETE/APPROVAL_PENDING. No introducir reglas documentales nuevas en esa rama.
+
+### D-07 — Contrato y consumidor observados (RQ-07)
+
+Cambio observable autorizado: sólo la matriz documental pasa de 503 a 409/422. Mantener otros HTTP/Code, request, éxito/replay y message. No alterar 401 del middleware.
+
+`Program.cs` configura PropertyNamingPolicy=null: conservar raíz success/message/data/errors/meta, miembros de AppError/AppMeta PascalCase y claves Metadata explícitas. Confirmar por HTTP serializado, no sólo leyendo DTOs.
+
+No se encontró consumidor React del POST en `D:/imagenesda/React/DocuArchiCore.react/src`. El helper real `shared/api/appResponseError.ts` lee primer UserMessage, Code y RequestId, con soporte Pascal/camel. `api/Clienteaxios.ts` rechaza errores sin reintento automático; en Development 409 se registra como warning, 422/503 como error. Esto no acredita política de reintento de un formulario de terminación inexistente en el checkout.
+
+Revisar de nuevo el consumidor al implementar; probar helper/cliente reales con respuestas capturadas sin modificar producto React. Si aparece un consumidor del POST, inventariar sus decisiones y probarlas. Declarar la ausencia en documentación, no inventar integración de UI ni prometer consola Production.
+
+### D-08 — Reutilización de pruebas y E2E real (RQ-08, RQ-09)
+
+Extender suites canónicas identificadas en refinement.md. Añadir host del POST reutilizando patrón WebApplicationFactory<DocuArchiApi::Program>, con Production, autenticación controlada explícita, JSON real y logger capturado. El host actual de preview usa Development; una llamada directa al controller no lo sustituye.
+
+E2E en `Tools/e2e-agent/test/scrum428WorkflowTerminationErrors.live.e2e.test.js` (propuesto), reutilizando auth, httpClient, workflowLiveFixtures.js, mysqlQuery.ps1/mysqlExecute.ps1 y runners 379/418/419/421. Activación explícita, API/login reales y registros propios/clones técnicos. Snapshots y consultas antes/después, limpieza por IDs propios y verificación de residuos. No cerrar tareas productivas ni modificar conectores compartidos; configuración de requisitos sólo en fixtures aislados.
+
+Límite: no se identificaron lectores concretos registrados. Unsatisfied/duplicado/indeterminado se prueban con lectores controlados en integración HTTP, identificados como dobles. E2E real verifica lector ausente, éxito sin requisitos habilitados, replay y rama gestionada según datos disponibles. No crear lectores productivos ficticios. Si aparece un lector real antes de implementar, ampliar cobertura; mientras no exista, no afirmar validación documental productiva completa. Docker/Testcontainers con registros reales es integración real; los dobles no lo son. Infraestructura faltante bloquea aceptación, no se convierte en PASS.
+
+### D-09 — Documentación y evidencia por SCRUM (RQ-10, RQ-11)
+
+Carpeta exclusiva `Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/`, enlazando 376/377/379/418/419/421. Entregar README, 01-Resumen, 02-Modelo-De-Requerimientos, 03-Cambios-Tecnicos, 04-Funciones, 05-Contratos-Api (catálogo Code y matriz antes/después), 06-Documento-Tecnico-Frontend, 07-Pruebas, 08-Observabilidad, 09-Riesgos-Y-Compatibilidad, diagramas de secuencia/clases y evidencias sanitizadas. Ejemplos propuestos separados de capturas reales.
+
+`architecture-review.json.apiErrorReview`: scope existing_api_errors, razón y exactamente ERR-01..08. Sólo aprobar con explicación, código/prueba/resultado y hashes SHA256 vigentes, comandos ejecutados, resultados y commits revisados. Planificación permanece pendiente. Build, prompt-review y OpenSpec no son aceptación runtime.
+
+### D-10 — Handoff y publicación (RQ-10, RQ-11)
+
+Antes de editar revisar AGENTS raíz/anidados de cada área. Cada handoff incluye D/RQ, rutas, evidencia, commits y enlace absoluto a `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md`; AGENTS del coordinador no se hereda. Sin migración general de APIs.
+
+Models → Repository → Services → API → Core, con adiciones/defaults compatibles y PRs sólo donde haya diff. Reconstrucción final fija SHAs reales; baselines explorados no equivalen a implementación. Si no se puede mantener compilación/contrato entre pasos, revisar estrategia antes de publicar. No usar revisión o manifest de planificación como prueba de código definitivo.
+
+## Risks / Trade-offs
+
+- Configuración precede incumplimiento en causas mixtas; código desconocido bloquea sin falsa precisión.
+- Correlación puede romperse por formatos distintos aun con ID seguro; probar header, respuesta y logs.
+- Contenedores de rollback pueden cambiar catches y cancelación; cubrir por proveedor.
+- Sin consumidor POST localizado ni lectores reales: no acreditar formularios o validaciones productivas ausentes.
+- E2E, Production y regresiones de implementación quedan pendientes; infraestructura se comprobará al implementar.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: DocuArchiCore
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | bridge | repo_build | none | adiciones internas compatibles |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | principal/secundario y cancelación por proveedor |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.Repository | causa tipada, diagnóstico y regresión |
+| 4 | DocuArchi.Api | consumer | repo_build | MiApp.Services | HTTP Production, correlación y DI |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | pruebas reales, compatibilidad, docs y revisión ERR-01..08 |
