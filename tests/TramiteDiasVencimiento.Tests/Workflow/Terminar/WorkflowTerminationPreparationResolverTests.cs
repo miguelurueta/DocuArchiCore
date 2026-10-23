@@ -7,8 +7,48 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
-public sealed class WorkflowTerminationPreparationResolverTests
+public sealed partial class WorkflowTerminationPreparationResolverTests
 {
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public async Task Scrum428_NormalAndFinalPreserveDocumentaryFailure(bool final, bool configuration)
+    {
+        var harness = CreateHarness(CreateTask(), finalActivityId: final ? 44 : 99);
+        var code = configuration ? "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE" : "WORKFLOW_RULE_VALIDATION_FAILED";
+        var cause = configuration ? WorkflowFailureCause.ReaderMissing : WorkflowFailureCause.Unsatisfied;
+        harness.Requirements.Setup(x => x.EvaluateAsync(It.IsAny<ResolvedTransitionConnector>(),
+            It.IsAny<WorkflowDocumentRequirementContext>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowDocumentRequirementEvaluationResult(false, new HashSet<string>(),
+                [new(code, "private-sentinel", "authorization", "Error")])
+                { FailureCauses = new Dictionary<string, WorkflowFailureCause> { ["authorization"] = cause } });
+        var actual = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
+        Assert.Equal(configuration ? WorkflowTerminationPreparationStatus.ConfigurationIncomplete
+            : WorkflowTerminationPreparationStatus.RuleValidationFailed, actual.Status);
+        Assert.Equal(code, Assert.Single(actual.RuleViolations).Code);
+        Assert.Equal(cause, actual.Diagnostic!.Cause);
+        Assert.Null(actual.StateInstruction);
+    }
+
+    [Fact]
+    public async Task Scrum428_MixedOrInconsistentEvaluationStaysBlockedByConfiguration()
+    {
+        var harness = CreateHarness(CreateTask());
+        harness.Requirements.Setup(x => x.EvaluateAsync(It.IsAny<ResolvedTransitionConnector>(),
+            It.IsAny<WorkflowDocumentRequirementContext>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new WorkflowDocumentRequirementEvaluationResult(false, new HashSet<string>(),
+                [new("WORKFLOW_RULE_VALIDATION_FAILED", "private", "digitalSignature", "Error"),
+                 new("WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE", "private", "authorization", "Error")])
+                { FailureCauses = new Dictionary<string, WorkflowFailureCause> { ["authorization"] = WorkflowFailureCause.ReaderAmbiguous } });
+        var actual = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
+        Assert.Equal(WorkflowTerminationPreparationStatus.ConfigurationIncomplete, actual.Status);
+        Assert.Equal(2, actual.RuleViolations.Count);
+        Assert.Equal(WorkflowFailureCause.ReaderAmbiguous, actual.Diagnostic!.Cause);
+    }
+
     [Fact]
     public async Task ResolveAsync_PreparesOrdinaryManualNormalFromServerFacts()
     {
@@ -350,7 +390,8 @@ public sealed class WorkflowTerminationPreparationResolverTests
         IReadOnlyList<ResolvedTransitionConnector>? resolvedConnectors = null,
         int finalActivityId = 99,
         WorkflowFinalActivityResolutionStatus finalResolutionStatus = WorkflowFinalActivityResolutionStatus.Found,
-        bool taskFound = true)
+        bool taskFound = true,
+        IWorkflowDocumentRequirementEvaluator? evaluatorOverride = null)
     {
         connector ??= CreateConnector();
         var currentUser = new Mock<ICurrentUserService>(MockBehavior.Strict);
@@ -386,7 +427,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
                 return new Harness(
                     new WorkflowTerminationPreparationResolver(
                         currentUser.Object, tasks.Object, connectors.Object, activityMetadata.Object,
-                        activityPolicy.Object, destination.Object, virtualDestination.Object, requirements.Object, ManualAuthorization()),
+                        activityPolicy.Object, destination.Object, virtualDestination.Object, evaluatorOverride ?? requirements.Object, ManualAuthorization()),
                     connectors,
                     virtualDestination,
                     destination,
@@ -425,7 +466,7 @@ public sealed class WorkflowTerminationPreparationResolverTests
         return new Harness(
             new WorkflowTerminationPreparationResolver(
                 currentUser.Object, tasks.Object, connectors.Object, activityMetadata.Object, activityPolicy.Object,
-                destination.Object, virtualDestination.Object, requirements.Object, ManualAuthorization()),
+                destination.Object, virtualDestination.Object, evaluatorOverride ?? requirements.Object, ManualAuthorization()),
             connectors,
             virtualDestination,
             destination,

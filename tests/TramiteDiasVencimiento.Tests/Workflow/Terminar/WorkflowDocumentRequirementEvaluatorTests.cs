@@ -7,6 +7,27 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
 public sealed class WorkflowDocumentRequirementEvaluatorTests
 {
+
+    [Fact]
+    public async Task Scrum428_DuplicateReadersAreConfigurationFailureWithoutInvokingEither()
+    {
+        var reader = new Mock<IWorkflowDocumentRequirementReader>(MockBehavior.Strict);
+        reader.SetupGet(x => x.RequirementCode).Returns(WorkflowDocumentRequirementCodes.Authorization);
+        var actual = await new WorkflowDocumentRequirementEvaluator([reader.Object, reader.Object])
+            .EvaluateAsync(CreateConnector(true), CreateContext(), CancellationToken.None);
+        Assert.False(actual.Allowed);
+        Assert.Equal(WorkflowFailureCause.ReaderAmbiguous, actual.FailureCauses[WorkflowDocumentRequirementCodes.Authorization]);
+        reader.Verify(x => x.ReadAsync(It.IsAny<WorkflowDocumentRequirementContext>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Scrum428_MissingReaderRetainsTypedReason()
+    {
+        var actual = await new WorkflowDocumentRequirementEvaluator([])
+            .EvaluateAsync(CreateConnector(true), CreateContext(), CancellationToken.None);
+        Assert.Equal(WorkflowFailureCause.ReaderMissing, actual.FailureCauses[WorkflowDocumentRequirementCodes.Authorization]);
+    }
+
     [Fact]
     public async Task EvaluateAsync_DisabledRulesDoNotRequireReaders()
     {

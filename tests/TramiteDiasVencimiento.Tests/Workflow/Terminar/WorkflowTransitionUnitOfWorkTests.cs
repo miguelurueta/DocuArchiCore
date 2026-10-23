@@ -8,6 +8,24 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
 public sealed class WorkflowTransitionUnitOfWorkTests
 {
+
+    [Fact]
+    public async Task Scrum428_RollbackFailureRetainsOriginalExceptionAndSafeSecondaryEvidence()
+    {
+        var primary = new InvalidOperationException("private-primary");
+        var session = CreateSession();
+        session.Setup(x => x.RollbackAsync(CancellationToken.None)).ThrowsAsync(new IOException("private-secondary"));
+        var uow = new MySqlWorkflowTransitionUnitOfWork(CreateFactory(session.Object).Object);
+        var actual = await Assert.ThrowsAsync<InvalidOperationException>(() => uow.ExecuteAsync(
+            CreateEligibleTopology(), (_, _) => Task.FromException<int>(primary), CancellationToken.None));
+        Assert.Same(primary, actual);
+        Assert.True(actual.Data[WorkflowFailureEvidence.RollbackFailedKey] is true);
+        var diagnostic = MiApp.Services.Service.Workflow.Terminar.Errors.WorkflowTerminationDiagnostics.FromException(actual);
+        Assert.True(diagnostic.RollbackFailed);
+        Assert.DoesNotContain("private-", System.Text.Json.JsonSerializer.Serialize(
+            MiApp.Services.Service.Workflow.Terminar.Errors.WorkflowTerminationDiagnostics.ToMetadata(diagnostic)));
+    }
+
     [Fact]
     public async Task ExecuteAsync_ProvidesOneConnectionAndTransactionToEveryOperationThenCommits()
     {

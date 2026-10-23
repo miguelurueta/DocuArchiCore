@@ -365,7 +365,10 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                 var lockedTask = await tasks.LockActiveAsync(OriginalTaskId, OriginalStateId, scope, cancellationToken);
                 if (lockedTask.Resolution != WorkflowTaskLockResolution.Acquired || lockedTask.Task is null)
                 {
-                    throw new InvalidOperationException("The active task was not available for this transaction.");
+                    // Match the production service: losing the active-state lock is concurrency,
+                    // including the case where the winner already committed its close.
+                    throw new WorkflowTransitionConcurrencyException(
+                        new InvalidOperationException("The active task was not available for this transaction."));
                 }
 
                 firstLockAcquired?.TrySetResult();

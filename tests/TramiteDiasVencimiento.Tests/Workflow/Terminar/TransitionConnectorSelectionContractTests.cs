@@ -44,7 +44,7 @@ public sealed class TransitionConnectorSelectionContractTests
     }
 
     [Fact]
-    public async Task RepositoryFailureReturnsTypedFailureAndCompatibilityAdapterDenies()
+    public async Task RepositoryFailureReturnsTypedFailureAndAdapterPreservesTechnicalFailure()
     {
         var repository = new Mock<ITransitionConnectorRepository>();
         repository.Setup(x => x.GetRouteConnectorsAsync(3, 9, 4, "WF", CancellationToken.None))
@@ -56,7 +56,8 @@ public sealed class TransitionConnectorSelectionContractTests
         Assert.Equal(TransitionConnectorSelectionStatus.UnexpectedFailure, result.Status);
         Assert.Null(result.Source);
         Assert.Empty(result.Connectors);
-        Assert.Empty(await resolver.ResolveAsync(Context, CancellationToken.None));
+        Assert.NotNull(result.Diagnostic);
+        await Assert.ThrowsAsync<WorkflowPersistenceFailureException>(() => resolver.ResolveAsync(Context, CancellationToken.None));
     }
 
     [Fact]

@@ -1,0 +1,28 @@
+﻿{
+    "issueKey":  "SCRUM-428",
+    "checkedAtUtc":  "2026-10-23T16:16:26.7989576Z",
+    "kind":  "planning_validation_not_runtime_acceptance",
+    "status":  "passed",
+    "commands":  [
+                     "openspec.cmd validate scrum-428-terminar-tarea-workflow-corregir-pprop-e --strict",
+                     "Assert-PrCompositionStrategy -Stage publish (composition only)",
+                     "Get-OrchestrationDependenciesFromPlan and Read-OrchestrationState (planning only)"
+                 ],
+    "openSpecOutput":  "Change \u0027scrum-428-terminar-tarea-workflow-corregir-pprop-e\u0027 is valid",
+    "composition":  "multi_repo_compatible_sequence",
+    "planRows":  5,
+    "tasks":  59,
+    "completedExploration":  2,
+    "pending":  57,
+    "decisionsCovered":  12,
+    "requirementsCovered":  13,
+    "sourceHashChecks":  38,
+    "publicCodesDocumented":  20,
+    "technicalCodesProposed":  25,
+    "publicDescriptionsAndActionsNonEmpty":  true,
+    "graphMatchesState":  true,
+    "ownDocumentationLinksResolve":  true,
+    "concurrentUserDocumentPreserved":  true,
+    "functionalTestsExecuted":  false,
+    "architectureApproval":  "pending"
+}

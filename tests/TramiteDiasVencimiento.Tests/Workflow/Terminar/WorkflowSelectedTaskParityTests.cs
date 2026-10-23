@@ -93,9 +93,9 @@ public sealed class WorkflowSelectedTaskParityTests
             .ReturnsAsync(new QueryResult<WorkflowTerminationPreparationTask> { Success = false, Data = [] });
         var dialect = new MySqlWorkflowDatabaseDialect();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+        await Assert.ThrowsAsync<WorkflowPersistenceFailureException>(() =>
             new WorkflowTaskPreviewRepository(engine.Object, dialect).FindSelectedActiveAsync(501, "WF", CancellationToken.None));
-        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+        await Assert.ThrowsAsync<WorkflowPersistenceFailureException>(() =>
             new WorkflowTerminationPreparationTaskRepository(engine.Object, dialect).FindSelectedActiveAsync(501, "WF", CancellationToken.None));
     }
 }

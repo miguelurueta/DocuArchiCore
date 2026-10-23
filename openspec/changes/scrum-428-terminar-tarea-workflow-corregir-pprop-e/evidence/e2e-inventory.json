@@ -1,0 +1,172 @@
+{
+  "kind": "inventory_only_no_tests_executed",
+  "inventories": [
+    {
+      "scope": "SCRUM-428",
+      "command": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-428 --format json",
+      "mode": "local_read_only",
+      "summary": {
+        "findings": 1,
+        "byType": {
+          "documentation": 1
+        },
+        "specificCoverageFound": false
+      },
+      "liveFindings": [],
+      "recommendations": [
+        "No hay cobertura específica para 'SCRUM-428'; documentar el vacío y declarar un escenario seguro si el flujo genérico no expresa la semántica requerida."
+      ]
+    },
+    {
+      "scope": "workflow",
+      "command": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope workflow --format json",
+      "mode": "local_read_only",
+      "summary": {
+        "findings": 827,
+        "byType": {
+          "documentation": 808,
+          "live_e2e": 19
+        },
+        "specificCoverageFound": true
+      },
+      "liveFindings": [
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum318PendientesRadicacion.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum318PendientesRadicacion.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum318PendientesRadicacion.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum319EstadoActivoRadicacion.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum319EstadoActivoRadicacion.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum319EstadoActivoRadicacion.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum322TomarPendienteRadicacion.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum322TomarPendienteRadicacion.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum322TomarPendienteRadicacion.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum326ModuloRegistroRadicacion.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum326ModuloRegistroRadicacion.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum326ModuloRegistroRadicacion.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum329TipoModuloEnvioRadicacion.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum329TipoModuloEnvioRadicacion.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum329TipoModuloEnvioRadicacion.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum358BloqueoEliminarTerceroRadicado.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum358BloqueoEliminarTerceroRadicado.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum358BloqueoEliminarTerceroRadicado.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum365EstadoActivoRutaWorkflow.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum365EstadoActivoRutaWorkflow.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum365EstadoActivoRutaWorkflow.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum378EventosConfigurablesWorkflow.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum378EventosConfigurablesWorkflow.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum378EventosConfigurablesWorkflow.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum379ConectoresFinales.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum379ConectoresFinales.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum379ConectoresFinales.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum390WorkflowPreview.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum390WorkflowPreview.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum390WorkflowPreview.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum392ContextoDocumental.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum392ContextoDocumental.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum392ContextoDocumental.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum393TipologiasObligatorias.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum393TipologiasObligatorias.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum393TipologiasObligatorias.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum407ListaDocumentosWorkflow.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum407ListaDocumentosWorkflow.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum407ListaDocumentosWorkflow.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum417RadicationWorkflowPolicy.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum418ManagedDestinationCompletion.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum419WorkflowTokenVersion.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum419WorkflowTokenVersion.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum419WorkflowTokenVersion.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/scrum422CloseRadication.live.e2e.test.js",
+          "title": "Runner E2E vivo: scrum422CloseRadication.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/scrum422CloseRadication.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        },
+        {
+          "type": "live_e2e",
+          "source": "Tools/e2e-agent/test/tipologiasContextoResolver.live.e2e.test.js",
+          "title": "Runner E2E vivo: tipologiasContextoResolver.live.e2e.test.js",
+          "command": "node --test Tools/e2e-agent/test/tipologiasContextoResolver.live.e2e.test.js",
+          "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+        }
+      ],
+      "recommendations": [
+        "Reutilizar o extender el runner E2E vivo encontrado antes de crear otro."
+      ]
+    }
+  ]
+}
