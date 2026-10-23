@@ -23,6 +23,6 @@
     "Actual SQL Server integration container tests not executed (2); UoW session tests cover both providers.",
     "No production documentary readers added; Unsatisfied uses controlled reader in HTTP hosting; missing reader tested with real DB.",
     "Managed token fixture uses real Data Protection service, not policy GET; no browser or load test or deployment.",
-    "Publication and final immutable reconstruction remain pending and are separate integration gates."
+    "The seven-repository immutable reconstruction passed restore and Release build; its profile defers API host validation, which was exercised separately through Production E2E."
   ]
 }

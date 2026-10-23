@@ -37,3 +37,7 @@ El E2E real no sustituye lectores faltantes: prueba ausencia real de lector y é
 Los ocho skips del lote focal corresponden a seis MySQL posteriormente ejecutadas y dos SQL Server reales no ejecutadas. SQL Server se verifica aquí con sesiones controladas para primario/secundario, cancelación y disposición; no se afirma integración SQL Server real. No hubo prueba de carga, navegador ni despliegue. Las advertencias de plataforma/paquetes existentes no equivalen a fallo funcional.
 
 Límite de regresión gestionada: el fixture emite el token con el servicio real Issue/Validate y key ring propio; no recorre el GET de política/preview. El POST de terminación y sus consultas/escrituras sí atraviesan la API Production y MySQL reales. No sustituye una prueba de navegador.
+
+## Reconstrucción final
+
+Comando ejecutado: `powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/workspace-reconstruct.ps1 -RepoRoot <coordinador-SCRUM-428> -ManifestPath openspec/changes/scrum-428-terminar-tarea-workflow-corregir-pprop-e/build-manifest.json -WorkspaceRoot <workspace-propio-i428-final> -SyncMode none -NonInteractive -Output json`. Sin SkipRestore ni SkipBuild. Resultado nativo y omisiones reales: [final-reconstruction.json](evidencias/final-reconstruction.json). Los siete HEAD materializados se contrastaron con el manifiesto y los cuatro productos fusionados con los commits revisados.

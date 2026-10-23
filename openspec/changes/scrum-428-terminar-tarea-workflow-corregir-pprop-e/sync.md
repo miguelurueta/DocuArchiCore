@@ -48,3 +48,7 @@ Source: opsxj:orchestrate:new
 | MiApp.Models | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Models.git | 9c59b042c9f1045fb0ae2f83cb76769c790ed9ec | n/a | merged | MERGED_BASELINE |
 | MiApp.Repository | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | a24c1dfa99239f59d5100b501cfe3ae189fa7ebd | n/a | merged | MERGED_BASELINE |
 | MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | 2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae | n/a | merged | MERGED_BASELINE |
+
+## Integración definitiva SCRUM-428
+
+La tabla Dependency Resolution anterior conserva el baseline de exploración, no la implementación final. Los SHAs de implementación fusionados están en build-manifest.json y en la evidencia merged-satellites.json de la carpeta técnica propia. Reconstrucción final ejecutada sin omitir restore/build: final-reconstruction.json; siete HEAD contrastados con el manifiesto.

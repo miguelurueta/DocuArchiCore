@@ -2,7 +2,7 @@
 
 SCRUM-428, TERMINAR-TAREA-WORKFLOW-CORREGIR-PPROP-ERRORES. Endpoint existente: `POST /api/workflow/tareas/{idTarea}/terminaciones`. Contexto original de Jira conservado en el commit de inicialización `1dd98e835b0ece32be77c77c6428f83a86623d43`. Referencias actuales: `refinement.md` y `evidence/exploration-baseline.json`.
 
-Sólo refinamiento: no se modificó producto ni se ejecutaron pruebas funcionales. Los archivos/rutas existentes quedan confirmados; no se crean controllers, tablas ni DTOs públicos.
+El refinamiento original se conserva en refinement.md. Implementación y pruebas ejecutadas: carpeta técnica propia SCRUM-428, con revisión ERR-01..08 y reconstrucción final por manifiesto. No se crean controllers, tablas productivas ni DTOs públicos.
 
 ## Goals / Non-Goals
 
