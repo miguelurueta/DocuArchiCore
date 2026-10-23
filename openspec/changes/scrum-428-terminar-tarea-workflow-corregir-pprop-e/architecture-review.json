@@ -4,56 +4,187 @@
   "issueKey": "SCRUM-428",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "status": "pending",
+  "status": "passed",
+  "phase": "implementation",
+  "reviewedAtUtc": "2026-10-23T20:06:46.074700+00:00",
+  "reviewedBy": "Codex",
+  "commitSha": "f6282189bdb6928653100bd0736bd46ae147940e",
+  "satelliteHeads": {
+    "MiApp.Models": "034b7e6f290d44a0bbceb146cb8cefdbae5f7662",
+    "MiApp.Repository": "45406d6643e74647ad822ee74b839865ab89d7fd",
+    "MiApp.Services": "45cf48388ead8b15d7815cdcdd66b86e0fc68ba0",
+    "DocuArchi.Api": "2dadf192cf24ddcf8388cf11ebbb5b8ecf21b33f"
+  },
   "requiredE2E": true,
-  "phase": "planning",
-  "commitSha": null,
-  "findings": [
-    "Implementation, HTTP Production, real E2E and compatibility evidence pending."
+  "e2eEvidence": {
+    "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/live-workflow.json",
+    "sha256": "77a52c5e8b60843e731fe27295c22b3e17a0b38b98c7aa96db1ee180705034b3"
+  },
+  "findings": [],
+  "assessment": {
+    "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/architecture-assessment.json",
+    "sha256": "ce362d5ec228cbd22c8f2dec1716371712f062ded43ae6625fb25521f48ee037"
+  },
+  "limitations": [
+    "SQL Server integration container tests not executed; both-provider sessions tested.",
+    "No browser, deployment, or production documentary reader implementation.",
+    "Final integration reconstruction and native publication are separate mandatory tasks, still pending."
   ],
   "apiErrorReview": {
     "scope": "existing_api_errors",
-    "reason": "POST workflow task terminations: explicit error propagation, classification, diagnosis and correlation changes; no general migration.",
+    "reason": "POST workflow task terminations; explicit propagation, classification, safe diagnosis and request correlation changes. No general API migration.",
     "requirements": [
       {
         "id": "ERR-01",
-        "status": "pending",
-        "explanation": "Design and atomic tasks defined; implementation evidence and executed test results required before approval."
+        "status": "passed",
+        "explanation": "20 estados fallidos conservan Code/HTTP y significado de message; primer error estable, UserMessage funcional y Metadata aditivo. Las correcciones observables documentadas son documental 503→409/422 y consulta de conectores fallida→500.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationErrors.cs",
+          "sha256": "81d50b1133f5c727ef32e6aaabc644e4fa555a6dd1b3903443677ca6f779e118"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorResponseFactoryTests.cs",
+          "sha256": "ce2fa0f16d85854cf3de56117c8397df086f216d1e9f2cda01db899cd093a665"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/test-results.json",
+          "sha256": "bfa4d3186ae90d93c92fa3e23d89247e438e9136742bc8f340b7680af0c9e51f"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~Workflow.Terminar --logger 'trx;LogFileName=scrum428-workflow.trx' --results-directory .tmp/scrum428-test-results",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-02",
-        "status": "pending",
-        "explanation": "Design and atomic tasks defined; implementation evidence and executed test results required before approval."
+        "status": "passed",
+        "explanation": "HTTP Production serializa Stage/Operation/TechnicalCode/TechnicalDetail para causa conocida, timeout y desconocida; la causa desconocida no inventa datos del proveedor.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+          "sha256": "b35df0e2e91ba9efc2dc49c851a143e9ec704d078576f3e0fd1ad437c6d8e1c4"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs",
+          "sha256": "ea17715d814cca2d23a1eebb6a5f5ee8e00d14e8ad80c5d76de0752dee550ae1"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/test-results.json",
+          "sha256": "bfa4d3186ae90d93c92fa3e23d89247e438e9136742bc8f340b7680af0c9e51f"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~Workflow.Terminar --logger 'trx;LogFileName=scrum428-workflow.trx' --results-directory .tmp/scrum428-test-results",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-03",
-        "status": "pending",
-        "explanation": "Design and atomic tasks defined; implementation evidence and executed test results required before approval."
+        "status": "passed",
+        "explanation": "QueryResult fallido conserva Cause original en InnerException; pruebas de adaptadores y UoW conservan primario y banderas secundarias de rollback/disposición incluso con cancelación. E2E query-failure y write-failure verifican consulta real y rollback MySQL.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowPersistenceFailure.cs",
+          "sha256": "f85e6f3f371a3fd6022650c91e4864b6ec44a1bd61c38ec7072b9fd43122babc"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTransitionUnitOfWorkTests.cs",
+          "sha256": "5604feeb1a37c853dbc7dbe7eb598edd9ba18e760de59b4c381a3750c1778fa0"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/test-results.json",
+          "sha256": "bfa4d3186ae90d93c92fa3e23d89247e438e9136742bc8f340b7680af0c9e51f"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~Workflow.Terminar --logger 'trx;LogFileName=scrum428-workflow.trx' --results-directory .tmp/scrum428-test-results",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-04",
-        "status": "pending",
-        "explanation": "Design and atomic tasks defined; implementation evidence and executed test results required before approval."
+        "status": "passed",
+        "explanation": "Proyección por tipos/códigos permitidos antes de limitar a 300 caracteres. Se comprueba ausencia de sentinelas sensibles y clave idempotente en respuesta/log; el E2E verifica ausencia de nombres físicos defectuosos, SQL y MySqlException.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+          "sha256": "b35df0e2e91ba9efc2dc49c851a143e9ec704d078576f3e0fd1ad437c6d8e1c4"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs",
+          "sha256": "ea17715d814cca2d23a1eebb6a5f5ee8e00d14e8ad80c5d76de0752dee550ae1"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/test-results.json",
+          "sha256": "bfa4d3186ae90d93c92fa3e23d89247e438e9136742bc8f340b7680af0c9e51f"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~Workflow.Terminar --logger 'trx;LogFileName=scrum428-workflow.trx' --results-directory .tmp/scrum428-test-results",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-05",
-        "status": "pending",
-        "explanation": "Design and atomic tasks defined; implementation evidence and executed test results required before approval."
+        "status": "passed",
+        "explanation": "Header, meta.RequestId y log coinciden; logs incluyen etapa/operación/código/metaStatus/duración/usuario Workflow pertinente. HTTP500 usa Error y funcionales Warning. No se registra clave de idempotencia; replay admite otra correlación sin duplicar.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+          "sha256": "eda8319f6556d0ba2942f708813937ea4b888881aeb664fe07dccc8d70d77b9d"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs",
+          "sha256": "ea17715d814cca2d23a1eebb6a5f5ee8e00d14e8ad80c5d76de0752dee550ae1"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/test-results.json",
+          "sha256": "bfa4d3186ae90d93c92fa3e23d89247e438e9136742bc8f340b7680af0c9e51f"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~Workflow.Terminar --logger 'trx;LogFileName=scrum428-workflow.trx' --results-directory .tmp/scrum428-test-results",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-06",
-        "status": "pending",
-        "explanation": "Design and atomic tasks defined; implementation evidence and executed test results required before approval."
+        "status": "passed",
+        "explanation": "11 escenarios ejecutados contra API Production con login real y MySQL propio; los diagnósticos se observan en JSON HTTP y se correlacionan con log, sin depender de Development.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationErrors.cs",
+          "sha256": "81d50b1133f5c727ef32e6aaabc644e4fa555a6dd1b3903443677ca6f779e118"
+        },
+        "test": {
+          "path": "Tools/e2e-agent/test/scrum428WorkflowTerminationErrors.live.e2e.test.js",
+          "sha256": "db2bbb57332992943c9005f368ff18aa2b19cdb04140b239955460986b1c80d8"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/live-workflow.json",
+          "sha256": "77a52c5e8b60843e731fe27295c22b3e17a0b38b98c7aa96db1ee180705034b3"
+        },
+        "testCommand": "RUN_SCRUM428_LIVE_E2E=1 node --test Tools/e2e-agent/test/scrum428WorkflowTerminationErrors.live.e2e.test.js (PowerShell env; NODE_PATH and SCRUM428_CONFIG_CORE point to existing local infrastructure)",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-07",
-        "status": "pending",
-        "explanation": "Design and atomic tasks defined; implementation evidence and executed test results required before approval."
+        "status": "passed",
+        "explanation": "Se ejecutan funciones reales del helper React con errores HTTP capturados: conserva primer UserMessage/Code/RequestId. Axios no añade reintentos automáticos observados. No se localizó consumidor POST específico ni se afirma prueba de navegador. Correcciones HTTP explícitas en 06/09.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationErrors.cs",
+          "sha256": "81d50b1133f5c727ef32e6aaabc644e4fa555a6dd1b3903443677ca6f779e118"
+        },
+        "test": {
+          "path": "Tools/e2e-agent/test/scrum428WorkflowErrorCompatibility.test.js",
+          "sha256": "02c2dbce59b02f610ae1a861368f5a1213346faaf28dfe77858a9283fffa3c8f"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/react-compatibility.txt",
+          "sha256": "6427cedb8e3e9ee3717ff90cdc6a0368cbf309640002dca49be348d95ee48c1d"
+        },
+        "testCommand": "SCRUM428_REACT_ROOT=D:/imagenesda/React/DocuArchiCore.react node --test Tools/e2e-agent/test/scrum428WorkflowErrorCompatibility.test.js (PowerShell env)",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-08",
-        "status": "pending",
-        "explanation": "Design and atomic tasks defined; implementation evidence and executed test results required before approval."
+        "status": "passed",
+        "explanation": "463 pruebas focales aprobadas +6 MySQL reales aprobadas; 11 escenarios E2E Production y compatibilidad React. Dos SQL Server reales no ejecutadas; sesiones controladas cubren UoW de ambos proveedores. Token gestionado de fixture real no recorre GET política.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+          "sha256": "b35df0e2e91ba9efc2dc49c851a143e9ec704d078576f3e0fd1ad437c6d8e1c4"
+        },
+        "test": {
+          "path": "Tools/e2e-agent/test/scrum428WorkflowTerminationErrors.live.e2e.test.js",
+          "sha256": "db2bbb57332992943c9005f368ff18aa2b19cdb04140b239955460986b1c80d8"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/live-workflow.json",
+          "sha256": "77a52c5e8b60843e731fe27295c22b3e17a0b38b98c7aa96db1ee180705034b3"
+        },
+        "testCommand": "RUN_SCRUM428_LIVE_E2E=1 node --test Tools/e2e-agent/test/scrum428WorkflowTerminationErrors.live.e2e.test.js (PowerShell env; NODE_PATH and SCRUM428_CONFIG_CORE point to existing local infrastructure)",
+        "testOutcome": "passed"
       }
     ]
   }
