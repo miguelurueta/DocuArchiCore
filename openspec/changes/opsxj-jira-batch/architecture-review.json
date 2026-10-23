@@ -1,0 +1,51 @@
+﻿{
+    "change":  "opsxj-jira-batch",
+    "reviewedAt":  "2026-10-23",
+    "status":  "local_validation_passed",
+    "reviewedCommit":  null,
+    "apiErrorReview":  {
+                           "reason":  "CLI tooling consumes Jira Cloud. No ASP.NET/React application API, public HTTP contract or AppResponses error handling is created or changed; ERR-01 to ERR-08 runtime evidence is not applicable.",
+                           "scope":  "not_applicable"
+                       },
+    "evidence":  [
+                     {
+                         "sha256":  "60828f7b1f0a383342c78fad82c7ff54744bdf39d590fee6c8c6848bdfbc05b0",
+                         "path":  "Tools/jira-open/opsxj.ps1"
+                     },
+                     {
+                         "sha256":  "d35d50b23562e52b26c711a6c9defef3953ab7def849d099b5da243565088712",
+                         "path":  "Tools/jira-open/jira-batch.ps1"
+                     },
+                     {
+                         "sha256":  "cf072f737cc365a61d7bb8e2d72d83df8784b524f281623f770f54a1e8d20950",
+                         "path":  "Tools/jira-open/jira-batch-core.cjs"
+                     },
+                     {
+                         "sha256":  "5d07c77d15410b9a807847ad29c71deb2973ffcc245c8ad07683f92936d94af0",
+                         "path":  "Tools/jira-open/jira-batch-repository.cjs"
+                     },
+                     {
+                         "sha256":  "75ca09e2f848b81c75684d67dafd484c0f9c36c3af628065988743b39747375d",
+                         "path":  "Tools/jira-open/jira-batch-cli.cjs"
+                     },
+                     {
+                         "sha256":  "f8761dcacf2e7363d46a67352f36b8cfeb261fecfe06b097c6f7b9a48ba5bd59",
+                         "path":  "Tools/jira-open/test-jira-batch.cjs"
+                     },
+                     {
+                         "sha256":  "a97a0a974e8db8dc3dacceb802996cc1aae695d78ed64f1846ccd941e6702ab8",
+                         "path":  "Tools/jira-open/package.json"
+                     },
+                     {
+                         "sha256":  "e1d8557649915628ebdfbad4d590c417141c5de407f861b0ab06b0d767844e85",
+                         "path":  "openspec/changes/opsxj-jira-batch/verification.md"
+                     }
+                 ],
+    "limitations":  [
+                        "Live adoption/update verified for SCRUM-456 only; no live batch creation tested",
+                        "Single workspace publisher; no distributed lock",
+                        "No verified Jira compare-and-swap for description PUT",
+                        "Review covers current working files, not a published commit"
+                    ],
+    "livePlanEvidence":  "openspec/changes/opsxj-jira-batch/live-plan-verification.md"
+}

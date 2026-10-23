@@ -1,5 +1,11 @@
 $ErrorActionPreference = "Stop"
 
+Write-Output 'RUN test-jira-batch.cjs'
+& node --test (Join-Path $PSScriptRoot 'test-jira-batch.cjs')
+if ($LASTEXITCODE -ne 0) {
+    throw 'OPSXJ test failed: test-jira-batch.cjs'
+}
+
 $tests = @(
     "test-opsxj-pr-composition-strategy.ps1",
     "test-opsxj-multirepo-dependency-flow.ps1",
