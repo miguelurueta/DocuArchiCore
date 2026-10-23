@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-428`) to decide exact
 | MiApp.DTOs | yes | traceability_only | reuse AppResponses AppMeta Metadata and AppError without contract type changes | n/a | n/a | n/a | tracked |
 | MiApp.Services | yes | implementation_required | typed cause propagation, existing error factory and correlated logs | pending | n/a | pending | todo |
 | MiApp.Repository | yes | implementation_required | preserve read/write database causes and secondary rollback evidence without SQL or DDL changes | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | internal diagnostic and server-only request correlation | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/133 | pending | in_review |
 
 ## Operating Rule
 
@@ -45,6 +45,6 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | DocuArchi.Api | development_dependency | merged_base | https://github.com/miguelurueta/DocuArchi.Api.git | 25fb1258ef3355e1433a7bf73b927cb5c36ef521 | n/a | merged | MERGED_BASELINE |
-| MiApp.Models | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Models.git | 9c59b042c9f1045fb0ae2f83cb76769c790ed9ec | n/a | merged | MERGED_BASELINE |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/133 | pending | in_review |
 | MiApp.Repository | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Repository.git | a24c1dfa99239f59d5100b501cfe3ae189fa7ebd | n/a | merged | MERGED_BASELINE |
 | MiApp.Services | development_dependency | merged_base | https://github.com/miguelurueta/MiApp.Services.git | 2b2cfe2cbb9b3f79b31f994b40b9dce63c7e08ae | n/a | merged | MERGED_BASELINE |
