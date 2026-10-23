@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "74c4557384b1e37a0de5dae5abed007c363e3792",
+    "source": {
+      "selection": "approved_integration_branch",
+      "branch": "scrum-428-terminar-tarea-workflow-corregir-pprop-e"
+    },
+    "snapshotKind": "functional_commit"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "2dadf192cf24ddcf8388cf11ebbb5b8ecf21b33f",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-428-terminar-tarea-workflow-corregir-pprop-e"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "441c0741f57bc83124a964c37c664148fa1baf24",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "034b7e6f290d44a0bbceb146cb8cefdbae5f7662",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-428-terminar-tarea-workflow-corregir-pprop-e"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "45406d6643e74647ad822ee74b839865ab89d7fd",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-428-terminar-tarea-workflow-corregir-pprop-e"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "45cf48388ead8b15d7815cdcdd66b86e0fc68ba0",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-428-terminar-tarea-workflow-corregir-pprop-e"
+      }
+    }
+  ]
+}
