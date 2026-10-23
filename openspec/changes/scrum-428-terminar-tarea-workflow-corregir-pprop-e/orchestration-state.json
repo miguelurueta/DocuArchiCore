@@ -202,7 +202,7 @@
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "primary failure and secondary rollback evidence in existing UoWs",
+                      "reason":  "preserve read/write database causes and secondary rollback evidence without SQL or DDL changes",
                       "dependsOn":  [
                                         "MiApp.Models"
                                     ],

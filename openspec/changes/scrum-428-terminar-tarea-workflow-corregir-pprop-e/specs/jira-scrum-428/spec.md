@@ -116,3 +116,33 @@ La implementación MUST aplicar OPSXJ_BACKEND_RULES, el estándar de arquitectur
 #### Scenario: Revisión previa a publicar
 - **WHEN** se solicita publicar implementación
 - **THEN** architecture-review.json declara existing_api_errors y exactamente ocho requisitos con código/prueba/resultado, hashes y comandos realmente ejecutados; el manifest fija los SHAs reales revisados y las tareas pendientes no se marcan aprobadas por validación textual
+
+### Requirement: RQ-12 Descripción obligatoria y causa de consulta o registro preservada
+Cada fallo del comando y sus dependencias de lectura/escritura MUST conservar la causa disponible y una descripción segura no vacía. MUST distinguir operación fallida de consulta exitosa sin datos, sin ocultar fallos bajo null/false/listas vacías. MUST reutilizar QueryResult.Cause interno sin publicarlo.
+
+#### Scenario: Consulta fallida con causa disponible
+- **WHEN** el motor devuelve Success=false con Cause o información tipada de error, sin lanzar una excepción al consumidor
+- **THEN** Repository, resolver, preparación, servicio y HTTP conservan operación/causa hasta un diagnóstico seguro y descrito; no se presenta como consulta exitosa vacía, tarea inexistente o regla incumplida
+
+#### Scenario: Escritura fallida y datos sensibles
+- **WHEN** falla cierre, inserción de estado, auditoría, actualización de Radicación o completado de idempotencia
+- **THEN** se conserva internamente la causa disponible y la operación exacta, con Code/UserMessage/TechnicalDetail descritos y sin publicar SQL, rutas, nombres físicos, valores ni excepción cruda
+
+#### Scenario: Vacío exitoso duplicado intencional y concurrencia
+- **WHEN** la consulta tiene éxito sin filas, la reserva devuelve DuplicateKey reconocido o una escritura condicional afecta cero filas
+- **THEN** se conservan respectivamente las reglas de ausencia, resolución de idempotencia o concurrencia; no se confunden con fallos técnicos distintos ni se absorben otros errores de registro
+
+#### Scenario: Fallo inesperado sin causa precisa
+- **WHEN** no hay información tipada adicional disponible
+- **THEN** se describe de forma controlada la operación que no pudo completarse y la limitación del diagnóstico; UserMessage y TechnicalDetail no quedan vacíos ni contienen sólo el código
+
+### Requirement: RQ-13 Catálogo documental completo y consistente
+La documentación propia MUST incluir todos los Code públicos emitidos por el comando, descripciones, HTTP, significado, acción y origen; MUST distinguir códigos técnicos propuestos de implementados y mantener su relación con operaciones de consulta/registro.
+
+#### Scenario: Código emitido sin descripción o sin documentación
+- **WHEN** la prueba de cobertura revisa códigos públicos/técnicos emitidos y detalles documentales
+- **THEN** falla si un código no tiene descripción funcional/técnica según su rol o carece de entrada documental; no se declara cubierto por una fila genérica de error desconocido
+
+#### Scenario: Cambio revisado y evidenciado
+- **WHEN** se termina la implementación
+- **THEN** 05-Contratos-Api.md contiene catálogo y matriz de consulta/registro, ejemplos capturados y límites, diferenciando rechazo previo, rollback y alarma posterior al commit

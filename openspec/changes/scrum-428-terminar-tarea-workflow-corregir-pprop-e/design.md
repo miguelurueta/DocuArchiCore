@@ -97,6 +97,28 @@ Antes de editar revisar AGENTS raíz/anidados de cada área. Cada handoff incluy
 
 Models → Repository → Services → API → Core, con adiciones/defaults compatibles y PRs sólo donde haya diff. Reconstrucción final fija SHAs reales; baselines explorados no equivalen a implementación. Si no se puede mantener compilación/contrato entre pasos, revisar estrategia antes de publicar. No usar revisión o manifest de planificación como prueba de código definitivo.
 
+### D-11 — Ningún fallo sin descripción ni pérdida de causa de persistencia (RQ-12)
+
+Todos los resultados fallidos de este comando y sus dependencias de consulta/registro deben tener Code estable y descripción funcional no vacía; el diagnóstico debe describir la operación fallida y la causa tipada conocida de forma segura. TechnicalDetail no puede ser null, vacío, un código repetido ni solamente «Error». Si el proveedor no entrega causa, explicar esa limitación y la operación fallida sin inventar una causa específica. message conserva su significado actual; no se usa para volcar excepciones. Algunos textos del catálogo vigente contienen caracteres deteriorados: restaurar legibilidad, conservando significado/Code/HTTP y verificando comparaciones literales del consumidor antes de cambiar message.
+
+Reutilizar `QueryResult<T>.Cause` (internal, ya presente en Repository), ErrorKind/ErrorCode y ValidationErrors cuando existan. `DapperCrudEngine.GetAllAsync` y SetFailure transaccional ya preservan Cause. No ampliar su visibilidad pública, serializarla o reemplazar el motor para acceder a ella. Los adaptadores de Repository deben capturar ese contexto en una excepción/resultado interno tipado que conserve la causa; Services publica sólo su proyección controlada. No copiar result.Message/ErrorMessage crudos al log o respuesta.
+
+Auditar todos los accesos efectivamente alcanzados por el POST: preparación/tarea, identidad/permisos compartidos, conectores, actividad/final, grupos/usuarios, destino virtual/gestionado, Radicación, idempotencia, estado, auditoría y consultas de notificación. `WorkflowPreviewRepositories` se incluye sólo en funciones compartidas invocadas por este comando; no rediseñar el endpoint GET preview. `TransitionConnectorResolver` actualmente captura Exception y devuelve UnexpectedFailure sin contexto: esa frontera también debe preservar diagnóstico. Los helpers de conversión que devuelven 0 se revisan como datos inválidos tipados, no se confunden automáticamente con fallo SQL.
+
+Escrituras: DapperCrudWorkflowTransitionStores (estado, cierre, Radicación, enlace de respuesta, auditoría, reserva/completado de idempotencia); lectores directos MySQL/SQL Server deben envolver excepciones por tipo y operación sin ocultarlas. Al usar funciones compartidas, probar también sus consumidores anteriores. Sin SQL/DDL nuevo ni migración global del engine.
+
+Distinguir tres resultados: consulta exitosa sin filas, incumplimiento funcional y operación de base de datos fallida. Success=false nunca se convierte en [], null, false o «no encontrado» como si la consulta hubiera sido exitosa. Cero filas después de Success=true mantiene las reglas existentes. Reserva duplicada de idempotencia es una excepción funcional intencional: sólo DuplicateKey en la reserva permite retornar null para releer/resolver la intención; otros fallos no se absorben. AffectedRows=0 bajo escritura condicional conserva concurrencia; multiplicidad inválida se describe como incumplimiento del contrato de persistencia sin fingir error del proveedor.
+
+Mantener los Code/HTTP públicos anteriores para errores técnicos ajenos a la reclasificación documental; enriquecer su diagnóstico, sin transformarlos en ausencia de datos o incumplimiento del usuario. Clasificar proveedor por tipo/Number/SQLState disponibles: duplicidad, restricción relacional, objeto/columna inexistente, permisos, timeout/bloqueo o conexión, según corresponda y sin nombres físicos/SQL/valores. Conservar el contexto original interno para diagnóstico; no deducir por textos. Un fallback controlado sólo es válido si no existe causa más precisa disponible. Los TechnicalCode y operaciones específicos de lectura/escritura propuestos en 05-Contratos-Api.md amplían la lista de D-03 y tienen prioridad sobre el fallback genérico de persistencia.
+
+Pruebas deben inducir resultados fallidos SIN excepción del motor y excepciones de lectura/escritura, hasta HTTP/logs. Confirmar que Cause disponible no desaparece en wrapper, resolver, servicio o fábrica, y que no se expone cruda. Lo mismo aplica a fallos posteriores al commit: mantener éxito con alarma de notificación y describir la alarma, sin afirmar que falló la escritura confirmada.
+
+### D-12 — Catálogo documentado y verificable (RQ-13)
+
+Crear ahora `Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/05-Contratos-Api.md` con catálogo público extraído del código vigente y diagnóstico técnico propuesto, claramente separados. Cada Code público debe tener significado, HTTP, descripción funcional, acción recomendada y origen; cada TechnicalCode debe describir causa/operación y su relación con el error principal. Añadir escenarios de registro/consulta, concurrencia, idempotencia, datos vacíos, rollback y alarma post-commit.
+
+La implementación debe actualizar el catálogo con las salidas realmente capturadas y pruebas de consistencia: todos los códigos emitidos del comando y detalles/advertencias documentales cuentan con descripción no vacía y entrada documentada; no basta añadir un código genérico para aprobar cobertura. Mantener fuente runtime única en el catálogo/fábrica existentes, sin generar un segundo catálogo ejecutable desde Markdown. Nuevos valores técnicos quedan propuestos hasta implementarlos. El catálogo distingue 401 del middleware (sin cambiar su contrato aquí) de errores AppResponses propiedad del comando y de alarmas de éxito.
+
 ## Risks / Trade-offs
 
 - Configuración precede incumplimiento en causas mixtas; código desconocido bloquea sin falsa precisión.
@@ -120,7 +142,7 @@ PR Plan:
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
 | 1 | MiApp.Models | bridge | repo_build | none | adiciones internas compatibles |
-| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | principal/secundario y cancelación por proveedor |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | causa de lecturas/escrituras y rollback secundario por proveedor |
 | 3 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.Repository | causa tipada, diagnóstico y regresión |
 | 4 | DocuArchi.Api | consumer | repo_build | MiApp.Services | HTTP Production, correlación y DI |
 | 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | pruebas reales, compatibilidad, docs y revisión ERR-01..08 |

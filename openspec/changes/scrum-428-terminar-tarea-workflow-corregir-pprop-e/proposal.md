@@ -9,6 +9,8 @@ SCRUM-428 corrige la pérdida de causa en `POST /api/workflow/tareas/{idTarea}/t
 - Añadir diagnóstico controlado en meta.Metadata y detalles funcionales permitidos después del error principal.
 - Reutilizar el contexto HTTP de correlación, sin cambiar idempotencia ni fingerprint.
 - Distinguir fallos secundarios de rollback conservando el error principal.
+- Exigir descripción no vacía en todo fallo; preservar Cause de consultas/escrituras y distinguir fallo SQL de consulta exitosa sin filas, sin publicar textos crudos del proveedor.
+- Mantener un catálogo documental de Code/HTTP, significados, causas técnicas y acciones, con cobertura contra los códigos emitidos.
 - Extender suites y runners existentes, con HTTP Production, persistencia real, fixtures propios y evidencia verificable.
 - Documentar en una carpeta propia de SCRUM-428 enlazando la arquitectura previa.
 
@@ -25,7 +27,7 @@ SCRUM-428 corrige la pérdida de causa en `POST /api/workflow/tareas/{idTarea}/t
 | Repo | Cambio previsto |
 |---|---|
 | MiApp.Models | Correlación aditiva del comando y diagnóstico interno, sin modelo de tabla. |
-| MiApp.Repository | Evidencia secundaria de rollback MySQL/SQL Server, sin SQL/DDL nuevo. |
+| MiApp.Repository | Preservar causa de consultas/escrituras y rollback secundario MySQL/SQL Server, sin SQL/DDL nuevo. |
 | MiApp.Services | Evaluación/preparación/resultados, fábrica de errores existente y logs. |
 | DocuArchi.Api | Contexto HTTP, mapping server-only y DI modular del mismo endpoint. |
 | DocuArchiCore | Pruebas, Tools/e2e-agent, documentación y OpenSpec. |

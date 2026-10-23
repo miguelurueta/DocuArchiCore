@@ -83,13 +83,25 @@ Aplicabilidad: `existing_api_errors`, ERR-01..ERR-08 completos. En cada satélit
 | Repo | D/RQ primarios | Resultado revisable |
 |---|---|---|
 | Models | D-03/04, RQ-03/05 | Tipos internos aditivos y consumidores compilables. |
-| Repository | D-05, RQ-06 | Causa principal y secundaria por proveedor sin cambio de SQL. |
-| Services | D-01..06, RQ-01..06 | Propagación, catálogo/fábrica, logs y cancelación. |
+| Repository | D-05/11, RQ-06/12 | Causa de consultas/escrituras y secundario de rollback sin cambio de SQL. |
+| Services | D-01..06/11/12, RQ-01..06/12/13 | Propagación, descripciones, catálogo/fábrica, logs y cancelación. |
 | API | D-04/07/08, RQ-05/07/08 | Contexto HTTP, mapping y host Production del mismo endpoint. |
-| Core | D-07..10, RQ-07..11 | Suites, E2E, contrato consumidor, docs propias e integración. |
+| Core | D-07..12, RQ-07..13 | Suites, E2E, catálogo documental, contrato consumidor, docs propias e integración. |
 
 Dependencias nativas del PR Plan se resuelven como baselines main de desarrollo; nunca como implementación SCRUM-428 ya terminada. Antes de publicar actualizar SHAs definitivos y evidencia; no reutilizar una revisión arquitectónica aprobada de otro SCRUM.
 
+## Ampliación solicitada: ningún error sin descripción
+
+La auditoría de consultas/registros confirma que `QueryResult.Cause` ya existe y se carga en GetAllAsync y SetFailure transaccional del motor. El defecto está en varios adaptadores que descartan Cause, envuelven sólo Message o arrojan una excepción genérica. TransitionConnectorResolver también pierde contexto en su catch. Evidencia con hashes: `evidence/database-error-audit.json`.
+
+Esto amplía la corrección de Repository más allá del rollback: auditar consultas de tarea/identidad/conectores/actividad/destino/Radicación/idempotencia y registros de estado/cierre/auditoría/enlaces/idempotencia. Incluir notificación sin alterar su naturaleza posterior al commit. Mantener las funciones compartidas de consulta sin migrar GET preview ni modificar el motor global.
+
+No equiparar consulta fallida con éxito sin filas. El caso DuplicateKey de reserva idempotente y las actualizaciones condicionales de cero filas tienen semántica propia y no deben romperse. Conservar la causa original interna no autoriza publicar Message/ErrorMessage crudos. Los errores técnicos conocidos deben describirse por operación y causa tipada, sin datos sensibles; el fallback sólo corresponde a causa realmente desconocida.
+
+Se creó el catálogo técnico propio `Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/05-Contratos-Api.md`: 20 códigos públicos/HTTP/MetaStatus extraídos del catálogo runtime, descripciones legibles y acciones; 25 códigos técnicos propuestos separados del código ya implementado. Se detectaron caracteres deteriorados en descripciones runtime; restaurar su legibilidad queda pendiente, con verificación de consumidores antes de cambiar literales de message.
+
+Tareas nuevas: 4.4..4.14 y 9.6. Son 59 tareas en total (2 de exploración completas, 57 pendientes), trazadas a D-01..12 y RQ-01..13. Código de producto sigue sin cambios y pruebas funcionales no ejecutadas.
+
 ## Criterio de salida del refinamiento
 
-Diseño D-01..10 y requisitos RQ-01..11 trazados a tareas atómicas; impacto real por repo y orden explícito; ubicación de documentación técnica propia; pruebas reales y limitaciones definidas. Validación OpenSpec estricta y auditoría de cobertura se registran en `evidence/refinement-validation.json`. Esa validación acredita los artefactos, no la corrección del error.
+Diseño D-01..12 y requisitos RQ-01..13 trazados a tareas atómicas; impacto real por repo y orden explícito; catálogo/documentación técnica propia; pruebas reales y limitaciones definidas. Validación OpenSpec estricta, consistencia documental de códigos y auditoría de cobertura se registran en `evidence/refinement-validation.json`. Esa validación acredita los artefactos, no la corrección del error.

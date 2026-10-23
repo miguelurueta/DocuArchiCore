@@ -18,7 +18,7 @@ Use this template at the start of each Jira ticket (`SCRUM-428`) to decide exact
 | DocuArchiCore.Web | no | no_code_change | outside implementation scope | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | reuse AppResponses AppMeta Metadata and AppError without contract type changes | n/a | n/a | n/a | tracked |
 | MiApp.Services | yes | implementation_required | typed cause propagation, existing error factory and correlated logs | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | primary failure and secondary rollback evidence in existing UoWs | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | preserve read/write database causes and secondary rollback evidence without SQL or DDL changes | pending | n/a | pending | todo |
 | MiApp.Models | yes | implementation_required | internal diagnostic and server-only request correlation | pending | n/a | pending | todo |
 
 ## Operating Rule

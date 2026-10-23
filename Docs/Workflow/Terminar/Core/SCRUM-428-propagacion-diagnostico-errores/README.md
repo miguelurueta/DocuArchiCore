@@ -17,6 +17,8 @@ Documentación previa del componente, cuya evidencia histórica se conserva:
 - [SCRUM-419: tokenVersion](../SCRUM-419-corregir-contrato-token-version/)
 - [SCRUM-421: resolución](../SCRUM-421-unificar-resolucion-ruta-flujo/)
 
-La implementación completará aquí 01-Resumen, 02-Modelo-De-Requerimientos, 03-Cambios-Tecnicos, 04-Funciones, 05-Contratos-Api, 06-Documento-Tecnico-Frontend, 07-Pruebas, 08-Observabilidad, 09-Riesgos-Y-Compatibilidad, Diagramas y evidencias propias. El catálogo explicará el significado de cada Code y distinguirá ejemplos propuestos de respuestas HTTP realmente capturadas.
+Ya está disponible el [catálogo de errores y contratos](05-Contratos-Api.md): 20 códigos públicos observados y diagnóstico técnico propuesto para consultas, registros y rollback. Cada entrada incluye descripción y orientación de resolución. Ningún fallo debe quedar sin descripción ni ocultarse como consulta exitosa sin datos.
+
+La implementación completará aquí 01-Resumen, 02-Modelo-De-Requerimientos, 03-Cambios-Tecnicos, 04-Funciones, 06-Documento-Tecnico-Frontend, 07-Pruebas, 08-Observabilidad, 09-Riesgos-Y-Compatibilidad, Diagramas y evidencias propias, y actualizará 05-Contratos-Api con resultados capturados. El catálogo distingue valores propuestos de comportamiento realmente implementado.
 
 Límites conocidos: no se encontraron lectores documentales concretos registrados ni un consumidor React de ese POST en el checkout revisado. Las pruebas con lectores controlados y los E2E API/MySQL reales se registrarán por separado. No se modifica React, preview, DDL ni el cierre directo SCRUM-422.

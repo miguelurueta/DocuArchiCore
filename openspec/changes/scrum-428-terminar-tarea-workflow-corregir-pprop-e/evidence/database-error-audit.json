@@ -1,0 +1,104 @@
+{
+  "issueKey": "SCRUM-428",
+  "capturedAtUtc": "2026-10-23T16:15:39.307607+00:00",
+  "kind": "read_only_db_cause_and_documentation_audit_not_runtime_acceptance",
+  "publicCodesObserved": 20,
+  "technicalCodesProposed": 25,
+  "engineAlreadyPreservesInternalCause": true,
+  "productCodeChanged": false,
+  "sources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "16d28b2c724ed674ba128ba3fd7871a6b41df6a05952e9f6fb8030acc19a7338"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+      "sha256": "ce8c14d6d5cd9f78afbf513598452bab808b1ebe14d5d8390d10dd2efc00795f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/TransitionConnectorRepository.cs",
+      "sha256": "7cd62453a2b028736a8a77cf4cbe2ae1218865f939096fa50a29513876c458f8"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowTerminationPreparationTaskRepository.cs",
+      "sha256": "b19b9648deeb32915a414646f88c0b26c41661cdc6d1df991a15a4b575dc7fd6"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowActivityMetadataRepository.cs",
+      "sha256": "2ad352a56986301308deb2bb6dbba20115f161edc9484e33a632566f18ea10fa"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowSuccessorDestinationRepository.cs",
+      "sha256": "a56c2c0379ff9cf9a54c4b77294b4973889a86eee0916d5b5d2e995c5f2d9613"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowVirtualDestinationRepository.cs",
+      "sha256": "a09361e584f4ac5efca1b8fba5d670fb51144a5db1e53d094b8d3073182624ab"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs",
+      "sha256": "4dca72e9297e8ae7903d362fc61e110e1c4a7ac70d294e2b761eb329ec47a7da"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionPreparationRepository.cs",
+      "sha256": "c13a8093dd718329839db4e8bc7923276fd08f9d7294f7099e12c39c2194e35f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowIdempotencyRepository.cs",
+      "sha256": "952adce6f295e4953d44d5c69e7afe3b3a1872f2e764167bc0186f48961f979f"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+      "sha256": "8baae5af8509a7648a1a8b473f6a60f554506dfb9e9e50441b60a27b7672dbb1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+      "sha256": "e01c68c9541a09e0a9645cb33e18cb71f8d55616d3713a6eb638899e5cd5c5a8"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowTaskNotificationContextRepository.cs",
+      "sha256": "e0c695fc49d2150275ddc7a746134df831e2b5f6e8f8c9305d289808fae3ff9b"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowTaskNotificationRecipientRepository.cs",
+      "sha256": "0d0b91307c93dac7d18061b4973688080d636442351df26e7d8e2c057a2616de"
+    }
+  ],
+  "findings": [
+    {
+      "id": "DB-01",
+      "path": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "meaning": "GetAllAsync and transactional SetFailure preserve Cause internally; no new public Cause property needed."
+    },
+    {
+      "id": "DB-02",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+      "meaning": "Several failed transactional results are replaced by generic exceptions without original Cause."
+    },
+    {
+      "id": "DB-03",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/TransitionConnectorRepository.cs",
+      "meaning": "Query helper discards original result context when throwing a generic exception."
+    },
+    {
+      "id": "DB-04",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowVirtualDestinationRepository.cs",
+      "meaning": "Virtual destination helper embeds physical table and result.Message; must not forward raw to HTTP/logs."
+    },
+    {
+      "id": "DB-05",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs",
+      "meaning": "Managed destination helper wraps Message rather than original Cause."
+    },
+    {
+      "id": "DB-06",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+      "meaning": "Connector resolver catches Exception and returns UnexpectedFailure without diagnostic context."
+    },
+    {
+      "id": "DB-07",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+      "meaning": "DuplicateKey during reservation intentionally returns null; preserve its typed idempotency resolution."
+    }
+  ]
+}
