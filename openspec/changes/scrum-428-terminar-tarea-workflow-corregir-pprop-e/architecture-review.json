@@ -5,10 +5,10 @@
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
   "status": "passed",
-  "phase": "implementation",
-  "reviewedAtUtc": "2026-10-23T20:06:46.074700+00:00",
+  "phase": "integration_verified",
+  "reviewedAtUtc": "2026-10-23T20:54:43.738225+00:00",
   "reviewedBy": "Codex",
-  "commitSha": "f6282189bdb6928653100bd0736bd46ae147940e",
+  "commitSha": "594e0db337aea3dbccf71d59fd8f6fddfd7fcbbc",
   "satelliteHeads": {
     "MiApp.Models": "034b7e6f290d44a0bbceb146cb8cefdbae5f7662",
     "MiApp.Repository": "45406d6643e74647ad822ee74b839865ab89d7fd",
@@ -23,12 +23,12 @@
   "findings": [],
   "assessment": {
     "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/architecture-assessment.json",
-    "sha256": "ce362d5ec228cbd22c8f2dec1716371712f062ded43ae6625fb25521f48ee037"
+    "sha256": "d149914b00c81dc07378d148b251a87ecd1dbdae0481175d2fa06bd3c4178c92"
   },
   "limitations": [
     "SQL Server integration container tests not executed; both-provider sessions tested.",
     "No browser, deployment, or production documentary reader implementation.",
-    "Final integration reconstruction and native publication are separate mandatory tasks, still pending."
+    "Native manifest reconstruction restored and built the seven pinned repositories in Release; API host validation is explicitly deferred by that profile and covered separately by Production E2E."
   ],
   "apiErrorReview": {
     "scope": "existing_api_errors",
@@ -187,5 +187,13 @@
         "testOutcome": "passed"
       }
     ]
+  },
+  "integrationEvidence": {
+    "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/final-reconstruction.json",
+    "sha256": "e55ec849970ef93be74d27447c92523232a88e9746dee6d4ece82c835f140a11"
+  },
+  "mergedSatellitesEvidence": {
+    "path": "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/evidencias/merged-satellites.json",
+    "sha256": "75edd0c3347367d4c9cc60b9250ade76ba82589594b9e3e96bf3373dd8a424be"
   }
 }
