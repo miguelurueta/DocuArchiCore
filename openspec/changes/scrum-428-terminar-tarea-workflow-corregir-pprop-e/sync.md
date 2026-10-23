@@ -12,8 +12,8 @@ Use this template at the start of each Jira ticket (`SCRUM-428`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | existing HTTP correlation context, mapping and modular DI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/249 | pending | ci_pending |
-| DocuArchiCore | yes | implementation_required | coordinator, tests, real E2E and own technical documentation | done | https://github.com/miguelurueta/DocuArchiCore/pull/730 | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | existing HTTP correlation context, mapping and modular DI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/249 | pending | merged |
+| DocuArchiCore | yes | implementation_required | coordinator, tests, real E2E and own technical documentation | done | https://github.com/miguelurueta/DocuArchiCore/pull/730 | pending | ci_pending |
 | DocuArchiCore.Abstractions | no | no_code_change | outside implementation scope | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | outside implementation scope | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | reuse AppResponses AppMeta Metadata and AppError without contract type changes | n/a | n/a | n/a | tracked |
