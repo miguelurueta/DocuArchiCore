@@ -1,200 +1,176 @@
--- Estructura propuesta para contexto relacionado del solicitante.
--- Motor objetivo: MySQL/MariaDB.
--- Prefijo obligatorio: ra_context_solicitante_.
--- Estado: propuesta arquitectonica, validar nombres/tipos contra convenciones reales antes de ejecutar.
---
--- Reglas generales:
--- - No guardar documento de identidad completo, correo completo o direccion completa si solo se requieren para matching.
--- - Preferir hashes para identificadores personales usados como llave de coincidencia.
--- - No guardar historia clinica, medicamentos, secretos, tokens, passwords, connection strings, bytes, paths fisicos ni URLs temporales.
--- - Los antecedentes del solicitante no prueban automaticamente los hechos del caso actual.
--- - Regla funcional: misma persona != mismos hechos.
+-- PROPUESTA 2026-10-22; NO migracion ejecutada.
+-- Instalacion nueva con capacidades MySQL 5.1/InnoDB: validar motor real.
+-- CREATE IF NOT EXISTS no modifica tablas existentes; prompt 02 exige
+-- migracion aditiva/backfill/lectores/rollback para datos o hashes legacy.
+-- UTC proporcionado por aplicacion. JSON serializado LONGTEXT y validado.
+-- IDs publicos opacos; scope_key/case_key/namespace_key son claves internas.
+-- No secretos, cedulas, correo/direccion crudos ni OCR copiado.
+-- Mantener prefijo ra_context_solicitante_.
+-- HMAC de matching es dato sensible, no anonimizado; nunca loguearlo.
 
 CREATE TABLE IF NOT EXISTS ra_context_solicitante_index (
     id BIGINT NOT NULL AUTO_INCREMENT,
-    solicitante_key VARCHAR(300) NOT NULL,
-    documento_identidad_hash CHAR(64) NULL,
-    tipo_documento VARCHAR(30) NULL,
-    nombre_normalizado VARCHAR(500) NULL,
-    nombre_hash CHAR(64) NULL,
-    correo_hash CHAR(64) NULL,
-    direccion_hash CHAR(64) NULL,
-    id_tercero BIGINT NULL,
-    id_remitente BIGINT NULL,
-    id_destinatario BIGINT NULL,
-    match_source VARCHAR(60) NULL,
-    sensitivity_level VARCHAR(30) NULL,
-    metadata_json JSON NULL,
-    source_hash CHAR(64) NULL,
-    source_updated_at DATETIME NULL,
+    scope_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    subject_key VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    identity_status VARCHAR(30) NOT NULL DEFAULT 'unresolved',
+    inventory_complete TINYINT NOT NULL DEFAULT 0,
+    metadata_json LONGTEXT NULL,
     indexed_at DATETIME NULL,
-    context_version INT NOT NULL DEFAULT 1,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    source_updated_at DATETIME NULL,
+    revision BIGINT NOT NULL DEFAULT 1,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
     PRIMARY KEY (id),
-    UNIQUE KEY ux_ra_ctx_solicitante_key (solicitante_key),
-    KEY ix_ra_ctx_solicitante_doc_hash (documento_identidad_hash),
-    KEY ix_ra_ctx_solicitante_nombre_hash (nombre_hash),
-    KEY ix_ra_ctx_solicitante_correo_hash (correo_hash),
-    KEY ix_ra_ctx_solicitante_direccion_hash (direccion_hash),
-    KEY ix_ra_ctx_solicitante_tercero (id_tercero),
-    KEY ix_ra_ctx_solicitante_remitente (id_remitente),
-    KEY ix_ra_ctx_solicitante_destinatario (id_destinatario),
-    KEY ix_ra_ctx_solicitante_indexed_at (indexed_at),
-    KEY ix_ra_ctx_solicitante_src_updated (source_updated_at)
-);
+    UNIQUE KEY ux_solicitante_scope_subject (scope_key, subject_key),
+    KEY ix_solicitante_scope_status (scope_key, identity_status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- solicitante_key debe ser estable y no nullable.
--- Ejemplos:
---   solicitante:doc:{tipoDocumento}:{sha256(documentoNormalizado)}
---   solicitante:tercero:{idTercero}
---   solicitante:remitente:{idRemitente}
---   solicitante:correo:{sha256(correoNormalizado)}
--- No usar nombre libre como unica llave fuerte.
+-- subject_key opaca estable, asignada por aplicacion, independiente de HMAC.
+-- No concluir identidad confirmada por la mera existencia de esta fila.
+-- metadata_json solo lista permitida, sin PII cruda ni tokens/secretos.
+
+CREATE TABLE IF NOT EXISTS ra_context_solicitante_identity (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    solicitante_index_id BIGINT NOT NULL,
+    scope_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    identity_kind VARCHAR(40) NOT NULL,
+    identity_namespace VARCHAR(300) NOT NULL,
+    namespace_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    normalizer_version VARCHAR(40) NOT NULL,
+    key_version VARCHAR(40) NOT NULL,
+    identity_token CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    source_record_ref VARCHAR(500) NOT NULL,
+    verification_status VARCHAR(30) NOT NULL DEFAULT 'candidate',
+    active TINYINT NOT NULL DEFAULT 1,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY ux_solicitante_identity_observation
+        (solicitante_index_id, identity_kind, namespace_key,
+         normalizer_version, key_version, identity_token),
+    KEY ix_solicitante_identity_lookup
+        (scope_key, namespace_key, normalizer_version, key_version, identity_token),
+    CONSTRAINT fk_solicitante_identity_subject FOREIGN KEY (solicitante_index_id)
+        REFERENCES ra_context_solicitante_index (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Namespace incluye tipo/origen/rol o emisor segun contrato y ambito HMAC.
+-- namespace_key digest de namespace canonico; verificar original ante colision.
+-- identity_token HMAC-SHA-256 de entrada canonica con tipo/namespace/ambito.
+-- Fuente record_ref controlada, sin cedula/correo embebidos.
+-- Lookup NO es unico entre sujetos: duplicado puede indicar conflicto.
+-- Validar scope del padre en transaccion. Nunca fusionar por violacion SQL.
+-- Rotar tokens desde fuente autorizada; no transformar hash legacy a HMAC
+-- sin recuperar identificador autorizado. Secretos fuera de DB.
 
 CREATE TABLE IF NOT EXISTS ra_context_solicitante_case_link (
     id BIGINT NOT NULL AUTO_INCREMENT,
     solicitante_index_id BIGINT NOT NULL,
-    case_key VARCHAR(300) NOT NULL,
+    scope_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    case_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    case_ref VARCHAR(500) NOT NULL,
+    source_origin VARCHAR(160) NOT NULL,
+    source_link_ref VARCHAR(500) NOT NULL,
+    participant_role VARCHAR(60) NOT NULL,
     radicado VARCHAR(120) NULL,
     id_tarea_wf BIGINT NULL,
     id_solicitud BIGINT NULL,
     id_respuesta_radicado BIGINT NULL,
     tramite_documento VARCHAR(150) NULL,
-    asunto VARCHAR(500) NULL,
     case_status VARCHAR(60) NULL,
     fecha_caso DATETIME NULL,
     fecha_respuesta DATETIME NULL,
     relationship_reason VARCHAR(80) NOT NULL,
     confidence VARCHAR(20) NOT NULL,
-    confidence_score DECIMAL(5,2) NULL,
+    matching_version VARCHAR(40) NOT NULL,
+    link_status VARCHAR(30) NOT NULL DEFAULT 'candidate',
+    source_revision VARCHAR(160) NULL,
     summary_text MEDIUMTEXT NULL,
-    warnings_json JSON NULL,
-    sources_json JSON NULL,
-    source_hash CHAR(64) NULL,
-    source_updated_at DATETIME NULL,
+    summary_source_ref VARCHAR(500) NULL,
+    sources_json LONGTEXT NULL,
+    warnings_json LONGTEXT NULL,
+    metadata_json LONGTEXT NULL,
     indexed_at DATETIME NULL,
-    context_version INT NOT NULL DEFAULT 1,
-    metadata_json JSON NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    source_updated_at DATETIME NULL,
+    revision BIGINT NOT NULL DEFAULT 1,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
     PRIMARY KEY (id),
-    UNIQUE KEY ux_ra_ctx_solicitante_case_key (case_key),
-    KEY ix_ra_ctx_solicitante_case_index (solicitante_index_id),
-    KEY ix_ra_ctx_solicitante_case_radicado (radicado),
-    KEY ix_ra_ctx_solicitante_case_tarea (id_tarea_wf),
-    KEY ix_ra_ctx_solicitante_case_solicitud (id_solicitud),
-    KEY ix_ra_ctx_solicitante_case_respuesta (id_respuesta_radicado),
-    KEY ix_ra_ctx_solicitante_case_tramite (tramite_documento),
-    KEY ix_ra_ctx_solicitante_case_reason (relationship_reason),
-    KEY ix_ra_ctx_solicitante_case_confidence (confidence),
-    KEY ix_ra_ctx_solicitante_case_fecha (fecha_caso),
-    KEY ix_ra_ctx_solicitante_case_indexed_at (indexed_at),
-    CONSTRAINT fk_ra_ctx_solicitante_case_index
-        FOREIGN KEY (solicitante_index_id)
+    UNIQUE KEY ux_solicitante_case_association (solicitante_index_id, case_key),
+    KEY ix_solicitante_case_scope (scope_key, case_key),
+    KEY ix_solicitante_case_radicado (scope_key, radicado),
+    KEY ix_solicitante_case_tarea (scope_key, id_tarea_wf),
+    KEY ix_solicitante_case_solicitud (scope_key, id_solicitud),
+    KEY ix_solicitante_case_respuesta (scope_key, id_respuesta_radicado),
+    KEY ix_solicitante_case_status (scope_key, link_status, confidence),
+    CONSTRAINT fk_solicitante_case_subject FOREIGN KEY (solicitante_index_id)
         REFERENCES ra_context_solicitante_index (id)
-        ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- case_key debe ser deterministico por relacion solicitante-caso.
--- Ejemplos:
---   solicitante-case:{solicitanteKey}:radicado:{radicado}
---   solicitante-case:{solicitanteKey}:solicitud:{idSolicitud}
---   solicitante-case:{solicitanteKey}:respuesta:{idRespuestaRadicado}
---
--- relationship_reason esperado:
---   documento_identidad_exact_match
---   id_tercero_exact_match
---   id_remitente_exact_match
---   correo_exact_match
---   nombre_correo_match
---   nombre_direccion_match
---   nombre_similarity_candidate
---   radicado_linked_by_workflow
---   expediente_linked
---   manual_link
---
--- confidence esperado: alta, media, baja.
--- Coincidencias por nombre similar sin identificador fuerte deben tratarse como candidatas debiles.
+-- case_key deriva del caso canonico resuelto dentro del ambito, NO de persona.
+-- Varias personas por caso permitidas. Consolidar solicitud/tarea/respuesta.
+-- Un mismo sujeto con varios roles tiene una asociacion: participant_role
+-- puede expresar multiple; sources_json enumera roles y vinculos comprobados,
+-- sin sobrescribir una relacion previa. Verificar identidad de caso original.
+-- No inferir idSolicitud desde idRespuesta. No inventar fecha de emision.
+-- sources_json schema acotado: referencias metadata con revision o documentos
+-- con stableSourceId/sourceVersion/extractionRef/fragmentId; NO texto OCR.
+-- summary_text nullable requiere summary_source_ref y productor autorizado;
+-- no generarlo por este componente. Sanitizar/minimizar su contenido.
+-- Repositorio valida scope del padre y protege cambios con revision.
 
 CREATE TABLE IF NOT EXISTS ra_context_solicitante_event (
     id BIGINT NOT NULL AUTO_INCREMENT,
+    scope_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    event_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    solicitante_index_id BIGINT NULL,
+    case_link_id BIGINT NULL,
     event_type VARCHAR(80) NOT NULL,
     event_status VARCHAR(30) NOT NULL DEFAULT 'pending',
-    solicitante_index_id BIGINT NULL,
-    solicitante_key VARCHAR(300) NULL,
-    case_link_id BIGINT NULL,
-    case_key VARCHAR(300) NULL,
-    radicado VARCHAR(120) NULL,
-    id_tarea_wf BIGINT NULL,
-    id_solicitud BIGINT NULL,
-    id_respuesta_radicado BIGINT NULL,
-    relationship_reason VARCHAR(80) NULL,
-    confidence VARCHAR(20) NULL,
-    payload_json JSON NULL,
+    payload_json LONGTEXT NULL,
     error_code VARCHAR(80) NULL,
     error_message VARCHAR(1000) NULL,
     retry_count INT NOT NULL DEFAULT 0,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    next_attempt_at DATETIME NULL,
+    lease_owner VARCHAR(120) NULL,
+    lease_until DATETIME NULL,
+    created_at DATETIME NOT NULL,
     processed_at DATETIME NULL,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL,
     PRIMARY KEY (id),
-    KEY ix_ra_ctx_solicitante_event_status (event_status),
-    KEY ix_ra_ctx_solicitante_event_type (event_type),
-    KEY ix_ra_ctx_solicitante_event_index (solicitante_index_id),
-    KEY ix_ra_ctx_solicitante_event_case (case_link_id),
-    KEY ix_ra_ctx_solicitante_event_key (solicitante_key),
-    KEY ix_ra_ctx_solicitante_event_case_key (case_key),
-    KEY ix_ra_ctx_solicitante_event_radicado (radicado),
-    KEY ix_ra_ctx_solicitante_event_tarea (id_tarea_wf),
-    KEY ix_ra_ctx_solicitante_event_solicitud (id_solicitud),
-    KEY ix_ra_ctx_solicitante_event_respuesta (id_respuesta_radicado),
-    KEY ix_ra_ctx_solicitante_event_created_at (created_at),
-    KEY ix_ra_ctx_solicitante_event_processed_at (processed_at),
-    CONSTRAINT fk_ra_ctx_solicitante_event_index
-        FOREIGN KEY (solicitante_index_id)
-        REFERENCES ra_context_solicitante_index (id)
-        ON DELETE SET NULL,
-    CONSTRAINT fk_ra_ctx_solicitante_event_case
-        FOREIGN KEY (case_link_id)
-        REFERENCES ra_context_solicitante_case_link (id)
-        ON DELETE SET NULL
-);
+    UNIQUE KEY ux_solicitante_event_dedupe (scope_key, event_key),
+    KEY ix_solicitante_event_dispatch (scope_key, event_status, next_attempt_at),
+    KEY ix_solicitante_event_subject (solicitante_index_id),
+    KEY ix_solicitante_event_case (case_link_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- payload_json debe guardar resumen operativo minimizado.
--- No guardar datos personales completos, documentos completos, fragmentos extensos,
--- paths fisicos, bytes, URLs temporales ni secretos.
+-- event_key incluye evento upstream + asociacion/operacion; no solo upstream.
+-- Validar scope de referencias. Sin cascada para no perder auditoria.
+-- Payload controlado de refs y revisiones, sin PII/HMAC/secretos/texto documental.
+-- Retencion de auditoria se define explicitamente, no indefinida por defecto.
 
 CREATE TABLE IF NOT EXISTS ra_context_solicitante_checkpoint (
     id BIGINT NOT NULL AUTO_INCREMENT,
-    process_name VARCHAR(120) NOT NULL,
+    scope_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    partition_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    process_name VARCHAR(80) NOT NULL,
     checkpoint_type VARCHAR(40) NOT NULL,
-    last_solicitante_key VARCHAR(300) NULL,
-    last_case_key VARCHAR(300) NULL,
-    last_radicado VARCHAR(120) NULL,
-    last_id_tarea_wf BIGINT NULL,
-    last_id_solicitud BIGINT NULL,
-    last_id_respuesta_radicado BIGINT NULL,
-    last_source_updated_at DATETIME NULL,
-    last_event_id BIGINT NULL,
+    source_origin VARCHAR(160) NOT NULL,
+    cursor_json LONGTEXT NULL,
+    last_processed_at DATETIME NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'active',
-    metadata_json JSON NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    revision BIGINT NOT NULL DEFAULT 1,
+    metadata_json LONGTEXT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
     PRIMARY KEY (id),
-    UNIQUE KEY ux_ra_ctx_solicitante_checkpoint_process (process_name, checkpoint_type),
-    KEY ix_ra_ctx_solicitante_checkpoint_status (status),
-    KEY ix_ra_ctx_solicitante_checkpoint_solicitante (last_solicitante_key),
-    KEY ix_ra_ctx_solicitante_checkpoint_case (last_case_key),
-    KEY ix_ra_ctx_solicitante_checkpoint_radicado (last_radicado),
-    KEY ix_ra_ctx_solicitante_checkpoint_tarea (last_id_tarea_wf),
-    KEY ix_ra_ctx_solicitante_checkpoint_solicitud (last_id_solicitud),
-    KEY ix_ra_ctx_solicitante_checkpoint_respuesta (last_id_respuesta_radicado),
-    KEY ix_ra_ctx_solicitante_checkpoint_updated (last_source_updated_at)
-);
+    UNIQUE KEY ux_solicitante_checkpoint_partition
+        (scope_key, partition_key, process_name, checkpoint_type),
+    KEY ix_solicitante_checkpoint_status (scope_key, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- Recomendacion de gobierno:
--- - Definir sal/pepper de hashing fuera de base de datos y fuera de estos scripts.
--- - Definir politica de retencion para summary_text y metadata_json.
--- - Validar permisos antes de retornar antecedentes en la API.
--- - Incluir siempre warnings cuando confidence sea baja o relationship_reason sea nombre_similarity_candidate.
+-- Particion incluye origen/plantilla/tipo donde corresponda, no usuario final.
+-- Cursor determinista se confirma despues del lote; revision evita sobrescritura.
+-- Probar crash/retry/concurrencia en motor real; no suponer SKIP LOCKED.
+-- Las tablas no implementan ACL: permisos actuales antes de servir cualquier
+-- caso, documento, snippet, conteo o estadistica; existencia no es autorizacion.

@@ -57,9 +57,12 @@ Las rutas siguientes son relativas a `Docs/Architecture/GestionRespuesta/`. Los 
 | Contrato común y resolución de fuentes | `Respuestas/AgentContext/Integracion-AgentContext-Respuestas-IA.md` | Lineamiento; trasladar obligaciones completas a instrucciones ejecutables de los prompts afectados. |
 | Validación del borrador contra fuentes | `Respuestas/AgentContext/AgenteRedactorRespuesta/Prompts/05-validacion-borrador-contra-fuentes-agente-redactor-respuesta.md` | Tiene prompt; depende del resolver de fuentes. |
 | Pérdida de causa y sanitización histórica | `Respuestas/AgentContext/ContextoHistorico/Prompts/06-api-contexto-historico-tool-calling.md` | Incluir explícitamente defectos detectados y obligaciones ERR-01–ERR-08; instrucciones generales actuales no bastan. |
-| Orden consolidado | `AgenteContext/Implementacio/Orden-Implementacion-Agente-Redactor-Respuesta.md` | Secuencia de veinte pasos. |
+| Orden consolidado | [Orden-Implementacion-Agente-Redactor-Respuesta.md](../../AgenteContext/Implementacio/Orden-Implementacion-Agente-Redactor-Respuesta.md) | Secuencia de veinte pasos. Ubicado en `GestionRespuesta/AgenteContext/Implementacio/`, fuera de `Respuestas/AgentContext/`. |
+| Orden de administracion backend y React | [Orden-Implementacion-Administracion-Contexto-Historico.md](../../AgenteContext/Implementacio/Orden-Implementacion-Administracion-Contexto-Historico.md) | Guia separada con los dieciseis prompts backend y nueve React, enlaces individuales, dependencias y criterios de cierre. |
 
 Los pendientes funcionales principales tienen prompts. No es necesario recrear la serie; sí reforzar los contratos transversales, la resolución de fuentes y los errores antes de ejecutarla.
+
+La cobertura anterior corresponde a los componentes inventariados. Los prompts administrativos cubren contexto historico, no acreditan administracion de solicitud, solicitante ni ejecuciones del agente. Los nueve prompts React tampoco cubren la pantalla de generacion, revision y aprobacion del borrador. Si esas experiencias forman parte de la entrega, requieren alcance y prompts especificos.
 
 ## Ajustes del inventario y evidencia histórica
 

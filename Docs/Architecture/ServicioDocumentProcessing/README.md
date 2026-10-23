@@ -1,5 +1,9 @@
 # Servicio Document Processing
 
+## Integración OCR con almacenamiento y solicitud
+
+Nueva secuencia propuesta: [política por gabinete, procesamiento asíncrono, consulta y contexto de solicitud](IntegracionAlmacenamientoContextoSolicitud/README.md). Amplía lo existente; no declara la integración implementada. Incluye reconciliación, identidad versionada y pruebas por SCRUM.
+
 ## Proposito
 
 Definir la arquitectura aprobada para una API unica de consumo de procesamiento documental. Esta API debe integrar internamente OCR y Office Extraction sin exponer al cliente la responsabilidad de decidir que motor invocar.

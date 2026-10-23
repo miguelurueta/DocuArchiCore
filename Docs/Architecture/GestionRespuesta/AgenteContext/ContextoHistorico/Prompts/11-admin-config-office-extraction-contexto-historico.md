@@ -1,5 +1,13 @@
 # Prompt 11 - Administracion de configuracion Office Extraction de Contexto Historico
 
+## Integración obligatoria con núcleo OCR — 2026-10-23
+
+Leer y aplicar [contrato común de administración](../Contrato-Administracion-Historica-Nucleo-OCR.md) antes de implementar. Forma parte de este prompt y debe acompañar cualquier traspaso o publicación en Jira.
+
+Reutilizar OfficeConfigurationResolver y perfiles/motores compartidos; solo lectura. No editar configuración Office desde histórico ni crear segundo catálogo. Separar resultado Office de OCR y usar lector común de resultados; no exigir FK exclusiva a OCR.
+
+Cerrar esta entrega con pruebas de su frontera y documentación por SCRUM; distinguir contrato propuesto, código implementado y comportamiento probado. No cambiar APIs/consumidores ajenos ni certificar integración por una revisión textual.
+
 ## ROL ESPERADO
 
 Actua como arquitecto senior backend, especializado en extraccion documental Office, conversion headless, configuracion administrable y trazabilidad operacional.
@@ -10,7 +18,7 @@ Contexto Historico procesa documentos Office mediante extraccion directa o conve
 
 ## OBJETIVO
 
-Implementar APIs administrativas para consultar y, si se aprueba, administrar configuracion Office Extraction usada por Contexto Historico.
+Implementar APIs administrativas para consultar configuracion Office Extraction usada por Contexto Historico.
 
 ## ENDPOINTS PROPUESTOS
 
@@ -25,14 +33,7 @@ GET /api/GestionCorrespondencia/respuestas/contexto-historico/admin/configuracio
 GET /api/GestionCorrespondencia/respuestas/contexto-historico/admin/configuracion/office/fallback
 ```
 
-Mutacion condicionada:
-
-```text
-POST /api/GestionCorrespondencia/respuestas/contexto-historico/admin/configuracion/office/perfiles
-PUT /api/GestionCorrespondencia/respuestas/contexto-historico/admin/configuracion/office/perfiles/{profileKey}
-POST /api/GestionCorrespondencia/respuestas/contexto-historico/admin/configuracion/office/perfiles/{profileKey}/activar
-POST /api/GestionCorrespondencia/respuestas/contexto-historico/admin/configuracion/office/perfiles/{profileKey}/desactivar
-```
+Mutaciones fuera de alcance; no crear endpoints de edición/activación de perfiles.
 
 ## CAMPOS ADMINISTRATIVOS OFFICE
 
@@ -84,14 +85,13 @@ Crear:
 - `RespuestaHistoricalOfficeEngineDto`;
 - `RespuestaHistoricalOfficeEffectiveConfigDto`;
 - `RespuestaHistoricalOfficeConfigValidationDto`;
-- `RespuestaHistoricalOfficeConfigMutationRequestDto` si aplica.
 
 ## CRITERIOS DE ACEPTACION
 
 - Consulta de configuracion efectiva indica perfil, engine, origen y fallback.
 - Rutas sensibles aparecen enmascaradas.
-- Mutacion requiere `reason`, version y auditoria.
-- No se permite activar perfil que apunte a engine inexistente.
+- La entrega es solo lectura; futuras mutaciones requieren alcance separado y pruebas de impacto compartido.
+- Se diagnostica perfil que apunte a engine inexistente sin modificarlo.
 - No se modifica `web.config` desde API.
 - Se documenta claramente que conversion legacy implica riesgo operacional.
 
@@ -152,3 +152,31 @@ Reportar archivos modificados, contratos API, documentacion tecnica, pruebas eje
 - Controller sin SQL, no acceso directo a repositories desde controller y delegar a service/use case.
 - API critica debe usar `ErrorCatalog`, `ErrorDescriptor`, `ErrorResponseFactory`, Tests y `Sanitizacion`.
 - Repository debe usar `DapperCrudEngine` + `QueryOptions`.
+
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: API nueva.
+Alcance: Implementar las APIs administrativas nuevas descritas en este prompt y verificar sus productores internos.
+
+Aplicar ERR-01 a ERR-08 de `Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md` durante diseno, implementacion y pruebas. Incluir esta ruta en el traspaso a cada repo hermano: AGENTS del coordinador no se hereda alli. Reutilizar ErrorCatalog, ErrorDescriptor, ErrorResponseFactory y Sanitizacion existentes; no crear otro mecanismo por defecto ni ordenar migracion general de APIs.
+
+ERR-01/02: Se debe publicar en la respuesta HTTP diagnostico sanitizado con etapa (Stage), operacion (Operation), codigo tecnico (TechnicalCode) y detalle (TechnicalDetail) disponibles, preferentemente en meta.Metadata. Separar errors[].Code estable y errors[].UserMessage funcional, conservar message y meta.RequestId. No inventar informacion desconocida.
+
+ERR-03: Preservar la causa y cadena interna entre repositorio, servicio y frontera HTTP, incluso un resultado fallido (Success=false). Conservar la causa principal y distinguir fallos secundarios de compensacion o rollback. No descartar upstreamErrors sin extraer la causa segura disponible.
+
+ERR-04: Exigir sanitizacion antes de truncar. No exponer ex.Message crudo, ex.ToString(), SQL, secretos, rutas absolutas, stack traces ni datos personales/documentales. Preferir descripciones controladas cuando no se pueda garantizar la limpieza del proveedor.
+
+ERR-05: Correlacionar respuesta y logs por RequestId; registrar stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando resuelto y pertinente. No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible.
+
+ERR-06: Mantener diagnostico seguro disponible en Production, visible en Network sin depender de stdout ni Development. Console requiere comportamiento frontend y no se promete automaticamente.
+
+ERR-07: Inspeccionar consumidores, serializadores y resolucion de HTTP status; conservar significado de message, codigos y estados existentes. Exigir evidencia y pruebas de compatibilidad. Si existe diagnostico equivalente, documentar contrato alternativo y evidencia de equivalencia sin migrarlo. Para API nueva registrar el contrato inicial y la compatibilidad de infraestructura compartida; justificar cualquier requisito no aplicable conforme a la norma.
+
+ERR-08: Ejecutar pruebas de contrato, sanitizacion, propagacion de causa, compatibilidad y correlacion observable. Una aprobacion textual no demuestra cumplimiento runtime ni resuelve el incidente original.
+
+Inspeccionar codigo y ejecutar pruebas de respuesta HTTP serializada: causa conocida/desconocida, resultado fallido sin excepcion, fallo secundario de compensacion cuando exista, secretos/rutas/datos personales, sanitizacion antes del truncado y configuracion Production. Registrar por requisito en architecture-review.json.apiErrorReview explicacion, referencias y hashes de codigo/prueba/resultado, comando ejecutado y resultado, con commits revisados. No declarar passed sin ejecutar y examinar las aserciones. En entregas internas de persistencia/configuracion, probar la propagacion interna y vincular la verificacion HTTP a la entrega de API dependiente; no inventar un controller para aprobar esta fase ni declarar cierre HTTP anticipado.
+
+
+## Exploración E2E de esta entrega
+
+Antes de implementar realizar inventario local E2E en Tools/e2e-agent/ y pruebas existentes de los repos afectados; registrar evidencia, cobertura, entorno y decisión de reutilizar/extender/crear. Ejecutar pruebas pertinentes al alcance, documentar bloqueos reales y no sustituir integración por regex o mocks. Para tareas internas/documentales declarar apiErrorReview.scope justificado sin atribuir verificación HTTP no ejecutada.

@@ -1,781 +1,176 @@
-# Prompt 12 - Operacion de extraccion documental y E2E full pipeline del contexto historico
+# Prompt 12 - Adaptacion asincrona de extraccion historica y fuentes resolubles
 
 ## ROL ESPERADO
 
-Actua como arquitecto senior .NET/C# especializado en APIs administrativas internas, workers batch, procesamiento documental, observabilidad operacional, seguridad de archivos y pruebas E2E reales para componentes usados por agentes de IA.
+Actua como arquitecto senior ASP.NET Core especializado en procesamiento documental, workers durables, compatibilidad HTTP y evidencia para agentes. Completa las brechas de la operacion existente; no reconstruyas SCRUM-293 ni crees otro motor OCR.
 
-Debes cerrar la brecha entre la indexacion documental ya existente y la disponibilidad real de fragmentos consumibles por el agente. No redisenes el componente completo: implementa la pieza operativa que toma documentos historicos pendientes, ejecuta extraccion documental controlada y deja evidencia verificable en BD.
+## CONTEXTO Y EVIDENCIA VERIFICADA
 
-## CONTEXTO
+Leer [el contraste de codigo y base](../Exploracion-Compatibilidad-API-Historica-20261022.md), [prompt 06 de consulta](06-api-contexto-historico-tool-calling.md), [contrato transversal](../../Integracion-AgentContext-Respuestas-IA.md) y [contrato del nucleo compartido](../../../../../ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/00-contrato-comun.md).
 
-El contexto historico de respuestas ya tiene piezas implementadas o documentadas:
+La exploracion local encontro endpoint extraer-documentos, servicio administrativo, adaptador DocumentProcessing y persistencia de fragmentos implementados. El controller espera RunAsync/RunBatchAsync y el adaptador espera hasta 120 segundos por documento. Esto no cumple OCR obligatorio en segundo plano sin espera HTTP.
 
-- Persistencia/read model en tablas `ra_context_history_*`.
-- Backfill/reindex/reconciliacion administrativa bajo `contexto-historico/indexacion/*`.
-- Servicio interno `IRespuestaHistoricalDocumentExtractionService` para extraer texto, fragmentar y persistir estados.
-- Pruebas unitarias del extractor.
-- E2E live de indexacion que ya deja documentos en `ra_context_history_document_index` con `extraction_status = pending`.
+La ruta DocumentProcessing persiste fragments_json como objetos con fragmentId/sequence/text; la consulta intenta List<string> y ante error devuelve lista vacia. La consulta SELECT de DA observo nueve filas no vacias con prefijo de array de objetos y cero con prefijo de array de strings. No afirmar incidente HTTP desplegado: falta ejecutar la prueba integrada. Otra diferencia observada fue cuatro IDs persistidos distintos de la formula :fragment:1 usada en consulta.
 
-La brecha actual es operativa:
+Existen version, content_hash, metadatos y tabla de fragmentos, pero no acreditan recuperacion de versiones anteriores. La persistencia revisada actualiza el indice antes de insertar todos los fragmentos; hay rutas de borrado de fragmentos anteriores y duplicados marcados skipped_duplicate sin referencia canonica en esa operacion. Revalidar checkout, DI y commits antes de implementar; los conteos exploratorios no son criterios de aceptacion.
 
-```text
-ra_context_history_document_index.pending
-  -> no hay endpoint/job operativo que invoque extraccion documental
-  -> no se llenan ra_context_history_document_fragment
-  -> fragment_count queda NULL/0
-  -> el agente no recibe fragmentos historicos reales
-```
+## OBJETIVO Y ALCANCE
 
-El caso real usado para validacion es `ID_RESPUESTA_RADICADO = 615`, donde la indexacion detecta:
+Adaptar las operaciones existentes de extraccion, estado y reintento para registrar trabajo durable y ejecutarlo en segundo plano, reutilizando DocumentProcessing/OCR/Office. Completar el vinculo entre resultado compartido, persistencia historica y fuentes versionadas consumibles por la API del paso 13.
 
-- documentos principales por `IMP03GESTIONTMP.IDREGISTRORESP = 615`;
-- documentos relacionados por `CORRESPO.ENLASE = RADICADO`;
-- anexos de respuesta existentes;
-- filas pendientes en `ra_context_history_document_index`.
+Este es el paso 14 de la guia. Acordar primero con pasos 1 y 13 el mapping SourceRef, formatos legacy, version y resolver. El paso 13 corrige lectura/contrato publico; esta entrega completa produccion, persistencia y resolucion exacta. Entregar una matriz de responsabilidades y pruebas compartidas; no implementar dos resolvers ni cerrar cada paso con mocks del otro.
 
-La extraccion documental debe operar sobre `stable_source_id`, no sobre paths fisicos ni URLs.
+El paquete OCR/almacenamiento define identidad, politica y resultados comunes. Inventariar sus fases implementadas, pendientes y commits; no asumirlo desplegado. Reutilizar esas capacidades cuando existan. Si faltan, declarar la dependencia y su evidencia de cierre, sin introducir otra cola, extractor o esquema comun paralelo.
 
-## OBJETIVO
+Fuera de alcance: nuevos motores OCR, embeddings, IA externa, redaccion/envio, migracion global de permisos o APIs y backfill automatico de todo el archivo al habilitar OCR. La preparacion de documentos antiguos requiere seleccion administrativa explicita y acotada.
 
-Implementar una operacion administrativa interna, invocable por API o worker, que ejecute la extraccion documental para documentos historicos pendientes y permita correr una E2E real de todas las fases:
+## ESTRUCTURA AFECTADA Y REUTILIZACION
 
-1. backfill/reindex de una respuesta;
-2. descubrimiento documental;
-3. extraccion de documentos pendientes;
-4. fragmentacion;
-5. persistencia de fragmentos;
-6. consulta de contexto para el agente con trazabilidad por `stableSourceId` y `fragmentId`;
-7. evidencia SQL y logs sin exponer contenido sensible.
+Rutas canonicas: `DocuArchi.Api/Controllers/<Dominio>/<Componente>/`, `MiApp.DTOs/DTOs/<Dominio>/<Componente>/`, `MiApp.Models/Models/<Dominio>/<Componente>/`, `MiApp.Services/Service/<Dominio>/<Componente>/` y `MiApp.Repository/Repositorio/<Dominio>/<Componente>/`. Dominio GestionCorrespondencia, componente GestionRespuesta/AgentContext; respetar namespaces reales existentes.
 
-La implementacion debe reutilizar `IRespuestaHistoricalDocumentExtractionService`; no debe duplicar logica de extraccion en controllers ni repositorios.
+Inspeccionar desde el coordinador:
 
-## FUERA DE ALCANCE
+- `../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextIndexacionController.cs`.
+- `../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/IRespuestaHistoricalDocumentExtractionAdminService.cs` (contiene implementacion).
+- `../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/IRespuestaHistoricalDocumentExtractionService.cs`.
+- Dentro de esa carpeta: `DocumentProcessing/Adapters/RespuestaHistoricalDocumentProcessingAdapter.cs`, `DocumentProcessing/Requests/RespuestaHistoricalDocumentProcessingRequestFactory.cs` y `DocumentProcessing/Persistence/IRespuestaHistoricalDocumentProcessingPersistenceService.cs`.
+- `../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextPersistenceRepository.cs` y repositorios de operacion/lectura existentes.
+- `../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingServices.cs`, lectores de resultados y workers OCR/Office.
 
-- No implementar OCR.
-- No implementar embeddings ni busqueda vectorial.
-- No cambiar el contrato publico de consulta del agente salvo que exista defecto bloqueante.
-- No cambiar el diseno base de tablas, salvo que falte un indice o campo estrictamente necesario y se documente SQL.
-- No redisenar permisos globales.
-- No exponer paths fisicos, bytes, URLs temporales ni texto documental completo en respuestas administrativas.
-- No convertir esta API administrativa en tool del agente redactor.
+Conservar [ApiController], [Authorize], AppResponses<T> y Swagger/OpenAPI. No SQL ni acceso directo a repositorios en controller; delegar a service/use case. Reutilizar IDapperCrudEngine, DapperCrudEngine y QueryOptions con consultas parametrizadas; no introducir Entity Framework.
 
-## RESTRICCIONES CRITICAS
+DI: usar `DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs` y solo `builder.Services.Add<Modulo>(builder.Configuration)` en Program.cs. Reutilizar AddRespuestaHistoricalContext y extensiones DocumentProcessing existentes; no duplicar registros.
 
-- `[Authorize]` obligatorio en toda API administrativa nueva.
-- Permiso tecnico obligatorio: `gcor.ctxhist.index.operar`.
-- Compatibilidad local/E2E: solo en pruebas controladas puede aceptarse el claim legacy `ctx-hist-index-admin` si el flujo actual del repo aun lo usa, pero la implementacion productiva debe quedar alineada con `gcor.ctxhist.index.operar`.
-- Validar `defaulalias`/alias operativo y usuario autenticado.
-- `force=true` exige `reason`.
-- No hacer procesamiento masivo sin limites.
-- No ejecutar scans completos sin rango, limite o lista explicita.
-- No procesar documentos sin `stable_source_id`.
-- No loguear contenido documental, texto extraido completo, bytes, paths fisicos, URLs, tokens, passwords, connection strings ni SQL sensible.
-- No SQL en controllers.
-- No acceso directo a repositorios desde controllers.
-- No Entity Framework.
-- No bloquear la API online de consulta del agente.
-- La API administrativa debe ejecutar sincronico solo lotes pequenos y acotados.
-- Si existe infraestructura de worker/cola en el repo, los lotes grandes deben encolarse y retornar `accepted`.
-- Si no existe infraestructura de worker/cola, los lotes que superen el limite sincronico deben rechazarse con error funcional claro; no implementar una cola nueva salvo autorizacion explicita.
-- El limite sincronico debe estar documentado y validado en request.
-- Los errores por documento no deben detener el lote completo.
-- Si `dryRun=true`, no persistir estados, fragmentos, eventos ni operaciones.
-- Debe ser idempotente: si un documento esta `ready` y `force=false`, debe omitirse como `skipped`.
-- Si un documento fisico aparece como `anexo` y `principal` con el mismo `gabinete + id_documento`, aplicar deduplicacion funcional obligatoria dentro del lote:
-  - no extraer dos veces el mismo archivo fisico;
-  - procesar una sola lectura/extraccion por `gabinete + id_documento`;
-  - actualizar o reflejar estado para todos los `stable_source_id` asociados;
-  - si no se comparte resultado por limitacion tecnica, marcar los duplicados como `skipped_duplicate` o `skipped` con warning auditable;
-  - no generar fragmentos duplicados que contaminen el contexto del agente.
-- Despues de una ejecucion real (`dryRun=false`), ningun documento seleccionado debe permanecer en `extraction_status = pending`; debe terminar en `ready`, `pending_ocr`, `unsupported`, `failed`, `skipped` o `skipped_duplicate`.
+## CONTRATO ADMINISTRATIVO Y COMPATIBILIDAD
 
-## ESTRUCTURA AFECTADA
-
-Respetar rutas canonicas enterprise:
-
-- `DocuArchi.Api/Controllers/<Dominio>/<Componente>/`
-- `MiApp.DTOs/DTOs/<Dominio>/<Componente>/`
-- `MiApp.Models/Models/<Dominio>/<Componente>/`
-- `MiApp.Services/Service/<Dominio>/<Componente>/`
-- `MiApp.Repository/Repositorio/<Dominio>/<Componente>/`
-- `DocuArchiCore/Tools/e2e-agent/`
-- `DocuArchiCore/Docs/<Dominio>/<Componente>/AgentContext/ContextoHistorico/`
-- `DocuArchiCore/Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/`
-
-Para este cambio:
-
-- `<Dominio>`: `GestionCorrespondencia`
-- `<Componente>`: `GestionRespuesta/AgentContext`
-
-## RUTA ESPERADA DE LOS NUEVOS SERVICIOS
-
-Si ya existen rutas equivalentes en el repo, extenderlas manteniendo nombres y patrones locales. Si no existen, crear:
+Inventariar DTOs, serializador, consumidores React y herramientas E2E antes de modificar:
 
 ```text
-MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/
-  IRespuestaHistoricalDocumentExtractionAdminService.cs
-  RespuestaHistoricalDocumentExtractionAdminService.cs
-```
-
-Responsabilidad:
-
-- Validar request operativo.
-- Resolver documentos pendientes por criterios administrativos.
-- Construir `RespuestaHistoricalDocumentExtractionOptions`.
-- Invocar `IRespuestaHistoricalDocumentExtractionService`.
-- Consolidar conteos y respuesta administrativa sanitizada.
-- Registrar operacion/eventos si el patron existente lo requiere.
-
-No mover ni duplicar el extractor existente:
-
-```text
-MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/IRespuestaHistoricalDocumentExtractionService.cs
-```
-
-## REPOSITORIOS
-
-Reutilizar repositorios existentes cuando sea posible:
-
-```text
-MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/
-  IRespuestaHistoricalDocumentIndexRepository
-  IRespuestaHistoricalContextEventRepository
-  IRespuestaHistoricalIndexOperationRepository
-```
-
-Si hace falta busqueda de documentos pendientes, agregar metodos focales en el repositorio documental, sin SQL en services:
-
-- `SearchPendingExtractionAsync(...)`
-- `SearchByIdRespuestaRadicadoAsync(...)` si ya existe, reutilizarlo.
-- `GetByStableSourceIdAsync(...)` si ya existe, reutilizarlo.
-
-Reglas repository:
-
-- Usar `IDapperCrudEngine`, `DapperCrudEngine` y `QueryOptions`.
-- Consultas parametrizadas.
-- No Entity Framework.
-- No concatenar filtros inseguros.
-- No retornar paths fisicos ni texto completo desde repositorio operativo.
-
-## DTOs Y MODELOS ESPERADOS
-
-Crear o extender DTOs bajo:
-
-```text
-MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/
-```
-
-DTO request sugerido:
-
-```csharp
-public sealed class RespuestaHistoricalDocumentExtractionRunRequestDto
-{
-    public long? IdRespuestaRadicado { get; set; }
-    public long? DesdeIdRespuestaRadicado { get; set; }
-    public long? HastaIdRespuestaRadicado { get; set; }
-    public List<string> StableSourceIds { get; set; } = [];
-    public List<string> Estados { get; set; } = [];
-    public int MaxDocumentos { get; set; } = 20;
-    public int BatchSize { get; set; } = 20;
-    public long MaxFileBytes { get; set; } = 10 * 1024 * 1024;
-    public int MaxExtractedChars { get; set; } = 120000;
-    public int FragmentMaxChars { get; set; } = 2000;
-    public int MaxFragments { get; set; } = 80;
-    public bool DryRun { get; set; }
-    public bool Force { get; set; }
-    public string? Reason { get; set; }
-}
-```
-
-DTO response sugerido:
-
-```csharp
-public sealed class RespuestaHistoricalDocumentExtractionRunResponseDto
-{
-    public string RequestId { get; set; } = string.Empty;
-    public string OperationId { get; set; } = string.Empty;
-    public string Status { get; set; } = "completed";
-    public string Mode { get; set; } = "document_extraction";
-    public bool DryRun { get; set; }
-    public bool Force { get; set; }
-    public int Requested { get; set; }
-    public int Processed { get; set; }
-    public int Ready { get; set; }
-    public int PendingOcr { get; set; }
-    public int Unsupported { get; set; }
-    public int Failed { get; set; }
-    public int Skipped { get; set; }
-    public int FragmentCount { get; set; }
-    public long DurationMs { get; set; }
-    public List<RespuestaHistoricalDocumentExtractionRunItemDto> Items { get; set; } = [];
-    public List<string> Warnings { get; set; } = [];
-}
-```
-
-Item response:
-
-```csharp
-public sealed class RespuestaHistoricalDocumentExtractionRunItemDto
-{
-    public string StableSourceId { get; set; } = string.Empty;
-    public long? IdRespuestaRadicado { get; set; }
-    public long IdDocumento { get; set; }
-    public string Gabinete { get; set; } = string.Empty;
-    public string? Extension { get; set; }
-    public string ExtractionStatus { get; set; } = string.Empty;
-    public string? ErrorCode { get; set; }
-    public int FragmentCount { get; set; }
-}
-```
-
-No incluir:
-
-- texto de fragmentos;
-- paths fisicos;
-- bytes;
-- URLs;
-- SQL;
-- contenido documental.
-
-## API ADMINISTRATIVA ESPERADA
-
-Crear endpoint bajo el controller administrativo existente si aplica:
-
-```text
-DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/RespuestaHistoricalContextIndexacionController.cs
-```
-
-Endpoint:
-
-```http
 POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/extraer-documentos
-```
-
-Request:
-
-```json
-{
-  "idRespuestaRadicado": 615,
-  "desdeIdRespuestaRadicado": null,
-  "hastaIdRespuestaRadicado": null,
-  "stableSourceIds": [],
-  "estados": ["pending", "failed"],
-  "maxDocumentos": 20,
-  "batchSize": 20,
-  "maxFileBytes": 10485760,
-  "maxExtractedChars": 120000,
-  "fragmentMaxChars": 2000,
-  "maxFragments": 80,
-  "dryRun": false,
-  "force": false,
-  "reason": "E2E flujo completo contexto historico SCRUM-293"
-}
-```
-
-Reglas:
-
-- Debe aceptar una de estas formas de seleccion:
-  - `idRespuestaRadicado`;
-  - lista de `stableSourceIds`;
-  - rango `desdeIdRespuestaRadicado` + `hastaIdRespuestaRadicado`.
-- Si no viene ninguna forma de seleccion, rechazar.
-- Si vienen varias formas de seleccion, priorizar `stableSourceIds` por ser seleccion explicita y documentar la decision en `warnings`.
-- Si viene rango, `hastaIdRespuestaRadicado` debe ser mayor o igual a `desdeIdRespuestaRadicado`.
-- El rango debe respetar limite interno de amplitud para evitar scans masivos.
-- `estados` permite filtrar documentos a procesar. Valores admitidos: `pending`, `failed`, `unsupported`, `pending_ocr`, `ready`.
-- Por defecto, si `force=false`, procesar solo `pending` y `failed` recuperables.
-- Si `force=true`, permitir reprocesar `ready`, `unsupported`, `pending_ocr` o `failed`, siempre con `reason`.
-- `maxDocumentos` debe tener maximo interno. Para ejecucion sincronica el maximo recomendado es `20`, salvo configuracion local existente mas restrictiva.
-- `batchSize` debe tener maximo interno. Para ejecucion sincronica el maximo recomendado es `20`, salvo configuracion local existente mas restrictiva.
-- `force=true` exige `reason`.
-- `dryRun=true` no persiste.
-- Debe retornar `AppResponses<RespuestaHistoricalDocumentExtractionRunResponseDto>`.
-- Debe usar Swagger/OpenAPI con ejemplos sanitizados.
-- Debe validar permisos y claims con el mismo patron de las APIs de indexacion.
-- Debe exigir permiso productivo `gcor.ctxhist.index.operar`; solo las pruebas locales pueden emular `ctx-hist-index-admin` mientras el JWT real no incluya el permiso.
-
-## FLUJO OFICIAL
-
-```text
-RespuestaHistoricalContextIndexacionController.extraer-documentos
-  -> valida [Authorize]
-  -> valida permiso tecnico `gcor.ctxhist.index.operar`
-  -> valida default alias y usuario
-  -> valida request, limites, force/reason
-  -> genera requestId y operationId
-  -> delega a RespuestaHistoricalDocumentExtractionAdminService
-      -> resuelve lista de stable_source_id:
-        -> por idRespuestaRadicado busca documentos pending/failed/unsupported segun force
-        -> por rango desde/hasta busca documentos segun filtro de estados y limites
-        -> por stableSourceIds valida existencia y pertenencia si aplica
-     -> aplica limites sincronicos y deduplicacion operativa por `gabinete + id_documento`
-     -> construye RespuestaHistoricalDocumentExtractionOptions
-     -> invoca IRespuestaHistoricalDocumentExtractionService.RunBatchAsync
-     -> consolida conteos
-     -> registra operacion/evento si no dryRun
-     -> devuelve respuesta sanitizada
-  -> retorna AppResponses<T>
-```
-
-El extractor interno:
-
-```text
-IRespuestaHistoricalDocumentExtractionService
-  -> obtiene record por stable_source_id
-  -> resuelve ubicacion fisica con repositorios internos
-  -> valida extension y tamano
-  -> TXT/PDF: extrae texto
-  -> imagen: pending_ocr
-  -> extension no soportada: unsupported
-  -> error ruta/lector: failed
-  -> fragmenta si hay texto
-  -> inserta ra_context_history_document_fragment
-  -> actualiza ra_context_history_document_index
-  -> registra evento document_extraction
-```
-
-## OBSERVABILIDAD OBLIGATORIA
-
-Logs por operacion:
-
-- `operationId`
-- `requestId`
-- `usuarioId`
-- `defaultDbAlias`
-- endpoint `extraer-documentos`
-- `idRespuestaRadicado`
-- cantidad solicitada
-- cantidad procesada
-- `ready`
-- `pendingOcr`
-- `unsupported`
-- `failed`
-- `skipped`
-- total de fragmentos
-- `dryRun`
-- `force`
-- `reason` sanitizado
-- `durationMs`
-- `metaStatus`
-
-Logs por documento:
-
-- `operationId`
-- `requestId`
-- `stableSourceId`
-- `sourceType`
-- `idRespuestaRadicado`
-- `idDocumento`
-- `gabinete`
-- extension
-- estado final
-- `fragmentCount`
-- `durationMs`
-- `errorCode`
-
-Prohibido loguear:
-
-- texto documental completo;
-- fragmentos completos;
-- bytes;
-- paths fisicos;
-- URLs temporales;
-- tokens;
-- passwords;
-- connection strings;
-- SQL sensible.
-
-Eventos:
-
-- Insertar evento `document_extraction` por documento procesado si no `dryRun`.
-- Insertar evento de lote `document_extraction_batch` si el patron de eventos lo permite.
-- Relacionar eventos con `operation_id`.
-- Registrar warning/evento cuando se detecte duplicidad fisica `gabinete + id_documento` entre `anexo` y `principal`.
-
-## EXTENSION DE ESTADO OPERATIVO
-
-Extender o reutilizar el endpoint existente:
-
-```http
-GET api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/estado
-```
-
-Debe aceptar filtros opcionales:
-
-```text
-desdeIdRespuestaRadicado
-hastaIdRespuestaRadicado
-idRespuestaRadicado
-incluirDocumentos
-incluirFallidos
-```
-
-Ejemplo:
-
-```http
-GET api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/estado?desdeIdRespuestaRadicado=600&hastaIdRespuestaRadicado=700&incluirDocumentos=true&incluirFallidos=true
-```
-
-El reporte debe incluir, sin texto documental ni paths:
-
-- total de respuestas indexadas;
-- total de documentos;
-- conteo por `extraction_status`;
-- total de fragmentos;
-- cantidad de documentos aun `pending`;
-- cantidad de fallidos;
-- muestra limitada de fallidos con `stableSourceId`, `idRespuestaRadicado`, `idDocumento`, `gabinete`, `errorCode`, `lastAttemptAt`;
-- advertencia si existen documentos `pending` despues de una operacion real.
-
-El endpoint de estado no debe ejecutar extraccion ni mutaciones.
-
-## INTEGRACION CON REINTENTO DE FALLIDOS
-
-Extender o reutilizar:
-
-```http
+GET  api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/estado
 POST api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/reintentar-fallidos
 ```
 
-Debe poder reintentar fallidos de extraccion documental delegando a la misma logica de `extraer-documentos` cuando el error sea recuperable.
+Capturar contrato HTTP anterior/nuevo: nombres y tipos, message, errores, HTTP status, estados y conteos. El contrato anterior devuelve resultados finales: cambiar a accepted es un cambio semantico aunque se agreguen campos. Establecer transicion explicita y verificable de consumidores o versionado negociado antes de habilitarlo; no cambiar silenciosamente completed por accepted, ni simular compatibilidad manteniendo espera OCR. No decidir un endpoint paralelo por defecto. La entrega debe justificar el mecanismo elegido y probar consumidores afectados.
 
-Request extendido sugerido:
+La aceptacion devuelve identificadores de operacion/correlacion y estado no terminal comprobable, sin afirmar Processed/Ready finales. La consulta de estado debe poder identificar la operacion dentro de su ambito autorizado, mostrar progreso y resultado terminal acotado, sin disparar procesamiento. Definir HTTP status de aceptacion y su compatibilidad; no confundir HTTP 202 con el campo funcional de estado ni afirmar que ambos existen ya.
 
-```json
-{
-  "desdeIdRespuestaRadicado": 600,
-  "hastaIdRespuestaRadicado": 700,
-  "stableSourceIds": [],
-  "maxRegistros": 20,
-  "errorCode": "CTX_HIST_DOC_FILE_NOT_FOUND",
-  "scope": "document_extraction",
-  "force": false,
-  "reason": "Reintento controlado de extraccion documental rango 600-700"
-}
-```
+Conservar seleccion por respuesta, rango acotado o stableSourceIds y documentar precedencia actual. Validar existencia, ambito y permisos en cada caso. Force exige reason sanitizado, pero no elude permisos, politica OCR ni idempotencia. DryRun no crea jobs, operaciones, eventos ni muta indices/fragmentos; solo informa seleccion/validacion acotada.
 
-Reglas:
+Mantener permisos operativos reales gcor.ctxhist.index.operar y los permisos especificos de estado/reindexacion existentes. Las pruebas de aceptacion de seguridad usan autenticacion/permisos reales; emulacion queda solo en pruebas aisladas y no acredita autorizacion productiva. Alias o IDs enviados no conceden acceso.
 
-- `scope=document_extraction` reintenta documentos en `ra_context_history_document_index`.
-- Si `stableSourceIds` viene informado, priorizar esa seleccion.
-- Si viene rango, limitar por `maxRegistros`.
-- Reintentar solo errores recuperables salvo `force=true`.
-- `force=true` exige `reason`.
-- Registrar evento auditable por cada documento reintentado.
-- No borrar historial de errores anteriores.
+## RESTRICCIONES CRITICAS
+
+No ejecutar OCR ni esperar extraccion en HTTP. No crear motores/colas paralelos ni tareas olvidadas. No publicar ready antes de disponer de evidencia consistente. Preservar permisos y contratos mediante una transicion comprobada; no exponer contenido documental en administracion.
+
+## FLUJO DURABLE EN SEGUNDO PLANO
+
+1. HTTP valida permisos, seleccion, limites, force/reason y politica; registra intencion/operacion durable en mecanismo existente o su extension justificada y responde sin esperar extraccion.
+2. Dispatcher/worker recupera la operacion, reclama trabajo con lease o mecanismo equivalente y registra correlacion operacion/job/fuente/version. No Task.Run olvidado, colas solo en memoria ni procesamiento ligado a vida de request.
+3. Reutiliza resultado vigente autorizado del nucleo comun. Si no existe y politica permite, solicita trabajo DocumentProcessing idempotente; OCR y Office se ejecutan en workers existentes, nunca dentro de HTTP, incluso con un documento.
+4. Al completarse el job, un reconciliador/consumidor durable completa la asociacion historica y publica evidencia. Inventariar infraestructura existente y extenderla; no asumir que crear job garantiza esta continuacion.
+5. GET estado consulta progreso; POST de contexto historico solo lee evidencia preparada. Un reinicio o desconexion HTTP no pierde trabajo aceptado.
+
+Eliminar dependencia HTTP del polling de 120 segundos. Un timeout de observacion no convierte un job activo en fallo terminal ni debe borrar evidencia anterior. Probar caidas antes/despues de crear job, entrega duplicada, expiracion de lease y finalizacion concurrente. Usar entrega al menos una vez e idempotencia; no prometer exactamente una vez.
+
+Aplicar limites de seleccion, concurrencia, archivos, paginas, texto, fragmentos y reintentos, con backoff y limite terminal. El fallo de un documento no aborta otros; el resultado del lote refleja cobertura parcial. No reintentar permanentemente un error no recuperable. Desactivacion por gabinete y pausa operativa respetan el contrato comun; resultados previos vigentes siguen utilizables si autorizados. Rehabilitar no dispara backfill historico implicito.
+
+## IDENTIDAD, DEDUPLICACION Y VERSION
+
+Identidad comun: ambito autorizado + gabinete canonico + idDocumento. Version: manifiesto confirmado de todos los archivos, hashes y perfil/version de extractor; no solo gabinete/id o hash de texto. El codigo tiene distintas semanticas de content_hash (archivo y texto normalizado): no equipararlas ni sobrescribirlas sin migracion explicita.
+
+Reutilizar stableSourceId/fragmentId/extractionRef del nucleo, con mapping legacy persistido cuando proceda. No regenerar IDs por posicion ni imponer un nuevo ID por contexto. Un documento puede participar en varias respuestas/solicitudes: mantener asociaciones autorizadas al resultado compartido. Deduplicar extraccion, no eliminar pertenencia ni permisos.
+
+skipped_duplicate solo acredita cobertura cuando enlaza un resultado canonico resoluble y vigente. No basta marcar cero fragmentos ni ignorar errores de actualizacion. SourceRef o snapshot de contextRequestId debe resolver exactamente la version consultada, nunca el ultimo texto. Si expiracion/retencion impide recuperarla, devolver fuente no resoluble. Retener evidencia no concede acceso actual.
+
+## PERSISTENCIA Y MIGRACION COMPATIBLE
+
+Reutilizar ra_context_history_document_index/document_fragment/context_index/context_events/index_operation/checkpoint y tablas comunes existentes segun su responsabilidad. No crear duplicados ni una copia autoritativa nueva de OCR. El texto historico legacy requiere transicion explicita hacia referencias comunes; no borrarlo mediante una reinstalacion de esquema.
+
+Cerrar la incompatibilidad objects-versus-strings con paso 13: reconocer formatos legacy y actuales con validacion, preservar IDs y probar lectura por HTTP. JSON malformado no equivale silenciosamente a contexto vacio. Mantener compatibilidad de Fragmentos publico sin cambiar List<string> directamente por objetos.
+
+Publicar ready solo cuando fragmentos/referencias, conteos y version esten completos y resolubles. Usar transaccion cuando pertenezcan a la misma base o staging con publicacion atomica y reconciliacion cuando intervengan resultados externos. Documentar fronteras reales; no prometer transaccion distribuida. Probar fallo entre actualizar indice e insertar fragmentos y lectura concurrente.
+
+No borrar ni reemplazar evidencia citada al iniciar reintento. Conservar snapshot/version anterior conforme a retencion y permisos, invalidando uso como vigente cuando corresponda. Publicar nueva version de forma controlada; conteos idempotentes deben expresar fragmentos disponibles, no solo inserciones de este intento. Definir migracion aditiva, rollback y compatibilidad del motor real; scripts de instalacion no migran una base existente.
+
+## ESTADOS Y OBSERVABILIDAD
+
+Separar operacion aceptada/en curso/terminal, estado DocumentProcessing y disponibilidad historica. Definir mapping de pending, pending_ocr, processing, retry_pending, paused, excluded, ready, partial, low_quality, failed, unsupported, cancelled, stale y skipped_duplicate segun componentes reales. No inventar estados soportados. Pendiente tras aceptar HTTP es valido; pendiente perdido indefinidamente no lo es. No declarar lote completed antes de terminar/publicar todos sus elementos o explicar exclusiones.
+
+Registrar requestId, operationId, jobId, etapa, operacion, errorCode, metaStatus, duracion, usuario/ambito autorizado y conteos seguros. No registrar texto documental, fragmentos, nombres personales, bytes, tokens, passwords, connection strings, SQL sensible, URLs temporales, paths ni ex.Message crudo. Respuestas administrativas contienen referencias y estados acotados, no texto. El diagnostico de fallo asincrono se consulta por operacion; no cambia retrospectivamente un guardado exitoso.
 
 ## PRUEBAS OBLIGATORIAS
 
-### Unit tests
+Antes de implementar, realizar inventario local E2E de `Tools/e2e-agent/` y pruebas .NET relacionadas. Registrar rutas, contratos cubiertos, entorno requerido y decision de reutilizar/extender/crear en la documentacion del ticket. Distinguir inspeccion estatica, unit tests con dobles e integracion HTTP real. Un test de regex no acredita E2E HTTP.
 
-Controller:
+Inventariar y reutilizar pruebas existentes antes de crear otra suite:
 
-- rechaza sin autenticacion;
-- rechaza sin permiso tecnico;
-- rechaza sin alias;
-- rechaza request sin `idRespuestaRadicado` y sin `stableSourceIds`;
-- rechaza `force=true` sin `reason`;
-- valida limites de `maxDocumentos`, `batchSize`, `maxFileBytes`, `fragmentMaxChars`, `maxFragments`;
-- no retorna texto documental, bytes, paths ni URLs;
-- retorna `AppResponses<T>`.
+- `tests/TramiteDiasVencimiento.Tests/RespuestaHistoricalDocumentProcessingAdapterTests.cs`.
+- `tests/TramiteDiasVencimiento.Tests/RespuestaHistoricalDocumentProcessingPersistenceServiceTests.cs` y pruebas de extractor/controller/consulta historica relacionadas.
+- `Tools/e2e-agent/test/scrum293ContextHistoryFullPipeline.live.e2e.test.js`.
+- `Tools/e2e-agent/test/scrum324ContextHistoryDocumentProcessingPersistence.live.e2e.test.js`.
+- `Tools/e2e-agent/test/scrum325ContextHistoryDocumentProcessingCloseout.live.e2e.test.js` y `scrum325ContextHistoryIndexacionAdminApis.live.e2e.test.js`.
 
-Service admin:
+Ejecutar dotnet build de proyectos afectados, unit tests y prueba focal de controller/service/repository con DapperCrudEngine y QueryOptions. Registrar comandos reales y resultados; no atribuir errores ajenos sin evidencia. Para HTTP probar permisos, claims/model binding, casing y contrato legacy/nuevo, dryRun sin mutaciones, seleccion/rangos/limites, force/reason y consulta de estado sin efectos secundarios.
 
-- selecciona documentos pendientes por `idRespuestaRadicado`;
-- selecciona documentos por rango `desdeIdRespuestaRadicado/hastaIdRespuestaRadicado`;
-- selecciona documentos por lista de `stableSourceIds`;
-- filtra por `estados`;
-- respeta `dryRun`;
-- respeta `force=false` y omite `ready`;
-- `force=true` reprocesa con `reason`;
-- consolida conteos `ready`, `pendingOcr`, `unsupported`, `failed`, `skipped`;
-- no falla todo el lote si falla un documento;
-- limita lote segun `maxDocumentos`;
-- preserva `operationId` y `requestId`.
-- deduplica por `gabinete + id_documento` dentro del lote;
-- no deja documentos seleccionados en `pending` cuando `dryRun=false`;
-- rechaza lotes por encima del limite sincronico si no existe worker/cola.
+E2E real opt-in con fixtures sinteticos autorizados, API/BD/archivos/workers reales:
 
-Repository:
+1. Preparar caso de prueba y documento nuevo o historico seleccionado; no fijar respuesta 615 ni modificar expedientes reales por defecto.
+2. Solicitar extraccion y verificar aceptacion durable sin espera OCR; detener/reiniciar worker y demostrar recuperacion.
+3. Esperar desde el runner acotadamente (no desde el servidor HTTP) hasta estado terminal y verificar correlacion.
+4. Verificar publicacion atomica, formato persistido y referencias; consultar API del paso 13 y comprobar texto sintetico/fragmentId exacto. Un COUNT de fragmentos no acredita consumo por el agente.
+5. Reindexar/reintentar y probar que la fuente previa resuelve su version exacta o devuelve no resoluble explicitamente; verificar permisos revocados.
+6. Probar multiples archivos/paginas, identidad entre gabinetes/ambitos, reuso entre contextos, duplicados y carreras sin publicar ready incompleto.
+7. Probar desactivacion/pausa, low_quality, unsupported, fallos recuperables/no recuperables, timeout con job aun activo y errores sanitizados en Production.
 
-- busqueda de pendientes usa `QueryOptions`;
-- filtros parametrizados por `id_respuesta_radicado`, rango de IDs, `stable_source_id`, `extraction_status`;
-- no usa SQL en controller;
-- no introduce Entity Framework.
-
-Estado/reporte:
-
-- `estado` por rango retorna conteos por `extraction_status`.
-- `estado` por rango retorna fallidos limitados cuando `incluirFallidos=true`.
-- `estado` no retorna texto documental, fragmentos completos, bytes, paths ni URLs.
-- `estado` no ejecuta mutaciones.
-
-Retry:
-
-- `reintentar-fallidos` con `scope=document_extraction` selecciona fallidos del indice documental.
-- `reintentar-fallidos` delega a la logica de extraccion.
-- respeta `maxRegistros`, `force/reason` y errores recuperables.
-
-Extractor existente:
-
-- documento inexistente -> `failed`;
-- extension no soportada -> `unsupported`;
-- TXT real -> `ready` y fragmentos;
-- PDF real si repo soporta lectura -> `ready` y fragmentos;
-- imagen -> `pending_ocr`;
-- texto grande -> fragmenta y limita;
-- genera `fragment_id` estable;
-- hash igual y `force=false` -> `skipped`.
-
-### Build y pruebas focales
-
-Ejecutar:
-
-```powershell
-dotnet build D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api\DocuArchi.Api.csproj --no-restore
-dotnet test D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj --no-restore --filter "FullyQualifiedName~RespuestaHistorical"
-```
-
-Si el sandbox bloquea escritura en `D:`, ejecutar fuera del sandbox y reportar que el fallo era de permisos de filesystem, no de compilacion.
-
-## E2E OBLIGATORIA
-
-Extender `Tools/e2e-agent` con una prueba live controlada:
-
-```text
-DocuArchiCore/Tools/e2e-agent/test/scrum293ContextHistoryFullPipeline.live.e2e.test.js
-```
-
-La E2E debe ser opt-in:
-
-```powershell
-$env:RUN_SCRUM293_FULL_PIPELINE_E2E='1'
-$env:SCRUM293_EMULATE_PERMISSION='1'
-$env:E2E_DEFAULT_ALIAS='DA'
-$env:SCRUM293_RESPONSE_ID='615'
-$env:SCRUM293_REQUIRED_PERMISSION='gcor.ctxhist.index.operar'
-$env:E2E_BASE_URL='http://localhost:5000'
-node .\test\scrum293ContextHistoryFullPipeline.live.e2e.test.js
-```
-
-Fases de la E2E:
-
-1. Login real.
-2. Token real o permiso emulado localmente si el JWT aun no trae el permiso.
-3. Llamar `estado`.
-4. Llamar `reindexar` para `idRespuestaRadicado = 615`.
-5. Verificar que `ra_context_history_document_index` tiene documentos pendientes para la respuesta.
-6. Llamar `extraer-documentos`.
-7. Verificar respuesta administrativa:
-   - `operationId`;
-   - `processed > 0`;
-   - conteos por estado;
-   - no contiene texto documental completo;
-   - no contiene paths, bytes ni URLs.
-   - no deja documentos seleccionados en `pending` cuando `dryRun=false`.
-   - si hay duplicados por `gabinete + id_documento`, no genera fragmentos duplicados.
-8. Consultar API de contexto del agente.
-9. Verificar:
-   - schema estable;
-   - `stableSourceId`;
-   - `fragmentId` cuando haya fragmentos;
-   - `missingData`/warnings si todos los documentos quedan `pending_ocr`, `unsupported` o `failed`.
-10. Verificar SQL mediante consultas manuales documentadas.
-
-Escenario E2E adicional por rango:
-
-1. Ejecutar `backfill` o `reindexar` para un rango pequeno.
-2. Ejecutar `extraer-documentos` con `desdeIdRespuestaRadicado` y `hastaIdRespuestaRadicado`.
-3. Consultar `estado` por el mismo rango con `incluirDocumentos=true` e `incluirFallidos=true`.
-4. Verificar conteos por estado.
-5. Si existen fallidos recuperables, ejecutar `reintentar-fallidos` con `scope=document_extraction`.
-6. Volver a consultar `estado` y verificar que no aumentan los `pending`.
-
-La E2E debe aceptar que el resultado documental dependa de archivos reales:
-
-- Si al menos un TXT/PDF extraible existe: debe haber `ready` y `fragment_count > 0`.
-- Si todos son imagen o formatos no soportados: debe pasar validando `pending_ocr`/`unsupported` y que no hay fragmentos, pero debe reportar riesgo residual.
-- Si falla ubicacion fisica: debe quedar `failed` con `error_code` sanitizado y evento auditable.
-- Si algun documento seleccionado permanece en `pending` despues de `extraer-documentos` con `dryRun=false`, la E2E debe fallar.
-
-Consultas SQL de evidencia:
-
-```sql
-SELECT
-  id,
-  id_respuesta_radicado,
-  id_anexo_respuesta,
-  source_type,
-  stable_source_id,
-  id_documento,
-  gabinete,
-  extraction_status,
-  extraction_error_code,
-  fragment_count,
-  last_attempt_at,
-  updated_at
-FROM ra_context_history_document_index
-WHERE id_respuesta_radicado = 615
-ORDER BY id;
-```
-
-```sql
-SELECT
-  document_context_id,
-  stable_source_id,
-  fragment_id,
-  sequence,
-  LEFT(fragment_text, 300) AS preview
-FROM ra_context_history_document_fragment
-WHERE stable_source_id IN (
-  SELECT stable_source_id
-  FROM ra_context_history_document_index
-  WHERE id_respuesta_radicado = 615
-)
-ORDER BY stable_source_id, sequence;
-```
-
-```sql
-SELECT
-  operation_id,
-  event_type,
-  event_status,
-  id_respuesta_radicado,
-  id_documento,
-  gabinete,
-  error_code,
-  error_message,
-  created_at
-FROM ra_context_history_context_events
-WHERE id_respuesta_radicado = 615
-ORDER BY created_at DESC;
-```
+Se exige al menos un camino exitoso con evidencia realmente consultable. Todos los documentos pending_ocr/unsupported no acreditan cierre full-pipeline; reportar escenarios negativos por separado. No ejecutar backfill global para obtener evidencia. Consultas SQL de evidencia deben devolver conteos, estados, referencias autorizadas y hashes, nunca LEFT(fragment_text) ni mensajes de proveedor crudos. Guardar resultados sanitizados; no publicar datos de produccion.
 
 ## DOCUMENTACION TECNICA OBLIGATORIA
 
-Actualizar documentacion existente; no crear documentacion duplicada si ya existe ruta canonica.
+Patron general: `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`, reemplazando todos los placeholders por el dominio, componente y ticket reales descritos a continuacion.
 
-Ruta canonica obligatoria del ticket SCRUM-293:
+Ubicar documentacion existente, actualizar documentacion existente en sus enlaces/contratos vigentes y conservar evidencia historica de SCRUM-293/297/323/324/325. El nuevo ticket documenta exclusivamente su cambio en `Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Core/<SCRUM>-contexto-historico-fragmentos-resolubles/`. Resolver el SCRUM real antes de cerrar; no reutilizar SCRUM-293 como identificador del cambio nuevo.
 
-```text
-DocuArchiCore/Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/
-```
+Crear 01-Resumen.md, 02-Modelo-De-Requerimientos.md, 03-Cambios-Tecnicos.md, 04-Funciones.md, 05-Contratos-Api.md, 06-Documento-Tecnico-Frontend.md, 07-Pruebas.md, 08-Observabilidad.md, 09-Riesgos-Y-Compatibilidad.md y Diagramas/01-Casos-De-Uso.md, Diagramas/02-Secuencia.md, Diagramas/03-Estados.md, Diagramas/04-Clases.md en Mermaid. Documentar funciones, parametros, retornos y errores; contratos completos antes/despues, consumidores, migracion, rollout/rollback y dependencia de fases OCR/almacenamiento y paso 13.
 
-No crear documentacion SCRUM-293 bajo `Docs/Architecture/GestionRespuesta/Respuestas/...` salvo documentos transversales ya existentes del diseno general.
+Los nombres historicos 02-Cambios-Tecnicos.md y 05-Pruebas.md solo se conservan donde ya existen; para el ticket nuevo usar 03-Cambios-Tecnicos.md y 07-Pruebas.md sin crear duplicados.
 
-Rutas obligatorias para SCRUM-293:
-
-```text
-DocuArchiCore/Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/SCRUM-293-agente-resp-context-history-api-index/
-  01-Resumen.md
-  02-Cambios-Tecnicos.md
-  05-Pruebas.md
-  05-Contratos-Api.md
-  06-Documento-Tecnico-Frontend.md
-  Diagramas/01-Casos-De-Uso.md
-  Diagramas/02-Secuencia.md
-  Diagramas/03-Estados.md
-  Diagramas/04-Clases.md
-```
-
-Tambien actualizar documentacion transversal si existe:
-
-```text
-DocuArchiCore/Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/API-Operativa-Indexacion-Contexto-Historico.md
-DocuArchiCore/Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Extraccion-Documental-Contexto-Historico.md
-DocuArchiCore/Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/Pruebas-E2E-Observabilidad-Contexto-Historico.md
-```
-
-Actualizar tambien el manual operativo E2E:
-
-```text
-DocuArchiCore/Tools/e2e-agent/docs/SCRUM-293-E2E-MANUAL.md
-```
-
-Corregir rutas historicas de documentacion si aparecen como:
-
-```text
-Docs/<Dominio>/<Componente>/Core
-```
-
-Para este cambio la ruta esperada debe ser:
-
-```text
-Docs/<Dominio>/<Componente>/AgentContext/ContextoHistorico
-```
-
-La documentacion debe incluir:
-
-- objetivo del cambio;
-- endpoints nuevos o modificados;
-- request/response;
-- permisos y claims;
-- limites;
-- estados de extraccion;
-- parametros de operacion por respuesta, por rango y por `stableSourceIds`;
-- reporte operativo por rango;
-- reintento de fallidos de extraccion documental;
-- formatos soportados;
-- deduplicacion funcional si aplica;
-- funciones, parametros, retornos y errores de controller/service/repository;
-- SQL de evidencia;
-- tablas afectadas;
-- observabilidad;
-- pruebas ejecutadas;
-- E2E full-pipeline;
-- riesgos residuales;
-- comandos exactos usados.
-
-## TABLAS AFECTADAS
-
-Documentar impacto minimo:
-
-- `ra_respuesta_radicado`: fuente de respuesta historica.
-- `IMP03GESTIONTMP`: fuente documental principal por `IDREGISTRORESP`.
-- `CORRESPO`: fuente documental relacionada por `ENLASE = RADICADO`.
-- `ra_anexos_respuesta`: anexos de respuesta si aplica al flujo existente.
-- `ra_context_history_context_index`: indice de contexto por respuesta.
-- `ra_context_history_document_index`: indice documental y estado de extraccion.
-- `ra_context_history_document_fragment`: fragmentos consumibles por agente.
-- `ra_context_history_context_events`: eventos auditables.
-- `ra_context_history_index_operation`: resumen de operacion si existe/esta habilitada.
-- `ra_context_history_context_checkpoint`: checkpoints si aplica.
+Actualizar documentos Architecture pertinentes de API operativa, extraccion y E2E sin duplicar reportes. Entregar matriz requisito -> codigo -> prueba -> resultado, commits de repos hermanos, comandos y hashes de evidencia. No renombrar documentos historicos sin actualizar referencias.
 
 ## CRITERIOS DE ACEPTACION
 
-- Existe endpoint o worker operativo para extraccion documental de contexto historico.
-- El endpoint/worker invoca `IRespuestaHistoricalDocumentExtractionService`.
-- Se puede ejecutar por `idRespuestaRadicado`, rango `desdeIdRespuestaRadicado/hastaIdRespuestaRadicado` y/o `stableSourceIds`.
-- Se puede filtrar por estados de extraccion.
-- El estado operativo puede reportar conteos por rango.
-- El reintento de fallidos puede cubrir errores recuperables de extraccion documental.
-- Se valida permiso productivo `gcor.ctxhist.index.operar`, alias, usuario, limites y `force/reason`.
-- No hay SQL ni acceso directo a repositorios en controller.
-- No se exponen paths, bytes, URLs ni texto documental completo.
-- Documentos `pending` pasan a `ready`, `pending_ocr`, `unsupported`, `failed` o `skipped`.
-- TXT/PDF extraibles generan fragmentos en `ra_context_history_document_fragment`.
-- `fragment_count` queda actualizado.
-- Ningun documento seleccionado queda en `pending` despues de `extraer-documentos` con `dryRun=false`.
-- Los duplicados fisicos por `gabinete + id_documento` no generan fragmentos duplicados.
-- Eventos quedan auditados con `operation_id`, `stable_source_id`, `id_documento`, `gabinete`, estado y error sanitizado.
-- La API de consulta del agente puede devolver trazabilidad por `stableSourceId` y `fragmentId` cuando hay fragmentos.
-- La E2E full-pipeline corre contra API y BD reales de forma opt-in.
-- La documentacion tecnica SCRUM-293 queda actualizada con evidencias.
-- Pasan build, unit tests focales y E2E o se reportan bloqueos no relacionados con evidencia.
+- Se adapta operacion existente, sin otro extractor, worker de OCR o cola paralela.
+- HTTP no procesa ni espera OCR; aceptacion durable, compatibilidad de consumidores y consulta de estado estan probadas.
+- Worker/reconciliacion recupera trabajo tras reinicio y maneja duplicados/reintentos idempotentes.
+- La API publica los fragmentos realmente persistidos, con identidad y version resolubles; la prueba atraviesa escritura y HTTP.
+- ready no es visible con persistencia incompleta; reindexacion no cambia silenciosamente la evidencia citada.
+- Permisos, gabinete/politica, dryRun, force/reason, limites y estados tienen pruebas, incluidos errores ERR-01 a ERR-08.
+- Existe camino E2E exitoso; mocks o conteos aislados no acreditan cierre. Dependencias pendientes se declaran sin marcar implementacion terminada.
+- Documentacion por SCRUM real, contratos, evidencia y rollback entregados.
 
 ## ENTREGABLE FINAL
 
-Entregar:
+Entregar archivos y commits modificados, contratos y consumidores revisados, decisiones de compatibilidad/asincronia, dependencias cerradas/pendientes, SQL/migracion cuando aplique, resultados de build/tests/E2E realmente ejecutados, documentacion tecnica y riesgos residuales. No declarar runtime aprobado por PASS textual.
 
-- Archivos creados/modificados.
-- Endpoint/worker final y contrato.
-- Servicios y repositorios modificados.
-- Permiso/claim requerido.
-- Tablas afectadas.
-- Comandos ejecutados.
-- Resultado de `dotnet build`.
-- Resultado de unit tests focales.
-- Resultado de E2E full-pipeline.
-- SQL de verificacion.
-- Documentacion tecnica actualizada.
-- Riesgos residuales, especialmente documentos sin archivo fisico, formatos no soportados, OCR pendiente y duplicidad anexo/principal.
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: API existente.
+Alcance: Adaptar el contrato y manejo de errores de las operaciones historicas descritas en este prompt sobre controllers y servicios existentes. Reutilizar la implementacion y limitar el cambio a las brechas verificadas.
+
+Aplicar ERR-01 a ERR-08 de `Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md` durante diseno, implementacion y pruebas. Incluir esta ruta en el traspaso a cada repo hermano: AGENTS del coordinador no se hereda alli. Reutilizar ErrorCatalog, ErrorDescriptor, ErrorResponseFactory y Sanitizacion existentes; no crear otro mecanismo por defecto ni ordenar migracion general de APIs.
+
+ERR-01/02: Se debe publicar en la respuesta HTTP diagnostico sanitizado con etapa (Stage), operacion (Operation), codigo tecnico (TechnicalCode) y detalle (TechnicalDetail) disponibles, preferentemente en meta.Metadata. Separar errors[].Code estable y errors[].UserMessage funcional, conservar message y meta.RequestId. No inventar informacion desconocida.
+
+ERR-03: Preservar la causa y cadena interna entre repositorio, servicio y frontera HTTP, incluso un resultado fallido (Success=false). Conservar la causa principal y distinguir fallos secundarios de compensacion o rollback. No descartar upstreamErrors sin extraer la causa segura disponible.
+
+ERR-04: Exigir sanitizacion antes de truncar. No exponer ex.Message crudo, ex.ToString(), SQL, secretos, rutas absolutas, stack traces ni datos personales/documentales. Preferir descripciones controladas cuando no se pueda garantizar la limpieza del proveedor.
+
+ERR-05: Correlacionar respuesta y logs por RequestId; registrar stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando resuelto y pertinente. No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible.
+
+ERR-06: Mantener diagnostico seguro disponible en Production, visible en Network sin depender de stdout ni Development. Console requiere comportamiento frontend y no se promete automaticamente.
+
+ERR-07: Inspeccionar consumidores, serializadores y resolucion de HTTP status; conservar significado de message, codigos y estados existentes. Exigir evidencia y pruebas de compatibilidad. Si existe diagnostico equivalente, documentar contrato alternativo y evidencia de equivalencia sin migrarlo. Para API nueva registrar el contrato inicial y la compatibilidad de infraestructura compartida; justificar cualquier requisito no aplicable conforme a la norma.
+
+ERR-08: Ejecutar pruebas de contrato, sanitizacion, propagacion de causa, compatibilidad y correlacion observable. Una aprobacion textual no demuestra cumplimiento runtime ni resuelve el incidente original.
+
+Inspeccionar codigo y ejecutar pruebas de respuesta HTTP serializada: causa conocida/desconocida, resultado fallido sin excepcion, fallo secundario de compensacion cuando exista, secretos/rutas/datos personales, sanitizacion antes del truncado y configuracion Production. Registrar por requisito en architecture-review.json.apiErrorReview explicacion, referencias y hashes de codigo/prueba/resultado, comando ejecutado y resultado, con commits revisados. No declarar passed sin ejecutar y examinar las aserciones. En entregas internas de persistencia/configuracion, probar la propagacion interna y vincular la verificacion HTTP a la entrega de API dependiente; no inventar un controller para aprobar esta fase ni declarar cierre HTTP anticipado.

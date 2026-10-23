@@ -1,170 +1,187 @@
--- Estructura propuesta para contexto documental de solicitud.
--- Motor objetivo: MySQL/MariaDB.
--- Prefijo obligatorio: ra_contex_solic_.
--- Estado: propuesta arquitectonica, validar tipos contra convenciones reales antes de ejecutar.
+-- PROPUESTA, NO MIGRACION EJECUTADA. Fecha: 2026-10-22.
+-- Instalacion nueva: capacidades objetivo MySQL 5.1/InnoDB; validar motor real.
+-- CREATE IF NOT EXISTS no adapta tablas desplegadas. El prompt 02 exige
+-- inventario y migracion aditiva separada para instalaciones existentes.
+-- JSON serializado como LONGTEXT; validar en aplicacion. Fechas UTC explicitas.
+-- Claves SHA-256 ASCII: serializacion canonica con ambito, comprobar identidad
+-- original ante colisiones. No truncar IDs opacos para acomodarlos al esquema.
+-- Los nombres/tipos de referencias comunes deben contrastarse con fase 1
+-- DocumentProcessing antes de ejecutar. Sin FK exclusiva a OCR/Office.
 
 CREATE TABLE IF NOT EXISTS ra_contex_solic_context_index (
     id BIGINT NOT NULL AUTO_INCREMENT,
-    context_key VARCHAR(300) NOT NULL,
+    scope_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    context_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    solicitud_identity VARCHAR(500) NOT NULL,
     radicado VARCHAR(120) NULL,
     id_tarea_wf BIGINT NULL,
     id_solicitud BIGINT NULL,
     context_status VARCHAR(30) NOT NULL DEFAULT 'pending',
+    inventory_complete TINYINT NOT NULL DEFAULT 0,
     documents_found INT NOT NULL DEFAULT 0,
     documents_indexed INT NOT NULL DEFAULT 0,
-    documents_failed INT NOT NULL DEFAULT 0,
+    documents_ready INT NOT NULL DEFAULT 0,
     documents_pending INT NOT NULL DEFAULT 0,
+    documents_processing INT NOT NULL DEFAULT 0,
+    documents_paused INT NOT NULL DEFAULT 0,
+    documents_excluded INT NOT NULL DEFAULT 0,
+    documents_partial INT NOT NULL DEFAULT 0,
+    documents_failed INT NOT NULL DEFAULT 0,
+    documents_unsupported INT NOT NULL DEFAULT 0,
+    documents_stale INT NOT NULL DEFAULT 0,
     quality_score DECIMAL(5,2) NULL,
     completeness_score DECIMAL(5,2) NULL,
     freshness_score DECIMAL(5,2) NULL,
-    source_hash CHAR(64) NULL,
+    source_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
     source_updated_at DATETIME NULL,
     indexed_at DATETIME NULL,
-    context_version INT NOT NULL DEFAULT 1,
-    metadata_json JSON NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    context_version BIGINT NOT NULL DEFAULT 1,
+    metadata_json LONGTEXT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
     PRIMARY KEY (id),
-    UNIQUE KEY ux_ra_ctx_solic_context_key (context_key),
-    KEY ix_ra_ctx_solic_context_radicado (radicado),
-    KEY ix_ra_ctx_solic_context_tarea (id_tarea_wf),
-    KEY ix_ra_ctx_solic_context_solicitud (id_solicitud),
-    KEY ix_ra_ctx_solic_context_status (context_status),
-    KEY ix_ra_ctx_solic_context_indexed_at (indexed_at),
-    KEY ix_ra_ctx_solic_context_src_updated (source_updated_at)
-);
+    UNIQUE KEY ux_ra_ctx_solic_context_key (scope_key, context_key),
+    KEY ix_ra_ctx_solic_context_radicado (scope_key, radicado),
+    KEY ix_ra_ctx_solic_context_tarea (scope_key, id_tarea_wf),
+    KEY ix_ra_ctx_solic_context_solicitud (scope_key, id_solicitud),
+    KEY ix_ra_ctx_solic_context_status (scope_key, context_status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- context_key debe construirse de forma deterministica y no nullable.
--- Ejemplo:
---   solicitud:{radicado|none}:{idTareaWf|0}:{idSolicitud|0}
--- No usar UNIQUE(radicado, id_tarea_wf, id_solicitud) como identidad principal,
--- porque MySQL/MariaDB permite duplicados cuando alguna columna es NULL.
--- freshness_score permite marcar contexto vigente, stale o pendiente de reproceso
--- cuando cambian anexos, metadata fuente o extracciones relacionadas.
+-- context_key deriva de ambito + identidad NORMALIZADA de solicitud:
+-- resolver equivalencias radicado/idSolicitud/idTareaWf, no concatenar
+-- los valores opcionales del request sin normalizarlos.
+-- context_version es revision optimista de proyeccion; no source_version.
+-- documents_indexed cuenta metadata; no implica documentos listos.
+-- Los contadores de estado son excluyentes. La API los filtra por permisos.
 
 CREATE TABLE IF NOT EXISTS ra_contex_solic_document_index (
     id BIGINT NOT NULL AUTO_INCREMENT,
     context_id BIGINT NOT NULL,
+    source_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     source_type VARCHAR(40) NOT NULL DEFAULT 'solicitud',
-    source_id VARCHAR(120) NULL,
-    radicado VARCHAR(120) NULL,
-    id_tarea_wf BIGINT NULL,
-    id_solicitud BIGINT NULL,
     id_documento BIGINT NOT NULL,
     gabinete VARCHAR(120) NOT NULL,
-    stable_source_id VARCHAR(250) NOT NULL,
+    stable_source_id VARCHAR(500) NOT NULL,
+    source_version VARCHAR(500) NULL,
+    extraction_ref VARCHAR(500) NULL,
     nombre_archivo VARCHAR(500) NULL,
     tipo_documento VARCHAR(120) NULL,
     content_type VARCHAR(120) NULL,
     extension VARCHAR(20) NULL,
-    content_hash CHAR(64) NULL,
+    content_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
     extraction_status VARCHAR(30) NOT NULL DEFAULT 'pending',
+    availability_reason VARCHAR(100) NULL,
     extraction_error_code VARCHAR(80) NULL,
     extraction_error_message VARCHAR(1000) NULL,
-    summary_text MEDIUMTEXT NULL,
-    metadata_json JSON NULL,
+    policy_version VARCHAR(120) NULL,
+    metadata_json LONGTEXT NULL,
     page_count INT NULL,
     fragment_count INT NULL,
-    extractor_version VARCHAR(40) NULL,
-    context_version INT NOT NULL DEFAULT 1,
+    context_version BIGINT NOT NULL DEFAULT 1,
     indexed_at DATETIME NULL,
     source_updated_at DATETIME NULL,
-    last_attempt_at DATETIME NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
     PRIMARY KEY (id),
-    UNIQUE KEY ux_ra_ctx_solic_doc_stable_source (stable_source_id),
-    KEY ix_ra_ctx_solic_doc_context (context_id),
-    KEY ix_ra_ctx_solic_doc_radicado (radicado),
-    KEY ix_ra_ctx_solic_doc_tarea (id_tarea_wf),
-    KEY ix_ra_ctx_solic_doc_solicitud (id_solicitud),
+    UNIQUE KEY ux_ra_ctx_solic_doc_context_source (context_id, source_key),
+    KEY ix_ra_ctx_solic_doc_source (source_key),
     KEY ix_ra_ctx_solic_doc_doc_gabinete (id_documento, gabinete),
-    KEY ix_ra_ctx_solic_doc_status (extraction_status),
-    KEY ix_ra_ctx_solic_doc_hash (content_hash),
-    KEY ix_ra_ctx_solic_doc_indexed_at (indexed_at),
-    KEY ix_ra_ctx_solic_doc_src_updated (source_updated_at),
-    CONSTRAINT fk_ra_ctx_solic_doc_context
-        FOREIGN KEY (context_id)
-        REFERENCES ra_contex_solic_context_index (id)
-        ON DELETE CASCADE
-);
+    KEY ix_ra_ctx_solic_doc_status (context_id, extraction_status),
+    CONSTRAINT fk_ra_ctx_solic_doc_context FOREIGN KEY (context_id)
+        REFERENCES ra_contex_solic_context_index (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Una asociacion actual por contexto + documento; version y extraction_ref
+-- son punteros al resultado compartido. El nucleo retiene sus versiones.
+-- Actualizar punteros y referencias de fragmentos atomicamente usando revision.
+-- source_key incluye ambito + gabinete + idDocumento, NO version ni solicitud.
+-- stable_source_id no es UNIQUE global: varias solicitudes comparten documento.
+-- Sin source_version/extraction_ref confirmadas no asociar fragmentos.
+-- No existe summary_text nuevo: OCR no produce resumen semantico.
+-- Si una instalacion legacy lo contiene, preservar/migrar sin DROP implicito.
 
 CREATE TABLE IF NOT EXISTS ra_contex_solic_document_fragment (
     id BIGINT NOT NULL AUTO_INCREMENT,
     document_context_id BIGINT NOT NULL,
-    stable_source_id VARCHAR(250) NOT NULL,
-    fragment_id VARCHAR(250) NOT NULL,
+    fragment_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    extraction_ref VARCHAR(500) NOT NULL,
+    fragment_id VARCHAR(500) NOT NULL,
+    source_file_ref VARCHAR(500) NULL,
     page_number INT NULL,
-    sequence INT NOT NULL,
-    text MEDIUMTEXT NOT NULL,
+    selection_order INT NOT NULL,
     token_estimate INT NULL,
-    metadata_json JSON NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    metadata_json LONGTEXT NULL,
+    created_at DATETIME NOT NULL,
     PRIMARY KEY (id),
-    UNIQUE KEY ux_ra_ctx_solic_frag_fragment (fragment_id),
-    KEY ix_ra_ctx_solic_frag_stable_source (stable_source_id),
-    KEY ix_ra_ctx_solic_frag_document (document_context_id),
-    KEY ix_ra_ctx_solic_frag_sequence (document_context_id, sequence),
-    CONSTRAINT fk_ra_ctx_solic_frag_document
-        FOREIGN KEY (document_context_id)
-        REFERENCES ra_contex_solic_document_index (id)
-        ON DELETE CASCADE
-);
+    UNIQUE KEY ux_ra_ctx_solic_frag_association (document_context_id, fragment_key),
+    KEY ix_ra_ctx_solic_frag_order (document_context_id, selection_order),
+    CONSTRAINT fk_ra_ctx_solic_frag_document FOREIGN KEY (document_context_id)
+        REFERENCES ra_contex_solic_document_index (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- stable_source_id se duplica intencionalmente en fragmentos para facilitar
--- citas RAG, auditoria y reconstruccion de fundamento sin depender solo de joins.
--- fragment_id debe derivarse de stable_source_id y sequence:
---   solicitud:{gabinete}:{idDocumento}:{sequence}
--- El texto de fragmentos debe estar sanitizado y limitado; no representa el
--- expediente completo ni reemplaza el repositorio documental oficial.
+-- fragment_key deriva de referencia de extraccion + fragmentId comunes;
+-- verificar pertenencia y misma extraction_ref de la asociacion en transaccion.
+-- Referencias, NO copia de texto ni generacion de IDs por sequence local.
+-- selection_order organiza seleccion; no significa pagina del original.
+-- Recuperar text por lector comun limitado y autorizado. PageNumber null si
+-- no se conoce. La cascada elimina asociaciones, nunca artefactos comunes.
+-- Retencion/auditoria de refs anteriores en eventos, sin texto documental.
 
 CREATE TABLE IF NOT EXISTS ra_contex_solic_document_event (
     id BIGINT NOT NULL AUTO_INCREMENT,
+    scope_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    event_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     context_id BIGINT NULL,
     document_context_id BIGINT NULL,
+    source_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+    source_version VARCHAR(500) NULL,
+    extraction_ref VARCHAR(500) NULL,
     event_type VARCHAR(80) NOT NULL,
     event_status VARCHAR(30) NOT NULL DEFAULT 'pending',
-    radicado VARCHAR(120) NULL,
-    id_tarea_wf BIGINT NULL,
-    id_solicitud BIGINT NULL,
-    stable_source_id VARCHAR(250) NULL,
-    id_documento BIGINT NULL,
-    gabinete VARCHAR(120) NULL,
-    payload_json JSON NULL,
+    payload_json LONGTEXT NULL,
     error_code VARCHAR(80) NULL,
     error_message VARCHAR(1000) NULL,
     retry_count INT NOT NULL DEFAULT 0,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    next_attempt_at DATETIME NULL,
+    lease_owner VARCHAR(120) NULL,
+    lease_until DATETIME NULL,
+    created_at DATETIME NOT NULL,
     processed_at DATETIME NULL,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL,
     PRIMARY KEY (id),
+    UNIQUE KEY ux_ra_ctx_solic_event_key (scope_key, event_key),
     KEY ix_ra_ctx_solic_event_context (context_id),
     KEY ix_ra_ctx_solic_event_document (document_context_id),
-    KEY ix_ra_ctx_solic_event_status (event_status),
-    KEY ix_ra_ctx_solic_event_type (event_type),
-    KEY ix_ra_ctx_solic_event_radicado (radicado),
-    KEY ix_ra_ctx_solic_event_tarea (id_tarea_wf),
-    KEY ix_ra_ctx_solic_event_created_at (created_at),
-    KEY ix_ra_ctx_solic_event_processed_at (processed_at)
-);
+    KEY ix_ra_ctx_solic_event_dispatch (scope_key, event_status, next_attempt_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- event_key incluye id de evento upstream + asociacion objetivo + operacion;
+-- NO solo id upstream: el mismo evento puede actualizar varias solicitudes.
+-- Errores y payload sanitizados; solo refs/metadata controlada, nunca texto.
+-- Sin cascada de eventos: borrado de proyeccion no destruye auditoria.
+-- Repositorio valida scope al referenciar context_id/document_context_id.
 
 CREATE TABLE IF NOT EXISTS ra_contex_solic_checkpoint (
     id BIGINT NOT NULL AUTO_INCREMENT,
-    process_name VARCHAR(120) NOT NULL,
+    scope_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    partition_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    process_name VARCHAR(80) NOT NULL,
     checkpoint_type VARCHAR(40) NOT NULL,
-    last_radicado VARCHAR(120) NULL,
-    last_id_tarea_wf BIGINT NULL,
-    last_id_solicitud BIGINT NULL,
-    last_source_id VARCHAR(120) NULL,
+    cursor_json LONGTEXT NULL,
     last_processed_at DATETIME NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'active',
-    metadata_json JSON NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    revision BIGINT NOT NULL DEFAULT 1,
+    metadata_json LONGTEXT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
     PRIMARY KEY (id),
-    UNIQUE KEY ux_ra_ctx_solic_checkpoint_process (process_name, checkpoint_type),
-    KEY ix_ra_ctx_solic_checkpoint_status (status),
-    KEY ix_ra_ctx_solic_checkpoint_radicado (last_radicado),
-    KEY ix_ra_ctx_solic_checkpoint_tarea (last_id_tarea_wf),
-    KEY ix_ra_ctx_solic_checkpoint_processed (last_processed_at)
-);
+    UNIQUE KEY ux_ra_ctx_solic_checkpoint_process
+        (scope_key, partition_key, process_name, checkpoint_type),
+    KEY ix_ra_ctx_solic_checkpoint_status (scope_key, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- partition_key identifica gabinete/particion autorizada de reconciliacion;
+-- nunca un cursor global compartido entre ambitos. Actualizar cursor solo tras
+-- confirmar lote; revision evita perdida de avance con dos coordinadores.
+-- CHECK/JSON nativo/SKIP LOCKED no se presuponen. Validar invariantes en servicio
+-- y repositorio transaccional, con pruebas concurrentes sobre motor real.

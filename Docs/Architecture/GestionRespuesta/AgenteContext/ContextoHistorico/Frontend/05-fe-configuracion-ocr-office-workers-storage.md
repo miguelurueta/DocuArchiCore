@@ -1,4 +1,12 @@
-﻿# FE 05 - Configuracion OCR, Office, workers y storage
+# FE 05 - Configuracion OCR, Office, workers y storage
+
+## Integración obligatoria con núcleo OCR — 2026-10-23
+
+Leer y aplicar [contrato común de administración](../Contrato-Administracion-Historica-Nucleo-OCR.md) antes de implementar. Forma parte de este prompt y debe acompañar cualquier traspaso o publicación en Jira.
+
+Conservar tab de configuración de solo lectura. Mostrar alcance compartido y origen efectivo; separar perfil activo, worker Enabled y política por gabinete. No incorporar mutaciones aquí: FE-10 administra la política usando 453. No presentar configuración global como exclusiva del histórico.
+
+Cerrar esta entrega con pruebas de su frontera y documentación por SCRUM; distinguir contrato propuesto, código implementado y comportamiento probado. No cambiar APIs/consumidores ajenos ni certificar integración por una revisión textual.
 
 ## Contexto
 
@@ -118,3 +126,11 @@ Playwright:
 - abrir Configuracion;
 - revisar OCR/Office/Workers/Storage;
 - validar ausencia de `C:\`, `/var/`, `password`, `connectionString`, `Bearer`.
+
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: frontend. Alcance: consumir contratos publicados; no implementar APIs .NET ni modificar contratos backend desde esta entrega. Reutilizar tratamiento de errores existente, mostrar mensaje funcional autorizado y correlación segura; probar compatibilidad con módulos existentes. La evidencia ERR-01..08 del proveedor se enlaza, no se certifica desde React.
+
+## DOCUMENTACION TECNICA Y VERIFICACION
+
+Crear carpeta técnica propia por SCRUM según convención del repo React, con 01-Resumen.md, 02-Cambios-Tecnicos.md, 04-Contratos.md, 05-Pruebas.md y 06-Observabilidad.md. Documentar funciones, parámetros, retorno y errores, rutas/DTOs/permisos consumidos y commits backend. Inventariar pruebas existentes antes de extenderlas. Ejecutar build/typecheck y pruebas unit/focal Vitest y E2E Playwright según impacto; reportar comandos y límites, sin confundir mocks con API real. No registrar passwords, tokens, SQL sensible ni contenido documental. Entregar archivos, contratos consumidos, evidencia y bloqueos.

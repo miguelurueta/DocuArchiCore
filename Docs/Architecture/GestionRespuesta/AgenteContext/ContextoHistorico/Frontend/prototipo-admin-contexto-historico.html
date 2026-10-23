@@ -678,6 +678,7 @@
   </style>
 </head>
 <body>
+<div role="note" style="padding:12px;background:#fff3cd;color:#513c06">Referencia visual: datos simulados. Extracción requiere aceptación y seguimiento asíncrono de SCRUM-443; política por gabinete se implementa con FE-10 y SCRUM-453. Este HTML no acredita contratos ni permisos runtime.</div>
   <div class="app">
     <aside class="sidebar" aria-label="Menu principal">
       <div class="brand">
@@ -836,7 +837,7 @@
                 <div class="panel">
                   <div class="panel-title">
                     <strong>Extraccion documental de contexto historico</strong>
-                    <span class="badge warn">ADM_CTX_HIST_OPERAR</span>
+                    <span class="badge warn">gcor.ctxhist.index.operar</span>
                   </div>
                   <div class="panel-body">
                     <div class="notice">
@@ -1121,7 +1122,7 @@
     const drawerBody = document.getElementById("drawerBody");
 
     const roleClaims = {
-      admin: ["ADM_MENU_VER", "ADM_CTX_HIST_CONSULTA", "ADM_CTX_HIST_CONFIG", "ADM_CTX_HIST_AUDITORIA", "ADM_CTX_HIST_OPERAR"],
+      admin: ["ADM_MENU_VER", "ADM_CTX_HIST_CONSULTA", "ADM_CTX_HIST_CONFIG", "ADM_CTX_HIST_AUDITORIA", "gcor.ctxhist.index.operar"],
       consulta: ["ADM_MENU_VER", "ADM_CTX_HIST_CONSULTA"],
       sinPermiso: []
     };
@@ -1147,14 +1148,14 @@
         const needs = tab.dataset.claim;
         const locked = (needs === "config" && !claims.includes("ADM_CTX_HIST_CONFIG")) ||
           (needs === "audit" && !claims.includes("ADM_CTX_HIST_AUDITORIA")) ||
-          (needs === "operar" && !claims.includes("ADM_CTX_HIST_OPERAR"));
+          (needs === "operar" && !claims.includes("gcor.ctxhist.index.operar"));
         tab.classList.toggle("locked", locked);
         tab.disabled = locked;
       });
 
       document.querySelectorAll("[data-operar='true']").forEach((button) => {
-        button.disabled = !claims.includes("ADM_CTX_HIST_OPERAR");
-        button.title = button.disabled ? "Requiere ADM_CTX_HIST_OPERAR" : "Ejecutar extraccion documental";
+        button.disabled = !claims.includes("gcor.ctxhist.index.operar");
+        button.title = button.disabled ? "Requiere gcor.ctxhist.index.operar" : "Ejecutar extraccion documental";
       });
 
       const active = document.querySelector(".tab.active");
@@ -1175,7 +1176,7 @@
       drawerTitle.textContent = "Ejecutar extraccion";
       drawerSubtitle.textContent = "POST /api/GestionCorrespondencia/respuestas/contexto-historico/indexacion/extraer-documentos";
       drawerBody.innerHTML = `
-      <div class="notice">Esta accion representa la ejecucion administrativa real de extraccion documental. En React debe requerir confirmacion, permiso <strong>ADM_CTX_HIST_OPERAR</strong>, trazabilidad por requestId y respuesta sanitizada.</div>
+      <div class="notice">Esta accion representa la ejecucion administrativa real de extraccion documental. En React debe requerir confirmacion, permiso <strong>gcor.ctxhist.index.operar</strong>, trazabilidad por requestId y respuesta sanitizada.</div>
       <div class="config-card">
         <h3>Solicitud</h3>
         <div class="kv"><span>modoSeleccion</span><strong>rango</strong></div>
