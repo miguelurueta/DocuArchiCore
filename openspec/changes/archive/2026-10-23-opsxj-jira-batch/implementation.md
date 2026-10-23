@@ -2,7 +2,9 @@
 
 Implementación del cambio `opsxj-jira-batch`. Acepta un prompt Markdown o una carpeta. El programa construye el plan automáticamente; el operador revisa su contenido y ejecuta `apply`. No requiere redactar un `plan.json`.
 
-Esta entrega no tiene un SCRUM asignado. Su documentación y evidencias están separadas en este cambio OpenSpec; al asignarlo, enlazar este contenido desde la carpeta técnica propia de ese SCRUM. Antecedentes: [comandos existentes](../../../Tools/jira-open/README.md), [diseño](design.md) y [especificación](specs/jira-prompt-batch/spec.md).
+Esta entrega no tiene un SCRUM asignado. Su documentación y evidencias están separadas en este cambio OpenSpec; al asignarlo, enlazar este contenido desde la carpeta técnica propia de ese SCRUM. Antecedentes: [comandos existentes](../../../../Tools/jira-open/README.md), [diseño](design.md) y [especificación](specs/jira-prompt-batch/spec.md).
+
+Implementación integrada mediante PR #728, merge `72f845f601cee485b62a78297da8781802edcd1d`. Cambio archivado el 2026-10-23 con sus 14 tareas completas y [especificación principal sincronizada](../../../specs/jira-prompt-batch/spec.md). Consultar [cierre](closure.md) para la evidencia de entrega.
 
 ## Comandos
 
