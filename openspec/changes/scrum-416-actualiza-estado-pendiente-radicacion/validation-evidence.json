@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-23T23:47:21Z",
+    "generatedAtUtc":  "2026-10-23T23:47:22Z",
+    "updatedAtUtc":  "2026-10-23T23:47:22Z",
+    "issueKey":  "SCRUM-416",
+    "changeName":  "scrum-416-actualiza-estado-pendiente-radicacion",
+    "commitSha":  "d23f580f521c3182f47e2f87b4c8f2f2a7aa2920",
+    "source":  "SCRUM416-executed-implementation-validation",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "SCRUM416-executed-implementation-validation",
+                       "generatedAtUtc":  "2026-10-23T23:47:21Z",
+                       "commitSha":  "d23f580f521c3182f47e2f87b4c8f2f2a7aa2920"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "SCRUM416-executed-implementation-validation",
+                       "generatedAtUtc":  "2026-10-23T23:47:22Z",
+                       "commitSha":  "d23f580f521c3182f47e2f87b4c8f2f2a7aa2920"
+                   }
+               ]
+}
