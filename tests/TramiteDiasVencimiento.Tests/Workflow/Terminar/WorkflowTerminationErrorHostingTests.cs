@@ -174,6 +174,9 @@ public sealed partial class CompleteWorkflowTaskServiceTests
             harness.Outbox.VerifyNoOtherCalls(); harness.Idempotency.VerifyNoOtherCalls();
             harness.NotificationDispatcher.VerifyNoOtherCalls();
             harness.Session.Verify(x => x.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
+            if (!documentary)
+                Assert.Contains(harness.Logger.Invocations, call => call.Method.Name == nameof(ILogger.Log)
+                    && (LogLevel)call.Arguments[0] == LogLevel.Error);
         };
         logs = () => string.Join(Environment.NewLine, harness.Logger.Invocations.Where(x => x.Method.Name == nameof(ILogger.Log)).Select(x => x.Arguments[2]?.ToString()));
         return harness.Service;

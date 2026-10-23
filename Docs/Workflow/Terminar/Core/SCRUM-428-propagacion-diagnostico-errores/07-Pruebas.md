@@ -1,6 +1,6 @@
 # Pruebas ejecutadas
 
-Fecha de consolidación: 2026-10-23T19:14:58.033977+00:00. Resultados sanitizados: [test-results.json](evidencias/test-results.json), [live-workflow.json](evidencias/live-workflow.json). Los commits y hashes de revisión se completan antes de publicación.
+Fecha de consolidación: 2026-10-23T19:58:52.385555+00:00. Resultados sanitizados: [test-results.json](evidencias/test-results.json), [live-workflow.json](evidencias/live-workflow.json). Los commits y hashes de revisión se completan antes de publicación.
 
 | Nivel | Comando | Resultado |
 |---|---|---|
@@ -35,3 +35,5 @@ El host HTTP integrado ejecuta evaluador/preparación/servicio reales con reposi
 El E2E real no sustituye lectores faltantes: prueba ausencia real de lector y éxito con requisitos deshabilitados. Usa registros sintéticos, consultas antes/después y contenedor etiquetado propio, eliminado al terminar. El token de fixture se emite mediante el servicio real de Data Protection con key ring propio; no se suplanta el endpoint de preview ni se usa un token de producción.
 
 Los ocho skips del lote focal corresponden a seis MySQL posteriormente ejecutadas y dos SQL Server reales no ejecutadas. SQL Server se verifica aquí con sesiones controladas para primario/secundario, cancelación y disposición; no se afirma integración SQL Server real. No hubo prueba de carga, navegador ni despliegue. Las advertencias de plataforma/paquetes existentes no equivalen a fallo funcional.
+
+Límite de regresión gestionada: el fixture emite el token con el servicio real Issue/Validate y key ring propio; no recorre el GET de política/preview. El POST de terminación y sus consultas/escrituras sí atraviesan la API Production y MySQL reales. No sustituye una prueba de navegador.
