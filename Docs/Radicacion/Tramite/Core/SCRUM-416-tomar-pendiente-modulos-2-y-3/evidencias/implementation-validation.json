@@ -1,0 +1,190 @@
+{
+  "issueKey": "SCRUM-416",
+  "capturedAtUtc": "2026-10-23T23:17:28.135271+00:00",
+  "status": "passed_local_validation_not_remote_integration",
+  "unit": {
+    "counts": {
+      "total": "136",
+      "executed": "134",
+      "passed": "134",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "omitted": [
+      "TramiteDiasVencimiento.Tests.SolicitaEstructuraRutaWorkflowControllerContractTests.SolicitaEstructuraRutaWorkflow_Integracion_MySqlTestcontainers_Pendiente",
+      "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteMySqlTests.RealMysqlPolicyPersistenceRecoveryAndFailuresThroughProductionHttp"
+    ]
+  },
+  "realMySql": {
+    "counts": {
+      "total": "2",
+      "executed": "2",
+      "passed": "2",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "omitted": []
+  },
+  "live": {
+    "status": "passed",
+    "scenarios": 16,
+    "concurrency": {
+      "statuses": [
+        200,
+        400
+      ],
+      "after": "0:123:55:100:1:1:1",
+      "scope": "same row only"
+    },
+    "ownedContainerRemoved": true,
+    "openApi": {
+      "nullableTask": true,
+      "ownership403": true
+    },
+    "authentication": "real-login",
+    "account": "LUZ.AGUILERA"
+  },
+  "react": {
+    "passed": 16,
+    "files": 2,
+    "productCodeChanged": false
+  },
+  "commands": [
+    "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~Tomar|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~SolicitaEstructuraRutaWorkflow|FullyQualifiedName~RemitDestInternoRepositoryTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~SolicitaDatosActividadInicioFlujoRepositoryTests|FullyQualifiedName~RadicacionPendientesControllerTests|FullyQualifiedName~RegistrarRadicacionEntrante|FullyQualifiedName~PlantillaRadicacionDefaultServiceTests\" --no-restore --verbosity quiet -p:WarningLevel=0 --logger \"trx;LogFileName=scrum416-regression.trx\"",
+    "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~TomarRadicadoPendienteMySqlTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryIntegrationTests\" --no-build --no-restore --verbosity quiet --logger \"trx;LogFileName=scrum416-real-mysql.trx\"",
+    "node --test Tools/e2e-agent/test/scrum416TomarPendienteModulos.live.e2e.test.js (RUN_SCRUM416_LIVE_E2E=1; SCRUM416_CONFIG_CORE configured; NODE_PATH reuses installed dependencies)",
+    "npm.cmd test -- src/modules/radicacion/hooks/useTomarRadicadoPendiente.spec.test.tsx src/modules/radicacion/hooks/useRadicacionGabineteWorkflow.spec.test.tsx"
+  ],
+  "sourceFiles": [
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.DTOs/DTOs/Radicacion/Tramite/TomarRadicadoPendienteDtos.cs",
+      "sha256": "aab8af0925f28e34b6d978bed7ab5bd434ccb3bf9ac5f098d194d3cc271f7d79"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "3055985e167dafb48e2e4e7d9a7ebbeba9fe6e1dbc3633c701203f7bec9044f4"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/GestorDocumental/usuario/RemitDestInternoR.cs",
+      "sha256": "d41a5fbe154494c3dba57c058ce521bc374af7d197aaff3f781a9e85e19e815e"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+      "sha256": "36e6d1d22f12f9769ad35223745b8064a09f5c1ea360076c0a4e738e0aad9668"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "6753b3f9a9172b528d19b6471ccafb8d261ac7dfd2187c146b2013be827d8059"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/Workflow/Flujo/SolicitaDatosActividadInicioFlujoRepository.cs",
+      "sha256": "645187191aede18dfd8189faac6c3d1e34b2f3bcbc516ff4abf2c4206755daa9"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/Workflow/Grupo/GruposWorkflowR.cs",
+      "sha256": "8848f273061183479d7e8787dc6e2b75ceeda075966b92042c8936c856bd0200"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "a236a2a0cf79c161c9575fc24fafd9046cdf30504a665cfeeaa35322e0a99c7d"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/Workflow/RutaTrabajo/SolicitaEstructuraRutaWorkflowRepository.cs",
+      "sha256": "92d29a57967adc839f00133c0232183b55287171fd636dd05a5fb6a884801c94"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/Workflow/usuario/UsuarioWorkflowR.cs",
+      "sha256": "fc757f37afde8ce6648c69c54b9ff42506516590e8fe111c033456ab43d3bc28"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/DataAccess/DatabaseOperationDiagnostics.cs",
+      "sha256": "cf17ade19da8f8b084db02e07243a93475c2724ba8182a344a356f8cfcd63ef9"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "9002fcb12c594c31138c9ea8d257c48eabaf2826b3e3f6aaf69c39cc2c5eef0b"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Services/Service/Workflow/RutaTrabajo/SolicitaEstructuraRutaWorkflowService.cs",
+      "sha256": "623058e95d4939e55441c71d5ebbf114575f3a15885f144746be4236f77c109d"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Services/Service/Radicacion/Tramite/Errors/TomarRadicadoPendienteErrors.cs",
+      "sha256": "d77fad2b5c369ddaae58c1269bab85d1976b31de7cccd0e3bb6195d9f79ce8a7"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs",
+      "sha256": "4d025e0ac8eb2dcbc222718ab14aa0a510395a4d9499fe7c780b6764e8e1e019"
+    }
+  ],
+  "testFiles": [
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteControllerDiagnosticTests.cs",
+      "sha256": "fb43049cefe170e7f18cd8faf9fabb58dd88a7a04ada187030a41d02c47ec688"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteHostingTests.cs",
+      "sha256": "4c6b10cda81b8741f12c40a687eb51b1ea534aba097e82818268893dcf629a69"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteModuleTests.cs",
+      "sha256": "11096a5c6ae15e443fbe9a7407f36d1d3f45025358b1efac40686f0c3ee5c4df"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteMySqlTests.cs",
+      "sha256": "46bfbde24c57a87e80edf85e381c50de48de30c37c6bcd5607af1e6035e8f05e"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs",
+      "sha256": "618927ca2b10a42588418852bc87ac0cc005735969ed42c780f887257c9a6ad0"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteServiceTests.cs",
+      "sha256": "7a8bc44611f4a8015a0497df80f2be19d7724050e7cb4df525d5c00e355979db"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs",
+      "sha256": "7f6a3d07b8f2f3a03ead077e775de150ae2db0248b172f0477b1d63866228a81"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarSharedDiagnosticTests.cs",
+      "sha256": "801ae9c978d10b4c78f7c5a2784ff49a181dbb7a04e8a47376be8452e1f6d58a"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/RegistroRadicadoTareaWorkflowRepositoryTests.cs",
+      "sha256": "8b387fb83d130eda6bb8e3b7b3e8216a3502cf2cd8f48c882fa05ab3943d043b"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/RegistroRadicadoTareaWorkflowSecondaryTests.cs",
+      "sha256": "9ffa774a505763ca9a4e010e04e2bfd835077a6c0e0355872cb91a8d26650574"
+    },
+    {
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/RegistroRadicadoTareaWorkflowRepositoryIntegrationTests.cs",
+      "sha256": "57b6d01fbe2a473820a12ea9a2f45ba5a1880190706d0c40ed4bfb314c2577e7"
+    }
+  ],
+  "sourceHashPolicy": "Exact local checkout bytes inspected and tested; final reconstruction and remote CI pending.",
+  "nugetAudit": "NU1900: vulnerability index unavailable; restore/build completed, no vulnerability audit PASS claimed"
+}

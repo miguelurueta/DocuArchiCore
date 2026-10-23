@@ -1,56 +1,115 @@
-## 1. Discovery
+## 1. Exploración completada
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-416 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+- [x] 1.1 [S] Registrar lectura backend/legacy/React y ubicación real del row. Área/archivos: `evidence/exploration-baseline.json; refinement.md`. Origen: D-01, D-02, D-09, RQ-01, RQ-04, RQ-11. Verificación: hashes de archivos y condiciones legacy corroborados, sin cambios de producto.
+- [x] 1.2 [S] Registrar inventario y decisión de reutilización E2E. Área/archivos: `evidence/e2e-inventory.json; runner SCRUM-322`. Origen: D-08, RQ-10. Verificación: 0 hallazgos416 y15 de322; mutación arbitraria existente identificada y no ejecutada.
 
-## 2. Validacion Arquitectonica Inicial
+## 2. Contrato DTO
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 [S] Declarar nullable la tarea del response conservando request. Área/archivos: `MiApp.DTOs/DTOs/Radicacion/Tramite/TomarRadicadoPendienteDtos.cs`. Origen: D-05, RQ-07. Verificación: Response long? y request long? con nombres/campos restantes iguales.
+- [x] 2.2 [S] Comprobar consumidores .NET del cambio de tipo. Área/archivos: `referencias a TomarRadicadoPendienteResponseDto en Services/API/Core`. Origen: D-05, D-10, RQ-07, RQ-08. Verificación: lista concreta de lectores/asignaciones y compilación en orden, sin promesa ABI.
 
-## 3. Especificacion
+## 3. Lectura y persistencia
 
-- [ ] 3.1 Completar specs/jira-scrum-416/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 [S] Proyectar módulo en la consulta existente y row interno. Área/archivos: `MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs::BuildSelectOptions/TomarRadicadoPendienteRegistroRow`. Origen: D-01, RQ-01. Verificación: RawSelect incluye COALESCE(tde.util_tipo_modulo_envio,0) y no agrega consulta.
+- [x] 3.2 [M] Permitir update con tarea nullable y rechazar cero/negativos explícitos. Área/archivos: `MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs::ITomarRadicadoPendienteRepository/TomaPendiente`. Origen: D-04, RQ-06. Verificación: llamadas positivas previas compilan; null activa sin exigir tarea; 0/negativo no actualizan.
+- [x] 3.3 [M] Omitir tarea también de todas las reglas al activar sin Workflow. Área/archivos: `MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs::BuildUpdateOptions`. Origen: D-04, RQ-03, RQ-06. Verificación: null no incluye id_tarea_workflow en UpdateValues, ReglasValidacionCampo ni CampoParameterRegla; filtros4 intactos.
+- [x] 3.4 [M] Distinguir cardinalidad de update en la frontera de aplicación. Área/archivos: `MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs::TomaPendiente`. Origen: D-04, D-05, RQ-06, RQ-08. Verificación: 1 éxito,0 CONCURRENCY y>1 REPOSITORY_ERROR descrito, sin éxito falso.
 
-## 4. Implementacion Por Repo
+- [x] 3.5 [S] Conservar la causa interna del update base observado en E2E. Área/archivos: `MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs::UpdateDynamicWithValidationAsync; runner live416`. Origen: D-13, RQ-14. Verificación: única asignación Cause=ex; trigger MySQL real devuelve DB_UPDATE_FAILED con estado pendiente preservado y sin texto crudo.
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
+## 4. Política de aplicación
 
-## 5. Documentacion Tecnica
+- [x] 4.1 [M] Reutilizar tarea persistida de módulo2 antes del provisionador. Área/archivos: `MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs::TomaPendiente`. Origen: D-02, RQ-02, RQ-04. Verificación: misma tarea positiva y cero llamadas de provisión; hint distinto no reemplaza relación.
+- [x] 4.2 [M] Eliminar autoridad del request en la recuperación existente. Área/archivos: `MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs::TomarRadicadoPendienteWorkflowProvisioner.ObtieneOTomaTareaWorkflow`. Origen: D-02, RQ-02, RQ-04. Verificación: sin atajo requestTask; registro/servidor resuelve usuario/grupo/ruta/flujo/gabinete y fallo no actualiza DA.
+- [x] 4.3 [M] Activar módulo3 sin llamadas Workflow. Área/archivos: `MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs::TomaPendiente/Success`. Origen: D-03, RQ-03. Verificación: pasa null al update, responde null/WorkflowFueCreado=false, contexto documental intacto incluso sin aliasWF.
+- [x] 4.4 [S] Rechazar tipo no soportado sin fallback. Área/archivos: `MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs::TomaPendiente`. Origen: D-03, RQ-05. Verificación: 0/1/negativo/desconocido emiten MODULE_TYPE_UNSUPPORTED y no invocan provisión/update.
+- [x] 4.5 [S] Calcular creación desde el recorrido confirmado del servidor. Área/archivos: `MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs::WorkflowWasCreated/Success`. Origen: D-02, D-03, RQ-02, RQ-03, RQ-04. Verificación: persistida=false, creación confirmada=true, módulo3=false; hint no interviene en cálculo.
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
+- [x] 4.6 [M] Preservar diagnóstico en DA usuario. Área/archivos: `MiApp.Repository/Repositorio/GestorDocumental/usuario/RemitDestInternoR.cs::SolicitaEstructuraIdUsuarioGestion`. Origen: D-12, RQ-13. Verificación: causa y operación llegan a /tomar antes de conversión; fallo y ausencia diferenciados, firma previa y SQL preservados; regresión de consumidores previos y proyección sin texto crudo.
 
-## 6. Pruebas
+- [x] 4.7 [M] Preservar diagnóstico en DA plantilla. Área/archivos: `MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs::SolicitaEstructuraPlantillaRadicacionDefault`. Origen: D-12, RQ-13. Verificación: causa y operación llegan a /tomar antes de conversión; fallo y ausencia diferenciados, firma previa y SQL preservados; regresión de consumidores previos y proyección sin texto crudo.
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
+- [x] 4.8 [M] Preservar diagnóstico en WF usuario. Área/archivos: `MiApp.Repository/Repositorio/Workflow/usuario/UsuarioWorkflowR.cs::SolicitaEstructuraIdUsuarioWorkflowId`. Origen: D-12, RQ-13. Verificación: causa y operación llegan a /tomar antes de conversión; fallo y ausencia diferenciados, firma previa y SQL preservados; regresión de consumidores previos y proyección sin texto crudo.
 
-## 7. Revision Arquitectonica Antes De Publish
+- [x] 4.9 [M] Preservar diagnóstico en WF grupo. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Grupo/GruposWorkflowR.cs::SolicitaIdActividadRelacionadaGrupo`. Origen: D-12, RQ-13. Verificación: causa y operación llegan a /tomar antes de conversión; fallo y ausencia diferenciados, firma previa y SQL preservados; regresión de consumidores previos y proyección sin texto crudo.
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 4.10 [M] Preservar diagnóstico en WF actividad. Área/archivos: `MiApp.Repository/Repositorio/Workflow/Flujo/SolicitaDatosActividadInicioFlujoRepository.cs::SolicitaDatosActividadInicioFlujo`. Origen: D-12, RQ-13. Verificación: causa y operación llegan a /tomar antes de conversión; fallo y ausencia diferenciados, firma previa y SQL preservados; regresión de consumidores previos y proyección sin texto crudo.
 
-## 8. Publicacion
+- [x] 4.11 [M] Preservar diagnóstico en WF ruta. Área/archivos: `MiApp.Repository/Repositorio/Workflow/RutaTrabajo/SolicitaEstructuraRutaWorkflowRepository.cs::SolicitaEstructuraRutaWorkflow`. Origen: D-12, RQ-13. Verificación: causa y operación llegan a /tomar antes de conversión; fallo y ausencia diferenciados, firma previa y SQL preservados; regresión de consumidores previos y proyección sin texto crudo.
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 4.13 [M] Preservar diagnóstico en Registro WF. Área/archivos: `MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs::RegistrarTareaWorkflowAsync`. Origen: D-12, RQ-13. Verificación: causa y operación llegan a /tomar antes de conversión; fallo y ausencia diferenciados, firma previa y SQL preservados; primario/rollback/ambos Dispose independientes y commit confirmado diferenciados.
+
+## 5. Diagnóstico y observabilidad del endpoint
+
+- [x] 5.1 [M] Preservar Cause de resultados fallidos de lecturas y update. Área/archivos: `MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs::SolicitaRegistro/SolicitaActivoExistente/TomaPendiente`. Origen: D-06, RQ-09. Verificación: QueryResult fallido sin throw conserva causa original/operación en señal local, sin cambio SQL ni contrato del motor; excepción mínima de causa en3.5.
+- [x] 5.2 [M] Proyectar diagnóstico controlado en helpers existentes. Área/archivos: `MiApp.Services/Service/Radicacion/Tramite/Errors/TomarRadicadoPendienteErrors.cs; helpers Failure y catch tipado`. Origen: D-06, RQ-09. Verificación: Metadata describe etapa/operación/código/detalle antes de truncar; no se copian mensajes ajenos arbitrarios; códigos/message compatibles.
+- [x] 5.3 [M] Conservar causas disponibles del provisionador y límites de dependencias. Área/archivos: `MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs::TomarRadicadoPendienteWorkflowProvisioner`. Origen: D-06, RQ-09. Verificación: QueryResult con Cause no se descarta; AppResponses sin causa usa fallback explícito sin inventar proveedor ni registrar mensajes crudos.
+- [x] 5.4 [M] Añadir log estructurado correlacionado al recorrido. Área/archivos: `MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs::TomaPendiente y controller::TomarPendiente`. Origen: D-07, RQ-09. Verificación: RequestId único, operación/etapa/duración/usuario cuando resuelto, módulo técnico y presencia de tarea sin datos prohibidos.
+- [x] 5.5 [S] Mantener registro modular para dependencias realmente añadidas. Área/archivos: `DocuArchi.Api/Infrastructure/DependencyInjection/RadicacionPendientesServiceCollectionExtensions.cs`. Origen: D-07, RQ-09. Verificación: DI resuelve servicio/logger/contexto; ningún registro nuevo en Program.cs ni dependencia de módulo Workflow para3.
+
+- [x] 5.6 [M] Unificar catálogo y fábrica local de errores de tomar. Área/archivos: `MiApp.Services/Service/Radicacion/Tramite/Errors/TomarRadicadoPendienteErrors.cs; helpers Failure del servicio/provisionador`. Origen: D-06, D-11, RQ-09, RQ-12. Verificación: mismo constructor seguro para fallos propios/delegados, Code conocido estable y message conserva su formato; sin dependencia de Expediente/Terminar.
+
+- [x] 5.7 [M] Consumir proyección local en la frontera de tomar. Área/archivos: `DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs::TomarPendiente/BuildTomarPendienteError`. Origen: D-07, D-11, RQ-09, RQ-12. Verificación: claims/catch no retornan envelopes ajenos sin normalizar; Metadata y RequestId coherentes sin tocar acciones vecinas.
+
+- [x] 5.8 [M] Preservar diagnóstico en Servicio ruta. Área/archivos: `MiApp.Services/Service/Workflow/RutaTrabajo/SolicitaEstructuraRutaWorkflowService.cs::SolicitaEstructuraRutaWorkflow`. Origen: D-12, RQ-13. Verificación: causa y operación llegan a /tomar antes de conversión; fallo y ausencia diferenciados, firma previa y SQL preservados; regresión de consumidores previos y proyección sin texto crudo.
+
+## 6. Frontera HTTP
+
+- [x] 6.1 [M] Aplicar 403 sólo a pertenencia/plantilla denegada. Área/archivos: `DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs::TomarPendiente`. Origen: D-05, RQ-08. Verificación: FORBIDDEN403, restantes fallos previos400 y catch500; route/auth/resto de acciones intactos.
+- [x] 6.2 [M] Normalizar rechazos de claims del método tomar. Área/archivos: `DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs::TomarPendiente/BuildTomarPendienteError`. Origen: D-07, RQ-09. Verificación: DA/usuario inválido conserva400 con descripción y RequestId; faltaWF no rechaza módulo3.
+- [x] 6.3 [S] Documentar nullability y 403 en OpenAPI del endpoint existente. Área/archivos: `DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs::ProducesResponseType y schema DTO`. Origen: D-05, RQ-07, RQ-08. Verificación: schema real declara tarea nullable y403; serializador/casing global sin cambios.
+
+## 7. Regresión automatizada
+
+- [x] 7.1 [S] Actualizar fixtures previos a módulo2 explícito. Área/archivos: `tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteServiceTests.cs; TomarRadicadoPendienteRepositoryTests.cs`. Origen: D-01, D-08, RQ-01, RQ-10. Verificación: tests históricos ya no suponen que módulo0 es Workflow ni ocultan selección de módulo.
+- [x] 7.2 [M] Probar reutilización/recuperación y autoridad del hint en módulo2. Área/archivos: `tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteServiceTests.cs`. Origen: D-02, D-08, RQ-02, RQ-04, RQ-10. Verificación: persistida sin provisión, recuperación exitosa/fallida, hint contradictorio/no persistida y metadata correcta.
+- [x] 7.3 [M] Probar módulo3 con tarea null/cero/incidental y sin aliasWF. Área/archivos: `tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteServiceTests.cs`. Origen: D-03, D-04, D-08, RQ-03, RQ-06, RQ-10. Verificación: VerifyNoCalls Workflow, update con null, respuesta null y columna incidental preservada por opciones.
+- [x] 7.4 [M] Cubrir rechazos y cardinalidad sin efectos. Área/archivos: `tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteServiceTests.cs`. Origen: D-03, D-04, D-08, RQ-05, RQ-06, RQ-10. Verificación: tipo0/1/desconocido, pertenencia/plantilla, ya activo/otro estado/otro activo,0filas/>1 y cero invocaciones previas indebidas.
+- [x] 7.5 [M] Verificar QueryOptions y resultados fallidos sin excepción. Área/archivos: `tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs`. Origen: D-01, D-04, D-06, RQ-01, RQ-06, RQ-09. Verificación: select parametrizado,4filtros,reglas de null/positivo y Cause conservada ante failure sin throw.
+- [x] 7.6 [M] Probar provisionador concreto con dependencias controladas. Área/archivos: `tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs`. Origen: D-02, D-06, D-08, RQ-02, RQ-04, RQ-09. Verificación: hint no evita resolución de servidor; persistida no crea; fallos de dependencias descritos, sin decir E2E.
+- [x] 7.7 [M] Verificar respuesta serializada, correlación y sanitización en Production. Área/archivos: `tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteHostingTests.cs`. Origen: D-05, D-06, D-07, D-08, RQ-07, RQ-08, RQ-09. Verificación: HTTP conocido/desconocido/QueryResult fallido, sentinelas, logs y RequestId; DTO real devuelve null explícito con casing vigente.
+- [x] 7.8 [M] Extender controller/contrato y regresión de acciones vecinas. Área/archivos: `tests/TramiteDiasVencimiento.Tests/RadicacionPendientesControllerTests.cs; pruebas DTO/OpenAPI`. Origen: D-05, D-08, RQ-07, RQ-08, RQ-10. Verificación: 403 focal,400 anteriores,catch500,request vacío/nullable, schema real y métodos vecinos conservados.
+- [x] 7.9 [M] Verificar consumidor React sin modificarlo. Área/archivos: `React src/modules/radicacion/hooks/useTomarRadicadoPendiente.spec.test.tsx; useRadicacionGabineteWorkflow.spec.test.tsx`. Origen: D-05, D-08, RQ-08, RQ-10. Verificación: pruebas existentes y/o helper real con respuesta capturada demuestran contexto nullable y ausencia de búsqueda por tarea; no atribuir navegador.
+
+- [x] 7.10 [M] Cubrir errores delegados y paridad de todos los rechazos. Área/archivos: `tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteHostingTests.cs; pruebas de catálogo/fábrica`. Origen: D-06, D-07, D-11, RQ-09, RQ-12. Verificación: Message/UserMessage sensibles, objetos arbitrarios, causa conocida/desconocida y QueryResult fallido sin throw se comprueban en HTTP Production y logs.
+
+- [x] 7.11 [M] Verificar transporte diagnóstico de dependencias compartidas. Área/archivos: `tests/TramiteDiasVencimiento.Tests/*RepositoryTests.cs; SolicitaEstructuraRutaWorkflowServiceTests.cs`. Origen: D-12, RQ-13. Verificación: resultados fallidos sin throw, excepciones, ausencia válida y firmas antiguas cubiertos con regresión de registro inicial.
+
+- [x] 7.12 [M] Verificar fallos secundarios del registro Workflow. Área/archivos: `tests/TramiteDiasVencimiento.Tests/RegistroRadicadoTareaWorkflowRepositoryTests.cs`. Origen: D-12, RQ-13. Verificación: fallo primario más rollback y ambos Dispose conserva orden y causas; commit seguido de limpieza fallida no oculta persistencia.
+
+## 8. Integración E2E con datos propios
+
+- [x] 8.1 [M] Construir variante live416 sobre infraestructura existente. Área/archivos: `Tools/e2e-agent/test/scrum416TomarPendienteModulos.live.e2e.test.js; auth/httpClient/fixtures existentes`. Origen: D-08, RQ-10. Verificación: activación explícita, API/login reales, MySQL propio etiquetado y fixtures sintéticos; no activa registros arbitrarios de322.
+- [x] 8.2 [M] Ejecutar matriz módulo2 con comprobación de persistencia. Área/archivos: `runner live416; snapshots DA/WF`. Origen: D-02, D-08, RQ-02, RQ-04, RQ-10. Verificación: reutiliza sin nueva tarea, recovery crea/enlaza una y fallo conserva pendiente; hint no manda.
+- [x] 8.3 [M] Ejecutar matriz módulo3 y no soportados con snapshots. Área/archivos: `runner live416; snapshots DA/WF`. Origen: D-03, D-04, D-08, RQ-03, RQ-05, RQ-06, RQ-10. Verificación: null/0/incidental y hint conservan tarea DB, no producen actividad WF, respuesta null; desconocidos cero efectos.
+- [x] 8.4 [M] Comprobar rechazo y competencia sobre la misma fila con DB real. Área/archivos: `runner live416; fixtures de pertenencia/activo/estado`. Origen: D-04, D-08, D-10, RQ-06, RQ-08, RQ-10. Verificación: una transición por fila; resto rechazo; autorización y activo previo bloquean sin afirmar exclusión global.
+- [x] 8.5 [S] Verificar limpieza y registrar capturas seguras. Área/archivos: `carpeta técnica SCRUM-416/evidencias; runner live416`. Origen: D-08, D-09, RQ-09, RQ-10, RQ-11. Verificación: contenedor propio eliminado, recursos propios cerrados, cero secretos/SQL privado, resultados/skips/bloqueos reales separados.
+
+- [x] 8.6 [M] Provocar fallos reales de consulta y actualización sólo en fixtures propios. Área/archivos: `Tools/e2e-agent/test/scrum416TomarPendienteModulos.live.e2e.test.js; MySQL propio etiquetado`. Origen: D-08, D-11, RQ-09, RQ-10, RQ-12. Verificación: capturas correlacionadas describen causa SQL real sin nombres físicos/secretos; estado/tarea se comprueban antes/después y no se afirma compensación DA/WF.
+
+- [x] 8.7 [M] Sustituir placeholder de integración Workflow por prueba ejecutable. Área/archivos: `tests/TramiteDiasVencimiento.Tests/RegistroRadicadoTareaWorkflowRepositoryIntegrationTests.cs`. Origen: D-12, RQ-13. Verificación: MySQL real propio comprueba escritura/rollback y lectura posterior; registrar ejecución o bloqueo explícito, nunca considerar Skip vacío como PASS.
+
+## 9. Documentación técnica propia y enlace histórico
+
+- [x] 9.1 [S] Documentar problema y matriz final por módulo. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/01-Resumen.md`. Origen: D-09, RQ-11. Verificación: antes/después, módulo2/3/desconocido y alcance implementado comprobables.
+- [x] 9.2 [S] Trazar requerimientos a comportamiento y evidencia. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/02-Modelo-De-Requerimientos.md`. Origen: D-09, RQ-11. Verificación: RQ01..14 enlazan funciones, escenarios y resultados reales.
+- [x] 9.3 [S] Documentar cambios y dependencias por repositorio. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/03-Cambios-Tecnicos.md`. Origen: D-09, D-10, RQ-11. Verificación: archivos/capas y DTO ABI/nullability explícitos; exclusiones sin atribuir cambios inexistentes.
+- [x] 9.4 [M] Describir funciones modificadas con entradas/salidas/fallos. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/04-Funciones.md`. Origen: D-09, RQ-11. Verificación: servicio/provisionador/lectura/update/controller con namespaces, parámetros,retornos,validaciones y errores reales.
+- [x] 9.5 [M] Finalizar contrato y catálogo descrito. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/05-Contratos-Api.md`. Origen: D-05, D-06, D-09, RQ-07, RQ-08, RQ-09, RQ-11. Verificación: cada Code emitido con significado/HTTP/descripción/acción y técnicos separados; null wire y403 comprobados.
+- [x] 9.6 [S] Documentar consumidor real y cambio observable. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/06-Documento-Tecnico-Frontend.md`. Origen: D-05, D-09, RQ-08, RQ-11. Verificación: ruta/casing/nullable y403 frente a400 histórico; React no decide módulo ni cambia en este corte.
+- [x] 9.7 [M] Registrar pruebas ejecutadas y límites. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/07-Pruebas.md; evidencias/`. Origen: D-08, D-09, RQ-10, RQ-11. Verificación: comandos/entorno/SHAs/IDs propios/snapshots/limpieza/resultados y omitidos; ningún inventario como PASS funcional.
+- [x] 9.8 [S] Documentar logs y diagnóstico disponible. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/08-Observabilidad.md`. Origen: D-06, D-07, D-09, RQ-09, RQ-11. Verificación: contexto técnico y correlación seguros; sin promesa de consola React o causa de proveedor no disponible.
+- [x] 9.9 [S] Registrar riesgos residuales y despliegue compatible. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/09-Riesgos-Y-Compatibilidad.md`. Origen: D-09, D-10, RQ-08, RQ-11. Verificación: recompilación,huérfana WF tras carrera,prechequeo de activo entre filas y no atomicidad distribuidas explícitos.
+- [x] 9.10 [M] Actualizar diagramas de decisión y secuencia por módulo. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/Diagramas/01-Secuencia.md; Diagramas/02-Estados.md`. Origen: D-01, D-02, D-03, D-09, RQ-01, RQ-02, RQ-03, RQ-11. Verificación: rama3 omite Workflow,unknown bloquea,update y retorno coinciden con código.
+- [x] 9.11 [S] Corregir premisas vigentes de322 enlazando este corte. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/{05,06,09} y referencias diagramas`. Origen: D-09, RQ-11. Verificación: descripción por módulo y vínculo416; capturas/resultados históricos no reescritos.
+
+- [x] 9.12 [S] Comprobar cobertura del catálogo de errores definitivo. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/05-Contratos-Api.md; pruebas de catálogo`. Origen: D-09, D-11, RQ-11, RQ-12. Verificación: cada Code emitido/fallback tiene significado, descripción y acción; códigos delegados reales inventariados y técnicos separados de públicos.
+
+- [x] 9.13 [S] Publicar matriz de causas y descripciones de todo el recorrido. Área/archivos: `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/05-Contratos-Api.md; 11-Auditoria-Cadena-Base-Datos.md`. Origen: D-12, RQ-13. Verificación: cada error serializado y secundario tiene código, descripción, operación, acción y evidencia; marcar propuestos frente a observados.
+
+## 10. Revisión e integración
+
+- [x] 10.1 [M] Ejecutar build y suites focales del conjunto actualizado. Área/archivos: `proyectos DTOs/Repository/Services/API; tests/TramiteDiasVencimiento.Tests`. Origen: D-08, D-10, RQ-10, RQ-11. Verificación: comandos exactos y número aprobado/fallido/omitido; no equivaler build a E2E.
+- [x] 10.2 [M] Completar revisión arquitectónica con evidencia vigente. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-06, D-07, D-09, D-10, RQ-09, RQ-10, RQ-11. Verificación: ERR01..08 con código/prueba/resultado SHA256 y revisión ligada al commit; pendientes bloquean aprobación.
+- [ ] 10.3 [M] Reconstruir integración con SHAs definitivos. Área/archivos: `build-manifest.json; sync.md; orchestration-state.json`. Origen: D-10, RQ-11. Verificación: siete repos con heads verificados y restore/build final antes del merge final; no aprobar por crear candidato. <!-- opsxj:post-publish -->.
+- [ ] 10.4 [S] Publicar y cerrar mediante gates nativos con evidencia final. Área/archivos: `opsxj:orchestrate:publish y opsxj:orchestrate:archive`. Origen: D-10, RQ-11. Verificación: PRs según DAG, CI real, archivo con runId final correcto y Jira sólo al completar gates. <!-- opsxj:post-publish -->.

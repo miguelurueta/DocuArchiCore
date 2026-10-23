@@ -1,0 +1,136 @@
+{
+  "issueKey": "SCRUM-416",
+  "capturedAtUtc": "2026-10-23T22:37:16.351671+00:00",
+  "kind": "static_review_only",
+  "productCodeChanged": false,
+  "functionalTestsExecuted": false,
+  "sources": [
+    {
+      "role": "DA usuario",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/GestorDocumental/usuario/RemitDestInternoR.cs",
+      "sha256": "d68046a2dbd3a6929665f80e097298a0bcf4efea136262c2750888217eab0571",
+      "method": "SolicitaEstructuraIdUsuarioGestion",
+      "lineAnchors": [
+        18,
+        125
+      ],
+      "finding": "Confunde consulta fallida con ausencia de usuario y pierde Cause."
+    },
+    {
+      "role": "DA plantilla",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+      "sha256": "123a79047a21af1a2864e3c11b48a24bb15aadd174e6c82cf80cfacd812bb3a9",
+      "method": "SolicitaEstructuraPlantillaRadicacionDefault",
+      "lineAnchors": [
+        16,
+        129
+      ],
+      "finding": "Presenta fallos técnicos como NotFound y pierde Cause."
+    },
+    {
+      "role": "WF usuario",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/Workflow/usuario/UsuarioWorkflowR.cs",
+      "sha256": "97d60f7fa075ef4ae13e9651aefb77b448f2d0b5bfdecf4dd15ba5191c5d9253",
+      "method": "SolicitaEstructuraIdUsuarioWorkflowId",
+      "lineAnchors": [
+        15,
+        106
+      ],
+      "finding": "AppResponse, no QueryResult público: descarta Cause y mezcla fallo/ausencia."
+    },
+    {
+      "role": "WF grupo",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/Workflow/Grupo/GruposWorkflowR.cs",
+      "sha256": "6d787d51786f3e71ec7b39a6b3664bd11096fe3ae24ab83a652853572f60b093",
+      "method": "SolicitaIdActividadRelacionadaGrupo",
+      "lineAnchors": [
+        10,
+        90,
+        123,
+        134,
+        146
+      ],
+      "finding": "AppResponse descarta Cause; catch usa mensaje de intervalo de alarma ajeno a esta operación."
+    },
+    {
+      "role": "WF actividad",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/Workflow/Flujo/SolicitaDatosActividadInicioFlujoRepository.cs",
+      "sha256": "c364f7a0d4b25e31f6473784b34443874144da53a94047321fc5da9308baefb4",
+      "method": "SolicitaDatosActividadInicioFlujo",
+      "lineAnchors": [
+        11,
+        16,
+        21,
+        25,
+        30,
+        64,
+        67,
+        87,
+        96,
+        106,
+        124,
+        126,
+        143,
+        145
+      ],
+      "finding": "Descarta Cause y expone textos crudos; vacío exitoso es distinto de fallo SQL."
+    },
+    {
+      "role": "WF ruta",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/Workflow/RutaTrabajo/SolicitaEstructuraRutaWorkflowRepository.cs",
+      "sha256": "58a562b1edbe5ee791d865ad424245608a7f860273c85078d9fc73495aaa6b47",
+      "method": "SolicitaEstructuraRutaWorkflow",
+      "lineAnchors": [
+        11,
+        22,
+        25,
+        29,
+        35
+      ],
+      "finding": "Pierde Cause; ausencia válida devuelve éxito con data null."
+    },
+    {
+      "role": "Servicio ruta",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/Workflow/RutaTrabajo/SolicitaEstructuraRutaWorkflowService.cs",
+      "sha256": "09dae9e1057f83534560e845f4648e9cfe69d9324bc456385b15203a806086f1",
+      "method": "SolicitaEstructuraRutaWorkflow",
+      "lineAnchors": [
+        13,
+        20,
+        23,
+        25,
+        28,
+        29,
+        37,
+        41,
+        44,
+        55,
+        64,
+        68,
+        74,
+        77
+      ],
+      "finding": "Reenvía errores sin Metadata; catch puede exponer ex.Message."
+    },
+    {
+      "role": "Registro WF",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "fba5c79d9205df218ce8950f6bc9e8e1c7af30ec409b0ede5ba9cdd54e516a1d",
+      "method": "RegistrarTareaWorkflowAsync",
+      "lineAnchors": [
+        22,
+        51,
+        158
+      ],
+      "finding": "AppError sin Code/UserMessage; ex.Message crudo; rollback silenciado y Dispose puede sustituir causa principal."
+    },
+    {
+      "role": "Integration placeholder",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/openspec/changes/scrum-416-actualiza-estado-pendiente-radicacion/evidence/registration-integration-baseline.cs.txt",
+      "sha256": "eb66ca821509aeb78370d2ee5e82aaa7f2bd0388d9a80b260a60b5c5f1d6cf7a",
+      "finding": "Fact Skip y cuerpo vacío; no es evidencia de integración ejecutada.",
+      "originalPath": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/RegistroRadicadoTareaWorkflowRepositoryIntegrationTests.cs",
+      "historicalSnapshot": true
+    }
+  ]
+}

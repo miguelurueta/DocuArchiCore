@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-416`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
-| DocuArchiCore.Abstractions | no | no_code_change | fuera de alcance | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | existing POST HTTP403 ownership, nullable OpenAPI and correlated safe responses | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | tests, owned real E2E, consumer compatibility, own technical documentation and final integration | done | https://github.com/miguelurueta/DocuArchiCore/pull/732 | pending | todo |
+| DocuArchiCore.Abstractions | no | no_code_change | outside SCRUM-416 implementation scope | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | outside SCRUM-416 implementation scope | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | yes | implementation_required | nullable task response; unchanged optional request | pending | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | module2/3 policy, server task authority, recovery and safe diagnosis | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | canonical module projection, nullable conditional update and cause preservation; row remains in Repository | pending | n/a | pending | todo |
+| MiApp.Models | yes | traceability_only | reuse existing models; the changed internal row lives in Repository | n/a | n/a | n/a | tracked |
 
 ## Operating Rule
 
@@ -44,4 +44,4 @@ Source: opsxj:orchestrate:new
 
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+| none | n/a | n/a | n/a | n/a | n/a | n/a | Remote baseline resolution pending; dependency DAG is declared above |

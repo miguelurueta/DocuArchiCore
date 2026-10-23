@@ -42,6 +42,7 @@ public sealed class TomarRadicadoPendienteRepositoryTests
         Assert.Equal("ra_rad_estados_modulo_radicacion", captured!.TableName);
         Assert.Equal(99L, captured.Filters["id_estado_radicado"]);
         Assert.Equal("DA", captured.DefaultAlias);
+        Assert.Contains("COALESCE(tde.util_tipo_modulo_envio, 0) AS UtilTipoModuloEnvio", captured.RawSelect);
     }
 
     [Fact]

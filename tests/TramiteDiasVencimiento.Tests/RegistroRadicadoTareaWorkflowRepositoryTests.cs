@@ -9,7 +9,7 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
 
-public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
+public sealed partial class RegistroRadicadoTareaWorkflowRepositoryTests
 {
     [Fact]
     public async Task RegistrarTareaWorkflowAsync_CuandoTodoOk_ConfirmaCommitYRetornaId()
@@ -218,20 +218,23 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
     {
         public string? FailOnStep { get; set; }
         public bool RouteExists { get; set; } = true;
+        public bool FailRollback { get; set; }
+        public bool FailTransactionDispose { get; set; }
+        public bool FailConnectionDispose { get; set; }
         public bool BindingMode { get; set; }
         public int BindingResponseRows { get; set; } = 1;
         public FakeDbConnection? LastConnection { get; private set; }
 
         public IDbConnection GetOpenConnection(string? dbAlias = null)
         {
-            LastConnection = new FakeDbConnection(FailOnStep, RouteExists, BindingMode, BindingResponseRows);
+            LastConnection = new FakeDbConnection(FailOnStep, RouteExists, BindingMode, BindingResponseRows, FailRollback, FailTransactionDispose, FailConnectionDispose);
             LastConnection.Open();
             return LastConnection;
         }
 
         public Task<IDbConnection> GetOpenConnectionAsync(string? dbAlias = null)
         {
-            LastConnection = new FakeDbConnection(FailOnStep, RouteExists, BindingMode, BindingResponseRows);
+            LastConnection = new FakeDbConnection(FailOnStep, RouteExists, BindingMode, BindingResponseRows, FailRollback, FailTransactionDispose, FailConnectionDispose);
             LastConnection.Open();
             return Task.FromResult<IDbConnection>(LastConnection);
         }
@@ -248,12 +251,24 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
         private readonly int _bindingResponseRows;
         private ConnectionState _state = ConnectionState.Closed;
 
-        public FakeDbConnection(string? failOnStep, bool routeExists, bool bindingMode, int bindingResponseRows)
+        public FakeDbConnection(string? failOnStep, bool routeExists, bool bindingMode, int bindingResponseRows, bool failRollback, bool failTransactionDispose, bool failConnectionDispose)
         {
             _failOnStep = failOnStep;
             _routeExists = routeExists;
             _bindingMode = bindingMode;
             _bindingResponseRows = bindingResponseRows;
+            FailRollback=failRollback;FailTransactionDispose=failTransactionDispose;FailConnectionDispose=failConnectionDispose;
+        }
+
+        public bool FailRollback { get; }
+        public bool FailTransactionDispose { get; }
+        public bool FailConnectionDispose { get; }
+        public bool DisposeAttempted { get; private set; }
+        protected override void Dispose(bool disposing)
+        {
+            DisposeAttempted=true;
+            base.Dispose(disposing);
+            if(disposing && FailConnectionDispose)throw new InvalidOperationException("private-connection-dispose");
         }
 
         public List<string> ExecutedSteps { get; } = [];
@@ -272,7 +287,7 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
 
         protected override DbTransaction BeginDbTransaction(IsolationLevel isolationLevel)
         {
-            LastTransaction = new FakeDbTransaction(this);
+            LastTransaction = new FakeDbTransaction(this,FailRollback,FailTransactionDispose);
             return LastTransaction;
         }
 
@@ -286,18 +301,28 @@ public sealed class RegistroRadicadoTareaWorkflowRepositoryTests
     {
         private readonly DbConnection _connection;
 
-        public FakeDbTransaction(DbConnection connection)
+        public FakeDbTransaction(DbConnection connection,bool failRollback,bool failDispose)
         {
             _connection = connection;
+            _failRollback=failRollback;_failDispose=failDispose;
         }
 
+        private readonly bool _failRollback;
+        private readonly bool _failDispose;
+        public bool DisposeAttempted { get; private set; }
+        protected override void Dispose(bool disposing)
+        {
+            DisposeAttempted=true;
+            if(_failDispose)throw new InvalidOperationException("private-transaction-dispose");
+            base.Dispose(disposing);
+        }
         public bool Committed { get; private set; }
         public bool RolledBack { get; private set; }
 
         public override IsolationLevel IsolationLevel => IsolationLevel.ReadCommitted;
         protected override DbConnection DbConnection => _connection;
         public override void Commit() => Committed = true;
-        public override void Rollback() => RolledBack = true;
+        public override void Rollback() { RolledBack = true; if(_failRollback)throw new InvalidOperationException("private-rollback"); }
     }
 
     private sealed class FakeDbCommand : DbCommand

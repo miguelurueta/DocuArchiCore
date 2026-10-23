@@ -1,0 +1,371 @@
+[
+  {
+    "scenario": "module3-task-",
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "OK",
+      "data": {
+        "IdEstadoRadicado": 99,
+        "IdRadicado": 77,
+        "ConsecutivoRadicado": "fixture-416",
+        "IdTareaWorkflow": null,
+        "EstadoAnterior": 1,
+        "EstadoActual": 0,
+        "RequiereGestionDocumental": true,
+        "TieneTramiteDocumentalActivoEstado0": true,
+        "DestinoPostRegistro": "documentos",
+        "ContextoDocumental": {
+          "IdGabinete": 1,
+          "NombreGabinete": "fixture",
+          "IdTipoTramite": 1,
+          "TipoPlantillaTramite": null,
+          "NombreTramite": "fixture",
+          "UtilEstadoPendienteRad": true,
+          "IdRutaWorkflow": null,
+          "IdRutaWorkflowConfigurada": null
+        },
+        "MetadataOperativa": {
+          "WorkflowFueCreado": false,
+          "MetaStatus": "ok",
+          "DurationMs": 61,
+          "RequestId": "0HNPHBDOH7R81:00000001"
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "ok",
+        "RequestId": "0HNPHBDOH7R81:00000001",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    },
+    "state": {
+      "Item1": 0,
+      "Item2": null
+    },
+    "workflowRows": 0
+  },
+  {
+    "scenario": "module3-task-0",
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "OK",
+      "data": {
+        "IdEstadoRadicado": 99,
+        "IdRadicado": 77,
+        "ConsecutivoRadicado": "fixture-416",
+        "IdTareaWorkflow": null,
+        "EstadoAnterior": 1,
+        "EstadoActual": 0,
+        "RequiereGestionDocumental": true,
+        "TieneTramiteDocumentalActivoEstado0": true,
+        "DestinoPostRegistro": "documentos",
+        "ContextoDocumental": {
+          "IdGabinete": 1,
+          "NombreGabinete": "fixture",
+          "IdTipoTramite": 1,
+          "TipoPlantillaTramite": null,
+          "NombreTramite": "fixture",
+          "UtilEstadoPendienteRad": true,
+          "IdRutaWorkflow": null,
+          "IdRutaWorkflowConfigurada": null
+        },
+        "MetadataOperativa": {
+          "WorkflowFueCreado": false,
+          "MetaStatus": "ok",
+          "DurationMs": 22,
+          "RequestId": "0HNPHBDOH7R81:00000002"
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "ok",
+        "RequestId": "0HNPHBDOH7R81:00000002",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    },
+    "state": {
+      "Item1": 0,
+      "Item2": 0
+    },
+    "workflowRows": 0
+  },
+  {
+    "scenario": "module3-task-123",
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "OK",
+      "data": {
+        "IdEstadoRadicado": 99,
+        "IdRadicado": 77,
+        "ConsecutivoRadicado": "fixture-416",
+        "IdTareaWorkflow": null,
+        "EstadoAnterior": 1,
+        "EstadoActual": 0,
+        "RequiereGestionDocumental": true,
+        "TieneTramiteDocumentalActivoEstado0": true,
+        "DestinoPostRegistro": "documentos",
+        "ContextoDocumental": {
+          "IdGabinete": 1,
+          "NombreGabinete": "fixture",
+          "IdTipoTramite": 1,
+          "TipoPlantillaTramite": null,
+          "NombreTramite": "fixture",
+          "UtilEstadoPendienteRad": true,
+          "IdRutaWorkflow": null,
+          "IdRutaWorkflowConfigurada": null
+        },
+        "MetadataOperativa": {
+          "WorkflowFueCreado": false,
+          "MetaStatus": "ok",
+          "DurationMs": 21,
+          "RequestId": "0HNPHBDOH7R81:00000003"
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "ok",
+        "RequestId": "0HNPHBDOH7R81:00000003",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    },
+    "state": {
+      "Item1": 0,
+      "Item2": 123
+    },
+    "workflowRows": 0
+  },
+  {
+    "scenario": "module2-reuse",
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "OK",
+      "data": {
+        "IdEstadoRadicado": 99,
+        "IdRadicado": 77,
+        "ConsecutivoRadicado": "fixture-416",
+        "IdTareaWorkflow": 123,
+        "EstadoAnterior": 1,
+        "EstadoActual": 0,
+        "RequiereGestionDocumental": true,
+        "TieneTramiteDocumentalActivoEstado0": true,
+        "DestinoPostRegistro": "documentos",
+        "ContextoDocumental": {
+          "IdGabinete": 1,
+          "NombreGabinete": "fixture",
+          "IdTipoTramite": 1,
+          "TipoPlantillaTramite": null,
+          "NombreTramite": "fixture",
+          "UtilEstadoPendienteRad": true,
+          "IdRutaWorkflow": null,
+          "IdRutaWorkflowConfigurada": null
+        },
+        "MetadataOperativa": {
+          "WorkflowFueCreado": false,
+          "MetaStatus": "ok",
+          "DurationMs": 18,
+          "RequestId": "0HNPHBDOH7R81:00000004"
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "ok",
+        "RequestId": "0HNPHBDOH7R81:00000004",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    },
+    "state": {
+      "Item1": 0,
+      "Item2": 123
+    },
+    "workflowRows": 0
+  },
+  {
+    "scenario": "module2-recovery",
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "OK",
+      "data": {
+        "IdEstadoRadicado": 99,
+        "IdRadicado": 77,
+        "ConsecutivoRadicado": "fixture-416",
+        "IdTareaWorkflow": 1,
+        "EstadoAnterior": 1,
+        "EstadoActual": 0,
+        "RequiereGestionDocumental": true,
+        "TieneTramiteDocumentalActivoEstado0": true,
+        "DestinoPostRegistro": "documentos",
+        "ContextoDocumental": {
+          "IdGabinete": 1,
+          "NombreGabinete": "fixture",
+          "IdTipoTramite": 1,
+          "TipoPlantillaTramite": null,
+          "NombreTramite": "fixture",
+          "UtilEstadoPendienteRad": true,
+          "IdRutaWorkflow": null,
+          "IdRutaWorkflowConfigurada": null
+        },
+        "MetadataOperativa": {
+          "WorkflowFueCreado": true,
+          "MetaStatus": "ok",
+          "DurationMs": 72,
+          "RequestId": "0HNPHBDOH7R81:00000005"
+        }
+      },
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "ok",
+        "RequestId": "0HNPHBDOH7R81:00000005",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    },
+    "state": {
+      "Item1": 0,
+      "Item2": 1
+    },
+    "workflowRows": 1
+  },
+  {
+    "scenario": "unsupported",
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "El tr\u00E1mite no permite tomar este radicado pendiente. Revise su configuraci\u00F3n. Code=RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED; requestId=0HNPHBDOH7R81:00000006",
+      "data": null,
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "ERROR",
+        "RequestId": "0HNPHBDOH7R81:00000006",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "validation",
+          "Operation": "take-pending",
+          "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED",
+          "TechnicalDetail": "El tr\u00E1mite no permite tomar este radicado pendiente. Revise su configuraci\u00F3n."
+        }
+      },
+      "errors": [
+        {
+          "Type": "Error",
+          "Code": "RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED",
+          "Message": "El tr\u00E1mite no permite tomar este radicado pendiente. Revise su configuraci\u00F3n.",
+          "UserMessage": "El tr\u00E1mite no permite tomar este radicado pendiente. Revise su configuraci\u00F3n.",
+          "Field": null
+        }
+      ]
+    },
+    "state": {
+      "Item1": 1,
+      "Item2": null
+    },
+    "workflowRows": 1
+  },
+  {
+    "scenario": "workflow-write-failure-rollback",
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "No fue posible preparar el flujo documental para tomar el radicado. Code=RADICACION_TOMAR_PENDIENTE_WORKFLOW_ERROR; requestId=0HNPHBDOH7R81:00000007",
+      "data": null,
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "ERROR",
+        "RequestId": "0HNPHBDOH7R81:00000007",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Operation": "register-wf-task:Q04",
+          "Stage": "transaction",
+          "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_DB_SCHEMA_MISMATCH",
+          "TechnicalDetail": "La estructura de datos no coincide con la consulta requerida."
+        }
+      },
+      "errors": [
+        {
+          "Type": "Error",
+          "Code": "RADICACION_TOMAR_PENDIENTE_WORKFLOW_ERROR",
+          "Message": "No fue posible preparar el flujo documental para tomar el radicado.",
+          "UserMessage": "No fue posible preparar el flujo documental para tomar el radicado.",
+          "Field": null
+        }
+      ]
+    },
+    "state": {
+      "Item1": 1,
+      "Item2": null
+    },
+    "workflowRows": 1
+  },
+  {
+    "scenario": "real-query-failure",
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "No fue posible consultar o guardar el cambio del radicado pendiente. Code=RADICACION_TOMAR_PENDIENTE_REPOSITORY_ERROR; requestId=0HNPHBDOH7R81:00000008",
+      "data": null,
+      "meta": {
+        "Total": 0,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "ERROR",
+        "RequestId": "0HNPHBDOH7R81:00000008",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": {
+          "Stage": "lookup",
+          "Operation": "read-pending-record",
+          "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_DB_SCHEMA_MISMATCH",
+          "TechnicalDetail": "La estructura de datos no coincide con la consulta requerida."
+        }
+      },
+      "errors": [
+        {
+          "Type": "Error",
+          "Code": "RADICACION_TOMAR_PENDIENTE_REPOSITORY_ERROR",
+          "Message": "No fue posible consultar o guardar el cambio del radicado pendiente.",
+          "UserMessage": "No fue posible consultar o guardar el cambio del radicado pendiente.",
+          "Field": null
+        }
+      ]
+    },
+    "state": {
+      "Item1": 1,
+      "Item2": null
+    },
+    "workflowRows": 1
+  }
+]

@@ -1,3 +1,4 @@
+using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.Radicacion.Tramite;
 using MiApp.DTOs.DTOs.Utilidades;
@@ -12,7 +13,7 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
 
-public sealed class TomarRadicadoPendienteServiceTests
+public sealed partial class TomarRadicadoPendienteServiceTests
 {
     [Fact]
     public async Task TomaPendiente_ConTareaExistente_CambiaEstadoUnoACero()
@@ -99,7 +100,7 @@ public sealed class TomarRadicadoPendienteServiceTests
             It.IsAny<string?>(),
             It.IsAny<TomarRadicadoPendienteRequestDto?>(),
             It.IsAny<string>()), Times.Never);
-        repository.Verify(r => r.TomaPendiente(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<long>(), It.IsAny<string>()), Times.Never);
+        repository.Verify(r => r.TomaPendiente(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<long?>(), It.IsAny<string>()), Times.Never);
     }
 
     [Fact]
@@ -111,13 +112,13 @@ public sealed class TomarRadicadoPendienteServiceTests
 
         Assert.False(result.success);
         Assert.Contains("RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE", result.message);
-        repository.Verify(r => r.TomaPendiente(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<long>(), It.IsAny<string>()), Times.Never);
+        repository.Verify(r => r.TomaPendiente(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<long?>(), It.IsAny<string>()), Times.Never);
     }
 
     [Fact]
     public async Task TomaPendiente_CuandoWorkflowFalla_NoActualizaEstado()
     {
-        var service = BuildService(out _, out _, out var repository, out var workflow);
+        var service = BuildService(out _, out _, out var repository, out var workflow, idTareaWorkflow: 0);
         workflow
             .Setup(w => w.ObtieneOTomaTareaWorkflow(
                 It.IsAny<TomarRadicadoPendienteRegistroRow>(),
@@ -146,7 +147,7 @@ public sealed class TomarRadicadoPendienteServiceTests
 
         Assert.False(result.success);
         Assert.Contains("RADICACION_TOMAR_PENDIENTE_WORKFLOW_ERROR", result.message);
-        repository.Verify(r => r.TomaPendiente(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<long>(), It.IsAny<string>()), Times.Never);
+        repository.Verify(r => r.TomaPendiente(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<long?>(), It.IsAny<string>()), Times.Never);
     }
 
     [Fact]
@@ -180,7 +181,8 @@ public sealed class TomarRadicadoPendienteServiceTests
         out Mock<ITomarRadicadoPendienteWorkflowProvisioner> workflow,
         int estado = 1,
         int idUsuarioRegistro = 55,
-        long idTareaWorkflow = 123)
+        long idTareaWorkflow = 123, int module = 2,
+        Microsoft.Extensions.Logging.ILogger<TomarRadicadoPendienteService>? logger = null)
     {
         remitRepo = new Mock<IRemitDestInternoR>();
         plantillaRepo = new Mock<ISystemPlantillaRadicadoR>();
@@ -188,10 +190,10 @@ public sealed class TomarRadicadoPendienteServiceTests
         workflow = new Mock<ITomarRadicadoPendienteWorkflowProvisioner>();
 
         remitRepo
-            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA"))
+            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(BuildUsuarioGestionResponse(55));
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -212,6 +214,7 @@ public sealed class TomarRadicadoPendienteServiceTests
                 message = "OK",
                 data = new TomarRadicadoPendienteRegistroRow
                 {
+                    UtilTipoModuloEnvio = module,
                     IdEstadoRadicado = 99,
                     IdRadicado = 77,
                     ConsecutivoRadicado = "RAD-99",
@@ -241,7 +244,7 @@ public sealed class TomarRadicadoPendienteServiceTests
             remitRepo.Object,
             plantillaRepo.Object,
             repository.Object,
-            workflow.Object);
+            workflow.Object, logger);
     }
 
     private static AppResponses<RemitDestInterno> BuildUsuarioGestionResponse(int idUsuarioRadicacion) =>

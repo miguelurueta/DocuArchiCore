@@ -1,0 +1,689 @@
+{
+  "issueKey": "SCRUM-416",
+  "status": "passed",
+  "scenarios": [
+    {
+      "name": "module3-task-null",
+      "http": 200,
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 99,
+          "IdRadicado": 77,
+          "ConsecutivoRadicado": "fixture-416",
+          "IdTareaWorkflow": null,
+          "EstadoAnterior": 1,
+          "EstadoActual": 0,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos",
+          "ContextoDocumental": {
+            "IdGabinete": 1,
+            "NombreGabinete": "fixture",
+            "IdTipoTramite": 1,
+            "TipoPlantillaTramite": null,
+            "NombreTramite": "fixture",
+            "UtilEstadoPendienteRad": true,
+            "IdRutaWorkflow": null,
+            "IdRutaWorkflowConfigurada": null
+          },
+          "MetadataOperativa": {
+            "WorkflowFueCreado": false,
+            "MetaStatus": "ok",
+            "DurationMs": 285,
+            "RequestId": "0HNPHBBEGBKSF:00000003"
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "0HNPHBBEGBKSF:00000003",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "requestId": "0HNPHBBEGBKSF:00000003",
+      "before": "1:NULL:55:100:0:0:0",
+      "after": "0:NULL:55:100:0:0:0"
+    },
+    {
+      "name": "module3-task-0",
+      "http": 200,
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 99,
+          "IdRadicado": 77,
+          "ConsecutivoRadicado": "fixture-416",
+          "IdTareaWorkflow": null,
+          "EstadoAnterior": 1,
+          "EstadoActual": 0,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos",
+          "ContextoDocumental": {
+            "IdGabinete": 1,
+            "NombreGabinete": "fixture",
+            "IdTipoTramite": 1,
+            "TipoPlantillaTramite": null,
+            "NombreTramite": "fixture",
+            "UtilEstadoPendienteRad": true,
+            "IdRutaWorkflow": null,
+            "IdRutaWorkflowConfigurada": null
+          },
+          "MetadataOperativa": {
+            "WorkflowFueCreado": false,
+            "MetaStatus": "ok",
+            "DurationMs": 19,
+            "RequestId": "0HNPHBBEGBKSF:00000004"
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "0HNPHBBEGBKSF:00000004",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "requestId": "0HNPHBBEGBKSF:00000004",
+      "before": "1:0:55:100:0:0:0",
+      "after": "0:0:55:100:0:0:0"
+    },
+    {
+      "name": "module3-task-123",
+      "http": 200,
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 99,
+          "IdRadicado": 77,
+          "ConsecutivoRadicado": "fixture-416",
+          "IdTareaWorkflow": null,
+          "EstadoAnterior": 1,
+          "EstadoActual": 0,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos",
+          "ContextoDocumental": {
+            "IdGabinete": 1,
+            "NombreGabinete": "fixture",
+            "IdTipoTramite": 1,
+            "TipoPlantillaTramite": null,
+            "NombreTramite": "fixture",
+            "UtilEstadoPendienteRad": true,
+            "IdRutaWorkflow": null,
+            "IdRutaWorkflowConfigurada": null
+          },
+          "MetadataOperativa": {
+            "WorkflowFueCreado": false,
+            "MetaStatus": "ok",
+            "DurationMs": 19,
+            "RequestId": "0HNPHBBEGBKSF:00000005"
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "0HNPHBBEGBKSF:00000005",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "requestId": "0HNPHBBEGBKSF:00000005",
+      "before": "1:123:55:100:0:0:0",
+      "after": "0:123:55:100:0:0:0"
+    },
+    {
+      "name": "module2-reuse-over-hint",
+      "http": 200,
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 99,
+          "IdRadicado": 77,
+          "ConsecutivoRadicado": "fixture-416",
+          "IdTareaWorkflow": 123,
+          "EstadoAnterior": 1,
+          "EstadoActual": 0,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos",
+          "ContextoDocumental": {
+            "IdGabinete": 1,
+            "NombreGabinete": "fixture",
+            "IdTipoTramite": 1,
+            "TipoPlantillaTramite": null,
+            "NombreTramite": "fixture",
+            "UtilEstadoPendienteRad": true,
+            "IdRutaWorkflow": null,
+            "IdRutaWorkflowConfigurada": null
+          },
+          "MetadataOperativa": {
+            "WorkflowFueCreado": false,
+            "MetaStatus": "ok",
+            "DurationMs": 20,
+            "RequestId": "0HNPHBBEGBKSF:00000006"
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "0HNPHBBEGBKSF:00000006",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "requestId": "0HNPHBBEGBKSF:00000006",
+      "before": "1:123:55:100:0:0:0",
+      "after": "0:123:55:100:0:0:0"
+    },
+    {
+      "name": "module2-recover-ignoring-hint",
+      "http": 200,
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 99,
+          "IdRadicado": 77,
+          "ConsecutivoRadicado": "fixture-416",
+          "IdTareaWorkflow": 1,
+          "EstadoAnterior": 1,
+          "EstadoActual": 0,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos",
+          "ContextoDocumental": {
+            "IdGabinete": 1,
+            "NombreGabinete": "fixture",
+            "IdTipoTramite": 1,
+            "TipoPlantillaTramite": null,
+            "NombreTramite": "fixture",
+            "UtilEstadoPendienteRad": true,
+            "IdRutaWorkflow": null,
+            "IdRutaWorkflowConfigurada": null
+          },
+          "MetadataOperativa": {
+            "WorkflowFueCreado": true,
+            "MetaStatus": "ok",
+            "DurationMs": 108,
+            "RequestId": "0HNPHBBEGBKSF:00000007"
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "0HNPHBBEGBKSF:00000007",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "requestId": "0HNPHBBEGBKSF:00000007",
+      "before": "1:NULL:55:100:0:0:0",
+      "after": "0:1:55:100:1:1:1"
+    },
+    {
+      "name": "unsupported-0",
+      "http": 400,
+      "body": {
+        "success": false,
+        "message": "El trámite no permite tomar este radicado pendiente. Revise su configuración. Code=RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED; requestId=0HNPHBBEGBKSF:00000008",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSF:00000008",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED",
+            "TechnicalDetail": "El trámite no permite tomar este radicado pendiente. Revise su configuración."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED",
+            "Message": "El trámite no permite tomar este radicado pendiente. Revise su configuración.",
+            "UserMessage": "El trámite no permite tomar este radicado pendiente. Revise su configuración.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSF:00000008",
+      "before": "1:NULL:55:100:1:1:1",
+      "after": "1:NULL:55:100:1:1:1"
+    },
+    {
+      "name": "unsupported-1",
+      "http": 400,
+      "body": {
+        "success": false,
+        "message": "El trámite no permite tomar este radicado pendiente. Revise su configuración. Code=RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED; requestId=0HNPHBBEGBKSF:00000009",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSF:00000009",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED",
+            "TechnicalDetail": "El trámite no permite tomar este radicado pendiente. Revise su configuración."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED",
+            "Message": "El trámite no permite tomar este radicado pendiente. Revise su configuración.",
+            "UserMessage": "El trámite no permite tomar este radicado pendiente. Revise su configuración.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSF:00000009",
+      "before": "1:NULL:55:100:1:1:1",
+      "after": "1:NULL:55:100:1:1:1"
+    },
+    {
+      "name": "unsupported--1",
+      "http": 400,
+      "body": {
+        "success": false,
+        "message": "El trámite no permite tomar este radicado pendiente. Revise su configuración. Code=RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED; requestId=0HNPHBBEGBKSF:0000000A",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSF:0000000A",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED",
+            "TechnicalDetail": "El trámite no permite tomar este radicado pendiente. Revise su configuración."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED",
+            "Message": "El trámite no permite tomar este radicado pendiente. Revise su configuración.",
+            "UserMessage": "El trámite no permite tomar este radicado pendiente. Revise su configuración.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSF:0000000A",
+      "before": "1:NULL:55:100:1:1:1",
+      "after": "1:NULL:55:100:1:1:1"
+    },
+    {
+      "name": "unsupported-4",
+      "http": 400,
+      "body": {
+        "success": false,
+        "message": "El trámite no permite tomar este radicado pendiente. Revise su configuración. Code=RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED; requestId=0HNPHBBEGBKSF:0000000B",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSF:0000000B",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED",
+            "TechnicalDetail": "El trámite no permite tomar este radicado pendiente. Revise su configuración."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED",
+            "Message": "El trámite no permite tomar este radicado pendiente. Revise su configuración.",
+            "UserMessage": "El trámite no permite tomar este radicado pendiente. Revise su configuración.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSF:0000000B",
+      "before": "1:NULL:55:100:1:1:1",
+      "after": "1:NULL:55:100:1:1:1"
+    },
+    {
+      "name": "ownership-denied",
+      "http": 403,
+      "body": {
+        "success": false,
+        "message": "No tiene permisos para tomar este radicado pendiente. Code=RADICACION_TOMAR_PENDIENTE_FORBIDDEN; requestId=0HNPHBBEGBKSF:0000000C",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSF:0000000C",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_FORBIDDEN",
+            "TechnicalDetail": "No tiene permisos para tomar este radicado pendiente."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_FORBIDDEN",
+            "Message": "No tiene permisos para tomar este radicado pendiente.",
+            "UserMessage": "No tiene permisos para tomar este radicado pendiente.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSF:0000000C",
+      "before": "1:NULL:56:100:1:1:1",
+      "after": "1:NULL:56:100:1:1:1"
+    },
+    {
+      "name": "template-denied",
+      "http": 403,
+      "body": {
+        "success": false,
+        "message": "No tiene permisos para tomar este radicado pendiente. Code=RADICACION_TOMAR_PENDIENTE_FORBIDDEN; requestId=0HNPHBBEGBKSF:0000000D",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSF:0000000D",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_FORBIDDEN",
+            "TechnicalDetail": "No tiene permisos para tomar este radicado pendiente."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_FORBIDDEN",
+            "Message": "No tiene permisos para tomar este radicado pendiente.",
+            "UserMessage": "No tiene permisos para tomar este radicado pendiente.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSF:0000000D",
+      "before": "1:NULL:55:101:1:1:1",
+      "after": "1:NULL:55:101:1:1:1"
+    },
+    {
+      "name": "invalid-state",
+      "http": 400,
+      "body": {
+        "success": false,
+        "message": "Solo se pueden tomar radicados en estado pendiente. Code=RADICACION_TOMAR_PENDIENTE_INVALID_STATE; requestId=0HNPHBBEGBKSF:0000000E",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSF:0000000E",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_INVALID_STATE",
+            "TechnicalDetail": "Solo se pueden tomar radicados en estado pendiente."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_INVALID_STATE",
+            "Message": "Solo se pueden tomar radicados en estado pendiente.",
+            "UserMessage": "Solo se pueden tomar radicados en estado pendiente.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSF:0000000E",
+      "before": "2:NULL:55:100:1:1:1",
+      "after": "2:NULL:55:100:1:1:1"
+    },
+    {
+      "name": "another-active",
+      "http": 400,
+      "body": {
+        "success": false,
+        "message": "Tarea asignada para gestion y asignacion, debe terminar la tarea actual o subirla a estado pendiente para continuar con la asignacion. Code=RADICACION_TOMAR_PENDIENTE_ACTIVE_EXISTS; requestId=0HNPHBBEGBKSF:0000000F",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSF:0000000F",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_ACTIVE_EXISTS",
+            "TechnicalDetail": "Tarea asignada para gestion y asignacion, debe terminar la tarea actual o subirla a estado pendiente para continuar con la asignacion."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_ACTIVE_EXISTS",
+            "Message": "Tarea asignada para gestion y asignacion, debe terminar la tarea actual o subirla a estado pendiente para continuar con la asignacion.",
+            "UserMessage": "Tarea asignada para gestion y asignacion, debe terminar la tarea actual o subirla a estado pendiente para continuar con la asignacion.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSF:0000000F",
+      "before": "1:NULL:55:100:1:1:1",
+      "after": "1:NULL:55:100:1:1:1"
+    },
+    {
+      "name": "workflow-write-failure-real-rollback",
+      "http": 400,
+      "body": {
+        "success": false,
+        "message": "No fue posible preparar el flujo documental para tomar el radicado. Code=RADICACION_TOMAR_PENDIENTE_WORKFLOW_ERROR; requestId=0HNPHBBEGBKSG:00000002",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSG:00000002",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Operation": "register-wf-task:Q04",
+            "Stage": "transaction",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_DB_SCHEMA_MISMATCH",
+            "TechnicalDetail": "La estructura de datos no coincide con la consulta requerida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_WORKFLOW_ERROR",
+            "Message": "No fue posible preparar el flujo documental para tomar el radicado.",
+            "UserMessage": "No fue posible preparar el flujo documental para tomar el radicado.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSG:00000002",
+      "before": "1:NULL:55:100:1:1:1",
+      "after": "1:NULL:55:100:1:1:1"
+    },
+    {
+      "name": "database-update-failure",
+      "http": 400,
+      "body": {
+        "success": false,
+        "message": "No fue posible consultar o guardar el cambio del radicado pendiente. Code=RADICACION_TOMAR_PENDIENTE_REPOSITORY_ERROR; requestId=0HNPHBBEGBKSG:00000003",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSG:00000003",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "transaction",
+            "Operation": "update-pending-state",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_DB_UPDATE_FAILED",
+            "TechnicalDetail": "No fue posible guardar el cambio de estado del radicado."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_REPOSITORY_ERROR",
+            "Message": "No fue posible consultar o guardar el cambio del radicado pendiente.",
+            "UserMessage": "No fue posible consultar o guardar el cambio del radicado pendiente.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSG:00000003",
+      "before": "1:NULL:55:100:1:1:1",
+      "after": "1:NULL:55:100:1:1:1"
+    },
+    {
+      "name": "query-failure-is-not-not-found",
+      "http": 400,
+      "body": {
+        "success": false,
+        "message": "No fue posible consultar o guardar el cambio del radicado pendiente. Code=RADICACION_TOMAR_PENDIENTE_REPOSITORY_ERROR; requestId=0HNPHBBEGBKSG:00000004",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "0HNPHBBEGBKSG:00000004",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-pending-record",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_DB_SCHEMA_MISMATCH",
+            "TechnicalDetail": "La estructura de datos no coincide con la consulta requerida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_REPOSITORY_ERROR",
+            "Message": "No fue posible consultar o guardar el cambio del radicado pendiente.",
+            "UserMessage": "No fue posible consultar o guardar el cambio del radicado pendiente.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "0HNPHBBEGBKSG:00000004",
+      "before": "1:NULL:55:100:1:1:1",
+      "after": "1:NULL:55:100:1:1:1"
+    }
+  ],
+  "limitations": [
+    "Real authenticated API and database with synthetic isolated Workflow records; not a browser test.",
+    "Uses the configured real account only for authentication; all mutations target synthetic records in an owned container."
+  ],
+  "openApi": {
+    "nullableTask": true,
+    "ownership403": true
+  },
+  "concurrency": {
+    "statuses": [
+      200,
+      400
+    ],
+    "after": "0:123:55:100:1:1:1",
+    "scope": "same row only"
+  },
+  "sanitizationVerified": true,
+  "correlatedRequests": [
+    "0HNPHBBEGBKSF:00000003",
+    "0HNPHBBEGBKSF:00000004",
+    "0HNPHBBEGBKSF:00000005",
+    "0HNPHBBEGBKSF:00000006",
+    "0HNPHBBEGBKSF:00000007",
+    "0HNPHBBEGBKSF:00000008",
+    "0HNPHBBEGBKSF:00000009",
+    "0HNPHBBEGBKSF:0000000A",
+    "0HNPHBBEGBKSF:0000000B",
+    "0HNPHBBEGBKSF:0000000C",
+    "0HNPHBBEGBKSF:0000000D",
+    "0HNPHBBEGBKSF:0000000E",
+    "0HNPHBBEGBKSF:0000000F",
+    "0HNPHBBEGBKSG:00000002",
+    "0HNPHBBEGBKSG:00000003",
+    "0HNPHBBEGBKSG:00000004"
+  ],
+  "environment": {
+    "account": "LUZ.AGUILERA",
+    "api": "Production",
+    "database": "disposable-mysql-5.7",
+    "authentication": "real-login"
+  },
+  "ownedContainerRemoved": true
+}

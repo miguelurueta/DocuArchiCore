@@ -1,107 +1,97 @@
 ## Context
 
-- Jira issue key: SCRUM-416
-- Jira summary: ACTUALIZA-ESTADO-PENDIENTE-RADICACION
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-416
+SCRUM-416, endpoint existente POST /api/radicacion/pendientes/{idEstadoRadicado}/tomar. Refinamiento basado en lectura de backend, consumidor React y legacy; hashes en evidence/exploration-baseline.json. No se implementó código ni se ejecutaron pruebas funcionales durante esta fase.
 
-## Context Reference
+## Goals / Non-Goals
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
-- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+Separar módulos 2/3 sin decisiones del frontend; conservar pertenencia, estado, plantilla y recuperación compatible. Fuera: registro inicial, Enviar pendiente, UI, terminación, DDL productivo, motor DapperCRUD y atomicidad distribuida. Aplicar openspec/context/OPSXJ_BACKEND_RULES.md y norma ERR-01..08.
 
-## Problem Statement
+## Decisions
 
-PROMPT 11 — Corrección de TomarRadicadoPendiente para módulos 2 y 3 ROL ESPERADO Actúa como arquitecto y desarrollador backend senior .NET 10 especializado en Radicación, Workflow, Dapper, contratos HTTP compatibles y pruebas de regresión. Implementa una corrección focal sobre el caso de uso existente: POST /api/radicacion/pendientes/{idEstadoRadicado}/tomar Primero inspecciona el código y las pruebas reales. No reimplementes el endpoint, no crees una API paralela y no traslades la decisión al frontend. CONTEXTO TomarRadicadoPendiente cambia un registro de Radicación de pendiente a activo: estado = 1 -> estado = 0 La implementación actual aplica una única política para todos los registros: Obtiene o crea una tarea Workflow. Exige un idTareaWorkflow > 0 . Actualiza conjuntamente estado = 0 e id_tarea_workflow . Esta regla es correcta para util_tipo_modulo_envio = 2 , pero no para util_tipo_modulo_envio = 3 . La política funcional confirmada es: util_tipo_modulo_envio Dominio Regla al tomar pendiente 2 Workflow Debe quedar relacionado con una tarea Workflow positiva. Normalmente reutiliza la tarea creada durante el registro inicial. 3 Radicación Debe activarse sin crear ni exigir una tarea Workflow. id_tarea_workflow puede permanecer nulo o en cero según el esquema persistido. Otro valor Configuración no soportada Fallar cerrado y no modificar el estado. El flujo moderno de registro de módulo 2 ya intenta crear y relacionar la tarea Workflow. Por tanto, crear una tarea dentro de TomarRadicadoPendiente no es el recorrido normal moderno; es únicamente una recuperación compatible para registros antiguos o inconsistentes del módulo 2. OBJETIVO Separar explícitamente el comportamiento de TomarRadicadoPendiente según la fuente canónica: tipo_doc_entrante.util_tipo_modulo_envio Resultado requerido: Registro pendiente
-   |
-   +-- módulo 2
-   |     +-- tarea persistida > 0 -> reutilizar
-   |     +-- tarea ausente -> recuperación backend existente
-   |     +-- si no se obtiene tarea -> conservar estado = 1
-   |
-   +-- módulo 3
-   |     +-- no invocar Workflow
-   |     +-- actualizar únicamente estado 1 -> 0
-   |     +-- responder IdTareaWorkflow = null
-   |
-   +-- otro valor
-         +-- error de configuración
-         +-- conservar estado = 1 DECISIONES CERRADAS El backend determina el tipo de módulo; React no interpreta util_tipo_modulo_envio . Módulo 2 conserva el comportamiento Workflow existente. Módulo 3 nunca crea una tarea Workflow al tomar el radicado. IdTareaWorkflow es nullable en la respuesta porque módulo 3 no lo requiere. El request actual puede conservar IdTareaWorkflow? por compatibilidad, pero no es fuente autoritativa. La tarea persistida del registro prevalece sobre cualquier valor del cliente. Si el request contradice una tarea persistida positiva, rechazar la inconsistencia de forma controlada o ignorar el hint según la convención segura existente; nunca reemplazar la relación persistida con el valor recibido. Cuando módulo 2 no tenga tarea persistida, la recuperación debe resolverse completamente en backend mediante el provisionador existente. No confiar ciegamente en una tarea enviada por el frontend. La verificación de pertenencia, plantilla, estado, activo existente y concurrencia se conserva para ambos módulos. Esta corrección no modifica el flujo de registro inicial de radicación. EVIDENCIA LEGACY OBLIGATORIA Consultar en modo de sólo lectura: D:/imagenesda/DocuachiNet/DocuArchiNet/
-  radicador/Class_ra_rad_estados_modulo_radicacion.vb Validar y documentar: La creación de tarea ocurre únicamente cuando el tipo de módulo es 2 y no existe tarea. La condición se encuentra alrededor de Asignar_radicado , donde se comprueba id_tarea_workflow = 0 y RA_TIPO_MODULO_GESTION_ENVIO_RADICADO = 2 . Módulo 3 activa el contexto de Radicación sin exigir tarea Workflow. Enviar a pendiente cambia el estado del registro y no crea ni elimina la tarea. La evidencia legacy define paridad funcional; no autoriza copiar SQL concatenado, WebForms, Session ni clases VB. RUTAS CANÓNICAS A REVISAR D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.DTOs/
-  DTOs/Radicacion/Tramite/TomarRadicadoPendienteDtos.cs
+### D-01 — Fuente canónica y modelo real (RQ-01)
 
-D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/
-  Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs
+Ampliar BuildSelectOptions/SolicitaRegistro en `MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs` con `COALESCE(tde.util_tipo_modulo_envio, 0) AS UtilTipoModuloEnvio`. Reutilizar LEFT JOIN existente, filtros y una sola lectura. El modelo TomarRadicadoPendienteRegistroRow vive en Repository, no en Models: agregar int allí sin trasladarlo. Join faltante/null produce 0 y falla cerrado. No exponer el módulo como campo de request/response ni modificar motores base.
 
-D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/
-  Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs
+### D-02 — Política módulo 2 y autoridad del servidor (RQ-02, RQ-04)
 
-D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchi.Api/
-  Controllers/Radicacion/Tramite/RadicacionPendientesController.cs
-  Infrastructure/DependencyInjection/RadicacionPendientesServiceCollectionExtensions.cs
+Después de pertenencia/plantilla/estado/activo, si módulo=2 y registro.IdTareaWorkflow>0, reutilizarla sin invocar el provisionador. Si falta, llamar a ITomarRadicadoPendienteWorkflowProvisioner con datos de servidor y sin autoridad del hint. En TomarRadicadoPendienteWorkflowProvisioner eliminar el atajo requestTask; conservar firma existente por compatibilidad y resolver desde registro/servidor. La única llamada runtime encontrada está en este servicio. El hint se ignora tanto si coincide como si contradice o viene sin tarea persistida; no se introduce código de conflicto nuevo. Exigir recuperación positiva antes de update. WorkflowFueCreado=false si reutiliza y true cuando el recorrido existente RegistrarTareaWorkflowAsync confirma creación. El claim WF sólo es necesario para recuperación, no para reutilizar tarea persistida.
 
-D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/
-  tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteServiceTests.cs
-  tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs
-  tests/TramiteDiasVencimiento.Tests/RadicacionPendientesControllerTests.cs Revisar además, sin modificar salvo necesidad demostrada: MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs
-MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs
-MiApp.Services/Service/Radicacion/Tramite/EnviarRadicadoPendienteService.cs
-MiApp.Repository/Repositorio/Radicador/Tramite/EnviarRadicadoPendienteRepository.cs CAMBIOS REQUERIDOS 1. Recuperar el tipo de módulo desde backend Ampliar la lectura de TomarRadicadoPendienteRepository.SolicitaRegistro para obtener: COALESCE(tde.util_tipo_modulo_envio, 0) AS UtilTipoModuloEnvio La consulta ya relaciona tipo_doc_entrante AS tde ; reutilizar ese join. No agregar una segunda consulta si el dato puede obtenerse en la lectura existente. Agregar UtilTipoModuloEnvio al modelo interno TomarRadicadoPendienteRegistroRow . No aceptar este valor desde body, query, headers funcionales ni frontend. 2. Política de módulo 2 Cuando UtilTipoModuloEnvio == 2 : Si registro.IdTareaWorkflow > 0 , reutilizar esa tarea. No crear una tarea nueva cuando ya existe una persistida. No permitir que request.IdTareaWorkflow reemplace silenciosamente la tarea persistida. Si no existe tarea persistida, conservar la recuperación backend actualmente implementada mediante ITomarRadicadoPendienteWorkflowProvisioner . La recuperación debe resolver usuario, grupo, ruta, flujo, actividad y gabinete desde fuentes confiables del servidor. Si no puede obtener o crear una tarea positiva, retornar error y conservar estado = 1 . Sólo después de obtener la tarea final, ejecutar el update condicional estado = 1 -> 0 y persistir id_tarea_workflow . La metadata debe indicar correctamente: WorkflowFueCreado = false  cuando se reutiliza la tarea persistida
-WorkflowFueCreado = true   cuando la recuperación backend crea una tarea 3. Política de módulo 3 Cuando UtilTipoModuloEnvio == 3 : No invocar ITomarRadicadoPendienteWorkflowProvisioner . No exigir el claim defaulaliaswf . No consultar usuario, grupo, ruta, flujo, actividad ni gabinete Workflow. No crear una tarea Workflow. No exigir IdTareaWorkflow en request, registro ni respuesta. Ejecutar el update condicional estado = 1 -> 0 preservando el valor actual de id_tarea_workflow . No escribir cero o null sobre una relación existente incidental; simplemente no actualizar esa columna. Retornar IdTareaWorkflow = null en el contrato público de este modo. Retornar WorkflowFueCreado = false . Conservar DestinoPostRegistro = "documentos" y el contexto documental requerido por el frontend. 4. Tipo desconocido o inconsistente Cuando UtilTipoModuloEnvio no sea 2 ni 3: No ejecutar el provisionador Workflow. No cambiar estado . Retornar un error funcional estable, por ejemplo: RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED Incluir Code , UserMessage , requestId y metadata sanitizada. No degradar automáticamente a módulo 2 o módulo 3. 5. Contrato DTO Actualizar: public long IdTareaWorkflow { get; set; } a: public long? IdTareaWorkflow { get; set; } Mantener el request compatible: public long? IdTareaWorkflow { get; set; } Actualizar Swagger/OpenAPI y documentación para expresar: Modo IdTareaWorkflow de respuesta Módulo 2 Entero positivo. Módulo 3 null . No introducir un segundo endpoint ni una respuesta discriminada incompatible para esta corrección. 6. Persistencia condicional La política pertenece al servicio; el repositorio sólo materializa el update autorizado. Implementar de forma clara una de estas variantes, escogiendo la que mejor preserve el patrón actual: Un método de actualización que reciba long? idTareaWorkflow y sólo incluya id_tarea_workflow en UpdateValues cuando sea positivo. Dos métodos explícitos: uno para activar con tarea y otro para activar sin modificar la tarea. En ambos casos: Filtro obligatorio por id_estado_radicado . Filtro obligatorio estado = 1 . Filtro obligatorio de usuario radicador y plantilla. Update esperado exactamente de una fila. Módulo 2 actualiza estado = 0 e id_tarea_workflow = tareaFinal . Módulo 3 actualiza únicamente estado = 0 . Cero filas implica conflicto de concurrencia. Más de una fila es error de integridad. FLUJO FUNCIONAL RESULTANTE validar id, claims DA, usuario radicador y plantilla
-  -> consultar registro + util_tipo_modulo_envio
-  -> validar pertenencia y estado = 1
-  -> comprobar que no existe otro activo estado = 0
-  -> decidir por módulo
+### D-03 — Módulo 3 y módulo desconocido (RQ-03, RQ-05)
 
-     módulo 2
-       -> reutilizar tarea persistida
-       -> o ejecutar recuperación backend si falta
-       -> exigir tarea final positiva
-       -> update estado + tarea
+Módulo=3 omite provisionador y toda consulta/registro Workflow. Pasar null al update, devolver IdTareaWorkflow=null, WorkflowFueCreado=false y conservar contexto documental, estadoActual=0 y destinoPostRegistro=documentos. Ignorar hint y preservar cualquier tarea incidental en DB. El controller ya trata defaulaliaswf como opcional: conservar ese comportamiento, no cambiar otros endpoints. Módulos 0,1,negativos/desconocidos producen RADICACION_TOMAR_PENDIENTE_MODULE_TYPE_UNSUPPORTED, sin Workflow ni update; no degradar a 2/3.
 
-     módulo 3
-       -> omitir completamente Workflow
-       -> update exclusivo de estado
+### D-04 — Actualización condicional sin borrar relaciones (RQ-06)
 
-     otro
-       -> error sin escritura
+Elegir firma TomaPendiente(..., long? idTareaWorkflow, ...) en interfaz/repositorio y helper existente. Null autoriza sólo estado=0; positivo agrega id_tarea_workflow; 0/negativo explícitos siguen siendo validación inválida. Sincronizar UpdateValues, ReglasValidacionCampo y CampoParameterRegla: módulo 3 no incluye tarea en ninguno. Mantener filtros id_estado_radicado, estado=1, id_usuario_radicado, plantilla. Servicio exige exactamente una fila: 0→CONCURRENCY existente; >1→REPOSITORY_ERROR existente con diagnóstico de cardinalidad. No agregar un método/consulta por módulo ni SQL concatenado.
 
-  -> validar rowsAffected = 1
-  -> devolver contexto documental activo COMPATIBILIDAD CON FRONTEND No rediseñar React dentro de este cambio. El contrato debe permitir que el flujo actual continúe: Frontend invoca el mismo endpoint con idEstadoRadicado . IdTareaWorkflow del request continúa siendo opcional por compatibilidad. Módulo 2 devuelve una tarea positiva. Módulo 3 devuelve IdTareaWorkflow = null . El frontend puede abrir Documentos en ambos casos. La ausencia de tarea sólo deshabilita capacidades Workflow posteriores; no bloquea la activación documental del módulo 3. No devolver util_tipo_modulo_envio al frontend salvo que exista una necesidad contractual aprobada. El frontend no debe construir la política de negocio a partir de ese campo. RESTRICCIONES CRÍTICAS No modificar RegistrarRadicacionEntrante dentro de este ticket. No modificar EnviarRadicadoPendiente salvo documentación o una prueba estrictamente necesaria. No crear Workflow para módulo 3. No exigir defaulaliaswf para módulo 3. No confiar en request.IdTareaWorkflow como autoridad. No permitir que frontend elija el tipo de módulo. No activar el radicado si ya existe otro activo para el usuario y plantilla. No actualizar sin filtro estado = 1 . No introducir SQL concatenado. Usar QueryOptions , filtros parametrizados o el patrón Dapper seguro existente. No consumir .asmx , WebForms, Session ni código legacy. No cambiar documentos, gabinete, radicado, plantilla ni relaciones distintas de las autorizadas. No implementar terminación Workflow, política de terminación ni CloseRadication en este ticket. No prometer atomicidad distribuida entre alias DA y Workflow. No exponer excepciones, SQL, aliases físicos, tokens o conexiones en errores/logs. ERRORES Y OBSERVABILIDAD Conservar el catálogo existente y agregar únicamente el código requerido para tipo no soportado o inconsistencia de módulo. Registrar de forma estructurada: requestId . durationMs . idEstadoRadicado . tipoModuloEnvio , sólo como valor técnico no sensible. workflowFueCreado . Presencia de tarea final, sin registrar datos innecesarios. errorCode . metaStatus . No registrar: JWT o Authorization . Contraseñas o connection strings. Contenido documental. SQL completo. Datos personales innecesarios. Los errores públicos deben incluir Code , UserMessage y requestId con mensajes sanitizados. PRUEBAS OBLIGATORIAS Service Cubrir como mínimo: Módulo 2 con tarea persistida: reutiliza la tarea, no crea otra y activa 1 -> 0 . Módulo 2 con tarea ausente: usa la recuperación backend existente y guarda la nueva tarea. Módulo 2 con recuperación fallida: no actualiza el estado. Módulo 2 con tarea persistida y request diferente: no reemplaza la relación persistida; aplica la política segura documentada. Módulo 3 sin tarea: no invoca Workflow y activa 1 -> 0 . Módulo 3 con request de tarea: ignora el hint para efectos Workflow y no actualiza id_tarea_workflow . Módulo 3 sin defaulaliaswf : operación exitosa si las demás validaciones cumplen. Tipo 0, 1 o desconocido: error funcional sin workflow ni update. Registro ya activo: conserva el rechazo actual. Registro en estado distinto de 1: conserva el rechazo actual. Otro activo existente: bloquea antes de invocar Workflow o actualizar. Pertenencia inválida: 403 funcional y sin efectos. Update de cero filas: conflicto de concurrencia. Repository Cubrir: SolicitaRegistro selecciona tde.util_tipo_modulo_envio con alias UtilTipoModuloEnvio . La consulta conserva el join parametrizado y no agrega SQL con valores externos. Módulo 2 actualiza estado e id_tarea_workflow con filtros estrictos. Módulo 3 actualiza sólo estado y no incluye id_tarea_workflow en UpdateValues . La mutación conserva filtro estado = 1 , usuario y plantilla. rowsAffected != 1 se trata conforme a la política de concurrencia/integridad. Controller y contrato Cubrir: Ruta HTTP y autorización permanecen iguales. Request continúa aceptando ausencia de IdTareaWorkflow . Respuesta de módulo 2 serializa un identificador positivo. Respuesta de módulo 3 serializa idTareaWorkflow: null . Swagger/OpenAPI refleja nullability. Errores preservan AppResponses<T> , Code , UserMessage y requestId . Regresión frontend contractual Confirmar mediante prueba o evidencia estática que el consumidor actual: No exige una tarea positiva para activar el contexto documental. Puede almacenar IdTareaWorkflow nullable. No intenta cargar una tarea Workflow cuando el valor es null. No modificar React dentro de este prompt. VERIFICACIÓN TÉCNICA Ejecutar al menos: dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter "FullyQualifiedName~TomarRadicadoPendiente" Ejecutar también las pruebas focales del controller y el build de los proyectos afectados. En multi-repo, compilar en el orden requerido por las referencias reales. Reportar comandos exactos, número de pruebas aprobadas/fallidas/omitidas y cualquier bloqueo reproducible. DOCUMENTACIÓN OBLIGATORIA Actualizar la documentación existente de TomarRadicadoPendiente , especialmente la premisa del prompt anterior: “Si id_tarea_workflow = 0, backend debe crear/relacionar workflow” Debe quedar reemplazada conceptualmente por: Módulo 2: obtener o recuperar Workflow antes de activar.
-Módulo 3: activar sin crear ni exigir Workflow. Actualizar contratos, diagramas, pruebas y documento técnico frontend existentes. No crear documentación paralela si ya existe una carpeta canónica para SCRUM-322/Tomar pendiente. CRITERIOS DE ACEPTACIÓN El tipo de módulo se obtiene desde tipo_doc_entrante.util_tipo_modulo_envio en backend. Módulo 2 conserva su tarea persistida y no crea duplicados. La recuperación de tarea queda limitada a módulo 2 cuando no exista relación persistida. Módulo 2 nunca se activa sin una tarea final positiva. Módulo 3 no invoca servicios ni repositorios Workflow. Módulo 3 puede pasar de estado = 1 a estado = 0 con tarea nula. Módulo 3 no exige defaulaliaswf . El update de módulo 3 no modifica id_tarea_workflow . Tipos diferentes de 2 y 3 fallan cerrados. El request no controla tipo, usuario, alias ni tarea autoritativa. La respuesta declara IdTareaWorkflow nullable. El frontend existente no requiere rediseño. Se conservan autorización, pertenencia, activo único y concurrencia. Pruebas focales y build finalizan correctamente. FUERA DE ALCANCE Cambiar el registro inicial de Radicación. Rediseñar la atomicidad entre Radicación y Workflow. Eliminar la recuperación compatible de módulo 2 sin evidencia y aprobación. Cambiar Enviar a pendiente. Implementar botones frontend de terminación. Implementar Enviar a gestión, Ruta o Flujo. Implementar CloseRadication . Cambiar esquemas de base de datos. Crear endpoints nuevos. Ejecutar pruebas contra producción. ENTREGABLE FINAL Entregar: Lista de archivos modificados por repositorio. Matriz final módulo 2/módulo 3 implementada. Contrato HTTP actualizado con nullability. Evidencia de que módulo 2 reutiliza o recupera su tarea sin duplicarla. Evidencia de que módulo 3 no invoca Workflow. Evidencia de updates condicionales y concurrencia. Resultados de build y pruebas focales. Documentación técnica actualizada. Riesgos residuales y compatibilidad con datos legacy.
+### D-05 — DTO, serialización y HTTP observables (RQ-07, RQ-08)
 
-## Approach
+Response.IdTareaWorkflow pasa de long a long?; request long? no cambia. Mantener ruta, autorización y nombres reales de JSON: Program.cs usa PropertyNamingPolicy=null y data.IdTareaWorkflow conserva PascalCase; verificar respuesta HTTP real, no copiar camelCase de ejemplos históricos como contrato nuevo. OpenAPI declara nullability. El cambio de tipo requiere recompilar consumidores .NET; no se promete compatibilidad binaria de ensamblados independientes. Controller devuelve hoy 400 para todos los rechazos del servicio: conservarlo salvo FORBIDDEN→403 por pertenencia/plantilla explícito del ticket. Nuevo MODULE_TYPE_UNSUPPORTED=400; resto Code/HTTP/message estable, incluida concurrencia=400 y catch del controller=500. No migración general a 409/500.
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Al construir APIs, implementar y probar ERR-01..08 de Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md; incluir estas obligaciones en traspasos a repos hermanos.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-416-actualiza-estado-pendiente-radicacion.
+### D-06 — Errores útiles y causa disponible (RQ-09)
+
+Aplicabilidad existing_api_errors, ERR-01..08. Extender helpers existentes del módulo; AppResponses y AppMeta.Metadata ya existen. Preservar significado de message y primer Code/UserMessage; diagnóstico aditivo Stage/Operation/TechnicalCode/TechnicalDetail con descripciones controladas. Repositorio actual pierde QueryResult.Cause y catch sin ex; permitir señal tipada local con operación y InnerException hasta catch específico del servicio, preservando REPOSITORY_ERROR público y HTTP anterior. Capturar causa también en fallos QueryResult de dependencias Workflow directamente disponibles; AppResponses de dependencias ajenas que ya descartaron causa sólo permiten diagnóstico de operación, no inventar/parsear ex.Message. Distinguir consulta exitosa vacía de fallo y cero filas de excepción. Reutilizar Cause del engine, sin modificar DapperCrudEngine, DTO de error ni crear infraestructura global. Proyección permitida antes de truncar, nunca excepción/SQL/alias/conexión/ruta/token/datos personales en respuesta o logs. No añadir códigos públicos salvo módulo no soportado; códigos técnicos quedan separados en catálogo propio.
+
+### D-07 — Correlación, logs y frontera (RQ-09)
+
+Reutilizar correlación HTTP existente del endpoint (TraceIdentifier o contexto transversal ya registrado), resolver una vez y pasar mismo RequestId a servicio, response y log. Logger de servicio/acción con RequestId, etapa/operación, duración, usuario resuelto, idEstadoRadicado, tipoModuloEnvio como valor técnico sólo en log, WorkflowFueCreado/presencia de tarea, errorCode y metaStatus. No loguear request, JWT, strings de conexión ni SQL. En /tomar normalizar también errores de claims a AppResponses seguro/correlacionado sin cambiar otros métodos del controller. Si se requiere registro DI, usar RadicacionPendientesServiceCollectionExtensions, nunca Program.cs; preservar constructores de pruebas mediante parámetro opcional sólo si hace falta. Diagnóstico debe funcionar en Production, sin depender de páginas Development ni consola React.
+
+### D-08 — Pruebas reales y fronteras de regresión (RQ-10)
+
+Extender suites Service/Repository/Controller existentes. Añadir cobertura del provisionador real con dependencias controladas, JSON/OpenAPI y host HTTP Production. Reusar auth/httpClient/config/fixtures del agente Tools/e2e-agent y patrón 322; su runner actual convierte hasta cinco activos encontrados y carece de snapshots SQL, por lo que no debe ejecutarse tal cual. Crear variante SCRUM-416 con API real, login real, MySQL propio etiquetado, registros sintéticos aislados y limpieza comprobable. Matriz: módulo2 persistida/recovery/fallo/hint, módulo3 tarea null/0/incidental +hint sin aliasWF, desconocidos, permisos, activo existente y competencia sobre misma fila. Consultar antes/después DA y WF para demostrar columnas/estados/tareas y ausencia de escrituras en rechazos. Casos simulados de unidad/hosting no se presentan como E2E. No producción, carga ni navegador obligatorio; React sólo lectura/ejecución de pruebas existentes sin modificarlo.
+
+### D-09 — Documentación propia y compatibilidad histórica (RQ-11)
+
+Carpeta propia `Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/` enlazada a SCRUM-322 del mismo Core. Entregar 01-Resumen,02-Modelo-De-Requerimientos,03-Cambios-Tecnicos,04-Funciones,05-Contratos-Api,06-Documento-Tecnico-Frontend,07-Pruebas,08-Observabilidad,09-Riesgos-Y-Compatibilidad y Diagramas; estado de cada afirmación y evidencias separadas. Actualizar puntualmente premisas activas de 322 en contratos/frontend/riesgos con referencia al corte 416, sin copiar/reclasificar sus capturas antiguas como nuevas. Catálogo con Code/significado/causa/HTTP/acción/descripción; técnicos propuestos separados de emitidos. Referencia legacy sólo lectura: condición Asignar_radicado incluye módulo2, tarea0 y evalua_registro_flujo=1; módulo3 habilita documentos y selección por idEstado cuando no hay tarea. No copiar Session/VB/SQL concatenado.
+
+### D-10 — Composición y límites de concurrencia (RQ-06, RQ-10, RQ-11)
+
+Secuencia DTOs→Repository→Services→API→Core, PRs sólo con diff real. Lecturas Models/Abstractions sin PR vacío; Core.Web y React sin código. No cambiar RegistrarRadicacionEntrante, EnviarRadicadoPendiente ni legacy. La comprobación de otro activo sigue siendo lectura previa al update: no se garantiza exclusión concurrente entre dos filas diferentes ni creación exactly-once en recuperación DA/WF. La recuperación puede crear tarea y luego perder update: documentar riesgo existente sin introducir compensación/atomicidad distribuida. Pruebas concurrentes del corte acreditan update condicional de la misma fila; no atribuir garantía global. Publicación exige ERR aprobado, SHAs finales y reconstrucción; no marcar pendientes como PASS. Conservar runId final de CI y perfil real para que el archivo consuma su evidencia inmutable.
+
+### D-11 — Tratamiento uniforme local de errores (RQ-09, RQ-12)
+
+Extensión solicitada por el usuario: concretar el estándar ERR-01..08 para todo el recorrido de /tomar, además de la política por módulo. Reutilizar AppResponses, AppError, AppMeta.Metadata, QueryResult.Cause y correlación ya existentes. WorkflowTerminationDiagnostics, CloseRadicationErrorResponseFactory y ExpedienteDetailDiagnostic son referencias de patrón con tipos propios de sus dominios; no introducir dependencia de Tomar hacia esas clases ni un servicio global nuevo.
+
+Unificar la proyección de servicio, provisionador y frontera HTTP en un catálogo/fábrica local de Services, ruta prevista Service/Radicacion/Tramite/Errors/TomarRadicadoPendienteErrors.cs, con diagnóstico local TomarRadicadoPendienteDiagnostic.cs si requiere responsabilidad separada. Ampliar/extractar los helpers existentes, no mantener dos fábricas paralelas para los mismos fallos. Repository conserva validaciones/resultados funcionales y transporta fallos técnicos mediante señal tipada local (ruta prevista Repositorio/Radicador/Tramite/TomarRadicadoPendientePersistenceException.cs) con operación y causa interna; no referencia Services ni serializa Exception. El engine base queda intacto.
+
+La fábrica conserva la semántica y formato de message (descripción controlada + Code + requestId), no lo convierte a un código solo por copiar CloseRadication. Conservar Code públicos conocidos, significado de UserMessage, primer error y HTTP previos salvo FORBIDDEN403 ya autorizado. Inventariar los códigos delegados realmente usados por la recuperación antes de cambiar FirstCode; no reenviar objetos/códigos/textos arbitrarios como contrato. Cambios necesarios de literal por sanitización o por corregir mensaje falso de NOT_FOUND se documentan y prueban contra consumidor; no se promete igualdad de todos los textos crudos actuales.
+
+Metadata aditivo contiene Stage,Operation,TechnicalCode,TechnicalDetail con descripciones no vacías y controladas. Clasificar por tipo/código de proveedor cuando disponible; fallback explícito sólo si la causa no está disponible tras preservar las fronteras de D-12, sin inferir desde texto. Aplicar limpieza/proyección antes de truncar a300; cubrir Message y UserMessage, errores delegados, claims y catch. Nunca sustituir fallo de consulta por NOT_FOUND ni error de cardinalidad por éxito vacío. No inventar RollbackFailed/CompensationFailed ni una reversión observada: /tomar no orquesta compensación propia y DA/WF no son una transacción distribuida. Si una dependencia aporta un fallo secundario fiable, conservarlo separado del principal y describir la evidencia; no crear compensaciones para completar la matriz.
+
+La ampliación no agrega endpoint, campos compartidos de DTO, middleware global, nuevo esquema ni cambia reglas de registro inicial, Enviar pendiente, consultas vecinas o React. Su aceptación requiere HTTP Production serializado, resultados fallidos sin throw, causa conocida/desconocida, filtrado de datos sensibles, errores delegados, correlación y capturas E2E de errores reales de lectura/escritura en fixtures propios. El catálogo de documentación distingue Code públicos, técnicos y fallbacks; un PASS textual no aprueba runtime.
+
+### D-12 — Causas preservadas en las fronteras de consulta y registro (RQ-13)
+
+La pérdida de causa en dependencias compartidas identificadas en evidence/database-error-chain-audit.json pertenece al alcance diagnóstico de /tomar. No basta agregar un fallback al final. Corregir la transferencia en los ocho puntos inventariados y en el repository propio. QueryResult.Cause es internal en Repository: Services no puede leerlo directamente. Usuario/grupo Workflow devuelven AppResponse, no QueryResult; capturar la causa antes de esa conversión.
+
+Introducir acceso diagnóstico aditivo y tipado para este recorrido en las dependencias compartidas, conservando las firmas previas como adaptadores compatibles sobre un único núcleo de ejecución, sin duplicar SQL. Las nuevas sobrecargas reciben contexto diagnóstico de servidor explícito; nunca un parámetro HTTP ni un parámetro opcional añadido a la firma existente. Conservar causa interna, operación y secundarios en ese contexto, separado del DTO público; no serializar Exception. La ubicación de su contrato en Repository debe ser neutral respecto de Workflow/Radicación, sin referenciar Services ni modificar DapperCrudEngine. No es una migración de consumidores: /tomar opta por el diagnóstico; los otros consumidores conservan contrato, política y SQL, con regresión de firmas y comportamiento. RouteService debe propagar el contexto sin perderlo. Las correcciones no autorizan cambiar las reglas del registro inicial.
+
+Separar Success=false de Success=true sin filas. Sólo ausencia confirmada permite NOT_FOUND/configuración ausente. En registro Workflow conservar la causa primaria y etapa Q00/Q01/Q02/Q03/Q04/commit reales. Rollback, Dispose de transacción y Dispose de conexión se intentan independientemente cuando corresponda y sus fallos observados se describen como secundarios. No declarar rollback completo si falló, ni devolver éxito falso ante limpieza fallida tras commit; distinguir persistencia confirmada de resultado incierto para evitar reintentos duplicados. No agregar compensación DA/WF.
+
+Ningún rechazo del recorrido puede producir Code sin UserMessage comprensible. Cada TechnicalCode lleva TechnicalDetail controlado, incluida causa desconocida, código delegado y fallo secundario. El fallback describe operación y límite real, nunca inventa proveedor/causa ni sustituye causas que estas fronteras sí conservan. Mantener significado de message, códigos públicos compatibles y HTTP ya acordado. El catálogo debe identificar estados existente/propuesto y enlazar resultados reales sólo tras ejecución. El placeholder de integración vacío/Skip no aprueba esta obligación.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: DocuArchiCore coordinator PR
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | bridge | repo_build | none | tarea nullable, request sin cambios |
+| 2 | MiApp.Repository | bridge | repo_build | MiApp.DTOs | lectura canónica y update nullable compatible con llamadas positivas |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | política y diagnóstico de tomar pendiente |
+| 4 | DocuArchi.Api | consumer | repo_build | MiApp.DTOs, MiApp.Services | HTTP/OpenAPI/correlación del endpoint existente |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | E2E, consumidor, docs propias, revisión y reconstrucción |
+
+Contexto multi-repo vigente: openspec/context/multi-repo-context.md.
+
+### D-13 — Excepción mínima al límite del motor base (RQ-14)
+
+El E2E real detectó que UpdateDynamicWithValidationAsync descarta la excepción antes de retornar QueryResult. Las exclusiones generales de D-06/11/12 se precisan: se permite exclusivamente asignar result.Cause=ex en su catch existente. No se cambia SQL, validación, auditoría, filas afectadas, firma ni JSON; no se migra el motor. Esta decisión prevalece sobre la exclusión previa sólo para esa línea y requiere trigger MySQL real, proyección segura y estado persistido comprobados. La comparación fallida del primer E2E es evidencia del defecto, no PASS.

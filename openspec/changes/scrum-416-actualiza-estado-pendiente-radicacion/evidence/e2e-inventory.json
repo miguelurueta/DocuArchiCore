@@ -1,0 +1,139 @@
+{
+  "SCRUM-416": {
+    "schemaVersion": 1,
+    "scope": "SCRUM-416",
+    "mode": "local_read_only",
+    "summary": {
+      "findings": 0,
+      "byType": {},
+      "specificCoverageFound": false
+    },
+    "findings": [],
+    "recommendations": [
+      "No hay cobertura específica para 'SCRUM-416'; documentar el vacío y declarar un escenario seguro si el flujo genérico no expresa la semántica requerida."
+    ]
+  },
+  "SCRUM-322": {
+    "schemaVersion": 1,
+    "scope": "SCRUM-322",
+    "mode": "local_read_only",
+    "summary": {
+      "findings": 15,
+      "byType": {
+        "documentation": 14,
+        "live_e2e": 1
+      },
+      "specificCoverageFound": true
+    },
+    "findings": [
+      {
+        "type": "documentation",
+        "source": "Docs/Architecture/Radicacion/Core/PROMPT-11-BE-CORRECCION-TOMAR-PENDIENTE-MODULOS-2-Y-3.md",
+        "title": "Documentación relacionada: PROMPT-11-BE-CORRECCION-TOMAR-PENDIENTE-MODULOS-2-Y-3.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/01-Resumen.md",
+        "title": "Documentación relacionada: 01-Resumen.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/02-Modelo-De-Requerimientos.md",
+        "title": "Documentación relacionada: 02-Modelo-De-Requerimientos.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/03-Cambios-Tecnicos.md",
+        "title": "Documentación relacionada: 03-Cambios-Tecnicos.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/04-Funciones.md",
+        "title": "Documentación relacionada: 04-Funciones.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/05-Contratos-Api.md",
+        "title": "Documentación relacionada: 05-Contratos-Api.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/06-Documento-Tecnico-Frontend.md",
+        "title": "Documentación relacionada: 06-Documento-Tecnico-Frontend.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/07-Pruebas.md",
+        "title": "Documentación relacionada: 07-Pruebas.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/08-Observabilidad.md",
+        "title": "Documentación relacionada: 08-Observabilidad.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/09-Riesgos-Y-Compatibilidad.md",
+        "title": "Documentación relacionada: 09-Riesgos-Y-Compatibilidad.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/Diagramas/01-Casos-De-Uso.md",
+        "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/Diagramas/02-Secuencia.md",
+        "title": "Documentación relacionada: 02-Secuencia.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/Diagramas/03-Estados.md",
+        "title": "Documentación relacionada: 03-Estados.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "documentation",
+        "source": "Docs/Radicacion/Tramite/Core/SCRUM-322-api-tomar-radicado-de-pendiente-contexto/Diagramas/04-Clases.md",
+        "title": "Documentación relacionada: 04-Clases.md",
+        "command": null,
+        "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+      },
+      {
+        "type": "live_e2e",
+        "source": "Tools/e2e-agent/test/scrum322TomarPendienteRadicacion.live.e2e.test.js",
+        "title": "Runner E2E vivo: scrum322TomarPendienteRadicacion.live.e2e.test.js",
+        "command": "node --test Tools/e2e-agent/test/scrum322TomarPendienteRadicacion.live.e2e.test.js",
+        "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+      }
+    ],
+    "recommendations": [
+      "Reutilizar o extender el runner E2E vivo encontrado antes de crear otro."
+    ]
+  }
+}

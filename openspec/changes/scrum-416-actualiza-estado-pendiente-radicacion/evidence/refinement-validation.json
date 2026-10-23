@@ -1,0 +1,20 @@
+{
+  "issueKey": "SCRUM-416",
+  "kind": "planning_validation_not_runtime_acceptance",
+  "status": "passed",
+  "capturedAtUtc": "2026-10-23T22:37:39.494421+00:00",
+  "tasks": 67,
+  "completedExploration": 2,
+  "pendingImplementation": 65,
+  "decisionsCovered": 12,
+  "requirementsCovered": 13,
+  "functionalTestsExecuted": false,
+  "architectureApproval": "pending",
+  "remoteDependencyBaselines": "not verified in this local audit",
+  "commands": [
+    "openspec.cmd validate scrum-416-actualiza-estado-pendiente-radicacion --strict",
+    "Assert-PrCompositionStrategy -Stage publish (composition only)",
+    "Get-OrchestrationDependenciesFromPlan and Read-OrchestrationState (local planning only)"
+  ],
+  "openSpecOutput": "Change 'scrum-416-actualiza-estado-pendiente-radicacion' is valid"
+}
