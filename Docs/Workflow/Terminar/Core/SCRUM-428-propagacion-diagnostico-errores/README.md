@@ -1,24 +1,13 @@
-# SCRUM-428 — Propagación y diagnóstico de errores de terminación Workflow
+# SCRUM-428 — Propagación y diagnóstico de errores Workflow
 
-Estado: **refinamiento, implementación y pruebas funcionales pendientes**. Este documento no acredita corrección ni despliegue.
+Implementación local verificada; publicación, integración final y cierre del SCRUM en curso. No implica despliegue.
 
-Operación: `POST /api/workflow/tareas/{idTarea}/terminaciones`.
+Operación: `POST /api/workflow/tareas/{idTarea}/terminaciones`. El comando conserva causa y diagnóstico seguro; incumplimiento documental devuelve 422 y configuración documental incompleta 409. Consulta/registro fallido no equivale a resultado vacío. Se conserva el contrato público de los demás escenarios y el primer error del catálogo.
 
-El cambio preservará las causas documentales que hoy terminan como 503, distinguirá incumplimiento (422) de configuración incompleta (409) y añadirá diagnóstico seguro con correlación HTTP independiente de idempotencia. Mantendrá los demás contratos y garantías transaccionales.
+- [01 Resumen](01-Resumen.md), [02 Requerimientos](02-Modelo-De-Requerimientos.md), [03 Cambios](03-Cambios-Tecnicos.md), [04 Funciones](04-Funciones.md).
+- [05 Contrato y catálogo](05-Contratos-Api.md), [06 Frontend](06-Documento-Tecnico-Frontend.md), [07 Pruebas](07-Pruebas.md), [08 Observabilidad](08-Observabilidad.md), [09 Riesgos](09-Riesgos-Y-Compatibilidad.md).
+- [Secuencia](Diagramas/01-Secuencia.md), [Clases](Diagramas/02-Clases.md), [evidencia ejecutada](evidencias/test-results.json), [E2E real](evidencias/live-workflow.json).
 
-Plan revisable: [diseño](../../../../../openspec/changes/scrum-428-terminar-tarea-workflow-corregir-pprop-e/design.md), [tareas](../../../../../openspec/changes/scrum-428-terminar-tarea-workflow-corregir-pprop-e/tasks.md), [exploración y pruebas previstas](../../../../../openspec/changes/scrum-428-terminar-tarea-workflow-corregir-pprop-e/refinement.md).
+Resultado local: 463 pruebas Workflow/HTTP correctas; 6 pruebas MySQL reales correctas; 11 escenarios E2E con login real LUZ.AGUILERA, API Production y MySQL desechable. Los skips del lote focal se separan de las seis pruebas MySQL reejecutadas; SQL Server real no ejecutado. Compatibilidad del helper React real comprobada con respuestas capturadas, sin modificar React.
 
-Documentación previa del componente, cuya evidencia histórica se conserva:
-
-- [SCRUM-376: reglas](../SCRUM-376-conectores-regla-terminar-tarea/)
-- [SCRUM-377: transacción](../SCRUM-377-motor-transaccion-atomica-terminar-tarea/)
-- [SCRUM-379: Final](../SCRUM-379-conectores-finales/)
-- [SCRUM-418: destino gestionado](../SCRUM-418-terminar-tarea-completar-gestion/)
-- [SCRUM-419: tokenVersion](../SCRUM-419-corregir-contrato-token-version/)
-- [SCRUM-421: resolución](../SCRUM-421-unificar-resolucion-ruta-flujo/)
-
-Ya está disponible el [catálogo de errores y contratos](05-Contratos-Api.md): 20 códigos públicos observados y diagnóstico técnico propuesto para consultas, registros y rollback. Cada entrada incluye descripción y orientación de resolución. Ningún fallo debe quedar sin descripción ni ocultarse como consulta exitosa sin datos.
-
-La implementación completará aquí 01-Resumen, 02-Modelo-De-Requerimientos, 03-Cambios-Tecnicos, 04-Funciones, 06-Documento-Tecnico-Frontend, 07-Pruebas, 08-Observabilidad, 09-Riesgos-Y-Compatibilidad, Diagramas y evidencias propias, y actualizará 05-Contratos-Api con resultados capturados. El catálogo distingue valores propuestos de comportamiento realmente implementado.
-
-Límites conocidos: no se encontraron lectores documentales concretos registrados ni un consumidor React de ese POST en el checkout revisado. Las pruebas con lectores controlados y los E2E API/MySQL reales se registrarán por separado. No se modifica React, preview, DDL ni el cierre directo SCRUM-422.
+DapperCrudEngine base y contratos DTO públicos sin cambios. No se agregan lectores productivos, tablas de negocio ni migraciones; DDL sólo en datos de prueba desechables. Documentación previa: [376](../SCRUM-376-conectores-regla-terminar-tarea/), [377](../SCRUM-377-motor-transaccion-atomica-terminar-tarea/), [379](../SCRUM-379-conectores-finales/), [418](../SCRUM-418-terminar-tarea-completar-gestion/), [419](../SCRUM-419-corregir-contrato-token-version/), [421](../SCRUM-421-unificar-resolucion-ruta-flujo/).

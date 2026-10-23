@@ -9,6 +9,19 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 public sealed class TransitionConnectorResolutionServiceTests
 {
     [Fact]
+    public async Task Scrum428_ResolveAsyncDoesNotTurnFailedQueryIntoAnEmptyConnectorList()
+    {
+        var repository = new Mock<ITransitionConnectorRepository>();
+        repository.Setup(x => x.GetRouteConnectorsAsync(7, 10, 4, "WF", It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new WorkflowPersistenceFailureException(WorkflowFailureOperation.ReadConnectors,
+                new TimeoutException("private-sentinel")));
+        var context = new TransitionResolutionContext(100, 99, 7, 10, null, null, null, "WF");
+        var resolver = TransitionConnectorIdentityTests.Create(repository.Object, context);
+        var actual = await Assert.ThrowsAsync<WorkflowPersistenceFailureException>(() => resolver.ResolveAsync(context, CancellationToken.None));
+        Assert.Equal(WorkflowFailureOperation.ReadConnectors, actual.Operation);
+        Assert.Equal(WorkflowFailureCause.Timeout, actual.FailureCause);
+    }
+    [Fact]
     public async Task ResolveAsync_FlujoConsultaSoloFuenteFlujo()
     {
         var repository = new Mock<ITransitionConnectorRepository>();

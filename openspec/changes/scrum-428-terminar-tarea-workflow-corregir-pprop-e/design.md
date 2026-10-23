@@ -69,7 +69,7 @@ Normal/Final salen antes de topología/UoW ante rechazo documental. Lecturas de 
 
 ### D-07 — Contrato y consumidor observados (RQ-07)
 
-Cambio observable autorizado: sólo la matriz documental pasa de 503 a 409/422. Mantener otros HTTP/Code, request, éxito/replay y message. No alterar 401 del middleware.
+Cambio observable documental: la matriz de requisitos pasa de 503 a 409/422. La ampliación D-11/RQ-12 también corrige el fallo técnico de la segunda resolución de conectores: ResolveAsync antes devolvía [] y el servicio lo presentaba como ConnectorUnavailable/409; ahora conserva la causa y devuelve UnexpectedFailure/500 con diagnóstico. Su único consumidor runtime encontrado es este comando; preview usa ResolveSelectionAsync y conserva su contrato. Mantener los demás HTTP/Code, request, éxito/replay y significado de message. No alterar 401 del middleware.
 
 `Program.cs` configura PropertyNamingPolicy=null: conservar raíz success/message/data/errors/meta, miembros de AppError/AppMeta PascalCase y claves Metadata explícitas. Confirmar por HTTP serializado, no sólo leyendo DTOs.
 

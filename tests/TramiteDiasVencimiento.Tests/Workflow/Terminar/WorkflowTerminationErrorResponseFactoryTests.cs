@@ -8,6 +8,53 @@ namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
 public sealed class WorkflowTerminationErrorResponseFactoryTests
 {
+    [Fact]
+    public void Scrum428_EveryFailureStatusHasFunctionalAndTechnicalDescription()
+    {
+        foreach (var status in Enum.GetValues<CompleteWorkflowTaskServiceStatus>().Where(x => x is not CompleteWorkflowTaskServiceStatus.Completed and not CompleteWorkflowTaskServiceStatus.Replayed))
+        {
+            var response = WorkflowTerminationErrorResponseFactory.Create<object>(CompleteWorkflowTaskServiceResult.Failure(status), "http.428.catalog");
+            var error = Assert.IsType<AppError>(response.errors![0]);
+            Assert.False(string.IsNullOrWhiteSpace(error.Code));
+            Assert.False(string.IsNullOrWhiteSpace(error.UserMessage));
+            Assert.False(string.IsNullOrWhiteSpace((string)response.meta!.Metadata!["TechnicalDetail"]!));
+            Assert.NotEqual(response.meta.Metadata["TechnicalCode"], response.meta.Metadata["TechnicalDetail"]);
+        }
+    }
+
+    [Theory]
+    [InlineData("a")]
+    [InlineData("trace.with.dots")]
+    [InlineData("a12345678")]
+    public void Scrum428_ValidCorrelationIsNotRegenerated(string requestId)
+    {
+        var actual = WorkflowTerminationErrorResponseFactory.Create<object>(
+            CompleteWorkflowTaskServiceResult.Failure(CompleteWorkflowTaskServiceStatus.InvalidRequest), requestId);
+        Assert.Equal(requestId, actual.meta!.RequestId);
+        Assert.False(string.IsNullOrWhiteSpace((string)actual.meta.Metadata!["TechnicalDetail"]!));
+    }
+
+    [Fact]
+    public void Scrum428_DetailsAreAllowlistedAndPrincipalRemainsFirst()
+    {
+        var failure = CompleteWorkflowTaskServiceResult.RuleFailure([
+            new("WORKFLOW_RULE_VALIDATION_FAILED", "password=private-sentinel", "digitalSignature", "Error"),
+            new("WORKFLOW_RULE_VALIDATION_FAILED", "SELECT private-sentinel", "digitalSignature", "Error"),
+            new("SECRET_CODE", "private-sentinel", "authorization", "Error"),
+            new("WORKFLOW_RULE_VALIDATION_FAILED", "private-sentinel", "secret-field", "Error")]) with
+        { Diagnostic = new(MiApp.Models.Models.Workflow.Terminar.WorkflowFailureOperation.EvaluateDocumentRequirements,
+            MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause.Unsatisfied) };
+        var actual = WorkflowTerminationErrorResponseFactory.Create<object>(failure, "trace.428");
+        Assert.Equal(2, actual.errors!.Length);
+        Assert.Null(Assert.IsType<AppError>(actual.errors[0]).Field);
+        Assert.Equal("digitalSignature", Assert.IsType<AppError>(actual.errors[1]).Field);
+        var json = System.Text.Json.JsonSerializer.Serialize(actual);
+        Assert.DoesNotContain("private-sentinel", json);
+        Assert.DoesNotContain("SECRET_CODE", json);
+        Assert.DoesNotContain("secret-field", json);
+        Assert.Equal("WORKFLOW_DOCUMENT_REQUIREMENT_UNSATISFIED", actual.meta!.Metadata!["TechnicalCode"]);
+    }
+
     [Theory]
     [InlineData(CompleteWorkflowTaskServiceStatus.AtomicityUnavailable, "WORKFLOW_ATOMICITY_UNAVAILABLE", 503)]
     [InlineData(CompleteWorkflowTaskServiceStatus.TaskNotFoundOrInactive, "WORKFLOW_TASK_NOT_FOUND_OR_INACTIVE", 404)]

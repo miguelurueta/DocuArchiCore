@@ -75,7 +75,7 @@ La corrección MUST conservar autorización, concurrencia, una transacción y er
 - **THEN** la causa y semántica principal se conservan, el fallo secundario se distingue y no se afirma rollback exitoso; cancelación conserva OperationCanceledException
 
 ### Requirement: RQ-07 Compatibilidad delimitada y regresión
-El cambio MUST limitar HTTP 503 → 409/422 a los casos documentales definidos. MUST preservar request, selección exclusiva, éxito, replay, message y demás Code/HTTP. MUST comprobar consumidor real o registrar su ausencia.
+El cambio MUST limitar HTTP 503 → 409/422 a los casos documentales definidos y MUST clasificar como técnico (500) el fallo de consulta de la segunda resolución de conectores que antes se ocultaba como ConnectorUnavailable/409, conforme a RQ-12. MUST preservar request, selección exclusiva, éxito, replay, significado de message y demás Code/HTTP. MUST comprobar consumidor real o registrar su ausencia.
 
 #### Scenario: Escenarios existentes ajenos al defecto
 - **WHEN** se observa acceso denegado, versión obsoleta, token de preview inválido, atomicidad no disponible o respuesta requerida/incompleta/aprobación pendiente

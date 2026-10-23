@@ -19,7 +19,7 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
 
-public sealed class CompleteWorkflowTaskServiceTests
+public sealed partial class CompleteWorkflowTaskServiceTests
 {
     [Theory]
     [InlineData(WorkflowTerminationPreparationStatus.ConcurrencyConflict, CompleteWorkflowTaskServiceStatus.ConcurrencyConflict)]
@@ -281,7 +281,7 @@ public sealed class CompleteWorkflowTaskServiceTests
                 MessageId: "message-81"));
 
         var result = await harness.Service.CompleteAsync(
-            CreateCommand() with { CompanyId = 10 },
+            CreateCommand() with { CompanyId = 10, RequestId = "http.428.notification" },
             CancellationToken.None);
 
         Assert.Equal(CompleteWorkflowTaskServiceStatus.Completed, result.Status);
@@ -568,7 +568,9 @@ public sealed class CompleteWorkflowTaskServiceTests
             harness.Logger.Invocations
                 .Where(invocation => invocation.Method.Name == nameof(ILogger.Log))
                 .Select(invocation => invocation.Arguments[2]?.ToString()));
-        Assert.Contains("requestId=test-key", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("requestId=test-key", logs, StringComparison.Ordinal);
+        Assert.Contains("requestId=", logs, StringComparison.Ordinal);
+        Assert.DoesNotContain("test-key", logs, StringComparison.Ordinal);
         Assert.Contains("taskId=501", logs, StringComparison.Ordinal);
         Assert.Contains("createdStateId=779", logs, StringComparison.Ordinal);
         Assert.Contains("code=EMAIL_NOTIFICATION_ERROR", logs, StringComparison.Ordinal);
@@ -1088,7 +1090,8 @@ public sealed class CompleteWorkflowTaskServiceTests
         IReadOnlyList<WorkflowOutboxIntent>? posteriorIntents = null,
         TrustedWorkflowTerminationPreparation? preparationOverride = null,
         IWorkflowTaskNotificationDispatcher? notificationDispatcherOverride = null,
-        string? replayWorkflowAlias = null)
+        string? replayWorkflowAlias = null,
+        IWorkflowTerminationPreparationResolver? preparationResolverOverride = null)
     {
         var effectivePreparation = preparationOverride ?? CreatePreparation(status);
         var preparation = new Mock<IWorkflowTerminationPreparationResolver>(MockBehavior.Strict);
@@ -1192,7 +1195,7 @@ public sealed class CompleteWorkflowTaskServiceTests
         factory.Setup(value => value.OpenAsync("WF", It.IsAny<CancellationToken>())).ReturnsAsync(session.Object);
 
         var service = new CompleteWorkflowTaskService(
-            preparation.Object,
+            preparationResolverOverride ?? preparation.Object,
             connectorResolver.Object,
             rules.Object,
             topology.Object,

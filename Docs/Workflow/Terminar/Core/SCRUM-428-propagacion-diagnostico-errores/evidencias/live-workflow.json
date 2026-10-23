@@ -1,0 +1,420 @@
+{
+  "issueKey": "SCRUM-428",
+  "status": "passed",
+  "scenarios": [
+    {
+      "name": "missing-reader",
+      "http": 409,
+      "body": {
+        "success": false,
+        "message": "La configuracion de transiciones esta incompleta.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "configuration_incomplete",
+          "RequestId": "http.428.missing-reader",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "preparation",
+            "Operation": "evaluate-document-requirements",
+            "TechnicalCode": "WORKFLOW_DOCUMENT_READER_MISSING",
+            "TechnicalDetail": "No está disponible el validador de un requisito obligatorio."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Configuration",
+            "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+            "Message": "La configuracion de transiciones esta incompleta.",
+            "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+            "Field": null
+          },
+          {
+            "Type": "Validation",
+            "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+            "Message": "Solicite revisar el validador del requisito de autorización documental.",
+            "UserMessage": "Solicite revisar el validador del requisito de autorización documental.",
+            "Field": "authorization"
+          }
+        ]
+      },
+      "requestId": "http.428.missing-reader",
+      "before": "1:1:0:0:0",
+      "after": "1:1:0:0:0"
+    },
+    {
+      "name": "query-failure",
+      "http": 500,
+      "body": {
+        "success": false,
+        "message": "La transición no pudo completarse.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "unexpected",
+          "RequestId": "http.428.query-failure",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "preparation",
+            "Operation": "read-identity-permissions",
+            "TechnicalCode": "WORKFLOW_IDENTITY_QUERY_FAILED",
+            "TechnicalDetail": "No fue posible comprobar la identidad o los permisos efectivos. El esquema disponible no contiene un objeto requerido por esta operación."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Technical",
+            "Code": "WORKFLOW_TRANSACTION_UNEXPECTED_ERROR",
+            "Message": "La transición no pudo completarse.",
+            "UserMessage": "No fue posible terminar la tarea. Intente nuevamente.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "http.428.query-failure",
+      "before": "1:1:0:0:0",
+      "after": "1:1:0:0:0"
+    },
+    {
+      "name": "normal",
+      "http": 200,
+      "body": {
+        "success": true,
+        "message": "La tarea Workflow fue terminada.",
+        "data": {
+          "idTareaCerrada": 501,
+          "idTareaSucesora": 902,
+          "radicacionActualizada": false,
+          "modoConsistencia": 1,
+          "idAuditoria": 1,
+          "idEstadoCreado": 902,
+          "tipo": "Normal",
+          "notificacion": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "completed",
+          "RequestId": "http.428.normal",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "requestId": "http.428.normal",
+      "before": "1:1:0:0:0",
+      "after": "1:2:1:1:1"
+    },
+    {
+      "name": "normal-replay",
+      "http": 200,
+      "body": {
+        "success": true,
+        "message": "La tarea Workflow fue terminada.",
+        "data": {
+          "idTareaCerrada": 501,
+          "idTareaSucesora": 902,
+          "radicacionActualizada": false,
+          "modoConsistencia": 1,
+          "idAuditoria": 1,
+          "idEstadoCreado": 902,
+          "tipo": "Normal",
+          "notificacion": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "replayed",
+          "RequestId": "http.428.normal-replay",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "requestId": "http.428.normal-replay",
+      "before": "1:2:1:1:1",
+      "after": "1:2:1:1:1"
+    },
+    {
+      "name": "write-failure",
+      "http": 500,
+      "body": {
+        "success": false,
+        "message": "La transición no pudo completarse.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "unexpected",
+          "RequestId": "http.428.write-failure",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "transaction",
+            "Operation": "write-audit",
+            "TechnicalCode": "WORKFLOW_AUDIT_INSERT_FAILED",
+            "TechnicalDetail": "No fue posible registrar la auditoría de la terminación. El esquema disponible no contiene un objeto requerido por esta operación."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Technical",
+            "Code": "WORKFLOW_TRANSACTION_UNEXPECTED_ERROR",
+            "Message": "La transición no pudo completarse.",
+            "UserMessage": "No fue posible terminar la tarea. Intente nuevamente.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "http.428.write-failure",
+      "before": "1:1:0:0:0",
+      "after": "1:1:0:0:0"
+    },
+    {
+      "name": "final-missing-reader",
+      "http": 409,
+      "body": {
+        "success": false,
+        "message": "La configuracion de transiciones esta incompleta.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "configuration_incomplete",
+          "RequestId": "http.428.final-missing-reader",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "preparation",
+            "Operation": "evaluate-document-requirements",
+            "TechnicalCode": "WORKFLOW_DOCUMENT_READER_MISSING",
+            "TechnicalDetail": "No está disponible el validador de un requisito obligatorio."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Configuration",
+            "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+            "Message": "La configuracion de transiciones esta incompleta.",
+            "UserMessage": "No es posible determinar las transiciones disponibles. Solicite revisar la configuracion.",
+            "Field": null
+          },
+          {
+            "Type": "Validation",
+            "Code": "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE",
+            "Message": "Solicite revisar el validador del requisito de autorización documental.",
+            "UserMessage": "Solicite revisar el validador del requisito de autorización documental.",
+            "Field": "authorization"
+          }
+        ]
+      },
+      "requestId": "http.428.final-missing-reader",
+      "before": "1:1:0:0:0",
+      "after": "1:1:0:0:0"
+    },
+    {
+      "name": "final",
+      "http": 200,
+      "body": {
+        "success": true,
+        "message": "La tarea Workflow fue terminada.",
+        "data": {
+          "idTareaCerrada": 501,
+          "idTareaSucesora": null,
+          "radicacionActualizada": false,
+          "modoConsistencia": 1,
+          "idAuditoria": 2,
+          "idEstadoCreado": 904,
+          "tipo": "Final",
+          "notificacion": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "completed",
+          "RequestId": "http.428.final",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "requestId": "http.428.final",
+      "after": "1:2:1:1:1"
+    },
+    {
+      "name": "final-replay",
+      "http": 200,
+      "body": {
+        "success": true,
+        "message": "La tarea Workflow fue terminada.",
+        "data": {
+          "idTareaCerrada": 501,
+          "idTareaSucesora": null,
+          "radicacionActualizada": false,
+          "modoConsistencia": 1,
+          "idAuditoria": 2,
+          "idEstadoCreado": 904,
+          "tipo": "Final",
+          "notificacion": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "replayed",
+          "RequestId": "http.428.final-replay",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      },
+      "requestId": "http.428.final-replay",
+      "after": "1:2:1:1:1"
+    },
+    {
+      "name": "response-required",
+      "http": 409,
+      "body": {
+        "success": false,
+        "message": "No existe una única respuesta aplicable.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "response_required",
+          "RequestId": "http.428.response-required",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "validate-termination",
+            "TechnicalCode": "WORKFLOW_RESPONSE_REQUIRED",
+            "TechnicalDetail": "No existe una única respuesta aplicable."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Business",
+            "Code": "WORKFLOW_RESPONSE_REQUIRED",
+            "Message": "No existe una única respuesta aplicable.",
+            "UserMessage": "Debe registrar una respuesta válida antes de continuar.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "http.428.response-required",
+      "before": "1:1:0:0:0",
+      "after": "1:1:0:0:0"
+    },
+    {
+      "name": "response-incomplete",
+      "http": 409,
+      "body": {
+        "success": false,
+        "message": "La respuesta no está completa o confirmada.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "response_incomplete",
+          "RequestId": "http.428.response-incomplete",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "validate-termination",
+            "TechnicalCode": "WORKFLOW_RESPONSE_INCOMPLETE",
+            "TechnicalDetail": "La respuesta no está completa o confirmada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Business",
+            "Code": "WORKFLOW_RESPONSE_INCOMPLETE",
+            "Message": "La respuesta no está completa o confirmada.",
+            "UserMessage": "Complete y confirme la respuesta antes de continuar.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "http.428.response-incomplete",
+      "before": "1:1:0:0:0",
+      "after": "1:1:0:0:0"
+    },
+    {
+      "name": "response-approval-pending",
+      "http": 409,
+      "body": {
+        "success": false,
+        "message": "La respuesta tiene aprobaciones pendientes.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "response_approval_pending",
+          "RequestId": "http.428.response-approval-pending",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "validate-termination",
+            "TechnicalCode": "WORKFLOW_RESPONSE_APPROVAL_PENDING",
+            "TechnicalDetail": "La respuesta tiene aprobaciones pendientes."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Business",
+            "Code": "WORKFLOW_RESPONSE_APPROVAL_PENDING",
+            "Message": "La respuesta tiene aprobaciones pendientes.",
+            "UserMessage": "Complete las aprobaciones pendientes antes de continuar.",
+            "Field": null
+          }
+        ]
+      },
+      "requestId": "http.428.response-approval-pending",
+      "before": "1:1:0:0:0",
+      "after": "1:1:0:0:0"
+    }
+  ],
+  "limitations": [
+    "Real authenticated API and database with synthetic isolated Workflow records; not a browser test.",
+    "No concrete documentary reader is registered; unsatisfied/duplicate/indeterminate use separately labelled HTTP integration tests."
+  ],
+  "sanitizationVerified": true,
+  "correlatedErrorRequests": [
+    "http.428.missing-reader",
+    "http.428.query-failure",
+    "http.428.write-failure",
+    "http.428.final-missing-reader",
+    "http.428.response-required",
+    "http.428.response-incomplete",
+    "http.428.response-approval-pending"
+  ],
+  "environment": {
+    "account": "LUZ.AGUILERA",
+    "api": "Production",
+    "database": "disposable-mysql-5.7",
+    "authentication": "real-login",
+    "reader": "absent-not-faked"
+  },
+  "ownedContainerRemoved": true
+}
