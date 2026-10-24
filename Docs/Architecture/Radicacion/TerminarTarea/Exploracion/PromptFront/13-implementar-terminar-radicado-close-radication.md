@@ -2,11 +2,7 @@
 
 Referencia visual: [prototipo HTML interactivo](prototipo-terminar-radicado.html).
 Abrir localmente en el navegador. Reproduce estructura y estilos inspeccionados del
-frontend y permite simular los tres modos de política: conectores Normal/Final,
-destino gestionado y cierre directo, con confirmación, replay y errores. Incluye un
-segundo consumidor del núcleo de preview desacoplado. Mantener junto al HTML el archivo
-`prototipo-terminar-radicado.js`; ambos funcionan localmente sin dependencias externas.
-La ubicación de la
+frontend y permite simular confirmación, éxito, replay y errores. La ubicación de la
 acción y la limpieza del contexto son propuestas de integración; el prototipo no llama
 APIs ni constituye evidencia de implementación, disponibilidad backend o E2E real.
 

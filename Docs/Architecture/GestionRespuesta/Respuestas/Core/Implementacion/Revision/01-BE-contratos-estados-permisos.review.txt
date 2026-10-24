@@ -1,0 +1,13 @@
+﻿Codex agent hint [prompt-review] Docs/Architecture/GestionRespuesta/Respuestas/Core/Implementacion/BackEnd/01-BE-contratos-estados-permisos.md
+  - Recomendado: principal. Este comando valida texto local del prompt antes de llevarlo a Jira.
+  - No consulta Jira, no consulta GitHub y no modifica el prompt evaluado.
+  - Politica operativa: Docs/Codex-Agent-Strategy.md
+  - Nota: el script no controla el modelo de Codex; solo orienta su uso.
+PASS prompt-review
+Prompt: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Docs\Architecture\GestionRespuesta\Respuestas\Core\Implementacion\BackEnd\01-BE-contratos-estados-permisos.md
+Skill: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+Report: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\jira-open\.opsxj\reports\prompt-review-report.json
+Findings: 0 blockers, 0 major, 0 minor, 1 info
+
+INFO:
+- [MANUAL_REVIEW_RECOMMENDED] Validacion automatica sin bloqueantes; revisar manualmente coherencia semantica antes de Jira.
