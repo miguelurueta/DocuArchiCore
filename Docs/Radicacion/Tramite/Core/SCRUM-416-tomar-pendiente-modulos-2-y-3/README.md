@@ -1,6 +1,6 @@
 # SCRUM-416 — Tomar pendiente por módulo
 
-Implementación local del endpoint existente POST /api/radicacion/pendientes/{idEstadoRadicado}/tomar. Código y pruebas en checkouts aislados .tmp/s416. Publicación, reconstrucción final y cierre Jira pendientes; no confundir pruebas locales aprobadas con merge.
+Implementación del endpoint existente POST /api/radicacion/pendientes/{idEstadoRadicado}/tomar. Los cuatro satélites están mergeados y sus fuentes coinciden con las probadas. Reconstrucción final aislada de siete repositorios aprobada; merge del coordinador y cierre Jira pendientes. Evidencia: evidencias/merged-satellites.json y evidencias/final-reconstruction.json.
 
 | Documento | Contenido |
 |---|---|
