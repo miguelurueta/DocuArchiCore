@@ -90,8 +90,8 @@ class JiraRepository {
         sprintId = matches[0].id;
       } else {
         check(settings.createSprint || newSprint, 'Sprint no existe: se requiere --create-sprint explícito.');
-        const sprintPermission = await this.request('GET', `/rest/api/3/mypermissions?projectKey=${project}&permissions=MANAGE_SPRINTS`);
-        check(sprintPermission.permissions?.MANAGE_SPRINTS?.havePermission, 'Falta permiso MANAGE_SPRINTS para crear el sprint.');
+        const sprintPermission = await this.request('GET', `/rest/api/3/mypermissions?projectKey=${project}&permissions=MANAGE_SPRINTS_PERMISSION`);
+        check(sprintPermission.permissions?.MANAGE_SPRINTS_PERMISSION?.havePermission, 'Falta permiso MANAGE_SPRINTS_PERMISSION para crear el sprint.');
         newSprint = { boardId: Number(boardId), name, goal: newSprint?.goal || `opsxj-batch:${require('node:crypto').randomUUID()}` };
       }
     }

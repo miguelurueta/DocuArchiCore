@@ -249,6 +249,26 @@ test('sprint creation requires explicit permission before publication', async ()
   const { repo } = productionFixture(); repo.sprints = async () => [];
   await assert.rejects(repo.preflight({ ...target, sprintId: null, boardId: 1, sprintName: 'NUEVO', createSprint: true }, false), /MANAGE_SPRINTS/);
 });
+
+test('sprint creation queries the Jira Cloud permission key and remains read-only', async () => {
+  const { repo, state } = productionFixture();
+  const original = repo.request.bind(repo);
+  let allowed = true;
+  repo.request = async (method, route) => {
+    if (route.includes('permissions=MANAGE_SPRINTS')) {
+      assert.equal(method, 'GET');
+      assert.equal(new URL(route, repo.baseUrl).searchParams.get('permissions'), 'MANAGE_SPRINTS_PERMISSION');
+      return { permissions: { MANAGE_SPRINTS_PERMISSION: { havePermission: allowed } } };
+    }
+    return original(method, route);
+  };
+  repo.sprints = async () => [];
+  const settings = { ...target, sprintId: null, boardId: 1, sprintName: 'NUEVO', createSprint: true };
+  assert.equal((await repo.preflight(settings, false)).newSprint.name, 'NUEVO');
+  allowed = false;
+  await assert.rejects(repo.preflight(settings, false), /MANAGE_SPRINTS_PERMISSION/);
+  assert.ok(state.calls.every(call => call.method === 'GET'));
+});
 test('link verification checks both directions', async () => {
   const repo = new JiraRepository({ baseUrl: 'https://test.atlassian.net', headers: {} }); repo.blocks = { id: '1' };
   repo.issue = async key => ({ fields: { issuelinks: key === 'SCRUM-1' ? [{ type: { id: '1' }, outwardIssue: { key: 'SCRUM-2' } }] : [] } });

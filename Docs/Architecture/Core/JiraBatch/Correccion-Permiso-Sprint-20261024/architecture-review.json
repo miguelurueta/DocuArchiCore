@@ -1,0 +1,12 @@
+{
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Corrección de la clave de permiso usada por el cliente Jira batch. No crea APIs ASP.NET ni modifica contrato/manejo de errores existente; conserva la frontera de error sanitizada del cliente. ERR-01 a ERR-08 no requieren migración de APIs por este cambio de tooling."
+  },
+  "validation": {
+    "command": "node --test Tools/jira-open/test-jira-batch.cjs",
+    "passed": 38,
+    "failed": 0,
+    "runtimeEvidence": "Sprint 1889 y SCRUM-473..483 verificados mediante opsxj:jira-batch; inventario enlazado en README.md."
+  }
+}
