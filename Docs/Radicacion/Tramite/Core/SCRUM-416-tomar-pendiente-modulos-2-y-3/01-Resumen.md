@@ -13,4 +13,4 @@ Se mantienen pertenencia, plantilla, estado y comprobación de otro activo. FORB
 
 La cadena de consultas y registro conserva causas disponibles y proyecta descripciones seguras en Metadata. Se sustituyó la prueba de integración vacía por una ejecutable. Excepción mínima al límite inicial: una línea Cause=ex en UpdateDynamicWithValidationAsync tras reproducir la pérdida en E2E real. No cambia SQL, firma, validación ni JSON del motor.
 
-Sin cambios React, DDL productivo, reglas del registro inicial/Enviar pendiente ni transacción distribuida. Integración remota y Jira pendientes.
+Sin cambios React, DDL productivo, reglas del registro inicial/Enviar pendiente ni transacción distribuida. Integración remota completada y Jira Finalizado; evidencia en evidencias/closure.json.

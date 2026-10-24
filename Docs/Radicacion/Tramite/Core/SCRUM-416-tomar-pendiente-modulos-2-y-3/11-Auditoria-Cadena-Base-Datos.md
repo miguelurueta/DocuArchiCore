@@ -29,4 +29,4 @@ Ver [catálogo](05-Contratos-Api.md). No aprobar hasta comprobar todos los error
 
 ## Resolución local y excepción comprobada
 
-Los hallazgos de esta auditoría son baseline anterior. Se implementaron sobrecargas diagnósticas y contexto neutral interno; ver03/04/10 y pruebas actuales. La prueba vacía fue reemplazada por integración MySQL ejecutable. D-13/RQ-14 precisa la exclusión inicial del motor: se añadió exclusivamente Cause=ex al catch de UpdateDynamicWithValidationAsync tras detectarse pérdida real en el E2E. No cambia SQL, validaciones ni contrato público. Publicación e integración remotas pendientes.
+Los hallazgos de esta auditoría son baseline anterior. Se implementaron sobrecargas diagnósticas y contexto neutral interno; ver03/04/10 y pruebas actuales. La prueba vacía fue reemplazada por integración MySQL ejecutable. D-13/RQ-14 precisa la exclusión inicial del motor: se añadió exclusivamente Cause=ex al catch de UpdateDynamicWithValidationAsync tras detectarse pérdida real en el E2E. No cambia SQL, validaciones ni contrato público. Publicación e integración remotas completadas; ver evidencias/closure.json.

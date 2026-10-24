@@ -12,7 +12,7 @@
 | RQ-08 | HTTP/consumidor | Live pertenencia/plantilla403 y demás400; React16 pruebas aprobadas. |
 | RQ-09 | ERR01..08 | HTTP Production conocido/desconocido/resultado fallido/sentinelas/correlación; MySQL real query/update/rollback. |
 | RQ-10 | Reutilización pruebas | Suites existentes, fakes transaccionales, login/httpClient/config/fixture MySQL existentes. |
-| RQ-11 | Documentación propia | Esta carpeta, catálogo y diagramas; integración final pendiente. |
+| RQ-11 | Documentación propia | Esta carpeta, catálogo y diagramas; integración final y cierre comprobados en evidencias/closure.json. |
 | RQ-12 | Fábrica local | TomarRadicadoPendienteErrors proyecta Code/UserMessage/Metadata; no utiliza factories de otros dominios. |
 | RQ-13 | Causas en origen | Siete fronteras de lectura verificadas con QueryResult fallido sin throw; registro primario/secundarios y commit probado. |
 | RQ-14 | Causa del update base | Una asignación Cause=ex; trigger real retorna DB_UPDATE_FAILED con pendiente preservado. |

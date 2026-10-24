@@ -1,6 +1,6 @@
 # Contrato y catálogo definitivo local — SCRUM-416
 
-Endpoint existente POST /api/radicacion/pendientes/{idEstadoRadicado}/tomar. Implementado y probado localmente; publicación/merge pendientes. Request.IdTareaWorkflow sigue opcional y se ignora como autoridad. Los nombres JSON reales conservan PascalCase dentro de data/meta/errors y nombres externos success/message/data/meta/errors. data.IdTareaWorkflow admite null explícito.
+Endpoint existente POST /api/radicacion/pendientes/{idEstadoRadicado}/tomar. Implementado, probado y mergeado; Jira Finalizado. Evidencia en evidencias/closure.json. Request.IdTareaWorkflow sigue opcional y se ignora como autoridad. Los nombres JSON reales conservan PascalCase dentro de data/meta/errors y nombres externos success/message/data/meta/errors. data.IdTareaWorkflow admite null explícito.
 
 El significado de message permanece descripción controlada + Code + requestId. El usuario recibe errors[].UserMessage; diagnóstico técnico en meta.Metadata. No usar message como una nueva clave de máquina. Conserva códigos previos salvo nuevo MODULE_TYPE_UNSUPPORTED; FORBIDDEN cambia400→403 por requisito del ticket.
 
