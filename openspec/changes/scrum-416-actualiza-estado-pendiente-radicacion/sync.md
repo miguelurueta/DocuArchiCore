@@ -17,8 +17,8 @@ Use this template at the start of each Jira ticket (`SCRUM-416`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | outside SCRUM-416 implementation scope | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | outside SCRUM-416 implementation scope | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | nullable task response; unchanged optional request | done | https://github.com/miguelurueta/MiApp.DTOs/pull/200 | pending | merged |
-| MiApp.Services | yes | implementation_required | module2/3 policy, server task authority, recovery and safe diagnosis | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | canonical module projection, nullable conditional update and cause preservation; row remains in Repository | done | https://github.com/miguelurueta/MiApp.Repository/pull/212 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | module2/3 policy, server task authority, recovery and safe diagnosis | done | https://github.com/miguelurueta/MiApp.Services/pull/323 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | canonical module projection, nullable conditional update and cause preservation; row remains in Repository | done | https://github.com/miguelurueta/MiApp.Repository/pull/212 | pending | merged |
 | MiApp.Models | yes | traceability_only | reuse existing models; the changed internal row lives in Repository | n/a | n/a | n/a | tracked |
 
 ## Operating Rule
