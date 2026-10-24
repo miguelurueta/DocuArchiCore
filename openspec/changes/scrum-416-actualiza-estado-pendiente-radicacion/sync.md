@@ -12,7 +12,7 @@ Use this template at the start of each Jira ticket (`SCRUM-416`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | existing POST HTTP403 ownership, nullable OpenAPI and correlated safe responses | done | https://github.com/miguelurueta/DocuArchi.Api/pull/250 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | existing POST HTTP403 ownership, nullable OpenAPI and correlated safe responses | done | https://github.com/miguelurueta/DocuArchi.Api/pull/250 | pending | ci_pending |
 | DocuArchiCore | yes | implementation_required | tests, owned real E2E, consumer compatibility, own technical documentation and final integration | done | https://github.com/miguelurueta/DocuArchiCore/pull/732 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | outside SCRUM-416 implementation scope | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | outside SCRUM-416 implementation scope | n/a | n/a | n/a | n_a |
