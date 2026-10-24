@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "scope": "documentation_only",
+  "recordKind": "documentation_validation",
+  "validatedAtUtc": "2026-10-24T13:26:10.315536+00:00",
+  "baselineHead": "e5886d5be057fda135fd82e9cc896d539963689f",
+  "result": "DOCUMENTATION_VALIDATED",
+  "checks": {
+    "openspecStrict": "PASS",
+    "jsonTemplates": {
+      "status": "PASS",
+      "count": 3,
+      "unknownMetricsRemainNull": true,
+      "templateRecordsAreNotSamples": true
+    },
+    "localLinks": "PASS",
+    "requirementsChecklistCoverage": {
+      "status": "PASS",
+      "requirements": 8
+    },
+    "executableToolingAndWorkflowDiff": "NONE",
+    "userDocumentHashPreserved": true
+  },
+  "commands": [
+    "openspec.cmd validate opsxj-medicion-linea-base-no-invasiva --strict",
+    "Python inline: JSON/links/RQ/checklist/readonly scope assertions",
+    "git diff --check",
+    "git diff --name-only -- Tools .github",
+    "git ls-files --others --exclude-standard -- Tools .github"
+  ],
+  "runtimeValidationExecuted": false,
+  "remoteOperationsExecuted": false,
+  "realBaselineCaptured": false,
+  "measuredSavingsPercent": null,
+  "limitations": [
+    "Documentary validation is not a real SCRUM measurement or a universal non-regression guarantee.",
+    "Observer overhead and remote restoration were not measured or tested by this change.",
+    "No OPSXJ performance fixes were implemented."
+  ],
+  "packageSha256": {
+    "Docs/Architecture/Opsxj/Core/Exploracion/Medicion-Linea-Base-OPSXJ/CHECKLIST-CAPTURA.md": "cdeed262dab06641d0a5f95a7fb1c067e6a1b8bc1fbf502990d7745154542f1c",
+    "Docs/Architecture/Opsxj/Core/Exploracion/Medicion-Linea-Base-OPSXJ/event.template.json": "775a409bf5dcfe28b9c93979c5781cfc2f511c6caebd06379bc49131188a2d23",
+    "Docs/Architecture/Opsxj/Core/Exploracion/Medicion-Linea-Base-OPSXJ/METRICAS-Y-EVIDENCIA.md": "60626489885eccfc81de38585f2ea746c03c7f5c51c833f727750c900d959625",
+    "Docs/Architecture/Opsxj/Core/Exploracion/Medicion-Linea-Base-OPSXJ/PROMPT-CAPTURA-LINEA-BASE-OPSXJ.md": "42755a53cfa4a1e30a3dd06aba4053da85ffb442432c6640960fb3314c5bf04c",
+    "Docs/Architecture/Opsxj/Core/Exploracion/Medicion-Linea-Base-OPSXJ/README.md": "9d7d962ff083227805632c8b160cc13607d8c0c7c6b64030d3de0cc7af35508f",
+    "Docs/Architecture/Opsxj/Core/Exploracion/Medicion-Linea-Base-OPSXJ/session.template.json": "914cb28d573806a7ad83a20f785c3ba933691b9063e71204193d5d5466dbda71",
+    "Docs/Architecture/Opsxj/Core/Exploracion/Medicion-Linea-Base-OPSXJ/summary.template.json": "c1bbc8177e4745919b4d9a35a6392cafeca5641748332b8efef21f2797cf52f0"
+  },
+  "unchangedExecutableSha256": {
+    "Tools/jira-open/opsxj.ps1": "60828f7b1f0a383342c78fad82c7ff54744bdf39d590fee6c8c6848bdfbc05b0",
+    "Tools/jira-open/ci-validation-plan.ps1": "810e13833e81e562bf59868fbe976c05c1bcf2aa458db3eb1a82628ac9eb3fee",
+    ".github/workflows/multirepo-backend-build.yml": "024652df9bb3266fc478da7573675af1c538a61ba76fc6b3c645c4fd9c8bc14e"
+  }
+}

@@ -1,6 +1,6 @@
 # Exploración de integración y migración backend
 
-Fecha de actualización: 2026-09-16
+Fecha de actualización: 2026-10-24
 
 ## Orden de lectura
 
@@ -27,3 +27,9 @@ Fecha de actualización: 2026-09-16
 ## Estado de autorización
 
 Estos documentos definen exploración y planificación. No autorizan todavía comandos de migración, congelación, cambios de visibilidad, modificación de branch protection ni despliegue IIS.
+
+## Exploración de estabilización del flujo actual
+
+- [Publicación Git y cierre OPSXJ](EXPLORACION-ESTABILIZACION-PUBLICACION-GIT-Y-CIERRE-OPSXJ.md): hallazgos observados en SCRUM-416, propuesta por etapas, reutilización de infraestructura, riesgos de regresión, pruebas requeridas y estimaciones. Es un alcance distinto de la migración a monorepo; pendiente de conciliar con `opsxj-validation-unit-hardening`. No implementado y sin nuevo SCRUM asignado.
+- [Prompts de implementación por etapas](Prompts-Estabilizacion-Publicacion-Git-Y-Cierre/README.md): carpeta propia con alineación de alcance, cinco etapas de implementación y validación integral; pendientes de ejecución en el SCRUM que se determine.
+- [Medición de línea base del flujo actual](Medicion-Linea-Base-OPSXJ/README.md): prompt de observación y plantillas implementados con OpenSpec para acompañar el próximo SCRUM autorizado. Captura real aún no ejecutada; sin cambios del tooling.
