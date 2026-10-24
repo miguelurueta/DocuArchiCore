@@ -1,3 +1,5 @@
+> Corte posterior SCRUM-416: la política vigente separa módulos2/3, tarea nullable y pertenencia403. Ver [documentación propia416](../SCRUM-416-tomar-pendiente-modulos-2-y-3/README.md). Este documento conserva evidencia histórica322.
+
 # Contratos API
 
 ## POST `/api/radicacion/pendientes/{idEstadoRadicado}/tomar`

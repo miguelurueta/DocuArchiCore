@@ -1,0 +1,284 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-416",
+    "changeName":  "scrum-416-actualiza-estado-pendiente-radicacion",
+    "phase":  "publishing",
+    "flowRunId":  "43260e7e19294dcf9ea18437f1f417ee",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-10-23T21:34:29.8419465Z",
+    "updatedAtUtc":  "2026-10-24T11:04:04.6073112Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "existing POST HTTP403 ownership, nullable OpenAPI and correlated safe responses",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-416-actualiza-estado-pendiente-radicacion",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/250",
+                                 "number":  250,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "40043728675",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=807b7ca44383053f16b792b7e0025aaa26a09c7e;MiApp.Services=70858df17e7189c7c3e52fb20db5cd0049b01177",
+                                         "lastCheckedAtUtc":  "2026-10-24T00:22:17.6118624Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "99bf97c7c0270d71973aec1bb205918751e74e80",
+                                    "mergedAtUtc":  "2026-10-24T00:22:19Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "tests, owned real E2E, consumer compatibility, own technical documentation and final integration",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-416-actualiza-estado-pendiente-radicacion",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/732",
+                                 "number":  732,
+                                 "state":  "ci_failed"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "40045927894",
+                                         "conclusion":  "failed",
+                                         "dependencySha":  "DocuArchi.Api=99bf97c7c0270d71973aec1bb205918751e74e80;MiApp.DTOs=807b7ca44383053f16b792b7e0025aaa26a09c7e;MiApp.Repository=32fde76964e037ff226055604ba7610a05bb1d2b;MiApp.Services=70858df17e7189c7c3e52fb20db5cd0049b01177",
+                                         "lastCheckedAtUtc":  "2026-10-24T11:04:04.6029326Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "ci_failed"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "outside SCRUM-416 implementation scope",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-416-actualiza-estado-pendiente-radicacion",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "outside SCRUM-416 implementation scope",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-416-actualiza-estado-pendiente-radicacion",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "nullable task response; unchanged optional request",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-416-actualiza-estado-pendiente-radicacion",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/200",
+                                 "number":  200,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "40040819712",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-10-23T23:52:53.1273431Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "807b7ca44383053f16b792b7e0025aaa26a09c7e",
+                                    "mergedAtUtc":  "2026-10-23T23:52:54Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "module2/3 policy, server task authority, recovery and safe diagnosis",
+                      "dependsOn":  [
+                                        "MiApp.DTOs",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-416-actualiza-estado-pendiente-radicacion",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/323",
+                                 "number":  323,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "40042941688",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=807b7ca44383053f16b792b7e0025aaa26a09c7e;MiApp.Repository=32fde76964e037ff226055604ba7610a05bb1d2b",
+                                         "lastCheckedAtUtc":  "2026-10-24T00:11:18.9352275Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "70858df17e7189c7c3e52fb20db5cd0049b01177",
+                                    "mergedAtUtc":  "2026-10-24T00:11:20Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "canonical module projection, nullable conditional update and cause preservation; row remains in Repository",
+                      "dependsOn":  [
+                                        "MiApp.DTOs"
+                                    ],
+                      "branch":  "scrum-416-actualiza-estado-pendiente-radicacion",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/212",
+                                 "number":  212,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "40042108010",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.DTOs=807b7ca44383053f16b792b7e0025aaa26a09c7e",
+                                         "lastCheckedAtUtc":  "2026-10-24T00:02:20.4698501Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "32fde76964e037ff226055604ba7610a05bb1d2b",
+                                    "mergedAtUtc":  "2026-10-24T00:02:22Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "reuse existing models; the changed internal row lives in Repository",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-416-actualiza-estado-pendiente-radicacion",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "tracked"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-10-23T21:34:29.7771355Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

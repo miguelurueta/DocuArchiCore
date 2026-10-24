@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-416-actualiza-estado-pendiente-radicacion",
+  "issueKey": "SCRUM-416",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "status": "passed",
+  "phase": "implementation_review_before_remote_integration",
+  "commitSha": "376d9c8ec2a5b04c006f3e3a64dc2fe16a76f483",
+  "requiredE2E": true,
+  "findings": [
+    {
+      "severity": "info",
+      "blocking": false,
+      "description": "Cross-row active exclusion and DA/WF atomicity are outside this cut; same-row concurrency only is proven."
+    },
+    {
+      "severity": "info",
+      "blocking": false,
+      "description": "NuGet vulnerability index unavailable (NU1900); no vulnerability audit PASS claimed. Restore/build and domain tests passed."
+    }
+  ],
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Existing POST tomar: module policy, nullable task, explicit ownership403, descriptions and diagnostic cause preservation. D-13 permits only Cause=ex in the existing update catch; no general migration or SQL/validation change.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "All20 public codes have controlled nonempty UserMessage; message retains description+Code+requestId; unsafe delegated fields are not copied.",
+        "code": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Services/Service/Radicacion/Tramite/Errors/TomarRadicadoPendienteErrors.cs",
+          "sha256": "d77fad2b5c369ddaae58c1269bab85d1976b31de7cccd0e3bb6195d9f79ce8a7"
+        },
+        "test": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteModuleTests.cs",
+          "sha256": "11096a5c6ae15e443fbe9a7407f36d1d3f45025358b1efac40686f0c3ee5c4df"
+        },
+        "result": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/evidencias/implementation-validation.json",
+          "sha256": "302d191e1129a145d3998517a77d7842db1cfa2659007d2484b249e3bfdca547"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~Tomar|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~SolicitaEstructuraRutaWorkflow|FullyQualifiedName~RemitDestInternoRepositoryTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~SolicitaDatosActividadInicioFlujoRepositoryTests|FullyQualifiedName~RadicacionPendientesControllerTests|FullyQualifiedName~RegistrarRadicacionEntrante|FullyQualifiedName~PlantillaRadicacionDefaultServiceTests\" --no-restore --verbosity quiet -p:WarningLevel=0 --logger \"trx;LogFileName=scrum416-regression.trx\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Real Production HTTP reports Stage/Operation/TechnicalCode/TechnicalDetail for query, update and Workflow registration SQL failures; public Code remains compatible.",
+        "code": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Services/Service/Radicacion/Tramite/Errors/TomarRadicadoPendienteErrors.cs",
+          "sha256": "d77fad2b5c369ddaae58c1269bab85d1976b31de7cccd0e3bb6195d9f79ce8a7"
+        },
+        "test": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteMySqlTests.cs",
+          "sha256": "46bfbde24c57a87e80edf85e381c50de48de30c37c6bcd5607af1e6035e8f05e"
+        },
+        "result": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/evidencias/live-tomar-pendiente.json",
+          "sha256": "fb7c09c86cc38ca35830c67c0bf9967b030b138c4b2f6ba943bad0351f45caa0"
+        },
+        "testCommand": "node --test Tools/e2e-agent/test/scrum416TomarPendienteModulos.live.e2e.test.js (RUN_SCRUM416_LIVE_E2E=1; SCRUM416_CONFIG_CORE configured; NODE_PATH reuses installed dependencies)",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Seven read boundaries preserve the exact original Cause from failed QueryResult without throw; Workflow primary/rollback/dispose and confirmed commit cases pass; real trigger proves the one-line base update preservation.",
+        "code": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository/Repositorio/DataAccess/DatabaseOperationDiagnostics.cs",
+          "sha256": "cf17ade19da8f8b084db02e07243a93475c2724ba8182a344a356f8cfcd63ef9"
+        },
+        "test": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarSharedDiagnosticTests.cs",
+          "sha256": "801ae9c978d10b4c78f7c5a2784ff49a181dbb7a04e8a47376be8452e1f6d58a"
+        },
+        "result": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/evidencias/implementation-validation.json",
+          "sha256": "302d191e1129a145d3998517a77d7842db1cfa2659007d2484b249e3bfdca547"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~Tomar|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~SolicitaEstructuraRutaWorkflow|FullyQualifiedName~RemitDestInternoRepositoryTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~SolicitaDatosActividadInicioFlujoRepositoryTests|FullyQualifiedName~RadicacionPendientesControllerTests|FullyQualifiedName~RegistrarRadicacionEntrante|FullyQualifiedName~PlantillaRadicacionDefaultServiceTests\" --no-restore --verbosity quiet -p:WarningLevel=0 --logger \"trx;LogFileName=scrum416-regression.trx\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "HTTP Production sentinel after500 chars is absent from response and captured logs; known/unknown/failed-result/secondary errors use controlled projection before any truncation. Live rejects raw provider identifiers, token and password.",
+        "code": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Services/Service/Radicacion/Tramite/Errors/TomarRadicadoPendienteErrors.cs",
+          "sha256": "d77fad2b5c369ddaae58c1269bab85d1976b31de7cccd0e3bb6195d9f79ce8a7"
+        },
+        "test": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteHostingTests.cs",
+          "sha256": "4c6b10cda81b8741f12c40a687eb51b1ea534aba097e82818268893dcf629a69"
+        },
+        "result": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/evidencias/implementation-validation.json",
+          "sha256": "302d191e1129a145d3998517a77d7842db1cfa2659007d2484b249e3bfdca547"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~Tomar|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~SolicitaEstructuraRutaWorkflow|FullyQualifiedName~RemitDestInternoRepositoryTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~SolicitaDatosActividadInicioFlujoRepositoryTests|FullyQualifiedName~RadicacionPendientesControllerTests|FullyQualifiedName~RegistrarRadicacionEntrante|FullyQualifiedName~PlantillaRadicacionDefaultServiceTests\" --no-restore --verbosity quiet -p:WarningLevel=0 --logger \"trx;LogFileName=scrum416-regression.trx\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Live16 responses correlate to real API logs by actual RequestId; service emits safe stage/operation/codes/duration/user and task-presence fields, never raw exception.",
+        "code": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+          "sha256": "9002fcb12c594c31138c9ea8d257c48eabaf2826b3e3f6aaf69c39cc2c5eef0b"
+        },
+        "test": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteHostingTests.cs",
+          "sha256": "4c6b10cda81b8741f12c40a687eb51b1ea534aba097e82818268893dcf629a69"
+        },
+        "result": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/evidencias/live-tomar-pendiente.json",
+          "sha256": "fb7c09c86cc38ca35830c67c0bf9967b030b138c4b2f6ba943bad0351f45caa0"
+        },
+        "testCommand": "node --test Tools/e2e-agent/test/scrum416TomarPendienteModulos.live.e2e.test.js (RUN_SCRUM416_LIVE_E2E=1; SCRUM416_CONFIG_CORE configured; NODE_PATH reuses installed dependencies)",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Full API runs Production; diagnostics are observed in the serialized HTTP response without Developer pages or stdout dependency.",
+        "code": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Services/Service/Radicacion/Tramite/Errors/TomarRadicadoPendienteErrors.cs",
+          "sha256": "d77fad2b5c369ddaae58c1269bab85d1976b31de7cccd0e3bb6195d9f79ce8a7"
+        },
+        "test": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteMySqlTests.cs",
+          "sha256": "46bfbde24c57a87e80edf85e381c50de48de30c37c6bcd5607af1e6035e8f05e"
+        },
+        "result": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/evidencias/live-tomar-pendiente.json",
+          "sha256": "fb7c09c86cc38ca35830c67c0bf9967b030b138c4b2f6ba943bad0351f45caa0"
+        },
+        "testCommand": "node --test Tools/e2e-agent/test/scrum416TomarPendienteModulos.live.e2e.test.js (RUN_SCRUM416_LIVE_E2E=1; SCRUM416_CONFIG_CORE configured; NODE_PATH reuses installed dependencies)",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Real OpenAPI and HTTP retain casing and nullable task; Code/HTTP400 preserved except explicitly required ownership403; old route service signatures and initial registration regression pass;16 existing React tests pass without edits.",
+        "code": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.DTOs/DTOs/Radicacion/Tramite/TomarRadicadoPendienteDtos.cs",
+          "sha256": "aab8af0925f28e34b6d978bed7ab5bd434ccb3bf9ac5f098d194d3cc271f7d79"
+        },
+        "test": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteHostingTests.cs",
+          "sha256": "4c6b10cda81b8741f12c40a687eb51b1ea534aba097e82818268893dcf629a69"
+        },
+        "result": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/evidencias/implementation-validation.json",
+          "sha256": "302d191e1129a145d3998517a77d7842db1cfa2659007d2484b249e3bfdca547"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --filter \"FullyQualifiedName~Tomar|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~SolicitaEstructuraRutaWorkflow|FullyQualifiedName~RemitDestInternoRepositoryTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~SolicitaDatosActividadInicioFlujoRepositoryTests|FullyQualifiedName~RadicacionPendientesControllerTests|FullyQualifiedName~RegistrarRadicacionEntrante|FullyQualifiedName~PlantillaRadicacionDefaultServiceTests\" --no-restore --verbosity quiet -p:WarningLevel=0 --logger \"trx;LogFileName=scrum416-regression.trx\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Real login LUZ.AGUILERA, full API and disposable MySQL;16 scenarios and same-row concurrency, snapshots and verified container cleanup. Unit/hosting doubles and two actual MySQL integrations are labelled separately.",
+        "code": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+          "sha256": "9002fcb12c594c31138c9ea8d257c48eabaf2826b3e3f6aaf69c39cc2c5eef0b"
+        },
+        "test": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/Tools/e2e-agent/test/scrum416TomarPendienteModulos.live.e2e.test.js",
+          "sha256": "a7a7a6de0ff06de42be6bb7059457f241618fe09a22b0a2bb81b84ccb4506797"
+        },
+        "result": {
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore/Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/evidencias/live-tomar-pendiente.json",
+          "sha256": "fb7c09c86cc38ca35830c67c0bf9967b030b138c4b2f6ba943bad0351f45caa0"
+        },
+        "testCommand": "node --test Tools/e2e-agent/test/scrum416TomarPendienteModulos.live.e2e.test.js (RUN_SCRUM416_LIVE_E2E=1; SCRUM416_CONFIG_CORE configured; NODE_PATH reuses installed dependencies)",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "reviewedAtUtc": "2026-10-23T23:20:25.958786+00:00",
+  "reviewedBy": "Codex",
+  "e2eEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-416-tomar-pendiente-modulos-2-y-3/evidencias/live-tomar-pendiente.json",
+  "satelliteCommits": {
+    "MiApp.DTOs": "5cad60b5b8288b312111ed1bd5db732ae66c59ed",
+    "MiApp.Repository": "a87678afdef37d20748f9b437d27686ac34fe935",
+    "MiApp.Services": "2e89d03f7f3f046384cd6d176d12d93329895c32",
+    "DocuArchi.Api": "e572ef2bb34c56151093755a8d562367fc3031db",
+    "MiApp.Models": "c1e0f5d181938f11815872f3d8ff3eae2e0de373",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "issueKey": "SCRUM-416",
+  "capturedAtUtc": "2026-10-23T22:26:27.879558+00:00",
+  "kind": "static_error_review_not_runtime_acceptance",
+  "productCodeChanged": false,
+  "sources": [
+    {
+      "role": "repository",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "f5d24e0470da5cea360959e9cf09f56d999287b6145122af9113c0953d1ff76e"
+    },
+    {
+      "role": "service",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "6da176c9e83e753558fb75769393445f5492fec017966fb45f655697eb9b412a"
+    },
+    {
+      "role": "controller",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs",
+      "sha256": "051895b4ab8789c9775a60b0e35aa2cfbbee46515923ffa5c1257cd278bc91df"
+    },
+    {
+      "role": "envelope",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.DTOs/DTOs/Utilidades/AppResponses.cs",
+      "sha256": "e3f4632945fb4fb4ef891727680e2bfe8bca5f5f9b7641dd7604265b0cad85d1"
+    },
+    {
+      "role": "engine",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "16d28b2c724ed674ba128ba3fd7871a6b41df6a05952e9f6fb8030acc19a7338"
+    },
+    {
+      "role": "workflowPattern",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+      "sha256": "691911e8ac8c06ebe5f9a102a375d9f732142a9f834d7d106ae6c60104e5ed1f"
+    },
+    {
+      "role": "radicacionPattern",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/Radicacion/Terminar/Errors/CloseRadicationErrors.cs",
+      "sha256": "3d6b588dbd873d1b0f70482751892030c3c296f6f080f37402c2641466d0a113"
+    },
+    {
+      "role": "expedientePattern",
+      "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestorDocumental/Expedientes/ExpedienteDetailDiagnostic.cs",
+      "sha256": "663d885f3dd70db273b1a0d66b4165466070c90d77c98412eea14cedbebec689"
+    },
+    {
+      "role": "consumer",
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/hooks/useTomarRadicadoPendiente.ts",
+      "sha256": "cab140155b147acf47118209ad0c96e608f5607006a9e07393bcfbf25202f438"
+    }
+  ],
+  "observations": [
+    "Repository forwards result.Message, drops QueryResult.Cause and catches without retaining exception.",
+    "Service uses NOT_FOUND wording on any unsuccessful registro result although first Code may be repository error.",
+    "NormalizeErrors copies upstream UserMessage without sanitization and nonempty Code without catalog validation.",
+    "Workflow provisioner forwards supplied errors array directly in Failure<T>.",
+    "Three substring sanitizers do not establish safe arbitrary provider text projection.",
+    "ErrorMeta has Status/RequestId/ResponseVersion but no diagnostic Metadata.",
+    "Controller claim errors can bypass BuildTomarPendienteError and return dependency response directly.",
+    "AppMeta.Metadata already supports Dictionary<string,object?>; no shared DTO extension is needed.",
+    "Existing error implementations are domain-specific patterns, not a universal helper to call across unrelated domains."
+  ],
+  "boundary": "Only POST tomar, its service/repository and invoked workflow recovery; no migration of other endpoints, base engine, frontend or global middleware.",
+  "functionalTestsExecuted": false
+}
