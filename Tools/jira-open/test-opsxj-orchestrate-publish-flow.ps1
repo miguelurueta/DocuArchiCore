@@ -250,6 +250,7 @@ try {
     New-Item -ItemType Directory -Path $fakeBin -Force | Out-Null
 
     Copy-Item -Path (Join-Path $PSScriptRoot "opsxj.ps1") -Destination (Join-Path $toolDir "opsxj.ps1") -Force
+    Set-Content -LiteralPath (Join-Path $orchestratorRoot '.gitignore') -Value '.tmp/'
     Set-Content -Path (Join-Path $toolDir "repo-visibility.ps1") -Value @'
 param(
     [Parameter(Mandatory = $true)]
@@ -312,6 +313,7 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
     $global:CreatedPullRequests = @{}
     $global:RemotePullRequests = @{}
     $global:RerunCount = 0
+    $global:MeasurementFixtureRequestCount = 0
     function global:Invoke-RestMethod {
         param(
             [string]$Method,
@@ -320,6 +322,7 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             [object]$Body,
             [string]$ContentType
         )
+        $global:MeasurementFixtureRequestCount++
 
         if ($Uri -match "/rest/api/3/issue/(?<issue>[A-Z]+-\d+)") {
             $issueKey = $Matches["issue"]
@@ -594,7 +597,11 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             Set-Content -Path $syncPath -Value $traceabilityAutoMergeSync -NoNewline
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("add", (Join-Path "openspec/changes/$changeName" "orchestration-state.json"), (Join-Path "openspec/changes/$changeName" "sync.md"))
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 traceability auto-merge fixture")
-            $traceabilityAutoMergeRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -AutoMerge 2>&1 | Out-String)
+            # Earlier default-mode calls ran without the optional helper installed.
+            Copy-Item -Path (Join-Path $PSScriptRoot 'publish-measurement.ps1') -Destination (Join-Path $toolDir 'publish-measurement.ps1') -Force
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @('add','Tools/jira-open/publish-measurement.ps1')
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @('commit','-m','fixture install optional measurement helper')
+            $traceabilityAutoMergeRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -AutoMerge -MeasurePublish 2>&1 | Out-String)
             Assert-Contains -Value $traceabilityAutoMergeRun -Expected '"autoMerge":  true'
             if ($global:CreatedPullRequests.Count -ne 1) {
                 throw "AutoMerge must not create or merge a traceability-only satellite PR. Actual PR count: $($global:CreatedPullRequests.Count)"
@@ -632,7 +639,7 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
                 Pop-Location
             }
 
-            $publishRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -TemporaryPublicRepos 2>&1 | Out-String)
+            $publishRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -TemporaryPublicRepos -MeasurePublish 2>&1 | Out-String)
             Assert-Contains -Value $publishRun -Expected "Satellite PR created [MiApp.Services]"
             Assert-Contains -Value $publishRun -Expected "Temporary repository visibility [public]"
             Assert-Contains -Value $publishRun -Expected "Temporary repository visibility [private]"
@@ -686,11 +693,24 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             $global:RemotePullRequests["301"].state = "MERGED"
             $global:RemotePullRequests["301"].mergeSha = "dto-merge-1"
             $global:RemotePullRequests["301"].mergedAt = "2026-08-11T00:00:00Z"
-            $readyRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume 2>&1 | Out-String)
+            $requestsBeforeBaseline = $global:MeasurementFixtureRequestCount
+            $baselineReadyRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume -Output json 2>&1 | Out-String)
+            $baselineRequestCount = $global:MeasurementFixtureRequestCount - $requestsBeforeBaseline
+            $requestsBeforeMeasured = $global:MeasurementFixtureRequestCount
+            $readyRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume -MeasurePublish -Output json 2>&1 | Out-String)
+            if (($global:MeasurementFixtureRequestCount - $requestsBeforeMeasured) -ne $baselineRequestCount) { throw 'Measurement added remote calls.' }
             Assert-Contains -Value $readyRun -Expected '"merged"'
             Assert-Contains -Value $readyRun -Expected '"ready_to_merge"'
             if ($global:RerunCount -ne 0) { throw "Read-only Resume must never rerun CI." }
             if ((Get-Content -Path $statePath -Raw) -ne $stateBeforeResume) { throw "Remote reconciliation must not persist state." }
+            if ($readyRun -match 'Publish measurement:|OPSXJ_MEASUREMENT_') { throw 'Measured JSON must not include observer text or errors.' }
+            $measurementFiles = @(Get-ChildItem -LiteralPath (Join-Path $orchestratorRoot '.tmp/opsxj-publish-measurements/OPSXJ-3000') -Recurse -Filter report.json)
+            if ($measurementFiles.Count -ne 3) { throw 'Three measured native modes must create three local reports.' }
+            $measurements = @($measurementFiles | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json })
+            foreach ($item in $measurements) { if ($item.additionalRemoteRequests -ne 0 -or $item.coverage.captureErrors -ne 0) { throw 'Measurement must be passive and complete for this fixture.' } }
+            $measurement = @($measurements | Where-Object mode -eq resume)[0]
+            if (@($measurement.events | Where-Object { $_.kind -eq 'decision' -and $_.action -eq 'ready_to_merge' }).Count -eq 0) { throw 'Native Resume decision was not captured.' }
+            if (((& git -C $orchestratorRoot status --porcelain) -join "`n") -ne $statusBeforeResume) { throw 'Measurement must not change Git status.' }
 
             $global:RemotePullRequests["302"].checks = @((New-RemoteCheck -Status "COMPLETED" -Conclusion "FAILURE" -RunId "702"))
             $failedRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume 2>&1 | Out-String)
@@ -699,7 +719,7 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             try {
                 $ErrorActionPreference = "Continue"
                 try {
-                    $readOnlyReject = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume -AutoMerge 2>&1 | Out-String)
+                    $readOnlyReject = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -Resume -AutoMerge -MeasurePublish 2>&1 | Out-String)
                 }
                 catch {
                     $readOnlyReject = $_ | Out-String

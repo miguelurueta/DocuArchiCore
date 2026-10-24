@@ -4,6 +4,8 @@ Paquete documental implementado el 2026-10-24. Cambio: [opsxj-medicion-linea-bas
 
 El [prompt de captura](PROMPT-CAPTURA-LINEA-BASE-OPSXJ.md) acompaña el próximo SCRUM autorizado y observa el flujo actual. No instala instrumentación ni cambia OPSXJ. El paquete está listo; todavía no existe una medición real producida por él. No tiene un nuevo SCRUM Jira asignado.
 
+Actualización posterior: existe una [opción nativa `-MeasurePublish`](../../Observabilidad-Publish-Opcional/README.md) para generar reportes desde publish. Su implementación pertenece a un cambio separado; esta carpeta conserva el protocolo manual para observar otras etapas y su evidencia histórica documental.
+
 ## Uso
 
 Antes de iniciar el próximo flujo, entrega al agente el prompt e indica: «Acompaña el flujo de SCRUM-XXX con esta medición de línea base; conserva el comportamiento actual». Sustituye el ticket por el real. Si el flujo ya comenzó, se puede observar desde ese punto, indicando cobertura parcial; no repetir etapas para completar la captura.

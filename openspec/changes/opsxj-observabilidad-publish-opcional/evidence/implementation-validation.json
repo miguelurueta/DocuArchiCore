@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "changeName": "opsxj-observabilidad-publish-opcional",
+  "validatedAtUtc": "2026-10-24T14:11:38.385636+00:00",
+  "baselineHead": "3d751d9cc64bc899ab973c3b322e06b41a56f0bb",
+  "scope": "local_optional_publish_observer",
+  "tests": [
+    {
+      "test": "test-publish-measurement",
+      "exitCode": 0,
+      "durationMs": 7378,
+      "passLines": [
+        "PASS: 11 publish measurement scenarios; wrapper/JSON/errors/sanitization/limits/path compatibility.\r"
+      ],
+      "log": ".tmp/test-publish-measurement.log"
+    },
+    {
+      "test": "test-opsxj-orchestrate-publish-flow",
+      "exitCode": 0,
+      "durationMs": 28868,
+      "passLines": [
+        "PASS: opsxj:orchestrate:publish preserves legacy publication and reconciles resumable dependency, CI and merge states.\r"
+      ],
+      "log": ".tmp/test-opsxj-orchestrate-publish-flow.log"
+    },
+    {
+      "test": "test-opsxj-orchestrate-status",
+      "exitCode": 0,
+      "durationMs": 5042,
+      "passLines": [
+        "PASS: opsxj:orchestrate:status reports checklist state without modifying files.\r"
+      ],
+      "log": ".tmp/test-opsxj-orchestrate-status.log"
+    },
+    {
+      "test": "test-opsxj-orchestrate-archive-flow",
+      "exitCode": 0,
+      "durationMs": 14787,
+      "passLines": [
+        "PASS: opsxj:orchestrate:archive trusts merged PRs and cleans issue artifacts.\r"
+      ],
+      "log": ".tmp/test-opsxj-orchestrate-archive-flow.log"
+    },
+    {
+      "test": "test-opsxj-orchestration-state",
+      "exitCode": 0,
+      "durationMs": 13565,
+      "passLines": [
+        "PASS: persisted orchestration state is valid, projected and idempotent.\r"
+      ],
+      "log": ".tmp/test-opsxj-orchestration-state.log"
+    }
+  ],
+  "focusedScenarios": 11,
+  "regressionSuitesPassed": 4,
+  "realRemotePublishExecuted": false,
+  "remoteVisibilityChangedByValidation": false,
+  "noExtraRemoteRequestsVerifiedByExistingResumeFixture": true,
+  "preservedUserDocumentHash": true,
+  "documentationLinks": "PASS",
+  "apiErrorReview": {
+    "applicable": false,
+    "reason": "CLI tooling only; no API or product contract changed"
+  },
+  "testedFilesSha256": {
+    "Tools/jira-open/opsxj.ps1": "720578106d3d3bf9ea1a6570048f1a2f301b17dec6228ef6f5fe8aeb2bd78d3f",
+    "Tools/jira-open/publish-measurement.ps1": "9bd6c65b9e69deb2e7870cf5c6724922e2a23289f1a8d82bf448435339560c46",
+    "Tools/jira-open/test-publish-measurement.ps1": "8329edf8a1a15a4798e4588dc139967a7a767f5369508f792ebeb510433c352c",
+    "Tools/jira-open/test-opsxj-orchestrate-publish-flow.ps1": "24b7cf78340aed7a6bcab6b9154d757dc72df7603bed91caa0b0a79a47775d34",
+    "Tools/jira-open/package.json": "9d2b5533a3cf77c864c14a89691e359c04d7431ecf1ea76eb6c512e36707597c",
+    "Tools/jira-open/test-opsxj-orchestrated-suite.ps1": "4609e11c9eedb3f0f60a3a2e99cd8515ef2196c38dcb23dc54be4ec00bcef11e",
+    "Tools/jira-open/test-opsxj-orchestrate-status.ps1": "b76feb0bc0f3070490587b97f731ee71a297ff4c4fbd5efc6350b65a02951e66",
+    "Tools/jira-open/test-opsxj-orchestrate-archive-flow.ps1": "1f134f2a7adec0a27f817e1507c8951885d72e8a5ada7355391b9e658415ec10",
+    "Tools/jira-open/test-opsxj-orchestration-state.ps1": "330a4ba75afbd2ca8d71baae73cae9acb54259c9ae19ad04d7dfdeedc4eee157"
+  },
+  "limitations": [
+    "Fixtures use real PowerShell/Git, existing GitHub/Jira doubles. No real remote publish or CI executed.",
+    "No measured savings or universal non-regression guarantee. Observer reports publish body only."
+  ]
+}

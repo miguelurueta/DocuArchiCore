@@ -18,6 +18,7 @@ param(
     [switch]$TemporaryPublicRepos,
     [switch]$Resume,
     [switch]$AutoMerge,
+    [switch]$MeasurePublish,
     [switch]$Finalize,
     [string]$IssueKey,
     [ValidateSet("workspace_guard", "dotnet_build", "api_run")]
@@ -33,6 +34,10 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$script:OpsxjPublishMeasurement = $null
+if ($MeasurePublish -and $Command -ne 'orchestrate:publish') {
+    throw 'OPSXJ_MEASUREMENT_COMMAND_INVALID: -MeasurePublish is supported only by orchestrate:publish.'
+}
 
 [Net.ServicePointManager]::SecurityProtocol = `
     [Net.ServicePointManager]::SecurityProtocol -bor `
@@ -1858,6 +1863,10 @@ function Write-OpsxjLog {
     if ([string]::IsNullOrWhiteSpace($Step)) { $Step = "unknown" }
     if ([string]::IsNullOrWhiteSpace($Status)) { $Status = "unknown" }
     if ($null -eq $Data) { $Data = @{} }
+
+    if ($script:OpsxjPublishMeasurement) {
+        Add-OpsxjPublishLogMeasurement -Step $Step -Status $Status -Data $Data
+    }
 
     $logsDir = Join-Path $RepoRoot "openspec\\logs"
     New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
@@ -7365,6 +7374,7 @@ function Invoke-OrchestratePublishResumeLegacyMutable {
 
                 if ($null -ne $repoContext) {
                     $remote = Get-OrchestrationPullRequestRemoteSnapshot -PrReference ([string]$repo.pr.url) -Repo ([string]$repoContext.githubRepo)
+                    if ($script:OpsxjPublishMeasurement) { Add-OpsxjPublishSnapshotMeasurement -Repository $repoName -Snapshot $remote }
                     if (-not [string]::IsNullOrWhiteSpace([string]$remote.remoteError)) {
                         $repo.pr.state = "blocked"
                         $repo.status = "blocked"
@@ -7502,6 +7512,7 @@ function Invoke-OrchestratePublishResumeLegacyMutable {
                 $changesPersisted = $true
                 Write-OpsxjLog -RepoRoot $RepoRoot -IssueKey $issue.key -Step "orchestrate_publish_resume_transition" -Status "ok" -Message "Persisted publish resume transition." -Data @{ flowRunId = [string]$state.flowRunId; repo = $repoName; pr = [string]$repo.pr.url; sha = [string]$repo.merge.sha; dependency = (Get-OrchestrationDependencyFingerprint -Repo $repo -ReposByName $reposByName); durationMs = [int](([datetime]::UtcNow - $repoStartedUtc).TotalMilliseconds); errorCode = $errorCode; metaStatus = [string]$repo.status; syncChanged = [bool]$syncChanged } -Mode $Mode
             }
+            if ($script:OpsxjPublishMeasurement) { Add-OpsxjPublishDecisionMeasurement -Repository $repoName -Action $action }
             [void]$results.Add([pscustomobject]@{ repo = $repoName; action = $action; prState = [string]$repo.pr.state; pr = [string]$repo.pr.url; sha = [string]$repo.merge.sha; errorCode = $errorCode; nextAction = $nextAction })
         }
 
@@ -7591,6 +7602,7 @@ function Invoke-OrchestratePublishResume {
             $context = Resolve-GitHubRepoForRepoRoot -RepoRoot $repoRootForContext
             $contextByName[$repoName.ToLowerInvariant()] = $context
             $remoteByName[$repoName.ToLowerInvariant()] = Get-OrchestrationPullRequestRemoteSnapshot -PrReference ([string]$repo.pr.url) -Repo ([string]$context.githubRepo)
+            if ($script:OpsxjPublishMeasurement) { Add-OpsxjPublishSnapshotMeasurement -Repository $repoName -Snapshot $remoteByName[$repoName.ToLowerInvariant()] }
         }
         catch {
             $remoteByName[$repoName.ToLowerInvariant()] = [pscustomobject]@{ exists = $false; merged = $false; remoteError = "Repository context could not be resolved."; errorCode = "OPSXJ_REPO_CONTEXT_UNAVAILABLE"; checks = @(); state = "unknown"; headSha = ""; mergeSha = ""; mergedAtUtc = ""; url = [string]$repo.pr.url; number = $repo.pr.number }
@@ -7645,6 +7657,7 @@ function Invoke-OrchestratePublishResume {
                 $nextAction = [string]$checkSummary.nextAction
             }
         }
+        if ($script:OpsxjPublishMeasurement) { Add-OpsxjPublishDecisionMeasurement -Repository $repoName -Action $action }
         [void]$results.Add([pscustomobject]@{
                 repo = $repoName
                 action = $action
@@ -7677,6 +7690,59 @@ function Invoke-OrchestratePublishResume {
 }
 
 function Invoke-OrchestratePublish {
+    param(
+        [string]$RepoRoot, [string]$IssueKey, [switch]$SelectRepos,
+        [switch]$ForceIncompleteTasks, [switch]$RequireValidationEvidence,
+        [switch]$TemporaryPublicRepos, [switch]$Resume, [switch]$AutoMerge,
+        [ValidateSet("text", "json")][string]$Output = "text", [string]$Mode = "legacy",
+        [switch]$MeasurePublish
+    )
+    $arguments = @{}
+    foreach ($key in $PSBoundParameters.Keys) { if ($key -ne 'MeasurePublish') { $arguments[$key] = $PSBoundParameters[$key] } }
+    if (-not $MeasurePublish) { Invoke-OrchestratePublishCore @arguments; return }
+    $previousMeasurement = $script:OpsxjPublishMeasurement
+    $measurement = $null
+    try {
+        try {
+            if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'publish-measurement.ps1'))) { throw 'OPSXJ_MEASUREMENT_MODULE_NOT_FOUND' }
+            . (Join-Path $PSScriptRoot 'publish-measurement.ps1')
+            $measurementMode = if ($Resume) { 'resume' } elseif ($AutoMerge) { 'auto_merge' } else { 'publish' }
+            $measurement = Start-OpsxjPublishMeasurement -RepoRoot $RepoRoot -IssueKey $IssueKey -Mode $measurementMode
+            $script:OpsxjPublishMeasurement = $measurement
+        }
+        catch {
+            $reason = 'OPSXJ_MEASUREMENT_START_FAILED'
+            if ($_.Exception.Message -in @('OPSXJ_MEASUREMENT_MODULE_NOT_FOUND','OPSXJ_MEASUREMENT_GIT_TIMEOUT','OPSXJ_MEASUREMENT_ISSUE_INVALID','OPSXJ_MEASUREMENT_PATH_INVALID','OPSXJ_MEASUREMENT_OUTPUT_NOT_IGNORED','OPSXJ_MEASUREMENT_HEAD_UNAVAILABLE','OPSXJ_MEASUREMENT_SESSION_EXISTS')) { $reason = $_.Exception.Message }
+            Write-Warning ("OPSXJ_MEASUREMENT_UNAVAILABLE: publish measurement could not start ($reason); the original workflow continues.") -WarningAction Continue
+        }
+        try { Invoke-OrchestratePublishCore @arguments }
+        catch {
+            if ($measurement) {
+                $measurement.outcome = 'threw'
+                if ($_.Exception.Message -match '\bOPSXJ_[A-Z0-9_]{1,96}\b') { $measurement.workflowErrorCode = $Matches[0] }
+            }
+            throw
+        }
+    }
+    finally {
+        try {
+            if ($measurement) {
+                try {
+                    Complete-OpsxjPublishMeasurement -Context $measurement
+                    if ($Output -eq 'text') { Write-Host ('Publish measurement: ' + $measurement.relativePath + '/report.json') }
+                }
+                catch {
+                    $reason = 'OPSXJ_MEASUREMENT_IO_FAILURE'
+                    if ($_.Exception.Message -in @('OPSXJ_MEASUREMENT_PATH_INVALID','OPSXJ_MEASUREMENT_OUTPUT_NOT_IGNORED','OPSXJ_MEASUREMENT_GIT_TIMEOUT')) { $reason = $_.Exception.Message }
+                    Write-Warning ("OPSXJ_MEASUREMENT_WRITE_FAILED: local report is unavailable or partial ($reason); the workflow outcome is unchanged.") -WarningAction Continue
+                }
+            }
+        }
+        finally { $script:OpsxjPublishMeasurement = $previousMeasurement }
+    }
+}
+
+function Invoke-OrchestratePublishCore {
     param(
         [string]$RepoRoot,
         [string]$IssueKey,
@@ -7802,6 +7868,10 @@ function Invoke-OrchestratePublish {
             }
 
             $result = Invoke-OrchestratedRepoPublish -WorkspaceRoot $workspaceRoot -RepoName $repoName -ChangeName $changeName -Issue $issue -CoordinatorRepoRoot $RepoRoot -Mode $Mode
+            if ($script:OpsxjPublishMeasurement) {
+                $measurementAction = if (-not $result.published) { 'no_diff' } elseif ($result.created) { 'pr_created' } else { 'pr_exists' }
+                Add-OpsxjPublishDecisionMeasurement -Repository $repoName -Action $measurementAction
+            }
             if ($result.published) {
                 $publishedResults += $result
                 $repoUpdates[$repoName] = @{
@@ -10294,7 +10364,7 @@ try {
         if ($SkipJira) {
             throw "Policy enforced: -SkipJira is not allowed in opsxj:orchestrate:publish."
         }
-        Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -TemporaryPublicRepos:$TemporaryPublicRepos -Resume:$Resume -AutoMerge:$AutoMerge -Output $Output -Mode $executionMode
+        Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -TemporaryPublicRepos:$TemporaryPublicRepos -Resume:$Resume -AutoMerge:$AutoMerge -MeasurePublish:$MeasurePublish -Output $Output -Mode $executionMode
     }
     elseif ($Command -eq "orchestrate:status") {
         Invoke-OrchestrateStatus -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Output $Output
