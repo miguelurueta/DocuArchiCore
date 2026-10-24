@@ -2,6 +2,11 @@
 
 This folder exposes PowerShell-based integration commands for OpenSpec + Jira.
 
+Observabilidad opcional de publicación: añadir `-MeasurePublish` a
+`npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-XXX -NonInteractive`.
+Genera reportes locales ignorados sin consultas remotas adicionales.
+[Uso, contrato y límites](../../Docs/Architecture/Opsxj/Core/Observabilidad-Publish-Opcional/README.md).
+
 Publicación de prompts individuales/carpetas, grupos, vínculos y actualizaciones:
 [guía de opsxj:jira-batch](../../openspec/changes/archive/2026-10-23-opsxj-jira-batch/implementation.md).
 Entrada: `npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- --help`.
