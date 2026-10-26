@@ -1,6 +1,6 @@
 # Modelo de requerimientos
 
-La especificación autoritativa y sus escenarios están en `openspec/changes/scrum-472-formalizar-respuesta-inicio-formulario/specs/jira-scrum-472/spec.md`.
+La especificación autoritativa y sus escenarios están en `openspec/changes/archive/2026-10-25-scrum-472-formalizar-respuesta-inicio-formulario/specs/jira-scrum-472/spec.md`.
 
 | Requisitos | Implementación / verificación |
 |---|---|
