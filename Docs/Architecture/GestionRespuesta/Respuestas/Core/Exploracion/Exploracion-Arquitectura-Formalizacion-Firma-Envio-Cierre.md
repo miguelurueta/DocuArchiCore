@@ -2,15 +2,19 @@
 
 Fecha: 2026-10-23.
 
-Aprobación previa (2026-10-24): mostrar Pendiente de aprobación aun sin operación durable y bloquear formalización con solicitudes vigentes pendientes. La fecha de decisión no demuestra aprobación positiva del documento/version. Revalidar API directa, ejecución y commit con protección de concurrencia. Evidencias, alcance y pruebas en [Aprobación previa a formalización](Exploracion-Progreso-Formalizacion-React.md#aprobación-previa-a-formalización).
+Integración histórica aprobada: [evidencia y tarea específica](../IntegracionContextoHistorico/Exploracion/Integracion-Ciclo-Respuesta-Historico.md). Formalización produce obligación durable; indexación asíncrona; reversión excluye vigencia aunque índice/cache estén atrasados; nueva versión con mismo radicado alimenta histórico. BE-06/14/16 coordinados, verificación BE-13. No declarar alimentación automática por existencia del servicio incremental.
 
-Seguimiento visible aprobado: [análisis de ubicación real en React y contrato durable](Exploracion-Progreso-Formalizacion-React.md). Resumen bajo toolbar de respuesta, acción Ver progreso, panel de etapas y consulta recuperable aun fuera de pendientes. Es implementación exigida por prompts, no capacidad ya acreditada. No hay transacción global: formalización y cierre mantienen resultados independientes.
+Reversión aprobada: [reglas, evidencia y límites]EExploracion-Reversion-Controlada-Respuesta.md). Conservar radicado saliente e historia documental; tarea abierta y sin envío ejecutado/incierto. Motivo y permiso obligatorios, cancelación coordinada de intenciones no ejecutadas, plazos sin reinicio. Tratamiento físico de FECHA_RESPUETA se define con matriz de lectores antes de mutar. Nuevos prompts BE-14 y FE-15.
 
-Actualización aprobada 2026-10-24: ver «Cierre final de Gestión contrastado con el legado» al final. Distinguir cierre habitual (sin despacho como requisito universal) y circuito delegado centro/batch (política específica de despacho físico). Esta precisión delimita las referencias anteriores a condiciones de cierre físico; no exige entrega ni confirmación electrónica.
+Aprobación previa E2026-10-24): mostrar Pendiente de aprobación aun sin operación durable y bloquear formalización con solicitudes vigentes pendientes. La fecha de decisión no demuestra aprobación positiva del documento/version. Revalidar API directa, ejecución y commit con protección de concurrencia. Evidencias, alcance y pruebas en [Aprobación previa a formalización]EExploracion-Progreso-Formalizacion-React.md#aprobación-previa-a-formalización).
+
+Seguimiento visible aprobado: [análisis de ubicación real en React y contrato durable]EExploracion-Progreso-Formalizacion-React.md). Resumen bajo toolbar de respuesta, acción Ver progreso, panel de etapas y consulta recuperable aun fuera de pendientes. Es implementación exigida por prompts, no capacidad ya acreditada. No hay transacción global: formalización y cierre mantienen resultados independientes.
+
+Actualización aprobada 2026-10-24: ver «Cierre final de Gestión contrastado con el legado» al final. Distinguir cierre habitual Esin despacho como requisito universal) y circuito delegado centro/batch Epolítica específica de despacho físico). Esta precisión delimita las referencias anteriores a condiciones de cierre físico; no exige entrega ni confirmación electrónica.
 
 Estado: exploración con decisiones funcionales aprobadas y diseño técnico propuesto, contrastado con código y consultas de solo lectura. No constituye implementación, contrato HTTP definitivo ni evidencia de funcionamiento en ejecución. El flujo y el orden siguientes incorporan las decisiones posteriores de cierre, seguimiento e integración diferida del correo.
 
-Relacionado: [Exploración del flujo legacy de Gestión Respuesta](Exploracion-Flujo-Legacy-Gestion-Respuesta.md).
+Relacionado: [Exploración del flujo legacy de Gestión Respuesta]EExploracion-Flujo-Legacy-Gestion-Respuesta.md).
 
 ## Objetivo y prioridad
 
@@ -78,9 +82,9 @@ Rutas relativas a las raíces indicadas; revisar su versión antes de implementa
 [Resolver expediente según reglas confirmadas]
   - Propio: prevalece
   - Sin propio: expediente de radicado relacionado explícitamente
-    (varios expedientes distintos: selección autorizada; no recursión)
+    Evarios expedientes distintos: selección autorizada; no recursión)
   - Sin ninguno y configuración activa: resolver clasificación y crear
-    (una alternativa: automática; varias: selección autorizada y auditada)
+    Euna alternativa: automática; varias: selección autorizada y auditada)
   - Sin ninguno y configuración inactiva: continuar sin expediente
               |
               v
@@ -259,7 +263,7 @@ Inspección estática del repositorio `D:\imagenesda\DocuachiNet\DocuArchiNet`, 
 | Entrada de interfaz | `radicador/WebFormRadicacionEntrante.aspx:224` muestra «RADICAR COMO RELACIONADO»; utiliza `CheckBox_relacionado_radicado` y la lista `Dropdowlis_sel_val_radciacion`. |
 | Asignación de selección | `radicador/WebFormRadicacionEntrante.aspx.vb:728`, `Button_Asignar_radicado_relacionado_Click`, llama a `ClassRadicador.Asigna_valores_seleccionados_gridview_vieestate`. |
 | Construcción de lista | `radicador/ClassRadicador.vb:16970`: lee `Hidden_selecion_radicado`, separa sus valores, evita textos duplicados, permite reemplazar/agregar y activa el checkbox de relacionado. Puede incluir varios radicados. |
-| Validación del modo | `ClassRadicador.vb:1319`: si se marca relacionado, exige elementos seleccionados. En `:1553` asigna `tipo_radicado_plnatilla=3` (nuevo=1, anexo=2). |
+| Validación del modo | `ClassRadicador.vb:1319`: si se marca relacionado, exige elementos seleccionados. En `:1553` asigna `tipo_radicado_plnatilla=3` Enuevo=1, anexo=2). |
 | Persistencia entrante | `ClassRadicador.vb:1696`, dentro de `Registra_Radicacion_entrante`: para el modo 3 inserta una fila por radicado seleccionado en `ra_entr_relacion_radicados`. |
 | Otros recorridos | `ClassRadicador.vb:2860` en radicación entrante interna y `:5684` en saliente contienen el mismo esquema de inserción de relaciones. |
 
@@ -277,8 +281,8 @@ La dirección se demuestra por los valores insertados, no por la interpretación
 ```text
 Radicado B se registra mediante «RADICAR COMO RELACIONADO» con A
     → ra_entr_relacion_radicados
-        ID_RADICADO_GENERAL_PADRE = B (nuevo)
-        ID_RADICADO_GENERAL_HIJO  = A (seleccionado)
+        ID_RADICADO_GENERAL_PADRE = B Enuevo)
+        ID_RADICADO_GENERAL_HIJO  = A Eseleccionado)
 
 Resolver expediente para B:
     expediente propio de B
@@ -288,7 +292,7 @@ Resolver expediente para B:
       → aplicar unicidad o selección autorizada entre expedientes distintos
 ```
 
-Para resolver el radicado relacionado existe `radicador/Class_ra_registro_general_radicacion.vb:2`, `SolicitaNombrePlantillaRadicado`, que consulta `ra_registro_general_radicacion.Nombre_plantilla_radicado` por `Consecutivo_Rad` (`:23`). La lectura de la plantilla en `radicador/Class_plantillas_radicacion.vb:286` incluye `Expediente` e `id_Expediente` y filtra por consecutivo. Estos puntos sustentan la resolución del expediente mediante la plantilla real; no autorizan confiar en el ID hijo 0 ni en la plantilla hija repetida por el INSERT legacy.
+Para resolver el radicado relacionado existe `radicador/Class_ra_registro_general_radicacion.vb:2`, `SolicitaNombrePlantillaRadicado`, que consulta `ra_registro_general_radicacion.Nombre_plantilla_radicado` por `Consecutivo_Rad` E`:23`). La lectura de la plantilla en `radicador/Class_plantillas_radicacion.vb:286` incluye `Expediente` e `id_Expediente` y filtra por consecutivo. Estos puntos sustentan la resolución del expediente mediante la plantilla real; no autorizan confiar en el ID hijo 0 ni en la plantilla hija repetida por el INSERT legacy.
 
 `CITARADICADO` aparece también en la plantilla, pero no es el soporte de la lista multirradicado del modo relacionado: ese recorrido escribe la tabla de relaciones. Tampoco debe confundirse con `RADICADO_RESPUESTA` de la gestión de una respuesta. La relación directa por sí sola no demuestra una categoría semántica de respuesta frente a otras clases de relación: el INSERT inspeccionado no registra ese discriminador.
 
@@ -334,7 +338,7 @@ Las decisiones de campos de las secciones siguientes detallan el perfil inicial 
 
 Los expedientes nuevos creados desde Gestión Respuesta serán de tipo electrónico, según lo indicado por el usuario. Resolver ese tipo mediante el catálogo/configuración existente, sin fijar un identificador numérico en el código. No cambiar el tipo de un expediente existente que corresponda reutilizar.
 
-Para `idTipoUnidadDocumental`, el usuario aprobó utilizar el predeterminado del modelo de creación existente (`defaults.idTipoUnidadDocumental`). Reutilizar la política backend de `ExpedienteCreateModelService`; no exigir su selección manual en cada creación ni añadir una selección obligatoria por alternativa de clasificación.
+Para `idTipoUnidadDocumental`, el usuario aprobó utilizar el predeterminado del modelo de creación existente E`defaults.idTipoUnidadDocumental`). Reutilizar la política backend de `ExpedienteCreateModelService`; no exigir su selección manual en cada creación ni añadir una selección obligatoria por alternativa de clasificación.
 
 En el código inspeccionado, el predeterminado se obtiene ordenando los elementos del catálogo por `IdTipoUnidadDocumental` y tomando el primero. Esta descripción documenta la implementación actual: no autoriza fijar ese ID en Gestión Respuesta ni duplicar su algoritmo. El consumidor debe utilizar el valor resuelto por el mecanismo existente y mantener la validación del caso de uso de creación.
 
@@ -386,7 +390,7 @@ Comprobación de solo lectura realizada el 2026-10-23 mediante `information_sche
 
 | Origen/destino | Tipo observado | Tamaño y codificación |
 |---|---|---|
-| `rad_gestion.Asunto` | `varchar(240)`, nullable | 240 caracteres / 240 bytes, `latin1`. |
+| `rad_gestion.Asunto` | `varcharE240)`, nullable | 240 caracteres / 240 bytes, `latin1`. |
 | `expediente_archivo.ASUNTO_EXPEDIENTE` | `longtext`, nullable | Capacidad declarada de 4.294.967.295 bytes, `latin1`; no es una recomendación de tamaño de payload. |
 
 Para esta plantilla y base, el asunto almacenado cabe en la columna de destino sin recorte por longitud. No generalizar este resultado a otras tablas dinámicas o despliegues sin comprobar su esquema. El DTO de creación y `ValidateRequest` inspeccionados no declaran un límite específico para `AsuntoExpediente`; no se afirma que exista ya una validación integral de tamaño para ese campo.
@@ -514,19 +518,19 @@ Para el radicado `2600466700078`, la exploración anterior encontró la respuest
 
 ### Evaluación pendiente del conversor HTML a PDF/A — 2026-10-24
 
-Se incorpora como tarea explícita del [05-BE](../Implementacion/BackEnd/05-BE-documento-definitivo-firma.md), no como elección definitiva ni implementación existente. Primera candidata: iText Core + pdfHTML con licencia comercial. MiApp.Services.csproj referencia itext 9.6.0 y su adaptador criptográfico; no se ha acreditado la licencia comercial ni la integración de pdfHTML. La existencia de paquetes no acredita autorización de uso o conversión del HTML de respuesta.
+Se incorpora como tarea explícita del [05-BE]E../Implementacion/BackEnd/05-BE-documento-definitivo-firma.md), no como elección definitiva ni implementación existente. Primera candidata: iText Core + pdfHTML con licencia comercial. MiApp.Services.csproj referencia itext 9.6.0 y su adaptador criptográfico; no se ha acreditado la licencia comercial ni la integración de pdfHTML. La existencia de paquetes no acredita autorización de uso o conversión del HTML de respuesta.
 
-Antes de elegir: inventariar licencia y despliegue, probar plantilla/HTML editado con grafo y recursos controlados, fijar perfil PDF/A según política documental y validar independientemente (candidato: veraPDF). Incluir respuestas largas, tablas, imágenes, tildes, fuentes, encabezados/pies y paginación, sin pérdida de contenido. Validación de conformidad e inspección visual son complementarias. Registrar versiones, plataforma, reportes/hashes, rendimiento y limitaciones.
+Antes de elegir: inventariar licencia y despliegue, probar plantilla/HTML editado con grafo y recursos controlados, fijar perfil PDF/A según política documental y validar independientemente Ecandidato: veraPDF). Incluir respuestas largas, tablas, imágenes, tildes, fuentes, encabezados/pies y paginación, sin pérdida de contenido. Validación de conformidad e inspección visual son complementarias. Registrar versiones, plataforma, reportes/hashes, rendimiento y limitaciones.
 
 La conversión debe ejecutarse en trabajador con límites de recursos y recuperación durable; impedir URLs arbitrarias, acceso libre a archivos, servicios internos y ejecución innecesaria de scripts. No enviar documentos o grafos reales a servicios públicos de conversión. Generar y validar PDF/A antes de la firma digital propia y volver a validar el resultado firmado sin modificarlo; no sustituir ese firmador por el SDK elegido.
 
-Si iText/pdfHTML no supera la prueba/licenciamiento, evaluar Syncfusion HTML Converter (Blink) + PDF con las mismas condiciones. LibreOffice ya disponible es reutilizable para Office, pero no está aprobado para el HTML del editor y su fallback de reconstrucción desde texto no demuestra preservación de formato/grafo. No seleccionar herramientas ni comprometer compras desde esta exploración. La decisión final debe quedar respaldada por evidencia en 05-BE y no bloquea la preparación 06A/11A.
+Si iText/pdfHTML no supera la prueba/licenciamiento, evaluar Syncfusion HTML Converter EBlink) + PDF con las mismas condiciones. LibreOffice ya disponible es reutilizable para Office, pero no está aprobado para el HTML del editor y su fallback de reconstrucción desde texto no demuestra preservación de formato/grafo. No seleccionar herramientas ni comprometer compras desde esta exploración. La decisión final debe quedar respaldada por evidencia en 05-BE y no bloquea la preparación 06A/11A.
 
-Referencias oficiales: [iText PDF/A](https://kb.itextpdf.com/itext/improved-html-to-pdf-a), [licencia iText](https://itextpdf.com/how-buy/AGPLv3-license), [Syncfusion Blink](https://help.syncfusion.com/document-processing/pdf/conversions/html-to-pdf/net/blink), [conformidad PDF/A Syncfusion](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/working-with-pdf-conformance), [perfiles veraPDF](https://github.com/verapdf/verapdf-validation-profiles). Revalidar versiones y condiciones al implementar; no se ejecutó aquí una conversión de aceptación.
+Referencias oficiales: [iText PDF/A]Ehttps://kb.itextpdf.com/itext/improved-html-to-pdf-a), [licencia iText]Ehttps://itextpdf.com/how-buy/AGPLv3-license), [Syncfusion Blink]Ehttps://help.syncfusion.com/document-processing/pdf/conversions/html-to-pdf/net/blink), [conformidad PDF/A Syncfusion]Ehttps://help.syncfusion.com/document-processing/pdf/pdf-library/net/working-with-pdf-conformance), [perfiles veraPDF]Ehttps://github.com/verapdf/verapdf-validation-profiles). Revalidar versiones y condiciones al implementar; no se ejecutó aquí una conversión de aceptación.
 
 ### Grafo visible y certificación digital
 
-Decisión explícita 2026-10-24: incorporar obligatoriamente la firma visible o grafo del firmante seleccionado y autorizado, con su nombre y cargo, antes de convertir a PDF. No confundir esta obligación con la certificación digital condicionada por política. La plantilla HTML 1/v1 consultada en Development contiene datos del responsable, pero no imagen/marcador de firma; sus tokens se sustituyen al generar el contenido inicial. Se exige bloque de firma persistente, adaptación controlada de borradores existentes sin pérdida de ediciones y resolución del grafo del firmante aunque sea distinto del actor. Grafo ausente/inválido o ubicación no resuelta impiden completar el definitivo, sin sustitución por firma genérica. Tarea y pruebas explícitas en [05-BE](../Implementacion/BackEnd/05-BE-documento-definitivo-firma.md); no cambia el alcance de preparación inicial 06A/11A.
+Decisión explícita 2026-10-24: incorporar obligatoriamente la firma visible o grafo del firmante seleccionado y autorizado, con su nombre y cargo, antes de convertir a PDF. No confundir esta obligación con la certificación digital condicionada por política. La plantilla HTML 1/v1 consultada en Development contiene datos del responsable, pero no imagen/marcador de firma; sus tokens se sustituyen al generar el contenido inicial. Se exige bloque de firma persistente, adaptación controlada de borradores existentes sin pérdida de ediciones y resolución del grafo del firmante aunque sea distinto del actor. Grafo ausente/inválido o ubicación no resuelta impiden completar el definitivo, sin sustitución por firma genérica. Tarea y pruebas explícitas en [05-BE]E../Implementacion/BackEnd/05-BE-documento-definitivo-firma.md); no cambia el alcance de preparación inicial 06A/11A.
 
 ```text
 Borrador/versionado
@@ -559,7 +563,7 @@ El usuario confirmó que la API propia de firma funciona. Se registra esa confir
 
 ### Selección del certificado — decisión aprobada
 
-Para firmar la respuesta, resolver primero el certificado asociado al firmante autorizado. Si ese firmante no tiene certificado asociado, utilizar el certificado predeterminado (default), conforme a lo indicado por el usuario. No elegir el certificado del actor por el solo hecho de que este ejecute la operación si es distinto del firmante autorizado.
+Para firmar la respuesta, resolver primero el certificado asociado al firmante autorizado. Si ese firmante no tiene certificado asociado, utilizar el certificado predeterminado Edefault), conforme a lo indicado por el usuario. No elegir el certificado del actor por el solo hecho de que este ejecute la operación si es distinto del firmante autorizado.
 
 La condición aprobada para recurrir al default es la ausencia de certificado asociado. No equiparar a esa ausencia una consulta fallida, una asociación ambigua ni un certificado asociado vencido o revocado. Mantener validaciones de vigencia, revocación, configuración y autorización del certificado que finalmente se utilice. Si no se puede resolver un certificado predeterminado válido cuando corresponde utilizarlo, conservar la operación pendiente e informar el impedimento, sin enviar el documento sin la firma requerida.
 
@@ -570,7 +574,7 @@ Registrar en auditoría el firmante autorizado, el actor de la operación, el ce
 Inspección estática del 2026-10-23 en `D:\imagenesda\DocuachiNet\DocuArchiNet`. El usuario indicó que existe una API propia; en el legado se localizó su recorrido consumidor bajo nombres Andes. No se ha inspeccionado todavía el código servidor de esa API ni ejecutado una firma.
 
 ```text
-LoadFileStamp.LoadFilesStampAndes() [JavaScript]
+LoadFileStamp.LoadFilesStampAndesE) [JavaScript]
   → POST WebServiceFirmaDigital.asmx/Service_Solicita_estrutura_andes_firma
       → permisos por módulo y sesión
       → Class_andes_firma.Solicita_estrutura_andes_firma
@@ -656,7 +660,7 @@ Verificación de solo lectura realizada el 2026-10-23 en la base `docuarchi` con
 | Evidencia | Resultado |
 |---|---|
 | Campo existente | `tipo_doc_entrante.util_envio_correo_certificado` |
-| Esquema | `int(10)`, admite NULL, default 0. |
+| Esquema | `intE10)`, admite NULL, default 0. |
 | Distribución observada | 144 registros, todos con valor 0. El tipo de trámite 1 del caso revisado está incluido en ese grupo. |
 | Otro campo de correo | `resp_correo_fisico_electronico`, entero unsigned, no nullable, default 0. No se atribuye aquí su semántica ni se lo equipara al certificado. |
 
@@ -680,7 +684,7 @@ Conclusión: reutilizar el parámetro existente, sin crear otro indicador equiva
 
 El parámetro determina la modalidad, no activa por sí solo el canal de correo. Su normalización y validación deben ocurrir en backend a partir del tipo de trámite del radicado. No equiparar una consulta fallida a NULL ni permitir que el cliente contradiga la modalidad exigida por la configuración.
 
-Pendientes técnicos: implementar y verificar la normalización aprobada de NULL a 0 (el esquema permite NULL, mientras el modelo C# inspeccionado es no nullable), sin depender de conversiones implícitas del mapeador; verificar administración y validación de ese campo; contrastar el producto y contrato contratado con Certicámara y si el código de proveedor `CERTIMAIL` realmente corresponde a él. No afirmar esa equivalencia por similitud de nombre ni declarar implementado el adaptador. La base consultada no aporta un caso con certificación activada para probar el recorrido.
+Pendientes técnicos: implementar y verificar la normalización aprobada de NULL a 0 Eel esquema permite NULL, mientras el modelo C# inspeccionado es no nullable), sin depender de conversiones implícitas del mapeador; verificar administración y validación de ese campo; contrastar el producto y contrato contratado con Certicámara y si el código de proveedor `CERTIMAIL` realmente corresponde a él. No afirmar esa equivalencia por similitud de nombre ni declarar implementado el adaptador. La base consultada no aporta un caso con certificación activada para probar el recorrido.
 
 Recomendación de integridad: si la política exige certificado y el proveedor falla, no degradar silenciosamente a correo normal. Diseñar seguimiento, recuperación y evidencias con el mecanismo durable descrito. La confirmación del correo no bloquea la terminación aprobada; conservar el estado real del envío para seguimiento.
 
@@ -835,7 +839,7 @@ El preview reutilizable mantiene su desacoplamiento: Gestión Respuesta lo integ
 
 ## Orden recomendado de implementación
 
-Los cortes de este orden ya cuentan con [paquete de 13 prompts de implementación](../Implementacion/README.md), separados en BackEnd y FrontEnd. La numeración detallada del paquete distribuye este flujo en unidades ejecutables; no implica que sus funcionalidades estén implementadas. La revisión textual backend se conserva en Implementacion/Revision.
+Los cortes de este orden ya cuentan con [paquete de 13 prompts de implementación]E../Implementacion/README.md), separados en BackEnd y FrontEnd. La numeración detallada del paquete distribuye este flujo en unidades ejecutables; no implica que sus funcionalidades estén implementadas. La revisión textual backend se conserva en Implementacion/Revision.
 
 | Orden | Área | Entregable | Motivo |
 |---|---|---|---|
@@ -908,7 +912,7 @@ Para selección de certificado: probar certificado del firmante autorizado, uso 
 
 ## APLICABILIDAD / CONTRATO DE ERRORES
 
-Tipo: documentación. Este archivo registra una propuesta, sin modificar contratos ni implementar APIs. Para las APIs nuevas y los cambios explícitos de contrato o manejo de errores que se deriven, son obligatorias [ERR-01 a ERR-08](../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md).
+Tipo: documentación. Este archivo registra una propuesta, sin modificar contratos ni implementar APIs. Para las APIs nuevas y los cambios explícitos de contrato o manejo de errores que se deriven, son obligatorias [ERR-01 a ERR-08]E../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md).
 
 Antes de implementar se deben identificar contrato serializado, consumidores y puntos donde se pierde la causa, reutilizando mecanismos existentes. Conservar significado de `message`, códigos públicos y comportamiento HTTP de contratos existentes; distinguir mensaje funcional de diagnóstico técnico sanitizado y correlacionado. Preservar la causa principal y diferenciar fallos secundarios de recuperación o compensación, incluidos resultados fallidos sin excepción.
 
@@ -944,9 +948,9 @@ El adaptador existente `WorkflowTaskEmailDispatchRequestFactory` usa `NOTIFICACI
 
 Orden técnico recomendado: completar persistencia/publicación durable y recuperación → adaptadores de proveedor y trabajador → webhooks, evidencias, consulta y recuperación operativa → integración con formalización, documentos y expediente → pruebas del hito de cierre aprobado. Definir primero contratos compartidos entre trabajador y adaptadores para no crear dependencias incompatibles.
 
-Fuentes de código (repos hermanos): `MiApp.Services/Service/Email/ServicioDespachoCorreo.cs`, `Service/Email/Queue/MessageBus.cs`, `Service/Workflow/Terminar/WorkflowTaskEmailDispatchRequestFactory.cs`, `Service/Workflow/Terminar/WorkflowManagedResponseEvaluator.cs`; `MiApp.DTOs/DTOs/Email/Core/SolicitudEnvioCorreoDto.cs`; `DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs`. Esta última extensión no registra IServicioColaCorreo/IMessageBus; no se encontró su registro en la búsqueda de API/Services, por lo que debe verificarse la composición del host antes de habilitar despacho.
+Fuentes de código Erepos hermanos): `MiApp.Services/Service/Email/ServicioDespachoCorreo.cs`, `Service/Email/Queue/MessageBus.cs`, `Service/Workflow/Terminar/WorkflowTaskEmailDispatchRequestFactory.cs`, `Service/Workflow/Terminar/WorkflowManagedResponseEvaluator.cs`; `MiApp.DTOs/DTOs/Email/Core/SolicitudEnvioCorreoDto.cs`; `DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs`. Esta última extensión no registra IServicioColaCorreo/IMessageBus; no se encontró su registro en la búsqueda de API/Services, por lo que debe verificarse la composición del host antes de habilitar despacho.
 
-Fuentes Jira: [sprint y base SCRUM-242](https://contasoftcompany.atlassian.net/browse/SCRUM-242), [cola SCRUM-245](https://contasoftcompany.atlassian.net/browse/SCRUM-245), [trabajador SCRUM-246](https://contasoftcompany.atlassian.net/browse/SCRUM-246), [Certicámara SCRUM-248](https://contasoftcompany.atlassian.net/browse/SCRUM-248), [webhooks SCRUM-252](https://contasoftcompany.atlassian.net/browse/SCRUM-252), [trazabilidad SCRUM-254](https://contasoftcompany.atlassian.net/browse/SCRUM-254). No se modificaron tickets. Las ampliaciones de contrato derivadas deben cumplir ERR-01 a ERR-08 y verificar consumidores y respuestas serializadas; esta exploración no certifica su cumplimiento.
+Fuentes Jira: [sprint y base SCRUM-242]Ehttps://contasoftcompany.atlassian.net/browse/SCRUM-242), [cola SCRUM-245]Ehttps://contasoftcompany.atlassian.net/browse/SCRUM-245), [trabajador SCRUM-246]Ehttps://contasoftcompany.atlassian.net/browse/SCRUM-246), [Certicámara SCRUM-248]Ehttps://contasoftcompany.atlassian.net/browse/SCRUM-248), [webhooks SCRUM-252]Ehttps://contasoftcompany.atlassian.net/browse/SCRUM-252), [trazabilidad SCRUM-254]Ehttps://contasoftcompany.atlassian.net/browse/SCRUM-254). No se modificaron tickets. Las ampliaciones de contrato derivadas deben cumplir ERR-01 a ERR-08 y verificar consumidores y respuestas serializadas; esta exploración no certifica su cumplimiento.
 
 ## Política del formulario de formalización y corrección del correo — 2026-10-24
 
@@ -970,7 +974,7 @@ Decisión posterior del usuario: se sustituye la propuesta anterior de correcci�
 - `event_responder_solicitud` recoge por separado firmante, tipo de respuesta, correos y las tres opciones. Puede reincorporar `CORREO_GESTION` si fue retirado y quedan otros destinatarios. El nuevo diseño debe mostrar explícitamente el destinatario principal de solo lectura y remitir su corrección a la gestión autorizada; no incorporar destinatarios de forma oculta.
 - El modal React inspeccionado mantiene valores locales para las casillas y opciones fijas para firma y tipo de respuesta. Las APIs de correo, firmas y tipos de respuesta existentes son piezas reutilizables; su existencia no acredita una preparación completa ni una formalización conectada.
 
-Fuentes contrastadas: `D:/imagenesda/DocuachiNet/DocuArchiNet/Gestion_correspondencia/WebForm_interface_gestion_tramite.aspx` (popup `Panel_confirma_envio_respuesta`), `Gestion/Classgestionrespuesta.vb` (función `Generar_interface_confirmar_respuesta`), `js/gestion_correspondencia/WebForm_interface_gestion_tramite.js` (función `event_responder_solicitud`), y `D:/imagenesda/React/DocuArchiCore.react/src/modules/gestionCorrespondencia/components/gestionRespuestaMainTab/modalGestionDocumento/GestionDocumentoModal.tsx`. Evidencia visual local: `C:/Users/maum_/Downloads/Grabación 2026-10-24 061334-evidencia-popup.mp4`. La grabación ilustra un caso; no demuestra por sí sola todas las combinaciones de política.
+Fuentes contrastadas: `D:/imagenesda/DocuachiNet/DocuArchiNet/Gestion_correspondencia/WebForm_interface_gestion_tramite.aspx` Epopup `Panel_confirma_envio_respuesta`), `Gestion/Classgestionrespuesta.vb` Efunción `Generar_interface_confirmar_respuesta`), `js/gestion_correspondencia/WebForm_interface_gestion_tramite.js` Efunción `event_responder_solicitud`), y `D:/imagenesda/React/DocuArchiCore.react/src/modules/gestionCorrespondencia/components/gestionRespuestaMainTab/modalGestionDocumento/GestionDocumentoModal.tsx`. Evidencia visual local: `C:/Users/maum_/Downloads/Grabación 2026-10-24 061334-evidencia-popup.mp4`. La grabación ilustra un caso; no demuestra por sí sola todas las combinaciones de política.
 
 ### Preparación backend y verificación pendiente
 
@@ -982,13 +986,13 @@ Pruebas exigidas: opciones obligatorias no desactivables por request; opciones n
 
 ### Entrega inicial separada — actualización 2026-10-24
 
-Orden prioritario: contrato de preparación [01-BE](../Implementacion/BackEnd/01-BE-contratos-estados-permisos.md) → [06A-BE preparación](../Implementacion/BackEnd/06A-BE-preparacion-formulario.md) → [11A-FE carga inicial](../Implementacion/FrontEnd/11A-FE-preparacion-formulario.md). Sin dependencia de 02–05 ni EMAIL-SERVICE; no generar PDF, firmar, crear expediente, iniciar operación durable o enviar al abrir. La consulta no debe usar el fallback de estructura que puede actualizar la tarea. No duplicar listado/cantidad de adjuntos en la carga; se mantienen en su sección y se validan al formalizar. Confirmación deshabilitada en la primera entrega.
+Orden prioritario: contrato de preparación [01-BE]E../Implementacion/BackEnd/01-BE-contratos-estados-permisos.md) → [06A-BE preparación]E../Implementacion/BackEnd/06A-BE-preparacion-formulario.md) → [11A-FE carga inicial]E../Implementacion/FrontEnd/11A-FE-preparacion-formulario.md). Sin dependencia de 02–05 ni EMAIL-SERVICE; no generar PDF, firmar, crear expediente, iniciar operación durable o enviar al abrir. La consulta no debe usar el fallback de estructura que puede actualizar la tarea. No duplicar listado/cantidad de adjuntos en la carga; se mantienen en su sección y se validan al formalizar. Confirmación deshabilitada en la primera entrega.
 
-Etapa posterior: 02–05 y 06A verificados → [06-BE confirmación](../Implementacion/BackEnd/06-BE-confirmacion-formalizacion.md) → [11-FE formalización](../Implementacion/FrontEnd/11-FE-formalizacion-respuesta.md). Reutilizar políticas y contrato, revalidar autorización y datos, y fijar documentos/destinatarios en la operación real. La confirmación de entrega permanece independiente de la terminación y EMAIL-SERVICE diferido. Ver [guía](../Implementacion/README.md) y [revisión textual](../Implementacion/Revision/README.md); implementación/pruebas funcionales pendientes.
+Etapa posterior: 02–05 y 06A verificados → [06-BE confirmación]E../Implementacion/BackEnd/06-BE-confirmacion-formalizacion.md) → [11-FE formalización]E../Implementacion/FrontEnd/11-FE-formalizacion-respuesta.md). Reutilizar políticas y contrato, revalidar autorización y datos, y fijar documentos/destinatarios en la operación real. La confirmación de entrega permanece independiente de la terminación y EMAIL-SERVICE diferido. Ver [guía]E../Implementacion/README.md) y [revisión textual]E../Implementacion/Revision/README.md); implementación/pruebas funcionales pendientes.
 
 ## Decisiones y exploraciones pendientes
 
-Contraste posterior de las decisiones con los checkouts de backend, React, legado y prompts: [matriz de compatibilidad, brechas y orden técnico](Contraste-Decisiones-Codigo-Prompts-Formalizacion-Despacho-Cierre.md). Incluye las restricciones actuales de autorización por propietario, validaciones dependientes del actor, diferencia entre derivación y cierre, y reversión de estados del despacho legacy. No declara implementado el cierre por centro/batch ni el nuevo tratamiento de devoluciones.
+Contraste posterior de las decisiones con los checkouts de backend, React, legado y prompts: [matriz de compatibilidad, brechas y orden técnico]EContraste-Decisiones-Codigo-Prompts-Formalizacion-Despacho-Cierre.md). Incluye las restricciones actuales de autorización por propietario, validaciones dependientes del actor, diferencia entre derivación y cierre, y reversión de estados del despacho legacy. No declara implementado el cierre por centro/batch ni el nuevo tratamiento de devoluciones.
 
 La separación entre reglas fijas y perfil configurable, así como su configuración inicial, ya está aprobada. Falta concretar persistencia, catálogo de fuentes habilitadas, administración autorizada, versionado y momento de fijación por operación. Estos pendientes técnicos no reabren las decisiones funcionales confirmadas.
 
@@ -1003,7 +1007,7 @@ La separación entre reglas fijas y perfil configurable, así como su configurac
 9. Completar los pendientes técnicos de expediente descritos en la consolidación funcional. La precedencia, obligatoriedad de incorporación, alcance de todos los documentos y continuación sin expediente con configuración desactivada ya están definidos por el usuario.
 ## Cierre final de Gestión contrastado con el legado — aprobación 2026-10-24
 
-El recorrido de referencia es Service_finalizar_tramite -> Classgestionrespuesta.Finalizar_tramite -> Solicita_actividad_workflow_final -> validación de respuesta y aprobaciones -> Terminar_Tarea_Workflow_Bacth. No es Auto_terminar_flujo_documental (envío a Gestión).
+El recorrido de referencia es Service_finalizar_tramite -> Classgestionrespuesta.Finalizar_tramite -> Solicita_actividad_workflow_final -> validación de respuesta y aprobaciones -> Terminar_Tarea_Workflow_Bacth. No es Auto_terminar_flujo_documental Eenvío a Gestión).
 
 | Evidencia en D:/imagenesda/DocuachiNet/DocuArchiNet | Comportamiento observado |
 |---|---|
@@ -1011,7 +1015,7 @@ El recorrido de referencia es Service_finalizar_tramite -> Classgestionrespuesta
 | Gestion/Classgestionrespuesta.vb:6033 | Resuelve destino final, valida respuesta y aprobaciones pendientes, invoca motor Workflow. |
 | workflow/Class_Listado_Actividades_workflow.vb:161 | SELECT Id_Actividad FROM listado_actividades_workflow WHERE actividad_final=1; ausencia bloquea, toma primera fila sin filtro de ruta ni control de ambigüedad. |
 | Gestion/Classgestionrespuesta.vb:8431 | Omite obligatoriedad si usuario de Gestión es cero o no encuentra respuesta asociada a ese usuario. Es comportamiento legacy, no autorización delegada segura. |
-| Gestion/Classgestionrespuesta.vb:8557 | Si respuesta obligatoria: exige RADICADO_RESPUESTA y FECHA_RESPUETA; ramas física/electrónica validan ID_IMAGEN (plantilla). |
+| Gestion/Classgestionrespuesta.vb:8557 | Si respuesta obligatoria: exige RADICADO_RESPUESTA y FECHA_RESPUETA; ramas física/electrónica validan ID_IMAGEN Eplantilla). |
 | Gestion/Classgestionrespuesta.vb:8625 | Bloqueo por estado_envio_correo comentado. Comprobación ID_IMAGEN_RESPUESTA=0 AND RADICADO_RESPUESTA vacío no acredita por sí sola existencia del definitivo: el radicado ya se exigió antes. |
 | Gestion/Classgestionrespuesta.vb:8638 | Solo confirmación: exige FECHA_RESPUETA. No exige universalmente ESTADO_RESPUESTA=2 ni empresa/guía/fecha de despacho. |
 | workflow/ClassWorkflow.vb:3234,3303,3344 | Cierra estado actual con FECHA_FIN y duraciones, inserta destino final; actualiza pendiente en la rama aplicable. |
@@ -1022,11 +1026,11 @@ Formalizar y persistir respuesta -> solicitar terminación autorizada -> resolve
 
 Distinguir dos circuitos: **cierre habitual de Gestión**, compatible con el recorrido anterior, sin requisito universal de despacho ni estado 2; y **cierre delegado centro/batch**, donde se conserva la política específica aprobada de despacho físico registrado antes del cierre. El canal físico por sí solo no debe convertir todo cierre habitual en cierre delegado. La política y autorización se resuelven en servidor, nunca mediante un selector libre en React.
 
-Las exigencias aprobadas para la nueva formalización (documento definitivo, firma cuando corresponde, expediente e incorporación) siguen vigentes; no eliminar controles por debilidades del legado ni afirmar que ya estaban implementados allí. No copiar la omisión por actor como permiso para cerrar una respuesta incompleta.
+Las exigencias aprobadas para la nueva formalización Edocumento definitivo, firma cuando corresponde, expediente e incorporación) siguen vigentes; no eliminar controles por debilidades del legado ni afirmar que ya estaban implementados allí. No copiar la omisión por actor como permiso para cerrar una respuesta incompleta.
 
 Reutilizar la resolución confiable de actividad final del motor moderno en el ámbito real; no copiar SELECT primera fila ni inventar una relación de ruta inexistente. Si falta configuración o hay ambigüedad, devolver impedimento funcional seguro. React no elige ID de actividad ni Normal/Final.
 
-Inspeccionar WorkflowTerminationPreparationResolver, WorkflowDocumentRequirementEvaluator, TransitionRuleValidator y CompleteWorkflowTaskService para integrar la satisfacción del requisito response en Final cuando el conector lo exige. No reutilizar indiscriminadamente WorkflowManagedResponseEvaluator (envío a Gestión), cuyo estado 2/despacho y RequiresConfirmation dependiente del actor no representan la regla universal de Final. Revalidar bajo bloqueo, conservar token/version, idempotencia y efectos. No escribir estados Workflow desde el caso de uso de formalización.
+Inspeccionar WorkflowTerminationPreparationResolver, WorkflowDocumentRequirementEvaluator, TransitionRuleValidator y CompleteWorkflowTaskService para integrar la satisfacción del requisito response en Final cuando el conector lo exige. No reutilizar indiscriminadamente WorkflowManagedResponseEvaluator Eenvío a Gestión), cuyo estado 2/despacho y RequiresConfirmation dependiente del actor no representan la regla universal de Final. Revalidar bajo bloqueo, conservar token/version, idempotencia y efectos. No escribir estados Workflow desde el caso de uso de formalización.
 
 Pruebas de implementación: final ausente/ambiguo; respuesta obligatoria incompleta; solo confirmación; aprobación pendiente; cierre habitual con formalización válida sin despacho, sin estado 2 y sin confirmación electrónica; circuito delegado físico sin despacho bloqueado y completo habilitado; actor autorizado/no autorizado; concurrencia manual/batch y reintento sin doble transición. Preservar consumidores de ra_respuesta_radicado con matriz escritor/lector por campo y recorrido. Esta revisión es estática, no acredita ejecución ni configuración productiva.
 

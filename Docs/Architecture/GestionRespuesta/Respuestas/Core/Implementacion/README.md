@@ -1,6 +1,6 @@
 # Implementación del núcleo de Gestión Respuesta
 
-Paquete de 15 prompts derivados de las decisiones aprobadas: 12 backend y 3 React. Son instrucciones para implementación futura, no evidencia de capacidades implementadas. Se conservan nombres existentes y se agregan 06A y 11A para entregar primero la preparación. El 13 coordina verificación de ambos repos sin duplicar funcionalidades.
+Paquete de 18 prompts derivados de las decisiones aprobadas: 14 backend y 4 React. Son instrucciones para implementación futura, no evidencia de capacidades implementadas. Se conservan nombres existentes; 06A y 11A entregan primero la preparación. 14-BE y 15-FE incorporan reversión controlada; 16-BE integra el ciclo de respuesta con contexto histórico. El 13 coordina verificación de ambos repos sin duplicar funcionalidades.
 
 ## Entrega prioritaria: carga inicial del formulario
 
@@ -9,6 +9,10 @@ Paquete de 15 prompts derivados de las decisiones aprobadas: 12 backend y 3 Reac
 Después completar 02–05 → 06 (confirmación/formalización, reutilizando 06A) → 11 (activar confirmación sobre 11A). La numeración preserva referencias anteriores y no impone esperar 02–05 para ejecutar 06A/11A.
 
 ## Orden y dependencias
+
+Integración histórica: acordar primero contrato de evento/version y barrera de vigencia de [16-BE](../IntegracionContextoHistorico/Prompts/BackEnd/16-BE-integracion-ciclo-respuesta-historico.md); implementar productores 06/14 y consumidor/lectura 16; después validar con 13. Formalización puede registrar obligación pendiente sin esperar OCR; reversión no se activa antes de verificar exclusión del contexto vigente. Preparación inicial permanece independiente. No hay que renumerar ni mover prompts ya publicados en Jira.
+
+Organización: las funcionalidades ya publicadas conservan sus rutas. La nueva [Reversión](../Reversion/README.md) tiene carpeta propia con exploración, prompts backend/React y revisión; los enlaces siguientes apuntan a sus ubicaciones definitivas actuales.
 
 | Orden | Área | Prompt | Dependencias |
 |---|---|---|---|
@@ -26,11 +30,16 @@ Después completar 02–05 → 06 (confirmación/formalización, reutilizando 06
 | 10 | Backend | [Batch de terminación autorizada](BackEnd/10-BE-batch-terminacion.md) | 09 y persistencia durable de operaciones. |
 | 11 | React | [Formalización de respuesta en React](FrontEnd/11-FE-formalizacion-respuesta.md) | 11A y 06A, más 01–06 con confirmación operativa; cierre opcional cuando 09 esté disponible. |
 | 12 | React | [Bandeja del centro y seguimiento físico en React](FrontEnd/12-FE-centro-seguimiento-fisico.md) | 07–09; estados batch de 10 cuando esté habilitado; contratos base 01 y errores compartidos. |
+| 14 | Backend | [Reversión controlada de respuesta](../Reversion/Prompts/BackEnd/14-BE-reversion-controlada-respuesta.md) | 01–06 y 06A, lectura/coordinación 09 y despacho/batch cuando activos. Matriz de lectores obligatoria antes de escribir. |
+| 16 | Backend | [Integración del ciclo con contexto histórico](../IntegracionContextoHistorico/Prompts/BackEnd/16-BE-integracion-ciclo-respuesta-historico.md) | Contrato primero con 06/14; consumidor asíncrono y barrera de lectura reutilizan núcleo histórico. Requerido para activar reversión y certificar alimentación automática. |
+| 15 | React | [Acción y seguimiento de reversión](../Reversion/Prompts/FrontEnd/15-FE-reversion-controlada-respuesta.md) | BE-14 operativo y FE-11/progreso integrado. |
 | 13 | Backend + React (verificación) | [Verificación integrada y documentación de entrega](BackEnd/13-BE-verificacion-integrada-entrega.md) | 01–12 incluidos 06A/11A implementados; correo excluido del circuito operativo hasta su integración futura. |
 
 La numeración consolida el orden de lectura. No obliga a esperar toda la cadena para desarrollar React: 11 puede integrarse cuando 01–06 estén disponibles, y 12 tras 07–09. 08 y 09 pueden avanzar sobre contratos comunes una vez disponible 07. 13 es verificación transversal final; cada corte incluye sus propias pruebas y documentación. 01 define contratos, 02 prepara persistencia y puertos; no activar un orquestador incompleto antes de integrar 03–06.
 
 ## Fuentes de verdad
+
+- [Reversión controlada: reglas aprobadas y evidencia](../Reversion/Exploracion/Exploracion-Reversion-Controlada-Respuesta.md). Ejecutar 14 → 15 y ampliar el recorrido de verificación 13 con sus escenarios antes de entregar reversión. No bloquea entrega inicial 06A/11A. Los nuevos prompts no están publicados en Jira; el inventario SCRUM-473..483 sigue siendo la fotografía del lote anterior.
 
 - [Progreso durable y ubicación quirúrgica en React](../Exploracion/Exploracion-Progreso-Formalizacion-React.md): BE-01 contrato, BE-02 consulta/recuperación/listado, BE-06 aceptación y commit, BE-09 cierre, FE-11 resumen/panel/seguimiento recuperable y BE-13 validación. El progreso no bloquea la entrega inicial 06A/11A; se activa con la operación real.
 

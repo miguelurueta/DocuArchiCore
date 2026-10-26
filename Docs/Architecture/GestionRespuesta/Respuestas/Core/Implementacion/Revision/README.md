@@ -74,3 +74,11 @@ Actualizados BE-01/02/06A/06/09/13 y FE-11A/11: estado previo sin operationId, s
 
 Los seis backend modificados pasaron prompt-review con cero blockers/major/minor y un info manual por archivo. Reportes y hashes actualizados. Revisión semántica documental: aprobación opcional solicitada, aprobación obligatoria ausente, anulación con fecha, versión anterior, actores y carreras con commit. Pruebas runtime y evidencia ERR-01 a ERR-08 siguen pendientes de implementación; no se ejecutó CI ni workflow.
 
+## Reversión controlada — 2026-10-24
+
+Ubicación actual: [Core/Reversion](../../Reversion/README.md). Reportes y resumen de BE-14 se mantienen en Reversion/Revision; este resumen conserva únicamente los backend del paquete original. Los prompts previamente publicados no cambian de ruta.
+
+Agregados 14-BE y 15-FE con radicado conservado, historia documental/fechas inmutables, tarea abierta, bloqueo por envío ejecutado/incierto y cancelación coordinada de intenciones. Tratamiento físico de FECHA_RESPUETA condicionado a matriz de consumidores; no se da por resuelta compatibilidad de reportes/contexto histórico sin pruebas. Reapertura y corrección posterior al envío fuera de alcance.
+
+14-BE: PASS textual, 0 blockers/major/minor y 1 info de revisión manual. Revisión semántica: se conservan restricciones de aprobación, no se copia autorización por bandera cliente, se exige exclusión con worker y cierre, y progreso recuperable sin transacción global. Reporte y hash registrados; no acredita ejecución de API ni ERR-01..08 runtime. 15-FE revisado contra componentes identificados, integración futura marcada como tal. Paquete actualizado: 17 prompts (13 backend, 4 React). Sin publicación Jira en este corte.
+

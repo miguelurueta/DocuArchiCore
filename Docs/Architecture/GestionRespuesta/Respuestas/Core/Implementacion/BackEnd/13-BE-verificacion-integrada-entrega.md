@@ -28,6 +28,13 @@ El alcance de este corte es el descrito aquí; no implementar por anticipado tod
 
 ## IMPLEMENTACION REQUERIDA
 
+### Integración histórica obligatoria para entregar el ciclo completo
+
+Incluir [BE-16](../../IntegracionContextoHistorico/Prompts/BackEnd/16-BE-integracion-ciclo-respuesta-historico.md), [BE-14 reversión](../../Reversion/Prompts/BackEnd/14-BE-reversion-controlada-respuesta.md) y FE-15 cuando se entregue reversión. No bloquear preparación inicial 06A/11A. Matriz: formalización commit -> obligación durable -> procesamiento asíncrono -> índice -> consulta/generación/validación del agente. Reversión debe excluir versión como vigente aunque índice/cache estén atrasados; misma respuesta/radicado formalizada nuevamente publica versión nueva sin duplicar número ni mezclar fragmentos antiguos.
+
+Ejecutar escenarios de pérdida/duplicación de eventos, cambio solo de estado con mismo hash, ID bajo checkpoint, timestamps iguales, eventos fuera de orden, OCR que finaliza después de reversión, permisos revocados y fallo parcial de persistencia. Observar fuentes/citas efectivamente recibidas por el agente y revalidación antes de aceptar/validar resultados, no solo filas indexadas. No activar reversión sin prueba de exclusión durante retraso deliberado del indexador. Fallos históricos no deshacen formalización ni reinician plazos; obligación y diagnóstico quedan recuperables. Si el agente o consumidor todavía falta, declarar integración pendiente, no PASS de entrega por mocks. Registrar compatibilidad HTTP y ERR-01 a ERR-08 en los contratos afectados.
+
+
 ### Aprobación previa: condición de formalización
 
 Añadir matriz transversal de aprobación previa: sin operación y pendiente visible; no requerida; requerida sin solicitar; solicitud vigente pendiente aunque aprobación fuera opcional; positiva vigente; anulación/decisión desfavorable con fecha; versión desactualizada; varias solicitudes aplicables y evidencia desconocida. Probar backend directo sin React, preparación obsoleta, cambios de documento, creación/decisión de solicitud concurrentes con aceptación/ejecución/commit, reintento bloqueado y autorización de otros actores. Acreditar que nunca se registra formalización exitosa con pendiente vigente, ni se repiten efectos al resolver el bloqueo. No inventar códigos numéricos ni reglas de agregación: usar catálogo/consumidores verificados y documentar impedimento si falta evidencia. Verificar ERR-01 a ERR-08 y compatibilidad HTTP; un PASS textual no prueba la exclusión concurrente.
