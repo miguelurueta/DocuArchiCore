@@ -19,7 +19,7 @@ Con la opción, publish SHALL producir JSON y Markdown por invocación con tiemp
 - **THEN** el reporte relaciona repositorio, decisión, checks y runIds disponibles sin otra consulta remota
 
 ### Requirement: RQ-03 Conservación del flujo
-El observador SHALL NOT añadir peticiones remotas, commits, pushes, reejecuciones, cambios de visibilidad ni acciones Jira, ni alterar las decisiones del gate.
+Con `-MeasurePublish` el observador SHALL NOT añadir peticiones remotas. Con `-MeasurePublishCi` SHALL permitir consultas GET de historial CI y declarar su cobertura. Ningún modo SHALL añadir commits, pushes, reejecuciones, cambios de visibilidad ni acciones Jira, ni alterar las decisiones del gate.
 
 #### Scenario: Medición de Resume o AutoMerge
 - **WHEN** se activa la opción en cualquiera de esos modos
@@ -45,3 +45,21 @@ El reporte SHALL aplicar allowlist de campos y límites de eventos/checks; SHALL
 #### Scenario: Fuente con secreto y eventos excesivos
 - **WHEN** el flujo aporta datos libres sensibles o supera el límite de captura
 - **THEN** el secreto no aparece y el reporte declara truncamiento sin bloquear la publicación
+
+### Requirement: RQ-07 Consolidación por issue
+La medición SHALL producir un reporte consolidado de las sesiones disponibles del mismo issue, con ventana observada, unión de actividad publish, errores de invocación y decisiones fechadas. SHALL mantener intactas las capturas históricas y declarar períodos sin clasificación.
+
+#### Scenario: Varias sesiones con tiempos superpuestos
+- **WHEN** existen varias invocaciones y algunas se superponen
+- **THEN** el reporte calcula unión temporal, sin sumar duración duplicada ni atribuir huecos a CI sin evidencia
+
+### Requirement: RQ-08 Historial CI opcional
+`-MeasurePublishCi` SHALL implicar medición y consultar commits de PR, runs, intentos y jobs en modo lectura con límites temporales y de volumen. El reporte SHALL conservar identidad, tiempos de cola/ejecución disponibles, conclusiones, steps fallidos sanitizados y recuperación del mismo run. SHALL deduplicar run/intento y distinguir fallo real de decisiones repetidas del gate. Un comando independiente SHALL permitir generar el consolidado sin publicar.
+
+#### Scenario: Fallo seguido de reintento exitoso
+- **WHEN** un run tiene un intento fallido seguido de otro exitoso
+- **THEN** se registra un fallo y un reintento distintos, con ubicación sanitizada y tiempo de recuperación; checks paralelos no duplican tiempo total
+
+#### Scenario: GitHub no disponible o datos parciales
+- **WHEN** falta acceso remoto, timestamps o se alcanza un límite
+- **THEN** se registra cobertura parcial o valor desconocido, sin exponer errores crudos ni modificar el resultado de publish

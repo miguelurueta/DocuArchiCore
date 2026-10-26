@@ -7,6 +7,11 @@ Observabilidad opcional de publicación: añadir `-MeasurePublish` a
 Genera reportes locales ignorados sin consultas remotas adicionales.
 [Uso, contrato y límites](../../Docs/Architecture/Opsxj/Core/Observabilidad-Publish-Opcional/README.md).
 
+Consolidación entre invocaciones y diagnóstico histórico de CI: `-MeasurePublishCi`
+(implica medición, añade consultas GET con `gh`). También disponible sin publicar:
+`npm.cmd --prefix Tools/jira-open run opsxj:publish:report -- --repo-root D:/ruta/DocuArchiCore --issue SCRUM-XXX --collect-ci`.
+[Tiempos, fallos, reintentos y cobertura](../../Docs/Architecture/Opsxj/Core/SCRUM-PENDIENTE-Consolidacion-Publish-CI/README.md).
+
 Publicación de prompts individuales/carpetas, grupos, vínculos y actualizaciones:
 [guía de opsxj:jira-batch](../../openspec/changes/archive/2026-10-23-opsxj-jira-batch/implementation.md).
 Entrada: `npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- --help`.

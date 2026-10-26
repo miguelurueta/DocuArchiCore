@@ -88,6 +88,13 @@ try {
     $stressReport = Get-Content $stressFile.FullName -Raw | ConvertFrom-Json
     Assert-Measure ($stressReport.events.Count -eq 1000 -and $stressReport.coverage.droppedEvents -gt 0 -and $stressReport.coverage.truncatedChecks -eq 10) 'Capture limits not enforced'
     $script:stress=$false; $passed++
+    $global:LASTEXITCODE=73
+    # No origin in this fixture: CI collection must fail locally before any network call.
+    $streams = @(Invoke-OrchestratePublish -RepoRoot $repo -IssueKey OPSXJ-995 -Output json -MeasurePublishCi 3>&1)
+    $result = @($streams | Where-Object { $_ -isnot [Management.Automation.WarningRecord] })
+    Assert-Measure ($result.Count -eq 1 -and $result[0] -eq '{"status":"blocked","sameOutput":true}' -and $global:LASTEXITCODE -eq 73 -and (Test-Path (Join-Path $repo '.tmp/opsxj-publish-measurements/OPSXJ-995'))) 'CI flag did not imply measurement or changed native output/exit code'
+    Assert-Measure (($streams -join '') -match 'OPSXJ_SUMMARY_UNAVAILABLE' -and ($streams -join '') -notmatch 'PASSWORD-SENTINEL') 'CI summary failure exposed a secret or did not warn'
+    $passed++
     [IO.File]::WriteAllText((Join-Path $repo '.gitignore'), "openspec/logs/`n")
     $streams = @(Invoke-OrchestratePublish -RepoRoot $repo -IssueKey OPSXJ-997 -Output json -MeasurePublish 3>&1)
     $result = @($streams | Where-Object { $_ -isnot [Management.Automation.WarningRecord] })

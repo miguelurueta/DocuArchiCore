@@ -10,6 +10,8 @@ La captura por prompt exige activación y trabajo manual del agente. El usuario 
 - Aislar errores del observador y conservar las salidas y decisiones originales, especialmente Output json.
 - Añadir pruebas de compatibilidad y documentación técnica propia por change, pendiente de asignación de SCRUM. No se crea Jira por inferencia.
 
+Ampliación solicitada el 2026-10-26: consolidar las sesiones por SCRUM y añadir `-MeasurePublishCi` (implica medición) para consultar en lectura el historial de CI, incluidos intentos anteriores y runs de commits previos de los PR. La garantía de cero consultas adicionales se conserva para `-MeasurePublish`; la opción CI declara número de consultas, cobertura parcial y límites. Documentación separada en `Docs/Architecture/Opsxj/Core/SCRUM-PENDIENTE-Consolidacion-Publish-CI/`, enlazada a la implementación previa. ERR-01..08 no aplica: no se construyen ni modifican APIs de producto ni su manejo de errores.
+
 ## Capabilities
 
 ### New Capabilities

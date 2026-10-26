@@ -6,6 +6,10 @@ if ($LASTEXITCODE -ne 0) {
     throw 'OPSXJ test failed: test-jira-batch.cjs'
 }
 
+Write-Output 'RUN test-publish-report.cjs'
+& node --test (Join-Path $PSScriptRoot 'test-publish-report.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'OPSXJ test failed: test-publish-report.cjs' }
+
 $tests = @(
     "test-opsxj-pr-composition-strategy.ps1",
     "test-opsxj-multirepo-dependency-flow.ps1",

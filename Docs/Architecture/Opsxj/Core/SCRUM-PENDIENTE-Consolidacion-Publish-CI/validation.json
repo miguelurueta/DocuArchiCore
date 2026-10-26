@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-26",
+  "scrum": null,
+  "scrumStatus": "pending_user_assignment",
+  "change": "opsxj-observabilidad-publish-opcional",
+  "requirements": {
+    "RQ-07": ["temporal union and unclassified gaps fixtures", "19 real SCRUM-472 sessions"],
+    "RQ-08": ["attempt deduplication, failed steps, queue, recovery, pagination and partial sources fixtures", "read-only GitHub collection"],
+    "RQ-03/RQ-05": ["12 wrapper compatibility scenarios", "publication regression including normal, Resume and AutoMerge"]
+  },
+  "checks": [
+    { "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-publish-report", "result": "PASS", "scenarios": 13 },
+    { "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-publish-measurement", "result": "PASS", "scenarios": 12 },
+    { "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-publish", "result": "PASS" },
+    { "command": "openspec.cmd validate opsxj-observabilidad-publish-opcional --strict", "result": "PASS" },
+    { "command": "git diff --check -- Tools/jira-open openspec/changes/opsxj-observabilidad-publish-opcional", "result": "PASS" }
+  ],
+  "verifiedSourceSha256": {
+    "Tools/jira-open/publish-report.cjs": "00EDCEE626A9784BE042841B025EDAAE886F96905507596A5B8588A077869E2D",
+    "Tools/jira-open/publish-measurement.ps1": "E36033861BF0FB6DAA4DA98217C230846212650716D1A6CBD6633BE04947BA21",
+    "Tools/jira-open/opsxj.ps1": "7B2ACD00D89E5D716D4F2CCB2CF33FC55DF3091D4C930BC5F3C1F25958817116"
+  },
+  "liveEvidence": {
+    "issue": "SCRUM-472",
+    "source": ".tmp/s472/publish/DocuArchiCore/.tmp/opsxj-publish-measurements/SCRUM-472/summary-1793013682554-7d001625-8e33-4d16-a71a-1c970572f631",
+    "command": "node Tools/jira-open/publish-report.cjs --repo-root D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s472/publish/DocuArchiCore --issue SCRUM-472 --collect-ci --max-seconds 240 --max-requests 500",
+    "json": "evidence/SCRUM-472-summary.json",
+    "markdown": "evidence/SCRUM-472-summary.md",
+    "sessionCount": 19,
+    "coverage": "complete_for_discovered_runs",
+    "remoteGetRequests": 93,
+    "collectionElapsedMs": 69163,
+    "collectionErrors": 0,
+    "failedAttemptsIntersectingWindow": 12,
+    "rerunAttemptsIntersectingWindow": 7,
+    "notes": [
+      "One historical failure from October 24 is retained but excluded from current-window counters.",
+      "The 45-second budget produced partial evidence; the independent command with a 240-second budget completed in about 69 seconds.",
+      "No publish, merge, CI rerun or visibility mutation was executed for live collection.",
+      "Queue and execution unions can overlap and must not be summed.",
+      "Step category is a sanitized failure location, not a proven root cause."
+    ]
+  },
+  "apiErrorReview": { "applicable": false, "reason": "No product API or error contract changes." },
+  "scope": "Local implementation and evidence only; no commit, push or deployment."
+}
