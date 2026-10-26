@@ -6,7 +6,7 @@
     "flowRunId":  "fcf54c63f4884c039e61dee998a7e177",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-24T16:51:16.2661222Z",
-    "updatedAtUtc":  "2026-10-26T02:21:10.1209918Z",
+    "updatedAtUtc":  "2026-10-26T02:22:28.1057507Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -55,16 +55,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/737",
                                  "number":  737,
-                                 "state":  "ci_pending"
+                                 "state":  "ci_failed"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "40258659686",
-                                         "conclusion":  "pending",
+                                         "runId":  "40258679872",
+                                         "conclusion":  "failed",
                                          "dependencySha":  "DocuArchi.Api=04c7b3191c0c6d53b46cc2d8a79260435c3c3ec8;MiApp.DTOs=e41d663dccf7e28607a63c7e39db9f5ae512f34c;MiApp.Models=f45953247ef5905b20c40281e0457ec1de31da0c;MiApp.Repository=19e3c028319385ff707ab390adae624fde6c3e7d;MiApp.Services=51eddad32e18784f2bbe11674f73340d2ab2690d",
-                                         "lastCheckedAtUtc":  "2026-10-26T02:21:10.1199394Z",
+                                         "lastCheckedAtUtc":  "2026-10-26T02:22:28.1006889Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for required GitHub checks to complete."
+                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -72,7 +72,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "status":  "ci_failed"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
