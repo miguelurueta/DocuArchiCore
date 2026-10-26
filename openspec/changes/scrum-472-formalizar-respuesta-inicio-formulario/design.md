@@ -1,51 +1,132 @@
 ## Context
 
-- Jira issue key: SCRUM-472
-- Jira summary: FORMALIZAR-RESPUESTA-INICIO-FORMULARIO
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-472
+SCRUM-472 / 06A prepara el formulario antes de 06 (confirmación). Ver `proposal.md`. El prompt vigente agrega aprobación previa sin operationId respecto al texto inicial de Jira; se conservan ambos antecedentes. La inspección es estática/local, no certifica BD de Production.
+
+`ServiceSolicitaEstructuraRespuesta` puede llamar `ActualizaIdTareaWfPorRadicadoAsync` cuando no encuentra respuesta por tarea. Su proyección no incluye todos los campos del modelo. Los repositorios de firmas autorizadas y tipos activos devuelven `[]` ante fallo; correo usa vacío para distintas ausencias de configuración. No se pueden componer directamente como preparación segura.
 
 ## Context Reference
 
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
-- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- `openspec/context/multi-repo-context.md`: HEAD y estado local por repo.
+- `openspec/context/OPSXJ_BACKEND_RULES.md`: interfaces junto a clases según patrón local, Controller -> Service -> Repository, AppResponses, try/catch en fronteras, DapperCrudEngine/QueryOptions y pruebas.
+- `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md` y `Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md`.
+- `Docs/Architecture/GestionRespuesta/Respuestas/Core/Implementacion/BackEnd/06A-BE-preparacion-formulario.md`, contrato 01 y guía del paquete.
+- Arquitectura, contraste de código, flujo legacy y progreso/aprobación bajo `Docs/Architecture/GestionRespuesta/Respuestas/Core/Exploracion/`.
+- Inventario y matriz propios: `Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/`.
 
-## Problem Statement
+Dependencias: DTOs/modelos -> Repository -> Services -> API -> integración Core. Contrato indispensable: preparación 01 / SCRUM-473. Sin dependencia de ejecutores 02–05, de confirmación 06 ni EMAIL-SERVICE. Consumidor posterior: 11A React.
 
-06A — Preparación inicial del formulario de respuesta ROL ESPERADO Arquitecto y desarrollador senior Core/.NET 10, Dapper, Workflow y gestión documental. Implementar en repos hermanos; este repositorio coordinador contiene documentación y tooling. CONTEXTO Y FUENTES OBLIGATORIAS Leer antes de editar: Decisiones y flujo vigente . Contraste de código, BD y prompts . Flujo legacy . Guía de implementación . Revalidar el checkout y AGENTS de cada repo. Las observaciones Development/E2E no certifican producción. No copiar estados legacy sin revisar lectores y escritores; no asumir que un ticket finalizado acredita integración. Consultas BD inicialmente de solo lectura; migraciones versionadas y aplicadas únicamente en entorno autorizado. No exponer credenciales ni datos personales. Raíz backend: D:/imagenesda/GestorDocumental/DocuArchiCore/. Repos: DocuArchi.Api, MiApp.DTOs, MiApp.Models, MiApp.Services, MiApp.Repository y abstracciones existentes. Frontend consumidor: D:/imagenesda/React/DocuArchiCore.react. Registrar commits y archivos efectivamente inspeccionados. OBJETIVO Implementar una consulta autorizada y sin efectos de negocio para cargar el formulario antes de implementar confirmación/formalización. El alcance incluye contrato HTTP, controller, servicio de preparación, lecturas de repositorio, DI, pruebas y documentación. No generar documentos, firmar, crear expediente, enviar correo, iniciar operación durable ni modificar Workflow al consultar. DEPENDENCIAS Y ALCANCE Solo contrato de preparación 01 y servicios de consulta existentes verificados. No depende de 02–05 ni de 06 (confirmación). Entregar su contrato a 11A React preparación . Mantener 06 como corte posterior, sin endpoint de confirmación ficticio. IMPLEMENTACION REQUERIDA Inventariar rutas/consumidores y acordar en 01 la ruta real de preparación por respuesta/tarea. Resolver empresa, actor y permisos por claims y comprobar pertenencia de respuesta/radicado/tarea antes de exponer datos. Controller -> servicio -> repositorio; reutilizar servicios de consulta, no encadenar controllers o llamadas HTTP internas. Resolver por servidor plantilla, destinatario externo y solicitud de aprobación cuando exista. Inspeccionar SolicitaEstructuraRespuestaIdTareaRepository y su proyección: propiedades del modelo no acreditan campos HTTP. No fabricar identificadores ni usar los suministrados por React como autoridad. La consulta de estructura existente puede actualizar la asociación de tarea en su fallback: no reutilizar ese camino con efectos en esta preparación; extraer/reutilizar la lectura pura y devolver ausencia/conflicto explícito cuando corresponda. Entregar contexto real de respuesta, radicado, destinatario y vencimiento; correo principal registrado, firmantes autorizados con ID/nombre/cargo, selección inicial justificada, tipos de respuesta activos y reglas de las tres casillas. No incluir listado ni cantidad de adjuntos: ya se gestionan en otra sección. Tampoco condicionar esta carga a expediente o PDF definitivo existente. Reutilizar consultas de correo del remitente, firmas autorizadas, firmas por aprobación y usuario principal. La consulta de correo exige plantilla y destinatario externo; distinguir ausencia de correo/configuración de fallo técnico, inspeccionando si el servicio existente pierde esa distinción. La consulta orquestada de firmas exige aprobación positiva: resolver el caso sin aprobación con servicios existentes, sin enviar 0. Revisar último firmante del formato como candidato solo si sigue autorizado; sin selección inequívoca solicitar elección, y sin candidatos informar bloqueo. El certificado default no selecciona al firmante. Para envío electrónico, firma digital del PDF y centro de envío, devolver valor inicial, aplicabilidad, obligatoriedad, posibilidad de edición y razón funcional. Preparar matriz fuente/campo/valor -> regla y pruebas antes de codificar. Seguir la fuente real de estado_tipo_respuesta en Generar_interface_confirmar_respuesta y su equivalente moderno; no adivinar la equivalencia de valores. Si falta una configuración indispensable, documentar el caso y devolver bloqueo controlado, nunca defaults permisivos. Reutilizar un único resolvedor de política que 06 volverá a consultar, sin depender del ejecutor 05. Firma: util_firma_digital_protocolo_respuesta=1 obliga; 0/NULL no exige; otros valores son configuración inválida. No interpretar no requerida como autorización automática para firma opcional: identificar evidencia de permiso/configuración vigente y fijar su matriz; no inventar una configuración nueva sin decisión explícita. util_envio_correo_certificado determina modalidad del correo, no firma del PDF ni activación del canal. La disponibilidad operativa de EMAIL-SERVICE se distingue de las obligaciones del trámite. Correo principal solo lectura en este formulario. Corregirlo o completarlo corresponde a la gestión autorizada del tercero/solicitante o radicación; no crear permiso ni auditoría de corrección para la notificación. Si falta o es inválido, informar la condición y bloquear la futura confirmación electrónica, permitiendo visualizar el formulario. Mostrar destino de navegación solo si existe y está autorizado; no inventar pantalla/API para corregir. Copias separadas no sustituyen principal. Recargar después de una corrección autorizada externa. Definir versión/referencia verificable de los datos y política usados, reutilizando mecanismos existentes. No requerir la persistencia de operaciones de 02 para leer. La confirmación futura revalidará por servidor y rechazará cambios relevantes; no confiar en un snapshot enviado por el cliente. Mantener claro que la primera entrega no dispone de confirmación habilitada. ESCENARIOS ESPECIFICOS DE ACEPTACION Probar respuesta HTTP serializada con datos reales, aislamiento por objeto/empresa/área, contexto inconsistente, correo ausente/inválido y fallo de consulta, firmantes con y sin aprobación, candidato previo revocado, catálogo vacío y selección ambigua. Cubrir cada fila de la matriz de casillas, política inválida/desconocida y fallo de configuración sin degradación permisiva. Verificar consulta sin escrituras de negocio, sin fallback que modifique tarea, sin firma/expediente/envío ni listado de adjuntos. No permitir corrección local del principal. Probar relectura tras modificación autorizada externa y referencia/versionado compatible con 06. Tests focales de DI, repositorio, servicio y HTTP; no exigir integración con ejecutores 02–05 para aceptar este corte. ESTRUCTURA AFECTADA Y RUTA ESPERADA Patrón canónico: DocuArchi.Api/Controllers/<Dominio>/<Componente>/, MiApp.DTOs/DTOs/<Dominio>/<Componente>/, MiApp.Models/Models/<Dominio>/<Componente>/, MiApp.Services/Service/<Dominio>/<Componente>/ y MiApp.Repository/Repositorio/<Dominio>/<Componente>/. Para este paquete resolver Dominio=GestionCorrespondencia y Componente=GestionRespuesta, con subcarpetas Core y la capacidad concreta. Son ubicaciones propuestas para piezas nuevas; ubicar y reutilizar las existentes antes de crear duplicados. No crear una capa si el corte no la necesita. Revisar Service/GestorDocumental/Editor/ServiceFullSaveEditorDocument.cs, Service/GestorDocumental/Expedientes/CrearExpedienteUseCase.cs, Service/GestorDocumental/AlmacenamientoDocumental/, Service/Workflow/Terminar/ y Repositorio/Workflow/Terminar/. El ejecutor de firma no es el endpoint GET de consulta. DI mediante DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs; reutilizar GestionCorrespondenciaRespuestaServiceCollectionExtensions cuando corresponda. Program.cs únicamente invoca builder.Services.Add<Modulo>(builder.Configuration), sustituyendo Modulo por la extensión real. Revisar lifetimes, scopes de worker y configuración; no crear nombres literales con placeholders. FLUJO OFICIAL Y RESTRICCIONES CRITICAS Cliente -> Controller -> Service/use case -> Repository -> persistencia -> AppResponses<T>. Controller delgado con [ApiController], [Authorize] y validación de contrato: no SQL, no acceso directo a repositories; delegar a service/use case. Reutilizar [Authorize]/políticas reales y claims; autorización por objeto/empresa/área en backend. Repository con DapperCrudEngine + QueryOptions y transacciones compartidas existentes. Prohibido SQL concatenado; no introducir Entity Framework. Parametrizar valores y resolver tablas dinámicas solo por catálogo confiable. No mantener transacción durante llamadas externas. Swagger/OpenAPI documenta request/response, códigos HTTP, errores, autorización, idempotencia y ejemplos sanitizados. Definir rutas finales tras inventario de colisiones y consumidores; no afirmar que una ruta propuesta existe. Los contratos se acuerdan en 01 y se implementan en el corte dueño; no exponer endpoints ficticios que devuelvan éxito. Reutilizar núcleo de terminación y almacenamiento; no escribir directamente estados Workflow desde otro módulo. Preservar versión y aprobación del documento. No reabrir por constancias o devoluciones. No actualizar datos maestros por corregir el destino de un envío. EMAIL-SERVICE queda diferido por instrucción del usuario. No modificar sus prompts/tickets ni configurar el proveedor. Conservar intenciones pendientes y contratos de integración, sin fingir envío, entrega o certificación. APLICABILIDAD / CONTRATO DE ERRORES Tipo: API nueva en capacidades nuevas; API existente cuando se amplía un contrato o su manejo de errores. Aplican ERR-01 a ERR-08 . Para cortes internos y verificación, comprobar la propagación hasta la frontera HTTP consumidora; no crear una API solo para cumplir esta sección. Declarar scope y razón por operación en architecture-review.json.apiErrorReview. ERR-01/02: Separar errors[].Code estable y errors[].UserMessage funcional, conservar message y meta.RequestId. Publicar diagnóstico sanitizado en respuesta HTTP: meta.Metadata.Stage, Operation, TechnicalCode y TechnicalDetail disponibles. No inventar causa desconocida. ERR-03: Preservar causa y cadena entre repositorio, servicio y frontera HTTP, incluso resultado fallido Success=false. Distinguir causa principal y fallos secundarios de rollback/compensación. ERR-04: Sanitizacion antes de truncar. No exponer ex.Message crudo, ex.ToString(), SQL, secretos, rutas absolutas, stack traces ni datos personales/documentales. Preferir descripciones controladas cuando la limpieza del proveedor no esté garantizada. ERR-05: Correlacionar respuesta y logs por requestId. Registrar stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando resuelto y pertinente. No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible. ERR-06: Diagnóstico seguro disponible en Production, visible en Network, sin depender de stdout ni Development. Console requiere implementación frontend y no se promete automáticamente. ERR-07: Inspeccionar consumidores, serializadores y resolución de HTTP status; conservar significado de message, códigos y estados existentes. Exigir evidencia y pruebas de compatibilidad. Si ya hay diagnóstico equivalente, documentar contrato alternativo y equivalencia, sin migración general de APIs. ERR-08: Ejecutar pruebas de contrato, sanitización, propagación de causa, compatibilidad y correlación observable. Inspeccionar código, no solo declaraciones textuales. Reutilizar ErrorCatalog, ErrorDescriptor y ErrorResponseFactory existentes; crear extensiones focales solo si falta cobertura. Registrar evidencia por requisito en architecture-review.json.apiErrorReview con scope/razón, rutas y hashes SHA256 de código, pruebas y resultados, comandos ejecutados, configuración Production y commits revisados. Incluir la norma y estas obligaciones en cada traspaso a repos hermanos: el AGENTS del coordinador no se hereda. No declarar cumplimiento por PASS textual, compilación o presencia de campos. PRUEBAS OBLIGATORIAS Inventariar primero pruebas existentes en Tools/e2e-agent/ (e2e:inventory o exploración E2E documentada). Reutilizarlas antes de crear nuevas. Ejecutar build y pruebas unit/focal pertinentes, contract HTTP serializado, DI y repository/transacción; E2E en entorno autorizado para el recorrido del corte. Documentar comandos reales y resultados; no inventar evidencia ni activar CI/workflow solo por editar documentación. Cubrir causa conocida/desconocida, resultado fallido sin excepción, fallo secundario, sanitización antes de truncado, correlación y Production. Incluir regresión del consumidor existente, aislamiento de empresa/área, concurrencia e idempotencia. Las pruebas específicas de este prompt son obligatorias además de esta base. DOCUMENTACION TECNICA Ubicar documentación existente y actualizarla cuando se modifique una capacidad; enlazarla desde el paquete, sin duplicar contratos obsoletos. Para capacidad nueva usar patrón Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/ sustituyendo el ticket por el real cuando exista. Mientras no haya ticket, documentar bajo Docs/Architecture/GestionRespuesta/Respuestas/Core/Implementacion/Documentacion/ con subcarpeta del número de prompt; no inventar SCRUM. Entregar 01-Resumen.md, 02-Cambios-Tecnicos.md, 02-Modelo-De-Requerimientos.md, 03-Funciones.md, 04-Contratos.md, 05-Contratos-Api.md, 05-Pruebas.md, 06-Documento-Tecnico-Frontend.md, 06-Observabilidad.md y 09-Riesgos-Y-Compatibilidad.md. Diagramas/01-Casos-De-Uso.md, Diagramas/02-Secuencia.md, Diagramas/03-Estados.md y Diagramas/04-Clases.md con Mermaid. Documentar funciones, parámetros, retorno, errores, permisos, transacción, dependencias y recuperación. Para worker incluir configuración, activación, reintento y operación; para persistencia incluir migración y reversión sin pérdida de evidencia. Los nombres son entregables requeridos durante implementación, no archivos runtime ya existentes. CRITERIOS DE ACEPTACION Todos los escenarios específicos y las dependencias del corte tienen evidencia; no hay éxito simulado ni cambio implícito de reglas aprobadas. Contratos/consumidores compatibles o migración explícita aprobada, sin degradar seguridad. No pendientes críticos ocultos bajo una compilación exitosa. Si falta un contrato externo indispensable, documentar bloqueo preciso y completar trabajo independiente sin inventarlo. ENTREGABLE FINAL Archivos modificados por repo, commits inspeccionados, decisiones de compatibilidad, pruebas y resultados, documentación actualizada, revisión ERR-01..08 con evidencia y limitaciones reales. No publicar, desplegar ni modificar Jira por la sola ejecución de este prompt.
+## Goals / Non-Goals
 
-## Approach
+**Goals:** consulta repetible sin escrituras, contexto autorizado, distinción ausencia/conflicto/fallo, aprobación visible, reglas justificadas y referencia verificable.
 
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Al construir APIs, implementar y probar ERR-01..08 de Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md; incluir estas obligaciones en traspasos a repos hermanos.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-472-formalizar-respuesta-inicio-formulario.
+**Non-Goals:** confirmar/formalizar, mutar Workflow/maestros, adjuntos en payload, corregir correo localmente, PDF, firma, expediente, operación durable, proveedor de correo, cambios React o migración general de errores.
+
+## Decisions
+
+### Contrato implementado y evidencia de fuentes
+
+La ruta aditiva ya implementada es `GET /api/gestion-correspondencia/respuestas/{idRespuestaRadicado}/preparacion?idTareaWf=...`. Nombres/tipos/nulabilidad/casing y estados HTTP definitivos de este corte están en `Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/05-Contratos-Api.md`. No cambia el serializador global; los DTO nuevos usan JsonPropertyName explícito. Los párrafos de propuesta inicial siguientes conservan el razonamiento de diseño y se concretan en ese contrato.
+
+Lecturas SELECT a INFORMATION_SCHEMA y configuración de Development verificaron los campos reales y valores de canal 0/1 y firma/correo nullable; evidencia sanitizada en `Evidencias/04-Esquema-Solo-Lectura-Development.json`. No se encontró vínculo decisión-documento/versión ni fuente confirmada del requisito obligatorio de aprobación. La consulta informa requerida null y evidencia no verificada, o pendiente según solicitudes, y bloquea; no inventa aprobación ni un campo nuevo. Esta limitación se mantiene para 06 y es visible desde preparación.
+
+Referencia implementada: v1:SHA256 de contexto/política/solicitudes/correo/firmantes/tipos y huellas del contenido persistido del editor RAD_GESTION_RESPUESTA. Cambios de HTML afectan la referencia incluso si la fecha no cambia. No persiste operación, no devuelve contenido ni promete snapshot transaccional.
+
+### D-01 — Contrato aditivo acordado con 01
+
+La sección «CONTRATO DE PREPARACION DEL FORMULARIO» de `Docs/Architecture/GestionRespuesta/Respuestas/Core/Implementacion/BackEnd/01-BE-contratos-estados-permisos.md` está disponible en el repositorio, versionada en `b7dd8e81`. Proporciona los requisitos semánticos para concretar ruta/casing/DTO/OpenAPI tras inventariar código y consumidores. No se exige al usuario otra versión ni la implementación completa de SCRUM-473. Candidata sin colisión observada: `GET /api/gestion-correspondencia/respuestas/{idRespuestaRadicado}/preparacion?idTareaWf=...`. Es diseño, no endpoint existente. Los IDs son referencias a comprobar, nunca autoridad. No aceptar empresa/alias/actor/plantilla/destinatario autoritativos del cliente.
+
+Payload lógico: contexto, principal/condición del correo, aprobación, candidatos/selección de firmante, tipos activos, tres políticas y referencia de concurrencia. Representación, códigos/HTTP status y versionado deben acordarse con 01 antes del DTO. No ampliar la respuesta legacy como atajo.
+
+### D-02 — Autorización anterior a divulgación
+
+Controller delgado con `[ApiController]`, `[Authorize]`, validación de claims existentes `defaulalias`/`usuarioid`. Servicio verifica pertenencia respuesta-radicado-tarea, empresa, área y permisos desde fuentes confiables antes de cargar correo/firmantes. ID conocido o propietario en un resumen no sustituyen autorización por objeto. No inventar permiso, suplantar propietario ni usar React como autoridad.
+
+### D-03 — Lecturas puras y resultados distinguibles
+
+Reutilizar lectura primaria de estructura, no el servicio que sincroniza tarea. Ausencia/conflicto se devuelve explícitamente, sin reparar asociación desde GET. Resultados tipados de consulta separan datos/ausencia/fallo y conservan causa segura. Preferir adaptador/sobrecarga focal compartiendo consulta y preservando las firmas existentes.
+
+Correo diferencia valor ausente, configuración insuficiente y fallo técnico. Firmas/tipos no convierten fallo de Dapper en lista vacía. Nuevas lecturas con DapperCrudEngine + QueryOptions, valores parametrizados y nombres dinámicos solo de catálogo confiable. No copiar SQL concatenado legacy.
+
+### D-04 — Aprobación independiente de operación
+
+Consultar solicitudes vigentes de la respuesta, no solo resumen ni propietario. Fecha de decisión no prueba aprobación: la anulación legacy también la escribe. Distinguir no requerida, requerida sin solicitar, pendiente, desfavorable/anulada, aprobada vigente y evidencia desconocida/desactualizada. No inventar códigos legacy ni mayoría/unanimidad.
+
+Toda solicitud vigente pendiente bloquea aunque solicitarla fuera opcional. Política obligatoria exige decisión positiva y vínculo documento/versión vigente; evidencia insuficiente bloquea. Mostrar formulario y motivos sin operationId. Mostrar estado no concede firmantes. `HasPendingApprovalAsync` no acredita decisión positiva ni vigencia documental.
+
+### D-05 — Resolvedor de política único sin efectos
+
+Por casilla devolver valor inicial, aplicabilidad, obligatoriedad, edición y razón. Ver matriz del ticket. Fuente legacy: `Retorna_estado_envio_respuesta` -> `tipo_doc_entrante.resp_correo_fisico_electronico`, distinto del catálogo `ra_tipo_respuesta`.
+
+Legacy 0 obliga centro y permite correo; la otra rama obliga correo y permite centro. Verificar dominio completo/equivalencia moderna antes de codificar: no transformar cualquier valor distinto de 0 en electrónico. Firma 1 obliga; 0/NULL no exige; otros valores invalidan configuración. El modelo actual no nullable no prueba NULL; no fabricar 0. Ausencia de exigencia no autoriza firma opcional. Correo certificado determina modalidad, no firma del PDF ni activación del canal. EMAIL-SERVICE diferido se informa separado de obligaciones.
+
+### D-06 — Firmante y principal resueltos por servidor
+
+Resolver plantilla/destinatario antes del correo. Principal de solo lectura: ausente/inválido permite visualizar, bloquea elegibilidad electrónica futura y se corrige fuera del formulario mediante gestión autorizada existente, seguida de recarga. No inventar pantalla/permiso; copias no sustituyen principal.
+
+Sin aprobación no pasar 0 al orquestador de firmas, que exige ID positivo: componer consultas de principal y firmas autorizadas respetando actor/alcance. Con aprobación positiva vigente, incluir candidatos realmente permitidos por la solicitud y autorización actual. Conservar ID/nombre/cargo estructurados; no separarlos desde un dropdown concatenado. Candidato previo solo si sigue autorizado; ambigüedad exige elección y cero candidatos bloquea. Certificado default no selecciona firmante.
+
+### D-07 — Referencia verificable sin operación persistida
+
+Reutilizar identidad/versión documental y referencia verificable de política/aprobación. Mecanismo exacto pertenece a 01; no afirmar rowversion existente ni confiar en snapshot cliente. Futuro 06 relee servidor y rechaza cambios relevantes. Confirmación permanece deshabilitada incluso con requisitos satisfechos.
+
+### D-08 — Errores y compatibilidad
+
+Alcance previsto `new_api`; adaptaciones explícitas de errores existentes requieren además evidencia de compatibilidad, sin migración general. ERR-01..08: Code estable/UserMessage funcional/message conservado, requestId, Stage/Operation/TechnicalCode/TechnicalDetail disponibles; preservar causa también en resultado fallido. Sanitizar antes de truncar: sin excepciones crudas, SQL, rutas, secretos o datos documentales. Logs correlacionados con stage/operation/errorCode/metaStatus/durationMs y usuario pertinente, sin payload sensible.
+
+Reutilizar patrón ErrorCatalog/ErrorDescriptor/ErrorResponseFactory existente. Inspeccionar serialización y resolución HTTP reales. Diagnóstico seguro también en Production, observable en Network. Revisión final en `architecture-review.json.apiErrorReview`: ocho requisitos, hashes de código/pruebas/resultados ejecutados y commits por repo. Esta planificación no aprueba runtime ni se acredita por build/prompt-review.
+
+### D-09 — Rutas y DI modular
+
+Áreas previstas para piezas nuevas, sujetas a contrato/inventario:
+
+| Repo | Área |
+|---|---|
+| DocuArchi.Api | `Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/` |
+| MiApp.DTOs | `DTOs/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/` |
+| MiApp.Models | `Models/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/`, solo proyecciones faltantes con esquema verificado |
+| MiApp.Repository | `Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/` y adaptaciones focales de lecturas existentes |
+| MiApp.Services | `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/` |
+| DocuArchiCore | pruebas, OpenSpec y documentación propia de SCRUM-472 |
+
+DI scoped en `GestionCorrespondenciaRespuestaServiceCollectionExtensions`. El prompt específico prevalece sobre la regla genérica antigua de registros directamente en Program.cs. No crear capas sin necesidad. Traspasos enlazan AGENTS del coordinador y ERR-01..08; no se heredan a satélites.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: DocuArchiCore https://github.com/miguelurueta/DocuArchiCore/pull/737
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | implementation | repo_build | none | contrato 01 acordado, serialización y compatibilidad |
+| 2 | MiApp.Models | implementation | repo_build | none | solo proyecciones necesarias con esquema; omitir si no hay diff |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.DTOs, MiApp.Models | lectura pura, aislamiento y causa |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Repository, MiApp.DTOs | matriz, aprobación y selección |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.Services | HTTP serializado, DI y Production |
+| 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | pruebas focales, ERR-01..08 y reconstrucción del conjunto final |
+
+Los cinco satélites tienen diff funcional real y se declararon `implementation_required` en sync/estado antes de primera publicación, corrigiendo la clasificación inicial de preparación. No se agregó capacidad ni repo al alcance original; el plan inicial se conserva en evidencia. Models aporta proyecciones y se incluye en el gate final. Esta tabla no autoriza merge automático. El baseline inicial no acredita la API; la evidencia posterior de implementación se registra separadamente.
+
+## Risks / Trade-offs
+
+- Requisitos semánticos 01 disponibles, todavía sin representación pública final -> concretar DTO/OpenAPI dentro del refinamiento de preparación y comprobar compatibilidad; no es un bloqueo que requiera otro archivo del usuario.
+- Valores de canal/aprobación incompletos -> verificar catálogo/escritores/esquema en entorno autorizado, sin defaults permisivos.
+- Consultas que pierden causa -> adaptación focal y regresión de consumidores existentes.
+- Lecturas concurrentes -> referencia verificable y futura revalidación; no prometer snapshot transaccional inexistente.
+- Cambio local `DocuArchi.Api.csproj.user` -> conservar fuera del ticket. Satélites inspeccionados están en `main`; preparar ramas antes de editar.
+
+## Migration Plan
+
+Cerrar contrato 01 y matriz; preparar ramas; implementar aditivamente; probar consumidores y contrato nuevo; revisar ERR-01..08 con evidencia; reconstruir conjunto final; publicar solo con gates satisfechos y `-MeasurePublish`. No autoriza escritura/migración de BD. Reversión: retirar consumo nuevo y revertir cambios aditivos en orden inverso, conservando evidencia histórica.
+
+## Estado de fuentes y verificaciones pendientes
+
+**B-01 cerrado:** la fuente de preparación 01 está en el repo, incluida su sección contractual explícita. La solicitud previa al usuario de ruta/commit/PR adicional era innecesaria. Continúa el refinamiento técnico contra esa fuente y el código inspeccionado; no registrar aprobación de implementación antes de completarlo. Su revisión textual no acredita runtime.
+
+**B-02 diagnosticado para este corte:** canal 0/1 y campos nullable verificados en Development; firma opcional sin autorización acreditada no se habilita. La falta de fuente obligatoria/vínculo documental de aprobación se representa explícitamente con bloqueo y requerida null. No está resuelta para la futura confirmación 06 ni se presenta como aprobación positiva. La consulta de preparación puede entregarse con esta condición visible y confirmación deshabilitada.

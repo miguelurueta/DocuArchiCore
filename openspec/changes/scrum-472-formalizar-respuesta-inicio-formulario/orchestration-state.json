@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-472",
     "changeName":  "scrum-472-formalizar-respuesta-inicio-formulario",
@@ -6,24 +6,24 @@
     "flowRunId":  "fcf54c63f4884c039e61dee998a7e177",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-24T16:51:16.2661222Z",
-    "updatedAtUtc":  "2026-10-24T16:51:16.2661222Z",
+    "updatedAtUtc":  "2026-10-24T22:16:29.1960192Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación",
                       "dependsOn":  [
-
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-472-formalizar-respuesta-inicio-formulario",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -43,18 +43,22 @@
                       "name":  "DocuArchiCore",
                       "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
                                     ],
                       "branch":  "scrum-472-formalizar-respuesta-inicio-formulario",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/737",
+                                 "number":  737,
+                                 "state":  "open"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "full_reconstruct",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -135,8 +139,8 @@
                   {
                       "name":  "MiApp.DTOs",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación",
                       "dependsOn":  [
 
                                     ],
@@ -144,10 +148,10 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -166,19 +170,21 @@
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación",
                       "dependsOn":  [
-
+                                        "MiApp.Repository",
+                                        "MiApp.DTOs",
+                                        "MiApp.Models"
                                     ],
                       "branch":  "scrum-472-formalizar-respuesta-inicio-formulario",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -197,19 +203,20 @@
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación",
                       "dependsOn":  [
-
+                                        "MiApp.DTOs",
+                                        "MiApp.Models"
                                     ],
                       "branch":  "scrum-472-formalizar-respuesta-inicio-formulario",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -228,8 +235,8 @@
                   {
                       "name":  "MiApp.Models",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación",
                       "dependsOn":  [
 
                                     ],
@@ -237,10 +244,10 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",

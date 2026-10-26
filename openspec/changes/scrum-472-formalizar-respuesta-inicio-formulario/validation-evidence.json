@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-10-24T19:57:18Z",
+    "updatedAtUtc":  "2026-10-24T19:57:18Z",
+    "issueKey":  "SCRUM-472",
+    "changeName":  "scrum-472-formalizar-respuesta-inicio-formulario",
+    "commitSha":  "0369b0f8f2b6d93652cb17bd97b58331db168e0a",
+    "source":  "manual",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-10-24T19:57:09Z",
+                       "commitSha":  "0369b0f8f2b6d93652cb17bd97b58331db168e0a"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "manual",
+                       "generatedAtUtc":  "2026-10-24T19:57:18Z",
+                       "commitSha":  "0369b0f8f2b6d93652cb17bd97b58331db168e0a"
+                   }
+               ]
+}

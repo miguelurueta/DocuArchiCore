@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-472`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | preparación backend requerida por alcance original; diff funcional ya verificado | prepared | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | diseño, especificación, pruebas y documentación SCRUM-472 | prepared | https://github.com/miguelurueta/DocuArchiCore/pull/737 | pending | in_progress |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | preparación backend requerida por alcance original; diff funcional ya verificado | prepared | n/a | pending | todo |
+| MiApp.Services | yes | implementation_required | preparación backend requerida por alcance original; diff funcional ya verificado | prepared | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | preparación backend requerida por alcance original; diff funcional ya verificado | prepared | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | preparación backend requerida por alcance original; diff funcional ya verificado | prepared | n/a | pending | todo |
 
 ## Operating Rule
 
@@ -38,6 +38,10 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 - `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
 
 ## Dependency Resolution
+
+Fuente contractual disponible: sección de preparación de `Docs/Architecture/GestionRespuesta/Respuestas/Core/Implementacion/BackEnd/01-BE-contratos-estados-permisos.md` (commit `b7dd8e81`). Permite continuar el refinamiento DTO/OpenAPI; no requiere un archivo adicional del usuario ni completar todo SCRUM-473. No equivale a dependencia Git integrada ni a evidencia runtime. Ver B-01 cerrado y B-02 en design.md.
+
+El plan de PRs de design.md expresa impacto previsto. Los cinco satélites tienen diff funcional real y ahora se clasifican implementation_required en sync y estado persistido antes de primera publicación; no se agregaron repos ni capacidades. El plan inicial se conserva en Evidencias/05-Plan-Orquestacion-Inicial.json. No mezclar el cambio local DocuArchi.Api.csproj.user. React/EMAIL-SERVICE quedan fuera de esta implementación.
 
 Schema version: 1.0
 Source: opsxj:orchestrate:new
