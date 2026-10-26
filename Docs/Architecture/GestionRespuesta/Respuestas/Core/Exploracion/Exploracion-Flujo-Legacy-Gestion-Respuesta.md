@@ -60,7 +60,7 @@ Esto demuestra que ese GET puede tener efectos de escritura en el código inspec
 
 ### Precisión adicional del legado
 
-`DocuachiNet/DocuArchiNet/Global.asax.vb:592` inicializa `Session("GA_TIPO_MODULO_RESPUESTA")=1`. Esto confirma el valor inicial en el código revisado; no reemplaza una comprobación de la sesión y versión desplegada.
+`DocuachiNet/DocuArchiNet/Global.asax.vb:592` inicializa `SessionE"GA_TIPO_MODULO_RESPUESTA")=1`. Esto confirma el valor inicial en el código revisado; no reemplaza una comprobación de la sesión y versión desplegada.
 
 ### Pendientes después de esta comprobación
 
@@ -263,7 +263,7 @@ inmutable por operación. Dos pestañas pueden compartir selección.
             |
             v
 [Class_ra_respuesta_radicado
- .Retorna_id_respuesta_radicado(radicado, usuario)]
+ .Retorna_id_respuesta_radicadoEradicado, usuario)]
             |
             v
 [Actualiza_ruta_workflow_respuesta_radicado]
@@ -432,12 +432,12 @@ FOR UPDATE no permite certificar por sí solo toda la garantía.
        |    +--> Verifica_auntentificacion_doc_respuesta_web_radicado.
        |    +--> Busca texto "Código interno <id_respuesta>".
        |    +--> Exige RADICADO_RESPUESTA existente.
-       |    +--> Guardar_Documento_Respuesta(..., tipo = 1).
+       |    +--> Guardar_Documento_RespuestaE..., tipo = 1).
        +-- Documento libre
             v
        [upload_subir_respuesta_radicado]
             +--> Si falta radicado saliente, lo genera.
-            +--> Guardar_Documento_Respuesta(..., tipo = 2).
+            +--> Guardar_Documento_RespuestaE..., tipo = 2).
 
 Entrada alternativa:
 [AjaxFileUpload_sube_plantilla_respuesta_UploadComplete]
@@ -720,7 +720,7 @@ concurrencia antes de migrar. No copiarla automáticamente.
             +--> INSERT ra_ra_registro_firma_documento.
             |
             v
-[Actualiza_estado_tramite_tarea_workflow("Tramitado")]
+[Actualiza_estado_tramite_tarea_workflowE"Tramitado")]
             | Usa otra conexión: Dbase_Conction_Mysql.
             | No recibe la transacción RA.
             v
@@ -792,7 +792,7 @@ HALLAZGOS:
 [Devuelve ruta del archivo definitivo]
 
 HALLAZGO CRÍTICO:
-Las ramas con/sin opción digital ejecutan document.Save(file_salida).
+Las ramas con/sin opción digital ejecutan document.SaveEfile_salida).
 No se observa uso criptográfico del certificado y su clave.
 - Imagen de firma: comprobada.
 - Conversión/guardado PDF: comprobados.
@@ -963,7 +963,7 @@ React debe separar estados; "encolado" no equivale a "entregado".
 
 DEFECTO CONCRETO:
 El UPDATE de esta sobrecarga asigna a ID_TAREA_WF
-Session("Id_Usuario_Workflow"), no ID_TAREA_SELECCIONDA.
+SessionE"Id_Usuario_Workflow"), no ID_TAREA_SELECCIONDA.
 No trasladar ese mapeo al backend nuevo.
 
 
@@ -1040,7 +1040,7 @@ distintos. No constituyen una transacción global.
 [Resultados separados de registro, correo y terminación]
 
 DEFECTO CONCRETO:
-También escribe ID_TAREA_WF = Session("Id_Usuario_Workflow").
+También escribe ID_TAREA_WF = SessionE"Id_Usuario_Workflow").
 Registro local o intento de correo no demuestran traslado entregado.
 
 
@@ -1077,6 +1077,8 @@ Button_autoriza_confirma_reasigna_Click.
 No confundirlos con la entrada ASMX sin esa interacción.
 
 REVERSAR
+
+Actualización aprobada 2026-10-24: el diagrama siguiente conserva evidencia del legado; la migración debe aplicar [reversión controlada]EExploracion-Reversion-Controlada-Respuesta.md). Conservar radicado, fechas históricas, documentos e incorporaciones. Tarea finalizada o envío ejecutado/incierto bloquean; actualizar «Por tramitar» no acredita reapertura de Workflow. Implementación en BE-14 y FE-15.
 
 [Service_Reversa_gestion_tramite_usuario_autorizado]
             |
@@ -1498,10 +1500,10 @@ El diagrama identifica recorridos y hallazgos, pero todavía no constituye un in
 
 Este archivo es una exploración, no un prompt de implementación ni un contrato nuevo de API. Debe contrastarse con los servicios, repositorios, contratos y consumidores modernos antes de definir cambios. La propuesta del bloque 24 no afirma que todas esas capacidades estén implementadas.
 
-Si se derivan prompts de APIs nuevas o cambios explícitos de contrato/manejo de errores, aplicar [ERR-01 a ERR-08](../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md): declarar aplicabilidad, inspeccionar consumidores y pérdida de causa, exigir evidencia de compatibilidad y pruebas HTTP serializadas, propagación, sanitización, correlación y Production. Un PASS de prompt-review no acredita cumplimiento runtime. Los traspasos a repos hermanos deben incluir la norma y las rutas de evidencia.
+Si se derivan prompts de APIs nuevas o cambios explícitos de contrato/manejo de errores, aplicar [ERR-01 a ERR-08]E../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md): declarar aplicabilidad, inspeccionar consumidores y pérdida de causa, exigir evidencia de compatibilidad y pruebas HTTP serializadas, propagación, sanitización, correlación y Production. Un PASS de prompt-review no acredita cumplimiento runtime. Los traspasos a repos hermanos deben incluir la norma y las rutas de evidencia.
 ## Cierre final de Gestión contrastado con el legado — aprobación 2026-10-24
 
-El recorrido de referencia es Service_finalizar_tramite -> Classgestionrespuesta.Finalizar_tramite -> Solicita_actividad_workflow_final -> validación de respuesta y aprobaciones -> Terminar_Tarea_Workflow_Bacth. No es Auto_terminar_flujo_documental (envío a Gestión).
+El recorrido de referencia es Service_finalizar_tramite -> Classgestionrespuesta.Finalizar_tramite -> Solicita_actividad_workflow_final -> validación de respuesta y aprobaciones -> Terminar_Tarea_Workflow_Bacth. No es Auto_terminar_flujo_documental Eenvío a Gestión).
 
 | Evidencia en D:/imagenesda/DocuachiNet/DocuArchiNet | Comportamiento observado |
 |---|---|
@@ -1509,7 +1511,7 @@ El recorrido de referencia es Service_finalizar_tramite -> Classgestionrespuesta
 | Gestion/Classgestionrespuesta.vb:6033 | Resuelve destino final, valida respuesta y aprobaciones pendientes, invoca motor Workflow. |
 | workflow/Class_Listado_Actividades_workflow.vb:161 | SELECT Id_Actividad FROM listado_actividades_workflow WHERE actividad_final=1; ausencia bloquea, toma primera fila sin filtro de ruta ni control de ambigüedad. |
 | Gestion/Classgestionrespuesta.vb:8431 | Omite obligatoriedad si usuario de Gestión es cero o no encuentra respuesta asociada a ese usuario. Es comportamiento legacy, no autorización delegada segura. |
-| Gestion/Classgestionrespuesta.vb:8557 | Si respuesta obligatoria: exige RADICADO_RESPUESTA y FECHA_RESPUETA; ramas física/electrónica validan ID_IMAGEN (plantilla). |
+| Gestion/Classgestionrespuesta.vb:8557 | Si respuesta obligatoria: exige RADICADO_RESPUESTA y FECHA_RESPUETA; ramas física/electrónica validan ID_IMAGEN Eplantilla). |
 | Gestion/Classgestionrespuesta.vb:8625 | Bloqueo por estado_envio_correo comentado. Comprobación ID_IMAGEN_RESPUESTA=0 AND RADICADO_RESPUESTA vacío no acredita por sí sola existencia del definitivo: el radicado ya se exigió antes. |
 | Gestion/Classgestionrespuesta.vb:8638 | Solo confirmación: exige FECHA_RESPUETA. No exige universalmente ESTADO_RESPUESTA=2 ni empresa/guía/fecha de despacho. |
 | workflow/ClassWorkflow.vb:3234,3303,3344 | Cierra estado actual con FECHA_FIN y duraciones, inserta destino final; actualiza pendiente en la rama aplicable. |
@@ -1520,11 +1522,11 @@ Formalizar y persistir respuesta -> solicitar terminación autorizada -> resolve
 
 Distinguir dos circuitos: **cierre habitual de Gestión**, compatible con el recorrido anterior, sin requisito universal de despacho ni estado 2; y **cierre delegado centro/batch**, donde se conserva la política específica aprobada de despacho físico registrado antes del cierre. El canal físico por sí solo no debe convertir todo cierre habitual en cierre delegado. La política y autorización se resuelven en servidor, nunca mediante un selector libre en React.
 
-Las exigencias aprobadas para la nueva formalización (documento definitivo, firma cuando corresponde, expediente e incorporación) siguen vigentes; no eliminar controles por debilidades del legado ni afirmar que ya estaban implementados allí. No copiar la omisión por actor como permiso para cerrar una respuesta incompleta.
+Las exigencias aprobadas para la nueva formalización Edocumento definitivo, firma cuando corresponde, expediente e incorporación) siguen vigentes; no eliminar controles por debilidades del legado ni afirmar que ya estaban implementados allí. No copiar la omisión por actor como permiso para cerrar una respuesta incompleta.
 
 Reutilizar la resolución confiable de actividad final del motor moderno en el ámbito real; no copiar SELECT primera fila ni inventar una relación de ruta inexistente. Si falta configuración o hay ambigüedad, devolver impedimento funcional seguro. React no elige ID de actividad ni Normal/Final.
 
-Inspeccionar WorkflowTerminationPreparationResolver, WorkflowDocumentRequirementEvaluator, TransitionRuleValidator y CompleteWorkflowTaskService para integrar la satisfacción del requisito response en Final cuando el conector lo exige. No reutilizar indiscriminadamente WorkflowManagedResponseEvaluator (envío a Gestión), cuyo estado 2/despacho y RequiresConfirmation dependiente del actor no representan la regla universal de Final. Revalidar bajo bloqueo, conservar token/version, idempotencia y efectos. No escribir estados Workflow desde el caso de uso de formalización.
+Inspeccionar WorkflowTerminationPreparationResolver, WorkflowDocumentRequirementEvaluator, TransitionRuleValidator y CompleteWorkflowTaskService para integrar la satisfacción del requisito response en Final cuando el conector lo exige. No reutilizar indiscriminadamente WorkflowManagedResponseEvaluator Eenvío a Gestión), cuyo estado 2/despacho y RequiresConfirmation dependiente del actor no representan la regla universal de Final. Revalidar bajo bloqueo, conservar token/version, idempotencia y efectos. No escribir estados Workflow desde el caso de uso de formalización.
 
 Pruebas de implementación: final ausente/ambiguo; respuesta obligatoria incompleta; solo confirmación; aprobación pendiente; cierre habitual con formalización válida sin despacho, sin estado 2 y sin confirmación electrónica; circuito delegado físico sin despacho bloqueado y completo habilitado; actor autorizado/no autorizado; concurrencia manual/batch y reintento sin doble transición. Preservar consumidores de ra_respuesta_radicado con matriz escritor/lector por campo y recorrido. Esta revisión es estática, no acredita ejecución ni configuración productiva.
 
