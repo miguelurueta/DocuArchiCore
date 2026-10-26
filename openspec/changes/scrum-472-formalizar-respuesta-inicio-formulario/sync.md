@@ -17,7 +17,7 @@ Use this template at the start of each Jira ticket (`SCRUM-472`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación | done | https://github.com/miguelurueta/MiApp.DTOs/pull/201 | pending | merged |
-| MiApp.Services | yes | implementation_required | alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación | done | https://github.com/miguelurueta/MiApp.Services/pull/324 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación | done | https://github.com/miguelurueta/MiApp.Services/pull/324 | pending | merged |
 | MiApp.Repository | yes | implementation_required | alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación | done | https://github.com/miguelurueta/MiApp.Repository/pull/213 | pending | merged |
 | MiApp.Models | yes | implementation_required | alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación | done | https://github.com/miguelurueta/MiApp.Models/pull/134 | pending | merged |
 
