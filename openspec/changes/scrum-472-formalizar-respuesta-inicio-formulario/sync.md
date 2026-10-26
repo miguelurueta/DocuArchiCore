@@ -12,7 +12,7 @@ Use this template at the start of each Jira ticket (`SCRUM-472`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación | pending | n/a | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación | done | https://github.com/miguelurueta/DocuArchi.Api/pull/251 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación | pending | https://github.com/miguelurueta/DocuArchiCore/pull/737 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |

@@ -6,7 +6,7 @@
     "flowRunId":  "fcf54c63f4884c039e61dee998a7e177",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-24T16:51:16.2661222Z",
-    "updatedAtUtc":  "2026-10-26T01:28:51.3402091Z",
+    "updatedAtUtc":  "2026-10-26T01:53:52.5709078Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -18,9 +18,9 @@
                                     ],
                       "branch":  "scrum-472-formalizar-respuesta-inicio-formulario",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/251",
+                                 "number":  251,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -35,9 +35,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -64,7 +64,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: ci_pending; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: DocuArchi.Api: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -190,11 +190,11 @@
                                          "dependencySha":  "MiApp.DTOs=e41d663dccf7e28607a63c7e39db9f5ae512f34c;MiApp.Models=f45953247ef5905b20c40281e0457ec1de31da0c;MiApp.Repository=19e3c028319385ff707ab390adae624fde6c3e7d",
                                          "lastCheckedAtUtc":  "2026-10-26T01:28:49.1008385Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "51eddad32e18784f2bbe11674f73340d2ab2690d",
-                                    "mergedAtUtc":  "2026-10-26T01:28:51.3323126Z"
+                                    "mergedAtUtc":  "2026-10-26T01:28:49Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
