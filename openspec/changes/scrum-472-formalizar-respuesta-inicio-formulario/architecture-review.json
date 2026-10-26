@@ -1,0 +1,195 @@
+﻿{
+    "schemaVersion":  "1.0.0",
+    "issueKey":  "SCRUM-472",
+    "changeName":  "scrum-472-formalizar-respuesta-inicio-formulario",
+    "skill":  "backend-architecture-review",
+    "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "status":  "passed",
+    "phase":  "implementation_verified",
+    "reviewedAtUtc":  "2026-10-26T00:45:19.6535472Z",
+    "reviewedBy":  "Codex",
+    "commitSha":  "6d9d916909f770c849e4fb08a144d28afe89e3ff",
+    "satelliteHeads":  {
+                           "MiApp.DTOs":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                           "MiApp.Models":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+                           "MiApp.Repository":  "b7244e625864037ccdfd43b44303338f5a8d5e83",
+                           "MiApp.Services":  "fbbc3f5b4f8b1a42ebc3f77353e2d726f2ae8b68",
+                           "DocuArchi.Api":  "87e11cad7afec5dc3f559fdb10d4d2f279fa1f8c"
+                       },
+    "requiredE2E":  true,
+    "e2eEvidence":  {
+                        "path":  "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/09-E2E-Login-Real.json",
+                        "sha256":  "54BDC12EBEE1315F8DDF702678E6E69534B7D8D8B1FCCF38D4F219AF91F7FA86"
+                    },
+    "filesEvidence":  {
+                          "path":  "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/08-Archivos-Revisados.json",
+                          "sha256":  "8902037998C630142CD6FEBED52FDFB90D1037C2693354D1A8A3BBF5911E1387"
+                      },
+    "findings":  [
+
+                 ],
+    "limitations":  [
+                        "Requerimiento/vínculo documental de aprobación no verificable en esquema inspeccionado: requerida null y bloqueo explícito; no aprobación implícita ni habilitación de confirmación.",
+                        "Firma opcional sin autorización acreditada no habilitada. EMAIL-SERVICE y ejecutores PDF/firma/expediente fuera del corte.",
+                        "E2E JWT real sobre Development; Production HTTP con identidad controlada. Sin navegador, SQL Server, despliegue ni Production DB.",
+                        "Reconstrucción del conjunto pasó; después se separó filtro HTTP a infraestructura y se recompiló API con 72 pruebas y E2E real correctos. Manifest/restore de reconstrucción SKIPPED según reporte."
+                    ],
+    "apiErrorReview":  {
+                           "scope":  "new_api",
+                           "reason":  "GET preparación de formulario, lecturas y diagnóstico de nueva frontera; sobrecargas aditivas preservan consumidores. Sin migración general de APIs ni modificación del challenge 401 existente.",
+                           "requirements":  [
+                                                {
+                                                    "id":  "ERR-01",
+                                                    "status":  "passed",
+                                                    "explanation":  "HTTP Production observa success/message/data/meta/errors, Code estable, UserMessage funcional y RequestId. Binding inválido también conserva AppResponses; challenge 401 del host se conserva como contrato de autenticación existente.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs",
+                                                                 "sha256":  "03ADA543590D5FFE9FCB7B63C14458055CFC060FF683CD129568EA0AFE5D911B"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaTests.cs",
+                                                                 "sha256":  "A62A7F583C9E68720A9624C13065EF795EBA5780B1F6C15904C26F0B681E6A6F"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/06-Pruebas-Implementacion.json",
+                                                                   "sha256":  "5FC5E23C9E6E3D7345B4E33810DFE5298110DD65A18AB4153EE55E1A15235C20"
+                                                               },
+                                                    "testCommand":  "node Tests/TramiteDiasVencimiento.Tests/run-preparacion-respuesta-read.cjs",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-02",
+                                                    "status":  "passed",
+                                                    "explanation":  "HTTP Production observa Stage/Operation/TechnicalDetail controlados; timeout tipado aporta DEPENDENCY_TIMEOUT. Causa desconocida omite TechnicalCode en vez de inventarlo. Los campos permanecen en Network.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs",
+                                                                 "sha256":  "03ADA543590D5FFE9FCB7B63C14458055CFC060FF683CD129568EA0AFE5D911B"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaTests.cs",
+                                                                 "sha256":  "A62A7F583C9E68720A9624C13065EF795EBA5780B1F6C15904C26F0B681E6A6F"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/06-Pruebas-Implementacion.json",
+                                                                   "sha256":  "5FC5E23C9E6E3D7345B4E33810DFE5298110DD65A18AB4153EE55E1A15235C20"
+                                                               },
+                                                    "testCommand":  "node Tests/TramiteDiasVencimiento.Tests/run-preparacion-respuesta-read.cjs",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-03",
+                                                    "status":  "passed",
+                                                    "explanation":  "Repositorio y sobrecargas capturan Cause/DatabaseOperationDiagnostics, incluso Success=false sin excepción; servicio conserva operación y cadena interna. HTTP Production prueba el resultado fallido sin excepción. Lectura pura sin rollback ni compensación; no se inventan causas secundarias.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+                                                                 "sha256":  "559063E28CCCD719305226A4DFC9490E7B64BD716B0ED165518F55AB6E04AD70"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaTests.cs",
+                                                                 "sha256":  "A62A7F583C9E68720A9624C13065EF795EBA5780B1F6C15904C26F0B681E6A6F"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/06-Pruebas-Implementacion.json",
+                                                                   "sha256":  "5FC5E23C9E6E3D7345B4E33810DFE5298110DD65A18AB4153EE55E1A15235C20"
+                                                               },
+                                                    "testCommand":  "node Tests/TramiteDiasVencimiento.Tests/run-preparacion-respuesta-read.cjs",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-04",
+                                                    "status":  "passed",
+                                                    "explanation":  "Proyección por catálogo/control de tipos, sin copiar mensajes del proveedor. Prueba con sentinel sensible después de 2000 caracteres verifica respuesta y logs sin secretos, rutas ni SQL: no se trunca el texto crudo antes de limpiar.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs",
+                                                                 "sha256":  "03ADA543590D5FFE9FCB7B63C14458055CFC060FF683CD129568EA0AFE5D911B"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaTests.cs",
+                                                                 "sha256":  "A62A7F583C9E68720A9624C13065EF795EBA5780B1F6C15904C26F0B681E6A6F"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/06-Pruebas-Implementacion.json",
+                                                                   "sha256":  "5FC5E23C9E6E3D7345B4E33810DFE5298110DD65A18AB4153EE55E1A15235C20"
+                                                               },
+                                                    "testCommand":  "node Tests/TramiteDiasVencimiento.Tests/run-preparacion-respuesta-read.cjs",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-05",
+                                                    "status":  "passed",
+                                                    "explanation":  "HTTP Production observa mismo RequestId en cuerpo/header y logs capturados. Servicio registra stage/operation/errorCode/metaStatus/durationMs/usuarioId; nunca payload de correo, radicado, HTML ni excepción cruda.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+                                                                 "sha256":  "22FD87F46B696956AA7043517B5650F147C2806AE6C4948479D4491DB16231BC"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaTests.cs",
+                                                                 "sha256":  "A62A7F583C9E68720A9624C13065EF795EBA5780B1F6C15904C26F0B681E6A6F"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/06-Pruebas-Implementacion.json",
+                                                                   "sha256":  "5FC5E23C9E6E3D7345B4E33810DFE5298110DD65A18AB4153EE55E1A15235C20"
+                                                               },
+                                                    "testCommand":  "node Tests/TramiteDiasVencimiento.Tests/run-preparacion-respuesta-read.cjs",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-06",
+                                                    "status":  "passed",
+                                                    "explanation":  "Pipeline MVC y servicio ejecutados con Environments.Production: diagnóstico HTTP no depende de Development ni de stdout. E2E JWT real en Development se registra aparte y no se presenta como Production DB.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs",
+                                                                 "sha256":  "03ADA543590D5FFE9FCB7B63C14458055CFC060FF683CD129568EA0AFE5D911B"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaTests.cs",
+                                                                 "sha256":  "A62A7F583C9E68720A9624C13065EF795EBA5780B1F6C15904C26F0B681E6A6F"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/06-Pruebas-Implementacion.json",
+                                                                   "sha256":  "5FC5E23C9E6E3D7345B4E33810DFE5298110DD65A18AB4153EE55E1A15235C20"
+                                                               },
+                                                    "testCommand":  "node Tests/TramiteDiasVencimiento.Tests/run-preparacion-respuesta-read.cjs",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-07",
+                                                    "status":  "passed",
+                                                    "explanation":  "Regresión de estructura/tipos/firmas existentes y lectura real de correo comprueban firmas originales y comportamiento legacy conservados; sobrecargas aditivas distinguen fallo/configuración para preparación. Serializer global y cliente React inspeccionado permanecen sin cambios.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Repository/Repositorio/GestionCorrespondencia/TiposRespuesta/SolicitaListaTiposRespuestaRepository.cs",
+                                                                 "sha256":  "0F15415C818091BE7478C8010DA6A10C932AF8AC412C81DB90B194CB683742DB"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaTests.cs",
+                                                                 "sha256":  "A62A7F583C9E68720A9624C13065EF795EBA5780B1F6C15904C26F0B681E6A6F"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/06-Pruebas-Implementacion.json",
+                                                                   "sha256":  "5FC5E23C9E6E3D7345B4E33810DFE5298110DD65A18AB4153EE55E1A15235C20"
+                                                               },
+                                                    "testCommand":  "node Tests/TramiteDiasVencimiento.Tests/run-preparacion-respuesta-read.cjs",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-08",
+                                                    "status":  "passed",
+                                                    "explanation":  "72 pruebas focales/regresión sin fallos ni omisiones, lectura SQL/HTTP real y E2E separado con login/JWT reales. Se inspeccionaron aserciones y fuentes; hashes ligan código/pruebas/resultados. Build/Swagger por sí solos no se usan como cumplimiento.",
+                                                    "code":  {
+                                                                 "path":  "../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+                                                                 "sha256":  "B81A55D1C3C2F7B7B6447CCEBCD6690CDB6FAE23DA75F56594C5EF3C4ABD8334"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaTests.cs",
+                                                                 "sha256":  "A62A7F583C9E68720A9624C13065EF795EBA5780B1F6C15904C26F0B681E6A6F"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/06-Pruebas-Implementacion.json",
+                                                                   "sha256":  "5FC5E23C9E6E3D7345B4E33810DFE5298110DD65A18AB4153EE55E1A15235C20"
+                                                               },
+                                                    "testCommand":  "node Tests/TramiteDiasVencimiento.Tests/run-preparacion-respuesta-read.cjs",
+                                                    "testOutcome":  "passed"
+                                                }
+                                            ]
+                       }
+}
