@@ -11,7 +11,7 @@ Preparación obtiene datos y reglas sin efectos. Confirmación, PDF, firma, expe
 - [Exploraciones y decisiones](../../../../Architecture/GestionRespuesta/Respuestas/Core/Exploracion/Exploracion-Arquitectura-Formalizacion-Firma-Envio-Cierre.md), [contraste](../../../../Architecture/GestionRespuesta/Respuestas/Core/Exploracion/Contraste-Decisiones-Codigo-Prompts-Formalizacion-Despacho-Cierre.md), [legacy](../../../../Architecture/GestionRespuesta/Respuestas/Core/Exploracion/Exploracion-Flujo-Legacy-Gestion-Respuesta.md) y [aprobación previa](../../../../Architecture/GestionRespuesta/Respuestas/Core/Exploracion/Exploracion-Progreso-Formalizacion-React.md).
 - [Contexto original generado desde Jira](Evidencias/01-Contexto-Jira-Generado.md), conservado antes de sustituir el diseño genérico. El prompt actual incluye aprobación previa que no aparece en ese texto inicial.
 - [Contexto multirepo previo de SCRUM-416](Evidencias/02-Contexto-Multirepo-Previo-SCRUM-416.md), conservado al regenerar el inventario global. No se reescribió el trabajo histórico de ese ticket.
-- OpenSpec: `openspec/changes/scrum-472-formalizar-respuesta-inicio-formulario/`.
+- OpenSpec: `openspec/changes/archive/2026-10-25-scrum-472-formalizar-respuesta-inicio-formulario/`.
 
 ## Entregables de esta preparación
 

@@ -38,3 +38,5 @@ Las evidencias finales y commits están en `Evidencias/` y `architecture-review.
 | ERR-01..08 | HTTP serializado, causa conocida/desconocida, Success=false sin excepción, sanitización antes de truncar, datos sensibles, correlación observada, Production y compatibilidad de consumidores. Fallo secundario solo donde exista; no simular rollback en una lectura pura. |
 
 Los resultados finales sanitizados se conservarán en `Evidencias/` con comandos, hashes y commits por repo. La disponibilidad de Docker/MySQL se verificará al ejecutar las pruebas de repositorio; si no existe, registrar omisión explícita, nunca PASS de integración.
+
+Archivo del cambio: la referencia histórica al baseline conserva su ruta original; los artefactos y evidencias OpenSpec están ahora en `openspec/changes/archive/2026-10-25-scrum-472-formalizar-respuesta-inicio-formulario/`. Ver estado y manifiesto archivados para integración final.
