@@ -7,3 +7,5 @@ Se conserva la API `/api/GestionCorrespondencia/solicita-estructura-respuesta-id
 AppResponses conserva `success`, `message`, `data`, `meta`, `errors`; meta.RequestId y errores Code/UserMessage mantienen casing existente. Los nuevos DTO usan JsonPropertyName explícitos en camelCase, sin modificar opciones globales. No se normalizan estados históricos ni se atribuye un enum universal a ESTADO_RESPUESTA.
 
 La referencia no es un permiso ni un snapshot cliente confiable. No activa 06 ni operaciones 02–05. No se agregan endpoints ficticios de confirmación. La integración React corresponde al corte 11A.
+
+Revisión documental posterior: el consumidor React legacy fue inspeccionado en el commit indicado en [06-Documento-Tecnico-Frontend.md](06-Documento-Tecnico-Frontend.md); no se encontró consumo de `/preparacion` en ese checkout. Las regresiones mencionadas arriba son evidencias históricas, sin nueva ejecución funcional en esta revisión. Firmas, DTOs y fronteras actuales están en [07-Inventario-Tecnico.md](07-Inventario-Tecnico.md); pruebas documentales y límites en [08-Validacion-Documentacion.md](08-Validacion-Documentacion.md).

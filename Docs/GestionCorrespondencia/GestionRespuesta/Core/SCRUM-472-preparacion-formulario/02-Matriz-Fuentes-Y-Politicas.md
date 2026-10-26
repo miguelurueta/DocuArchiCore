@@ -1,5 +1,7 @@
 # Matriz de fuentes, políticas y verificación
 
+**Antecedente de diseño, conservado por trazabilidad.** Las columnas «Verificación futura» y «Estado de evidencia» de la tabla P-01..16 describen el momento de planificación, no el estado actual de la implementación. Para valores efectivos y nulabilidad, consultar la matriz actual contrastada con código en [06-Documento-Tecnico-Frontend.md](06-Documento-Tecnico-Frontend.md); para firmas y fuentes, [07-Inventario-Tecnico.md](07-Inventario-Tecnico.md). Los límites aún vigentes son aprobación/versionado no acreditado, integración React y ejecutores posteriores.
+
 Diseño D-03..07 / RQ-03..10. Matriz previa a código; no certifica valores de BD ni reglas modernas aún no verificadas. El catálogo `ra_tipo_respuesta` no determina por sí mismo canal, firma o estado de formalización.
 
 Actualización de implementación: se verificó por SELECT el esquema y valores 0/1 del canal y la nulabilidad de firma/correo en Development (`Evidencias/04-Esquema-Solo-Lectura-Development.json`). El resolvedor adopta únicamente 0/1, rechaza otros y preserva NULL real de firma. Sin fuente verificada para firma opcional o requisito/versión de aprobación, no habilita la opción ni supone aprobación; informa bloqueo. Las observaciones de planificación de la tabla se conservan; el resultado implementado vigente está en 02-Cambios-Tecnicos y 05-Contratos-Api.

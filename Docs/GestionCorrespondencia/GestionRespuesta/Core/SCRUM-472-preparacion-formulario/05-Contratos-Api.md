@@ -6,12 +6,14 @@ JWT requerido y permiso existente `ra.gestion.respuesta`. Claims del servidor: u
 
 | HTTP | Comportamiento |
 |---|---|
-| 200 | Consulta correcta, con datos y posibles bloqueos funcionales; message OK y meta.Status blocked/success. |
+| 200 | Consulta correcta; message OK, datos y bloqueos funcionales. El DTO admite meta.Status blocked/success, pero Assemble siempre agrega un bloqueo de aprobación: el resultado actual es blocked. |
 | 400 | IDs/claims requeridos inválidos; también model binding de tarea no numérica usa AppResponses. |
 | 401 | Autenticación requerida, comportamiento estándar del host. |
 | 403 | Permiso/empresa/área/propiedad no autorizados o respuesta no accesible, sin divulgar existencia/datos. |
 | 409 | Respuesta autorizada con relación de tarea/ruta/radicado inconsistente. |
 | 500 | Lectura fallida, sin transformar error en datos vacíos; PREPARACION_READ_FAILED. |
+
+La ruta real lleva restricción `{idRespuestaRadicado:long}`: un segmento no numérico puede terminar en 404 antes del controlador. No se garantiza envelope de preparación para ese 404 ni para el 401 del host. `Get` recibe `CancellationToken`, pero la firma del motor de lectura no lo admite; no se garantiza aborto del SQL. No hay DTO de entrada: los dos IDs son parámetros primitivos. El [inventario](07-Inventario-Tecnico.md) documenta atributos y firmas exactas.
 
 `data` del DTO de éxito contiene:
 

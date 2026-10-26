@@ -1,5 +1,21 @@
 # Pruebas: evidencia base y plan de SCRUM-472
 
+## Revisión documental posterior a la integración
+
+Se ejecutó `Scrum472DocumentationContractTests` en la infraestructura xUnit existente: **9 correctas, 0 fallidas, 0 omitidas**. Valida 363 símbolos declarados dentro de 24 fuentes explícitas, propietarios y sobrecargas, parámetros/retornos/anotaciones, filas de inventario, relaciones de clases y los seis diagramas obligatorios con el parser real de Mermaid. Incluye cinco mutaciones de contrato rechazadas y una comprobación semántica de sobrecargas de igual aridad y funciones locales. El SDK Roslyn no modifica dependencias de aplicación.
+
+`npm.cmd --prefix Tools/documentation-tests test`: **12 correctas, 0 fallidas, 0 omitidas**. Conserva la suite previa y agrega cinco controles negativos específicos SCRUM-472; comprueba también sintaxis YAML del workflow modificado. El paso nuevo en `.github/workflows/reusable-multirepo-backend-build.yml` reutiliza reconstrucción inmutable y perfiles backend/docs. **CI remoto se omite para este merge por instrucción explícita del usuario**, mediante `[skip ci]`; la configuración queda disponible para futuras ejecuciones. Una validación local no se presenta como ejecución remota.
+
+Comando final C# local sobre la compilación actualizada:
+
+```powershell
+dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~Scrum472DocumentationContractTests -p:NuGetAudit=false --logger 'trx;LogFileName=scrum472-documentation.trx' --results-directory .tmp/s472-docs/results -v:q -clp:ErrorsOnly
+```
+
+La ejecución final compila el proyecto actualizado y sus referencias antes de ejecutar la selección. La exportación local de candidato falla intencionalmente y no se contabiliza como prueba superada. Véanse [convención, comando desde checkout y límites](08-Validacion-Documentacion.md), [evidencia de esta revisión](Evidencias/13-Revision-Documentacion.json) y [TRX](Evidencias/13-Pruebas-Documentacion.trx).
+
+La prueba documental verifica existencia y correspondencia estructural, no fidelidad completa del comportamiento ni cobertura exhaustiva de los casos de uso. No acredita integración React, base Production ni los ejecutores posteriores. Las ejecuciones funcionales de las secciones siguientes son **históricas** y no se reejecutaron como parte de esta corrección documental.
+
 ## Implementación verificada
 
 La implementación cuenta con pruebas focales y de regresión en `Tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaTests.cs` y `PreparacionRespuestaLiveReadTests.cs`. Ejecución final sobre repos hermanos: **72 superadas, 0 fallidas, 0 omitidas**. Incluye HTTP/Swagger Production con identidad controlada, DI scoped y HTTP con servicio/repositorios/datos reales de Development. Además pasó un E2E separado con login y JWT reales, sin crear ni reasignar datos. No se certifica Production DB ni UI React.

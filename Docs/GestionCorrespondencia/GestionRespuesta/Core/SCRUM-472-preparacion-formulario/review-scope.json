@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+      "review": "Completo: único endpoint de preparación."
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Infrastructure/Filters/PreparacionModelStateAttribute.cs",
+      "review": "Completo: model binding focal."
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Infrastructure/Swagger/PreparacionRespuestaOperationFilter.cs",
+      "review": "Completo: filtros OpenAPI."
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs",
+      "review": "Método completo de composición; registros de adjuntos preexistentes se identifican como ajenos al caso de preparación."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+      "review": "Completo: tipos declarados, constructores, miembros privados y públicos."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PoliticaPreparacionRespuesta.cs",
+      "review": "Completo: tipos declarados, constructores, miembros privados y públicos."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs",
+      "review": "Completo: tipos declarados, constructores, miembros privados y públicos."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+      "review": "Completo: interfaz e implementación de claims consumida."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+      "review": "Frontera: FromException; no auditoría integral de terminación Workflow.",
+      "types": [
+        "MiApp.Services.Service.Workflow.Terminar.Errors.WorkflowTerminationDiagnostics"
+      ],
+      "members": [
+        "FromException"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+      "review": "Completo: interfaz, implementación y Read<T>."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/Firmas/SolicitaListaFirmasAutorizadasDocumentoRepository.cs",
+      "review": "Completo: interfaces, sobrecargas legacy y diagnósticas, auxiliares."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/TiposRespuesta/SolicitaListaTiposRespuestaRepository.cs",
+      "review": "Completo: interfaces, sobrecargas legacy y diagnósticas, auxiliares."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/PlantillaValidacion/SolicitaCorreoElectronicoRemitente/SolicitaCorreoElectronicoRemitenteRepository.cs",
+      "review": "Completo: interfaces, sobrecargas legacy y diagnósticas, auxiliares."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/Firmas/SolicitaListaFirmasPermitidasSolicitudAprobacionRepository.cs",
+      "review": "Solo proyección consumida; el listado de firmas de aprobación de ese archivo queda fuera.",
+      "types": [
+        "MiApp.Repository.Repositorio.GestionCorrespondencia.Firmas.FirmaPermitidaSolicitudRow"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/DataAccess/DatabaseOperationDiagnostics.cs",
+      "review": "Completo: contexto diagnóstico y excepción; los métodos de commit no se usan en preparación."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/DataAccess/DapperCrudEngine.cs",
+      "review": "Frontera estructural: solo GetAllAsync<T> en interfaz e implementación. QueryOptions/QueryResult y otros parciales/operaciones del motor son dependencias tipadas, fuera de inventario exhaustivo.",
+      "types": [
+        "MiApp.Repository.DataAccess.IDapperCrudEngine",
+        "MiApp.Repository.DataAccess.DapperCrudEngine"
+      ],
+      "members": [
+        "GetAllAsync"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/DataAccess/DbConnectionFactory.cs",
+      "review": "Frontera estructural: apertura asíncrona en interfaz e implementación; otros proveedores/configuración no son objeto de auditoría integral.",
+      "types": [
+        "MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory",
+        "MiApp.Repository.Repositorio.DataAccess.DbConnectionFactoryImpl"
+      ],
+      "members": [
+        "GetOpenConnectionAsync"
+      ]
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaDto.cs",
+      "review": "Completo: diez records de salida y propiedades."
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Utilidades/AppResponses.cs",
+      "review": "Completo: sobre genérico y AppMeta."
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Errors/AppError.cs",
+      "review": "Completo: error del sobre."
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Common/ResponseDropdownDto.cs",
+      "review": "Completo: proyección del catálogo consumido."
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/LecturasPreparacion.cs",
+      "review": "Completo: proyecciones, enum y excepción."
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/GestorDocumental/Editor/RaEditorDocument.cs",
+      "review": "Completo: modelo leído para huella; escritura del editor fuera de alcance."
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "review": "Contrato diagnóstico reutilizado; ninguna operación Workflow se ejecuta desde preparación."
+    }
+  ]
+}

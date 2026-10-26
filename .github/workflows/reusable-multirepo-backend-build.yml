@@ -161,6 +161,28 @@ jobs:
         run: |
           & ./Tools/documentation-tests/test-reconstructed-workspace.ps1 -WorkspaceRoot "${{ steps.plan.outputs.workspace_root }}"
 
+      - name: Validate SCRUM-472 documentation against immutable sources
+        if: contains(steps.plan.outputs.profiles, 'backend') || contains(steps.plan.outputs.profiles, 'docs')
+        working-directory: DocuArchiCore
+        shell: pwsh
+        env:
+          SCRUM472_DOC_SATELLITE_ROOT: ${{ steps.plan.outputs.workspace_root }}
+        run: |
+          # Documentation comes from the submitted head. Satellite source and
+          # compiled references both come from the manifest reconstruction.
+          # Mermaid dependencies were installed by the preceding docs step.
+          dotnet restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj `
+            --locked-mode --configfile NuGet.config `
+            -p:SatelliteRoot="${{ steps.plan.outputs.workspace_root }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj `
+            --configuration Release --no-restore `
+            -p:SatelliteRoot="${{ steps.plan.outputs.workspace_root }}" `
+            --filter "FullyQualifiedName~Scrum472DocumentationContractTests" `
+            --logger "trx;LogFileName=scrum472-documentation.trx" `
+            --results-directory "Tools/jira-open/.opsxj/reports/scrum472-documentation"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Run OPSXJ profile
         if: contains(steps.plan.outputs.profiles, 'opsxj')
         working-directory: ${{ steps.plan.outputs.workspace_root }}/DocuArchiCore
@@ -262,3 +284,4 @@ jobs:
           include-hidden-files: true
           path: |
             DocuArchiCore/Tools/jira-open/.opsxj/reports/*.json
+            DocuArchiCore/Tools/jira-open/.opsxj/reports/scrum472-documentation/*.trx
