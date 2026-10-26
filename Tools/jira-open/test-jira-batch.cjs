@@ -281,5 +281,8 @@ test('PowerShell wrapper forwards flags and reuses credentials without Git prefl
   fs.writeFileSync(path.join(dir, 'jira-batch-cli.cjs'), `const c=JSON.parse(process.env.OPSXJ_BATCH_AUTH_CONTEXT); console.log(JSON.stringify({args:process.argv.slice(2),project:c.project,root:c.root,hasAuth:!!c.headers.Authorization}));`);
   const result = require('node:child_process').spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(dir, 'jira-batch.ps1'), 'plan', 'a folder', '--project', 'SCRUM', '--recursive'], { encoding: 'utf8', windowsHide: true });
   assert.equal(result.status, 0, result.stderr); const output = JSON.parse(result.stdout.trim());
-  assert.deepEqual(output.args, ['plan', 'a folder', '--project', 'SCRUM', '--recursive']); assert.equal(output.project, 'SCRUM'); assert.equal(output.root, f.root); assert.equal(output.hasAuth, true); assert.ok(!result.stdout.includes('fixture-secret'));
+  assert.deepEqual(output.args, ['plan', 'a folder', '--project', 'SCRUM', '--recursive']); assert.equal(output.project, 'SCRUM');
+  // PowerShell expands Windows 8.3 aliases (RUNNER~1) in GitHub's TEMP path.
+  assert.equal(fs.realpathSync.native(output.root), fs.realpathSync.native(f.root));
+  assert.equal(output.hasAuth, true); assert.ok(!result.stdout.includes('fixture-secret'));
 });
