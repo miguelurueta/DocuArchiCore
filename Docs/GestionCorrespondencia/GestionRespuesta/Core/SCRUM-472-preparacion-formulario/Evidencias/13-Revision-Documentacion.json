@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "scrum": "SCRUM-472",
+  "review": "Corrección documental posterior a integración; sin cambios en lógica de aplicación",
+  "generatedAtUtc": "2026-10-26T03:22:47.071876+00:00",
+  "repositoryHeads": {
+    "DocuArchiCore": "c49051ba8a95f20fd77a672d556ab42b487766ba",
+    "DocuArchi.Api": "87e11cad7afec5dc3f559fdb10d4d2f279fa1f8c",
+    "MiApp.Services": "fbbc3f5b4f8b1a42ebc3f77353e2d726f2ae8b68",
+    "MiApp.Repository": "b7244e625864037ccdfd43b44303338f5a8d5e83",
+    "MiApp.DTOs": "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+    "MiApp.Models": "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f"
+  },
+  "state": "Estado al validar: cambios documentales y de prueba locales sin commit; los HEAD son bases de revisión. Posteriormente el usuario autorizó merge omitiendo CI remoto.",
+  "sources": [
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+      "sha256": "b81a55d1c3c2f7b7b6447ccebcd6690cdb6fae23da75f56594c5ef3c4abd8334",
+      "review": "Completo: único endpoint de preparación."
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Infrastructure/Filters/PreparacionModelStateAttribute.cs",
+      "sha256": "e7a54dfebb22a1fc70092d9a7b150da14e682b8aac5c0b5cb1884f1a00abd100",
+      "review": "Completo: model binding focal."
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Infrastructure/Swagger/PreparacionRespuestaOperationFilter.cs",
+      "sha256": "eecd88797246b135564c562aefd78af9026e5bb33f6c2f8267f1eaf254363534",
+      "review": "Completo: filtros OpenAPI."
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs",
+      "sha256": "f2b8dfab4f291f22eea20922d709d6c08a233112a730bc3df7ff437c488b4f8b",
+      "review": "Método completo de composición; registros de adjuntos preexistentes se identifican como ajenos al caso de preparación."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+      "sha256": "22fd87f46b696956aa7043517b5650f147c2806ae6c4948479d4491db16231bc",
+      "review": "Completo: tipos declarados, constructores, miembros privados y públicos."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PoliticaPreparacionRespuesta.cs",
+      "sha256": "4bf4d0c5b69b8bc84db85eb5a91534288eeaa74f807d8fd1eb24ca75160c7655",
+      "review": "Completo: tipos declarados, constructores, miembros privados y públicos."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs",
+      "sha256": "03ada543590d5ffe9fcb7b63c14458055cfc060ff683cd129568ea0afe5d911b",
+      "review": "Completo: tipos declarados, constructores, miembros privados y públicos."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
+      "sha256": "8a0eff42e6ed743df20a2d056f10507bbe9563855ff83241b48208cf762e9291",
+      "review": "Completo: interfaz e implementación de claims consumida."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+      "sha256": "691911e8ac8c06ebe5f9a102a375d9f732142a9f834d7d106ae6c60104e5ed1f",
+      "review": "Frontera: FromException; no auditoría integral de terminación Workflow."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+      "sha256": "559063e28cccd719305226a4dfc9490e7b64bd716b0ed165518f55ab6e04ad70",
+      "review": "Completo: interfaz, implementación y Read<T>."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/Firmas/SolicitaListaFirmasAutorizadasDocumentoRepository.cs",
+      "sha256": "f5a7ef2eef272ad2b1058a3da3602d7c4b2487970f5b3c9fef98401801e9a110",
+      "review": "Completo: interfaces, sobrecargas legacy y diagnósticas, auxiliares."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/TiposRespuesta/SolicitaListaTiposRespuestaRepository.cs",
+      "sha256": "0f15415c818091be7478c8010da6a10c932af8ac412c81db90b194cb683742db",
+      "review": "Completo: interfaces, sobrecargas legacy y diagnósticas, auxiliares."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/PlantillaValidacion/SolicitaCorreoElectronicoRemitente/SolicitaCorreoElectronicoRemitenteRepository.cs",
+      "sha256": "0d75eb8d8cbcb7aeba3f439c6469380feabae0f98e3661e84234dd0d18867720",
+      "review": "Completo: interfaces, sobrecargas legacy y diagnósticas, auxiliares."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/Firmas/SolicitaListaFirmasPermitidasSolicitudAprobacionRepository.cs",
+      "sha256": "d28765f0f29fd86c23396d2734132e9d26996e77e987e1d5122f35427f04eb8a",
+      "review": "Solo proyección consumida; el listado de firmas de aprobación de ese archivo queda fuera."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/DataAccess/DatabaseOperationDiagnostics.cs",
+      "sha256": "47dc890133d42bf5379132bdd752af85a2b830145b220b435dba6e54b23eb0bf",
+      "review": "Completo: contexto diagnóstico y excepción; los métodos de commit no se usan en preparación."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "3055985e167dafb48e2e4e7d9a7ebbeba9fe6e1dbc3633c701203f7bec9044f4",
+      "review": "Frontera estructural: solo GetAllAsync<T> en interfaz e implementación. QueryOptions/QueryResult y otros parciales/operaciones del motor son dependencias tipadas, fuera de inventario exhaustivo."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/DataAccess/DbConnectionFactory.cs",
+      "sha256": "f4f59cd65d0b553425165d61cff51bad84610268a8dd2a7ee1488b5c452f8feb",
+      "review": "Frontera estructural: apertura asíncrona en interfaz e implementación; otros proveedores/configuración no son objeto de auditoría integral."
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaDto.cs",
+      "sha256": "bdfbee39ffbf24b068e634bafc406d0f334f91fd8fd2785c7c8bbbe05243e97b",
+      "review": "Completo: diez records de salida y propiedades."
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Utilidades/AppResponses.cs",
+      "sha256": "e3f4632945fb4fb4ef891727680e2bfe8bca5f5f9b7641dd7604265b0cad85d1",
+      "review": "Completo: sobre genérico y AppMeta."
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Errors/AppError.cs",
+      "sha256": "03ad75650b6471d1c4e92438b07cf73f9518f50369efa5b84dfac76bb6bd9748",
+      "review": "Completo: error del sobre."
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Common/ResponseDropdownDto.cs",
+      "sha256": "c3e134337746f7d1f1495d7d6378b73549b1abdb86dfcc404213734cee0ba567",
+      "review": "Completo: proyección del catálogo consumido."
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/LecturasPreparacion.cs",
+      "sha256": "3459219368670808c54ca55a1d99e42859f3792c09a5c64c161daf35d4192bf7",
+      "review": "Completo: proyecciones, enum y excepción."
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/GestorDocumental/Editor/RaEditorDocument.cs",
+      "sha256": "fd9f82174eb2b4d5c78c7f47d11c97d14637ec58635dc7a557865fe3ac8b1bcf",
+      "review": "Completo: modelo leído para huella; escritura del editor fuera de alcance."
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "sha256": "1b6e5ca54f6e2153b00a421f478369b1bf8e2b3ed2121a978ebf5925152f7afe",
+      "review": "Contrato diagnóstico reutilizado; ninguna operación Workflow se ejecuta desde preparación."
+    }
+  ],
+  "symbols": 363,
+  "requiredDiagrams": [
+    "Diagramas/01-Casos-De-Uso.md",
+    "Diagramas/02-Secuencia.md",
+    "Diagramas/03-Estados.md",
+    "Diagramas/04-Clases.md",
+    "Diagramas/05-Lecturas-Y-Diagnostico.md",
+    "Diagramas/06-Composicion.md"
+  ],
+  "compilerBackedRelations": 21,
+  "tests": [
+    {
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~Scrum472DocumentationContractTests -p:NuGetAudit=false --logger 'trx;LogFileName=scrum472-documentation.trx' --results-directory .tmp/s472-docs/results -v:q -clp:ErrorsOnly",
+      "exitCode": 0,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "artifact": "13-Pruebas-Documentacion.trx",
+      "sha256": "e1258acea7d8d4a00eec48ee42d09b5d6efeb85b9a99bbce70332e0ed31b1971",
+      "note": "Ejecución final con compilación del proyecto actualizado y sus referencias. La exportación de candidato falla intencionalmente y no se contabiliza como PASS."
+    },
+    {
+      "command": "npm.cmd --prefix Tools/documentation-tests test",
+      "exitCode": 0,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "artifact": "13-Pruebas-Node.txt",
+      "sha256": "a8cba1385ebb8493c6826710329e3dc24885350f9a9ed5fc342431b3b9a6aa1f",
+      "note": "Incluye 7 controles previos (YAML y fixtures) y 5 negativos SCRUM-472."
+    }
+  ],
+  "frontend": {
+    "repo": "DocuArchiCore.react",
+    "head": "07f93dc22870695e639b45908774611c3fcef0be",
+    "review": "Lectura estática del servicio, hook, adaptador y tipos legacy, y del tramo de selección de contexto en ruta; sin integración de preparación encontrada.",
+    "automatedTypeScriptResolution": false
+  },
+  "ci": {
+    "file": ".github/workflows/reusable-multirepo-backend-build.yml",
+    "step": "Validate SCRUM-472 documentation against immutable sources",
+    "profiles": [
+      "backend",
+      "docs"
+    ],
+    "yamlValidation": "PASS local",
+    "remoteExecution": "OMITIDA para este merge por instrucción explícita del usuario, mediante [skip ci]; se conservan resultados locales sin atribuirlos a CI remoto."
+  },
+  "inconsistenciesCorrected": [
+    "Documento frontend genérico sin diferenciar consumidor legacy y endpoint nuevo.",
+    "Diagramas sin firmas/propietarios ni trazabilidad de fuentes y sin convención explícita.",
+    "Inventario anterior insuficiente para enumerar miembros, DTOs e interfaces.",
+    "Estado de publicación en curso desactualizado.",
+    "Éxito sin bloqueos presentado como posibilidad efectiva aunque Assemble bloquea siempre aprobación.",
+    "Restricción :long y límites de cancelación no explicitados.",
+    "Matriz de diseño y pruebas históricas presentadas sin separar su momento respecto a esta revisión."
+  ],
+  "limitations": [
+    "Prueba estructural y sintáctica: no demuestra fidelidad completa de comportamiento ni cobertura integral de todos los casos de uso.",
+    "No se modifica lógica runtime, no se reejecuta E2E/login ni las 72 pruebas funcionales históricas.",
+    "React sin consumidor de preparación encontrado en checkout inspeccionado; sin prueba visual ni análisis TypeScript automatizado.",
+    "Sin auditoría exhaustiva de Dapper, QueryOptions/QueryResult, proveedores, host JWT o Workflow fuera de fronteras declaradas.",
+    "Esquema Production, vigencia documental de aprobación y ejecutores de confirmación/firma/correo pendientes o fuera del corte.",
+    "Sin garantía de snapshot transaccional ni aborto SQL por cancelación."
+  ],
+  "markdownLinksAtDocumentationRoot": "PASS: destinos locales existentes",
+  "contractSha256": "66b6270de39cc16548de3edc56617670e12a6b7691f86b068d662bf812b7bc9e",
+  "inventorySha256": "029efc7fa5eba7d4046ea3fcc1fdffb4fe4ae2c1cd5f152d2eb29408b7eebfef"
+}

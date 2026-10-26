@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test validate-diagrams.test.mjs",
+    "test": "node --test validate-diagrams.test.mjs validate-scrum472-diagrams.test.mjs",
     "validate": "node validate-diagrams.mjs"
   },
   "devDependencies": {
