@@ -6,7 +6,7 @@
     "flowRunId":  "fcf54c63f4884c039e61dee998a7e177",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-24T16:51:16.2661222Z",
-    "updatedAtUtc":  "2026-10-26T01:19:37.5193478Z",
+    "updatedAtUtc":  "2026-10-26T01:24:24.6365007Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -29,7 +29,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
+                                         "nextAction":  "Wait for: MiApp.Services: ci_pending"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -64,7 +64,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: pr_created; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Services: ci_pending; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -181,16 +181,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/324",
                                  "number":  324,
-                                 "state":  "pr_created"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "40253674519",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
+                                         "dependencySha":  "MiApp.DTOs=e41d663dccf7e28607a63c7e39db9f5ae512f34c;MiApp.Models=f45953247ef5905b20c40281e0457ec1de31da0c;MiApp.Repository=19e3c028319385ff707ab390adae624fde6c3e7d",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: ci_pending"
+                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -198,7 +198,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -222,11 +222,11 @@
                                          "dependencySha":  "MiApp.DTOs=e41d663dccf7e28607a63c7e39db9f5ae512f34c;MiApp.Models=f45953247ef5905b20c40281e0457ec1de31da0c",
                                          "lastCheckedAtUtc":  "2026-10-26T01:19:29.2134782Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "19e3c028319385ff707ab390adae624fde6c3e7d",
-                                    "mergedAtUtc":  "2026-10-26T01:19:31.2783395Z"
+                                    "mergedAtUtc":  "2026-10-26T01:19:29Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
