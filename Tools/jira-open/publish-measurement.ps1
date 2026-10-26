@@ -1,4 +1,28 @@
-# Optional local observer. No network calls and no mutation of workflow decisions.
+# Optional local observer. CI enrichment is a separate read-only subprocess.
+function Invoke-OpsxjPublishSummary {
+    param([hashtable]$Context, [switch]$CollectCi)
+    $info = New-Object Diagnostics.ProcessStartInfo
+    $info.FileName = 'node'
+    $helper = Join-Path $PSScriptRoot 'publish-report.cjs'
+    if ($helper.Contains('"') -or $Context.repoRoot.Contains('"')) { throw 'OPSXJ_REPORT_PATH_INVALID' }
+    $info.Arguments = '"' + $helper + '" --repo-root "' + $Context.repoRoot.TrimEnd('\') + '" --issue ' + $Context.issueKey
+    if ($CollectCi) { $info.Arguments += ' --collect-ci' }
+    $info.WorkingDirectory = $Context.repoRoot
+    $info.UseShellExecute = $false; $info.CreateNoWindow = $true
+    $info.RedirectStandardOutput = $true; $info.RedirectStandardError = $true
+    $process = New-Object Diagnostics.Process
+    $process.StartInfo = $info
+    try {
+        [void]$process.Start()
+        $stdout = $process.StandardOutput.ReadToEndAsync()
+        $stderr = $process.StandardError.ReadToEndAsync()
+        if (-not $process.WaitForExit(55000)) { $process.Kill(); throw 'OPSXJ_REPORT_TIMEOUT' }
+        if ($process.ExitCode -ne 0) { throw 'OPSXJ_REPORT_UNAVAILABLE' }
+        return $stdout.GetAwaiter().GetResult().Trim()
+    }
+    finally { $process.Dispose() }
+}
+
 function Invoke-PublishMeasurementGitRead {
     param([string]$RepoRoot, [string]$Arguments)
     $info = New-Object System.Diagnostics.ProcessStartInfo

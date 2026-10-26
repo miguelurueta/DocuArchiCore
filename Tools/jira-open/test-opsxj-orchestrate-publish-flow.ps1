@@ -599,7 +599,8 @@ Add-Content -Path $env:OPSXJ_TEST_REPO_VISIBILITY_LOG -Value $line
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "OPSXJ-3000 traceability auto-merge fixture")
             # Earlier default-mode calls ran without the optional helper installed.
             Copy-Item -Path (Join-Path $PSScriptRoot 'publish-measurement.ps1') -Destination (Join-Path $toolDir 'publish-measurement.ps1') -Force
-            Run-Git -RepoRoot $orchestratorRoot -CliArgs @('add','Tools/jira-open/publish-measurement.ps1')
+            Copy-Item -Path (Join-Path $PSScriptRoot 'publish-report.cjs') -Destination (Join-Path $toolDir 'publish-report.cjs') -Force
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @('add','Tools/jira-open/publish-measurement.ps1','Tools/jira-open/publish-report.cjs')
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @('commit','-m','fixture install optional measurement helper')
             $traceabilityAutoMergeRun = (& $scriptPath orchestrate:publish OPSXJ-3000 -NonInteractive -AutoMerge -MeasurePublish 2>&1 | Out-String)
             Assert-Contains -Value $traceabilityAutoMergeRun -Expected '"autoMerge":  true'

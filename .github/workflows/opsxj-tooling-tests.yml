@@ -41,6 +41,15 @@ jobs:
       - name: Run opsxj:test-pr
         run: npm run opsxj:test-pr
 
+      - name: Run opsxj:test-publish-report
+        run: npm run opsxj:test-publish-report
+
+      - name: Run opsxj:test-publish-measurement
+        run: npm run opsxj:test-publish-measurement
+
+      - name: Run opsxj:test-orchestrate-publish
+        run: npm run opsxj:test-orchestrate-publish
+
       - name: Run opsxj:test-archive
         run: npm run opsxj:test-archive
 

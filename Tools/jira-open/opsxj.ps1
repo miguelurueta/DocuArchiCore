@@ -19,6 +19,7 @@ param(
     [switch]$Resume,
     [switch]$AutoMerge,
     [switch]$MeasurePublish,
+    [switch]$MeasurePublishCi,
     [switch]$Finalize,
     [string]$IssueKey,
     [ValidateSet("workspace_guard", "dotnet_build", "api_run")]
@@ -35,8 +36,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 $script:OpsxjPublishMeasurement = $null
-if ($MeasurePublish -and $Command -ne 'orchestrate:publish') {
-    throw 'OPSXJ_MEASUREMENT_COMMAND_INVALID: -MeasurePublish is supported only by orchestrate:publish.'
+if (($MeasurePublish -or $MeasurePublishCi) -and $Command -ne 'orchestrate:publish') {
+    throw 'OPSXJ_MEASUREMENT_COMMAND_INVALID: -MeasurePublish and -MeasurePublishCi are supported only by orchestrate:publish.'
 }
 
 [Net.ServicePointManager]::SecurityProtocol = `
@@ -7695,11 +7696,11 @@ function Invoke-OrchestratePublish {
         [switch]$ForceIncompleteTasks, [switch]$RequireValidationEvidence,
         [switch]$TemporaryPublicRepos, [switch]$Resume, [switch]$AutoMerge,
         [ValidateSet("text", "json")][string]$Output = "text", [string]$Mode = "legacy",
-        [switch]$MeasurePublish
+        [switch]$MeasurePublish, [switch]$MeasurePublishCi
     )
     $arguments = @{}
-    foreach ($key in $PSBoundParameters.Keys) { if ($key -ne 'MeasurePublish') { $arguments[$key] = $PSBoundParameters[$key] } }
-    if (-not $MeasurePublish) { Invoke-OrchestratePublishCore @arguments; return }
+    foreach ($key in $PSBoundParameters.Keys) { if ($key -notin @('MeasurePublish','MeasurePublishCi')) { $arguments[$key] = $PSBoundParameters[$key] } }
+    if (-not ($MeasurePublish -or $MeasurePublishCi)) { Invoke-OrchestratePublishCore @arguments; return }
     $previousMeasurement = $script:OpsxjPublishMeasurement
     $measurement = $null
     try {
@@ -7730,6 +7731,11 @@ function Invoke-OrchestratePublish {
                 try {
                     Complete-OpsxjPublishMeasurement -Context $measurement
                     if ($Output -eq 'text') { Write-Host ('Publish measurement: ' + $measurement.relativePath + '/report.json') }
+                    try {
+                        $summary = Invoke-OpsxjPublishSummary -Context $measurement -CollectCi:$MeasurePublishCi
+                        if ($Output -eq 'text') { Write-Host ('Publish summary: ' + $summary + '/summary.md') }
+                    }
+                    catch { Write-Warning 'OPSXJ_SUMMARY_UNAVAILABLE: consolidated measurement is unavailable; the invocation report and workflow outcome are preserved.' -WarningAction Continue }
                 }
                 catch {
                     $reason = 'OPSXJ_MEASUREMENT_IO_FAILURE'
@@ -10364,7 +10370,7 @@ try {
         if ($SkipJira) {
             throw "Policy enforced: -SkipJira is not allowed in opsxj:orchestrate:publish."
         }
-        Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -TemporaryPublicRepos:$TemporaryPublicRepos -Resume:$Resume -AutoMerge:$AutoMerge -MeasurePublish:$MeasurePublish -Output $Output -Mode $executionMode
+        Invoke-OrchestratePublish -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -ForceIncompleteTasks:$ForceIncompleteTasks -RequireValidationEvidence:$RequireValidationEvidence -TemporaryPublicRepos:$TemporaryPublicRepos -Resume:$Resume -AutoMerge:$AutoMerge -MeasurePublish:$MeasurePublish -MeasurePublishCi:$MeasurePublishCi -Output $Output -Mode $executionMode
     }
     elseif ($Command -eq "orchestrate:status") {
         Invoke-OrchestrateStatus -RepoRoot $repoRoot -IssueOrChange $IssueOrChange -Output $Output
