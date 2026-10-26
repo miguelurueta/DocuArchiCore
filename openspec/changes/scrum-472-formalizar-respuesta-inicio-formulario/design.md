@@ -111,7 +111,7 @@ PR Plan:
 | 5 | DocuArchi.Api | implementation | repo_build | MiApp.Services | HTTP serializado, DI y Production |
 | 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | pruebas focales, ERR-01..08 y reconstrucción del conjunto final |
 
-Los cinco satélites tienen diff funcional real y se declararon `implementation_required` en sync/estado antes de primera publicación, corrigiendo la clasificación inicial de preparación. No se agregó capacidad ni repo al alcance original; el plan inicial se conserva en evidencia. Models aporta proyecciones y se incluye en el gate final. Esta tabla no autoriza merge automático. El baseline inicial no acredita la API; la evidencia posterior de implementación se registra separadamente.
+Los cinco satélites tienen diff funcional real y se declararon `implementation_required` en sync/estado antes de primera publicación, corrigiendo la clasificación inicial de preparación. No se agregó capacidad ni repo al alcance original; el plan inicial se conserva en evidencia. Models aporta proyecciones y se incluye en el gate final. La tabla define el orden; el usuario autorizó posteriormente los merges con CI aprobado y ventana pública temporal, seguida de restauración a privado. Ver Evidencias/11-Publicacion-Y-Merges.json de la carpeta técnica SCRUM-472. El baseline inicial no acredita la API; la evidencia posterior de implementación se registra separadamente.
 
 ## Risks / Trade-offs
 

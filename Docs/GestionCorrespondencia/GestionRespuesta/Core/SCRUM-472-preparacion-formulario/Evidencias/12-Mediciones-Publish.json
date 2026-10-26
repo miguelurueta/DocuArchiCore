@@ -1,0 +1,3385 @@
+﻿[
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T005020533Z-8ce77cf382694d27b86fbbac9a48db97",
+        "mode":  "publish",
+        "startedAtUtc":  "2026-10-26T00:50:20.5333004Z",
+        "endedAtUtc":  "2026-10-26T00:50:24.4067512Z",
+        "baselineHead":  "970b8343e551d56fceb709a382b24f19c7b842cf",
+        "invocationOutcome":  "threw",
+        "workflowErrorCode":  null,
+        "elapsedMs":  3772,
+        "publishBodyElapsedMs":  3561,
+        "observerSetupMs":  211,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3529,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3550,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3757,
+                           "repository":  null,
+                           "status":  "error",
+                           "eventId":  3
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  120
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T005115384Z-6ef32a0715f648a4a442a53c8c4a8fbd",
+        "mode":  "publish",
+        "startedAtUtc":  "2026-10-26T00:51:15.3845219Z",
+        "endedAtUtc":  "2026-10-26T00:51:18.7963322Z",
+        "baselineHead":  "970b8343e551d56fceb709a382b24f19c7b842cf",
+        "invocationOutcome":  "threw",
+        "workflowErrorCode":  "OPSXJ_STATE_INVALID",
+        "elapsedMs":  3307,
+        "publishBodyElapsedMs":  3113,
+        "observerSetupMs":  194,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  2989,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3015,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3213,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  3263,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  120
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T005151813Z-a18aec20dd3444d5a991382fc294b1ab",
+        "mode":  "publish",
+        "startedAtUtc":  "2026-10-26T00:51:51.8139670Z",
+        "endedAtUtc":  "2026-10-26T00:52:10.1588685Z",
+        "baselineHead":  "46d2eb778c0bf9819af20f9e48514b6839d88527",
+        "invocationOutcome":  "returned",
+        "workflowErrorCode":  null,
+        "elapsedMs":  18234,
+        "publishBodyElapsedMs":  18043,
+        "observerSetupMs":  191,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3013,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3039,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3342,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  3387,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_dependency_gate",
+                           "elapsedMs":  3507,
+                           "repository":  null,
+                           "status":  "warning",
+                           "eventId":  5
+                       },
+                       {
+                           "eventId":  6,
+                           "description":  "A functional pull request was created.",
+                           "kind":  "decision",
+                           "elapsedMs":  9304,
+                           "repository":  "MiApp.DTOs",
+                           "action":  "pr_created"
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_repo_pr",
+                           "prNumber":  201,
+                           "elapsedMs":  9313,
+                           "repository":  "MiApp.DTOs",
+                           "status":  "ok",
+                           "eventId":  7
+                       },
+                       {
+                           "eventId":  8,
+                           "description":  "A functional pull request was created.",
+                           "kind":  "decision",
+                           "elapsedMs":  14077,
+                           "repository":  "MiApp.Models",
+                           "action":  "pr_created"
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_repo_pr",
+                           "prNumber":  134,
+                           "elapsedMs":  14078,
+                           "repository":  "MiApp.Models",
+                           "status":  "ok",
+                           "eventId":  9
+                       },
+                       {
+                           "phasesMs":  {
+                                            "publishMs":  14694,
+                                            "impactDetectionMs":  112,
+                                            "preflightMs":  3132,
+                                            "totalMs":  17942
+                                        },
+                           "kind":  "native_log",
+                           "step":  "timing_summary",
+                           "elapsedMs":  18228,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  10
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  137
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T010549883Z-3f1b641c287544fb9ef40c9c28be972a",
+        "mode":  "auto_merge",
+        "startedAtUtc":  "2026-10-26T01:05:49.8831747Z",
+        "endedAtUtc":  "2026-10-26T01:05:54.1334137Z",
+        "baselineHead":  "2220a00b1758964d93e550b2d40a7d0f4edcf6c6",
+        "invocationOutcome":  "threw",
+        "workflowErrorCode":  null,
+        "elapsedMs":  4134,
+        "publishBodyElapsedMs":  3871,
+        "observerSetupMs":  263,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3736,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3764,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  4107,
+                           "repository":  null,
+                           "status":  "error",
+                           "eventId":  3
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  131
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T010729798Z-3aa05baa77434be8950f14f4d84376c6",
+        "mode":  "auto_merge",
+        "startedAtUtc":  "2026-10-26T01:07:29.7986806Z",
+        "endedAtUtc":  "2026-10-26T01:07:51.4418435Z",
+        "baselineHead":  "2220a00b1758964d93e550b2d40a7d0f4edcf6c6",
+        "invocationOutcome":  "returned",
+        "workflowErrorCode":  null,
+        "elapsedMs":  21540,
+        "publishBodyElapsedMs":  21354,
+        "observerSetupMs":  186,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3049,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3118,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3456,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  3527,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       },
+                       {
+                           "eventId":  5,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  3694,
+                           "repository":  "DocuArchiCore.Abstractions",
+                           "action":  "not_required"
+                       },
+                       {
+                           "eventId":  6,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  3698,
+                           "repository":  "DocuArchiCore.Web",
+                           "action":  "not_required"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346028057",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346000723",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                           "prNumber":  201,
+                           "elapsedMs":  5361,
+                           "repository":  "MiApp.DTOs",
+                           "eventId":  7
+                       },
+                       {
+                           "durationMs":  4249,
+                           "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  201,
+                           "elapsedMs":  7964,
+                           "repository":  "MiApp.DTOs",
+                           "status":  "ok",
+                           "eventId":  8
+                       },
+                       {
+                           "eventId":  9,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  7974,
+                           "repository":  "MiApp.DTOs",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346042290",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346007230",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+                           "prNumber":  134,
+                           "elapsedMs":  8971,
+                           "repository":  "MiApp.Models",
+                           "eventId":  10
+                       },
+                       {
+                           "durationMs":  3850,
+                           "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  134,
+                           "elapsedMs":  11822,
+                           "repository":  "MiApp.Models",
+                           "status":  "ok",
+                           "eventId":  11
+                       },
+                       {
+                           "eventId":  12,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  11824,
+                           "repository":  "MiApp.Models",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  11909,
+                           "repository":  "MiApp.Repository",
+                           "eventId":  13
+                       },
+                       {
+                           "durationMs":  4801,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  213,
+                           "elapsedMs":  16627,
+                           "repository":  "MiApp.Repository",
+                           "status":  "ok",
+                           "eventId":  14
+                       },
+                       {
+                           "eventId":  15,
+                           "description":  "A functional pull request was created.",
+                           "kind":  "decision",
+                           "elapsedMs":  16628,
+                           "repository":  "MiApp.Repository",
+                           "action":  "pr_created"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  16722,
+                           "repository":  "MiApp.Services",
+                           "eventId":  16
+                       },
+                       {
+                           "durationMs":  167,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "elapsedMs":  16796,
+                           "repository":  "MiApp.Services",
+                           "status":  "ok",
+                           "eventId":  17
+                       },
+                       {
+                           "eventId":  18,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  16799,
+                           "repository":  "MiApp.Services",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  16910,
+                           "repository":  "DocuArchi.Api",
+                           "eventId":  19
+                       },
+                       {
+                           "durationMs":  179,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "elapsedMs":  16980,
+                           "repository":  "DocuArchi.Api",
+                           "status":  "ok",
+                           "eventId":  20
+                       },
+                       {
+                           "eventId":  21,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  16981,
+                           "repository":  "DocuArchi.Api",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121343964016",
+                                              "status":  "completed",
+                                              "name":  "Immutable validation gate",
+                                              "runId":  "40251417260",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121343963981",
+                                              "status":  "completed",
+                                              "name":  "Validate submitted documentation without heavy build",
+                                              "runId":  "40251417260",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121343963329",
+                                              "status":  "completed",
+                                              "name":  "Validate immutable unit",
+                                              "runId":  "40251417260",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121343963097",
+                                              "status":  "completed",
+                                              "name":  "CI flow summary",
+                                              "runId":  "40251417260",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121343954019",
+                                              "status":  "completed",
+                                              "name":  "Detect immutable validation plan",
+                                              "runId":  "40251417260",
+                                              "conclusion":  "failure"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "c4c9a767005d618006b75a72d8eb31523fee0bda",
+                           "prNumber":  737,
+                           "elapsedMs":  17872,
+                           "repository":  "DocuArchiCore",
+                           "eventId":  22
+                       },
+                       {
+                           "durationMs":  978,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  737,
+                           "elapsedMs":  17959,
+                           "repository":  "DocuArchiCore",
+                           "status":  "ok",
+                           "eventId":  23
+                       },
+                       {
+                           "eventId":  24,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  17961,
+                           "repository":  "DocuArchiCore",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "phasesMs":  {
+                                            "totalMs":  21220
+                                        },
+                           "kind":  "native_log",
+                           "step":  "timing_summary",
+                           "elapsedMs":  21523,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  25
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  137
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T011223657Z-80910413484c470eb8ae88ad7f51f881",
+        "mode":  "auto_merge",
+        "startedAtUtc":  "2026-10-26T01:12:23.6579449Z",
+        "endedAtUtc":  "2026-10-26T01:12:38.4660497Z",
+        "baselineHead":  "acd998246acc8c5261d08d053792de40505297ab",
+        "invocationOutcome":  "returned",
+        "workflowErrorCode":  null,
+        "elapsedMs":  14695,
+        "publishBodyElapsedMs":  14499,
+        "observerSetupMs":  196,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3350,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3455,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3842,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  3923,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       },
+                       {
+                           "eventId":  5,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  4086,
+                           "repository":  "DocuArchiCore.Abstractions",
+                           "action":  "not_required"
+                       },
+                       {
+                           "eventId":  6,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  4089,
+                           "repository":  "DocuArchiCore.Web",
+                           "action":  "not_required"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346028057",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346000723",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                           "prNumber":  201,
+                           "elapsedMs":  5437,
+                           "repository":  "MiApp.DTOs",
+                           "eventId":  7
+                       },
+                       {
+                           "durationMs":  1528,
+                           "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  201,
+                           "elapsedMs":  5635,
+                           "repository":  "MiApp.DTOs",
+                           "status":  "ok",
+                           "eventId":  8
+                       },
+                       {
+                           "eventId":  9,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  5638,
+                           "repository":  "MiApp.DTOs",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346042290",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346007230",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+                           "prNumber":  134,
+                           "elapsedMs":  6467,
+                           "repository":  "MiApp.Models",
+                           "eventId":  10
+                       },
+                       {
+                           "durationMs":  881,
+                           "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  134,
+                           "elapsedMs":  6521,
+                           "repository":  "MiApp.Models",
+                           "status":  "ok",
+                           "eventId":  11
+                       },
+                       {
+                           "eventId":  12,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  6523,
+                           "repository":  "MiApp.Models",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121347789940",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121347759201",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "b7244e625864037ccdfd43b44303338f5a8d5e83",
+                           "prNumber":  213,
+                           "elapsedMs":  7438,
+                           "repository":  "MiApp.Repository",
+                           "eventId":  13
+                       },
+                       {
+                           "durationMs":  2853,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+                           "prNumber":  213,
+                           "elapsedMs":  9380,
+                           "repository":  "MiApp.Repository",
+                           "status":  "ok",
+                           "eventId":  14
+                       },
+                       {
+                           "eventId":  15,
+                           "description":  "The workflow reported a blocker; inspect controlled codes and native logs.",
+                           "kind":  "decision",
+                           "elapsedMs":  9382,
+                           "repository":  "MiApp.Repository",
+                           "action":  "blocked"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  9478,
+                           "repository":  "MiApp.Services",
+                           "eventId":  16
+                       },
+                       {
+                           "durationMs":  169,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "elapsedMs":  9550,
+                           "repository":  "MiApp.Services",
+                           "status":  "ok",
+                           "eventId":  17
+                       },
+                       {
+                           "eventId":  18,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  9552,
+                           "repository":  "MiApp.Services",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  9645,
+                           "repository":  "DocuArchi.Api",
+                           "eventId":  19
+                       },
+                       {
+                           "durationMs":  155,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "elapsedMs":  9705,
+                           "repository":  "DocuArchi.Api",
+                           "status":  "ok",
+                           "eventId":  20
+                       },
+                       {
+                           "eventId":  21,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  9707,
+                           "repository":  "DocuArchi.Api",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121348756267",
+                                              "status":  "completed",
+                                              "name":  "CI flow summary",
+                                              "runId":  "40252684377",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121348708268",
+                                              "status":  "completed",
+                                              "name":  "Immutable validation gate",
+                                              "runId":  "40252684377",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121347841206",
+                                              "status":  "completed",
+                                              "name":  "Validate submitted documentation without heavy build",
+                                              "runId":  "40252684377",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121347840476",
+                                              "status":  "completed",
+                                              "name":  "Validate immutable unit / Validate immutable multi-repo unit",
+                                              "runId":  "40252684377",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121347794105",
+                                              "status":  "completed",
+                                              "name":  "Detect immutable validation plan",
+                                              "runId":  "40252684377",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "acd998246acc8c5261d08d053792de40505297ab",
+                           "prNumber":  737,
+                           "elapsedMs":  11010,
+                           "repository":  "DocuArchiCore",
+                           "eventId":  22
+                       },
+                       {
+                           "durationMs":  1381,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  737,
+                           "elapsedMs":  11094,
+                           "repository":  "DocuArchiCore",
+                           "status":  "ok",
+                           "eventId":  23
+                       },
+                       {
+                           "eventId":  24,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  11097,
+                           "repository":  "DocuArchiCore",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "phasesMs":  {
+                                            "totalMs":  14364
+                                        },
+                           "kind":  "native_log",
+                           "step":  "timing_summary",
+                           "elapsedMs":  14684,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  25
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  141
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T011416527Z-cca2dce0f1bf4e778ef396a010494ccb",
+        "mode":  "auto_merge",
+        "startedAtUtc":  "2026-10-26T01:14:16.5271940Z",
+        "endedAtUtc":  "2026-10-26T01:14:28.8900895Z",
+        "baselineHead":  "caa610cf9871fb2b027520fd7f3e7ba9de4be7d9",
+        "invocationOutcome":  "returned",
+        "workflowErrorCode":  null,
+        "elapsedMs":  12253,
+        "publishBodyElapsedMs":  12063,
+        "observerSetupMs":  190,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  2875,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  2943,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3275,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  3339,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       },
+                       {
+                           "eventId":  5,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  3521,
+                           "repository":  "DocuArchiCore.Abstractions",
+                           "action":  "not_required"
+                       },
+                       {
+                           "eventId":  6,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  3524,
+                           "repository":  "DocuArchiCore.Web",
+                           "action":  "not_required"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346028057",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346000723",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                           "prNumber":  201,
+                           "elapsedMs":  4852,
+                           "repository":  "MiApp.DTOs",
+                           "eventId":  7
+                       },
+                       {
+                           "durationMs":  1503,
+                           "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  201,
+                           "elapsedMs":  5037,
+                           "repository":  "MiApp.DTOs",
+                           "status":  "ok",
+                           "eventId":  8
+                       },
+                       {
+                           "eventId":  9,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  5039,
+                           "repository":  "MiApp.DTOs",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346042290",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346007230",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+                           "prNumber":  134,
+                           "elapsedMs":  5797,
+                           "repository":  "MiApp.Models",
+                           "eventId":  10
+                       },
+                       {
+                           "durationMs":  820,
+                           "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  134,
+                           "elapsedMs":  5862,
+                           "repository":  "MiApp.Models",
+                           "status":  "ok",
+                           "eventId":  11
+                       },
+                       {
+                           "eventId":  12,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  5864,
+                           "repository":  "MiApp.Models",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121347789940",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121347759201",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "b7244e625864037ccdfd43b44303338f5a8d5e83",
+                           "prNumber":  213,
+                           "elapsedMs":  6686,
+                           "repository":  "MiApp.Repository",
+                           "eventId":  13
+                       },
+                       {
+                           "durationMs":  1738,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  213,
+                           "elapsedMs":  7603,
+                           "repository":  "MiApp.Repository",
+                           "status":  "ok",
+                           "eventId":  14
+                       },
+                       {
+                           "eventId":  15,
+                           "description":  "The workflow restarted validation for updated dependencies.",
+                           "kind":  "decision",
+                           "elapsedMs":  7605,
+                           "repository":  "MiApp.Repository",
+                           "action":  "ci_rerun"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  7692,
+                           "repository":  "MiApp.Services",
+                           "eventId":  16
+                       },
+                       {
+                           "durationMs":  150,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "elapsedMs":  7757,
+                           "repository":  "MiApp.Services",
+                           "status":  "ok",
+                           "eventId":  17
+                       },
+                       {
+                           "eventId":  18,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  7759,
+                           "repository":  "MiApp.Services",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  7847,
+                           "repository":  "DocuArchi.Api",
+                           "eventId":  19
+                       },
+                       {
+                           "durationMs":  145,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "elapsedMs":  7901,
+                           "repository":  "DocuArchi.Api",
+                           "status":  "ok",
+                           "eventId":  20
+                       },
+                       {
+                           "eventId":  21,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  7903,
+                           "repository":  "DocuArchi.Api",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121349041961",
+                                              "status":  "completed",
+                                              "name":  "Immutable validation gate",
+                                              "runId":  "40253092354",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121349041782",
+                                              "status":  "completed",
+                                              "name":  "Validate immutable unit",
+                                              "runId":  "40253092354",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121349041762",
+                                              "status":  "completed",
+                                              "name":  "Validate submitted documentation without heavy build",
+                                              "runId":  "40253092354",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121349040517",
+                                              "status":  "completed",
+                                              "name":  "CI flow summary",
+                                              "runId":  "40253092354",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121349030030",
+                                              "status":  "completed",
+                                              "name":  "Detect immutable validation plan",
+                                              "runId":  "40253092354",
+                                              "conclusion":  "failure"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "caa610cf9871fb2b027520fd7f3e7ba9de4be7d9",
+                           "prNumber":  737,
+                           "elapsedMs":  8934,
+                           "repository":  "DocuArchiCore",
+                           "eventId":  22
+                       },
+                       {
+                           "durationMs":  1103,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  737,
+                           "elapsedMs":  9002,
+                           "repository":  "DocuArchiCore",
+                           "status":  "ok",
+                           "eventId":  23
+                       },
+                       {
+                           "eventId":  24,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  9003,
+                           "repository":  "DocuArchiCore",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "phasesMs":  {
+                                            "totalMs":  11932
+                                        },
+                           "kind":  "native_log",
+                           "step":  "timing_summary",
+                           "elapsedMs":  12235,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  25
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  150
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T011922120Z-293a988b3ca04f28afad86f20edc2ac3",
+        "mode":  "auto_merge",
+        "startedAtUtc":  "2026-10-26T01:19:22.1207367Z",
+        "endedAtUtc":  "2026-10-26T01:19:41.3808939Z",
+        "baselineHead":  "a657ca752fe2304126d59819a5a9ca131d829149",
+        "invocationOutcome":  "returned",
+        "workflowErrorCode":  null,
+        "elapsedMs":  19142,
+        "publishBodyElapsedMs":  18948,
+        "observerSetupMs":  194,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3108,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3175,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3503,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  3562,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       },
+                       {
+                           "eventId":  5,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  3717,
+                           "repository":  "DocuArchiCore.Abstractions",
+                           "action":  "not_required"
+                       },
+                       {
+                           "eventId":  6,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  3721,
+                           "repository":  "DocuArchiCore.Web",
+                           "action":  "not_required"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346028057",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346000723",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                           "prNumber":  201,
+                           "elapsedMs":  5129,
+                           "repository":  "MiApp.DTOs",
+                           "eventId":  7
+                       },
+                       {
+                           "durationMs":  1580,
+                           "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  201,
+                           "elapsedMs":  5311,
+                           "repository":  "MiApp.DTOs",
+                           "status":  "ok",
+                           "eventId":  8
+                       },
+                       {
+                           "eventId":  9,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  5313,
+                           "repository":  "MiApp.DTOs",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346042290",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346007230",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+                           "prNumber":  134,
+                           "elapsedMs":  6126,
+                           "repository":  "MiApp.Models",
+                           "eventId":  10
+                       },
+                       {
+                           "durationMs":  874,
+                           "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  134,
+                           "elapsedMs":  6188,
+                           "repository":  "MiApp.Models",
+                           "status":  "ok",
+                           "eventId":  11
+                       },
+                       {
+                           "eventId":  12,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  6190,
+                           "repository":  "MiApp.Models",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121349488550",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121349462552",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "b7244e625864037ccdfd43b44303338f5a8d5e83",
+                           "prNumber":  213,
+                           "elapsedMs":  7075,
+                           "repository":  "MiApp.Repository",
+                           "eventId":  13
+                       },
+                       {
+                           "durationMs":  3036,
+                           "sha":  "19e3c028319385ff707ab390adae624fde6c3e7d",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  213,
+                           "elapsedMs":  9223,
+                           "repository":  "MiApp.Repository",
+                           "status":  "ok",
+                           "eventId":  14
+                       },
+                       {
+                           "eventId":  15,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  9226,
+                           "repository":  "MiApp.Repository",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  9316,
+                           "repository":  "MiApp.Services",
+                           "eventId":  16
+                       },
+                       {
+                           "durationMs":  5009,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  324,
+                           "elapsedMs":  14237,
+                           "repository":  "MiApp.Services",
+                           "status":  "ok",
+                           "eventId":  17
+                       },
+                       {
+                           "eventId":  18,
+                           "description":  "A functional pull request was created.",
+                           "kind":  "decision",
+                           "elapsedMs":  14240,
+                           "repository":  "MiApp.Services",
+                           "action":  "pr_created"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  14397,
+                           "repository":  "DocuArchi.Api",
+                           "eventId":  19
+                       },
+                       {
+                           "durationMs":  235,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "elapsedMs":  14477,
+                           "repository":  "DocuArchi.Api",
+                           "status":  "ok",
+                           "eventId":  20
+                       },
+                       {
+                           "eventId":  21,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  14482,
+                           "repository":  "DocuArchi.Api",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121350509429",
+                                              "status":  "completed",
+                                              "name":  "CI flow summary",
+                                              "runId":  "40253248815",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121350460635",
+                                              "status":  "completed",
+                                              "name":  "Immutable validation gate",
+                                              "runId":  "40253248815",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121349600149",
+                                              "status":  "completed",
+                                              "name":  "Validate submitted documentation without heavy build",
+                                              "runId":  "40253248815",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121349599113",
+                                              "status":  "completed",
+                                              "name":  "Validate immutable unit / Validate immutable multi-repo unit",
+                                              "runId":  "40253248815",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121349505772",
+                                              "status":  "completed",
+                                              "name":  "Detect immutable validation plan",
+                                              "runId":  "40253248815",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "a657ca752fe2304126d59819a5a9ca131d829149",
+                           "prNumber":  737,
+                           "elapsedMs":  15394,
+                           "repository":  "DocuArchiCore",
+                           "eventId":  22
+                       },
+                       {
+                           "durationMs":  1036,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  737,
+                           "elapsedMs":  15519,
+                           "repository":  "DocuArchiCore",
+                           "status":  "ok",
+                           "eventId":  23
+                       },
+                       {
+                           "eventId":  24,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  15522,
+                           "repository":  "DocuArchiCore",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "phasesMs":  {
+                                            "totalMs":  18802
+                                        },
+                           "kind":  "native_log",
+                           "step":  "timing_summary",
+                           "elapsedMs":  19128,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  25
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  153
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T012414119Z-13ea361a17794071bb6a501ad5859db0",
+        "mode":  "auto_merge",
+        "startedAtUtc":  "2026-10-26T01:24:14.1196621Z",
+        "endedAtUtc":  "2026-10-26T01:24:28.3650358Z",
+        "baselineHead":  "f8c062f475f7ac2cf75a66bf4b6fd1e81179a905",
+        "invocationOutcome":  "returned",
+        "workflowErrorCode":  null,
+        "elapsedMs":  14128,
+        "publishBodyElapsedMs":  13882,
+        "observerSetupMs":  246,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3530,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3617,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  4025,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  4119,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       },
+                       {
+                           "eventId":  5,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  4335,
+                           "repository":  "DocuArchiCore.Abstractions",
+                           "action":  "not_required"
+                       },
+                       {
+                           "eventId":  6,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  4339,
+                           "repository":  "DocuArchiCore.Web",
+                           "action":  "not_required"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346028057",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346000723",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                           "prNumber":  201,
+                           "elapsedMs":  5762,
+                           "repository":  "MiApp.DTOs",
+                           "eventId":  7
+                       },
+                       {
+                           "durationMs":  1567,
+                           "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  201,
+                           "elapsedMs":  5926,
+                           "repository":  "MiApp.DTOs",
+                           "status":  "ok",
+                           "eventId":  8
+                       },
+                       {
+                           "eventId":  9,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  5929,
+                           "repository":  "MiApp.DTOs",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346042290",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346007230",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+                           "prNumber":  134,
+                           "elapsedMs":  6752,
+                           "repository":  "MiApp.Models",
+                           "eventId":  10
+                       },
+                       {
+                           "durationMs":  891,
+                           "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  134,
+                           "elapsedMs":  6822,
+                           "repository":  "MiApp.Models",
+                           "status":  "ok",
+                           "eventId":  11
+                       },
+                       {
+                           "eventId":  12,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  6826,
+                           "repository":  "MiApp.Models",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121349488550",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121349462552",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "b7244e625864037ccdfd43b44303338f5a8d5e83",
+                           "prNumber":  213,
+                           "elapsedMs":  7634,
+                           "repository":  "MiApp.Repository",
+                           "eventId":  13
+                       },
+                       {
+                           "durationMs":  892,
+                           "sha":  "19e3c028319385ff707ab390adae624fde6c3e7d",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  213,
+                           "elapsedMs":  7721,
+                           "repository":  "MiApp.Repository",
+                           "status":  "ok",
+                           "eventId":  14
+                       },
+                       {
+                           "eventId":  15,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  7722,
+                           "repository":  "MiApp.Repository",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121350824124",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40253674519",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121350801486",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40253674519",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "fbbc3f5b4f8b1a42ebc3f77353e2d726f2ae8b68",
+                           "prNumber":  324,
+                           "elapsedMs":  8601,
+                           "repository":  "MiApp.Services",
+                           "eventId":  16
+                       },
+                       {
+                           "durationMs":  1770,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  324,
+                           "elapsedMs":  9487,
+                           "repository":  "MiApp.Services",
+                           "status":  "ok",
+                           "eventId":  17
+                       },
+                       {
+                           "eventId":  18,
+                           "description":  "The workflow restarted validation for updated dependencies.",
+                           "kind":  "decision",
+                           "elapsedMs":  9490,
+                           "repository":  "MiApp.Services",
+                           "action":  "ci_rerun"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  9595,
+                           "repository":  "DocuArchi.Api",
+                           "eventId":  19
+                       },
+                       {
+                           "durationMs":  178,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "elapsedMs":  9672,
+                           "repository":  "DocuArchi.Api",
+                           "status":  "ok",
+                           "eventId":  20
+                       },
+                       {
+                           "eventId":  21,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  9674,
+                           "repository":  "DocuArchi.Api",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121351597518",
+                                              "status":  "completed",
+                                              "name":  "CI flow summary",
+                                              "runId":  "40253682369",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121351553125",
+                                              "status":  "completed",
+                                              "name":  "Immutable validation gate",
+                                              "runId":  "40253682369",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121350884045",
+                                              "status":  "completed",
+                                              "name":  "Validate submitted documentation without heavy build",
+                                              "runId":  "40253682369",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121350883014",
+                                              "status":  "completed",
+                                              "name":  "Validate immutable unit / Validate immutable multi-repo unit",
+                                              "runId":  "40253682369",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121350827258",
+                                              "status":  "completed",
+                                              "name":  "Detect immutable validation plan",
+                                              "runId":  "40253682369",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "f8c062f475f7ac2cf75a66bf4b6fd1e81179a905",
+                           "prNumber":  737,
+                           "elapsedMs":  10519,
+                           "repository":  "DocuArchiCore",
+                           "eventId":  22
+                       },
+                       {
+                           "durationMs":  926,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  737,
+                           "elapsedMs":  10596,
+                           "repository":  "DocuArchiCore",
+                           "status":  "ok",
+                           "eventId":  23
+                       },
+                       {
+                           "eventId":  24,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  10599,
+                           "repository":  "DocuArchiCore",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "phasesMs":  {
+                                            "totalMs":  13734
+                                        },
+                           "kind":  "native_log",
+                           "step":  "timing_summary",
+                           "elapsedMs":  14114,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  25
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  151
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T012840996Z-6e2e4796cae044d2b407c189ab5c6b93",
+        "mode":  "auto_merge",
+        "startedAtUtc":  "2026-10-26T01:28:40.9961697Z",
+        "endedAtUtc":  "2026-10-26T01:28:55.7004489Z",
+        "baselineHead":  "27f8b44fd5c21f0a85c74f7126cdc29b01808a25",
+        "invocationOutcome":  "threw",
+        "workflowErrorCode":  "OPSXJ_GITHUB_REMOTE_FAILURE",
+        "elapsedMs":  14583,
+        "publishBodyElapsedMs":  14352,
+        "observerSetupMs":  231,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3355,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3427,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3817,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  3884,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       },
+                       {
+                           "eventId":  5,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  4064,
+                           "repository":  "DocuArchiCore.Abstractions",
+                           "action":  "not_required"
+                       },
+                       {
+                           "eventId":  6,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  4068,
+                           "repository":  "DocuArchiCore.Web",
+                           "action":  "not_required"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346028057",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346000723",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                           "prNumber":  201,
+                           "elapsedMs":  5468,
+                           "repository":  "MiApp.DTOs",
+                           "eventId":  7
+                       },
+                       {
+                           "durationMs":  1553,
+                           "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  201,
+                           "elapsedMs":  5634,
+                           "repository":  "MiApp.DTOs",
+                           "status":  "ok",
+                           "eventId":  8
+                       },
+                       {
+                           "eventId":  9,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  5637,
+                           "repository":  "MiApp.DTOs",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346042290",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346007230",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+                           "prNumber":  134,
+                           "elapsedMs":  6386,
+                           "repository":  "MiApp.Models",
+                           "eventId":  10
+                       },
+                       {
+                           "durationMs":  833,
+                           "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  134,
+                           "elapsedMs":  6463,
+                           "repository":  "MiApp.Models",
+                           "status":  "ok",
+                           "eventId":  11
+                       },
+                       {
+                           "eventId":  12,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  6465,
+                           "repository":  "MiApp.Models",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121349488550",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121349462552",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "b7244e625864037ccdfd43b44303338f5a8d5e83",
+                           "prNumber":  213,
+                           "elapsedMs":  7209,
+                           "repository":  "MiApp.Repository",
+                           "eventId":  13
+                       },
+                       {
+                           "durationMs":  810,
+                           "sha":  "19e3c028319385ff707ab390adae624fde6c3e7d",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  213,
+                           "elapsedMs":  7279,
+                           "repository":  "MiApp.Repository",
+                           "status":  "ok",
+                           "eventId":  14
+                       },
+                       {
+                           "eventId":  15,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  7281,
+                           "repository":  "MiApp.Repository",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121351999771",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40253674519",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121351977510",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40253674519",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "fbbc3f5b4f8b1a42ebc3f77353e2d726f2ae8b68",
+                           "prNumber":  324,
+                           "elapsedMs":  8085,
+                           "repository":  "MiApp.Services",
+                           "eventId":  16
+                       },
+                       {
+                           "durationMs":  3132,
+                           "sha":  "51eddad32e18784f2bbe11674f73340d2ab2690d",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  324,
+                           "elapsedMs":  10411,
+                           "repository":  "MiApp.Services",
+                           "status":  "ok",
+                           "eventId":  17
+                       },
+                       {
+                           "eventId":  18,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  10413,
+                           "repository":  "MiApp.Services",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  10507,
+                           "repository":  "DocuArchi.Api",
+                           "eventId":  19
+                       },
+                       {
+                           "phasesMs":  {
+                                            "totalMs":  14215
+                                        },
+                           "kind":  "native_log",
+                           "step":  "timing_summary",
+                           "elapsedMs":  14571,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  20
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  162
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T015340511Z-48b7cf95a5ba4e14b323c934fd0606f6",
+        "mode":  "auto_merge",
+        "startedAtUtc":  "2026-10-26T01:53:40.5117225Z",
+        "endedAtUtc":  "2026-10-26T01:53:58.3766001Z",
+        "baselineHead":  "f123a77579406e9b22dddf1deb412c2eb07d108c",
+        "invocationOutcome":  "returned",
+        "workflowErrorCode":  null,
+        "elapsedMs":  17756,
+        "publishBodyElapsedMs":  17552,
+        "observerSetupMs":  204,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3071,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3122,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3448,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  3497,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       },
+                       {
+                           "eventId":  5,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  3652,
+                           "repository":  "DocuArchiCore.Abstractions",
+                           "action":  "not_required"
+                       },
+                       {
+                           "eventId":  6,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  3655,
+                           "repository":  "DocuArchiCore.Web",
+                           "action":  "not_required"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346028057",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346000723",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                           "prNumber":  201,
+                           "elapsedMs":  4897,
+                           "repository":  "MiApp.DTOs",
+                           "eventId":  7
+                       },
+                       {
+                           "durationMs":  1363,
+                           "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  201,
+                           "elapsedMs":  5028,
+                           "repository":  "MiApp.DTOs",
+                           "status":  "ok",
+                           "eventId":  8
+                       },
+                       {
+                           "eventId":  9,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  5030,
+                           "repository":  "MiApp.DTOs",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346042290",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346007230",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+                           "prNumber":  134,
+                           "elapsedMs":  5852,
+                           "repository":  "MiApp.Models",
+                           "eventId":  10
+                       },
+                       {
+                           "durationMs":  866,
+                           "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  134,
+                           "elapsedMs":  5899,
+                           "repository":  "MiApp.Models",
+                           "status":  "ok",
+                           "eventId":  11
+                       },
+                       {
+                           "eventId":  12,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  5901,
+                           "repository":  "MiApp.Models",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121349488550",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121349462552",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "b7244e625864037ccdfd43b44303338f5a8d5e83",
+                           "prNumber":  213,
+                           "elapsedMs":  6613,
+                           "repository":  "MiApp.Repository",
+                           "eventId":  13
+                       },
+                       {
+                           "durationMs":  762,
+                           "sha":  "19e3c028319385ff707ab390adae624fde6c3e7d",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  213,
+                           "elapsedMs":  6660,
+                           "repository":  "MiApp.Repository",
+                           "status":  "ok",
+                           "eventId":  14
+                       },
+                       {
+                           "eventId":  15,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  6662,
+                           "repository":  "MiApp.Repository",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121351999771",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40253674519",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121351977510",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40253674519",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "fbbc3f5b4f8b1a42ebc3f77353e2d726f2ae8b68",
+                           "prNumber":  324,
+                           "elapsedMs":  7394,
+                           "repository":  "MiApp.Services",
+                           "eventId":  16
+                       },
+                       {
+                           "durationMs":  779,
+                           "sha":  "51eddad32e18784f2bbe11674f73340d2ab2690d",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  324,
+                           "elapsedMs":  7442,
+                           "repository":  "MiApp.Services",
+                           "status":  "ok",
+                           "eventId":  17
+                       },
+                       {
+                           "eventId":  18,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  7443,
+                           "repository":  "MiApp.Services",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  null,
+                           "prNumber":  null,
+                           "elapsedMs":  7522,
+                           "repository":  "DocuArchi.Api",
+                           "eventId":  19
+                       },
+                       {
+                           "durationMs":  3707,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  251,
+                           "elapsedMs":  11151,
+                           "repository":  "DocuArchi.Api",
+                           "status":  "ok",
+                           "eventId":  20
+                       },
+                       {
+                           "eventId":  21,
+                           "description":  "A functional pull request was created.",
+                           "kind":  "decision",
+                           "elapsedMs":  11153,
+                           "repository":  "DocuArchi.Api",
+                           "action":  "pr_created"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121353080246",
+                                              "status":  "completed",
+                                              "name":  "CI flow summary",
+                                              "runId":  "40254063671",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121353021132",
+                                              "status":  "completed",
+                                              "name":  "Immutable validation gate",
+                                              "runId":  "40254063671",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121352067149",
+                                              "status":  "completed",
+                                              "name":  "Validate immutable unit / Validate immutable multi-repo unit",
+                                              "runId":  "40254063671",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121352067089",
+                                              "status":  "completed",
+                                              "name":  "Validate submitted documentation without heavy build",
+                                              "runId":  "40254063671",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121352012882",
+                                              "status":  "completed",
+                                              "name":  "Detect immutable validation plan",
+                                              "runId":  "40254063671",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "27f8b44fd5c21f0a85c74f7126cdc29b01808a25",
+                           "prNumber":  737,
+                           "elapsedMs":  12055,
+                           "repository":  "DocuArchiCore",
+                           "eventId":  22
+                       },
+                       {
+                           "durationMs":  949,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  737,
+                           "elapsedMs":  12106,
+                           "repository":  "DocuArchiCore",
+                           "status":  "ok",
+                           "eventId":  23
+                       },
+                       {
+                           "eventId":  24,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  12108,
+                           "repository":  "DocuArchiCore",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "phasesMs":  {
+                                            "totalMs":  17437
+                                        },
+                           "kind":  "native_log",
+                           "step":  "timing_summary",
+                           "elapsedMs":  17746,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  25
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  137
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T015810120Z-ee9b9fac42224f9396012db9d404d0d5",
+        "mode":  "auto_merge",
+        "startedAtUtc":  "2026-10-26T01:58:10.1208025Z",
+        "endedAtUtc":  "2026-10-26T01:58:24.4283381Z",
+        "baselineHead":  "64c7282e41aa2ad9921ef7d26f119ec84bf3fc5e",
+        "invocationOutcome":  "returned",
+        "workflowErrorCode":  null,
+        "elapsedMs":  14190,
+        "publishBodyElapsedMs":  13979,
+        "observerSetupMs":  211,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3345,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3429,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3787,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  3853,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       },
+                       {
+                           "eventId":  5,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  4034,
+                           "repository":  "DocuArchiCore.Abstractions",
+                           "action":  "not_required"
+                       },
+                       {
+                           "eventId":  6,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  4038,
+                           "repository":  "DocuArchiCore.Web",
+                           "action":  "not_required"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346028057",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346000723",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                           "prNumber":  201,
+                           "elapsedMs":  5282,
+                           "repository":  "MiApp.DTOs",
+                           "eventId":  7
+                       },
+                       {
+                           "durationMs":  1431,
+                           "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  201,
+                           "elapsedMs":  5476,
+                           "repository":  "MiApp.DTOs",
+                           "status":  "ok",
+                           "eventId":  8
+                       },
+                       {
+                           "eventId":  9,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  5480,
+                           "repository":  "MiApp.DTOs",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346042290",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346007230",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+                           "prNumber":  134,
+                           "elapsedMs":  6218,
+                           "repository":  "MiApp.Models",
+                           "eventId":  10
+                       },
+                       {
+                           "durationMs":  807,
+                           "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  134,
+                           "elapsedMs":  6291,
+                           "repository":  "MiApp.Models",
+                           "status":  "ok",
+                           "eventId":  11
+                       },
+                       {
+                           "eventId":  12,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  6293,
+                           "repository":  "MiApp.Models",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121349488550",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121349462552",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "b7244e625864037ccdfd43b44303338f5a8d5e83",
+                           "prNumber":  213,
+                           "elapsedMs":  7057,
+                           "repository":  "MiApp.Repository",
+                           "eventId":  13
+                       },
+                       {
+                           "durationMs":  838,
+                           "sha":  "19e3c028319385ff707ab390adae624fde6c3e7d",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  213,
+                           "elapsedMs":  7129,
+                           "repository":  "MiApp.Repository",
+                           "status":  "ok",
+                           "eventId":  14
+                       },
+                       {
+                           "eventId":  15,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  7131,
+                           "repository":  "MiApp.Repository",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121351999771",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40253674519",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121351977510",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40253674519",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "fbbc3f5b4f8b1a42ebc3f77353e2d726f2ae8b68",
+                           "prNumber":  324,
+                           "elapsedMs":  7903,
+                           "repository":  "MiApp.Services",
+                           "eventId":  16
+                       },
+                       {
+                           "durationMs":  834,
+                           "sha":  "51eddad32e18784f2bbe11674f73340d2ab2690d",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  324,
+                           "elapsedMs":  7974,
+                           "repository":  "MiApp.Services",
+                           "status":  "ok",
+                           "eventId":  17
+                       },
+                       {
+                           "eventId":  18,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  7976,
+                           "repository":  "MiApp.Services",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121359186991",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40256425387",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121359160207",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40256425387",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "87e11cad7afec5dc3f559fdb10d4d2f279fa1f8c",
+                           "prNumber":  251,
+                           "elapsedMs":  8855,
+                           "repository":  "DocuArchi.Api",
+                           "eventId":  19
+                       },
+                       {
+                           "durationMs":  1741,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  251,
+                           "elapsedMs":  9718,
+                           "repository":  "DocuArchi.Api",
+                           "status":  "ok",
+                           "eventId":  20
+                       },
+                       {
+                           "eventId":  21,
+                           "description":  "The workflow restarted validation for updated dependencies.",
+                           "kind":  "decision",
+                           "elapsedMs":  9720,
+                           "repository":  "DocuArchi.Api",
+                           "action":  "ci_rerun"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121360066421",
+                                              "status":  "completed",
+                                              "name":  "CI flow summary",
+                                              "runId":  "40256437618",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121359999962",
+                                              "status":  "completed",
+                                              "name":  "Immutable validation gate",
+                                              "runId":  "40256437618",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121359267225",
+                                              "status":  "completed",
+                                              "name":  "Validate submitted documentation without heavy build",
+                                              "runId":  "40256437618",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121359265785",
+                                              "status":  "completed",
+                                              "name":  "Validate immutable unit / Validate immutable multi-repo unit",
+                                              "runId":  "40256437618",
+                                              "conclusion":  "failure"
+                                          },
+                                          {
+                                              "jobId":  "121359196700",
+                                              "status":  "completed",
+                                              "name":  "Detect immutable validation plan",
+                                              "runId":  "40256437618",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "64c7282e41aa2ad9921ef7d26f119ec84bf3fc5e",
+                           "prNumber":  737,
+                           "elapsedMs":  10589,
+                           "repository":  "DocuArchiCore",
+                           "eventId":  22
+                       },
+                       {
+                           "durationMs":  939,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  737,
+                           "elapsedMs":  10656,
+                           "repository":  "DocuArchiCore",
+                           "status":  "ok",
+                           "eventId":  23
+                       },
+                       {
+                           "eventId":  24,
+                           "description":  "Dependencies must be merged first.",
+                           "kind":  "decision",
+                           "elapsedMs":  10658,
+                           "repository":  "DocuArchiCore",
+                           "action":  "waiting_dependencies"
+                       },
+                       {
+                           "phasesMs":  {
+                                            "totalMs":  13845
+                                        },
+                           "kind":  "native_log",
+                           "step":  "timing_summary",
+                           "elapsedMs":  14175,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  25
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  159
+    },
+    {
+        "schemaVersion":  1,
+        "issueKey":  "SCRUM-472",
+        "sessionId":  "20261026T020112709Z-f584d352465a460fafd00542febb5797",
+        "mode":  "auto_merge",
+        "startedAtUtc":  "2026-10-26T02:01:12.7095073Z",
+        "endedAtUtc":  "2026-10-26T02:01:30.0124398Z",
+        "baselineHead":  "5c595d48884e4dc065d9b02e09a4f9b53e78b98e",
+        "invocationOutcome":  "returned",
+        "workflowErrorCode":  null,
+        "elapsedMs":  17189,
+        "publishBodyElapsedMs":  16993,
+        "observerSetupMs":  196,
+        "additionalRemoteRequests":  0,
+        "coverage":  {
+                         "truncatedChecks":  0,
+                         "captureErrors":  0,
+                         "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                         "droppedEvents":  0
+                     },
+        "unavailable":  [
+                            "ciQueueTimeMs",
+                            "humanWaitTimeMs",
+                            "billingCost",
+                            "completeCommitCount",
+                            "completeWorkflowRetryCount",
+                            "measuredSavingsPercent",
+                            "validationUnitId",
+                            "runAttempt",
+                            "checkDurationMs"
+                        ],
+        "events":  [
+                       {
+                           "kind":  "native_log",
+                           "step":  "workspace_guard_result",
+                           "elapsedMs":  3089,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  1
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "tasks_validation",
+                           "elapsedMs":  3164,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  2
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "architecture_review_gate",
+                           "elapsedMs":  3541,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  3
+                       },
+                       {
+                           "kind":  "native_log",
+                           "step":  "pr_composition_strategy",
+                           "elapsedMs":  3610,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  4
+                       },
+                       {
+                           "eventId":  5,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  3778,
+                           "repository":  "DocuArchiCore.Abstractions",
+                           "action":  "not_required"
+                       },
+                       {
+                           "eventId":  6,
+                           "description":  "This repository does not require a functional pull request.",
+                           "kind":  "decision",
+                           "elapsedMs":  3782,
+                           "repository":  "DocuArchiCore.Web",
+                           "action":  "not_required"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346028057",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346000723",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251403888",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                           "prNumber":  201,
+                           "elapsedMs":  5153,
+                           "repository":  "MiApp.DTOs",
+                           "eventId":  7
+                       },
+                       {
+                           "durationMs":  1509,
+                           "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  201,
+                           "elapsedMs":  5303,
+                           "repository":  "MiApp.DTOs",
+                           "status":  "ok",
+                           "eventId":  8
+                       },
+                       {
+                           "eventId":  9,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  5305,
+                           "repository":  "MiApp.DTOs",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121346042290",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121346007230",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40251409628",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+                           "prNumber":  134,
+                           "elapsedMs":  6056,
+                           "repository":  "MiApp.Models",
+                           "eventId":  10
+                       },
+                       {
+                           "durationMs":  807,
+                           "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  134,
+                           "elapsedMs":  6115,
+                           "repository":  "MiApp.Models",
+                           "status":  "ok",
+                           "eventId":  11
+                       },
+                       {
+                           "eventId":  12,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  6117,
+                           "repository":  "MiApp.Models",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121349488550",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121349462552",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40252672640",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "b7244e625864037ccdfd43b44303338f5a8d5e83",
+                           "prNumber":  213,
+                           "elapsedMs":  6882,
+                           "repository":  "MiApp.Repository",
+                           "eventId":  13
+                       },
+                       {
+                           "durationMs":  817,
+                           "sha":  "19e3c028319385ff707ab390adae624fde6c3e7d",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  213,
+                           "elapsedMs":  6933,
+                           "repository":  "MiApp.Repository",
+                           "status":  "ok",
+                           "eventId":  14
+                       },
+                       {
+                           "eventId":  15,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  6935,
+                           "repository":  "MiApp.Repository",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121351999771",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40253674519",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121351977510",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40253674519",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "fbbc3f5b4f8b1a42ebc3f77353e2d726f2ae8b68",
+                           "prNumber":  324,
+                           "elapsedMs":  7784,
+                           "repository":  "MiApp.Services",
+                           "eventId":  16
+                       },
+                       {
+                           "durationMs":  913,
+                           "sha":  "51eddad32e18784f2bbe11674f73340d2ab2690d",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  324,
+                           "elapsedMs":  7849,
+                           "repository":  "MiApp.Services",
+                           "status":  "ok",
+                           "eventId":  17
+                       },
+                       {
+                           "eventId":  18,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  7851,
+                           "repository":  "MiApp.Services",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121360257844",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40256425387",
+                                              "conclusion":  "success"
+                                          },
+                                          {
+                                              "jobId":  "121360222933",
+                                              "status":  "completed",
+                                              "name":  null,
+                                              "runId":  "40256425387",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "87e11cad7afec5dc3f559fdb10d4d2f279fa1f8c",
+                           "prNumber":  251,
+                           "elapsedMs":  8669,
+                           "repository":  "DocuArchi.Api",
+                           "eventId":  19
+                       },
+                       {
+                           "durationMs":  3251,
+                           "sha":  "04c7b3191c0c6d53b46cc2d8a79260435c3c3ec8",
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "prNumber":  251,
+                           "elapsedMs":  11103,
+                           "repository":  "DocuArchi.Api",
+                           "status":  "ok",
+                           "eventId":  20
+                       },
+                       {
+                           "eventId":  21,
+                           "description":  "The pull request is merged.",
+                           "kind":  "decision",
+                           "elapsedMs":  11107,
+                           "repository":  "DocuArchi.Api",
+                           "action":  "merged"
+                       },
+                       {
+                           "checks":  [
+                                          {
+                                              "jobId":  "121360323830",
+                                              "status":  "completed",
+                                              "name":  "Validate submitted documentation without heavy build",
+                                              "runId":  "40256788560",
+                                              "conclusion":  "skipped"
+                                          },
+                                          {
+                                              "jobId":  "121360323134",
+                                              "status":  "in_progress",
+                                              "name":  "Validate immutable unit / Validate immutable multi-repo unit",
+                                              "runId":  "40256788560",
+                                              "conclusion":  null
+                                          },
+                                          {
+                                              "jobId":  "121360255088",
+                                              "status":  "completed",
+                                              "name":  "Detect immutable validation plan",
+                                              "runId":  "40256788560",
+                                              "conclusion":  "success"
+                                          }
+                                      ],
+                           "kind":  "remote_snapshot",
+                           "headSha":  "5c595d48884e4dc065d9b02e09a4f9b53e78b98e",
+                           "prNumber":  737,
+                           "elapsedMs":  12050,
+                           "repository":  "DocuArchiCore",
+                           "eventId":  22
+                       },
+                       {
+                           "durationMs":  2603,
+                           "kind":  "native_log",
+                           "step":  "orchestrate_publish_resume_transition",
+                           "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+                           "prNumber":  737,
+                           "elapsedMs":  13719,
+                           "repository":  "DocuArchiCore",
+                           "status":  "ok",
+                           "eventId":  23
+                       },
+                       {
+                           "eventId":  24,
+                           "description":  "The workflow reported a blocker; inspect controlled codes and native logs.",
+                           "kind":  "decision",
+                           "elapsedMs":  13720,
+                           "repository":  "DocuArchiCore",
+                           "action":  "blocked"
+                       },
+                       {
+                           "phasesMs":  {
+                                            "totalMs":  16858
+                                        },
+                           "kind":  "native_log",
+                           "step":  "timing_summary",
+                           "elapsedMs":  17175,
+                           "repository":  null,
+                           "status":  "ok",
+                           "eventId":  25
+                       }
+                   ],
+        "observerFinalizeMsBeforeJsonWrite":  146
+    }
+]
