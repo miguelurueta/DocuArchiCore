@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-472`) to decide exact
 | DocuArchiCore | yes | implementation_required | diseño, especificación, pruebas y documentación SCRUM-472 | prepared | https://github.com/miguelurueta/DocuArchiCore/pull/737 | pending | in_progress |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | preparación backend requerida por alcance original; diff funcional ya verificado | prepared | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/201 | pending | in_review |
 | MiApp.Services | yes | implementation_required | preparación backend requerida por alcance original; diff funcional ya verificado | prepared | n/a | pending | todo |
 | MiApp.Repository | yes | implementation_required | preparación backend requerida por alcance original; diff funcional ya verificado | prepared | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | preparación backend requerida por alcance original; diff funcional ya verificado | prepared | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/134 | pending | in_review |
 
 ## Operating Rule
 
