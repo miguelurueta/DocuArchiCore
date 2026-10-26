@@ -1,0 +1,34 @@
+{
+  "issueKey": "SCRUM-472",
+  "executedAtUtc": "2026-10-26T00:29:37.980Z",
+  "status": "passed",
+  "scenarios": [
+    {
+      "name": "login_real",
+      "status": "passed",
+      "httpStatus": 200
+    },
+    {
+      "name": "preparacion_real_autorizada",
+      "status": "passed",
+      "httpStatus": 200,
+      "confirmationEnabled": false
+    },
+    {
+      "name": "recarga_estable_sin_reasignacion_tarea",
+      "status": "passed"
+    },
+    {
+      "name": "tarea_inconsistente_rechazada",
+      "status": "passed",
+      "httpStatus": 409
+    },
+    {
+      "name": "sin_jwt_rechazado",
+      "status": "passed",
+      "httpStatus": 401
+    }
+  ],
+  "environment": "Development; API real, login/JWT y lecturas SQL reales; sin mutaciones de negocio",
+  "noPersonalDataRecorded": true
+}

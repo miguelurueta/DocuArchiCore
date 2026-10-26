@@ -1,13 +1,20 @@
-# Multi-Repo Context — SCRUM-416
+﻿# Multi-Repo Context — SCRUM-472
 
-Generated: 2026-10-23T22:41:08.060657+00:00
+Inventario actualizado tras implementación y verificación local, 2026-10-25. No certifica integración remota ni Production DB.
 
-Isolated local implementation inventory. Remote baselines not verified.
+| Repo | Branch | HEAD |
+|---|---|---|
+| DocuArchiCore | scrum-472-formalizar-respuesta-inicio-formulario | 0369b0f8f2b6d93652cb17bd97b58331db168e0a |
+| MiApp.DTOs | scrum-472-formalizar-respuesta-inicio-formulario | 54db5c79a96b2b9956a82db42f16eb7dd3993ff4 |
+| MiApp.Models | scrum-472-formalizar-respuesta-inicio-formulario | cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f |
+| MiApp.Repository | scrum-472-formalizar-respuesta-inicio-formulario | b7244e625864037ccdfd43b44303338f5a8d5e83 |
+| MiApp.Services | scrum-472-formalizar-respuesta-inicio-formulario | fbbc3f5b4f8b1a42ebc3f77353e2d726f2ae8b68 |
+| DocuArchi.Api | scrum-472-formalizar-respuesta-inicio-formulario | 87e11cad7afec5dc3f559fdb10d4d2f279fa1f8c |
+| DocuArchiCore.Abstractions | main | d3208150e16bdebeeddbbb50b018fedd77f0fd65 |
 
-- DocuArchiCore: `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore`; HEAD `98595486fc3f42907e43340b62ca217aad4fc485`
-- MiApp.DTOs: `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.DTOs`; HEAD `441c0741f57bc83124a964c37c664148fa1baf24`
-- MiApp.Repository: `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Repository`; HEAD `b345afdb09c4b63774c2ebe181adcbcf434bf79d`
-- MiApp.Services: `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Services`; HEAD `b59a16affd718ab8c9ec4e93b2fb4bf9c4a76768`
-- DocuArchi.Api: `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchi.Api`; HEAD `914e07624f8881c76f653bc380f7b1555f0696d8`
-- MiApp.Models: `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/MiApp.Models`; HEAD `c1e0f5d181938f11815872f3d8ff3eae2e0de373`
-- DocuArchiCore.Abstractions: `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/s416/DocuArchiCore.Abstractions`; HEAD `d3208150e16bdebeeddbbb50b018fedd77f0fd65`
+React inspeccionado sin modificaciones del ticket: 07f93dc22870695e639b45908774611c3fcef0be.
+Legacy inspeccionado: b2e93b726f221868cf2b82d43200a8e568871117.
+
+Contexto previo SCRUM-416 conservado en Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Evidencias/02-Contexto-Multirepo-Previo-SCRUM-416.md.
+La documentación de arquitectura que apareció concurrentemente y DocuArchi.Api.csproj.user quedan fuera de los commits SCRUM-472.
+Core coordina OpenSpec, documentación y pruebas. Sin cambios funcionales en Abstractions ni React.

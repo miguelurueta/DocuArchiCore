@@ -1,0 +1,374 @@
+﻿{
+    "issueKey":  "SCRUM-472",
+    "generatedAtUtc":  "2026-10-26T00:42:34.0210700Z",
+    "status":  "passed",
+    "testCommand":  "node Tests/TramiteDiasVencimiento.Tests/run-preparacion-respuesta-read.cjs",
+    "total":  72,
+    "passed":  72,
+    "failed":  0,
+    "skipped":  0,
+    "environment":  "HTTP Production con identidad controlada; lectura SQL real Development; E2E JWT real registrado por separado",
+    "sourceTrxSha256":  "2C6DAB55E9F061D68178CAB5EC6353C6DD27E8815A8EED1230C3F392C83D98CB",
+    "tests":  [
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.OpenApi_DescribePermisosEstadosYConsultaSinEfectos",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1844652"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaFirmasDocumentoRespuestaOrquestadoTests.SolicitaFirmasDocumentoRespuestaOrquestadoAsync_CuandoAliasEsVacio_RetornaValidacion",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1141013"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_RechazaContextoAntesDeCorreoYFirmas(caso: \"otro_usuario\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0018103"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.HttpProduction_FalloSinExcepcionConservaOperacionYCorrelacion",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0850243"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Aprobacion_FechaNoEsAprobacionDeVersion(estado: 4, fecha: True, esperado: \"ANULADA\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0034846"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaEstructuraRespuestaTests.SolicitaEstructuraRespuestaIdTareaAsync_CuandoWorkflowLanzaExcepcion_RetornaErrorControlado",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1141571"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaEstructuraRespuestaTests.SolicitaEstructuraRespuestaIdTareaAsync_CuandoAliasEsVacio_RetornaValidacion",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0018469"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.CatalogoVacioYSinFirmantesSonBloqueosYNoIdsFabricados",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0108819"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.HttpProduction_AnonimoEsRechazadoAntesDelServicio",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0620925"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_DesconocidosNoSeVuelvenPermisivos(canal: null, firma: null, certificado: null)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0002755"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaEstructuraRespuestaIdTareaControllerTests.SolicitaEstructuraRespuestaIdTarea_CuandoServiceRetornaOk_RetornaOk",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0024702"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaEstructuraRespuestaIdTareaRepositoryTests.ActualizaIdTareaWfPorRadicadoAsync_CuandoUpdateEsExitoso_RetornaFilasAfectadas",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0258362"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_DesconocidosNoSeVuelvenPermisivos(canal: 0, firma: 7, certificado: 0)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0002079"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.HttpProduction_RespuestaSerializadaCorrelacionYCausaSanitizada(unknown: False, technical: \"DEPENDENCY_TIMEOUT\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.6122910"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaEstructuraRespuestaIdTareaRepositoryTests.ActualizaIdTareaWfPorRadicadoAsync_CuandoRadicadoEsVacio_RetornaErrorTecnico",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0010460"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaEstructuraRespuestaIdTareaRepositoryTests.SolicitaEstructuraRespuestaIdTareaAsync_CuandoAliasEsVacio_RetornaValidacion",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0055216"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.HttpProduction_RequestInvalidoConservaEnvelope(query: \"idTareaWf=0\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0777207"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Repositorio_PrimariaSinResultadosNoInvocaEscriturasNiFallback",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0055206"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_RechazaContextoAntesDeCorreoYFirmas(caso: \"otra_area\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0064031"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaEstructuraRespuestaTests.SolicitaEstructuraRespuestaIdTareaAsync_CuandoFallbackActualizaCeroFilas_NoReconsulta",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0095040"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaCorreoElectronicoRemitenteControllerTests.Get_CuandoClaimEsInvalido_RetornaBadRequest",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1228219"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.DiModular_ConstruyeServicioScopedConRepositoriosDeLectura",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0067284"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaCorreoElectronicoRemitenteControllerTests.Get_CuandoServiceRetornaOk_RetornaOk",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0011874"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaEstructuraRespuestaIdTareaControllerTests.SolicitaEstructuraRespuestaIdTarea_CuandoServiceRetornaError_RetornaBadRequest",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1213946"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Aprobacion_FechaNoEsAprobacionDeVersion(estado: 0, fecha: False, esperado: \"PENDIENTE\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0035348"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_CanalFirmaYCorreoCertificadoSonIndependientes(canal: 1, firma: 1, correo: True, centro: False, exigeFirma: True)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0027894"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_DesconocidosNoSeVuelvenPermisivos(canal: -1, firma: 0, certificado: 0)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000106"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaFirmasDocumentoRespuestaOrquestadoTests.SolicitaFirmasDocumentoRespuestaOrquestadoAsync_CuandoDatos_CombineYDeduplica",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0062366"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Aprobacion_FechaNoEsAprobacionDeVersion(estado: 2, fecha: True, esperado: \"DESFAVORABLE\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0065086"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaCorreoElectronicoRemitenteControllerTests.Get_CuandoIdPlantillaEsInvalido_RetornaBadRequest",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0019576"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_DesconocidosNoSeVuelvenPermisivos(canal: 0, firma: 0, certificado: 7)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000026"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Aprobacion_FechaNoEsAprobacionDeVersion(estado: 3, fecha: True, esperado: \"ARCHIVADA\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0034733"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_RechazaContextoAntesDeCorreoYFirmas(caso: \"sin_permiso\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0020027"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_CanalFirmaYCorreoCertificadoSonIndependientes(canal: 0, firma: 0, correo: False, centro: True, exigeFirma: False)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000121"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.HttpProduction_RequestInvalidoConservaEnvelope(query: \"idTareaWf=texto\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1044313"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_RechazaContextoAntesDeCorreoYFirmas(caso: \"otra_empresa\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0018554"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.HttpProduction_ContratoSinAdjuntosYConfirmacionDeshabilitada",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0753363"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaEstructuraRespuestaTests.SolicitaEstructuraRespuestaIdTareaAsync_CuandoRepositorioRetornaError_PropagaBadRequest",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0011668"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_CorreoSoloLecturaYReferenciaCambiaTrasCorreccionExterna(valor: \"invalido\", estado: \"INVALIDO\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0044119"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_FallosSinExcepcionSePropaganConOperacion(stage: \"correo\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0048746"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_CanalFirmaYCorreoCertificadoSonIndependientes(canal: 1, firma: null, correo: True, centro: False, exigeFirma: False)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000147"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Repositorio_FalloSinExcepcionNoEsListaVaciaExitosa",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0052049"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaListaTiposRespuestaTests.SolicitaListaTiposRespuestaAsync_CuandoCacheMissYHayDatos_RetornaSuccess",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0083389"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_FallosSinExcepcionSePropaganConOperacion(stage: \"firmas\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0026519"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_CanalFirmaYCorreoCertificadoSonIndependientes(canal: 0, firma: null, correo: False, centro: True, exigeFirma: False)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0002978"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaListaTiposRespuestaRepositoryTests.SolicitaListaTiposRespuestaAsync_ConstruyeQueryOptionsEsperadas",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1175647"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.HttpProduction_RespuestaSerializadaCorrelacionYCausaSanitizada(unknown: True, technical: null)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1026466"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_RechazaContextoAntesDeCorreoYFirmas(caso: \"otra_tarea\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0021827"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaEstructuraRespuestaIdTareaControllerTests.SolicitaEstructuraRespuestaIdTarea_CuandoIdEsInvalido_RetornaBadRequest",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0017693"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_DesconocidosNoSeVuelvenPermisivos(canal: 2, firma: 0, certificado: 0)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000027"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.SobrecargaTipos_PreservaLegacyYDistingueFalloParaPreparacion",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0027240"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Aprobacion_FechaNoEsAprobacionDeVersion(estado: 9, fecha: True, esperado: \"DESCONOCIDA\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0036777"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaListaTiposRespuestaTests.SolicitaListaTiposRespuestaAsync_CuandoAliasVacio_RetornaValidacion",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1007688"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaCorreoElectronicoRemitenteControllerTests.Get_CuandoServiceRetornaError_RetornaBadRequest",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0026793"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaEstructuraRespuestaTests.SolicitaEstructuraRespuestaIdTareaAsync_CuandoPrimariaVaciaYFallbackSinRadicado_RetornaSinResultados",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0023214"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaEstructuraRespuestaIdTareaRepositoryTests.ActualizaIdTareaWfPorRadicadoAsync_CuandoEngineFalla_RetornaErrorControlado",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0102892"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaEstructuraRespuestaIdTareaRepositoryTests.SolicitaEstructuraRespuestaIdTareaAsync_CuandoIdEsInvalido_RetornaValidacion",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0007278"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Documento_EditarContenidoSinCambiarFechaTambienCambiaReferencia",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0070788"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.HttpProduction_RequestInvalidoConservaEnvelope(query: \"\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0777130"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaEstructuraRespuestaIdTareaRepositoryTests.ActualizaIdTareaWfPorRadicadoAsync_CuandoNoHayCandidatos_RetornaCeroYNoActualiza",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0017694"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaLiveReadTests.ConsultaReal_SinEscriturasYConReferenciaEstable",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.7451777"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_FallosSinExcepcionSePropaganConOperacion(stage: \"tipos\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0036255"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_CorreoSoloLecturaYReferenciaCambiaTrasCorreccionExterna(valor: null, estado: \"AUSENTE\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0037007"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Aprobacion_PendienteEntreMultiplesNoSeOcultaConDecisionConFecha",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0053194"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaEstructuraRespuestaTests.SolicitaEstructuraRespuestaIdTareaAsync_CuandoFallbackSincronizaYReconsulta_RetornaDatos",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0070863"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_CanalFirmaYCorreoCertificadoSonIndependientes(canal: 1, firma: 0, correo: True, centro: False, exigeFirma: False)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000074"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Servicio_CorreoSoloLecturaYReferenciaCambiaTrasCorreccionExterna(valor: \"destinatario@example.test\", estado: \"VALIDO\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0063295"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.ServiceSolicitaFirmasDocumentoRespuestaOrquestadoTests.SolicitaFirmasDocumentoRespuestaOrquestadoAsync_CuandoSinDatos_RetornaEmpty",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0047269"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Aprobacion_FechaNoEsAprobacionDeVersion(estado: 1, fecha: True, esperado: \"APROBACION_NO_VERIFICADA\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0025988"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Matriz_CanalFirmaYCorreoCertificadoSonIndependientes(canal: 0, firma: 1, correo: False, centro: True, exigeFirma: True)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000117"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.SolicitaEstructuraRespuestaIdTareaControllerTests.SolicitaEstructuraRespuestaIdTarea_CuandoClaimEsInvalido_RetornaBadRequest",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0015528"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.PreparacionRespuestaTests.Firmante_RevocadoNoSeleccionadoYSinCertificadoDefault",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0052533"
+                  }
+              ]
+}

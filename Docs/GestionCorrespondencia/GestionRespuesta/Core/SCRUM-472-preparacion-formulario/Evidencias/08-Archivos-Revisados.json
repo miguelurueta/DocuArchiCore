@@ -1,0 +1,89 @@
+﻿[
+    {
+        "repo":  "MiApp.DTOs",
+        "base":  "807b7ca44383053f16b792b7e0025aaa26a09c7e",
+        "head":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+        "files":  [
+                      {
+                          "path":  "../MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaDto.cs",
+                          "sha256":  "BDFBEE39FFBF24B068E634BAFC406D0F334F91FD8FD2785C7C8BBBE05243E97B"
+                      }
+                  ]
+    },
+    {
+        "repo":  "MiApp.Models",
+        "base":  "c1e0f5d181938f11815872f3d8ff3eae2e0de373",
+        "head":  "cf11e12ddd9ace2fa92b8c7bdd841d4c86729a2f",
+        "files":  [
+                      {
+                          "path":  "../MiApp.Models/Models/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/LecturasPreparacion.cs",
+                          "sha256":  "3459219368670808C54CA55A1D99E42859F3792C09A5C64C161DAF35D4192BF7"
+                      }
+                  ]
+    },
+    {
+        "repo":  "MiApp.Repository",
+        "base":  "32fde76964e037ff226055604ba7610a05bb1d2b",
+        "head":  "b7244e625864037ccdfd43b44303338f5a8d5e83",
+        "files":  [
+                      {
+                          "path":  "../MiApp.Repository/Repositorio/GestionCorrespondencia/Firmas/SolicitaListaFirmasAutorizadasDocumentoRepository.cs",
+                          "sha256":  "F5A7EF2EEF272AD2B1058A3DA3602D7C4B2487970F5B3C9FEF98401801E9A110"
+                      },
+                      {
+                          "path":  "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+                          "sha256":  "559063E28CCCD719305226A4DFC9490E7B64BD716B0ED165518F55AB6E04AD70"
+                      },
+                      {
+                          "path":  "../MiApp.Repository/Repositorio/GestionCorrespondencia/PlantillaValidacion/SolicitaCorreoElectronicoRemitente/SolicitaCorreoElectronicoRemitenteRepository.cs",
+                          "sha256":  "0D75EB8D8CBCB7AEBA3F439C6469380FEABAE0F98E3661E84234DD0D18867720"
+                      },
+                      {
+                          "path":  "../MiApp.Repository/Repositorio/GestionCorrespondencia/TiposRespuesta/SolicitaListaTiposRespuestaRepository.cs",
+                          "sha256":  "0F15415C818091BE7478C8010DA6A10C932AF8AC412C81DB90B194CB683742DB"
+                      }
+                  ]
+    },
+    {
+        "repo":  "MiApp.Services",
+        "base":  "70858df17e7189c7c3e52fb20db5cd0049b01177",
+        "head":  "fbbc3f5b4f8b1a42ebc3f77353e2d726f2ae8b68",
+        "files":  [
+                      {
+                          "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PoliticaPreparacionRespuesta.cs",
+                          "sha256":  "4BF4D0C5B69B8BC84DB85EB5A91534288EEAA74F807D8FD1EB24CA75160C7655"
+                      },
+                      {
+                          "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs",
+                          "sha256":  "03ADA543590D5FFE9FCB7B63C14458055CFC060FF683CD129568EA0AFE5D911B"
+                      },
+                      {
+                          "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+                          "sha256":  "22FD87F46B696956AA7043517B5650F147C2806AE6C4948479D4491DB16231BC"
+                      }
+                  ]
+    },
+    {
+        "repo":  "DocuArchi.Api",
+        "base":  "99bf97c7c0270d71973aec1bb205918751e74e80",
+        "head":  "87e11cad7afec5dc3f559fdb10d4d2f279fa1f8c",
+        "files":  [
+                      {
+                          "path":  "../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+                          "sha256":  "B81A55D1C3C2F7B7B6447CCEBCD6690CDB6FAE23DA75F56594C5EF3C4ABD8334"
+                      },
+                      {
+                          "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs",
+                          "sha256":  "F2B8DFAB4F291F22EEA20922D709D6C08A233112A730BC3DF7FF437C488B4F8B"
+                      },
+                      {
+                          "path":  "../DocuArchi.Api/Infrastructure/Filters/PreparacionModelStateAttribute.cs",
+                          "sha256":  "E7A54DFEBB22A1FC70092D9A7B150DA14E682B8AAC5C0B5CB1884F1A00ABD100"
+                      },
+                      {
+                          "path":  "../DocuArchi.Api/Infrastructure/Swagger/PreparacionRespuestaOperationFilter.cs",
+                          "sha256":  "EECD88797246B135564C562AEFD78AF9026E5BB33F6C2F8267F1EAF254363534"
+                      }
+                  ]
+    }
+]
