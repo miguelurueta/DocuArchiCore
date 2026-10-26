@@ -1,0 +1,76 @@
+{
+    "schemaVersion":  1,
+    "catalogVersion":  "2026.06.07",
+    "solution":  "DocuArchiCore.sln",
+    "validationProfiles":  [
+                               "backend",
+                               "docs",
+                               "opsxj"
+                           ],
+    "coordinator":  {
+                        "repo":  "DocuArchiCore",
+                        "remote":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                        "sha":  "21e208c928c61db73116c4db8076001cf1f46a51",
+                        "snapshotKind":  "functional_commit",
+                        "source":  {
+                                       "selection":  "approved_integration_branch",
+                                       "branch":  "opsxj/ci-windows-path-validation"
+                                   }
+                    },
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                             "sha":  "04c7b3191c0c6d53b46cc2d8a79260435c3c3ec8",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "remote":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                             "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                             "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Models.git",
+                             "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                             "sha":  "19e3c028319385ff707ab390adae624fde6c3e7d",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                             "sha":  "51eddad32e18784f2bbe11674f73340d2ab2690d",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         }
+                     ]
+}
