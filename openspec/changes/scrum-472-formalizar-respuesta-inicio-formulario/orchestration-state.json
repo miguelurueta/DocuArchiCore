@@ -1,12 +1,12 @@
-﻿{
+{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-472",
     "changeName":  "scrum-472-formalizar-respuesta-inicio-formulario",
-    "phase":  "planning",
+    "phase":  "publishing",
     "flowRunId":  "fcf54c63f4884c039e61dee998a7e177",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-24T16:51:16.2661222Z",
-    "updatedAtUtc":  "2026-10-26T00:56:12.5246771Z",
+    "updatedAtUtc":  "2026-10-26T01:07:47.6733985Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -20,7 +20,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -29,7 +29,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -37,7 +37,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -55,7 +55,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/737",
                                  "number":  737,
-                                 "state":  "pr_created"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -64,7 +64,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -72,7 +72,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -148,24 +148,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/201",
                                  "number":  201,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "40251403888",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-26T01:07:35.1759206Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "e41d663dccf7e28607a63c7e39db9f5ae512f34c",
+                                    "mergedAtUtc":  "2026-10-26T01:07:37.6307942Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -181,7 +181,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -190,7 +190,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -198,7 +198,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -211,39 +211,8 @@
                                     ],
                       "branch":  "scrum-472-formalizar-respuesta-inicio-formulario",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-472-formalizar-respuesta-inicio-formulario",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/134",
-                                 "number":  134,
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/213",
+                                 "number":  213,
                                  "state":  "pr_created"
                              },
                       "validation":  {
@@ -262,6 +231,37 @@
                       "opsNew":  "done",
                       "opsArchive":  "pending",
                       "status":  "in_review"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "alcance funcional original de SCRUM-472 implementado y verificado; clasificación inicial traceability_only corregida antes de primera publicación",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-472-formalizar-respuesta-inicio-formulario",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/134",
+                                 "number":  134,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "40251409628",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-10-26T01:07:38.7721167Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "PR is ready to merge."
+                                     },
+                      "merge":  {
+                                    "sha":  "f45953247ef5905b20c40281e0457ec1de31da0c",
+                                    "mergedAtUtc":  "2026-10-26T01:07:41.5440036Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
                   }
               ],
     "dependencyResolution":  {
