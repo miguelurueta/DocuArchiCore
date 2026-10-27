@@ -59,7 +59,7 @@ Vincular extracción por versión/archivo con jobs/artefactos existentes, sin du
 
 Strategy: multi_repo_compatible_sequence
 Topology template: none
-Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/743
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/745
 Full reconstruct policy: final_pr_only
 
 PR Plan:

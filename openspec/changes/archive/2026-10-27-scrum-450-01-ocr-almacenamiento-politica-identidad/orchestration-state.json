@@ -6,7 +6,7 @@
     "flowRunId":  "f5028dc7126b4942a17342f8f46aa2ea",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-26T21:34:31.0454581Z",
-    "updatedAtUtc":  "2026-10-27T12:25:34.9318265Z",
+    "updatedAtUtc":  "2026-10-27T14:13:37.9836588Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -38,8 +38,8 @@
                                     "mergedAtUtc":  "2026-10-27T12:25:31Z"
                                 },
                       "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -54,26 +54,26 @@
                                     ],
                       "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad",
                       "pr":  {
-                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/743",
-                                 "number":  743,
-                                 "state":  "pr_created"
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/745",
+                                 "number":  745,
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "runId":  "40515696788",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "9eb29c0a51b6f89def5a064b7b6e4f70d5a82e6e",
+                                         "lastCheckedAtUtc":  "2026-10-27T14:13:37.9758972Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "dda2858c5d19c207c0b9efb45f7e52010a2b9c79",
+                                    "mergedAtUtc":  "2026-10-27T14:05:32Z"
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "opsNew":  "done",
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -197,8 +197,8 @@
                                     "mergedAtUtc":  "2026-10-27T12:22:17Z"
                                 },
                       "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -228,8 +228,8 @@
                                     "mergedAtUtc":  "2026-10-27T12:17:53Z"
                                 },
                       "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -259,8 +259,8 @@
                                     "mergedAtUtc":  "2026-10-27T12:13:29Z"
                                 },
                       "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
+                      "opsArchive":  "done",
+                      "status":  "archived"
                   }
               ],
     "dependencyResolution":  {
@@ -272,14 +272,14 @@
                                              ]
                              },
     "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
+                    "branch":  "archive/scrum-450-01-ocr-almacenamiento-politica-identidad",
                     "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-450",
+                    "preparedAtUtc":  "2026-10-27T12:58:03.8432538Z"
                 }
 }
