@@ -108,10 +108,10 @@ Dependencias: completar contratos de sección 1 antes del comportamiento corresp
 
 - [x] 5.4 [S] Resolver hallazgos bloqueantes y validar coherencia final OpenSpec. Área/archivos: `openspec/changes/scrum-450-01-ocr-almacenamiento-politica-identidad/`. Origen: D-01, RQ-01. Verificación: openspec.cmd validate scrum-450-01-ocr-almacenamiento-politica-identidad --strict pasa y cada requisito tiene evidencia de esta fase.
 
-- [ ] 5.5 [S] Publicar solo con autorización de publicación y revisión arquitectónica vigente. Área/archivos: `Tools/jira-open/opsxj.ps1`. Origen: D-01, RQ-01. Verificación: opsxj:orchestrate:publish registra resultado con revisión ligada a HEAD y no activa OCR productivo. <!-- opsxj:post-publish -->
+- [x] 5.5 [S] Publicar solo con autorización de publicación y revisión arquitectónica vigente. Área/archivos: `Tools/jira-open/opsxj.ps1`. Origen: D-01, RQ-01. Verificación: opsxj:orchestrate:publish registra resultado con revisión ligada a HEAD y no activa OCR productivo. <!-- opsxj:post-publish -->
 
 - [x] 5.6 [S] Entregar relación de archivos/repos, pruebas, documentación y limitaciones. Área/archivos: `Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/README.md`. Origen: D-01, RQ-01. Verificación: Entrega separa implementado, verificado y bloqueado con enlaces a evidencias y commits. <!-- opsxj:post-publish -->
 
 ## Estado de implementación
 
-Implementación y verificación local terminadas: 38/39 tareas. Publicación 5.5 pendiente. 123 pruebas aprobadas, incluyendo cinco pruebas DB reales en MySQL 5.1.37. Revisión arquitectónica ligada al commit de implementación; no equivale a publicación o merge.
+Implementación y verificación local terminadas: 39/39 tareas de implementación/publicación; CI e integración remota verificadas por PR. 123 pruebas aprobadas, incluyendo cinco pruebas DB reales en MySQL 5.1.37. Revisión arquitectónica ligada al commit de implementación; no equivale a publicación o merge.

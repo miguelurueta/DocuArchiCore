@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-450`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | código SCRUM-450 verificado; commit local | pending | pending | pending | local_ready |
+| DocuArchi.Api | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/DocuArchi.Api/pull/252 | pending | merged |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | no | no_code_change | contrato futuro documentado sin DTO ejecutable | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | código SCRUM-450 verificado; commit local | pending | pending | pending | local_ready |
-| MiApp.Repository | yes | implementation_required | código SCRUM-450 verificado; commit local | pending | pending | pending | local_ready |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/135 | pending | in_review |
+| MiApp.DTOs | no | no_code_change | Contrato público futuro documentado sin DTO ejecutable | n/a | n/a | n/a | n_a |
+| MiApp.Services | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/MiApp.Services/pull/325 | pending | merged |
+| MiApp.Repository | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/MiApp.Repository/pull/214 | pending | merged |
+| MiApp.Models | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/MiApp.Models/pull/135 | pending | merged |
 
 ## Operating Rule
 
@@ -37,6 +37,10 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 - `MiApp.Models`: optional (only if model changes)
 - `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
 
+## Evidencia local
+
+Commits/hashes: carpeta técnica SCRUM-450/Evidencias/implementation-validation.json. Norma y obligaciones ERR-01..08 en Traspaso-Repos.md. Ramas creadas localmente sin ejecutar opsxj:new satélite; ese campo permanece pending. No hay PR satélite remoto todavía.
+
 ## Dependency Resolution
 
 Schema version: 1.0
@@ -45,7 +49,3 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
-
-## Evidencia local
-
-Commits/hashes: carpeta técnica SCRUM-450/Evidencias/implementation-validation.json. Norma y obligaciones ERR-01..08 en Traspaso-Repos.md. Ramas creadas localmente sin ejecutar opsxj:new satélite; ese campo permanece pending. No hay PR satélite remoto todavía.

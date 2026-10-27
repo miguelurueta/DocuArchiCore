@@ -2,7 +2,7 @@
 
 Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-450.
 
-Estado: implementación y verificación local terminadas (38/39 tareas); publicación 5.5 pendiente. Procesamiento por gabinete sin restricción de usuario; 123 pruebas aprobadas, incluidas cinco pruebas en MySQL 5.1.37 con bases aisladas.
+Estado: implementación y publicación completas (39/39 tareas); satélites integrados con CI aprobado. Procesamiento por gabinete sin restricción de usuario; 123 pruebas aprobadas, incluidas cinco pruebas en MySQL 5.1.37 con bases aisladas.
 
 - [Resumen](01-Resumen.md).
 - [Inventario, commits y diccionario](02-Cambios-Tecnicos.md).
