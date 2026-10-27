@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-450`) to decide exact
 | MiApp.DTOs | no | no_code_change | contrato futuro documentado sin DTO ejecutable | n/a | n/a | n/a | n_a |
 | MiApp.Services | yes | implementation_required | código SCRUM-450 verificado; commit local | pending | pending | pending | local_ready |
 | MiApp.Repository | yes | implementation_required | código SCRUM-450 verificado; commit local | pending | pending | pending | local_ready |
-| MiApp.Models | yes | implementation_required | código SCRUM-450 verificado; commit local | pending | pending | pending | local_ready |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/135 | pending | in_review |
 
 ## Operating Rule
 
